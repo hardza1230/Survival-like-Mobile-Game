@@ -1,3 +1,9 @@
+# Current checkpoint — Wardrobe wings (2026-11-26)
+
+Redrew all five existing wings with ImageGen and kept their saved IDs. Added Honeycomb, Matcha Leaf and Midnight Moth at 450 Thread each. Wardrobe uses the painted textures for shop cards and try-on. Lobby and battle use separately hinged left and right panels from the same textures. The shop loads one page at a time and uses smaller pages on short screens. The selected wing uses the existing cosmetic loader. Original artwork and outfit dyes are still supported.
+
+Sources and QA are in `assets/incoming/wardrobe_wings/`. Repack with `python scripts/pack-wardrobe-wings.py`. Runtime assets are eight transparent WebPs, 166,292 bytes total. All 263 package checks passed. Chrome at 360×640 passed shop paging, try-on, purchase, lobby and flap animation behind the player in C1-4. The browser probe and screenshot are in `.git/wardrobe-wings-browser.cjs` and `.git/wardrobe-wings-preview.png`. Changes are committed locally on `feature/gameplay-overhaul-v83`. Production is still v8.3.7. Phone appearance review remains owner-side.
+
 # Current checkpoint — Portrait-only layout and Chapter 1 arrivals
 
 Released both changes as v8.3.7 at a4f04d70. Pages run 45768706091 and Android run 45768706094 passed. Verified the published version and game code. All 263 package checks and 12 browser checks passed. Shipped build size is 188.3 MB. The game computes a portrait viewport on wide and square touch, native and desktop windows. The canvas and loader share the same portrait frame. Android and the PWA already declare portrait. Existing touch rotation prompt continues to pause play while sideways.
