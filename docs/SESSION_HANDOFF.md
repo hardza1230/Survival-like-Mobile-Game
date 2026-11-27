@@ -1,3 +1,11 @@
+# Current checkpoint — Wardrobe accessories (2026-11-26)
+
+Refreshed the Pets, Trails, Dash and Pops tabs. The five existing pets share their HD sprites across the shop, lobby and battle. Added Pudding Fox, Mint Leaf Trail, Caramel Ribbon Dash and Berry Bloom Pop at the existing prices for their slots. Existing Trails, Dashes and Pops use 12 new painted assets. Shop try-on and battle share the same effect renderers. The first dash now plays its cosmetic. Kept existing save IDs, dyes and legacy art fallbacks.
+
+The 16-frame ImageGen source and QA are in `assets/incoming/wardrobe_accessories/`. Repack with `python scripts/pack-wardrobe-accessories.py`. The local prototype uses one deferred 99,132-byte WebP. Chrome at 360×640 verified picking, previewing and buying the four new items, plus equipped effects in C1-4. All 263 checks passed on the local v8.3.7 prototype. QA scripts and the Pudding Fox preview are in `.git/wardrobe-accessories-browser.cjs` and `.git/wardrobe-fox-preview.png`.
+
+On November 27 the owner requested the art on the current deploy branch and asked that future art tasks end at asset delivery. The newer production branch has split runtime files. Keep the integrated v8.3.7 prototype on the session branch as reference and deliver the source, QA and packed WebPs separately for the code agent.
+
 # Current checkpoint — Wardrobe wings (2026-11-26)
 
 Redrew all five existing wings with ImageGen and kept their saved IDs. Added Honeycomb, Matcha Leaf and Midnight Moth at 450 Thread each. Wardrobe uses the painted textures for shop cards and try-on. Lobby and battle use separately hinged left and right panels from the same textures. The shop loads one page at a time and uses smaller pages on short screens. The selected wing uses the existing cosmetic loader. Original artwork and outfit dyes are still supported.
