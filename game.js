@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.41';
+const GAME_VERSION = '8.3.42';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.42',date:'2026-11-28',title:'Old story bits removed',items:['Hero rescue scenes no longer play on first entry, since every hero is open from the start','Old story lines that named Strawberry or the Great Hunger now match the new story']},
   {v:'8.3.41',date:'2026-11-28',title:'Hero bar on the stage screen',items:['The stage screen shows every hero at the top: tap a face to switch hero before you play','The bar shows the chosen hero’s style, difficulty and Power']},
   {v:'8.3.40',date:'2026-11-28',title:'Story draft 4: every hero is a Seedbearer',items:['Story text no longer treats Strawberry as the only chosen hero: every hero is a Seedbearer','The opening comic ends with the Heart Seed splitting into sprouts of light','The Stage 5 boss is now called Hunger’s Mouth','Some story lines are silent until their new voice takes arrive']},
   {v:'8.3.39',date:'2026-11-28',title:'All heroes open from the start, with play-style tags and difficulty',items:['Every hero can be picked from the start','Hero cards show play-style tags (Ranged, Melee, Crowd control, Companion…) and a difficulty rating']},
@@ -6156,6 +6157,7 @@ const CHARACTERS = {
 const CHAR_ORDER=['momo','mint','cocoa','taro','yuzu','sesame'];   // Berryคอร์ถูกพักไว้ก่อน (v2.46.0) — ยังคงนิยามใน CHARACTERS กันเซฟเก่าพัง
 /* v8.3.39 เจ้าของ 28 พ.ย.: ฮีโร่ทุกตัวเลือกได้ตั้งแต่เริ่ม (ไม่ผูกด่าน · รองรับตัวใหม่) + แท็กแนวเล่น + ระดับความยาก · ฉากช่วยฮีโร่ใน C1 ยังเล่นเป็นเนื้อเรื่องเหมือนเดิม */
 const HEROES_ALL_OPEN=true;
+const HERO_RESCUE_SCENES_ON=false;   // v8.3.42 เจ้าของ: เอาฉากปลดฮีโร่รายด่านออก (คอมิก A FRIEND RETURNS + หน้าต่าง Try me) · ขัดกับทุกตัวเปิดตั้งแต่ต้น · เปิดกลับ = true
 const HERO_TAGS={momo:{tags:['🏹 Ranged','🎯 Crit'],diff:1},mint:{tags:['🏹 Ranged','❄️ Crowd control'],diff:2},cocoa:{tags:['👊 Melee','🛡️ Tank'],diff:2},taro:{tags:['🏹 Ranged','⚡ Area damage'],diff:2},yuzu:{tags:['🍊 Companion','💚 Support'],diff:2},sesame:{tags:['🏹 Ranged','🔮 Spell combos'],diff:3}},HERO_DIFF_LABEL=['','Easy','Normal','Hard'];
 function heroTagLine(id){const t=HERO_TAGS[id];return t?t.tags.join('  ·  '):'';}
 function heroDiffLine(id){const t=HERO_TAGS[id];if(!t)return '';return 'Difficulty '+'●'.repeat(t.diff)+'○'.repeat(Math.max(0,3-t.diff))+' '+HERO_DIFF_LABEL[t.diff];}
@@ -14387,7 +14389,7 @@ class Game extends Phaser.Scene {
   startStoryStage(idx){
     if(!Save.data.tutorialDone){this.startChapterTutorial();return;}
     // Mint is an optional ally; Stage 3 accepts the player's selected hero.   // v6.55.4 Mint เตือนก่อนเข้าด่าน 3
-    { const hi=typeof HERO_INTROS!=='undefined'?HERO_INTROS.find(x=>x.idx===idx):(idx===1?{idx:1,id:'mint',flag:'mintIntro'}:null),d=Save.data; if(hi&&!d[hi.flag]&&!(d.stageMastery||{})[idx]){ if(typeof MC_HERO_SCENE!=='undefined'&&this.mcGate?.(MC_HERO_SCENE[hi.id],()=>this.startStoryStage(idx)))return; d[hi.flag]=1; Save.save(); const owned=(typeof FIGHTER_PLAYTEST_ALL!=='undefined'&&FIGHTER_PLAYTEST_ALL)||(d.chars||[]).includes(hi.id)||hi.id==='mint'; if(owned&&(this.character||d.character)!==hi.id){ this._mintIntroIdx=idx; this.showMintWarning(hi); return; } } }   // v6.85 แนะนำ Mint · v7.6.3 + Cocoa (ข้ามถ้ายังไม่ปลดหรือใช้ตัวนั้นอยู่แล้ว)
+    if(typeof HERO_RESCUE_SCENES_ON==='undefined'||HERO_RESCUE_SCENES_ON){ const hi=typeof HERO_INTROS!=='undefined'?HERO_INTROS.find(x=>x.idx===idx):(idx===1?{idx:1,id:'mint',flag:'mintIntro'}:null),d=Save.data; if(hi&&!d[hi.flag]&&!(d.stageMastery||{})[idx]){ if(typeof MC_HERO_SCENE!=='undefined'&&this.mcGate?.(MC_HERO_SCENE[hi.id],()=>this.startStoryStage(idx)))return; d[hi.flag]=1; Save.save(); const owned=(typeof FIGHTER_PLAYTEST_ALL!=='undefined'&&FIGHTER_PLAYTEST_ALL)||(d.chars||[]).includes(hi.id)||hi.id==='mint'; if(owned&&(this.character||d.character)!==hi.id){ this._mintIntroIdx=idx; this.showMintWarning(hi); return; } } }   // v6.85 แนะนำ Mint · v7.6.3 + Cocoa (ข้ามถ้ายังไม่ปลดหรือใช้ตัวนั้นอยู่แล้ว)
     if(this.rubyStageStory(idx,()=>this.startStoryStage(idx)))return;
     if(!this._rubyEntry&&isStageReady(idx))this.rubyEntryCurtain?.(idx);
     this._dailyRun=false;this._challengeChoice=null;this._challengeRequested=null;this.stageDiff=1;this.startRun(idx);
@@ -19571,7 +19573,7 @@ class Game extends Phaser.Scene {
     if(this.stageIndex===9&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg10','CHAPTER 2 · THE ROOT THRONE','THE TRUE ROOTMOTHER','Every stolen memory returns to the living cathedral — the crown opens its heart for one final judgment',()=>this.spawnFinalBoss());return;}
     if(this.stageIndex===10&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg11','CHAPTER 3 · ASHEN SEEDFIELDS','THE HARVEST COLOSSUS','Every burned row rises at once — the harvest has become a single giant body',()=>this.spawnFinalBoss());return;}
     if(this.stageIndex===11&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg12','CHAPTER 3 · HOLLOW ORCHARD','THE HOLLOW BLOOM','Every flavor carved from the orchard blooms together into one hungry flower',()=>this.spawnFinalBoss());return;}
-    if(this.stageIndex===12&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg13','CHAPTER 3 · GLASS GREENHOUSE','THE GLASS GARDENER','A thousand reflections turn toward Strawberry — the gardener chooses which future grows',()=>this.spawnFinalBoss());return;}
+    if(this.stageIndex===12&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg13','CHAPTER 3 · GLASS GREENHOUSE','THE GLASS GARDENER','A thousand reflections turn toward you — the gardener chooses which future grows',()=>this.spawnFinalBoss());return;}
     if(this.stageIndex===13&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg14','CHAPTER 3 · THE SEED VAULT','THE SEEDWARDEN','The vault shakes as its last guardian lights every jar of crown seeds',()=>this.spawnFinalBoss());return;}
     if(this.stageIndex===14&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg15','FINAL CHAPTER · THE FIRST SEED','THE FIRST PLANTER','The throne turns. The one who wears the Crown finally looks at the Heart Seed',()=>this.spawnFinalBoss());return;}
     const st=STAGES[this.stageIndex]; this.mode='boss';
@@ -20320,7 +20322,7 @@ class Game extends Phaser.Scene {
     const bg=this.resultBackdrop('result_victory');
     const em=this.add.text(w/2,h*0.24,'🏆',{fontSize:'70px'}).setOrigin(0.5);
     const ch2=this.stageIndex===5,t=this.add.text(w/2,h*0.37,ch2?'First Canopy Conquered!':'Victory! The curse is broken',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'26px',color:'#ffd166',align:'center',wordWrap:{width:w*0.85}}).setOrigin(0.5);
-    const lore=this.add.text(w/2,h*0.47,ch2?'The Rootmother pulls up her roots and flees to the deeper garden, warning that four crown seeds remain — the Chapter 2 path has only just begun 🌿':'The Great Hunger collapses; flavor and memory return to the great kitchen 🍡',{fontFamily:'sans-serif',fontSize:'14px',color:'#c7bdd6',align:'center',wordWrap:{width:w*0.82}}).setOrigin(0.5);
+    const lore=this.add.text(w/2,h*0.47,ch2?'The Rootmother pulls up her roots and flees to the deeper garden, warning that four crown seeds remain — the Chapter 2 path has only just begun 🌿':'The Hunger’s Mouth collapses; flavor and memory return to the great kitchen 🍡',{fontFamily:'sans-serif',fontSize:'14px',color:'#c7bdd6',align:'center',wordWrap:{width:w*0.82}}).setOrigin(0.5);
     const mm=Math.floor(this.elapsed/60), ss=Math.floor(this.elapsed%60);
     const stat=this.add.text(w/2,h*0.56,`Time ${mm}:${ss.toString().padStart(2,'0')}  ·  Kills ${this.kills}  ·  Lv ${this.level}`,{fontFamily:'sans-serif',fontSize:'15px',color:'#9a90ab'}).setOrigin(0.5);
     const btn=this.add.rectangle(w/2,h*0.68,210,58,COLORS.pink,1).setStrokeStyle(3,0xffffff,0.3);

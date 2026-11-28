@@ -714,7 +714,7 @@
     const bg=this.resultBackdrop('result_victory');
     const em=this.add.text(w/2,h*0.24,'🏆',{fontSize:'70px'}).setOrigin(0.5);
     const ch2=this.stageIndex===5,t=this.add.text(w/2,h*0.37,ch2?'First Canopy Conquered!':'Victory! The curse is broken',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'26px',color:'#ffd166',align:'center',wordWrap:{width:w*0.85}}).setOrigin(0.5);
-    const lore=this.add.text(w/2,h*0.47,ch2?'The Rootmother pulls up her roots and flees to the deeper garden, warning that four crown seeds remain — the Chapter 2 path has only just begun 🌿':'The Great Hunger collapses; flavor and memory return to the great kitchen 🍡',{fontFamily:'sans-serif',fontSize:'14px',color:'#c7bdd6',align:'center',wordWrap:{width:w*0.82}}).setOrigin(0.5);
+    const lore=this.add.text(w/2,h*0.47,ch2?'The Rootmother pulls up her roots and flees to the deeper garden, warning that four crown seeds remain — the Chapter 2 path has only just begun 🌿':'The Hunger’s Mouth collapses; flavor and memory return to the great kitchen 🍡',{fontFamily:'sans-serif',fontSize:'14px',color:'#c7bdd6',align:'center',wordWrap:{width:w*0.82}}).setOrigin(0.5);
     const mm=Math.floor(this.elapsed/60), ss=Math.floor(this.elapsed%60);
     const stat=this.add.text(w/2,h*0.56,`Time ${mm}:${ss.toString().padStart(2,'0')}  ·  Kills ${this.kills}  ·  Lv ${this.level}`,{fontFamily:'sans-serif',fontSize:'15px',color:'#9a90ab'}).setOrigin(0.5);
     const btn=this.add.rectangle(w/2,h*0.68,210,58,COLORS.pink,1).setStrokeStyle(3,0xffffff,0.3);

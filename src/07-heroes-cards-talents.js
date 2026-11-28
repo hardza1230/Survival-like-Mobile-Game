@@ -168,6 +168,7 @@ const CHARACTERS = {
 const CHAR_ORDER=['momo','mint','cocoa','taro','yuzu','sesame'];   // Berryคอร์ถูกพักไว้ก่อน (v2.46.0) — ยังคงนิยามใน CHARACTERS กันเซฟเก่าพัง
 /* v8.3.39 เจ้าของ 28 พ.ย.: ฮีโร่ทุกตัวเลือกได้ตั้งแต่เริ่ม (ไม่ผูกด่าน · รองรับตัวใหม่) + แท็กแนวเล่น + ระดับความยาก · ฉากช่วยฮีโร่ใน C1 ยังเล่นเป็นเนื้อเรื่องเหมือนเดิม */
 const HEROES_ALL_OPEN=true;
+const HERO_RESCUE_SCENES_ON=false;   // v8.3.42 เจ้าของ: เอาฉากปลดฮีโร่รายด่านออก (คอมิก A FRIEND RETURNS + หน้าต่าง Try me) · ขัดกับทุกตัวเปิดตั้งแต่ต้น · เปิดกลับ = true
 const HERO_TAGS={momo:{tags:['🏹 Ranged','🎯 Crit'],diff:1},mint:{tags:['🏹 Ranged','❄️ Crowd control'],diff:2},cocoa:{tags:['👊 Melee','🛡️ Tank'],diff:2},taro:{tags:['🏹 Ranged','⚡ Area damage'],diff:2},yuzu:{tags:['🍊 Companion','💚 Support'],diff:2},sesame:{tags:['🏹 Ranged','🔮 Spell combos'],diff:3}},HERO_DIFF_LABEL=['','Easy','Normal','Hard'];
 function heroTagLine(id){const t=HERO_TAGS[id];return t?t.tags.join('  ·  '):'';}
 function heroDiffLine(id){const t=HERO_TAGS[id];if(!t)return '';return 'Difficulty '+'●'.repeat(t.diff)+'○'.repeat(Math.max(0,3-t.diff))+' '+HERO_DIFF_LABEL[t.diff];}

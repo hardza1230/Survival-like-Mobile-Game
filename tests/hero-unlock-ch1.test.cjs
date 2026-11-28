@@ -15,7 +15,7 @@ const want={s06:'cs_s02_far_drains',s07:'cs_s03_far_furnace',s08:'cs_s04_far_pri
 for(const [k,bg] of Object.entries(want)){assert(src.includes(k+":mcHero('"+bg+"'"),k+' uses the Chapter 1 background');assert(src.includes("  "+bg+":'assets/"),bg+' is a registered image');}
 assert(src.includes("(idx===1?{idx:1,id:'mint',flag:'mintIntro'}:null)"));
 const canon=fs.readFileSync('docs/STORY_CANON.md','utf8');
-for(const [h,st] of [['Mint','C1-2'],['Cocoa','C1-3'],['Taro','C1-4'],['Yuzu','C1-5']])assert(canon.includes('| '+h+' | '+st+' |'),h+' canon stage');
+assert(canon.includes('Seedbearer')&&!canon.includes('| Mint | C1-2 |'),'v8.3.42 canon: heroes are Seedbearers, no per-stage hero unlock table');assert(src.includes('const HERO_RESCUE_SCENES_ON=false;')&&src.includes("if(typeof HERO_RESCUE_SCENES_ON==='undefined'||HERO_RESCUE_SCENES_ON){"),'v8.3.42 hero rescue scenes off');
 console.log('hero-unlock-ch1 ok');
 
 // Sesame prototype unlock: both first clear and existing-save repair use the real helper.
