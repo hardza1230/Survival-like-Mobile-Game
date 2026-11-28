@@ -10,14 +10,14 @@
 - ข้อความใน MANIFEST ต้อง **ตรงตัวอักษร** กับคอลัมน์ "บท" · ใช้ `’` ไม่ใช่ `'`
 - ส่งที่ `assets/incoming/audio_story4/` + `MANIFEST.json` (`key`, `text`, `role:"ruby"`, `duration` ms) · ไฟล์ทับ key เดิม (ชื่อไฟล์เดียวกัน)
 
-## รายการ (11 key)
+## รายการ (11 key · ชุดแรก v8.3.40)
 | key | ที่เล่น | บท |
 |---|---|---|
 | `vo_ruby_story_01` | เริ่ม C1-2 ครั้งแรก | The Empress is beaten! Grandma’s recipes are down these pipes. |
 | `vo_ruby_story_02` | เริ่ม C1-3 ครั้งแรก | So hot! This machine burns stolen flavor. Every spark is someone’s memory. |
 | `vo_ruby_story_03` | เริ่ม C1-4 ครั้งแรก | The frozen mochi here were people once. Let’s bring their flavor home! |
 | `vo_ruby_story_04` | เริ่ม C1-5 ครั้งแรก | A Crown root drinks this kitchen. Let’s cut it! |
-| `vo_story_s01_11` | คอมิกเปิดเกม ช็อตสุดท้าย (ใหม่) | Then the Heart Seed splits into tiny sprouts of light. Each one flies off to find someone still brave. |
+| ~~`vo_story_s01_11`~~ | ยกเลิก v8.3.43 (คอมิก s01 เลิกใช้) | — |
 | `vo_story_s06_2` | คอมิกฮีโร่ Mint ช็อต 2 | A sprout of the Heart Seed drifts down to them. |
 | `vo_story_s07_2` | คอมิกฮีโร่ Cocoa ช็อต 2 | A sprout of the Heart Seed drifts down to them. |
 | `vo_story_s08_2` | คอมิกฮีโร่ Taro ช็อต 2 | A sprout of the Heart Seed drifts down to them. |
@@ -31,3 +31,19 @@
 - แทนไฟล์เดิมใน `assets/audio/acting/` แล้วแก้ `text`/`duration` ใน `A07_CATALOG` ให้ตรง · เพิ่ม `vo_story_s01_11`
 - ลบ key ที่อัดแล้วออกจาก `REVOICE` ใน `tests/story-motion-art.test.cjs`
 - แพ็กตามมาตรฐาน wire-art §2b (เสียงพูด 48k โมโน)
+
+## ชุดที่ 2 (v8.3.43 · บทเปิดใหม่ s00 แทน s01 ที่ Strawberry ตกครัว · 10 key)
+| key | ที่เล่น | บท |
+|---|---|---|
+| `vo_story_s00_2` | บทเปิด ช็อต 2 | One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.” |
+| `vo_story_s00_3` | บทเปิด ช็อต 3 | The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat. |
+| `vo_story_s00_4` | บทเปิด ช็อต 4 | So the Crown ate for them. It ate their flavor — their memories, their names, who they were. |
+| `vo_story_s00_5` | บทเปิด ช็อต 5 | The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger. |
+| `vo_story_s00_6` | บทเปิด ช็อต 6 | Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself. |
+| `vo_story_s00_7` | บทเปิด ช็อต 7 | Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed. |
+| `vo_story_s00_8` | บทเปิด ช็อต 8 | It splits into tiny sprouts of light. Each one flies off to find someone still brave. |
+| `vo_story_s00_9` | บทเปิด ช็อต 9 | Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers. |
+| `vo_story_s00_10` | บทเปิด ช็อต 10 (Ruby พูดเอง) | “I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!” |
+| `vo_ruby_book_1_3` | สมุด Ruby ตอน 1 หน้า 3 | Today the Heart Seed woke and sent out its sprouts. One of them found you — you’re a person again! |
+
+> ทุกบรรทัดใช้เสียง Ruby เดิม (s00 เดิมก็เป็นเสียง Ruby เล่า) · ยาวได้ถึง 7 วิ

@@ -23,12 +23,12 @@ const voiceCatalog=JSON.parse(src.match(/const A07_CATALOG = (\{[^\n]+\});/)[1])
 for(const id of ['s06','s07','s08','s09']){const shot=MOTION_COMICS[id].shots.at(-1);assert(shot.voiceKey&&voiceCatalog[shot.voiceKey]);assert.equal(shot.cap,voiceCatalog[shot.voiceKey].text);}
 assert(MOTION_COMICS.s10.shots.some(sh=>sh.L.some(l=>l[0]==='cs_pup_mochi_sesame_trapped')));
 assert(src.includes("{idx:5,id:'sesame',flag:'sesameIntro'"));
-const REVOICE=new Set(['vo_story_s06_2','vo_story_s07_2','vo_story_s08_2','vo_story_s09_2','vo_story_s15_2','vo_story_s16_3']);   /* v8.3.40 story draft 4: new captions, old takes stay silent until re-voiced (docs/audio_orders) */
+const REVOICE=new Set(['vo_story_s00_2','vo_story_s00_3','vo_story_s06_2','vo_story_s07_2','vo_story_s08_2','vo_story_s09_2','vo_story_s15_2','vo_story_s16_3']);   /* v8.3.40 story draft 4: new captions, old takes stay silent until re-voiced (docs/audio_orders) */
 for(const [id,scene] of Object.entries(MOTION_COMICS))scene.shots.forEach((shot,i)=>{const key='vo_story_'+id+'_'+(i+1);if(voiceCatalog[key]&&!REVOICE.has(key))assert.equal(shot.cap,voiceCatalog[key].text,key+' exact comic voice');});
 assert(src.includes("specific&&specific.text===speech?storyKey:null"),'scene voice uses its own take before duplicate book text');
-const J=JSON.stringify;assert.equal(J(MC_STAGE_STORY.flat()),J(['s00','s01','s02','s03','s04','s05']));assert.equal(J(MC_HERO_SCENE),J({mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'}));assert.equal(J(MC_AFTER_STAGE),J({4:'s11',9:'s13',14:'s16'}));
+const J=JSON.stringify;assert.equal(J(MC_STAGE_STORY.flat()),J(['s00','s02','s03','s04','s05']));assert.equal(J(MC_HERO_SCENE),J({mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'}));assert.equal(J(MC_AFTER_STAGE),J({4:'s11',9:'s13',14:'s16'}));
 // 3. hook อยู่ครบทุกจุด และของเดิมยังเป็น fallback
-for(const s of ["this.mcGateList?.(['s00','s01'],()=>this.startChapterTutorial())","this.mcGateList(mcs,ok=>ok?fin():talk())","this.mcGate?.(MC_HERO_SCENE[hi.id],()=>this.startStoryStage(idx))","this.mcGate('s12',","this.mcGate('s14',()=>begin())","MC_AFTER_STAGE[this.stageIndex]","this.mcGate?.('s15',()=>this.spawnFinalBoss())","this.mcGate?.('s17',()=>this.buildMenuScreen())","this._finishStoryCutscene(p)","this.playStoryPanel('chapter2_cover'"])assert(src.includes(s),'missing hook '+s);
+for(const s of ["this.mcGateList?.(['s00'],()=>this.startChapterTutorial())","this.mcGateList(mcs,ok=>ok?fin():talk())","this.mcGate?.(MC_HERO_SCENE[hi.id],()=>this.startStoryStage(idx))","this.mcGate('s12',","this.mcGate('s14',()=>begin())","MC_AFTER_STAGE[this.stageIndex]","this.mcGate?.('s15',()=>this.spawnFinalBoss())","this.mcGate?.('s17',()=>this.buildMenuScreen())","this._finishStoryCutscene(p)","this.playStoryPanel('chapter2_cover'"])assert(src.includes(s),'missing hook '+s);
 // 4. gate / chain / โหลดไม่ได้ = คืน false (ใช้หน้าเดิม) · ดูจบ = บันทึก · ลบ texture cs_ หลังเล่น
 const a=src.indexOf('  mcScene(id){'),b=src.indexOf('  mcShot(mc,i){');assert(a>0&&b>a);
 const g={Save:{data:{settings:{}},save(){g.saved++;}},Sfx:{},MOTION_COMICS,saved:0};vm.createContext(g);vm.runInContext('class T{'+src.slice(a,b)+'}; this.T=T;',g);
@@ -45,7 +45,7 @@ g.Save.data.settings.noRuby=true;assert.equal(mk().mcGate('s05',()=>{}),false);g
 t=mk();g.Save.data.mcSeen={};t.mcGate('s01',()=>{});while(t._mc)t._finishStoryCutscene({x:1,y:400});assert.equal(g.Save.data.storyIntroSeen,true);assert.equal(g.Save.data.rubyStorybook[0],3);
 // 5. v8.0.4 คลังเรื่อง: ครบทุกฉากที่ผูก · แท็กบน Lobby · หน้า story
 { const g=src.slice(src.indexOf('const MC_GALLERY='),src.indexOf('];',src.indexOf('const MC_GALLERY='))); const ids=[...g.matchAll(/\['(s\d\d)'/g)].map(m=>m[1]);
-  assert.equal(ids.slice().sort().join(),Object.keys(MOTION_COMICS).sort().join(),'gallery lists every scene once');
+  assert.equal(ids.slice().sort().join(),Object.keys(MOTION_COMICS).filter(k=>!['s01','s06','s07','s08','s09','s10'].includes(k)).sort().join(),'gallery lists every scene once (v8.3.43: old opening + hero rescue scenes hidden)');
   for(const s of ["tag='story'","else if(s==='story')this.buildStoryBook();","  buildStoryBook(){","  storyReplay(id){","tag='story_'+id"])assert(src.includes(s),'missing '+s); }
 // 6. v8.0.8 ใบ 46: ต้นฉบับตรง MANIFEST + WebP ลงทะเบียน menu-lazy
 for(const e of JSON.parse(fs.readFileSync('assets/incoming/story_shot_redo/MANIFEST.json','utf8')).assets){ const b=fs.readFileSync('assets/incoming/story_shot_redo/'+e.file);assert.equal(hash(b),e.sha256,e.key);

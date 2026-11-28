@@ -96,7 +96,8 @@
     this.menu.setVisible(true);
   }
   loadTutArt(){ const miss=TUT_KEYS.filter(k=>!this.textures.exists(k)); if(!miss.length||this._tutArt)return; this._tutArt=true; try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._tutArt=false; },{all:true,quiet:true}); }catch(e){ this._tutArt=false; } }   // v7.9.68 ใบ 38
-  startChapterTutorial(){ this.loadTutArt?.();
+  startChapterTutorial(){ if(!Save.data.tutorialDone&&!Save.data.heroPicked&&this.heroPickIntro){ this.heroPickIntro(()=>this.startChapterTutorial()); return; }   // v8.3.43 เจ้าของ: เลือกฮีโร่ก่อนเข้าบทสอน (ไม่บังคับ Strawberry)
+    this.loadTutArt?.();
     this._forceCoachTutorial=true;this.stageDiff=1;this.startRun(0);
   }
   buildStageSelect(){
@@ -143,6 +144,31 @@
     if(this.rubyStageStory(idx,()=>this.startStoryStage(idx)))return;
     if(!this._rubyEntry&&isStageReady(idx))this.rubyEntryCurtain?.(idx);
     this._dailyRun=false;this._challengeChoice=null;this._challengeRequested=null;this.stageDiff=1;this.startRun(idx);
+  }
+  /* v8.3.43 เจ้าของ: หน้าเลือก Seedbearer ตัวแรก ก่อนบทสอน · การ์ดทุกตัวที่เล่นได้ (หน้า + ชื่อ + tag + ความยาก) · แตะการ์ด = เลือก · ปุ่ม Start training · ครั้งเดียว (heroPicked) */
+  heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }
+    const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),miss=keys.filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);
+    if(miss.length&&!this._heroPickWait){ this._heroPickWait=true; let done=false; const go=()=>{ if(done)return; done=true; this._heroPickWait=false; this.heroPickIntro(cont); }; try{ this.ensureGroup(k=>miss.includes(k),go,{all:true,quiet:true}); }catch(e){ go(); } this.time?.delayedCall?.(6000,go); return; }
+    this.state='menu'; this.menuScreen='heroPick'; this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
+    const w=this.W,h=this.H,portrait=w<=h,d=Save.data; if(!own.includes(this._heroPickSel))this._heroPickSel=own.includes(d.character)?d.character:own[0]; const sel=this._heroPickSel;
+    this.menu.add(this.add.rectangle(0,0,w,h,0x140a1e,1).setOrigin(0));
+    const T=(x,y,t,sz,col,o=.5)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center'}).setOrigin(o,.5); this.menu.add(q); return q; };
+    T(w/2,portrait?46:26,'Choose your first Seedbearer',portrait?22:18,'#ffe9b0');
+    T(w/2,portrait?74:48,'Any of them can carry a sprout. You can switch anytime.',12,'#cbb8e0');
+    const cols=portrait?2:own.length,rows=Math.ceil(own.length/cols),gap=10,top=portrait?96:64,bottom=portrait?96:60,cw=Math.min(portrait?(w-28-gap)/2:(w-28-gap*(cols-1))/cols,190),ch=Math.min((h-top-bottom-gap*(rows-1))/rows,portrait?190:h-top-bottom),x0=(w-(cw*cols+gap*(cols-1)))/2;
+    own.forEach((c,i)=>{ const col=i%cols,row=Math.floor(i/cols),x=x0+col*(cw+gap),y=top+row*(ch+gap),on=c===sel,hero=CHARACTERS[c]||{},g=this.add.graphics();
+      g.fillStyle(on?0x4a2a60:0x241733,1).fillRoundedRect(x,y,cw,ch,14); g.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,y,cw,ch,14); this.menu.add(g);
+      const fs=Math.min(cw-20,ch-62),fy=y+8+fs/2,hk=keys[i],fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null;
+      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
+      else T(x+cw/2,fy,hero.emoji||'🍡',Math.round(fs*.5),'#fff');
+      if(c===own[0]&&typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+6,y+6,58,16,8); this.menu.add(bg); T(x+35,y+14,'EASIEST',8,'#ffffff'); }
+      const nm=T(x+cw/2,y+ch-46,(hero.emoji||'')+' '+(hero.name||c),13,on?'#ffe9b0':'#f3e4ff'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      const tg=T(x+cw/2,y+ch-28,typeof heroTagLine==='function'?heroTagLine(c):'',9.5,'#cbb8e0'); if(tg.width>cw-8)tg.setScale((cw-8)/tg.width);
+      const df=T(x+cw/2,y+ch-12,typeof heroDiffLine==='function'?heroDiffLine(c):'',9.5,'#ffd166'); if(df.width>cw-8)df.setScale((cw-8)/df.width);
+      this._zone(x,y,cw,ch,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
+    const bw=Math.min(w-60,300),bh=48,by=h-(portrait?48:30),btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
+    T(w/2,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
+    this._zone(w/2-bw/2,by-bh/2,bw,bh,()=>{ d.character=sel; this.character=sel; d.heroPicked=1; Save.save(); Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
   }
   showMintWarning(hi=HERO_INTROS[0]){ const w=this.W,h=this.H; this.tapZones=[];   // ชื่อเดิม · ใช้กับฮีโร่ทุกตัวใน HERO_INTROS
     const shade=this.add.rectangle(0,0,w,h,0x0a0612,0.86).setOrigin(0); this.menu.add(shade);

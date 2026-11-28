@@ -707,7 +707,7 @@ const RUBY_STORYBOOK=[
   {title:'The Heart Seed',pages:[
     {art:'ruby_comic_s1_1',text:'Long ago, a Crown turned everyone in Mochitopia into mochi — and began eating their flavor.',mood:'sad'},
     {art:'ruby_comic_s1_2',text:'I’m Ruby, a jam spirit. Grandma made me to guard her recipe book and one sleeping seed.',mood:'sad'},
-    {art:'ruby_comic_s1_3',text:'Today the floor cracked, you fell, and the Heart Seed woke in your hands. You’re a person again!',mood:'happy'}
+    {art:'ruby_comic_s1_3',text:'Today the Heart Seed woke and sent out its sprouts. One of them found you — you’re a person again!',mood:'happy'}
   ]},
   {title:'Grandma’s Jam Jar',pages:[
     {art:'ruby_comic_s2_1',text:'The Empress is free and her flavor came home. These pipes lead to where Grandma hid her jar.',mood:'happy'},
@@ -740,10 +740,17 @@ const mcHero=(bg,h,card,name,line)=>({title:'A FRIEND RETURNS',shots:[
   {bg:[bg],zoom:[1.04,1],cap:line,L:[[card,180,330,240,330,{bob:6}],['cs_fx_sparkle',90,230,70,70,{fps:9}],['cs_fx_sparkle',275,290,55,55,{fps:9,fr:3}]]},
   ...(MC_HERO_VOICE[h]?[{bg:[bg],zoom:[1,1.03],cap:MC_HERO_VOICE[h][1],voiceKey:MC_HERO_VOICE[h][0],L:[[card,180,330,240,330,{bob:6}]]}]:[])]});
 const MOTION_COMICS={
-  s00:{title:'LONG AGO',shots:[
+  s00:{title:'LONG AGO',shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉาก Strawberry ตกครัว) · ใช้อาร์ตเดิมทั้งหมด
     {bg:MC_CITY,pan:[-28,28],cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
-    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],cap:'The First Planter set a Crown on the First Tree… and the Crown grew hungry.',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
-    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:10,cap:'In one night, everyone became mochi — and the Crown began to eat their flavor.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]}]},
+    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:10,cap:'The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1.04,1.1],cap:'So the Crown ate for them. It ate their flavor — their memories, their names, who they were.',L:[['cs_pup_crowd_mochi',180,470,330,150],['cs_fx_flavor_ribbon',180,430,330,100,{fps:10,to:[180,170],ms:2600}],['cs_pup_crown_glow',180,150,120,95,{glow:1,bob:3}]]},
+    {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.1],shake:[1400,700,.008],flash:[1400,0x6a2fd6],cap:'The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.',L:[['cs_s12_chr_hunger',180,320,330,390,{fade:1300,bob:3}],['cs_pup_crown_glow',180,190,110,88,{glow:1}]]},
+    {bg:['cs_s14_far_tree'],zoom:[1,1.15],shake:[1500,500,.006],cap:'Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.',L:[['cs_pup_root_tip',180,560,170,190,{to:[180,430],ms:2200}]]},
+    {bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
+    {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
+    {bg:MC_CITY,zoom:[1.02,1.08],cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_fx_transform',80,370,170,170,{fps:12,loop:false}],['card_mint',80,370,115,160,{at:450,bob:4}],['cs_fx_transform',180,350,180,180,{fps:12,loop:false,at:500}],['card_momo',180,350,125,172,{at:950,bob:5}],['cs_fx_transform',280,370,170,170,{fps:12,loop:false,at:1000}],['card_cocoa',280,370,115,160,{at:1450,bob:4}]]},
+    {bg:MC_ROOT,zoom:[1.1,1],cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
   s01:{title:'THE HEART SEED',shots:[
     {bg:MC_PANTRY,zoom:[1,1.04],shake:[2100,400,.004],ms:2800,cap:'Hundreds of years later, a little strawberry mochi is tidying a quiet pantry…',L:[['cs_pup_mochi_berry_idle',145,350,150,150,{bob:3}],['cs_fx_crack',200,465,330,185,{fps:6,loop:false,at:2100,hold:1}]]},
     {bg:['cs_s01_far_roots_burst'],zoom:[1.08,1.02],shake:[250,700,.014],flash:[250,0x6a2fd6],cap:'…when the starving Hunger’s roots burst up through the floor!',L:[['cs_pup_mochi_berry_scared',85,410,135,145,{sq:250}],['cs_fx_root_burst',215,337,230,230,{fps:10,loop:false,hold:1}],['cs_fx_curse_smoke',240,300,260,260,{fps:9,loop:false,at:300}]]},
@@ -804,9 +811,9 @@ const MOTION_COMICS={
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
     {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the friends step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
-const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00','s01'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
+const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
-const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s01','🌱','The Heart Seed',-1],['s02','🫙','Grandma’s Jam Jar',0],['s06','🌿','Mint Returns',1],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s10','🪞','Sesame Returns',4],['s07','🐻','Cocoa Returns',4],['s08','⚡','Taro Returns',6],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s09','🍊','Yuzu Returns',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
+const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
 const BOSS_MOTION_BEATS=[
   [
     "The Empress once bargained with the Crown to keep her eggs alive.",

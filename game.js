@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.42';
+const GAME_VERSION = '8.3.43';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.43',date:'2026-11-28',title:'New opening and first Seedbearer pick',items:['A new opening tells how the Crown cursed Mochitopia and how the Heart Seed’s sprouts make the Seedbearers','New players choose their first Seedbearer before training — any hero, not just Strawberry']},
   {v:'8.3.42',date:'2026-11-28',title:'Old story bits removed',items:['Hero rescue scenes no longer play on first entry, since every hero is open from the start','Old story lines that named Strawberry or the Great Hunger now match the new story']},
   {v:'8.3.41',date:'2026-11-28',title:'Hero bar on the stage screen',items:['The stage screen shows every hero at the top: tap a face to switch hero before you play','The bar shows the chosen hero’s style, difficulty and Power']},
   {v:'8.3.40',date:'2026-11-28',title:'Story draft 4: every hero is a Seedbearer',items:['Story text no longer treats Strawberry as the only chosen hero: every hero is a Seedbearer','The opening comic ends with the Heart Seed splitting into sprouts of light','The Stage 5 boss is now called Hunger’s Mouth','Some story lines are silent until their new voice takes arrive']},
@@ -9873,7 +9874,7 @@ const RUBY_STORYBOOK=[
   {title:'The Heart Seed',pages:[
     {art:'ruby_comic_s1_1',text:'Long ago, a Crown turned everyone in Mochitopia into mochi — and began eating their flavor.',mood:'sad'},
     {art:'ruby_comic_s1_2',text:'I’m Ruby, a jam spirit. Grandma made me to guard her recipe book and one sleeping seed.',mood:'sad'},
-    {art:'ruby_comic_s1_3',text:'Today the floor cracked, you fell, and the Heart Seed woke in your hands. You’re a person again!',mood:'happy'}
+    {art:'ruby_comic_s1_3',text:'Today the Heart Seed woke and sent out its sprouts. One of them found you — you’re a person again!',mood:'happy'}
   ]},
   {title:'Grandma’s Jam Jar',pages:[
     {art:'ruby_comic_s2_1',text:'The Empress is free and her flavor came home. These pipes lead to where Grandma hid her jar.',mood:'happy'},
@@ -9906,10 +9907,17 @@ const mcHero=(bg,h,card,name,line)=>({title:'A FRIEND RETURNS',shots:[
   {bg:[bg],zoom:[1.04,1],cap:line,L:[[card,180,330,240,330,{bob:6}],['cs_fx_sparkle',90,230,70,70,{fps:9}],['cs_fx_sparkle',275,290,55,55,{fps:9,fr:3}]]},
   ...(MC_HERO_VOICE[h]?[{bg:[bg],zoom:[1,1.03],cap:MC_HERO_VOICE[h][1],voiceKey:MC_HERO_VOICE[h][0],L:[[card,180,330,240,330,{bob:6}]]}]:[])]});
 const MOTION_COMICS={
-  s00:{title:'LONG AGO',shots:[
+  s00:{title:'LONG AGO',shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉาก Strawberry ตกครัว) · ใช้อาร์ตเดิมทั้งหมด
     {bg:MC_CITY,pan:[-28,28],cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
-    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],cap:'The First Planter set a Crown on the First Tree… and the Crown grew hungry.',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
-    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:10,cap:'In one night, everyone became mochi — and the Crown began to eat their flavor.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]}]},
+    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:10,cap:'The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1.04,1.1],cap:'So the Crown ate for them. It ate their flavor — their memories, their names, who they were.',L:[['cs_pup_crowd_mochi',180,470,330,150],['cs_fx_flavor_ribbon',180,430,330,100,{fps:10,to:[180,170],ms:2600}],['cs_pup_crown_glow',180,150,120,95,{glow:1,bob:3}]]},
+    {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.1],shake:[1400,700,.008],flash:[1400,0x6a2fd6],cap:'The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.',L:[['cs_s12_chr_hunger',180,320,330,390,{fade:1300,bob:3}],['cs_pup_crown_glow',180,190,110,88,{glow:1}]]},
+    {bg:['cs_s14_far_tree'],zoom:[1,1.15],shake:[1500,500,.006],cap:'Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.',L:[['cs_pup_root_tip',180,560,170,190,{to:[180,430],ms:2200}]]},
+    {bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
+    {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
+    {bg:MC_CITY,zoom:[1.02,1.08],cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_fx_transform',80,370,170,170,{fps:12,loop:false}],['card_mint',80,370,115,160,{at:450,bob:4}],['cs_fx_transform',180,350,180,180,{fps:12,loop:false,at:500}],['card_momo',180,350,125,172,{at:950,bob:5}],['cs_fx_transform',280,370,170,170,{fps:12,loop:false,at:1000}],['card_cocoa',280,370,115,160,{at:1450,bob:4}]]},
+    {bg:MC_ROOT,zoom:[1.1,1],cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
   s01:{title:'THE HEART SEED',shots:[
     {bg:MC_PANTRY,zoom:[1,1.04],shake:[2100,400,.004],ms:2800,cap:'Hundreds of years later, a little strawberry mochi is tidying a quiet pantry…',L:[['cs_pup_mochi_berry_idle',145,350,150,150,{bob:3}],['cs_fx_crack',200,465,330,185,{fps:6,loop:false,at:2100,hold:1}]]},
     {bg:['cs_s01_far_roots_burst'],zoom:[1.08,1.02],shake:[250,700,.014],flash:[250,0x6a2fd6],cap:'…when the starving Hunger’s roots burst up through the floor!',L:[['cs_pup_mochi_berry_scared',85,410,135,145,{sq:250}],['cs_fx_root_burst',215,337,230,230,{fps:10,loop:false,hold:1}],['cs_fx_curse_smoke',240,300,260,260,{fps:9,loop:false,at:300}]]},
@@ -9970,9 +9978,9 @@ const MOTION_COMICS={
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
     {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the friends step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
-const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00','s01'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
+const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
-const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s01','🌱','The Heart Seed',-1],['s02','🫙','Grandma’s Jam Jar',0],['s06','🌿','Mint Returns',1],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s10','🪞','Sesame Returns',4],['s07','🐻','Cocoa Returns',4],['s08','⚡','Taro Returns',6],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s09','🍊','Yuzu Returns',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
+const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
 const BOSS_MOTION_BEATS=[
   [
     "The Empress once bargained with the Crown to keep her eggs alive.",
@@ -12496,7 +12504,7 @@ class Game extends Phaser.Scene {
   }
   // v4.63: แนวตั้ง header อยู่ต่ำกว่าแนวนอน 25px (safe-area) — หน้าที่วางข้อความย่อยใต้หัวด้วยพิกัดแนวนอนให้บวกค่านี้
   _hdrShift(){ return this.W<=this.H?30:0; }
-  buildMenuScreen(){ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
+  buildMenuScreen(){ if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
     if(this._chestOpen||this._rubyTalk?.active)return; this.cancelMenuMotion(); const s=((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&this.menuScreen==='craft')?(this.menuScreen='gear'):(this.menuScreen||'hub'); this._jrSkin=false; if(Save._cloudConflict){ this.stopHubMotion?.(); this.buildCloudConflict(); return; }if(s==='atlas'&&this.state==='menu'&&this.mcGate?.('s17',()=>this.buildMenuScreen()))return;   // v8.0.2 Motion Comic ก่อน Delve ครั้งแรก
     if(s!=='hub')this.stopHubMotion?.(); this._gearPinned=null;
     let fullCached=false; try{ fullCached=localStorage.getItem('mochi_full_cached')==='1'; }catch(e){}
@@ -14090,7 +14098,7 @@ class Game extends Phaser.Scene {
     if(cloudOn&&!this._titleAuthChecked&&C.ensureClient){ this._titleAuthChecked=true; C.ensureClient().then(()=>{ if(this.state==='menu'&&this.menuScreen==='title'&&!this._titleGo&&!!C.isGoogle()!==isG)this.buildTitle(); }).catch(()=>{}); }
     const start=()=>{ if(this._titleGo)return; this._titleGo=true; Sfx.ui?.();
       if(Save.data.tutorialDone&&this.bookReady()&&this.hubMotionAllowed()&&this.bookOpening){ const tut=!Save.data.tutorialDone; this.bookOpening(()=>{ this._titleGo=false; if(this.state!=='menu')return; this.menuScreen='hub'; if(tut){ this.startChapterTutorial(); return; } this.buildMenuScreen(); },!tut); return; }   // v7.9.68 เปิดหนังสือช้า ๆ ก่อนเข้า Lobby / บทสอน
-      if(!Save.data.tutorialDone){ this._titleGo=false; this.menuScreen='hub'; if(this.mcGateList?.(['s00','s01'],()=>this.startChapterTutorial()))return; this.startChapterTutorial(); return; }   // v7.9.66 ผู้เล่นใหม่: แตะ → เข้าบทสอนเลย
+      if(!Save.data.tutorialDone){ this._titleGo=false; this.menuScreen='hub'; if(this.mcGateList?.(['s00'],()=>this.startChapterTutorial()))return; this.startChapterTutorial(); return; }   // v7.9.66 ผู้เล่นใหม่: แตะ → เข้าบทสอนเลย
       this.menuScreen='hub'; this.buildMenuScreen(); this._titleGo=false;
       };
     if(!cloudOn||isG){
@@ -14346,7 +14354,8 @@ class Game extends Phaser.Scene {
     this.menu.setVisible(true);
   }
   loadTutArt(){ const miss=TUT_KEYS.filter(k=>!this.textures.exists(k)); if(!miss.length||this._tutArt)return; this._tutArt=true; try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._tutArt=false; },{all:true,quiet:true}); }catch(e){ this._tutArt=false; } }   // v7.9.68 ใบ 38
-  startChapterTutorial(){ this.loadTutArt?.();
+  startChapterTutorial(){ if(!Save.data.tutorialDone&&!Save.data.heroPicked&&this.heroPickIntro){ this.heroPickIntro(()=>this.startChapterTutorial()); return; }   // v8.3.43 เจ้าของ: เลือกฮีโร่ก่อนเข้าบทสอน (ไม่บังคับ Strawberry)
+    this.loadTutArt?.();
     this._forceCoachTutorial=true;this.stageDiff=1;this.startRun(0);
   }
   buildStageSelect(){
@@ -14393,6 +14402,31 @@ class Game extends Phaser.Scene {
     if(this.rubyStageStory(idx,()=>this.startStoryStage(idx)))return;
     if(!this._rubyEntry&&isStageReady(idx))this.rubyEntryCurtain?.(idx);
     this._dailyRun=false;this._challengeChoice=null;this._challengeRequested=null;this.stageDiff=1;this.startRun(idx);
+  }
+  /* v8.3.43 เจ้าของ: หน้าเลือก Seedbearer ตัวแรก ก่อนบทสอน · การ์ดทุกตัวที่เล่นได้ (หน้า + ชื่อ + tag + ความยาก) · แตะการ์ด = เลือก · ปุ่ม Start training · ครั้งเดียว (heroPicked) */
+  heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }
+    const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),miss=keys.filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);
+    if(miss.length&&!this._heroPickWait){ this._heroPickWait=true; let done=false; const go=()=>{ if(done)return; done=true; this._heroPickWait=false; this.heroPickIntro(cont); }; try{ this.ensureGroup(k=>miss.includes(k),go,{all:true,quiet:true}); }catch(e){ go(); } this.time?.delayedCall?.(6000,go); return; }
+    this.state='menu'; this.menuScreen='heroPick'; this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
+    const w=this.W,h=this.H,portrait=w<=h,d=Save.data; if(!own.includes(this._heroPickSel))this._heroPickSel=own.includes(d.character)?d.character:own[0]; const sel=this._heroPickSel;
+    this.menu.add(this.add.rectangle(0,0,w,h,0x140a1e,1).setOrigin(0));
+    const T=(x,y,t,sz,col,o=.5)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center'}).setOrigin(o,.5); this.menu.add(q); return q; };
+    T(w/2,portrait?46:26,'Choose your first Seedbearer',portrait?22:18,'#ffe9b0');
+    T(w/2,portrait?74:48,'Any of them can carry a sprout. You can switch anytime.',12,'#cbb8e0');
+    const cols=portrait?2:own.length,rows=Math.ceil(own.length/cols),gap=10,top=portrait?96:64,bottom=portrait?96:60,cw=Math.min(portrait?(w-28-gap)/2:(w-28-gap*(cols-1))/cols,190),ch=Math.min((h-top-bottom-gap*(rows-1))/rows,portrait?190:h-top-bottom),x0=(w-(cw*cols+gap*(cols-1)))/2;
+    own.forEach((c,i)=>{ const col=i%cols,row=Math.floor(i/cols),x=x0+col*(cw+gap),y=top+row*(ch+gap),on=c===sel,hero=CHARACTERS[c]||{},g=this.add.graphics();
+      g.fillStyle(on?0x4a2a60:0x241733,1).fillRoundedRect(x,y,cw,ch,14); g.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,y,cw,ch,14); this.menu.add(g);
+      const fs=Math.min(cw-20,ch-62),fy=y+8+fs/2,hk=keys[i],fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null;
+      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
+      else T(x+cw/2,fy,hero.emoji||'🍡',Math.round(fs*.5),'#fff');
+      if(c===own[0]&&typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+6,y+6,58,16,8); this.menu.add(bg); T(x+35,y+14,'EASIEST',8,'#ffffff'); }
+      const nm=T(x+cw/2,y+ch-46,(hero.emoji||'')+' '+(hero.name||c),13,on?'#ffe9b0':'#f3e4ff'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      const tg=T(x+cw/2,y+ch-28,typeof heroTagLine==='function'?heroTagLine(c):'',9.5,'#cbb8e0'); if(tg.width>cw-8)tg.setScale((cw-8)/tg.width);
+      const df=T(x+cw/2,y+ch-12,typeof heroDiffLine==='function'?heroDiffLine(c):'',9.5,'#ffd166'); if(df.width>cw-8)df.setScale((cw-8)/df.width);
+      this._zone(x,y,cw,ch,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
+    const bw=Math.min(w-60,300),bh=48,by=h-(portrait?48:30),btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
+    T(w/2,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
+    this._zone(w/2-bw/2,by-bh/2,bw,bh,()=>{ d.character=sel; this.character=sel; d.heroPicked=1; Save.save(); Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
   }
   showMintWarning(hi=HERO_INTROS[0]){ const w=this.W,h=this.H; this.tapZones=[];   // ชื่อเดิม · ใช้กับฮีโร่ทุกตัวใน HERO_INTROS
     const shade=this.add.rectangle(0,0,w,h,0x0a0612,0.86).setOrigin(0); this.menu.add(shade);
@@ -16617,7 +16651,7 @@ class Game extends Phaser.Scene {
     layer.add([veil,lt]); this.tweens.add({targets:lt,alpha:.85,duration:500,delay:700});
     let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|vfx_cs61_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
     let to=null; const finish=seen=>{ if(mc.done)return;const owned=!owner||this.bossComicValid(owner);if(!owned)seen=false; mc.done=true; to&&to.remove(false); this.mcClearShot(mc); this._finishStoryCutscene=null; layer.removeAll(true); layer.setVisible(false); if(menuHid&&this.menu)this.menu.setVisible(true);
-      const d=Save.data; if(seen){ (d.mcSeen||(d.mcSeen={}))[id]=1; if(id==='s01'){ d.storyIntroSeen=true; (d.rubyStorybook||(d.rubyStorybook={}))[0]=3; (d.rubyStory||(d.rubyStory={}))[0]=1; } Save.save(); } else (this._mcFail||(this._mcFail={}))[id]=1;
+      const d=Save.data; if(seen){ (d.mcSeen||(d.mcSeen={}))[id]=1; if(id==='s00'||id==='s01'){ d.storyIntroSeen=true; (d.rubyStorybook||(d.rubyStorybook={}))[0]=3; (d.rubyStory||(d.rubyStory={}))[0]=1; } Save.save(); } else (this._mcFail||(this._mcFail={}))[id]=1;
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
     mc.finish=finish; this._finishStoryCutscene=p=>this.mcTap(mc,p);
     to=this.time.delayedCall(12000,()=>{ if(!mc.ready)finish(false); });
