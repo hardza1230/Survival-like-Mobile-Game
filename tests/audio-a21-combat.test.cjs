@@ -13,7 +13,7 @@ assert.equal(S.a21Pick('cocoa_titan'),null,'not loaded → old cue');assert.equa
 assert(src.includes("const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_ricochet':null)):null; if(fam){ const v=this.a21Pick(fam); if(v){ key=v; rate=1; } }"),'old cue remapped in playFile');
 assert(src.includes("if(this.a21Pick&&this.a21('critical',.34,0))return;"),'critical replaces crit + accent');
 assert(src.includes("if(!big){ if(!Sfx.a21?.('hit_'+this.a21Mat(e),.22,.085))Sfx.pop(); }"),'material hit on kill, fallback pop');
-assert(src.includes("if(kind==='spark'&&Sfx.a21?.('taro_spark',.3,.25))return true;")&&src.includes("if(!shot.echo)Sfx.a21?.('sesame_flare',.26,.12);"),'Taro spark / Sesame flare');
+assert(src.includes("if(kind==='spark'&&Sfx.a21?.('taro_spark',.45,.25))return true;")&&src.includes("if(!shot.echo)Sfx.a21?.('sesame_flare',.26,.12);"),'Taro spark / Sesame flare');
 const mat=vm.runInNewContext('({stageIndex:0,'+grab('a21Mat')+'})',{});
 assert.equal(mat.a21Mat({}),'mochi');assert.equal(mat.a21Mat({_a21Armor:true}),'armor');mat.stageIndex=3;assert.equal(mat.a21Mat({}),'ice');mat.stageIndex=7;assert.equal(mat.a21Mat({}),'plant');mat.stageIndex=12;assert.equal(mat.a21Mat({}),'crystal');
 assert(src.includes("e._a21Armor=type==='tank'||type==='siege';"));
