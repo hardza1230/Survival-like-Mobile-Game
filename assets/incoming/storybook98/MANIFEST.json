@@ -1,0 +1,198 @@
+[
+  {
+    "key": "sb_divider",
+    "file": "sb_divider.png",
+    "bytes": 27972,
+    "sha256": "73268aa287fc0260afef99043a0df71f34c64e81daa26eade5e450c97042733d",
+    "width": 512,
+    "height": 64,
+    "frameCount": 1,
+    "loop": false,
+    "background": "transparent"
+  },
+  {
+    "key": "sb_dropcap_bg",
+    "file": "sb_dropcap_bg.png",
+    "bytes": 24961,
+    "sha256": "f3c0a3122cf398cce3757d6637da71fefff3caafe7c252dbcf77448d4181b2f1",
+    "width": 160,
+    "height": 160,
+    "frameCount": 1,
+    "loop": false,
+    "background": "transparent"
+  },
+  {
+    "key": "sb_frame",
+    "file": "sb_frame.png",
+    "bytes": 254167,
+    "sha256": "34bba143c188cd02a9764ca85882d5e88a62879e658e49fd2885038230fd4640",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "transparent",
+    "nineSlice": [
+      145,
+      104,
+      145,
+      104
+    ]
+  },
+  {
+    "key": "sb_p01",
+    "file": "sb_p01.png",
+    "bytes": 1518821,
+    "sha256": "3a8d0c371964fbfbaad22a48f52d074dd222ad3bd69086314b343d96994281bf",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p02",
+    "file": "sb_p02.png",
+    "bytes": 1503644,
+    "sha256": "b09ad0d53c465f7480d30d2a61ea95bfb83a7aa88dc8a3c898fb3f7fb27e1211",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p03a",
+    "file": "sb_p03a.png",
+    "bytes": 1542812,
+    "sha256": "ce4ad53c473e7c6b38c62b4ecc129f4ae2377b2bd53fbfcffb87a20c7d3b9688",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p03b",
+    "file": "sb_p03b.png",
+    "bytes": 1487581,
+    "sha256": "d33c35a6c384e7b591c47902a8c8d4a87a23853691b782febfc529809bf6b566",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque",
+    "pairOf": "sb_p03a"
+  },
+  {
+    "key": "sb_p04",
+    "file": "sb_p04.png",
+    "bytes": 1424928,
+    "sha256": "2eb834550882c363f28ee3a055e48a2f87dfafe186feab246ead4a07386c6830",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p05a",
+    "file": "sb_p05a.png",
+    "bytes": 1072371,
+    "sha256": "8bccf8679fb63a1ae67c31df4a588af615a05466fd56eb37928b5aca76d07e4b",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p05b",
+    "file": "sb_p05b.png",
+    "bytes": 1074047,
+    "sha256": "0f888b339fa48d83f34c679c69d47789709d53ee7ebf4a8cf477fd7b3866ddc1",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque",
+    "pairOf": "sb_p05a"
+  },
+  {
+    "key": "sb_p06",
+    "file": "sb_p06.png",
+    "bytes": 1369476,
+    "sha256": "c5ec31d939d4b8e0c3ebf713158f5a8c17546d43b489e3e8dc4a46a404b0ad5a",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p07a",
+    "file": "sb_p07a.png",
+    "bytes": 1307830,
+    "sha256": "3991b91f54fc490c07e1238b1fa1ddf4c5b00a81f4e0c94c29676abfef3a1a32",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p07b",
+    "file": "sb_p07b.png",
+    "bytes": 1305257,
+    "sha256": "09af703c1cfe6df3fbb8c92eb6f0d312985cba463b2dd9b85bdc5b6296b9465e",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque",
+    "pairOf": "sb_p07a"
+  },
+  {
+    "key": "sb_p08",
+    "file": "sb_p08.png",
+    "bytes": 1452816,
+    "sha256": "315871386719507f21c6124b6258fbd2d5e5b452fefad5fd1d711a2c2f4a2e0d",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p09",
+    "file": "sb_p09.png",
+    "bytes": 1455491,
+    "sha256": "e9c26eb2c58d6676e2b8c92ab00574d37efa18493c62c4ed4762374926919c54",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_p10",
+    "file": "sb_p10.png",
+    "bytes": 1286880,
+    "sha256": "044871142fcc6319d21e68b33d91d99963750b4956d20096cefa8d0345943d17",
+    "width": 768,
+    "height": 1024,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "sb_paper",
+    "file": "sb_paper.png",
+    "bytes": 839683,
+    "sha256": "c3aa379ca00f4a6b8cf6da200cb4b9fde9c34c26b86672907001bb6200331e89",
+    "width": 768,
+    "height": 768,
+    "frameCount": 1,
+    "loop": false,
+    "background": "opaque"
+  }
+]
