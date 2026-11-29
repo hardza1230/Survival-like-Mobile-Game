@@ -1,0 +1,401 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>นิยาย Mochi Mayhem</title><style>
+:root{--bg:#f6eedf;--card:#fffaf0;--ink:#3b2a1e;--mute:#7a6553;--line:#e7d8bf;--a:#b0436a;--gold:#b88a2e;--q:#f3e6cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1511;--card:#251d17;--ink:#f1e6d6;--mute:#b9a690;--line:#3d3127;--a:#ff9cbc;--gold:#e5bc63;--q:#2f251d}}
+:root[data-theme="dark"]{--bg:#1b1511;--card:#251d17;--ink:#f1e6d6;--mute:#b9a690;--line:#3d3127;--a:#ff9cbc;--gold:#e5bc63;--q:#2f251d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Georgia,"Noto Serif Thai","Sarabun",serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:26px;margin:6px 0 2px;color:var(--a)}.sub{color:var(--mute);font-size:14px;margin-bottom:10px;font-family:system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}nav a{font:13px system-ui,sans-serif;padding:5px 10px;border-radius:999px;background:var(--q);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;margin:16px 0}h2{font-size:21px;margin:2px 0 8px;color:var(--gold)}h3{font-size:18px;margin:26px 0 6px;color:var(--a);border-top:1px dashed var(--line);padding-top:16px}
+figure{margin:12px 0}figure img{width:100%;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}figcaption{font:12px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+blockquote{margin:8px 0;padding:8px 12px;background:var(--q);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:16px}.th{color:var(--mute);font-size:15px}
+.tl{font:12.5px system-ui,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:10px 0 4px;display:inline-block}
+.beats{font-size:15.5px;margin:6px 0 6px 18px;padding:0}.beats li{margin:3px 0}.boss{border:1.5px solid var(--a);border-radius:12px;padding:8px 12px;margin:12px 0}.bh{font-weight:700;color:var(--a);margin-bottom:4px}
+.why{color:var(--mute);font-style:italic}.odd li{margin:6px 0;font-size:15.5px}p{margin:8px 0}
+</style></head><body><main>
+<h1>📖 Mochi Mayhem — นิยายตามเนื้อเรื่องในเกม</h1>
+<div class="sub">เรียงตามลำดับเวลาที่ผู้เล่นเจอจริงใน v8.3.47 · ข้อความภาษาอังกฤษคือบทในเกมตรงตัว · ภาษาไทยคือคำเล่าประกอบ · ภาพจากเกม (หนังสือนิทานบทเปิด · การ์ดด่าน · คอมิก) · จุดที่ดูแปลกอยู่ท้ายหน้า (ยังไม่ได้แก้)</div>
+<nav><a href="#pro">บทนำ</a><a href="#tut">ตอนที่ 0</a><a href="#ch1">บทที่ 1</a><a href="#ch2">บทที่ 2</a><a href="#ch3">บทที่ 3</a><a href="#end">ตอนจบ</a><a href="#delve">Delve</a><a href="#odd">จุดแปลก</a></nav>
+<section id="pro"><h2>บทนำ · Long Ago (หนังสือนิทาน 10 หน้า)</h2>
+<div class="tl">⏱ ผู้เล่นใหม่ เปิดเกมครั้งแรก → หนังสือนิทานบทเปิด (`MOTION_COMICS.s00`)</div>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p01.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p01.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 1</figcaption></figure>
+<p>นานมาแล้ว Mochitopia เป็นอาณาจักรของ <b>คน</b> บ้านทุกหลังมีกลิ่นขนมอบลอยออกจากปล่องไฟ ตลาดเต็มไปด้วยผลไม้ เด็ก ๆ วิ่งไล่ลูกโป่ง และบนเนินที่สูงที่สุดมีต้นไม้ยักษ์ต้นหนึ่งยืนเรืองแสงอยู่ ทุกคนเรียกมันว่า <b>ต้นไม้ต้นแรก</b></p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p02.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p02.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 2</figcaption></figure>
+<p>แล้วฤดูหนาวที่หิวโหยก็มาถึง ทุ่งรอบเมืองว่างเปล่า ชาวเมืองผอมลงทุกวัน <b>ผู้ปลูกคนแรก</b> ผู้ปลูกต้นไม้ต้นนั้นเดินขึ้นเนินท่ามกลางหิมะ ยกมงกุฎทองวางบนกิ่ง หลับตา แล้วอธิษฐาน</p>
+<blockquote><b>ผู้ปลูกคนแรก:</b> “Let no one ever be hungry again.”<br><span class="th">ขออย่าให้ใครต้องหิวอีกเลย</span></blockquote>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p03a.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p03a.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 3 (ภาพ A)</figcaption></figure>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p03b.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p03b.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 3 (ภาพ B)</figcaption></figure>
+<p>มงกุฎทำตามคำขอ — แต่ทำผิดทาง คืนนั้นแสงม่วงแผ่ลงมาจากเนิน และในคืนเดียว ทุกคนในอาณาจักรก็กลายเป็น <b>โมจิ</b> ก้อนกลม ๆ ที่ไม่ต้องกินอะไรอีกเลย ไม่มีใครหิวอีก เพราะไม่มีใครต้องกิน</p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p04.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p04.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 4</figcaption></figure>
+<p>จากนั้นมงกุฎก็เริ่ม “กินแทน” ทุกคน มันกิน <b>รสชาติ</b> ซึ่งก็คือความทรงจำ ชื่อ และตัวตนของทุกคน ริบบิ้นแสงหลากสีลอยจากบ้านทุกหลังขึ้นไปหามงกุฎ โมจิข้างล่างสีซีดลงเรื่อย ๆ</p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p05a.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p05a.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 5 (ภาพ A)</figcaption></figure>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p05b.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p05b.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 5 (ภาพ B)</figcaption></figure>
+<p>ยิ่งกินก็ยิ่งหิว จนวันหนึ่งความหิวของมงกุฎมีชีวิตขึ้นมาเอง เงามหึมาที่มีตาหลายดวงลืมตาขึ้นกลางฟ้าสีแดงเลือดหมู — <b>The Great Hunger</b></p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p06.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p06.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 6</figcaption></figure>
+<p>หลายร้อยปีต่อมา รสชาติในอาณาจักรแทบไม่เหลือแล้ว ทุ่งเป็นสีเทา บ้านร้าง และรากสีดำของ The Hunger เริ่มไต่ขึ้นไปกิน <b>ต้นไม้ต้นแรก</b> เอง</p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p07a.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p07a.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 7 (ภาพ A)</figcaption></figure>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p07b.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p07b.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 7 (ภาพ B)</figcaption></figure>
+<p>ลึกลงไปในรากของต้นไม้ มีเมล็ดเล็ก ๆ เมล็ดหนึ่งหลับมาหลายร้อยปี เมื่อต้นไม้ตกอยู่ในอันตราย มันก็ตื่นขึ้นและเรืองแสงสีชมพูทอง — <b>เมล็ดหัวใจ (Heart Seed)</b></p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p08.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p08.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 8</figcaption></figure>
+<p>เมล็ดหัวใจแตกเป็นหน่อแสงเล็ก ๆ หลายดวง แต่ละดวงพุ่งออกไปทั่วอาณาจักร เพื่อตามหาใครสักคนที่ยังมีความกล้าเหลืออยู่</p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p09.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p09.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 9</figcaption></figure>
+<p>หน่อตกลงที่ไหน คำสาปก็แตกที่นั่น โมจิที่หน่อเลือกค่อย ๆ กลับเป็นคน พวกเขาถูกเรียกว่า <b>Seedbearers</b> — ผู้ถือหน่อเมล็ด</p>
+<figure><img loading="lazy" src="assets/art/storybook98/sb_p10.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/storybook98/sb_p10.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>หน้า 10</figcaption></figure>
+<blockquote><b>Ruby:</b> “I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”<br><span class="th">ฉันชื่อ Ruby ภูตแยมของคุณยาย คุณต้องเป็น Keeper ผู้ดูแลเมล็ดแน่ ๆ มาเลือก Seedbearer คนแรกของเรากัน!</span></blockquote>
+</section><section id="tut"><h2>ตอนที่ 0 · ผู้ถือหน่อคนแรก (เลือกฮีโร่ + บทสอน)</h2>
+<div class="tl">⏱ หน้าเลือก Seedbearer → บทสอนในรังมด (ด่าน 1 แบบฝึก)</div>
+<p>คุณ — Keeper — มองดูร่างที่เพิ่งกลับเป็นคนหลายร่าง แล้วเลือกหนึ่งคนให้ออกเดินทางก่อน (ผู้เล่นเลือกได้ทุกตัว Strawberry มีป้าย “EASIEST”) Ruby ลอยมาตรงหน้า Seedbearer คนนั้น</p>
+<blockquote><b>Ruby (บทสอน):</b> “The Heart Seed broke your curse — you’re a person again! Let’s get you ready to save the others.”<br><span class="th">เมล็ดหัวใจปลดคำสาปให้เธอแล้ว เธอกลับเป็นคนแล้วนะ! มาเตรียมตัวไปช่วยคนอื่นกัน</span></blockquote>
+<p>Ruby สอนให้เดิน ให้รู้ว่าพลังของหน่อเมล็ดจะต่อสู้เองเมื่อเข้าใกล้ศัตรู ให้เก็บขนมที่ถูกขโมยคืน (EXP) เลือกการ์ดรสชาติ หลบด้วย Dash ใช้ท่าไม้ตาย Unique และเก็บโมจิหัวใจเพื่อรักษาตัว จบการฝึก Ruby ให้ Sugar เริ่มต้น แล้วชี้ไปที่ทางเข้า… รังมดเปรี้ยวใต้ตู้กับข้าว</p>
+</section><section id="ch1"><h2>บทที่ 1 · ใต้ครัว</h2>
+<h3>ด่าน C1-1 · The Sour Ant Nest · รังมดเปรี้ยว</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s01.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s01.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “You found the Heart Seed and became a person again! I’m Ruby.”<br><span class="th">เธอเจอเมล็ดหัวใจแล้วกลับเป็นคน! ฉันชื่อ Ruby</span></blockquote>
+<p><i>A cursed strawberry mochi falls through a crack under the pantry, finds the waking Heart Seed and becomes a person again — in a nest where acid crystals warp the whole ant kingdom</i></p>
+<ol class="beats"><li>Crack Beneath the Pantry · ผลึกกรดเรียกมดงานมาปิดทางกลับ</li><li>A Sour Scent Buries Memory · มดสอดแนมลืมชื่อตัวเอง จำได้แต่คำสั่งของผลึก</li><li>The Guard of the Egg Nest · Ruby-Fang Guard (มินิบอส) ยอมรับคำสาปเพื่อปกป้องทายาทของรัง</li><li>The Empress Oath · กองทัพเปิดห้องฟักไข่ — สัญญาที่แลกอิสรภาพกับชีวิตลูก ๆ</li><li>The Oven Mark Below · รอยไหม้รูปมงกุฎ บอกว่ามีรากใหญ่ดูดกรดขึ้นไปข้างบน</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Emerald Acid Ant Empress — “A Mother’s Bargain”</div>
+<blockquote><b>Emerald Acid Ant Empress:</b> “Stay away from my eggs!”</blockquote>
+<p><b>Ruby นึกออก:</b> Ruby remembers: the Empress promised the Crown her nest’s freedom so her eggs would survive. Now the crystal orders send even her youngest workers into battle.</p>
+<p><b>เป้าหมาย:</b> Break the crystal’s hold without abandoning the nest.</p>
+<blockquote><b>Emerald Acid Ant Empress:</b> “If I stop obeying, who will keep my children safe?”</blockquote>
+<blockquote><b>Emerald Acid Ant Empress (ระหว่างสู้):</b> “No! The crystal promised they would be safe!”</blockquote>
+<blockquote><b>Emerald Acid Ant Empress (ใกล้แพ้):</b> “Workers, stay behind me!”</blockquote>
+<blockquote><b>Emerald Acid Ant Empress (ล้ม):</b> “My eggs… please keep them safe…”</blockquote>
+<blockquote><b>Emerald Acid Ant Empress (หลังชนะ):</b> “The orders are quiet… please, keep the eggs warm.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Empress Falls Silent</b> — The Acid Ant Empress shatters and the crystal orders lose their grip. The freed ants remember their own names — and point you toward the drains where the sour acid still flows.<br><span class="why">→ Follow the poisoned current downstream to find its source.</span></p>
+<h3>ด่าน C1-2 · The Rotting Drain · ท่อเน่า</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s02.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s02.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ ก่อนเข้าด่านครั้งแรก: เรื่องเล่า Ruby “Grandma’s Jam Jar”</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s02_far_drains.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s02_far_drains.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>Ruby:</b> “The Empress is free and her flavor came home. These pipes lead to where Grandma hid her jar.”</blockquote>
+<blockquote><b>Ruby:</b> “Before the Hunger caught her, Grandma dropped her jar into the cracks to keep it safe.”</blockquote>
+<blockquote><b>Ruby:</b> “Inside: Grandma’s Battle Recipes! Three seed styles for your Heart Seed; choose one on each floor.”</blockquote>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The Empress is beaten! Grandma’s recipes are down these pipes.”<br><span class="th">ชนะจักรพรรดินีแล้ว! ตำราของคุณยายอยู่ในท่อพวกนี้</span></blockquote>
+<p><i>Acid from the nest floods the ancient drains, raising creatures of foam, sewage and grate scraps into a new army</i></p>
+<ol class="beats"><li>Acid Floods the Old Drains · ของเสียจากรังหมักจนฟองและตะแกรงมีชีวิต</li><li>Whispers in the Sewage · ความทรงจำที่ถูกชะล้างรวมตัวเป็นผู้เฝ้าท่อ</li><li>Valve Maw Holds the Pressure · ผู้เฝ้าวาล์ว (มินิบอส) ยอมแตกดีกว่าปล่อยคำสาปไหลกลับ</li><li>A Pulse Beneath the Grate · ท่อทุกเส้นบีบตัวพร้อมกันเหมือนหัวใจ</li><li>Clogmaw Wakes from the Sludge · เจ้าแห่งท่ออุดตันกักกรดไว้ป้อนเครื่องจักรพริก</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Clogmaw, Lord of Clogged Pipes — “The Keeper of Lost Things”</div>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes:</b> “Everything flows down to me.”</blockquote>
+<p><b>Ruby นึกออก:</b> The old drains carried away scraps and forgotten flavors. Clogmaw gathered them so nothing would be lost. The Crown made him hoard until the pipes could no longer breathe.</p>
+<p><b>เป้าหมาย:</b> Release the memories trapped behind his valves.</p>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes:</b> “You call it waste. I can still hear their names.”</blockquote>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes (ระหว่างสู้):</b> “I will not let another memory wash away!”</blockquote>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes (ใกล้แพ้):</b> “The pipes are full. There is nowhere left to keep them!”</blockquote>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes (ล้ม):</b> “The pressure… goes up…”</blockquote>
+<blockquote><b>Clogmaw, Lord of Clogged Pipes (หลังชนะ):</b> “The water is clear… I can hear each voice again.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Pipes Run Clear</b> — Clogmaw bursts and the fermented flood drains away. In the last trickle you hear a furnace roar far below — something is burning stolen flavor into raw power.<br><span class="why">→ Descend to the Chili Engine before it finishes stoking.</span></p>
+<h3>ด่าน C1-3 · Chili Engine Room · ห้องเครื่องพริก</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s03.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s03.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ ก่อนเข้าด่านครั้งแรก: เรื่องเล่า Ruby “The Stolen Flavor”</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s03_far_furnace.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s03_far_furnace.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>Ruby:</b> “This furnace burns the flavor the Hunger steals. Every spark is a piece of someone.”</blockquote>
+<blockquote><b>Ruby:</b> “Look at those jars. Cursed mochi are trapped inside, drained of everything they are.”</blockquote>
+<blockquote><b>Ruby:</b> “Stop the furnace and their flavor comes home — then your seed can break their curse!”</blockquote>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “So hot! This machine burns stolen flavor. Every spark is someone’s memory.”<br><span class="th">ร้อนจัง! เครื่องนี้เผารสชาติที่ถูกขโมย ทุกประกายไฟคือความทรงจำของใครสักคน</span></blockquote>
+<p><i>The chili furnace burns the stolen flavor of cursed mochi to feed a root of the Crown</i></p>
+<ol class="beats"><li>The Acid-Eating Machine · เตาเปลี่ยนกรดจากรังเป็นเชื้อเพลิงต้องสาป</li><li>Chilies Forced to Burn · ประกายพริกร้องขอให้ปล่อยจากเฟือง</li><li>The Boiling Pan Blocks the Way · กระทะเดือด (มินิบอส) ขว้างความร้อนรักษาแรงดันโรงงาน</li><li>The Belt of Bitterness · ลังเชื้อเพลิงทุกลังมีรอยมงกุฎเดียวกับผลึกกรด</li><li>Mr. Griddle Revs Up · เครื่องจักรส่งพลังขึ้นไปที่คุกน้ำตาล</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Mr. Griddle — “One Last Warm Meal”</div>
+<blockquote><b>Mr. Griddle:</b> “Hot enough for you?”</blockquote>
+<p><b>Ruby นึกออก:</b> Mr. Griddle once kept the royal kitchen warm. The Crown ordered him to burn stolen flavor as fuel. He has forgotten every recipe except the command to keep the fire alive.</p>
+<p><b>เป้าหมาย:</b> Stop the engine that turns memories into fuel.</p>
+<blockquote><b>Mr. Griddle:</b> “The stove must stay lit. Someone is still waiting for dinner.”</blockquote>
+<blockquote><b>Mr. Griddle (ระหว่างสู้):</b> “Just one more tray. Then everyone can eat.”</blockquote>
+<blockquote><b>Mr. Griddle (ใกล้แพ้):</b> “Why does every meal smell like smoke?”</blockquote>
+<blockquote><b>Mr. Griddle (ล้ม):</b> “My fire… goes out…”</blockquote>
+<blockquote><b>Mr. Griddle (หลังชนะ):</b> “At last… I can let the stove cool.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Furnace Goes Cold</b> — Mr. Griddle sputters out and his cursed engine stalls. But that heat was feeding a freezer above, where sweet flavor-spirits are being frozen as the next batch of fuel.<br><span class="why">→ Climb to the Sugar Frost Prison and free the captured flavors.</span></p>
+<h3>ด่าน C1-4 · Sugar Frost Prison · คุกน้ำตาล</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s04.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s04.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ ก่อนเข้าด่านครั้งแรก: เรื่องเล่า Ruby “A Voice in the Ice”</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s04_far_prison.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s04_far_prison.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>Ruby:</b> “Cursed mochi are frozen in here as fuel. Their voices tremble beneath the frost.”</blockquote>
+<blockquote><b>Ruby:</b> “That gentle voice… Grandma! She froze herself so the Hunger could not eat her last page.”</blockquote>
+<blockquote><b>Ruby:</b> “Her flavor is locked inside the Crown itself. We free the others now — then we go get hers.”</blockquote>
+<figure><img loading="lazy" src="assets/art/story/cs_pup_grandma_mochi_frozen.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_pup_grandma_mochi_frozen.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>คุณยายในก้อนน้ำแข็ง</figcaption></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The frozen mochi here were people once. Let’s bring their flavor home!”<br><span class="th">โมจิแช่แข็งพวกนี้เคยเป็นคนนะ พาความทรงจำของเขากลับบ้านกัน!</span></blockquote>
+<p><i>Cursed mochi are frozen as fuel — Grandma among them — and the golem wardens let no one escape</i></p>
+<ol class="beats"><li>Sweet Voices Under the Ice · วิญญาณรสชาติถูกแช่แข็งเป็นแบตเตอรี่ของเตาอบ</li><li>Cold Chains Eat Old Names · นักโทษลืมว่าตัวเองเคยเป็นรสอะไร</li><li>The Ice Warden Arrives · ก้อนน้ำแข็งยักษ์ (มินิบอส) เฝ้าห้องขังตามคำสั่งโดยไม่ถาม</li><li>Warm Threads Melt the Seal · ความทรงจำที่ผูกกับรสทำให้กำแพงคุกร้าว</li><li>The Ice Cream Golem Stands · เชื้อเพลิงทั้งหมดรวมเป็นผู้คุมคนสุดท้าย</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Ice Cream Golem — “The Warden Who Would Not Thaw”</div>
+<blockquote><b>Ice Cream Golem:</b> “No sweets leave this place!”</blockquote>
+<p><b>Ruby นึกออก:</b> The Golem was told that frozen prisoners were safe from the Hunger. He guards that promise even as their names fade. Grandma’s own flavor remains inside the Crown, beyond his ice.</p>
+<p><b>เป้าหมาย:</b> Open the prison; Grandma’s cure still lies ahead.</p>
+<blockquote><b>Ice Cream Golem:</b> “If the ice melts, what will protect them from forgetting?”</blockquote>
+<blockquote><b>Ice Cream Golem (ระหว่างสู้):</b> “Stay frozen. Stay safe. That was the order.”</blockquote>
+<blockquote><b>Ice Cream Golem (ใกล้แพ้):</b> “Do not take the last shelter I can give them!”</blockquote>
+<blockquote><b>Ice Cream Golem (ล้ม):</b> “I am… melting…”</blockquote>
+<blockquote><b>Ice Cream Golem (หลังชนะ):</b> “Their voices… they are warmer than I remember.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Ice Lets Go</b> — The Golem melts into slush and the frozen mochi drift free, whispering their thanks. Grandma stays behind in the ice — her flavor is locked inside the Crown itself. She warns of an oven higher up, where a root of the Crown drinks the kitchen dry.<br><span class="why">→ Ascend to the Crown Oven and cut the root.</span></p>
+<h3>ด่าน C1-5 · The Crown Oven of Hunger · เตาอบมงกุฎ</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s05.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s05.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ ก่อนเข้าด่านครั้งแรก: เรื่องเล่า Ruby “The Crown Oven”</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s05_far_oven.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s05_far_oven.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>Ruby:</b> “The Crown Oven. A root of the Crown comes up here to drink the whole kitchen’s flavor.”</blockquote>
+<blockquote><b>Ruby:</b> “I’m frightened. But Grandma is waiting, and the First Tree is starving.”</blockquote>
+<blockquote><b>Ruby:</b> “Let’s cut this root together. Then we follow it — all the way to the Crown.”</blockquote>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “A Crown root drinks this kitchen. Let’s cut it!”<br><span class="th">รากของมงกุฎกำลังดูดครัวนี้ ตัดมันกัน!</span></blockquote>
+<p><i>A root of the Crown rises through the royal oven to drink the whole kitchen dry — and The Great Hunger speaks through it</i></p>
+<ol class="beats"><li>Stairway to the Bitter Crown · ทุกทางจากใต้ครัวมาบรรจบที่เตาสูงสุด</li><li>A Banquet Without Flavor · อาหารทุกจานเหลือแค่รูปร่าง The Hunger กินความหมายไปหมด</li><li>The Banquet Executioner Seals the Door · เพชฌฆาตงานเลี้ยง (มินิบอส) ยกมีดครัวหกเล่มปิดทางหนี</li><li>The Shadow Above the Oven · เสียงจากเตาเรียกตัวเองว่า The Great Hunger</li><li>Only One Root · นี่ไม่ใช่ต้นตอ — เป็นแค่รากเดียวของมงกุฎที่ดื่มทั้งอาณาจักร</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Hunger’s Mouth — “A Wish With a Mouth”</div>
+<blockquote><b>Hunger’s Mouth:</b> “I am the Great Hunger!”</blockquote>
+<p><b>Ruby นึกออก:</b> This is only the mouth at the end of a Crown root. It has no childhood to remember: it grew from the wish that no one should hunger, and learned to eat everyone’s flavor instead.</p>
+<p><b>เป้าหมาย:</b> Cut the feeding root before it drinks the kitchen dry.</p>
+<blockquote><b>Hunger’s Mouth:</b> “A kingdom that cannot remember hunger can never complain.”</blockquote>
+<blockquote><b>Hunger’s Mouth (ระหว่างสู้):</b> “Give me the taste you are trying to save.”</blockquote>
+<blockquote><b>Hunger’s Mouth (ใกล้แพ้):</b> “You cannot empty a hunger by feeding it!”</blockquote>
+<blockquote><b>Hunger’s Mouth (ล้ม):</b> “I will wake again…”</blockquote>
+<blockquote><b>Hunger’s Mouth (หลังชนะ):</b> “You have cut one root. I have so many more.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Hunger’s Mouth Recedes</b> — The Hunger’s mouth recoils and flavor floods back into the kitchen in a rush of color and sound. But the wounded root slides down through the floor — toward the garden, to grow a new body.<br><span class="why">→ Chapter 1 is complete. Follow the root into the Fermented Canopy.</span></p>
+</section><section id="ch2"><h2>บทที่ 2 · สวนหมัก</h2>
+<div class="tl">⏱ จบ C1-5 → คอมิก “CHAPTER 1 COMPLETE” (s11) → เข้า C2 ครั้งแรก → คอมิก “CHAPTER 2” (s12)</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s11_far_oven_cold.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s11_far_oven_cold.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>จบบทที่ 1</figcaption></figure>
+<p>เตาอบมงกุฎเย็นลง รากที่บาดเจ็บฉีกตัวเองหลุดออกมา…แล้วมุดลงผ่านดิน มุ่งไปยังสวนข้างล่าง</p>
+<figure><img loading="lazy" src="assets/art/story/cs_s12_far_garden.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s12_far_garden.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>เปิดบทที่ 2</figcaption></figure>
+<p>รากหนีเข้าไปใน <b>เรือนยอดหมัก</b> …และที่นั่น มันเริ่มปั้นร่างใหม่ให้ The Hunger จากความทรงจำที่ขโมยมา</p>
+<h3>ด่าน C2-1 · The Fermented Canopy · เรือนยอดหมัก</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s06.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s06.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The root slid into the garden. Grandma’s flavor is still in the Crown.”<br><span class="th">รากมุดลงไปในสวนแล้ว รสของคุณยายยังอยู่ในมงกุฎ</span></blockquote>
+<p><i>The wounded root slides into the garden and starts growing the Hunger a new body from stolen memories</i></p>
+<ol class="beats"><li>Roots Pierce the Crown Oven · รากที่บาดเจ็บลากความทรงจำที่ขโมยลงไปในสวน</li><li>Fruit That Remembers Its Owner · หน่อหมักงอกจากรสที่คืนมา แต่ทุกหน่อเรียกชื่อเดียว — Rootmother</li><li>Sporewarden Seals the Canopy · ตั๊กแตนกล้วยไม้ (มินิบอส) ยกเคียวใบไม้ ไม่ให้ใครเข้าใกล้เมล็ดมงกุฎ</li><li>All Four Seasons Bloom at Once · พิษหมักเร่งเวลา ดอกไม้เกิด แก่ ตายในลมหายใจเดียว</li><li>A Mother Voice Below the First Root · ผู้ปลูกต้นไม้ต้นแรกรออยู่ เรียก The Great Hunger ว่าคำอธิษฐานที่ผิดทาง</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Rootmother’s Bud — “The Borrowed Daughter”</div>
+<blockquote><b>Rootmother’s Bud:</b> “These flowers are mine now.”</blockquote>
+<p><b>Ruby นึกออก:</b> The wounded root grew this Bud from flavors stolen from the garden. She hears the Rootmother calling below and believes that gathering more memories will make her a real, lasting bloom.</p>
+<p><b>เป้าหมาย:</b> Keep the root from growing a new body.</p>
+<blockquote><b>Rootmother’s Bud:</b> “Mother said I would bloom forever if I brought enough flavor.”</blockquote>
+<blockquote><b>Rootmother’s Bud (ระหว่างสู้):</b> “Do not let my petals fall before she sees me!”</blockquote>
+<blockquote><b>Rootmother’s Bud (ใกล้แพ้):</b> “Every spore carries a memory. I need them all!”</blockquote>
+<blockquote><b>Rootmother’s Bud (ล้ม):</b> “Mother… I tried…”</blockquote>
+<blockquote><b>Rootmother’s Bud (หลังชนะ):</b> “Mother… was any of this garden ever mine?”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The First Bloom Withers</b> — Rootmother’s Bud unwinds into drifting spores, revealing that it was only an avatar grown by the root. Beneath the canopy, a fungal pulse answers from the Mycelium Marsh.<br><span class="why">→ Follow the moving pocket of clean air into the marsh and find the body feeding the colony.</span></p>
+<h3>ด่าน C2-2 · Mycelium Marsh · หนองเห็ดรา</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s07.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s07.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “These spores eat memories. Stay close to me!”<br><span class="th">สปอร์พวกนี้กินความทรงจำ อยู่ใกล้ฉันไว้นะ!</span></blockquote>
+<p><i>A living fungal marsh breathes through one moving pocket of clean air while the colony hunts everything outside it</i></p>
+<ol class="beats"><li>The Marsh Draws Its First Breath · เห็ดลอยลุกขึ้นทุกที่ที่อากาศสะอาดผ่าน</li><li>Caps Leap Across the Water · เห็ดกระโดดดักทางหนีทุกทาง</li><li>The Juggernaut Guards the Colony · ยักษ์เห็ด (มินิบอส) ปิดพื้นที่ปลอดภัยด้วยกำแพงมีชีวิต</li><li>Threads Bind the Whole Marsh · เส้นใยผูกทั้งหนอง ถุงราแพร่พันธุ์</li><li>A Heart Beats Under the Mire · Mycelium Behemoth ดึงรากทุกเส้นเข้าหาแกนที่กำลังตื่น</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Mycelium Behemoth — “One Heart, Too Many Voices”</div>
+<blockquote><b>Mycelium Behemoth:</b> “The marsh breathes for me.”</blockquote>
+<p><b>Ruby นึกออก:</b> The Behemoth holds the marsh’s memories in one great fungal body. It mistakes every stranger for a wound in its colony. Its poisoned breath is the only way it remembers to protect them.</p>
+<p><b>เป้าหมาย:</b> Free the people whose memories became the colony.</p>
+<blockquote><b>Mycelium Behemoth:</b> “One heart cannot bear to lose another voice.”</blockquote>
+<blockquote><b>Mycelium Behemoth (ระหว่างสู้):</b> “Stay together. No one leaves the colony!”</blockquote>
+<blockquote><b>Mycelium Behemoth (ใกล้แพ้):</b> “Breathe with us. Forget the world outside!”</blockquote>
+<blockquote><b>Mycelium Behemoth (ล้ม):</b> “The spores… settle…”</blockquote>
+<blockquote><b>Mycelium Behemoth (หลังชนะ):</b> “So many names… they can finally go home.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Marsh Remembers</b> — The Mycelium Behemoth releases every memory trapped in its colony. Their scent leads upward to a royal hive feeding on the garden’s last nectar.<br><span class="why">→ Carry the clean memories into the Nectar Hive before the royal ferment consumes them.</span></p>
+<h3>ด่าน C2-3 · Nectar Hive · รังผึ้งน้ำหวาน</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s08.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s08.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The bees once made honey for everyone. Now they guard it for the Hunger.”<br><span class="th">ผึ้งเคยทำน้ำผึ้งให้ทุกคน ตอนนี้เฝ้ามันไว้ให้ The Hunger</span></blockquote>
+<p><i>Fermented nectar draws a royal swarm that drains the last memory-bearing flowers from the garden</i></p>
+<ol class="beats"><li>The First Nectar Bell Rings · ผึ้งกลมทิ้งงานเก็บน้ำหวานบินลงมา</li><li>Dartwings Cut the Flower Lanes · ผึ้งเร็วกับนักยิงเกสรโจมตีจากสองทาง</li><li>The Royal Stinger Descends · แชมป์รัง (มินิบอส) ปิดสวนด้วยกำแพงปีกทอง</li><li>The Flowers Call for Help · โล่ผึ้งและผีเสื้อนักร้องคุ้มกันการบุกแปลงดอกไม้</li><li>The Ferment Crown Opens · ผลึกม่วงแผ่ทั่วน้ำผึ้งหลวง ราชินีตื่น</li></ol>
+<div class="boss"><div class="bh">👑 บอส: Ferment Hornet Queen — “The Queen’s Empty Stores”</div>
+<blockquote><b>Ferment Hornet Queen:</b> “My swarm will drink it all!”</blockquote>
+<p><b>Ruby นึกออก:</b> The hive once shared nectar with the garden. The Crown’s purple ferment spoiled its stores. The Hornet Queen raids the flowers because she cannot admit that her royal honey is starving her own hive.</p>
+<p><b>เป้าหมาย:</b> Save the nectar before the ferment consumes it.</p>
+<blockquote><b>Ferment Hornet Queen:</b> “My workers brought this home. It has to be enough.”</blockquote>
+<blockquote><b>Ferment Hornet Queen (ระหว่างสู้):</b> “Every drop belongs in the royal stores!”</blockquote>
+<blockquote><b>Ferment Hornet Queen (ใกล้แพ้):</b> “Do not show my workers an empty flower!”</blockquote>
+<blockquote><b>Ferment Hornet Queen (ล้ม):</b> “My hive was only hungry…”</blockquote>
+<blockquote><b>Ferment Hornet Queen (หลังชนะ):</b> “The honey… we were feeding them the curse.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Crown Loses Its Swarm</b> — The Ferment Hornet Queen falls and the protected nectar flowers ring like bells. Their rhythm opens a glass path where four seasons are running at once.<br><span class="why">→ Enter the Four-Season Conservatory and repair the broken calendar.</span></p>
+<h3>ด่าน C2-4 · Four-Season Conservatory · เรือนกระจก 4 ฤดู</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s09.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s09.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “Time stopped here when the curse began.”<br><span class="th">เวลาที่นี่หยุดตั้งแต่วันที่คำสาปเริ่ม</span></blockquote>
+<p><i>Time-ferment forces heat, frost, toxic rain and storm to bloom together inside a shattered glass garden</i></p>
+<p>พิษหมักแห่งเวลาบังคับให้ความร้อน น้ำค้างแข็ง ฝนพิษ และพายุบานพร้อมกันในสวนแก้วที่แตก (ด่านนี้ไม่มีข้อความรายเวฟ)</p>
+<div class="boss"><div class="bh">👑 บอส: Chronobloom Orchid — “The Day That Never Ended”</div>
+<blockquote><b>Chronobloom Orchid:</b> “All seasons at once!”</blockquote>
+<p><b>Ruby นึกออก:</b> When the curse began, the Orchid held the garden’s clock still to save one perfect bloom. Centuries later, all four seasons crowd inside that same day. She fears that moving on means losing everything.</p>
+<p><b>เป้าหมาย:</b> Let the seasons move forward again.</p>
+<blockquote><b>Chronobloom Orchid:</b> “One more moment. I can still save this day.”</blockquote>
+<blockquote><b>Chronobloom Orchid (ระหว่างสู้):</b> “Spring will mend it. Winter will keep it. Again!”</blockquote>
+<blockquote><b>Chronobloom Orchid (ใกล้แพ้):</b> “If the hands stop, nothing else has to change!”</blockquote>
+<blockquote><b>Chronobloom Orchid (ล้ม):</b> “Time… moves on…”</blockquote>
+<blockquote><b>Chronobloom Orchid (หลังชนะ):</b> “Tomorrow… I had forgotten there could be a tomorrow.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Last Hour Opens</b> — Chronobloom Orchid returns each season to its rightful path. Beneath its clock, an ancient stair descends toward the first root and the throne that planted every curse.<br><span class="why">→ Descend to the Root Throne and face the True Rootmother.</span></p>
+<h3>ด่าน C2-5 · Root Throne · บัลลังก์ราก</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s10.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s10.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “All the roots lead to one place. The Hunger is growing a body.”<br><span class="th">รากทุกเส้นมุ่งไปที่เดียว The Hunger กำลังสร้างร่าง</span></blockquote>
+<p><i>All memory roots converge on a living throne — and point onward to the one who planted the First Tree</i></p>
+<p>รากความทรงจำทุกเส้นมาบรรจบที่บัลลังก์มีชีวิต และชี้ต่อไปหาผู้ที่ปลูกต้นไม้ต้นแรก (ไม่มีข้อความรายเวฟ)</p>
+<div class="boss"><div class="bh">👑 บอส: The True Rootmother — “The Weight Beneath the Garden”</div>
+<blockquote><b>The True Rootmother:</b> “Every root ends here.”</blockquote>
+<p><b>Ruby นึกออก:</b> Every stolen flavor in the garden feeds this heart of the Hunger’s new body. The Rootmother calls them her children, yet her roots will not let a single memory return to its owner.</p>
+<p><b>เป้าหมาย:</b> Break the heart’s grip and follow its oldest root.</p>
+<blockquote><b>The True Rootmother:</b> “I kept every voice alive. Why do they all ask to leave?”</blockquote>
+<blockquote><b>The True Rootmother (ระหว่างสู้):</b> “My roots have held this kingdom for centuries!”</blockquote>
+<blockquote><b>The True Rootmother (ใกล้แพ้):</b> “Do not ask a mother to loosen her hold!”</blockquote>
+<blockquote><b>The True Rootmother (ล้ม):</b> “The one who planted me waits…”</blockquote>
+<blockquote><b>The True Rootmother (หลังชนะ):</b> “The one who planted me… he is still waiting.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>Memories Choose Their Own Shape</b> — The True Rootmother’s crown breaks. Every stolen memory escapes the roots and returns to Mochitopia—not as an order, but as a choice. The Heart Seed glows brighter and sends out new sprouts — the First Tree is calling.<br><span class="why">→ Chapter 2 is complete. The freed memories point somewhere older — to the fields where the First Tree grows.</span></p>
+</section><section id="ch3"><h2>บทที่ 3 · ทุ่งเมล็ด</h2>
+<div class="tl">⏱ จบ C2-5 → คอมิก “CHAPTER 2 COMPLETE” (s13) → เข้า C3 → คอมิก “CHAPTER 3” (s14)</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s13_far_throne.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s13_far_throne.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>จบบทที่ 2</figcaption></figure>
+<p>บัลลังก์รากล่มลง ความทรงจำที่เป็นอิสระลอยกลับบ้านเหมือนแสงเล็ก ๆ เมล็ดหัวใจลุกโชนและชี้ทาง — ไปยังต้นไม้ต้นแรก</p>
+<figure><img loading="lazy" src="assets/art/story/cs_s14_far_field.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s14_far_field.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>เปิดบทที่ 3</figcaption></figure>
+<p>พ้นสวนไป ทุ่งทั้งทุ่งเป็นสีเทา รสชาติที่นี่หมดไปแล้ว บนเนินไกล ๆ ต้นไม้ต้นแรกยืนอยู่ รากดำไต่ขึ้นลำต้น The Hunger ใกล้จะถึงมันแล้ว</p>
+<h3>ด่าน C3-1 · Ashen Seedfields · ทุ่งเมล็ดไหม้</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s11.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s11.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The fields are empty. The Hunger is reaching for the First Tree.”<br><span class="th">ทุ่งว่างเปล่า The Hunger กำลังเอื้อมไปหาต้นไม้ต้นแรก</span></blockquote>
+<p><i>Beyond the Root Throne lie the fields where every flavor was first planted — now scorched grey to feed the starving Crown</i></p>
+<ol class="beats"><li>Ash Where the Harvest Was · รากที่เราตามมาจบที่ทุ่งซึ่งถูกเผาเพื่อเลี้ยงมงกุฎ</li><li>Scarecrows Still Keep Watch · หุ่นไล่กาสาบานต่อผู้ปลูกที่ไม่มีใครเห็นมาหลายร้อยปี</li><li>The Reaper in the Rows · นักเกี่ยว (มินิบอส) จำทุกการเก็บเกี่ยวที่ถูกสั่ง</li><li>Soil That Hungers Back · ดินเองดึงเท้าเรา ขอเมล็ดอีกเม็ด</li><li>The Colossus Wakes · ผลผลิตทั้งทุ่งลุกเป็นร่างเดียวเฝ้าทางเข้า</li></ol>
+<div class="tl">⏱ ก่อนบอส: ภาพเปิดบอส</div>
+<p><i>Every burned row rises at once — the harvest has become a single giant body</i></p>
+<div class="boss"><div class="bh">👑 บอส: The Harvest Colossus — “The Last Harvest”</div>
+<blockquote><b>The Harvest Colossus:</b> “Harvest time!”</blockquote>
+<p><b>Ruby นึกออก:</b> The Colossus still obeys the harvest oath: leave no field ungathered while anyone is hungry. The Crown has taken every crop. He swings through ash because admitting the harvest is gone would break that oath.</p>
+<p><b>เป้าหมาย:</b> End the endless harvest and give the soil a chance.</p>
+<blockquote><b>The Harvest Colossus:</b> “There must be one more row. Someone is still hungry.”</blockquote>
+<blockquote><b>The Harvest Colossus (ระหว่างสู้):</b> “The granaries cannot be empty. I harvested everything!”</blockquote>
+<blockquote><b>The Harvest Colossus (ใกล้แพ้):</b> “Stand back. I have not finished the last row!”</blockquote>
+<blockquote><b>The Harvest Colossus (ล้ม):</b> “The fields… were green once…”</blockquote>
+<blockquote><b>The Harvest Colossus (หลังชนะ):</b> “The fields were green once… plant something for them.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Harvest Lies Down</b> — The Harvest Colossus crumbles back into ash and straw. Beneath it, rows of hollow trees stretch toward the horizon, their flavor carved out and carried away.<br><span class="why">→ Walk into the Hollow Orchard and find where the stolen taste went.</span></p>
+<h3>ด่าน C3-2 · Hollow Orchard · สวนกลวง</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s12.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s12.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “These flowers were eaten hollow. Stay sharp!”<br><span class="th">ดอกไม้พวกนี้ถูกกินจนกลวง ระวังตัวด้วย!</span></blockquote>
+<p><i>Fruit trees bloom with empty husks — the Crown drank every drop of sweetness from them</i></p>
+<ol class="beats"><li>An Orchard Without Fruit · ต้นไม้ทุกต้นกลวง รสถูกคว้านออกไป</li><li>Husks That Remember Sweetness · ผลเปล่ายังกระซิบว่าเคยหวานแค่ไหน</li><li>The Gardener of Husks · คนสวนเปลือก (มินิบอส) ตัดแต่งไม่ให้อะไรสุกอีก</li><li>Sap Runs Toward the Glass · ยางไม้สุดท้ายไหลขึ้นเนินไปหาเรือนกระจก</li><li>The Hollow Bloom Opens · ดอกไม้ที่ทำจากรสที่ถูกขโมยทุกรสบานขึ้นขวางเรา</li></ol>
+<div class="tl">⏱ ก่อนบอส: ภาพเปิดบอส</div>
+<p><i>Every flavor carved from the orchard blooms together into one hungry flower</i></p>
+<div class="boss"><div class="bh">👑 บอส: The Hollow Bloom — “A Flower That Forgot Sweetness”</div>
+<blockquote><b>The Hollow Bloom:</b> “I am empty. Fill me!”</blockquote>
+<p><b>Ruby นึกออก:</b> The Hollow Bloom was the orchard’s last flower. When the Crown took her flavor, she tried filling the emptiness with everyone else’s. Every stolen taste only made the hollow place larger.</p>
+<p><b>เป้าหมาย:</b> Return the orchard’s flavors instead of feeding the hollow.</p>
+<blockquote><b>The Hollow Bloom:</b> “If I take just one more taste, perhaps I will feel it.”</blockquote>
+<blockquote><b>The Hollow Bloom (ระหว่างสู้):</b> “I remember sweetness. Why can I not taste yours?”</blockquote>
+<blockquote><b>The Hollow Bloom (ใกล้แพ้):</b> “Do not leave me empty again!”</blockquote>
+<blockquote><b>The Hollow Bloom (ล้ม):</b> “So hollow… so light…”</blockquote>
+<blockquote><b>The Hollow Bloom (หลังชนะ):</b> “So quiet… I can finally hear the orchard breathe.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Orchard Breathes Again</b> — The Hollow Bloom scatters its stolen flavors back into the trees, and the first fruit in centuries begins to swell. The last sap still flows uphill — toward a broken greenhouse of glass.<br><span class="why">→ Follow the sap into the Glass Greenhouse Ruins.</span></p>
+<h3>ด่าน C3-3 · Glass Greenhouse Ruins · ซากเรือนกระจกแก้ว</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s13.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s13.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The glass shows the old kingdom. Look — people, not mochi!”<br><span class="th">กระจกแสดงอาณาจักรเก่า ดูสิ — เป็นคน ไม่ใช่โมจิ!</span></blockquote>
+<p><i>Shattered greenhouses where the first flavors were grown in secret, guarded by crystal sentinels</i></p>
+<ol class="beats"><li>The Greenhouse Is Broken · กระจกแตกสะท้อนอนาคตนับพัน</li><li>Prisms Split the Path · แสงหักเหทางเราเป็นทางหลอกและศัตรูกระจก</li><li>The Prism Sentinel · ทหารปริซึม (มินิบอส) เฝ้ากระจกบานที่ยังแสดงความจริง</li><li>The Kingdom Before · กระจกเก่ายังแสดง Mochitopia ก่อนคำสาป — คน ไม่ใช่โมจิ</li><li>The Glass Gardener · ผู้เฝ้าเรือนกระจกเลือกว่าอนาคตไหนจะได้เติบโต</li></ol>
+<div class="tl">⏱ ก่อนบอส C3-3: คอมิก “MEMORIES IN GLASS” (s15)</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s15_far_glasshall.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s15_far_glasshall.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<figure><img loading="lazy" src="assets/art/story/cs_s15_prop_memory_family.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s15_prop_memory_family.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>ผู้บรรยาย:</b> “Broken mirrors hold the kingdom’s memories — people laughing, before the Crown.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.”</blockquote>
+<div class="tl">⏱ ก่อนบอส: ภาพเปิดบอส</div>
+<p><i>A thousand reflections turn toward you — the gardener chooses which future grows</i></p>
+<div class="boss"><div class="bh">👑 บอส: The Glass Gardener — “The Future Behind Glass”</div>
+<blockquote><b>The Glass Gardener:</b> “You will not see my secrets.”</blockquote>
+<p><b>Ruby นึกออก:</b> The Glass Gardener hid the old kingdom in living panes, hoping one reflection would escape the curse. Now he prunes away every future that might hurt it, including the path that could set it free.</p>
+<p><b>เป้าหมาย:</b> Show him a future that can survive outside the glass.</p>
+<blockquote><b>The Glass Gardener:</b> “Outside, everything breaks. Here, I can still keep them whole.”</blockquote>
+<blockquote><b>The Glass Gardener (ระหว่างสู้):</b> “That reflection is the kingdom before we failed it!”</blockquote>
+<blockquote><b>The Glass Gardener (ใกล้แพ้):</b> “I will not let another future shatter!”</blockquote>
+<blockquote><b>The Glass Gardener (ล้ม):</b> “Let them grow in the sun…”</blockquote>
+<blockquote><b>The Glass Gardener (หลังชนะ):</b> “Let them grow in the sun… even if the glass cannot follow.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>Every Future Shatters But One</b> — The Glass Gardener’s panes break and the false futures fade. Only one reflection stays true: a sealed vault holding every crown seed ever grown.<br><span class="why">→ Open the Seed Vault before another crown can be planted.</span></p>
+<h3>ด่าน C3-4 · The Seed Vault · ห้องเก็บเมล็ด</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s14.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s14.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “The first seeds sleep here. The First Tree is close!”<br><span class="th">เมล็ดแรก ๆ หลับอยู่ที่นี่ ต้นไม้ต้นแรกใกล้แล้ว!</span></blockquote>
+<p><i>A buried vault holding the last untouched seed of every flavor — and the keepers who serve the planter</i></p>
+<ol class="beats"><li>The Seed Vault Doors · หลังประตูคือเมล็ดมงกุฎทุกเมล็ดที่ผู้ปลูกเคยทำ</li><li>Locks That Taste Fear · ห้องเปิดให้เฉพาะคนที่อยาก — เราต้องใจนิ่ง</li><li>The Vault Keeper · ผู้เฝ้าห้อง (มินิบอส) นับเมล็ดทุกเมล็ดและรู้ว่าหายไปหนึ่ง</li><li>Roots Beneath the Floor · ห้องนี้ไม่ได้สร้างบนหิน แต่บนรากโบราณรากเดียว</li><li>The Seedwarden Rises · ผู้พิทักษ์สุดท้ายยอมเผาห้องดีกว่าให้เราผ่าน</li></ol>
+<div class="tl">⏱ ก่อนบอส: ภาพเปิดบอส</div>
+<p><i>The vault shakes as its last guardian lights every jar of crown seeds</i></p>
+<div class="boss"><div class="bh">👑 บอส: The Seedwarden — “Seeds That Never Touched Soil”</div>
+<blockquote><b>The Seedwarden:</b> “This vault stays locked!”</blockquote>
+<p><b>Ruby นึกออก:</b> The Seedwarden has counted the Crown seeds for centuries. Planting another might repeat the curse; planting none means the kingdom can never recover. He locks away hope because it feels safer than choosing.</p>
+<p><b>เป้าหมาย:</b> Show him why a living seed matters more than a perfect store.</p>
+<blockquote><b>The Seedwarden:</b> “I know that seed. One has been missing all this time.”</blockquote>
+<blockquote><b>The Seedwarden (ระหว่างสู้):</b> “A closed vault cannot make another mistake!”</blockquote>
+<blockquote><b>The Seedwarden (ใกล้แพ้):</b> “If one seed changed everything, what might another do?”</blockquote>
+<blockquote><b>The Seedwarden (ล้ม):</b> “Then take them… plant them well…”</blockquote>
+<blockquote><b>The Seedwarden (หลังชนะ):</b> “Then take them… plant them well. Do not keep them as I did.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Vault Is Empty of Fear</b> — The Seedwarden falls and the jars of crown seeds dim into ordinary seeds, harmless and small. Under the vault floor, a single ancient root pulses toward a quiet throne.<br><span class="why">→ Climb the root to the Throne of the First Seed and meet the Planter.</span></p>
+<h3>ด่าน C3-5 · Throne of the First Seed · บัลลังก์เมล็ดแรก</h3>
+<figure><img loading="lazy" src="assets/art/menu_stage_cards/stage_card_s15.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/menu_stage_cards/stage_card_s15.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<div class="tl">⏱ เริ่มด่านครั้งแรก: Ruby พูด</div>
+<blockquote><b>Ruby:</b> “This is the First Tree. Thank you for bringing me this far.”<br><span class="th">นี่คือต้นไม้ต้นแรก ขอบคุณที่พาฉันมาไกลขนาดนี้</span></blockquote>
+<p><i>At the First Tree sits the one who wears the Crown — take it off and break the curse</i></p>
+<ol class="beats"><li>The Throne of the First Seed · รากพาไปถึงบัลลังก์เงียบ ที่ซึ่งมงกุฎแรกถูกปลูก</li><li>Thorns Grown From Oaths · อัศวินทุกคนที่นี่สาบานจะให้วงจรความหิวหมุนต่อ</li><li>The Crown Thorn Knight · แชมป์คนสุดท้ายของผู้ปลูก (มินิบอส) ขวางบันไดขั้นสุดท้าย</li><li>The Planter Knows the Seed · เสียงจากบัลลังก์รู้จักเมล็ดหัวใจ — มันหล่นจากต้นไม้ของเขาเอง</li><li>The First Planter · ถอดมงกุฎ — หรือปล่อยให้มันกินต้นไม้ต้นแรก</li></ol>
+<div class="tl">⏱ ก่อนบอส: ภาพเปิดบอส</div>
+<p><i>The throne turns. The one who wears the Crown finally looks at the Heart Seed</i></p>
+<div class="boss"><div class="bh">👑 บอส: The First Planter — “The Man Who Feared an Empty Table”</div>
+<blockquote><b>The First Planter:</b> “I planted the crown for all.”</blockquote>
+<p><b>Ruby นึกออก:</b> The First Planter crowned the First Tree to end a famine. It kept him alive while the kingdom forgot itself. He calls it salvation because the truth means facing centuries of harm.</p>
+<p><b>เป้าหมาย:</b> Convince him to remove the Crown, not make another wish.</p>
+<blockquote><b>The First Planter:</b> “I wanted no one to go hungry. Tell me that was not wrong.”</blockquote>
+<blockquote><b>The First Planter (ระหว่างสู้):</b> “I did it to feed the world! Why did their faces disappear?”</blockquote>
+<blockquote><b>The First Planter (ใกล้แพ้):</b> “If I take it off, who will keep them safe from hunger?”</blockquote>
+<blockquote><b>The First Planter (ล้ม):</b> “Every flavor… maybe that is enough.”</blockquote>
+<blockquote><b>The First Planter (หลังชนะ):</b> “Every flavor… every person. I remember why I planted it now.”</blockquote>
+</div>
+<div class="tl">⏱ หน้าจบด่าน</div>
+<p><b>The Cycle Ends With a Choice</b> — The First Planter lifts the Crown from the First Tree. Together, the Seedbearers plant the Heart Seed in its place, and a new tree sends every stolen flavor home. The curse breaks — all across Mochitopia, mochi become people again. Grandma laughs, Ruby cries, and the Hunger sinks, sleeping, beneath the roots.<br><span class="why">→ The story is complete. Each night the Hunger stirs below — the Delve and the Pinnacle await.</span></p>
+</section><section id="end"><h2>ตอนจบ · ต้นไม้ต้นแรก</h2>
+<div class="tl">⏱ จบ C3-5 → คอมิก “THE FIRST TREE” (s16)</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s16_far_clearing.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s16_far_clearing.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>ผู้บรรยาย:</b> “The First Planter kneels and lifts the Crown from the First Tree.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “The Crown cracks apart!”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “Together, the Seedbearers plant the Heart Seed at the roots.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “A new tree grows, and the stolen flavor rushes back to every home.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “One by one, the people of Mochitopia become themselves again.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “Grandma is free. Ruby hugs her and will not let go.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “Deep below, the Hunger curls up and falls asleep… for now.”</blockquote>
+<figure><img loading="lazy" src="assets/art/story/cs_s16_chr_grandma_ruby_hug.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s16_chr_grandma_ruby_hug.webp'}else{this.closest('figure').style.display='none'}" alt=""><figcaption>คุณยายกับ Ruby</figcaption></figure>
+<p>ผู้ปลูกคนแรกคุกเข่า ยกมงกุฎออกจากต้นไม้ มงกุฎแตกเป็นเสี่ยง Seedbearers ช่วยกันปลูกเมล็ดหัวใจลงที่ราก ต้นไม้ต้นใหม่งอกขึ้น ส่งรสชาติที่ถูกขโมยกลับไปทุกบ้าน ชาวเมืองทีละคน ๆ กลับเป็นตัวเอง คุณยายเป็นอิสระ Ruby กอดเธอไว้ไม่ยอมปล่อย และลึกลงไปข้างล่าง The Hunger ขดตัวหลับไป…ชั่วคราว</p>
+<figure><img loading="lazy" src="assets/art/story/cs_s16_far_hunger_sleep.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s16_far_hunger_sleep.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+</section><section id="delve"><h2>หลังจบเรื่อง · The Delve</h2>
+<div class="tl">⏱ หลังตอนจบ: คอมิก “THE DELVE” (s17) → เปิดโหมด Delve / Pinnacle</div>
+<figure><img loading="lazy" src="assets/art/story/cs_s17_far_delve.webp" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../assets/art/story/cs_s17_far_delve.webp'}else{this.closest('figure').style.display='none'}" alt=""></figure>
+<blockquote><b>ผู้บรรยาย:</b> “In the dark beneath Mochitopia, the Hunger opens one eye.”</blockquote>
+<blockquote><b>ผู้บรรยาย:</b> “The way down is open. Together, the friends step into the Delve.”</blockquote>
+<p>ทางลงเปิดแล้ว ใต้ Mochitopia ยังมีถ้ำที่ไม่มีจุดจบ ยิ่งลึกยิ่งอันตราย รางวัลยิ่งดี — และทุกคืน The Hunger ขยับตัวอยู่ข้างล่างนั้น</p>
+</section><section id="odd"><h2>ภาคผนวก · จุดที่ผมเห็นว่าแปลกระหว่างเขียน (ยังไม่ได้แก้)</h2>
+<ul class="odd">
+<li><b>คำอธิบายด่าน C1-1 (lore)</b> ยังเขียนว่า “โมจิสตรอว์เบอร์รีตกรอยแยก เจอเมล็ดหัวใจ” ซึ่งเป็นเรื่องเก่า ขัดกับบทเปิดใหม่</li>
+<li><b>Ruby ตอนเริ่ม C1-1</b> พูดว่า “You found the Heart Seed…” ทั้งที่ในบทเปิด หน่อเป็นฝ่ายมาหาเรา</li>
+<li><b>บทสอน</b> เกิดในรังมด แต่บทเปิดจบที่ห้องรากใต้ต้นไม้ต้นแรก — ไม่ได้บอกว่าเดินทางมารังมดได้ยังไง</li>
+<li><b>คุณยายซ่อนขวดแยม/ตำรา</b> ใน C1-2 แต่บทเปิดไม่ได้พูดถึงคุณยายเลย (Ruby เพิ่งเอ่ยชื่อคุณยายหน้าสุดท้าย)</li>
+<li><b>C2-1 ข้อความเวฟสุดท้าย</b> “A Mother Voice Below the First Root… The one who planted the First Tree waits” — ฟังเหมือน Rootmother กับผู้ปลูกเป็นคนเดียวกัน</li>
+<li><b>ด่าน C2-4 และ C2-5</b> ไม่มีข้อความรายเวฟ เรื่องจึงกระโดด</li>
+<li><b>จบบท 2</b> บอก “Memories choose their own shape… Heart Seed sends out new sprouts” แต่ไม่มีฮีโร่ใหม่หรือผลอะไรตามมา</li>
+<li><b>บทพูดบอส</b> หลายตัวเรียกเราว่า “mochi” (“You will not win, mochi!”) ทั้งที่ Seedbearer กลับเป็นคนแล้ว</li>
+<li><b>Delve</b> ใช้คำว่า “the friends” ส่วนที่อื่นใช้ “Seedbearers”</li>
+<li><b>Keeper</b> ถูกพูดถึงแค่ในบทเปิด หลังจากนั้นไม่มีใครเรียกอีก</li>
+</ul>
+</section>
+</main></body></html>

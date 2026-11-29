@@ -19,6 +19,7 @@ on:
       - "docs/HEROES_AUDIT.html"
       - "docs/STORY_AUDIT.html"
       - "docs/IDEAS_FROM_GAMES.html"
+      - "docs/STORY_NOVEL.html"
       - "download.html"
       - "manifest.webmanifest"
       - "phaser.min.js"
