@@ -8,7 +8,7 @@ const t=new T(),shots=[];t.player={x:0,y:0};t.taroSpawnProjectile=o=>shots.push(
 t.taroTickSparkStorm(.016);assert.equal(shots.length,18,'all 18 in one frame');assert.equal(t._taro.storm,null);
 const a=shots.map(s=>s.angle);assert(Math.abs(Math.min(...a)-(1-C.TARO_BURST_SPREAD/2))<1e-9&&Math.abs(Math.max(...a)-(1+C.TARO_BURST_SPREAD/2))<1e-9,'fan centred on the mark');
 assert(shots.every(s=>s.burst&&s.storm&&s.speed===480*C.TARO_BURST_SPEED&&s.damage===5&&s.blast===9),'same damage, faster');
-assert(src.includes('this.castTaroSparkStorm(dm,ul,true,Math.atan2(e.y-p.y,e.x-p.x));'),'Storm Mark fires the fan at the mark');
+assert(src.includes('this.castTaroSparkStorm(dm,ul,true);this.showBanner'),'v8.3.58 owner: Storm Mark spins Sparks clockwise around Taro again (fan code kept, unused)');
 assert(src.includes('until:t.time+TARO_MARK_FAST+(p.echoPath?.75:0),'),'mark 1 s');
 assert(src.includes('if(p.burst&&big&&p.left>0){p.left=0;this.taroOrbFade?.(p);}'),'explodes on contact with a big target');
 console.log('Spark burst 8.2.83: fan of 18 at the mark, explode on contact, 1 s mark passed');

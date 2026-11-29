@@ -197,7 +197,7 @@
     for(const k of this.taroCandidates(p,TARO_MARK_RANGE)){const e=k.enemy;if(!onScreen(e))continue;const sc=(e.isBoss?1e9:e.isMini?1e8:0)+(e.hp||0);if(sc>bs){bs=sc;best=k;}}
     if(!best)return this.castTaroSparkStorm(dm,ul);if(t.mark)this.taroEndMark(false);const e=best.enemy,attackId=++t.attackSeq;
     t.mark={token:best,until:t.time+TARO_MARK_FAST+(p.echoPath?.75:0),strike:(16+8*n)*dm,blast:(28+14*n)*dm,attackId,run:t.run,pathEpoch:t.pathEpoch,fx:this.taroArt?.('bpx_taro_shock_aura',e.x,e.y,(e.displayWidth||80)*1.1,{tint:0xffe066,depth:90395})||null};
-    this.taroMarkStrike(best,t.mark.strike,attackId);this.castTaroSparkStorm(dm,ul,true,Math.atan2(e.y-p.y,e.x-p.x));this.showBanner?.('Storm Mark Lv'+n,'A Spark volley slams the mark · +50% damage',1000);   /* v8.2.83 เจ้าของ (A): Spark พุ่งเป็นพัดใส่เป้าพร้อมกัน ชนแล้วระเบิดทันที · มาร์ก 2→1 วิ */this.taroSound('beacon');}   /* v7.8.69 เจ้าของ: กดแล้วต้องมีลูก Spark ออกมาด้วย → ปล่อย Spark Storm ที่วิ่งหาเป้า */
+    this.taroMarkStrike(best,t.mark.strike,attackId);this.castTaroSparkStorm(dm,ul,true);this.showBanner?.('Storm Mark Lv'+n,'A Spark storm spins out around Taro · +50% damage',1000);   /* v8.3.58 เจ้าของ: กลับเป็นแบบเดิม = Spark ปล่อยรอบตัววนตามเข็มนาฬิกา (เลิกยิงเป็นพัดใส่เป้า) */   /* v8.2.83 เจ้าของ (A): Spark พุ่งเป็นพัดใส่เป้าพร้อมกัน ชนแล้วระเบิดทันที · มาร์ก 2→1 วิ */this.taroSound('beacon');}   /* v7.8.69 เจ้าของ: กดแล้วต้องมีลูก Spark ออกมาด้วย → ปล่อย Spark Storm ที่วิ่งหาเป้า */
   taroMarkStrike(token,dmg,attackId){const e=token.enemy;this.taroDealDamage(token,dmg*taroLightningRoll(),'unique',{attackId});if(!this.taroArt?.('bpx_taro_beacon_strike',e.x,e.y+16,170,{h:340,life:.5}))this.taroLightningVisual?.(e.x,e.y,e.x,e.y,true,true);this.screenShake?.(110,.005);}
   taroMarkToken(){const t=this._taro,m=t?.mark;if(!m)return null;return m.run===t.run&&m.pathEpoch===t.pathEpoch&&t.time<m.until&&m.token?.enemy?.active&&m.token.enemy.hp>0&&m.token.id===m.token.enemy._taroSpawnId?m.token:null;}
   taroEndMark(blast=true){const t=this._taro,m=t?.mark;if(!m)return;t.mark=null;if(m.fx)this.taroRemoveFx(m.fx);const e=m.token?.enemy;if(!blast||!e?.active||!(e.hp>0)||m.run!==t.run||m.pathEpoch!==t.pathEpoch||this.state!=='play')return;
@@ -378,7 +378,7 @@
     for(const root of targets){if(this.state!=='play'||this.player!==p||this._taro!==t||this.basicAttack!==b||b?.path)break;if(!taroTargetValid(root,p,f.range)||hit.has(root.id))continue;let from={x:p.x,y:p.y},token=root,last=null,j=0,prev=null;
       for(;j<jumps&&token;j++){if(this.state!=='play'||this.player!==p||!taroTargetValid(token,from,j?TARO_ARC_JUMP:f.range))break;const tk=token,src=from,jj=j,pv=prev;hit.add(token.id);at(j,()=>{if(!taroTargetValid(tk,p,Infinity))return;const e=tk.enemy,sx=pv?.enemy?.active?pv.enemy.x:src.x,sy=pv?.enemy?.active?pv.enemy.y:src.y;(this.taroArcBolt||this.chainBolt)?.call(this,sx,sy,e.x,e.y);this.damage(e,f.damage*TARO_ARC_STARTER*Math.min(1.6,1+.12*jj),e.x,e.y);});from={x:token.enemy.x,y:token.enemy.y};prev=token;last=token;token=this.taroNearestUnused(all,from,TARO_ARC_JUMP,hit);}
       for(let k=0;last&&!token&&j<jumps&&k<Math.min(jumps,TARO_ARC_LOOP_MAX);k++,j++){if(this.state!=='play'||!taroTargetValid(last,p,Infinity))break;const lt=last;at(j,()=>{if(!taroTargetValid(lt,p,Infinity))return;(this.taroArcLoopHop||((tk,fn)=>fn())).call(this,lt,()=>{if(this.state==='play'&&taroTargetValid(lt,p,Infinity))this.damage(lt.enemy,f.damage*TARO_ARC_STARTER*TARO_ARC_LOOP,lt.enemy.x,lt.enemy.y);});});}}
-    Sfx.bp?.('taro_chain',.22,.18,1.25);
+    Sfx.bp?.('taro_chain',.5,.18,1.25);   /* v8.3.58 เจ้าของ: ไม่ได้ยินเสียงโจมตีปกติ Taro → ดังขึ้น (.22→.5) */
   }
   castTaroChainBasic(level,_echo){
     const t=this.syncTaroCombat();if(!t?.enabled||t.path!=='storm'||this.state!=='play')return;
@@ -438,7 +438,7 @@
   // Presentation owns no damage, targeting, charge or gameplay timers.
   taroTrackVisual(fx,duration=.2){const t=this._taro;if(!t?.enabled){fx?.destroy();return null;}fx._taroLife=duration;fx._taroDuration=duration;fx._taroBaseAlpha=fx.alpha??1;t.fx.add(fx);return fx;}
   taroVisualBudget(own=false){const t=this._taro;if(!t?.enabled||this.state!=='play')return false;return [...t.fx].filter(fx=>fx._taroLife>0).length<20&&(own||this.fxOk());}
-  taroSound(kind){if(kind==='spark'&&Sfx.a21?.('taro_spark',.3,.25))return true;Sfx.bp?.('taro_'+({spark:'chain',deploy:'smite',beacon:'ready'}[kind]||kind),kind==='ready'?.28:.32,kind==='chain'?.18:kind==='smite'?.22:.25,1);return true;}
+  taroSound(kind){if(kind==='spark'&&Sfx.a21?.('taro_spark',.45,.25))return true;Sfx.bp?.('taro_'+({spark:'chain',deploy:'smite',beacon:'ready'}[kind]||kind),kind==='ready'?.28:kind==='chain'?.5:.32,kind==='chain'?.18:kind==='smite'?.22:.25,1);return true;}
   taroRing(x,y,radius,duration=.3){
     const t=this._taro;if(!t?.enabled)return;
     // Pending bombs are owned by the existing capped job, never a new fuse.

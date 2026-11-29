@@ -42,13 +42,23 @@
       if(HEROES_WIP.includes(key)&&key!=='sesame'){const bh=Math.max(18,30*p),bt=this.add.text(x+cw/2,y+10*p+bh/2,'🚧 In development',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(10,20*p)+'px',color:'#2a1a00'}).setOrigin(.5),bw2=Math.min(cw-8,bt.width+16),bg=this.add.graphics();bg.fillStyle(0xffc94a,.95).fillRoundedRect(x+cw/2-bw2/2,y+10*p,bw2,bh,bh/2);this.menu.add([bg,bt]);}
       if(typeof heroTalentSpendable==='function'&&heroTalentSpendable(key))this.drawBadgeDot(this.menu,x+cw-10,y+10);   // v7.9.55 มี TP ใช้ได้
       if(chosen)this.rosterIcon('check',x+cw-34*p,y+34*p,59*p);
+      if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&!chosen&&Save.supportHero?.(Save.data.character)===key){ const sb=this.add.text(x+cw-10*p,y+12*p,'🤝 Support',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(10,20*p)+'px',color:'#0e2a1c',backgroundColor:'#9dffcf',padding:{x:5,y:2}}).setOrigin(1,0); this.menu.add(sb); }   /* v8.3.58 */
       this._zone(x,y,cw,ch,()=>{this._heroPreview=key;Sfx.select();this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='char_'+key;
     });
     const rows=Math.ceil(roster.length/cols),fy=y0+rows*ch+(rows-1)*rowGap+70*p+Math.min(extra*.25,24*p),bw=Math.min(panelW*.78,390),buttonH=Math.max(44,Math.min(60,110*p)),owned=FIGHTER_PLAYTEST_ALL||Save.data.chars.includes(id),chosen=Save.data.character===id,button=this.add.graphics();
     this.rosterChrome('footer',w/2-bw/2,fy-buttonH/2,bw,buttonH);
     this.menu.add(this.add.text(w/2,fy,chosen?'Selected: '+c.name:owned?'Select '+c.name:'Locked: '+c.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(14,38*p)+'px',color:'#fff5ed',stroke:'#81334e',strokeThickness:1}).setOrigin(.5));
     this._zone(w/2-bw/2,fy-buttonH/2,bw,buttonH,()=>{if(!owned){this.showCharacterInfo(id);return;}if(chosen)return;Save.data.character=id;Save.save();this.character=id;Sfx.select();this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='hero_confirm';
-    this.menu.add(this.add.text(w/2,fy+buttonH/2+13,'Tap a hero to preview',{fontFamily:'NunitoUI, sans-serif',fontSize:Math.max(10,24*p)+'px',color:'#cbb6d1'}).setOrigin(.5));this.menu.setVisible(true);
+    /* v8.3.58 เจ้าของ: เลือกตัวช่วย (Support) ที่หน้า Heroes · ปุ่มรองใต้ปุ่มเลือก · ฮีโร่ที่เล่นอยู่เป็นตัวช่วยไม่ได้ */
+    { const sy=fy+buttonH/2+28,sw=Math.min(bw,320),sh=34,F='NunitoUI, sans-serif',SO=typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON;
+      if(!SO)this.menu.add(this.add.text(w/2,fy+buttonH/2+13,'Tap a hero to preview',{fontFamily:F,fontSize:Math.max(10,24*p)+'px',color:'#cbb6d1'}).setOrigin(.5));
+      else if(!Save.supportOpen())this.menu.add(this.add.text(w/2,sy,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#b7abc9'}).setOrigin(.5));
+      else if(chosen||!SUPPORT_KIT[id]||!owned){ const su=Save.supportHero(Save.data.character),kt=su&&SUPPORT_KIT[su]; this.menu.add(this.add.text(w/2,sy,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+kt.name+' every '+SUPPORT_CD+'s · '+kt.bonus:'🤝 Tap another hero to pick a Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5)); }
+      else { const on=Save.data.support===id,kt=SUPPORT_KIT[id],g=this.add.graphics(); g.fillStyle(on?0x2f6b4c:0x1d3a2c,.96).fillRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); g.lineStyle(2,0x6fdc9e,on?1:.75).strokeRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); this.menu.add(g);
+        const t=this.add.text(w/2,sy,on?'✓ Support: '+c.name+' (tap to remove)':'🤝 Set '+c.name+' as Support',{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:'#eafff4'}).setOrigin(.5); if(t.width>sw-16)t.setScale((sw-16)/t.width); this.menu.add(t);
+        this.menu.add(this.add.text(w/2,sy+sh/2+11,kt.name+' every '+SUPPORT_CD+'s · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5));
+        this._zone(w/2-sw/2,sy-sh/2,sw,sh,()=>{ Save.data.support=on?null:id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='hero_support'; } }
+    this.menu.setVisible(true);
   }
   showCharacterInfo(id){const returnScroll=this._mScroll||0;this.cancelMenuMotion();this.setMenuScroll(0);const c=CHARACTERS[id],w=this.W,h=this.H,bw=Math.min(w-32,430),bh=Math.min(h-60,410),x=(w-bw)/2,y=(h-bh)/2;
     const shade=this.add.rectangle(0,0,w,h,0x0c0815,0.88).setOrigin(0),panel=this.add.graphics();panel.fillStyle(0x281e34,1);panel.fillRoundedRect(x,y,bw,bh,18);panel.lineStyle(2,c.color,1);panel.strokeRoundedRect(x,y,bw,bh,18);
@@ -127,8 +137,7 @@
     const rowW=own.length*fs+(own.length-1)*gap,fx0=portrait?W/2-rowW/2:bx+10,fy=y+(portrait?6:5)+fs/2;
     own.forEach((c,i)=>{ const cx=fx0+i*(fs+gap)+fs/2,on=c===cur,hk=this.skinKey?.('card_'+c,c)||('card_'+c),fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null,rg=this.add.graphics();
       rg.fillStyle(on?0x5a3470:0x2c2038,1).fillRoundedRect(cx-fs/2,fy-fs/2,fs,fs,9);this.menu.add(rg);
-      const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
-      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs-4)/q;av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.62);this.menu.add(av); }
+      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs-4)/q;av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.62);this.menu.add(av); }
       else this.menu.add(this.add.text(cx,fy,(CHARACTERS[c]||{}).emoji||'🍡',{fontSize:Math.round(fs*.55)+'px'}).setOrigin(.5).setAlpha(on?1:.62));
       const ln=this.add.graphics();ln.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(cx-fs/2,fy-fs/2,fs,fs,9);this.menu.add(ln);
       this._zone(cx-fs/2-gap/2,fy-fs/2-4,fs+gap,fs+8,()=>{ if(c===Save.data.character)return; Save.data.character=c;Save.save();this.character=c;Sfx.select?.();this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='stage_hero_'+c; });
@@ -138,15 +147,7 @@
     /* v8.3.54 ช่องตัวช่วย (Support) · แถวที่ 2 ของแถบ · ล็อกจนชนะ C1-2 · แตะหน้า = เลือก/ยกเลิก */
     let extra=0; if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON){ const y2=y+bh+4,F='sans-serif';
       if(!Save.supportOpen()){ const lt=this.add.text(W/2,y2+9,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#b7abc9'}).setOrigin(.5); this.menu.add(lt); extra=22; }
-      else { const others=own.filter(c=>c!==cur&&SUPPORT_KIT[c]),sup=Save.supportHero(cur),fs2=portrait?30:28,g2=6,h2=fs2+30,gb=this.add.graphics(); gb.fillStyle(0x15231c,.92).fillRoundedRect(bx,y2,bw,h2,12); gb.lineStyle(1.5,0x6fdc9e,.7).strokeRoundedRect(bx,y2,bw,h2,12); this.menu.add(gb);
-        this.menu.add(this.add.text(bx+10,y2+fs2/2+5,'🤝 Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(0,.5));
-        const sx0=bx+86; others.forEach((c,i)=>{ const cx=sx0+i*(fs2+g2)+fs2/2,cy=y2+5+fs2/2,on=c===sup,hk=this.skinKey?.('card_'+c,c)||('card_'+c),fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null,bgc=this.add.graphics(); bgc.fillStyle(on?0x2f6b4c:0x26203a,1).fillRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(bgc);
-          const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
-      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs2-4)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,cy-(py+q/2)*k).setAlpha(on?1:.6); this.menu.add(av); }
-          else this.menu.add(this.add.text(cx,cy,(CHARACTERS[c]||{}).emoji||'🍡',{fontSize:Math.round(fs2*.55)+'px'}).setOrigin(.5).setAlpha(on?1:.6));
-          const ln=this.add.graphics(); ln.lineStyle(on?3:1.2,on?0x6fdc9e:0x6a5a86,1).strokeRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(ln);
-          this._zone(cx-fs2/2-g2/2,cy-fs2/2-4,fs2+g2,fs2+8,()=>{ Save.data.support=Save.data.support===c?null:c; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='stage_support_'+c; });
-        const kit=sup&&SUPPORT_KIT[sup],ln2=kit?(CHARACTERS[sup].name+' · '+kit.name+' every '+SUPPORT_CD+'s · '+kit.bonus):'Tap a hero to bring them as your Support',t2=this.add.text(W/2,y2+h2-9,ln2,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:kit?'#cfffe3':'#b7abc9'}).setOrigin(.5); if(t2.width>bw-16)t2.setScale((bw-16)/t2.width); this.menu.add(t2); extra=h2+6; } }
+      else { const su=Save.supportHero(cur),kt=su&&SUPPORT_KIT[su],lt=this.add.text(W/2,y2+9,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+kt.name+' · change in Heroes':'🤝 Pick a Support hero in Heroes',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5); if(lt.width>bw-12)lt.setScale((bw-12)/lt.width); this.menu.add(lt); extra=22; } }   /* v8.3.58 เจ้าของ: ย้ายที่เลือกตัวช่วยไปหน้า Heroes · ที่นี่แสดงอย่างเดียว */
     return bh+(portrait?8:6)+extra;
   }
   // เลือกระดับความยาก 1-5 ก่อนเข้าStage — กฎเหล็ก: ยิ่งยาก ศัตรูยิ่งถึก/แรง แต่better rewards
@@ -1776,7 +1777,7 @@
     const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
     this.evictOtherBgm?.([...keys,bgmKeyFor('mini',stage),bgmKeyFor('boss',stage)]);
     if((this.character||Save.data.character)==='yuzu')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_yz_')));
-    keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a20_')));
+    keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a20_')||k.startsWith('sfx_a25_card_')||(idx<5&&k.startsWith('sfx_a25_side_'))));   /* v8.3.58 เสียงการ์ด A25 โหลดก่อนเข้าด่าน (เดิมรอ loader เบื้องหลัง = ด่านแรกได้เสียงเก่า) */ { const su=Save.supportHero?.(this.character||Save.data.character); if(su)keys.push('sfx_a25_sup_call','sfx_a25_sup_'+su,'vo_a25_sup_'+su); }
     if(idx>=5)keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a22_')));
     { const hc=this.character||Save.data.character||'momo',fs=[...((typeof A21_HERO!=='undefined'&&A21_HERO[hc])||[]),'hit_mochi','hit_armor','hit_ice','hit_plant','hit_crystal','critical']; keys.push(...Object.keys(ASSET_AUDIO).filter(k=>fs.some(f=>k.startsWith('sfx_a21_'+f+'_')))); if(typeof Sfx!=='undefined')Sfx.hero=hc; }   /* v8.2.85 A21 เฉพาะฮีโร่ที่เล่น + เสียงตีโดน (~150 KB) */   /* v8.2.84 A20 ม่านเข้าด่าน (~70 KB) */   // v6.92 คืนแรมเพลงด่านอื่น   // เข้าเกมทันทีเมื่อเพลงด่านพร้อม
     if(typeof a23StageKeys==='function'){

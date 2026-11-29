@@ -329,7 +329,7 @@
       const chk=this.time.addEvent({delay:300,loop:true,callback:()=>{ if(fin||got){ chk.remove(); return; } if(!this._adBusy&&hold){ chk.remove(); hold=false; finish(); } }}); };
     const dealAllShown=1100+n*90+n*DEAL_FLIP_MS+400;
     this._finishDeal=finish; const t0=this.time.now,onTap=(p0)=>{ if(hold||!p0)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,pt={x:p0.x/k,y:p0.y/k},on=b=>b&&b.alpha>.5&&Math.abs(pt.x-b.x)<=(b.width||200)/2+14&&Math.abs(pt.y-b.y)<=(b.height||34)/2+14;   /* v8.2.46 เจ้าของ: กด Start/Reroll ไม่ติด — pointer ตอนเล่นเป็นพิกเซลจอ (×RENDER_DPR) ต้องหารก่อนเทียบกับพิกัด UI */ if(on(rb)){ tapRe(); return; } if(on(go)){ (Sfx.playFile?.('sfx_a25_card_start',.45,1))||(this.a12?.('a18_reroll',.3,.2))||snd(); finish(); return; } if(!rb&&this.time.now-t0>(deal.preview?dealAllShown:350))finish(); };   /* v8.3.16 เจ้าของ: แตะรัวตอนการ์ดก่อนด่าน C1 = ข้ามการ์ดทั้งชุด → ต้องพลิกครบทุกใบก่อนถึงแตะข้ามได้ */ this.input?.on?.('pointerdown',onTap);
-    const snd=k=>{ try{ if(k&&Sfx.playFile?.(k,.42,1))return; Sfx.card&&Sfx.card(); }catch(e){} };   /* v8.3.57 A25 เสียงการ์ด (ไม่มีไฟล์ = เสียงเดิม) */
+    const snd=k=>{ try{ if(k&&Sfx.playFile?.(k,.62,1))return; Sfx.card&&Sfx.card(); }catch(e){} };   /* v8.3.57 A25 เสียงการ์ด (ไม่มีไฟล์ = เสียงเดิม) */
     // สับ 2 ครั้ง
     for(let k=0;k<2;k++)T(k*260,()=>{ if(k===0)snd('sfx_a25_card_shuffle'); cards.forEach((c,i)=>tw({targets:c,x:W/2+(i%2?1:-1)*cw*.7,angle:(i%2?8:-8),duration:110,yoyo:true,ease:'Sine.easeInOut'})); });
     // แจก

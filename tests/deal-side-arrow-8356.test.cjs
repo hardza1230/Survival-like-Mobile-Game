@@ -8,3 +8,4 @@ assert(s.includes('(this.stackArrowTarget()||this.c1SideObjTarget?.())'),'side a
 assert(s.includes('  c1SideObjTarget(){')&&s.includes('if(o.done||o._in)continue;'),'nearest unstarted object');
 console.log('deal + side arrow ok');
 assert(s.includes("rkeys=own.map(c=>this.skinKey?.('roster_'+c,c)||('roster_'+c))")&&s.includes("const rk=rkeys[i]; if(this.textures.exists(rk))"),'first hero pick uses the roster banners');
+{ const i=s.indexOf('  stageHeroBar('),j=s.indexOf('\n  }\n',i); assert(!s.slice(i,j).includes('rkeys'),'v8.3.58 bug: stage bar must not use heroPickIntro rkeys'); }
