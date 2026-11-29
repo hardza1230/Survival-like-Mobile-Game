@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.44';
+const GAME_VERSION = '8.3.45';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.45',date:'2026-11-29',title:'No playable heroes in story scenes',items:['The opening’s Seedbearer shot no longer shows specific heroes, so it fits every hero']},
   {v:'8.3.44',date:'2026-11-29',title:'Cinematic opening',items:['The opening story now plays like a storybook film: slow camera, soft light beams, mood colours and floating sparkles instead of bouncing pieces']},
   {v:'8.3.43',date:'2026-11-28',title:'New opening and first Seedbearer pick',items:['A new opening tells how the Crown cursed Mochitopia and how the Heart Seed’s sprouts make the Seedbearers','New players choose their first Seedbearer before training — any hero, not just Strawberry']},
   {v:'8.3.42',date:'2026-11-28',title:'Old story bits removed',items:['Hero rescue scenes no longer play on first entry, since every hero is open from the start','Old story lines that named Strawberry or the Great Hunger now match the new story']},
@@ -9917,7 +9918,7 @@ const MOTION_COMICS={
     {bg:['cs_s14_far_tree'],zoom:[1,1.15],shake:[1500,500,.006],tone:[0x30303a,.28],rays:0xd8d0e8,cap:'Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.',L:[['cs_pup_root_tip',180,560,170,190,{to:[180,430],ms:2200}]]},
     {bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],tone:[0x2a0a20,.2],rays:0xffc6e0,mote:'spark',motes:12,cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
     {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],tone:[0xffd0e8,.08],rays:0xffe6a8,mote:'spark',motes:30,cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
-    {bg:MC_CITY,zoom:[1.02,1.08],tone:[0xffe0a0,.1],rays:0xfff1c8,mote:'spark',motes:18,cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_fx_transform',80,370,170,170,{fps:12,loop:false}],['card_mint',80,370,115,160,{at:450,bob:4}],['cs_fx_transform',180,350,180,180,{fps:12,loop:false,at:500}],['card_momo',180,350,125,172,{at:950,bob:5}],['cs_fx_transform',280,370,170,170,{fps:12,loop:false,at:1000}],['card_cocoa',280,370,115,160,{at:1450,bob:4}]]},
+    {bg:MC_CITY,zoom:[1.02,1.08],tone:[0xffe0a0,.1],rays:0xfff1c8,mote:'spark',motes:18,cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_pup_crowd_mochi',180,450,330,150,{out:1400}],['cs_fx_transform',90,400,170,170,{fps:12,loop:false,at:600}],['cs_fx_transform',270,400,170,170,{fps:12,loop:false,at:900}],['cs_pup_crowd_people',180,440,330,170,{at:1400}],['cs_fx_sparkle',110,300,70,70,{fps:9,to:[110,380],ms:1400}],['cs_fx_sparkle',250,290,60,60,{fps:9,fr:2,to:[250,380],ms:1400,at:300}]]}   /* v8.3.45 เจ้าของ: ไม่ใส่ฮีโร่จริงในฉากเรื่อง (ใช้ได้กับทุกตัว/ตัวใหม่) */,
     {bg:MC_ROOT,zoom:[1.1,1.02],tone:[0xffb0c8,.1],rays:0xffd6e8,cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
   s01:{title:'THE HEART SEED',shots:[
     {bg:MC_PANTRY,zoom:[1,1.04],shake:[2100,400,.004],ms:2800,cap:'Hundreds of years later, a little strawberry mochi is tidying a quiet pantry…',L:[['cs_pup_mochi_berry_idle',145,350,150,150,{bob:3}],['cs_fx_crack',200,465,330,185,{fps:6,loop:false,at:2100,hold:1}]]},
