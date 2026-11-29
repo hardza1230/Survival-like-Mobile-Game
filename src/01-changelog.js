@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.53',date:'2026-11-29',title:'Hold and swipe moments fixed',items:['The Seed now sits in the middle of the spotlight, with a progress ring around it while you hold','Swiping stretches the Seed with your finger before it launches']},
   {v:'8.3.52',date:'2026-11-29',title:'Cinematic opening polish',items:['Stronger scene changes with a quick zoom and flash','The camera now pushes in on the key moment of each scene','Hold and swipe moments are clearer with a spotlight and big HOLD / SWIPE UP prompts']},
   {v:'8.3.51',date:'2026-11-29',title:'Full-screen cinematic opening',items:['The opening now plays like a short film: full-screen scenes build up layer by layer while the camera slowly zooms in','Fixed a black square behind a glow effect in the story']},
   {v:'8.3.50',date:'2026-11-29',title:'Layered scroll-story opening',items:['The opening comic now builds each scene in layers: backgrounds, characters and effects appear one after another as you swipe']},
