@@ -14,3 +14,9 @@ for(const m of ['  cineStory(mc){','  cineNext(mc){','  cineFx(mc,S,f){','  cine
 assert(s.includes('if(fx.add)sp.setBlendMode(Phaser.BlendModes.ADD);'),'v8.3.51 additive story FX (black square bug)');
 assert(s.includes("const px=(W-Math.min(W-24,560))/2;"),'tick has panel x (v8.3.50 headless bug)');
 console.log('scrollstory99 art ok');
+// v8.3.52 owner: stronger transitions, story-focused zoom, clearer interaction prompts
+for(const m of ['  cineAskAct(mc,S,d){','  cinePunch(mc,S,tone){'])assert(s.includes(m),m);
+assert(s.includes("this.tweens.add({targets:old.cam,z:old.cam.z*1.45,duration:520,ease:'Quad.in'})"),'zoom-through transition');
+assert(s.includes("big=this.add.text(W/2,ty+r+46,d.act==='hold'?'HOLD':'SWIPE UP'"),'big action label');
+assert(s.includes('m.invertAlpha=true; dim.setMask(m);'),'spotlight on the target');
+console.log('cinematic polish ok');
