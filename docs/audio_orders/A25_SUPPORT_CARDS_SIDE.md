@@ -1,6 +1,6 @@
 # A25 — เสียงตัวช่วย Support · การ์ดภารกิจ · วัตถุภารกิจรอง · ใบสั่งเสียง
 
-สถานะ: 📦 ส่งครบ 23 · รอผูกโค้ด · เขียน 29 พ.ย. 2026 · คู่กับใบอาร์ต `docs/art_orders/100_SUPPORT_DANGER_SIDE.md`
+สถานะ: ✅ ผูกแล้ว v8.3.57 (scripts/pack-audio-a25.py → assets/audio/sfx/a25) · รอผูกโค้ด · เขียน 29 พ.ย. 2026 · คู่กับใบอาร์ต `docs/art_orders/100_SUPPORT_DANGER_SIDE.md`
 เครื่องมือ: **ElevenLabs เท่านั้น** (Sound Effects + เสียงพากย์ที่บันทึกไว้แล้ว) · ห้ามเสียงสร้างด้วยโค้ด/jsfxr/Runway · ห้ามสร้างเสียงพากย์ใหม่
 ส่งที่ `assets/incoming/audio_a25/` พร้อม `MANIFEST.json` (`key`, `file`, `text` เฉพาะเสียงพูด, `role`, `duration` ms), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 

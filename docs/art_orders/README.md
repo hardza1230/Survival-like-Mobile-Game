@@ -59,7 +59,7 @@
 | 97 | `97_MOCHI_GARDEN.md` | Mochi Garden: ผู้ช่วยโมจิ 15 · โปสการ์ด 12 · แคมป์ 3 · ไอคอน Garden | 4 | กลาง | 📝 รอส่ง · โค้ดพร้อม v8.3.34 |
 | 98 | `98_STORYBOOK_OPENING.md` | หนังสือนิทาน บทเปิด: ภาพเต็มหน้า 10 หน้า + ภาพคู่มีชีวิต 3 · กระดาษ/กรอบ/เส้นคั่น/drop cap · Codex imagegen · ไม่มีฮีโร่ | 17 | สูง | ✅ ผูกแล้ว v8.3.46 · รอ QA มือถือ |
 | 99 | `99_SCROLL_STORY_LAYERS.md` | บทเปิดแบบปัดอ่าน: ภาพแยกชั้น 11 ช่อง (ฉากหลัง/กลาง/ตัวละคร/หน้า + ภาพคู่) + VFX สีน้ำค่อย ๆ ก่อตัว 7 · ไม่มีฮีโร่ | 38 | สูง | ✅ ผูกแล้ว v8.3.50 · รอ QA มือถือ |
-| 100 | `100_SUPPORT_DANGER_SIDE.md` | ตัวช่วย Support (ป้ายหน้า 6 + ท่า VFX) · กรอบการ์ดอันตราย · ป้ายแสงวัตถุภารกิจรอง C1 · เสียงคู่ `audio_orders/A25` | 21 | P1 | 📦 ส่งครบ 21 · รอผูกโค้ด |
+| 100 | `100_SUPPORT_DANGER_SIDE.md` | ตัวช่วย Support (ป้ายหน้า 6 + ท่า VFX) · กรอบการ์ดอันตราย · ป้ายแสงวัตถุภารกิจรอง C1 · เสียงคู่ `audio_orders/A25` | 21 | P1 | ✅ ผูกแล้ว v8.3.57 · รอ QA มือถือ |
 | 56 | `56_YUZU_SEEDLINGS.md` | Yuzu Seedlings ลูกกระจ๊อก 4 ชนิด (Bite/Tank/Throw/Pop) เดิน+โจมตี, แตก/งอกใหม่/เมล็ดปา/ระเบิดเปรี้ยว, ไอคอนการ์ด | 9 | กลาง | 🟢 ส่งครบ 9 · ผูกแล้ว v8.0.69 |
 | 57 | `57_POWER_FAMILY_ICONS.md` | ไอคอนชุดหน้า Power family: แก่น Weave 3 สี, ตรา/ด้าย/เลื่อนอันดับ, ช่องอุปกรณ์ว่าง 6 ช่อง, Equip best/Salvage/Sets/Lock, Merge keep/rarity up, Forge FP/Add/Swap/Star up/Remove/Lucky (1 atlas 6×4) | 24 | กลาง | 🟢 ผูกแล้ว v8.0.77 (Weave) · Equipment/Merge/Forge ถัดไป |
 | 58 | `58_POWER_FAMILY_EXTRA.md` | ภาพประกอบการ์ดสรุป Weave/Equipment/Merge/Forge + ภาพหน้าว่าง 3 แบบ | 7 | เล็ก | 🟢 ผูกแล้ว v8.0.79 |

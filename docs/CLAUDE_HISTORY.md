@@ -5125,3 +5125,8 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - Passive (applyMeta): Strawberry +5% crit · Mint +5% crowd control · Cocoa +5% max HP · Taro +5% area · Yuzu HP regen · Sesame −5% cooldowns.
 - Assist (`supportAssist`, src/27): every 25 s in a run (not in the tutorial) the support pops up beside you (emoji ring + "Name · Assist") and fires a short move: Seed Volley 8 targets · Frost Gale burst · Bear Slam ring + shake · Chain Spark 6 · Citrus Cheer heal 6% + 5 hits · Rune Beams 3 (bosses first). Damage = base × 40% × (1 + 4% per support hero level − 1), through the normal damage pipeline (bosses ×0.8).
 - Headless bug check: assist fires on its own in a real run, all 6 assists run without errors, picker shows the 5 other heroes. Test `support-8354`.
+
+# Delivery: v8.3.55 — Sesame tutorial kit fix
+
+- Bug: picking Sesame for the tutorial gave the old Mirror Beam kit. The tutorial now uses Sesame's real rune invoker kit (Rainbow Flare + rune orbs), same as in stages.
+- Test: `tests/sesame-tutorial-8355.test.cjs`.

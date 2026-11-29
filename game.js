@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.56';
+const GAME_VERSION = '8.3.57';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -241,6 +241,7 @@ const SUPPORT_KIT={
   yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 const CHANGELOG = [
+  {v:'8.3.57',date:'2026-11-29',title:'Support, danger card and side-object art + sounds',items:['Support heroes show their face and their own attack effects and sounds','Boss cards before a stage burn with a red fire frame','Chapter 1 side objects glow with a light beacon','New card and side-object sounds']},
   {v:'8.3.56',date:'2026-11-29',title:'Faster mission cards, side-object arrow, banner art on first pick',items:['Stage mission cards flip in their row one after another, with a red frame on boss cards','A blue arrow points to Chapter 1 side objects','The first hero pick uses the hero banner art']},
   {v:'8.3.55',date:'2026-11-29',title:'Sesame tutorial kit fix',items:['Sesame uses the rune kit in the tutorial']},
   {v:'8.3.54',date:'2026-11-29',title:'Support heroes',items:['After clearing C1-2 you can bring a Support hero: it gives a small style bonus and jumps in with a mini Unique every 25 seconds','Pick or change your Support on the stage screen']},
@@ -2138,6 +2139,8 @@ const ASSET_IMAGES = {
   tw95_dark_vignette:'assets/art/twist95/tw95_dark_vignette.webp',
   tw95_chip:'assets/art/twist95/tw95_chip.webp',   /* v8.2.86 ใบ 94/95 */
   cb93_back:'assets/art/card_back93/cb93_back.webp',
+  /* v8.3.57 ใบ 100 ป้ายตัวช่วย (stage-lazy เฉพาะตัวช่วยที่เลือก) */
+  sup100_badge_momo:'assets/art/support100/sup100_badge_momo.webp',sup100_badge_mint:'assets/art/support100/sup100_badge_mint.webp',sup100_badge_cocoa:'assets/art/support100/sup100_badge_cocoa.webp',sup100_badge_taro:'assets/art/support100/sup100_badge_taro.webp',sup100_badge_yuzu:'assets/art/support100/sup100_badge_yuzu.webp',sup100_badge_sesame:'assets/art/support100/sup100_badge_sesame.webp',
   cb93_back_shine:'assets/art/card_back93/cb93_back_shine.webp',
   /* v8.1.137 ใบ 80 หน้าเลือกพิเศษ (stage lazy · pathcard80 โหลดเฉพาะ 3 ใบของฮีโร่ที่เล่น) */
   vault80_bg:'assets/art/special_picks80/vault80_bg.webp',
@@ -3851,6 +3854,22 @@ const ASSET_FX = {
   ws92_light_pool:{url:'assets/art/fx92/ws92_light_pool.webp',fw:256,fh:256,frames:8,rate:8,anchor:'ground',loop:true},
   ws92_dark_creep:{url:'assets/art/fx92/ws92_dark_creep.webp',fw:128,fh:128,frames:6,rate:10,anchor:'ground',loop:true},
   ws92_tether:{url:'assets/art/mission-motion2c/ws92_tether.webp',fw:128,fh:20,frames:8,rate:24,anchor:'left',loop:true},
+  /* v8.3.57 ใบ 100 ท่าตัวช่วย · กรอบการ์ดอันตราย · ป้ายวัตถุภารกิจรอง (stage-lazy) */
+  sup100_call:{url:'assets/art/support100/sup100_call.webp',fw:192,fh:192,frames:8,rate:20,anchor:'center'},
+  sup100_hit_momo:{url:'assets/art/support100/sup100_hit_momo.webp',fw:144,fh:144,frames:8,rate:24,anchor:'center'},
+  sup100_wave_mint:{url:'assets/art/support100/sup100_wave_mint.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
+  sup100_hit_mint:{url:'assets/art/support100/sup100_hit_mint.webp',fw:112,fh:112,frames:6,rate:20,anchor:'center'},
+  sup100_wave_cocoa:{url:'assets/art/support100/sup100_wave_cocoa.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
+  sup100_beam_taro:{url:'assets/art/support100/sup100_beam_taro.webp',fw:512,fh:64,frames:8,rate:24,anchor:'left'},
+  sup100_hit_taro:{url:'assets/art/support100/sup100_hit_taro.webp',fw:112,fh:112,frames:6,rate:24,anchor:'center'},
+  sup100_heal_yuzu:{url:'assets/art/support100/sup100_heal_yuzu.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
+  sup100_hit_yuzu:{url:'assets/art/support100/sup100_hit_yuzu.webp',fw:112,fh:112,frames:6,rate:20,anchor:'center'},
+  sup100_beam_sesame:{url:'assets/art/support100/sup100_beam_sesame.webp',fw:512,fh:64,frames:8,rate:20,anchor:'left'},
+  sup100_hit_sesame:{url:'assets/art/support100/sup100_hit_sesame.webp',fw:160,fh:160,frames:8,rate:20,anchor:'center'},
+  cb100_danger_frame:{url:'assets/art/support100/cb100_danger_frame.webp',fw:160,fh:208,frames:10,rate:14,anchor:'center',loop:true},
+  cb100_danger_flip:{url:'assets/art/support100/cb100_danger_flip.webp',fw:256,fh:256,frames:8,rate:30,anchor:'center'},
+  so100_beacon:{url:'assets/art/support100/so100_beacon.webp',fw:192,fh:384,frames:10,rate:12,anchor:'center',loop:true},
+  so100_ping:{url:'assets/art/support100/so100_ping.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
   cb93_flip:{url:'assets/art/card_back93/cb93_flip.webp',fw:256,fh:256,frames:6,rate:30,anchor:'center'},
   hh_herald_attack:{url:'assets/art/motion77/hh_herald_attack.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   hh_herald_death:{url:'assets/art/motion77/hh_herald_death.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},
@@ -4517,6 +4536,8 @@ const ASSET_FX = {
 
 /* ---- ไฟล์เสียงจริง (SFX + BGM) ---- */
 const ASSET_AUDIO = {
+  /* v8.3.57 A25 การ์ด · ตัวช่วย · วัตถุภารกิจรอง */
+  sfx_a25_card_shuffle:'assets/audio/sfx/a25/sfx_a25_card_shuffle.mp3',sfx_a25_card_deal_1:'assets/audio/sfx/a25/sfx_a25_card_deal_1.mp3',sfx_a25_card_deal_2:'assets/audio/sfx/a25/sfx_a25_card_deal_2.mp3',sfx_a25_card_flip_1:'assets/audio/sfx/a25/sfx_a25_card_flip_1.mp3',sfx_a25_card_flip_2:'assets/audio/sfx/a25/sfx_a25_card_flip_2.mp3',sfx_a25_card_flip_3:'assets/audio/sfx/a25/sfx_a25_card_flip_3.mp3',sfx_a25_card_danger:'assets/audio/sfx/a25/sfx_a25_card_danger.mp3',sfx_a25_card_start:'assets/audio/sfx/a25/sfx_a25_card_start.mp3',sfx_a25_sup_call:'assets/audio/sfx/a25/sfx_a25_sup_call.mp3',sfx_a25_sup_momo:'assets/audio/sfx/a25/sfx_a25_sup_momo.mp3',sfx_a25_sup_mint:'assets/audio/sfx/a25/sfx_a25_sup_mint.mp3',sfx_a25_sup_cocoa:'assets/audio/sfx/a25/sfx_a25_sup_cocoa.mp3',sfx_a25_sup_taro:'assets/audio/sfx/a25/sfx_a25_sup_taro.mp3',sfx_a25_sup_yuzu:'assets/audio/sfx/a25/sfx_a25_sup_yuzu.mp3',sfx_a25_sup_sesame:'assets/audio/sfx/a25/sfx_a25_sup_sesame.mp3',sfx_a25_side_ping:'assets/audio/sfx/a25/sfx_a25_side_ping.mp3',sfx_a25_side_found:'assets/audio/sfx/a25/sfx_a25_side_found.mp3',vo_a25_sup_momo:'assets/audio/sfx/a25/vo_a25_sup_momo.mp3',vo_a25_sup_mint:'assets/audio/sfx/a25/vo_a25_sup_mint.mp3',vo_a25_sup_cocoa:'assets/audio/sfx/a25/vo_a25_sup_cocoa.mp3',vo_a25_sup_taro:'assets/audio/sfx/a25/vo_a25_sup_taro.mp3',vo_a25_sup_yuzu:'assets/audio/sfx/a25/vo_a25_sup_yuzu.mp3',vo_a25_sup_sesame:'assets/audio/sfx/a25/vo_a25_sup_sesame.mp3',
   sfx_a22_twist_roots: 'assets/audio/sfx/a22/sfx_a22_twist_roots.mp3',
   sfx_a22_twist_seeds: 'assets/audio/sfx/a22/sfx_a22_twist_seeds.mp3',
   sfx_a22_twist_fruit: 'assets/audio/sfx/a22/sfx_a22_twist_fruit.mp3',
@@ -5652,7 +5673,7 @@ const ST62_LOOP={stun:'st_stun',shock:'st_shock',mark:'st_mark',sour:'st_sour',b
 /* v8.1.138 เจ้าของ: ภาพ Glacier Bloom กับ Barrage สลับกัน (ภาพพายุหิมะ = Glacier · ภาพหนามน้ำแข็งแตก = Barrage) */
 const PATHCARD_ART={glacier:'pathcard80_barrage',barrage:'pathcard80_glacier'};
 function pathCardKey(id){ return PATHCARD_ART[id]||'pathcard80_'+id; }
-function artClass(k,u){ if(bootKeep(k))return null; u=u||artUrl(k); if(!u)return null; if(/^(?:mo96|e96|gp96|ui96|fx96)_/.test(k))return 'stage';   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
+function artClass(k,u){ if(bootKeep(k))return null; u=u||artUrl(k); if(!u)return null; if(/^(?:mo96|e96|gp96|ui96|fx96)_/.test(k))return 'stage';   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';   /* v8.3.57 ใบ 100 */ if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
   if(/^bg\d+$/.test(k))return k==='bg1'?null:'stage'; if(stageOnlyArtKeys().has(k)||deferredImage(k))return 'stage';
   if(ENDGAME_ART_RE.test(u))return 'endgame'; if(LAZY_MENU_KEYS.has(k)||LAZY_MENU_ART_RE.test(u))return 'menu'; return null; }
 function lazyArt(k,u,hero){ if(k.startsWith('sg92_')||k==='sg_new_primary')return true; if(/^(?:char|card|roster)_[a-z]+.*__[a-z]+$/.test(k))return true;   /* v8.1.90 สกิน (key__tag) ไม่โหลดตอนบูต · runArtKeys/skinLoad โหลดเฉพาะสกินที่ใส่ */ const c=artClass(k,u); return /\/(?:hero_poses83|hero_motion823|taro-motion3c|hero-motion-phase3|yuzu-motion3b|hero-hurt3a|yuzu_forms63|bloodorange_skill96|yuzu_hierarchy97|sesame_vfx817|mint_outline819|mint_needle821|cocoa_outline810|taro_outline810|yuzu_outline810|momo_outline810|sesame_invoker811)\//.test(u||artUrl(k))||!!c&&!(c==='hero'&&artHero(k)===hero); }
@@ -10842,7 +10863,7 @@ class Game extends Phaser.Scene {
     keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('st_')),'st_icons');   // v8.0.85 ใบ 62 สถานะติดตัว ทุกด่านใช้ร่วม (≈3.8 MiB)
     if(idx>=5)keys.push('floor_c'+(idx<10?'2'+(idx-4):'3'+(idx-9)));
     if(idx>=0&&idx<15&&typeof C1_SIDE_EVENTS!=='undefined')keys.push(...C1_SIDE_EVENTS.map(e=>e.key));
-    keys.push(...(this.missionArtKeys?.(idx)||[])); keys.push('cb93_back','cb93_back_shine');   /* v8.1.93 อาร์ตภารกิจ */
+    keys.push(...(this.missionArtKeys?.(idx)||[])); keys.push('cb93_back','cb93_back_shine','cb100_danger_frame','cb100_danger_flip');   /* v8.1.93 อาร์ตภารกิจ */ if(idx<5)keys.push('so100_beacon','so100_ping'); { const su=Save.supportHero?.(this.character||Save.data.character); if(su)keys.push('sup100_badge_'+su,'sup100_call',...Object.keys(ASSET_FX).filter(k=>k.startsWith('sup100_')&&k.endsWith('_'+su))); }   /* v8.3.57 ใบ 100 */
     { const hh=this.character||Save.data.character; keys.push('vault80_bg','vault80_pedestal','forge80_anvil','book80_spread','book80_page_glow',...((typeof BASIC_PATHS!=='undefined'&&BASIC_PATHS[hh])||[]).map(p=>'pathuq82_'+hh+'_'+p.id)); }   /* v8.1.146 Build Path art = order 82 (order-80 path cards no longer loaded: flip layout off since v8.1.144) */   /* v8.1.137 ใบ 80 */
     { const hh=this.character||Save.data.character; keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('ev90_')),...Object.keys(ASSET_IMAGES).filter(k=>/^(?:relic|trade)_/.test(k)&&/relics8[18]\//.test(ASSET_IMAGES[k])),...(((typeof MODIFIERS!=='undefined'&&MODIFIERS[hh])||[]).map(m=>'mod_'+m.id.slice(2)))); }   /* v8.1.151 ใบ 81: Relic 8 + Trade-off 5 + Modifier ของฮีโร่ที่เล่น 6 (~1.2 MB GPU) */
     { const A=k=>keys.push(...[...Object.keys(ASSET_FX),...Object.keys(ASSET_IMAGES)].filter(x=>x.startsWith(k))), ob=((typeof STAGES!=='undefined'&&STAGES[idx])||{}).objectives||[], roam=this._roamMissions||[], has=t=>ob.includes(t)||roam.includes(t);   /* v8.2.86 ใบ 94/95 */
@@ -18403,12 +18424,12 @@ class Game extends Phaser.Scene {
     const tapRe=()=>{ if(!isAd){ reroll(); return; } if(hold||!this.showRewardedAd)return; hold=true; rb.setAlpha(.45); let got=false; this.showRewardedAd('Watch an ad to reroll the stage missions',()=>{ got=true; reroll(); }); this.time.delayedCall(400,()=>{ if(!got&&!this._adBusy&&hold&&!fin){ hold=false; finish(); } });
       const chk=this.time.addEvent({delay:300,loop:true,callback:()=>{ if(fin||got){ chk.remove(); return; } if(!this._adBusy&&hold){ chk.remove(); hold=false; finish(); } }}); };
     const dealAllShown=1100+n*90+n*DEAL_FLIP_MS+400;
-    this._finishDeal=finish; const t0=this.time.now,onTap=(p0)=>{ if(hold||!p0)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,pt={x:p0.x/k,y:p0.y/k},on=b=>b&&b.alpha>.5&&Math.abs(pt.x-b.x)<=(b.width||200)/2+14&&Math.abs(pt.y-b.y)<=(b.height||34)/2+14;   /* v8.2.46 เจ้าของ: กด Start/Reroll ไม่ติด — pointer ตอนเล่นเป็นพิกเซลจอ (×RENDER_DPR) ต้องหารก่อนเทียบกับพิกัด UI */ if(on(rb)){ tapRe(); return; } if(on(go)){ (this.a12?.('a18_reroll',.3,.2))||snd(); finish(); return; } if(!rb&&this.time.now-t0>(deal.preview?dealAllShown:350))finish(); };   /* v8.3.16 เจ้าของ: แตะรัวตอนการ์ดก่อนด่าน C1 = ข้ามการ์ดทั้งชุด → ต้องพลิกครบทุกใบก่อนถึงแตะข้ามได้ */ this.input?.on?.('pointerdown',onTap);
-    const snd=()=>{ try{ Sfx.card&&Sfx.card(); }catch(e){} };
+    this._finishDeal=finish; const t0=this.time.now,onTap=(p0)=>{ if(hold||!p0)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,pt={x:p0.x/k,y:p0.y/k},on=b=>b&&b.alpha>.5&&Math.abs(pt.x-b.x)<=(b.width||200)/2+14&&Math.abs(pt.y-b.y)<=(b.height||34)/2+14;   /* v8.2.46 เจ้าของ: กด Start/Reroll ไม่ติด — pointer ตอนเล่นเป็นพิกเซลจอ (×RENDER_DPR) ต้องหารก่อนเทียบกับพิกัด UI */ if(on(rb)){ tapRe(); return; } if(on(go)){ (Sfx.playFile?.('sfx_a25_card_start',.45,1))||(this.a12?.('a18_reroll',.3,.2))||snd(); finish(); return; } if(!rb&&this.time.now-t0>(deal.preview?dealAllShown:350))finish(); };   /* v8.3.16 เจ้าของ: แตะรัวตอนการ์ดก่อนด่าน C1 = ข้ามการ์ดทั้งชุด → ต้องพลิกครบทุกใบก่อนถึงแตะข้ามได้ */ this.input?.on?.('pointerdown',onTap);
+    const snd=k=>{ try{ if(k&&Sfx.playFile?.(k,.42,1))return; Sfx.card&&Sfx.card(); }catch(e){} };   /* v8.3.57 A25 เสียงการ์ด (ไม่มีไฟล์ = เสียงเดิม) */
     // สับ 2 ครั้ง
-    for(let k=0;k<2;k++)T(k*260,()=>{ snd(); cards.forEach((c,i)=>tw({targets:c,x:W/2+(i%2?1:-1)*cw*.7,angle:(i%2?8:-8),duration:110,yoyo:true,ease:'Sine.easeInOut'})); });
+    for(let k=0;k<2;k++)T(k*260,()=>{ if(k===0)snd('sfx_a25_card_shuffle'); cards.forEach((c,i)=>tw({targets:c,x:W/2+(i%2?1:-1)*cw*.7,angle:(i%2?8:-8),duration:110,yoyo:true,ease:'Sine.easeInOut'})); });
     // แจก
-    cards.forEach((c,i)=>T(560+i*90,()=>{ snd(); tw({targets:c,x:P(i),y:cy,angle:0,duration:240,ease:'Cubic.easeOut'}); }));
+    cards.forEach((c,i)=>T(560+i*90,()=>{ snd('sfx_a25_card_deal_'+(i%2+1)); tw({targets:c,x:P(i),y:cy,angle:0,duration:240,ease:'Cubic.easeOut'}); }));
     T(560,()=>tw({targets:cap,alpha:1,duration:250})); if(rb)T(560+n*90,()=>tw({targets:[rb].concat(ri?[ri]:[]),alpha:1,duration:220}));
     // พลิก · v8.2.22 เจ้าของ: ช้าลง + ยกทีละใบขึ้นมาโชว์กลางจอให้เห็นชัด แล้วค่อยกลับเข้าแถว
     /* v8.2.46 เจ้าของ: เอาข้อความคำอธิบายใต้การ์ดที่ยกขึ้นออก (อ่านไม่ออก/ยาวไป) · ยกการ์ดโชว์อย่างเดียว */
@@ -18431,8 +18452,8 @@ class Game extends Phaser.Scene {
       L.add(flash); flash.once('animationcomplete',()=>flash.destroy()); flash.play('cb93_flip');
     };
     /* v8.3.56 เจ้าของ: ไม่ยกการ์ดขึ้นโชว์แล้ว · แจกแล้วหงายในแถวต่อ ๆ กัน (เร็วขึ้น) · ใบยาก/อันตราย (บอส/มินิบอส) มีกรอบแดงเรืองเต้น */
-    const danger=i=>i===n-1||i===st.miniAt,redFrame=c=>{ const g=this.add.graphics(); g.lineStyle(7,0xff2a2a,.35).strokeRoundedRect(-cw/2-4,-chh/2-4,cw+8,chh+8,11); g.lineStyle(3,0xff3b3b,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); c.add(g); tw({targets:g,alpha:{from:1,to:.35},duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); tw({targets:c,scaleX:{from:1.12,to:1},scaleY:{from:1.12,to:1},duration:260,ease:'Back.out'}); this.cameras?.main?.shake?.(90,.004); };
-    cards.forEach((c,i)=>T(base+i*DEAL_FLIP_MS,()=>{ snd(); shine(c); tw({targets:c,scaleX:0,duration:90,ease:'Sine.easeIn',onComplete:()=>{ if(fin)return; c._back.forEach(q=>q.setVisible(false)); c._face.forEach(q=>q.setVisible(true)); flipFlash(c.x,c.y,cw*2.4); tw({targets:c,scaleX:1,duration:120,ease:'Back.out',onComplete:()=>{ if(!fin&&danger(i))redFrame(c); }}); if(c._sig)tw({targets:c,angle:{from:-4,to:0},duration:300,ease:'Back.out'}); }}); }));
+    const danger=i=>i===n-1||i===st.miniAt,redFrame=c=>{ if(this.realTex?.('cb100_danger_frame')&&this.bpAnim?.('cb100_danger_frame')){ const fr=this.add.sprite(0,0,'cb100_danger_frame',0).setDisplaySize(cw*160/132,chh*208/188); c.add(fr); fr.play('cb100_danger_frame'); tw({targets:c,scaleX:{from:1.12,to:1},scaleY:{from:1.12,to:1},duration:260,ease:'Back.out'}); this.cameras?.main?.shake?.(90,.004); return; }   /* v8.3.57 ใบ 100 กรอบไฟแดง (ไม่มีภาพ = เส้นเดิม) */ const g=this.add.graphics(); g.lineStyle(7,0xff2a2a,.35).strokeRoundedRect(-cw/2-4,-chh/2-4,cw+8,chh+8,11); g.lineStyle(3,0xff3b3b,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); c.add(g); tw({targets:g,alpha:{from:1,to:.35},duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); tw({targets:c,scaleX:{from:1.12,to:1},scaleY:{from:1.12,to:1},duration:260,ease:'Back.out'}); this.cameras?.main?.shake?.(90,.004); };
+    cards.forEach((c,i)=>T(base+i*DEAL_FLIP_MS,()=>{ snd(danger(i)?'sfx_a25_card_danger':'sfx_a25_card_flip_'+(i%3+1)); shine(c); tw({targets:c,scaleX:0,duration:90,ease:'Sine.easeIn',onComplete:()=>{ if(fin)return; c._back.forEach(q=>q.setVisible(false)); c._face.forEach(q=>q.setVisible(true)); if(danger(i)&&this.realTex?.('cb100_danger_flip')&&this.bpAnim?.('cb100_danger_flip')){ const fl=this.add.sprite(c.x,c.y,'cb100_danger_flip',0).setDisplaySize(cw*2.4,cw*2.4); L.add(fl); fl.once('animationcomplete',()=>fl.destroy()); fl.play('cb100_danger_flip'); } else flipFlash(c.x,c.y,cw*2.4); tw({targets:c,scaleX:1,duration:120,ease:'Back.out',onComplete:()=>{ if(!fin&&danger(i))redFrame(c); }}); if(c._sig)tw({targets:c,angle:{from:-4,to:0},duration:300,ease:'Back.out'}); }}); }));
     if(!rb)T(base+n*DEAL_FLIP_MS+900,finish);
     else T(base+n*DEAL_FLIP_MS+400,()=>{ go=this.add.text(W/2,rb.y+(rb.height||34)/2+30,'▶  Start the stage',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#2a1a10',backgroundColor:'#ffd166',padding:{x:22,y:10},stroke:'#fff4d6',strokeThickness:1}).setOrigin(.5).setAlpha(0); L.add(go); tw({targets:go,alpha:1,duration:220}); tw({targets:go,scale:{from:1,to:1.05},duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut',delay:300}); });
   }
@@ -19640,9 +19661,10 @@ class Game extends Phaser.Scene {
     list.forEach((def,k)=>{const {x,y}=this.objectivePosition(k,list.length,300,520),visuals=[];
       const art=this.artSpr?.(def.key,x,y+22,72,0,{sig:false,depth:y+3});   /* v8.3.19 เจ้าของ: เอาวงกลมสีออก · ไม่ต้องแตะ เดินไปเหยียบวัตถุ = เริ่ม */
       visuals.push(art||this.camWorld(this.add.text(x,y-12,def.icon,{fontSize:'27px',stroke:'#171321',strokeThickness:3}).setOrigin(.5).setDepth(y+4)));
+      if(this.realTex?.('so100_beacon')&&this.bpAnim?.('so100_beacon')){ const bc=this.camWorld(this.add.sprite(x,y+40,'so100_beacon',0).setOrigin(.5,.92).setDisplaySize(90,180).setTint(0x7fd8ff).setAlpha(.85).setDepth(y+2)); bc.play('so100_beacon'); visuals.push(bc); }   /* v8.3.57 ใบ 100 เสาแสงให้เห็นจากไกล */
       d.objects.push({def,x,y,visuals,done:false}); if(def.g2){ this._g2={x,y,obj:d.objects[d.objects.length-1],picks:[],golem:null}; } });
   }
-  chapterSideObjectStart(d,o){ if(o.def.g2){ this.g2OvenOpen(o); return; }   /* v8.3.27 */
+  chapterSideObjectStart(d,o){ try{ if(!o._found){ o._found=true; Sfx.playFile?.('sfx_a25_side_found',.4,1); } }catch(e){}   /* v8.3.57 A25 */ if(o.def.g2){ this.g2OvenOpen(o); return; }   /* v8.3.27 */
     if(o.def.mission==='cleanAir'&&!this._stack&&!this._v83Mission)this.fogWispIntro();   /* v8.3.29 ใบ 96: Wisp ดำบินเข้าจอ → มืด */
     if(o.def.mission==='creepingRoots'&&!this._stack&&!this._v83Mission)this.rootGrowFx(o.x,o.y);   /* v8.3.29 รากงอก */
     if(o.def.mission){ if(this._stack||this._v83Mission)return; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
@@ -19650,6 +19672,7 @@ class Game extends Phaser.Scene {
   tickChapterSideObjects(d){
     if(!d.objects)this.placeChapterSideObjects(d);
     const P=this.player;if(!P)return;
+    { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in)this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
     for(const o of d.objects){ if(o.done||!o.def.g2)continue; const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
     if(this._stack||this._v83Mission)return;   /* v8.3.24 ทำได้ทีละอัน */
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){this.chapterSideObjectStart(d,o);return;}}
@@ -24946,14 +24969,17 @@ class Game extends Phaser.Scene {
     const list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=kit.r)list.push([d,e]); }); if(!list.length&&!kit.heal){ this._supT=SUPPORT_CD-3; return; }
     list.sort((a,b)=>id==='sesame'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0))||a[0]-b[0]:a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),dmg=kit.dmg*mul;
     const ax=P.x+(P.flipX?40:-40),ay=P.y-56,pop=this.add.container(ax,ay).setDepth(P.depth+30); this.camWorld?.(pop);
-    const ring=this.add.circle(0,0,22,0x1b1226,.92).setStrokeStyle(3,col,1),em=this.add.text(0,0,ch.emoji||'✦',{fontSize:'24px'}).setOrigin(.5),nm=this.add.text(0,-34,(ch.name||id)+' · '+kit.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#'+col.toString(16).padStart(6,'0'),stroke:'#120a18',strokeThickness:4}).setOrigin(.5);
-    pop.add([ring,em,nm]); pop.setScale(0); this.tweens.add({targets:pop,scale:1,duration:220,ease:'Back.out'}); this.tweens.add({targets:pop,alpha:0,y:ay-20,delay:1300,duration:400,onComplete:()=>pop.destroy()});
-    try{ Sfx.orderCue?.('story_title',.18,2)||Sfx.select?.(); }catch(e){}
-    this.time.delayedCall(260,()=>{ if(this.state!=='play'||!P.active)return; const g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g); g.lineStyle(3,col,.9);
-      if(id==='mint'||id==='cocoa'){ const c=this.add.circle(P.x,P.y,10,col,.18).setStrokeStyle(4,col,.9).setDepth(P.depth-1); this.camWorld?.(c); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:520,ease:'Quad.out',onComplete:()=>c.destroy()}); if(id==='cocoa')this.cameras.main?.shake?.(160,.004); }
-      for(const e of tg){ if(!e.active)continue; if(id==='taro'||id==='sesame'||id==='momo'){ g.lineBetween(ax,ay,e.x,e.y); }
+    const bk='sup100_badge_'+id,hasB=!!this.realTex?.(bk),ring=hasB?this.add.image(0,0,bk).setDisplaySize(44,44):this.add.circle(0,0,22,0x1b1226,.92).setStrokeStyle(3,col,1),em=hasB?null:this.add.text(0,0,ch.emoji||'✦',{fontSize:'24px'}).setOrigin(.5),nm=this.add.text(0,-34,(ch.name||id)+' · '+kit.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#'+col.toString(16).padStart(6,'0'),stroke:'#120a18',strokeThickness:4}).setOrigin(.5);
+    { if(this.realTex?.('sup100_call')&&this.bpAnim?.('sup100_call')){ const cs=this.add.sprite(0,0,'sup100_call',0).setDisplaySize(90,90).setTint(col); pop.add(cs); cs.play('sup100_call'); } } pop.add([ring,em,nm].filter(Boolean));   /* v8.3.57 ใบ 100 ป้ายหน้า + วงเวท (ไม่มีภาพ = วงกลม+อีโมจิเดิม) */ pop.setScale(0); this.tweens.add({targets:pop,scale:1,duration:220,ease:'Back.out'}); this.tweens.add({targets:pop,alpha:0,y:ay-20,delay:1300,duration:400,onComplete:()=>pop.destroy()});
+    try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.orderCue?.('story_title',.18,2)||Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}   /* v8.3.57 A25 · เจ้าของ: พูดทุกครั้ง (ไม่ทับ Ruby) */
+    this.time.delayedCall(260,()=>{ if(this.state!=='play'||!P.active)return; const g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g); g.lineStyle(3,col,.9); try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){}
+      const F=k=>!!this.realTex?.(k),wk='sup100_wave_'+id,bm='sup100_beam_'+id,hk=id==='yuzu'?'sup100_hit_yuzu':'sup100_hit_'+id;   /* v8.3.57 ใบ 100 */
+      if((id==='mint'||id==='cocoa')&&F(wk)){ this.spawnFxAnim?.(wk,P.x,P.y,{force:true,normal:true,depth:P.depth-1,scale:kit.r*2/384}); if(id==='cocoa')this.cameras.main?.shake?.(160,.004); }
+      else if(id==='mint'||id==='cocoa'){ const c=this.add.circle(P.x,P.y,10,col,.18).setStrokeStyle(4,col,.9).setDepth(P.depth-1); this.camWorld?.(c); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:520,ease:'Quad.out',onComplete:()=>c.destroy()}); if(id==='cocoa')this.cameras.main?.shake?.(160,.004); }
+      for(const e of tg){ if(!e.active)continue; if((id==='taro'||id==='sesame')&&F(bm)){ const dd=Math.hypot(e.x-ax,e.y-ay); this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/512,scaleY:id==='sesame'?.8:.6}); } else if(id==='taro'||id==='sesame'||id==='momo'){ if(!(id==='momo'&&F(hk)))g.lineBetween(ax,ay,e.x,e.y); }
+        if(F(hk))this.spawnFxAnim?.(hk,e.x,e.y,{force:true,normal:true,depth:(e.depth||e.y)+5,scale:({momo:70/144,mint:56/112,taro:60/112,yuzu:56/112,sesame:80/160})[id]||.5});
         this.damage(e,dmg*(e.isBoss||e.isMini?.8:1),e.x,e.y); if(id==='mint'&&e.body){ e._supSlowUntil=(this.time.now||0)+1500; } }
-      if(kit.heal){ const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
+      if(kit.heal){ if(F('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',P.x,P.y-10,{force:true,normal:true,depth:P.depth+2,scale:150/256}); const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
       this.tweens.add({targets:g,alpha:0,duration:380,onComplete:()=>g.destroy()}); }); }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ

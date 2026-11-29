@@ -12,6 +12,8 @@ const ASSET_IMAGES = {
   tw95_dark_vignette:'assets/art/twist95/tw95_dark_vignette.webp',
   tw95_chip:'assets/art/twist95/tw95_chip.webp',   /* v8.2.86 ใบ 94/95 */
   cb93_back:'assets/art/card_back93/cb93_back.webp',
+  /* v8.3.57 ใบ 100 ป้ายตัวช่วย (stage-lazy เฉพาะตัวช่วยที่เลือก) */
+  sup100_badge_momo:'assets/art/support100/sup100_badge_momo.webp',sup100_badge_mint:'assets/art/support100/sup100_badge_mint.webp',sup100_badge_cocoa:'assets/art/support100/sup100_badge_cocoa.webp',sup100_badge_taro:'assets/art/support100/sup100_badge_taro.webp',sup100_badge_yuzu:'assets/art/support100/sup100_badge_yuzu.webp',sup100_badge_sesame:'assets/art/support100/sup100_badge_sesame.webp',
   cb93_back_shine:'assets/art/card_back93/cb93_back_shine.webp',
   /* v8.1.137 ใบ 80 หน้าเลือกพิเศษ (stage lazy · pathcard80 โหลดเฉพาะ 3 ใบของฮีโร่ที่เล่น) */
   vault80_bg:'assets/art/special_picks80/vault80_bg.webp',
