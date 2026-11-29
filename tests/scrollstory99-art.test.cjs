@@ -9,6 +9,8 @@ const re=s.match(/const LAZY_MENU_ART_RE=(\/.*\/);/)[1];assert(eval(re).test('as
 assert(/const SS99_BOX=\{"ss_p01_mid":\[/.test(s),'trim offsets');
 for(const m of ['  scrollLayersReady(sc){','  scrollLayersReveal(mc,P){','  scrollFx(mc,P,f){'])assert(s.includes(m),m);
 assert(s.includes("if(mc.sc.scrollLayers&&!mc._noLayers){ mc._noLayers=true; drop(); keys=this.mcKeys(mc.sc,{noLayers:true}); go(); return; }"),'missing layers → load storybook set instead');
-assert(s.includes("s00:{title:'LONG AGO',cine:true,book:true,scrollLayers:true,"),'opening uses layers');
+assert(s.includes("s00:{title:'LONG AGO',cine:true,book:true,scrollLayers:true,cineFull:true,"),'opening uses layers in the full-screen cinematic');
+for(const m of ['  cineStory(mc){','  cineNext(mc){','  cineFx(mc,S,f){','  cineTick(mc){','  cineAct(mc){','  cineEnd(mc,seen){'])assert(s.includes(m),m);
+assert(s.includes('if(fx.add)sp.setBlendMode(Phaser.BlendModes.ADD);'),'v8.3.51 additive story FX (black square bug)');
 assert(s.includes("const px=(W-Math.min(W-24,560))/2;"),'tick has panel x (v8.3.50 headless bug)');
 console.log('scrollstory99 art ok');
