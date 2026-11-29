@@ -1,0 +1,170 @@
+{
+  "generator": "ImageGen built-in",
+  "styleLock": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame",
+  "assets": [
+    {
+      "key": "sb_divider",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nTransparent ornament for the book UI, not a page illustration. A single long slim horizontal pale-gold vine divider, horizontally balanced, with a tiny recognizable pink-gold Heart Seed right at the midpoint. Slender arabesques and fine leaves. Center all artwork in a tight 8:1 horizontal band, use minimal height and extend across most of the width. No background paper, scene or card. Genuine transparency around all artwork.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Any portrait story composition instructions apply to illustration pages; follow the UI asset shape and alpha explicitly.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_seed_wake.webp"
+      ]
+    },
+    {
+      "key": "sb_dropcap_bg",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nTransparent square UI ornament for an empty storybook drop cap. A warm pale-gold thin rounded square outline woven with delicate vines and small flowers. Completely empty transparent center reserved for a future letter. Pure decoration, no glyph or symbol, no painted blank paper, border ornament only and actual clear alpha around all decoration.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Any portrait story composition instructions apply to illustration pages; follow the UI asset shape and alpha explicitly.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png"
+      ]
+    },
+    {
+      "key": "sb_frame",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nUI overlay exception to the story-page framing: generate only the thin book page FRAME around the exact rectangular PERIMETER of one portrait 3:4 canvas. Entire interior is clear genuine transparency, including empty center from at least 12% to 88% of width and 10% to 90% of height. Delicate pale-gold climbing vines, tiny mochi leaves and berries in the same painterly medium, four small anchored corner ornaments, with straight low-variation continuous horizontal and vertical side strips suitable for 9-slice stretching. No card, paper fill, story scene, background or shadows; all blank areas alpha zero. Fit the outline close to all four edges with a fine clear margin.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Any portrait story composition instructions apply to illustration pages; follow the UI asset shape and alpha explicitly.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png"
+      ]
+    },
+    {
+      "key": "sb_p01",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe kingdom of people: a wide view of Mochitopia on confectionery hills, cottages with cream and whipped-frosting roofs, fragrant smoke curling from chimneys, and a fruit market. Friendly ordinary human townsfolk of different ages smile and carry bread and fruit. A giant First Tree stands on the distant hill. Warm golden afternoon light. Attachments in order show the townsfolk (keep the same character design as the reference, translate only to the book medium), the town, and the First Tree. Fictional nameless human townspeople only. No playable heroes or recognizable hero clothing, weapons, silhouettes, or styling. Preserve portrait 3:4 composition with an uncluttered gently painted warm cream foreground across the bottom 15%. No labels on stalls, signs, buildings, or baskets.",
+      "references": [
+        "assets/art/story/cs_pup_crowd_people.webp",
+        "assets/art/story/cs_s00_far_city.webp",
+        "assets/art/story/cs_s00_far_tree.webp"
+      ]
+    },
+    {
+      "key": "sb_p02",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe wish. Winter snowfall over an empty field outside the town. Far behind, thin, cold human townsfolk stand waiting. Beneath the First Tree, the First Planter lifts a golden crown and sets it on a low branch. Eyes closed in prayer, the crown begins to glow.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_planter_crown.webp",
+        "assets/art/story/cs_pup_crowd_people.webp",
+        "assets/art/story/cs_s00_far_tree.webp"
+      ]
+    },
+    {
+      "key": "sb_p03a",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nNight of the curse, before the change. Town street at dusk: ordinary human townsfolk stand in small groups looking up at the sky. Violet light spreads from the distant First Tree hill, with drifting snow. Compose a visibly clear stationary background: rooftops, horizon and pavements unmistakable. Place the human figures in one contiguous midground group occupying the central area between 56% and 80% image height, with clear space below and enough space around their outlines for an exact counterpart edit. Keep the lower strip simple.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_crowd_people.webp",
+        "assets/art/story/cs_s00_far_city.webp",
+        "assets/art/story/cs_s00_far_tree.webp"
+      ]
+    },
+    {
+      "key": "sb_p03b",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nsame image, same composition and camera, change only: transform each human townsperson into a round mochi in a variety of colors, in the same position and of roughly the same visual size. Give the mochi confused expressions and add a faint purple mist locally around their bodies. Exactly preserve the street, snowy rooftops, hill, violet sky, horizon, bottom strip, crop, and exposure. The edited region is limited to the figures and the mist immediately around them.\n\nAttachment 1 is the matching A page and the sole edit target. Attachment 2 is page 1, art style only. The subsequent attachments are identity or location references; keep the same character design as the reference. The same painting must survive outside the requested changes. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p03a.png",
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_crowd_mochi.webp"
+      ],
+      "finishing": "Normalized 3:4 output and preserved the matching A pixels outside the intended edited motifs."
+    },
+    {
+      "key": "sb_p04",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe crown devours flavor. From the original painting (attachment 1), keep the glowing violet-gold Flavor Crown, First Tree, city and every ribbon carrying memories of feasts, families and laughter. Change EVERY person standing on the street into a round soft dough dumpling, ordinary mochi townsfolk only. Each is a pale pastel blob with tiny eyes and stubby feet, strictly no human hair, limbs, outfit, hats, aprons, or accessories. Six faded mochi in the front visible at matching positions and smaller faded mochi throughout the street. Human family faces may appear only as blurred memories INSIDE the ribbons, never in the street. Keep the same character design as the mochi reference, attachment 3. Attachment 2 is page 1 for painting medium only; do not copy the townspeople depicted in it. Attachments 4 and 5 show the tree and city. No playable heroes, no writing anywhere. Preserve the clean lower 15% and opaque 3:4 art.",
+      "references": [
+        "assets/incoming/storybook98/sb_p04.png",
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_crowd_mochi.webp",
+        "assets/art/story/cs_s00_far_tree.webp",
+        "assets/art/story/cs_s00_far_city.webp"
+      ],
+      "draftEditTargetSha256": "5b28a3a7b59215009c71fe17579aee44fb9ed646798f4ace0d0fb468106dc200",
+      "draftPrompt": {
+        "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe crown devours flavor. The crown floats on the First Tree and glows violet and gold. Colorful ribbons of light lift from every house toward the crown. Within the ribbons are small, soft painted vignettes of a feast, families and laughter, memories embodied as light. Below, ordinary mochi townsfolk blanch to pale colors. No writing in the ribbons; show memories only as pictures.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+        "references": [
+          "assets/incoming/storybook98/sb_p01.png",
+          "assets/art/story/cs_pup_crowd_mochi.webp",
+          "assets/art/story/cs_s00_far_city.webp",
+          "assets/art/story/cs_s00_far_tree.webp"
+        ]
+      }
+    },
+    {
+      "key": "sb_p05a",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nHunger comes alive, asleep. Dark burgundy sky, smoky and desaturated to match this stage of the book. The floating GOLD FLAVOR CROWN ALONE is directly at the center, like a small empty circlet of golden leaves, with no head, human body, wearer, throne, tree or pedestal. The Great Hunger is the only living presence: a colossal undefined dusky plum cloud towering immediately behind the floating crown, the reference's vague phantom with many eyes and a big mouth. Every eye is entirely CLOSED, visible as very faint closed crescent eyelid folds, and the mouth is closed. The shadow has no arms or legs and is not a person. First attachment: page 1 paint texture and soft lighting ONLY. Second attachment: Great Hunger identity, keep the same character design as the reference except CLOSED eyes. Dark atmospheric painting, bottom 15% plain burgundy-to-warm haze. No people, no heroes, no text. Keep the stationary crown and broad smoke silhouette distinct for the edit.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_s12_chr_hunger.webp"
+      ]
+    },
+    {
+      "key": "sb_p05b",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nsame image, same composition and camera, change only: awaken The Great Hunger. Open AT LEAST SIX SMALL DISTINCT PINK-RED GLOWING EYES distributed across the existing top half smoke tendrils. Place the eyes among the existing crescent folds, two within the upper-left curls, two around the central smoke face, and two within the upper-right curls. Keep them small and dim, with soft rose edges; this unmistakably many-eyed creature does not have a single normal pair of eyes. Open the preexisting mouth above and right of the floating crown a little, showing dark empty smoke inside; no blood or graphic detail. No other changes whatsoever. Keep the exact crown, palette, contour, crop, original smoke/tendril positions, burgundy background and quiet lower 15%. First reference is the sole 5A edit target, second is book style only, third is monster identity (keep the same character design as the reference). No people, no playable heroes, no text.",
+      "references": [
+        "assets/incoming/storybook98/sb_p05a.png",
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_s12_chr_hunger.webp"
+      ],
+      "finishing": "Normalized 3:4 output and preserved the matching A pixels outside the intended edited motifs."
+    },
+    {
+      "key": "sb_p06",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nHundreds of years later. A pale gray field. The leafless First Tree stands on a hill with the Hunger’s dark purple roots climbing its trunk. Distant abandoned houses, faded and desaturated. Lonely atmosphere, with the tiniest glimmer of golden light at the bottom of the tree. Any roots here are only botanical growth; the monster itself is off-page.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_s00_far_tree.webp",
+        "assets/art/story/cs_s00_far_city.webp"
+      ]
+    },
+    {
+      "key": "sb_p07a",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe sleeping seed. Underground between the roots of the First Tree, in a warm orange-brown chamber of roots, a small Heart Seed sleeps in a root hollow. Its pink light is barely visible. Center the seed and surround it with a stable, clearly defined nest of roots. The seed and its future glow are within the middle half of the painting; keep the distant roots and bottom 15% simple. Leave the optional Ruby cameo out.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_seed_wake.webp",
+        "assets/art/story/cs_s00_far_tree.webp"
+      ]
+    },
+    {
+      "key": "sb_p07b",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nsame image, same composition and camera, change only: the identical Heart Seed awakens and glows with bright pink-gold light, illuminating the roots immediately around it. Do not change the position, size or silhouette of the seed, the root shapes, frame, foreground or distant roots; add only localized watercolor light. The root geometry remains pixel-aligned.\n\nAttachment 1 is the matching A page and the sole edit target. Attachment 2 is page 1, art style only. The subsequent attachments are identity or location references; keep the same character design as the reference. The same painting must survive outside the requested changes. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p07a.png",
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_seed_wake.webp",
+        "assets/art/story/cs_s00_far_tree.webp"
+      ],
+      "finishing": "Retained the A page's root and seed texture while projecting the localized light from the edited image."
+    },
+    {
+      "key": "sb_p08",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nSprouts: one heart-shaped pink-gold Heart Seed floats between the massive underground roots of the First Tree, bursting into little luminous sprout leaves and rosy golden stars. In one graceful storybook hillside cutaway, the sprouts streak upward through the soil and arc into the high sky over the tiny distant rooftops of Mochitopia. Camera at a dramatic upward angle from inside the root cavern, not the street viewpoint of page 1. Absolutely no people, no mochi, no faces, no crowds and no playable characters whatsoever. The only subjects are the Heart Seed, flying sprouts, roots, sky, and miniature distant rooftops. Keep the same Heart Seed design as attachment 2. Attachment 1 is page 1 for brushwork and paper only; attachments 3–4 are the tree and distant city. At the very bottom, quiet soft earth or root-chamber haze, no important subject. Opaque 3:4, no typography anywhere.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_pup_seed_wake.webp",
+        "assets/art/story/cs_s00_far_tree.webp",
+        "assets/art/story/cs_s00_far_city.webp"
+      ]
+    },
+    {
+      "key": "sb_p09",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThe Seedbearers. Dawn in the middle of town. Falling sprouts alight upon four human-shaped forms rendered only as soft golden backlit silhouettes. Absolutely featureless: blank faces, smooth anonymous heads, zero distinctive hairstyles, clothing detail, weapons or accessories. One form is mid-transition, half a round mochi and half a human silhouette; another already stands upright. Rings and petal sparks softly surround them. Many more light sprouts fall across the distant town. Only the four faceless silhouettes, with no playable heroes or character likenesses.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/story/cs_s00_far_city.webp"
+      ]
+    },
+    {
+      "key": "sb_p10",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nRuby greets the Keeper. Close view of Ruby floating in the foreground, looking straight at the reader, smiling broadly. One hand waves, the other cradles the glowing Heart Seed. The warmly blurred root chamber behind has floating tiny light sprouts. Ruby is a round pomegranate-pink jam spirit, with the reference’s single small pomegranate gemstone atop the head and checkered apron. Ruby has no strawberry seeds. The Heart Seed is rose-gold and heart-shaped.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Opaque story page, 3:4, watercolor grain, quiet lower 15%. No playable heroes, no recognizable hero gear. Absolutely no writing, numbers, signatures, or watermarks.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png",
+        "assets/art/mascot/ruby_talk_proud.webp",
+        "assets/art/story/cs_pup_seed_wake.webp"
+      ]
+    },
+    {
+      "key": "sb_paper",
+      "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame\n\nThis output is a square warm cream PAPER TEXTURE, a book UI asset sampled from the paper stock of the style-reference page. It is one continuous square tile, with quiet even illumination, very subtle paper grain and extremely faint watercolor stains. All four sides connect seamlessly when the square repeats in a 2 by 2 grid. Opaque, on-tone, no focal subject, no edge, border, decorative pattern, gradients to corners, shadows, lettering, or illustration.\n\nAttachment 1 is finished page 1, for medium, brushwork, color palette and book continuity only. Subsequent attachments, if any, supply character designs or places. Keep the same character design as the reference. Any portrait story composition instructions apply to illustration pages; follow the UI asset shape and alpha explicitly.",
+      "references": [
+        "assets/incoming/storybook98/sb_p01.png"
+      ],
+      "finishing": "Matched opposite pixel strips for a seamless square tile."
+    }
+  ]
+}

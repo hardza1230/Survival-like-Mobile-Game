@@ -1,0 +1,177 @@
+[
+  {
+    "key": "sb_divider",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "transparentAlpha": true
+  },
+  {
+    "key": "sb_dropcap_bg",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "transparentAlpha": true,
+    "transparentCenter": true
+  },
+  {
+    "key": "sb_frame",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "transparentAlpha": true,
+    "transparentCenter": true,
+    "nineSlicePass": true
+  },
+  {
+    "key": "sb_p01",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p02",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p03a",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p03b",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "pairOf": "sb_p03a",
+    "changedPixelPct": 37.185,
+    "changedAbove12Pct": 29.164,
+    "changedOutsideEditPct": 0,
+    "changedBottom15Pct": 0,
+    "alignmentPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p04",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p05a",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p05b",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "pairOf": "sb_p05a",
+    "changedPixelPct": 4.909,
+    "changedAbove12Pct": 2.194,
+    "changedOutsideEditPct": 0,
+    "changedBottom15Pct": 0,
+    "alignmentPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p06",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p07a",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p07b",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "pairOf": "sb_p07a",
+    "changedPixelPct": 25.041,
+    "changedAbove12Pct": 19.568,
+    "changedOutsideEditPct": 0,
+    "changedBottom15Pct": 0,
+    "alignmentPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p08",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p09",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_p10",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "calmBottom15PctCheck": "visual"
+  },
+  {
+    "key": "sb_paper",
+    "passed": true,
+    "sizePass": true,
+    "noText": true,
+    "noTextCheck": "visual",
+    "alphaPass": true,
+    "tileable": true,
+    "maxOppositeEdgeChannelDelta": 0
+  }
+]
