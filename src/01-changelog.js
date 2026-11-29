@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.55',date:'2026-11-29',title:'Sesame tutorial kit fix',items:['Sesame uses the rune kit in the tutorial']},
   {v:'8.3.54',date:'2026-11-29',title:'Support heroes',items:['After clearing C1-2 you can bring a Support hero: it gives a small style bonus and jumps in with a mini Unique every 25 seconds','Pick or change your Support on the stage screen']},
   {v:'8.3.53',date:'2026-11-29',title:'Hold and swipe moments fixed',items:['The Seed now sits in the middle of the spotlight, with a progress ring around it while you hold','Swiping stretches the Seed with your finger before it launches']},
   {v:'8.3.52',date:'2026-11-29',title:'Cinematic opening polish',items:['Stronger scene changes with a quick zoom and flash','The camera now pushes in on the key moment of each scene','Hold and swipe moments are clearer with a spotlight and big HOLD / SWIPE UP prompts']},
