@@ -14,3 +14,8 @@ assert(s.includes('  mcBookPage(mc,sh,i,{W,H,add,tw,at,red,dur}){')&&s.includes(
 assert(s.includes("if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k));"),'book UI loaded with the scene');
 assert(s.includes('/^(cs_|cs61_|vfx_cs61_|sb_)/'),'book textures dropped after playing');
 console.log('storybook98 art ok');
+// v8.3.47 owner: picture edges blend into the paper on every page (soft watercolor bitmap mask, canvas fallback keeps the old fade)
+assert(s.includes('  mcSoftMask(w,h){')&&s.includes('const soft=this.mcSoftMask?.(Math.round(iw),Math.round(ih));')&&s.includes('new Phaser.Display.Masks.BitmapMask(this,mi)'),'soft edge mask');
+assert(s.includes("if(this.game?.renderer?.type!==Phaser.WEBGL||!(w>8&&h>8))return null;"),'WebGL only, geometry mask fallback');
+assert(s.includes('ky:H-m-26'),'page label at the bottom, not on the divider');
+console.log('storybook soft edges ok');

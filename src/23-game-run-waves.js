@@ -577,17 +577,27 @@
     const wide=W>H,m=Math.round(Math.min(W,H)*.045),paper=add(this.add.tileSprite(0,0,W,H,'sb_paper').setOrigin(0));
     let ix,iy,iw,ih; if(wide){ ih=H-m*2-12; iw=Math.min(ih*.75,W*.5); ix=m+10; iy=m+6; } else { iw=W-m*2-12; ih=Math.min(iw*4/3,H*.6); ix=(W-iw)/2; iy=m+Math.round(H*.035); }
     const fit=(k)=>{ const im=add(this.add.image(ix+iw/2,iy+ih/2,k)); const s=Math.max(iw/im.width,ih/im.height); im.setScale(s); return [im,s]; };
-    const msk=this.make.graphics({x:0,y:0,add:false}); msk.fillStyle(0xffffff).fillRect(ix,iy,iw,ih); const mask=msk.createGeometryMask(); mc.objs.push(msk);
+    const soft=this.mcSoftMask?.(Math.round(iw),Math.round(ih)); let mask;   /* v8.3.47 เจ้าของ: ขอบภาพไม่กลืนกับหนังสือ → ขอบนุ่มแบบสีน้ำ จางลงเนื้อกระดาษจริงทั้ง 4 ด้าน (WebGL bitmap mask) */
+    if(soft){ const mi=this.make.image({x:ix+iw/2,y:iy+ih/2,key:soft,add:false}); mask=new Phaser.Display.Masks.BitmapMask(this,mi); mc.objs.push(mi); }
+    else { const msk=this.make.graphics({x:0,y:0,add:false}); msk.fillStyle(0xffffff).fillRect(ix,iy,iw,ih); mask=msk.createGeometryMask(); mc.objs.push(msk); }
     const [a,sa]=fit(sh.page); a.setMask(mask); if(!red)tw({targets:a,scale:sa*1.045,duration:dur,ease:'Sine.inOut'});
     if(sh.pageB&&this.realTex?.(sh.pageB)){ const [b,sb]=fit(sh.pageB); b.setMask(mask).setAlpha(0); if(red)b.setAlpha(1); else { tw({targets:b,scale:sb*1.045,duration:dur,ease:'Sine.inOut'}); at(sh.pageAt||1500,()=>{ if(b.active)tw({targets:b,alpha:1,duration:2200,ease:'Sine.inOut'}); }); } }
-    const pc=0xf6e7c8,fd=add(this.add.graphics()); fd.fillGradientStyle(pc,pc,pc,pc,0,0,1,1); fd.fillRect(ix,iy+ih*.8,iw,ih*.2+1);   // ขอบล่างภาพจางลงกระดาษ
-    const ed=add(this.add.graphics()); ed.fillGradientStyle(pc,pc,pc,pc,.55,.55,0,0); ed.fillRect(ix,iy,iw,10);
+    if(!soft){ const pc=0xf6e7c8,fd=add(this.add.graphics()); fd.fillGradientStyle(pc,pc,pc,pc,0,0,1,1); fd.fillRect(ix,iy+ih*.8,iw,ih*.2+1); }   // Canvas: ขอบล่างภาพจางลงกระดาษ (สำรอง)
     let ty; if(wide){ ty=iy+ih*.3; } else { ty=iy+ih+8; if(this.realTex?.('sb_divider')){ const dv=add(this.add.image(W/2,ty+8,'sb_divider')); dv.setScale(Math.min(1,(W*.62)/dv.width)); } ty+=26; }
     const tx0=wide?ix+iw+28:m+18,tw0=wide?W-tx0-m-18:W-tx0*2,cap=String(sh.cap||''),q=cap.match(/^[“"']?/)[0],first=cap.slice(q.length,q.length+1),rest=cap.slice(q.length+1),fs=wide?14:W<380?15:16,ds=Math.round(fs*3.1);
     if(first&&this.realTex?.('sb_dropcap_bg')){ const db=add(this.add.image(tx0+ds/2,ty+ds/2,'sb_dropcap_bg').setDisplaySize(ds,ds)); const dl=add(this.add.text(tx0+ds/2,ty+ds/2,first,{fontFamily:'Georgia, "Times New Roman", serif',fontStyle:'bold',fontSize:Math.round(ds*.52)+'px',color:'#8a3a3a'}).setOrigin(.5)); if(!red){ [db,dl].forEach(o=>o.setAlpha(0)); tw({targets:[db,dl],alpha:1,duration:500,delay:200}); } }
     if(this.realTex?.('sb_frame')){ if(this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL)add(this.add.nineslice(W/2,H/2,'sb_frame',null,W*2,H*2,136,136,98,98).setScale(.5)); else add(this.add.image(W/2,H/2,'sb_frame').setDisplaySize(W,H)); }
-    return {x:tx0+ds+10,y:ty+2,w:tw0-ds-10,fs,kx:W/2,ky:wide?iy+ih*.3-22:Math.min(H-24,ty-14),rest:(q?q:'')+rest};
+    return {x:tx0+ds+10,y:ty+2,w:tw0-ds-10,fs,kx:wide?tx0+tw0/2:W/2,ky:H-m-26,rest:(q?q:'')+rest};   // ป้ายหน้าไปล่างสุด (ไม่ทับเส้นคั่น)
   }
+  /* v8.3.47 หน้ากากขอบนุ่มสีน้ำ (สร้างครั้งเดียวต่อขนาด) · กลางทึบ ขอบจาง 9–12% · ล่างจาง 26% · ขอบหยักนุ่มแบบสีน้ำซึม */
+  mcSoftMask(w,h){ if(this.game?.renderer?.type!==Phaser.WEBGL||!(w>8&&h>8))return null; const key='_sbmask_'+w+'x'+h; if(this.textures.exists(key))return key;
+    const t=this.textures.createCanvas(key,w,h); if(!t)return null; const c=t.getContext(); c.fillStyle='#fff'; c.fillRect(0,0,w,h); c.globalCompositeOperation='destination-out';
+    const edge=(x0,y0,x1,y1,rx,ry,rw,rh)=>{ const g=c.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.35,'rgba(0,0,0,.55)'); g.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=g; c.fillRect(rx,ry,rw,rh); };
+    const fx=Math.round(w*.11),ft=Math.round(h*.09),fb=Math.round(h*.26);
+    edge(0,0,fx,0,0,0,fx,h); edge(w,0,w-fx,0,w-fx,0,fx,h); edge(0,0,0,ft,0,0,w,ft); edge(0,h,0,h-fb,0,h-fb,w,fb);
+    let sd=7; const rnd=()=>{ sd=(sd*9301+49297)%233280; return sd/233280; };
+    for(let k=0;k<70;k++){ const side=k%4,r=(side<2?fx:side===2?ft:fb)*(.35+rnd()*.55),px=side===0?rnd()*fx*.5:side===1?w-rnd()*fx*.5:rnd()*w,py=side===2?rnd()*ft*.5:side===3?h-rnd()*fb*.4:rnd()*h,g=c.createRadialGradient(px,py,0,px,py,r); g.addColorStop(0,'rgba(0,0,0,.5)'); g.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=g; c.fillRect(px-r,py-r,r*2,r*2); }
+    c.globalCompositeOperation='source-over'; t.refresh(); return key; }
   mcPageTurn(mc,i,{W,H,add,tw}){ if(i>0)try{ Sfx.playFile?.('sfx_ui_page_flip',.45); }catch(e){}   // พลิกหน้า: แผ่นกระดาษเก่าพับจากขวาไปซ้าย + เงา
     const sh=add(this.add.rectangle(0,0,W,H,0x2a1a10,.35).setOrigin(0)); tw({targets:sh,alpha:0,duration:700,ease:'Sine.out'});
     if(i>0){ const pg=add(this.add.tileSprite(W,0,W,H,'sb_paper').setOrigin(1,0)); tw({targets:pg,scaleX:0,duration:620,ease:'Sine.in',onComplete:()=>{ if(pg.active)pg.setVisible(false); }}); }
