@@ -498,7 +498,8 @@
   /* v7.9.60 Ruby: กรอบดำขอบขาว + รูปมาสคอต (ภาพ mascot_ruby ถ้ามี ไม่งั้นวาดโมจิชั่วคราว) + ป้ายชื่อ · [คำ] = สีทอง/เขียวสลับ · คิวทีละข้อความ */
   /* v8.0.2 ใบ 45 Motion Comic: เล่นฉากเรื่องราวแบบเลเยอร์ (ฉาก far/mid/fg ขยับ zoom/pan + หุ่น + FX) บน storyLayer · โหลดภาพทีละฉาก เล่นจบลบ texture cs_ · ภาพไม่มา = คืน false ให้ใช้ของเดิม */
   mcScene(id){const m=/^b(\d{2})$/.exec(id||'');const P=typeof mcPlain==='function'?mcPlain:x=>x;return P(m?bossMotionScene(Number(m[1]),!!(this._mc61Off&&this._mc61Off[id])):(typeof MOTION_COMICS!=='undefined'?MOTION_COMICS[id]||null:null));}
-  mcKeys(sc){ const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
+  mcKeys(sc,o={}){ if(sc.scroll&&sc.scrollLayers&&!o.noLayers){ const s=new Set(['sb_paper']); for(const p of sc.scroll){ (p.ly||[]).forEach(l=>s.add(l[0])); (p.fx||[]).forEach(f=>s.add(f[0])); } return [...s]; }   // v8.3.50 ใบ 99: ปัดอ่านแบบแยกชั้น โหลดเฉพาะชั้น (ไม่มา = โหลดชุดหนังสือ/cine)
+    const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
   mcSeen(id){ return !!((Save.data||{}).mcSeen||{})[id]; }
   mcStory(){ return !this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._inTutorial&&!this._pinnacleRun; }
   mcGate(id,cont){ const d=Save.data||{}; if(!id||!this.mcScene(id)||!this.add||!this.storyLayer||d.settings?.noRuby||this.mcSeen(id)||(this._mcFail||{})[id])return false;
@@ -517,7 +518,7 @@
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
     mc.finish=finish; this._finishStoryCutscene=p=>this.mcTap(mc,p);
     to=this.time.delayedCall(12000,()=>{ if(!mc.ready)finish(false); });
-    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.scroll&&!mc.red&&this.scrollStoryReady?.(mc.sc))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
+    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.scrollLayers&&!mc._noLayers){ mc._noLayers=true; drop(); keys=this.mcKeys(mc.sc,{noLayers:true}); go(); return; } if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.scroll&&!mc.red&&(this.scrollLayersReady?.(mc.sc)||this.scrollStoryReady?.(mc.sc)))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
     go();
   }
   mcTap(mc,p){ if(mc.done)return; if(!mc.ready){ if(Date.now()-(mc.t0||0)<2500)return; mc.finish(false); return; }   /* v8.2.1 owner 🐞: a tap right as the story opened (still loading) skipped the hero rescue scene → loading ignores taps for 2.5 s */ const s=mc.skip;
@@ -603,6 +604,7 @@
     if(i>0){ const pg=add(this.add.tileSprite(W,0,W,H,'sb_paper').setOrigin(1,0)); tw({targets:pg,scaleX:0,duration:620,ease:'Sine.in',onComplete:()=>{ if(pg.active)pg.setVisible(false); }}); }
   }
   /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (เว็บตูน + immersive web) · ปัดเลื่อนแนวตั้ง ภาพขยับตามนิ้ว · ช่องโผล่ · พารัลแลกซ์ · ภาพคู่ A→B ตามตำแหน่งเลื่อน · บอลลูน/คำเสียง · กดค้าง/ปัดขึ้น 2 จังหวะ · สั่น · เลื่อนอัตโนมัติ · Skip */
+  scrollLayersReady(sc){ return !!sc.scrollLayers&&(sc.scroll||[]).every(p=>(p.ly||[]).length&&p.ly.every(l=>this.realTex?.(l[0]))&&(p.fx||[]).every(f=>this.textures.exists(f[0]))); }
   scrollStoryReady(sc){ return (sc.scroll||[]).every(p=>this.realTex?.(p.img)&&(!p.imgB||this.realTex?.(p.imgB))); }
   scrollBuzz(ms){ try{ if(Save.data.settings?.haptics!==false)globalThis.navigator?.vibrate?.(ms); }catch(e){} }
   scrollStory(mc){ this.mcClearShot(mc); const W=this.W,H=this.H,L=mc.layer,list=mc.sc.scroll,F='NunitoUI, sans-serif',SF='Georgia, "Times New Roman", serif';
@@ -613,8 +615,14 @@
     root.add(this.add.text(W/2,Math.round(H*.09)+28,'Swipe up to read  ↑',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#9a6a3a'}).setOrigin(.5));
     for(const d of list){ const ph=Math.round(pw*(d.r||1)),P={d,y,ph,objs:[],shown:false,popped:false,sfx:false,done:!d.act};
       const sh=this.add.rectangle(px+4,y+6,pw,ph,0x3a2416,.18).setOrigin(0); const mk=(k)=>{ const im=this.add.image(px,y,k).setOrigin(0); const s=Math.max(pw/im.width,(ph*1.18)/im.height); im.setScale(s); im._s=s; return im; };
-      const a=mk(d.img),b=d.imgB?mk(d.imgB):null; if(b)b.setAlpha(0); const fr=this.add.graphics(); fr.lineStyle(3,0x3a2416,.9).strokeRect(px,y,pw,ph); fr.lineStyle(1,0xfff3dc,.5).strokeRect(px+3,y+3,pw-6,ph-6);
-      root.add([sh,a,...(b?[b]:[]),fr]); P.a=a; P.b=b; P.fr=fr; P.sh=sh;
+      const lay=ss.lay=ss.lay??this.scrollLayersReady(mc.sc); let a=null,b=null;
+      if(lay){ const s=pw/720,mg=this.make.graphics({x:0,y:0,add:false}); mg.fillStyle(0xffffff).fillRect(px,y,pw,ph); const mask=mg.createGeometryMask(); P.mg=mg; P.s=s; P.L=[]; mc.objs.push(mg);
+        const by=k=>(typeof SS99_BOX!=='undefined'&&SS99_BOX[k])||[0,0,720,960];
+        d.ly.forEach((l,i)=>{ const [k,par,mode]=l,bx=by(k),im=this.add.image(0,0,k).setOrigin(0).setScale(s).setMask(mask).setAlpha(0); root.add(im); P.L.push({im,k,par,mode:mode||'base',bx,a:i?0:1,dx:0,dy:0,sc:1,pairK:0,i}); });
+        P.L.forEach((q,i)=>{ if(/^(swap|over|hold|timed|bub2)$/.test(q.mode)){ q.pair=true; q.base=P.L[i-1]; } }); P.FX=[]; P.mask=mask; }
+      else { a=mk(d.img); b=d.imgB?mk(d.imgB):null; if(b)b.setAlpha(0); }
+      const fr=this.add.graphics(); fr.lineStyle(3,0x3a2416,.9).strokeRect(px,y,pw,ph); fr.lineStyle(1,0xfff3dc,.5).strokeRect(px+3,y+3,pw-6,ph-6);
+      root.add([sh,...(a?[a]:[]),...(b?[b]:[]),fr]); P.a=a; P.b=b; P.fr=fr; P.sh=sh; if(lay)root.moveDown?.(sh);
       if(d.cap){ const t=this.add.text(0,0,d.cap,{fontFamily:SF,fontSize:(W<380?14:15)+'px',color:'#3b2a1e',wordWrap:{width:pw*.62},lineSpacing:3}); const bx=d.capB?px+pw-t.width-26:px+10,by=d.capB?y+ph-t.height-26:y+10,box=this.add.graphics(); box.fillStyle(0xfff4dc,.95).fillRect(bx,by,t.width+16,t.height+12); box.lineStyle(2,0x3a2416,.9).strokeRect(bx,by,t.width+16,t.height+12); t.setPosition(bx+8,by+6); root.add([box,t]); P.cap=[box,t]; }
       if(d.bub){ P.bub=d.bub.map((q,k)=>{ const t=this.add.text(0,0,q[1],{fontFamily:F,fontStyle:'bold',fontSize:(W<380?14:15)+'px',color:'#2a1a12',align:'center',wordWrap:{width:pw*.56}}),bw=t.width+24,bh=t.height+(q[0]?30:18),cx=q[2]==='r'?px+pw-bw/2-14:q[2]==='c'?px+pw/2:px+bw/2+14,cy=y+ph*(q[3]??(.18+k*.22)),g=this.add.graphics();
           g.fillStyle(0xffffff,1).fillRoundedRect(-bw/2,-bh/2,bw,bh,16); g.lineStyle(2.5,0x2a1a12,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,16); g.fillStyle(0xffffff,1).fillTriangle(-10,bh/2-2,10,bh/2-2,q[2]==='r'?14:-14,bh/2+16); g.lineStyle(2.5,0x2a1a12,1).lineBetween(-10,bh/2,q[2]==='r'?14:-14,bh/2+16).lineBetween(10,bh/2,q[2]==='r'?14:-14,bh/2+16);
@@ -637,25 +645,44 @@
     const ev=this.time.addEvent({delay:16,loop:true,callback:()=>this.scrollStoryTick(mc)}); mc.ev.push(ev);
     const fin=mc.finish; mc.finish=seen=>{ ss.done=true; ss.off?.(); fin(seen); };
   }
-  scrollStoryTick(mc){ const ss=mc.scrollS; if(!ss||ss.done||mc.done)return; const W=this.W,H=this.H,now=Date.now(),dt=Math.min(.05,(now-ss.last)/1000); ss.last=now;
+  scrollStoryTick(mc){ const ss=mc.scrollS; if(!ss||ss.done||mc.done)return; const W=this.W,H=this.H,now=Date.now(),dt=Math.min(.05,(now-ss.last)/1000); ss.last=now; const px=(W-Math.min(W-24,560))/2;
     if(!ss.drag&&!ss.lock){ if(ss.auto)ss.v=Math.max(ss.v,110); ss.y=Phaser.Math.Clamp(ss.y+ss.v*dt,0,ss.max); ss.v*=ss.auto?1:Math.pow(.05,dt); if(Math.abs(ss.v)<4&&!ss.auto)ss.v=0; }
     ss.root.y=-ss.y;
     for(const P of ss.panels){ const top=P.y-ss.y,mid=top+P.ph/2,vis=Phaser.Math.Clamp((H*.98-top)/(H*.32),0,1);
-      const al=vis; [P.a,P.fr,P.sh].forEach(o=>o.setAlpha(o===P.sh?al*.18:al)); if(P.cap)P.cap.forEach(o=>o.setAlpha(al));
-      const par=(mid-H/2)*.12,s=P.a._s,cropH=P.ph/s,base=(P.a.height-cropH)/2,cy=Phaser.Math.Clamp(base+par/s,0,P.a.height-cropH),cw=Math.min(P.a.width,(this.W>0?(Math.min(W-24,560))/s:P.a.width)),cx=(P.a.width-cw)/2;
-      for(const im of [P.a,P.b]){ if(!im)continue; im.setCrop(cx,cy,cw,cropH); im.setPosition(Math.round((W-Math.min(W-24,560))/2-cx*s),Math.round(P.y-cy*s)); }
+      const al=vis; [P.a,P.fr,P.sh].forEach(o=>o&&o.setAlpha(o===P.sh?al*.18:al)); if(P.cap)P.cap.forEach(o=>o.setAlpha(al));
+      if(P.L){ const near=top<H+40&&top+P.ph>-40; P.mg.y=-ss.y; if(!P.rev&&vis>.35)this.scrollLayersReveal(mc,P);
+        for(const q of P.L){ q.im.setVisible(near); if(!near)continue; const s=P.s,ct=P.y+(P.ph-960*s)/2,off=(mid-H/2)*-q.par,sc=q.sc;
+          q.im.setScale(s*sc).setPosition(Math.round(px+q.bx[0]*s+q.dx+(1-sc)*q.bx[2]*s/2),Math.round(ct+q.bx[1]*s+off+q.dy+(1-sc)*q.bx[3]*s/2));
+          if(q.pair){ if(q.mode==='swap'||q.mode==='over')q.pairK=Phaser.Math.Clamp((H*.6-top)/(P.ph*.7),0,1); q.im.setAlpha(q.pairK*al); if(q.base&&q.mode!=='over'&&q.mode!=='hold')q.base._hide=q.pairK; }
+          else q.im.setAlpha(q.a*al*(1-(q._hide||0))); }
+        for(const f of P.FX){ if(!f.sp.active)continue; const s=P.s,ct=P.y+(P.ph-960*s)/2; f.sp.setVisible(near).setPosition(px+f.x*s,ct+f.y*s+(mid-H/2)*-.16+(f.dy||0)); f.sp.setAlpha((f.a??1)*al); }
+        if(P.fxQ&&!P.fxPair){ const sw=P.L.find(q=>q.mode==='swap'); if(sw&&sw.pairK>.25){ P.fxPair=true; P.fxQ.filter(f=>f[4]==='pair').forEach(f=>this.scrollFx(mc,P,f)); } }
+        }
+      if(P.a){ const par=(mid-H/2)*.12,s=P.a._s,cropH=P.ph/s,base=(P.a.height-cropH)/2,cy=Phaser.Math.Clamp(base+par/s,0,P.a.height-cropH),cw=Math.min(P.a.width,(this.W>0?(Math.min(W-24,560))/s:P.a.width)),cx=(P.a.width-cw)/2;
+      for(const im of [P.a,P.b]){ if(!im)continue; im.setCrop(cx,cy,cw,cropH); im.setPosition(Math.round((W-Math.min(W-24,560))/2-cx*s),Math.round(P.y-cy*s)); } }
       if(P.b&&!P.d.act){ const k=Phaser.Math.Clamp((H*.62-top)/(P.ph*.7),0,1); P.b.setAlpha(k*al); }
-      if(!P.popped&&mid<H*.72&&vis>.6){ P.popped=true; (P.bub||[]).forEach((c,k)=>this.tweens.add({targets:c,scale:1,duration:320,delay:180+k*650,ease:'Back.easeOut'})); }
+      if(!P.popped&&mid<H*.72&&vis>.6){ P.popped=true; (P.bub||[]).forEach((c,k)=>this.tweens.add({targets:c,scale:1,duration:320,delay:(P.L?900:180)+k*(P.L?1400:650),ease:'Back.easeOut',onStart:()=>{ if(k===1&&P.L){ const q=P.L.find(z=>z.mode==='bub2'); if(q)this.tweens.add({targets:q,pairK:1,duration:500}); } }})); }
       if(P.sfxT&&!P.sfx&&mid<H*.6){ P.sfx=true; this.tweens.add({targets:P.sfxT,scale:1.15,duration:160,ease:'Back.easeOut',onComplete:()=>this.tweens.add({targets:P.sfxT,scale:1,duration:120})}); this.uiCam?.shake?.(260,.006); this.scrollBuzz(P.d.buzz||30); try{ Sfx.orderCue?.('pow_'+String(P.sfxT.text).toLowerCase().replace(/[^a-z]/g,''),.35,.12); }catch(e){} }
       if(P.d.act&&!P.done&&!ss.lock&&mid<H*.52){ ss.lock=P; ss.v=0; ss.auto=false; ss.btns[1].t.setText('Auto ▶'); ss.y=Phaser.Math.Clamp(P.y+P.ph/2-H*.5,0,ss.max); ss.promptT.setText(P.d.act==='hold'?'Hold to wake the Seed':'Swipe up to send the sprouts ↑'); this.tweens.add({targets:ss.prompt,alpha:1,duration:300}); ss.holdK=0; } }
-    if(ss.lock&&ss.lock.d.act==='hold'){ const P=ss.lock; ss.holdK=Phaser.Math.Clamp((ss.holdK||0)+(ss.hold?dt/1.2:-dt*.8),0,1); if(P.b)P.b.setAlpha(ss.holdK); ss.ring.clear(); ss.ring.lineStyle(5,0xffd6e8,1).beginPath(); ss.ring.arc(0,-46,22,-Math.PI/2,-Math.PI/2+Math.PI*2*ss.holdK); ss.ring.strokePath(); if(ss.hold&&Math.random()<.15)this.scrollBuzz(8); if(ss.holdK>=1)this.scrollStoryAct(mc,P); }
+    if(ss.lock&&ss.lock.d.act==='hold'){ const P=ss.lock; ss.holdK=Phaser.Math.Clamp((ss.holdK||0)+(ss.hold?dt/1.2:-dt*.8),0,1); if(P.b)P.b.setAlpha(ss.holdK); if(P.L){ const q=P.L.find(z=>z.mode==='hold'); if(q)q.pairK=ss.holdK; } ss.ring.clear(); ss.ring.lineStyle(5,0xffd6e8,1).beginPath(); ss.ring.arc(0,-46,22,-Math.PI/2,-Math.PI/2+Math.PI*2*ss.holdK); ss.ring.strokePath(); if(ss.hold&&Math.random()<.15)this.scrollBuzz(8); if(ss.holdK>=1)this.scrollStoryAct(mc,P); }
     else if(ss.ring)ss.ring.clear();
     const sp=1+Math.min(6,Math.abs(ss.v)/120); for(const m of ss.motes){ m.y-=m._v*sp*60*dt*(ss.v>=0?1:-1); if(m.y<-4)m.y=H+4; if(m.y>H+4)m.y=-4; }
     ss.end=ss.y>=ss.max-4&&!ss.lock; }
   scrollStoryAct(mc,P){ const ss=mc.scrollS; if(!ss||P.done)return; P.done=true; ss.lock=null; ss.hold=0; ss.drag=null; this.tweens.add({targets:ss.prompt,alpha:0,duration:250}); const W=this.W,H=this.H;
-    if(P.b)this.tweens.add({targets:P.b,alpha:1,duration:300}); const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.7).setOrigin(0); ss.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz(P.d.act==='hold'?[20,40,60]:50); Sfx.orderCue?.('story_title',.3,1);
+    if(P.b)this.tweens.add({targets:P.b,alpha:1,duration:300}); if(P.L){ const q=P.L.find(z=>z.mode==='hold'); if(q)q.pairK=1; (P.fxQ||[]).filter(f=>f[4]==='act').forEach(f=>this.scrollFx(mc,P,f)); } const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.7).setOrigin(0); ss.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz(P.d.act==='hold'?[20,40,60]:50); Sfx.orderCue?.('story_title',.3,1);
     if(P.d.act==='swipe')for(let j=0;j<16;j++){ const s=this.add.circle(W/2,H*.5,3+Math.random()*3,j%2?0xffd27a:0xffb6d5,1).setBlendMode(Phaser.BlendModes.ADD); ss.ov.add(s); const a=-Math.PI/2+(Math.random()-.5)*2.2,r=H*(.4+Math.random()*.4); this.tweens.add({targets:s,x:W/2+Math.cos(a)*r,y:H*.5+Math.sin(a)*r,alpha:0,duration:900+Math.random()*500,ease:'Quad.easeOut',onComplete:()=>s.destroy()}); }
     ss.v=260; }
+  /* v8.3.50 ใบ 99: ชั้นภาพค่อย ๆ ปรากฏทีละชั้น (ฉากหลัง → กลาง → ตัวละคร → หน้า) แล้ว VFX ค่อย ๆ ก่อตัว */
+  scrollLayersReveal(mc,P){ P.rev=true; let n=0; for(const q of P.L){ if(q.pair)continue; const i=n++; if(!i){ q.a=1; continue; }
+      const m=q.mode; if(m==='rise')q.dy=34; else if(m==='slide-r')q.dx=60; else if(m==='slide-l')q.dx=-60; else if(m==='grow')q.sc=.86; else if(m==='creep')q.dy=110;
+      this.tweens.add({targets:q,a:1,dx:0,dy:0,sc:1,duration:m==='creep'?2600:760,delay:220+i*340,ease:m==='grow'?'Back.easeOut':'Sine.easeOut'}); }
+    const t=P.L.find(z=>z.mode==='timed'); if(t)this.tweens.add({targets:t,pairK:1,duration:1300,delay:1500,ease:'Sine.inOut'});
+    P.fxQ=P.d.fx||[]; P.fxQ.filter(f=>f[4]==='show').forEach(f=>mc.ev.push(this.time.delayedCall(f[5]||0,()=>{ if(!mc.done)this.scrollFx(mc,P,f); }))); }
+  scrollFx(mc,P,f){ const [k,x,y,sc,,,loop,count]=f,fx=ASSET_FX[k]; if(!fx||!this.textures.exists(k)||mc.done)return; const s=P.s,ss=mc.scrollS,n=count||1;
+    for(let j=0;j<n;j++){ const sp=this.add.sprite(0,0,k,0).setMask(P.mask).setAlpha(0); const half=/^ssfx_/.test(k)?2:1; sp.setScale(sc*s*half); ss.root.add(sp); const rec={sp,x,y,a:0,dy:0}; P.FX.push(rec);
+      this.tweens.add({targets:rec,a:1,duration:450});
+      if(n>1){ const ang=(Math.random()-.5)*1.6; rec.x=x+(Math.random()-.5)*60; sp.setAngle(ang*40); this.tweens.add({targets:rec,dy:-260-Math.random()*160,x:x+Math.sin(ang)*260,duration:1300+Math.random()*500,delay:j*90,ease:'Quad.easeOut'}); }
+      let fr=0; const ev=this.time.addEvent({delay:1000/(fx.rate||14),loop:true,callback:()=>{ if(!sp.active||mc.done){ ev.remove(false); return; } fr++; if(fr>=fx.frames){ if(loop)fr=0; else { ev.remove(false); this.tweens.add({targets:rec,a:0,duration:500,onComplete:()=>sp.destroy()}); return; } } sp.setFrame(fr); }}); mc.ev.push(ev); } }
   scrollStoryEnd(mc,seen){ const ss=mc.scrollS; if(ss){ ss.done=true; ss.off?.(); } mc.finish(seen); }
   mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
     for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);

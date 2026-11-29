@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.49';
+const GAME_VERSION = '8.3.50';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.50',date:'2026-11-29',title:'Layered scroll-story opening',items:['The opening comic now builds each scene in layers: backgrounds, characters and effects appear one after another as you swipe']},
   {v:'8.3.49',date:'2026-11-29',title:'Scrollytelling opening prototype',items:['Prototype: the opening is now a swipe-to-read comic with moving pictures, speech bubbles and sound words','Hold to wake the Heart Seed and swipe to send its sprouts','Your chosen Seedbearer gets a glowing welcome']},
   {v:'8.3.48',date:'2026-11-29',title:'Story fixes from the novel read-through',items:['Story text fixed: why the journey starts under the pantry, Grandma in the opening, new Chapter 2 wave stories, bosses no longer call you mochi']},
   {v:'8.3.47',date:'2026-11-29',title:'Storybook pictures blend into the page',items:['Storybook pictures now fade softly into the paper on every side, like a painted book']},
@@ -2275,6 +2276,7 @@ const ASSET_IMAGES = {
 
   // v8.0.2 ใบ 45 Motion Comic (assets/art/story, menu-lazy ทีละฉาก)
   cs_s00_far_city:'assets/art/story/cs_s00_far_city.webp',
+  /* v8.3.50 ใบ 99 บทเปิดแบบปัดอ่าน ภาพแยกชั้น (menu-lazy) */ ss_p01_bg:'assets/art/scrollstory99/ss_p01_bg.webp',ss_p01_mid:'assets/art/scrollstory99/ss_p01_mid.webp',ss_p01_chr:'assets/art/scrollstory99/ss_p01_chr.webp',ss_p01_fg:'assets/art/scrollstory99/ss_p01_fg.webp',ss_p02_bg:'assets/art/scrollstory99/ss_p02_bg.webp',ss_p02_mid:'assets/art/scrollstory99/ss_p02_mid.webp',ss_p02_chr:'assets/art/scrollstory99/ss_p02_chr.webp',ss_p03_bg:'assets/art/scrollstory99/ss_p03_bg.webp',ss_p03_people:'assets/art/scrollstory99/ss_p03_people.webp',ss_p03_mochi:'assets/art/scrollstory99/ss_p03_mochi.webp',ss_p05_bg:'assets/art/scrollstory99/ss_p05_bg.webp',ss_p05_mid:'assets/art/scrollstory99/ss_p05_mid.webp',ss_p05_crown:'assets/art/scrollstory99/ss_p05_crown.webp',ss_p06_bg:'assets/art/scrollstory99/ss_p06_bg.webp',ss_p06_hunger:'assets/art/scrollstory99/ss_p06_hunger.webp',ss_p06_eyes:'assets/art/scrollstory99/ss_p06_eyes.webp',ss_p07_bg:'assets/art/scrollstory99/ss_p07_bg.webp',ss_p07_mid:'assets/art/scrollstory99/ss_p07_mid.webp',ss_p07_roots:'assets/art/scrollstory99/ss_p07_roots.webp',ss_p08_bg:'assets/art/scrollstory99/ss_p08_bg.webp',ss_p08_seed_sleep:'assets/art/scrollstory99/ss_p08_seed_sleep.webp',ss_p08_seed_wake:'assets/art/scrollstory99/ss_p08_seed_wake.webp',ss_p08_ruby:'assets/art/scrollstory99/ss_p08_ruby.webp',ss_p09_bg:'assets/art/scrollstory99/ss_p09_bg.webp',ss_p09_seed:'assets/art/scrollstory99/ss_p09_seed.webp',ss_p10_bg:'assets/art/scrollstory99/ss_p10_bg.webp',ss_p10_mochi:'assets/art/scrollstory99/ss_p10_mochi.webp',ss_p10_silhouettes:'assets/art/scrollstory99/ss_p10_silhouettes.webp',ss_p11_bg:'assets/art/scrollstory99/ss_p11_bg.webp',ss_p11_ruby_wave:'assets/art/scrollstory99/ss_p11_ruby_wave.webp',ss_p11_ruby_smile:'assets/art/scrollstory99/ss_p11_ruby_smile.webp',
   /* v8.3.46 ใบ 98 หนังสือนิทานบทเปิด (menu-lazy) */ sb_p01:'assets/art/storybook98/sb_p01.webp',sb_p02:'assets/art/storybook98/sb_p02.webp',sb_p03a:'assets/art/storybook98/sb_p03a.webp',sb_p03b:'assets/art/storybook98/sb_p03b.webp',sb_p04:'assets/art/storybook98/sb_p04.webp',sb_p05a:'assets/art/storybook98/sb_p05a.webp',sb_p05b:'assets/art/storybook98/sb_p05b.webp',sb_p06:'assets/art/storybook98/sb_p06.webp',sb_p07a:'assets/art/storybook98/sb_p07a.webp',sb_p07b:'assets/art/storybook98/sb_p07b.webp',sb_p08:'assets/art/storybook98/sb_p08.webp',sb_p09:'assets/art/storybook98/sb_p09.webp',sb_p10:'assets/art/storybook98/sb_p10.webp',sb_paper:'assets/art/storybook98/sb_paper.webp',sb_frame:'assets/art/storybook98/sb_frame.webp',sb_divider:'assets/art/storybook98/sb_divider.webp',sb_dropcap_bg:'assets/art/storybook98/sb_dropcap_bg.webp',
   cs_s00_far_city_night:'assets/art/story/cs_s00_far_city_night.webp',cs_s01_far_roots_burst:'assets/art/story/cs_s01_far_roots_burst.webp',   // v8.0.8 ใบ 46
   cs_s00_far_tree:'assets/art/story/cs_s00_far_tree.webp',
@@ -3792,6 +3794,7 @@ const BOSS_OUTLINE814_MAP={"vfx_b06_impact":"vfx814_b06_impact","vfx_b06_wave":"
 const BOSS_OUTLINE815_MAP={"vfx_b11_impact":"vfx815_b11_impact","vfx_b11_wave":"vfx815_b11_wave","vfx_b11_lane":"vfx815_b11_lane","vfx_b11_scythe_cut":"vfx815_b11_scythe_cut","vfx_b12_impact":"vfx815_b12_impact","vfx_b12_wave":"vfx815_b12_wave","vfx_b12_lane":"vfx815_b12_lane","vfx_b12_wither_pull":"vfx815_b12_wither_pull","vfx_b13_impact":"vfx815_b13_impact","vfx_b13_wave":"vfx815_b13_wave","vfx_b13_lane":"vfx815_b13_lane","vfx_b13_prism_beam":"vfx815_b13_prism_beam","vfx_b14_impact":"vfx815_b14_impact","vfx_b14_wave":"vfx815_b14_wave","vfx_b14_lane":"vfx815_b14_lane","vfx_b14_vault_ring":"vfx815_b14_vault_ring","vfx_b15_impact":"vfx815_b15_impact","vfx_b15_wave":"vfx815_b15_wave","vfx_b15_lane":"vfx815_b15_lane","vfx_b15_root_cage":"vfx815_b15_root_cage","vfx_bpin_impact":"vfx815_bpin_impact","vfx_bpin_wave":"vfx815_bpin_wave","vfx_bpin_lane":"vfx815_bpin_lane","vfx_bpin_maw":"vfx815_bpin_maw","vfx_b11_harvest_moon":"vfx815_b11_harvest_moon","vfx_b11_stampede_trail":"vfx815_b11_stampede_trail","vfx_b12_nectar_drip":"vfx815_b12_nectar_drip","vfx_b12_empty_heart":"vfx815_b12_empty_heart","vfx_b13_dome_shard":"vfx815_b13_dome_shard","vfx_b14_last_seed":"vfx815_b14_last_seed","vfx_b15_seed_tile":"vfx815_b15_seed_tile","vfx_b15_crown_sweep":"vfx815_b15_crown_sweep","vfx_b15_first_bloom":"vfx815_b15_first_bloom","vfx_bpin_jaw_ring":"vfx815_bpin_jaw_ring","vfx_bpin_tongue":"vfx815_bpin_tongue","vfx_bpin_eclipse":"vfx815_bpin_eclipse"};
 const BOSS_SHOT817_MAP={"bshot_01":"bshot_anim817_01","bshot_02":"bshot_anim817_02","bshot_03":"bshot_anim817_03","bshot_04":"bshot_anim817_04","bshot_05":"bshot_anim817_05","bshot_06":"bshot_anim817_06","bshot_07":"bshot_anim817_07","bshot_08":"bshot_anim817_08","bshot_09":"bshot_anim817_09","bshot_10":"bshot_anim817_10","bshot_11":"bshot_anim817_11","bshot_12":"bshot_anim817_12","bshot_13":"bshot_anim817_13","bshot_14":"bshot_anim817_14","bshot_15":"bshot_anim817_15","bshot_pin":"bshot_anim817_pin"};
 const ASSET_FX = {
+  /* v8.3.50 ใบ 99 VFX สีน้ำบทเปิด (menu-lazy) */ ssfx_curse_mist:{url:'assets/art/scrollstory99/ssfx_curse_mist.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_flavor_stream:{url:'assets/art/scrollstory99/ssfx_flavor_stream.webp',fw:256,fh:128,frames:12,rate:14,anchor:'center',loop:true},ssfx_hunger_smoke:{url:'assets/art/scrollstory99/ssfx_hunger_smoke.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center',loop:true},ssfx_root_creep:{url:'assets/art/scrollstory99/ssfx_root_creep.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},ssfx_seed_bloom:{url:'assets/art/scrollstory99/ssfx_seed_bloom.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_sprout_trail:{url:'assets/art/scrollstory99/ssfx_sprout_trail.webp',fw:128,fh:256,frames:12,rate:14,anchor:'center'},ssfx_bless_glow:{url:'assets/art/scrollstory99/ssfx_bless_glow.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},
   /* v8.2.86 ใบ 94 (Crown Root/หมอก/Abyss Brute/Rift เตือน/ป้าย) + 95 (ลูกเล่นบอส) · stage-lazy */
   cr94_burrow:{url:'assets/art/mission94/cr94_burrow.webp',fw:128,fh:96,frames:8,rate:12,anchor:'feet',loop:true},
   cr94_warn_crack:{url:'assets/art/mission94/cr94_warn_crack.webp',fw:256,fh:160,frames:8,rate:10,anchor:'center'},
@@ -5623,7 +5626,7 @@ function bootKeepAudio(k){return k==='bgm_main'||k.startsWith('sfx_ui_');}
 // v7.4 แผนหน่วยความจำกราฟิก: core = ถอดรหัสเข้า GPU ตอนบูต · lazy = ดาวน์โหลดเก็บเครื่องอย่างเดียว ถอดรหัสเมื่อใช้ และคืน GPU ได้
 const HERO_ART_IDS=['momo','mint','cocoa','taro','sesame','yuzu','berry'];
 function artHero(k){ if(k.startsWith('sg92_')||k==='sg_new_primary')return 'momo'; if(k.startsWith('ic_ses811_'))return 'sesame'; if(/^ses_(rune_btn|orb_[pmb]|spell_icons|cast_[pmb]{3}|talent_icons)$/.test(k))return 'sesame'; if(k.startsWith('minion_')||k.startsWith('yz_'))return 'yuzu'; if(k.startsWith('vfx_glacier_'))return 'mint'; const m=/^(?:char|bpx|hero_screen|fx)_([a-z]+)/.exec(k); return m&&HERO_ART_IDS.includes(m[1])?m[1]:null; }
-const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98)\/|ui\/temple\/|character_cards\/|art\/skins69\/)/;
+const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99)\/|ui\/temple\/|character_cards\/|art\/skins69\/)/;
 const LAZY_MENU_KEYS=new Set(['craft_bench_bg','ui_talent_hall','dig_bg','reveal_theater']);   // พื้นหลังหน้าเมนูใหญ่ (_screenBg โหลดเอง)
 function artUrl(k){ return ASSET_IMAGES[k]||(ASSET_SHEETS[k]&&ASSET_SHEETS[k].url)||(ASSET_FX[k]&&ASSET_FX[k].url)||''; }
 // null = core · 'hero' (ฮีโร่ตัวอื่น) · 'stage' (ภาพเฉพาะด่าน) · 'endgame' · 'menu' (หน้าเมนูย่อย)
@@ -9927,20 +9930,20 @@ const mcHero=(bg,h,card,name,line)=>({title:'A FRIEND RETURNS',shots:[
   {bg:[bg],zoom:[1.04,1],cap:line,L:[[card,180,330,240,330,{bob:6}],['cs_fx_sparkle',90,230,70,70,{fps:9}],['cs_fx_sparkle',275,290,55,55,{fps:9,fr:3}]]},
   ...(MC_HERO_VOICE[h]?[{bg:[bg],zoom:[1,1.03],cap:MC_HERO_VOICE[h][1],voiceKey:MC_HERO_VOICE[h][0],L:[[card,180,330,240,330,{bob:6}]]}]:[])]});
 const MOTION_COMICS={
-  s00:{title:'LONG AGO',cine:true,book:true,
+  s00:{title:'LONG AGO',cine:true,book:true,scrollLayers:true,
     /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (ภาพ sb_ ใบ 98 ครบ = เล่นแบบนี้ · ไม่ครบ = หนังสือ/cine เดิม) · r = สัดส่วนสูง/กว้างของช่อง · cap = กล่องบรรยาย (capB = มุมล่างขวา) · bub = [ชื่อ, คำ, l/r/c, y] · sfx = [คำ, x, y, สี] · act = hold/swipe · buzz = สั่น (ms) */
     scroll:[
-      {img:'sb_p01',r:.72,cap:'Long ago, Mochitopia was a kingdom of people.'},
-      {img:'sb_p02',r:1.05,cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
-      {img:'sb_p03a',imgB:'sb_p03b',r:.9,cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
-      {img:'sb_p03b',r:.5,cap:'In one night, everyone became mochi.',capB:true},
-      {img:'sb_p04',r:1,cap:'Then the Crown ate their flavor — their memories, their names.'},
-      {img:'sb_p05a',imgB:'sb_p05b',r:1.1,cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
-      {img:'sb_p06',r:.72,cap:'Centuries later, its roots reached the First Tree.',capB:true},
-      {img:'sb_p07a',imgB:'sb_p07b',r:1.05,cap:'Deep in the roots, a seed was sleeping…',act:'hold'},
-      {img:'sb_p08',r:1.05,cap:'The Heart Seed woke!',act:'swipe'},
-      {img:'sb_p09',r:.9,cap:'Where a sprout lands, a curse breaks. The Seedbearers rise.',capB:true},
-      {img:'sb_p10',r:1.1,bub:[['Ruby','I’m Ruby! Grandma made me to guard the Seed.','l',.16],['Ruby','You must be the Keeper. Let’s choose our first Seedbearer!','r',.38]]}],
+      {img:'sb_p01',r:.72,ly:[['ss_p01_bg',.05],['ss_p01_mid',.1,'fade'],['ss_p01_chr',.16,'rise'],['ss_p01_fg',.24,'rise']],cap:'Long ago, Mochitopia was a kingdom of people.'},
+      {img:'sb_p02',r:1.05,ly:[['ss_p02_bg',.05],['ss_p02_mid',.1,'fade'],['ss_p02_chr',.16,'rise']],fx:[['cs_fx_seed_glow',440,250,1.1,'show',900,true]],cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
+      {img:'sb_p03a',imgB:'sb_p03b',r:.9,ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
+      {img:'sb_p03b',r:.5,ly:[['ss_p03_bg',.05],['ss_p03_mochi',.14,'grow']],cap:'In one night, everyone became mochi.',capB:true},
+      {img:'sb_p04',r:1,ly:[['ss_p05_bg',.05],['ss_p05_mid',.12,'rise'],['ss_p05_crown',.18,'grow']],fx:[['ssfx_flavor_stream',380,360,1.5,'show',700,true]],cap:'Then the Crown ate their flavor — their memories, their names.'},
+      {img:'sb_p05a',imgB:'sb_p05b',r:1.1,ly:[['ss_p06_bg',.04],['ss_p06_hunger',.12,'grow'],['ss_p06_eyes',.12,'over']],fx:[['ssfx_hunger_smoke',360,440,2.8,'show',500,true]],cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
+      {img:'sb_p06',r:.72,ly:[['ss_p07_bg',.05],['ss_p07_mid',.1,'fade'],['ss_p07_roots',.2,'creep']],fx:[['ssfx_root_creep',360,640,2.4,'show',1100]],cap:'Centuries later, its roots reached the First Tree.',capB:true},
+      {img:'sb_p07a',imgB:'sb_p07b',r:1.05,ly:[['ss_p08_bg',.05],['ss_p08_seed_sleep',.14,'fade'],['ss_p08_seed_wake',.14,'hold'],['ss_p08_ruby',.18,'slide-r']],fx:[['ssfx_seed_bloom',332,470,1.9,'act',0]],cap:'Deep in the roots, a seed was sleeping…',act:'hold'},
+      {img:'sb_p08',r:1.05,ly:[['ss_p09_bg',.05],['ss_p09_seed',.15,'grow']],fx:[['ssfx_sprout_trail',370,330,1.3,'act',0,false,7]],cap:'The Heart Seed woke!',act:'swipe'},
+      {img:'sb_p09',r:.9,ly:[['ss_p10_bg',.05],['ss_p10_mochi',.14,'fade'],['ss_p10_silhouettes',.14,'timed']],fx:[['ssfx_bless_glow',360,620,2.6,'show',1500]],cap:'Where a sprout lands, a curse breaks. The Seedbearers rise.',capB:true},
+      {img:'sb_p10',r:1.1,ly:[['ss_p11_bg',.05],['ss_p11_ruby_wave',.16,'rise'],['ss_p11_ruby_smile',.16,'bub2']],bub:[['Ruby','I’m Ruby! Grandma made me to guard the Seed.','l',.16],['Ruby','You must be the Keeper. Let’s choose our first Seedbearer!','r',.38]]}],
     shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉากตกครัวแบบเดิม) · ใช้อาร์ตเดิมทั้งหมด
     {page:'sb_p01',bg:MC_CITY,pan:[-28,28],tone:[0xffc070,.14],rays:0xffe2a8,cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
     {page:'sb_p02',bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],tone:[0xffb060,.16],rays:0xffd27a,cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
@@ -10012,6 +10015,8 @@ const MOTION_COMICS={
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
     {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the Seedbearers step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
+/* v8.3.50 ใบ 99: กรอบเนื้อภาพของชั้นโปร่งใส [x,y,w,h] บนผ้าใบ 720×960 (pack-scrollstory99.py) */
+const SS99_BOX={"ss_p01_mid":[0,146,720,443],"ss_p01_chr":[38,483,647,171],"ss_p01_fg":[0,614,720,117],"ss_p02_mid":[0,471,150,73],"ss_p02_chr":[51,201,578,525],"ss_p03_people":[58,340,521,336],"ss_p03_mochi":[39,341,563,325],"ss_p05_mid":[87,492,532,235],"ss_p05_crown":[313,121,151,147],"ss_p06_hunger":[8,22,694,818],"ss_p06_eyes":[136,114,477,534],"ss_p07_mid":[0,0,720,570],"ss_p07_roots":[0,245,720,526],"ss_p08_seed_sleep":[276,382,112,175],"ss_p08_seed_wake":[244,382,173,211],"ss_p08_ruby":[536,432,139,114],"ss_p09_seed":[293,246,153,251],"ss_p10_mochi":[109,611,499,66],"ss_p10_silhouettes":[119,574,478,101],"ss_p11_ruby_wave":[100,211,520,447],"ss_p11_ruby_smile":[100,211,520,447]};
 const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
 const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
@@ -16684,7 +16689,8 @@ class Game extends Phaser.Scene {
   /* v7.9.60 Ruby: กรอบดำขอบขาว + รูปมาสคอต (ภาพ mascot_ruby ถ้ามี ไม่งั้นวาดโมจิชั่วคราว) + ป้ายชื่อ · [คำ] = สีทอง/เขียวสลับ · คิวทีละข้อความ */
   /* v8.0.2 ใบ 45 Motion Comic: เล่นฉากเรื่องราวแบบเลเยอร์ (ฉาก far/mid/fg ขยับ zoom/pan + หุ่น + FX) บน storyLayer · โหลดภาพทีละฉาก เล่นจบลบ texture cs_ · ภาพไม่มา = คืน false ให้ใช้ของเดิม */
   mcScene(id){const m=/^b(\d{2})$/.exec(id||'');const P=typeof mcPlain==='function'?mcPlain:x=>x;return P(m?bossMotionScene(Number(m[1]),!!(this._mc61Off&&this._mc61Off[id])):(typeof MOTION_COMICS!=='undefined'?MOTION_COMICS[id]||null:null));}
-  mcKeys(sc){ const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
+  mcKeys(sc,o={}){ if(sc.scroll&&sc.scrollLayers&&!o.noLayers){ const s=new Set(['sb_paper']); for(const p of sc.scroll){ (p.ly||[]).forEach(l=>s.add(l[0])); (p.fx||[]).forEach(f=>s.add(f[0])); } return [...s]; }   // v8.3.50 ใบ 99: ปัดอ่านแบบแยกชั้น โหลดเฉพาะชั้น (ไม่มา = โหลดชุดหนังสือ/cine)
+    const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
   mcSeen(id){ return !!((Save.data||{}).mcSeen||{})[id]; }
   mcStory(){ return !this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._inTutorial&&!this._pinnacleRun; }
   mcGate(id,cont){ const d=Save.data||{}; if(!id||!this.mcScene(id)||!this.add||!this.storyLayer||d.settings?.noRuby||this.mcSeen(id)||(this._mcFail||{})[id])return false;
@@ -16703,7 +16709,7 @@ class Game extends Phaser.Scene {
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
     mc.finish=finish; this._finishStoryCutscene=p=>this.mcTap(mc,p);
     to=this.time.delayedCall(12000,()=>{ if(!mc.ready)finish(false); });
-    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.scroll&&!mc.red&&this.scrollStoryReady?.(mc.sc))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
+    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.scrollLayers&&!mc._noLayers){ mc._noLayers=true; drop(); keys=this.mcKeys(mc.sc,{noLayers:true}); go(); return; } if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.scroll&&!mc.red&&(this.scrollLayersReady?.(mc.sc)||this.scrollStoryReady?.(mc.sc)))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
     go();
   }
   mcTap(mc,p){ if(mc.done)return; if(!mc.ready){ if(Date.now()-(mc.t0||0)<2500)return; mc.finish(false); return; }   /* v8.2.1 owner 🐞: a tap right as the story opened (still loading) skipped the hero rescue scene → loading ignores taps for 2.5 s */ const s=mc.skip;
@@ -16789,6 +16795,7 @@ class Game extends Phaser.Scene {
     if(i>0){ const pg=add(this.add.tileSprite(W,0,W,H,'sb_paper').setOrigin(1,0)); tw({targets:pg,scaleX:0,duration:620,ease:'Sine.in',onComplete:()=>{ if(pg.active)pg.setVisible(false); }}); }
   }
   /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (เว็บตูน + immersive web) · ปัดเลื่อนแนวตั้ง ภาพขยับตามนิ้ว · ช่องโผล่ · พารัลแลกซ์ · ภาพคู่ A→B ตามตำแหน่งเลื่อน · บอลลูน/คำเสียง · กดค้าง/ปัดขึ้น 2 จังหวะ · สั่น · เลื่อนอัตโนมัติ · Skip */
+  scrollLayersReady(sc){ return !!sc.scrollLayers&&(sc.scroll||[]).every(p=>(p.ly||[]).length&&p.ly.every(l=>this.realTex?.(l[0]))&&(p.fx||[]).every(f=>this.textures.exists(f[0]))); }
   scrollStoryReady(sc){ return (sc.scroll||[]).every(p=>this.realTex?.(p.img)&&(!p.imgB||this.realTex?.(p.imgB))); }
   scrollBuzz(ms){ try{ if(Save.data.settings?.haptics!==false)globalThis.navigator?.vibrate?.(ms); }catch(e){} }
   scrollStory(mc){ this.mcClearShot(mc); const W=this.W,H=this.H,L=mc.layer,list=mc.sc.scroll,F='NunitoUI, sans-serif',SF='Georgia, "Times New Roman", serif';
@@ -16799,8 +16806,14 @@ class Game extends Phaser.Scene {
     root.add(this.add.text(W/2,Math.round(H*.09)+28,'Swipe up to read  ↑',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#9a6a3a'}).setOrigin(.5));
     for(const d of list){ const ph=Math.round(pw*(d.r||1)),P={d,y,ph,objs:[],shown:false,popped:false,sfx:false,done:!d.act};
       const sh=this.add.rectangle(px+4,y+6,pw,ph,0x3a2416,.18).setOrigin(0); const mk=(k)=>{ const im=this.add.image(px,y,k).setOrigin(0); const s=Math.max(pw/im.width,(ph*1.18)/im.height); im.setScale(s); im._s=s; return im; };
-      const a=mk(d.img),b=d.imgB?mk(d.imgB):null; if(b)b.setAlpha(0); const fr=this.add.graphics(); fr.lineStyle(3,0x3a2416,.9).strokeRect(px,y,pw,ph); fr.lineStyle(1,0xfff3dc,.5).strokeRect(px+3,y+3,pw-6,ph-6);
-      root.add([sh,a,...(b?[b]:[]),fr]); P.a=a; P.b=b; P.fr=fr; P.sh=sh;
+      const lay=ss.lay=ss.lay??this.scrollLayersReady(mc.sc); let a=null,b=null;
+      if(lay){ const s=pw/720,mg=this.make.graphics({x:0,y:0,add:false}); mg.fillStyle(0xffffff).fillRect(px,y,pw,ph); const mask=mg.createGeometryMask(); P.mg=mg; P.s=s; P.L=[]; mc.objs.push(mg);
+        const by=k=>(typeof SS99_BOX!=='undefined'&&SS99_BOX[k])||[0,0,720,960];
+        d.ly.forEach((l,i)=>{ const [k,par,mode]=l,bx=by(k),im=this.add.image(0,0,k).setOrigin(0).setScale(s).setMask(mask).setAlpha(0); root.add(im); P.L.push({im,k,par,mode:mode||'base',bx,a:i?0:1,dx:0,dy:0,sc:1,pairK:0,i}); });
+        P.L.forEach((q,i)=>{ if(/^(swap|over|hold|timed|bub2)$/.test(q.mode)){ q.pair=true; q.base=P.L[i-1]; } }); P.FX=[]; P.mask=mask; }
+      else { a=mk(d.img); b=d.imgB?mk(d.imgB):null; if(b)b.setAlpha(0); }
+      const fr=this.add.graphics(); fr.lineStyle(3,0x3a2416,.9).strokeRect(px,y,pw,ph); fr.lineStyle(1,0xfff3dc,.5).strokeRect(px+3,y+3,pw-6,ph-6);
+      root.add([sh,...(a?[a]:[]),...(b?[b]:[]),fr]); P.a=a; P.b=b; P.fr=fr; P.sh=sh; if(lay)root.moveDown?.(sh);
       if(d.cap){ const t=this.add.text(0,0,d.cap,{fontFamily:SF,fontSize:(W<380?14:15)+'px',color:'#3b2a1e',wordWrap:{width:pw*.62},lineSpacing:3}); const bx=d.capB?px+pw-t.width-26:px+10,by=d.capB?y+ph-t.height-26:y+10,box=this.add.graphics(); box.fillStyle(0xfff4dc,.95).fillRect(bx,by,t.width+16,t.height+12); box.lineStyle(2,0x3a2416,.9).strokeRect(bx,by,t.width+16,t.height+12); t.setPosition(bx+8,by+6); root.add([box,t]); P.cap=[box,t]; }
       if(d.bub){ P.bub=d.bub.map((q,k)=>{ const t=this.add.text(0,0,q[1],{fontFamily:F,fontStyle:'bold',fontSize:(W<380?14:15)+'px',color:'#2a1a12',align:'center',wordWrap:{width:pw*.56}}),bw=t.width+24,bh=t.height+(q[0]?30:18),cx=q[2]==='r'?px+pw-bw/2-14:q[2]==='c'?px+pw/2:px+bw/2+14,cy=y+ph*(q[3]??(.18+k*.22)),g=this.add.graphics();
           g.fillStyle(0xffffff,1).fillRoundedRect(-bw/2,-bh/2,bw,bh,16); g.lineStyle(2.5,0x2a1a12,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,16); g.fillStyle(0xffffff,1).fillTriangle(-10,bh/2-2,10,bh/2-2,q[2]==='r'?14:-14,bh/2+16); g.lineStyle(2.5,0x2a1a12,1).lineBetween(-10,bh/2,q[2]==='r'?14:-14,bh/2+16).lineBetween(10,bh/2,q[2]==='r'?14:-14,bh/2+16);
@@ -16823,25 +16836,44 @@ class Game extends Phaser.Scene {
     const ev=this.time.addEvent({delay:16,loop:true,callback:()=>this.scrollStoryTick(mc)}); mc.ev.push(ev);
     const fin=mc.finish; mc.finish=seen=>{ ss.done=true; ss.off?.(); fin(seen); };
   }
-  scrollStoryTick(mc){ const ss=mc.scrollS; if(!ss||ss.done||mc.done)return; const W=this.W,H=this.H,now=Date.now(),dt=Math.min(.05,(now-ss.last)/1000); ss.last=now;
+  scrollStoryTick(mc){ const ss=mc.scrollS; if(!ss||ss.done||mc.done)return; const W=this.W,H=this.H,now=Date.now(),dt=Math.min(.05,(now-ss.last)/1000); ss.last=now; const px=(W-Math.min(W-24,560))/2;
     if(!ss.drag&&!ss.lock){ if(ss.auto)ss.v=Math.max(ss.v,110); ss.y=Phaser.Math.Clamp(ss.y+ss.v*dt,0,ss.max); ss.v*=ss.auto?1:Math.pow(.05,dt); if(Math.abs(ss.v)<4&&!ss.auto)ss.v=0; }
     ss.root.y=-ss.y;
     for(const P of ss.panels){ const top=P.y-ss.y,mid=top+P.ph/2,vis=Phaser.Math.Clamp((H*.98-top)/(H*.32),0,1);
-      const al=vis; [P.a,P.fr,P.sh].forEach(o=>o.setAlpha(o===P.sh?al*.18:al)); if(P.cap)P.cap.forEach(o=>o.setAlpha(al));
-      const par=(mid-H/2)*.12,s=P.a._s,cropH=P.ph/s,base=(P.a.height-cropH)/2,cy=Phaser.Math.Clamp(base+par/s,0,P.a.height-cropH),cw=Math.min(P.a.width,(this.W>0?(Math.min(W-24,560))/s:P.a.width)),cx=(P.a.width-cw)/2;
-      for(const im of [P.a,P.b]){ if(!im)continue; im.setCrop(cx,cy,cw,cropH); im.setPosition(Math.round((W-Math.min(W-24,560))/2-cx*s),Math.round(P.y-cy*s)); }
+      const al=vis; [P.a,P.fr,P.sh].forEach(o=>o&&o.setAlpha(o===P.sh?al*.18:al)); if(P.cap)P.cap.forEach(o=>o.setAlpha(al));
+      if(P.L){ const near=top<H+40&&top+P.ph>-40; P.mg.y=-ss.y; if(!P.rev&&vis>.35)this.scrollLayersReveal(mc,P);
+        for(const q of P.L){ q.im.setVisible(near); if(!near)continue; const s=P.s,ct=P.y+(P.ph-960*s)/2,off=(mid-H/2)*-q.par,sc=q.sc;
+          q.im.setScale(s*sc).setPosition(Math.round(px+q.bx[0]*s+q.dx+(1-sc)*q.bx[2]*s/2),Math.round(ct+q.bx[1]*s+off+q.dy+(1-sc)*q.bx[3]*s/2));
+          if(q.pair){ if(q.mode==='swap'||q.mode==='over')q.pairK=Phaser.Math.Clamp((H*.6-top)/(P.ph*.7),0,1); q.im.setAlpha(q.pairK*al); if(q.base&&q.mode!=='over'&&q.mode!=='hold')q.base._hide=q.pairK; }
+          else q.im.setAlpha(q.a*al*(1-(q._hide||0))); }
+        for(const f of P.FX){ if(!f.sp.active)continue; const s=P.s,ct=P.y+(P.ph-960*s)/2; f.sp.setVisible(near).setPosition(px+f.x*s,ct+f.y*s+(mid-H/2)*-.16+(f.dy||0)); f.sp.setAlpha((f.a??1)*al); }
+        if(P.fxQ&&!P.fxPair){ const sw=P.L.find(q=>q.mode==='swap'); if(sw&&sw.pairK>.25){ P.fxPair=true; P.fxQ.filter(f=>f[4]==='pair').forEach(f=>this.scrollFx(mc,P,f)); } }
+        }
+      if(P.a){ const par=(mid-H/2)*.12,s=P.a._s,cropH=P.ph/s,base=(P.a.height-cropH)/2,cy=Phaser.Math.Clamp(base+par/s,0,P.a.height-cropH),cw=Math.min(P.a.width,(this.W>0?(Math.min(W-24,560))/s:P.a.width)),cx=(P.a.width-cw)/2;
+      for(const im of [P.a,P.b]){ if(!im)continue; im.setCrop(cx,cy,cw,cropH); im.setPosition(Math.round((W-Math.min(W-24,560))/2-cx*s),Math.round(P.y-cy*s)); } }
       if(P.b&&!P.d.act){ const k=Phaser.Math.Clamp((H*.62-top)/(P.ph*.7),0,1); P.b.setAlpha(k*al); }
-      if(!P.popped&&mid<H*.72&&vis>.6){ P.popped=true; (P.bub||[]).forEach((c,k)=>this.tweens.add({targets:c,scale:1,duration:320,delay:180+k*650,ease:'Back.easeOut'})); }
+      if(!P.popped&&mid<H*.72&&vis>.6){ P.popped=true; (P.bub||[]).forEach((c,k)=>this.tweens.add({targets:c,scale:1,duration:320,delay:(P.L?900:180)+k*(P.L?1400:650),ease:'Back.easeOut',onStart:()=>{ if(k===1&&P.L){ const q=P.L.find(z=>z.mode==='bub2'); if(q)this.tweens.add({targets:q,pairK:1,duration:500}); } }})); }
       if(P.sfxT&&!P.sfx&&mid<H*.6){ P.sfx=true; this.tweens.add({targets:P.sfxT,scale:1.15,duration:160,ease:'Back.easeOut',onComplete:()=>this.tweens.add({targets:P.sfxT,scale:1,duration:120})}); this.uiCam?.shake?.(260,.006); this.scrollBuzz(P.d.buzz||30); try{ Sfx.orderCue?.('pow_'+String(P.sfxT.text).toLowerCase().replace(/[^a-z]/g,''),.35,.12); }catch(e){} }
       if(P.d.act&&!P.done&&!ss.lock&&mid<H*.52){ ss.lock=P; ss.v=0; ss.auto=false; ss.btns[1].t.setText('Auto ▶'); ss.y=Phaser.Math.Clamp(P.y+P.ph/2-H*.5,0,ss.max); ss.promptT.setText(P.d.act==='hold'?'Hold to wake the Seed':'Swipe up to send the sprouts ↑'); this.tweens.add({targets:ss.prompt,alpha:1,duration:300}); ss.holdK=0; } }
-    if(ss.lock&&ss.lock.d.act==='hold'){ const P=ss.lock; ss.holdK=Phaser.Math.Clamp((ss.holdK||0)+(ss.hold?dt/1.2:-dt*.8),0,1); if(P.b)P.b.setAlpha(ss.holdK); ss.ring.clear(); ss.ring.lineStyle(5,0xffd6e8,1).beginPath(); ss.ring.arc(0,-46,22,-Math.PI/2,-Math.PI/2+Math.PI*2*ss.holdK); ss.ring.strokePath(); if(ss.hold&&Math.random()<.15)this.scrollBuzz(8); if(ss.holdK>=1)this.scrollStoryAct(mc,P); }
+    if(ss.lock&&ss.lock.d.act==='hold'){ const P=ss.lock; ss.holdK=Phaser.Math.Clamp((ss.holdK||0)+(ss.hold?dt/1.2:-dt*.8),0,1); if(P.b)P.b.setAlpha(ss.holdK); if(P.L){ const q=P.L.find(z=>z.mode==='hold'); if(q)q.pairK=ss.holdK; } ss.ring.clear(); ss.ring.lineStyle(5,0xffd6e8,1).beginPath(); ss.ring.arc(0,-46,22,-Math.PI/2,-Math.PI/2+Math.PI*2*ss.holdK); ss.ring.strokePath(); if(ss.hold&&Math.random()<.15)this.scrollBuzz(8); if(ss.holdK>=1)this.scrollStoryAct(mc,P); }
     else if(ss.ring)ss.ring.clear();
     const sp=1+Math.min(6,Math.abs(ss.v)/120); for(const m of ss.motes){ m.y-=m._v*sp*60*dt*(ss.v>=0?1:-1); if(m.y<-4)m.y=H+4; if(m.y>H+4)m.y=-4; }
     ss.end=ss.y>=ss.max-4&&!ss.lock; }
   scrollStoryAct(mc,P){ const ss=mc.scrollS; if(!ss||P.done)return; P.done=true; ss.lock=null; ss.hold=0; ss.drag=null; this.tweens.add({targets:ss.prompt,alpha:0,duration:250}); const W=this.W,H=this.H;
-    if(P.b)this.tweens.add({targets:P.b,alpha:1,duration:300}); const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.7).setOrigin(0); ss.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz(P.d.act==='hold'?[20,40,60]:50); Sfx.orderCue?.('story_title',.3,1);
+    if(P.b)this.tweens.add({targets:P.b,alpha:1,duration:300}); if(P.L){ const q=P.L.find(z=>z.mode==='hold'); if(q)q.pairK=1; (P.fxQ||[]).filter(f=>f[4]==='act').forEach(f=>this.scrollFx(mc,P,f)); } const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.7).setOrigin(0); ss.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz(P.d.act==='hold'?[20,40,60]:50); Sfx.orderCue?.('story_title',.3,1);
     if(P.d.act==='swipe')for(let j=0;j<16;j++){ const s=this.add.circle(W/2,H*.5,3+Math.random()*3,j%2?0xffd27a:0xffb6d5,1).setBlendMode(Phaser.BlendModes.ADD); ss.ov.add(s); const a=-Math.PI/2+(Math.random()-.5)*2.2,r=H*(.4+Math.random()*.4); this.tweens.add({targets:s,x:W/2+Math.cos(a)*r,y:H*.5+Math.sin(a)*r,alpha:0,duration:900+Math.random()*500,ease:'Quad.easeOut',onComplete:()=>s.destroy()}); }
     ss.v=260; }
+  /* v8.3.50 ใบ 99: ชั้นภาพค่อย ๆ ปรากฏทีละชั้น (ฉากหลัง → กลาง → ตัวละคร → หน้า) แล้ว VFX ค่อย ๆ ก่อตัว */
+  scrollLayersReveal(mc,P){ P.rev=true; let n=0; for(const q of P.L){ if(q.pair)continue; const i=n++; if(!i){ q.a=1; continue; }
+      const m=q.mode; if(m==='rise')q.dy=34; else if(m==='slide-r')q.dx=60; else if(m==='slide-l')q.dx=-60; else if(m==='grow')q.sc=.86; else if(m==='creep')q.dy=110;
+      this.tweens.add({targets:q,a:1,dx:0,dy:0,sc:1,duration:m==='creep'?2600:760,delay:220+i*340,ease:m==='grow'?'Back.easeOut':'Sine.easeOut'}); }
+    const t=P.L.find(z=>z.mode==='timed'); if(t)this.tweens.add({targets:t,pairK:1,duration:1300,delay:1500,ease:'Sine.inOut'});
+    P.fxQ=P.d.fx||[]; P.fxQ.filter(f=>f[4]==='show').forEach(f=>mc.ev.push(this.time.delayedCall(f[5]||0,()=>{ if(!mc.done)this.scrollFx(mc,P,f); }))); }
+  scrollFx(mc,P,f){ const [k,x,y,sc,,,loop,count]=f,fx=ASSET_FX[k]; if(!fx||!this.textures.exists(k)||mc.done)return; const s=P.s,ss=mc.scrollS,n=count||1;
+    for(let j=0;j<n;j++){ const sp=this.add.sprite(0,0,k,0).setMask(P.mask).setAlpha(0); const half=/^ssfx_/.test(k)?2:1; sp.setScale(sc*s*half); ss.root.add(sp); const rec={sp,x,y,a:0,dy:0}; P.FX.push(rec);
+      this.tweens.add({targets:rec,a:1,duration:450});
+      if(n>1){ const ang=(Math.random()-.5)*1.6; rec.x=x+(Math.random()-.5)*60; sp.setAngle(ang*40); this.tweens.add({targets:rec,dy:-260-Math.random()*160,x:x+Math.sin(ang)*260,duration:1300+Math.random()*500,delay:j*90,ease:'Quad.easeOut'}); }
+      let fr=0; const ev=this.time.addEvent({delay:1000/(fx.rate||14),loop:true,callback:()=>{ if(!sp.active||mc.done){ ev.remove(false); return; } fr++; if(fr>=fx.frames){ if(loop)fr=0; else { ev.remove(false); this.tweens.add({targets:rec,a:0,duration:500,onComplete:()=>sp.destroy()}); return; } } sp.setFrame(fr); }}); mc.ev.push(ev); } }
   scrollStoryEnd(mc,seen){ const ss=mc.scrollS; if(ss){ ss.done=true; ss.off?.(); } mc.finish(seen); }
   mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
     for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);

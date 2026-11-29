@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.50',date:'2026-11-29',title:'Layered scroll-story opening',items:['The opening comic now builds each scene in layers: backgrounds, characters and effects appear one after another as you swipe']},
   {v:'8.3.49',date:'2026-11-29',title:'Scrollytelling opening prototype',items:['Prototype: the opening is now a swipe-to-read comic with moving pictures, speech bubbles and sound words','Hold to wake the Heart Seed and swipe to send its sprouts','Your chosen Seedbearer gets a glowing welcome']},
   {v:'8.3.48',date:'2026-11-29',title:'Story fixes from the novel read-through',items:['Story text fixed: why the journey starts under the pantry, Grandma in the opening, new Chapter 2 wave stories, bosses no longer call you mochi']},
   {v:'8.3.47',date:'2026-11-29',title:'Storybook pictures blend into the page',items:['Storybook pictures now fade softly into the paper on every side, like a painted book']},

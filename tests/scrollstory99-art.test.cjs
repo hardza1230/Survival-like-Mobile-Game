@@ -1,0 +1,14 @@
+// v8.3.50 art order 99: layered scroll-story opening (31 layers + 7 VFX) packed, menu-lazy, staged reveal, fallback to storybook
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const s=fs.readFileSync('game.js','utf8'),rows=JSON.parse(fs.readFileSync('assets/incoming/scrollstory99/MANIFEST.json','utf8'));
+assert.equal(rows.length,38);
+for(const r of rows){const b=fs.readFileSync('assets/incoming/scrollstory99/'+r.file);assert.equal(b.length,r.bytes,r.key);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),r.sha256,r.key);
+  const w=fs.readFileSync('assets/art/scrollstory99/'+r.key+'.webp');assert(w.slice(0,4).toString()==='RIFF'&&w.slice(8,12).toString()==='WEBP',r.key);
+  assert(s.includes(r.key+(r.layer==='fx'?":{url:'assets/art/scrollstory99/":":'assets/art/scrollstory99/")+r.key+'.webp'),r.key+' registered');}
+const re=s.match(/const LAZY_MENU_ART_RE=(\/.*\/);/)[1];assert(eval(re).test('assets/art/scrollstory99/ss_p01_bg.webp'),'menu-lazy');
+assert(/const SS99_BOX=\{"ss_p01_mid":\[/.test(s),'trim offsets');
+for(const m of ['  scrollLayersReady(sc){','  scrollLayersReveal(mc,P){','  scrollFx(mc,P,f){'])assert(s.includes(m),m);
+assert(s.includes("if(mc.sc.scrollLayers&&!mc._noLayers){ mc._noLayers=true; drop(); keys=this.mcKeys(mc.sc,{noLayers:true}); go(); return; }"),'missing layers → load storybook set instead');
+assert(s.includes("s00:{title:'LONG AGO',cine:true,book:true,scrollLayers:true,"),'opening uses layers');
+assert(s.includes("const px=(W-Math.min(W-24,560))/2;"),'tick has panel x (v8.3.50 headless bug)');
+console.log('scrollstory99 art ok');
