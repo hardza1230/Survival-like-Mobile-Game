@@ -327,7 +327,7 @@
     const reroll=()=>{ if(fin)return; hold=false; fin=true; this._finishDeal=null; this.input?.off?.('pointerdown',onTap); try{ this.tweens.killTweensOf?.(cards); }catch(e){} L.destroy(); if(this._dealL===L)this._dealL=null; (this.a12?.('a18_reroll',.5,.2))||snd(); this.rubyVoiceReact?.('reroll',200); this.missionDealReroll(deal,isAd); this.missionDealShow(deal,done); };
     const tapRe=()=>{ if(!isAd){ reroll(); return; } if(hold||!this.showRewardedAd)return; hold=true; rb.setAlpha(.45); let got=false; this.showRewardedAd('Watch an ad to reroll the stage missions',()=>{ got=true; reroll(); }); this.time.delayedCall(400,()=>{ if(!got&&!this._adBusy&&hold&&!fin){ hold=false; finish(); } });
       const chk=this.time.addEvent({delay:300,loop:true,callback:()=>{ if(fin||got){ chk.remove(); return; } if(!this._adBusy&&hold){ chk.remove(); hold=false; finish(); } }}); };
-    const dealAllShown=1100+n*90+n*DEAL_SHOW_MS;
+    const dealAllShown=1100+n*90+n*DEAL_FLIP_MS+400;
     this._finishDeal=finish; const t0=this.time.now,onTap=(p0)=>{ if(hold||!p0)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,pt={x:p0.x/k,y:p0.y/k},on=b=>b&&b.alpha>.5&&Math.abs(pt.x-b.x)<=(b.width||200)/2+14&&Math.abs(pt.y-b.y)<=(b.height||34)/2+14;   /* v8.2.46 เจ้าของ: กด Start/Reroll ไม่ติด — pointer ตอนเล่นเป็นพิกเซลจอ (×RENDER_DPR) ต้องหารก่อนเทียบกับพิกัด UI */ if(on(rb)){ tapRe(); return; } if(on(go)){ (this.a12?.('a18_reroll',.3,.2))||snd(); finish(); return; } if(!rb&&this.time.now-t0>(deal.preview?dealAllShown:350))finish(); };   /* v8.3.16 เจ้าของ: แตะรัวตอนการ์ดก่อนด่าน C1 = ข้ามการ์ดทั้งชุด → ต้องพลิกครบทุกใบก่อนถึงแตะข้ามได้ */ this.input?.on?.('pointerdown',onTap);
     const snd=()=>{ try{ Sfx.card&&Sfx.card(); }catch(e){} };
     // สับ 2 ครั้ง
@@ -350,15 +350,16 @@
         foil.setPosition(-cw/2+shift,0).setCrop(left,0,right-left,frame.height).setAlpha(.68*Math.sin(Math.PI*q.progress));
       },onComplete:()=>{if(foil.active)foil.setVisible(false);}});
     };
-    const flipFlash=()=>{
+    const flipFlash=(fx=W/2,fy=cyBig,fs=220)=>{
       if(!this.realTex?.('cb93_flip')||!this.bpAnim?.('cb93_flip'))return;
-      const flash=this.add.sprite(W/2,cyBig,'cb93_flip',0).setDisplaySize(220,220).setAlpha(.82);
+      const flash=this.add.sprite(fx,fy,'cb93_flip',0).setDisplaySize(fs,fs).setAlpha(.82);
       L.add(flash); flash.once('animationcomplete',()=>flash.destroy()); flash.play('cb93_flip');
     };
-    cards.forEach((c,i)=>T(base+i*DEAL_SHOW_MS,()=>{ L.bringToTop?.(c); snd(); shine(c); tw({targets:c,x:W/2,y:cyBig,scaleX:big,scaleY:big,duration:260,ease:'Cubic.easeOut',onComplete:()=>{ if(fin)return; tw({targets:c,scaleX:0,duration:120,ease:'Sine.easeIn',onComplete:()=>{ c._back.forEach(q=>q.setVisible(false)); c._face.forEach(q=>q.setVisible(true)); flipFlash(); tw({targets:c,scaleX:big,duration:150,ease:'Back.out'}); if(c._sig)tw({targets:c,angle:{from:-4,to:0},duration:300,ease:'Back.out'}); }}); }});
-      T(DEAL_SHOW_MS-300,()=>{ tw({targets:c,x:P(i),y:cy,scaleX:1,scaleY:1,angle:0,duration:260,ease:'Cubic.easeInOut'}); }); }));
-    if(!rb)T(base+n*DEAL_SHOW_MS+700,finish);
-    else T(base+n*DEAL_SHOW_MS+200,()=>{ go=this.add.text(W/2,rb.y+(rb.height||34)/2+30,'▶  Start the stage',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#2a1a10',backgroundColor:'#ffd166',padding:{x:22,y:10},stroke:'#fff4d6',strokeThickness:1}).setOrigin(.5).setAlpha(0); L.add(go); tw({targets:go,alpha:1,duration:220}); tw({targets:go,scale:{from:1,to:1.05},duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut',delay:300}); });
+    /* v8.3.56 เจ้าของ: ไม่ยกการ์ดขึ้นโชว์แล้ว · แจกแล้วหงายในแถวต่อ ๆ กัน (เร็วขึ้น) · ใบยาก/อันตราย (บอส/มินิบอส) มีกรอบแดงเรืองเต้น */
+    const danger=i=>i===n-1||i===st.miniAt,redFrame=c=>{ const g=this.add.graphics(); g.lineStyle(7,0xff2a2a,.35).strokeRoundedRect(-cw/2-4,-chh/2-4,cw+8,chh+8,11); g.lineStyle(3,0xff3b3b,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); c.add(g); tw({targets:g,alpha:{from:1,to:.35},duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); tw({targets:c,scaleX:{from:1.12,to:1},scaleY:{from:1.12,to:1},duration:260,ease:'Back.out'}); this.cameras?.main?.shake?.(90,.004); };
+    cards.forEach((c,i)=>T(base+i*DEAL_FLIP_MS,()=>{ snd(); shine(c); tw({targets:c,scaleX:0,duration:90,ease:'Sine.easeIn',onComplete:()=>{ if(fin)return; c._back.forEach(q=>q.setVisible(false)); c._face.forEach(q=>q.setVisible(true)); flipFlash(c.x,c.y,cw*2.4); tw({targets:c,scaleX:1,duration:120,ease:'Back.out',onComplete:()=>{ if(!fin&&danger(i))redFrame(c); }}); if(c._sig)tw({targets:c,angle:{from:-4,to:0},duration:300,ease:'Back.out'}); }}); }));
+    if(!rb)T(base+n*DEAL_FLIP_MS+900,finish);
+    else T(base+n*DEAL_FLIP_MS+400,()=>{ go=this.add.text(W/2,rb.y+(rb.height||34)/2+30,'▶  Start the stage',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#2a1a10',backgroundColor:'#ffd166',padding:{x:22,y:10},stroke:'#fff4d6',strokeThickness:1}).setOrigin(.5).setAlpha(0); L.add(go); tw({targets:go,alpha:1,duration:220}); tw({targets:go,scale:{from:1,to:1.05},duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut',delay:300}); });
   }
   c1FirstPool(pool){ const idx=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{}; if(!(d.stageMastery||{})[3]&&pool.includes('grandmasPot')){ const p2=pool.filter(t=>t!=='grandmasPot'); if(p2.length)pool=p2; }   /* v8.1.115 Pot ปลดหลังเจอคุณยาย (ผ่าน C1-4) แม้เล่นซ้ำ */ if(idx>4||this.recipeMode||this.riftMode||this.bossRush||this._replayMeter||(d.stageMastery||{})[idx]||(typeof storyCleared==='function'&&storyCleared()>=5))return pool;
     const out=pool.filter(t=>!C1_LATER_LEAGUE.includes(t)); return out.length?out:pool; }

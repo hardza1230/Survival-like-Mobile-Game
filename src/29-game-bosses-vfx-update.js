@@ -1220,7 +1220,9 @@
     const on=!!txt.visible; txt.setAlpha?.(0); im.setPosition(txt.x,txt.y).setRotation(txt.rotation||0).setDisplaySize(px,px).setVisible(on); if(tint)im.setTint(tint); else im.clearTint(); }
   stackArrowTarget(){ const K=this._stack,p=this.player; if(!K||K.o.done||!p)return null; const now=this.elapsed||0; if(K._arT!=null&&now-K._arT<.25)return K._ar; K._arT=now;
     let tg=[]; try{ tg=this.stackRun(()=>this.questFocusTargets(K.type))||[]; }catch(e){ tg=[]; } let best=null,bd=Infinity; for(const t of tg){ const d=Math.hypot(t.x-p.x,t.y-p.y)-(t.r||0)*.5; if(d<bd){ bd=d; best=t; } } K._ar=best; return best; }
-  updateSideArrow(px,py){ const A=this.sideArrow; if(!A)return; const t=(this.mode==='wave'||this._stack?.boss)?this.stackArrowTarget():null,p=this.player; if(!t||!p||px==null){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; }
+  /* v8.3.56 เจ้าของ: วัตถุภารกิจรองในแมพ C1 มองไม่ค่อยเห็น → ลูกศรฟ้าชี้วัตถุที่ยังไม่ได้เริ่มที่ใกล้สุด (ตอนไม่มีภารกิจรองทำอยู่) */
+  c1SideObjTarget(){ const d=this._c1Combat,p=this.player; if(!d?.objects?.length||!p||this._stack||this._v83Mission)return null; let best=null,bd=Infinity; for(const o of d.objects){ if(o.done||o._in)continue; const q=Math.hypot(o.x-p.x,o.y-p.y); if(q<bd){ bd=q; best=o; } } return best; }
+  updateSideArrow(px,py){ const A=this.sideArrow; if(!A)return; const t=(this.mode==='wave'||this._stack?.boss)?(this.stackArrowTarget()||this.c1SideObjTarget?.()):null,p=this.player; if(!t||!p||px==null){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; }
     const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy); if(d<Math.max(120,(t.r||0)*.8)){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; } const a=Math.atan2(dy,dx),R=88+Math.sin((this.elapsed||0)*6+1.6)*4;
     A.setPosition(px+Math.cos(a)*R,py+Math.sin(a)*R).setRotation(a).setScale(.75).setVisible(true); this.arrowArt?.(A,'_sideArrowImg',1,20,null); }
   /* ---------- UPDATE ---------- */

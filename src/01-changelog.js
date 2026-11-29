@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.56',date:'2026-11-29',title:'Faster mission cards, side-object arrow, banner art on first pick',items:['Stage mission cards flip in their row one after another, with a red frame on boss cards','A blue arrow points to Chapter 1 side objects','The first hero pick uses the hero banner art']},
   {v:'8.3.55',date:'2026-11-29',title:'Sesame tutorial kit fix',items:['Sesame uses the rune kit in the tutorial']},
   {v:'8.3.54',date:'2026-11-29',title:'Support heroes',items:['After clearing C1-2 you can bring a Support hero: it gives a small style bonus and jumps in with a mini Unique every 25 seconds','Pick or change your Support on the stage screen']},
   {v:'8.3.53',date:'2026-11-29',title:'Hold and swipe moments fixed',items:['The Seed now sits in the middle of the spotlight, with a progress ring around it while you hold','Swiping stretches the Seed with your finger before it launches']},

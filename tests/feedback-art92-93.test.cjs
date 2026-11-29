@@ -64,6 +64,6 @@ scene.hungerCrackMouth(hole,false,0);
 assert.equal(frame,2);
 assert.equal(created,1);
 assert(method('clearHungerCrack').includes('c.holes.map(h=>h._mouth)'));
-assert(method('missionDealShow').includes('flipFlash()'));
+assert(method('missionDealShow').includes('flipFlash(c.x,c.y,cw*2.4)'));
 assert(method('killBullet').includes('b._shotgunTrail?.destroy?.()'));
 console.log('Orders 92/93 and feedback redesign: sources, packed art, shotgun variants, fallbacks and crack state passed');

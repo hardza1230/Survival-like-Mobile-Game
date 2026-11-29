@@ -127,7 +127,8 @@
     const rowW=own.length*fs+(own.length-1)*gap,fx0=portrait?W/2-rowW/2:bx+10,fy=y+(portrait?6:5)+fs/2;
     own.forEach((c,i)=>{ const cx=fx0+i*(fs+gap)+fs/2,on=c===cur,hk=this.skinKey?.('card_'+c,c)||('card_'+c),fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null,rg=this.add.graphics();
       rg.fillStyle(on?0x5a3470:0x2c2038,1).fillRoundedRect(cx-fs/2,fy-fs/2,fs,fs,9);this.menu.add(rg);
-      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs-4)/q;av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.62);this.menu.add(av); }
+      const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
+      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs-4)/q;av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.62);this.menu.add(av); }
       else this.menu.add(this.add.text(cx,fy,(CHARACTERS[c]||{}).emoji||'🍡',{fontSize:Math.round(fs*.55)+'px'}).setOrigin(.5).setAlpha(on?1:.62));
       const ln=this.add.graphics();ln.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(cx-fs/2,fy-fs/2,fs,fs,9);this.menu.add(ln);
       this._zone(cx-fs/2-gap/2,fy-fs/2-4,fs+gap,fs+8,()=>{ if(c===Save.data.character)return; Save.data.character=c;Save.save();this.character=c;Sfx.select?.();this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='stage_hero_'+c; });
@@ -140,7 +141,8 @@
       else { const others=own.filter(c=>c!==cur&&SUPPORT_KIT[c]),sup=Save.supportHero(cur),fs2=portrait?30:28,g2=6,h2=fs2+30,gb=this.add.graphics(); gb.fillStyle(0x15231c,.92).fillRoundedRect(bx,y2,bw,h2,12); gb.lineStyle(1.5,0x6fdc9e,.7).strokeRoundedRect(bx,y2,bw,h2,12); this.menu.add(gb);
         this.menu.add(this.add.text(bx+10,y2+fs2/2+5,'🤝 Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(0,.5));
         const sx0=bx+86; others.forEach((c,i)=>{ const cx=sx0+i*(fs2+g2)+fs2/2,cy=y2+5+fs2/2,on=c===sup,hk=this.skinKey?.('card_'+c,c)||('card_'+c),fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null,bgc=this.add.graphics(); bgc.fillStyle(on?0x2f6b4c:0x26203a,1).fillRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(bgc);
-          if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs2-4)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,cy-(py+q/2)*k).setAlpha(on?1:.6); this.menu.add(av); }
+          const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
+      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs2-4)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,cy-(py+q/2)*k).setAlpha(on?1:.6); this.menu.add(av); }
           else this.menu.add(this.add.text(cx,cy,(CHARACTERS[c]||{}).emoji||'🍡',{fontSize:Math.round(fs2*.55)+'px'}).setOrigin(.5).setAlpha(on?1:.6));
           const ln=this.add.graphics(); ln.lineStyle(on?3:1.2,on?0x6fdc9e:0x6a5a86,1).strokeRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(ln);
           this._zone(cx-fs2/2-g2/2,cy-fs2/2-4,fs2+g2,fs2+8,()=>{ Save.data.support=Save.data.support===c?null:c; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='stage_support_'+c; });
@@ -158,7 +160,7 @@
   }
   /* v8.3.43 เจ้าของ: หน้าเลือก Seedbearer ตัวแรก ก่อนบทสอน · การ์ดทุกตัวที่เล่นได้ (หน้า + ชื่อ + tag + ความยาก) · แตะการ์ด = เลือก · ปุ่ม Start training · ครั้งเดียว (heroPicked) */
   heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }
-    const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),miss=keys.filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);
+    const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),rkeys=own.map(c=>this.skinKey?.('roster_'+c,c)||('roster_'+c)),miss=keys.concat(rkeys).filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);   /* v8.3.56 เจ้าของ: ใช้ภาพแบนเนอร์หน้า Heroes (roster_) */
     if(miss.length&&!this._heroPickWait){ this._heroPickWait=true; let done=false; const go=()=>{ if(done)return; done=true; this._heroPickWait=false; this.heroPickIntro(cont); }; try{ this.ensureGroup(k=>miss.includes(k),go,{all:true,quiet:true}); }catch(e){ go(); } this.time?.delayedCall?.(6000,go); return; }
     this.state='menu'; this.menuScreen='heroPick'; this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
     const w=this.W,h=this.H,portrait=w<=h,d=Save.data; if(!own.includes(this._heroPickSel))this._heroPickSel=own.includes(d.character)?d.character:own[0]; const sel=this._heroPickSel;
@@ -170,7 +172,8 @@
     own.forEach((c,i)=>{ const col=i%cols,row=Math.floor(i/cols),x=x0+col*(cw+gap),y=top+row*(ch+gap),on=c===sel,hero=CHARACTERS[c]||{},g=this.add.graphics();
       g.fillStyle(on?0x4a2a60:0x241733,1).fillRoundedRect(x,y,cw,ch,14); g.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,y,cw,ch,14); this.menu.add(g);
       const fs=Math.min(cw-20,ch-62),fy=y+8+fs/2,hk=keys[i],fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null;
-      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
+      const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
+      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
       else T(x+cw/2,fy,hero.emoji||'🍡',Math.round(fs*.5),'#fff');
       if(c===own[0]&&typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+6,y+6,58,16,8); this.menu.add(bg); T(x+35,y+14,'EASIEST',8,'#ffffff'); }
       const nm=T(x+cw/2,y+ch-46,(hero.emoji||'')+' '+(hero.name||c),13,on?'#ffe9b0':'#f3e4ff'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
