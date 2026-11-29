@@ -134,7 +134,18 @@
     const info=(ch.emoji||'🍡')+' '+(ch.name||cur)+'  ·  '+(typeof heroTagLine==='function'?heroTagLine(cur):'')+'  ·  '+(typeof heroDiffLine==='function'?heroDiffLine(cur):'')+'  ·  ⚡ '+Save.power(cur);
     const tx=portrait?this.add.text(W/2,y+bh-14,info,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe9b0'}).setOrigin(.5):this.add.text(fx0+rowW+14,y+bh/2,info,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe9b0'}).setOrigin(0,.5);
     const mw=portrait?bw-16:bx+bw-tx.x-10; if(tx.width>mw)tx.setScale(mw/tx.width); this.menu.add(tx);
-    return bh+(portrait?8:6);
+    /* v8.3.54 ช่องตัวช่วย (Support) · แถวที่ 2 ของแถบ · ล็อกจนชนะ C1-2 · แตะหน้า = เลือก/ยกเลิก */
+    let extra=0; if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON){ const y2=y+bh+4,F='sans-serif';
+      if(!Save.supportOpen()){ const lt=this.add.text(W/2,y2+9,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#b7abc9'}).setOrigin(.5); this.menu.add(lt); extra=22; }
+      else { const others=own.filter(c=>c!==cur&&SUPPORT_KIT[c]),sup=Save.supportHero(cur),fs2=portrait?30:28,g2=6,h2=fs2+30,gb=this.add.graphics(); gb.fillStyle(0x15231c,.92).fillRoundedRect(bx,y2,bw,h2,12); gb.lineStyle(1.5,0x6fdc9e,.7).strokeRoundedRect(bx,y2,bw,h2,12); this.menu.add(gb);
+        this.menu.add(this.add.text(bx+10,y2+fs2/2+5,'🤝 Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(0,.5));
+        const sx0=bx+86; others.forEach((c,i)=>{ const cx=sx0+i*(fs2+g2)+fs2/2,cy=y2+5+fs2/2,on=c===sup,hk=this.skinKey?.('card_'+c,c)||('card_'+c),fc=typeof LOBBY_FACE!=='undefined'?LOBBY_FACE[c]:null,bgc=this.add.graphics(); bgc.fillStyle(on?0x2f6b4c:0x26203a,1).fillRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(bgc);
+          if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=(fs2-4)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(cx-(px+q/2)*k,cy-(py+q/2)*k).setAlpha(on?1:.6); this.menu.add(av); }
+          else this.menu.add(this.add.text(cx,cy,(CHARACTERS[c]||{}).emoji||'🍡',{fontSize:Math.round(fs2*.55)+'px'}).setOrigin(.5).setAlpha(on?1:.6));
+          const ln=this.add.graphics(); ln.lineStyle(on?3:1.2,on?0x6fdc9e:0x6a5a86,1).strokeRoundedRect(cx-fs2/2,cy-fs2/2,fs2,fs2,8); this.menu.add(ln);
+          this._zone(cx-fs2/2-g2/2,cy-fs2/2-4,fs2+g2,fs2+8,()=>{ Save.data.support=Save.data.support===c?null:c; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='stage_support_'+c; });
+        const kit=sup&&SUPPORT_KIT[sup],ln2=kit?(CHARACTERS[sup].name+' · '+kit.name+' every '+SUPPORT_CD+'s · '+kit.bonus):'Tap a hero to bring them as your Support',t2=this.add.text(W/2,y2+h2-9,ln2,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:kit?'#cfffe3':'#b7abc9'}).setOrigin(.5); if(t2.width>bw-16)t2.setScale((bw-16)/t2.width); this.menu.add(t2); extra=h2+6; } }
+    return bh+(portrait?8:6)+extra;
   }
   // เลือกระดับความยาก 1-5 ก่อนเข้าStage — กฎเหล็ก: ยิ่งยาก ศัตรูยิ่งถึก/แรง แต่better rewards
   startStoryStage(idx){
@@ -1546,10 +1557,13 @@
     // Rank Perks (ถาวร เลือกเอง) — vigor/might บวกสแตต · greed/boxLuck ตั้งตัวคูณรันนี้
     const rp=Save.data.rankPerks||{};
     if(Save.ancientHas('deepRoots')){ p.regen=(p.regen||0)+1; }   // v5.30 Ancient
+    { const sp=Save.supportHero?.(this.character),k=typeof SUPPORT_PASSIVE!=='undefined'?SUPPORT_PASSIVE:0; if(sp&&k){ if(sp==='momo')p.critChance=(p.critChance||0)+k; else if(sp==='mint')p.weaponControlMul=(p.weaponControlMul||1)*(1+k); else if(sp==='cocoa')p._supHpMul=1+k; else if(sp==='taro')p.weaponAreaMul=(p.weaponAreaMul||1)*(1+k); else if(sp==='yuzu')p.regenFlat=(p.regenFlat||0)+Math.max(.3,(p.maxhp||100)*k*.01); else if(sp==='sesame')p.cdMul=(p.cdMul||1)*(1-k); } else p._supHpMul=1; }   /* v8.3.54 โบนัสติดตัวของตัวช่วย +5% ตามสไตล์ */
     { const rb=rankAutoBonus(Save.data.rank||0); this.rankSugarMul=1+rb.sugar; this._boxLuckMul=1; this._currencyLuckMul=1+rb.cur; }   // v8.0.22 โบนัสอัตโนมัติตามยศ (แทน Sweet Greed / Fortune · ตัด Box Luck)
     //  เหลือ 3 เสาพลังที่ผู้เล่นเลือกเอง: Rank (พรถาวร) · Talent เฉพาะตัว · Gear
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
+    if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
+    { const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)

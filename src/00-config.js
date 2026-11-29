@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.53';
+const GAME_VERSION = '8.3.54';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -229,3 +229,14 @@ const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes wa
 function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Path'?'path':k==='Relic'?'relic':(o.uniqueCard||k==='⭐ Unique'||k==='⭐ Unique Mutation')?'unique':k==='Modifier'?'mod':o.mutation?'mutation':o.evolution?'evolution':k==='Flavor Infusion'?'infusion':k==='Trade-off'?'trade':null; }
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
+
+/* v8.3.54 เจ้าของ: ระบบตัวช่วย (Support) · ตัวนำ = ตัวที่เล่น + ตัวช่วย 1 ช่อง · เปิดหลังชนะ C1-2 · ท่าช่วยทุก 25 วิ แรง 40% ของ Unique · โบนัสติดตัว +5% ตามสไตล์ · เก่งขึ้นตามเลเวลฮีโร่ตัวช่วย */
+const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, SUPPORT_PASSIVE=.05, SUPPORT_LV_STEP=.04;
+/* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */
+const SUPPORT_KIT={
+  momo:{name:'Seed Volley',n:8,dmg:34,r:320,col:0xff76a8,bonus:'+5% crit chance'},
+  mint:{name:'Frost Gale',n:12,dmg:28,r:200,col:0x8fd0ff,bonus:'+5% crowd control'},
+  cocoa:{name:'Bear Slam',n:10,dmg:60,r:170,col:0xd9a066,bonus:'+5% max HP'},
+  taro:{name:'Chain Spark',n:6,dmg:46,r:340,col:0xb9a3ff,bonus:'+5% area'},
+  yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
+  sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};

@@ -2088,6 +2088,21 @@
     if(b.dragon)this.infusionOnHit(e,d,'spicy');
     if(b.lastMul&&(b.bounce||0)===0&&b._bounced)d*=1+b.lastMul;
     return d; }
+  /* v8.3.54 ท่าช่วยของตัวช่วย · โผล่เป็นวงหน้าฮีโร่ (emoji + ชื่อ) ข้างตัวนำ แล้วใช้ท่าฉบับย่อ 40% · แรงขึ้นตามเลเวลฮีโร่ตัวช่วย */
+  supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return;
+    const lv=(Save.cp?.(id)?.lvl)||1,mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),ch=CHARACTERS[id]||{},col=kit.col;
+    const list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=kit.r)list.push([d,e]); }); if(!list.length&&!kit.heal){ this._supT=SUPPORT_CD-3; return; }
+    list.sort((a,b)=>id==='sesame'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0))||a[0]-b[0]:a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),dmg=kit.dmg*mul;
+    const ax=P.x+(P.flipX?40:-40),ay=P.y-56,pop=this.add.container(ax,ay).setDepth(P.depth+30); this.camWorld?.(pop);
+    const ring=this.add.circle(0,0,22,0x1b1226,.92).setStrokeStyle(3,col,1),em=this.add.text(0,0,ch.emoji||'✦',{fontSize:'24px'}).setOrigin(.5),nm=this.add.text(0,-34,(ch.name||id)+' · '+kit.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#'+col.toString(16).padStart(6,'0'),stroke:'#120a18',strokeThickness:4}).setOrigin(.5);
+    pop.add([ring,em,nm]); pop.setScale(0); this.tweens.add({targets:pop,scale:1,duration:220,ease:'Back.out'}); this.tweens.add({targets:pop,alpha:0,y:ay-20,delay:1300,duration:400,onComplete:()=>pop.destroy()});
+    try{ Sfx.orderCue?.('story_title',.18,2)||Sfx.select?.(); }catch(e){}
+    this.time.delayedCall(260,()=>{ if(this.state!=='play'||!P.active)return; const g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g); g.lineStyle(3,col,.9);
+      if(id==='mint'||id==='cocoa'){ const c=this.add.circle(P.x,P.y,10,col,.18).setStrokeStyle(4,col,.9).setDepth(P.depth-1); this.camWorld?.(c); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:520,ease:'Quad.out',onComplete:()=>c.destroy()}); if(id==='cocoa')this.cameras.main?.shake?.(160,.004); }
+      for(const e of tg){ if(!e.active)continue; if(id==='taro'||id==='sesame'||id==='momo'){ g.lineBetween(ax,ay,e.x,e.y); }
+        this.damage(e,dmg*(e.isBoss||e.isMini?.8:1),e.x,e.y); if(id==='mint'&&e.body){ e._supSlowUntil=(this.time.now||0)+1500; } }
+      if(kit.heal){ const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
+      this.tweens.add({targets:g,alpha:0,duration:380,onComplete:()=>g.destroy()}); }); }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
     if((e.isBoss||e.isMini)&&(e._phaseGateLocked||(e._phaseInvuln||0)>0)){
