@@ -1,0 +1,23 @@
+[
+  {"key": "sup100_badge_momo", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_badge_mint", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_badge_cocoa", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_badge_taro", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_badge_yuzu", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_badge_sesame", "passed": true, "sizePass": true, "distinctFrames": 1, "minMarginPx": 4, "alphaPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_call", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 15, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_hit_momo", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 4, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_wave_mint", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 7, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_hit_mint", "passed": true, "sizePass": true, "distinctFrames": 6, "minMarginPx": 9, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_wave_cocoa", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 17, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_beam_taro", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 8, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_hit_taro", "passed": true, "sizePass": true, "distinctFrames": 6, "minMarginPx": 4, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_heal_yuzu", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 12, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_hit_yuzu", "passed": true, "sizePass": true, "distinctFrames": 6, "minMarginPx": 4, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_beam_sesame", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 8, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "sup100_hit_sesame", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 6, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "cb100_danger_frame", "passed": true, "sizePass": true, "distinctFrames": 10, "minMarginPx": 3, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "cb100_danger_flip", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 7, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "so100_beacon", "passed": true, "sizePass": true, "distinctFrames": 10, "minMarginPx": 15, "blackPass": true, "noTextCheck": "visual", "noText": true},
+  {"key": "so100_ping", "passed": true, "sizePass": true, "distinctFrames": 8, "minMarginPx": 11, "blackPass": true, "noTextCheck": "visual", "noText": true}
+]

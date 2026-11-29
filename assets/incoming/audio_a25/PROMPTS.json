@@ -1,0 +1,383 @@
+[
+  {
+    "key": "sfx_a25_card_shuffle",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Two quick strokes shuffling thick matte paper playing cards. Soft card friction, immediate high-mid attack, short close dry desk sound. Two discrete pulses finish within half a second. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_deal_1",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One brief flutter of a thick paper card gliding onto a smooth wooden tabletop, gentle tiny low tap at landing. Action and tail finish within 0.18 seconds. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_deal_2",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One short soft paper card slide and slightly crisp finger-released snap onto felt over wood. A lighter higher paper sound, entirely finished by 0.18 seconds. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_flip_1",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Single instantaneous card turn, tight paper flick and one tiny dry glass click together. Slightly lower, no sustained bell note. Complete in 140 milliseconds. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_flip_2",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Single instantaneous card turn, tight paper flick and one tiny bright glass tick, slightly higher pitch. No ring or echoes. Complete in 140 milliseconds. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_flip_3",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Single quick cardstock flip with a delicate mid-high glass glint, blended into one short crisp transient, softer than a button. Complete in 140 milliseconds. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_card_danger",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A single compact soft low-hitting doom thump immediately followed by one high crimson warning glint, spooky candy fantasy without horror, brief dry tail. A strong readable contrast from the ordinary card turn. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.9,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_card_start",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One quick lightly fluttering stack of paper cards whooshes upward and settles with a brief gold sparkle. Brisk forward movement, no music, all in under half a second. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_sup_call",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One soft enchanted little bell pop as a friendly ally appears. A rounded bouncy onset and miniature bright chime with an extremely short decay. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_sup_momo",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Three to four clustered strawberry seed shots in a quick burst of tiny energetic 'pup' noises, followed by dry pink candy shell snaps on impact. Playful compact support volley. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.9,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_sup_mint",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A brief cold wind whistle sweeps outward, ending with a thin crisp frost-crystal chink as ice sticks to a target. Clean airy wind, no musical motif. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_sup_cocoa",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One clearly audible deep chocolate ground slam that hits at time zero, immediately followed by several brittle chocolate shards cracking and scattering for 250 milliseconds. A compact cozy fantasy attack, weight in the audible midrange and a smooth soft decay. Total action under 700 milliseconds.",
+      "duration_seconds": 0.9,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_sup_taro",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Three short crackling snap impulses of purple static electricity skipping between targets. Airy fizzy discharge, well separated and rounded, no sustained drone. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.9,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_sup_yuzu",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Sparkling yuzu juice effervescence with a tiny cheerful warm glass heal chime. Fizzy onset and soft uplifting bell, all close and short. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_sup_sesame",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Three short overlapping mystic rune beams, each a soft layered airy midrange pulse, ending in one small warm magical fizz-burst. Calm, mysterious rather than loud. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a25_side_ping",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One very soft rounded sonar-like crystal droplet ping for a distant fantasy objective, subtle silvery shimmer, restrained upper register, very short decay. No alarm or repetition. Original Mochi Mayhem confectionery fantasy game sound; instant clean onset, close dry recording, rounded treble, no speech, no music, no environmental noise, no resemblance to actual games.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a25_side_found",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A small clean discovery pop in the first 30 milliseconds, immediately followed by a distinct rising fantasy sparkle cluster that shimmers for about 300 milliseconds. Close-up dry sound, no voice or background, finish under 620 milliseconds. A cheerful candy-fantasy objective trigger, not a piercing alert.",
+      "duration_seconds": 0.7,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "vo_a25_sup_momo",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "I’ve got your back!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "WPFNdbsEECwicRLbKjuU",
+    "credits": "4",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/VOICES_RUNTIME.json"
+  },
+  {
+    "key": "vo_a25_sup_mint",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Frost, hold them!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "YsxAf3Kmser4N8IPdC4Y",
+    "credits": "4",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/VOICES_RUNTIME.json"
+  },
+  {
+    "key": "vo_a25_sup_cocoa",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Leave it to me!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "ONoManNJUTo4eAULvuJi",
+    "credits": "3",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/VOICES_RUNTIME.json"
+  },
+  {
+    "key": "vo_a25_sup_taro",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Zap time!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "WlE6TgCtDt5xxM1gFbun",
+    "credits": "2",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/VOICES_RUNTIME.json"
+  },
+  {
+    "key": "vo_a25_sup_yuzu",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Cheer up, Keeper!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "rznqZ0d35ZENPk3pzZI5",
+    "credits": "4",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/VOICES_RUNTIME.json"
+  },
+  {
+    "key": "vo_a25_sup_sesame",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Rc2mSW0SK2gMydCaY9rQ",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Runes, answer.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.84,
+        "style": 0.25,
+        "speed": 1.17,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "WPZMVX9wplv7aIep5vMa",
+    "credits": "3",
+    "savedVoiceSource": "assets/incoming/audio_a23/MANIFEST.json"
+  }
+]

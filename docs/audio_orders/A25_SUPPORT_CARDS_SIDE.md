@@ -1,6 +1,6 @@
 # A25 — เสียงตัวช่วย Support · การ์ดภารกิจ · วัตถุภารกิจรอง · ใบสั่งเสียง
 
-สถานะ: 🟡 รอสั่ง · เขียน 29 พ.ย. 2026 · คู่กับใบอาร์ต `docs/art_orders/100_SUPPORT_DANGER_SIDE.md`
+สถานะ: 📦 ส่งครบ 23 · รอผูกโค้ด · เขียน 29 พ.ย. 2026 · คู่กับใบอาร์ต `docs/art_orders/100_SUPPORT_DANGER_SIDE.md`
 เครื่องมือ: **ElevenLabs เท่านั้น** (Sound Effects + เสียงพากย์ที่บันทึกไว้แล้ว) · ห้ามเสียงสร้างด้วยโค้ด/jsfxr/Runway · ห้ามสร้างเสียงพากย์ใหม่
 ส่งที่ `assets/incoming/audio_a25/` พร้อม `MANIFEST.json` (`key`, `file`, `text` เฉพาะเสียงพูด, `role`, `duration` ms), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 
@@ -59,3 +59,9 @@
 - B/C → `supportAssist()` (src/27): แทน `Sfx.orderCue('story_title')` ด้วย `sup_call` แล้วตามด้วย `sup_<id>` ตอนท่าออก (+260 ms) · **เสียงพูดเล่นทุกครั้งที่ตัวช่วยโผล่ (เจ้าของยืนยัน 29 พ.ย.)** แต่ไม่ทับเสียง Ruby (ถ้า Ruby พูดอยู่ ให้รอหรือข้าม)
 - D → `c1SideObjTarget()` / `tickChapterSideObjects()` (src/24, src/29): ping เมื่อเป้าลูกศรอยู่นอกจอ · found ใน `chapterSideObjectStart()`
 - เพิ่มเทสตรวจ key ในเกมตรง MANIFEST
+
+## ส่งมอบ
+
+29 พ.ย. 2026 · ส่งครบ 23 MP3 จาก ElevenLabs · SFX 17 และบท Support 6 จากเสียงเดิม · บทตรงตามตาราง
+
+ไฟล์อยู่ที่ `assets/incoming/audio_a25/` พร้อม Manifest, prompt, QA และ `AUDITION.html` สำหรับฟังตัวอย่าง ตรวจรูปแบบ ความยาว ความเงียบต้นคลิป และ true peak ผ่านครบ

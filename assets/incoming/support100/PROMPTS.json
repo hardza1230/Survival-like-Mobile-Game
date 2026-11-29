@@ -1,0 +1,124 @@
+{
+  "generator": "ImageGen built-in",
+  "operations": {
+    "effects_a": {
+      "prompt": "Original Mochi Mayhem hand-painted chibi confectionery fantasy, bright but restrained color, inked soft edges, clean high readability at mobile size, wholly original painted sprites. No text, letters, glyph lettering, logos or watermark. A 3 columns by 2 rows painted spell source atlas with six equally spaced square cells, pure pitch black #000 on the entire background within every cell and at all gutters, generous 14% black padding. Left to right top row: 1. softly glowing ivory floral magic circle with petal and seed details, near-white/cream only; 2. tiny pink-red strawberry seed seed falling diagonally and flecks of pink light; 3. pale blue circular ice wind ring with scattered little six-point snowflakes and an absolutely empty black center. Bottom row: 1. compact sharp pale-cyan ice crystal fleck cluster; 2. flattened horizontal elliptical cocoa-colored shattering ground shockwave with little dark brown chocolate masonry crumbs flying, 3/4 top-down; 3. small branching purple lightning star impact with flecks. No text, no signs, no ornate borders, light elements only. Clearly separate all six motifs.",
+      "references": []
+    },
+    "effects_b": {
+      "prompt": "Original Mochi Mayhem hand-painted chibi confectionery fantasy, bright but restrained color, inked soft edges, clean high readability at mobile size, wholly original painted sprites. No text, letters, glyph lettering, logos or watermark. A 3 columns by 2 rows spell source atlas. Six equally spaced square cells, pitch pure black #000 outside each motif, generous clear padding, no visible dividers. Row 1: (1) warm golden-yuzu thin ellipse made of curled orange-petal shapes with two tiny pale gold floating hearts; (2) small citrus orange segments breaking out in an impact; (3) slender purple and gold arcane circular impact, geometric diamond and triangular lattice, without any letter shapes. Row 2: (1) red-orange jagged radial impact flash and red glitter fragments for a dangerous mission card; (2) a NARROW TALL icy blue-white open-center beacon pillar, upright wispy shafts on both sides and drifting tiny sparks, anchored in a small flattened horizontal ellipse at bottom; (3) one simple flattened blue-white sonar ring from above, edge softly illuminated with a few sparks, empty middle. Identify separate colors and shapes, keep all motifs centered with an entirely #000 background.",
+      "references": []
+    },
+    "beams": {
+      "prompt": "Original Mochi Mayhem hand-painted chibi confectionery fantasy, bright but restrained color, inked soft edges, clean high readability at mobile size, wholly original painted sprites. No text, letters, glyph lettering, logos or watermark. Two stacked narrow horizontal strips of combat energy, both spanning most of the wide landscape canvas, backgrounds pure pitch black #000, very clear space between the top and bottom strips. Top strip: saturated purple wiggly electrical lightning beam, one continuous horizontal fine branching filament, softly fading at both ends. Bottom strip: softer pastel lavender and champagne-gold magical beam and moving-looking ornamental geometric diamonds and dots along it, no real runes or letters. Precisely two independent beams centered vertically within their separate rows, perfectly horizontal, no text, maximum 12% height per beam, ends dissolve into black, bright enough to read on a 64px-high frame.",
+      "references": []
+    },
+    "danger": {
+      "prompt": "Original Mochi Mayhem hand-painted chibi confectionery fantasy, bright but restrained color, inked soft edges, clean high readability at mobile size, wholly original painted sprites. No text, letters, glyph lettering, logos or watermark. A single vertical rounded rectangular thin vicious danger fire outline against PURE PITCH BLACK #000. Android mission card edge UI effect, fiery deep red to orange embers, a few tiny thorny little fracture tips, maintained clean straight sides, slightly rounded corners, painted fire only concentrated into a slim perimeter, let 85–90% of the width and 90% of the height in the center be PERFECTLY SOLID EMPTY BLACK, no interior decorations, no interior flame or background. Portrait 160:208. Position the ring to almost fill the canvas, separated from canvas edges by a few pixels all around, no text or letters.",
+      "references": []
+    },
+    "badges1": {
+      "prompt": "Mochi Mayhem fantasy game UI. Make precisely THREE face-only circular chibi portraits side by side in ONE horizontal 3x1 contact sheet. Original clean 2D hand-painted anime candy-fantasy polish, actual alpha transparency outside the circular badges. 14% empty padding in each cell, no touching. Left-to-right character identity matches the three attachments in exact same order. Keep the hair shape, original colors, accessories, identifying traits and gender of each original character. Head and collar only, no hands, safe crop and bright clean eyes, face fills the round opening, dark plum interior, thick clean colored circular trim, readable at 44px. Momo: confident playful wink, pink strawberry hairstyle, rim #ff76a8. Mint: calm composed expression, icy mint coloration and hair matches reference, rim #8fd0ff. Cocoa: excited expression, same feminine bear-themed Cocoa face/hair/accessories as reference, rim #d9a066. No words, letters, numbers, labels, watermark or logo.",
+      "references": [
+        "assets/art/hero_roster/momo.webp",
+        "assets/art/hero_roster/mint.webp",
+        "assets/art/hero_roster/cocoa.webp"
+      ]
+    },
+    "badges2": {
+      "prompt": "Mochi Mayhem fantasy game UI. Make precisely THREE face-only circular chibi portraits side by side in ONE horizontal 3x1 contact sheet. Original clean 2D hand-painted anime candy-fantasy polish, actual alpha transparency outside the circular badges. 14% empty padding in each cell, no touching. Left-to-right character identity matches the three attachments in exact same order. Keep the hair shape, original colors, accessories, identifying traits and gender of each original character. Head and collar only, no hands, safe crop and bright clean eyes, face fills the round opening, dark plum interior, thick clean colored circular trim, readable at 44px. Taro: mischievous grin, violet taro identity and exact original hair, rim #b9a3ff. Yuzu: cheerful, original citrus hero portrait exact hair and color, rim #ffd166. Sesame: calm and mysterious, same dark sesame character hair, eye color and accessories, rim #c9a3ff. No words, letters, numbers, labels, watermark or logo.",
+      "references": [
+        "assets/art/hero_roster/taro.webp",
+        "assets/art/hero_roster/yuzu.webp",
+        "assets/art/hero_roster/sesame.webp"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "key": "sup100_badge_momo",
+      "source": "badges1"
+    },
+    {
+      "key": "sup100_badge_mint",
+      "source": "badges1"
+    },
+    {
+      "key": "sup100_badge_cocoa",
+      "source": "badges1"
+    },
+    {
+      "key": "sup100_badge_taro",
+      "source": "badges2"
+    },
+    {
+      "key": "sup100_badge_yuzu",
+      "source": "badges2"
+    },
+    {
+      "key": "sup100_badge_sesame",
+      "source": "badges2"
+    },
+    {
+      "key": "sup100_call",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_hit_momo",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_wave_mint",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_hit_mint",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_wave_cocoa",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_beam_taro",
+      "source": "beams"
+    },
+    {
+      "key": "sup100_hit_taro",
+      "source": "effects_a"
+    },
+    {
+      "key": "sup100_heal_yuzu",
+      "source": "effects_b"
+    },
+    {
+      "key": "sup100_hit_yuzu",
+      "source": "effects_b"
+    },
+    {
+      "key": "sup100_beam_sesame",
+      "source": "beams"
+    },
+    {
+      "key": "sup100_hit_sesame",
+      "source": "effects_b"
+    },
+    {
+      "key": "cb100_danger_frame",
+      "source": "danger"
+    },
+    {
+      "key": "cb100_danger_flip",
+      "source": "effects_b"
+    },
+    {
+      "key": "so100_beacon",
+      "source": "effects_b"
+    },
+    {
+      "key": "so100_ping",
+      "source": "effects_b"
+    }
+  ],
+  "finishing": "Isolated the painted portraits and motifs. Matched profile rim hues and rendered animated cels with exact grids and black clear space."
+}
