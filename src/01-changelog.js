@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.46',date:'2026-11-29',title:'Storybook opening',items:['The opening is now a painted storybook: full-page illustrations, page turns, living pictures and story text on paper']},
   {v:'8.3.45',date:'2026-11-29',title:'No playable heroes in story scenes',items:['The opening’s Seedbearer shot no longer shows specific heroes, so it fits every hero']},
   {v:'8.3.44',date:'2026-11-29',title:'Cinematic opening',items:['The opening story now plays like a storybook film: slow camera, soft light beams, mood colours and floating sparkles instead of bouncing pieces']},
   {v:'8.3.43',date:'2026-11-28',title:'New opening and first Seedbearer pick',items:['A new opening tells how the Crown cursed Mochitopia and how the Heart Seed’s sprouts make the Seedbearers','New players choose their first Seedbearer before training — any hero, not just Strawberry']},

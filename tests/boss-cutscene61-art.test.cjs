@@ -25,7 +25,7 @@ for(let i=0;i<15;i++){const s=sc.api.bossMotionScene(i),n=String(i+1).padStart(2
   assert.equal(sc.api.bossMotionScene(i,true).shots.length,2,'legacy kept');}
 // Player hooks: bgPt placement, portrait fit on landscape, texture drop, load-failure retry with the legacy scene
 assert(/o\.bgPt&&bg0\?\[bg0\.x\+\(o\.bgPt\[0\]-\.5\)\*bg0\.displayWidth/.test(src));assert(/sh\.fit==='portrait'&&W>H/.test(src));
-assert(/\^\(cs_\|cs61_\|vfx_cs61_\)/.test(src),'cutscene textures dropped after playing');
+assert(/\^\(cs_\|cs61_\|vfx_cs61_(\|sb_)?\)/.test(src),'cutscene textures dropped after playing');
 assert(/if\(mc\.sc\.v61\)\{ const lg=bossMotionScene\(Number\(String\(id\)\.slice\(1\)\),true\);/.test(src),'missing order-61 art falls back to the 2-shot scene');
 assert(/bossMotionScene\(Number\(m\[1\]\),!!\(this\._mc61Off&&this\._mc61Off\[id\]\)\)/.test(src));
 console.log('Boss cutscenes 61: 35 MANIFEST-verified sources, packed WebP, story-lazy keys, 15 four-shot scenes with crown FX, legacy fallback and texture drop passed');

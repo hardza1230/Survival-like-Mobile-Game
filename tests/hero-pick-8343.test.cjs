@@ -13,6 +13,6 @@ for(const t of ['wished: “Let no one ever be hungry again.”','granted the wi
 assert(!/berry/.test(blk.slice(blk.indexOf('\n'))),'opening does not follow Strawberry');
 console.log('hero-pick ok');
 // v8.3.44 cinematic mode for the opening (no bounce/squash/pow/speed lines; tone, god rays, slow dip)
-assert(s.includes("  s00:{title:'LONG AGO',cine:true,shots:["),'opening uses cine mode');
+assert(s.includes("  s00:{title:'LONG AGO',cine:true,book:true,shots:["),'opening uses cine + book mode');
 for(const t of ['cine=!!sc.cine','if(o.bob&&!cine)','if(o.sq!=null&&!cine)','if(sh.pow&&!cine)','if(cine&&sh.tone)','this.mcGodRays(mc,','  mcGodRays(mc,color){'])assert(s.includes(t),'cine: '+t);
 console.log('cine ok');

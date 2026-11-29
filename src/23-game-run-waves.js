@@ -498,7 +498,7 @@
   /* v7.9.60 Ruby: กรอบดำขอบขาว + รูปมาสคอต (ภาพ mascot_ruby ถ้ามี ไม่งั้นวาดโมจิชั่วคราว) + ป้ายชื่อ · [คำ] = สีทอง/เขียวสลับ · คิวทีละข้อความ */
   /* v8.0.2 ใบ 45 Motion Comic: เล่นฉากเรื่องราวแบบเลเยอร์ (ฉาก far/mid/fg ขยับ zoom/pan + หุ่น + FX) บน storyLayer · โหลดภาพทีละฉาก เล่นจบลบ texture cs_ · ภาพไม่มา = คืน false ให้ใช้ของเดิม */
   mcScene(id){const m=/^b(\d{2})$/.exec(id||'');const P=typeof mcPlain==='function'?mcPlain:x=>x;return P(m?bossMotionScene(Number(m[1]),!!(this._mc61Off&&this._mc61Off[id])):(typeof MOTION_COMICS!=='undefined'?MOTION_COMICS[id]||null:null));}
-  mcKeys(sc){ const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); } return [...s]; }
+  mcKeys(sc){ const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
   mcSeen(id){ return !!((Save.data||{}).mcSeen||{})[id]; }
   mcStory(){ return !this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._inTutorial&&!this._pinnacleRun; }
   mcGate(id,cont){ const d=Save.data||{}; if(!id||!this.mcScene(id)||!this.add||!this.storyLayer||d.settings?.noRuby||this.mcSeen(id)||(this._mcFail||{})[id])return false;
@@ -511,7 +511,7 @@
     const mc={id,sc,layer,i:-1,objs:[],tw:[],ev:[],done:false,ready:false,shotAt:0,t0:Date.now(),red:!(this.hubMotionAllowed?this.hubMotionAllowed():true)}; this._mc=mc;
     const veil=this.add.rectangle(0,0,W,H,0x07040b,1).setOrigin(0),lt=this.add.text(W/2,H/2,'✦ Loading story…\nTap to skip',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffd166',align:'center',lineSpacing:6}).setOrigin(.5).setAlpha(0);
     layer.add([veil,lt]); this.tweens.add({targets:lt,alpha:.85,duration:500,delay:700});
-    let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|vfx_cs61_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
+    let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|vfx_cs61_|sb_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
     let to=null; const finish=seen=>{ if(mc.done)return;const owned=!owner||this.bossComicValid(owner);if(!owned)seen=false; mc.done=true; to&&to.remove(false); this.mcClearShot(mc); this._finishStoryCutscene=null; layer.removeAll(true); layer.setVisible(false); if(menuHid&&this.menu)this.menu.setVisible(true);
       const d=Save.data; if(seen){ (d.mcSeen||(d.mcSeen={}))[id]=1; if(id==='s00'||id==='s01'){ d.storyIntroSeen=true; (d.rubyStorybook||(d.rubyStorybook={}))[0]=3; (d.rubyStory||(d.rubyStory={}))[0]=1; } Save.save(); } else (this._mcFail||(this._mcFail={}))[id]=1;
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
@@ -572,6 +572,26 @@
     const draw=()=>{ g.clear(); g.fillStyle(0xffffff,.9); for(let j=0;j<34;j++){ const a=Math.random()*Math.PI*2,w=.01+Math.random()*.018,r0=R*(.4+Math.random()*.24); g.beginPath(); g.moveTo(cx+Math.cos(a-w)*R,cy+Math.sin(a-w)*R); g.lineTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a+w)*R,cy+Math.sin(a+w)*R); g.closePath(); g.fillPath(); } };
     const go=()=>{ if(!g.active)return; g.setAlpha(.7); draw(); mc.ev.push(this.time.addEvent({delay:60,repeat:Math.ceil(dur/60),callback:()=>{ if(g.active)draw(); }})); mc.tw.push(this.tweens.add({targets:g,alpha:0,delay:dur*.55,duration:dur*.45})); };
     if(at)mc.ev.push(this.time.delayedCall(at,go)); else go(); }
+  /* v8.3.46 ใบ 98: วาดหน้าหนังสือนิทาน (กระดาษ + ภาพเต็ม + ภาพคู่จางทับ + เส้นคั่น + drop cap + กรอบ) · คืนตำแหน่งข้อความ */
+  mcBookPage(mc,sh,i,{W,H,add,tw,at,red,dur}){
+    const wide=W>H,m=Math.round(Math.min(W,H)*.045),paper=add(this.add.tileSprite(0,0,W,H,'sb_paper').setOrigin(0));
+    let ix,iy,iw,ih; if(wide){ ih=H-m*2-12; iw=Math.min(ih*.75,W*.5); ix=m+10; iy=m+6; } else { iw=W-m*2-12; ih=Math.min(iw*4/3,H*.6); ix=(W-iw)/2; iy=m+Math.round(H*.035); }
+    const fit=(k)=>{ const im=add(this.add.image(ix+iw/2,iy+ih/2,k)); const s=Math.max(iw/im.width,ih/im.height); im.setScale(s); return [im,s]; };
+    const msk=this.make.graphics({x:0,y:0,add:false}); msk.fillStyle(0xffffff).fillRect(ix,iy,iw,ih); const mask=msk.createGeometryMask(); mc.objs.push(msk);
+    const [a,sa]=fit(sh.page); a.setMask(mask); if(!red)tw({targets:a,scale:sa*1.045,duration:dur,ease:'Sine.inOut'});
+    if(sh.pageB&&this.realTex?.(sh.pageB)){ const [b,sb]=fit(sh.pageB); b.setMask(mask).setAlpha(0); if(red)b.setAlpha(1); else { tw({targets:b,scale:sb*1.045,duration:dur,ease:'Sine.inOut'}); at(sh.pageAt||1500,()=>{ if(b.active)tw({targets:b,alpha:1,duration:2200,ease:'Sine.inOut'}); }); } }
+    const pc=0xf6e7c8,fd=add(this.add.graphics()); fd.fillGradientStyle(pc,pc,pc,pc,0,0,1,1); fd.fillRect(ix,iy+ih*.8,iw,ih*.2+1);   // ขอบล่างภาพจางลงกระดาษ
+    const ed=add(this.add.graphics()); ed.fillGradientStyle(pc,pc,pc,pc,.55,.55,0,0); ed.fillRect(ix,iy,iw,10);
+    let ty; if(wide){ ty=iy+ih*.3; } else { ty=iy+ih+8; if(this.realTex?.('sb_divider')){ const dv=add(this.add.image(W/2,ty+8,'sb_divider')); dv.setScale(Math.min(1,(W*.62)/dv.width)); } ty+=26; }
+    const tx0=wide?ix+iw+28:m+18,tw0=wide?W-tx0-m-18:W-tx0*2,cap=String(sh.cap||''),q=cap.match(/^[“"']?/)[0],first=cap.slice(q.length,q.length+1),rest=cap.slice(q.length+1),fs=wide?14:W<380?15:16,ds=Math.round(fs*3.1);
+    if(first&&this.realTex?.('sb_dropcap_bg')){ const db=add(this.add.image(tx0+ds/2,ty+ds/2,'sb_dropcap_bg').setDisplaySize(ds,ds)); const dl=add(this.add.text(tx0+ds/2,ty+ds/2,first,{fontFamily:'Georgia, "Times New Roman", serif',fontStyle:'bold',fontSize:Math.round(ds*.52)+'px',color:'#8a3a3a'}).setOrigin(.5)); if(!red){ [db,dl].forEach(o=>o.setAlpha(0)); tw({targets:[db,dl],alpha:1,duration:500,delay:200}); } }
+    if(this.realTex?.('sb_frame')){ if(this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL)add(this.add.nineslice(W/2,H/2,'sb_frame',null,W*2,H*2,136,136,98,98).setScale(.5)); else add(this.add.image(W/2,H/2,'sb_frame').setDisplaySize(W,H)); }
+    return {x:tx0+ds+10,y:ty+2,w:tw0-ds-10,fs,kx:W/2,ky:wide?iy+ih*.3-22:Math.min(H-24,ty-14),rest:(q?q:'')+rest};
+  }
+  mcPageTurn(mc,i,{W,H,add,tw}){ if(i>0)try{ Sfx.playFile?.('sfx_ui_page_flip',.45); }catch(e){}   // พลิกหน้า: แผ่นกระดาษเก่าพับจากขวาไปซ้าย + เงา
+    const sh=add(this.add.rectangle(0,0,W,H,0x2a1a10,.35).setOrigin(0)); tw({targets:sh,alpha:0,duration:700,ease:'Sine.out'});
+    if(i>0){ const pg=add(this.add.tileSprite(W,0,W,H,'sb_paper').setOrigin(1,0)); tw({targets:pg,scaleX:0,duration:620,ease:'Sine.in',onComplete:()=>{ if(pg.active)pg.setVisible(false); }}); }
+  }
   mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
     for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
     mc.tw.push(this.tweens.add({targets:g,alpha:.11,duration:1400,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.06,duration:5200,yoyo:true,repeat:-1,ease:'Sine.inOut'})); }
@@ -586,7 +606,9 @@
     const add=o=>{ L.add(o); mc.objs.push(o); return o; },at=(t,fn)=>{ if(!t){ fn(); return; } mc.ev.push(this.time.delayedCall(t,fn)); };
     const tw=(c,loop)=>{ if(red){ if(loop)return null; for(const p in c)if(!['targets','duration','delay','ease','yoyo','repeat','onComplete','onUpdate'].includes(p))[].concat(c.targets).forEach(t=>{ t[p]=c[p]; }); c.onComplete&&c.onComplete(); return null; } const t=this.tweens.add(c); mc.tw.push(t); return t; };
     add(this.add.rectangle(0,0,W,H,0x07040b,1).setOrigin(0));
-    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=sh.bg||[],par=[.35,.7,1.15],dur=ms+(cine?2600:1200);
+    const book=!!(sc.book&&sh.page&&this.realTex?.(sh.page)&&this.realTex?.('sb_paper'));   /* v8.3.46 ใบ 98 หน้าหนังสือนิทาน (ภาพไม่มา = ช็อต cine เดิม) */
+    let bookTxt=null; if(book)bookTxt=this.mcBookPage(mc,sh,i,{W,H,add,tw,at,red,dur:ms+(cine?2600:1200)});
+    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=book?[]:(sh.bg||[]),par=[.35,.7,1.15],dur=ms+(cine?2600:1200);
     let bg0=null;bgs.forEach((key,j)=>{ const im=add(this.add.image(W/2,H/2,key)),p=bgs.length>1?(par[j]??1):1;if(!j)bg0=im;
       if(sh.fit==='portrait'&&W>H&&im.width<im.height){ im.setScale(Math.max(W/im.width,H/im.height)).setAlpha(.28);const c=add(this.add.image(viewW/2,H/2,key)),f=H/c.height;c.setScale(f*z[0]);tw({targets:c,scale:f*z[1],duration:dur,ease:'Sine.inOut'});bg0=c;return; }   // v8.0.84 ภาพแนวตั้งบนจอแนวนอน: วางทั้งภาพ (ไม่ตัดมงกุฎ) + ภาพเดียวกันจางด้านหลัง
       if(sh.scroll){ im.setOrigin(.5,0).setScale(Math.max(W/im.width,H/im.height)); im.y=0; tw({targets:im,y:Math.min(0,H-im.displayHeight),duration:ms,ease:'Sine.easeIn'}); return; }
@@ -594,7 +616,7 @@
       if(sh.tint)im.setTint(sh.tint); im.setScale(zs(z[0])); im.x=W/2+pan[0]*k*p; tw({targets:im,scale:zs(z[1]),x:W/2+pan[1]*k*p,duration:dur,ease:'Sine.inOut'}); });
     if(sh.night)add(this.add.rectangle(0,0,W,H,0x0a0822,sh.night).setOrigin(0));
     if(cine&&sh.tone){ const tn=add(this.add.rectangle(0,0,W,H,sh.tone[0],0).setOrigin(0)); tw({targets:tn,alpha:sh.tone[1]??.18,duration:900}); }   // โทนสีตามอารมณ์ของช็อต   // v8.0.6 โทนกลางคืนชั่วคราว (ใบ 46 จะมีฉากกลางคืนจริง)
-    for(const l of sh.L||[]){ const [key,x,y,w,h,o={}]=l,fx=ASSET_FX[key],sheet=ASSET_SHEETS[key]; if(!this.textures.exists(key))continue;
+    for(const l of (book?[]:sh.L||[])){ const [key,x,y,w,h,o={}]=l,fx=ASSET_FX[key],sheet=ASSET_SHEETS[key]; if(!this.textures.exists(key))continue;
       const pt=o.bgPt&&bg0?[bg0.x+(o.bgPt[0]-.5)*bg0.displayWidth,bg0.y+(o.bgPt[1]-.5)*bg0.displayHeight]:null,im=add(fx||sheet?this.add.sprite(pt?pt[0]:X(x),pt?pt[1]:Y(y),key,o.fr||0):this.add.image(pt?pt[0]:X(x),pt?pt[1]:Y(y),key)),s=pt?(o.bgW||.4)*bg0.displayWidth/im.width:Math.min(w*k/im.width,h*k/im.height),a=o.a??1;   /* bgPt = จุดบนภาพพื้นหลัง (สัดส่วน) */ im.setScale(s).setAlpha(0); if(fx&&fx.add)im.setBlendMode(Phaser.BlendModes.ADD);
       const show=()=>{ if(!im.active)return; tw({targets:im,alpha:a,duration:o.fade||(cine?700:(o.at?160:260))});
         if(cine&&!o.to&&!fx){ tw({targets:im,y:im.y-6*k,duration:dur,ease:'Sine.inOut'}); }   // ลอยขึ้นช้า ๆ แทนการเด้ง
@@ -609,29 +631,31 @@
       if(o.sq!=null&&!cine)at(o.sq,()=>{ if(im.active)tw({targets:im,scaleX:s*1.14,scaleY:s*.82,duration:90,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ if(im.active)im.setScale(s); }},true); });
       if(o.out)at(o.out,()=>{ if(im.active)tw({targets:im,alpha:0,duration:cine?600:200}); }); }
     if(sh.shake&&!red)at(sh.shake[0],()=>this.uiCam?.shake(sh.shake[1]*(cine?1.3:1),sh.shake[2]*(cine?.35:1)));
-    if(sh.flash)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:(cine?.5:.85)).setOrigin(0)); tw({targets:r,alpha:0,duration:cine?1100:520}); });
-    if(!red&&cine){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??22); this.mcGodRays(mc,sh.rays||sc.rays||0xfff1c8); if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]); }
+    if(sh.flash&&!book)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:(cine?.5:.85)).setOrigin(0)); tw({targets:r,alpha:0,duration:cine?1100:520}); });
+    if(!red&&cine){ this.mcMotes(mc,sh.mote||sc.mote||'dust',book?Math.round((sh.motes??22)*.6):(sh.motes??22)); if(!book)this.mcGodRays(mc,sh.rays||sc.rays||0xfff1c8); if(sh.flash&&!book)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]); }
     else if(!red&&!sc.plain){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??14);   // v8.0.3 ลูกเล่นการ์ตูน: ฝุ่น/ถ่านไฟ/หิมะลอย · เส้นโฟกัสตอนสั่น · แสงแฉกตอนวาบ · คำเสียง
       if(sh.shake)this.mcLines(mc,sh.shake[0],Math.max(450,sh.shake[1]+250),W/2,H*.4);
       if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]);
       if(sh.lines)this.mcLines(mc,sh.lines[0]||0,sh.lines[1]||900,W/2,H*.4); }
     if(sh.pow&&!cine)this.mcPow(mc,sh.powAt??(sh.shake?sh.shake[0]:300),sh.pow,red);
-    { const vg=add(this.add.graphics()); vg.fillGradientStyle(0,0,0,0,.6,.6,0,0); vg.fillRect(0,0,W,H*.2); vg.fillGradientStyle(0,0,0,0,.45,0,.45,0); vg.fillRect(0,0,W*.14,H); vg.fillGradientStyle(0,0,0,0,0,.45,0,.45); vg.fillRect(W*.86,0,W*.14,H);
+    if(!book){ const vg=add(this.add.graphics()); vg.fillGradientStyle(0,0,0,0,.6,.6,0,0); vg.fillRect(0,0,W,H*.2); vg.fillGradientStyle(0,0,0,0,.45,0,.45,0); vg.fillRect(0,0,W*.14,H); vg.fillGradientStyle(0,0,0,0,0,.45,0,.45); vg.fillRect(W*.86,0,W*.14,H);
       const bh=Math.round(H*(cine?.075:.045)),bar=add(this.add.rectangle(0,0,W,bh,0x000000,1).setOrigin(0)); if(i===0&&!red){ bar.y=-bh; tw({targets:bar,y:0,duration:500,ease:'Quad.easeOut'}); } }
     const by=sc.boss?H*.68:H*.7,panelX=bossWide?viewW:0,panelW=bossWide?W-viewW:W,bodyY=bossWide?116:by+44,band=add(this.add.graphics());
-    if(bossWide){band.fillStyle(0x07040b,.97).fillRect(panelX,0,panelW,H);band.lineStyle(1,0xffd166,.65).lineBetween(panelX,0,panelX,H);}
+    if(book){}else if(bossWide){band.fillStyle(0x07040b,.97).fillRect(panelX,0,panelW,H);band.lineStyle(1,0xffd166,.65).lineBetween(panelX,0,panelX,H);}
     else{band.fillGradientStyle(0x07040b,0x07040b,0x07040b,0x07040b,0,0,.94,.94);band.fillRect(0,by-40,W,40);band.fillStyle(0x07040b,.96).fillRect(0,by,W,H-by);band.lineStyle(2,0xffd166,.7).lineBetween(22,by+8,W-22,by+8);}
     const fs=bossWide?14:W<380?16:17,kick=add(this.add.text(panelX+panelW/2,bossWide?74:by+24,sc.title+'  ·  '+(i+1)+' / '+n,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffd166',align:'center',wordWrap:{width:panelW-32}}).setOrigin(.5));
     const cap=add(this.add.text(panelX+22,bodyY,sh.cap||'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:fs+'px',color:'#ffffff',align:'left',lineSpacing:5,wordWrap:{width:panelW-44},stroke:'#120a18',strokeThickness:3}).setOrigin(0,0));
     if(sc.boss){let fit=fs;while(cap.height>H-bodyY-44&&fit>11)cap.setFontSize(--fit);}
+    if(book&&bookTxt){ kick.setPosition(bookTxt.kx,bookTxt.ky).setColor('#9a6a3a').setFontSize(10); cap.setStyle({fontFamily:'Georgia, "Times New Roman", serif',fontStyle:'normal',fontSize:bookTxt.fs+'px',color:'#4a2e1c',stroke:'#4a2e1c',strokeThickness:0,align:'left',lineSpacing:6,wordWrap:{width:bookTxt.w}}).setPosition(bookTxt.x,bookTxt.y); }
     let shotVoiceMs=0;{ const speech=sh.cap||'',bossRole='boss'+((this.stageIndex||0)+1),storyKey='vo_story_'+mc.id+'_'+(i+1),specific=A07_CATALOG[storyKey],vk=sh.voiceKey||(specific&&specific.text===speech?storyKey:null)||this.voiceCaption?.('ruby',speech)||this.voiceCaption?.(bossRole,speech);if(vk&&VoiceActing.busy?.())this.voiceStop?.();   /* v8.1.66 เจ้าของ: แผ่นถัดไปต้องพูด แม้เสียงแผ่นก่อนยังไม่จบ (เดิมถูกข้าม เช่น 1-1 แผ่นสุดท้าย) */
-    if(vk&&this.voicePlay?.(vk,()=>this._mc===mc&&!mc.done&&mc.i===i,mc))shotVoiceMs=A07_CATALOG[vk]?.duration||0;const full=sh.cap||'',wrapped=full?cap.getWrappedText(full).join('\n'):''; cap.setText(wrapped); cap.x=Math.round(panelX+(panelW-cap.width)/2);   // v8.0.3 พิมพ์คำบรรยายทีละตัว (ตัดบรรทัดก่อน ข้อความไม่กระโดด)
+    if(vk&&this.voicePlay?.(vk,()=>this._mc===mc&&!mc.done&&mc.i===i,mc))shotVoiceMs=A07_CATALOG[vk]?.duration||0;const full=book&&bookTxt?bookTxt.rest:(sh.cap||''),wrapped=full?cap.getWrappedText(full).join('\n'):''; cap.setText(wrapped); if(!(book&&bookTxt))cap.x=Math.round(panelX+(panelW-cap.width)/2);   // v8.0.3 พิมพ์คำบรรยายทีละตัว (ตัดบรรทัดก่อน ข้อความไม่กระโดด)
       if(!red&&wrapped){ let n=0; const step=Math.max(1,Math.round(wrapped.length/95)); cap.setText(''); const ev=this.time.addEvent({delay:24,loop:true,callback:()=>{ n=Math.min(wrapped.length,n+step); if(cap.active){cap.setText(wrapped.slice(0,n));if(n%2===0){Sfx.voiceBlip?.('ruby')||Sfx.orderCue?.('type_tick',.06,.08);}} if(n>=wrapped.length){ ev.remove(false); mc.typing=null; } }}); mc.ev.push(ev); mc.typing=()=>{ ev.remove(false); if(cap.active)cap.setText(wrapped); mc.typing=null; }; } }
     const hint=add(this.add.text(W-18,H-16,i+1<n?'Tap ▶':'Tap to continue ▶',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe08a'}).setOrigin(1,1).setAlpha(.8));
     [kick,cap].forEach(t=>t.setAlpha(0)); tw({targets:[kick,cap],alpha:1,duration:380,delay:220}); tw({targets:hint,alpha:.35,duration:700,yoyo:true,repeat:-1},true);
     const pad=this._pad||14,sw=70,shh=30,sx=W-sw-12,sy=pad+8,sg=add(this.add.graphics()); sg.fillStyle(0x000000,.45); sg.fillRoundedRect(sx,sy,sw,shh,15); sg.lineStyle(2,0xffffff,.7); sg.strokeRoundedRect(sx,sy,sw,shh,15);
     add(this.add.text(sx+sw/2,sy+shh/2,'Skip ⏭',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff'}).setOrigin(.5)); mc.skip={x:sx-8,y:sy-8,w:sw+16,h:shh+16};
-    if(!red){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:cine?750:320,ease:cine?'Sine.inOut':'Quad.easeOut'}); }
+    if(!red&&!book){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:cine?750:320,ease:cine?'Sine.inOut':'Quad.easeOut'}); }
+    else if(!red&&book)this.mcPageTurn(mc,i,{W,H,add,tw});
     at(Math.max(shotVoiceMs+500,mc.sc.fast?Math.max(ms+600,1700+(sh.cap||'').length*34):Math.max(ms+900,2200+(sh.cap||'').length*45)),()=>this.mcNext(mc));   // v8.0.73 เรื่องบอสเดินเร็วขึ้น
   }
   rubyStageStory(idx,done){ const entry=RUBY_STORYBOOK[idx],d=Save.data;

@@ -1,0 +1,16 @@
+// v8.3.46 art order 98: storybook opening (17 files) packed, menu-lazy, book-page mode with cine fallback
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const s=fs.readFileSync('game.js','utf8'),rows=JSON.parse(fs.readFileSync('assets/incoming/storybook98/MANIFEST.json','utf8'));
+assert.equal(rows.length,17);
+for(const r of rows){const b=fs.readFileSync('assets/incoming/storybook98/'+r.file);assert.equal(b.length,r.bytes,r.key);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),r.sha256,r.key);
+  const w=fs.readFileSync('assets/art/storybook98/'+r.key+'.webp');assert(w.slice(0,4).toString()==='RIFF'&&w.slice(8,12).toString()==='WEBP',r.key+' webp');
+  assert(s.includes(r.key+":'assets/art/storybook98/"+r.key+".webp'"),r.key+' registered');}
+const re=s.match(/const LAZY_MENU_ART_RE=(\/.*\/);/)[1];assert(eval(re).test('assets/art/storybook98/sb_p01.webp'),'menu-lazy');
+const i=s.indexOf("  s00:{title:'LONG AGO',cine:true,book:true,shots:["),blk=s.slice(i,s.indexOf('  s01:{title:',i));
+for(const p of ['01','02','03a','04','05a','06','07a','08','09','10'])assert(blk.includes("page:'sb_p"+p+"'"),'page '+p);
+for(const p of ['03','05','07'])assert(blk.includes("pageB:'sb_p"+p+"b'"),'pair '+p);
+assert(s.includes("const book=!!(sc.book&&sh.page&&this.realTex?.(sh.page)&&this.realTex?.('sb_paper'));"),'book only when the page art is real (else cine fallback)');
+assert(s.includes('  mcBookPage(mc,sh,i,{W,H,add,tw,at,red,dur}){')&&s.includes('  mcPageTurn(mc,i,{W,H,add,tw}){'),'book helpers');
+assert(s.includes("if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k));"),'book UI loaded with the scene');
+assert(s.includes('/^(cs_|cs61_|vfx_cs61_|sb_)/'),'book textures dropped after playing');
+console.log('storybook98 art ok');

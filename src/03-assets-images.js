@@ -167,6 +167,7 @@ const ASSET_IMAGES = {
 
   // v8.0.2 ใบ 45 Motion Comic (assets/art/story, menu-lazy ทีละฉาก)
   cs_s00_far_city:'assets/art/story/cs_s00_far_city.webp',
+  /* v8.3.46 ใบ 98 หนังสือนิทานบทเปิด (menu-lazy) */ sb_p01:'assets/art/storybook98/sb_p01.webp',sb_p02:'assets/art/storybook98/sb_p02.webp',sb_p03a:'assets/art/storybook98/sb_p03a.webp',sb_p03b:'assets/art/storybook98/sb_p03b.webp',sb_p04:'assets/art/storybook98/sb_p04.webp',sb_p05a:'assets/art/storybook98/sb_p05a.webp',sb_p05b:'assets/art/storybook98/sb_p05b.webp',sb_p06:'assets/art/storybook98/sb_p06.webp',sb_p07a:'assets/art/storybook98/sb_p07a.webp',sb_p07b:'assets/art/storybook98/sb_p07b.webp',sb_p08:'assets/art/storybook98/sb_p08.webp',sb_p09:'assets/art/storybook98/sb_p09.webp',sb_p10:'assets/art/storybook98/sb_p10.webp',sb_paper:'assets/art/storybook98/sb_paper.webp',sb_frame:'assets/art/storybook98/sb_frame.webp',sb_divider:'assets/art/storybook98/sb_divider.webp',sb_dropcap_bg:'assets/art/storybook98/sb_dropcap_bg.webp',
   cs_s00_far_city_night:'assets/art/story/cs_s00_far_city_night.webp',cs_s01_far_roots_burst:'assets/art/story/cs_s01_far_roots_burst.webp',   // v8.0.8 ใบ 46
   cs_s00_far_tree:'assets/art/story/cs_s00_far_tree.webp',
   cs_s00_mid_city:'assets/art/story/cs_s00_mid_city.webp',
