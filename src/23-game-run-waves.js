@@ -517,7 +517,7 @@
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
     mc.finish=finish; this._finishStoryCutscene=p=>this.mcTap(mc,p);
     to=this.time.delayedCall(12000,()=>{ if(!mc.ready)finish(false); });
-    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
+    const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.scroll&&!mc.red&&this.scrollStoryReady?.(mc.sc))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
     go();
   }
   mcTap(mc,p){ if(mc.done)return; if(!mc.ready){ if(Date.now()-(mc.t0||0)<2500)return; mc.finish(false); return; }   /* v8.2.1 owner 🐞: a tap right as the story opened (still loading) skipped the hero rescue scene → loading ignores taps for 2.5 s */ const s=mc.skip;
@@ -602,6 +602,61 @@
     const sh=add(this.add.rectangle(0,0,W,H,0x2a1a10,.35).setOrigin(0)); tw({targets:sh,alpha:0,duration:700,ease:'Sine.out'});
     if(i>0){ const pg=add(this.add.tileSprite(W,0,W,H,'sb_paper').setOrigin(1,0)); tw({targets:pg,scaleX:0,duration:620,ease:'Sine.in',onComplete:()=>{ if(pg.active)pg.setVisible(false); }}); }
   }
+  /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (เว็บตูน + immersive web) · ปัดเลื่อนแนวตั้ง ภาพขยับตามนิ้ว · ช่องโผล่ · พารัลแลกซ์ · ภาพคู่ A→B ตามตำแหน่งเลื่อน · บอลลูน/คำเสียง · กดค้าง/ปัดขึ้น 2 จังหวะ · สั่น · เลื่อนอัตโนมัติ · Skip */
+  scrollStoryReady(sc){ return (sc.scroll||[]).every(p=>this.realTex?.(p.img)&&(!p.imgB||this.realTex?.(p.imgB))); }
+  scrollBuzz(ms){ try{ if(Save.data.settings?.haptics!==false)globalThis.navigator?.vibrate?.(ms); }catch(e){} }
+  scrollStory(mc){ this.mcClearShot(mc); const W=this.W,H=this.H,L=mc.layer,list=mc.sc.scroll,F='NunitoUI, sans-serif',SF='Georgia, "Times New Roman", serif';
+    const bg=this.add.tileSprite(0,0,W,H,this.realTex?.('sb_paper')?'sb_paper':'__WHITE').setOrigin(0); if(!this.realTex?.('sb_paper'))bg.setTint(0xf6e7c8); L.add(bg);
+    const root=this.add.container(0,0); L.add(root); const pw=Math.min(W-24,560),px=(W-pw)/2,gap=26; let y=Math.round(H*.18);
+    const ss={mc,root,panels:[],y:0,v:0,max:0,drag:null,auto:false,lock:null,done:false,end:false,last:Date.now(),motes:[]}; mc.scrollS=ss;
+    const intro=this.add.text(W/2,Math.round(H*.09),'LONG AGO',{fontFamily:SF,fontStyle:'bold',fontSize:'22px',color:'#7a4a2a',letterSpacing:6}).setOrigin(.5); root.add(intro);
+    root.add(this.add.text(W/2,Math.round(H*.09)+28,'Swipe up to read  ↑',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#9a6a3a'}).setOrigin(.5));
+    for(const d of list){ const ph=Math.round(pw*(d.r||1)),P={d,y,ph,objs:[],shown:false,popped:false,sfx:false,done:!d.act};
+      const sh=this.add.rectangle(px+4,y+6,pw,ph,0x3a2416,.18).setOrigin(0); const mk=(k)=>{ const im=this.add.image(px,y,k).setOrigin(0); const s=Math.max(pw/im.width,(ph*1.18)/im.height); im.setScale(s); im._s=s; return im; };
+      const a=mk(d.img),b=d.imgB?mk(d.imgB):null; if(b)b.setAlpha(0); const fr=this.add.graphics(); fr.lineStyle(3,0x3a2416,.9).strokeRect(px,y,pw,ph); fr.lineStyle(1,0xfff3dc,.5).strokeRect(px+3,y+3,pw-6,ph-6);
+      root.add([sh,a,...(b?[b]:[]),fr]); P.a=a; P.b=b; P.fr=fr; P.sh=sh;
+      if(d.cap){ const t=this.add.text(0,0,d.cap,{fontFamily:SF,fontSize:(W<380?14:15)+'px',color:'#3b2a1e',wordWrap:{width:pw*.62},lineSpacing:3}); const bx=d.capB?px+pw-t.width-26:px+10,by=d.capB?y+ph-t.height-26:y+10,box=this.add.graphics(); box.fillStyle(0xfff4dc,.95).fillRect(bx,by,t.width+16,t.height+12); box.lineStyle(2,0x3a2416,.9).strokeRect(bx,by,t.width+16,t.height+12); t.setPosition(bx+8,by+6); root.add([box,t]); P.cap=[box,t]; }
+      if(d.bub){ P.bub=d.bub.map((q,k)=>{ const t=this.add.text(0,0,q[1],{fontFamily:F,fontStyle:'bold',fontSize:(W<380?14:15)+'px',color:'#2a1a12',align:'center',wordWrap:{width:pw*.56}}),bw=t.width+24,bh=t.height+(q[0]?30:18),cx=q[2]==='r'?px+pw-bw/2-14:q[2]==='c'?px+pw/2:px+bw/2+14,cy=y+ph*(q[3]??(.18+k*.22)),g=this.add.graphics();
+          g.fillStyle(0xffffff,1).fillRoundedRect(-bw/2,-bh/2,bw,bh,16); g.lineStyle(2.5,0x2a1a12,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,16); g.fillStyle(0xffffff,1).fillTriangle(-10,bh/2-2,10,bh/2-2,q[2]==='r'?14:-14,bh/2+16); g.lineStyle(2.5,0x2a1a12,1).lineBetween(-10,bh/2,q[2]==='r'?14:-14,bh/2+16).lineBetween(10,bh/2,q[2]==='r'?14:-14,bh/2+16);
+          const c=this.add.container(cx,cy,[g]); if(q[0]){ const n=this.add.text(0,-bh/2+12,q[0],{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#b0436a'}).setOrigin(.5); c.add(n); t.setPosition(-t.width/2,-bh/2+22); } else t.setPosition(-t.width/2,-t.height/2); c.add(t); c.setScale(0); root.add(c); return c; }); }
+      if(d.sfx){ const t=this.add.text(px+pw*(d.sfx[1]??.7),y+ph*(d.sfx[2]??.3),d.sfx[0],{fontFamily:F,fontStyle:'bold',fontSize:Math.round(Math.min(44,W*.12))+'px',color:d.sfx[3]||'#ffd34d',stroke:'#2a0f1c',strokeThickness:7}).setOrigin(.5).setAngle(-8).setScale(0); root.add(t); P.sfxT=t; }
+      ss.panels.push(P); y+=ph+gap; }
+    const endY=y+30,endT=this.add.text(W/2,endY,'Tap to continue  ▶',{fontFamily:F,fontStyle:'bold',fontSize:'16px',color:'#7a4a2a'}).setOrigin(.5); root.add(endT); ss.endY=endY; ss.max=Math.max(0,endY+80-H);
+    // overlay UI (fixed): motes, prompt, skip, auto
+    const ov=this.add.container(0,0); L.add(ov); ss.ov=ov;
+    for(let j=0;j<18;j++){ const m=this.add.circle(Math.random()*W,Math.random()*H,1+Math.random()*1.8,j%3?0xfff1c8:0xffc6e0,1).setAlpha(.2+Math.random()*.4).setBlendMode(Phaser.BlendModes.ADD); m._v=.2+Math.random()*.6; ov.add(m); ss.motes.push(m); }
+    const pad=this._pad||14,btn=(x,label,fn)=>{ const g=this.add.graphics(); g.fillStyle(0x2a1a12,.55).fillRoundedRect(x,pad+8,74,30,15); g.lineStyle(2,0xfff1df,.75).strokeRoundedRect(x,pad+8,74,30,15); const t=this.add.text(x+37,pad+23,label,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#ffffff'}).setOrigin(.5); ov.add([g,t]); return {x,y:pad+8,w:74,h:30,fn,t}; };
+    ss.btns=[btn(W-86,'Skip ⏭',()=>{ Sfx.select?.(); this.scrollStoryEnd(mc,true); }),btn(W-168,'Auto ▶',()=>{ ss.auto=!ss.auto; ss.btns[1].t.setText(ss.auto?'Auto ❚❚':'Auto ▶'); Sfx.select?.(); })];
+    ss.prompt=this.add.container(W/2,H*.82).setAlpha(0); { const g=this.add.graphics(),t=this.add.text(0,0,'',{fontFamily:F,fontStyle:'bold',fontSize:'15px',color:'#ffffff',stroke:'#2a1a12',strokeThickness:5}).setOrigin(.5); ss.ring=this.add.graphics(); ss.prompt.add([g,ss.ring,t]); ss.promptT=t; ov.add(ss.prompt); }
+    // input
+    const down=p=>{ if(ss.done)return; for(const b of ss.btns)if(p.x>=b.x-6&&p.x<=b.x+b.w+6&&p.y>=b.y-6&&p.y<=b.y+b.h+6){ ss.btnHit=b; return; } ss.drag={y:p.y,sy:ss.y,t:Date.now(),y0:p.y}; ss.v=0; if(ss.lock&&ss.lock.d.act==='hold')ss.hold=Date.now(); };
+    const move=p=>{ if(ss.done||!ss.drag||!p.isDown)return; const dy=ss.drag.y-p.y; ss.drag.y=p.y; if(ss.lock){ if(ss.lock.d.act==='swipe'&&ss.drag.y0-p.y>70)this.scrollStoryAct(mc,ss.lock); return; } ss.y=Phaser.Math.Clamp(ss.y+dy,0,ss.max); ss.v=dy*60; };
+    const up=p=>{ if(ss.done)return; if(ss.btnHit){ const b=ss.btnHit; ss.btnHit=null; b.fn(); return; } const tap=ss.drag&&Math.abs(ss.drag.y0-p.y)<8&&Date.now()-ss.drag.t<300; ss.drag=null; ss.hold=0; if(tap&&ss.end)this.scrollStoryEnd(mc,true); };
+    this.input.on('pointerdown',down); this.input.on('pointermove',move); this.input.on('pointerup',up); ss.off=()=>{ this.input.off('pointerdown',down); this.input.off('pointermove',move); this.input.off('pointerup',up); };
+    this._finishStoryCutscene=()=>{};   // แตะจัดการเองด้านบน
+    const ev=this.time.addEvent({delay:16,loop:true,callback:()=>this.scrollStoryTick(mc)}); mc.ev.push(ev);
+    const fin=mc.finish; mc.finish=seen=>{ ss.done=true; ss.off?.(); fin(seen); };
+  }
+  scrollStoryTick(mc){ const ss=mc.scrollS; if(!ss||ss.done||mc.done)return; const W=this.W,H=this.H,now=Date.now(),dt=Math.min(.05,(now-ss.last)/1000); ss.last=now;
+    if(!ss.drag&&!ss.lock){ if(ss.auto)ss.v=Math.max(ss.v,110); ss.y=Phaser.Math.Clamp(ss.y+ss.v*dt,0,ss.max); ss.v*=ss.auto?1:Math.pow(.05,dt); if(Math.abs(ss.v)<4&&!ss.auto)ss.v=0; }
+    ss.root.y=-ss.y;
+    for(const P of ss.panels){ const top=P.y-ss.y,mid=top+P.ph/2,vis=Phaser.Math.Clamp((H*.98-top)/(H*.32),0,1);
+      const al=vis; [P.a,P.fr,P.sh].forEach(o=>o.setAlpha(o===P.sh?al*.18:al)); if(P.cap)P.cap.forEach(o=>o.setAlpha(al));
+      const par=(mid-H/2)*.12,s=P.a._s,cropH=P.ph/s,base=(P.a.height-cropH)/2,cy=Phaser.Math.Clamp(base+par/s,0,P.a.height-cropH),cw=Math.min(P.a.width,(this.W>0?(Math.min(W-24,560))/s:P.a.width)),cx=(P.a.width-cw)/2;
+      for(const im of [P.a,P.b]){ if(!im)continue; im.setCrop(cx,cy,cw,cropH); im.setPosition(Math.round((W-Math.min(W-24,560))/2-cx*s),Math.round(P.y-cy*s)); }
+      if(P.b&&!P.d.act){ const k=Phaser.Math.Clamp((H*.62-top)/(P.ph*.7),0,1); P.b.setAlpha(k*al); }
+      if(!P.popped&&mid<H*.72&&vis>.6){ P.popped=true; (P.bub||[]).forEach((c,k)=>this.tweens.add({targets:c,scale:1,duration:320,delay:180+k*650,ease:'Back.easeOut'})); }
+      if(P.sfxT&&!P.sfx&&mid<H*.6){ P.sfx=true; this.tweens.add({targets:P.sfxT,scale:1.15,duration:160,ease:'Back.easeOut',onComplete:()=>this.tweens.add({targets:P.sfxT,scale:1,duration:120})}); this.uiCam?.shake?.(260,.006); this.scrollBuzz(P.d.buzz||30); try{ Sfx.orderCue?.('pow_'+String(P.sfxT.text).toLowerCase().replace(/[^a-z]/g,''),.35,.12); }catch(e){} }
+      if(P.d.act&&!P.done&&!ss.lock&&mid<H*.52){ ss.lock=P; ss.v=0; ss.auto=false; ss.btns[1].t.setText('Auto ▶'); ss.y=Phaser.Math.Clamp(P.y+P.ph/2-H*.5,0,ss.max); ss.promptT.setText(P.d.act==='hold'?'Hold to wake the Seed':'Swipe up to send the sprouts ↑'); this.tweens.add({targets:ss.prompt,alpha:1,duration:300}); ss.holdK=0; } }
+    if(ss.lock&&ss.lock.d.act==='hold'){ const P=ss.lock; ss.holdK=Phaser.Math.Clamp((ss.holdK||0)+(ss.hold?dt/1.2:-dt*.8),0,1); if(P.b)P.b.setAlpha(ss.holdK); ss.ring.clear(); ss.ring.lineStyle(5,0xffd6e8,1).beginPath(); ss.ring.arc(0,-46,22,-Math.PI/2,-Math.PI/2+Math.PI*2*ss.holdK); ss.ring.strokePath(); if(ss.hold&&Math.random()<.15)this.scrollBuzz(8); if(ss.holdK>=1)this.scrollStoryAct(mc,P); }
+    else if(ss.ring)ss.ring.clear();
+    const sp=1+Math.min(6,Math.abs(ss.v)/120); for(const m of ss.motes){ m.y-=m._v*sp*60*dt*(ss.v>=0?1:-1); if(m.y<-4)m.y=H+4; if(m.y>H+4)m.y=-4; }
+    ss.end=ss.y>=ss.max-4&&!ss.lock; }
+  scrollStoryAct(mc,P){ const ss=mc.scrollS; if(!ss||P.done)return; P.done=true; ss.lock=null; ss.hold=0; ss.drag=null; this.tweens.add({targets:ss.prompt,alpha:0,duration:250}); const W=this.W,H=this.H;
+    if(P.b)this.tweens.add({targets:P.b,alpha:1,duration:300}); const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.7).setOrigin(0); ss.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz(P.d.act==='hold'?[20,40,60]:50); Sfx.orderCue?.('story_title',.3,1);
+    if(P.d.act==='swipe')for(let j=0;j<16;j++){ const s=this.add.circle(W/2,H*.5,3+Math.random()*3,j%2?0xffd27a:0xffb6d5,1).setBlendMode(Phaser.BlendModes.ADD); ss.ov.add(s); const a=-Math.PI/2+(Math.random()-.5)*2.2,r=H*(.4+Math.random()*.4); this.tweens.add({targets:s,x:W/2+Math.cos(a)*r,y:H*.5+Math.sin(a)*r,alpha:0,duration:900+Math.random()*500,ease:'Quad.easeOut',onComplete:()=>s.destroy()}); }
+    ss.v=260; }
+  scrollStoryEnd(mc,seen){ const ss=mc.scrollS; if(ss){ ss.done=true; ss.off?.(); } mc.finish(seen); }
   mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
     for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
     mc.tw.push(this.tweens.add({targets:g,alpha:.11,duration:1400,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.06,duration:5200,yoyo:true,repeat:-1,ease:'Sine.inOut'})); }

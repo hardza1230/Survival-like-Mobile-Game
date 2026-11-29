@@ -6,7 +6,7 @@ for(const r of rows){const b=fs.readFileSync('assets/incoming/storybook98/'+r.fi
   const w=fs.readFileSync('assets/art/storybook98/'+r.key+'.webp');assert(w.slice(0,4).toString()==='RIFF'&&w.slice(8,12).toString()==='WEBP',r.key+' webp');
   assert(s.includes(r.key+":'assets/art/storybook98/"+r.key+".webp'"),r.key+' registered');}
 const re=s.match(/const LAZY_MENU_ART_RE=(\/.*\/);/)[1];assert(eval(re).test('assets/art/storybook98/sb_p01.webp'),'menu-lazy');
-const i=s.indexOf("  s00:{title:'LONG AGO',cine:true,book:true,shots:["),blk=s.slice(i,s.indexOf('  s01:{title:',i));
+const i=s.indexOf("  s00:{title:'LONG AGO',cine:true,book:true,"),blk=s.slice(i,s.indexOf('  s01:{title:',i));
 for(const p of ['01','02','03a','04','05a','06','07a','08','09','10'])assert(blk.includes("page:'sb_p"+p+"'"),'page '+p);
 for(const p of ['03','05','07'])assert(blk.includes("pageB:'sb_p"+p+"b'"),'pair '+p);
 assert(s.includes("const book=!!(sc.book&&sh.page&&this.realTex?.(sh.page)&&this.realTex?.('sb_paper'));"),'book only when the page art is real (else cine fallback)');

@@ -5060,3 +5060,10 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - Book mode (`MOTION_COMICS.s00` `book:true`, `mcBookPage`/`mcPageTurn` in src/23): paper background, full illustration on top (masked, slow 4.5% push-in), bottom of the picture fades into the paper, A→B living pair cross-fades over 2.2 s, divider, serif story text with a drop-cap letter, gold vine frame (9-slice), page-turn sweep + `sfx_ui_page_flip`, fewer motes; landscape = picture left, text right. If a page's art is missing the old cine shot plays.
 - Headless bug check (portrait + landscape): all 10 pages play with the art, no errors. App shipped size 179.4 MB.
 - Test `tests/storybook98-art`; updated `boss-cutscene61-art`, `hero-pick-8343`.
+
+# Delivery: v8.3.47 — Storybook pictures blend into the page
+
+- Owner 🐞 (29 Nov, phone screenshot of page 2): the picture had hard rectangular edges that did not blend into the book. Applies to every page.
+- `mcSoftMask(w,h)` (src/23): a canvas mask made once per size — solid centre, edges fade over 11% (sides) / 9% (top) / 26% (bottom) with soft watercolor-style uneven blots — used as a WebGL BitmapMask, so the illustration fades into the real paper texture on all four sides. Canvas renderer keeps the old rectangle mask + bottom fade.
+- The page label ("LONG AGO · 2 / 10") moved to the bottom of the page so it no longer sits on the divider.
+- Headless bug check: all 10 pages, no errors; renderer capture confirms the soft edges. Test `storybook98-art` extended.

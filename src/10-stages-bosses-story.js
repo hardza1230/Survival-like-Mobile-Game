@@ -753,7 +753,21 @@ const mcHero=(bg,h,card,name,line)=>({title:'A FRIEND RETURNS',shots:[
   {bg:[bg],zoom:[1.04,1],cap:line,L:[[card,180,330,240,330,{bob:6}],['cs_fx_sparkle',90,230,70,70,{fps:9}],['cs_fx_sparkle',275,290,55,55,{fps:9,fr:3}]]},
   ...(MC_HERO_VOICE[h]?[{bg:[bg],zoom:[1,1.03],cap:MC_HERO_VOICE[h][1],voiceKey:MC_HERO_VOICE[h][0],L:[[card,180,330,240,330,{bob:6}]]}]:[])]});
 const MOTION_COMICS={
-  s00:{title:'LONG AGO',cine:true,book:true,shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉาก Strawberry ตกครัว) · ใช้อาร์ตเดิมทั้งหมด
+  s00:{title:'LONG AGO',cine:true,book:true,
+    /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (ภาพ sb_ ใบ 98 ครบ = เล่นแบบนี้ · ไม่ครบ = หนังสือ/cine เดิม) · r = สัดส่วนสูง/กว้างของช่อง · cap = กล่องบรรยาย (capB = มุมล่างขวา) · bub = [ชื่อ, คำ, l/r/c, y] · sfx = [คำ, x, y, สี] · act = hold/swipe · buzz = สั่น (ms) */
+    scroll:[
+      {img:'sb_p01',r:.72,cap:'Long ago, Mochitopia was a kingdom of people.'},
+      {img:'sb_p02',r:1.05,cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
+      {img:'sb_p03a',imgB:'sb_p03b',r:.9,cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
+      {img:'sb_p03b',r:.5,cap:'In one night, everyone became mochi.',capB:true},
+      {img:'sb_p04',r:1,cap:'Then the Crown ate their flavor — their memories, their names.'},
+      {img:'sb_p05a',imgB:'sb_p05b',r:1.1,cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
+      {img:'sb_p06',r:.72,cap:'Centuries later, its roots reached the First Tree.',capB:true},
+      {img:'sb_p07a',imgB:'sb_p07b',r:1.05,cap:'Deep in the roots, a seed was sleeping…',act:'hold'},
+      {img:'sb_p08',r:1.05,cap:'The Heart Seed woke!',act:'swipe'},
+      {img:'sb_p09',r:.9,cap:'Where a sprout lands, a curse breaks. The Seedbearers rise.',capB:true},
+      {img:'sb_p10',r:1.1,bub:[['Ruby','I’m Ruby! Grandma made me to guard the Seed.','l',.16],['Ruby','You must be the Keeper. Let’s choose our first Seedbearer!','r',.38]]}],
+    shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉากตกครัวแบบเดิม) · ใช้อาร์ตเดิมทั้งหมด
     {page:'sb_p01',bg:MC_CITY,pan:[-28,28],tone:[0xffc070,.14],rays:0xffe2a8,cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
     {page:'sb_p02',bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],tone:[0xffb060,.16],rays:0xffd27a,cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
     {page:'sb_p03a',pageB:'sb_p03b',pageAt:1500,bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:16,tone:[0x3a1a70,.3],rays:0xb48cff,cap:'The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]},
