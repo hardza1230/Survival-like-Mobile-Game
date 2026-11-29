@@ -56,6 +56,6 @@
 ## โน้ตสำหรับ AI ที่ผูกเสียง
 - แพ็กตาม wire-art §2b: SFX 64k โมโน · เสียงพูด 48k โมโน · ใส่ `ASSET_AUDIO` เป็น literal `'assets/…'` · โหลด stage-lazy (B/C เฉพาะตัวช่วยที่เลือก) ห้าม boot
 - A → `missionDealShow()` (src/24): `snd()` ตอนสับ/แจก/หงาย แยกเป็น shuffle/deal/flip สุ่มแบบ · ใบ `danger(i)` เล่น `card_danger` · ปุ่ม Start เล่น `card_start` · `sfx_card` (jsfxr) เลิกใช้เมื่อมีไฟล์ใหม่
-- B/C → `supportAssist()` (src/27): แทน `Sfx.orderCue('story_title')` ด้วย `sup_call` แล้วตามด้วย `sup_<id>` ตอนท่าออก (+260 ms) · เสียงพูดเล่นแบบสุ่ม 1 ใน 3 ครั้ง ไม่ทับเสียง Ruby
+- B/C → `supportAssist()` (src/27): แทน `Sfx.orderCue('story_title')` ด้วย `sup_call` แล้วตามด้วย `sup_<id>` ตอนท่าออก (+260 ms) · **เสียงพูดเล่นทุกครั้งที่ตัวช่วยโผล่ (เจ้าของยืนยัน 29 พ.ย.)** แต่ไม่ทับเสียง Ruby (ถ้า Ruby พูดอยู่ ให้รอหรือข้าม)
 - D → `c1SideObjTarget()` / `tickChapterSideObjects()` (src/24, src/29): ping เมื่อเป้าลูกศรอยู่นอกจอ · found ใน `chapterSideObjectStart()`
 - เพิ่มเทสตรวจ key ในเกมตรง MANIFEST
