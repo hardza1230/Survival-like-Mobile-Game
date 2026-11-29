@@ -931,7 +931,7 @@
   }
   /* ---- 🍓 ครูBerryสอนเล่นแบบ interactive (พูด → ลองทำ → ผ่าน → ถัดไป) ---- */
   coachSteps(){ return [   // v7.9.66 เจ้าของ: สอนช้า ๆ เข้าใจง่าย → ทุกขั้นมีหน้าอธิบาย (เกมหยุด, แตะเพื่อไปต่อ) ก่อนให้ลองทำ · ทำได้แล้วชม 1.5 วิค่อยไปขั้นถัดไป
-    { id:'welcome', icon:'👋', title:'Hi, I’m Ruby!', body:'The Heart Seed broke your curse — you’re a person again!\nLet’s get you ready to save the others.', introOnly:true },
+    { id:'welcome', icon:'👋', title:'Hi, I’m Ruby!', body:'A sprout of the Heart Seed chose you — you’re a person again!\nThe Hunger’s nearest root is under the royal pantry. We start there!', introOnly:true },
     { id:'move', icon:'👆', title:'Moving', body:'Slide one finger to walk.\nLift it to stop.', say:'Slide your finger to walk', sub:'Walk around a little', spot:'move', goal:c=>'Walk around · '+Math.min(100,Math.round((c.trav||0)/7))+'%', check:c=>(c.trav||0)>=700 },
     { id:'attack', icon:'⚔️', title:'Attacking', body:'Your Heart Seed fights on its own.\nJust walk near the sour critters!', say:'Defeat the enemies', sub:'Walk near them — you attack on your own', spot:'enemy', goal:c=>'Defeat '+Math.min(3,this.kills-c.kills)+'/3', spawn:3, check:c=>this.kills-c.kills>=3 },
     { id:'sweets', icon:'🍬', title:'Sweets = EXP', body:'Beaten foes drop stolen sweets.\nWalk over them to take them back!', say:'Pick up the sweets', sub:'Walk over the shiny drops', spot:'orb', orbs:4, goal:c=>'Collected '+Math.min(3,(this._coachOrbs||0)-c.orbs)+'/3', check:c=>(this._coachOrbs||0)-c.orbs>=3, timeout:30 },
@@ -940,7 +940,7 @@
     { id:'unique', icon:'⭐', title:'Your Unique', body:'Pink button: your seed’s big attack.\nIt charges up again over time.', say:'TAP your Unique', sub:'Pink button above Dash', spot:'unique', label:'TAP', spawn:6, ready:true, goal:'Use your Unique', check:c=>(this._coachUnique||0)-c.uniq>=1, timeout:25 },
     { id:'hp', icon:'❤️', title:'Stay Healthy', body:'HP at zero ends the stage.\nPink mochi hearts heal you.', introOnly:true },
     { id:'heal', icon:'❤️', title:'A Heal Mochi! Grab it to get HP back.', say:'A Heal Mochi! Grab it to get HP back.', sub:'Ouch! Walk over the pink heart', spot:'heal', hurt:true, goal:c=>(this._coachHeals||0)-c.heals>=1?'Healed!':'Grab the heart', check:c=>(this._coachHeals||0)-c.heals>=1, timeout:30 },   // v8.1.74 เจ้าของ: หลังการ์ดเสียง HP → จำลองเลือดลด + หัวใจให้เก็บ
-    { id:'ready', icon:'🎁', title:'You’re Ready!', body:'Training complete! Use your starter Sugar\nto upgrade one core, then enter the pantry.', introOnly:true },
+    { id:'ready', icon:'🎁', title:'You’re Ready!', body:'Training complete, Keeper! Use your starter Sugar\nto upgrade one core, then enter the pantry.', introOnly:true },
   ]; }
   startCoach(){ this.loadTutArt?.(); this._coach={step:-1,px:0,py:0,kills:0,dash:0,uniq:0,lvl:1,card:0,t:0}; this._coachNext(); }
   _coachNext(){ const c=this._coach; if(!c)return; c.step++; const steps=this.coachSteps(); this.coachControls?.();

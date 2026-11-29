@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.47';
+const GAME_VERSION = '8.3.48';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.48',date:'2026-11-29',title:'Story fixes from the novel read-through',items:['Story text fixed: why the journey starts under the pantry, Grandma in the opening, new Chapter 2 wave stories, bosses no longer call you mochi']},
   {v:'8.3.47',date:'2026-11-29',title:'Storybook pictures blend into the page',items:['Storybook pictures now fade softly into the paper on every side, like a painted book']},
   {v:'8.3.46',date:'2026-11-29',title:'Storybook opening',items:['The opening is now a painted storybook: full-page illustrations, page turns, living pictures and story text on paper']},
   {v:'8.3.45',date:'2026-11-29',title:'No playable heroes in story scenes',items:['The opening’s Seedbearer shot no longer shows specific heroes, so it fits every hero']},
@@ -9278,7 +9279,7 @@ function stageThreat(i){const st=STAGES[i]||STAGES[0];   // v7.8.75 เจ้า
 function stageRecommendedPower(i){const t=stageThreat(i),b=stageThreat(0);return Math.round(100*RUN_CARD_MUL*Math.sqrt((t.hp/b.hp)*(t.dmg/b.dmg))/10)*10;}
 const STAGES = [
   { name:'The Sour Ant Nest', en:'The Sour Ant Nest', emoji:'🐜', grid:0x2d261f, tint:0x8ee04b,
-    lore:'A cursed strawberry mochi falls through a crack under the pantry, finds the waking Heart Seed and becomes a person again — in a nest where acid crystals warp the whole ant kingdom',
+    lore:'Below the royal pantry, where the Hunger’s nearest root begins, acid crystals warp the whole ant kingdom',
     objectives:['hungerHerald','hunt','capture','purge'],lead:'hungerHerald',
     waves:5, recommendedPower:100, miniAt:2, mini:'Ruby-Fang Guard',
     boss:'Emerald Acid Ant Empress', bossHp:920, bossDmg:25 },
@@ -9443,20 +9444,20 @@ const BOSS_KITS={
     eclipse:{n:'🌘 ECLIPSE',h:'Darkness pulls, rings burst, a spiral follows — keep moving!',pose:6,long:true,run:({s,b,hd,T,sd,inkCast})=>{s.bossSig?.('pin_eclipse',b.x,b.y,500);s.screenFlash?.(0x6a3aa8,.4,500);s.drainPull={x:b.x,y:b.y,t:2.4,strength:210};s.bossNovaWave(b.x,b.y,280,hd,300,b,inkCast);s.bossNovaWave(b.x,b.y,400,hd,800,b,inkCast);for(let k=0;k<16;k++)T(900+k*90,()=>{for(let a=0;a<4;a++)(s.bossInkRelease?.(b,inkCast),s.foeShot(b.x,b.y,-k*.24+a*TAU/4,235,sd,0xb46cff,1.05));});return 4.4;}}}},
 };
 const BOSS_LINES = [
-  ['Stay away from my eggs!','My eggs… please keep them safe…','No one gets near the Queen!',['My nest is everywhere!','Ants, attack!','You will not win, mochi!'],['Go back!','The Queen is mine to guard!']],
+  ['Stay away from my eggs!','My eggs… please keep them safe…','No one gets near the Queen!',['My nest is everywhere!','Ants, attack!','You will not win, seedling!'],['Go back!','The Queen is mine to guard!']],
   ['Everything flows down to me.','The pressure… goes up…','Nobody passes the valves!',['Down the drain you go!','I never stop flowing!','Clogged forever!'],['Pressure up!','Too much steam for you!']],
   ['Hot enough for you?','My fire… goes out…','Into the pan you go!',['Sizzle, sizzle!','Feel the heat!','The stove never sleeps!'],['Hot oil, coming up!','Flip, flip, flip!']],
   ['No sweets leave this place!','I am… melting…','Freeze! Stay there!',['Brrr! Too cold for you?','Ice everywhere!','You will freeze solid!'],['Chill out!','Frozen still!']],
   ['I am the Great Hunger!','I will wake again…','One more dish. You!',['So hungry…','I will eat it all!','Feed me more!'],['Dinner time!','On the table you go!']],
   ['These flowers are mine now.','Mother… I tried…','The garden is mine!',['Bloom for me!','The spores grow!','Breathe it in!'],['Wrong season!','Stay out of my garden!']],
   ['The marsh breathes for me.','The spores… settle…','The colony grows!',['Grow, grow, grow!','You will feed my roots!','The swamp is alive!'],['Too slow!','Sink into the mud!']],
-  ['My swarm will drink it all!','My hive was only hungry…','Buzz off, mochi!',['Sting them all!','More honey for me!','Bzzz!'],['Bzzz! Go away!','The nectar is ours!']],
+  ['My swarm will drink it all!','My hive was only hungry…','Buzz off, seedling!',['Sting them all!','More honey for me!','Bzzz!'],['Bzzz! Go away!','The nectar is ours!']],
   ['All seasons at once!','Time… moves on…','Which season ends you?',['Spring! Summer! Winter!','The clock is mine!','Time is up for you!'],['Next season!','Tick, tock!']],
   ['Every root ends here.','The one who planted me waits…','Kneel to the roots!',['Roots, hold them!','You cannot dig me out!','My roots run deep!'],['The roots remember you!','Stay down!']],
   ['Harvest time!','The fields… were green once…','Stand still!',['Cut them down!','Nothing grows here now!','My scythe is hungry!'],['Reaping time!','Stand still, little one!']],
   ['I am empty. Fill me!','So hollow… so light…','You will be a husk too!',['So empty…','Give me your sweetness!','Nothing tastes good!'],['Dry it all!','Husk it!']],
   ['You will not see my secrets.','Let them grow in the sun…','Intruder found!',['Shine and break!','Glass never lies!','Look, but do not touch!'],['Light beam!','Reflect!']],
-  ['This vault stays locked!','Then take them… plant them well…','Turn back now!',['Locked forever!','No one gets in!','Give up, mochi!'],['Keep out!','The door holds!']],
+  ['This vault stays locked!','Then take them… plant them well…','Turn back now!',['Locked forever!','No one gets in!','Give up, seedling!'],['Keep out!','The door holds!']],
   ['I planted the crown for all.','Every flavor… maybe that is enough.','Leave the Planter alone!',['The crown must grow!','I did it to feed the world!','Why do you fight me?'],['Back off!','For the crown!']],
 ];
 
@@ -9678,7 +9679,7 @@ const STAGE_STORY_BEATS = [
     {title:'Fruit That Remembers Its Owner',sub:'Ferment Sprouts grow from returned flavor, but every one calls a single name — Rootmother'},
     {title:'Sporewarden Seals the Canopy',sub:'The orchid mantis raises leaf scythes, letting no one near the crown seed'},
     {title:'All Four Seasons Bloom at Once',sub:'Ferment toxin speeds time — flowers are born, age and die in one breath'},
-    {title:'A Mother Voice Below the First Root',sub:'The one who planted the First Tree waits, calling The Great Hunger a wish gone wrong'}
+    {title:'A Mother Voice Below the Roots',sub:'The Rootmother calls from deep below — and behind her, an older voice calls the Hunger a wish gone wrong'}
   ],
   [
     {title:'The Marsh Draws Its First Breath',sub:'Mycelium Drifters rise wherever the clean air passes'},
@@ -9694,7 +9695,20 @@ const STAGE_STORY_BEATS = [
     {title:'The Flowers Call for Help',sub:'Shieldbearers and Choir Moths cover the assault on the nectar beds'},
     {title:'The Ferment Crown Opens',sub:'Purple crystal spreads through the royal honey as the Queen awakens'}
   ],
-  null,null,   // C2-4/C2-5 ใช้ cutscene เดิมของตัวเอง
+  [   // v8.3.48 เจ้าของ: เติมเรื่องรายเวฟ C2-4 (เดิม null)
+    {title:'The Calendar Is Broken',sub:'Heat, frost, rain and storm bloom in the same glass room'},
+    {title:'Petals From Every Season',sub:'Each season’s petals remember a different day before the curse'},
+    {title:'The Season Keeper Turns the Dial',sub:'The garden’s old timekeeper forces every season back into one day'},
+    {title:'A Clock Grown From Vines',sub:'Every vine winds toward a giant flower clock with frozen hands'},
+    {title:'Chronobloom Orchid Awakens',sub:'The orchid that stopped time would rather keep it stopped forever'}
+  ],
+  [   // v8.3.48 เจ้าของ: เติมเรื่องรายเวฟ C2-5 (เดิม null)
+    {title:'Every Root Ends Here',sub:'All the memory roots of the garden meet beneath one living throne'},
+    {title:'Voices in the Bark',sub:'Stolen memories call out from inside the roots, asking to go home'},
+    {title:'The Ancient Root Knight',sub:'The throne’s oldest guard swore to hold every root in place'},
+    {title:'The Hunger’s New Heart',sub:'The throne beats like a heart — this is the body the Hunger grew'},
+    {title:'The True Rootmother',sub:'She calls every stolen memory her child and will not let one go'}
+  ],
   // v4.85: Chapter 3 story beats (index 10-14)
   [
     {title:'Ash Where the Harvest Was',sub:'The root you followed ends in fields that were burned to feed a single crown'},
@@ -9780,7 +9794,7 @@ const STAGE_EPILOGUE = [
     body:'Chronobloom Orchid returns each season to its rightful path. Beneath its clock, an ancient stair descends toward the first root and the throne that planted every curse.',
     why:'Descend to the Root Throne and face the True Rootmother.' },
   { title:'Memories Choose Their Own Shape',
-    body:'The True Rootmother’s crown breaks. Every stolen memory escapes the roots and returns to Mochitopia—not as an order, but as a choice. The Heart Seed glows brighter and sends out new sprouts — the First Tree is calling.',
+    body:'The True Rootmother’s crown breaks. Every stolen memory escapes the roots and returns to Mochitopia—not as an order, but as a choice. The Heart Seed glows brighter — strong enough now to be planted. The First Tree is calling.',
     why:'Chapter 2 is complete. The freed memories point somewhere older — to the fields where the First Tree grows.' },
   // v4.85: Chapter 3 epilogues (index 10-14)
   { title:'The Harvest Lies Down',
@@ -9859,7 +9873,7 @@ const RUBY_TIPS={
 function rubyWrap(text,max){ const out=[]; for(const ln of String(text).split('\n')){ const words=ln.match(/\[[^\]]*\]\S*|\S+/g)||['']; let cur='';
   for(const w of words){ const len=(cur+' '+w).replace(/[\[\]]/g,'').length; if(cur&&len>max){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; } out.push(cur); } return out; }   // v7.9.81 ตัดบรรทัดกล่อง Ruby (ไม่ตัดกลางคำใน [ ])
 const RUBY_STORY=[   // v7.9.98 เรื่องหลัก docs/STORY_CANON.md
-  'You found the Heart Seed and became a person again! I’m Ruby.',
+  'The Hunger’s nearest root starts below this pantry. Let’s clear the nest first!',
   'The Empress is beaten! Grandma’s recipes are down these pipes.',
   'So hot! This machine burns stolen flavor. Every spark is someone’s memory.',
   'The frozen mochi here were people once. Let’s bring their flavor home!',
@@ -9873,7 +9887,7 @@ const RUBY_STORY=[   // v7.9.98 เรื่องหลัก docs/STORY_CANON.
   'These flowers were eaten hollow. Stay sharp!',
   'The glass shows the old kingdom. Look — people, not mochi!',
   'The first seeds sleep here. The First Tree is close!',
-  'This is the First Tree. Thank you for bringing me this far.'
+  'This is the First Tree. Thank you for bringing me this far, Keeper.'
 ];
 const RUBY_STORYBOOK=[
   {title:'The Heart Seed',pages:[
@@ -9922,7 +9936,7 @@ const MOTION_COMICS={
     {page:'sb_p07a',pageB:'sb_p07b',pageAt:1500,bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],tone:[0x2a0a20,.2],rays:0xffc6e0,mote:'spark',motes:12,cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
     {page:'sb_p08',bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],tone:[0xffd0e8,.08],rays:0xffe6a8,mote:'spark',motes:30,cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
     {page:'sb_p09',bg:MC_CITY,zoom:[1.02,1.08],tone:[0xffe0a0,.1],rays:0xfff1c8,mote:'spark',motes:18,cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_pup_crowd_mochi',180,450,330,150,{out:1400}],['cs_fx_transform',90,400,170,170,{fps:12,loop:false,at:600}],['cs_fx_transform',270,400,170,170,{fps:12,loop:false,at:900}],['cs_pup_crowd_people',180,440,330,170,{at:1400}],['cs_fx_sparkle',110,300,70,70,{fps:9,to:[110,380],ms:1400}],['cs_fx_sparkle',250,290,60,60,{fps:9,fr:2,to:[250,380],ms:1400,at:300}]]}   /* v8.3.45 เจ้าของ: ไม่ใส่ฮีโร่จริงในฉากเรื่อง (ใช้ได้กับทุกตัว/ตัวใหม่) */,
-    {page:'sb_p10',bg:MC_ROOT,zoom:[1.1,1.02],tone:[0xffb0c8,.1],rays:0xffd6e8,cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
+    {page:'sb_p10',bg:MC_ROOT,zoom:[1.1,1.02],tone:[0xffb0c8,.1],rays:0xffd6e8,cap:'“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
   s01:{title:'THE HEART SEED',shots:[
     {bg:MC_PANTRY,zoom:[1,1.04],shake:[2100,400,.004],ms:2800,cap:'Hundreds of years later, a little strawberry mochi is tidying a quiet pantry…',L:[['cs_pup_mochi_berry_idle',145,350,150,150,{bob:3}],['cs_fx_crack',200,465,330,185,{fps:6,loop:false,at:2100,hold:1}]]},
     {bg:['cs_s01_far_roots_burst'],zoom:[1.08,1.02],shake:[250,700,.014],flash:[250,0x6a2fd6],cap:'…when the starving Hunger’s roots burst up through the floor!',L:[['cs_pup_mochi_berry_scared',85,410,135,145,{sq:250}],['cs_fx_root_burst',215,337,230,230,{fps:10,loop:false,hold:1}],['cs_fx_curse_smoke',240,300,260,260,{fps:9,loop:false,at:300}]]},
@@ -9981,7 +9995,7 @@ const MOTION_COMICS={
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.06],cap:'Deep below, the Hunger curls up and falls asleep… for now.',L:[]}]},
   s17:{title:'THE DELVE',shots:[
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
-    {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the friends step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
+    {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the Seedbearers step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
 const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
@@ -20618,7 +20632,7 @@ class Game extends Phaser.Scene {
   }
   /* ---- 🍓 ครูBerryสอนเล่นแบบ interactive (พูด → ลองทำ → ผ่าน → ถัดไป) ---- */
   coachSteps(){ return [   // v7.9.66 เจ้าของ: สอนช้า ๆ เข้าใจง่าย → ทุกขั้นมีหน้าอธิบาย (เกมหยุด, แตะเพื่อไปต่อ) ก่อนให้ลองทำ · ทำได้แล้วชม 1.5 วิค่อยไปขั้นถัดไป
-    { id:'welcome', icon:'👋', title:'Hi, I’m Ruby!', body:'The Heart Seed broke your curse — you’re a person again!\nLet’s get you ready to save the others.', introOnly:true },
+    { id:'welcome', icon:'👋', title:'Hi, I’m Ruby!', body:'A sprout of the Heart Seed chose you — you’re a person again!\nThe Hunger’s nearest root is under the royal pantry. We start there!', introOnly:true },
     { id:'move', icon:'👆', title:'Moving', body:'Slide one finger to walk.\nLift it to stop.', say:'Slide your finger to walk', sub:'Walk around a little', spot:'move', goal:c=>'Walk around · '+Math.min(100,Math.round((c.trav||0)/7))+'%', check:c=>(c.trav||0)>=700 },
     { id:'attack', icon:'⚔️', title:'Attacking', body:'Your Heart Seed fights on its own.\nJust walk near the sour critters!', say:'Defeat the enemies', sub:'Walk near them — you attack on your own', spot:'enemy', goal:c=>'Defeat '+Math.min(3,this.kills-c.kills)+'/3', spawn:3, check:c=>this.kills-c.kills>=3 },
     { id:'sweets', icon:'🍬', title:'Sweets = EXP', body:'Beaten foes drop stolen sweets.\nWalk over them to take them back!', say:'Pick up the sweets', sub:'Walk over the shiny drops', spot:'orb', orbs:4, goal:c=>'Collected '+Math.min(3,(this._coachOrbs||0)-c.orbs)+'/3', check:c=>(this._coachOrbs||0)-c.orbs>=3, timeout:30 },
@@ -20627,7 +20641,7 @@ class Game extends Phaser.Scene {
     { id:'unique', icon:'⭐', title:'Your Unique', body:'Pink button: your seed’s big attack.\nIt charges up again over time.', say:'TAP your Unique', sub:'Pink button above Dash', spot:'unique', label:'TAP', spawn:6, ready:true, goal:'Use your Unique', check:c=>(this._coachUnique||0)-c.uniq>=1, timeout:25 },
     { id:'hp', icon:'❤️', title:'Stay Healthy', body:'HP at zero ends the stage.\nPink mochi hearts heal you.', introOnly:true },
     { id:'heal', icon:'❤️', title:'A Heal Mochi! Grab it to get HP back.', say:'A Heal Mochi! Grab it to get HP back.', sub:'Ouch! Walk over the pink heart', spot:'heal', hurt:true, goal:c=>(this._coachHeals||0)-c.heals>=1?'Healed!':'Grab the heart', check:c=>(this._coachHeals||0)-c.heals>=1, timeout:30 },   // v8.1.74 เจ้าของ: หลังการ์ดเสียง HP → จำลองเลือดลด + หัวใจให้เก็บ
-    { id:'ready', icon:'🎁', title:'You’re Ready!', body:'Training complete! Use your starter Sugar\nto upgrade one core, then enter the pantry.', introOnly:true },
+    { id:'ready', icon:'🎁', title:'You’re Ready!', body:'Training complete, Keeper! Use your starter Sugar\nto upgrade one core, then enter the pantry.', introOnly:true },
   ]; }
   startCoach(){ this.loadTutArt?.(); this._coach={step:-1,px:0,py:0,kills:0,dash:0,uniq:0,lvl:1,card:0,t:0}; this._coachNext(); }
   _coachNext(){ const c=this._coach; if(!c)return; c.step++; const steps=this.coachSteps(); this.coachControls?.();

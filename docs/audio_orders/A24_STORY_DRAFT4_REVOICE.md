@@ -43,7 +43,16 @@
 | `vo_story_s00_7` | บทเปิด ช็อต 7 | Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed. |
 | `vo_story_s00_8` | บทเปิด ช็อต 8 | It splits into tiny sprouts of light. Each one flies off to find someone still brave. |
 | `vo_story_s00_9` | บทเปิด ช็อต 9 | Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers. |
-| `vo_story_s00_10` | บทเปิด ช็อต 10 (Ruby พูดเอง) | “I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!” |
+| `vo_story_s00_10` | บทเปิด ช็อต 10 (Ruby พูดเอง) | “I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!” |
 | `vo_ruby_book_1_3` | สมุด Ruby ตอน 1 หน้า 3 | Today the Heart Seed woke and sent out its sprouts. One of them found you — you’re a person again! |
 
 > ทุกบรรทัดใช้เสียง Ruby เดิม (s00 เดิมก็เป็นเสียง Ruby เล่า) · ยาวได้ถึง 7 วิ
+
+## ชุดที่ 3 (v8.3.48 · แก้จุดแปลกในเรื่อง · 5 key)
+| key | เสียง | บท |
+|---|---|---|
+| `vo_ruby_story_00` | Ruby · เริ่ม C1-1 ครั้งแรก | The Hunger’s nearest root starts below this pantry. Let’s clear the nest first! |
+| `vo_ruby_story_14` | Ruby · เริ่ม C3-5 ครั้งแรก | This is the First Tree. Thank you for bringing me this far, Keeper. |
+| `vo_story_s17_2` | Ruby · คอมิก Delve ช็อต 2 | The way down is open. Together, the Seedbearers step into the Delve. |
+| `vo_b01_fight_3` | เสียงบอส C1-1 (Empress) เดิม | You will not win, seedling! |
+| `vo_b14_fight_3` | เสียงบอส C3-4 (Seedwarden) เดิม | Give up, seedling! |
