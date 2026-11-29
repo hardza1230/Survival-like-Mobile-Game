@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.44',date:'2026-11-29',title:'Cinematic opening',items:['The opening story now plays like a storybook film: slow camera, soft light beams, mood colours and floating sparkles instead of bouncing pieces']},
   {v:'8.3.43',date:'2026-11-28',title:'New opening and first Seedbearer pick',items:['A new opening tells how the Crown cursed Mochitopia and how the Heart Seed’s sprouts make the Seedbearers','New players choose their first Seedbearer before training — any hero, not just Strawberry']},
   {v:'8.3.42',date:'2026-11-28',title:'Old story bits removed',items:['Hero rescue scenes no longer play on first entry, since every hero is open from the start','Old story lines that named Strawberry or the Great Hunger now match the new story']},
   {v:'8.3.41',date:'2026-11-28',title:'Hero bar on the stage screen',items:['The stage screen shows every hero at the top: tap a face to switch hero before you play','The bar shows the chosen hero’s style, difficulty and Power']},

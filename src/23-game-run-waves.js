@@ -572,46 +572,52 @@
     const draw=()=>{ g.clear(); g.fillStyle(0xffffff,.9); for(let j=0;j<34;j++){ const a=Math.random()*Math.PI*2,w=.01+Math.random()*.018,r0=R*(.4+Math.random()*.24); g.beginPath(); g.moveTo(cx+Math.cos(a-w)*R,cy+Math.sin(a-w)*R); g.lineTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a+w)*R,cy+Math.sin(a+w)*R); g.closePath(); g.fillPath(); } };
     const go=()=>{ if(!g.active)return; g.setAlpha(.7); draw(); mc.ev.push(this.time.addEvent({delay:60,repeat:Math.ceil(dur/60),callback:()=>{ if(g.active)draw(); }})); mc.tw.push(this.tweens.add({targets:g,alpha:0,delay:dur*.55,duration:dur*.45})); };
     if(at)mc.ev.push(this.time.delayedCall(at,go)); else go(); }
+  mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
+    for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
+    mc.tw.push(this.tweens.add({targets:g,alpha:.11,duration:1400,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.06,duration:5200,yoyo:true,repeat:-1,ease:'Sine.inOut'})); }
   mcRays(mc,at,cx,cy,color){ const R=Math.hypot(this.W,this.H)*.7,g=this.add.graphics({x:cx,y:cy}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color||0xfff1c8,1);
     for(let j=0;j<14;j++){ const a=j/14*Math.PI*2,w=.065; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
     mc.ev.push(this.time.delayedCall(Math.max(0,at-150),()=>{ if(!g.active)return; mc.tw.push(this.tweens.add({targets:g,alpha:.3,duration:420,yoyo:true,hold:700,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.45,duration:2000})); })); }
   mcPow(mc,at,text,red){ const W=this.W,H=this.H,left=(mc.i%2)===0,t=this.add.text(left?W*.3:W*.7,H*.2,text,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(46,W*.12))+'px',color:'#ffd34d',stroke:'#2a0f1c',strokeThickness:8}).setOrigin(.5).setAngle(left?-10:9).setScale(0);
     t.setShadow(3,4,'#000000',0,true,true); mc.layer.add(t); mc.objs.push(t);
     mc.ev.push(this.time.delayedCall(at||0,()=>{ if(!t.active)return; const cue=String(text).toLowerCase().replace(/[^a-z]/g,'');Sfx.orderCue?.('pow_'+({poof:'pop'}[cue]||cue),.45,.12)||Sfx.boom?.();if(red){ t.setScale(1); return; } mc.tw.push(this.tweens.add({targets:t,scale:1.22,duration:140,ease:'Back.easeOut',onComplete:()=>{ if(t.active)mc.tw.push(this.tweens.add({targets:t,scale:1,duration:120})); }})); mc.tw.push(this.tweens.add({targets:t,alpha:0,y:t.y-14,delay:1100,duration:420})); })); }
-  mcShot(mc,i){ this.mcClearShot(mc); const sc=mc.sc,sh=sc.shots[i],n=sc.shots.length,W=this.W,H=this.H,L=mc.layer,red=mc.red,ms=sh.ms||3200;
+  mcShot(mc,i){ this.mcClearShot(mc); const sc=mc.sc,sh=sc.shots[i],n=sc.shots.length,W=this.W,H=this.H,L=mc.layer,red=mc.red,cine=!!sc.cine,ms=sh.ms||(cine?4200:3200);   /* v8.3.44 เจ้าของ: โหมด cine = หนังสือภาพแบบหนัง (กล้องช้า ไม่เด้ง แสงลำ โทนสี) แทนคอมิกตลก */
     mc.i=i; mc.shotAt=Date.now(); const bossWide=!!sc.boss&&W>H,viewW=bossWide?W*.58:W,k=Math.min(viewW/360,H/780),X=x=>viewW/2+(x-180)*k,Y=y=>H/2+(y-390)*k;
     const add=o=>{ L.add(o); mc.objs.push(o); return o; },at=(t,fn)=>{ if(!t){ fn(); return; } mc.ev.push(this.time.delayedCall(t,fn)); };
     const tw=(c,loop)=>{ if(red){ if(loop)return null; for(const p in c)if(!['targets','duration','delay','ease','yoyo','repeat','onComplete','onUpdate'].includes(p))[].concat(c.targets).forEach(t=>{ t[p]=c[p]; }); c.onComplete&&c.onComplete(); return null; } const t=this.tweens.add(c); mc.tw.push(t); return t; };
     add(this.add.rectangle(0,0,W,H,0x07040b,1).setOrigin(0));
-    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=sh.bg||[],par=[.35,.7,1.15],dur=ms+1200;
+    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=sh.bg||[],par=[.35,.7,1.15],dur=ms+(cine?2600:1200);
     let bg0=null;bgs.forEach((key,j)=>{ const im=add(this.add.image(W/2,H/2,key)),p=bgs.length>1?(par[j]??1):1;if(!j)bg0=im;
       if(sh.fit==='portrait'&&W>H&&im.width<im.height){ im.setScale(Math.max(W/im.width,H/im.height)).setAlpha(.28);const c=add(this.add.image(viewW/2,H/2,key)),f=H/c.height;c.setScale(f*z[0]);tw({targets:c,scale:f*z[1],duration:dur,ease:'Sine.inOut'});bg0=c;return; }   // v8.0.84 ภาพแนวตั้งบนจอแนวนอน: วางทั้งภาพ (ไม่ตัดมงกุฎ) + ภาพเดียวกันจางด้านหลัง
       if(sh.scroll){ im.setOrigin(.5,0).setScale(Math.max(W/im.width,H/im.height)); im.y=0; tw({targets:im,y:Math.min(0,H-im.displayHeight),duration:ms,ease:'Sine.easeIn'}); return; }
       const mp=Math.max(Math.abs(pan[0]),Math.abs(pan[1]))*k*p,f=Math.max((W+mp*2+4)/im.width,(H+4)/im.height),zs=a=>f*(1+(a-1)*p);
       if(sh.tint)im.setTint(sh.tint); im.setScale(zs(z[0])); im.x=W/2+pan[0]*k*p; tw({targets:im,scale:zs(z[1]),x:W/2+pan[1]*k*p,duration:dur,ease:'Sine.inOut'}); });
-    if(sh.night)add(this.add.rectangle(0,0,W,H,0x0a0822,sh.night).setOrigin(0));   // v8.0.6 โทนกลางคืนชั่วคราว (ใบ 46 จะมีฉากกลางคืนจริง)
+    if(sh.night)add(this.add.rectangle(0,0,W,H,0x0a0822,sh.night).setOrigin(0));
+    if(cine&&sh.tone){ const tn=add(this.add.rectangle(0,0,W,H,sh.tone[0],0).setOrigin(0)); tw({targets:tn,alpha:sh.tone[1]??.18,duration:900}); }   // โทนสีตามอารมณ์ของช็อต   // v8.0.6 โทนกลางคืนชั่วคราว (ใบ 46 จะมีฉากกลางคืนจริง)
     for(const l of sh.L||[]){ const [key,x,y,w,h,o={}]=l,fx=ASSET_FX[key],sheet=ASSET_SHEETS[key]; if(!this.textures.exists(key))continue;
       const pt=o.bgPt&&bg0?[bg0.x+(o.bgPt[0]-.5)*bg0.displayWidth,bg0.y+(o.bgPt[1]-.5)*bg0.displayHeight]:null,im=add(fx||sheet?this.add.sprite(pt?pt[0]:X(x),pt?pt[1]:Y(y),key,o.fr||0):this.add.image(pt?pt[0]:X(x),pt?pt[1]:Y(y),key)),s=pt?(o.bgW||.4)*bg0.displayWidth/im.width:Math.min(w*k/im.width,h*k/im.height),a=o.a??1;   /* bgPt = จุดบนภาพพื้นหลัง (สัดส่วน) */ im.setScale(s).setAlpha(0); if(fx&&fx.add)im.setBlendMode(Phaser.BlendModes.ADD);
-      const show=()=>{ if(!im.active)return; tw({targets:im,alpha:a,duration:o.fade||(o.at?160:260)});
+      const show=()=>{ if(!im.active)return; tw({targets:im,alpha:a,duration:o.fade||(cine?700:(o.at?160:260))});
+        if(cine&&!o.to&&!fx){ tw({targets:im,y:im.y-6*k,duration:dur,ease:'Sine.inOut'}); }   // ลอยขึ้นช้า ๆ แทนการเด้ง
         if(fx){ const nf=fx.frames,loop=o.loop!==false; let f=o.fr||0; if(red){ if(!loop)im.setFrame(nf-1); if(!loop&&!o.hold)im.setAlpha(0); }
           else { const ev=this.time.addEvent({delay:1000/(o.fps||fx.rate||12),loop:true,callback:()=>{ if(!im.active){ ev.remove(false); return; } f++; if(f>=nf){ if(loop)f=0; else { ev.remove(false); if(!o.hold)tw({targets:im,alpha:0,duration:240}); return; } } im.setFrame(f); }}); mc.ev.push(ev); } }
         if(sheet&&o.frames&&!red){let f=0;mc.ev.push(this.time.addEvent({delay:1000/(o.fps||3),loop:true,callback:()=>{if(im.active)im.setFrame(o.frames[(++f)%o.frames.length]);}}));}
         if(o.to)tw({targets:im,x:X(o.to[0]),y:Y(o.to[1]),duration:o.ms||ms,ease:o.ease||'Sine.inOut'});
-        if(o.bob)tw({targets:im,y:im.y-o.bob*k,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
-        if(o.glow)tw({targets:im,scale:s*1.05,duration:850,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
-        if(o.rot){ if(Math.abs(o.rot)<=15){ im.angle=-o.rot/2; tw({targets:im,angle:o.rot/2,duration:1600,yoyo:true,repeat:-1,ease:'Sine.inOut'},true); } else tw({targets:im,angle:o.rot,duration:dur,ease:'Linear'}); } };
+        if(o.bob&&!cine)tw({targets:im,y:im.y-o.bob*k,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
+        if(o.glow)tw({targets:im,scale:s*(cine?1.025:1.05),duration:cine?1800:850,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
+        if(o.rot&&!cine){ if(Math.abs(o.rot)<=15){ im.angle=-o.rot/2; tw({targets:im,angle:o.rot/2,duration:1600,yoyo:true,repeat:-1,ease:'Sine.inOut'},true); } else tw({targets:im,angle:o.rot,duration:dur,ease:'Linear'}); } };
       at(o.at||0,show);
-      if(o.sq!=null)at(o.sq,()=>{ if(im.active)tw({targets:im,scaleX:s*1.14,scaleY:s*.82,duration:90,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ if(im.active)im.setScale(s); }},true); });
-      if(o.out)at(o.out,()=>{ if(im.active)tw({targets:im,alpha:0,duration:200}); }); }
-    if(sh.shake&&!red)at(sh.shake[0],()=>this.uiCam?.shake(sh.shake[1],sh.shake[2]));
-    if(sh.flash)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:.85).setOrigin(0)); tw({targets:r,alpha:0,duration:520}); });
-    if(!red&&!sc.plain){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??14);   // v8.0.3 ลูกเล่นการ์ตูน: ฝุ่น/ถ่านไฟ/หิมะลอย · เส้นโฟกัสตอนสั่น · แสงแฉกตอนวาบ · คำเสียง
+      if(o.sq!=null&&!cine)at(o.sq,()=>{ if(im.active)tw({targets:im,scaleX:s*1.14,scaleY:s*.82,duration:90,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ if(im.active)im.setScale(s); }},true); });
+      if(o.out)at(o.out,()=>{ if(im.active)tw({targets:im,alpha:0,duration:cine?600:200}); }); }
+    if(sh.shake&&!red)at(sh.shake[0],()=>this.uiCam?.shake(sh.shake[1]*(cine?1.3:1),sh.shake[2]*(cine?.35:1)));
+    if(sh.flash)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:(cine?.5:.85)).setOrigin(0)); tw({targets:r,alpha:0,duration:cine?1100:520}); });
+    if(!red&&cine){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??22); this.mcGodRays(mc,sh.rays||sc.rays||0xfff1c8); if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]); }
+    else if(!red&&!sc.plain){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??14);   // v8.0.3 ลูกเล่นการ์ตูน: ฝุ่น/ถ่านไฟ/หิมะลอย · เส้นโฟกัสตอนสั่น · แสงแฉกตอนวาบ · คำเสียง
       if(sh.shake)this.mcLines(mc,sh.shake[0],Math.max(450,sh.shake[1]+250),W/2,H*.4);
       if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]);
       if(sh.lines)this.mcLines(mc,sh.lines[0]||0,sh.lines[1]||900,W/2,H*.4); }
-    if(sh.pow)this.mcPow(mc,sh.powAt??(sh.shake?sh.shake[0]:300),sh.pow,red);
+    if(sh.pow&&!cine)this.mcPow(mc,sh.powAt??(sh.shake?sh.shake[0]:300),sh.pow,red);
     { const vg=add(this.add.graphics()); vg.fillGradientStyle(0,0,0,0,.6,.6,0,0); vg.fillRect(0,0,W,H*.2); vg.fillGradientStyle(0,0,0,0,.45,0,.45,0); vg.fillRect(0,0,W*.14,H); vg.fillGradientStyle(0,0,0,0,0,.45,0,.45); vg.fillRect(W*.86,0,W*.14,H);
-      const bh=Math.round(H*.045),bar=add(this.add.rectangle(0,0,W,bh,0x000000,1).setOrigin(0)); if(i===0&&!red){ bar.y=-bh; tw({targets:bar,y:0,duration:500,ease:'Quad.easeOut'}); } }
+      const bh=Math.round(H*(cine?.075:.045)),bar=add(this.add.rectangle(0,0,W,bh,0x000000,1).setOrigin(0)); if(i===0&&!red){ bar.y=-bh; tw({targets:bar,y:0,duration:500,ease:'Quad.easeOut'}); } }
     const by=sc.boss?H*.68:H*.7,panelX=bossWide?viewW:0,panelW=bossWide?W-viewW:W,bodyY=bossWide?116:by+44,band=add(this.add.graphics());
     if(bossWide){band.fillStyle(0x07040b,.97).fillRect(panelX,0,panelW,H);band.lineStyle(1,0xffd166,.65).lineBetween(panelX,0,panelX,H);}
     else{band.fillGradientStyle(0x07040b,0x07040b,0x07040b,0x07040b,0,0,.94,.94);band.fillRect(0,by-40,W,40);band.fillStyle(0x07040b,.96).fillRect(0,by,W,H-by);band.lineStyle(2,0xffd166,.7).lineBetween(22,by+8,W-22,by+8);}
@@ -625,7 +631,7 @@
     [kick,cap].forEach(t=>t.setAlpha(0)); tw({targets:[kick,cap],alpha:1,duration:380,delay:220}); tw({targets:hint,alpha:.35,duration:700,yoyo:true,repeat:-1},true);
     const pad=this._pad||14,sw=70,shh=30,sx=W-sw-12,sy=pad+8,sg=add(this.add.graphics()); sg.fillStyle(0x000000,.45); sg.fillRoundedRect(sx,sy,sw,shh,15); sg.lineStyle(2,0xffffff,.7); sg.strokeRoundedRect(sx,sy,sw,shh,15);
     add(this.add.text(sx+sw/2,sy+shh/2,'Skip ⏭',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff'}).setOrigin(.5)); mc.skip={x:sx-8,y:sy-8,w:sw+16,h:shh+16};
-    if(!red){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:320,ease:'Quad.easeOut'}); }
+    if(!red){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:cine?750:320,ease:cine?'Sine.inOut':'Quad.easeOut'}); }
     at(Math.max(shotVoiceMs+500,mc.sc.fast?Math.max(ms+600,1700+(sh.cap||'').length*34):Math.max(ms+900,2200+(sh.cap||'').length*45)),()=>this.mcNext(mc));   // v8.0.73 เรื่องบอสเดินเร็วขึ้น
   }
   rubyStageStory(idx,done){ const entry=RUBY_STORYBOOK[idx],d=Save.data;

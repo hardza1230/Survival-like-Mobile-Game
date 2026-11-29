@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.43';
+const GAME_VERSION = '8.3.44';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -230,6 +230,7 @@ function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Pat
 function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-10)));}   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.02;
 const CHANGELOG = [
+  {v:'8.3.44',date:'2026-11-29',title:'Cinematic opening',items:['The opening story now plays like a storybook film: slow camera, soft light beams, mood colours and floating sparkles instead of bouncing pieces']},
   {v:'8.3.43',date:'2026-11-28',title:'New opening and first Seedbearer pick',items:['A new opening tells how the Crown cursed Mochitopia and how the Heart Seed’s sprouts make the Seedbearers','New players choose their first Seedbearer before training — any hero, not just Strawberry']},
   {v:'8.3.42',date:'2026-11-28',title:'Old story bits removed',items:['Hero rescue scenes no longer play on first entry, since every hero is open from the start','Old story lines that named Strawberry or the Great Hunger now match the new story']},
   {v:'8.3.41',date:'2026-11-28',title:'Hero bar on the stage screen',items:['The stage screen shows every hero at the top: tap a face to switch hero before you play','The bar shows the chosen hero’s style, difficulty and Power']},
@@ -9907,17 +9908,17 @@ const mcHero=(bg,h,card,name,line)=>({title:'A FRIEND RETURNS',shots:[
   {bg:[bg],zoom:[1.04,1],cap:line,L:[[card,180,330,240,330,{bob:6}],['cs_fx_sparkle',90,230,70,70,{fps:9}],['cs_fx_sparkle',275,290,55,55,{fps:9,fr:3}]]},
   ...(MC_HERO_VOICE[h]?[{bg:[bg],zoom:[1,1.03],cap:MC_HERO_VOICE[h][1],voiceKey:MC_HERO_VOICE[h][0],L:[[card,180,330,240,330,{bob:6}]]}]:[])]});
 const MOTION_COMICS={
-  s00:{title:'LONG AGO',shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉาก Strawberry ตกครัว) · ใช้อาร์ตเดิมทั้งหมด
-    {bg:MC_CITY,pan:[-28,28],cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
-    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
-    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:10,cap:'The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]},
-    {bg:['cs_s00_far_city_night'],zoom:[1.04,1.1],cap:'So the Crown ate for them. It ate their flavor — their memories, their names, who they were.',L:[['cs_pup_crowd_mochi',180,470,330,150],['cs_fx_flavor_ribbon',180,430,330,100,{fps:10,to:[180,170],ms:2600}],['cs_pup_crown_glow',180,150,120,95,{glow:1,bob:3}]]},
-    {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.1],shake:[1400,700,.008],flash:[1400,0x6a2fd6],cap:'The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.',L:[['cs_s12_chr_hunger',180,320,330,390,{fade:1300,bob:3}],['cs_pup_crown_glow',180,190,110,88,{glow:1}]]},
-    {bg:['cs_s14_far_tree'],zoom:[1,1.15],shake:[1500,500,.006],cap:'Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.',L:[['cs_pup_root_tip',180,560,170,190,{to:[180,430],ms:2200}]]},
-    {bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
-    {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
-    {bg:MC_CITY,zoom:[1.02,1.08],cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_fx_transform',80,370,170,170,{fps:12,loop:false}],['card_mint',80,370,115,160,{at:450,bob:4}],['cs_fx_transform',180,350,180,180,{fps:12,loop:false,at:500}],['card_momo',180,350,125,172,{at:950,bob:5}],['cs_fx_transform',280,370,170,170,{fps:12,loop:false,at:1000}],['card_cocoa',280,370,115,160,{at:1450,bob:4}]]},
-    {bg:MC_ROOT,zoom:[1.1,1],cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
+  s00:{title:'LONG AGO',cine:true,shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉาก Strawberry ตกครัว) · ใช้อาร์ตเดิมทั้งหมด
+    {bg:MC_CITY,pan:[-28,28],tone:[0xffc070,.14],rays:0xffe2a8,cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
+    {bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],tone:[0xffb060,.16],rays:0xffd27a,cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1,1.04],flash:[750,0x9b5cff],mote:'snow',motes:16,tone:[0x3a1a70,.3],rays:0xb48cff,cap:'The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.',L:[['cs_pup_crowd_people',180,430,330,170,{out:800}],['cs_pup_crowd_mochi',180,440,330,150,{at:800}],['cs_fx_curse_smoke',180,360,380,380,{fps:8,loop:false,at:350}]]},
+    {bg:['cs_s00_far_city_night'],zoom:[1.04,1.1],tone:[0x2a0f4a,.32],rays:0xffb6e1,mote:'ember',cap:'So the Crown ate for them. It ate their flavor — their memories, their names, who they were.',L:[['cs_pup_crowd_mochi',180,470,330,150],['cs_fx_flavor_ribbon',180,430,330,100,{fps:10,to:[180,170],ms:2600}],['cs_pup_crown_glow',180,150,120,95,{glow:1,bob:3}]]},
+    {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.1],shake:[1400,700,.008],flash:[1400,0x6a2fd6],tone:[0x40002a,.34],rays:0xff5a8a,mote:'ember',cap:'The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.',L:[['cs_s12_chr_hunger',180,320,330,390,{fade:1300,bob:3}],['cs_pup_crown_glow',180,190,110,88,{glow:1}]]},
+    {bg:['cs_s14_far_tree'],zoom:[1,1.15],shake:[1500,500,.006],tone:[0x30303a,.28],rays:0xd8d0e8,cap:'Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.',L:[['cs_pup_root_tip',180,560,170,190,{to:[180,430],ms:2200}]]},
+    {bg:MC_ROOT,zoom:[1.04,1.12],flash:[1500,0xffd6e8],tone:[0x2a0a20,.2],rays:0xffc6e0,mote:'spark',motes:12,cap:'Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.',L:[['cs_fx_seed_glow',180,390,120,120,{fps:8,a:.55}],['cs_pup_seed_sleep',180,398,75,100,{out:1500}],['cs_fx_seed_glow',180,382,175,175,{fps:10,at:1500}],['cs_pup_seed_wake',180,382,85,130,{at:1500,glow:1}]]},
+    {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],tone:[0xffd0e8,.08],rays:0xffe6a8,mote:'spark',motes:30,cap:'It splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]},
+    {bg:MC_CITY,zoom:[1.02,1.08],tone:[0xffe0a0,.1],rays:0xfff1c8,mote:'spark',motes:18,cap:'Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.',L:[['cs_fx_transform',80,370,170,170,{fps:12,loop:false}],['card_mint',80,370,115,160,{at:450,bob:4}],['cs_fx_transform',180,350,180,180,{fps:12,loop:false,at:500}],['card_momo',180,350,125,172,{at:950,bob:5}],['cs_fx_transform',280,370,170,170,{fps:12,loop:false,at:1000}],['card_cocoa',280,370,115,160,{at:1450,bob:4}]]},
+    {bg:MC_ROOT,zoom:[1.1,1.02],tone:[0xffb0c8,.1],rays:0xffd6e8,cap:'“I’m Ruby, Grandma’s jam spirit. You must be the Keeper — the one who tends the Seed. Let’s choose our first Seedbearer!”',L:[['cs_fx_seed_glow',110,400,140,140,{fps:9}],['cs_pup_seed_wake',110,400,62,94,{glow:1}],['ruby_talk_proud',245,330,140,146,{bob:5}],['cs_fx_sparkle',300,230,70,70,{fps:9}]]}]},
   s01:{title:'THE HEART SEED',shots:[
     {bg:MC_PANTRY,zoom:[1,1.04],shake:[2100,400,.004],ms:2800,cap:'Hundreds of years later, a little strawberry mochi is tidying a quiet pantry…',L:[['cs_pup_mochi_berry_idle',145,350,150,150,{bob:3}],['cs_fx_crack',200,465,330,185,{fps:6,loop:false,at:2100,hold:1}]]},
     {bg:['cs_s01_far_roots_burst'],zoom:[1.08,1.02],shake:[250,700,.014],flash:[250,0x6a2fd6],cap:'…when the starving Hunger’s roots burst up through the floor!',L:[['cs_pup_mochi_berry_scared',85,410,135,145,{sq:250}],['cs_fx_root_burst',215,337,230,230,{fps:10,loop:false,hold:1}],['cs_fx_curse_smoke',240,300,260,260,{fps:9,loop:false,at:300}]]},
@@ -16710,46 +16711,52 @@ class Game extends Phaser.Scene {
     const draw=()=>{ g.clear(); g.fillStyle(0xffffff,.9); for(let j=0;j<34;j++){ const a=Math.random()*Math.PI*2,w=.01+Math.random()*.018,r0=R*(.4+Math.random()*.24); g.beginPath(); g.moveTo(cx+Math.cos(a-w)*R,cy+Math.sin(a-w)*R); g.lineTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a+w)*R,cy+Math.sin(a+w)*R); g.closePath(); g.fillPath(); } };
     const go=()=>{ if(!g.active)return; g.setAlpha(.7); draw(); mc.ev.push(this.time.addEvent({delay:60,repeat:Math.ceil(dur/60),callback:()=>{ if(g.active)draw(); }})); mc.tw.push(this.tweens.add({targets:g,alpha:0,delay:dur*.55,duration:dur*.45})); };
     if(at)mc.ev.push(this.time.delayedCall(at,go)); else go(); }
+  mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
+    for(let j=0;j<5;j++){ const a=.55+j*.16,w=.035+Math.random()*.03,R=Math.hypot(W,H)*1.1; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
+    mc.tw.push(this.tweens.add({targets:g,alpha:.11,duration:1400,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.06,duration:5200,yoyo:true,repeat:-1,ease:'Sine.inOut'})); }
   mcRays(mc,at,cx,cy,color){ const R=Math.hypot(this.W,this.H)*.7,g=this.add.graphics({x:cx,y:cy}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color||0xfff1c8,1);
     for(let j=0;j<14;j++){ const a=j/14*Math.PI*2,w=.065; g.fillTriangle(0,0,Math.cos(a-w)*R,Math.sin(a-w)*R,Math.cos(a+w)*R,Math.sin(a+w)*R); } mc.layer.add(g); mc.objs.push(g);
     mc.ev.push(this.time.delayedCall(Math.max(0,at-150),()=>{ if(!g.active)return; mc.tw.push(this.tweens.add({targets:g,alpha:.3,duration:420,yoyo:true,hold:700,ease:'Sine.inOut'})); mc.tw.push(this.tweens.add({targets:g,rotation:.45,duration:2000})); })); }
   mcPow(mc,at,text,red){ const W=this.W,H=this.H,left=(mc.i%2)===0,t=this.add.text(left?W*.3:W*.7,H*.2,text,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(46,W*.12))+'px',color:'#ffd34d',stroke:'#2a0f1c',strokeThickness:8}).setOrigin(.5).setAngle(left?-10:9).setScale(0);
     t.setShadow(3,4,'#000000',0,true,true); mc.layer.add(t); mc.objs.push(t);
     mc.ev.push(this.time.delayedCall(at||0,()=>{ if(!t.active)return; const cue=String(text).toLowerCase().replace(/[^a-z]/g,'');Sfx.orderCue?.('pow_'+({poof:'pop'}[cue]||cue),.45,.12)||Sfx.boom?.();if(red){ t.setScale(1); return; } mc.tw.push(this.tweens.add({targets:t,scale:1.22,duration:140,ease:'Back.easeOut',onComplete:()=>{ if(t.active)mc.tw.push(this.tweens.add({targets:t,scale:1,duration:120})); }})); mc.tw.push(this.tweens.add({targets:t,alpha:0,y:t.y-14,delay:1100,duration:420})); })); }
-  mcShot(mc,i){ this.mcClearShot(mc); const sc=mc.sc,sh=sc.shots[i],n=sc.shots.length,W=this.W,H=this.H,L=mc.layer,red=mc.red,ms=sh.ms||3200;
+  mcShot(mc,i){ this.mcClearShot(mc); const sc=mc.sc,sh=sc.shots[i],n=sc.shots.length,W=this.W,H=this.H,L=mc.layer,red=mc.red,cine=!!sc.cine,ms=sh.ms||(cine?4200:3200);   /* v8.3.44 เจ้าของ: โหมด cine = หนังสือภาพแบบหนัง (กล้องช้า ไม่เด้ง แสงลำ โทนสี) แทนคอมิกตลก */
     mc.i=i; mc.shotAt=Date.now(); const bossWide=!!sc.boss&&W>H,viewW=bossWide?W*.58:W,k=Math.min(viewW/360,H/780),X=x=>viewW/2+(x-180)*k,Y=y=>H/2+(y-390)*k;
     const add=o=>{ L.add(o); mc.objs.push(o); return o; },at=(t,fn)=>{ if(!t){ fn(); return; } mc.ev.push(this.time.delayedCall(t,fn)); };
     const tw=(c,loop)=>{ if(red){ if(loop)return null; for(const p in c)if(!['targets','duration','delay','ease','yoyo','repeat','onComplete','onUpdate'].includes(p))[].concat(c.targets).forEach(t=>{ t[p]=c[p]; }); c.onComplete&&c.onComplete(); return null; } const t=this.tweens.add(c); mc.tw.push(t); return t; };
     add(this.add.rectangle(0,0,W,H,0x07040b,1).setOrigin(0));
-    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=sh.bg||[],par=[.35,.7,1.15],dur=ms+1200;
+    const z=sh.zoom||[1,1],pan=sh.pan||[0,0],bgs=sh.bg||[],par=[.35,.7,1.15],dur=ms+(cine?2600:1200);
     let bg0=null;bgs.forEach((key,j)=>{ const im=add(this.add.image(W/2,H/2,key)),p=bgs.length>1?(par[j]??1):1;if(!j)bg0=im;
       if(sh.fit==='portrait'&&W>H&&im.width<im.height){ im.setScale(Math.max(W/im.width,H/im.height)).setAlpha(.28);const c=add(this.add.image(viewW/2,H/2,key)),f=H/c.height;c.setScale(f*z[0]);tw({targets:c,scale:f*z[1],duration:dur,ease:'Sine.inOut'});bg0=c;return; }   // v8.0.84 ภาพแนวตั้งบนจอแนวนอน: วางทั้งภาพ (ไม่ตัดมงกุฎ) + ภาพเดียวกันจางด้านหลัง
       if(sh.scroll){ im.setOrigin(.5,0).setScale(Math.max(W/im.width,H/im.height)); im.y=0; tw({targets:im,y:Math.min(0,H-im.displayHeight),duration:ms,ease:'Sine.easeIn'}); return; }
       const mp=Math.max(Math.abs(pan[0]),Math.abs(pan[1]))*k*p,f=Math.max((W+mp*2+4)/im.width,(H+4)/im.height),zs=a=>f*(1+(a-1)*p);
       if(sh.tint)im.setTint(sh.tint); im.setScale(zs(z[0])); im.x=W/2+pan[0]*k*p; tw({targets:im,scale:zs(z[1]),x:W/2+pan[1]*k*p,duration:dur,ease:'Sine.inOut'}); });
-    if(sh.night)add(this.add.rectangle(0,0,W,H,0x0a0822,sh.night).setOrigin(0));   // v8.0.6 โทนกลางคืนชั่วคราว (ใบ 46 จะมีฉากกลางคืนจริง)
+    if(sh.night)add(this.add.rectangle(0,0,W,H,0x0a0822,sh.night).setOrigin(0));
+    if(cine&&sh.tone){ const tn=add(this.add.rectangle(0,0,W,H,sh.tone[0],0).setOrigin(0)); tw({targets:tn,alpha:sh.tone[1]??.18,duration:900}); }   // โทนสีตามอารมณ์ของช็อต   // v8.0.6 โทนกลางคืนชั่วคราว (ใบ 46 จะมีฉากกลางคืนจริง)
     for(const l of sh.L||[]){ const [key,x,y,w,h,o={}]=l,fx=ASSET_FX[key],sheet=ASSET_SHEETS[key]; if(!this.textures.exists(key))continue;
       const pt=o.bgPt&&bg0?[bg0.x+(o.bgPt[0]-.5)*bg0.displayWidth,bg0.y+(o.bgPt[1]-.5)*bg0.displayHeight]:null,im=add(fx||sheet?this.add.sprite(pt?pt[0]:X(x),pt?pt[1]:Y(y),key,o.fr||0):this.add.image(pt?pt[0]:X(x),pt?pt[1]:Y(y),key)),s=pt?(o.bgW||.4)*bg0.displayWidth/im.width:Math.min(w*k/im.width,h*k/im.height),a=o.a??1;   /* bgPt = จุดบนภาพพื้นหลัง (สัดส่วน) */ im.setScale(s).setAlpha(0); if(fx&&fx.add)im.setBlendMode(Phaser.BlendModes.ADD);
-      const show=()=>{ if(!im.active)return; tw({targets:im,alpha:a,duration:o.fade||(o.at?160:260)});
+      const show=()=>{ if(!im.active)return; tw({targets:im,alpha:a,duration:o.fade||(cine?700:(o.at?160:260))});
+        if(cine&&!o.to&&!fx){ tw({targets:im,y:im.y-6*k,duration:dur,ease:'Sine.inOut'}); }   // ลอยขึ้นช้า ๆ แทนการเด้ง
         if(fx){ const nf=fx.frames,loop=o.loop!==false; let f=o.fr||0; if(red){ if(!loop)im.setFrame(nf-1); if(!loop&&!o.hold)im.setAlpha(0); }
           else { const ev=this.time.addEvent({delay:1000/(o.fps||fx.rate||12),loop:true,callback:()=>{ if(!im.active){ ev.remove(false); return; } f++; if(f>=nf){ if(loop)f=0; else { ev.remove(false); if(!o.hold)tw({targets:im,alpha:0,duration:240}); return; } } im.setFrame(f); }}); mc.ev.push(ev); } }
         if(sheet&&o.frames&&!red){let f=0;mc.ev.push(this.time.addEvent({delay:1000/(o.fps||3),loop:true,callback:()=>{if(im.active)im.setFrame(o.frames[(++f)%o.frames.length]);}}));}
         if(o.to)tw({targets:im,x:X(o.to[0]),y:Y(o.to[1]),duration:o.ms||ms,ease:o.ease||'Sine.inOut'});
-        if(o.bob)tw({targets:im,y:im.y-o.bob*k,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
-        if(o.glow)tw({targets:im,scale:s*1.05,duration:850,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
-        if(o.rot){ if(Math.abs(o.rot)<=15){ im.angle=-o.rot/2; tw({targets:im,angle:o.rot/2,duration:1600,yoyo:true,repeat:-1,ease:'Sine.inOut'},true); } else tw({targets:im,angle:o.rot,duration:dur,ease:'Linear'}); } };
+        if(o.bob&&!cine)tw({targets:im,y:im.y-o.bob*k,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
+        if(o.glow)tw({targets:im,scale:s*(cine?1.025:1.05),duration:cine?1800:850,yoyo:true,repeat:-1,ease:'Sine.inOut'},true);
+        if(o.rot&&!cine){ if(Math.abs(o.rot)<=15){ im.angle=-o.rot/2; tw({targets:im,angle:o.rot/2,duration:1600,yoyo:true,repeat:-1,ease:'Sine.inOut'},true); } else tw({targets:im,angle:o.rot,duration:dur,ease:'Linear'}); } };
       at(o.at||0,show);
-      if(o.sq!=null)at(o.sq,()=>{ if(im.active)tw({targets:im,scaleX:s*1.14,scaleY:s*.82,duration:90,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ if(im.active)im.setScale(s); }},true); });
-      if(o.out)at(o.out,()=>{ if(im.active)tw({targets:im,alpha:0,duration:200}); }); }
-    if(sh.shake&&!red)at(sh.shake[0],()=>this.uiCam?.shake(sh.shake[1],sh.shake[2]));
-    if(sh.flash)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:.85).setOrigin(0)); tw({targets:r,alpha:0,duration:520}); });
-    if(!red&&!sc.plain){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??14);   // v8.0.3 ลูกเล่นการ์ตูน: ฝุ่น/ถ่านไฟ/หิมะลอย · เส้นโฟกัสตอนสั่น · แสงแฉกตอนวาบ · คำเสียง
+      if(o.sq!=null&&!cine)at(o.sq,()=>{ if(im.active)tw({targets:im,scaleX:s*1.14,scaleY:s*.82,duration:90,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ if(im.active)im.setScale(s); }},true); });
+      if(o.out)at(o.out,()=>{ if(im.active)tw({targets:im,alpha:0,duration:cine?600:200}); }); }
+    if(sh.shake&&!red)at(sh.shake[0],()=>this.uiCam?.shake(sh.shake[1]*(cine?1.3:1),sh.shake[2]*(cine?.35:1)));
+    if(sh.flash)at(sh.flash[0],()=>{ const r=add(this.add.rectangle(0,0,W,H,sh.flash[1],red?.35:(cine?.5:.85)).setOrigin(0)); tw({targets:r,alpha:0,duration:cine?1100:520}); });
+    if(!red&&cine){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??22); this.mcGodRays(mc,sh.rays||sc.rays||0xfff1c8); if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]); }
+    else if(!red&&!sc.plain){ this.mcMotes(mc,sh.mote||sc.mote||'dust',sh.motes??14);   // v8.0.3 ลูกเล่นการ์ตูน: ฝุ่น/ถ่านไฟ/หิมะลอย · เส้นโฟกัสตอนสั่น · แสงแฉกตอนวาบ · คำเสียง
       if(sh.shake)this.mcLines(mc,sh.shake[0],Math.max(450,sh.shake[1]+250),W/2,H*.4);
       if(sh.flash)this.mcRays(mc,sh.flash[0],W/2,H*.36,sh.flash[1]);
       if(sh.lines)this.mcLines(mc,sh.lines[0]||0,sh.lines[1]||900,W/2,H*.4); }
-    if(sh.pow)this.mcPow(mc,sh.powAt??(sh.shake?sh.shake[0]:300),sh.pow,red);
+    if(sh.pow&&!cine)this.mcPow(mc,sh.powAt??(sh.shake?sh.shake[0]:300),sh.pow,red);
     { const vg=add(this.add.graphics()); vg.fillGradientStyle(0,0,0,0,.6,.6,0,0); vg.fillRect(0,0,W,H*.2); vg.fillGradientStyle(0,0,0,0,.45,0,.45,0); vg.fillRect(0,0,W*.14,H); vg.fillGradientStyle(0,0,0,0,0,.45,0,.45); vg.fillRect(W*.86,0,W*.14,H);
-      const bh=Math.round(H*.045),bar=add(this.add.rectangle(0,0,W,bh,0x000000,1).setOrigin(0)); if(i===0&&!red){ bar.y=-bh; tw({targets:bar,y:0,duration:500,ease:'Quad.easeOut'}); } }
+      const bh=Math.round(H*(cine?.075:.045)),bar=add(this.add.rectangle(0,0,W,bh,0x000000,1).setOrigin(0)); if(i===0&&!red){ bar.y=-bh; tw({targets:bar,y:0,duration:500,ease:'Quad.easeOut'}); } }
     const by=sc.boss?H*.68:H*.7,panelX=bossWide?viewW:0,panelW=bossWide?W-viewW:W,bodyY=bossWide?116:by+44,band=add(this.add.graphics());
     if(bossWide){band.fillStyle(0x07040b,.97).fillRect(panelX,0,panelW,H);band.lineStyle(1,0xffd166,.65).lineBetween(panelX,0,panelX,H);}
     else{band.fillGradientStyle(0x07040b,0x07040b,0x07040b,0x07040b,0,0,.94,.94);band.fillRect(0,by-40,W,40);band.fillStyle(0x07040b,.96).fillRect(0,by,W,H-by);band.lineStyle(2,0xffd166,.7).lineBetween(22,by+8,W-22,by+8);}
@@ -16763,7 +16770,7 @@ class Game extends Phaser.Scene {
     [kick,cap].forEach(t=>t.setAlpha(0)); tw({targets:[kick,cap],alpha:1,duration:380,delay:220}); tw({targets:hint,alpha:.35,duration:700,yoyo:true,repeat:-1},true);
     const pad=this._pad||14,sw=70,shh=30,sx=W-sw-12,sy=pad+8,sg=add(this.add.graphics()); sg.fillStyle(0x000000,.45); sg.fillRoundedRect(sx,sy,sw,shh,15); sg.lineStyle(2,0xffffff,.7); sg.strokeRoundedRect(sx,sy,sw,shh,15);
     add(this.add.text(sx+sw/2,sy+shh/2,'Skip ⏭',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff'}).setOrigin(.5)); mc.skip={x:sx-8,y:sy-8,w:sw+16,h:shh+16};
-    if(!red){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:320,ease:'Quad.easeOut'}); }
+    if(!red){ const dip=add(this.add.rectangle(0,0,W,H,0x000000,1).setOrigin(0)); tw({targets:dip,alpha:0,duration:cine?750:320,ease:cine?'Sine.inOut':'Quad.easeOut'}); }
     at(Math.max(shotVoiceMs+500,mc.sc.fast?Math.max(ms+600,1700+(sh.cap||'').length*34):Math.max(ms+900,2200+(sh.cap||'').length*45)),()=>this.mcNext(mc));   // v8.0.73 เรื่องบอสเดินเร็วขึ้น
   }
   rubyStageStory(idx,done){ const entry=RUBY_STORYBOOK[idx],d=Save.data;
