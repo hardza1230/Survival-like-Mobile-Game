@@ -1,0 +1,465 @@
+{
+  "assets": [
+    {
+      "key": "ss_p01_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p01_mid",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p01_chr",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p01_fg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p02_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p02_mid",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p02_chr",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p03_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p03_people",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p03_mochi",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p05_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p05_mid",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p05_crown",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p06_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p06_hunger",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p06_eyes",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p07_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p07_mid",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p07_roots",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p08_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p08_seed_sleep",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p08_seed_wake",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p08_ruby",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p09_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p09_seed",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p10_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p10_mochi",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p10_silhouettes",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p11_bg",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p11_ruby_wave",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ss_p11_ruby_smile",
+      "sizePass": true,
+      "alphaPass": true,
+      "stackPass": true,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_curse_mist",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 6,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_flavor_stream",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 13,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_hunger_smoke",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 21,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_root_creep",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 8,
+      "minMarginPx": 6,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_seed_bloom",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 54,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_sprout_trail",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 6,
+      "noText": true,
+      "noTextCheck": "visual"
+    },
+    {
+      "key": "ssfx_bless_glow",
+      "sizePass": true,
+      "blackPass": true,
+      "notEmpty": true,
+      "distinctFrames": 12,
+      "minMarginPx": 11,
+      "noText": true,
+      "noTextCheck": "visual"
+    }
+  ],
+  "previews": [
+    {
+      "panel": 1,
+      "file": "preview_p01.png",
+      "visibleBandPct": 54,
+      "registration": {
+        "meanChannelDelta": 2.131,
+        "pixelsOver12Pct": 8.728
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 2,
+      "file": "preview_p02.png",
+      "visibleBandPct": 79,
+      "registration": {
+        "meanChannelDelta": 2.495,
+        "pixelsOver12Pct": 9.321
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 3,
+      "file": "preview_p03.png",
+      "visibleBandPct": 68,
+      "registration": {
+        "meanChannelDelta": 3.769,
+        "pixelsOver12Pct": 16.284
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 4,
+      "file": "preview_p04.png",
+      "visibleBandPct": 38,
+      "usesPanel": 3,
+      "state": "mochi",
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 5,
+      "file": "preview_p05.png",
+      "visibleBandPct": 75,
+      "registration": {
+        "meanChannelDelta": 1.974,
+        "pixelsOver12Pct": 9.753
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 6,
+      "file": "preview_p06.png",
+      "visibleBandPct": 83,
+      "registration": {
+        "meanChannelDelta": 0.328,
+        "pixelsOver12Pct": 1.434
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 7,
+      "file": "preview_p07.png",
+      "visibleBandPct": 54,
+      "registration": {
+        "meanChannelDelta": 13.397,
+        "pixelsOver12Pct": 54.155
+      },
+      "stackCheck": "visual, same 720x960 registration",
+      "registrationNote": "The clean field and soft branch/root edges were repainted. Pixel comparisons to the full draft include those changes; inspect the stack preview for geometric registration."
+    },
+    {
+      "panel": 8,
+      "file": "preview_p08.png",
+      "visibleBandPct": 79,
+      "registration": {
+        "meanChannelDelta": 1.337,
+        "pixelsOver12Pct": 8.067
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 9,
+      "file": "preview_p09.png",
+      "visibleBandPct": 79,
+      "registration": {
+        "meanChannelDelta": 1.705,
+        "pixelsOver12Pct": 6.249
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 10,
+      "file": "preview_p10.png",
+      "visibleBandPct": 68,
+      "registration": {
+        "meanChannelDelta": 0.996,
+        "pixelsOver12Pct": 4.899
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    },
+    {
+      "panel": 11,
+      "file": "preview_p11.png",
+      "visibleBandPct": 83,
+      "registration": {
+        "meanChannelDelta": 2.292,
+        "pixelsOver12Pct": 9.49
+      },
+      "stackCheck": "visual, same 720x960 registration"
+    }
+  ],
+  "pairs": [
+    {
+      "key": "ss_p03_mochi",
+      "pairOf": "ss_p03_people",
+      "check": "Shared city background. Seven transformed figures registered to the original group; full-canvas geometry kept."
+    },
+    {
+      "key": "ss_p06_eyes",
+      "pairOf": "ss_p06_hunger",
+      "check": "Only the opened-eye glow is isolated from the edited face; crown and closed body stay on the base layer."
+    },
+    {
+      "key": "ss_p08_seed_wake",
+      "pairOf": "ss_p08_seed_sleep",
+      "check": "Same seed silhouette and root nest. Edited seed light spills through a soft alpha edge. Ruby is on a separate fixed layer."
+    },
+    {
+      "key": "ss_p10_silhouettes",
+      "pairOf": "ss_p10_mochi",
+      "check": "Four featureless golden silhouettes registered to the four original centerlines and foot baselines."
+    },
+    {
+      "key": "ss_p11_ruby_smile",
+      "pairOf": "ss_p11_ruby_wave",
+      "check": "Face edit only. Both layers share identical alpha and body registration."
+    }
+  ],
+  "counts": {
+    "layers": 31,
+    "effects": 7,
+    "previews": 11
+  }
+}
