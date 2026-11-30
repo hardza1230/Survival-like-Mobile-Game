@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.61',date:'2026-11-30',title:'Story voices no longer cut off',items:['Story narration is no longer cut off between panels']},
   {v:'8.3.60',date:'2026-11-30',title:'Re-voiced story narration',items:['Ruby’s story narration and first-hero lines were re-recorded']},
   {v:'8.3.59',date:'2026-11-30',title:'New story scenes, narration, covers, Mochi Garden art and sounds',items:['Every story scene is now a full-screen painted cinematic, with Ruby narrating','New chapter covers and a hero-free ending with a feast','Ruby names your first hero','Mochi Garden helper faces, postcards and sounds','New Taro lightning sounds']},
   {v:'8.3.58',date:'2026-11-29',title:'Stage-select crash fix, Support picker in Heroes, Taro Spark storm back',items:['Fixed a crash on the stage select screen','Pick your Support hero on the Heroes tab','Taro Spark Unique spins Sparks around Taro again','Louder Taro attack and card sounds']},

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.60';
+const GAME_VERSION = '8.3.61';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -241,6 +241,7 @@ const SUPPORT_KIT={
   yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 const CHANGELOG = [
+  {v:'8.3.61',date:'2026-11-30',title:'Story voices no longer cut off',items:['Story narration is no longer cut off between panels']},
   {v:'8.3.60',date:'2026-11-30',title:'Re-voiced story narration',items:['Ruby’s story narration and first-hero lines were re-recorded']},
   {v:'8.3.59',date:'2026-11-30',title:'New story scenes, narration, covers, Mochi Garden art and sounds',items:['Every story scene is now a full-screen painted cinematic, with Ruby narrating','New chapter covers and a hero-free ending with a feast','Ruby names your first hero','Mochi Garden helper faces, postcards and sounds','New Taro lightning sounds']},
   {v:'8.3.58',date:'2026-11-29',title:'Stage-select crash fix, Support picker in Heroes, Taro Spark storm back',items:['Fixed a crash on the stage select screen','Pick your Support hero on the Heroes tab','Taro Spark Unique spins Sparks around Taro again','Louder Taro attack and card sounds']},
@@ -17043,8 +17044,13 @@ class Game extends Phaser.Scene {
     const up=p=>{ if(cs.done)return; if(cs.skipHit){ cs.skipHit=false; Sfx.select?.(); this.cineEnd(mc,true); return; } const tap=cs.drag&&Math.abs(cs.drag.y0-p.y)<10&&Date.now()-cs.drag.t<350; cs.drag=null; cs.hold=0; if(cs.lock&&cs.lock.act==='swipe'&&cs.swipeK>0)this.tweens.add({targets:cs,swipeK:0,duration:380,ease:'Back.out'}); if(tap&&!cs.lock)this.cineNext(mc); };
     this.input.on('pointerdown',down); this.input.on('pointermove',move); this.input.on('pointerup',up); cs.off=()=>{ this.input.off('pointerdown',down); this.input.off('pointermove',move); this.input.off('pointerup',up); };
     this._finishStoryCutscene=()=>{}; const fin=mc.finish; mc.finish=seen=>{ cs.done=true; cs.off?.(); fin(seen); };
+    { const vk=(mc.sc.scroll||[]).map((d,j)=>this.cineVo(mc,d,j)).filter(k=>k&&A07_CATALOG[k]&&!this.cache.audio.exists(k)); try{ vk.forEach(k=>this.load.audio(k,verUrl(A07_CATALOG[k].url))); if(vk.length&&!this.load.isLoading())this.load.start(); }catch(e){} }   /* v8.3.61 🐞 เจ้าของ: เสียงโดนตัด/บางฉากเงียบ → โหลดเสียงทั้งฉากไว้ก่อน (เดิมโหลดตอนถึงช่อง = เริ่มช้า แล้วช่องถัดไปตัดทิ้ง) */
     this.a27Ensure?.('sfx_a27_cine_');   /* v8.3.59 A27 เสียงฉากเปิด (โหลดตอนเริ่ม · ยังไม่มา = เงียบ/เสียงเดิม) */
     const tick=this.time.addEvent({delay:16,loop:true,callback:()=>this.cineTick(mc)}); mc.ev.push(tick); cs.last=Date.now(); this.cineNext(mc); }
+  cineVo(mc,d,i){ if(d.vo)return d.vo; const k='vo_story_'+mc.id+'_'+(i+1); return A07_CATALOG[k]&&A07_CATALOG[k].text===d.cap?k:(d.cap&&this.voiceCaption?.('ruby',d.cap))||null; }
+  /* v8.3.61 🐞 เจ้าของ: ไปช่องถัดไปเมื่อเสียงพูดของช่องนี้จบแล้วเท่านั้น (รอสูงสุด 12 วิ) · แตะเองยังข้ามได้ */
+  cineNextQuiet(mc,i,t0){ const cs=mc.cineS; if(!cs||cs.done||cs.i!==i)return; const V=typeof VoiceActing!=='undefined'?VoiceActing:null,busy=!!(V&&((V.pending&&V.pending.owner===mc)||(V.active&&V.active.owner===mc&&V.active.sound?.isPlaying))),now=Date.now(); t0=t0||now;
+    if(busy&&now-t0<12000){ const e=this.time.delayedCall(200,()=>this.cineNextQuiet(mc,i,t0)); cs.ev.push(e); mc.ev.push(e); return; } if(t0!==now&&!busy){ const e=this.time.delayedCall(450,()=>{ if(cs.i===i)this.cineNext(mc); }); cs.ev.push(e); mc.ev.push(e); return; } this.cineNext(mc); }
   a27Ensure(pre){ try{ const ks=Object.keys(ASSET_AUDIO).filter(k=>k.startsWith(pre)&&!this.cache.audio.exists(k)); if(!ks.length||!this.load?.audio)return; ks.forEach(k=>this.load.audio(k,verUrl(ASSET_AUDIO[k]))); if(!this.load.isLoading())this.load.start(); }catch(e){} }
   cineHoldSnd(cs,on){ try{ if(on){ if(!cs.holdSnd&&this.cache.audio.exists('sfx_a27_cine_hold_loop')){ cs.holdSnd=this.sound.add('sfx_a27_cine_hold_loop',{loop:true,volume:.4*(Sfx.sv??1)}); if(!Sfx.muted)cs.holdSnd.play(); } cs.holdSnd?.setRate?.(.9+.45*(cs.holdK||0)); } else if(cs.holdSnd){ cs.holdSnd.stop(); cs.holdSnd.destroy(); cs.holdSnd=null; } }catch(e){} }
   cineNext(mc){ const cs=mc.cineS; if(!cs||cs.done)return; cs.ev.forEach(e=>e.remove(false)); cs.ev=[]; const list=mc.sc.scroll,i=++cs.i; if(i>=list.length){ this.cineEnd(mc,true); return; }
@@ -17064,7 +17070,7 @@ class Game extends Phaser.Scene {
     const t=S.L.find(q=>q.mode==='timed'); if(t)this.tweens.add({targets:t,pairK:1,duration:1300,delay:1600,ease:'Sine.inOut'});
     (d.fx||[]).forEach(x=>{ if(x[4]==='show')after(x[5]||0,()=>this.cineFx(mc,S,x)); if(x[4]==='pair')after(2000,()=>this.cineFx(mc,S,x)); });
     after(old?750:400,()=>{ try{ Sfx.playFile?.('sfx_a27_cine_reveal',.32,1); }catch(e){} });
-    let voMs=0; const vo=d.vo||(()=>{ const k='vo_story_'+mc.id+'_'+(i+1); return A07_CATALOG[k]&&A07_CATALOG[k].text===d.cap?k:(d.cap&&this.voiceCaption?.('ruby',d.cap))||null; })();   /* v8.3.59 ฉาก s02–s17: เสียงตามข้อความ */
+    let voMs=0; const vo=this.cineVo(mc,d,i);   /* v8.3.59 ฉาก s02–s17: เสียงตามข้อความ */
     if(vo&&A07_CATALOG[vo]){ voMs=A07_CATALOG[vo].duration||0; after(old?1100:700,()=>{ this.voiceStop?.(); this.voicePlay?.(vo,()=>this._mc===mc&&!mc.done&&cs.i===i,mc); }); }   /* v8.3.59 A24 Ruby เล่าทุกช่อง · ช่องรอจนเสียงจบ */
     cs.cap.setAlpha(0).setText(d.cap||''); cs.cap.y=H*.86+8; this.tweens.add({targets:cs.cap,alpha:1,y:H*.86,duration:700,delay:old?2600:2200});   // คำบรรยายขึ้นหลังกล้องหยุด
     (cs.bubs||[]).forEach(o=>o.destroy()); cs.bubs=[]; (d.bub||[]).forEach((q,k)=>{ const tx=this.add.text(0,0,q[1],{fontFamily:F,fontStyle:'bold',fontSize:(W<380?15:16)+'px',color:'#2a1a12',align:'center',wordWrap:{width:W*.62}}),bw=tx.width+26,bh=tx.height+(q[0]?32:20),g=this.add.graphics();
@@ -17074,7 +17080,7 @@ class Game extends Phaser.Scene {
     if(d.sfx)after(d.act?3000:3200,()=>{ this.cinePunch(mc,S,d.tone); const tx=this.add.text(W*(d.sfx[1]??.7),H*(.12+(d.sfx[2]??.3)*.5),d.sfx[0],{fontFamily:F,fontStyle:'bold',fontSize:Math.round(Math.min(48,W*.13))+'px',color:d.sfx[3]||'#ffd34d',stroke:'#2a0f1c',strokeThickness:7}).setOrigin(.5).setAngle(-8).setScale(0); cs.ov.add(tx); cs.bubs.push(tx); this.tweens.add({targets:tx,scale:1.15,duration:170,ease:'Back.easeOut',onComplete:()=>this.tweens.add({targets:tx,scale:1,duration:120})}); this.uiCam?.shake?.(300,.006); this.scrollBuzz?.(d.buzz||30); });
     const txt=(d.cap||'').length+(d.bub||[]).reduce((a,b)=>a+b[1].length,0),hold=Math.max(4500,3000+txt*28+(d.bub||[]).length*900,voMs?(old?1100:700)+voMs+700:0);
     if(d.act){ after(2900,()=>this.cineAskAct(mc,S,d)); }
-    else after(hold,()=>this.cineNext(mc)); }
+    else after(hold,()=>this.cineNextQuiet(mc,i)); }
   /* v8.3.52 เจ้าของ: ให้เห็นชัดว่าต้องทำอะไร · หรี่จอ + ไฟส่องจุดเป้า + วงเป้าเต้น + นิ้ว + ตัวหนังสือใหญ่ · ปัด = ลูกศรวิ่งขึ้นซ้ำ */
   cineAskAct(mc,S,d){ const cs=mc.cineS; if(!cs||cs.done)return; const W=this.W,H=this.H,F='NunitoUI, sans-serif'; this.tweens.killTweensOf(S.cam); this.cineTick(mc);   /* v8.3.53 🐞 เจ้าของ: เมล็ดไม่อยู่กลางวง → หยุดกล้องก่อน แล้ววางวงที่กึ่งกลางภาพเมล็ดจริง */
     const seed=(d.target&&S.L.find(q=>q.k===d.target))||S.L.find(q=>/seed/.test(q.k||'')&&!q.pair)||S.L[S.L.length-1],bb=seed.im.getBounds(),tx=bb.centerX,ty=bb.centerY; cs.seedQ=seed;
@@ -17107,7 +17113,7 @@ class Game extends Phaser.Scene {
     if(cs.askG){ const g=cs.askG; cs.askG=null; this.tweens.add({targets:g,alpha:0,duration:300,onComplete:()=>g.destroy()}); } cs.ringPos=null; cs.hole=null; cs.follow=null; this.cinePunch(mc,S,0xfff0f6);
     const q=S.L.find(z=>z.mode==='hold'); if(q)q.pairK=1; (S.d.fx||[]).filter(f=>f[4]==='act').forEach(f=>this.cineFx(mc,S,f));
     const fl=this.add.rectangle(0,0,W,H,0xfff0f6,.65).setOrigin(0); cs.ov.add(fl); this.tweens.add({targets:fl,alpha:0,duration:700,onComplete:()=>fl.destroy()}); this.scrollBuzz?.(a==='hold'?[20,40,60]:50); this.cineHoldSnd(cs,false); try{ const two=a==='hold'?['sfx_a27_cine_hold_done','sfx_a27_cine_seed_wake']:['sfx_a27_cine_swipe','sfx_a27_cine_sprouts']; if(Sfx.playFile?.(two[0],.55,1)&&(a!=='hold'||mc.id==='s00')){ const e2=this.time.delayedCall(220,()=>Sfx.playFile?.(two[1],.5,1)); mc.ev.push(e2); } else Sfx.orderCue?.('story_title',.3,1); }catch(e){}   /* v8.3.59 A27 */
-    this.tweens.add({targets:S.cam,z:S.cam.z*1.08,duration:900,ease:'Sine.out'}); const e=this.time.delayedCall(1900,()=>this.cineNext(mc)); cs.ev.push(e); mc.ev.push(e); }
+    this.tweens.add({targets:S.cam,z:S.cam.z*1.08,duration:900,ease:'Sine.out'}); const ii=cs.i,e=this.time.delayedCall(1900,()=>this.cineNextQuiet(mc,ii)); cs.ev.push(e); mc.ev.push(e); }
   cineEnd(mc,seen){ const cs=mc.cineS; if(cs){ cs.done=true; cs.off?.(); cs.ev.forEach(e=>e.remove(false)); this.cineHoldSnd(cs,false); try{ this.voiceStop?.(); Sfx.playFile?.('sfx_a27_cine_end',.5,1); }catch(e){} } mc.finish(seen); }
   scrollStoryEnd(mc,seen){ const ss=mc.scrollS; if(ss){ ss.done=true; ss.off?.(); } mc.finish(seen); }
   mcGodRays(mc,color){ const W=this.W,H=this.H,g=this.add.graphics({x:W*.18,y:-H*.08}).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); g.fillStyle(color,1);   // v8.3.44 แสงลำเฉียงจากมุมบน ค่อย ๆ หายใจ (โหมด cine)
