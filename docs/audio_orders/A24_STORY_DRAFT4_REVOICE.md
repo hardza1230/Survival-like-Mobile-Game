@@ -56,3 +56,8 @@
 | `vo_story_s17_2` | Ruby · คอมิก Delve ช็อต 2 | The way down is open. Together, the Seedbearers step into the Delve. |
 | `vo_b01_fight_3` | เสียงบอส C1-1 (Empress) เดิม | You will not win, seedling! |
 | `vo_b14_fight_3` | เสียงบอส C3-4 (Seedwarden) เดิม | Give up, seedling! |
+
+## ชุดที่ 4 (30 พ.ย. · ภาพปิดงานเลี้ยง s16 ช่อง 8 · 1 key · เล่นเมื่อผูกใบ 102)
+| key | เสียง | บท |
+|---|---|---|
+| `vo_story_s16_8` | Ruby · ตอนจบ ช่อง 8 | That night, the whole kingdom ate together — and every flavor was home. |
