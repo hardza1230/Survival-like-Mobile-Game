@@ -1,6 +1,6 @@
 # 102 — ฉากเรื่อง Chapter 2–3 · ตอนจบ · Delve แบบ cinematic แยกชั้น (s12–s17) · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 30 พ.ย. 2026 · ชุดต่อจากใบ 101 (ใช้วิธีทำ/กฎเดียวกันทุกข้อ: ใบ 101 ข้อ 0, 1, 3, 4)
+สถานะ: 📦 ส่งครบ 48 · รอผูกโค้ด · เขียน 30 พ.ย. 2026 · ชุดต่อจากใบ 101 (ใช้วิธีทำ/กฎเดียวกันทุกข้อ: ใบ 101 ข้อ 0, 1, 3, 4)
 เครื่องมือ: **Codex + imagegen** · STYLE LOCK ใบ 98 ข้อ 1 + style reference `assets/incoming/storybook98/sb_p01.png`
 ส่งไฟล์ที่ `assets/incoming/cinestory102/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json` + `preview_<ฉาก>_pN.png`
 **ห้ามมีตัวหนังสือในภาพ · ห้ามมีฮีโร่ที่เล่นได้ · Seedbearers = เงาคนย้อนแสงสีทองไม่มีหน้า**
@@ -72,4 +72,6 @@
 - s16 ช่อง 8 (งานเลี้ยง) เป็นช่องใหม่: เพิ่ม caption “That night, the whole kingdom ate together — and every flavor was home.” ต่อท้าย `MOTION_COMICS.s16` (ภาพสำรองตอนยังไม่มีอาร์ต = ข้ามช่องนี้) · เพิ่มบรรทัดนี้ในใบเสียง A24 ชุดถัดไป (`vo_story_s16_8`)
 
 ## ส่งมอบ
-(ฝั่งอาร์ตกรอกตอนส่ง)
+- วันที่ 30 พ.ย. 2026
+- ส่งครบ 48 ไฟล์ที่ assets/incoming/cinestory102/ พร้อม MANIFEST, PROMPTS และ QA_REPORT
+- ไฟล์ที่ขาด: ไม่มี

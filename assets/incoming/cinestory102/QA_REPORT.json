@@ -1,0 +1,450 @@
+[
+  {
+    "key": "cf_s12_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s12_p1_mid",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2708,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s12_p1_root",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1143,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s12_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s12_p2_body",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2915,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s13_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s13_p1_throne",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1626,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s13_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s13_p2_ruby_seed",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1725,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s14_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s14_p1_mid",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2438,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s14_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s14_p2_roots",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0998,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s15_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s15_p1_mirrors",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.3025,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s15_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s15_p2_mirror",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.248,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s15_p2_ruby",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0932,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p1_planter",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.193,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p2_crown",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0561,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p2_crown_cracked",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0541,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s16_p3_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p3_hands",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1306,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p3_seed",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.021,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p4_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p4_sprout",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0509,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p4_tree",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.3315,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s16_p5_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p5_mochi",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1007,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p5_people",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1242,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s16_p6_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p6_hug",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.3312,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p7_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p7_hunger",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0742,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p8_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p8_table",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1202,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s16_p8_people",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1811,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s17_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s17_p1_eye_closed",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.161,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s17_p1_eye_open",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1612,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s17_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s17_p2_team",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0843,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cfx_memory_lights",
+    "passed": true,
+    "width": 1536,
+    "height": 1152,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 12,
+    "columns": 4,
+    "framesNonempty": 12,
+    "edgeBlack": true
+  },
+  {
+    "key": "cfx_seed_beam",
+    "passed": true,
+    "width": 1024,
+    "height": 640,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 10,
+    "columns": 2,
+    "framesNonempty": 10,
+    "edgeBlack": true
+  },
+  {
+    "key": "cfx_mirror_shimmer",
+    "passed": true,
+    "width": 1920,
+    "height": 768,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 10,
+    "columns": 5,
+    "framesNonempty": 10,
+    "edgeBlack": true
+  },
+  {
+    "key": "cfx_crown_shatter",
+    "passed": true,
+    "width": 2048,
+    "height": 1536,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 12,
+    "columns": 4,
+    "framesNonempty": 12,
+    "edgeBlack": true
+  }
+]
