@@ -1,6 +1,6 @@
 # A26 — เสียงโจมตีปกติของ Taro (ไฟฟ้า) · ใบสั่งเสียง
 
-สถานะ: 📦 ส่งครบ 6 ไฟล์ · รอผูกโค้ด · เขียน 29 พ.ย. 2026 · เจ้าของ: "basic attack ของ Taro ไม่มีเสียง อยากได้เสียงไฟฟ้า"
+สถานะ: ✅ ผูกแล้ว v8.3.59 (scripts/pack-audio-a24-a26-a27.py) · รอ QA มือถือ
 เครื่องมือ: **ElevenLabs Sound Effects เท่านั้น** · ห้ามเสียงสร้างด้วยโค้ด
 ส่งที่ `assets/incoming/audio_a26/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `duration` ms), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 

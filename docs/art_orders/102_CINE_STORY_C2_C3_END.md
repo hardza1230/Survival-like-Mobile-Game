@@ -1,6 +1,6 @@
 # 102 — ฉากเรื่อง Chapter 2–3 · ตอนจบ · Delve แบบ cinematic แยกชั้น (s12–s17) · ใบสั่งงานอาร์ต
 
-สถานะ: 📦 ส่งครบ 48 · รอผูกโค้ด · เขียน 30 พ.ย. 2026 · ชุดต่อจากใบ 101 (ใช้วิธีทำ/กฎเดียวกันทุกข้อ: ใบ 101 ข้อ 0, 1, 3, 4)
+สถานะ: ✅ ผูกแล้ว v8.3.59 (scripts/pack-cinestory101-102.py) · รอ QA มือถือ
 เครื่องมือ: **Codex + imagegen** · STYLE LOCK ใบ 98 ข้อ 1 + style reference `assets/incoming/storybook98/sb_p01.png`
 ส่งไฟล์ที่ `assets/incoming/cinestory102/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json` + `preview_<ฉาก>_pN.png`
 **ห้ามมีตัวหนังสือในภาพ · ห้ามมีฮีโร่ที่เล่นได้ · Seedbearers = เงาคนย้อนแสงสีทองไม่มีหน้า**

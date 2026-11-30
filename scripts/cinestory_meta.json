@@ -1,0 +1,1087 @@
+{
+"layers": [
+{
+"key": "cf_s02_p1_bg",
+"scene": "s02",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p1_bg.webp"
+},
+{
+"key": "cf_s02_p1_mid",
+"scene": "s02",
+"panel": 1,
+"layer": "mid",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p1_mid.webp"
+},
+{
+"key": "cf_s02_p1_ruby",
+"scene": "s02",
+"panel": 1,
+"layer": "chr",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p1_ruby.webp"
+},
+{
+"key": "cf_s02_p2_bg",
+"scene": "s02",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p2_bg.webp"
+},
+{
+"key": "cf_s02_p2_grandma",
+"scene": "s02",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p2_grandma.webp"
+},
+{
+"key": "cf_s02_p2_jar",
+"scene": "s02",
+"panel": 2,
+"layer": "prop",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p2_jar.webp"
+},
+{
+"key": "cf_s02_p3_bg",
+"scene": "s02",
+"panel": 3,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p3_bg.webp"
+},
+{
+"key": "cf_s02_p3_jar",
+"scene": "s02",
+"panel": 3,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p3_jar.webp"
+},
+{
+"key": "cf_s02_p3_jar_open",
+"scene": "s02",
+"panel": 3,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s02_p3_jar",
+"url": "assets/art/cinestory101/cf_s02_p3_jar_open.webp"
+},
+{
+"key": "cf_s02_p3_ruby",
+"scene": "s02",
+"panel": 3,
+"layer": "chr",
+"order": 3,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s02_p3_ruby.webp"
+},
+{
+"key": "cf_s03_p1_bg",
+"scene": "s03",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p1_bg.webp"
+},
+{
+"key": "cf_s03_p1_mid",
+"scene": "s03",
+"panel": 1,
+"layer": "mid",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p1_mid.webp"
+},
+{
+"key": "cf_s03_p2_bg",
+"scene": "s03",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p2_bg.webp"
+},
+{
+"key": "cf_s03_p2_jars",
+"scene": "s03",
+"panel": 2,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p2_jars.webp"
+},
+{
+"key": "cf_s03_p2_ruby",
+"scene": "s03",
+"panel": 2,
+"layer": "chr",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p2_ruby.webp"
+},
+{
+"key": "cf_s03_p3_bg",
+"scene": "s03",
+"panel": 3,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p3_bg.webp"
+},
+{
+"key": "cf_s03_p3_jars_dim",
+"scene": "s03",
+"panel": 3,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s03_p3_jars_dim.webp"
+},
+{
+"key": "cf_s03_p3_jars_free",
+"scene": "s03",
+"panel": 3,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s03_p3_jars_dim",
+"url": "assets/art/cinestory101/cf_s03_p3_jars_free.webp"
+},
+{
+"key": "cf_s04_p1_bg",
+"scene": "s04",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p1_bg.webp"
+},
+{
+"key": "cf_s04_p1_mid",
+"scene": "s04",
+"panel": 1,
+"layer": "mid",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p1_mid.webp"
+},
+{
+"key": "cf_s04_p1_fg",
+"scene": "s04",
+"panel": 1,
+"layer": "fg",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p1_fg.webp"
+},
+{
+"key": "cf_s04_p2_bg",
+"scene": "s04",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p2_bg.webp"
+},
+{
+"key": "cf_s04_p2_grandma",
+"scene": "s04",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p2_grandma.webp"
+},
+{
+"key": "cf_s04_p2_ruby",
+"scene": "s04",
+"panel": 2,
+"layer": "chr",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p2_ruby.webp"
+},
+{
+"key": "cf_s04_p3_bg",
+"scene": "s04",
+"panel": 3,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p3_bg.webp"
+},
+{
+"key": "cf_s04_p3_crown",
+"scene": "s04",
+"panel": 3,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s04_p3_crown.webp"
+},
+{
+"key": "cf_s05_p1_bg",
+"scene": "s05",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p1_bg.webp"
+},
+{
+"key": "cf_s05_p1_root",
+"scene": "s05",
+"panel": 1,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p1_root.webp"
+},
+{
+"key": "cf_s05_p2_bg",
+"scene": "s05",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p2_bg.webp"
+},
+{
+"key": "cf_s05_p2_ruby_scared",
+"scene": "s05",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p2_ruby_scared.webp"
+},
+{
+"key": "cf_s05_p2_ruby_brave",
+"scene": "s05",
+"panel": 2,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s05_p2_ruby_scared",
+"url": "assets/art/cinestory101/cf_s05_p2_ruby_brave.webp"
+},
+{
+"key": "cf_s05_p3_bg",
+"scene": "s05",
+"panel": 3,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p3_bg.webp"
+},
+{
+"key": "cf_s05_p3_team",
+"scene": "s05",
+"panel": 3,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s05_p3_team.webp"
+},
+{
+"key": "cf_s11_p1_bg",
+"scene": "s11",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s11_p1_bg.webp"
+},
+{
+"key": "cf_s11_p1_root",
+"scene": "s11",
+"panel": 1,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s11_p1_root.webp"
+},
+{
+"key": "cf_s11_p2_bg",
+"scene": "s11",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s11_p2_bg.webp"
+},
+{
+"key": "cf_s11_p2_root",
+"scene": "s11",
+"panel": 2,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory101/cf_s11_p2_root.webp"
+},
+{
+"key": "cf_s12_p1_bg",
+"scene": "s12",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s12_p1_bg.webp"
+},
+{
+"key": "cf_s12_p1_mid",
+"scene": "s12",
+"panel": 1,
+"layer": "mid",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s12_p1_mid.webp"
+},
+{
+"key": "cf_s12_p1_root",
+"scene": "s12",
+"panel": 1,
+"layer": "prop",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s12_p1_root.webp"
+},
+{
+"key": "cf_s12_p2_bg",
+"scene": "s12",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s12_p2_bg.webp"
+},
+{
+"key": "cf_s12_p2_body",
+"scene": "s12",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s12_p2_body.webp"
+},
+{
+"key": "cf_s13_p1_bg",
+"scene": "s13",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s13_p1_bg.webp"
+},
+{
+"key": "cf_s13_p1_throne",
+"scene": "s13",
+"panel": 1,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s13_p1_throne.webp"
+},
+{
+"key": "cf_s13_p2_bg",
+"scene": "s13",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s13_p2_bg.webp"
+},
+{
+"key": "cf_s13_p2_ruby_seed",
+"scene": "s13",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s13_p2_ruby_seed.webp"
+},
+{
+"key": "cf_s14_p1_bg",
+"scene": "s14",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s14_p1_bg.webp"
+},
+{
+"key": "cf_s14_p1_mid",
+"scene": "s14",
+"panel": 1,
+"layer": "mid",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s14_p1_mid.webp"
+},
+{
+"key": "cf_s14_p2_bg",
+"scene": "s14",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s14_p2_bg.webp"
+},
+{
+"key": "cf_s14_p2_roots",
+"scene": "s14",
+"panel": 2,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s14_p2_roots.webp"
+},
+{
+"key": "cf_s15_p1_bg",
+"scene": "s15",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s15_p1_bg.webp"
+},
+{
+"key": "cf_s15_p1_mirrors",
+"scene": "s15",
+"panel": 1,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s15_p1_mirrors.webp"
+},
+{
+"key": "cf_s15_p2_bg",
+"scene": "s15",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s15_p2_bg.webp"
+},
+{
+"key": "cf_s15_p2_mirror",
+"scene": "s15",
+"panel": 2,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s15_p2_mirror.webp"
+},
+{
+"key": "cf_s15_p2_ruby",
+"scene": "s15",
+"panel": 2,
+"layer": "chr",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s15_p2_ruby.webp"
+},
+{
+"key": "cf_s16_p1_bg",
+"scene": "s16",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p1_bg.webp"
+},
+{
+"key": "cf_s16_p1_planter",
+"scene": "s16",
+"panel": 1,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p1_planter.webp"
+},
+{
+"key": "cf_s16_p2_bg",
+"scene": "s16",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p2_bg.webp"
+},
+{
+"key": "cf_s16_p2_crown",
+"scene": "s16",
+"panel": 2,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p2_crown.webp"
+},
+{
+"key": "cf_s16_p2_crown_cracked",
+"scene": "s16",
+"panel": 2,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s16_p2_crown",
+"url": "assets/art/cinestory102/cf_s16_p2_crown_cracked.webp"
+},
+{
+"key": "cf_s16_p3_bg",
+"scene": "s16",
+"panel": 3,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p3_bg.webp"
+},
+{
+"key": "cf_s16_p3_hands",
+"scene": "s16",
+"panel": 3,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p3_hands.webp"
+},
+{
+"key": "cf_s16_p3_seed",
+"scene": "s16",
+"panel": 3,
+"layer": "prop",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p3_seed.webp"
+},
+{
+"key": "cf_s16_p4_bg",
+"scene": "s16",
+"panel": 4,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p4_bg.webp"
+},
+{
+"key": "cf_s16_p4_sprout",
+"scene": "s16",
+"panel": 4,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p4_sprout.webp"
+},
+{
+"key": "cf_s16_p4_tree",
+"scene": "s16",
+"panel": 4,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s16_p4_sprout",
+"url": "assets/art/cinestory102/cf_s16_p4_tree.webp"
+},
+{
+"key": "cf_s16_p5_bg",
+"scene": "s16",
+"panel": 5,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p5_bg.webp"
+},
+{
+"key": "cf_s16_p5_mochi",
+"scene": "s16",
+"panel": 5,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p5_mochi.webp"
+},
+{
+"key": "cf_s16_p5_people",
+"scene": "s16",
+"panel": 5,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s16_p5_mochi",
+"url": "assets/art/cinestory102/cf_s16_p5_people.webp"
+},
+{
+"key": "cf_s16_p6_bg",
+"scene": "s16",
+"panel": 6,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p6_bg.webp"
+},
+{
+"key": "cf_s16_p6_hug",
+"scene": "s16",
+"panel": 6,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p6_hug.webp"
+},
+{
+"key": "cf_s16_p7_bg",
+"scene": "s16",
+"panel": 7,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p7_bg.webp"
+},
+{
+"key": "cf_s16_p7_hunger",
+"scene": "s16",
+"panel": 7,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p7_hunger.webp"
+},
+{
+"key": "cf_s16_p8_bg",
+"scene": "s16",
+"panel": 8,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p8_bg.webp"
+},
+{
+"key": "cf_s16_p8_table",
+"scene": "s16",
+"panel": 8,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p8_table.webp"
+},
+{
+"key": "cf_s16_p8_people",
+"scene": "s16",
+"panel": 8,
+"layer": "chr",
+"order": 2,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s16_p8_people.webp"
+},
+{
+"key": "cf_s17_p1_bg",
+"scene": "s17",
+"panel": 1,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s17_p1_bg.webp"
+},
+{
+"key": "cf_s17_p1_eye_closed",
+"scene": "s17",
+"panel": 1,
+"layer": "prop",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s17_p1_eye_closed.webp"
+},
+{
+"key": "cf_s17_p1_eye_open",
+"scene": "s17",
+"panel": 1,
+"layer": "pair",
+"order": 2,
+"pairOf": "cf_s17_p1_eye_closed",
+"url": "assets/art/cinestory102/cf_s17_p1_eye_open.webp"
+},
+{
+"key": "cf_s17_p2_bg",
+"scene": "s17",
+"panel": 2,
+"layer": "bg",
+"order": 0,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s17_p2_bg.webp"
+},
+{
+"key": "cf_s17_p2_team",
+"scene": "s17",
+"panel": 2,
+"layer": "chr",
+"order": 1,
+"pairOf": null,
+"url": "assets/art/cinestory102/cf_s17_p2_team.webp"
+}
+],
+"fx": [
+{
+"key": "cfx_ember_sparks",
+"url": "assets/art/cinestory101/cfx_ember_sparks.webp",
+"fw": 192,
+"fh": 192,
+"frames": 12,
+"loop": true
+},
+{
+"key": "cfx_ice_glint",
+"url": "assets/art/cinestory101/cfx_ice_glint.webp",
+"fw": 192,
+"fh": 192,
+"frames": 10,
+"loop": true
+},
+{
+"key": "cfx_jar_pop",
+"url": "assets/art/cinestory101/cfx_jar_pop.webp",
+"fw": 128,
+"fh": 128,
+"frames": 8,
+"loop": false
+},
+{
+"key": "cfx_memory_lights",
+"url": "assets/art/cinestory102/cfx_memory_lights.webp",
+"fw": 192,
+"fh": 192,
+"frames": 12,
+"loop": true
+},
+{
+"key": "cfx_seed_beam",
+"url": "assets/art/cinestory102/cfx_seed_beam.webp",
+"fw": 256,
+"fh": 64,
+"frames": 10,
+"loop": true
+},
+{
+"key": "cfx_mirror_shimmer",
+"url": "assets/art/cinestory102/cfx_mirror_shimmer.webp",
+"fw": 192,
+"fh": 192,
+"frames": 10,
+"loop": true
+},
+{
+"key": "cfx_crown_shatter",
+"url": "assets/art/cinestory102/cfx_crown_shatter.webp",
+"fw": 256,
+"fh": 256,
+"frames": 12,
+"loop": false
+}
+],
+"box": {
+"cf_s02_p1_mid": [
+0,
+471,
+720,
+489
+],
+"cf_s02_p1_ruby": [
+410,
+293,
+305,
+258
+],
+"cf_s02_p2_grandma": [
+11,
+253,
+426,
+419
+],
+"cf_s02_p2_jar": [
+434,
+442,
+125,
+125
+],
+"cf_s02_p3_jar": [
+143,
+416,
+222,
+229
+],
+"cf_s02_p3_jar_open": [
+124,
+250,
+260,
+395
+],
+"cf_s02_p3_ruby": [
+349,
+430,
+232,
+215
+],
+"cf_s03_p1_mid": [
+0,
+267,
+720,
+617
+],
+"cf_s03_p2_jars": [
+76,
+300,
+644,
+210
+],
+"cf_s03_p2_ruby": [
+35,
+536,
+267,
+283
+],
+"cf_s03_p3_jars_dim": [
+79,
+538,
+608,
+175
+],
+"cf_s03_p3_jars_free": [
+80,
+524,
+605,
+188
+],
+"cf_s04_p1_mid": [
+11,
+0,
+709,
+924
+],
+"cf_s04_p1_fg": [
+0,
+0,
+720,
+960
+],
+"cf_s04_p2_grandma": [
+12,
+282,
+437,
+534
+],
+"cf_s04_p2_ruby": [
+368,
+483,
+305,
+321
+],
+"cf_s04_p3_crown": [
+263,
+119,
+313,
+203
+],
+"cf_s05_p1_root": [
+28,
+257,
+681,
+550
+],
+"cf_s05_p2_ruby_scared": [
+125,
+251,
+466,
+450
+],
+"cf_s05_p2_ruby_brave": [
+128,
+254,
+462,
+448
+],
+"cf_s05_p3_team": [
+129,
+405,
+456,
+352
+],
+"cf_s11_p1_root": [
+0,
+198,
+720,
+527
+],
+"cf_s11_p2_root": [
+78,
+9,
+561,
+793
+],
+"cf_s12_p1_mid": [
+0,
+0,
+720,
+709
+],
+"cf_s12_p1_root": [
+0,
+0,
+709,
+386
+],
+"cf_s12_p2_body": [
+96,
+134,
+520,
+572
+],
+"cf_s13_p1_throne": [
+0,
+279,
+718,
+412
+],
+"cf_s13_p2_ruby_seed": [
+60,
+385,
+466,
+405
+],
+"cf_s14_p1_mid": [
+0,
+158,
+720,
+657
+],
+"cf_s14_p2_roots": [
+12,
+249,
+700,
+435
+],
+"cf_s15_p1_mirrors": [
+60,
+75,
+605,
+591
+],
+"cf_s15_p2_mirror": [
+32,
+33,
+377,
+676
+],
+"cf_s15_p2_ruby": [
+367,
+322,
+321,
+314
+],
+"cf_s16_p1_planter": [
+16,
+233,
+482,
+556
+],
+"cf_s16_p2_crown": [
+205,
+179,
+289,
+237
+],
+"cf_s16_p2_crown_cracked": [
+206,
+181,
+288,
+233
+],
+"cf_s16_p3_hands": [
+6,
+301,
+707,
+325
+],
+"cf_s16_p3_seed": [
+381,
+508,
+120,
+202
+],
+"cf_s16_p4_sprout": [
+214,
+484,
+283,
+319
+],
+"cf_s16_p4_tree": [
+10,
+7,
+689,
+796
+],
+"cf_s16_p5_mochi": [
+15,
+418,
+690,
+169
+],
+"cf_s16_p5_people": [
+88,
+391,
+544,
+221
+],
+"cf_s16_p6_hug": [
+100,
+135,
+584,
+645
+],
+"cf_s16_p7_hunger": [
+198,
+489,
+315,
+235
+],
+"cf_s16_p8_table": [
+39,
+540,
+653,
+237
+],
+"cf_s16_p8_people": [
+0,
+336,
+713,
+309
+],
+"cf_s17_p1_eye_closed": [
+93,
+172,
+533,
+329
+],
+"cf_s17_p1_eye_open": [
+92,
+172,
+534,
+328
+],
+"cf_s17_p2_team": [
+49,
+335,
+539,
+522
+]
+}
+}

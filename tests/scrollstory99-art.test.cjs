@@ -17,12 +17,12 @@ console.log('scrollstory99 art ok');
 // v8.3.52 owner: stronger transitions, story-focused zoom, clearer interaction prompts
 for(const m of ['  cineAskAct(mc,S,d){','  cinePunch(mc,S,tone){'])assert(s.includes(m),m);
 assert(s.includes("this.tweens.add({targets:old.cam,z:old.cam.z*1.45,duration:520,ease:'Quad.in'})"),'zoom-through transition');
-assert(s.includes("big=this.add.text(W/2,ty+r+46,d.act==='hold'?'HOLD':'SWIPE UP'"),'big action label');
+assert(s.includes("big=this.add.text(W/2,ty+r+46,d.actT?.[0]||(d.act==='hold'?'HOLD':'SWIPE UP')"),'big action label');
 assert(s.includes('m.invertAlpha=true; dim.setMask(m);'),'spotlight on the target');
 console.log('cinematic polish ok');
 // v8.3.53 owner 🐞: seed centred in the spotlight, hold progress on the circle edge, swipe feedback
 assert(s.includes("this.tweens.killTweensOf(S.cam); this.cineTick(mc);"),'camera frozen before the prompt is placed');
-assert(s.includes("const seed=S.L.find(q=>/seed/.test(q.k||'')&&!q.pair)||S.L[S.L.length-1],bb=seed.im.getBounds(),tx=bb.centerX,ty=bb.centerY;"),'prompt centred on the real seed');
+assert(s.includes("const seed=(d.target&&S.L.find(q=>q.k===d.target))||S.L.find(q=>/seed/.test(q.k||'')&&!q.pair)||S.L[S.L.length-1],bb=seed.im.getBounds(),tx=bb.centerX,ty=bb.centerY;"),'prompt centred on the real seed');
 assert(s.includes('cs.arc.arc(ax,ay,ar,-Math.PI/2,e)'),'hold progress around the edge');
 assert(s.includes('cs.swipeK=Math.min(1,dy/130);')&&s.includes("if(cs.hole)cs.hole.y=oy;"),'seed + spotlight follow the swipe');
 console.log('interaction fixes ok');

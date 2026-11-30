@@ -12,7 +12,7 @@ for(const p of ['03','05','07'])assert(blk.includes("pageB:'sb_p"+p+"b'"),'pair 
 assert(s.includes("const book=!!(sc.book&&sh.page&&this.realTex?.(sh.page)&&this.realTex?.('sb_paper'));"),'book only when the page art is real (else cine fallback)');
 assert(s.includes('  mcBookPage(mc,sh,i,{W,H,add,tw,at,red,dur}){')&&s.includes('  mcPageTurn(mc,i,{W,H,add,tw}){'),'book helpers');
 assert(s.includes("if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k));"),'book UI loaded with the scene');
-assert(s.includes('/^(cs_|cs61_|vfx_cs61_|sb_)/'),'book textures dropped after playing');
+assert(s.includes('/^(cs_|cs61_|vfx_cs61_|sb_|ss_|ssfx_|cf_|cfx_)/'),'book textures dropped after playing');
 console.log('storybook98 art ok');
 // v8.3.47 owner: picture edges blend into the paper on every page (soft watercolor bitmap mask, canvas fallback keeps the old fade)
 assert(s.includes('  mcSoftMask(w,h){')&&s.includes('const soft=this.mcSoftMask?.(Math.round(iw),Math.round(ih));')&&s.includes('new Phaser.Display.Masks.BitmapMask(this,mi)'),'soft edge mask');

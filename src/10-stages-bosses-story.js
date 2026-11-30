@@ -757,16 +757,16 @@ const MOTION_COMICS={
     /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (ภาพ sb_ ใบ 98 ครบ = เล่นแบบนี้ · ไม่ครบ = หนังสือ/cine เดิม) · r = สัดส่วนสูง/กว้างของช่อง · cap = กล่องบรรยาย (capB = มุมล่างขวา) · bub = [ชื่อ, คำ, l/r/c, y] · sfx = [คำ, x, y, สี] · act = hold/swipe · buzz = สั่น (ms) */
     scroll:[
       {img:'sb_p01',r:.72,tone:0xffe2a8,focus:[360,560,1.22],ly:[['ss_p01_bg',.05],['ss_p01_mid',.1,'fade'],['ss_p01_chr',.16,'rise'],['ss_p01_fg',.24,'rise']],cap:'Long ago, Mochitopia was a kingdom of people.'},
-      {img:'sb_p02',r:1.05,tone:0xe8f0ff,focus:[430,330,1.32],ly:[['ss_p02_bg',.05],['ss_p02_mid',.1,'fade'],['ss_p02_chr',.16,'rise']],fx:[['cs_fx_seed_glow',440,250,1.1,'show',900,true]],cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
-      {img:'sb_p03a',imgB:'sb_p03b',r:.9,tone:0xb48cff,focus:[330,500,1.2],ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
+      {img:'sb_p02',vo:'vo_story_s00_2',r:1.05,tone:0xe8f0ff,focus:[430,330,1.32],ly:[['ss_p02_bg',.05],['ss_p02_mid',.1,'fade'],['ss_p02_chr',.16,'rise']],fx:[['cs_fx_seed_glow',440,250,1.1,'show',900,true]],cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
+      {img:'sb_p03a',vo:'vo_story_s00_3',imgB:'sb_p03b',r:.9,tone:0xb48cff,focus:[330,500,1.2],ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
       {img:'sb_p03b',r:.5,tone:0xb48cff,focus:[330,500,1.1],ly:[['ss_p03_bg',.05],['ss_p03_mochi',.14,'grow']],cap:'In one night, everyone became mochi.',capB:true},
-      {img:'sb_p04',r:1,tone:0xffb6e1,focus:[390,260,1.35],ly:[['ss_p05_bg',.05],['ss_p05_mid',.12,'rise'],['ss_p05_crown',.18,'grow']],fx:[['ssfx_flavor_stream',380,360,1.5,'show',700,true]],cap:'Then the Crown ate their flavor — their memories, their names.'},
-      {img:'sb_p05a',imgB:'sb_p05b',r:1.1,tone:0xff4d7a,focus:[370,380,1.18],ly:[['ss_p06_bg',.04],['ss_p06_hunger',.12,'grow'],['ss_p06_eyes',.12,'over']],fx:[['ssfx_hunger_smoke',360,440,2.8,'show',500,true]],cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
-      {img:'sb_p06',r:.72,tone:0xd8d0e8,focus:[360,560,1.15],ly:[['ss_p07_bg',.05],['ss_p07_mid',.1,'fade'],['ss_p07_roots',.2,'creep']],fx:[['ssfx_root_creep',360,640,2.4,'show',1100]],cap:'Centuries later, its roots reached the First Tree.',capB:true},
-      {img:'sb_p07a',imgB:'sb_p07b',r:1.05,tone:0xffc6e0,focus:[332,470,1.45],ly:[['ss_p08_bg',.05],['ss_p08_seed_sleep',.14,'fade'],['ss_p08_seed_wake',.14,'hold'],['ss_p08_ruby',.18,'slide-r']],fx:[['ssfx_seed_bloom',332,470,1.9,'act',0]],cap:'Deep in the roots, a seed was sleeping…',act:'hold'},
-      {img:'sb_p08',r:1.05,tone:0xffe6a8,focus:[370,370,1.28],ly:[['ss_p09_bg',.05],['ss_p09_seed',.15,'grow']],fx:[['ssfx_sprout_trail',370,330,1.3,'act',0,false,7]],cap:'The Heart Seed woke!',act:'swipe'},
-      {img:'sb_p09',r:.9,tone:0xffe2a8,focus:[360,610,1.32],ly:[['ss_p10_bg',.05],['ss_p10_mochi',.14,'fade'],['ss_p10_silhouettes',.14,'timed']],fx:[['ssfx_bless_glow',360,620,2.6,'show',1500]],cap:'Where a sprout lands, a curse breaks. The Seedbearers rise.',capB:true},
-      {img:'sb_p10',r:1.1,tone:0xffd6e8,focus:[360,430,1.12],ly:[['ss_p11_bg',.05],['ss_p11_ruby_wave',.16,'rise'],['ss_p11_ruby_smile',.16,'bub2']],bub:[['Ruby','I’m Ruby! Grandma made me to guard the Seed.','l',.16],['Ruby','You must be the Keeper. Let’s choose our first Seedbearer!','r',.38]]}],
+      {img:'sb_p04',vo:'vo_story_s00_4',r:1,tone:0xffb6e1,focus:[390,260,1.35],ly:[['ss_p05_bg',.05],['ss_p05_mid',.12,'rise'],['ss_p05_crown',.18,'grow']],fx:[['ssfx_flavor_stream',380,360,1.5,'show',700,true]],cap:'Then the Crown ate their flavor — their memories, their names.'},
+      {img:'sb_p05a',vo:'vo_story_s00_5',imgB:'sb_p05b',r:1.1,tone:0xff4d7a,focus:[370,380,1.18],ly:[['ss_p06_bg',.04],['ss_p06_hunger',.12,'grow'],['ss_p06_eyes',.12,'over']],fx:[['ssfx_hunger_smoke',360,440,2.8,'show',500,true]],cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
+      {img:'sb_p06',vo:'vo_story_s00_6',r:.72,tone:0xd8d0e8,focus:[360,560,1.15],ly:[['ss_p07_bg',.05],['ss_p07_mid',.1,'fade'],['ss_p07_roots',.2,'creep']],fx:[['ssfx_root_creep',360,640,2.4,'show',1100]],cap:'Centuries later, its roots reached the First Tree.',capB:true},
+      {img:'sb_p07a',vo:'vo_story_s00_7',imgB:'sb_p07b',r:1.05,tone:0xffc6e0,focus:[332,470,1.45],ly:[['ss_p08_bg',.05],['ss_p08_seed_sleep',.14,'fade'],['ss_p08_seed_wake',.14,'hold'],['ss_p08_ruby',.18,'slide-r']],fx:[['ssfx_seed_bloom',332,470,1.9,'act',0]],cap:'Deep in the roots, a seed was sleeping…',act:'hold'},
+      {img:'sb_p08',vo:'vo_story_s00_8',r:1.05,tone:0xffe6a8,focus:[370,370,1.28],ly:[['ss_p09_bg',.05],['ss_p09_seed',.15,'grow']],fx:[['ssfx_sprout_trail',370,330,1.3,'act',0,false,7]],cap:'The Heart Seed woke!',act:'swipe'},
+      {img:'sb_p09',vo:'vo_story_s00_9',r:.9,tone:0xffe2a8,focus:[360,610,1.32],ly:[['ss_p10_bg',.05],['ss_p10_mochi',.14,'fade'],['ss_p10_silhouettes',.14,'timed']],fx:[['ssfx_bless_glow',360,620,2.6,'show',1500]],cap:'Where a sprout lands, a curse breaks. The Seedbearers rise.',capB:true},
+      {img:'sb_p10',vo:'vo_story_s00_10',r:1.1,tone:0xffd6e8,focus:[360,430,1.12],ly:[['ss_p11_bg',.05],['ss_p11_ruby_wave',.16,'rise'],['ss_p11_ruby_smile',.16,'bub2']],bub:[['Ruby','I’m Ruby! Grandma made me to guard the Seed.','l',.16],['Ruby','You must be the Keeper. Let’s choose our first Seedbearer!','r',.38]]}],
     shots:[   // v8.3.43 เจ้าของ: บทเปิดใหม่ตามเรื่องร่าง 4 (ไม่มีฉากตกครัวแบบเดิม) · ใช้อาร์ตเดิมทั้งหมด
     {page:'sb_p01',bg:MC_CITY,pan:[-28,28],tone:[0xffc070,.14],rays:0xffe2a8,cap:'Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.',L:[['cs_pup_crowd_people',180,420,330,170]]},
     {page:'sb_p02',bg:['cs_s00_far_tree','cs_s00_mid_tree','cs_s00_fg_tree'],zoom:[1,1.12],tone:[0xffb060,.16],rays:0xffd27a,cap:'One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”',L:[['cs_pup_planter_crown',180,400,250,250],['cs_pup_crown_glow',182,262,120,95,{at:900,glow:1}]]},
@@ -790,19 +790,39 @@ const MOTION_COMICS={
     {bg:MC_ROOT,zoom:[1.12,1.04],shake:[420,420,.012],cap:'…and the curse breaks. Strawberry is a person again!',L:[['cs_pup_mochi_berry_reach',180,345,230,280,{out:560}],['cs_pup_berry_land',180,345,230,280,{at:560,sq:560}],['cs_fx_transform',180,330,355,355,{fps:12,loop:false}]]},
     {bg:MC_NEST,zoom:[1.1,1],cap:'“I’m Ruby, Grandma’s jam spirit! That seed can free everyone. Let’s go!”',L:[['cs_pup_berry_hero',170,310,230,330],['ruby_talk_proud',290,320,105,110,{bob:5}],['cs_fx_sparkle',70,220,75,75,{fps:9}]]},
     {bg:MC_ROOT,zoom:[1,1.06],flash:[600,0xffd6e8],cap:'Then the Heart Seed splits into tiny sprouts of light. Each one flies off to find someone still brave.',L:[['cs_fx_seed_glow',180,330,170,170,{fps:10}],['cs_pup_seed_wake',180,330,70,105,{glow:1}],['cs_fx_sparkle',150,320,70,70,{fps:9,to:[40,90],ms:2400}],['cs_fx_sparkle',210,320,60,60,{fps:9,fr:2,to:[330,110],ms:2400,at:200}],['cs_fx_sparkle',180,300,55,55,{fps:9,fr:3,to:[180,50],ms:2400,at:400}]]}]}, // v8.3.40 story draft 4: Seedbearers
-  s02:{title:'GRANDMA’S JAM JAR',shots:[
+  s02:{title:'GRANDMA’S JAM JAR',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xffe2a8,focus:[562,422,1.25],ly:[['cf_s02_p1_bg',.05],['cf_s02_p1_mid',0.1,'fade'],['cf_s02_p1_ruby',0.16,'rise']],cap:RUBY_STORYBOOK[1].pages[0].text},
+      {tone:0xffe2a8,focus:[496,504,1.25],ly:[['cf_s02_p2_bg',.05],['cf_s02_p2_grandma',0.16,'rise'],['cf_s02_p2_jar',0.15,'grow']],cap:RUBY_STORYBOOK[1].pages[1].text},
+      {tone:0xffe2a8,focus:[254,530,1.25],ly:[['cf_s02_p3_bg',.05],['cf_s02_p3_jar',0.15,'grow'],['cf_s02_p3_jar_open',0.15,'hold'],['cf_s02_p3_ruby',0.16,'rise']],fx:[['cfx_jar_pop',254,530,1.3,'act',0,false]],cap:RUBY_STORYBOOK[1].pages[2].text,act:'hold',target:'cf_s02_p3_jar',actT:['HOLD','Press and hold to open the jar']}],
+    shots:[
     {bg:['cs_s02_far_drains','cs_s02_mid_drains'],pan:[-26,26],cap:RUBY_STORYBOOK[1].pages[0].text,L:[['cs_s02_prop_jam_jar',185,355,180,200,{at:600,fade:500}]]},
     {bg:['cs_s02_far_drains','cs_s02_mid_drains'],zoom:[1.06,1.18],cap:RUBY_STORYBOOK[1].pages[1].text,L:[['cs_s02_prop_jam_jar',185,355,200,220],['cs_s02_prop_recipe_rolled',245,300,100,100,{bob:3}]]},
     {bg:['cs_s02_far_drains','cs_s02_mid_drains'],zoom:[1.18,1.12],cap:RUBY_STORYBOOK[1].pages[2].text,L:[['cs_s02_prop_recipe_open',180,340,250,260,{fade:520}],['cs_fx_sparkle',180,230,80,80,{fps:9}],['cs_fx_sparkle',105,340,60,60,{fps:9,fr:3,at:400}]]}]},
-  s03:{title:'THE STOLEN FLAVOR',shots:[
+  s03:{title:'THE STOLEN FLAVOR',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xff9a5a,focus:[360,576,1.25],ly:[['cf_s03_p1_bg',.05],['cf_s03_p1_mid',0.1,'fade']],fx:[['cfx_ember_sparks',360,430,1.6,'show',400,true]],cap:RUBY_STORYBOOK[2].pages[0].text},
+      {tone:0xff9a5a,focus:[168,678,1.25],ly:[['cf_s03_p2_bg',.05],['cf_s03_p2_jars',0.15,'grow'],['cf_s03_p2_ruby',0.16,'rise']],cap:RUBY_STORYBOOK[2].pages[1].text},
+      {tone:0xff9a5a,focus:[383,626,1.25],ly:[['cf_s03_p3_bg',.05],['cf_s03_p3_jars_dim',0.15,'grow'],['cf_s03_p3_jars_free',0.15,'hold']],fx:[['cfx_jar_pop',383,626,1.2,'act',0,false,3]],cap:RUBY_STORYBOOK[2].pages[2].text,act:'hold',target:'cf_s03_p3_jars_dim',actT:['HOLD','Press and hold to free the jars']}],
+    shots:[
     {bg:['cs_s03_far_furnace'],zoom:[1,1.05],shake:[600,500,.004],cap:RUBY_STORYBOOK[2].pages[0].text,L:[['cs_s03_prop_gear',95,215,150,150,{rot:120}],['cs_s03_prop_gear',282,470,115,115,{rot:-160}]]},
     {bg:['cs_s03_far_furnace'],zoom:[1.05,1.14],cap:RUBY_STORYBOOK[2].pages[1].text,L:[['cs_s03_chr_prisoner',180,370,200,230,{bob:2}],['cs_fx_flavor_ribbon',180,250,330,100,{fps:10,to:[180,150],ms:2600}]]},
     {bg:['cs_s03_far_furnace'],zoom:[1.14,1.06],cap:RUBY_STORYBOOK[2].pages[2].text,L:[['cs_s03_chr_prisoner',180,370,200,230],['cs_fx_sparkle',115,280,70,70,{fps:9}],['cs_fx_sparkle',250,250,60,60,{fps:9,fr:2}]]}]},
-  s04:{title:'A VOICE IN THE ICE',shots:[
+  s04:{title:'A VOICE IN THE ICE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xbfe6ff,focus:[366,462,1.25],ly:[['cf_s04_p1_bg',.05],['cf_s04_p1_mid',0.1,'fade'],['cf_s04_p1_fg',0.24,'rise']],fx:[['cfx_ice_glint',360,420,1.7,'show',500,true]],cap:RUBY_STORYBOOK[3].pages[0].text},
+      {tone:0xbfe6ff,focus:[520,644,1.25],ly:[['cf_s04_p2_bg',.05],['cf_s04_p2_grandma',0.16,'rise'],['cf_s04_p2_ruby',0.16,'rise']],fx:[['cfx_ice_glint',230,549,1.3,'show',600,true]],cap:RUBY_STORYBOOK[3].pages[1].text},
+      {tone:0xbfe6ff,focus:[420,220,1.25],ly:[['cf_s04_p3_bg',.05],['cf_s04_p3_crown',0.15,'grow']],cap:RUBY_STORYBOOK[3].pages[2].text}],
+    shots:[
     {bg:['cs_s04_far_prison','cs_s04_mid_prison'],pan:[-28,28],cap:RUBY_STORYBOOK[3].pages[0].text,L:[]},
     {bg:['cs_s04_far_prison','cs_s04_mid_prison'],zoom:[1.04,1.14],cap:RUBY_STORYBOOK[3].pages[1].text,L:[['cs_pup_grandma_mochi_frozen',180,340,230,330,{glow:1}],['cs_pup_ruby_hide',290,430,105,110,{bob:3}]]},
     {bg:['cs_s04_far_prison','cs_s04_mid_prison'],zoom:[1.14,1.06],shake:[250,300,.007],cap:RUBY_STORYBOOK[3].pages[2].text,L:[['cs_pup_grandma_mochi_frozen',180,340,230,330,{glow:1}],['cs_fx_frost_shatter',80,370,210,210,{fps:11,loop:false}],['cs_fx_frost_shatter',282,385,190,190,{fps:11,loop:false,at:350}]]}]},
-  s05:{title:'THE CROWN OVEN',shots:[
+  s05:{title:'THE CROWN OVEN',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xff6a5a,focus:[368,532,1.25],ly:[['cf_s05_p1_bg',.05],['cf_s05_p1_root',0.15,'grow']],fx:[['ssfx_flavor_stream',368,532,1.2,'show',700,true]],cap:RUBY_STORYBOOK[4].pages[0].text},
+      {tone:0xff6a5a,focus:[359,478,1.25],ly:[['cf_s05_p2_bg',.05],['cf_s05_p2_ruby_scared',0.16,'rise'],['cf_s05_p2_ruby_brave',0.16,'swap']],cap:RUBY_STORYBOOK[4].pages[1].text},
+      {tone:0xff6a5a,focus:[357,581,1.25],ly:[['cf_s05_p3_bg',.05],['cf_s05_p3_team',0.16,'rise']],cap:RUBY_STORYBOOK[4].pages[2].text}],
+    shots:[
     {bg:['cs_s05_far_oven'],zoom:[1,1.1],cap:RUBY_STORYBOOK[4].pages[0].text,L:[]},
     {bg:['cs_s05_far_oven'],zoom:[1.1,1.14],shake:[700,500,.006],cap:RUBY_STORYBOOK[4].pages[1].text,L:[['cs_pup_root_tip',180,320,170,190,{to:[180,290],ms:1200}],['cs_fx_flavor_ribbon',180,440,330,100,{fps:10,to:[180,340],ms:2600}]]},
     {bg:['cs_s05_far_oven'],zoom:[1.14,1],cap:RUBY_STORYBOOK[4].pages[2].text,L:[['cs_s05_chr_berry_ruby_back',180,430,280,270]]}]},
@@ -811,22 +831,52 @@ const MOTION_COMICS={
   s08:mcHero('cs_s04_far_prison','taro','card_taro','Taro','Taro, the kingdom’s mapmaker, is free — his lightning leaps from guard to guard!'),
   s09:mcHero('cs_s05_far_oven','yuzu','card_yuzu','Yuzu','Yuzu, the orange grower, is herself again — with her little Yuzling close by!'),
   s10:mcHero('cs_s10_far_glass','sesame','card_sesame','Sesame','Sesame steps free of the glass, ready to weave the elements into spells.'),
-  s11:{title:'CHAPTER 1 COMPLETE',shots:[
+  s11:{title:'CHAPTER 1 COMPLETE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xd8d0e8,focus:[360,462,1.25],ly:[['cf_s11_p1_bg',.05],['cf_s11_p1_root',0.15,'grow']],cap:'The Crown Oven goes cold. The wounded root tears itself free…'},
+      {tone:0xd8d0e8,focus:[358,406,1.25],ly:[['cf_s11_p2_bg',.05],['cf_s11_p2_root',0.15,'grow']],cap:'…and burrows down through the earth, toward the garden below.'}],
+    shots:[
     {bg:['cs_s11_far_oven_cold'],zoom:[1,1.06],cap:'The Crown Oven goes cold. The wounded root tears itself free…',L:[['cs_pup_root_wound',180,420,160,150,{at:500,to:[180,560],ms:900,ease:'Quad.easeIn'}],['cs_fx_dust',180,470,235,118,{fps:12,loop:false,at:900}]]},
     {bg:['cs_s11_far_crosssection'],zoom:[1.04,1.1],cap:'…and burrows down through the earth, toward the garden below.',L:[['cs_pup_root_wound',180,230,120,110,{to:[180,520],ms:2600}]]}]},
-  s12:{title:'CHAPTER 2',shots:[
+  s12:{title:'CHAPTER 2',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0x9fe0c0,focus:[354,193,1.25],ly:[['cf_s12_p1_bg',.05],['cf_s12_p1_mid',0.1,'fade'],['cf_s12_p1_root',0.15,'grow']],cap:'The wounded root fled into the Fermented Canopy…'},
+      {tone:0x9fe0c0,focus:[356,420,1.25],ly:[['cf_s12_p2_bg',.05],['cf_s12_p2_body',0.16,'rise']],fx:[['cfx_memory_lights',356,420,1.6,'show',500,true]],cap:'…and there it grows the Hunger a new body from stolen memories.'}],
+    shots:[
     {bg:['cs_s12_far_garden','cs_s12_mid_garden','cs_s12_fg_garden'],pan:[-30,30],cap:'The wounded root fled into the Fermented Canopy…',L:[]},
     {bg:['cs_s12_far_garden','cs_s12_mid_garden'],zoom:[1.02,1.12],cap:'…and there it grows the Hunger a new body from stolen memories.',L:[['cs_s12_chr_hunger',180,300,330,390,{fade:900,bob:3}],['cs_fx_flavor_ribbon',180,470,330,100,{fps:10,to:[180,340],ms:2600}]]}]},
-  s13:{title:'CHAPTER 2 COMPLETE',shots:[
+  s13:{title:'CHAPTER 2 COMPLETE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xffe6a8,focus:[359,485,1.25],ly:[['cf_s13_p1_bg',.05],['cf_s13_p1_throne',0.15,'grow']],fx:[['cfx_memory_lights',360,420,1.8,'show',500,true]],cap:'The Root Throne falls. Freed memories drift home like tiny lights.'},
+      {tone:0xffe6a8,focus:[293,588,1.25],ly:[['cf_s13_p2_bg',.05],['cf_s13_p2_ruby_seed',0.16,'rise']],fx:[['cfx_seed_beam',293,588,1.2,'show',1400,true]],cap:'The Heart Seed blazes and points the way — toward the First Tree.'}],
+    shots:[
     {bg:['cs_s13_far_throne'],zoom:[1,1.05],cap:'The Root Throne falls. Freed memories drift home like tiny lights.',L:[['cs_fx_sparkle',100,430,70,70,{fps:9,to:[100,200],ms:2800}],['cs_fx_sparkle',260,400,60,60,{fps:9,fr:2,to:[260,170],ms:2800,at:300}],['cs_fx_sparkle',180,460,80,80,{fps:9,fr:4,to:[180,240],ms:2800,at:600}]]},
     {bg:['cs_s13_far_throne'],zoom:[1.12,1],flash:[1000,0xffd166],cap:'The Heart Seed blazes and points the way — toward the First Tree.',L:[['cs_s13_chr_berry_raise',180,380,230,250],['cs_fx_seed_glow',205,235,170,170,{fps:10}]]}]},
-  s14:{title:'CHAPTER 3',shots:[
+  s14:{title:'CHAPTER 3',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xd8d0e8,focus:[360,486,1.25],ly:[['cf_s14_p1_bg',.05],['cf_s14_p1_mid',0.1,'fade']],cap:'Beyond the garden, the fields are grey. Every flavor here is already gone.'},
+      {tone:0xd8d0e8,focus:[362,466,1.25],ly:[['cf_s14_p2_bg',.05],['cf_s14_p2_roots',0.15,'grow']],fx:[['ssfx_root_creep',362,466,1.1,'show',900,false]],cap:'On the far hill stands the First Tree, black roots climbing its trunk. The Hunger is almost there.'}],
+    shots:[
     {bg:['cs_s14_far_field'],pan:[-24,24],cap:'Beyond the garden, the fields are grey. Every flavor here is already gone.',L:[]},
     {bg:['cs_s14_far_tree'],zoom:[1,1.15],cap:'On the far hill stands the First Tree, black roots climbing its trunk. The Hunger is almost there.',L:[]}]},
-  s15:{title:'MEMORIES IN GLASS',shots:[
+  s15:{title:'MEMORIES IN GLASS',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xd8c8ff,focus:[362,370,1.25],ly:[['cf_s15_p1_bg',.05],['cf_s15_p1_mirrors',0.15,'grow']],fx:[['cfx_mirror_shimmer',362,370,1.5,'show',500,true]],cap:'Broken mirrors hold the kingdom’s memories — people laughing, before the Crown.'},
+      {tone:0xd8c8ff,focus:[528,479,1.25],ly:[['cf_s15_p2_bg',.05],['cf_s15_p2_mirror',0.15,'grow'],['cf_s15_p2_ruby',0.16,'rise']],fx:[['cfx_mirror_shimmer',220,371,1.3,'show',500,true]],cap:'In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.'}],
+    shots:[
     {bg:['cs_s15_far_glasshall'],zoom:[1,1.04],cap:'Broken mirrors hold the kingdom’s memories — people laughing, before the Crown.',L:[['cs_s15_prop_memory_town',75,210,120,150,{bob:4,rot:4}],['cs_s15_prop_memory_grandma',280,205,120,155,{bob:5,rot:-4}],['cs_s15_prop_memory_family',180,330,190,200,{bob:3}]]},
     {bg:['cs_s15_far_glasshall'],zoom:[1.06,1.16],cap:'In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.',L:[['cs_s15_prop_memory_family',180,315,220,232,{bob:2}],['cs_pup_berry_look',85,440,135,180]]}]},
-  s16:{title:'THE FIRST TREE',shots:[
+  s16:{title:'THE FIRST TREE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xffe2a8,focus:[257,511,1.25],ly:[['cf_s16_p1_bg',.05],['cf_s16_p1_planter',0.16,'rise']],cap:'The First Planter kneels and lifts the Crown from the First Tree.'},
+      {tone:0xffe2a8,focus:[350,298,1.25],ly:[['cf_s16_p2_bg',.05],['cf_s16_p2_crown',0.15,'grow'],['cf_s16_p2_crown_cracked',0.15,'hold']],fx:[['cfx_crown_shatter',350,298,1.3,'act',0,false]],cap:'The Crown cracks apart!',act:'hold',target:'cf_s16_p2_crown',actT:['HOLD','Press and hold to break the Crown']},
+      {tone:0xffe2a8,focus:[441,609,1.25],ly:[['cf_s16_p3_bg',.05],['cf_s16_p3_hands',0.15,'grow'],['cf_s16_p3_seed',0.15,'grow']],cap:'Together, the Seedbearers plant the Heart Seed at the roots.'},
+      {tone:0xffe2a8,focus:[354,405,1.25],ly:[['cf_s16_p4_bg',.05],['cf_s16_p4_sprout',0.15,'grow'],['cf_s16_p4_tree',0.15,'swap']],fx:[['ssfx_flavor_stream',360,520,1.3,'show',1800,true]],cap:'A new tree grows, and the stolen flavor rushes back to every home.'},
+      {tone:0xffe2a8,focus:[360,502,1.25],ly:[['cf_s16_p5_bg',.05],['cf_s16_p5_mochi',0.16,'rise'],['cf_s16_p5_people',0.16,'swap']],fx:[['ssfx_bless_glow',360,502,1.4,'pair',0,false]],cap:'One by one, the people of Mochitopia become themselves again.'},
+      {tone:0xffe2a8,focus:[392,458,1.25],ly:[['cf_s16_p6_bg',.05],['cf_s16_p6_hug',0.16,'rise']],cap:'Grandma is free. Ruby hugs her and will not let go.'},
+      {tone:0xffe2a8,focus:[356,606,1.25],ly:[['cf_s16_p7_bg',.05],['cf_s16_p7_hunger',0.16,'rise']],cap:'Deep below, the Hunger curls up and falls asleep… for now.'},
+      {tone:0xffe2a8,focus:[356,490,1.25],ly:[['cf_s16_p8_bg',.05],['cf_s16_p8_table',0.15,'grow'],['cf_s16_p8_people',0.16,'rise']],fx:[['cfx_memory_lights',360,360,1.8,'show',600,true]],cap:'That night, the whole kingdom ate together — and every flavor was home.'}],
+    shots:[
     {bg:['cs_s16_far_clearing'],zoom:[1,1.08],cap:'The First Planter kneels and lifts the Crown from the First Tree.',L:[['cs_pup_planter_kneel',180,390,260,260],['cs_pup_crown_glow',190,255,120,95,{to:[190,205],ms:2400,glow:1}]]},
     {bg:['cs_s16_far_clearing'],zoom:[1.08,1.1],shake:[650,520,.016],flash:[700,0xffffff],cap:'The Crown cracks apart!',L:[['cs_pup_crown_crack',180,280,170,130]]},
     {bg:['cs_s16_far_clearing'],zoom:[1,1.12],cap:'Together, the Seedbearers plant the Heart Seed at the roots.',L:[['cs_s16_chr_berry_plant',180,400,250,240],['cs_pup_seed_wake',212,470,48,72,{at:900,glow:1}]]},
@@ -834,12 +884,17 @@ const MOTION_COMICS={
     {bg:MC_CITY,zoom:[1.02,1.08],cap:'One by one, the people of Mochitopia become themselves again.',L:[['cs_pup_crowd_mochi',180,430,330,150,{out:1250}],['cs_pup_crowd_people',180,420,330,170,{at:1250}],['cs_fx_transform',90,405,160,160,{fps:12,loop:false,at:250}],['cs_fx_transform',180,385,170,170,{fps:12,loop:false,at:650}],['cs_fx_transform',270,405,160,160,{fps:12,loop:false,at:1050}]]},
     {bg:['cs_s16_far_clearing'],zoom:[1.08,1],cap:'Grandma is free. Ruby hugs her and will not let go.',L:[['cs_s16_prop_young_tree',265,240,190,290],['cs_pup_planter_old',290,360,110,180],['cs_s16_chr_grandma_ruby_hug',145,365,250,310,{bob:2}]]},
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1,1.06],cap:'Deep below, the Hunger curls up and falls asleep… for now.',L:[]}]},
-  s17:{title:'THE DELVE',shots:[
+  s17:{title:'THE DELVE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
+    scroll:[
+      {tone:0xb48cff,focus:[359,336,1.25],ly:[['cf_s17_p1_bg',.05],['cf_s17_p1_eye_closed',0.15,'grow'],['cf_s17_p1_eye_open',0.15,'swap']],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.'},
+      {tone:0xb48cff,focus:[318,596,1.25],ly:[['cf_s17_p2_bg',.05],['cf_s17_p2_team',0.16,'rise']],cap:'The way down is open. Together, the Seedbearers step into the Delve.'}],
+    shots:[
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
     {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the Seedbearers step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
 /* v8.3.50 ใบ 99: กรอบเนื้อภาพของชั้นโปร่งใส [x,y,w,h] บนผ้าใบ 720×960 (pack-scrollstory99.py) */
 const SS99_BOX={"ss_p01_mid":[0,146,720,443],"ss_p01_chr":[38,483,647,171],"ss_p01_fg":[0,614,720,117],"ss_p02_mid":[0,471,150,73],"ss_p02_chr":[51,201,578,525],"ss_p03_people":[58,340,521,336],"ss_p03_mochi":[39,341,563,325],"ss_p05_mid":[87,492,532,235],"ss_p05_crown":[313,121,151,147],"ss_p06_hunger":[8,22,694,818],"ss_p06_eyes":[136,114,477,534],"ss_p07_mid":[0,0,720,570],"ss_p07_roots":[0,245,720,526],"ss_p08_seed_sleep":[276,382,112,175],"ss_p08_seed_wake":[244,382,173,211],"ss_p08_ruby":[536,432,139,114],"ss_p09_seed":[293,246,153,251],"ss_p10_mochi":[109,611,499,66],"ss_p10_silhouettes":[119,574,478,101],"ss_p11_ruby_wave":[100,211,520,447],"ss_p11_ruby_smile":[100,211,520,447]};
+const CF_BOX={"cf_s02_p1_mid":[0,471,720,489],"cf_s02_p1_ruby":[410,293,305,258],"cf_s02_p2_grandma":[11,253,426,419],"cf_s02_p2_jar":[434,442,125,125],"cf_s02_p3_jar":[143,416,222,229],"cf_s02_p3_jar_open":[124,250,260,395],"cf_s02_p3_ruby":[349,430,232,215],"cf_s03_p1_mid":[0,267,720,617],"cf_s03_p2_jars":[76,300,644,210],"cf_s03_p2_ruby":[35,536,267,283],"cf_s03_p3_jars_dim":[79,538,608,175],"cf_s03_p3_jars_free":[80,524,605,188],"cf_s04_p1_mid":[11,0,709,924],"cf_s04_p1_fg":[0,0,720,960],"cf_s04_p2_grandma":[12,282,437,534],"cf_s04_p2_ruby":[368,483,305,321],"cf_s04_p3_crown":[263,119,313,203],"cf_s05_p1_root":[28,257,681,550],"cf_s05_p2_ruby_scared":[125,251,466,450],"cf_s05_p2_ruby_brave":[128,254,462,448],"cf_s05_p3_team":[129,405,456,352],"cf_s11_p1_root":[0,198,720,527],"cf_s11_p2_root":[78,9,561,793],"cf_s12_p1_mid":[0,0,720,709],"cf_s12_p1_root":[0,0,709,386],"cf_s12_p2_body":[96,134,520,572],"cf_s13_p1_throne":[0,279,718,412],"cf_s13_p2_ruby_seed":[60,385,466,405],"cf_s14_p1_mid":[0,158,720,657],"cf_s14_p2_roots":[12,249,700,435],"cf_s15_p1_mirrors":[60,75,605,591],"cf_s15_p2_mirror":[32,33,377,676],"cf_s15_p2_ruby":[367,322,321,314],"cf_s16_p1_planter":[16,233,482,556],"cf_s16_p2_crown":[205,179,289,237],"cf_s16_p2_crown_cracked":[206,181,288,233],"cf_s16_p3_hands":[6,301,707,325],"cf_s16_p3_seed":[381,508,120,202],"cf_s16_p4_sprout":[214,484,283,319],"cf_s16_p4_tree":[10,7,689,796],"cf_s16_p5_mochi":[15,418,690,169],"cf_s16_p5_people":[88,391,544,221],"cf_s16_p6_hug":[100,135,584,645],"cf_s16_p7_hunger":[198,489,315,235],"cf_s16_p8_table":[39,540,653,237],"cf_s16_p8_people":[0,336,713,309],"cf_s17_p1_eye_closed":[93,172,533,329],"cf_s17_p1_eye_open":[92,172,534,328],"cf_s17_p2_team":[49,335,539,522]};   /* v8.3.59 ใบ 101/102 offset ชั้นที่ตัดขอบ */
 const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
 const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];

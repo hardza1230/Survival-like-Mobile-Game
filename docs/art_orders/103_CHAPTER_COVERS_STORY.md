@@ -1,6 +1,6 @@
 # 103 — ปกบท 1–3 + ภาพเปิดบอส C1-5 (ไม่มีฮีโร่) · ใบสั่งงานอาร์ต
 
-สถานะ: 📦 ส่งครบ 4 · รอผูกโค้ด · เขียน 30 พ.ย. 2026 · ชุดเดียวกับใบ 101/102
+สถานะ: ✅ ผูกแล้ว v8.3.59 (scripts/pack-covers103-garden97.py · ทับไฟล์คีย์เดิม) · รอ QA มือถือ
 เครื่องมือ: **Codex + imagegen** · STYLE LOCK ใบ 98 ข้อ 1 + style reference `assets/incoming/storybook98/sb_p01.png`
 ส่งไฟล์ที่ `assets/incoming/covers103/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `width`, `height`, `replaces`), `PROMPTS.json`, `QA_REPORT.json`
 **ห้ามตัวหนังสือ · ห้ามฮีโร่ที่เล่นได้ · Seedbearers = เงาคนย้อนแสงสีทองไม่มีหน้า**

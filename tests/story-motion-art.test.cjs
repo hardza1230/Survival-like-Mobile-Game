@@ -19,11 +19,11 @@ const known=k=>ASSET_IMAGES[k]||ASSET_FX[k];for(const [id,sc] of Object.entries(
   for(const sh of sc.shots){ assert(typeof sh.cap==='string'&&sh.cap.length>8&&!/[฀-๿]/.test(sh.cap),id+' caption'); (sh.bg||[]).forEach(k=>assert(ASSET_IMAGES[k],id+' bg '+k)); (sh.L||[]).forEach(l=>{ assert(known(l[0]),id+' layer '+l[0]); assert(l.length>=5&&l.slice(1,5).every(Number.isFinite),id+' layer geometry '+l[0]); }); } }
 assert.equal(MOTION_COMICS.s10.shots.length,5);   /* v8.1.65 + Sesame unlock voice shot like other heroes */assert.deepEqual(Object.keys(MOTION_COMICS).length,18);assert.equal(MOTION_COMICS.s10.shots[0].bg[0],'cs_s10_far_glass');
 // The post-rescue voice is subtitled with the exact selected clip; Sesame uses existing staged art.
-const voiceCatalog=JSON.parse(src.match(/const A07_CATALOG = (\{[^\n]+\});/)[1]);
+const voiceCatalog=JSON.parse(src.match(/const A07_CATALOG = (\{[^\n]+\});/)[1]);for(const m of src.matchAll(/Object\.assign\(A07_CATALOG,(\{[^\n]*?\})\);/g)){try{Object.assign(voiceCatalog,JSON.parse(m[1]));}catch(e){}}   /* v8.3.59 later overrides (A24) count */
 for(const id of ['s06','s07','s08','s09']){const shot=MOTION_COMICS[id].shots.at(-1);assert(shot.voiceKey&&voiceCatalog[shot.voiceKey]);assert.equal(shot.cap,voiceCatalog[shot.voiceKey].text);}
 assert(MOTION_COMICS.s10.shots.some(sh=>sh.L.some(l=>l[0]==='cs_pup_mochi_sesame_trapped')));
 assert(src.includes("{idx:5,id:'sesame',flag:'sesameIntro'"));
-const REVOICE=new Set(['vo_story_s17_2','vo_story_s00_2','vo_story_s00_3','vo_story_s06_2','vo_story_s07_2','vo_story_s08_2','vo_story_s09_2','vo_story_s15_2','vo_story_s16_3']);   /* v8.3.40 story draft 4: new captions, old takes stay silent until re-voiced (docs/audio_orders) */
+const REVOICE=new Set([]);   /* v8.3.59 A24 re-voiced all draft-4 lines */
 for(const [id,scene] of Object.entries(MOTION_COMICS))scene.shots.forEach((shot,i)=>{const key='vo_story_'+id+'_'+(i+1);if(voiceCatalog[key]&&!REVOICE.has(key))assert.equal(shot.cap,voiceCatalog[key].text,key+' exact comic voice');});
 assert(src.includes("specific&&specific.text===speech?storyKey:null"),'scene voice uses its own take before duplicate book text');
 const J=JSON.stringify;assert.equal(J(MC_STAGE_STORY.flat()),J(['s00','s02','s03','s04','s05']));assert.equal(J(MC_HERO_SCENE),J({mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'}));assert.equal(J(MC_AFTER_STAGE),J({4:'s11',9:'s13',14:'s16'}));
@@ -32,13 +32,13 @@ for(const s of ["this.mcGateList?.(['s00'],()=>this.startChapterTutorial())","th
 // 4. gate / chain / โหลดไม่ได้ = คืน false (ใช้หน้าเดิม) · ดูจบ = บันทึก · ลบ texture cs_ หลังเล่น
 const a=src.indexOf('  mcScene(id){'),b=src.indexOf('  mcShot(mc,i){');assert(a>0&&b>a);
 const g={Save:{data:{settings:{}},save(){g.saved++;}},Sfx:{},MOTION_COMICS,saved:0};vm.createContext(g);vm.runInContext('class T{'+src.slice(a,b)+'}; this.T=T;',g);
-const mk=(real=true)=>{ const t=new g.T(),removed=[],tex=new Set(['cs_s02_far_drains','card_mint']); Object.assign(t,{W:360,H:780,state:'menu',add:{rectangle:()=>({setOrigin(){return this;}}),text:()=>({setOrigin(){return this;},setAlpha(){return this;}})},
+const mk=(real=true)=>{ const t=new g.T(),removed=[],tex=new Set(['cs_s02_far_drains','cf_s02_p1_bg','card_mint']); Object.assign(t,{W:360,H:780,state:'menu',add:{rectangle:()=>({setOrigin(){return this;}}),text:()=>({setOrigin(){return this;},setAlpha(){return this;}})},
   storyLayer:{removeAll(){},setVisible(v){t.vis=v;},add(){}},tweens:{add(){}},time:{delayedCall:()=>({remove(){}})},physics:{pause(){t.paused=1;},resume(){t.paused=0;}},anims:{exists:()=>false,remove(){}},
   textures:{exists:k=>tex.has(k),remove:k=>{removed.push(k);tex.delete(k);}},realTex:()=>real,ensureGroup:(p,cb)=>cb(),shots:[],mcShot(mc,i){ mc.i=i; mc.shotAt=0; t.shots.push(mc.id+i); },mcTitle(mc){ this.mcShot(mc,0); },hubMotionAllowed:()=>true}); t.removed=removed; return t; };
 let t=mk(),res=[];assert.equal(t.mcGate('nope',()=>{}),false);
 assert.equal(t.mcGateList(['s02','s03'],ok=>res.push(ok)),true);assert.equal(t.state,'cinematic');assert.equal(t.shots.join(),'s020');
 for(let i=0;i<20&&t._mc;i++)t._finishStoryCutscene({x:10,y:400});assert.equal(res.join(),'true');assert.equal(t.state,'menu');assert.equal(g.Save.data.mcSeen.s02,1);assert.equal(g.Save.data.mcSeen.s03,1);
-assert(t.removed.includes('cs_s02_far_drains')&&!t.removed.includes('card_mint'),'only cs_ textures are dropped');assert.equal(t.mcGate('s02',()=>{}),false,'seen scenes do not replay');
+assert((t.removed.includes('cs_s02_far_drains')||t.removed.includes('cf_s02_p1_bg'))&&!t.removed.includes('card_mint'),'only story textures are dropped (v8.3.59 cf_ layers)');assert.equal(t.mcGate('s02',()=>{}),false,'seen scenes do not replay');
 t=mk(false);res=[];t.state='play';assert.equal(t.mcGate('s04',ok=>res.push(ok)),true);assert.equal(res.join(),'false');assert.equal(t.state,'play');assert.equal(t.paused,0);assert.equal(t.mcGate('s04',()=>{}),false,'failed load falls back');assert(!g.Save.data.mcSeen.s04);
 t=mk();res=[];t.mcGate('s16',ok=>res.push(ok));t._mc.ready=true;t._finishStoryCutscene({x:t._mc.skip?.x??0,y:0});t._mc.skip={x:280,y:10,w:80,h:40};t._finishStoryCutscene({x:300,y:20});assert.equal(res.join(),'true','Skip finishes and saves');
 g.Save.data.settings.noRuby=true;assert.equal(mk().mcGate('s05',()=>{}),false);g.Save.data.settings.noRuby=false;
