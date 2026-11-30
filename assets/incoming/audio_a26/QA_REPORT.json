@@ -1,0 +1,68 @@
+[
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 369,
+    "durationMs": 369,
+    "maxMs": 400,
+    "truePeak4xDbtp": -8.44,
+    "leadingSilenceMs": 0.07,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 369,
+    "durationMs": 369,
+    "maxMs": 400,
+    "truePeak4xDbtp": -8.42,
+    "leadingSilenceMs": 0.2,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 255,
+    "durationMs": 255,
+    "maxMs": 400,
+    "truePeak4xDbtp": -7.88,
+    "leadingSilenceMs": 0.25,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 119,
+    "durationMs": 119,
+    "maxMs": 150,
+    "truePeak4xDbtp": -17.45,
+    "leadingSilenceMs": 0.11,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 119,
+    "durationMs": 119,
+    "maxMs": 150,
+    "truePeak4xDbtp": -17.44,
+    "leadingSilenceMs": 0.07,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 119,
+    "durationMs": 119,
+    "maxMs": 150,
+    "truePeak4xDbtp": -17.02,
+    "leadingSilenceMs": 0.02,
+    "trimmedFromMs": 0.0
+  }
+]

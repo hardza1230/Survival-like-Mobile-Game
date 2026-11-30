@@ -1,0 +1,62 @@
+[
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "file": "sfx_a26_taro_zap_1.mp3",
+    "duration": 369,
+    "durationMs": 369,
+    "bytes": 7148,
+    "sha256": "4e8b02c9bba4b3df46e3cec384ceb19a986ba3700bf74eaa62473cb70bcfc020",
+    "loop": false,
+    "peakDbtp": -8.44
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "file": "sfx_a26_taro_zap_2.mp3",
+    "duration": 369,
+    "durationMs": 369,
+    "bytes": 7148,
+    "sha256": "be87f739fdcf25423236571407294f46b6c1e3314a94de2d93aa454f0fed9d1f",
+    "loop": false,
+    "peakDbtp": -8.42
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "file": "sfx_a26_taro_zap_3.mp3",
+    "duration": 255,
+    "durationMs": 255,
+    "bytes": 5058,
+    "sha256": "338b1b29b425f7ae67712a42f68d11bc98f98ed192995d7bd65f61903d30dbad",
+    "loop": false,
+    "peakDbtp": -7.88
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "file": "sfx_a26_taro_hop_1.mp3",
+    "duration": 119,
+    "durationMs": 119,
+    "bytes": 2968,
+    "sha256": "f7159d176a5a21cb4056df2f501ec48738392850094ede9f858492ff88b87fd5",
+    "loop": false,
+    "peakDbtp": -17.45
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "file": "sfx_a26_taro_hop_2.mp3",
+    "duration": 119,
+    "durationMs": 119,
+    "bytes": 2968,
+    "sha256": "c07dd30039de7de12feb6b7e384bfecd728e962c094e8c545e13ae106771890f",
+    "loop": false,
+    "peakDbtp": -17.44
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "file": "sfx_a26_taro_hop_3.mp3",
+    "duration": 119,
+    "durationMs": 119,
+    "bytes": 2968,
+    "sha256": "90b613439126f6f69cf5dc6289fe3f6a195b52a31ced51b7ed23e1337836091a",
+    "loop": false,
+    "peakDbtp": -17.02
+  }
+]

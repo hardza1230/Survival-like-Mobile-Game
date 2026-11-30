@@ -1,0 +1,92 @@
+[
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Distinct immediate rounded midrange static burst followed by a sharp but not piercing magic electrical crack, duration 0.3 seconds. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One lower rounded electric zrrt crack with a dry tail, close playful magic, duration about 0.3 seconds. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Distinct bouncy mid-high short static crack and tiny fizz, tamed treble, duration about 0.3 seconds. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One soft close electro tick with a fisst tail under 85 milliseconds, low, subtle. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One understated softer mid electric tick-swish, 85 milliseconds, restrained treble. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One small clean dry higher static tick with a tiny soft hiss, 85 milliseconds. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  }
+]

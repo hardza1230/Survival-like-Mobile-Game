@@ -1,6 +1,6 @@
 # A26 — เสียงโจมตีปกติของ Taro (ไฟฟ้า) · ใบสั่งเสียง
 
-สถานะ: 🟡 รอสั่ง · เขียน 29 พ.ย. 2026 · เจ้าของ: "basic attack ของ Taro ไม่มีเสียง อยากได้เสียงไฟฟ้า"
+สถานะ: 📦 ส่งครบ 6 ไฟล์ · รอผูกโค้ด · เขียน 29 พ.ย. 2026 · เจ้าของ: "basic attack ของ Taro ไม่มีเสียง อยากได้เสียงไฟฟ้า"
 เครื่องมือ: **ElevenLabs Sound Effects เท่านั้น** · ห้ามเสียงสร้างด้วยโค้ด
 ส่งที่ `assets/incoming/audio_a26/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `duration` ms), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 
@@ -21,3 +21,6 @@ MP3 mono 44.1 kHz 128 kbps · true peak ≤ −1 dBTP · เงียบต้�
 ## โน้ตสำหรับ AI ที่ผูกเสียง
 - แพ็ก SFX 64k โมโน → `assets/audio/sfx/a26/` · โหลดเฉพาะเมื่อเล่น Taro (เพิ่มใน `A21_HERO.taro` หรือ `ensureStageAudio`)
 - `castTaroNeedle()` / `castTaroChainBasic()` (src/26): `Sfx.bp('taro_chain')` → zap สุ่ม 3 แบบ · แต่ละ hop ใน `at(j,…)` → hop (จำกัด ≤ 1 ครั้งต่อ 60 ms)
+
+## ส่งมอบ
+- วันที่ 30 พ.ย. 2026 · ส่ง 6 ไฟล์ที่ assets/incoming/audio_a26/ พร้อม MANIFEST, PROMPTS, QA_REPORT และ AUDITION
