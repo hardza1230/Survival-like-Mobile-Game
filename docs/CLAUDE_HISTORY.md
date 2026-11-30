@@ -5146,3 +5146,11 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - C1 side objects: blue light beacon over each object + ground ping ring every 2 s.
 - A25 (23 files, ElevenLabs) packed by `scripts/pack-audio-a25.py` → `assets/audio/sfx/a25/` (117 KB): card shuffle/deal/flip/danger/start, support call + 6 assist sounds, support voice line on **every** assist (owner) unless Ruby is speaking, side ping (object off-screen, every 4 s) + found.
 - Test: `tests/support100-art.test.cjs`.
+
+# Delivery: v8.3.58 — Stage-select crash fix, Support picker in Heroes, Taro Spark storm back
+
+- Bug: stage select crashed with "rkeys is not defined" (v8.3.56 banner-art edit leaked into the stage hero bar). Fixed + test.
+- Owner: Support hero is picked on the Heroes tab (button under Select: "Set X as Support" / tap again to remove; the played hero can't be Support; 🤝 tag on the roster card). Stage bar now only shows the current Support.
+- Owner: Taro Spark Unique (Storm Mark) spins Sparks clockwise around Taro again (v8.2.83 fan volley removed from the call).
+- Owner: Taro basic attack sound louder (.22 → .5; Spark .3 → .45). A25 card sounds load before the stage (first stage played the old sound) and are louder (.42 → .62). Support sounds load with the stage.
+- New audio order `docs/audio_orders/A26_TARO_BASIC_ZAP.md` (6 ElevenLabs SFX) for a dedicated Taro zap.
