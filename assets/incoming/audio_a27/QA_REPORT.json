@@ -1,0 +1,199 @@
+[
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 501,
+    "durationMs": 501,
+    "maxMs": 800,
+    "truePeak4xDbtp": -15.98,
+    "leadingSilenceMs": 0.68,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 501,
+    "durationMs": 501,
+    "maxMs": 800,
+    "truePeak4xDbtp": -15.89,
+    "leadingSilenceMs": 0.5,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1169,
+    "durationMs": 1169,
+    "maxMs": 1200,
+    "truePeak4xDbtp": -15.03,
+    "leadingSilenceMs": 0.25,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "passed": true,
+    "decodedMs": 2000,
+    "loopSeamSampleJump": 0.000319,
+    "leadingSilenceMs": 0.0,
+    "truePeak4xDbtp": -23.45,
+    "integratedLUFS": -36.7,
+    "mp3Mono44100_128kbps": true
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 452,
+    "durationMs": 452,
+    "maxMs": 1000,
+    "truePeak4xDbtp": -11.43,
+    "leadingSilenceMs": 0.14,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 334,
+    "durationMs": 334,
+    "maxMs": 600,
+    "truePeak4xDbtp": -11.81,
+    "leadingSilenceMs": 0.41,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1570,
+    "durationMs": 1570,
+    "maxMs": 2000,
+    "truePeak4xDbtp": -12.45,
+    "leadingSilenceMs": 2.49,
+    "trimmedFromMs": 20.7
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1141,
+    "durationMs": 1141,
+    "maxMs": 1500,
+    "truePeak4xDbtp": -13.49,
+    "leadingSilenceMs": 0.39,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1408,
+    "durationMs": 1408,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -12.44,
+    "leadingSilenceMs": 0.41,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 269,
+    "durationMs": 269,
+    "maxMs": 300,
+    "truePeak4xDbtp": -13.49,
+    "leadingSilenceMs": 1.27,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 729,
+    "durationMs": 729,
+    "maxMs": 800,
+    "truePeak4xDbtp": -11.26,
+    "leadingSilenceMs": 0.23,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1316,
+    "durationMs": 1316,
+    "maxMs": 2000,
+    "truePeak4xDbtp": -9.89,
+    "leadingSilenceMs": 0.5,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 2260,
+    "durationMs": 2260,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.86,
+    "leadingSilenceMs": 8.0,
+    "trimmedFromMs": 560.2
+  },
+  {
+    "key": "vo_a27_pick_mint",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 2103,
+    "durationMs": 2103,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.91,
+    "leadingSilenceMs": 1.25,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "vo_a27_pick_cocoa",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 2084,
+    "durationMs": 2084,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.87,
+    "leadingSilenceMs": 8.0,
+    "trimmedFromMs": 183.1
+  },
+  {
+    "key": "vo_a27_pick_taro",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 2021,
+    "durationMs": 2021,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.89,
+    "leadingSilenceMs": 33.63,
+    "trimmedFromMs": 64.6
+  },
+  {
+    "key": "vo_a27_pick_yuzu",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 1888,
+    "durationMs": 1888,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.86,
+    "leadingSilenceMs": 8.0,
+    "trimmedFromMs": 108.8
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 2012,
+    "durationMs": 2012,
+    "maxMs": 2500,
+    "truePeak4xDbtp": -5.9,
+    "leadingSilenceMs": 8.0,
+    "trimmedFromMs": 105.4
+  }
+]

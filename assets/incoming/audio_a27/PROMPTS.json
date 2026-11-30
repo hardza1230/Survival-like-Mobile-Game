@@ -1,0 +1,308 @@
+[
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Soft page transition with rounded passing silk wind and one tiny warm spark; smooth fast onset, finish in 0.6 second. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Close light airy paper wind passing, subtly different higher breeze and two low soft spark ticks; finish in 0.65 second. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Gentle low airy magic swell lifting into soft golden glimmer, light camera zoom reveal in a warm fairytale. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 1.2,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "7"
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Seamlessly loop a level, softly humming held magical energy, warm mid-low airy texture with minute steady wavering. No attack or ending, no clear discrete tones. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 2.0,
+      "loop": true,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "11"
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One quick release of warm contained magic then a clean tiny clear rounded chime, no brittle treble. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One light fast upward swoosh with a soft little sparkling finish. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Two warm muted soft heartbeat thumps, then a warm magical glow blooms and settles; intimate and kind. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 2.0,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "11"
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Several delicate tiny bell grains stepping away in quick succession, as tiny little lights take flight. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 1.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "8"
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One short harmonious warm glass chord resolves and fades, a single gentle transition sound cue without melody or rhythm. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 2.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "14"
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One immediately audible soft tactile pop and tiny sparkle, over inside 180 milliseconds. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A tiny seed of magical light zips forward in one bright swift soft burst. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Warm blooming light with a soft brief sugar glass crack dissolving into tiny bright motes, uplifting transformation. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 2.0,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "11"
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Strawberry! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "mXxgP70xa9pzIx5RcySH",
+    "credits": "7",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_a27_pick_mint",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Mint! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "v1LNG8iRRGv8n38ua0te",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_a27_pick_cocoa",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Cocoa! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "gi7FyL6vETSc2MxC6qpX",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_a27_pick_taro",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Taro! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "ndy2SGJtWihId5xOL14Q",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_a27_pick_yuzu",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Yuzu! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "hemrMvUrhxOlIL54FWHg",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Sesame! The sprout chose you!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "SCcT6FevXhIUHPDEdQup",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  }
+]

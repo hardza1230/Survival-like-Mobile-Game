@@ -1,0 +1,200 @@
+[
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "file": "sfx_a27_cine_whoosh_1.mp3",
+    "duration": 501,
+    "durationMs": 501,
+    "bytes": 9238,
+    "sha256": "b817dc3416d85fda0806573c31f6eefe68c6a01dc4f05384f67ec6162aaf378f",
+    "loop": false,
+    "peakDbtp": -15.98
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "file": "sfx_a27_cine_whoosh_2.mp3",
+    "duration": 501,
+    "durationMs": 501,
+    "bytes": 9238,
+    "sha256": "0727146af10b1b7f8328b67287dc30d6a9a52adc300de08e66117aaf47343b5b",
+    "loop": false,
+    "peakDbtp": -15.89
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "file": "sfx_a27_cine_reveal.mp3",
+    "duration": 1169,
+    "durationMs": 1169,
+    "bytes": 19687,
+    "sha256": "7a44c651e6d69a30eb2a52ace6a63b7038b0fd47f51e78943b77f9d6c3b97831",
+    "loop": false,
+    "peakDbtp": -15.03
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "file": "sfx_a27_cine_hold_loop.mp3",
+    "bytes": 33061,
+    "sha256": "55a1d49a4b8c021faf3008433442b126b13a727dc2cf55cb0d0cd13a0f49f7f9",
+    "duration": 2000,
+    "loop": true,
+    "loopStartMs": 0,
+    "loopEndMs": 2000
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "file": "sfx_a27_cine_hold_done.mp3",
+    "duration": 452,
+    "durationMs": 452,
+    "bytes": 8402,
+    "sha256": "3ac40b2eb81af1727e9bcddaf5d580cbe6e8ff71c686d470001c089d98e49663",
+    "loop": false,
+    "peakDbtp": -11.43
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "file": "sfx_a27_cine_swipe.mp3",
+    "duration": 334,
+    "durationMs": 334,
+    "bytes": 6312,
+    "sha256": "9087e0715d0e15da8e3b333a2056c108c69d2e5e0d149a6c6b8fd2c06687575c",
+    "loop": false,
+    "peakDbtp": -11.81
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "file": "sfx_a27_cine_seed_wake.mp3",
+    "duration": 1570,
+    "durationMs": 1570,
+    "bytes": 26374,
+    "sha256": "195a3930f339f8a50cafe480f280e44c0d5dce446c17d08c699e55bc9807a371",
+    "loop": false,
+    "peakDbtp": -12.45
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "file": "sfx_a27_cine_sprouts.mp3",
+    "duration": 1141,
+    "durationMs": 1141,
+    "bytes": 19269,
+    "sha256": "9e32f0131e34666443c19c6ddd988e409ffd6133b678afcaeae8195c5d2d6996",
+    "loop": false,
+    "peakDbtp": -13.49
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "file": "sfx_a27_cine_end.mp3",
+    "duration": 1408,
+    "durationMs": 1408,
+    "bytes": 23448,
+    "sha256": "d2f0bd7d0855b783c249e713a7921988af0c3d0b1332aacf732e19d70193cbb7",
+    "loop": false,
+    "peakDbtp": -12.44
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "file": "sfx_a27_pick_card.mp3",
+    "duration": 269,
+    "durationMs": 269,
+    "bytes": 5476,
+    "sha256": "6dd2efb3edbb551988e7e5e73ddba522721379ba8e1b5f07898aea95c51937dc",
+    "loop": false,
+    "peakDbtp": -13.49
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "file": "sfx_a27_pick_confirm.mp3",
+    "duration": 729,
+    "durationMs": 729,
+    "bytes": 12581,
+    "sha256": "d2cbf49103725b4563b9954727273f4f0cdc7e6c86058c2aaf5f283adae9bc27",
+    "loop": false,
+    "peakDbtp": -11.26
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "file": "sfx_a27_pick_reveal.mp3",
+    "duration": 1316,
+    "durationMs": 1316,
+    "bytes": 22194,
+    "sha256": "2bc649c2e16e426f090769d99cee7fa47e41abb8d29f457f99307cecf6f30f93",
+    "loop": false,
+    "peakDbtp": -9.89
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "file": "vo_a27_pick_momo.mp3",
+    "role": "ruby",
+    "duration": 2260,
+    "durationMs": 2260,
+    "bytes": 37241,
+    "sha256": "3383f41a146fa1e38fb1f42c68e87fe96ba87d7d6562822a44dcd1aa9056278c",
+    "loop": false,
+    "peakDbtp": -5.86,
+    "text": "Strawberry! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "vo_a27_pick_mint",
+    "file": "vo_a27_pick_mint.mp3",
+    "role": "ruby",
+    "duration": 2103,
+    "durationMs": 2103,
+    "bytes": 34733,
+    "sha256": "b7caaf1c0575c65f3d95572ef34028f1f93cd527fb5c94efd180ac11458c1d9a",
+    "loop": false,
+    "peakDbtp": -5.91,
+    "text": "Mint! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "vo_a27_pick_cocoa",
+    "file": "vo_a27_pick_cocoa.mp3",
+    "role": "ruby",
+    "duration": 2084,
+    "durationMs": 2084,
+    "bytes": 34315,
+    "sha256": "81afc0b3d23483210cd010f2c6b7a2ae3da0cc2f61d943d73a64868dccddab4a",
+    "loop": false,
+    "peakDbtp": -5.87,
+    "text": "Cocoa! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "vo_a27_pick_taro",
+    "file": "vo_a27_pick_taro.mp3",
+    "role": "ruby",
+    "duration": 2021,
+    "durationMs": 2021,
+    "bytes": 33479,
+    "sha256": "946ae5dac0fae6481f6c79219ad3f3740fce51877a759c0a61e6951248e0f63f",
+    "loop": false,
+    "peakDbtp": -5.89,
+    "text": "Taro! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "vo_a27_pick_yuzu",
+    "file": "vo_a27_pick_yuzu.mp3",
+    "role": "ruby",
+    "duration": 1888,
+    "durationMs": 1888,
+    "bytes": 31390,
+    "sha256": "d3727e743ac1048cb1fb1c075a112e15dc4e40f9ef2ed475f9bc6a73cf2b3165",
+    "loop": false,
+    "peakDbtp": -5.86,
+    "text": "Yuzu! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "file": "vo_a27_pick_sesame.mp3",
+    "role": "ruby",
+    "duration": 2012,
+    "durationMs": 2012,
+    "bytes": 33479,
+    "sha256": "758a41e671bdc63198c1897c923959dadd299bab17a7fc1698dcf33ab8d640d4",
+    "loop": false,
+    "peakDbtp": -5.9,
+    "text": "Sesame! The sprout chose you!",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  }
+]

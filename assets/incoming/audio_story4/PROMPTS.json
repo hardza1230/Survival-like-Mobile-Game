@@ -1,0 +1,551 @@
+[
+  {
+    "key": "vo_ruby_story_01",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The Empress is beaten! Grandma’s recipes are down these pipes.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "fUQUoajs3nY6kHgF0Z9X",
+    "credits": "14",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_story_02",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "So hot! This machine burns stolen flavor. Every spark is someone’s memory.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "aitkUxlvAKl3ZgDCZ6xM",
+    "credits": "16",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_story_03",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The frozen mochi here were people once. Let’s bring their flavor home!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "dlagrE9KdL8FTsMqoV6I",
+    "credits": "15",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_story_04",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A Crown root drinks this kitchen. Let’s cut it!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "fXllHo1ggy6OyYgCXc8A",
+    "credits": "10",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s06_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A sprout of the Heart Seed drifts down to them.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "DoAsFtCZSCVY4qnPOgjS",
+    "credits": "10",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s07_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A sprout of the Heart Seed drifts down to them.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "DoAsFtCZSCVY4qnPOgjS",
+    "credits": "10",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json",
+    "reused": "vo_story_s06_2"
+  },
+  {
+    "key": "vo_story_s08_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A sprout of the Heart Seed drifts down to them.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "DoAsFtCZSCVY4qnPOgjS",
+    "credits": "10",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json",
+    "reused": "vo_story_s06_2"
+  },
+  {
+    "key": "vo_story_s09_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A sprout of the Heart Seed drifts down to them.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "DoAsFtCZSCVY4qnPOgjS",
+    "credits": "10",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json",
+    "reused": "vo_story_s06_2"
+  },
+  {
+    "key": "vo_story_s15_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "SZJt63oQUjfIODaXagES",
+    "credits": "18",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s16_3",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Together, the Seedbearers plant the Heart Seed at the roots.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "CNwJBCE17pwuCVXqVRos",
+    "credits": "13",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "6DHmUbvujQY0HmGduOKZ",
+    "credits": "25",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_3",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "vmNqCwx0k27AU6DjMBRw",
+    "credits": "24",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_4",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "So the Crown ate for them. It ate their flavor — their memories, their names, who they were.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "nu90dvnMAXUDn69y0XsM",
+    "credits": "20",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_5",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "JDhkiq2CDE8QzhmRuUqC",
+    "credits": "19",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_6",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "FVUsPWb7bKcTvGZnqc39",
+    "credits": "23",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_7",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Deep among the roots, a seed that slept for centuries wakes up — the Heart Seed.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "zoyiyFI11DAi05gBNB05",
+    "credits": "18",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_8",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "It splits into tiny sprouts of light. Each one flies off to find someone still brave.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "FzS06XFsvNIDD3ICdlM6",
+    "credits": "19",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_9",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "mP3moKc9C4hWWgv4A4ZK",
+    "credits": "20",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s00_10",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.2,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "Jc47WPAOH3ekq6LA9XrE",
+    "credits": "33",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_book_1_3",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Today the Heart Seed woke and sent out its sprouts. One of them found you — you’re a person again!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "q0Jxtq62smDqq1w5R4XO",
+    "credits": "22",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_story_00",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The Hunger’s nearest root starts below this pantry. Let’s clear the nest first!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "kBHxJlZiDzYK3a66czGZ",
+    "credits": "17",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_ruby_story_14",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "This is the First Tree. Thank you for bringing me this far, Keeper.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "frTvI33VsaYERfFZof6K",
+    "credits": "15",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_story_s17_2",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "The way down is open. Together, the Seedbearers step into the Delve.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "hoiFI5SG32Z4iVLVs5L2",
+    "credits": "15",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "vo_b01_fight_3",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/RfcFM4jK4RYas2wQz4pd",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "You will not win, seedling!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "0BT9FSJtzaTDmfNsggTK",
+    "credits": "6",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/MANIFEST.json"
+  },
+  {
+    "key": "vo_b14_fight_3",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/1fQG71AjI2V2lnywmnx0",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Give up, seedling!",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "f8JEqHJnlRPBjXLTrnWH",
+    "credits": "4",
+    "savedVoiceSource": "assets/incoming/audio_voice_fix/MANIFEST.json"
+  },
+  {
+    "key": "vo_story_s16_8",
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "That night, the whole kingdom ate together — and every flavor was home.",
+      "model_id": "eleven_multilingual_v2",
+      "apply_text_normalization": "off",
+      "voice_settings": {
+        "stability": 0.49,
+        "similarity_boost": 0.84,
+        "style": 0.17,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      }
+    },
+    "requestId": "iCQ3TeFG1mQgZ9NglSOr",
+    "credits": "16",
+    "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  }
+]
