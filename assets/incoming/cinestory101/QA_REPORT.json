@@ -1,0 +1,374 @@
+[
+  {
+    "key": "cf_s02_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p1_mid",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1828,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p1_ruby",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0682,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p2_grandma",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1373,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p2_jar",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0134,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p3_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p3_jar",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.058,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s02_p3_jar_open",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0992,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s02_p3_ruby",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0459,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p1_mid",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2764,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p2_jars",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1564,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p2_ruby",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0686,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p3_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p3_jars_dim",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1202,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s03_p3_jars_free",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1228,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s04_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p1_mid",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1831,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p1_fg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2242,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p2_grandma",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.2576,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p2_ruby",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.087,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p3_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s04_p3_crown",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0318,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p1_root",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1446,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p2_ruby_scared",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1843,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p2_ruby_brave",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1838,
+    "pairCanvasAligned": true
+  },
+  {
+    "key": "cf_s05_p3_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s05_p3_team",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.0929,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s11_p1_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s11_p1_root",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1541,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s11_p2_bg",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "opaque",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cf_s11_p2_root",
+    "passed": true,
+    "width": 720,
+    "height": 960,
+    "background": "transparent",
+    "alphaCoverage": 0.1174,
+    "pairCanvasAligned": false
+  },
+  {
+    "key": "cfx_ember_sparks",
+    "passed": true,
+    "width": 1536,
+    "height": 1152,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 12,
+    "columns": 4,
+    "framesNonempty": 12,
+    "edgeBlack": true
+  },
+  {
+    "key": "cfx_ice_glint",
+    "passed": true,
+    "width": 1920,
+    "height": 768,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 10,
+    "columns": 5,
+    "framesNonempty": 10,
+    "edgeBlack": true
+  },
+  {
+    "key": "cfx_jar_pop",
+    "passed": true,
+    "width": 1024,
+    "height": 512,
+    "background": "black",
+    "alphaCoverage": null,
+    "pairCanvasAligned": false,
+    "frameCount": 8,
+    "columns": 4,
+    "framesNonempty": 8,
+    "edgeBlack": true
+  }
+]
