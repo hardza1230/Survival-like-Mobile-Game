@@ -304,5 +304,95 @@
     "requestId": "SCcT6FevXhIUHPDEdQup",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Three little rounded pattering mochi steps scampering away with a small rustle of leaves. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Two gentle distinct garden wind-chime notes, soft and friendly, short decay. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "4"
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A small woven basket gently tipping a handful of fruit and crunchy sweets into soft cloth with a little warm sparkle. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Quick springy little plant unfurling with one warm rising bell glissando, playful. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "5"
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "A soft tiny rounded tap into a patch of loose garden soil, very short soft muffled puft. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "3"
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "output_format": "mp3_44100_128",
+    "body": {
+      "text": "Seamlessly continuous peaceful distant garden atmosphere, small soft birds, gentle leaves and a distant quiet stream. Steady sound floor start to end, no loud calls, no rise or fade. Original confectionery fantasy game sound. Rounded top end, no speech, no music, no imitation.",
+      "duration_seconds": 20.0,
+      "loop": true,
+      "prompt_influence": 0.62,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "requestId": null,
+    "credits": "110"
   }
 ]

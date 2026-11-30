@@ -1,0 +1,69 @@
+[
+  {
+    "key": "gd97_helpers",
+    "sources": [
+      {
+        "refs": [
+          "assets/art/menu_buttons/tile_dig.webp"
+        ],
+        "transparent": true,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Top-down three-quarter 2D icon art. Deliver exactly five equal columns by three equal rows of FIFTEEN distinctly different small non-playable plain round mochi helpers. Pure fully transparent canvas, no backing color, centered single silhouette per cell, ample transparent gutter inside every cell, all feet baseline at 87 percent inside its own square. No clothing or hair resembling a playable hero, no weapons, no background and no shadows on ground. Make accessories big and distinct at 32 pixels. Only give one held object per each helper. Draw exact row-major order: 1, berry coral mochi, cream baker band, candy bag. 2, cream bun mochi, lavender ear tufts, green whipped cream cup. 3, lilac dango mochi, white polka-dot scarf, carrying a wrapped gear gift box. 4, sky blue mochi, orange round cap, holding cream postcard envelope in both paws. 5, buttery gold mochi, auburn puff cap, sugar candy bag. 6, rose peach mochi, ear-like soft scallops, green whipped cream cup. 7, milky tofu ivory mochi, plum bandanna, wrapped gift box. 8, pear-pink mochi, white petal fringe, holding blank bright envelope. 9, ink-purple mochi with aqua pin, holding pale candy bag. 10, teal mochi, butter yellow tuft and tiny muted brick-red bow, holding green soft cream cup. 11, plum magenta mochi, muted orange bonnet, wrapped gift box. 12, chestnut brown mochi, cream swirl hat, holding a mint-cream postcard envelope. 13, peony peach mochi with lemon flower cap, holding candy bag. 14, warm honey ochre mochi with gentle lavender leaf wrap, green cream cup. 15, pistachio muted mint-green mochi with brown ear muff, wrapped gift box with orange tape. Do not draw the positions as numbers or text."
+      }
+    ]
+  },
+  {
+    "key": "gd97_cards",
+    "sources": [
+      {
+        "refs": [
+          "assets/incoming/storybook98/sb_p01.png",
+          "assets/art/mascot/ruby_talk_proud.webp"
+        ],
+        "transparent": false,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Make an exact equal four-cell 2×2 layout of FOUR independent landscape 3:2 rectangular illustrated postcards. Full-bleed scenes in each cell, no gaps or margins between cells, thin optional off-white inset across each scene only, no overlays or text. Each cell contains ONLY its assigned scene, no subjects spill into another cell. In reading order: 1, Ruby wearing her tiny pomegranate jewel and checked apron naps in a teacup beside a few soft wafers. 2, Grandma's closed old recipe tin, worn blue enamel, blank rose design, on kitchen shelves with little sugar cubes. 3, a parade of tiny charming sugar ants bearing candy chips through a warm garden path. 4, a berry patch under silver moonlight, berry leaves softly misted, dark lilac sky with a full moon. Reference costumes are used only for the character name in that specific cell. The first reference if a scene sets soft matte watercolor brushwork; do not copy its subjects."
+      },
+      {
+        "refs": [
+          "assets/incoming/storybook98/sb_p01.png",
+          "assets/character_cards/card_cocoa.webp"
+        ],
+        "transparent": false,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Make an exact equal four-cell 2×2 layout of FOUR independent landscape 3:2 rectangular illustrated postcards. Full-bleed scenes in each cell, no gaps or margins between cells, thin optional off-white inset across each scene only, no overlays or text. Each cell contains ONLY its assigned scene, no subjects spill into another cell. In reading order: 1, a copper kettle appears to sing as soft steam curls upward, without any glyphs or music notes. 2, frosting footprints like little whipped snow impressions in a sparkling sugar trail under cool light. 3, one of Mint's mint-green and silvery white mittens lying on powdered sugar snow beside fallen white flowers, no characters. 4, Cocoa's secret cozy training spot with burlap chocolate-bun punching bags, wood posts, a little Cocoa in chef beret and chocolate-cream clothes training from the reference. Reference costumes are used only for the character name in that specific cell. The first reference if a scene sets soft matte watercolor brushwork; do not copy its subjects."
+      },
+      {
+        "refs": [
+          "assets/incoming/storybook98/sb_p01.png",
+          "assets/character_cards/card_taro.webp",
+          "assets/character_cards/card_yuzu.webp",
+          "assets/character_cards/card_sesame.webp"
+        ],
+        "transparent": false,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Make an exact equal four-cell 2×2 layout of FOUR independent landscape 3:2 rectangular illustrated postcards. Full-bleed scenes in each cell, no gaps or margins between cells, thin optional off-white inset across each scene only, no overlays or text. Each cell contains ONLY its assigned scene, no subjects spill into another cell. In reading order: 1, Taro in lavender/cream cloak with lavender hair chases tiny gold fireflies beneath low orchard leaves at dusk. 2, Yuzu in golden yellow colors steers a tiny hollow lemon-shaped boat on a garden pond at warm daylight. 3, Sesame in charcoal and ivory with dark hair studies a little blank book by a real candle in a quiet nook; pages have no letters. 4, The first tiny new seed opens naturally with two petals above warm soil in enchanted golden dawn, no people. Reference costumes are used only for the character name in that specific cell. The first reference if a scene sets soft matte watercolor brushwork; do not copy its subjects."
+      }
+    ]
+  },
+  {
+    "key": "gd97_camp",
+    "sources": [
+      {
+        "refs": [
+          "assets/art/menu_buttons/tile_dig.webp"
+        ],
+        "transparent": true,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Four square icon cells in an extremely wide single horizontal row, exact four equal columns, independent transparent backgrounds and generous safe margins. Readable 3/4 view, each icon center aligned, no cast shadows. First three are Mochi Garden camp upgrade icons. First simple peach-brown wedge tent. Second same tent with a glowing warm lantern next to the doorway. Third small earth-toned wooden lodge with green shingle roof and bright plain tiny pennant. Fourth distinctly separate action icon consisting of one beautiful pink cherry blossom, a small tan garden spade and one bright leaf. Transparent canvas. No borders, no text, no numbers."
+      }
+    ]
+  },
+  {
+    "key": "tile_garden",
+    "sources": [
+      {
+        "refs": [
+          "assets/art/menu_buttons/tile_dig.webp"
+        ],
+        "transparent": true,
+        "prompt": "Cute pastel confectionery fantasy game art for Mochi Mayhem, warm soft light and glossy candy highlights, bright readable rounded forms, gentle dark tint outlines rather than harsh black. No typography, letters, numbers, glyphs, signature, watermarks or enumerations on the art. Four square icon cells in an extremely wide single horizontal row, exact four equal columns, independent transparent backgrounds and generous safe margins. Readable 3/4 view, each icon center aligned, no cast shadows. First three are Mochi Garden camp upgrade icons. First simple peach-brown wedge tent. Second same tent with a glowing warm lantern next to the doorway. Third small earth-toned wooden lodge with green shingle roof and bright plain tiny pennant. Fourth distinctly separate action icon consisting of one beautiful pink cherry blossom, a small tan garden spade and one bright leaf. Transparent canvas. No borders, no text, no numbers."
+      }
+    ]
+  }
+]

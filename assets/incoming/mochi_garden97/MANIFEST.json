@@ -1,0 +1,62 @@
+[
+  {
+    "key": "gd97_helpers",
+    "file": "gd97_helpers.png",
+    "bytes": 358188,
+    "sha256": "51ae856a8b912ee31b4259839830acca21fb5c847e75698847c77cf728316301",
+    "width": 640,
+    "height": 384,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 15,
+    "columns": 5,
+    "rows": 3,
+    "loop": false,
+    "background": "transparent"
+  },
+  {
+    "key": "gd97_cards",
+    "file": "gd97_cards.png",
+    "bytes": 2236765,
+    "sha256": "e5fbfb28cfdec16bb6fab74e4072caa7d690c980b539f2dee3c1909f15d2ee9a",
+    "width": 1536,
+    "height": 768,
+    "frameWidth": 384,
+    "frameHeight": 256,
+    "frameCount": 12,
+    "columns": 4,
+    "rows": 3,
+    "loop": false,
+    "background": "opaque"
+  },
+  {
+    "key": "gd97_camp",
+    "file": "gd97_camp.png",
+    "bytes": 64741,
+    "sha256": "e251c9b8221c872e171ac038296d707926332be886bdbe01d4788cfa1b934b98",
+    "width": 384,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 3,
+    "columns": 3,
+    "rows": 1,
+    "loop": false,
+    "background": "transparent"
+  },
+  {
+    "key": "tile_garden",
+    "file": "tile_garden.png",
+    "bytes": 23242,
+    "sha256": "46a68f0df197a2622eb590e96acd9c42676438b4dc0b4ff95733b37b013b8829",
+    "width": 128,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 1,
+    "columns": 1,
+    "rows": 1,
+    "loop": false,
+    "background": "transparent"
+  }
+]

@@ -196,5 +196,65 @@
     "peakDbtp": -5.9,
     "text": "Sesame! The sprout chose you!",
     "voiceId": "GVG9R2Ywg9D3iQVsW8Z6"
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "file": "sfx_a27_garden_send.mp3",
+    "duration": 609,
+    "durationMs": 609,
+    "bytes": 10910,
+    "sha256": "0691b3009dd04387491afa322bef22cf367ef0c799710db03befd02041150081",
+    "loop": false,
+    "peakDbtp": -14.28
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "file": "sfx_a27_garden_ready.mp3",
+    "duration": 595,
+    "durationMs": 595,
+    "bytes": 10492,
+    "sha256": "2d9699860d71113cc9d7fbdcfab41c010fe0af3c1e6a483ae7bcd7f98234314d",
+    "loop": false,
+    "peakDbtp": -14.35
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "file": "sfx_a27_garden_collect.mp3",
+    "duration": 431,
+    "durationMs": 431,
+    "bytes": 7984,
+    "sha256": "d8a6afa861a5ec3344ad77098cb7717af3807ea1f607c727b8931bd9b603f03c",
+    "loop": false,
+    "peakDbtp": -11.85
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "file": "sfx_a27_garden_levelup.mp3",
+    "duration": 572,
+    "durationMs": 572,
+    "bytes": 10074,
+    "sha256": "fe636ab473f91773e733923c6b1beb8b19759f7fd6da409886c044565172b093",
+    "loop": false,
+    "peakDbtp": -12.4
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "file": "sfx_a27_garden_plant.mp3",
+    "duration": 264,
+    "durationMs": 264,
+    "bytes": 5476,
+    "sha256": "68b88c134270f814d6387e43892623272192231bf9d18e0e42c825bfe865dbff",
+    "loop": false,
+    "peakDbtp": -15.16
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "file": "sfx_a27_garden_ambient.mp3",
+    "bytes": 321035,
+    "sha256": "378be3eb7e952380784626ca1bf730deaff9bf1caae04c976d8338a40f3b8230",
+    "duration": 20000,
+    "loop": true,
+    "loopStartMs": 0,
+    "loopEndMs": 20000
   }
 ]

@@ -1,6 +1,6 @@
 # A27 — ฉากเปิด cinematic · เลือกฮีโร่แรก · Mochi Garden · ปลดล็อกตัวช่วย · ใบสั่งเสียง
 
-สถานะ: 🟡 รอสั่ง · เขียน 30 พ.ย. 2026 · เจ้าของ: "เขียนใบสั่งที่เหลือทั้งหมด"
+สถานะ: 📦 ส่งส่วน A–C ครบ 24 ไฟล์ · รอผูกโค้ด · ส่วน D ยังเปิดอยู่ · เขียน 30 พ.ย. 2026 · เจ้าของ: "เขียนใบสั่งที่เหลือทั้งหมด"
 เครื่องมือ: **ElevenLabs เท่านั้น** (Sound Effects + เสียงพากย์ที่บันทึกไว้แล้ว) · ห้ามเสียงสร้างด้วยโค้ด · ห้ามสร้างเสียงพากย์ใหม่
 ส่งที่ `assets/incoming/audio_a27/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `duration` ms, `text` + `role` เฉพาะเสียงพูด), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 คู่กับ: `A24_STORY_DRAFT4_REVOICE.md` (เสียงเล่าเรื่องของฉากเปิด สั่งแยก)
@@ -67,3 +67,7 @@
 - C → `buildGarden()` และปุ่มส่ง/รับ/อัปเลเวล (src/22) · ambient เล่นตอนเข้า หยุดตอนออก
 - D → ตอนชนะ C1-2 ครั้งแรก (`Save.supportOpen()` เปลี่ยนเป็น true) เล่น unlock + vo_unlock · `supportAssist()` ครั้งแรกของเซฟเล่น vo_support_first (ตั้ง flag ใน Save)
 - เพิ่มเทสตรวจ key ในเกมตรง MANIFEST
+
+## ส่งมอบ
+- วันที่ 30 พ.ย. 2026 · ส่งส่วน A–C รวม 24 ไฟล์ที่ assets/incoming/audio_a27/ พร้อม MANIFEST, PROMPTS, QA_REPORT และ AUDITION
+- ส่วน D รอคำสั่งแยก

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "gd97_helpers",
+    "passed": true,
+    "aspectChecked": true,
+    "alphaChecked": true,
+    "tilesNonempty": 15,
+    "edgeMarginPx": 5
+  },
+  {
+    "key": "gd97_cards",
+    "passed": true,
+    "aspectChecked": true,
+    "alphaChecked": false,
+    "tilesNonempty": 12,
+    "edgeMarginPx": null
+  },
+  {
+    "key": "gd97_camp",
+    "passed": true,
+    "aspectChecked": true,
+    "alphaChecked": true,
+    "tilesNonempty": 3,
+    "edgeMarginPx": 5
+  },
+  {
+    "key": "tile_garden",
+    "passed": true,
+    "aspectChecked": true,
+    "alphaChecked": true,
+    "tilesNonempty": 1,
+    "edgeMarginPx": 5
+  }
+]

@@ -195,5 +195,70 @@
     "truePeak4xDbtp": -5.9,
     "leadingSilenceMs": 8.0,
     "trimmedFromMs": 105.4
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 609,
+    "durationMs": 609,
+    "maxMs": 800,
+    "truePeak4xDbtp": -14.28,
+    "leadingSilenceMs": 0.39,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 595,
+    "durationMs": 595,
+    "maxMs": 800,
+    "truePeak4xDbtp": -14.35,
+    "leadingSilenceMs": 0.11,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 431,
+    "durationMs": 431,
+    "maxMs": 1000,
+    "truePeak4xDbtp": -11.85,
+    "leadingSilenceMs": 2.18,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 572,
+    "durationMs": 572,
+    "maxMs": 1000,
+    "truePeak4xDbtp": -12.4,
+    "leadingSilenceMs": 0.39,
+    "trimmedFromMs": 0.0
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "passed": true,
+    "mp3Mono44100_128kbps": true,
+    "decodedMs": 264,
+    "durationMs": 264,
+    "maxMs": 600,
+    "truePeak4xDbtp": -15.16,
+    "leadingSilenceMs": 2.49,
+    "trimmedFromMs": 58.2
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "passed": true,
+    "decodedMs": 20000,
+    "loopSeamSampleJump": 0.001178,
+    "leadingSilenceMs": 0.0,
+    "truePeak4xDbtp": -4.7,
+    "integratedLUFS": -26.3,
+    "mp3Mono44100_128kbps": true
   }
 ]

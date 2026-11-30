@@ -1,6 +1,6 @@
 # 97 — Mochi Garden (ผู้ช่วยโมจิ · โปสการ์ด · แคมป์) · ใบสั่งงานอาร์ต
 
-สถานะ: 📝 รอส่ง · เขียน 27 พ.ย. 2026 · โค้ดพร้อมแล้ว v8.3.34 (ตอนนี้ใช้อีโมจิแทน)
+สถานะ: 📦 ส่งครบ 4 · รอผูกโค้ด · เขียน 27 พ.ย. 2026 · โค้ดพร้อมแล้ว v8.3.34 (ตอนนี้ใช้อีโมจิแทน)
 ส่งไฟล์ที่ `assets/incoming/mochi_garden97/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 สไตล์ตาม `00_STYLE_GUIDE.md` · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ**
 
@@ -46,3 +46,10 @@
 - B: `gardenCollect` แสดงการ์ดที่ได้ + เพิ่มหน้าอัลบั้มจากแถว "💌 Postcards" (เฟรม = index ใน `GARDEN_CARDS`)
 - C: ปุ่มแคมป์ใช้ `gd97_camp` (เลเวล 1–2 เฟรม 0 · 3–4 เฟรม 1 · 5 เฟรม 2) · `tile_garden` แทน `tile_dig` ใน Weave / Activities
 - ไม่มีภาพ = อีโมจิเดิม (fallback)
+
+## ส่งมอบ
+- วันที่ 30 พ.ย. 2026
+- ส่งครบ 4 ไฟล์ที่ assets/incoming/mochi_garden97/ พร้อม MANIFEST, PROMPTS และ QA_REPORT
+- ไฟล์ที่ขาด: ไม่มี
+
+หมายเหตุให้ฝั่งผูกภาพ: atlas เรียงตามเลขในใบสั่ง ช่อง 8–11 ได้แก่ Sakura, Nori, Yomo, Ume ตามลำดับ ตรวจ mapping ช่วงนี้กับ GARDEN_HELPERS ก่อนผูก
