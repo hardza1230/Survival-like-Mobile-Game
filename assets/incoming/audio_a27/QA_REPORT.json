@@ -134,67 +134,69 @@
     "key": "vo_a27_pick_momo",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 2260,
-    "durationMs": 2260,
+    "decodedMs": 2466,
+    "durationMs": 2466,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.86,
+    "truePeak4xDbtp": -6.02,
     "leadingSilenceMs": 8.0,
-    "trimmedFromMs": 560.2
+    "trimmedFromMs": 58.3,
+    "postTempo": 1.059
   },
   {
     "key": "vo_a27_pick_mint",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 2103,
-    "durationMs": 2103,
+    "decodedMs": 2200,
+    "durationMs": 2200,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.91,
-    "leadingSilenceMs": 1.25,
-    "trimmedFromMs": 0.0
+    "truePeak4xDbtp": -5.82,
+    "leadingSilenceMs": 8.03,
+    "trimmedFromMs": 34.2
   },
   {
     "key": "vo_a27_pick_cocoa",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 2084,
-    "durationMs": 2084,
+    "decodedMs": 2364,
+    "durationMs": 2364,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.87,
+    "truePeak4xDbtp": -5.93,
     "leadingSilenceMs": 8.0,
-    "trimmedFromMs": 183.1
+    "trimmedFromMs": 28.8
   },
   {
     "key": "vo_a27_pick_taro",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 2021,
-    "durationMs": 2021,
+    "decodedMs": 2388,
+    "durationMs": 2388,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.89,
-    "leadingSilenceMs": 33.63,
-    "trimmedFromMs": 64.6
+    "truePeak4xDbtp": -5.87,
+    "leadingSilenceMs": 8.0,
+    "trimmedFromMs": 24.5
   },
   {
     "key": "vo_a27_pick_yuzu",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 1888,
-    "durationMs": 1888,
+    "decodedMs": 2382,
+    "durationMs": 2382,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.86,
-    "leadingSilenceMs": 8.0,
-    "trimmedFromMs": 108.8
+    "truePeak4xDbtp": -5.88,
+    "leadingSilenceMs": 8.16,
+    "trimmedFromMs": 47.1
   },
   {
     "key": "vo_a27_pick_sesame",
     "passed": true,
     "mp3Mono44100_128kbps": true,
-    "decodedMs": 2012,
-    "durationMs": 2012,
+    "decodedMs": 2469,
+    "durationMs": 2469,
     "maxMs": 2500,
-    "truePeak4xDbtp": -5.9,
-    "leadingSilenceMs": 8.0,
-    "trimmedFromMs": 105.4
+    "truePeak4xDbtp": -5.97,
+    "leadingSilenceMs": 7.89,
+    "trimmedFromMs": 30.7,
+    "postTempo": 1.024
   },
   {
     "key": "sfx_a27_garden_send",

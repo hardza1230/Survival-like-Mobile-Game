@@ -186,17 +186,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Strawberry! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "mXxgP70xa9pzIx5RcySH",
+    "requestId": "Md5CEmOnTLKTKhn3bDep",
     "credits": "7",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },
@@ -207,17 +203,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Mint! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "v1LNG8iRRGv8n38ua0te",
+    "requestId": "OWGdD4qy09zARufiLMVy",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },
@@ -228,17 +220,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Cocoa! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "gi7FyL6vETSc2MxC6qpX",
+    "requestId": "3j4D5HWLk5IrOFgTjJvA",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },
@@ -249,17 +237,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Taro! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "ndy2SGJtWihId5xOL14Q",
+    "requestId": "JRWKJzOzOUF7xzyYznvb",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },
@@ -270,17 +254,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Yuzu! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "hemrMvUrhxOlIL54FWHg",
+    "requestId": "khtyIhv2Br3ai5uTdUjz",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },
@@ -291,17 +271,13 @@
     "output_format": "mp3_44100_128",
     "body": {
       "text": "Sesame! The sprout chose you!",
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "apply_text_normalization": "off",
       "voice_settings": {
-        "stability": 0.49,
-        "similarity_boost": 0.84,
-        "style": 0.17,
-        "speed": 1.1,
-        "use_speaker_boost": true
+        "stability": 0.5
       }
     },
-    "requestId": "SCcT6FevXhIUHPDEdQup",
+    "requestId": "q9GywRKQe6DB2IeqI8BH",
     "credits": "6",
     "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
   },

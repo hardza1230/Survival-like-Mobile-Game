@@ -1,3 +1,7 @@
+# Current checkpoint — Eleven v4 voices (2026-11-30)
+
+Updated the 26 A24 voice sources and 6 A27 first-hero selection voice sources with ElevenLabs TTS model eleven_v4 on the v8.3.59 deploy base. Every voice keeps its existing voice ID and exact script. Manifest, prompt log and QA use the new files and durations. Regenerated only speech; original SFX records and hashes were verified. Source-audio QA and the voice/delivery integration tests passed. For the next game release, re-pack the affected voice keys to 48 kbps mono, update their A07_CATALOG durations from the incoming manifests and rebuild game.js. The v8.3.59 runtime still uses the previous takes.
+
 # Current checkpoint — Portrait-only layout and Chapter 1 arrivals
 
 Released both changes as v8.3.7 at a4f04d70. Pages run 45768706091 and Android run 45768706094 passed. Verified the published version and game code. All 263 package checks and 12 browser checks passed. Shipped build size is 188.3 MB. The game computes a portrait viewport on wide and square touch, native and desktop windows. The canvas and loader share the same portrait frame. Android and the PWA already declare portrait. Existing touch rotation prompt continues to pause play while sideways.

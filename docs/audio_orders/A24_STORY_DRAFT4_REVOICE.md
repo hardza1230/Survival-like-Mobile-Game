@@ -1,6 +1,6 @@
 # A24 — Ruby เสียงพากย์ใหม่: เรื่องร่าง 4 "Seedbearers" · ใบสั่งเสียง
 
-สถานะ: ✅ ผูกแล้ว v8.3.59 (scripts/pack-audio-a24-a26-a27.py) · รอ QA มือถือ
+สถานะ: 📦 ส่งต้นฉบับ Eleven v4 ครบ 26 ไฟล์ · รอแพ็กแทนเสียงที่ใช้ใน v8.3.59
 เครื่องมือ: **ElevenLabs TTS** ใช้ **เสียง Ruby เดิมของ A07** (voice ID ใน `assets/incoming/audio_voice_acting/VOICES.json` key `ruby`) · ห้ามสร้างเสียงใหม่ · ห้ามใช้เสียงสร้างด้วยโค้ด
 เรื่อง: `docs/STORY_CANON.md` (ร่าง 4)
 
