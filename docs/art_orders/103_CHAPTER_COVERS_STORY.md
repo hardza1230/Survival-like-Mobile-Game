@@ -1,6 +1,6 @@
 # 103 — ปกบท 1–3 + ภาพเปิดบอส C1-5 (ไม่มีฮีโร่) · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 30 พ.ย. 2026 · ชุดเดียวกับใบ 101/102
+สถานะ: 📦 ส่งครบ 4 · รอผูกโค้ด · เขียน 30 พ.ย. 2026 · ชุดเดียวกับใบ 101/102
 เครื่องมือ: **Codex + imagegen** · STYLE LOCK ใบ 98 ข้อ 1 + style reference `assets/incoming/storybook98/sb_p01.png`
 ส่งไฟล์ที่ `assets/incoming/covers103/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `width`, `height`, `replaces`), `PROMPTS.json`, `QA_REPORT.json`
 **ห้ามตัวหนังสือ · ห้ามฮีโร่ที่เล่นได้ · Seedbearers = เงาคนย้อนแสงสีทองไม่มีหน้า**
@@ -37,4 +37,6 @@
 - โค้ดเก่า `playStoryPanel('story_intro_fall', … 'Fall Below the Kitchen')` (src/25) = เรื่องเก่า Strawberry ตกครัว ที่เจ้าของสั่งเอาออกแล้ว · ตอนนี้ไม่เล่นเพราะบทเปิดใหม่ตั้ง `storyIntroSeen` ให้ แต่ควรลบทิ้งตอนผูกใบนี้
 
 ## ส่งมอบ
-(ฝั่งอาร์ตกรอกตอนส่ง)
+- วันที่ 30 พ.ย. 2026
+- ส่งครบ 4 ไฟล์ที่ assets/incoming/covers103/ พร้อม MANIFEST, PROMPTS และ QA_REPORT
+- ไฟล์ที่ขาด: ไม่มี

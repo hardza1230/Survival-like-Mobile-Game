@@ -1,0 +1,38 @@
+[
+  {
+    "key": "cover103_ch1",
+    "file": "cover103_ch1.png",
+    "bytes": 1538151,
+    "sha256": "b485743cdcdbe364e3e678019bc016882272e68a9d5cf8e3d7ae2e07a314833d",
+    "width": 1152,
+    "height": 768,
+    "replaces": "chapter1_cover"
+  },
+  {
+    "key": "cover103_ch2",
+    "file": "cover103_ch2.png",
+    "bytes": 1630040,
+    "sha256": "0b6453259dd685af18fcf3c0b69d4b93f6213352228c3d47bc43f4f591180624",
+    "width": 1152,
+    "height": 768,
+    "replaces": "chapter2_cover"
+  },
+  {
+    "key": "cover103_ch3",
+    "file": "cover103_ch3.png",
+    "bytes": 1607763,
+    "sha256": "5d6d77a4ed71be0a11889cbffbc4ffd9f2202ca0766ea528244ea93ac1666ea2",
+    "width": 1152,
+    "height": 768,
+    "replaces": "chapter3_cover"
+  },
+  {
+    "key": "story103_hunger_mouth",
+    "file": "story103_hunger_mouth.png",
+    "bytes": 1665692,
+    "sha256": "47ffd8754d9f51ace61f919984d709ae5d3cea048d0be04ee89e46d983918fe0",
+    "width": 1152,
+    "height": 768,
+    "replaces": "story_final_hunger"
+  }
+]

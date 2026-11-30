@@ -1,0 +1,34 @@
+[
+  {
+    "key": "cover103_ch1",
+    "passed": true,
+    "size": "1152x768",
+    "background": "opaque",
+    "noText": true,
+    "playableHeroCount": 0
+  },
+  {
+    "key": "cover103_ch2",
+    "passed": true,
+    "size": "1152x768",
+    "background": "opaque",
+    "noText": true,
+    "playableHeroCount": 0
+  },
+  {
+    "key": "cover103_ch3",
+    "passed": true,
+    "size": "1152x768",
+    "background": "opaque",
+    "noText": true,
+    "playableHeroCount": 0
+  },
+  {
+    "key": "story103_hunger_mouth",
+    "passed": true,
+    "size": "1152x768",
+    "background": "opaque",
+    "noText": true,
+    "playableHeroCount": 0
+  }
+]

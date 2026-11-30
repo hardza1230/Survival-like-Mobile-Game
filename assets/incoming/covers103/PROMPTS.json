@@ -1,0 +1,45 @@
+[
+  {
+    "key": "cover103_ch1",
+    "tool": "ImageGen",
+    "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame Beneath the royal kitchen, an inviting maze of burnished copper pipes and old blank jam jars, a gigantic oven glowing red in the distance. In the middle floats Ruby, the round pomegranate jam sprite with tiny ruby gem on her head and checked apron, gently holding the radiant pink heart-shaped Heart Seed. Behind Ruby are two or three faceless generic humanoid Seedbearers, backlit golden silhouettes only. Warm orange and gold cinematic light. Final canvas override: landscape 3:2 wide centered composition for a chapter-cover card. Keep the lower 22 percent subdued and simple for the game's overlay, no story-critical detail there. Keep the centerpiece in the center crop. Keep the same recognizable character design as references where present. No playable heroes anywhere. Neither text nor readable markings on any objects. The first reference is the style benchmark.",
+    "references": [
+      "assets/incoming/storybook98/sb_p01.png",
+      "assets/art/mascot/ruby_talk_proud.webp",
+      "assets/art/story/cs_pup_seed_wake.webp",
+      "assets/incoming/scrollstory99/ss_p10_silhouettes.png"
+    ]
+  },
+  {
+    "key": "cover103_ch2",
+    "tool": "ImageGen",
+    "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame An underground fermenting garden with giant mint green and violet luminous mushrooms, hanging foliage and warm glowing honeycomb nests. The wounded black-violet Hunger root with a few faint crimson fissures snakes away into the depths. Lower left just above the quiet bottom strip, tiny Ruby with her pomegranate jewel and apron, and one faceless golden backlit humanoid silhouette, look along the root toward the distant grove. Final canvas override: landscape 3:2 wide centered composition for a chapter-cover card. Keep the lower 22 percent subdued and simple for the game's overlay, no story-critical detail there. Keep the centerpiece in the center crop. Keep the same recognizable character design as references where present. No playable heroes anywhere. Neither text nor readable markings on any objects. The first reference is the style benchmark.",
+    "references": [
+      "assets/incoming/storybook98/sb_p01.png",
+      "assets/art/mascot/ruby_talk_proud.webp",
+      "assets/incoming/scrollstory99/ss_p10_silhouettes.png",
+      "assets/incoming/scrollstory99/ss_p07_roots.png"
+    ]
+  },
+  {
+    "key": "cover103_ch3",
+    "tool": "ImageGen",
+    "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame Pale grey seed fields under a muted dawn, a winding path climbs a far hill crowned by the giant First Tree, with black roots creeping up its trunk. From behind, small floating Ruby leads three or four faceless plain golden backlit human silhouettes along the middle of the winding path; no costume, features, distinct hair or weapons. Faint warm hope around the distant treetop. Final canvas override: landscape 3:2 wide centered composition for a chapter-cover card. Keep the lower 22 percent subdued and simple for the game's overlay, no story-critical detail there. Keep the centerpiece in the center crop. Keep the same recognizable character design as references where present. No playable heroes anywhere. Neither text nor readable markings on any objects. The first reference is the style benchmark.",
+    "references": [
+      "assets/incoming/storybook98/sb_p01.png",
+      "assets/art/mascot/ruby_talk_proud.webp",
+      "assets/incoming/scrollstory99/ss_p10_silhouettes.png",
+      "assets/incoming/scrollstory99/ss_p07_roots.png"
+    ]
+  },
+  {
+    "key": "story103_hunger_mouth",
+    "tool": "ImageGen",
+    "prompt": "Children's fairy-tale picture book illustration, hand-painted gouache and soft watercolor on warm cream paper, visible paper grain and gentle brush texture, soft painterly edges (no hard black outlines), warm storybook lighting with a glowing golden key light, cozy pastel confectionery fantasy world of Mochitopia where everything is made of sweets, mochi and fruit, rounded cute shapes, rich but soft colors, gentle depth with atmospheric haze, whimsical and heartwarming like a classic bedtime storybook, full-bleed illustration, portrait 3:4, the bottom 15% of the image is calm and simple (soft ground or haze, no important details), no text, no letters, no numbers, no signature, no watermark, no border, no frame First-person view looking up at a giant oven mouth in ruined royal kitchens becoming the mouth of The Hunger. Burnt-sugar teeth like jagged toffee, three to six glowing red-pink eyes around the mouth, curling black-violet roots thrusting out, delicate ribbon strands of stolen flavors get pulled inward. Child-friendly unsettling fairy-tale menace. Absolutely no characters or people in this image. Final canvas override: landscape 3:2 wide centered composition for a chapter-cover card. Keep the lower 22 percent subdued and simple for the game's overlay, no story-critical detail there. Keep the centerpiece in the center crop. Keep the same recognizable character design as references where present. No playable heroes anywhere. Neither text nor readable markings on any objects. The first reference is the style benchmark.",
+    "references": [
+      "assets/incoming/storybook98/sb_p01.png",
+      "assets/incoming/scrollstory99/ss_p06_hunger.png",
+      "assets/incoming/scrollstory99/ss_p07_roots.png"
+    ]
+  }
+]
