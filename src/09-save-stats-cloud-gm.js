@@ -317,6 +317,7 @@ const Save = {
   garden(){ const d=this.data; if(!d.garden||typeof d.garden!=='object')d.garden={trips:{},camp:{},help:{},slots:{},cards:[]}; const g=d.garden; for(const k of ['trips','camp','help','slots'])if(!g[k]||typeof g[k]!=='object')g[k]={}; if(!Array.isArray(g.cards))g.cards=[]; return g; },   /* v8.3.34 Mochi Garden */
   gardenMigrate(){ const d=this.data; if(d.gardenMig1)return; d.gardenMig1=1; const e=d.exp; if(e&&e.crumbs>0){ d.sugar=clampSugar((d.sugar||0)+Math.floor(e.crumbs)); e.crumbs=0; } this.save(); },   /* v8.3.34 Crumbs → Sugar 1:1 */
   supportOpen(){ return typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&(!!(this.data.stageMastery||{})[SUPPORT_UNLOCK_STAGE]||(this.data.unlockedStage|0)>SUPPORT_UNLOCK_STAGE); },   // v8.3.54 ตัวช่วยเปิดหลังชนะ C1-2
+  supportUq(id){ const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[id])||[]; const w=(this.data.supportUq||{})[id]; return L.find(u=>u.id===w)||L[0]||null; },   /* v8.3.63 แบบ Unique ที่ตัวช่วยใช้ */
   supportHero(main){ const d=this.data,id=d.support,m=main||d.character; if(!this.supportOpen()||!id||id===m||!CHARACTERS[id]||!SUPPORT_KIT[id])return null; if(typeof heroRevealed==='function'&&!heroRevealed(id))return null; return id; },
   gardenHelpersOwned(){ const n=Math.min(GARDEN_HELPERS.length,typeof storyCleared==='function'?storyCleared():0); return GARDEN_HELPERS.slice(0,n); },
   gardenTripLeft(z){ const t=this.garden().trips[z]; if(!t)return null; const now=Date.now(); if(now<t.start)t.start=now; return Math.max(0,t.start+t.h*3600e3-now); },
