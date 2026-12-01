@@ -1,6 +1,6 @@
 # A17 — เพลงประจำภารกิจใหญ่ · ใบสั่งเสียง
 
-สถานะ: 📦 ส่งแล้ว รอผูก · 19 พ.ย. 2026
+สถานะ: 🟢 ผูกแล้ว v8.2.25 (ตาม docs/STATUS.md) · รอ QA มือถือ
 ส่งที่ `assets/incoming/audio_a17/` พร้อม `MANIFEST.json` (key, file, bytes, sha256, duration_ms, bpm, loop_start_ms, loop_end_ms)
 เครื่องมือ: **ElevenLabs Music** (เหมือนเพลงด่านชุด `bgm/elevenlabs_campaign/`) · ห้ามใช้เสียงสร้างด้วยโค้ด/Runway · กติการ่วมดู `A00_README.md`
 

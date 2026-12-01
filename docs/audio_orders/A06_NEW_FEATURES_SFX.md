@@ -1,6 +1,6 @@
 # A06 — เสียงฟีเจอร์ใหม่ v8.0.85–v8.0.90 (Forge สุ่ม mod · Merge Mythic/Ancient/Divine · Relic Synergy · สถานะติดตัว · Yuzu วิวัฒนาการ · Taro Sentry · Login 30 วัน · Depths) · ใบสั่งเสียง ElevenLabs
 
-สถานะ: 🟢 ส่งครบ 28 เสียงตามตาราง · รอผูกโค้ด · เขียน 1 พ.ย. 2026 · ส่งที่ `assets/incoming/audio_new_features/` → runtime `assets/audio/new_features/`
+สถานะ: 🟢 ผูกแล้ว v8.0.91 (ตาม A00_README) · รอ QA มือถือ
 ทำด้วย **ElevenLabs Sound Effects** โดยตรงตามคำสั่งเจ้าของ (ห้ามเสียงสร้างด้วยโค้ด/Runway แทน) · กติการ่วมดู `A00_README.md` ทุกข้อ · ทั้งหมดเป็น SFX mono · **ไม่มีเสียงพูด เนื้อร้อง หรือเสียงคน**
 
 ## ตอนนี้เป็นยังไง (ตรวจจากโค้ด v8.0.90)

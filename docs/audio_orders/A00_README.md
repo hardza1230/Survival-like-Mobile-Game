@@ -27,6 +27,11 @@
 | `A20_RUBY_STAGE_ENTRY.md` | ม่านเข้าด่าน: SFX 7 (ม่าน/เดินทาง/สติงเกอร์ 3 บท + บอส) + Ruby แนะนำด่าน 15 + เล่นซ้ำ 4 | 26 | ✅ ผูกแล้ว v8.2.84 (ส่งครบ 26) · รอ QA มือถือ |
 | `A22_BOSS_TWISTS_ROOT_RIFT.md` | ลูกเล่นบอส 5 + รอด · Crown Root (มุด/เตือน/พุ่ง/หินแตก/Perfect/combo/ตีหัว/ระเบิด) · Seed Rift เหตุการณ์ 4 · Ruby 8 | 28 | 🟢 ผูกแล้ว v8.2.87 · รอฟังบนมือถือ |
 | `A23_LIVING_BATTLEFIELD.md` | Combat Patterns, side events, 15 stage ambiences, monster families, saved hero/Ruby/companion reactions and boss room ambience | 264 | 🟢 ผูก 222 ใน v8.3.5 · อีก 42 เป็นคลังสำรอง · รอฟังบนมือถือ |
+| `A24_STORY_DRAFT4_REVOICE.md` | Ruby เล่าเรื่องร่าง 4 (บทเปิด + คอมิก C1–C3 + ตอนจบ) | 26 | ✅ ผูก v8.3.59 · v4 แทน v8.3.60 · 9 ไฟล์เร่งเกิน → อัดใหม่ใน A28 |
+| `A25_SUPPORT_CARDS_SIDE.md` | ตัวช่วย Support เรียก/ปล่อย + เสียงพูด 6 · การ์ดอันตราย · ping ภารกิจรอง | — | ✅ ผูก v8.3.57 · รอฟังบนมือถือ |
+| `A26_TARO_BASIC_ZAP.md` | Taro ตีปกติ ไฟฟ้า | — | ✅ ผูก v8.3.59 · รอฟังบนมือถือ |
+| `A27_OPENING_PICK_GARDEN_SUPPORT.md` | ฉากเปิด cinematic 9 · เลือกฮีโร่แรก 9 · Mochi Garden 6 · ปลดล็อกตัวช่วย 3 | 27 | 🟡 A–C ผูก v8.3.59 · **D 3 ไฟล์ยังไม่ส่ง** |
+| `A28_SUPPORT_MOVES_REVOICE.md` | ท่าตัวช่วย กระโดด/ลง/cut-in/ร่าย/ออก 5 · อัดเสียงเล่าเรื่องใหม่ความเร็วปกติ 10 | 15 | 🟡 รอเสียง (1 ธ.ค.) |
 
 | `A21_COMBAT_ATTACK_IMPACTS.md` | เสียงโจมตีประจำฮีโร่ 45 + เสียงกระทบวัสดุ/คริติคอล 24 · variations | 69 | ✅ ผูกแล้ว v8.2.85 · รอฟังบนมือถือ |
 

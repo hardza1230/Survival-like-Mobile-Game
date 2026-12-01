@@ -1,6 +1,6 @@
 # 86 — ภาพหน้าการ์ดภารกิจ (แจกการ์ดก่อนเริ่มด่าน + หน้า Missions ใน Recipe Book) · ใบสั่งงานอาร์ต
 
-สถานะ: 📦 ส่งแล้ว รอผูก · 19 พ.ย. 2026
+สถานะ: 🟢 ผูกแล้ว v8.2.24 (ตาม docs/STATUS.md) · รอ QA มือถือ
 ส่งไฟล์ที่ `assets/incoming/mission_cards86/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 สไตล์ตาม `00_STYLE_GUIDE.md` · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ**
 

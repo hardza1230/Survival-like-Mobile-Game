@@ -1,6 +1,6 @@
 # A16 — Ruby เสียงพากย์ภารกิจที่เปลี่ยน (v8.2.16–8.2.22) + เสียงประกอบใหม่ · ใบสั่งเสียง
 
-สถานะ: 📦 ส่งแล้ว รอผูก · 19 พ.ย. 2026
+สถานะ: 🟢 ผูกแล้ว v8.2.24 (ตาม docs/STATUS.md) · รอ QA มือถือ
 ส่งที่ `assets/incoming/audio_a16/` พร้อม `MANIFEST.json` (key, file, text (เฉพาะเสียงพูด), bytes, sha256, duration_ms)
 เครื่องมือ: **ElevenLabs** · เสียงพูดใช้ **เสียง Ruby เดิมของ A07** (voice ID ใน `assets/incoming/audio_voice_acting/VOICES.json` key `ruby`) · SFX ใช้ ElevenLabs Sound Effects · ห้ามใช้เสียงสร้างด้วยโค้ด/Runway
 
