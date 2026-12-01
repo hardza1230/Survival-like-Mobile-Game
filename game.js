@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.61';
+const GAME_VERSION = '8.3.62';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -241,6 +241,7 @@ const SUPPORT_KIT={
   yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 const CHANGELOG = [
+  {v:'8.3.62',date:'2026-12-01',title:'Opening panel 1 narration',items:['Ruby now narrates the first panel of the opening']},
   {v:'8.3.61',date:'2026-11-30',title:'Story voices no longer cut off',items:['Story narration is no longer cut off between panels']},
   {v:'8.3.60',date:'2026-11-30',title:'Re-voiced story narration',items:['Ruby’s story narration and first-hero lines were re-recorded']},
   {v:'8.3.59',date:'2026-11-30',title:'New story scenes, narration, covers, Mochi Garden art and sounds',items:['Every story scene is now a full-screen painted cinematic, with Ruby narrating','New chapter covers and a hero-free ending with a feast','Ruby names your first hero','Mochi Garden helper faces, postcards and sounds','New Taro lightning sounds']},
@@ -9986,7 +9987,7 @@ const MOTION_COMICS={
   s00:{title:'LONG AGO',cine:true,book:true,scrollLayers:true,cineFull:true,
     /* v8.3.49 เจ้าของ: ต้นแบบ scrollytelling (ภาพ sb_ ใบ 98 ครบ = เล่นแบบนี้ · ไม่ครบ = หนังสือ/cine เดิม) · r = สัดส่วนสูง/กว้างของช่อง · cap = กล่องบรรยาย (capB = มุมล่างขวา) · bub = [ชื่อ, คำ, l/r/c, y] · sfx = [คำ, x, y, สี] · act = hold/swipe · buzz = สั่น (ms) */
     scroll:[
-      {img:'sb_p01',r:.72,tone:0xffe2a8,focus:[360,560,1.22],ly:[['ss_p01_bg',.05],['ss_p01_mid',.1,'fade'],['ss_p01_chr',.16,'rise'],['ss_p01_fg',.24,'rise']],cap:'Long ago, Mochitopia was a kingdom of people.'},
+      {img:'sb_p01',vo:'vo_story_s00_1',r:.72,tone:0xffe2a8,focus:[360,560,1.22],ly:[['ss_p01_bg',.05],['ss_p01_mid',.1,'fade'],['ss_p01_chr',.16,'rise'],['ss_p01_fg',.24,'rise']],cap:'Long ago, Mochitopia was a kingdom of people.'},
       {img:'sb_p02',vo:'vo_story_s00_2',r:1.05,tone:0xe8f0ff,focus:[430,330,1.32],ly:[['ss_p02_bg',.05],['ss_p02_mid',.1,'fade'],['ss_p02_chr',.16,'rise']],fx:[['cs_fx_seed_glow',440,250,1.1,'show',900,true]],cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
       {img:'sb_p03a',vo:'vo_story_s00_3',imgB:'sb_p03b',r:.9,tone:0xb48cff,focus:[330,500,1.2],ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
       {img:'sb_p03b',r:.5,tone:0xb48cff,focus:[330,500,1.1],ly:[['ss_p03_bg',.05],['ss_p03_mochi',.14,'grow']],cap:'In one night, everyone became mochi.',capB:true},

@@ -5165,3 +5165,7 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - **Art 103 (4)**: chapter covers 1–3 and the C1-5 boss panel overwrite the old files (same keys) · panel title → "HUNGER’S MOUTH" · old "Strawberry falls" panel removed.
 - **Art 97 (4)**: Garden helper faces, camp icon, postcard pop-up + album (tap “Postcards”), Garden tile. Helper names 8–11 reordered to match the delivered atlas (same traits per slot, saves unchanged).
 - App size 188.8 MB (limit 190). Test: `tests/deliveries-8359.test.cjs`.
+
+# Delivery: v8.3.60 — Re-voiced story narration (Eleven v4)
+
+- Owner re-recorded 32 lines with Eleven v4 (same voices and scripts): A24 story (26) + A27 Ruby first-hero lines (6). Re-packed with `scripts/pack-audio-a24-a26-a27.py` (48k mono) over the same files; `A07_CATALOG` durations updated (31 changed, texts unchanged) so the cinematic waits for each line correctly.
