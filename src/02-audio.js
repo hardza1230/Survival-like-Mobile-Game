@@ -32,12 +32,14 @@ const Sfx = {
     if(!this._ok('a23_'+family.replace(/_(?:spawn|attack|hurt|death)$/,''),gap))return true;
     const choices=keys.filter(k=>k!==last[family]);const key=(choices.length?choices:keys)[Math.floor(Math.random()*(choices.length||keys.length))];last[family]=key;return this.playFile(key,vol,1);
   },
+  NO_PITCH_RE:/(levelup|legend|victory|defeat|clear|unlock|reveal|ready|_win|fanfare|chime|bell|stinger|jingle|chest|reward|_end$|cine_|pick_|garden_|sup_call|side_ping|side_found|card_start|card_danger|ui_|menu|^vo_)/,
+  noPitch(key){ return this.NO_PITCH_RE.test(key||''); },
   playFile(key, vol=0.5, rate){
     if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_ricochet':null)):null; if(fam){ const v=this.a21Pick(fam); if(v){ key=v; rate=1; } } }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
     try{const g=window.__g; if(g&&g.cache&&g.cache.audio&&g.cache.audio.exists(key)){
       const now=performance.now(); this._live=this._live.filter(x=>x.end>now);
       const uq=key.startsWith('sfx_uq_')||key.startsWith('sfx_punch')||key.startsWith('sfx_cocoa_');   /* v7.6.3 หมัด Cocoa ถี่สุด เคยโดนเพดานรวมตัดเงียบตอนชุลมุน */ if((!uq&&this._live.length>=10)||this._live.filter(x=>x.k===key).length>=3)return true;   // v6.82.1 Unique ไม่โดนตัดจากเพดานเสียงรวม   // จำกัดเสียงซ้อน กันเสียงแตกตอนมอนตายเป็นฝูง (true = ไม่ fallback ไป synth)
-      const r=rate||(0.92+Math.random()*0.16);   // สุ่มระดับเสียง ±8% ไม่ให้ซ้ำแบบหุ่นยนต์
+      const r=rate||(this.noPitch(key)?1:(0.92+Math.random()*0.16));   /* v8.3.64 เจ้าของ: กระดิ่ง/เพลงสั้น/สติงเกอร์ ไม่สุ่ม pitch (เสียงตี/ยิงยังสุ่ม) */   // สุ่มระดับเสียง ±8% ไม่ให้ซ้ำแบบหุ่นยนต์
       const snd=g.sound.add(key,{volume:Math.min(uq?0.6:0.42,vol*(uq?0.85:0.68))*this.sv,rate:r}); snd.once('complete',()=>{try{snd.destroy();}catch(e){}}); snd.play();
       this._live.push({k:key,end:now+Math.min(1500,((snd.duration||0.4)*1000)/r)}); return true;}}catch(e){}
     return false;

@@ -8,8 +8,9 @@
 | # | ใบ | งาน | จำนวน | เครื่องมือ | ส่งที่ | สถานะ |
 |---|---|---|---|---|---|---|
 | 1 | อาร์ต 104 | ตัวช่วย Support: ภาพ cut-in 6 · ท่ากระโดด/ร่าย/ปล่อย 12 เฟรม × 6 · ฝุ่นลงพื้น 1 | 13 | Codex + imagegen | `assets/incoming/support104/` | 🟡 รออาร์ต |
-| 2 | เสียง A28 | ท่าตัวช่วย 5 SFX · อัดเสียงเล่าเรื่องใหม่ไม่เร่ง 10 (รวม `vo_story_s00_1`) | 15 | ElevenLabs SFX + TTS v4 | `assets/incoming/audio_a28/` | 🟡 รอเสียง |
-| 3 | เสียง A27 ส่วน D | ปลดล็อกตัวช่วย: SFX 1 + Ruby 2 บท | 3 | ElevenLabs SFX + TTS (Ruby A07) | `assets/incoming/audio_a27/` | 🟡 รอเสียง |
+| 2 | เสียง A28 | ท่าตัวช่วย 5 SFX · อัดเสียงเล่าเรื่องใหม่ไม่เร่ง 10 (รวม `vo_story_s00_1`) · วงล้อ 3 + Escort 1 | 19 | ElevenLabs SFX + TTS v4 | `assets/incoming/audio_a28/` | 🟡 รอเสียง |
+| 3 | เสียง A29 | ทำซ้ำ SFX A25/A26/A27 ตามกติกาใหม่ (คีย์เดิม · 3 take) | 41 | ElevenLabs SFX | `assets/incoming/audio_a29/` | 🟡 รอเสียง |
+| 4 | เสียง A27 ส่วน D | ปลดล็อกตัวช่วย: SFX 1 + Ruby 2 บท | 3 | ElevenLabs SFX + TTS (Ruby A07) | `assets/incoming/audio_a27/` | 🟡 รอเสียง |
 
 ## ส่งและผูกเข้าเกมแล้ว (ไม่ต้องทำซ้ำ)
 - ใบ 97 · 101 · 102 · 103 + เสียง A24 · A26 · A27 ส่วน A–C (v8.3.59–60) · ใบ 100 + A25 (v8.3.57) · รอ QA มือถือ
@@ -23,6 +24,7 @@
 - ตารางสถานะเต็ม: `docs/art_orders/README.md` · `docs/audio_orders/A00_README.md`
 
 ## หมายเหตุ
+- **เสียงทุกใบใช้กติการ่วมใหม่ 1 ธ.ค.** (`docs/audio_orders/A00_README.md`): ElevenLabs เท่านั้น · สร้าง ≥ 0.5 วิ ห้ามตัดท้าย · SFX −16 LUFS ±2 · 3 take ต่อเสียง · ห้าม "Rounded top end" · เสียงพูดห้ามเร่ง
 - ห้ามเสียงสร้างด้วยโค้ด/Runway (เจ้าของสั่ง) · ห้ามตัวหนังสือในภาพ
 - เสียงพากย์ Ruby ใช้ voice ID เดิมของ A07 เสมอ
 - **69:** เจ้าของ 10 พ.ย.: ปีก/ฮาโล/วง เลิกขายแยก → สกินเต็มตัว · ขายแยกเหลือ pet/trail/dash/pop

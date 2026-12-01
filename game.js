@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.63';
+const GAME_VERSION = '8.3.64';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -248,6 +248,7 @@ const SUPPORT_UQ={momo:[{id:'berryRebound',name:'Strawberry Rebound',em:'🍓',s
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1000,SUPPORT_CUTIN_SLOW_MS=500;
 const CHANGELOG = [
+  {v:'8.3.64',date:'2026-12-01',title:'Bells and stingers keep their pitch',items:['Bells, jingles, stingers, reveals and UI keep their pitch; hits stay varied','New ElevenLabs audio rules; orders A28 (19) and A29 (41)']},
   {v:'8.3.63',date:'2026-12-01',title:'Support heroes jump in and cast their Unique',items:['Your Support hero now jumps in with a cut-in, casts and releases their Unique','Pick which Unique your Support uses on the Heroes tab']},
   {v:'8.3.62',date:'2026-12-01',title:'Opening panel 1 narration',items:['Ruby now narrates the first panel of the opening']},
   {v:'8.3.61',date:'2026-11-30',title:'Story voices no longer cut off',items:['Story narration is no longer cut off between panels']},
@@ -1922,12 +1923,14 @@ const Sfx = {
     if(!this._ok('a23_'+family.replace(/_(?:spawn|attack|hurt|death)$/,''),gap))return true;
     const choices=keys.filter(k=>k!==last[family]);const key=(choices.length?choices:keys)[Math.floor(Math.random()*(choices.length||keys.length))];last[family]=key;return this.playFile(key,vol,1);
   },
+  NO_PITCH_RE:/(levelup|legend|victory|defeat|clear|unlock|reveal|ready|_win|fanfare|chime|bell|stinger|jingle|chest|reward|_end$|cine_|pick_|garden_|sup_call|side_ping|side_found|card_start|card_danger|ui_|menu|^vo_)/,
+  noPitch(key){ return this.NO_PITCH_RE.test(key||''); },
   playFile(key, vol=0.5, rate){
     if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_ricochet':null)):null; if(fam){ const v=this.a21Pick(fam); if(v){ key=v; rate=1; } } }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
     try{const g=window.__g; if(g&&g.cache&&g.cache.audio&&g.cache.audio.exists(key)){
       const now=performance.now(); this._live=this._live.filter(x=>x.end>now);
       const uq=key.startsWith('sfx_uq_')||key.startsWith('sfx_punch')||key.startsWith('sfx_cocoa_');   /* v7.6.3 หมัด Cocoa ถี่สุด เคยโดนเพดานรวมตัดเงียบตอนชุลมุน */ if((!uq&&this._live.length>=10)||this._live.filter(x=>x.k===key).length>=3)return true;   // v6.82.1 Unique ไม่โดนตัดจากเพดานเสียงรวม   // จำกัดเสียงซ้อน กันเสียงแตกตอนมอนตายเป็นฝูง (true = ไม่ fallback ไป synth)
-      const r=rate||(0.92+Math.random()*0.16);   // สุ่มระดับเสียง ±8% ไม่ให้ซ้ำแบบหุ่นยนต์
+      const r=rate||(this.noPitch(key)?1:(0.92+Math.random()*0.16));   /* v8.3.64 เจ้าของ: กระดิ่ง/เพลงสั้น/สติงเกอร์ ไม่สุ่ม pitch (เสียงตี/ยิงยังสุ่ม) */   // สุ่มระดับเสียง ±8% ไม่ให้ซ้ำแบบหุ่นยนต์
       const snd=g.sound.add(key,{volume:Math.min(uq?0.6:0.42,vol*(uq?0.85:0.68))*this.sv,rate:r}); snd.once('complete',()=>{try{snd.destroy();}catch(e){}}); snd.play();
       this._live.push({k:key,end:now+Math.min(1500,((snd.duration||0.4)*1000)/r)}); return true;}}catch(e){}
     return false;

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.64',date:'2026-12-01',title:'Bells and stingers keep their pitch',items:['Bells, jingles, stingers, reveals and UI keep their pitch; hits stay varied','New ElevenLabs audio rules; orders A28 (19) and A29 (41)']},
   {v:'8.3.63',date:'2026-12-01',title:'Support heroes jump in and cast their Unique',items:['Your Support hero now jumps in with a cut-in, casts and releases their Unique','Pick which Unique your Support uses on the Heroes tab']},
   {v:'8.3.62',date:'2026-12-01',title:'Opening panel 1 narration',items:['Ruby now narrates the first panel of the opening']},
   {v:'8.3.61',date:'2026-11-30',title:'Story voices no longer cut off',items:['Story narration is no longer cut off between panels']},
