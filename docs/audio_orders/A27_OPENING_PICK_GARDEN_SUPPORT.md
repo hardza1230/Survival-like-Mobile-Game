@@ -71,3 +71,7 @@
 ## ส่งมอบ
 - วันที่ 30 พ.ย. 2026 · ส่งส่วน A–C รวม 24 ไฟล์ที่ assets/incoming/audio_a27/ พร้อม MANIFEST, PROMPTS, QA_REPORT และ AUDITION
 - ส่วน D รอคำสั่งแยก
+
+### ส่งมอบส่วน D
+- 1 ธ.ค. 2026 · ส่งครบ 3 เสียง (9 เทก) ที่ assets/incoming/audio_a27/support/ · ไฟล์ขาด: ไม่มี
+- เฉพาะส่วน D · ใช้ MANIFEST แยกสำหรับผูก 3 คีย์นี้ · A–C ใช้ MANIFEST ที่โฟลเดอร์แม่

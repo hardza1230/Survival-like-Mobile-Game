@@ -1,0 +1,176 @@
+[
+  {
+    "key": "sfx_a27_support_unlock",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One delicate enchanted door opens, a warm airy sweep and a soft distinct high-five pop, then a short clean twinkling chime. Friendly character unlock. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "sfx_a27_support_unlock.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_support_unlock",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One delicate enchanted door opens, a warm airy sweep and a soft distinct high-five pop, then a short clean twinkling chime. Friendly character unlock. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "takes/sfx_a27_support_unlock_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_support_unlock",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One delicate enchanted door opens, a warm airy sweep and a soft distinct high-five pop, then a short clean twinkling chime. Friendly character unlock. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "takes/sfx_a27_support_unlock_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_support_unlock",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Great news, Keeper! Seedbearers can fight together now. Pick a Support hero in Heroes!",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "GZSwLtF1cyLdOkA7yMU0",
+    "characterCost": "19",
+    "file": "vo_a27_support_unlock.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a27_support_unlock",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Great news, Keeper! Seedbearers can fight together now. Pick a Support hero in Heroes!",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "fqeTXM21lRKPrBk2nJV4",
+    "characterCost": "19",
+    "file": "takes/vo_a27_support_unlock_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_support_unlock",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Great news, Keeper! Seedbearers can fight together now. Pick a Support hero in Heroes!",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "NnykCCVoKemyZpKiuFQa",
+    "characterCost": "19",
+    "file": "takes/vo_a27_support_unlock_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_support_first",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Look, a friend came to help!",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "0fJup6LMolwwwWNmDEZx",
+    "characterCost": "6",
+    "file": "vo_a27_support_first.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a27_support_first",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Look, a friend came to help!",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "QrtO9YHQ4nOPIDFaI3if",
+    "characterCost": "6",
+    "file": "takes/vo_a27_support_first_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_support_first",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Look, a friend came to help!",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "vDtZf9U46jkeSgoog6UB",
+    "characterCost": "6",
+    "file": "takes/vo_a27_support_first_t3.mp3",
+    "selected": false
+  }
+]

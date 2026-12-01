@@ -1,0 +1,935 @@
+[
+  {
+    "key": "sfx_a28_sup_jump_in",
+    "file": "sfx_a28_sup_jump_in.mp3",
+    "bytes": 8820,
+    "sha256": "a55a84060f52d6b8d4eaa157cfb2a8326720aa6c349308eea9916c86b821a9ed",
+    "durationMs": 480,
+    "lufs": -16.5,
+    "peakDbtp": -3.73,
+    "duration": 480,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "sfx_a28_sup_jump_in.mp3",
+        "bytes": 8820,
+        "sha256": "a55a84060f52d6b8d4eaa157cfb2a8326720aa6c349308eea9916c86b821a9ed",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 480,
+        "lufs": -16.5,
+        "peakDbtp": -3.73,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_jump_in_t2.mp3",
+        "bytes": 8820,
+        "sha256": "188b299c113ad73b9a514bd7cb64947828baf6d05e97ff7dc7cc787feefe90f1",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 480,
+        "lufs": -16.3,
+        "peakDbtp": -2.37,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_jump_in_t3.mp3",
+        "bytes": 8820,
+        "sha256": "31d021ef0bf8d712ca6579cc10cd1465ce104b44260ac709c2ca2e0c7f713126",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 480,
+        "lufs": -16.8,
+        "peakDbtp": -2.7,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_sup_land",
+    "file": "sfx_a28_sup_land.mp3",
+    "bytes": 8820,
+    "sha256": "a83ff2e9fb71b121d0e63207150e9881fbced6953523b52c42602378c69184a7",
+    "durationMs": 480,
+    "lufs": -18.0,
+    "peakDbtp": -2.91,
+    "duration": 480,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "sfx_a28_sup_land.mp3",
+        "bytes": 8820,
+        "sha256": "a83ff2e9fb71b121d0e63207150e9881fbced6953523b52c42602378c69184a7",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 480,
+        "lufs": -18.0,
+        "peakDbtp": -2.91,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_land_t2.mp3",
+        "bytes": 8820,
+        "sha256": "bbafd6c78ded5bf852c46771655a7620a72f0a12c7652144d4a0694b7ba6d131",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 480,
+        "lufs": -16.0,
+        "peakDbtp": -2.01,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_land_t3.mp3",
+        "bytes": 8820,
+        "sha256": "9b7fcb2334b1fe2702431f7208f8ee34a36cab7de0f5d8f2743a3c4202f0bd5f",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 480,
+        "lufs": -16.4,
+        "peakDbtp": -5.0,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_sup_cutin",
+    "file": "sfx_a28_sup_cutin.mp3",
+    "bytes": 10492,
+    "sha256": "79089f066ab844523e93bd74d91a9a7375075e871bc689bbb86d12d4d53f229a",
+    "durationMs": 600,
+    "lufs": -16.8,
+    "peakDbtp": -2.42,
+    "duration": 600,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "sfx_a28_sup_cutin.mp3",
+        "bytes": 10492,
+        "sha256": "79089f066ab844523e93bd74d91a9a7375075e871bc689bbb86d12d4d53f229a",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 600,
+        "lufs": -16.8,
+        "peakDbtp": -2.42,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_cutin_t2.mp3",
+        "bytes": 10492,
+        "sha256": "78dd6519583471c262b53fb7dac1516ab838ebed5c50dca3acce7ef1b5a7ba85",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 600,
+        "lufs": -17.0,
+        "peakDbtp": -4.24,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_cutin_t3.mp3",
+        "bytes": 10492,
+        "sha256": "2c3cb86b82303c3e76cefc517f884c22fd5a3c32a1be8916783dc89fa3cf3d45",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 600,
+        "lufs": -17.9,
+        "peakDbtp": -4.06,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_sup_cast",
+    "file": "sfx_a28_sup_cast.mp3",
+    "bytes": 17179,
+    "sha256": "15fd8a051bba8443c604bbcace6afa0b35b5b3b381c6ebfe30d9bd68d9fedfd3",
+    "durationMs": 1000,
+    "lufs": -16.4,
+    "peakDbtp": -3.42,
+    "duration": 1000,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "sfx_a28_sup_cast.mp3",
+        "bytes": 17179,
+        "sha256": "15fd8a051bba8443c604bbcace6afa0b35b5b3b381c6ebfe30d9bd68d9fedfd3",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 1000,
+        "lufs": -16.4,
+        "peakDbtp": -3.42,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_cast_t2.mp3",
+        "bytes": 17179,
+        "sha256": "d0777c9bae8465a8bfa4b87c87a179c9e547b11ffda8e8ae66ea78589e20110a",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 1000,
+        "lufs": -16.4,
+        "peakDbtp": -8.47,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_cast_t3.mp3",
+        "bytes": 17179,
+        "sha256": "b296ba4ba68b370757840adfa231f90499fd09d0da035ecefa0405ef5f38073e",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 1000,
+        "lufs": -16.4,
+        "peakDbtp": -3.37,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_sup_jump_out",
+    "file": "sfx_a28_sup_jump_out.mp3",
+    "bytes": 8820,
+    "sha256": "2ff228c84e9fc5691df4a8e4d4bd1cebd6446c704ec06d78c21b6b49438e9c59",
+    "durationMs": 480,
+    "lufs": -16.0,
+    "peakDbtp": -1.86,
+    "duration": 480,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "sfx_a28_sup_jump_out.mp3",
+        "bytes": 8820,
+        "sha256": "2ff228c84e9fc5691df4a8e4d4bd1cebd6446c704ec06d78c21b6b49438e9c59",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 480,
+        "lufs": -16.0,
+        "peakDbtp": -1.86,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_jump_out_t2.mp3",
+        "bytes": 8820,
+        "sha256": "3e84cef64fff04f575171d0303c8aa303d84b621bc976bf9d9fd075f97743106",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 480,
+        "lufs": -16.9,
+        "peakDbtp": -4.34,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_sup_jump_out_t3.mp3",
+        "bytes": 8820,
+        "sha256": "c0ab33b95d358bd362f23952a27fa78babf0eff7fb4eadf22ce2e17a853f05d4",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 480,
+        "lufs": -16.4,
+        "peakDbtp": -2.78,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_wheel_tick",
+    "file": "sfx_a28_wheel_tick.mp3",
+    "bytes": 3804,
+    "sha256": "813f43f4d608d14e689ad3084fb006b44f50200adfdfe81a6f3ef5d40b2f2051",
+    "durationMs": 163,
+    "lufs": null,
+    "peakDbtp": -2.44,
+    "duration": 163,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "sfx_a28_wheel_tick.mp3",
+        "bytes": 3804,
+        "sha256": "813f43f4d608d14e689ad3084fb006b44f50200adfdfe81a6f3ef5d40b2f2051",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 163,
+        "lufs": null,
+        "peakDbtp": -2.44,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_tick_t2.mp3",
+        "bytes": 8820,
+        "sha256": "7f71c4cd45562203c1aa7307d5ebd4a6fc6f30d06d7e0634bdcf47d80524e0e3",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 480,
+        "lufs": -21.6,
+        "peakDbtp": -1.53,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_tick_t3.mp3",
+        "bytes": 8820,
+        "sha256": "769eb517045ef40a63469a68e452edb3031adef27c4f9e556e02289531d87772",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 480,
+        "lufs": -22.3,
+        "peakDbtp": -2.35,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_wheel_roll",
+    "file": "sfx_a28_wheel_roll.mp3",
+    "bytes": 38913,
+    "sha256": "108043c9a64babaaafe1ebfb11e1f7d53b7f68ac0600ade53988e6a085775a3b",
+    "durationMs": 2360,
+    "lufs": -17.2,
+    "peakDbtp": -3.05,
+    "duration": 2360,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "sfx_a28_wheel_roll.mp3",
+        "bytes": 38913,
+        "sha256": "108043c9a64babaaafe1ebfb11e1f7d53b7f68ac0600ade53988e6a085775a3b",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 2360,
+        "lufs": -17.2,
+        "peakDbtp": -3.05,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_roll_t2.mp3",
+        "bytes": 35151,
+        "sha256": "d1fd389ab4e69953c472b2712e8d71012a1098f0a2ee01902af3ad994ce87a4f",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 2137,
+        "lufs": -16.9,
+        "peakDbtp": -3.19,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_roll_t3.mp3",
+        "bytes": 38495,
+        "sha256": "d28ada15ad40b89b0d0e66a6f29d27d2c71977fd95e4573e8880fa760b0fc15e",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 2336,
+        "lufs": -17.9,
+        "peakDbtp": -2.44,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_wheel_win",
+    "file": "sfx_a28_wheel_win.mp3",
+    "bytes": 25538,
+    "sha256": "89b74b3c998fc649a7def41d420fd8b2fd62ff6bc19e313f31abefb235d0d797",
+    "durationMs": 1520,
+    "lufs": -17.3,
+    "peakDbtp": -3.65,
+    "duration": 1520,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "sfx_a28_wheel_win.mp3",
+        "bytes": 25538,
+        "sha256": "89b74b3c998fc649a7def41d420fd8b2fd62ff6bc19e313f31abefb235d0d797",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 1520,
+        "lufs": -17.3,
+        "peakDbtp": -3.65,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_win_t2.mp3",
+        "bytes": 21358,
+        "sha256": "ea8418ac88d9b42b23669fb2e7ed2bf810c414bce602ecab2ba3d5dffbfc4e7d",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 1264,
+        "lufs": -16.6,
+        "peakDbtp": -3.13,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_wheel_win_t3.mp3",
+        "bytes": 25538,
+        "sha256": "3e66046142fef486a03c4cad4785529d4470b322350c2fdbc5e77671f1a27809",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 1520,
+        "lufs": -16.2,
+        "peakDbtp": -3.87,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "sfx_a28_escort_strike",
+    "file": "sfx_a28_escort_strike.mp3",
+    "bytes": 9238,
+    "sha256": "453918c359587786d821f4f41eea5421fdb775777c004087b26015b0b1a0d59e",
+    "durationMs": 520,
+    "lufs": -17.0,
+    "peakDbtp": -4.07,
+    "duration": 520,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "sfx_a28_escort_strike.mp3",
+        "bytes": 9238,
+        "sha256": "453918c359587786d821f4f41eea5421fdb775777c004087b26015b0b1a0d59e",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 520,
+        "lufs": -17.0,
+        "peakDbtp": -4.07,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_escort_strike_t2.mp3",
+        "bytes": 6730,
+        "sha256": "5dd353eae1cce84167d87e30899d7ffc31921a437018eed73381882dd201e05c",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 350,
+        "lufs": null,
+        "peakDbtp": -2.45,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a28_escort_strike_t3.mp3",
+        "bytes": 9238,
+        "sha256": "c2d918e0891187e9713539cb4de14e0bb582f84a74b94edb029e2b6739b664c5",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 520,
+        "lufs": -16.9,
+        "peakDbtp": -2.25,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "vo_story_s00_1",
+    "file": "vo_story_s00_1.mp3",
+    "bytes": 107876,
+    "sha256": "5bab0cc1dfcee40b14b828a2603ee40492474dc9dd13e32ceb2e13da25d7aa18",
+    "durationMs": 6685,
+    "lufs": -16.3,
+    "peakDbtp": -3.9,
+    "duration": 6685,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "vo_story_s00_1.mp3",
+        "bytes": 107876,
+        "sha256": "5bab0cc1dfcee40b14b828a2603ee40492474dc9dd13e32ceb2e13da25d7aa18",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 6685,
+        "lufs": -16.3,
+        "peakDbtp": -3.9,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_1_t2.mp3",
+        "bytes": 107458,
+        "sha256": "30c53e8c658700e49a889de89012708cbb344b9adaeab166e212d62e93095936",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 6651,
+        "lufs": -16.5,
+        "peakDbtp": -4.07,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_1_t3.mp3",
+        "bytes": 107876,
+        "sha256": "40ee95c97f9cce3d068421f7675efcc7562b95e8ddf03489fda0030106cdb5e8",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 6662,
+        "lufs": -16.7,
+        "peakDbtp": -4.13,
+        "passed": true
+      }
+    ],
+    "text": "Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_2",
+    "file": "vo_story_s00_2.mp3",
+    "bytes": 138387,
+    "sha256": "0a34325e217b9b9818d2b44c8633e19a5579fcdf9d9b175fb4d3ded87e38ad64",
+    "durationMs": 8589,
+    "lufs": -16.0,
+    "peakDbtp": -3.02,
+    "duration": 8589,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "vo_story_s00_2.mp3",
+        "bytes": 138387,
+        "sha256": "0a34325e217b9b9818d2b44c8633e19a5579fcdf9d9b175fb4d3ded87e38ad64",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 8589,
+        "lufs": -16.0,
+        "peakDbtp": -3.02,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_2_t2.mp3",
+        "bytes": 141313,
+        "sha256": "669f691d869d21cac6da99f9c408f5fd5456ead0e4570ea43a88a6832a66e0bd",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 8772,
+        "lufs": -16.0,
+        "peakDbtp": -2.99,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_2_t3.mp3",
+        "bytes": 139223,
+        "sha256": "e041133b1c55c661f3e75726d92cd47e8e6b99c69d4b9e60c0a82192355543af",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 8637,
+        "lufs": -16.8,
+        "peakDbtp": -4.12,
+        "passed": true
+      }
+    ],
+    "text": "One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_3",
+    "file": "vo_story_s00_3.mp3",
+    "bytes": 130028,
+    "sha256": "e391a48c32148ded1e7dd2977e1239ed039b414915f3ba158a2859011ce4e546",
+    "durationMs": 8062,
+    "lufs": -16.5,
+    "peakDbtp": -4.27,
+    "duration": 8062,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "vo_story_s00_3.mp3",
+        "bytes": 130028,
+        "sha256": "e391a48c32148ded1e7dd2977e1239ed039b414915f3ba158a2859011ce4e546",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 8062,
+        "lufs": -16.5,
+        "peakDbtp": -4.27,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_3_t2.mp3",
+        "bytes": 130864,
+        "sha256": "8bbac6c5984be7a19468998e4a6f74280c521eef892a0f20e75991279c578589",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 8117,
+        "lufs": -16.8,
+        "peakDbtp": -4.31,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_3_t3.mp3",
+        "bytes": 131700,
+        "sha256": "72364f214c2eddc7b2e86addf0e6dd593d7dbafb80ead06f8b0db4f766f848be",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 8158,
+        "lufs": -16.5,
+        "peakDbtp": -4.27,
+        "passed": true
+      }
+    ],
+    "text": "The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_4",
+    "file": "vo_story_s00_4.mp3",
+    "bytes": 115817,
+    "sha256": "950a63336a51e2180fca06a76b76acaf4ad30ce622ff2d27785f6f137e56f829",
+    "durationMs": 7162,
+    "lufs": -16.9,
+    "peakDbtp": -4.14,
+    "duration": 7162,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "vo_story_s00_4.mp3",
+        "bytes": 115817,
+        "sha256": "950a63336a51e2180fca06a76b76acaf4ad30ce622ff2d27785f6f137e56f829",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 7162,
+        "lufs": -16.9,
+        "peakDbtp": -4.14,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_4_t2.mp3",
+        "bytes": 113727,
+        "sha256": "8a8365b0b8c1db089bf68d96aeefc17a9db88fe00a36903e6050254df14cf50c",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 7028,
+        "lufs": -16.0,
+        "peakDbtp": -3.08,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_4_t3.mp3",
+        "bytes": 115399,
+        "sha256": "b0729a8780b230739d08183be540469a8ac3c71ba65f2aa714c505582cfeae45",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 7153,
+        "lufs": -16.0,
+        "peakDbtp": -3.12,
+        "passed": true
+      }
+    ],
+    "text": "So the Crown ate for them. It ate their flavor — their memories, their names, who they were.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_5",
+    "file": "vo_story_s00_5.mp3",
+    "bytes": 112474,
+    "sha256": "d3b1ccf1921988f2d1843aa331595e8b8d4ac54e2aeeffb291000b1539249deb",
+    "durationMs": 6963,
+    "lufs": -16.1,
+    "peakDbtp": -3.93,
+    "duration": 6963,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "vo_story_s00_5.mp3",
+        "bytes": 112474,
+        "sha256": "d3b1ccf1921988f2d1843aa331595e8b8d4ac54e2aeeffb291000b1539249deb",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 6963,
+        "lufs": -16.1,
+        "peakDbtp": -3.93,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_5_t2.mp3",
+        "bytes": 112056,
+        "sha256": "af0bfa97ce72a33fc54198a38eda5cb99894de301802b8d9f82d1c6f43645737",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 6947,
+        "lufs": -16.0,
+        "peakDbtp": -4.25,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_5_t3.mp3",
+        "bytes": 111638,
+        "sha256": "76fa509f201b91fa3b07dee25ac79551114904f4228064d9befcc0712b7827fb",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 6911,
+        "lufs": -16.2,
+        "peakDbtp": -4.13,
+        "passed": true
+      }
+    ],
+    "text": "The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_6",
+    "file": "vo_story_s00_6.mp3",
+    "bytes": 130028,
+    "sha256": "b3a966cc7bdb6b95842e56799f0ab85f05467881983b976a4586bd1f1b920ce8",
+    "durationMs": 8062,
+    "lufs": -16.1,
+    "peakDbtp": -4.23,
+    "duration": 8062,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "vo_story_s00_6.mp3",
+        "bytes": 130028,
+        "sha256": "b3a966cc7bdb6b95842e56799f0ab85f05467881983b976a4586bd1f1b920ce8",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 8062,
+        "lufs": -16.1,
+        "peakDbtp": -4.23,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_6_t2.mp3",
+        "bytes": 128774,
+        "sha256": "d45163652077439ce505c1bd76ace6681382d19d7be2b0cfb857fe908dc52131",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 7978,
+        "lufs": -15.9,
+        "peakDbtp": -4.24,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_6_t3.mp3",
+        "bytes": 128774,
+        "sha256": "2e2f8656f68ff82db1f6de8cc55a5c99c52bbb1cfe22d17054ffd4252b7256a4",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 7986,
+        "lufs": -15.9,
+        "peakDbtp": -4.27,
+        "passed": true
+      }
+    ],
+    "text": "Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_9",
+    "file": "vo_story_s00_9.mp3",
+    "bytes": 115817,
+    "sha256": "01770ffda04c32c813164d8189b1bebdc0b535dc79006f622bd2d6c746033809",
+    "durationMs": 7173,
+    "lufs": -16.5,
+    "peakDbtp": -2.78,
+    "duration": 7173,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "vo_story_s00_9.mp3",
+        "bytes": 115817,
+        "sha256": "01770ffda04c32c813164d8189b1bebdc0b535dc79006f622bd2d6c746033809",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 7173,
+        "lufs": -16.5,
+        "peakDbtp": -2.78,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_9_t2.mp3",
+        "bytes": 117071,
+        "sha256": "8df41398e256b79a144ff69e16b36fa8f0eed1ed014e60083ac1e7e75a889e60",
+        "generationTake": 2,
+        "slot": 2,
+        "durationMs": 7254,
+        "lufs": -17.0,
+        "peakDbtp": -4.07,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_9_t3.mp3",
+        "bytes": 117907,
+        "sha256": "976c76765b110304bf93ee90324e6a1f5a7bbac35960e55cee443f90b58d01dd",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 7292,
+        "lufs": -16.9,
+        "peakDbtp": -4.0,
+        "passed": true
+      }
+    ],
+    "text": "Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s00_10",
+    "file": "vo_story_s00_10.mp3",
+    "bytes": 171406,
+    "sha256": "bdfa5aebb69a764a63e7efb21e4812dde7a89a3d90e944900d96d1d5b6eba1bb",
+    "durationMs": 10654,
+    "lufs": -16.7,
+    "peakDbtp": -4.22,
+    "duration": 10654,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "vo_story_s00_10.mp3",
+        "bytes": 171406,
+        "sha256": "bdfa5aebb69a764a63e7efb21e4812dde7a89a3d90e944900d96d1d5b6eba1bb",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 10654,
+        "lufs": -16.7,
+        "peakDbtp": -4.22,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_10_t2.mp3",
+        "bytes": 169316,
+        "sha256": "4d3717767cb3432b9e61bfa8183725cf03b6f372c5db620a2f2adc43f3754b36",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 10520,
+        "lufs": -16.4,
+        "peakDbtp": -4.06,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s00_10_t3.mp3",
+        "bytes": 171824,
+        "sha256": "5488f3c5cab4e5399ba851273f01137540340b3b1bf1bbaf7d9afd7eddacda7f",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 10673,
+        "lufs": -16.4,
+        "peakDbtp": -3.98,
+        "passed": true
+      }
+    ],
+    "text": "“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_ruby_story_02",
+    "file": "vo_ruby_story_02.mp3",
+    "bytes": 110802,
+    "sha256": "402210a35d101f0ac397020e36c6563bd9a16a2e01e686a80f6aa903836517d7",
+    "durationMs": 6863,
+    "lufs": -16.8,
+    "peakDbtp": -4.23,
+    "duration": 6863,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "vo_ruby_story_02.mp3",
+        "bytes": 110802,
+        "sha256": "402210a35d101f0ac397020e36c6563bd9a16a2e01e686a80f6aa903836517d7",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 6863,
+        "lufs": -16.8,
+        "peakDbtp": -4.23,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_ruby_story_02_t2.mp3",
+        "bytes": 112056,
+        "sha256": "264f1518095101d710f84673b6122de797b0541e8617008d5b57a624d14bb1d3",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 6935,
+        "lufs": -16.6,
+        "peakDbtp": -4.19,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_ruby_story_02_t3.mp3",
+        "bytes": 109130,
+        "sha256": "4fed784d0592deb0e0548e0d097dd0dae6bcd20706977a30ed998a532fb80b85",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 6744,
+        "lufs": -16.8,
+        "peakDbtp": -4.19,
+        "passed": true
+      }
+    ],
+    "text": "So hot! This machine burns stolen flavor. Every spark is someone’s memory.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_story_s15_2",
+    "file": "vo_story_s15_2.mp3",
+    "bytes": 105786,
+    "sha256": "b5bd444d9815741ef5a7f802b35bc0dc2bbe128a2bd845c3f6580cb04f9b9ec0",
+    "durationMs": 6550,
+    "lufs": -16.0,
+    "peakDbtp": -3.22,
+    "duration": 6550,
+    "loop": false,
+    "selectedTake": 2,
+    "takes": [
+      {
+        "file": "vo_story_s15_2.mp3",
+        "bytes": 105786,
+        "sha256": "b5bd444d9815741ef5a7f802b35bc0dc2bbe128a2bd845c3f6580cb04f9b9ec0",
+        "generationTake": 2,
+        "slot": 1,
+        "durationMs": 6550,
+        "lufs": -16.0,
+        "peakDbtp": -3.22,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s15_2_t2.mp3",
+        "bytes": 104950,
+        "sha256": "2e2d68f78c0b569881124a6ba66cbad18ae8aa3f7f775d5264d110f64378158f",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 6491,
+        "lufs": -16.0,
+        "peakDbtp": -3.14,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_story_s15_2_t3.mp3",
+        "bytes": 105368,
+        "sha256": "50cf5ff1970d0c53e28d9d0e58152203a4809fe499e6c800bf233ba2746897d5",
+        "generationTake": 3,
+        "slot": 3,
+        "durationMs": 6526,
+        "lufs": -16.0,
+        "peakDbtp": -3.01,
+        "passed": true
+      }
+    ],
+    "text": "In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  }
+]

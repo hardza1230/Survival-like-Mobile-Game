@@ -1,3 +1,7 @@
+# Current checkpoint — A28 / A29 / A27 D audio sources (2026-12-01)
+
+Audio-only delivery based on v8.3.64. A28 has 19 masters, including 10 Ruby A07 voice lines generated with Eleven v4 and postTempo 1.0. A29 has 41 remastered SFX keys; reference/ preserves the v8.3.64 game clips for the audition. A27 D has 3 masters in assets/incoming/audio_a27/support with a separate manifest, so the A–C manifest remains usable by the current packer. Each cue has three ElevenLabs takes, with selected master, alternates, manifests, request logs, QA and audition. The code owner can repack and wire from this delivery branch. No runtime or release changes.
+
 # Current checkpoint — Eleven v4 voices (2026-11-30)
 
 Updated the 26 A24 voice sources and 6 A27 first-hero selection voice sources with ElevenLabs TTS model eleven_v4 on the v8.3.59 deploy base. Every voice keeps its existing voice ID and exact script. Manifest, prompt log and QA use the new files and durations. Regenerated only speech; original SFX records and hashes were verified. Source-audio QA and the voice/delivery integration tests passed. For the next game release, re-pack the affected voice keys to 48 kbps mono, update their A07_CATALOG durations from the incoming manifests and rebuild game.js. The v8.3.59 runtime still uses the previous takes.

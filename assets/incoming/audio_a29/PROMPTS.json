@@ -1,0 +1,2216 @@
+[
+  {
+    "key": "sfx_a25_card_shuffle",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two short clear swishes of thick matte playing cards shuffling on a tabletop, tactile paper fibers and crisp friction. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.76,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a25_card_shuffle.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_shuffle",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two short clear swishes of thick matte playing cards shuffling on a tabletop, tactile paper fibers and crisp friction. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.76,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_card_shuffle_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_shuffle",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two short clear swishes of thick matte playing cards shuffling on a tabletop, tactile paper fibers and crisp friction. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.76,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_card_shuffle_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_deal_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One cardstock card flutters and slides onto a wood table, ending in a small natural low tap and short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a25_card_deal_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_deal_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One cardstock card flutters and slides onto a wood table, ending in a small natural low tap and short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_deal_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_deal_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One cardstock card flutters and slides onto a wood table, ending in a small natural low tap and short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_deal_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_deal_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One smooth light card slide across felt with a distinctive slightly higher flick at release, then natural settle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a25_card_deal_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_deal_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One smooth light card slide across felt with a distinctive slightly higher flick at release, then natural settle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_deal_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_deal_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One smooth light card slide across felt with a distinctive slightly higher flick at release, then natural settle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_deal_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, low register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a25_card_flip_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_flip_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, low register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, low register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, mid register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a25_card_flip_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_flip_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, mid register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, mid register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, high register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a25_card_flip_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_flip_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, high register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_flip_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One lively quick cardstock turn and a clear resonating glass tick, high register and a naturally brief decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a25_card_flip_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_danger",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A weighty low-mid warning thump with audible punch on phone speakers, followed by an incisive bright crimson glint and a natural dark airy decay, spooky candy fantasy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a25_card_danger.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_danger",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A weighty low-mid warning thump with audible punch on phone speakers, followed by an incisive bright crimson glint and a natural dark airy decay, spooky candy fantasy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_card_danger_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_danger",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A weighty low-mid warning thump with audible punch on phone speakers, followed by an incisive bright crimson glint and a natural dark airy decay, spooky candy fantasy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_card_danger_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_start",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small stack of cards whooshes upward with a light paper flutter and lands with a bright golden sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.77,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a25_card_start.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_card_start",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small stack of cards whooshes upward with a light paper flutter and lands with a bright golden sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.77,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_card_start_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_card_start",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small stack of cards whooshes upward with a light paper flutter and lands with a bright golden sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.77,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_card_start_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_call",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Clear bright enchanted bell appears with one gently bouncy candy pop. Cheerful high chime and real short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.75,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a25_sup_call.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_call",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Clear bright enchanted bell appears with one gently bouncy candy pop. Cheerful high chime and real short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.75,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_sup_call_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_call",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Clear bright enchanted bell appears with one gently bouncy candy pop. Cheerful high chime and real short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.75,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_sup_call_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_momo",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A punchy rapid volley of several strawberry-seed pops with crisp candy shell snaps, a lively magical support attack. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a25_sup_momo.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_momo",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A punchy rapid volley of several strawberry-seed pops with crisp candy shell snaps, a lively magical support attack. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_momo_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_momo",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A punchy rapid volley of several strawberry-seed pops with crisp candy shell snaps, a lively magical support attack. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_momo_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_mint",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Cold wind unfurls into a distinct heavy layer of icy sweep and crisp sparkling frost crystal chinks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a25_sup_mint.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_mint",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Cold wind unfurls into a distinct heavy layer of icy sweep and crisp sparkling frost crystal chinks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_mint_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_mint",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Cold wind unfurls into a distinct heavy layer of icy sweep and crisp sparkling frost crystal chinks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.18,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_mint_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_cocoa",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Powerful ground slam with rich short mid-bass thud and a shower of brittle chocolate cracks and fragments. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.2,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "sfx_a25_sup_cocoa.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_cocoa",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Powerful ground slam with rich short mid-bass thud and a shower of brittle chocolate cracks and fragments. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.2,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a25_sup_cocoa_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_cocoa",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Powerful ground slam with rich short mid-bass thud and a shower of brittle chocolate cracks and fragments. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.2,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a25_sup_cocoa_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_taro",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three well-separated electrifying violet-static impulses with a distinct crack and airy fizz, satisfying magical arc impact. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a25_sup_taro.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_taro",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three well-separated electrifying violet-static impulses with a distinct crack and airy fizz, satisfying magical arc impact. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_taro_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_taro",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three well-separated electrifying violet-static impulses with a distinct crack and airy fizz, satisfying magical arc impact. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.15,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_taro_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_yuzu",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Energetic effervescent yuzu juice rises into a lush warm glass heal chime with bright gold sparkles and clean natural ringing. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.17,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a25_sup_yuzu.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_yuzu",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Energetic effervescent yuzu juice rises into a lush warm glass heal chime with bright gold sparkles and clean natural ringing. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.17,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_yuzu_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_yuzu",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Energetic effervescent yuzu juice rises into a lush warm glass heal chime with bright gold sparkles and clean natural ringing. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.17,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a25_sup_yuzu_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_sesame",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three overlapping mystic rune rays, layered airy pulses and one clear weighty magical fizz burst. Calm and mysterious character. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.19,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "sfx_a25_sup_sesame.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_sup_sesame",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three overlapping mystic rune rays, layered airy pulses and one clear weighty magical fizz burst. Calm and mysterious character. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.19,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a25_sup_sesame_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_sup_sesame",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three overlapping mystic rune rays, layered airy pulses and one clear weighty magical fizz burst. Calm and mysterious character. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.19,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a25_sup_sesame_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_side_ping",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small distinct sonar crystal-drop ping for a nearby side objective, gentle and crystalline with short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.65,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a25_side_ping.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_side_ping",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small distinct sonar crystal-drop ping for a nearby side objective, gentle and crystalline with short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.65,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_side_ping_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_side_ping",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small distinct sonar crystal-drop ping for a nearby side objective, gentle and crystalline with short decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.65,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a25_side_ping_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_side_found",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright rewarding discovery pop followed by a small ascending shiver of sugared crystal light. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.82,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a25_side_found.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a25_side_found",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright rewarding discovery pop followed by a small ascending shiver of sugared crystal light. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.82,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a25_side_found_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a25_side_found",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright rewarding discovery pop followed by a small ascending shiver of sugared crystal light. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.82,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a25_side_found_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sharp magical static release: mid-register airy electric zrrt then a clean sharp crack with short natural sizzling decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_zap_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sharp magical static release: mid-register airy electric zrrt then a clean sharp crack with short natural sizzling decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sharp magical static release: mid-register airy electric zrrt then a clean sharp crack with short natural sizzling decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One low-mid buzzing electrical jolt with a solid dry crack and delicate static tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_zap_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One low-mid buzzing electrical jolt with a solid dry crack and delicate static tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One low-mid buzzing electrical jolt with a solid dry crack and delicate static tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One higher sparkling magical electric crackle with a clear snap followed by tiny fizz. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_zap_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One higher sparkling magical electric crackle with a clear snap followed by tiny fizz. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_zap_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One higher sparkling magical electric crackle with a clear snap followed by tiny fizz. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_zap_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small low electric tick and short hiss, like a spark jumping to the next target. Very short natural sound then silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_hop_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small low electric tick and short hiss, like a spark jumping to the next target. Very short natural sound then silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small low electric tick and short hiss, like a spark jumping to the next target. Very short natural sound then silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "ONE extremely short dry electrical pinprick: a tiny middle static snap and a very brief release of air at the very start, like one tiny discharge against glass. No buzzing, no second tick, no movement, no sustained electricity. Silence after the single tiny transient. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_hop_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small mid-register electrical click-swish, very short distinct movement and a tiny hiss, then silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small mid-register electrical click-swish, very short distinct movement and a tiny hiss, then silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "ONE extremely short dry electrical pinprick: a tiny high static snap and a very brief release of air at the very start, like one tiny discharge against glass. No buzzing, no second tick, no movement, no sustained electricity. Silence after the single tiny transient. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a26_taro_hop_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small high static tick with a tiny airy hiss, very short natural arc with a clean dry tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a26_taro_hop_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One small high static tick with a tiny airy hiss, very short natural arc with a clean dry tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a26_taro_hop_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One silken page-change gust with a bright fleck of sugar sparkle. Full soft sweep and natural decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_cine_whoosh_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One silken page-change gust with a bright fleck of sugar sparkle. Full soft sweep and natural decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_cine_whoosh_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One silken page-change gust with a bright fleck of sugar sparkle. Full soft sweep and natural decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_cine_whoosh_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One light airy passing paper breeze, slightly higher and wider, with a pair of small bright glass sparkle accents. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_cine_whoosh_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One light airy passing paper breeze, slightly higher and wider, with a pair of small bright glass sparkle accents. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_cine_whoosh_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_whoosh_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One light airy passing paper breeze, slightly higher and wider, with a pair of small bright glass sparkle accents. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_cine_whoosh_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Light storybook magic builds into a delicate golden shimmer, an unfurling reveal with swelling air and a gentle natural tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.27,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "sfx_a27_cine_reveal.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Light storybook magic builds into a delicate golden shimmer, an unfurling reveal with swelling air and a gentle natural tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.27,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a27_cine_reveal_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_reveal",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Light storybook magic builds into a delicate golden shimmer, an unfurling reveal with swelling air and a gentle natural tail. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.27,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "7",
+    "file": "takes/sfx_a27_cine_reveal_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous quiet magical energy while a button is held, a bright but restrained airy hum with tiny glimmering texture. Same perceived intensity at both ends, seamless cycle, no distinct attacks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.0,
+      "loop": true,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "11",
+    "file": "sfx_a27_cine_hold_loop.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous quiet magical energy while a button is held, a bright but restrained airy hum with tiny glimmering texture. Same perceived intensity at both ends, seamless cycle, no distinct attacks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.0,
+      "loop": true,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "11",
+    "file": "takes/sfx_a27_cine_hold_loop_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_hold_loop",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous quiet magical energy while a button is held, a bright but restrained airy hum with tiny glimmering texture. Same perceived intensity at both ends, seamless cycle, no distinct attacks. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.0,
+      "loop": true,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "11",
+    "file": "takes/sfx_a27_cine_hold_loop_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Contained light bursts into one distinct bright sugar-glass chime and little star grain. Natural bell decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.06,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "sfx_a27_cine_hold_done.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Contained light bursts into one distinct bright sugar-glass chime and little star grain. Natural bell decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.06,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a27_cine_hold_done_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_hold_done",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Contained light bursts into one distinct bright sugar-glass chime and little star grain. Natural bell decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.06,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "6",
+    "file": "takes/sfx_a27_cine_hold_done_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A nimble upward camera swipe, an airy quick rise with a small bright sparkle. Clear arch and natural end. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.66,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a27_cine_swipe.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A nimble upward camera swipe, an airy quick rise with a small bright sparkle. Clear arch and natural end. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.66,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a27_cine_swipe_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_swipe",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A nimble upward camera swipe, an airy quick rise with a small bright sparkle. Clear arch and natural end. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.66,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a27_cine_swipe_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two separate soft warm heartbeats, then an enchanted warm golden glow blooms into soft glass shimmer. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.89,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "sfx_a27_cine_seed_wake.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two separate soft warm heartbeats, then an enchanted warm golden glow blooms into soft glass shimmer. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.89,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "takes/sfx_a27_cine_seed_wake_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_seed_wake",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two separate soft warm heartbeats, then an enchanted warm golden glow blooms into soft glass shimmer. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.89,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "takes/sfx_a27_cine_seed_wake_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Multiple tiny bright chimes step outward and upward like small lights taking flight, with gentle clean sparkle tails. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.49,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "sfx_a27_cine_sprouts.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Multiple tiny bright chimes step outward and upward like small lights taking flight, with gentle clean sparkle tails. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.49,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "takes/sfx_a27_cine_sprouts_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_sprouts",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Multiple tiny bright chimes step outward and upward like small lights taking flight, with gentle clean sparkle tails. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.49,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "8",
+    "file": "takes/sfx_a27_cine_sprouts_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One warm consonant glass-bell cadence with rich resonant decay. A single brief magical transition cue, no melody or background music. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.3,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "sfx_a27_cine_end.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One warm consonant glass-bell cadence with rich resonant decay. A single brief magical transition cue, no melody or background music. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.3,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "takes/sfx_a27_cine_end_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_cine_end",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One warm consonant glass-bell cadence with rich resonant decay. A single brief magical transition cue, no melody or background music. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.3,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "takes/sfx_a27_cine_end_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One gentle tactile card pop with a clear bright glass sparkle and its short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a27_pick_card.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One gentle tactile card pop with a clear bright glass sparkle and its short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a27_pick_card_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_card",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One gentle tactile card pop with a clear bright glass sparkle and its short resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a27_pick_card_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright little seed of light zips forward, rising in a single clear burst followed by a brief natural glint. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_pick_confirm.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright little seed of light zips forward, rising in a single clear burst followed by a brief natural glint. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_pick_confirm_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_confirm",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A bright little seed of light zips forward, rising in a single clear burst followed by a brief natural glint. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.86,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_pick_confirm_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Uplifting warm bloom of light followed by a distinctly audible break of soft sugar glass, bright motes ringing out naturally. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.86,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "sfx_a27_pick_reveal.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Uplifting warm bloom of light followed by a distinctly audible break of soft sugar glass, bright motes ringing out naturally. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.86,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "takes/sfx_a27_pick_reveal_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_pick_reveal",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Uplifting warm bloom of light followed by a distinctly audible break of soft sugar glass, bright motes ringing out naturally. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.86,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "10",
+    "file": "takes/sfx_a27_pick_reveal_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three small rounded mochi footsteps scampering away accompanied by lightly rustling leaves. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "sfx_a27_garden_send.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three small rounded mochi footsteps scampering away accompanied by lightly rustling leaves. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a27_garden_send_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_send",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Three small rounded mochi footsteps scampering away accompanied by lightly rustling leaves. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "4",
+    "file": "takes/sfx_a27_garden_send_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two distinct gentle bright garden wind-chime notes with natural ringing, friendly. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.85,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_garden_ready.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two distinct gentle bright garden wind-chime notes with natural ringing, friendly. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.85,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_ready_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_ready",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Two distinct gentle bright garden wind-chime notes with natural ringing, friendly. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.85,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_ready_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A basket tipping a few crunchy fruits and candies, small pleasant rattle and bright little sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.91,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_garden_collect.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A basket tipping a few crunchy fruits and candies, small pleasant rattle and bright little sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.91,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_collect_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_collect",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A basket tipping a few crunchy fruits and candies, small pleasant rattle and bright little sparkle. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.91,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_collect_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One springing small plant unfurls with a clear rising warm bell glissando and ringing decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.96,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a27_garden_levelup.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One springing small plant unfurls with a clear rising warm bell glissando and ringing decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.96,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_levelup_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_levelup",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One springing small plant unfurls with a clear rising warm bell glissando and ringing decay. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.96,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a27_garden_levelup_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft distinct tap of loose dirt in a garden bed, a light small pouf with earthy crumb texture. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.58,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a27_garden_plant.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft distinct tap of loose dirt in a garden bed, a light small pouf with earthy crumb texture. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.58,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a27_garden_plant_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_plant",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft distinct tap of loose dirt in a garden bed, a light small pouf with earthy crumb texture. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.58,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a27_garden_plant_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous calm garden ambience, quiet distant small birds and gentle wind in leaves with a faint stream. Same background mood and sound floor throughout. Seamless repeating atmosphere, no loud calls or separate events. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 20.0,
+      "loop": true,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "110",
+    "file": "sfx_a27_garden_ambient.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous calm garden ambience, quiet distant small birds and gentle wind in leaves with a faint stream. Same background mood and sound floor throughout. Seamless repeating atmosphere, no loud calls or separate events. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 20.0,
+      "loop": true,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "110",
+    "file": "takes/sfx_a27_garden_ambient_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a27_garden_ambient",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Continuous calm garden ambience, quiet distant small birds and gentle wind in leaves with a faint stream. Same background mood and sound floor throughout. Seamless repeating atmosphere, no loud calls or separate events. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 20.0,
+      "loop": true,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "110",
+    "file": "takes/sfx_a27_garden_ambient_t3.mp3",
+    "selected": false
+  }
+]

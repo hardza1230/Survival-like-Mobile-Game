@@ -1,0 +1,1088 @@
+[
+  {
+    "key": "sfx_a28_sup_jump_in",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sweeping curved downward rush of air with a light flutter of cloth as a nimble ally hops into view. Quick, clear and airy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_sup_jump_in.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_sup_jump_in",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sweeping curved downward rush of air with a light flutter of cloth as a nimble ally hops into view. Quick, clear and airy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_jump_in_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_jump_in",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One sweeping curved downward rush of air with a light flutter of cloth as a nimble ally hops into view. Quick, clear and airy. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_jump_in_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_land",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft springy mochi landing: a clear midrange thup and a light puff of dry rice flour scattering. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_sup_land.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_sup_land",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft springy mochi landing: a clear midrange thup and a light puff of dry rice flour scattering. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_land_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_land",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One soft springy mochi landing: a clear midrange thup and a light puff of dry rice flour scattering. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_land_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_cutin",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A diagonal animated action-panel slash across the screen, brisk silken swish followed by a clean bright little crystal accent. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_sup_cutin.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_sup_cutin",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A diagonal animated action-panel slash across the screen, brisk silken swish followed by a clean bright little crystal accent. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_cutin_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_cutin",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A diagonal animated action-panel slash across the screen, brisk silken swish followed by a clean bright little crystal accent. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_cutin_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_cast",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One magical charge, a smooth softly bright humming tone rising across the gesture and settling in suspension as it fades. No impact, no release burst. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "sfx_a28_sup_cast.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_sup_cast",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One magical charge, a smooth softly bright humming tone rising across the gesture and settling in suspension as it fades. No impact, no release burst. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a28_sup_cast_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_cast",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One magical charge, a smooth softly bright humming tone rising across the gesture and settling in suspension as it fades. No impact, no release burst. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "5",
+    "file": "takes/sfx_a28_sup_cast_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_jump_out",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A compact springy upward bounce into a light updraft with a faint scattering of sugar sparkles. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_sup_jump_out.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_sup_jump_out",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A compact springy upward bounce into a light updraft with a faint scattering of sugar sparkles. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_jump_out_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_sup_jump_out",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A compact springy upward bounce into a light updraft with a faint scattering of sugar sparkles. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.52,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_sup_jump_out_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_tick",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "Instantaneous single dry wooden peg tick. One isolated click only, like one gentle tap on a tiny wood block. Close recording, no rattle, no wheel rotation, no echo, no resonance tail, no other sounds. The sound occurs only at the very start; silence follows. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_wheel_tick.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_wheel_tick",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One immediate tiny dry high wooden peg click against a spinning prize wheel. Distinct attack and very brief natural resonance, followed by silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_wheel_tick_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_tick",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "One immediate tiny dry high wooden peg click against a spinning prize wheel. Distinct attack and very brief natural resonance, followed by silence. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_wheel_tick_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_roll",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A wooden prize wheel runs past a clicker in rapid, distinct ticks, naturally and steadily slows down with wider spaces, then one final resting wooden tap. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.4,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "sfx_a28_wheel_roll.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_wheel_roll",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A wooden prize wheel runs past a clicker in rapid, distinct ticks, naturally and steadily slows down with wider spaces, then one final resting wooden tap. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.4,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "takes/sfx_a28_wheel_roll_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_roll",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A wooden prize wheel runs past a clicker in rapid, distinct ticks, naturally and steadily slows down with wider spaces, then one final resting wooden tap. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 2.4,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "13",
+    "file": "takes/sfx_a28_wheel_roll_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_win",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A single clear bell with a bright rising spray of sugar sparkles and a soft final candy pop. One reward sound effect with clean natural resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.55,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "9",
+    "file": "sfx_a28_wheel_win.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_wheel_win",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A single clear bell with a bright rising spray of sugar sparkles and a soft final candy pop. One reward sound effect with clean natural resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.55,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "9",
+    "file": "takes/sfx_a28_wheel_win_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_wheel_win",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A single clear bell with a bright rising spray of sugar sparkles and a soft final candy pop. One reward sound effect with clean natural resonance. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.55,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "9",
+    "file": "takes/sfx_a28_wheel_win_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_escort_strike",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small shadowy warning brush slash, short airy swish with a soft low-mid hum beneath it. Distinct alert, playful gentle darkness. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.55,
+      "loop": false,
+      "prompt_influence": 0.6
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "sfx_a28_escort_strike.mp3",
+    "selected": true
+  },
+  {
+    "key": "sfx_a28_escort_strike",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small shadowy warning brush slash, short airy swish with a soft low-mid hum beneath it. Distinct alert, playful gentle darkness. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.55,
+      "loop": false,
+      "prompt_influence": 0.45
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_escort_strike_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "sfx_a28_escort_strike",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "sound-generation",
+    "body": {
+      "text": "A small shadowy warning brush slash, short airy swish with a soft low-mid hum beneath it. Distinct alert, playful gentle darkness. Original premium confectionery fantasy game effect, clear on small mobile speakers. No words, no music track.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.55,
+      "loop": false,
+      "prompt_influence": 0.75
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": null,
+    "characterCost": "3",
+    "file": "takes/sfx_a28_escort_strike_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "x5FsRUy41FYj1vTdHKHt",
+    "characterCost": "18",
+    "file": "vo_story_s00_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "b6YK4nmpUzdcvvg870de",
+    "characterCost": "18",
+    "file": "takes/vo_story_s00_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Long ago, Mochitopia was a kingdom of people — and every home was full of flavor.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "WSKLizuVX4eVfYWUWO1P",
+    "characterCost": "18",
+    "file": "takes/vo_story_s00_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "sYHQ0Y96EgOWtFNtwCi7",
+    "characterCost": "25",
+    "file": "vo_story_s00_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "4Od7ukyBPsmj46uAHGqT",
+    "characterCost": "25",
+    "file": "takes/vo_story_s00_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One hungry winter, the First Planter set a Crown on the First Tree and wished: “Let no one ever be hungry again.”",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "pvBsfL6w5VgREqW65Ui9",
+    "characterCost": "25",
+    "file": "takes/vo_story_s00_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "YDVhz52o28KYjtue41Ua",
+    "characterCost": "24",
+    "file": "vo_story_s00_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "dsBu7BmMykGpPiSGimyT",
+    "characterCost": "24",
+    "file": "takes/vo_story_s00_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Crown granted the wish the wrong way. In one night, everyone became mochi — and mochi never need to eat.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "ESCFOlVC0Z1HUbBSyLVV",
+    "characterCost": "24",
+    "file": "takes/vo_story_s00_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_4",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So the Crown ate for them. It ate their flavor — their memories, their names, who they were.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "MJMxZa9Ho6asgmf2HYiu",
+    "characterCost": "20",
+    "file": "vo_story_s00_4.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_4",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So the Crown ate for them. It ate their flavor — their memories, their names, who they were.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "8dkf0muVIivIrPHaeNnK",
+    "characterCost": "20",
+    "file": "takes/vo_story_s00_4_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_4",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So the Crown ate for them. It ate their flavor — their memories, their names, who they were.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "mfOTrYWJtiLgA6GFKnv0",
+    "characterCost": "20",
+    "file": "takes/vo_story_s00_4_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_5",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "KHW7deN23nTZTX2UBxg7",
+    "characterCost": "19",
+    "file": "vo_story_s00_5.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_5",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "rMK58uVIoRNKR1qP5PAx",
+    "characterCost": "19",
+    "file": "takes/vo_story_s00_5_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_5",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The more it ate, the hungrier it grew — until its hunger came alive: The Great Hunger.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "LDC8zTUUNvdnfdFC1bBw",
+    "characterCost": "19",
+    "file": "takes/vo_story_s00_5_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_6",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "StdVNISvj7LLG3xZKIOG",
+    "characterCost": "23",
+    "file": "vo_story_s00_6.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_6",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "wQQQGso9m24m9eCDpyaT",
+    "characterCost": "23",
+    "file": "takes/vo_story_s00_6_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_6",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hundreds of years later, almost no flavor is left. Now the Hunger’s roots reach for the First Tree itself.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "nAqv50cyARXPjKiyWjMi",
+    "characterCost": "23",
+    "file": "takes/vo_story_s00_6_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_9",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "2NeXlfu9fKYaWDueYh4k",
+    "characterCost": "20",
+    "file": "vo_story_s00_9.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_9",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "dGdJ129Yqjt43RM5aCcE",
+    "characterCost": "20",
+    "file": "takes/vo_story_s00_9_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_9",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Where a sprout lands, a curse breaks. Those it chooses become people again — the Seedbearers.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "70xaNhEGyGW3DAJe5iVK",
+    "characterCost": "20",
+    "file": "takes/vo_story_s00_9_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_10",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "iUEbvFR2jZMzw9IGZSnU",
+    "characterCost": "33",
+    "file": "vo_story_s00_10.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s00_10",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "G4dqjPwnzzcmwFHGBnfW",
+    "characterCost": "33",
+    "file": "takes/vo_story_s00_10_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s00_10",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "“I’m Ruby. Grandma, the royal cook, made me from her last jar of jam to guard this Seed. You must be the Keeper — let’s choose our first Seedbearer!”",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "0xjldx2VbcWKtzaLrHMs",
+    "characterCost": "33",
+    "file": "takes/vo_story_s00_10_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_story_02",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So hot! This machine burns stolen flavor. Every spark is someone’s memory.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "4xvXczGrH9J5VoKJ8Xq0",
+    "characterCost": "16",
+    "file": "vo_ruby_story_02.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_story_02",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So hot! This machine burns stolen flavor. Every spark is someone’s memory.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "btm0yGKsIJQGyNnJA7U8",
+    "characterCost": "16",
+    "file": "takes/vo_ruby_story_02_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_story_02",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "So hot! This machine burns stolen flavor. Every spark is someone’s memory.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "JJScGX99HY1RgNyNl7ze",
+    "characterCost": "16",
+    "file": "takes/vo_ruby_story_02_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s15_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.",
+      "model_id": "eleven_v4",
+      "seed": 63355,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "qgQQeYYGtJxoUNqvuOKG",
+    "characterCost": "18",
+    "file": "vo_story_s15_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_story_s15_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.",
+      "model_id": "eleven_v4",
+      "seed": 43668,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "4FXTO5jJjIAxfJtclHQB",
+    "characterCost": "18",
+    "file": "takes/vo_story_s15_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_story_s15_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "In one mirror, a family laughs in the royal kitchen. Everyone here was someone once.",
+      "model_id": "eleven_v4",
+      "seed": 83042,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "OCpcgc5BOKAI5bFbbDaE",
+    "characterCost": "18",
+    "file": "takes/vo_story_s15_2_t3.mp3",
+    "selected": false
+  }
+]

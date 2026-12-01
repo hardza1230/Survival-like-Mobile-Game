@@ -1,0 +1,151 @@
+[
+  {
+    "key": "sfx_a27_support_unlock",
+    "file": "sfx_a27_support_unlock.mp3",
+    "bytes": 24702,
+    "sha256": "7d46dc3cd426c5ecbade74bc820c29b46c49711a46746bf484cca6c47fc2d001",
+    "durationMs": 1480,
+    "lufs": -17.4,
+    "peakDbtp": -2.67,
+    "duration": 1480,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "sfx_a27_support_unlock.mp3",
+        "bytes": 24702,
+        "sha256": "7d46dc3cd426c5ecbade74bc820c29b46c49711a46746bf484cca6c47fc2d001",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 1480,
+        "lufs": -17.4,
+        "peakDbtp": -2.67,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a27_support_unlock_t2.mp3",
+        "bytes": 24702,
+        "sha256": "472ef0a2600d9a9614ad301ef38cb4af6425f33ee91a463a874ab48b36f2e21d",
+        "generationTake": 3,
+        "slot": 2,
+        "durationMs": 1480,
+        "lufs": -17.5,
+        "peakDbtp": -1.12,
+        "passed": true
+      },
+      {
+        "file": "takes/sfx_a27_support_unlock_t3.mp3",
+        "bytes": 20941,
+        "sha256": "82524f1ff1d3a07f529e00ed7297713871fa56864e55f8b62249a73b1049eb96",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 1248,
+        "lufs": -15.2,
+        "peakDbtp": -4.33,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "key": "vo_a27_support_unlock",
+    "file": "vo_a27_support_unlock.mp3",
+    "bytes": 106622,
+    "sha256": "99f3f3b4e7acba4ef5179b9177be7cc1aeb31aaeba5454bd0c3b331e5907f970",
+    "durationMs": 6589,
+    "lufs": -16.2,
+    "peakDbtp": -1.23,
+    "duration": 6589,
+    "loop": false,
+    "selectedTake": 3,
+    "takes": [
+      {
+        "file": "vo_a27_support_unlock.mp3",
+        "bytes": 106622,
+        "sha256": "99f3f3b4e7acba4ef5179b9177be7cc1aeb31aaeba5454bd0c3b331e5907f970",
+        "generationTake": 3,
+        "slot": 1,
+        "durationMs": 6589,
+        "lufs": -16.2,
+        "peakDbtp": -1.23,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_a27_support_unlock_t2.mp3",
+        "bytes": 107040,
+        "sha256": "614fc0baafe071f350d9816f2d12a2d866b0f4ea273c0f7d47c74c21f43924b8",
+        "generationTake": 1,
+        "slot": 2,
+        "durationMs": 6622,
+        "lufs": -16.2,
+        "peakDbtp": -1.31,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_a27_support_unlock_t3.mp3",
+        "bytes": 104950,
+        "sha256": "536f2204bd7053fb6f239bad9e5a29f11bab5066efb7a8f4d04d65b3c9b9babf",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 6495,
+        "lufs": -16.2,
+        "peakDbtp": -1.21,
+        "passed": true
+      }
+    ],
+    "text": "Great news, Keeper! Seedbearers can fight together now. Pick a Support hero in Heroes!",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  },
+  {
+    "key": "vo_a27_support_first",
+    "file": "vo_a27_support_first.mp3",
+    "bytes": 35987,
+    "sha256": "de9ee7c13d641e731542861f788f8561fec4fc5303facddd4552d19c357bb5a6",
+    "durationMs": 2184,
+    "lufs": -16.4,
+    "peakDbtp": -4.26,
+    "duration": 2184,
+    "loop": false,
+    "selectedTake": 1,
+    "takes": [
+      {
+        "file": "vo_a27_support_first.mp3",
+        "bytes": 35987,
+        "sha256": "de9ee7c13d641e731542861f788f8561fec4fc5303facddd4552d19c357bb5a6",
+        "generationTake": 1,
+        "slot": 1,
+        "durationMs": 2184,
+        "lufs": -16.4,
+        "peakDbtp": -4.26,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_a27_support_first_t2.mp3",
+        "bytes": 37659,
+        "sha256": "df0f992badffc3070a68261807cc3b2f43995497832721459e63e0b575fdd7c3",
+        "generationTake": 3,
+        "slot": 2,
+        "durationMs": 2294,
+        "lufs": -16.2,
+        "peakDbtp": -1.26,
+        "passed": true
+      },
+      {
+        "file": "takes/vo_a27_support_first_t3.mp3",
+        "bytes": 36823,
+        "sha256": "3eec5e49713544c586c1d4c911664a3da4175abc1b97442a1e917be88251438f",
+        "generationTake": 2,
+        "slot": 3,
+        "durationMs": 2235,
+        "lufs": -16.4,
+        "peakDbtp": -4.25,
+        "passed": true
+      }
+    ],
+    "text": "Look, a friend came to help!",
+    "role": "ruby",
+    "voiceId": "GVG9R2Ywg9D3iQVsW8Z6",
+    "postTempo": 1.0
+  }
+]
