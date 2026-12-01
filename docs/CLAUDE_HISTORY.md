@@ -5185,3 +5185,11 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - Heroes tab: heroes with several Uniques (Cocoa, Taro, Yuzu) show Unique chips under "Set as Support" (`SUPPORT_UQ`, `Save.data.supportUq`, `Save.supportUq`).
 - Placeholder visuals: standing sprite `char_<id>` moved by code + order-100 badge in the band. New art order `docs/art_orders/104_SUPPORT_CUTIN_ACTION.md` (13 files).
 - Test: `tests/support-v2-8363.test.cjs`.
+
+# Delivery: v8.3.64 — Bells and stingers keep their pitch
+
+- Sfx.playFile no longer randomises pitch (±8%) for bells, jingles, stingers, reveals, rewards, UI and voice keys (`Sfx.NO_PITCH_RE`); hits, shots and punches stay randomised.
+- New audio rules in `docs/audio_orders/A00_README.md`: ElevenLabs only, generate ≥0.5 s and never cut a ringing tail, SFX −16 LUFS ±2, 3 takes per sound, no "Rounded top end", voices never sped up.
+- Audio order A28 grows to 19 (wheel tick/roll/win replace the code-made files, Escort shadow strike); new order A29 re-makes the 41 A25–A27 SFX under the new rules with the same keys.
+- Test: `scripts/check-sfx-pitch-8364.mjs`.
+- QA (phone): level-up, chest, cinematic and garden chimes sound the same every time; hits still vary.

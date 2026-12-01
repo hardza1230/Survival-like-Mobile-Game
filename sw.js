@@ -15,6 +15,20 @@ async function cachedAsset(req){
 }
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{
+  const d=e&&e.data;if(!d||d.type!=='prune-assets'||!d.versions||typeof d.versions!=='object')return;
+  const run=(async()=>{try{
+    if(self.clients&&self.clients.matchAll&&(await self.clients.matchAll({type:'window'})).length>1)return;
+    const c=await caches.open(CACHE);if(!c||!c.keys||!c.delete)return;
+    const base=new URL('./',self.location.href||(self.location.origin+'/')).pathname;
+    for(const k of await c.keys()){
+      const u=new URL(k.url);if(u.origin!==self.location.origin||!u.searchParams.has('v'))continue;
+      const rel=u.pathname.startsWith(base)?u.pathname.slice(base.length):u.pathname.replace(/^\/+/,'');
+      if(rel.startsWith('assets/')&&d.versions[rel]!==u.searchParams.get('v'))await c.delete(k);
+    }
+  }catch(err){}})();
+  if(e.waitUntil)e.waitUntil(run);
+});
 function isShell(url,req){ return req.mode==='navigate'||/\/(index\.html)?$/.test(url.pathname)||/\.(js|css|json|webmanifest)$/.test(url.pathname)&&!/\/assets\//.test(url.pathname); }
 async function shellFetch(req){
   const u=new URL(req.url),c=await caches.open(SHELL), key=u.origin===self.location.origin?new Request(u.pathname.replace(/\/$/,'/index.html')):req;

@@ -1,3 +1,10 @@
+# Current checkpoint — v8.3.66 boss banner consistency, SW cache pruning, combat Save debounce, and auto-doc sync (2026-12-01)
+
+Implemented owner-approved round on top of v8.3.65 (`e9291fe2`):
+1. Removed the 12 dead `drainPull` assignments (disabled since v6.55.2) and updated misleading pull hints across `src/10-stages-bosses-story.js`, `src/23-game-run-waves.js`, `src/28-game-combat-enemies.js`, and `src/29-game-bosses-vfx-update.js` while keeping `bossSig` durations unchanged.
+2. Added `prune-assets` message handling in `sw.js` (single-window guarded) triggered 6 s after `Game.create` (`src/20-game-core-hud.js`) using `ASSET_FILE_VERSIONS` to evict stale asset hashes and retired `/assets/*?v=*` entries; added 2 s combat-only `Save.save()` debounce in `src/09-save-stats-cloud-gm.js` with immediate flush on leaving `play` (`src/29`), `webglcontextlost` (`src/30`), and page/app hide events, plus `cancelSave()` on `load`/`reset`/`adoptCloud`/`GM` transitions.
+3. Refreshed `README.md`, `docs/PROJECT_SUMMARY_TH.md`, and `docs/ECRS.md` to v8.3.66 state; recorded the owner auto-doc rule in `CLAUDE.md`, `AGENTS.md`, and `.claude/skills/release/SKILL.md`; updated `scripts/bump-version.mjs` to auto-sync version and Bangkok date stamps in core docs; added `tests/polish-save-sw-8366.test.cjs`.
+
 # Current checkpoint — A28 / A29 / A27 D audio sources (2026-12-01)
 
 Audio-only delivery based on v8.3.64. A28 has 19 masters, including 10 Ruby A07 voice lines generated with Eleven v4 and postTempo 1.0. A29 has 41 remastered SFX keys; reference/ preserves the v8.3.64 game clips for the audition. A27 D has 3 masters in assets/incoming/audio_a27/support with a separate manifest, so the A–C manifest remains usable by the current packer. Each cue has three ElevenLabs takes, with selected master, alternates, manifests, request logs, QA and audition. The code owner can repack and wire from this delivery branch. No runtime or release changes.

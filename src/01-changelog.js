@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.66',date:'2026-12-01',title:'Clearer boss warnings and smoother saving',items:['Boss warning banners now match each attack without false pull prompts','Old cached files are cleaned up automatically and combat saving is smoother']},
   {v:'8.3.65',date:'2026-12-01',title:'New ElevenLabs sounds: support moves, story re-voice, A25–A27 redo',items:['Support jump/land/cut-in/cast/jump-out sounds, wheel and Escort sounds','Ruby story lines re-voiced at natural speed','Card, cinematic, garden and Taro sounds re-made louder and fuller','Support unlock sound and Ruby lines']},
   {v:'8.3.64',date:'2026-12-01',title:'Bells and stingers keep their pitch',items:['Bells, jingles, stingers, reveals and UI keep their pitch; hits stay varied','New ElevenLabs audio rules; orders A28 (19) and A29 (41)']},
   {v:'8.3.63',date:'2026-12-01',title:'Support heroes jump in and cast their Unique',items:['Your Support hero now jumps in with a cut-in, casts and releases their Unique','Pick which Unique your Support uses on the Heroes tab']},

@@ -1410,7 +1410,7 @@
   tickRootThrone(dt){
     if(this.stageIndex!==9||!['wave','mini','boss'].includes(this.mode))return;if(!this._rootThrone)this._rootThrone={t:4.5,pulse:0};const r=this._rootThrone;r.t-=dt;if(r.t>0)return;r.pulse++;r.t=this.mode==='boss'?7.8:10.5;
     if(r.pulse%2){this.showBanner('🌳 Throne Pulse','The living floor erupts in three delayed root marks',650);for(let i=0;i<3;i++){const a=i*TAU/3+Math.random()*.6,d=Phaser.Math.Between(85,185);this.spawnHazard(this.player.x+Math.cos(a)*d,this.player.y+Math.sin(a)*d,60,Math.round(12+this.stageIndex*2.2),0xd56bff);}}
-    else{this.showBanner('👑 Crown Recall','The throne pulls every memory toward its first root',650);this.drainPull={x:0,y:0,t:2.0,strength:this.mode==='boss'?125:90};if(this.mode==='wave'&&this.enemies.countActive(true)<this.maxLive-2)this.spawnEnemy('siege');}
+    else{this.showBanner('👑 Crown Recall','The throne calls heavy root guards to its side',650);if(this.mode==='wave'&&this.enemies.countActive(true)<this.maxLive-2)this.spawnEnemy('siege');}
   }
 
   seasonInfo(i){

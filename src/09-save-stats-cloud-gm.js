@@ -1,6 +1,7 @@
 const Save = {
+  _saveDirty:false, _saveTimer:null, _saveBound:false,
   data:{ sugar:0, unlockedStage:0, upgrades:{}, gear:{}, gearLv:{}, ownedGear:[], gearItems:[], equippedGear:{}, gearInventoryCap:100, gearInbox:[], gearAutoDismantle:'off', gearSchemaVersion:0, gearUidSeq:0, character:'momo', chars:[], charProg:{}, rank:0, ascension:0, endlessBest:0, endlessBoard:[], noAds:false, settings:Object.assign({},DEFAULT_SETTINGS) },
-  load(){ let gearMigrated=false; try{ const s=localStorage.getItem('mochi_save'); if(s)this.data=Object.assign(this.data,JSON.parse(s)); }catch(e){}
+  load(){ this.cancelSave?.(); let gearMigrated=false; try{ const s=localStorage.getItem('mochi_save'); if(s)this.data=Object.assign(this.data,JSON.parse(s)); }catch(e){}
     this.data.sugar=clampSugar(this.data.sugar);
     if(!this.data.upgrades)this.data.upgrades={};
     if(!this.data.gear)this.data.gear={};
@@ -57,7 +58,18 @@ const Save = {
     Sfx.muted=!this.data.settings.sound; applyVolSettings(this.data.settings);
     if(gearMigrated){ this.data.rev=(this.data.rev||0)+1; try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} }
     return this.data; },
-  save(){ this.data.sugar=clampSugar(this.data.sugar);this.data.rev=(this.data.rev||0)+1;this.data.savedAt=Date.now();try{this.data.lastDev=Tele.id();}catch(e){} try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} if(typeof Cloud!=='undefined')Cloud.queuePush(this.data); },
+  _inLivePlay(){ try{ const g=typeof window!=='undefined'&&window.__g,sc=g&&g.scene&&g.scene.getScene&&g.scene.getScene('Game'); return !!(sc&&sc.state==='play'&&sc.sys&&sc.sys.isActive&&sc.sys.isActive()); }catch(e){ return false; } },
+  _bindSaveLifecycle(){ if(this._saveBound||typeof window==='undefined')return; this._saveBound=true;
+    const flush=()=>{ try{ this.flushSave(); }catch(e){} };
+    try{ window.addEventListener?.('pagehide',flush); window.addEventListener?.('beforeunload',flush); }catch(e){}
+    try{ if(typeof document!=='undefined')document.addEventListener?.('visibilitychange',()=>{ if(document.visibilityState==='hidden')flush(); }); }catch(e){}
+    try{ const A=window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.App; if(A?.addListener)A.addListener('appStateChange',s=>{ if(!s||!s.isActive)flush(); }); }catch(e){}
+  },
+  cancelSave(){ if(this._saveTimer!=null){ try{ clearTimeout(this._saveTimer); }catch(e){} this._saveTimer=null; } this._saveDirty=false; },
+  flushSave(){ if(!this._saveDirty&&this._saveTimer==null)return false; this.save(true); return true; },
+  save(force){ this.data.sugar=clampSugar(this.data.sugar); this._bindSaveLifecycle?.();
+    if(!force&&typeof setTimeout==='function'&&this._inLivePlay?.()){ this._saveDirty=true; if(this._saveTimer==null)this._saveTimer=setTimeout(()=>{ this._saveTimer=null; if(this._saveDirty)this.save(true); },2000); return; }
+    this.cancelSave?.(); this.data.rev=(this.data.rev||0)+1; this.data.savedAt=Date.now(); try{ this.data.lastDev=Tele.id(); }catch(e){} try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} if(typeof Cloud!=='undefined')Cloud.queuePush(this.data); },
   unlockCoreCharacters(notify=true){let changed=false;if(!Array.isArray(this.data.chars))this.data.chars=['momo'];
     if(typeof HEROES_ALL_OPEN!=='undefined'&&HEROES_ALL_OPEN){ for(const id of Object.keys(CORE_UNLOCK_STAGE))if(!this.data.chars.includes(id)){ this.data.chars.push(id); changed=true; } return changed; }   /* v8.3.39 เจ้าของ: ปลดทุกตัวตั้งแต่เริ่ม */
     for(const [id,stage] of Object.entries(CORE_UNLOCK_STAGE)){if(((this.data.stageMastery&&this.data.stageMastery[stage])||(this.data.unlockedStage||0)>stage)&&!this.data.chars.includes(id))   /* v8.2.15 เจ้าของ: ถึง C2-1 แล้วยังไม่ได้ Yuzu — เซฟเก่า/เซฟคลาวด์มี unlockedStage แต่ไม่มี stageMastery ของด่านนั้น → ผ่านด่านไปแล้ว (unlockedStage > ด่าน) ก็ปลดฮีโร่ (เดิมมีแค่ Sesame) */{this.data.chars.push(id);changed=true;if(notify)(this.data.charUnlockNew||(this.data.charUnlockNew={}))[id]=true;}}
@@ -84,8 +96,8 @@ const Save = {
     this._cloudReady=true;
   },
   isFreshSave(){ const d=this.data,sm=d.stageMastery||{}; return !Object.values(sm).some(Boolean)&&!(d.rank>0)&&!(d.unlockedStage>0); },
-  adoptCloud(remote){ try{ localStorage.setItem('mochi_save',JSON.stringify(remote)); }catch(e){} this.data=JSON.parse(JSON.stringify(SAVE_DEFAULTS)); this.load(); Cloud.setBase(remote.rev||0); },
-  resolveCloud(useCloud){ const c=this._cloudConflict; if(!c)return; this._cloudConflict=null; Cloud.hold=false;
+  adoptCloud(remote){ this.cancelSave?.(); try{ localStorage.setItem('mochi_save',JSON.stringify(remote)); }catch(e){} this.data=JSON.parse(JSON.stringify(SAVE_DEFAULTS)); this.load(); Cloud.setBase(remote.rev||0); },
+  resolveCloud(useCloud){ this.cancelSave?.(); const c=this._cloudConflict; if(!c)return; this._cloudConflict=null; Cloud.hold=false;
     if(useCloud){ this.adoptCloud(c.remote); this._cloudAdopted=true; }
     else { this.data.rev=Math.max(this.data.rev||0,c.rr||0)+1; try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} Cloud.push(this.data); } },
   saveSummary(d){ d=d||{}; const sm=d.stageMastery||{},n=Object.values(sm).filter(Boolean).length,t=d.savedAt?new Date(d.savedAt):null,pad=x=>String(x).padStart(2,'0');
@@ -329,7 +341,7 @@ const Save = {
   zoneModsUnlocked(){ return false; },   // v6.80 E2: Zone Modifiers removed
   zoneMods(){ return Array.isArray(this.data.zoneMods)?this.data.zoneMods:[]; },
   power(id){ return heroPower(id||this.data.character||'momo',null); },   // v6.55.29: จากสแตตจริง (เดิมแต้มนับเลเวล/ยศ/ไอเทม)
-  reset(){ try{ localStorage.removeItem('mochi_save'); }catch(e){}
+  reset(){ this.cancelSave?.(); try{ localStorage.removeItem('mochi_save'); }catch(e){}
     this.data={ sugar:0, unlockedStage:0, upgrades:{}, gear:{}, gearLv:{}, ownedGear:[], gearItems:[], equippedGear:{}, gearInventoryCap:100, gearInbox:[], gearAutoDismantle:'off', gearSchemaVersion:0, gearUidSeq:0, character:'momo', chars:[], charProg:{}, rank:0, ascension:0, endlessBest:0, endlessBoard:[], bestiary:{}, stageMastery:{}, achievements:{}, daily:{claimDay:'',streak:0,challengeDay:'',challengeDone:false}, tutorialDone:false, settings:Object.assign({},DEFAULT_SETTINGS) }; this.load(); },
   // ---- Bestiary (Monster Card) ----
   kills(type){ return (this.data.bestiary&&this.data.bestiary[type])||0; },
@@ -574,9 +586,9 @@ const GM={
   toggle(k){ const d=Save.data; d.gmOpt=d.gmOpt||{}; d.gmOpt[k]=!d.gmOpt[k]; this.mark(); Save.save(); return d.gmOpt[k]; },
   backup(){ this.ls('mochi_save_gm_backup',JSON.stringify(Save.data)); },
   hasBackup(){ return !!this.ls('mochi_save_gm_backup'); },
-  restore(){ const b=this.ls('mochi_save_gm_backup'); if(!b)return false; this.ls('mochi_save',b); return true; },
-  startTest(){ if(this.testing())return false; this.ls('mochi_save_real',this.ls('mochi_save')||''); this.ls('mochi_gm_test','1'); this.ls('mochi_save',null); return true; },
-  endTest(){ if(!this.testing())return false; const r=this.ls('mochi_save_real'); if(r)this.ls('mochi_save',r); else this.ls('mochi_save',null); this.ls('mochi_save_real',null); this.ls('mochi_gm_test',null); return true; }
+  restore(){ const b=this.ls('mochi_save_gm_backup'); if(!b)return false; Save.cancelSave?.(); this.ls('mochi_save',b); return true; },
+  startTest(){ if(this.testing())return false; Save.flushSave?.(); this.ls('mochi_save_real',this.ls('mochi_save')||''); this.ls('mochi_gm_test','1'); this.ls('mochi_save',null); return true; },
+  endTest(){ if(!this.testing())return false; Save.cancelSave?.(); const r=this.ls('mochi_save_real'); if(r)this.ls('mochi_save',r); else this.ls('mochi_save',null); this.ls('mochi_save_real',null); this.ls('mochi_gm_test',null); return true; }
 };
 /* v8.1.55 เจ้าของ: ทำเนียบหลายหมวด (คนชอบแข่ง) · ตาราง leaderboard ใน Supabase (docs/sql/leaderboard.sql) · โปรเจกต์ยังพักอยู่ → แสดง Offline */
 const BOARD_CATS=[

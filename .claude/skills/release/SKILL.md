@@ -46,9 +46,14 @@ node scripts/bump-version.mjs "Short player-facing title" "What changed 1|What c
 It bumps `GAME_VERSION` (patch +1), adds the CHANGELOG entry (English, 1–4 items, no code
 names), updates the CLAUDE.md version + one-line "Latest delivery" line, puts the new Latest
 block in `docs/DELIVERIES.md`, renames the old one to Previous and moves the oldest block to
-`docs/CLAUDE_HISTORY.md`, and adds the
-"รอ QA" line to `docs/QA_PENDING.md`. Minor/major bumps: edit by hand.
-- If the release changes "สถานะปัจจุบัน"/"ถัดไป" facts, update those sections too.
+`docs/CLAUDE_HISTORY.md`, adds the "รอ QA" line to `docs/QA_PENDING.md`, and auto-syncs the
+version/date stamps in `README.md`, `docs/PROJECT_SUMMARY_TH.md`, and `docs/STATUS.md`.
+Minor/major bumps: edit by hand.
+- **Owner rule (auto-keep docs current on every update):** Whenever a release adds, changes,
+  renames, hides, or retires any system, mode, currency, art/audio order, or next-step item,
+  you MUST also update the corresponding descriptions/tables in `README.md`,
+  `docs/PROJECT_SUMMARY_TH.md`, `docs/STATUS.md` (and `docs/ECRS.md` when simplifying/cutting)
+  in the **same release commit** so documentation never drifts behind the code.
 
 ## 3. Checks (must all pass before committing)
 

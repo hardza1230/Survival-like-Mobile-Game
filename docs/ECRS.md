@@ -34,15 +34,27 @@
 
 **✅ เจอเพิ่ม → แก้แล้ว v8.2.59 (เจ้าของเลือก (ข) สกุลใหม่ 22 พ.ย.):** 🧶 Thread ซื้อพลังได้ (Enhance · Weave Rank · Ancient) จึงห้ามขาย → เงินจริงได้ **🍭 Lollipops** (`Save.lollipops` · IAP `lolli_*` · Mochi Pass) ใช้ได้แค่ของแต่งตัว (`Cos.pay`) · ของแต่งตัวจ่ายได้ทั้ง 🧶 และ 🍭 ราคาเท่ากัน · เทส `lollipops-8255` กันไม่ให้ใช้ 🍭 ที่อื่น
 
+## รอบ 3 (อัปเดตต่อเนื่องช่วง v8.3.15–v8.3.37 · พ.ย. 2026)
+| เวอร์ชัน | ตัว | อะไร |
+|---|---|---|
+| v8.3.15 | E | ตัด Ancient Perks ออกจาก Rank Rewards (`Save.ancientHas()` คืน `false`) |
+| v8.3.20 | E | ลบ Shovels ออกจากทุกแหล่งดรอป/รางวัลในเกมทั้งหมด |
+| v8.3.31 | E | ปิด Boss Rage (`BOSS_RAGE_ON=false`) และปิดเสียง Stage/Boss Ambience (`STAGE_AMBIENT_ON=false`) |
+| v8.3.33 | S/C | ปิดหน้า Affix Forge (`GEAR_SIMPLE=true`) → รวมเข้าหน้า Gear แบบ Archero 2 (มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod + คืนทรัพยากร 100% · แปลง Star Sugar / Recipe Ink เป็น Twist Cream) |
+| v8.3.34 | S | เปลี่ยน Temple Expedition เป็น **🌸 Mochi Garden** (`GARDEN_ON=true` · ส่งฮีโร่ 1–3 ตัว + โมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. · แปลง Crumbs เป็น Sugar) |
+| v8.3.37 | S | แยกของแต่งแถว Mod ท้ายเกมเฉพาะใน Delve 2 สกุล (`💎 Crystal Glaze` รีโรลแถว · `👑 Crown Icing` ดัน Tier แถว) กดใช้บนหน้า Gear ได้เมื่อปลด Endgame แล้ว |
+| v8.3.39–42 | S | เปิดฮีโร่ครบทุกตัวตั้งแต่เริ่ม (`HEROES_ALL_OPEN=true`) + ปิดฉากช่วยฮีโร่รายด่านแบบเก่า (`HERO_RESCUE_SCENES_ON=false`) เพื่อให้เข้ากับเนื้อเรื่อง Seedbearers |
+| v8.3.66 | E | ลบโค้ดแรงดูดบอสที่ตายแล้ว (`drainPull` ที่ถูกปิดตั้งแต่ v6.55.2) และปรับป้ายเตือนท่าบอสให้ตรงกับผลจริง |
+
 ## E ที่ยังเหลือ (รอเลือก)
 | # | ระบบ | ข้อเสนอ |
 |---|---|---|
-| — | Endgame (Recipe Maps / Delve / Pinnacle) | ไม่ตัด · หยุดพัฒนาเพิ่มจนหลัง test (0 ครั้ง) |
+| — | Endgame (Recipe Maps / Delve / Pinnacle) | ไม่ตัด · หยุดเพิ่มระบบใหม่จนหลัง Closed test |
 | — | Bestiary / Codex | รอรวมตอนทำ C (≤ 3 ครั้ง) |
 
 ## S ที่เหลือ
-- ✅ Expedition (v8.2.61): ฮีโร่ตีเอง · บอสลองใหม่เอง · ⬆ Upgrade all · Supplies เติมเอง (หน้า `dig` เปิด 73 ครั้ง/7 วัน อันดับ 8 → ไม่ตัด ทำให้สั้นลง)
-- ปุ่มใน Forge → หลัง test (Forge ถูกเปิดแค่ 5 ครั้ง · ดูก่อนว่าคนเข้าเพราะอะไร)
+- ✅ Expedition → Mochi Garden (v8.3.34): เปลี่ยนเป็นส่งสำรวจออฟไลน์ 1/4/8 ชม. ไม่ต้องเฝ้าจอ
+- ✅ Forge → Archero Gear (v8.3.33): ยุบหน้า Forge เข้าหน้า Gear เดียวเรียบร้อยแล้ว
 - ข้อความเมนูที่ยาวเกิน 1 บรรทัด → ตัดสั้น (การ์ดภารกิจ/แบนเนอร์ทำแล้ว 8.2.40 · 8.2.46)
 
 ## C / R (หลัง Closed test)

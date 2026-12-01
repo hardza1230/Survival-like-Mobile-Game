@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.65**. Next release:8.3.66. Fetch the deploy branch before new work.
+Current release: **8.3.66**. Next release:8.3.67. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.65 — New ElevenLabs sounds: support moves, story re-voice, A25–A27 redo** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.66 — v8.3.66 โ€” Accurate boss banners, SW cache cleanup, combat Save debounce, and synced docs** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -30,6 +30,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
   - QoL และ supplies ขายได้ หลังมี Play Billing + เซิร์ฟเวอร์ตรวจใบเสร็จ
 - **ไม่ต้องรัน headless หรือถ่ายภาพหน้าจอ:** ไม่ต้องจูนบาลานซ์ด้วย headless และไม่ต้องตรวจ UI ด้วยภาพหน้าจอ เจ้าของตรวจบนมือถือเอง (headless ใช้หาบั๊กได้)
 - **เลิก/ซ่อนแล้ว อย่าทำงานให้:** ดู `docs/STATUS.md` · งานรอ QA และรอตัดสินใจก็อยู่ที่ไฟล์นั้น
+- **อัปเดตเอกสารหลักให้ตรงโค้ดอัตโนมัติทุกครั้ง (1 ธ.ค.):** ทุกครั้งที่มีการเพิ่ม/แก้/เปลี่ยน/ปิดระบบ อาร์ต หรือเสียง ต้องอัปเดตเอกสารหลัก (`README.md`, `docs/PROJECT_SUMMARY_TH.md`, `docs/STATUS.md` และ `docs/ECRS.md` เมื่อเกี่ยวกับการตัด/ยุบระบบ) ไปพร้อมกันใน commit เดียวเสมอ (`scripts/bump-version.mjs` ซิงก์เลขเวอร์ชันและวันที่ให้โดยอัตโนมัติ และ AI ต้องแก้ตาราง/คำอธิบายระบบที่มีการเปลี่ยนแปลงให้ตรงกับโค้ดจริงทุกครั้ง ห้ามปล่อยให้เอกสารค้างรุ่นเก่า)
 
 ## 3. โครงไฟล์
 - **โค้ดเกมอยู่ใน `src/NN-*.js`:** 23 ไฟล์ แผนที่อยู่ที่ `src/README.md` · **แก้ที่ src แล้วรัน `npm run build:game`**
@@ -80,6 +81,6 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - **บอท QA:** `scripts/qa-bots.cjs` รันทุกคืน (`docs/QA_CHECKLIST.md`)
 
 ## 8. คอนเวนชัน
-- **ทุกเวอร์ชันใช้ `scripts/bump-version.mjs`:** แก้ `GAME_VERSION` และ CHANGELOG ใน src แล้ว rebuild · อัปเดตบล็อก Latest ใน `docs/DELIVERIES.md` และบรรทัด Latest ใน CLAUDE.md · บล็อกเก่าสุดย้ายไป CLAUDE_HISTORY
+- **ทุกเวอร์ชันใช้ `scripts/bump-version.mjs`:** แก้ `GAME_VERSION` และ CHANGELOG ใน src แล้ว rebuild · อัปเดตบล็อก Latest ใน `docs/DELIVERIES.md`, บรรทัด Latest ใน `CLAUDE.md`, บรรทัดรายการรอเทสใน `docs/QA_PENDING.md` และซิงก์เลขเวอร์ชัน/วันที่ใน `README.md`, `docs/PROJECT_SUMMARY_TH.md`, `docs/STATUS.md` อัตโนมัติ (บล็อกเก่าสุดย้ายไป `docs/CLAUDE_HISTORY.md`) · หากเปลี่ยนระบบ/ขอบเขตงานต้องแก้เนื้อหาในเอกสารหลักให้ตรงใน commit เดียวกันเสมอ
 - **ภาษา:** commit ภาษาอังกฤษ ไม่ใส่ชื่อรุ่นโมเดล · คุยกับเจ้าของภาษาไทย
 - **ข้อความในเกมเป็นภาษาอังกฤษล้วน:** comment ไทยได้ · ใช้ `’` ใน single-quoted literal · ห้ามอักษรไทยใน string

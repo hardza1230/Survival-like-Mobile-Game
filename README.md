@@ -1,37 +1,37 @@
 # 🍡 Mochi Mayhem: FLAVORBOUND
 
-เกม **survival-like สำหรับมือถือแนวตั้ง** สร้างด้วย Phaser 3 + Capacitor ผู้พิทักษ์จาก Mochi Core ต่อสู้เพื่อกู้รสชาติให้โลก Mochitopia รองรับ Android และเว็บ รวมถึงคีย์บอร์ดบนคอมพิวเตอร์
+เกม **survival-like สำหรับมือถือแนวตั้ง** สร้างด้วย Phaser 3 + Capacitor ผู้พิทักษ์ Seedbearer ต่อสู้เพื่อกู้รสชาติให้โลก Mochitopia รองรับ Android และเว็บ รวมถึงคีย์บอร์ดบนคอมพิวเตอร์
 
-> หนึ่งชีวิต สองร่าง: Core Form และ Awakened Fighter คือคนเดียวกัน
+> ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **22 พฤศจิกายน 2026 · โค้ดเกม v8.2.53** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **1 ธันวาคม 2026 · โค้ดเกม v8.3.66** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
-[เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
+[เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
 ## สิ่งที่มีในเกมปัจจุบัน
 
-- **Story 3 Chapter รวม 15 ด่าน** (Rise from Below → The Ferment Garden → Throne of the First Seed) แต่ละด่านมี **ภารกิจประจำด่าน** + การ์ดภารกิจที่แจกก่อนเข้าด่าน (Reroll ได้) · มินิบอส · บอสพร้อมฉากเรื่อง/เสียงพากย์
-- **6 ฮีโร่** Strawberry/Momo · Mint · Cocoa · Taro · Yuzu · Sesame (เสร็จครบทุกตัว) คนละ 3 Build Path + Unique + Talent ราย Build · สกิน Festival
-- ภารกิจ 23 แบบ (เช่น Hunger Crack แบบ Abyss, Escort the Wisp, Hunger Herald, Seed Rift, Frozen Pantry) · Pact Relics · Mission Atlas
-- **Endgame:** Mochi Delve (Recipe Maps) · Rift · Pinnacle Boss · ยิ่งลึกยิ่งยาก ยิ่งได้ของดี (Boss Rush ซ่อนไว้)
-- **ความก้าวหน้า:** Gear + Merge + Affix Forge (สกุล 3 ตัว: Twist Cream · Star Sugar · Recipe Ink) · Flavor Weave & Rank + Rank Rewards · Temple Expedition (idle) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary)
-- **บริการ:** Cloud Save (Google) · โฆษณา rewarded แบบทดสอบ (`ADS_TEST=true`) · ปุ่ม 🐞 รายงานบั๊ก/ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA เล่นอัตโนมัติทุกคืน
-- ระบบที่ซ่อน/เลิกแล้ว: Kitchen (ซ่อน v8.2.52) · Dig/Patrol (→ Expedition v8.2.32) · Overcharge · Midnight Kitchen Endless
+- **Story 3 Chapter รวม 15 ด่าน** (Rise from Below → The Ferment Garden → Throne of the First Seed) · บทเปิดและฉากเนื้อเรื่องแบบ Full-screen Painted Cinematic พร้อมเสียงพากย์ Ruby · ระบบต่อสู้ต่อเนื่อง (`_v83Run`): ทุกเวฟมี **Combat Situations** ตามเอกลักษณ์ด่าน + การ์ดพรีวิวก่อนเริ่ม + วัตถุ **Side Mission** ในแมพให้เดินชนเพื่อเปิดภารกิจเสริม (รวมเตาประกอบ **Grandma’s Golem** แบบ Metamorph) · มินิบอส (Crossroads) · บอส 3 เฟสพร้อมกลไกเตะของสวนกลับและ Boss Twist (Ch2–3)
+- **6 ฮีโร่ + ระบบตัวช่วย (Support):** Strawberry/Momo · Mint · Cocoa · Taro · Yuzu · Sesame (เปิดครบทุกตัวตั้งแต่เริ่ม พร้อมป้ายสไตล์และความยาก) คนละ 3 Build Path + Unique + Talent ราย Build · หลังผ่าน C1-2 เลือก **Support Hero** ได้ 1 ตัว (+5% โบนัสติดตัว และกระโดดลงมาช่วยร่าย Unique ทุก 25 วินาที) · สกินและแฟชั่นเคลื่อนไหวใน Wardrobe
+- **ภารกิจและกิจกรรมในสนาม:** ภารกิจกว่า 23 แบบใน `WAVE_OBJECTIVES` (เช่น Hunger Crack, Escort the Wisp, Clear the Fog, Lure the Crown Root, Grandma’s Pot, Frozen Pantry, Vault Altar) · Pact Relics · Mission Atlas
+- **Endgame:** Mochi Delve (Recipe Maps · บอสดุขึ้นตามความลึก) · Rift · Pinnacle Boss · ยิ่งลึกยิ่งยาก ยิ่งได้ของดี (Boss Rush ซ่อนไว้)
+- **ความก้าวหน้า:** **Gear แบบ Archero 2** (`GEAR_SIMPLE`: มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards · **🌸 Mochi Garden** (ส่งฮีโร่และโมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary)
+- **บริการและรายได้:** Cloud Save (Google) · โฆษณา rewarded แบบทดสอบ (`ADS_TEST=true`) · ห้ามขายพลัง (เงินจริงอนาคตได้ 🍭 Lollipops ใช้เฉพาะแฟชั่น/Pass · 🧶 Thread ได้จากการเล่นเท่านั้น) · ปุ่ม 🐞 รายงานบั๊ก/ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA เล่นอัตโนมัติทุกคืน
+- **ระบบที่ซ่อน/เลิกแล้ว:** หน้า Affix Forge เดิม (`→ Archero Gear` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · Kitchen (ซ่อน v8.2.52) · Reward Inbox / Miners (เลิก v8.2.54) · Dig/Patrol · Overcharge · Midnight Kitchen Endless
 
 ## อัปเดตล่าสุด
 
-ดู `CLAUDE.md` (Latest delivery) และ `docs/DELIVERIES.md` (2 รุ่นล่าสุดแบบเต็ม) · ประวัติในเกมอยู่ที่ `CHANGELOG` ใน `game.js` · ประวัติเก่า [CLAUDE_HISTORY](docs/CLAUDE_HISTORY.md)
+ดู `CLAUDE.md` (Latest delivery) และ `docs/DELIVERIES.md` (2 รุ่นล่าสุดแบบเต็ม) · ประวัติในเกมอยู่ที่ `CHANGELOG` ใน `src/01-changelog.js` · ประวัติเก่า [CLAUDE_HISTORY](docs/CLAUDE_HISTORY.md)
 
 | ช่วง | สิ่งที่เปลี่ยน |
 |---|---|
-| v8.2.52–53 | ECRS รอบ 1: ซ่อน Kitchen · สกุล Forge 5 → 3 · Sesame นับเป็นฮีโร่ที่เสร็จแล้ว |
-| v8.2.44–51 | Hunger Crack แบบ Abyss + หลุมสุดท้ายมอนเต็ม · มอนค่อย ๆ โผล่ · ขวดพิษ Hunt โยนโค้ง · โดม Wisp · แก้กด Start/Reroll · แก้มอนล่องหน |
-| v8.2.32–34 | Temple Expedition แทน Dig + Patrol (อาร์ตใบ 91 + เสียง A19) |
+| v8.3.54–66 | ระบบตัวช่วย Support Hero กระโดดร่าย Unique ทุก 25 วิ · ฉากเปิด/ฉากเรื่อง Full-screen Cinematic + พากย์ Ruby ใหม่ · เสียง ElevenLabs A24–A29 · ล้าง SW cache เก่า + หน่วง Save ขณะสู้ + แก้ป้ายเตือนท่าบอส |
+| v8.3.31–45 | Gear แบบ Archero 2 + สกุล Delve (Glaze/Crown) · Mochi Garden แทน Expedition · ปลดทุกฮีโร่ตั้งแต่เริ่ม · เนื้อเรื่อง Draft 4 (Seedbearers) · ปิด Boss Rage |
+| v8.3.10–30 | แยกซอร์สโค้ดเป็น `src/00–30` · Continuous Combat + Combat Situations ครบ 15 ด่าน · วัตถุภารกิจรองในแมพ + Grandma’s Golem แบบ Metamorph |
 
 ## การควบคุม
 
 - มือถือ: ลากจอยสติ๊กเพื่อเดิน ใช้ปุ่ม Dash และ Unique บน HUD; Unique บางสายต้องกดค้างแล้วปล่อย ดูคำแนะนำ TAP/HOLD ในเกม
-- อาวุธหลักโจมตีอัตโนมัติ เก็บ EXP และเลือกอัปเกรดระหว่างรัน
+- อาวุธหลักโจมตีอัตโนมัติ เก็บ EXP และเลือกอัปเกรดระหว่างรัน (แตะการ์ด 2 ครั้งเพื่อยืนยัน)
 - คอมพิวเตอร์: WASD/ลูกศรเดิน, Space/Shift แดช, E/J ใช้ Unique, F สลับ Cocoa Flicker, Esc/P หยุดเกม, 1–4 เลือกการ์ด
 - คอมพิวเตอร์แสดงเกมในกรอบแนวตั้ง 9:16; ข้อความที่ผู้เล่นเห็นในเกมเป็นภาษาอังกฤษ
 
@@ -41,6 +41,7 @@
 
 ```sh
 npm install
+npm run build:game
 npm run check
 npm run build:www
 python3 -m http.server 8080 --directory www
@@ -53,14 +54,15 @@ python3 -m http.server 8080 --directory www
 | รูปแบบ | วิธีทำงาน | ใช้สำหรับ |
 |---|---|---|
 | Debug APK | Capacitor โหลดเกมจาก GitHub Pages ตาม `server.url` | ทดสอบ; อัปเดตเกมหลัง Pages deploy สำเร็จ ส่วนการเปลี่ยน native shell อาจต้องลง APK ใหม่ |
-| เว็บ / PWA | GitHub Pages พร้อม service worker cache | เล่นผ่านเบราว์เซอร์; cache อาจทำให้ยังเห็นรุ่นเก่า ต้องตรวจเลขเวอร์ชัน |
+| Store-like APK | ฝังไฟล์เกมทั้งหมดไว้ในแอปเหมือน Play Store (ไม่มี `server.url` · แจ้งเตือนเมื่อมีรุ่นใหม่) | ทดสอบความครบของอาร์ต/เสียงและขนาดแอปจริงบนมือถือ (`store-apk-latest`) |
+| เว็บ / PWA | GitHub Pages พร้อม service worker cache (ล้างไฟล์ hash เก่าอัตโนมัติ) | เล่นผ่านเบราว์เซอร์; ตรวจเลขเวอร์ชันที่มุมจอเทียบกับรุ่นล่าสุดเสมอ |
 | Signed AAB | Release workflow ลบ `server.url` แล้ว bundle เกมในแอป | เตรียมขึ้น Play Store; ต้องมี signing และทดสอบ release จริง ไม่ใช้ live update จาก Pages |
 
 ### รับ APK ทดสอบ
 
-1. ใช้ลิงก์ APK ด้านบน หรือ Actions → **Build Android APK** → เลือกรันที่สำเร็จ → artifact `mochi-mayhem-debug-apk`
-2. แตก ZIP แล้วติดตั้ง `mochi-mayhem-debug.apk` บน Android
-3. Workflow บนสาขาหลักของเกมอัปเดต rolling release `latest`; tag `v*` สร้าง release แยกรุ่น
+1. ใช้ลิงก์ APK ด้านบน หรือ Actions → **Build Android APK** → เลือกรันที่สำเร็จ → artifact `mochi-mayhem-debug-apk` (หรือ `mochi-mayhem-store-test-apk`)
+2. แตก ZIP แล้วติดตั้ง APK บน Android (ลงทับรุ่นเดิมได้ตั้งแต่ v8.3.18 ที่ใช้ fixed debug keystore)
+3. Workflow บนสาขาหลักของเกมอัปเดต rolling release `latest` และ `store-apk-latest`; tag `v*` สร้าง release แยกรุ่น
 
 ### เผยแพร่เว็บ
 
@@ -76,28 +78,28 @@ python3 -m http.server 8080 --directory www
 
 | ที่อยู่ | หน้าที่ |
 |---|---|
-| `game.js` | Runtime เกม, `GAME_VERSION`, `CHANGELOG`, คอนเทนต์และระบบหลัก |
-| `index.html`, `phaser.min.js` | หน้าเริ่มเกมและเอนจิน Phaser ที่เก็บใน repo |
-| `assets/art/`, `assets/vfx/`, `assets/gear/` | ตัวอย่างที่เก็บภาพ runtime; ใช้ path ที่ลงทะเบียนจริงในเกมเป็นหลัก |
-| `assets/incoming/` | ต้นฉบับอาร์ต, manifest, prompts และหลักฐาน QA |
-| `data/forge-mods.json` | แค็ตตาล็อก Forge และสถานะ active/planned |
-| `scripts/`, `tests/` | Build, packing, validation และ regression |
-| `capacitor.config.json`, `.github/workflows/` | Native shell และ workflow APK / Pages / AAB |
-| `docs/PROJECT_SUMMARY_TH.md` · `docs/STATUS.md` | ภาพรวมระบบ · สถานะอาร์ต/เสียง/QA ปัจจุบัน |
-| `docs/art_orders/README.md` | ดัชนีใบสั่งอาร์ตและสถานะส่ง/ต่อเข้าเกม |
-| `AGENTS.md`, `CLAUDE.md`, `docs/HANDOFF_NEXT_AI.md` | กติกาทำงานและ checkpoint สำหรับผู้พัฒนาต่อ |
-| `docs/GAME_PILLARS.md` · `docs/LAUNCH_RULES.md` · `docs/ECRS.md` | เสาหลักของเกม · กฎทางไปปล่อยเกม · แผนลดระบบ |
+| `src/00–30-*.js` | ซอร์สโค้ดจริงของเกม (23 ไฟล์ · แก้ที่นี่แล้วรัน `npm run build:game` · ดู `src/README.md`) |
+| `game.js` | ไฟล์รวมที่สร้างจาก `src/` สำหรับรันเกม, สแกน asset และรันชุดเทส |
+| `index.html`, `phaser.min.js`, `sw.js` | หน้าเริ่มเกม, เอนจิน Phaser ที่เก็บใน repo และ Service Worker แคชไฟล์ |
+| `assets/art/`, `assets/audio/`, `assets/vfx/` | ไฟล์ภาพและเสียง runtime ที่แพ็กแล้ว; ใช้ path ที่ลงทะเบียนจริงในเกมเป็นหลัก |
+| `assets/incoming/` | ต้นฉบับอาร์ต/เสียง, manifest, prompts และหลักฐาน QA (ไม่แพ็กลงแอป) |
+| `data/forge-mods.json` | แค็ตตาล็อกแถว Mod ของอุปกรณ์ |
+| `scripts/`, `tests/` | Build, packing, validation, QA bots และชุดเทส regression 300+ ไฟล์ |
+| `capacitor.config.json`, `.github/workflows/` | Native shell และ workflow APK / Store APK / Pages / AAB / QA Bots |
+| `docs/PROJECT_SUMMARY_TH.md` · `docs/STATUS.md` | ภาพรวมระบบ · สถานะอาร์ต/เสียง/QA ปัจจุบัน (อัปเดตทุกครั้งที่ปล่อยรุ่น) |
+| `docs/art_orders/README.md`, `docs/audio_orders/` | ดัชนีใบสั่งอาร์ตและใบสั่งเสียง ElevenLabs |
+| `AGENTS.md`, `CLAUDE.md`, `docs/SESSION_HANDOFF.md` | กติกาทำงานและ checkpoint สำหรับผู้พัฒนาต่อ |
+| `docs/GAME_PILLARS.md` · `docs/LAUNCH_RULES.md` · `docs/ECRS.md` | เสาหลักของเกม · กฎทางไปปล่อยเกม · แผนลดและยุบรวมระบบ |
 
 `www/`, `android/` และ `node_modules/` สร้างตอน build ไม่ commit; `build-www.mjs` คัดลอกเฉพาะ runtime assets ที่อ้างอิงและสร้าง `version.json` จากเกม
 
 ## งานถัดไป
 
-1. เจ้าของ QA บนมือถือตามรายการ "รอ QA" ใน `docs/LAUNCH_RULES.md`
-2. ECRS ก่อน Closed test (`docs/ECRS.md`) — รอเจ้าของเลือกข้อถัดไป
-3. รออาร์ต/เสียง: ใบ 92 · ใบ 93 · A20 (`docs/STATUS.md`)
-4. รอตัดสินใจ: Expedition แบบ idle วางแผน · Seed Rift สั้นลง
-5. Closed test 13 ธ.ค. → ดูตัวเลขผู้เล่น (D1/D7) → แก้ → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
+1. เจ้าของเล่นเทสบนมือถือเพื่อตรวจสมดุลช่วงต้น–กลางเกมและเคลียร์รายการใน `docs/QA_PENDING.md`
+2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ (`docs/STATUS.md`)
+3. รอตัดสินใจเพิ่มเติม: Seal the Seed Rift สั้นลง · ล็อกอิน Google แบบ native (ตั้ง Android OAuth client SHA-1)
+4. Closed test 13 ธ.ค. → ดูตัวเลขผู้เล่นจาก Supabase (D1/D7/screen funnel) → ทำ ECRS ขั้น C/R → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
 
 ## จุดเริ่มต้น
 
-สร้าง repository **23 สิงหาคม 2026 เวลา 07:45 น. (ไทย)**; [คอมมิตต้นแบบแรก](https://github.com/hardza1230/Survival-like-Mobile-Game/commit/dc610539d72919d7d9f1efd616fa6dd97cbdf9a7) เวลา 08:32 น. วันเดียวกัน ถึงวันที่ตรวจเอกสารนี้ผ่านมา 56 วัน เป็นเวลาปฏิทิน ไม่ใช่ชั่วโมงทำงานสะสม
+สร้าง repository **23 สิงหาคม 2026 เวลา 07:45 น. (ไทย)**; [คอมมิตต้นแบบแรก](https://github.com/hardza1230/Survival-like-Mobile-Game/commit/dc610539d72919d7d9f1efd616fa6dd97cbdf9a7) เวลา 08:32 น. วันเดียวกัน เป็นเวลาปฏิทินต่อเนื่องของการพัฒนาด้วยผู้กำกับ (เจ้าของ) ร่วมกับ AI

@@ -46,4 +46,28 @@ fs.writeFileSync('docs/DELIVERIES.md', d);
 fs.appendFileSync('docs/CLAUDE_HISTORY.md', '\n' + oldPrev.replace('# Previous delivery', '# Delivery'));
 if (qa) { const p = 'docs/QA_PENDING.md', h = '## รอ QA (AI เพิ่ม · เจ้าของเทสแล้วลบ)\n'; let l = fs.readFileSync(p, 'utf8');
   if (l.includes(h)) { l = l.replace(h, h + `- v${next} ${qa}\n`); fs.writeFileSync(p, l); } }
-console.log(`bumped to v${next}`);
+// v8.3.66 owner rule: auto-sync version & Bangkok date stamps in core docs on every version bump
+{
+  const bkk = new Date(Date.now() + 7 * 3600 * 1000);
+  const day = bkk.getUTCDate(), mIdx = bkk.getUTCMonth(), yr = bkk.getUTCFullYear();
+  const thFull = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][mIdx];
+  const thShort = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][mIdx];
+  const linesK = (fs.readFileSync('game.js', 'utf8').split('\n').length / 1000).toFixed(1);
+  if (fs.existsSync('README.md')) {
+    let r = fs.readFileSync('README.md', 'utf8');
+    r = r.replace(/สถานะเอกสาร: \*\*[^*\n]+? · โค้ดเกม v[\d.]+\*\*/, `สถานะเอกสาร: **${day} ${thFull} ${yr} · โค้ดเกม v${next}**`);
+    fs.writeFileSync('README.md', r);
+  }
+  if (fs.existsSync('docs/PROJECT_SUMMARY_TH.md')) {
+    let s = fs.readFileSync('docs/PROJECT_SUMMARY_TH.md', 'utf8');
+    s = s.replace(/ตรวจล่าสุด: \*\*[^*\n]+?\*\*/, `ตรวจล่าสุด: **${day} ${thFull} ${yr} (Asia/Bangkok)**`);
+    s = s.replace(/ฐานโค้ด: \*\*v[\d.]+\*\* · `game\.js` ~[\d.]+k บรรทัด/, `ฐานโค้ด: **v${next}** · \`game.js\` ~${linesK}k บรรทัด`);
+    fs.writeFileSync('docs/PROJECT_SUMMARY_TH.md', s);
+  }
+  if (fs.existsSync('docs/STATUS.md')) {
+    let st = fs.readFileSync('docs/STATUS.md', 'utf8');
+    st = st.replace(/\(อัปเดต [^)\n]+? · เกม v[\d.]+ ·/, `(อัปเดต ${day} ${thShort} ${yr} · เกม v${next} ·`);
+    fs.writeFileSync('docs/STATUS.md', st);
+  }
+}
+console.log(`bumped to v${next} (core docs stamps synced — update feature tables in README.md / PROJECT_SUMMARY_TH.md / STATUS.md if systems changed)`);

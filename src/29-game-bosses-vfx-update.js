@@ -12,14 +12,14 @@
             this.tweens.add({targets:b,alpha:1,scale:b.scale/.6,duration:260}); b.knock=.6; b._arenaBusy=false; b.atkCd=1.6;
             this.spawnCounter(b,b.x+Phaser.Math.Between(-110,110),b.y+Phaser.Math.Between(60,120),{key:this.counterArt(b)||'nest_eggs',emoji:'🥚',tint:0x75ff4b,onHit:bb=>{this.bossPctHit(bb,.04);this.bossStun(bb,COUNTER_STUN_SEC,'Acid splash!');}}); } }}); }});
     b.atkCd=99; }
-  // C1-5 Great Hunger · Feast: ดูดเข้าปาก 4 วิ + จานลอยเข้าปาก (ถึงปาก = บอสฟื้น 3%) · Dash เตะจาน = บอสสำลัก
-  hungerFeast(b){ const n=b.phase2?5:4,pull=b.phase3?195:b.phase2?175:150; b._arenaBusy=true;
-    this.stage5Pose?.(b,5,1400); this.showBanner('🍽️ The Feast','It pulls you in and eats the plates — dash into a plate to make it choke!',1200);
-    this.drainPull={x:b.x,y:b.y,t:4.2,strength:pull}; this.bossSig?.('05_void_maw',b.x,b.y,240,{life:4.2,depth:2,alpha:.6});
+  // C1-5 Great Hunger · Feast: จานลอยเข้าปาก (ถึงปาก = บอสฟื้น 3%) · Dash เตะจาน = บอสสำลัก
+  hungerFeast(b){ const n=b.phase2?5:4; b._arenaBusy=true;
+    this.stage5Pose?.(b,5,1400); this.showBanner('🍽️ The Feast','Plates drift to its mouth to heal it — dash into a plate to make it choke!',1200);
+    this.bossSig?.('05_void_maw',b.x,b.y,240,{life:4.2,depth:2,alpha:.6});
     for(let i=0;i<n;i++){ const a=i*TAU/n+Math.random()*.4,r=Math.min(this.arenaVw()*.45,400);
       this.spawnCounter(b,b.x+Math.cos(a)*r,b.y+Math.sin(a)*r,{emoji:['🍰','🍗','🍩','🍮','🥧'][i%5],frame:i%5,tint:0xffb36b,drift:62+i*6,
         onArrive:bb=>{ if(!bb.active)return; const h=Math.round(bb.maxhp*.03); bb.hp=Math.min(bb.maxhp,bb.hp+h); this.popDmg?.('+3% HP',bb.x,bb.y-70,false); this.vfxHitRing?.(bb.x,bb.y,0x6dffb4,false); },
-        onHit:bb=>{ this.bossPctHit(bb,.03); this.bossStun(bb,COUNTER_STUN_SEC,'Choking!'); this.drainPull=null; }}); }
+        onHit:bb=>{ this.bossPctHit(bb,.03); this.bossStun(bb,COUNTER_STUN_SEC,'Choking!'); }}); }
     this.time.delayedCall(4400,()=>{ b._arenaBusy=false; }); b.atkCd=4.6; }
   /* v7.9.15 กลไกสนามที่เหลือ (docs/BOSS_ARENA_MECHANICS.md) · เครื่องมือกลาง: arenaTick / Sweep / Grid / Rings / Hands / Fog / Pillars / Pods / Decoys */
   arenaDmg(b,mul=1){ return Math.round((16+this.stageIndex*6)*(b.isBoss?1:.9)*(b._pinnacleArt||this._pinnacleRun?1.15:1)*mul); }
@@ -304,7 +304,7 @@
       for(let k=0;k<9;k++)this.time.delayedCall(k*85,()=>{if(!b.active||this.state!=='play')return;for(let j=0;j<arms;j++)(this.bossInkRelease?.(b,inkCast),this.foeShot(b.x,b.y,a0+k*0.42+j*TAU/arms,205+k*4,Math.max(8,bd-4),j%2?0xffd166:0xd95cff,0.92));});
       b.atkCd=2.55*fast;
     }else if(pick==='voidMaw'){
-      this.showBanner('🌑 Maw of the Void','Run against the pull, then slip through the bullet gaps!',950);this.drainPull={x:b.x,y:b.y,t:b.phase4?2.2:1.75,strength:b.phase4?190:155};this.bossSig('05_void_maw',b.x,b.y,b.phase4?210:150,{life:this.drainPull.t,depth:2,alpha:b.phase4?.45:.3});   /* v8.1.123 เจ้าของ: เอฟเฟกต์บอส C1-5 เยอะไป → ท่าธรรมดาเล็ก/จาง · เต็มขนาดเฉพาะเฟส 4 (ท่าใหญ่ Eclipse คงเดิม) */
+      const vt=b.phase4?2.2:1.75;this.showBanner('🌑 Maw of the Void','Watch the seals close in, then slip through the bullet gap!',950);this.bossSig('05_void_maw',b.x,b.y,b.phase4?210:150,{life:vt,depth:2,alpha:b.phase4?.45:.3});   /* v8.1.123 เจ้าของ: เอฟเฟกต์บอส C1-5 เยอะไป → ท่าธรรมดาเล็ก/จาง · เต็มขนาดเฉพาะเฟส 4 (ท่าใหญ่ Eclipse คงเดิม) */
       for(let i=0;i<4;i++){const ring=this.camWorld(this.add.image(b.x,b.y,'hunger_seal').setDepth(2).setScale(1.4+i*0.35).setAlpha(0.55));this.tweens.add({targets:ring,scale:0.10,rotation:(i%2?1:-1)*Math.PI,alpha:0,duration:1050+i*120,onComplete:()=>ring.destroy()});}
       this.time.delayedCall(720,()=>{if(!b.active)return;const n=b.phase4?22:18,gap=Phaser.Math.Between(0,n-1);for(let i=0;i<n;i++){if(i===gap||i===(gap+1)%n)continue;(this.bossInkRelease?.(b,inkCast),this.foeShot(b.x,b.y,i*TAU/n,185+(i%2)*45,bd,0xd95cff,1.0));}Sfx.zap();});b.atkCd=3.15*fast;
     }else if(pick==='lastSupper'){
@@ -1244,7 +1244,7 @@
   update(time,delta){
     if(time>(this._genTexAt||0)){ this._genTexAt=time+1000; this.codeGenericTex?.(); }   /* v8.1.156 */
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
-    let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play')this.voiceStop?.(this.player);this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด)
+    let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
     this.tickBossInk?.(delta/1000);this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
@@ -1257,8 +1257,7 @@
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
-    if(this.drainPull)this.drainPull=null;   // v6.55.2 เจ้าของ: เอาสกิลดูดของบอสออก
-    if(this.drainPull&&this.drainPull.t>0){this.drainPull.t-=dt;const a=Math.atan2(this.drainPull.y-this.player.y,this.drainPull.x-this.player.x),v=this.player.body.velocity,s=this.drainPull.strength||120;this.player.setVelocity(v.x+Math.cos(a)*s,v.y+Math.sin(a)*s);if(this.drainPull.t<=0)this.drainPull=null;}
+    if(this.drainPull)this.drainPull=null;   // v6.55.2 เจ้าของ: เอาสกิลดูดของบอสออก (v8.3.66 ลบโค้ดดูดตายตัวและปรับป้ายเตือนให้ตรงผลจริง)
     // ยิ่งยืนนิ่งนาน มอนยิ่งไหลมาเยอะ (กันแคมป์ + เพิ่มความกดดัน)
     { const movingNow=this.player.body&&this.player.body.velocity.length()>40; this._idleT=movingNow?0:Math.min(14,(this._idleT||0)+dt); this._idleP=Math.min(0.7,Math.max(0,(this._idleT-1.5))*0.075); }
 
