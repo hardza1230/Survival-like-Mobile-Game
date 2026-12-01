@@ -1,6 +1,6 @@
 # A28 — ท่าตัวช่วย Support + อัดเสียงเล่าเรื่องใหม่ความเร็วปกติ + วงล้อ/Escort · ใบสั่งเสียง
 
-สถานะ: 📦 ส่งแล้ว รอผูก · เขียน 1 ธ.ค. 2026 · โค้ดพร้อมแล้ว v8.3.63 (ตอนนี้ท่ากระโดด/ลง/cut-in/ร่าย/กระโดดออก **เงียบ** · เสียงพูดอ่านเร็วเกินใน 9 ไฟล์)
+สถานะ: ✅ ผูกแล้ว v8.3.65 (scripts/pack-audio-a28-a29.py → assets/audio/sfx/a28 + acting) · รอ QA มือถือ
 เครื่องมือ: **ElevenLabs เท่านั้น** (Sound Effects + TTS Eleven v4) · ห้ามเสียงสร้างด้วยโค้ด/Runway
 ส่งที่ `assets/incoming/audio_a28/` พร้อม `MANIFEST.json` (`key`, `file`, `bytes`, `sha256`, `duration` ms, `text` + `role` เฉพาะเสียงพูด), `PROMPTS.json`, `QA_REPORT.json`, `AUDITION.html`
 คู่กับ: อาร์ตใบ 104 (ท่าตัวช่วย) · A25 (เสียงเรียก/ปล่อยสกิลตัวช่วย มีแล้ว) · A24 (บทเล่าเรื่อง)

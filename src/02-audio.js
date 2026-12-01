@@ -189,9 +189,9 @@ const Sfx = {
   digDescend(){if(!this.playFile('sfx_dig_descend',0.55,1))this.seq([880,660,440],'sine',0.12,0.08);},
   slotSpin(){this.eventLoopStart('event_slot_spin_power',.4);},
   // v7.5.1 วงล้อคาสิโน: หมุดไม้แกร๊ก (pitch คงที่ สุ่มนิดหน่อย) · ตอนช้าลงดังขึ้น · กลองรัวก่อนหยุด · ระฆังตอนจบ
-  wheelTick(slow){ if(!this.playFile('sfx_wheel_clack',slow?.55:.3,.96+Math.random()*.08))this.chestTick(0); },
-  wheelRoll(){ this.playFile('sfx_wheel_roll',.42,1); },
-  wheelWin(){ this.playFile('sfx_wheel_win',.55,1); },
+  wheelTick(slow){ if(!this.playFile('sfx_a28_wheel_tick',slow?.45:.28,1)&&!this.playFile('sfx_wheel_clack',slow?.55:.3,.96+Math.random()*.08))this.chestTick(0); },
+  wheelRoll(){ this.playFile('sfx_a28_wheel_roll',.42,1)||this.playFile('sfx_wheel_roll',.42,1); },   /* v8.3.65 A28 แทนเสียงจากโค้ด (ไม่มีไฟล์ = เดิม) */
+  wheelWin(){ this.playFile('sfx_a28_wheel_win',.5,1)||this.playFile('sfx_wheel_win',.55,1); },
   stopSlotSpin(){this.eventLoopStop('event_slot_spin_power');},
   slotReward(big=false){this.stopSlotSpin();this.stopCraft();this.rewardCue(big?'sfx_event_slot_reward_power':'sfx_chest_win',big?.68:.5);},
   rewardCue(key,vol=.6){if(this._rewardSnd){try{this._rewardSnd.stop();this._rewardSnd.destroy();}catch(e){}this._rewardSnd=null;}if(this.muted||this.sv<=0)return false;try{const g=window.__g;if(!g?.cache.audio.exists(key))return false;const snd=g.sound.add(key,{volume:vol*this.sv,rate:1});this._rewardSnd=snd;snd.once('complete',()=>{if(this._rewardSnd===snd)this._rewardSnd=null;snd.destroy();});snd.play();return true;}catch(e){return false;}},
