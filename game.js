@@ -27187,7 +27187,7 @@ class Game extends Phaser.Scene {
     // v6.49.4: ใหญ่ขึ้น+ขอบเข้ม ชดเชยการซูมกล้องโลก ให้อ่านออกบนพื้นสว่าง · v8.3.68 ใช้ BitmapFont ที่อบไว้ครั้งเดียว (ไม่ต้องอัปโหลด CanvasTexture ทุกเฟรม)
     const z=Math.max(0.5,this.viewZoom||1), fs=Math.round((crit?21:16)/z);
     const str=n, sStr=String(str); if(crit)this.combatReadSpark?.('cr_crit_spark',x+14/z,y-20/z,16/z);
-    if(/^[0-9.,KMBkmb+! -]+$/.test(sStr)&&this.ensureDmgFont()){
+    if(/^[0-9.,KMBkmb+! -]+$/.test(sStr)&&this.ensureDmgFont?.()){
       const bp=this._dmgBmPool||(this._dmgBmPool=[]);
       let t=bp.pop(); while(t&&!t.scene)t=bp.pop();
       if(!t){ t=this.add.bitmapText(x,y,'mm_dmg_font',sStr,fs).setDepth(99999).setOrigin(0.5); t.setLetterSpacing?.(-7); this.camWorld(t); }
