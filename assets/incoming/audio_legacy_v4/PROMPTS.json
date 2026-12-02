@@ -1,0 +1,1682 @@
+[
+  {
+    "key": "vo_strawberry_unique_shotgun_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Up close and juicy!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "nxtVzZce6NvoQcMNM3CM",
+    "characterCost": "4",
+    "file": "vo_strawberry_unique_shotgun_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_strawberry_unique_shotgun_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Up close and juicy!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "lH8dM7EF8zcm7jWB8MBn",
+    "characterCost": "4",
+    "file": "takes/vo_strawberry_unique_shotgun_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_strawberry_unique_shotgun_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Up close and juicy!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "kJwAZJpzpxTnPSMpHgRZ",
+    "characterCost": "4",
+    "file": "takes/vo_strawberry_unique_shotgun_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_strawberry_unique_ricochet_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Bounce, little hearts!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "hXAYegSiP7D6ct6Qb80U",
+    "characterCost": "5",
+    "file": "vo_strawberry_unique_ricochet_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_strawberry_unique_ricochet_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Bounce, little hearts!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "juPaZR9ffxGsCY3zkCaC",
+    "characterCost": "5",
+    "file": "takes/vo_strawberry_unique_ricochet_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_strawberry_unique_ricochet_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/CIn3Lujven9FOgEizTXF",
+    "body": {
+      "text": "Bounce, little hearts!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Z6AKIwH9xx6fYDE6U2wB",
+    "characterCost": "5",
+    "file": "takes/vo_strawberry_unique_ricochet_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_mint_unique_glacier_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "Bloom, glacier.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "jtqxMZqtqSCyH1qbc6qv",
+    "characterCost": "3",
+    "file": "vo_mint_unique_glacier_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_mint_unique_glacier_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "Bloom, glacier.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "ZiS6juSALlPHpNJhOmwo",
+    "characterCost": "3",
+    "file": "takes/vo_mint_unique_glacier_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_mint_unique_glacier_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "Bloom, glacier.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "V20DuJxkOXVbg4vE5vhM",
+    "characterCost": "3",
+    "file": "takes/vo_mint_unique_glacier_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_mint_unique_pierce_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "One clean line.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "CcCJDvfZTWwASLeQtb8b",
+    "characterCost": "3",
+    "file": "vo_mint_unique_pierce_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_mint_unique_pierce_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "One clean line.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "JYZGYR2QkVrAS2QuKFu1",
+    "characterCost": "3",
+    "file": "takes/vo_mint_unique_pierce_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_mint_unique_pierce_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/XrKsw80Bq3N7rO3ILfGi",
+    "body": {
+      "text": "One clean line.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "gaIsFtFbXTPPuNOrn0sn",
+    "characterCost": "3",
+    "file": "takes/vo_mint_unique_pierce_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_cocoa_unique_brawler_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Hot cocoa, extra hot!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "I8MSIGj7CyupBSJZR1hx",
+    "characterCost": "5",
+    "file": "vo_cocoa_unique_brawler_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_cocoa_unique_brawler_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Hot cocoa, extra hot!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "3TRtvf3h1C2IYRvN9y4S",
+    "characterCost": "5",
+    "file": "takes/vo_cocoa_unique_brawler_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_cocoa_unique_brawler_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Hot cocoa, extra hot!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "nUWtUNvKSqesod4mMocS",
+    "characterCost": "5",
+    "file": "takes/vo_cocoa_unique_brawler_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_tempest_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Sentries, on duty!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "1SQazJdZ12IPdcSbGmZx",
+    "characterCost": "4",
+    "file": "vo_taro_unique_tempest_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_taro_unique_tempest_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Sentries, on duty!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "bP5ycAm84cf8bjnm0Tst",
+    "characterCost": "4",
+    "file": "takes/vo_taro_unique_tempest_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_tempest_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Sentries, on duty!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Mo7h2Pfac82RAobwlxj8",
+    "characterCost": "4",
+    "file": "takes/vo_taro_unique_tempest_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_tempest_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Zap anything weird!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "rfFG1DGDxkGyUiOfmFXF",
+    "characterCost": "4",
+    "file": "vo_taro_unique_tempest_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_taro_unique_tempest_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Zap anything weird!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Ets9iSIJd0SqflREXISj",
+    "characterCost": "4",
+    "file": "takes/vo_taro_unique_tempest_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_tempest_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Zap anything weird!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "bjbuMrhv8R1hQa9zwRcU",
+    "characterCost": "4",
+    "file": "takes/vo_taro_unique_tempest_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_smite_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Spark strike!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Bqp7ja9y1WinPWAtBSL6",
+    "characterCost": "3",
+    "file": "vo_taro_unique_smite_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_taro_unique_smite_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Spark strike!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "j9TgUbjnLD1sDXA56Jwv",
+    "characterCost": "3",
+    "file": "takes/vo_taro_unique_smite_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_taro_unique_smite_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/X8xk6RJXMn8GUYmIqiSK",
+    "body": {
+      "text": "Spark strike!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "RUtodd1FZFjMX9KJDmCZ",
+    "characterCost": "3",
+    "file": "takes/vo_taro_unique_smite_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Big peel, big punch!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "SuqzTBnyRwVNpBuEQ8NX",
+    "characterCost": "4",
+    "file": "vo_yuzu_unique_citrusGuardian_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Big peel, big punch!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "krMzJLgpNQsf2wOe8vgH",
+    "characterCost": "4",
+    "file": "takes/vo_yuzu_unique_citrusGuardian_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Big peel, big punch!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "DMpQY6smozd8ADWQydPS",
+    "characterCost": "4",
+    "file": "takes/vo_yuzu_unique_citrusGuardian_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_3",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Shield up, squad!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "ZlWFJPRP2R952Ub0FreQ",
+    "characterCost": "4",
+    "file": "vo_yuzu_unique_citrusGuardian_3.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_3",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Shield up, squad!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "y8yN1DkowKaFXfhbgejO",
+    "characterCost": "4",
+    "file": "takes/vo_yuzu_unique_citrusGuardian_3_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_citrusGuardian_3",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Shield up, squad!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "wRQn7zuqbKwg7983qUwN",
+    "characterCost": "4",
+    "file": "takes/vo_yuzu_unique_citrusGuardian_3_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_zestSwarm_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Lime, take aim!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Hwa9EnHwTJmNl7Aym1Hk",
+    "characterCost": "3",
+    "file": "vo_yuzu_unique_zestSwarm_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_yuzu_unique_zestSwarm_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Lime, take aim!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "iCrBLWTYTqI9oFfBkD34",
+    "characterCost": "3",
+    "file": "takes/vo_yuzu_unique_zestSwarm_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_yuzu_unique_zestSwarm_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/btJ4Akzt1AM5gCVF3ZEz",
+    "body": {
+      "text": "Lime, take aim!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "XxRwaPOOGg24jNf86knU",
+    "characterCost": "3",
+    "file": "takes/vo_yuzu_unique_zestSwarm_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_pomelo_duo_2",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Xdp1qgIbW7GDkljieGvZ",
+    "body": {
+      "text": "Pomelo… SMASH!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "EJXX5i9wunrxmgeI63QH",
+    "characterCost": "3",
+    "file": "vo_pomelo_duo_2.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_pomelo_duo_2",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Xdp1qgIbW7GDkljieGvZ",
+    "body": {
+      "text": "Pomelo… SMASH!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "hG4XgJQJ62ZGR8rUyGCT",
+    "characterCost": "3",
+    "file": "takes/vo_pomelo_duo_2_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_pomelo_duo_2",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Xdp1qgIbW7GDkljieGvZ",
+    "body": {
+      "text": "Pomelo… SMASH!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "akgTTBHGVsgRip3c9yc2",
+    "characterCost": "3",
+    "file": "takes/vo_pomelo_duo_2_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_bloodorange_duo_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/IuVtl3D6Kcte1EvSjvXq",
+    "body": {
+      "text": "Burn sweet.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "9yGK51KZv3AGpRTjhl6e",
+    "characterCost": "2",
+    "file": "vo_bloodorange_duo_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_bloodorange_duo_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/IuVtl3D6Kcte1EvSjvXq",
+    "body": {
+      "text": "Burn sweet.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "l4yt7tLfEXceqJFsjZAY",
+    "characterCost": "2",
+    "file": "takes/vo_bloodorange_duo_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_bloodorange_duo_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/IuVtl3D6Kcte1EvSjvXq",
+    "body": {
+      "text": "Burn sweet.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "7dm5XLe26YacepdPgAFm",
+    "characterCost": "2",
+    "file": "takes/vo_bloodorange_duo_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_guide_stars_1",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Each floor has three stars: clear it, finish with 70% HP, and never fall below 30% HP.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "C2ZRSAaZCXLDI9aYPORN",
+    "characterCost": "19",
+    "file": "vo_ruby_guide_stars_1.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_guide_stars_1",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Each floor has three stars: clear it, finish with 70% HP, and never fall below 30% HP.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "zCQewh9OlhvmC82nyokX",
+    "characterCost": "19",
+    "file": "takes/vo_ruby_guide_stars_1_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_guide_stars_1",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Each floor has three stars: clear it, finish with 70% HP, and never fall below 30% HP.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "5ayUrZXUaL1PQiiofelA",
+    "characterCost": "19",
+    "file": "takes/vo_ruby_guide_stars_1_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_tut_welcome",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hi, I’m Ruby! The Heart Seed broke your curse — you’re a person again! Let’s get you ready to save the others.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "nvZEO50UtimX3P5UDqYZ",
+    "characterCost": "24",
+    "file": "vo_ruby_tut_welcome.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_tut_welcome",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hi, I’m Ruby! The Heart Seed broke your curse — you’re a person again! Let’s get you ready to save the others.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "FtVPbzu6WateB5Dh3Sex",
+    "characterCost": "24",
+    "file": "takes/vo_ruby_tut_welcome_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_tut_welcome",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Hi, I’m Ruby! The Heart Seed broke your curse — you’re a person again! Let’s get you ready to save the others.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "mKbll3e43qSUXnp9WYgL",
+    "characterCost": "24",
+    "file": "takes/vo_ruby_tut_welcome_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_react_golden",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A golden wave! Everything’s worth double!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "2aKM6lanqeUvT2epcRgR",
+    "characterCost": "9",
+    "file": "vo_ruby_react_golden.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_react_golden",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A golden wave! Everything’s worth double!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "LMnL6BIgIjBP4dKp3J9x",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_react_golden_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_react_golden",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A golden wave! Everything’s worth double!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "3PFKc4saH7CwnUU8Pz4s",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_react_golden_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_11",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Seedfields are all ash… we have to keep going.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "XjmmRDD5Zoq9ocwJd3Lm",
+    "characterCost": "11",
+    "file": "vo_ruby_go_11.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_go_11",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Seedfields are all ash… we have to keep going.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "oOOib1fyP51MIiF70Ol1",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_go_11_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_11",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The Seedfields are all ash… we have to keep going.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "JKFh3yt7fi5kjCpHtUAn",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_go_11_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_15",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The First Seed’s throne. Let’s end this — together.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "mkTGTo9Ad2xG1tkKLSMD",
+    "characterCost": "11",
+    "file": "vo_ruby_go_15.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_go_15",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The First Seed’s throne. Let’s end this — together.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "bFF4rUFvseWT4TGlm8FC",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_go_15_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_15",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "The First Seed’s throne. Let’s end this — together.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "lGF7zizNNoXhV3BfmWD0",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_go_15_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_again_4",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One more time — stay sharp!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "JsRt8wea0iO7j4reH49K",
+    "characterCost": "6",
+    "file": "vo_ruby_go_again_4.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_go_again_4",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One more time — stay sharp!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "crQlt6oBPa0H67ARHj0O",
+    "characterCost": "6",
+    "file": "takes/vo_ruby_go_again_4_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_go_again_4",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "One more time — stay sharp!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "cZUeSqHuuOYLVjZKmxt5",
+    "characterCost": "6",
+    "file": "takes/vo_ruby_go_again_4_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_roots",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Roots! Watch where they pop out!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Cfa34WqAaVfMkQH5Cgog",
+    "characterCost": "7",
+    "file": "vo_ruby_twist_roots.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_twist_roots",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Roots! Watch where they pop out!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Er3oc3bq6F5fiTJ2WJt2",
+    "characterCost": "7",
+    "file": "takes/vo_ruby_twist_roots_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_roots",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Roots! Watch where they pop out!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "vdw272PoTm1JfFy1ZCmY",
+    "characterCost": "7",
+    "file": "takes/vo_ruby_twist_roots_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_dark",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "It’s getting dark… they’re getting angry!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "r8ahJGpVOrfMluZBeN90",
+    "characterCost": "9",
+    "file": "vo_ruby_twist_dark.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_twist_dark",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "It’s getting dark… they’re getting angry!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "uNKS1SkZdE6tSG2ojLxt",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_twist_dark_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_dark",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "It’s getting dark… they’re getting angry!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "IlKG1bhtbhFnpG2bWBVx",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_twist_dark_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_shadows",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Shadows of the boss? Don’t let them surround you!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "RzDwSfXeBODQALk73MGr",
+    "characterCost": "11",
+    "file": "vo_ruby_twist_shadows.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_twist_shadows",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Shadows of the boss? Don’t let them surround you!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "cc38x2bKWLljH6SJtGhY",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_twist_shadows_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_twist_shadows",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Shadows of the boss? Don’t let them surround you!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "UPeVUMLHy55edhd0ZrEK",
+    "characterCost": "11",
+    "file": "takes/vo_ruby_twist_shadows_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_rift_event",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A Seed Rift! Catch the carriers for Sugar!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "v2VVA731tJU8TF7EA5aQ",
+    "characterCost": "9",
+    "file": "vo_ruby_rift_event.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_rift_event",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A Seed Rift! Catch the carriers for Sugar!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "HAJJA7eo9Amn2p3Fb8YV",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_rift_event_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_rift_event",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "A Seed Rift! Catch the carriers for Sugar!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "bfdCVcfTPmWYiCoklZ3x",
+    "characterCost": "9",
+    "file": "takes/vo_ruby_rift_event_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_perfect",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Perfect dodge!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "2tCeYSh8Rrs0bZeJyEKY",
+    "characterCost": "3",
+    "file": "vo_ruby_perfect.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_ruby_perfect",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Perfect dodge!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "AGcanfxCL0XeE765cdw7",
+    "characterCost": "3",
+    "file": "takes/vo_ruby_perfect_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_ruby_perfect",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Perfect dodge!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "jmyHShcTnNBf0gs1528k",
+    "characterCost": "3",
+    "file": "takes/vo_ruby_perfect_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a25_sup_cocoa",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Leave it to me!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "9I8bntTrAowtrPzIm3Ut",
+    "characterCost": "3",
+    "file": "vo_a25_sup_cocoa.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a25_sup_cocoa",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Leave it to me!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "eGSVBoMKwHLgGgodbNVJ",
+    "characterCost": "3",
+    "file": "takes/vo_a25_sup_cocoa_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a25_sup_cocoa",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/gSp9n4Ccl86VHo8uIKGb",
+    "body": {
+      "text": "Leave it to me!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "i7FlXn7C6gFDe8qbeHz2",
+    "characterCost": "3",
+    "file": "takes/vo_a25_sup_cocoa_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a25_sup_sesame",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Rc2mSW0SK2gMydCaY9rQ",
+    "body": {
+      "text": "Runes, answer.",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "ijnoAHl7JJkaImLnJKuS",
+    "characterCost": "3",
+    "file": "vo_a25_sup_sesame.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a25_sup_sesame",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Rc2mSW0SK2gMydCaY9rQ",
+    "body": {
+      "text": "Runes, answer.",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "Rhg8mNrWAAgCO8ENFBuC",
+    "characterCost": "3",
+    "file": "takes/vo_a25_sup_sesame_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a25_sup_sesame",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/Rc2mSW0SK2gMydCaY9rQ",
+    "body": {
+      "text": "Runes, answer.",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "SKWtQXQIZ93N1ZKajoGT",
+    "characterCost": "3",
+    "file": "takes/vo_a25_sup_sesame_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Strawberry! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "nFwRCfIHAPZVUlkJjq4Z",
+    "characterCost": "7",
+    "file": "vo_a27_pick_momo.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Strawberry! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "t899q5zl1ZeyHJesBZ1g",
+    "characterCost": "7",
+    "file": "takes/vo_a27_pick_momo_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_pick_momo",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Strawberry! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "P6hOl4mP3nd1vhBNKJ4r",
+    "characterCost": "7",
+    "file": "takes/vo_a27_pick_momo_t3.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "take": 3,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Sesame! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 84192,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "xySk7J9g9sWWe6nRCpdB",
+    "characterCost": "6",
+    "file": "vo_a27_pick_sesame.mp3",
+    "selected": true
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "take": 1,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Sesame! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 49198,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "3g0otiYnasbKf6uUlKH7",
+    "characterCost": "6",
+    "file": "takes/vo_a27_pick_sesame_t2.mp3",
+    "selected": false
+  },
+  {
+    "key": "vo_a27_pick_sesame",
+    "take": 2,
+    "provider": "ElevenLabs",
+    "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+    "body": {
+      "text": "Sesame! The sprout chose you!",
+      "model_id": "eleven_v4",
+      "seed": 66695,
+      "voice_settings": {
+        "stability": 0.5
+      },
+      "apply_text_normalization": "off"
+    },
+    "output_format": "mp3_44100_128",
+    "requestId": "EuiRf7O4YBc8oijRfr4u",
+    "characterCost": "6",
+    "file": "takes/vo_a27_pick_sesame_t3.mp3",
+    "selected": false
+  }
+]

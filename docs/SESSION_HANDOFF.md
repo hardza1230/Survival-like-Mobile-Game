@@ -1,3 +1,7 @@
+# Current checkpoint — Legacy voice pacing refresh (2026-12-02)
+
+Audited saved generation and QA records against the v8.3.67 voice catalog. No recorded eleven_v3 TTS generations. Re-recorded 28 currently catalogued lines across A08/A11/A18/A20/A22/A25/A27 with documented previous post-tempo fitting or internal pause removal. Original scripts, voice IDs and runtime keys preserved. All 84 Eleven v4 takes use natural tempo and pass source QA. Master and alternatives are in assets/incoming/audio_legacy_v4. Handoff: repack incoming masters to the manifest's existing runtime destinations and update catalog durations. Check subtitle and cue timing for combat and menu callsites. A28's natural-speed lines are already live and excluded. Audio-only delivery branch; no runtime or deployment changes.
+
 # Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
 
 Fixed 6 urgent bugs on top of v8.3.66 (`c888649a`):
