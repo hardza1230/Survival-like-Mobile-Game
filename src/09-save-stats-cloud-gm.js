@@ -189,7 +189,7 @@ const Save = {
   receiveGearInstance(baseId,opts={}){const item=this.makeGearInstance(baseId,opts);if(!item)return null;
     if(!Array.isArray(this.data.gearItems))this.data.gearItems=[];if(!Array.isArray(this.data.gearInbox))this.data.gearInbox=[];
     if(!this.data.ownedGear.includes(baseId))this.data.ownedGear.push(baseId);
-    const mode=this.data.gearAutoDismantle||'off',protectedItem=!!item.favorite||!!item.locked||gradeRank(item.grade)>=3;let auto=!protectedItem&&((mode==='common'&&item.grade==='common')||(mode==='rare'&&(item.grade==='common'||item.grade==='rare')));
+    const mode=this.data.gearAutoDismantle||'off',protectedItem=!!item.favorite||!!item.locked||gradeRank(item.grade)>=3||!!GEAR_ALL.find(b=>b.id===item.baseId)?.unique;let auto=!protectedItem&&((mode==='common'&&item.grade==='common')||(mode==='rare'&&(item.grade==='common'||item.grade==='rare')));
     if(auto&&this.data.gearAutoKeepUp!==false&&gearPowerDelta(item)>0)auto=false;   // v6.55.35 เก็บชิ้นที่ดีกว่าของที่สวม
     if(auto){if(this.data.gearAutoOut==='sell'){const sugar=gearSellSugar(item);this.addSugar?this.addSugar(sugar):(this.data.sugar=(this.data.sugar||0)+sugar);this.save();return{item,destination:'salvaged',sugar};}const shards=gearDismantleValue(item);this.data.threads=(this.data.threads||0)+shards;this.save();return{item,destination:'salvaged',shards};}
     if(this.gearInventoryFull()){
@@ -239,7 +239,7 @@ const Save = {
   // v7.8.84 เจ้าของ: รวม Sell+Dismantle เป็น Salvage ปุ่มเดียว — ได้ทั้ง 🔩 Shard และ 🍬 Sugar
   // v8.0.32 รวมของ: หลัก + 2 ชิ้นช่อง/ระดับเดียวกัน (ไม่ได้สวม/ล็อก) → ระดับ +1 · iLv/ตีบวก = สูงสุด · เลือกย้าย mod จากของที่ใช้รวมได้ 1 อันลงช่องว่าง
   mergeCanMain(item){const b=item&&GEAR_ALL.find(g=>g.id===item.baseId);return !!(b&&b.tier!=='start'&&!item.forgeChoice&&GRADE_NEXT[gearGrade(item)]&&(this.data.gearItems||[]).includes(item));},
-  mergeFodder(main){if(!this.mergeCanMain(main))return [];const g=gearGrade(main);return (this.data.gearItems||[]).filter(x=>x&&x!==main&&x.slot===main.slot&&gearGrade(x)===g&&!x.locked&&!x.favorite&&!x.forgeChoice&&!this.isGearEquipped(x.uid)&&GEAR_ALL.some(b=>b.id===x.baseId&&b.tier!=='start'))
+  mergeFodder(main){if(!this.mergeCanMain(main))return [];const g=gearGrade(main);return (this.data.gearItems||[]).filter(x=>x&&x!==main&&x.slot===main.slot&&gearGrade(x)===g&&!x.locked&&!x.favorite&&!x.forgeChoice&&!this.isGearEquipped(x.uid)&&GEAR_ALL.some(b=>b.id===x.baseId&&b.tier!=='start'&&!b.unique))
     .sort((a,b)=>((a.itemLevel||1)-(b.itemLevel||1))||((a.enhanceLv||0)-(b.enhanceLv||0))||((a.affixes||[]).length-(b.affixes||[]).length));},
   mergeCarryOptions(main,fod){if(!main||(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE))return [];const res={baseId:main.baseId,slot:main.slot,grade:GRADE_NEXT[gearGrade(main)]||gearGrade(main),itemLevel:Math.max(main.itemLevel||1,...fod.map(f=>f.itemLevel||1)),affixes:main.affixes},cur=forgeLines(main),out=[];
     const free=forgeLines(res).map((_,i)=>i).find(i=>!cur[i]&&forgeLineOpen(res,i));if(free==null)return [];for(const f of fod){forgeLines(f).forEach(a=>{const d=a&&affixDef(a.id);if(d&&!d.bad&&(!d.slots||d.slots.includes(main.slot)))out.push({uid:f.uid,id:a.id,line:free,a});});}   // v8.0.87 ไม่แบ่งหมวด: ย้ายไปแถวว่างแรก

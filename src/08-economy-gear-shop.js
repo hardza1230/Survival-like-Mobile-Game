@@ -393,7 +393,7 @@ const SET_ORDER=['home','brigade','fortune','chef','wind'];
 function gearSetPieces(sid){ return GEAR_ALL.filter(g=>g.set===sid); }
 function gearOwnsBase(id){ return (Save.data.gearItems||[]).some(it=>it.baseId===id)||(Save.data.ownedGear||[]).includes(id); }
 /* v6.79 D1: set collection deposits removed — worn set bonuses only; deposits refunded as shards */
-function gearSetCounts(){ const c={}; for(const slot in GEAR){ const id=Save.data.gear[slot]; const it=GEAR[slot].find(g=>g.id===id); if(it&&it.set)c[it.set]=(c[it.set]||0)+1; } return c; }
+function gearSetCounts(){ const c={}; for(const slot in GEAR){ const inst=Save.equippedGearItem?.(slot),id=(inst&&inst.baseId)||Save.data.gear[slot]; const it=GEAR[slot].find(g=>g.id===id); if(it&&it.set)c[it.set]=(c[it.set]||0)+1; } return c; }
 
 /* ---- AFFIX (Phase 1 PoE): prefix/suffix + tier T1-T5 · ของแต่ละชิ้นสุ่มตอนได้มา · reroll ด้วย 🔩 ----
    tiers[]=[T1,T2,T3,T4,T5] แต่ละอันเป็น [lo,hi] · T1=แรงสุด (หายาก) · pre/suf=คำประกอบชื่อไอเทม */
@@ -1038,7 +1038,7 @@ const DQ_POOL=[   /* v8.3.15 เจ้าของ: Daily ง่ายไป →
   {id:'m_clear',k:'clear',b:1,emoji:'🏁',name:'Clear 3 stages',target:3,go:'stage'},
   {id:'m_obj',k:'objective',b:1,emoji:'🎯',name:'Finish 8 wave missions',target:8,go:'stage'},
   {id:'m_salv',k:'shards',b:1,emoji:'♻️',name:'Salvage gear for 30 Thread',target:30,go:'gear',req:0},
-  {id:'m_dig',k:'dig',b:1,emoji:'⚔️',name:'Defeat 45 Expedition foes',target:45,go:'dig',req:4},   // v8.0.86 Depths เปิดหลังจบบท 1
+  {id:'m_dig',k:'dig',b:1,emoji:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'🌸':'⚔️',name:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'Send or collect a Mochi Garden trip':'Defeat 45 Expedition foes',target:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?1:45,go:'dig',req:4},   // v8.3.67 Mochi Garden replaces Expedition
   {id:'h_star',k:'star3',b:2,emoji:'🌟',name:'Get all 3 stars in a stage',target:1,go:'stage'},
   {id:'h_boss',k:'boss',b:2,emoji:'👑',name:'Defeat 5 stage bosses',target:5,go:'stage'},
   {id:'h_kills',k:'kills',b:2,emoji:'⚔️',name:'Defeat 1350 enemies',target:1350,go:'stage'},

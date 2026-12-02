@@ -1,3 +1,13 @@
+# Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
+
+Fixed 6 urgent bugs on top of v8.3.66 (`c888649a`):
+1. Protected `UNIQUE_GEAR` from `Save.mergeFodder` (`⚡ Auto-Merge` & manual merge fodder), `gearWorseItems` (`♻ Salvage weaker`), and `Save.receiveGearInstance`.
+2. Reserved `28px` (`_upBar`) in `buildGear` so the `×5 / Max` upgrade bar no longer overlaps `MODS` or set-compare text, and added tighter compact rows + `‹ / ›` pagination in `drawModCompare` so Mythic/Ancient/Divine mod rows 5–6 remain visible and craftable.
+3. Fixed `gearSetCounts()` to read `Save.equippedGearItem(slot)` before `Save.data.gear[slot]`, making `gearPowerDelta`, `gearADDelta`, `▲/▼`, `⚡ Equip Best`, and `♻ Salvage weaker` count Set Bonuses accurately.
+4. Updated Daily Quest `m_dig` for Mochi Garden (`GARDEN_ON`) and hooked `advanceDaily('dig', 1)` into `gardenStart` and `gardenCollect`.
+5. Unlocked safe `Upgrade Gear` recommendation in `powerTips()` under `GEAR_SIMPLE` even after `enhDone = 1`, and added Support Hero `+5%` passive to `computeHeroStats()` so Power/Stats reflect the equipped Support Hero.
+6. Added `tests/urgent-bugpack-8367.test.cjs` and synced core docs (`README.md`, `docs/PROJECT_SUMMARY_TH.md`, `docs/STATUS.md`) via `scripts/bump-version.mjs`.
+
 # Current checkpoint — v8.3.66 boss banner consistency, SW cache pruning, combat Save debounce, and auto-doc sync (2026-12-01)
 
 Implemented owner-approved round on top of v8.3.65 (`e9291fe2`):

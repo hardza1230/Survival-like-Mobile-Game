@@ -30,5 +30,5 @@ for(const lv of [1,11,12,25,60])assert.deepEqual(['common','rare','epic','legend
 assert(/Save\.addCurrency\('transmute',3\)/.test(source));assert(/\(st===3&&this\.tapZones\.find\(q=>q\.tag\?\.startsWith\('add_'\)\)\)/.test(source));assert(/\{m:\/forgeAdd\\\(\/,t:'Add a random mod! It costs 🟢 Twist Cream'\}/.test(source));
 // v8.0.85 regression (owner screenshot): Forge draws its own header, so the standard header must not be drawn on top
 assert(/if\(!drawHeader\)\{this\.menu\.add\(veil\?\[bg,veil\]:\[bg\]\);return;\}/.test(source),'no double header');assert(/this\._screenBg\('Forge','screen_gear_power_789','gLoadout',false\)/.test(source));
-assert(/if\(!d\.enhDone\)try\{ let best=null/.test(source)&&/let result; this\.data\.enhDone=1;/.test(source),'v8.0.87 enhance tip only until the first enhance');
+assert(/if\(\(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE\)\|\|!d\.enhDone\)try\{ let best=null/.test(source)&&/let result; this\.data\.enhDone=1;/.test(source),'v8.3.67 GEAR_SIMPLE always evaluates safe upgrade tip; legacy enhance still gates on !d.enhDone');
 console.log('Forge simple: no FP, Twist Cream only, Glaze ×3 migration once, price growth, Merge reset, rarity rows, 3-choice offers, star-cap text and tutorial passed');

@@ -77,8 +77,10 @@ function computeHeroStats(cid,basic){
     { const sc=gearSetCounts(); for(const sid in sc){ const def=GEAR_SETS[sid]; if(!def)continue; for(const need in def.bonuses){ if(sc[sid]>=+need&&def.bonuses[need].apply){def.bonuses[need].apply(p);mark('Set · '+def.name+' '+need+'pc');} } } }
     const rp=Save.data.rankPerks||{}; 
     if(Save.ancientHas('deepRoots')){ p.regen=(p.regen||0)+1; } mark('Ancient Perks');
+    { const sp=Save.supportHero?.(cid),k=typeof SUPPORT_PASSIVE!=='undefined'?SUPPORT_PASSIVE:0; if(sp&&k){ if(sp==='momo')p.critChance=(p.critChance||0)+k; else if(sp==='mint')p.weaponControlMul=(p.weaponControlMul||1)*(1+k); else if(sp==='cocoa')p._supHpMul=1+k; else if(sp==='taro')p.weaponAreaMul=(p.weaponAreaMul||1)*(1+k); else if(sp==='yuzu')p.regenFlat=(p.regenFlat||0)+Math.max(.3,(p.maxhp||100)*k*.01); else if(sp==='sesame')p.cdMul=(p.cdMul||1)*(1-k); if(sp!=='cocoa')mark('Support · '+((CHARACTERS[sp]&&CHARACTERS[sp].name)||sp)); } else p._supHpMul=1; }
     if(applyFrUpkeep(p))mark('Kitchen upkeep');
     clampPlayerStats(p); mark('Stat cap');   // v4.55: เดิมใช้เพดาน 0.6/0.5 ≠ ในเกมจริง → หน้า Stats โชว์เลขเกินของจริง
+    if(p._supHpMul>1){ p.maxhp=Math.round(p.maxhp*p._supHpMul); mark('Support · '+((CHARACTERS.cocoa&&CHARACTERS.cocoa.name)||'Cocoa')); }
     return p;
 }
 // v6.55.29: Power = จากสแตตจริง · Offense = ดาเมจต่อวินาทีสัมพัทธ์ · Defense = HP ที่ต้องเสียจริง (Effective HP)
