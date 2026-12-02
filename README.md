@@ -96,7 +96,7 @@ python3 -m http.server 8080 --directory www
 ## งานถัดไป
 
 1. เจ้าของเล่นเทสบนมือถือเพื่อตรวจสมดุลช่วงต้น–กลางเกมและเคลียร์รายการใน `docs/QA_PENDING.md`
-2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ (`docs/STATUS.md`)
+2. ตรวจและผูกอาร์ต Support ใบ 104 ที่ส่งครบ 13 ไฟล์แล้ว (`docs/STATUS.md`)
 3. รอตัดสินใจเพิ่มเติม: Seal the Seed Rift สั้นลง · ล็อกอิน Google แบบ native (ตั้ง Android OAuth client SHA-1)
 4. Closed test 13 ธ.ค. → ดูตัวเลขผู้เล่นจาก Supabase (D1/D7/screen funnel) → ทำ ECRS ขั้น C/R → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
 

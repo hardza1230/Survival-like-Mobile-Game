@@ -1,0 +1,251 @@
+[
+  {
+    "key": "sup104_cutin_momo",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Strawberry (Momo): bright coral-pink high side ponytail, tiny strawberry clip and green eyes, crimson black ivory short pastry knight outfit with pink fruit ornaments. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while flicks a shower of strawberry-pink seed sparks from her leading hand, hair flies backward. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #ff76a8 accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/momo.webp",
+      "assets/char_momo_fighter_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_momo_fighter_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_cutin_mint",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Mint: mint-green curled side ponytail, white flower ornaments, cool green eyes, white mint-blue frost dress and boots, slim crystal ice spear on the reference. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while thrusts her thin ice needle diagonally forward, a short ice trail and a few blue sparks. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #8fd0ff accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/mint.webp",
+      "assets/char_mint_frostleaf_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_mint_frostleaf_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_cutin_cocoa",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Cocoa: girl with chestnut high side ponytail and white chocolate-bear ornament, brown eyes, cream-dark-cocoa armored pastry outfit, chocolate gauntlets. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while punches diagonally forward with a tiny champagne-caramel flare at the knuckles. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #d9a066 accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/cocoa.webp",
+      "assets/char_cocoa_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_cocoa_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_cutin_taro",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Taro: short tousled lavender hair, small cream ornament, violet and cream explorer cape with ankle boots, little violet compass staff in the sprite. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while raises the little staff then releases a tight purple electrical spark. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #b9a3ff accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/taro.webp",
+      "assets/char_taro_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_taro_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_cutin_yuzu",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Yuzu: golden blond hair and side leaf, small white citrus blossom, golden eyes, green leaf-wrap and ivory/yellow-citrus costume. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while thrusts one hand with a few golden citrus sparks, leafy wrap trailing naturally. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #ffd166 accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/yuzu.webp",
+      "assets/characters/yuzu_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/characters/yuzu_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_cutin_sesame",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One transparent upper-body video game character cut-in for Mochi Mayhem. Character Sesame: long deep-charcoal hair, silver-white flower pin, ivory collar and embroidered charcoal layered outfit, small floating ivory-black lantern or runes at hand. Reference 1 is the actual roster model; match its face, hair, outfit, palette and accessories closely while changing only action pose and removing all scenery. Reference 2 is the in-game sprite for costume details. Wide cinematic cut-in 8:3 composition. Dynamic upper-body action portrait, face three-quarter toward camera with clear expressive lit eyes, torso turned slightly right while opens her leading hand with a little lilac glint from the rune charm. Painterly polished chibi anime game illustration with warm readable face, deliberate dark colored edges, bright #c9a3ff accent and a few clean colored speed streaks around the figure. Position the whole face and torso in left 45 percent and leave the entire right 55 percent blank alpha for in-game labels. The subject is a compact cutout, no panel shape, no background fill, no drop shadow; effects fall away softly to transparency. No typography, labels, letters, numbers, signature or watermark.",
+    "references": [
+      "assets/art/hero_roster/sesame.webp",
+      "assets/char_sesame_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_sesame_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_momo",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Strawberry (Momo): bright coral-pink high side ponytail, tiny strawberry clip and green eyes, crimson black ivory short pastry knight outfit with pink fruit ornaments. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 flicks a shower of strawberry-pink seed sparks from her leading hand, hair flies backward; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #ff76a8; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/momo.webp",
+      "assets/char_momo_fighter_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_momo_fighter_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_mint",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Mint: mint-green curled side ponytail, white flower ornaments, cool green eyes, white mint-blue frost dress and boots, slim crystal ice spear on the reference. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 thrusts her thin ice needle diagonally forward, a short ice trail and a few blue sparks; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #8fd0ff; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/mint.webp",
+      "assets/char_mint_frostleaf_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_mint_frostleaf_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_cocoa",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Cocoa: girl with chestnut high side ponytail and white chocolate-bear ornament, brown eyes, cream-dark-cocoa armored pastry outfit, chocolate gauntlets. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 punches diagonally forward with a tiny champagne-caramel flare at the knuckles; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #d9a066; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/cocoa.webp",
+      "assets/char_cocoa_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_cocoa_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_taro",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Taro: short tousled lavender hair, small cream ornament, violet and cream explorer cape with ankle boots, little violet compass staff in the sprite. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 raises the little staff then releases a tight purple electrical spark; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #b9a3ff; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/taro.webp",
+      "assets/char_taro_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_taro_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_yuzu",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Yuzu: golden blond hair and side leaf, small white citrus blossom, golden eyes, green leaf-wrap and ivory/yellow-citrus costume. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 thrusts one hand with a few golden citrus sparks, leafy wrap trailing naturally; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #ffd166; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/yuzu.webp",
+      "assets/characters/yuzu_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/characters/yuzu_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_act_sesame",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production game sprite sheet, exactly TWELVE distinct action frames, six equal square columns by two equal rows (3:1 wide sheet), left to right then next row. True alpha around all sprites, no guide lines, borders, letters, or shadows on the ground. Reference 1 locks this game's actual character costume, hair and details; reference 2 locks actual in-battle petite chibi proportions, hands, foot size, and three-quarter camera. Character Sesame: long deep-charcoal hair, silver-white flower pin, ivory collar and embroidered charcoal layered outfit, small floating ivory-black lantern or runes at hand. Original Mochi Mayhem cute pastel confectionery-fantasy action asset, light anime rendering, clean small silhouettes, soft colored outlines, glossy material accents. Full-body at EXACT same scale in every cell, facing SCREEN RIGHT three-quarter profile in every cell, never looking left, constant top-down 3/4 camera. Center axis each cell with visible clear gutter between sprites and around top/bottom. Frame 1 tight tuck airborne, frame 2 crest with one bent knee, frame 3 extend feet to descend, frame 4 clear low landing crouch. Frame 5 rooted standing gather energy close to chest, frame 6 tiny inhale/charge, 7 local shine grows, 8 charge peak, 9 shine softens, 10 return to 5 pose with a small light (frames 5-10 form a subtle continuous loop, same gaze, face, stance & foot location). Frame 11 opens her leading hand with a little lilac glint from the rune charm; frame 12 hold a readable release follow-through, lead foot remains planted. Magic accent color #c9a3ff; effects tight to hands, do not hide feet or fill cell. Every frame only one full figure, no cast shadow, props can extend toward right only while staying within the cell. Row break after frame 6. No extra border, checks, watermark or anything besides 12 ordered figures.",
+    "references": [
+      "assets/art/hero_roster/sesame.webp",
+      "assets/char_sesame_awakened_sheet.webp"
+    ],
+    "transparentRequested": true,
+    "preparedBattleReference": {
+      "file": "assets/char_sesame_awakened_sheet.webp",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    "processing": "Crop generated transparent bounds, resize and align to the required canvas and baseline. Use the generated alpha channel."
+  },
+  {
+    "key": "sup104_dust",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. A production-ready 2D sprite sheet of an original Mochi Mayhem landing effect on pure solid black #000. Exact grid: four equal columns by two equal rows, eight wide cells each with a 2:1 aspect ratio, no separators or text, equal gutters. Three-quarter top-down view. The effect is finely painted soft warm white/ivory icing sugar and flour dust, flattened eliptical treatment side to side on an invisible floor. Same center-point across all eight frames. Row 1: tiny soft central impact puff; dust splits in a low symmetrical burst; several soft little puffs and flour grains spread out left and right; max-width flatter white dust wave. Row 2: softly outlined separate miniature puffs settling; drifting little swirls thinning; pale gray scattered powder motes; nearly disappeared isolated tiny pale grains still visible. No character, bright colored lights, crack, ring, glow trails, white backplate, paper texture, gray background, margin markers or letters. Each cloud separated by ample pure solid black area, no touching frame edges. The dust stays horizontally wide and vertically low, soft shaded but readable on handheld screen.",
+    "references": [],
+    "transparentRequested": false,
+    "preparedBattleReference": null,
+    "processing": "Extract eight painted donor frames, normalize near-black backing to pure black and pack 4x2."
+  }
+]

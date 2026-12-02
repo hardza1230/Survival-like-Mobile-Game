@@ -1,3 +1,7 @@
+# Current checkpoint — Support art order 104 (2026-12-02)
+
+Produced 13 PNG32 source assets with the built-in image generator from the game's roster and battle-sprite references. Exact 1024x384 cut-ins (6), 1152x384 action sheets (6x12), and a 1024x256 landing dust sheet (8 frames). Verified the transparent copy area, body baseline, frame grids, cast-loop boundary, black backing and hashes. Source, manifest, actual prompts and QA are under assets/incoming/support104 on the asset-delivery/support104 branch. Next, pack and wire alongside existing support visuals as specified in order 104, then do mobile QA. No runtime or release changes.
+
 # Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
 
 Fixed 6 urgent bugs on top of v8.3.66 (`c888649a`):

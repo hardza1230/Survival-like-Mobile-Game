@@ -1,0 +1,1188 @@
+[
+  {
+    "key": "sup104_cutin_momo",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          12,
+          19,
+          450,
+          364
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 93039
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_cutin_mint",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          12,
+          47,
+          450,
+          336
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 80966
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_cutin_cocoa",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          12,
+          37,
+          450,
+          346
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 101857
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_cutin_taro",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          27,
+          13,
+          434,
+          371
+        ],
+        "minMarginPx": 13,
+        "visiblePixels": 95909
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_cutin_yuzu",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          31,
+          13,
+          430,
+          371
+        ],
+        "minMarginPx": 13,
+        "visiblePixels": 88165
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_cutin_sesame",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1024,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          12,
+          36,
+          450,
+          348
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 94306
+      }
+    ],
+    "distinctFrames": 1,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "columns": 1,
+    "rightCopyAreaTransparent": true
+  },
+  {
+    "key": "sup104_act_momo",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          37,
+          28,
+          155,
+          153
+        ],
+        "minMarginPx": 28,
+        "visiblePixels": 9009
+      },
+      {
+        "bbox": [
+          33,
+          6,
+          159,
+          149
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 9447
+      },
+      {
+        "bbox": [
+          31,
+          6,
+          160,
+          159
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 10328
+      },
+      {
+        "bbox": [
+          32,
+          46,
+          160,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9834
+      },
+      {
+        "bbox": [
+          38,
+          29,
+          154,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9792
+      },
+      {
+        "bbox": [
+          38,
+          28,
+          153,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9744
+      },
+      {
+        "bbox": [
+          38,
+          30,
+          153,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9800
+      },
+      {
+        "bbox": [
+          33,
+          30,
+          159,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10223
+      },
+      {
+        "bbox": [
+          37,
+          30,
+          155,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9925
+      },
+      {
+        "bbox": [
+          36,
+          30,
+          156,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9913
+      },
+      {
+        "bbox": [
+          17,
+          35,
+          185,
+          177
+        ],
+        "minMarginPx": 7,
+        "visiblePixels": 10646
+      },
+      {
+        "bbox": [
+          14,
+          34,
+          185,
+          177
+        ],
+        "minMarginPx": 7,
+        "visiblePixels": 10503
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      149,
+      159,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.9128,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_act_mint",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          25,
+          14,
+          167,
+          153
+        ],
+        "minMarginPx": 14,
+        "visiblePixels": 11347
+      },
+      {
+        "bbox": [
+          27,
+          6,
+          165,
+          159
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 11904
+      },
+      {
+        "bbox": [
+          24,
+          6,
+          168,
+          156
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 12075
+      },
+      {
+        "bbox": [
+          25,
+          38,
+          166,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12314
+      },
+      {
+        "bbox": [
+          27,
+          27,
+          165,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12361
+      },
+      {
+        "bbox": [
+          31,
+          26,
+          161,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12118
+      },
+      {
+        "bbox": [
+          29,
+          26,
+          162,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12738
+      },
+      {
+        "bbox": [
+          24,
+          26,
+          167,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 13642
+      },
+      {
+        "bbox": [
+          30,
+          24,
+          162,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12359
+      },
+      {
+        "bbox": [
+          31,
+          27,
+          160,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11944
+      },
+      {
+        "bbox": [
+          21,
+          32,
+          182,
+          177
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 13193
+      },
+      {
+        "bbox": [
+          15,
+          33,
+          185,
+          177
+        ],
+        "minMarginPx": 7,
+        "visiblePixels": 13190
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      159,
+      156,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.8965,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_act_cocoa",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          28,
+          18,
+          163,
+          153
+        ],
+        "minMarginPx": 18,
+        "visiblePixels": 10429
+      },
+      {
+        "bbox": [
+          29,
+          6,
+          162,
+          158
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 11158
+      },
+      {
+        "bbox": [
+          29,
+          6,
+          163,
+          158
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 11467
+      },
+      {
+        "bbox": [
+          33,
+          38,
+          159,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11271
+      },
+      {
+        "bbox": [
+          34,
+          26,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11057
+      },
+      {
+        "bbox": [
+          34,
+          26,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11013
+      },
+      {
+        "bbox": [
+          33,
+          26,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11269
+      },
+      {
+        "bbox": [
+          29,
+          26,
+          163,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11698
+      },
+      {
+        "bbox": [
+          33,
+          26,
+          159,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11146
+      },
+      {
+        "bbox": [
+          34,
+          26,
+          157,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10975
+      },
+      {
+        "bbox": [
+          29,
+          30,
+          171,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 11453
+      },
+      {
+        "bbox": [
+          25,
+          31,
+          179,
+          177
+        ],
+        "minMarginPx": 13,
+        "visiblePixels": 11821
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      158,
+      158,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.9617,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_act_taro",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          42,
+          32,
+          149,
+          153
+        ],
+        "minMarginPx": 32,
+        "visiblePixels": 8050
+      },
+      {
+        "bbox": [
+          39,
+          6,
+          153,
+          150
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 9140
+      },
+      {
+        "bbox": [
+          37,
+          9,
+          154,
+          156
+        ],
+        "minMarginPx": 9,
+        "visiblePixels": 9426
+      },
+      {
+        "bbox": [
+          34,
+          53,
+          157,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 8957
+      },
+      {
+        "bbox": [
+          42,
+          26,
+          150,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9649
+      },
+      {
+        "bbox": [
+          43,
+          26,
+          149,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9590
+      },
+      {
+        "bbox": [
+          43,
+          26,
+          148,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9685
+      },
+      {
+        "bbox": [
+          42,
+          26,
+          150,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10152
+      },
+      {
+        "bbox": [
+          44,
+          25,
+          147,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9573
+      },
+      {
+        "bbox": [
+          43,
+          26,
+          148,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9450
+      },
+      {
+        "bbox": [
+          35,
+          27,
+          167,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10170
+      },
+      {
+        "bbox": [
+          30,
+          27,
+          180,
+          177
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 10239
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      150,
+      156,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.8953,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_act_yuzu",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          39,
+          23,
+          153,
+          153
+        ],
+        "minMarginPx": 23,
+        "visiblePixels": 9112
+      },
+      {
+        "bbox": [
+          37,
+          6,
+          155,
+          154
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 9470
+      },
+      {
+        "bbox": [
+          38,
+          6,
+          154,
+          157
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 10008
+      },
+      {
+        "bbox": [
+          33,
+          45,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 9966
+      },
+      {
+        "bbox": [
+          40,
+          26,
+          152,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10370
+      },
+      {
+        "bbox": [
+          36,
+          26,
+          155,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10434
+      },
+      {
+        "bbox": [
+          36,
+          26,
+          155,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10606
+      },
+      {
+        "bbox": [
+          32,
+          26,
+          159,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10796
+      },
+      {
+        "bbox": [
+          38,
+          26,
+          153,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10543
+      },
+      {
+        "bbox": [
+          40,
+          26,
+          152,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10338
+      },
+      {
+        "bbox": [
+          31,
+          26,
+          171,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 10942
+      },
+      {
+        "bbox": [
+          25,
+          26,
+          182,
+          177
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 11401
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      154,
+      157,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.9698,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_act_sesame",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "transparent",
+    "width": 1152,
+    "height": 384,
+    "frames": [
+      {
+        "bbox": [
+          31,
+          20,
+          161,
+          153
+        ],
+        "minMarginPx": 20,
+        "visiblePixels": 10952
+      },
+      {
+        "bbox": [
+          30,
+          6,
+          161,
+          159
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 12250
+      },
+      {
+        "bbox": [
+          29,
+          6,
+          162,
+          166
+        ],
+        "minMarginPx": 6,
+        "visiblePixels": 12980
+      },
+      {
+        "bbox": [
+          24,
+          44,
+          168,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 13312
+      },
+      {
+        "bbox": [
+          33,
+          25,
+          159,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12574
+      },
+      {
+        "bbox": [
+          33,
+          27,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12609
+      },
+      {
+        "bbox": [
+          33,
+          26,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12885
+      },
+      {
+        "bbox": [
+          30,
+          26,
+          162,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12961
+      },
+      {
+        "bbox": [
+          32,
+          26,
+          160,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12601
+      },
+      {
+        "bbox": [
+          33,
+          26,
+          158,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 12478
+      },
+      {
+        "bbox": [
+          28,
+          25,
+          170,
+          177
+        ],
+        "minMarginPx": 15,
+        "visiblePixels": 13091
+      },
+      {
+        "bbox": [
+          23,
+          24,
+          180,
+          177
+        ],
+        "minMarginPx": 12,
+        "visiblePixels": 13677
+      }
+    ],
+    "distinctFrames": 12,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "bodyBottomPixels": [
+      153,
+      159,
+      166,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177
+    ],
+    "castLoopSilhouetteIoU": 0.922,
+    "castLoopFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "key": "sup104_dust",
+    "passed": true,
+    "mode": "RGBA",
+    "background": "black",
+    "width": 1024,
+    "height": 256,
+    "frames": [
+      {
+        "bbox": [
+          61,
+          52,
+          194,
+          85
+        ],
+        "minMarginPx": 43,
+        "visiblePixels": 2161
+      },
+      {
+        "bbox": [
+          44,
+          50,
+          211,
+          87
+        ],
+        "minMarginPx": 41,
+        "visiblePixels": 2472
+      },
+      {
+        "bbox": [
+          23,
+          49,
+          232,
+          89
+        ],
+        "minMarginPx": 23,
+        "visiblePixels": 3824
+      },
+      {
+        "bbox": [
+          10,
+          46,
+          245,
+          92
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 5880
+      },
+      {
+        "bbox": [
+          10,
+          44,
+          245,
+          93
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 4123
+      },
+      {
+        "bbox": [
+          10,
+          45,
+          245,
+          93
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 1311
+      },
+      {
+        "bbox": [
+          10,
+          46,
+          245,
+          93
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 181
+      },
+      {
+        "bbox": [
+          10,
+          46,
+          245,
+          93
+        ],
+        "minMarginPx": 10,
+        "visiblePixels": 53
+      }
+    ],
+    "distinctFrames": 8,
+    "frameWidth": 256,
+    "frameHeight": 128,
+    "columns": 4
+  }
+]
