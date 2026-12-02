@@ -1510,7 +1510,7 @@
   castMemoryJam(lvl,aw,dm){
     const count=aw?3:(lvl>=4?2:1),cand=[];this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,this.player.x,this.player.y)<700)cand.push(e);});
     cand.sort((a,b)=>b.hp-a.hp);for(let i=0;i<Math.min(count,cand.length);i++){const e=cand[i],token=Symbol('memory');e._memoryToken=token;e._memoryStored=0;e._memoryRatio=(0.35+lvl*0.06)*(1+(this.player.memoryAmp||0))*(aw?1.3:1);e._memoryRadius=(75+lvl*9)*(aw?1.25:1);
-      const mark=this.camWorld(this.add.image(e.x,e.y,'ic_memory').setDepth(90002).setScale(0.20).setAlpha(0.84));e._memoryMarkObj=mark;mark._follow=e;
+      const mark=this.camWorld(this.add.image(e.x,e.y,'ic_memory').setDepth(90002).setScale(0.20).setAlpha(0.84));e._memoryMarkObj=mark;mark._follow=e;(this._memMarks||(this._memMarks=[])).push(mark);
       this.tweens.add({targets:mark,rotation:Math.PI*2,scale:{from:0.17,to:0.25},alpha:{from:0.62,to:0.94},yoyo:true,duration:520,repeat:-1,ease:'Sine.inOut'});
       this.time.delayedCall((1.8+lvl*0.18)*1000,()=>{if(mark.active){this.tweens.killTweensOf(mark);mark.destroy();}if(e._memoryToken===token)this.resolveMemoryMark(e);});
     } Sfx.clear();

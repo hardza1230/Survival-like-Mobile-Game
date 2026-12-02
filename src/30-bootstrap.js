@@ -48,7 +48,7 @@ window.__g = new Phaser.Game({
     height: RENDER_H,
   },
   physics: { default:'arcade', arcade:{ gravity:{y:0}, debug:false } },
-  render: { antialias:true, antialiasGL:true, roundPixels:false, powerPreference:'high-performance' },
+  render: { antialias:true, antialiasGL:(!LOW_MEMORY_DEVICE&&QUALITY_SETTING!==1&&(QUALITY_SETTING===2||!_isAndroid)), roundPixels:false, powerPreference:'high-performance' },
   loader: { timeout: 120000 },   // v6.49.6: ไฟล์ที่ค้าง (เน็ตหลุด) error แทนค้างตลอด → loader ยิง 'complete' ได้
   scene: [Boot, Opening, Game],
 });

@@ -1151,8 +1151,10 @@ function artClass(k,u){ if(bootKeep(k))return null; u=u||artUrl(k); if(!u)return
 function lazyArt(k,u,hero){ if(k.startsWith('sg92_')||k==='sg_new_primary')return true; if(/^(?:char|card|roster)_[a-z]+.*__[a-z]+$/.test(k))return true;   /* v8.1.90 สกิน (key__tag) ไม่โหลดตอนบูต · runArtKeys/skinLoad โหลดเฉพาะสกินที่ใส่ */ const c=artClass(k,u); return /\/(?:hero_poses83|hero_motion823|taro-motion3c|hero-motion-phase3|yuzu-motion3b|hero-hurt3a|yuzu_forms63|bloodorange_skill96|yuzu_hierarchy97|sesame_vfx817|mint_outline819|mint_needle821|cocoa_outline810|taro_outline810|yuzu_outline810|momo_outline810|sesame_invoker811)\//.test(u||artUrl(k))||!!c&&!(c==='hero'&&artHero(k)===hero); }
 let _lowMemFlag=false; try{ _lowMemFlag=localStorage.getItem('mochi_lowmem')==='1'; }catch(e){}
 try{ if(!localStorage.getItem('mochi_lowmem_reset122')){ localStorage.setItem('mochi_lowmem_reset122','1'); localStorage.removeItem('mochi_lowmem'); _lowMemFlag=false; } }catch(e){}   /* v8.1.122 เจ้าของ: ติดโหมดหน่วยความจำต่ำถาวรจนเกมวนโหลด → ล้างครั้งเดียว */
+const _isAndroid=(typeof navigator!=='undefined'&&/Android/i.test(navigator.userAgent||''))||(typeof window!=='undefined'&&!!window.Capacitor?.isNativePlatform?.());
 const MENU_TEX_SOFT_MB=300;
+const MENU_TEX_CAP_MB=_isAndroid?240:MENU_TEX_SOFT_MB;
 const STAGE_MOOD=[0xffb35c,0x5fd6c0,0xff6a3d,0x8fd8ff,0xff8a4d,0x9be86b,0x7fd6b0,0xffc95c,0xc9a8ff,0x56e5bd,0xffa86b,0xffd18a,0xa8e6ff,0xffe08a,0xd9a6ff];   // v8.1.128 สีบรรยากาศประจำด่าน (ขอบจอ/ก้อนแป้ง)
-const TEX_BUDGET_MB=(_lowMemFlag||Number(navigator.deviceMemory||8)<=4)?340:(Number(navigator.deviceMemory||0)>=8?520:420);   /* v8.1.122 low 250 → 340 (lobby ต้องใช้ ~430 · ต่ำกว่านี้ = ลบแล้วโหลดใหม่วน) · 8 GB 600 → 520 */   // v7.9.72 เจ้าของ: เครื่อง RAM ≥8 GB ได้ 600 MB
+const TEX_BUDGET_MB=(_isAndroid||_lowMemFlag||Number(navigator.deviceMemory||8)<=4)?340:(Number(navigator.deviceMemory||0)>=8?520:420);   /* v8.3.68 Android/Capacitor (เช่น OPPO A94 RAM 8 GB แต่ WebView GL เพดาน ~350 MB) ล็อกงบ 340 MB + เมนู 240 MB · v8.1.122 low 250 → 340 · desktop 8 GB 520 */
 function clearLowMem(){ _lowMemFlag=false; try{ localStorage.removeItem('mochi_lowmem'); }catch(e){} }   // ผู้เล่นเลือก Performance เอง = ปิดโหมดหน่วยความจำต่ำ (มีผลเปิดเกมครั้งหน้า)
 

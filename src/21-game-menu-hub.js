@@ -310,7 +310,7 @@
     // v6.54.1: ภาพยังโหลดอยู่ → วาดหน้านี้ใหม่เมื่อโหลดเสร็จ (กันไอคอนหาย/เห็นเป็น ◆)
     if(this.load&&this.load.isLoading&&this.load.isLoading()&&!this._rebuildOnLoad){ this._rebuildOnLoad=true; const scr=s; let t=null; const re=()=>{ if(t)return; t=setTimeout(()=>{ t=null; this._rebuildOnLoad=false; if(this.state==='menu'&&this.menuScreen===scr&&!this._gachaBusy)this.buildMenuScreen(); },150); }; this.load.once('complete',re); setTimeout(()=>{ if(this._rebuildOnLoad&&this.menuScreen===scr)re(); },4000); }
     // v7.4 ภาพที่แสดงอยู่ = ใช้ล่าสุด · เกินงบ GPU → คืนภาพ lazy ที่ไม่ได้แสดง (LRU)
-    try{ this.texTouch(this.texInUse()); this.texBudget(); if(this.texMB()>MENU_TEX_SOFT_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_SOFT_MB); }catch(e){} }   /* v8.1.127 หน้าเมนู: คืนอาร์ตเมนูที่ไม่ได้แสดง เมื่อเกิน 300 MB */
+    try{ this.texTouch(this.texInUse()); this.texBudget(); if(this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='stage',MENU_TEX_CAP_MB,true); if(this.texMB()>MENU_TEX_SOFT_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_SOFT_MB); if(_isAndroid&&this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_CAP_MB); }catch(e){} }   /* v8.3.68 หน้าเมนู: คืนอาร์ตด่านที่จบแล้วก่อน แล้วค่อยคืนอาร์ตเมนูเมื่อเกิน MENU_TEX_CAP_MB */
   // v6.52.0: สอนใส่ไอเทม/สุ่ม/คราฟ หลังล้มบอสด่าน 1 ครั้งแรก — สปอตไลต์บังคับกดทีละขั้น
   /* v8.3.65 A27 ส่วน D: ชนะ C1-2 ครั้งแรก = ตัวช่วยเปิด → เสียงปลดล็อก + Ruby บอกให้ไปหน้า Heroes (ครั้งเดียวต่อเซฟ) */
   supportUnlockCue(){ const d=Save.data; d.supUnlockSeen=1; try{ Save.save(); }catch(e){} this.a27Ensure?.('sfx_a27_support_'); this.menuToast?.('🤝 Support heroes unlocked! Pick one in Heroes','#ffd166');

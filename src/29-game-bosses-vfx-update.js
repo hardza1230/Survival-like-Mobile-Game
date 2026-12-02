@@ -698,16 +698,46 @@
     const kill=()=>{if(dead)return;dead=true;tween?.remove();if(g.active)g.destroy();if(rim?.active)rim.destroy();};
     g.once('destroy',()=>{tween?.remove();if(rim?.active)rim.destroy();});draw();tween=this.tweens.add({targets:clock,p:1,duration:ms,ease:'Linear',onUpdate:draw});return{kill};
   }
+  ensureDmgFont(){
+    if(this._dmgFontReady)return true;
+    if(!this.add?.bitmapText||!this.textures?.addCanvas||!this.cache?.bitmapFont||typeof document==='undefined'||typeof Phaser==='undefined'||!Phaser.GameObjects?.RetroFont?.Parse)return false;
+    try{
+      if(!this.textures.exists('mm_dmg_font')){
+        const chars='0123456789.,KMBkmb+!- ',cw=28,ch=38,c=document.createElement('canvas');
+        c.width=cw*chars.length; c.height=ch;
+        const g=c.getContext('2d'); if(!g)return false;
+        g.font='bold 26px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+        g.lineJoin='round'; g.lineWidth=6; g.strokeStyle='#2a1830'; g.fillStyle='#ffffff';
+        g.shadowColor='#000000'; g.shadowBlur=2; g.shadowOffsetY=2;
+        for(let i=0;i<chars.length;i++){ const cx=i*cw+cw/2,cy=ch/2; g.strokeText(chars[i],cx,cy); g.fillText(chars[i],cx,cy); }
+        this.textures.addCanvas('mm_dmg_font',c);
+        const data=Phaser.GameObjects.RetroFont.Parse(this,{image:'mm_dmg_font',width:cw,height:ch,chars,charsPerRow:chars.length,spacing:{x:0,y:0},offset:{x:0,y:0},lineSpacing:0});
+        this.cache.bitmapFont.add('mm_dmg_font',data);
+      }
+      this._dmgFontReady=true; return true;
+    }catch(e){ return false; }
+  }
   popDmg(n,x,y,crit,force){
     if(Save.data.settings&&Save.data.settings.damageNumbers===false)return;
     // v5.23: ลดตัวเลขลอยรก · v6.49.4: 90ms (มอนเยอะ 200ms) · คริโชว์เสมอ
     if(!force){const now=this.time.now,dense=this.enemies.countActive()>60;if(crit){if(now-(this._critNumAt??-Infinity)<(dense?160:90))return;this._critNumAt=now;}else{if(now-(this._dmgNumAt||0)<(dense?200:90))return;this._dmgNumAt=now;}}
+    // v6.49.4: ใหญ่ขึ้น+ขอบเข้ม ชดเชยการซูมกล้องโลก ให้อ่านออกบนพื้นสว่าง · v8.3.68 ใช้ BitmapFont ที่อบไว้ครั้งเดียว (ไม่ต้องอัปโหลด CanvasTexture ทุกเฟรม)
+    const z=Math.max(0.5,this.viewZoom||1), fs=Math.round((crit?21:16)/z);
+    const str=n, sStr=String(str); if(crit)this.combatReadSpark?.('cr_crit_spark',x+14/z,y-20/z,16/z);
+    if(/^[0-9.,KMBkmb+! -]+$/.test(sStr)&&this.ensureDmgFont()){
+      const bp=this._dmgBmPool||(this._dmgBmPool=[]);
+      let t=bp.pop(); while(t&&!t.scene)t=bp.pop();
+      if(!t){ t=this.add.bitmapText(x,y,'mm_dmg_font',sStr,fs).setDepth(99999).setOrigin(0.5); t.setLetterSpacing?.(-7); this.camWorld(t); }
+      else t.setActive(true).setVisible(true);
+      t.setText(sStr).setFontSize(Math.round(fs*1.35)).setTint(crit?0xffd23f:0xfff6e0).setPosition(x+Phaser.Math.Between(-6,6),y-14).setAlpha(1).setScale(crit?1.22:1.1);
+      this.tweens.add({targets:t,scale:1,duration:crit?140:110,ease:'Back.out'});
+      this.tweens.add({targets:t,y:y-(crit?54:42),alpha:0,delay:crit?280:240,duration:crit?360:320,ease:'Quad.easeIn',
+        onComplete:()=>{ if(t.scene){ t.setVisible(false); bp.push(t); } }});
+      return;
+    }
     let t=this.dmgPool.pop();
     if(!t){ t=this.add.text(x,y,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'20px'}).setDepth(99999).setOrigin(0.5).setStroke('#2a1830',5).setShadow(0,2,'#000000',2,true,true); this.camWorld(t); }
     else t.setActive(true).setVisible(true);
-    // v6.49.4: ใหญ่ขึ้น+ขอบเข้ม ชดเชยการซูมกล้องโลก ให้อ่านออกบนพื้นสว่าง
-    const z=Math.max(0.5,this.viewZoom||1), fs=Math.round((crit?21:16)/z);
-    const str=n;if(crit)this.combatReadSpark?.('cr_crit_spark',x+14/z,y-20/z,16/z);
     t.setText(str).setColor(crit?'#ffd23f':'#fff6e0').setFontSize(fs+'px').setStroke('#2a1830',Math.round(3/z)).setPosition(x+Phaser.Math.Between(-6,6),y-14).setAlpha(1).setScale(crit?1.22:1.1);
     this.tweens.add({targets:t,scale:1,duration:crit?140:110,ease:'Back.out'});
     this.tweens.add({targets:t,y:y-(crit?54:42),alpha:0,delay:crit?280:240,duration:crit?360:320,ease:'Quad.easeIn',
@@ -1271,7 +1301,7 @@
     this.tickNearDeath(dt);
     if(this.aura)this.aura.setPosition(this.player.x,this.player.y);
     this.tickCocoaFlicker(dt);this.updatePose(dt);this.animatePlayer(dt);if(this._impalerCharge)this.tickImpalerCharge();if(this._berryCharge)this.tickBerryCharge();
-    if(this.iso){ this.player.setDepth(this.player.y); this.drawShadows(); }
+    if(this.iso){ const pd=Math.round(this.player.y); if(this.player.depth!==pd)this.player.setDepth(pd); this.drawShadows(); }
     if(this._cosW?.active)this._cosW.setDepth((this.player.depth||5)-2);   // v8.1.48 ปีกต้องอยู่หลังตัวเสมอ (ตั้งหลัง depth ของผู้เล่นในเฟรมนี้)
     // Copy the current depth after Y sorting; stale depth can cover the hero when walking upward.
     this.tickPlayerReadability?.();
@@ -1294,8 +1324,8 @@
 
     // enemies
     this.enemies.children.iterate(e=>{ if(!e||!e.active)return;
-      if(this.iso)e.setDepth(e.y);
-      if(e.bloomUntil>0){e.bloomUntil-=dt;if(e.bloomUntil<=0)e.bloomStacks=0;}if(e._aura&&e._aura.active)e._aura.setPosition(e.x,e.y).setDepth(e.y-1);
+      if(this.iso){ const ed=Math.round(e.y); if(e.depth!==ed)e.setDepth(ed); }
+      if(e.bloomUntil>0){e.bloomUntil-=dt;if(e.bloomUntil<=0)e.bloomStacks=0;}if(e._aura&&e._aura.active){ const ad=Math.round(e.y)-1; e._aura.setPosition(e.x,e.y); if(e._aura.depth!==ad)e._aura.setDepth(ad); }
       this.tickFrostBurn(e,dt);if(!e.active)return;this.tickEnemyPresentation(e,dt);
       if(e.frozen>0){ e.frozen-=dt; e.setVelocity(0,0); if(e.frozen<=0){ if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); } return; }
       if(e._timeStop){ e.setVelocity(0,0); return; }
@@ -1355,11 +1385,11 @@
     this.orbs.children.iterate(o=>{ if(!o||!o.active){if(o&&o._sh&&o._sh.visible)o._sh.setVisible(false);return;}
       if(o._xp){o.rotation=0;o.setScale((o._sc||1)*(1+Math.sin(this.elapsed*4+o.x*0.05)*0.05));}   // v7.9.26 หยดไม่หมุน · เต้นเบา ๆ
       else{ o.rotation+=dt*2.2; const bob=1+Math.sin(this.elapsed*5+o.x*0.05)*0.12; o.setScale((o._sc||1)*bob); }
-      if(o._hop){ const H=o._hop; if(o._vac){ o._hop=null; } else { H.t+=dt/.3; const k=Math.min(1,H.t),bx=H.x0+(H.x1-H.x0)*k,by=H.y0+(H.y1-H.y0)*k; o.setVelocity(0,0); o.setPosition(bx,by-Math.sin(Math.PI*k)*22); if(o._sh)o._sh.setPosition(bx,by+(o._shDy||0)); if(k>=1)o._hop=null; else return; } }
+      if(o._hop){ const H=o._hop; if(o._vac){ o._hop=null; } else { H.t+=dt/.3; const k=Math.min(1,H.t),bx=H.x0+(H.x1-H.x0)*k,by=H.y0+(H.y1-H.y0)*k; o.setPosition(bx,by-Math.sin(Math.PI*k)*22); if(o._sh)o._sh.setPosition(bx,by+(o._shDy||0)); if(k>=1)o._hop=null; else return; } }
       const d=this.dist(o.x,o.y,this.player.x,this.player.y);
-      if((o._vac||d<this.player.pickup)&&d<24){ this.collectOrb(this.player,o); return; }   // v8.1.105 ถึงตัวแล้วเก็บเลย (เดิมบางเม็ดวนรอบตัวไม่เข้า)
-      if(o._vac || d<this.player.pickup){ o._mT=(o._mT||0)+dt; const cur=Math.max(0,.5-o._mT)*(o._mSide||(o._mSide=Math.random()<.5?-1:1))*.9,ang=Math.atan2(this.player.y-o.y,this.player.x-o.x)+cur, sp=Math.min(o._vac?900:760,(o._vac?300:160)+o._mT*1500); o.setVelocity(Math.cos(ang)*sp,Math.sin(ang)*sp);   /* v8.1.49 เร่งเข้าตัวเป็นโค้ง */ if(o._xp)this.xpTrail(o,ang); if(o._sh)o._sh.setPosition(o.x,o.y+o._shDy); }
-      else { o._mT=0; o.setVelocity(0,0); if(o._trail)this.xpTrailOff(o); } });
+      if(d<24){ this.collectOrb(this.player,o); return; }   // v8.1.105 ถึงตัวแล้วเก็บเลย · v8.3.68 ย้ายพิกัดตรง (ปิด Arcade body ของเม็ด EXP)
+      if(o._vac || d<this.player.pickup){ o._mT=(o._mT||0)+dt; const cur=Math.max(0,.5-o._mT)*(o._mSide||(o._mSide=Math.random()<.5?-1:1))*.9,ang=Math.atan2(this.player.y-o.y,this.player.x-o.x)+cur, sp=Math.min(o._vac?900:760,(o._vac?300:160)+o._mT*1500), step=Math.min(d,sp*dt); o.x+=Math.cos(ang)*step; o.y+=Math.sin(ang)*step;   /* v8.1.49 เร่งเข้าตัวเป็นโค้ง */ if(o._xp)this.xpTrail(o,ang); if(o._sh)o._sh.setPosition(o.x,o.y+o._shDy); }
+      else { o._mT=0; if(o._trail)this.xpTrailOff(o); } });
 
     // bullets life + boomerang return/rebound + spin + pierce cd
     this.bullets.children.iterate(b=>{ if(!b||!b.active)return;
@@ -1391,8 +1421,8 @@
       this._starTrailTick=(this._starTrailTick||0)-dt;if(this._starTrailTick<=0){this._starTrailTick=0.11;this._starTrailIndex=((this._starTrailIndex||0)+1)%this.ringBalls.length;const s=this.ringBalls[this._starTrailIndex],ghost=this.camWorld(this.add.image(s.x,s.y,'ic_star').setDepth(4).setScale((s._baseScale||0.28)*0.72).setRotation(s.rotation).setAlpha(0.22));this.tweens.add({targets:ghost,scale:ghost.scaleX*0.45,alpha:0,duration:180,onComplete:()=>ghost.destroy()});} }
     this._starGuardTick=(this._starGuardTick||0)-dt;if(this.ringBalls.length&&this._starGuardTick<=0){this._starGuardTick=0.12;this.foeBullets.children.iterate(f=>{if(!f||!f.active)return;for(const star of this.ringBalls){if(this.dist(f.x,f.y,star.x,star.y)<30){const x=star.x,y=star.y;this.killFoe(f);this.vfxHitRing(x,y,0xffe08a,false);break;}}});}
 
-    // เครื่องหมาย Memory Jam ต้องเกาะเป้าหมายขณะเป้าหมายเคลื่อนที่ ไม่ทิ้งภาพนิ่งไว้บนพื้น
-    this.enemies.children.iterate(e=>{if(e&&e.active&&e._memoryMarkObj&&e._memoryMarkObj.active)e._memoryMarkObj.setPosition(e.x,e.y-8);});
+    // เครื่องหมาย Memory Jam ต้องเกาะเป้าหมายขณะเป้าหมายเคลื่อนที่ ไม่ทิ้งภาพนิ่งไว้บนพื้น (v8.3.68 วนเฉพาะเครื่องหมายที่มีจริง)
+    if(this._memMarks&&this._memMarks.length){ for(let i=this._memMarks.length-1;i>=0;i--){ const m=this._memMarks[i],e=m&&m._follow; if(!m||!m.active||!e||!e.active||e._memoryMarkObj!==m)this._memMarks.splice(i,1); else m.setPosition(e.x,e.y-8); } }
 
     // กระสุนศัตรู (อายุ)
     this.foeBullets.children.iterate(b=>{ if(!b||!b.active)return; if(b.beh)this.bossShotTick(b,dt); else if(b.spin)b.rotation+=b.spin*dt; if(!b.active)return; b.life-=dt; if(b.life<=0)this.killFoe(b); });
@@ -1402,7 +1432,7 @@
       this.bossThink(this.boss,dt);
       this.tickBossObjective(dt);
       this.bossBar.width=Math.max(0,((this.bossBgW?.width||this._barW*.8)-4)*(this.boss.hp/this.boss.maxhp));
-      if(this.bossHpTxt)this.bossHpTxt.setText('P'+(this.boss.phase3?3:this.boss.phase2?2:1)+' · '+this.hudCompactNumber(Math.ceil(this.boss.hp))+' / '+this.hudCompactNumber(Math.ceil(this.boss.maxhp))+' · '+Math.max(0,Math.min(100,Math.round(this.boss.hp/this.boss.maxhp*100)))+'%');
+      if(this.bossHpTxt){ const s='P'+(this.boss.phase3?3:this.boss.phase2?2:1)+' · '+this.hudCompactNumber(Math.ceil(this.boss.hp))+' / '+this.hudCompactNumber(Math.ceil(this.boss.maxhp))+' · '+Math.max(0,Math.min(100,Math.round(this.boss.hp/this.boss.maxhp*100)))+'%'; if(this._bossHpStr!==s){ this._bossHpStr=s; this.bossHpTxt.setText(s); } }
     }
     this.updateObjectiveArrow();
     this.mxTick?.(dt);this.heroFxTick?.();if(this.state==='play'&&this.player?.maxhp>0)this._minHpPct=Math.min(this._minHpPct??1,Math.max(0,this.player.hp)/this.player.maxhp);

@@ -276,3 +276,8 @@ Enemy shadow advice: drawShadows in game.js explicitly omits enemy ellipses beca
 This docs-only closure records verified runtime; next game version8.1.23. Fetch the deploy branch before new work.
 # Current checkpoint — A20 stage-entry source audio (2026-11-24)
 Owner authorized A20 production, source files only. Branch asset-delivery/audio-a20 from dcde39a1 (deploy fetched before production). Delivered 26/26 MP3 mono 44.1kHz 128kbps masters in assets/incoming/audio_a20: SFX7, Ruby19 using existing A07 voice GVG9R2Ywg9D3iQVsW8Z6. Exact table text verified against manifest and TTS requests; all peak/duration/onset/decode checks pass. MANIFEST, exact PROMPTS/provenance, one-line-per-file QA_REPORT and AUDITION included. Order, pending table and audio README updated. No game.js/runtime/tests/release changes. Publish this source branch and verify exact remote tree; code owner packs/wires later, owner listens on phone. Prior animation roadmap source art is complete on asset-delivery/enemy-motion-phase4-fixes (f8cafedd); those source branches remain separate from this deploy-based audio delivery.
+
+## v8.3.68 (Performance + OPPO A94 GPU VRAM Fix)
+- Android/Capacitor VRAM budget capped at 340 MB (menu 240 MB), `texEvict` 20s shield bypassed for explicit `texFreeForRun`/`texFreeStages`/`texMemRelief`, menu evicts finished `stage` textures first, `antialiasGL` off on Android Auto/Low while keeping `antialias: true`.
+- Visual-safe perf: non-physics EXP orbs, pre-baked `mm_dmg_font` BitmapFont in `popDmg`, blur-free `#load-fog i`, `_memMarks` guard, `bossHpTxt` change guard, quantized `setDepth`.
+- Test: `tests/perf-vram-8368.test.cjs`.

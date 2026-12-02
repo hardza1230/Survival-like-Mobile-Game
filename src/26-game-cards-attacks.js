@@ -616,7 +616,7 @@
       case 'bolt':{ const L=near(360*A).sort((a,b)=>this.dist(a.x,a.y,px,py)-this.dist(b.x,b.y,px,py)).slice(0,3);
         L.forEach(e=>{ const ln=this.camWorld(this.add.line(0,0,px,py-20,e.x,e.y,0xfff27a,1).setOrigin(0,0).setLineWidth(3).setDepth(90000)); this.tweens.add({targets:ln,alpha:0,duration:200,onComplete:()=>ln.destroy()}); this.frHit(e,this.relicDmg(1.6)*pw,r); }); break; }
       case 'cdr':{ this.uniqueCd=Math.max(0,(this.uniqueCd||0)-2*pw); this.floatText(px,py-50,'⏳ −'+(2*pw).toFixed(1)+'s',0xc7a6ff); break; }
-      case 'vacuum':{ this.orbs.children.iterate(o=>{ if(o&&o.active){ const a=Math.atan2(py-o.y,px-o.x); o.setVelocity(Math.cos(a)*520,Math.sin(a)*520); o._vac=true; } }); break; }
+      case 'vacuum':{ this.orbs.children.iterate(o=>{ if(o&&o.active){ o._vac=true; } }); break; }
       case 'burn':{ const R=90*A,z=this.recipeZoneArt('vfx_recipe_burn',px,py,R,0xff5a3d); this._frZones.push({x:px,y:py,R,t:3,acc:0,dmg:this.relicDmg(0.5)*pw,r,spr:z}); break; }
       case 'buddy':{ const B=this._frBuddy; if(B){ B.t=Math.max(B.t,5*pw); B.pw=Math.max(B.pw,pw); B.r=r; } else { const spr=this.recipeIcon('vfx_recipe_buddy',px,py,42,'🍡'); this._frBuddy={t:5*pw,pw,r,acc:0,ang:0,spr}; } break; }
       case 'immune':{ if(!this.frGuardOk())break; p.iframe=Math.max(p.iframe||0,1); this.frRing(px,py,40,0xffffff,'vfx_recipe_immune'); this.floatText(px,py-50,'🛡️ Immune',0xffffff); break; }

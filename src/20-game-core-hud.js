@@ -189,8 +189,8 @@ class Game extends Phaser.Scene {
   texTouch(keys){ const T=this._texT||(this._texT={}),now=Date.now(); for(const k of keys)T[k]=now; }
   // ภาพ lazy ทีละใบในหน้าเมนู: มีแล้ว = true · ยังไม่มี = สั่งโหลด แล้ววาดหน้านี้ใหม่เมื่อเสร็จ
   // pred(k,cls) เลือกผู้สมัคร · budgetMB=null คืนทุกตัวที่ตรง · ตัวที่แสดงอยู่บนจอไม่ถูกคืนเด็ดขาด
-  texEvict(pred,budgetMB){ try{ const used=this.texInUse(),T=this._texT||{},cand=[];
-      const _now=Date.now(),_A=this._texAddT||{}; for(const k in this.textures.list){ if(k[0]==='_'||used.has(k)||(this._stagePinned?.has(k)&&(this._enteringStageArt||this.state==='loading'||this.state==='play'))||!this.realTex(k)||_now-(_A[k]||0)<20000)continue;   /* v8.1.122 ภาพที่เพิ่งโหลดไม่ถึง 20 วิห้ามคืน (เดิมโหลด→คืน→โหลดวน) */ if((this._forceCoachTutorial||this._inTutorial)&&/^(?:vfx_)?tut_/.test(k))continue; if(k.startsWith('cos_')&&this.cosWornKeys?.().includes(k))continue; const c=artClass(k); if(c&&pred(k,c))cand.push(k); }   // v8.1.58 ไม่คืนภาพของแต่งที่สวมอยู่ (เดิมโดนคืนตอนเข้าด่าน → ในด่านเป็นภาพแทน) · v7.9.68 ใบ 38 ไม่คืนภาพบทสอนระหว่างบทสอน
+  texEvict(pred,budgetMB,force){ try{ const used=this.texInUse(),T=this._texT||{},cand=[];
+      const _now=Date.now(),_A=this._texAddT||{},_shield=(budgetMB!=null&&!force); for(const k in this.textures.list){ if(k[0]==='_'||used.has(k)||(this._stagePinned?.has(k)&&(this._enteringStageArt||this.state==='loading'||this.state==='play'))||!this.realTex(k))continue; if(_shield&&_now-(_A[k]||0)<20000)continue;   /* v8.3.68 โล่ 20 วิใช้เฉพาะตัดงบแบบนุ่ม (budgetMB!=null) · เข้าด่าน/เปลี่ยนด่าน/กู้เมมคืนภาพที่ไม่ได้แสดงทันที */ if((this._forceCoachTutorial||this._inTutorial)&&/^(?:vfx_)?tut_/.test(k))continue; if(k.startsWith('cos_')&&this.cosWornKeys?.().includes(k))continue; const c=artClass(k); if(c&&pred(k,c))cand.push(k); }   // v8.1.58 ไม่คืนภาพของแต่งที่สวมอยู่ (เดิมโดนคืนตอนเข้าด่าน → ในด่านเป็นภาพแทน) · v7.9.68 ใบ 38 ไม่คืนภาพบทสอนระหว่างบทสอน
       if(!cand.length)return 0; cand.sort((a,b)=>(T[a]||0)-(T[b]||0));
       let mb=budgetMB==null?0:this.texMB(); const drop=new Set();
       for(const k of cand){ if(budgetMB!=null&&mb<=budgetMB)break; drop.add(k); mb-=this.texBytes(k)/1e6; }
@@ -202,7 +202,7 @@ class Game extends Phaser.Scene {
       this._warmed={}; this._critOk={}; this._grpOk={}; this._texEvicted=(this._texEvicted||0)+drop.size;
       return drop.size; }catch(e){ return 0; } }
   texBudget(){ if(this.texMB()>TEX_BUDGET_MB)this.texEvict(()=>true,TEX_BUDGET_MB); }
-  texMemRelief(){ const now=Date.now(); if(now-(this._memReliefAt||0)<3000)return 0; this._memReliefAt=now; const n=this.texEvict(()=>true,TEX_BUDGET_MB*.7); this._memRelief=(this._memRelief||0)+1; return n; }   /* v8.2.82 โหลดพลาด → คืนภาพที่ไม่ได้แสดง (LRU) ลงเหลือ 70% ของงบ */
+  texMemRelief(){ const now=Date.now(); if(now-(this._memReliefAt||0)<3000)return 0; this._memReliefAt=now; const n=this.texEvict(()=>true,TEX_BUDGET_MB*.7,true); this._memRelief=(this._memRelief||0)+1; return n; }   /* v8.2.82 โหลดพลาด → คืนภาพที่ไม่ได้แสดง (LRU) ลงเหลือ 70% ของงบ (v8.3.68 force ข้ามโล่ 20 วิ) */
   runArtEndgame(){ return !!(this._recipeRequested||this._pinnacleRequested||this._riftRequested||this.recipeMode); }
   // ภาพ lazy ที่ด่านนี้ต้องใช้: ฮีโร่ที่เลือก (+มินเนียนยูซุ) และอาร์ต endgame เมื่อเล่น Delve/Pinnacle/Rift
   runArtKeys(){ const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),out=[];
