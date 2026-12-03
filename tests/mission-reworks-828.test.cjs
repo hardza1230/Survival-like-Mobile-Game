@@ -17,7 +17,7 @@ assert(/o\.target=3;o\.desc='A crown root burrows after you[^;]*;this\.spawnRoot
 assert(/n\._lure\)return;/.test(src),'standing next to a lure anchor does not sever it');
 assert(/else if\(o\.type==='breakRoots'&&this\._lure\)\{ this\.tickCrownRoot\(dt,o\);/.test(src)&&/this\.clearCrownRoot\?\.\(\);/.test(src));
 // Seed Rift: pull + carriers; only carriers count
-assert(/o\.target=8; o\.desc='The rift pulls you in/.test(src));
+assert(/o\.target=6; o\.desc='The rift pulls you in/.test(src));
 assert(/e\._seedCarrier=S\.tag; e\._goTo=\{x:S\.x,y:S\.y\}/.test(src),'carriers walk to the rift');
 assert(/S\.seeds\+\+; S\.pull=Math\.min\(170,S\.pull\+20\)/.test(src),'fed seeds pull harder');
 assert(/if\(e\._seedCarrier!==S\.tag\)return;[^}]*o\.progress=Math\.min\(o\.target,o\.progress\+w\)/.test(src),'only carriers count (armored = 2, v8.2.18)');

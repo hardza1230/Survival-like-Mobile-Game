@@ -1123,7 +1123,40 @@ const PATH_TALENTS={
     b2:{emoji:'📡',name:'Wide Gust',max:3,per:'+8% weak basic target range',apply:_P({range:0.08})},
     capA:{emoji:'🌀',name:'Hurricane',max:1,per:'−25% weak basic interval',apply:_P({cd:0.75})},
     capB:{emoji:'👁️',name:'Eye of the Storm',max:1,per:'+35% hit damage beyond 300px',apply:_P({far:0.35})},
-    capC:{emoji:'💨',name:'Wind Step',max:1,per:'While moving: −20% damage taken',apply:_K('moveGuard',0.20)}}};
+    capC:{emoji:'💨',name:'Wind Step',max:1,per:'While moving: −20% damage taken',apply:_K('moveGuard',0.20)}},
+  prism:{
+    root:{emoji:'🌈',name:'Prism Resonance',max:3,per:'+6% beam damage · +2% crit',apply:(p,r)=>{p.dmgMul*=(1+0.06*r);p.critChance=(p.critChance||0)+0.02*r;}},
+    a1:{emoji:'💎',name:'Sharp Facets',max:3,per:'+5% crit chance',apply:(p,r)=>{p.critChance=(p.critChance||0)+0.05*r;}},
+    a2:{emoji:'✨',name:'Refraction Surge',max:3,per:'+12% crit damage',apply:(p,r)=>{p.critDmg=(p.critDmg||1.5)+0.12*r;}},
+    b1:{emoji:'⚡',name:'Rapid Refraction',max:3,per:'−4% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.96,r);}},
+    b2:{emoji:'🌀',name:'Wide Spectrum',max:3,per:'+7% attack area',apply:(p,r)=>{p.areaMul=(p.areaMul||1)*(1+0.07*r);}},
+    c1:{emoji:'🔮',name:'Light Veil',max:3,per:'+6% max HP',apply:(p,r)=>{p.maxhp*=(1+0.06*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.06*r));}},
+    c2:{emoji:'💨',name:'Prism Step',max:3,per:'+5% move speed',apply:(p,r)=>{p.speedMul=(p.speedMul||1)*(1+0.05*r);}},
+    capA:{emoji:'🌟',name:'Radiant Cascade',max:1,per:'+18% all damage · +8% crit chance',apply:(p)=>{p.dmgMul*=1.18;p.critChance=(p.critChance||0)+0.08;}},
+    capB:{emoji:'💫',name:'Eternal Spectrum',max:1,per:'−12% cooldown · +15% area',apply:(p)=>{p.cdMul*=0.88;p.areaMul=(p.areaMul||1)*1.15;}},
+    capC:{emoji:'🛡️',name:'Prismatic Ward',max:1,per:'+15% max HP · −10% damage taken',apply:(p)=>{p.maxhp*=1.15;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.15);p.dmgTakenMul*=(1-0.10);}}},
+  lens:{
+    root:{emoji:'🔍',name:'Focal Mastery',max:3,per:'+7% beam damage',apply:(p,r)=>{p.dmgMul*=(1+0.07*r);}},
+    a1:{emoji:'🔥',name:'Searing Focus',max:3,per:'+8% boss & elite damage',apply:(p,r)=>{p.bossDmgMul=(p.bossDmgMul||1)*(1+0.08*r);}},
+    a2:{emoji:'💥',name:'Concentrated Core',max:3,per:'+14% crit damage',apply:(p,r)=>{p.critDmg=(p.critDmg||1.5)+0.14*r;}},
+    b1:{emoji:'📏',name:'Broad Aperture',max:3,per:'+8% attack area',apply:(p,r)=>{p.areaMul=(p.areaMul||1)*(1+0.08*r);}},
+    b2:{emoji:'⚡',name:'Quick Charge',max:3,per:'−4% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.96,r);}},
+    c1:{emoji:'🧘',name:'Steady Stance',max:3,per:'−3% damage taken',apply:(p,r)=>{p.dmgTakenMul*=Math.pow(0.97,r);}},
+    c2:{emoji:'❤️',name:'Inner Focus',max:3,per:'+7% max HP',apply:(p,r)=>{p.maxhp*=(1+0.07*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.07*r));}},
+    capA:{emoji:'☀️',name:'Solar Convergence',max:1,per:'+22% all damage · +20% boss damage',apply:(p)=>{p.dmgMul*=1.22;p.bossDmgMul=(p.bossDmgMul||1)*1.20;}},
+    capB:{emoji:'🔭',name:'Grand Aperture',max:1,per:'+22% attack area · −10% cooldown',apply:(p)=>{p.areaMul=(p.areaMul||1)*1.22;p.cdMul*=0.90;}},
+    capC:{emoji:'🏯',name:'Unshaken Lens',max:1,per:'+18% max HP · −10% damage taken',apply:(p)=>{p.maxhp*=1.18;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.18);p.dmgTakenMul*=(1-0.10);}}},
+  sentinel:{
+    root:{emoji:'👁️',name:'Watchful Eye',max:3,per:'+6% damage · +5% attack range',apply:(p,r)=>{p.dmgMul*=(1+0.06*r);p.atkRangeMul=(p.atkRangeMul||1)*(1+0.05*r);}},
+    a1:{emoji:'🎯',name:'Distant Mark',max:3,per:'+7% attack range',apply:(p,r)=>{p.atkRangeMul=(p.atkRangeMul||1)*(1+0.07*r);}},
+    a2:{emoji:'🏹',name:'Piercing Sight',max:3,per:'+5% crit chance',apply:(p,r)=>{p.critChance=(p.critChance||0)+0.05*r;}},
+    b1:{emoji:'💨',name:'Agile Retreat',max:3,per:'+6% move speed',apply:(p,r)=>{p.speedMul=(p.speedMul||1)*(1+0.06*r);}},
+    b2:{emoji:'⚡',name:'Sentinel Cadence',max:3,per:'−5% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.95,r);}},
+    c1:{emoji:'🛡️',name:'Watchtower Ward',max:3,per:'+6% max HP',apply:(p,r)=>{p.maxhp*=(1+0.06*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.06*r));}},
+    c2:{emoji:'✨',name:'Swift Dash',max:3,per:'−6% dash cooldown',apply:(p,r)=>{p.dashCdMul=(p.dashCdMul||1)*Math.pow(0.94,r);}},
+    capA:{emoji:'🌠',name:'Horizon Overlord',max:1,per:'+16% damage · +18% attack range',apply:(p)=>{p.dmgMul*=1.16;p.atkRangeMul=(p.atkRangeMul||1)*1.18;}},
+    capB:{emoji:'🌪️',name:'Phantom Sentinel',max:1,per:'+14% move speed · −12% cooldown',apply:(p)=>{p.speedMul=(p.speedMul||1)*1.14;p.cdMul*=0.88;}},
+    capC:{emoji:'🌙',name:'Moonlit Aegis',max:1,per:'+16% max HP · −15% dash cooldown',apply:(p)=>{p.maxhp*=1.16;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.16);p.dashCdMul=(p.dashCdMul||1)*0.85;}}}};
 const TAL_CAP_COST=5, TAL_SLOTS=['root','a1','a2','b1','b2','c1','c2','capA','capB','capC'];
 function _ptGeneric(pt){ return {
   root:{emoji:pt.emoji||'✦',name:'Path Focus',max:3,per:'+5% all damage (adds up)',apply:(p,r)=>{p.dmgMul+=0.05*r;}},

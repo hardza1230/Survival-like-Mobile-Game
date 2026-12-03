@@ -526,6 +526,11 @@
       if(ratio>0){fill.fillStyle(0x6dffb4,1);fill.fillRoundedRect(x+2,y+2,Math.max(2,(width-4)*ratio),height-4,(height-4)/2);fill.fillStyle(0xffffff,.35);fill.fillRoundedRect(x+3,y+3,Math.max(2,(width-6)*ratio),(height-4)*.4,2);}
       label.setText('Character EXP · Lv '+value.lvl+' · '+Math.floor(value.exp)+' / '+value.need+(gain?'  (+'+gain+')':''));
     };
+    if(this._supExpGain&&this._supExpGain.gain>0){
+      const se=this._supExpGain,sch=CHARACTERS[se.id]||{};
+      const sl=this.add.text(L?L.x+L.w/2:px+pw/2,y+height+11,'🤝 '+(sch.name||se.id)+' · Lv '+se.lvl+'  (+'+se.gain+' EXP'+(se.ups?' · ★ LV UP!':'')+')',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.max(10,font-2)+'px',color:se.ups?'#ffe08a':'#9dffcf',stroke:'#10202a',strokeThickness:3}).setOrigin(.5);
+      box.push(sl);
+    }
     draw(animate&&gain?0:1);
     this._summaryExpFinish=()=>draw(1);
     if(animate&&gain)this._summaryExpTween=this.tweens.addCounter({from:0,to:1,duration:900,delay:180,ease:'Sine.inOut',onUpdate:t=>draw(t.getValue()),onComplete:()=>draw(1)});

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.77';
+const GAME_VERSION = '8.3.78';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -279,6 +279,8 @@ const XP_LATE_GROW=.02;
 /* v8.3.54 เจ้าของ: ระบบตัวช่วย (Support) · ตัวนำ = ตัวที่เล่น + ตัวช่วย 1 ช่อง · เปิดหลังชนะ C1-2 · ท่าช่วยทุก 25 วิ แรง 40% ของ Unique · โบนัสติดตัว +5% ตามสไตล์ · เก่งขึ้นตามเลเวลฮีโร่ตัวช่วย */
 const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, SUPPORT_PASSIVE=.05, SUPPORT_LV_STEP=.04;
 const SUPPORT_EXP_SHARE=.25;
+const GARDEN_MAX_LV=5, GARDEN_LV_COST=[0,300,750,1500,3000], GARDEN_LV_BONUS=.15, GARDEN_LUCKY_P=.20;
+const DELVE_MILESTONES=[{d:5,sugar:400,thr:15,glaze:1,icing:0},{d:10,sugar:800,thr:30,glaze:2,icing:1},{d:20,sugar:1500,thr:60,glaze:3,icing:2},{d:35,sugar:2500,thr:100,glaze:5,icing:3},{d:50,sugar:4000,thr:160,glaze:8,icing:5}];
 /* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */
 const SUPPORT_KIT={
   momo:{name:'Seed Volley',n:8,dmg:34,r:320,col:0xff76a8,bonus:'+5% crit chance'},
@@ -297,6 +299,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.78',date:'2026-12-03',title:'System Completions: Garden Bloom, Delve Milestones, Sesame Talents & More',items:['Victory summary now shows your Support Hero\'s +25% EXP gain and Level Ups','Tuned Seal the Seed Rift to be faster and punchier (target 8→6, carriers 2.1s→1.4s at 420px, wave 100s→75s)','Added custom Path Talents and Capstones for all 3 Sesame builds (Prism, Focus, Sentinel) — all 6 heroes now have bespoke Talent Trees','Added claimable Endgame Delve Floor Milestones (Floors 5/10/20/35/50) with Sugar, Thread, Crystal Glaze & Crown Icing','Added Mochi Garden Bloom Upgrades (Lv 1–5, +15% yield/Lv) and 20% Lucky Harvest bonus loot (+1 Twist Cream & +5 Thread)','Clarified Wardrobe Thread earning paths so all 6 ready Hero Skins are easy to pursue']},
   {v:'8.3.77',date:'2026-12-03',title:'ECRS Round 4: Cleaner Menus, Quick Support & Ch1 Pacing',items:['Upgrade nav now opens Equipment directly with 1-tap Equipment / Weave & Rank tabs','Moved Gear Trade-in (3→1) into Equipment and streamlined Bazaar to Chests & Wardrobe','Added shared Recipes / Bestiary / Story tabs across Codex screens','Clarified Main Hero vs Support Partner (with Lv badges) on Heroes and added a 1-tap Support Build switcher on the Lobby','Chapter 1 Combat Situations now stay Common-only for calmer onboarding, with non-overlapping combat banners and cleaner currency labels']},
   {v:'8.3.76',date:'2026-12-03',title:'Support EXP, Hero Lock & Polish',items:['Support Hero now earns 25% of stage and menu EXP so their assist level grows alongside your Main Hero','Winning a stage now records your Support Hero\'s selected Build toward their 3-Build Award','Heroes → Talents now respects Main Hero Lock instead of switching your Main Hero','Roster talent badge dots now appear only on your locked Main Hero','Fixed Support Hero staying stuck if a run restarted mid-cast, and fixed Clean Air path preview after mid-run restarts','Cleaned up unused legacy Shop tab code in Bazaar']},
   {v:'8.3.75',date:'2026-12-03',title:'Audit Polish: Support Quests, Delve Drops, Rarity Card Frames & Capstones',items:['Support Heroes now count toward hero-specific Daily Quests and Awards when winning a stage.','Delve runs now properly activate Endgame gear drops and item-level scaling, and the Lobby ENDGAME card shows your true deepest Floor.','Pre-stage mission cards now match rolled wave situations 100% with Art Order 105 rarity frames, stale scrollbar/shield graphics are guarded after restart, and generic Talent Capstones are now active.']},
@@ -7263,7 +7266,40 @@ const PATH_TALENTS={
     b2:{emoji:'📡',name:'Wide Gust',max:3,per:'+8% weak basic target range',apply:_P({range:0.08})},
     capA:{emoji:'🌀',name:'Hurricane',max:1,per:'−25% weak basic interval',apply:_P({cd:0.75})},
     capB:{emoji:'👁️',name:'Eye of the Storm',max:1,per:'+35% hit damage beyond 300px',apply:_P({far:0.35})},
-    capC:{emoji:'💨',name:'Wind Step',max:1,per:'While moving: −20% damage taken',apply:_K('moveGuard',0.20)}}};
+    capC:{emoji:'💨',name:'Wind Step',max:1,per:'While moving: −20% damage taken',apply:_K('moveGuard',0.20)}},
+  prism:{
+    root:{emoji:'🌈',name:'Prism Resonance',max:3,per:'+6% beam damage · +2% crit',apply:(p,r)=>{p.dmgMul*=(1+0.06*r);p.critChance=(p.critChance||0)+0.02*r;}},
+    a1:{emoji:'💎',name:'Sharp Facets',max:3,per:'+5% crit chance',apply:(p,r)=>{p.critChance=(p.critChance||0)+0.05*r;}},
+    a2:{emoji:'✨',name:'Refraction Surge',max:3,per:'+12% crit damage',apply:(p,r)=>{p.critDmg=(p.critDmg||1.5)+0.12*r;}},
+    b1:{emoji:'⚡',name:'Rapid Refraction',max:3,per:'−4% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.96,r);}},
+    b2:{emoji:'🌀',name:'Wide Spectrum',max:3,per:'+7% attack area',apply:(p,r)=>{p.areaMul=(p.areaMul||1)*(1+0.07*r);}},
+    c1:{emoji:'🔮',name:'Light Veil',max:3,per:'+6% max HP',apply:(p,r)=>{p.maxhp*=(1+0.06*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.06*r));}},
+    c2:{emoji:'💨',name:'Prism Step',max:3,per:'+5% move speed',apply:(p,r)=>{p.speedMul=(p.speedMul||1)*(1+0.05*r);}},
+    capA:{emoji:'🌟',name:'Radiant Cascade',max:1,per:'+18% all damage · +8% crit chance',apply:(p)=>{p.dmgMul*=1.18;p.critChance=(p.critChance||0)+0.08;}},
+    capB:{emoji:'💫',name:'Eternal Spectrum',max:1,per:'−12% cooldown · +15% area',apply:(p)=>{p.cdMul*=0.88;p.areaMul=(p.areaMul||1)*1.15;}},
+    capC:{emoji:'🛡️',name:'Prismatic Ward',max:1,per:'+15% max HP · −10% damage taken',apply:(p)=>{p.maxhp*=1.15;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.15);p.dmgTakenMul*=(1-0.10);}}},
+  lens:{
+    root:{emoji:'🔍',name:'Focal Mastery',max:3,per:'+7% beam damage',apply:(p,r)=>{p.dmgMul*=(1+0.07*r);}},
+    a1:{emoji:'🔥',name:'Searing Focus',max:3,per:'+8% boss & elite damage',apply:(p,r)=>{p.bossDmgMul=(p.bossDmgMul||1)*(1+0.08*r);}},
+    a2:{emoji:'💥',name:'Concentrated Core',max:3,per:'+14% crit damage',apply:(p,r)=>{p.critDmg=(p.critDmg||1.5)+0.14*r;}},
+    b1:{emoji:'📏',name:'Broad Aperture',max:3,per:'+8% attack area',apply:(p,r)=>{p.areaMul=(p.areaMul||1)*(1+0.08*r);}},
+    b2:{emoji:'⚡',name:'Quick Charge',max:3,per:'−4% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.96,r);}},
+    c1:{emoji:'🧘',name:'Steady Stance',max:3,per:'−3% damage taken',apply:(p,r)=>{p.dmgTakenMul*=Math.pow(0.97,r);}},
+    c2:{emoji:'❤️',name:'Inner Focus',max:3,per:'+7% max HP',apply:(p,r)=>{p.maxhp*=(1+0.07*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.07*r));}},
+    capA:{emoji:'☀️',name:'Solar Convergence',max:1,per:'+22% all damage · +20% boss damage',apply:(p)=>{p.dmgMul*=1.22;p.bossDmgMul=(p.bossDmgMul||1)*1.20;}},
+    capB:{emoji:'🔭',name:'Grand Aperture',max:1,per:'+22% attack area · −10% cooldown',apply:(p)=>{p.areaMul=(p.areaMul||1)*1.22;p.cdMul*=0.90;}},
+    capC:{emoji:'🏯',name:'Unshaken Lens',max:1,per:'+18% max HP · −10% damage taken',apply:(p)=>{p.maxhp*=1.18;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.18);p.dmgTakenMul*=(1-0.10);}}},
+  sentinel:{
+    root:{emoji:'👁️',name:'Watchful Eye',max:3,per:'+6% damage · +5% attack range',apply:(p,r)=>{p.dmgMul*=(1+0.06*r);p.atkRangeMul=(p.atkRangeMul||1)*(1+0.05*r);}},
+    a1:{emoji:'🎯',name:'Distant Mark',max:3,per:'+7% attack range',apply:(p,r)=>{p.atkRangeMul=(p.atkRangeMul||1)*(1+0.07*r);}},
+    a2:{emoji:'🏹',name:'Piercing Sight',max:3,per:'+5% crit chance',apply:(p,r)=>{p.critChance=(p.critChance||0)+0.05*r;}},
+    b1:{emoji:'💨',name:'Agile Retreat',max:3,per:'+6% move speed',apply:(p,r)=>{p.speedMul=(p.speedMul||1)*(1+0.06*r);}},
+    b2:{emoji:'⚡',name:'Sentinel Cadence',max:3,per:'−5% cooldown',apply:(p,r)=>{p.cdMul*=Math.pow(0.95,r);}},
+    c1:{emoji:'🛡️',name:'Watchtower Ward',max:3,per:'+6% max HP',apply:(p,r)=>{p.maxhp*=(1+0.06*r);p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*(1+0.06*r));}},
+    c2:{emoji:'✨',name:'Swift Dash',max:3,per:'−6% dash cooldown',apply:(p,r)=>{p.dashCdMul=(p.dashCdMul||1)*Math.pow(0.94,r);}},
+    capA:{emoji:'🌠',name:'Horizon Overlord',max:1,per:'+16% damage · +18% attack range',apply:(p)=>{p.dmgMul*=1.16;p.atkRangeMul=(p.atkRangeMul||1)*1.18;}},
+    capB:{emoji:'🌪️',name:'Phantom Sentinel',max:1,per:'+14% move speed · −12% cooldown',apply:(p)=>{p.speedMul=(p.speedMul||1)*1.14;p.cdMul*=0.88;}},
+    capC:{emoji:'🌙',name:'Moonlit Aegis',max:1,per:'+16% max HP · −15% dash cooldown',apply:(p)=>{p.maxhp*=1.16;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.16);p.dashCdMul=(p.dashCdMul||1)*0.85;}}}};
 const TAL_CAP_COST=5, TAL_SLOTS=['root','a1','a2','b1','b2','c1','c2','capA','capB','capC'];
 function _ptGeneric(pt){ return {
   root:{emoji:pt.emoji||'✦',name:'Path Focus',max:3,per:'+5% all damage (adds up)',apply:(p,r)=>{p.dmgMul+=0.05*r;}},
@@ -10378,7 +10414,7 @@ const CH1_EARLY_WAVE_PLAN={
 function earlyWaveMission(stage,wave){return CH1_EARLY_WAVE_PLAN[stage]?.[wave]||null;}
 const ULT_CURSES=[{id:'swarm',em:'🐜',name:'Double Swarm',v:.3},{id:'elite',em:'💀',name:'Elite Pack',v:.4},{id:'noheal',em:'🚫',name:'No Hearts',v:.45},{id:'bombs',em:'💣',name:'Ground Bombs',v:.35},{id:'shots',em:'🌀',name:'Bullet Rings',v:.4},{id:'drain',em:'🩸',name:'Sugar Drain',v:.3},{id:'ghosts',em:'👻',name:'Hungry Ghosts',v:.35},{id:'quake',em:'🌋',name:'Quake Lines',v:.4}],ULT_GOALS=['survive','slay','defend','collect'];
 const FP_ARMY=[30,45],FP_DOME=760,FP_ROLES=['captain','tank','shooter','shooter'],FP_ROLE_LOOK={captain:{px:96,fs:46,tint:0xe8dcaa},tank:{px:88,fs:42,tint:0x8fb6d8},shooter:{px:64,fs:32,tint:0xb0d4ec},fast:{px:60,fs:30,tint:0xa8cfe8},dasher:{px:66,fs:32,tint:0xa0c4e4},basic:{px:72,fs:36,tint:0x9fc4e0}},FP_CRATES=[['sugar','sugar','gear','honeydrop'],['sugar','sugar','gear','honeydrop','recipeink','gear']],FP_CRATE_LOOK={sugar:{em:'🍬',name:'Sugar',edge:0x9fe0ff},gear:{em:'🎁',name:'Gear',edge:0xffd166},honeydrop:{em:'🍯',name:'Honey',edge:0xffc46b},recipeink:{em:'📜',name:'Recipe Ink',edge:0xc9b8ff},starsugar:{em:'🌟',name:'Star Sugar',edge:0xfff2a8}},FP_CAPTAIN_HP=1.8,FP_LEADERLESS=.75;   // v8.2.16 Frozen Pantry แบบกองทัพ
-const HUNT_THROW_R=300,HUNT_LOB_T=.85,HUNT_LOB_R=44,HUNT_WIND=.55,HUNT_FLEE=2.8,HUNT_THROW_CD=1.6,HUNT_STK_MAX=10,DEAL_SHOW_MS=1350,DEAL_FLIP_MS=200,DEAL_BIG=2.3,MC86_ORDER=['survive','fill','hunt','purge','capture','cleanAir','defendNectar','breakRoots','seasonCycle','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain','miniboss','boss'],HH87_ART={heal:'hh87_healer',buff:'hh87_booster',possess:'hh87_possessor'},FP85_ROW={sugar:0,gear:1,honeydrop:2,recipeink:3,starsugar:4},STACK_ON=true,STACK_FROM=5,STACK_AT=18,STACK_MIN_LEFT=45,STACK_CHANCE=.7,STACK_POOL=['shakeTrees','mirrorPath','lastLight','hungerHerald','creepingRoots','grandmasGolem','grandmasPot'],STACK_CAT={capture:'zone',purge:'zone',cleanAir:'zone',defendNectar:'zone',lastLight:'zone',creepingRoots:'zone',grandmasPot:'zone',breakRoots:'zone',shakeTrees:'roam',mirrorPath:'roam',grandmasGolem:'roam',seedRift:'hunt',hungerHerald:'hunt',hunt:'hunt',fill:'hunt',frozenPantry:'global',hungersMouth:'global',vaultAltar:'global',ultimatum:'global',hungerSiege:'global',hungerDomain:'global',seasonCycle:'global'},ANT_SHOT_C11=[.8,1],WAVE_TIMED=true,WAVE_WRAP=8,MISSION_HALF_AT=.5,MISSION_WAVE_DUR={_:90,hunt:80,purge:80,capture:115,frozenPantry:100,grandmasGolem:100,grandmasPot:100,hungerHerald:60,seedRift:100,breakRoots:100,vaultAltar:120,ultimatum:150,hungerDomain:120,seasonCycle:120},MISSION_TIMED_GOAL=['lastLight','creepingRoots','hungerSiege'],MP_SHADE_CD=[6.5,5],MP_DRAIN=.3,LL_MOTH_CD=[6,4.5],LL_MOTH_STEAL=30,LL_WISP_CD=14,HS_SAPPER_CD=8,HS_SAPPER_COST=5,HS_SUPPLY=[15,30],HD_PHASE=[.66,.33],GG_GOLD=.3,GG_ESCORT=2,CR_KINDS={fast:{em:'🌱',c:0x9cff6b,type:'fast',spawn:.65,cut:2.2,name:'Quick root'},thick:{em:'🪵',c:0xc8955a,type:'tank',spawn:1.5,cut:3.2,name:'Thick root'},split:{em:'🌿',c:0xd9a6ff,type:'basic',spawn:1,cut:2.2,split:true,name:'Splitting root'}},CR_BRANCH_LIGHT=24,SR_KINDS=[['basic',.4],['fast',.25],['armored',.2],['split',.15]],SR_LOOK={basic:{c:0x9cff6b,type:'basic'},fast:{c:0xd8ff6b,type:'fast'},armored:{c:0x4f9a2a,type:'tank',worth:2},split:{c:0x6bffd0,type:'basic',split:true}},ST_TREES=[4,5],ST_KINDS=['fruit','hive','golden','mimic','fruit'],ST_HIVE=5,HM_LORD_LIGHT=22,HM_HAND_GROW=.8,HM_MIX=['basic','basic','fast','fast','shooter','tank'],HH_GATES=['swarm','brute','archer'],HH_GATE_LOOK={swarm:{em:'🐜',c:0xff9f6b,name:'Swarm'},brute:{em:'🛡️',c:0x8fb6d8,name:'Brute'},archer:{em:'🏹',c:0x9cff6b,name:'Archer'}},HH_DUR=60,HH_ORBIT=260,HH_BEAM_R=560,HH_BEAM_CD=[2.6,2],HH_POW={hp:1.6,spd:1.2,dmg:1.25},HH_MINIONS=['heal','buff','possess'],HH_MIN_LOOK={heal:{em:'💚',name:'Healer',c:0x6dffb4,type:'basic'},buff:{em:'🎺',name:'Booster',c:0xffd166,type:'basic'},possess:{em:'👻',name:'Possessor',c:0xe8e8ff,type:'fast'}},HH_MIN_MAX=4,HH_HEAL_R=170,HH_HEAL=.04,HH_BUFF_CD=6,HH_GEAR_AT=8;   // v8.2.17 ภารกิจขัดเกลารอบ 2
+const HUNT_THROW_R=300,HUNT_LOB_T=.85,HUNT_LOB_R=44,HUNT_WIND=.55,HUNT_FLEE=2.8,HUNT_THROW_CD=1.6,HUNT_STK_MAX=10,DEAL_SHOW_MS=1350,DEAL_FLIP_MS=200,DEAL_BIG=2.3,MC86_ORDER=['survive','fill','hunt','purge','capture','cleanAir','defendNectar','breakRoots','seasonCycle','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain','miniboss','boss'],HH87_ART={heal:'hh87_healer',buff:'hh87_booster',possess:'hh87_possessor'},FP85_ROW={sugar:0,gear:1,honeydrop:2,recipeink:3,starsugar:4},STACK_ON=true,STACK_FROM=5,STACK_AT=18,STACK_MIN_LEFT=45,STACK_CHANCE=.7,STACK_POOL=['shakeTrees','mirrorPath','lastLight','hungerHerald','creepingRoots','grandmasGolem','grandmasPot'],STACK_CAT={capture:'zone',purge:'zone',cleanAir:'zone',defendNectar:'zone',lastLight:'zone',creepingRoots:'zone',grandmasPot:'zone',breakRoots:'zone',shakeTrees:'roam',mirrorPath:'roam',grandmasGolem:'roam',seedRift:'hunt',hungerHerald:'hunt',hunt:'hunt',fill:'hunt',frozenPantry:'global',hungersMouth:'global',vaultAltar:'global',ultimatum:'global',hungerSiege:'global',hungerDomain:'global',seasonCycle:'global'},ANT_SHOT_C11=[.8,1],WAVE_TIMED=true,WAVE_WRAP=8,MISSION_HALF_AT=.5,MISSION_WAVE_DUR={_:90,hunt:80,purge:80,capture:115,frozenPantry:100,grandmasGolem:100,grandmasPot:100,hungerHerald:60,seedRift:75,breakRoots:100,vaultAltar:120,ultimatum:150,hungerDomain:120,seasonCycle:120},MISSION_TIMED_GOAL=['lastLight','creepingRoots','hungerSiege'],MP_SHADE_CD=[6.5,5],MP_DRAIN=.3,LL_MOTH_CD=[6,4.5],LL_MOTH_STEAL=30,LL_WISP_CD=14,HS_SAPPER_CD=8,HS_SAPPER_COST=5,HS_SUPPLY=[15,30],HD_PHASE=[.66,.33],GG_GOLD=.3,GG_ESCORT=2,CR_KINDS={fast:{em:'🌱',c:0x9cff6b,type:'fast',spawn:.65,cut:2.2,name:'Quick root'},thick:{em:'🪵',c:0xc8955a,type:'tank',spawn:1.5,cut:3.2,name:'Thick root'},split:{em:'🌿',c:0xd9a6ff,type:'basic',spawn:1,cut:2.2,split:true,name:'Splitting root'}},CR_BRANCH_LIGHT=24,SR_KINDS=[['basic',.4],['fast',.25],['armored',.2],['split',.15]],SR_LOOK={basic:{c:0x9cff6b,type:'basic'},fast:{c:0xd8ff6b,type:'fast'},armored:{c:0x4f9a2a,type:'tank',worth:2},split:{c:0x6bffd0,type:'basic',split:true}},ST_TREES=[4,5],ST_KINDS=['fruit','hive','golden','mimic','fruit'],ST_HIVE=5,HM_LORD_LIGHT=22,HM_HAND_GROW=.8,HM_MIX=['basic','basic','fast','fast','shooter','tank'],HH_GATES=['swarm','brute','archer'],HH_GATE_LOOK={swarm:{em:'🐜',c:0xff9f6b,name:'Swarm'},brute:{em:'🛡️',c:0x8fb6d8,name:'Brute'},archer:{em:'🏹',c:0x9cff6b,name:'Archer'}},HH_DUR=60,HH_ORBIT=260,HH_BEAM_R=560,HH_BEAM_CD=[2.6,2],HH_POW={hp:1.6,spd:1.2,dmg:1.25},HH_MINIONS=['heal','buff','possess'],HH_MIN_LOOK={heal:{em:'💚',name:'Healer',c:0x6dffb4,type:'basic'},buff:{em:'🎺',name:'Booster',c:0xffd166,type:'basic'},possess:{em:'👻',name:'Possessor',c:0xe8e8ff,type:'fast'}},HH_MIN_MAX=4,HH_HEAL_R=170,HH_HEAL=.04,HH_BUFF_CD=6,HH_GEAR_AT=8;   // v8.2.17 ภารกิจขัดเกลารอบ 2
 const SIG_MISSIONS=['seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.164 เจ้าของ: ภารกิจกระจุก (เจอแต่ Hunt/Capture/Escort) → ภารกิจประจำด่านที่เคยเจอ (หรือด่านนั้นผ่านแล้ว) เข้า pool กลาง แล้วสุ่มไปแทนช่อง Capture/Escort/Survive ในด่านอื่น 60% · ไม่เอา Seasonal Harvest (ผูกกับฤดูของ C2-4) · บ้านของภารกิจ = ด่านที่โหลดอาร์ตของมัน */
 const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,grandmasGolem:4,defendNectar:5,cleanAir:6,creepingRoots:7,breakRoots:9,shakeTrees:11,mirrorPath:12,vaultAltar:13,lastLight:14},MISSION_ROAM_CHANCE=.6;
@@ -13667,7 +13703,33 @@ class Game extends Phaser.Scene {
   }
   buildAtlasTree(cx,cw,y,T){ const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
     T(w/2,y,'Go deeper to unlock permanent Delve bonuses and hero milestones.',11,'#e6dcf0');
-    T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=44;
+    T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=38;
+    if(typeof DELVE_MILESTONES!=='undefined'){
+      const got=Save.data.delveMilestones||(Save.data.delveMilestones={});
+      const nxt=DELVE_MILESTONES.find(m=>!got[m.d]);
+      if(nxt){
+        const can=best>=nxt.d,mg=this.add.graphics(),mh=34;
+        mg.fillStyle(can?0x23523a:0x221830,.96).fillRoundedRect(cx,y,cw,mh,10).lineStyle(1.5,can?0x8dffb0:0x6b5685,1).strokeRoundedRect(cx,y,cw,mh,10);
+        this.menu.add(mg);
+        const rew='🍬'+nxt.sugar+' · 🧶'+nxt.thr+(nxt.glaze?' · 💎'+nxt.glaze:'')+(nxt.icing?' · 👑'+nxt.icing:'');
+        const mt=this.add.text(cx+10,y+mh/2,(can?'🎁 Claim Floor ':'🏁 Floor ')+nxt.d+': '+rew,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10.5px',color:can?'#e8fff0':'#d5c8e8'}).setOrigin(0,.5);
+        if(mt.width>cw-20)mt.setScale((cw-20)/mt.width);
+        this.menu.add(mt);
+        if(can){
+          this.drawBadgeDot?.(this.menu,cx+cw-8,y+6);
+          this._zone(cx,y,cw,mh,()=>{
+            got[nxt.d]=1; Save.addSugar(nxt.sugar); Save.addThreads?.(nxt.thr);
+            if(nxt.glaze)Save.addCurrency?.('glaze',nxt.glaze);
+            if(nxt.icing)Save.addCurrency?.('icing',nxt.icing);
+            Save.save(); Sfx.clear?.();
+            this.showBanner?.('🎁 Floor '+nxt.d+' Milestone!',rew,1800);
+            this.buildMenuScreen();
+          });
+          this.tapZones[this.tapZones.length-1].tag='delve_milestone_'+nxt.d;
+        }
+        y+=mh+8;
+      } else { T(w/2,y+6,'✨ All Delve Floor Milestones claimed!',10.5,'#8dffb0','bold'); y+=22; }
+    }
     const per=Math.max(1,Math.floor((h-y-40)/34)),pages=Math.ceil(DEPTH_TRACK.length/per),pg=Math.max(0,Math.min(pages-1,this._dtPage==null?Math.floor(Math.max(0,DEPTH_TRACK.findIndex(t=>t.d>best))/per):this._dtPage));
     DEPTH_TRACK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
       g.fillStyle(done?0x2a2040:0x1c1426,1);g.fillRoundedRect(cx,y,cw,30,8);g.lineStyle(1.5,done?0xffd166:0x4a4059,1);g.strokeRoundedRect(cx,y,cw,30,8);this.menu.add(g);
@@ -15152,11 +15214,11 @@ class Game extends Phaser.Scene {
     const free=own.filter(h=>!used.has(h.id)); if(!free.length){ Sfx.error?.(); this.menuToast?.('Clear more Story stages to rescue helpers','#ffd166'); return; } const at=free.findIndex(h=>h.id===cur[slot]),nx=free[(at+1)%free.length]; cur[slot]=nx.id; g.slots[zid]=cur; Save.save(); Sfx.playFile?.('sfx_a27_garden_plant',.5,1)||Sfx.select?.(); this.buildMenuScreen(); }
   gardenMods(zid,heroes,help,h){ const camp=this.gardenCampInfo(GARDEN_ZONES.find(z=>z.id===zid)),m={sugar:0,cream:0,box:0,card:0}; for(const id of help||[]){ const hp=GARDEN_HELPERS.find(x=>x.id===id); if(hp)m[hp.trait.k]+=hp.trait.v*this.gardenHelperLv(id); }
     const mul=(1+GARDEN_HERO_BONUS*Math.max(1,(heroes||[]).length))*(1+(h>=8?GARDEN_LONG_BONUS:0))*(1+camp.bonus); return {mul,m}; }
-  gardenEstimate(z,heroes,help,h){ const {mul,m}=this.gardenMods(z.id,heroes,help,h); return {sugar:Math.round(z.sugar*h*mul*(1+m.sugar)),cream:Math.round(z.cream*h*mul*(1+m.cream)*10)/10,box:Math.min(.95,GARDEN_BOX_P+m.box),card:Math.min(.95,GARDEN_CARD_P+m.card)}; }
+  gardenEstimate(z,heroes,help,h){ const {mul,m}=this.gardenMods(z.id,heroes,help,h),glv=Math.max(1,(Save.garden?.().lv||1)),bm=1+(glv-1)*(typeof GARDEN_LV_BONUS!=='undefined'?GARDEN_LV_BONUS:.15); return {sugar:Math.round(z.sugar*h*mul*bm*(1+m.sugar)),cream:Math.round(z.cream*h*mul*bm*(1+m.cream)*10)/10,box:Math.min(.95,GARDEN_BOX_P+m.box),card:Math.min(.95,GARDEN_CARD_P+m.card)}; }
   gardenAmbient(on){ try{ const k='sfx_a27_garden_ambient'; if(on){ if(this._gardenAmb||!this.cache.audio.exists(k)){ if(!this._gardenAmb&&!this._gardenAmbWait){ this._gardenAmbWait=true; this.load?.once?.('filecomplete-audio-'+k,()=>{ this._gardenAmbWait=false; if(this.menuScreen==='dig')this.gardenAmbient(true); }); } return; } this._gardenAmb=this.sound.add(k,{loop:true,volume:.35*(Sfx.sv??1)}); if(!Sfx.muted)this._gardenAmb.play(); } else if(this._gardenAmb){ this._gardenAmb.stop(); this._gardenAmb.destroy(); this._gardenAmb=null; } }catch(e){} }
   gardenStart(z,heroes,h){ const g=Save.garden(); if(g.trips[z.id]||!heroes.length)return false; g.trips[z.id]={start:Date.now(),h,heroes:heroes.slice(0,3),help:this.gardenAssigned(z.id)}; this.advanceDaily?.('dig',1); Save.save(); Sfx.playFile?.('sfx_a27_garden_send',.5,1)||Sfx.menuCue?.('miners_collect',.3)||Sfx.select?.(); this.showBanner?.(z.em+' '+z.name,heroes.length+' hero'+(heroes.length>1?'es':'')+' set off for '+h+'h',1500); return true; }
   gardenCollect(z){ const g=Save.garden(),t=g.trips[z.id]; if(!t||Save.gardenTripLeft(z.id)>0)return null; const e=this.gardenEstimate(z,t.heroes,t.help,t.h);
-    let cream=Math.floor(e.cream); if(Math.random()<e.cream-cream)cream++; const got=['🍬 +'+e.sugar]; Save.addSugar(e.sugar); if(cream>0){ Save.addCurrency('transmute',cream); got.push('🟢 +'+cream); }
+    let cream=Math.floor(e.cream); if(Math.random()<e.cream-cream)cream++; const lucky=Math.random()<(typeof GARDEN_LUCKY_P!=='undefined'?GARDEN_LUCKY_P:.2); if(lucky){ cream++; Save.addThreads?.(5); } const got=['🍬 +'+e.sugar]; Save.addSugar(e.sugar); if(cream>0){ Save.addCurrency('transmute',cream); got.push('🟢 +'+cream); } if(lucky)got.push('✨ Lucky +5🧶');
     let boxes=0; for(let i=0;i<t.h;i++)if(Math.random()<e.box)boxes++; for(let i=0;i<boxes;i++){ const r=Math.random(),tier=r<.6?'common':r<.9?'rare':'epic',pool=GEAR_ALL.filter(b=>b.tier===tier&&!b.unique),b=pool[Math.floor(Math.random()*pool.length)]; if(b){ const il=rollItemLevel(Math.min(STAGES.length-1,z.ch*5+4),1); Save.receiveGearInstance(b.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); } } if(boxes)got.push('🎁 ×'+boxes);
     let card=null; for(let i=0;i<t.h&&!card;i++)if(Math.random()<e.card){ const left=GARDEN_CARDS.filter(c=>!g.cards.includes(c.id)); if(left.length){ card=left[Math.floor(Math.random()*left.length)]; g.cards.push(card.id); } } if(card)got.push('💌 '+card.t);
     for(const id of t.help||[])g.help[id]=(g.help[id]||0)+t.h; delete g.trips[z.id]; this.advanceDaily?.('dig',1); Save.save(); Sfx.playFile?.('sfx_a27_garden_collect',.5,1)||Sfx.menuCue?.('miners_collect',.4)||Sfx.clear?.(); this.showBanner?.('🌸 Back from '+z.name,got.join('  ·  '),2600); if(card&&this.tuHas('gd97_cards')){ const i=GARDEN_CARDS.indexOf(card),W=this.W,H=this.H,im=this.tuImg('gd97_cards',i,W/2,H*.5,Math.min(300,W-40)); if(im){ this.camUI?.(im); im.setDepth(9700).setScale(im.scaleX*.2,im.scaleY*.2).setAngle(-8); const sx=im.scaleX*5,sy=im.scaleY*5; this.tweens.add({targets:im,scaleX:sx,scaleY:sy,angle:0,duration:420,ease:'Back.out'}); this.tweens.add({targets:im,alpha:0,y:H*.42,delay:2300,duration:400,onComplete:()=>im.destroy()}); } }   /* v8.3.59 ใบ 97 โปสการ์ดเด้งขึ้น */ return got; }
@@ -15166,8 +15228,24 @@ class Game extends Phaser.Scene {
     if(!GARDEN_ZONES.some(z=>z.id===this._gardenZ))this._gardenZ=GARDEN_ZONES[0].id; const z=GARDEN_ZONES.find(q=>q.id===this._gardenZ);
     // แท็บเขต
     const tw=(w-28-12)/3; GARDEN_ZONES.forEach((q,i)=>{ const x=14+i*(tw+6),open=this.gardenZoneOpen(q),done=g.trips[q.id]&&Save.gardenTripLeft(q.id)===0; this.heroButton(x,top,tw,30,(open?q.em:'🔒')+' '+q.name,open?()=>{ this._gardenZ=q.id; this._gardenPick=null; Sfx.select?.(); this.buildMenuScreen(); }:()=>{ Sfx.error?.(); this.menuToast?.('🔒 Opens after '+(q.open<=5?'Chapter 1':q.open<=10?'Chapter 2':'Chapter 3'),'#ffd166'); },{active:q.id===z.id,fontSize:11}); if(done&&this.drawBadgeDot)this.drawBadgeDot(this.menu,x+tw-6,top+6); });
+    // v8.3.78 Garden Bloom Level bar (Lv 1-5, +15% yield/Lv)
+    const glv=Math.max(1,g.lv||1),gMax=typeof GARDEN_MAX_LV!=='undefined'?GARDEN_MAX_LV:5,gCost=(typeof GARDEN_LV_COST!=='undefined'&&GARDEN_LV_COST[glv])||0,by0=top+34,bh0=26;
+    { const bg=this.add.graphics(),canUp=glv<gMax&&(Save.data.sugar||0)>=gCost;
+      bg.fillStyle(canUp?0x264d3b:0x221930,.95).fillRoundedRect(14,by0,w-28,bh0,10).lineStyle(1.2,canUp?0x8dffb0:0x5e4d73,.9).strokeRoundedRect(14,by0,w-28,bh0,10);
+      this.menu.add(bg);
+      const pct=Math.round((glv-1)*(typeof GARDEN_LV_BONUS!=='undefined'?GARDEN_LV_BONUS:.15)*100);
+      T(w/2,by0+bh0/2,glv<gMax?('🌷 Bloom Lv '+glv+'/'+gMax+' (+'+pct+'%)  ·  ⬆ Upgrade 🍬 '+gCost):('🌷 Bloom MAX Lv '+gMax+' (+'+pct+'% yield · 20% Lucky Harvest)'),10.5,canUp?'#d8ffe8':'#e2d4f0');
+      if(glv<gMax){
+        if(canUp)this.drawBadgeDot?.(this.menu,w-20,by0+4);
+        this._zone(14,by0,w-28,bh0,()=>{
+          if(!Save.spend(gCost)){ Sfx.error?.(); this.menuToast?.('🍬 Need '+gCost+' Sugar to upgrade Garden Bloom','#ffd166'); return; }
+          g.lv=glv+1; Save.save(); Sfx.clear?.(); this.menuToast?.('🌷 Garden Bloom Lv '+g.lv+'! +'+Math.round((g.lv-1)*(GARDEN_LV_BONUS||.15)*100)+'% yield','#8dffb0'); this.buildMenuScreen();
+        });
+        this.tapZones[this.tapZones.length-1].tag='garden_bloom_up';
+      }
+    }
     // ฉาก
-    const sy=top+38,fh=Math.round(Math.max(200,Math.min(300,h*.32))),fx=10,fw=w-20,gy=sy+fh-26,trip=g.trips[z.id],left=trip?Save.gardenTripLeft(z.id):null;
+    const sy=top+66,fh=Math.round(Math.max(180,Math.min(280,h*.30))),fx=10,fw=w-20,gy=sy+fh-26,trip=g.trips[z.id],left=trip?Save.gardenTripLeft(z.id):null;
     if(!this.patrolScene?.(z.ch,fx,sy,fw,fh,gy)){ const gg=this.add.graphics(); gg.fillStyle(0x1d2a3a,.95).fillRoundedRect(fx,sy,fw,fh,20).fillStyle(0x2c3f2c,1).fillRoundedRect(fx,sy+fh*.62,fw,fh*.38,{tl:0,tr:0,bl:20,br:20}); this.menu.add(gg); }
     if(trip){ (trip.heroes||[]).forEach((hc,i)=>{ const x=fx+fw*.22-i*34,k='char_'+hc; let o; if(this.textures.exists(k)){ o=this.add.sprite(x,gy+6,k,0).setOrigin(.5,1).setScale(Math.min(1,fh*.3/128)); } else o=T(x,gy-16,(CHARACTERS[hc]||{}).emoji||'🍡',26,'#fff'); this.menu.add(o); this.hubTween?.({targets:o,y:o.y-5,duration:260,yoyo:true,repeat:-1,delay:i*90}); });
       if(left>0){ const spawn=()=>{ if(!this.menu||this.menuScreen!=='dig')return; const f=this.patrolFoe?.(z.ch,fx+fw-20,gy); if(!f)return; this.menu.add(f); this.hubTween?.({targets:f,x:fx+fw*.3,duration:2600,onComplete:()=>{ const fy=f.y-20; f.destroy(); this.patrolPop?.(fx+fw*.3,fy,0xffffff); if(this.textures.exists('pt_loot')){ const l=this.add.image(fx+fw*.3,fy,'pt_loot',Math.floor(Math.random()*3)).setScale(22/64); this.menu.add(l); this.hubTween?.({targets:l,y:fy-40,alpha:0,duration:700,onComplete:()=>l.destroy()}); } }}); }; spawn(); this.hubEvery?.(1900,600,spawn); } }
@@ -15884,7 +15962,7 @@ class Game extends Phaser.Scene {
     if(!(Save.data.chars||[]).includes(k.hero)){ T(w/2,y+bh/2,'🔒 Unlock '+(CHARACTERS?.[k.hero]?.name||k.hero)+' first',12,'#ffb0c8'); return; }
     if(!Cos.skinOwns(k.id)){ if(this.wardPayRow?.(x,by,bw,hh,SKIN_PRICE,cur=>{ if(Cos.buySkin(k.id,cur)){ Sfx.menuCue?.('ui_cos_buy',.5)||Sfx.clear?.(); this.showBanner?.('✨ '+k.name,'Worn by '+(CHARACTERS?.[k.hero]?.name||k.hero)+' everywhere',1500); } else Sfx.error?.(); this.buildWardrobe(); },btn,'ward_skin_buy'))return; const aff=Save.threads()>=SKIN_PRICE;
       if(aff){ const b=btn(x+10,by,bw-20,hh,0xe0558f,0xffd166,'Buy & Wear  ·  🧶 '+SKIN_PRICE,()=>{ if(Cos.buySkin(k.id)){ Sfx.menuCue?.('ui_cos_buy',.5)||Sfx.clear?.(); this.showBanner?.('✨ '+k.name,'Worn by '+(CHARACTERS?.[k.hero]?.name||k.hero)+' everywhere',1500); } else Sfx.error?.(); this.buildWardrobe(); },'ward_skin_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
-      else { T(x+bw*.28,by+hh/2-7,'Need 🧶 '+(SKIN_PRICE-Save.threads())+' more',11,'#ffb0c8'); T(x+bw*.28,by+hh/2+9,'Price 🧶 '+SKIN_PRICE,10,'#cbb8e0'); btn(x+bw*.52,by,bw*.48-10,hh,0x6a4bd0,0xbfa8ff,(typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED)?'Get 🍭 ›':'Get Thread ›',()=>{ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } this._bazTab='thread'; this.menuScreen='bazaar'; this.buildMenuScreen(); },'ward_get'); }
+      else { T(x+bw*.28,by+hh/2-7,'Need 🧶 '+(SKIN_PRICE-Save.threads())+' more',11,'#ffb0c8'); T(x+bw*.28,by+hh/2+9,'Earn 🧶 from Awards, Garden & Delve',9.5,'#cbb8e0'); btn(x+bw*.52,by,bw*.48-10,hh,0x6a4bd0,0xbfa8ff,(typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED)?'Get 🍭 ›':'Get Thread ›',()=>{ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } this._bazTab='thread'; this.menuScreen='bazaar'; this.buildMenuScreen(); },'ward_get'); }
       return; }
     const on=Cos.data().skin[k.hero]===k.id; btn(x+10,by,bw-20,hh,on?0x6a5a86:0x2f9a66,on?0xd8c8f0:0xa8ffcf,on?'Back to original outfit':'Wear',()=>{ Cos.setSkin(k.hero,on?null:k.id); Sfx.menuCue?.(on?'ui_cos_unequip':'ui_cos_equip',.4)||Sfx.select?.(); this.buildWardrobe(); },'ward_skin_wear'); }
   // หุ่นลองชุด: ใช้ท่า idle ของ Lobby ถ้าโหลดแล้ว ไม่งั้นภาพการ์ดฮีโร่
@@ -16143,7 +16221,7 @@ class Game extends Phaser.Scene {
     if(!Number.isFinite(n)||n<=0)return; const cp=Save.cp(this.character),before={lvl:cp.lvl,exp:cp.exp||0}; cp.exp=(cp.exp||0)+Math.round(n);
     let ups=0; while(cp.exp>=charExpNeed(cp.lvl)){ cp.exp-=charExpNeed(cp.lvl); cp.lvl++; cp.tp=(cp.tp||0)+1; ups++; }
     const sp=Save.supportHero?.(this.character);
-    if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; } }
+    if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
   showMenu(){ try{ Tele.flush(); }catch(e){} this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
@@ -18585,7 +18663,7 @@ class Game extends Phaser.Scene {
     if(ok){ this.a12?.('a22_rift_close',.38,.4); this.burst?.(R.x,R.y,0xb88cff); this.floatText?.(R.x,R.y-60,'🌀 The rift closes'+(R.kills?' · '+R.kills+' caught':''),0xd7b8ff); } }
   srSplit(e,S){ for(let k=0;k<2;k++)this.srCarrier(S,e.x+(k?26:-26),e.y,'split',true); this.floatText?.(e.x,e.y-70,'🌿 It splits!',0x6bffd0); }
   sigSetup(o,type,p){ const si=this.stageIndex||0,c=o.color; this._sig={type,objs:[]}; const S=this._sig; if(!this.objNodeG){ this.objNodeG=this.add.graphics().setScrollFactor(1).setDepth(90040); this.camWorld(this.objNodeG); }
-    if(type==='seedRift'){ const q=this.objectivePosition(0,1,260,360); Object.assign(S,{x:q.x,y:q.y,R:110,pull:55,seeds:0,spawn:.6,hurtT:0,tag:'sr'+Math.random(),carriers:[]}); o.target=8; o.desc='The rift pulls you in — catch '+o.target+' green seed carriers before they feed it';   /* v8.2.8 เจ้าของ: ไม่ซ้ำ Hunger's Mouth → แรงดูด + ไล่จับตัวขนเมล็ด */
+    if(type==='seedRift'){ const q=this.objectivePosition(0,1,260,360); Object.assign(S,{x:q.x,y:q.y,R:110,pull:55,seeds:0,spawn:.6,hurtT:0,tag:'sr'+Math.random(),carriers:[]}); o.target=6; o.desc='The rift pulls you in — catch '+o.target+' green seed carriers before they feed it';   /* v8.2.8 เจ้าของ: ไม่ซ้ำ Hunger's Mouth → แรงดูด + ไล่จับตัวขนเมล็ด */
       S.ring=this.sigAdd(this.add.circle(q.x,q.y,S.R,0x6a2bd8,.18).setStrokeStyle(5,0xb88cff,.9).setDepth(q.y-3)); S.core=this.sigArt('msn71_rift',0,q.x,q.y,S.R*2.1,'🌀',40); if(this.artIsSpr(S.core))S.core.setDepth(q.y-3); this.tweens.add({targets:S.core,rotation:TAU,duration:1600,repeat:-1}); }
     else if(type==='shakeTrees'){ const n=this.fpFull?.()?ST_TREES[1]:ST_TREES[0],kinds=ST_KINDS.slice(0,n); for(let i=kinds.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [kinds[i],kinds[j]]=[kinds[j],kinds[i]]; } o.target=n; S.trees=[];   /* v8.2.17 เจ้าของ: ต้นไม้หลายแบบ — ผลไม้ · รังผึ้ง · ต้นทอง (มีประกายให้เห็น) · ต้นไม้ปลอม (กลายเป็นมอน) */ for(let i=0;i<n;i++){ const q=this.objectivePosition(i,n,200,380),tk87={hive:'st87_tree_hive',golden:'st87_tree_golden',mimic:'st87_tree_mimic'}[kinds[i]],use87=tk87&&this.realTex?.(tk87),t=this.sigArt(use87?tk87:'msn71_tree',0,q.x,q.y+50,130,'🌳',54,q.y-20),ring=this.sigAdd(this.add.circle(q.x,q.y+10,92,c,.08).setStrokeStyle(3,c,.6).setDepth(q.y-2)); const kind=kinds[i],shine=kind==='golden'?this.sigText(q.x,q.y-70,'✨',26):null; if(kind==='golden'){ if(!use87)t.setTint?.(0xfff2a8); if(shine)this.tweens.add({targets:shine,alpha:{from:.35,to:1},scale:{from:.85,to:1.2},duration:620,yoyo:true,repeat:-1}); } ring.setVisible(false);   /* v8.3.24 เจ้าของ: เอาวงออก · เดินชนต้นไม้ = สั่น */ S.trees.push({x:q.x,y:q.y,t,ring,pc:0,done:false,kind,shine}); } }
     else if(type==='mirrorPath'){ const cq=this.objectivePosition(0,1,140,220); S.cx=cq.x; S.cy=cq.y; S.crystal=this.sigArt('msn71_crystal',0,cq.x,cq.y+30,110,'💎',46,cq.y-16); S.mirrors=[]; o.target=3; for(let i=0;i<3;i++){ const a=i/3*TAU+Math.random()*.6,r=230+Math.random()*80,x=Phaser.Math.Clamp(cq.x+Math.cos(a)*r,-WORLD/2+130,WORLD/2-130),y=Phaser.Math.Clamp(cq.y+Math.sin(a)*r,-WORLD/2+130,WORLD/2-130); S.mirrors.push({x,y,pc:0,lit:false,pow:1,t:this.sigArt('msn71_mirror',0,x,y+30,90,'🪞',40,y-14),ring:this.sigAdd(this.add.circle(x,y+8,84,0x9fe0ff,.08).setStrokeStyle(3,0x9fe0ff,.6).setDepth(y-2))}); } S.beam=this.sigAdd(this.add.graphics().setDepth(90030)); S.shades=[]; S.shadeCd=4; S.beamCd=0; S.dimmed=0; }   /* v8.2.19 เงามืด 🌑 มายืนบังลำแสง (กระจกค่อย ๆ มืด) · ลำแสงทำดาเมจมอนที่ขวาง */
@@ -19290,7 +19368,7 @@ class Game extends Phaser.Scene {
       if(P){ const d=this.dist(P.x,P.y,S.x,S.y); if(d>30&&d<1100){ const k=Math.min(d-20,S.pull*dt*(d<700?1:.5)); P.x-=(P.x-S.x)/d*k; P.y-=(P.y-S.y)/d*k; }
         S.hurtT-=dt; if(d<R*.55&&S.hurtT<=0){ S.hurtT=.7; this.hurtPlayer?.(Math.round(6+si*.8)); } }
       S.carriers=S.carriers.filter(e=>e&&e.active&&e._seedCarrier===S.tag);
-      S.spawn-=dt; if(S.spawn<=0&&S.carriers.length<4){ S.spawn=2.1; const a=Math.random()*TAU; this.srCarrier(S,S.x+Math.cos(a)*560,S.y+Math.sin(a)*560,this.srPick()); }
+      S.spawn-=dt; if(S.spawn<=0&&S.carriers.length<4){ S.spawn=1.4; const a=Math.random()*TAU; this.srCarrier(S,S.x+Math.cos(a)*420,S.y+Math.sin(a)*420,this.srPick()); }
       let feedCue=false;
       for(const e of S.carriers){ if(this.dist(e.x,e.y,S.x,S.y)<R*.5){ e._seedCarrier=null; e._goTo=null; if(e._aura){ e._aura.destroy(); e._aura=null; } this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; if(!feedCue&&this.realTex?.('vfx_seed_rift_feed'))feedCue=!!this.artFx?.('vfx_seed_rift_feed',S.x,S.y-44,144);
           if(!feedCue)this.vfxSpawnPoof?.(e.x,e.y);
@@ -21005,6 +21083,11 @@ class Game extends Phaser.Scene {
       if(ratio>0){fill.fillStyle(0x6dffb4,1);fill.fillRoundedRect(x+2,y+2,Math.max(2,(width-4)*ratio),height-4,(height-4)/2);fill.fillStyle(0xffffff,.35);fill.fillRoundedRect(x+3,y+3,Math.max(2,(width-6)*ratio),(height-4)*.4,2);}
       label.setText('Character EXP · Lv '+value.lvl+' · '+Math.floor(value.exp)+' / '+value.need+(gain?'  (+'+gain+')':''));
     };
+    if(this._supExpGain&&this._supExpGain.gain>0){
+      const se=this._supExpGain,sch=CHARACTERS[se.id]||{};
+      const sl=this.add.text(L?L.x+L.w/2:px+pw/2,y+height+11,'🤝 '+(sch.name||se.id)+' · Lv '+se.lvl+'  (+'+se.gain+' EXP'+(se.ups?' · ★ LV UP!':'')+')',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.max(10,font-2)+'px',color:se.ups?'#ffe08a':'#9dffcf',stroke:'#10202a',strokeThickness:3}).setOrigin(.5);
+      box.push(sl);
+    }
     draw(animate&&gain?0:1);
     this._summaryExpFinish=()=>draw(1);
     if(animate&&gain)this._summaryExpTween=this.tweens.addCounter({from:0,to:1,duration:900,delay:180,ease:'Sine.inOut',onUpdate:t=>draw(t.getValue()),onComplete:()=>draw(1)});

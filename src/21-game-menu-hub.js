@@ -1190,7 +1190,33 @@
   }
   buildAtlasTree(cx,cw,y,T){ const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
     T(w/2,y,'Go deeper to unlock permanent Delve bonuses and hero milestones.',11,'#e6dcf0');
-    T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=44;
+    T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=38;
+    if(typeof DELVE_MILESTONES!=='undefined'){
+      const got=Save.data.delveMilestones||(Save.data.delveMilestones={});
+      const nxt=DELVE_MILESTONES.find(m=>!got[m.d]);
+      if(nxt){
+        const can=best>=nxt.d,mg=this.add.graphics(),mh=34;
+        mg.fillStyle(can?0x23523a:0x221830,.96).fillRoundedRect(cx,y,cw,mh,10).lineStyle(1.5,can?0x8dffb0:0x6b5685,1).strokeRoundedRect(cx,y,cw,mh,10);
+        this.menu.add(mg);
+        const rew='🍬'+nxt.sugar+' · 🧶'+nxt.thr+(nxt.glaze?' · 💎'+nxt.glaze:'')+(nxt.icing?' · 👑'+nxt.icing:'');
+        const mt=this.add.text(cx+10,y+mh/2,(can?'🎁 Claim Floor ':'🏁 Floor ')+nxt.d+': '+rew,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10.5px',color:can?'#e8fff0':'#d5c8e8'}).setOrigin(0,.5);
+        if(mt.width>cw-20)mt.setScale((cw-20)/mt.width);
+        this.menu.add(mt);
+        if(can){
+          this.drawBadgeDot?.(this.menu,cx+cw-8,y+6);
+          this._zone(cx,y,cw,mh,()=>{
+            got[nxt.d]=1; Save.addSugar(nxt.sugar); Save.addThreads?.(nxt.thr);
+            if(nxt.glaze)Save.addCurrency?.('glaze',nxt.glaze);
+            if(nxt.icing)Save.addCurrency?.('icing',nxt.icing);
+            Save.save(); Sfx.clear?.();
+            this.showBanner?.('🎁 Floor '+nxt.d+' Milestone!',rew,1800);
+            this.buildMenuScreen();
+          });
+          this.tapZones[this.tapZones.length-1].tag='delve_milestone_'+nxt.d;
+        }
+        y+=mh+8;
+      } else { T(w/2,y+6,'✨ All Delve Floor Milestones claimed!',10.5,'#8dffb0','bold'); y+=22; }
+    }
     const per=Math.max(1,Math.floor((h-y-40)/34)),pages=Math.ceil(DEPTH_TRACK.length/per),pg=Math.max(0,Math.min(pages-1,this._dtPage==null?Math.floor(Math.max(0,DEPTH_TRACK.findIndex(t=>t.d>best))/per):this._dtPage));
     DEPTH_TRACK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
       g.fillStyle(done?0x2a2040:0x1c1426,1);g.fillRoundedRect(cx,y,cw,30,8);g.lineStyle(1.5,done?0xffd166:0x4a4059,1);g.strokeRoundedRect(cx,y,cw,30,8);this.menu.add(g);
