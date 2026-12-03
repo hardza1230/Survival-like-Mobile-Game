@@ -15624,7 +15624,7 @@ class Game extends Phaser.Scene {
     status.setText(L?'✦  Something legendary stirs…  ✦':'✦  Something rare stirs…  ✦').setColor(L?'#ffd08a':'#e3cfff'); this.menu.bringToTop(status);
     for(let i=0;i<3;i++)this.time.delayedCall(T*(.2+i*.25),()=>{ if(!chest.active)return; this.tweens.add({targets:chest,scaleX:'*=1.08',scaleY:'*=1.08',duration:90,yoyo:true}); this.screenShake?.(140+i*80,.004+i*.004); Sfx.orderCue?.('chest_shake_build',.35+i*.08,.05,1+i*.15)||Sfx.chest?.(); });
     this.time.delayedCall(T,()=>{ this.screenFlash?.(0xffffff,.9,380); for(const o of objs)if(o.active)this.tweens.add({targets:o,alpha:0,duration:260,onComplete:()=>o.destroy()}); if(chest.active)chest.setScale(sc); done(); }); }
-  buildBazaar(){ if(!this._chestOpen)this._gachaBusy=false; this.chestSfxLoad?.();   /* v8.1.147 preload A14 chest sounds while browsing */
+  buildBazaar(){ this.chestSfxLoad?.(); if(!this._chestOpen)this._gachaBusy=false;   /* v8.1.147 preload A14 chest sounds while browsing */
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Mochi Bazaar','screen_bazaar','gLoadout');
     /* v8.3.69 เจ้าของ: เอาแท็บ Shop ใน Bazaar ออก — เหลือ Chests · Trade · Wardrobe */
     const TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'trade'},w=this.W,h=this.H,hs=this._hdrShift(),tab=this._bazTab=(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED&&this._bazTab==='thread')?'chests':(TAB[this._bazTab]||this._bazTab||'chests'),top=121+hs;
