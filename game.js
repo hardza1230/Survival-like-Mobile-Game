@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.78';
+const GAME_VERSION = '8.3.79';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -299,6 +299,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.79',date:'2026-12-04',title:'Support Skill Release & Frozen Pantry Side Mission Fix',items:['Support Hero now expands target search to 560px after cast wind-up and always fires visible rain/beam/ring skill VFX even if nearby foes died mid-cast','Fixed Frozen Pantry side mission jar teleporting away on touch — it now stays right where you found it','Fixed Frozen Pantry "Open the Jar" button not responding to taps when triggered as a Side Mission']},
   {v:'8.3.78',date:'2026-12-03',title:'System Completions: Garden Bloom, Delve Milestones, Sesame Talents & More',items:['Victory summary now shows your Support Hero\'s +25% EXP gain and Level Ups','Tuned Seal the Seed Rift to be faster and punchier (target 8→6, carriers 2.1s→1.4s at 420px, wave 100s→75s)','Added custom Path Talents and Capstones for all 3 Sesame builds (Prism, Focus, Sentinel) — all 6 heroes now have bespoke Talent Trees','Added claimable Endgame Delve Floor Milestones (Floors 5/10/20/35/50) with Sugar, Thread, Crystal Glaze & Crown Icing','Added Mochi Garden Bloom Upgrades (Lv 1–5, +15% yield/Lv) and 20% Lucky Harvest bonus loot (+1 Twist Cream & +5 Thread)','Clarified Wardrobe Thread earning paths so all 6 ready Hero Skins are easy to pursue']},
   {v:'8.3.77',date:'2026-12-03',title:'ECRS Round 4: Cleaner Menus, Quick Support & Ch1 Pacing',items:['Upgrade nav now opens Equipment directly with 1-tap Equipment / Weave & Rank tabs','Moved Gear Trade-in (3→1) into Equipment and streamlined Bazaar to Chests & Wardrobe','Added shared Recipes / Bestiary / Story tabs across Codex screens','Clarified Main Hero vs Support Partner (with Lv badges) on Heroes and added a 1-tap Support Build switcher on the Lobby','Chapter 1 Combat Situations now stay Common-only for calmer onboarding, with non-overlapping combat banners and cleaner currency labels']},
   {v:'8.3.76',date:'2026-12-03',title:'Support EXP, Hero Lock & Polish',items:['Support Hero now earns 25% of stage and menu EXP so their assist level grows alongside your Main Hero','Winning a stage now records your Support Hero\'s selected Build toward their 3-Build Award','Heroes → Talents now respects Main Hero Lock instead of switching your Main Hero','Roster talent badge dots now appear only on your locked Main Hero','Fixed Support Hero staying stuck if a run restarted mid-cast, and fixed Clean Air path preview after mid-run restarts','Cleaned up unused legacy Shop tab code in Bazaar']},
@@ -18794,14 +18795,15 @@ class Game extends Phaser.Scene {
      v8.2.16 เจ้าของ: กว้างขึ้น (โดม FP_DOME) มอนเยอะ/หลายแบบเป็นหมู่ (FP_ROLES) มี Captain 👑 ต่อหมู่ (ล้ม Captain = ลูกหมู่อ่อนลง) + Frost General ทุกครั้ง
      ลังแช่แข็ง (FP_CRATES) เดินไปทาสีเหมือนรูปปั้น → ตอนเวลาเดินแตกเป็นของ · ไม่ทาสี = แตกหาย · แค่เดินปลดล็อก ไม่ตี มอนตื่นมาเลือดเต็ม
      ล้มกองทัพได้มาก = รางวัลท้ายภารกิจดีขึ้น (≥50% Honey Drop · ≥80% กล่อง Gear) */
-  fpSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,phase:'seek',full,st:[],cr:[],sq:[],PR:95,T:full?10:12,blobs:0,lx:null,ly:null,fight:0}); S.T0=S.T;
+  fpSetup(o,S){ const full=this.fpFull(),q=this._sideStartPos?{x:this._sideStartPos.x,y:this._sideStartPos.y}:this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,phase:'seek',full,st:[],cr:[],sq:[],PR:95,T:full?10:12,blobs:0,lx:null,ly:null,fight:0}); S.T0=S.T;
     o.target=full?FP_ARMY[1]:FP_ARMY[0];   /* v8.2.16 เจ้าของ: กองทัพใหญ่ขึ้น หลายแบบ มีหัวหน้า + ลังแช่แข็ง (แบบ Legion) */ o.progress=0; o.desc='Open Grandma’s sugar jar · walk through the frozen army and crates before time runs out · painted ones break free · beat the 👑 Captains first';
     S.jar=this.sigArt('fp_jar',0,q.x,q.y+30,90,'🫙',46,q.y-10); S.glow=this.sigAdd(this.add.circle(q.x,q.y+10,70,0x9fe0ff,.12).setDepth(q.y-3)); this.tweens.add({targets:S.glow,alpha:{from:.5,to:1},scale:{from:.9,to:1.1},duration:800,yoyo:true,repeat:-1});
     S.paint=this.sigAdd(this.add.graphics().setDepth(-98000));   /* เหนือพื้น ใต้ทุกอย่างที่เรียงตาม y */ S.fx=this.sigAdd(this.add.graphics().setDepth(90010));
     if(this.add.container&&this.camUI){ const W=this.W||390,H=this.H||844,bw=210,bh=54,c=this.add.container(W/2,H-232).setDepth(9500); const g=this.add.graphics(); g.fillStyle(0x0d2a3a,.92).fillRoundedRect(-bw/2,-bh/2,bw,bh,bh/2); g.lineStyle(3,0x9fe0ff,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,bh/2);
       const t=this.add.text(0,0,'🧊 Open the Jar',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'19px',color:'#e8faff',stroke:'#0d2a3a',strokeThickness:4}).setOrigin(.5); c.add([g,t]); this.camUI(c); c.setScrollFactor?.(1); c.setVisible(false); S.btn=c; S.btnR={w:bw,h:bh}; S.objs.push(c); this.tweens.add({targets:c,scale:{from:1,to:1.06},duration:520,yoyo:true,repeat:-1}); } }
-  fpBtnOver(p){ const S=this._sig; if(!S||S.type!=='frozenPantry'||S.phase!=='seek'||!S.btn?.visible)return false; const b=S.btn,r=S.btnR; return Math.abs(p.x-b.x)<=r.w/2+10&&Math.abs(p.y-b.y)<=r.h/2+10; }
-  fpBtnHit(p){ if(!this.fpBtnOver(p))return false; this.fpOpen(this.waveObjective,this._sig); return true; }
+  fpActive(){ if(this._sig&&this._sig.type==='frozenPantry')return {o:this.waveObjective,S:this._sig,stack:false}; if(this._stack?.sig&&this._stack.sig.type==='frozenPantry')return {o:this._stack.o,S:this._stack.sig,stack:true}; return null; }
+  fpBtnOver(p){ const a=this.fpActive(),S=a&&a.S; if(!S||S.phase!=='seek'||!S.btn?.visible)return false; const b=S.btn,r=S.btnR; return Math.abs(p.x-b.x)<=r.w/2+16&&Math.abs(p.y-b.y)<=r.h/2+16; }
+  fpBtnHit(p){ if(!this.fpBtnOver(p))return false; const a=this.fpActive(); if(!a)return false; if(a.stack){ const o0=this.waveObjective,s0=this._sig; this.waveObjective=a.o; this._sig=a.S; try{ this.fpOpen(a.o,a.S); }finally{ this.waveObjective=o0; this._sig=s0; } } else this.fpOpen(a.o,a.S); return true; }
   fpStatueArt(role,x,y,px){
     const key='fp_new_'+role;
     if(!this.realTex?.(key))return null;
@@ -20252,7 +20254,7 @@ class Game extends Phaser.Scene {
   chapterSideObjectStart(d,o){ try{ if(!o._found){ o._found=true; Sfx.playFile?.('sfx_a25_side_found',.4,1); } }catch(e){}   /* v8.3.57 A25 */ if(o.def.g2){ this.g2OvenOpen(o); return; }   /* v8.3.27 */
     if(o.def.mission==='cleanAir'&&!this._stack&&!this._v83Mission)this.fogWispIntro();   /* v8.3.29 ใบ 96: Wisp ดำบินเข้าจอ → มืด */
     if(o.def.mission==='creepingRoots'&&!this._stack&&!this._v83Mission)this.rootGrowFx(o.x,o.y);   /* v8.3.29 รากงอก */
-    if(o.def.mission){ if(this._stack||this._v83Mission)return; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
+    if(o.def.mission){ if(this._stack||this._v83Mission)return; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); let ok=false; this._sideStartPos={x:o.x,y:o.y}; try{ ok=!!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)); }finally{ this._sideStartPos=null; } if(!ok)return;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
     o.done=true;for(const v of o.visuals)v.destroy();o.visuals=[];this.startChapterSideEvent(d,o.def,o);}
   tickChapterSideObjects(d){
     if(!d.objects)this.placeChapterSideObjects(d);
@@ -25604,7 +25606,7 @@ class Game extends Phaser.Scene {
     this.time.delayedCall(SUPPORT_CUTIN_SLOW_MS,()=>{ unslow(); this.tweens.add({targets:T,a:1,duration:240,ease:'Quad.in',onUpdate:draw,onComplete:()=>objs.forEach(o=>o.active&&o.destroy())}); this.tweens.add({targets:items,alpha:0,x:'+=60',duration:200}); });
     this.events.once('shutdown',()=>{ unslow(); objs.forEach(o=>o.active&&o.destroy()); }); }
   supportRelease(id,kit,uq,ax,ay){ const P=this.player; if(!P?.active)return; const lv=(Save.cp?.(id)?.lvl)||1,mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),col=kit.col,st=uq.style||'rain';
-    const list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=kit.r)list.push([d,e]); });
+    const maxR=Math.max(kit.r*2.2,560),list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=maxR)list.push([d,e]); });
     list.sort((a,b)=>(st==='beam'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0)):0)||a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),dmg=kit.dmg*mul;
     try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){} const F=k=>!!this.realTex?.(k),wk='sup100_wave_'+id,bm='sup100_beam_'+id,hk='sup100_hit_'+id,g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g);
     this.vfxHitRing?.(ax,ay,col,true); this.cameras.main?.shake?.(110,.003);
@@ -25613,6 +25615,10 @@ class Game extends Phaser.Scene {
       if(st==='beam'){ if(F(bm)){ const dd=Math.hypot(e.x-ax,e.y-ay); this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/512,scaleY:.85}); } g.lineStyle(12,col,.45); g.lineBetween(ax,ay,e.x,e.y); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,e.x,e.y); hit(); }
       else if(st==='rain'){ const tr=this.camWorld(this.add.rectangle(e.x,e.y-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(e.x,e.y-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:e.y,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); hit(); }}); }
       else hit(); });
+    if(!tg.length){
+      if(st==='beam'){ const baseA=P.flipX?Math.PI:0; for(let k=-1;k<=1;k++){ const a=baseA+k*.26,tx=ax+Math.cos(a)*320,ty=ay+Math.sin(a)*320; if(F(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:a,scaleX:320/512,scaleY:.85}); g.lineStyle(12,col,.45); g.lineBetween(ax,ay,tx,ty); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,tx,ty); this.vfxHitRing?.(tx,ty,col,false); } }
+      else if(st==='rain'){ for(let k=0;k<6;k++){ const a=k*Math.PI/3,tx=P.x+Math.cos(a)*120,ty=P.y+Math.sin(a)*95,tr=this.camWorld(this.add.rectangle(tx,ty-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(tx,ty-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:ty,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); this.vfxHitRing?.(tx,ty,col,false); }}); } }
+    }
     if(kit.heal){ if(F('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',P.x,P.y-10,{force:true,normal:true,depth:P.depth+2,scale:150/256}); const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
     this.tweens.add({targets:g,alpha:0,duration:380,onComplete:()=>g.destroy()}); }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
