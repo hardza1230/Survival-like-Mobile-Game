@@ -113,7 +113,7 @@ const RIFT_MODS=[
   {id:'titan',emoji:'🗿',name:'Titanic',desc:'Enemies have 55% more HP',hp:1.55,dmg:1,reward:1.30}
 ];
 const SUGAR_RUSH_SEC=5;
-const REPLAY_GOAL=240, REPLAY_QUOTA=340;   // v7.8.48 เจ้าของ: replay ไม่มีตัดเวลา ต้องฆ่าครบเท่านั้น
+const REPLAY_GOAL=240, REPLAY_QUOTA=340, REPLAY_EV_MIN=60, REPLAY_EV_MAX=90;   // v7.8.48 เจ้าของ: replay ไม่มีตัดเวลา ต้องฆ่าครบเท่านั้น
 const PINNACLE_KEY_COST=3, RECIPE_PAR=170, RECIPE_HUNGER_CAP=180, RECIPE_TIME_CAP=300, RECIPE_FRAGS_PER_KEY=4, RECIPE_BOSS_HP=0.7;   // R10: บอส recipe เบาลง 30% ให้รันจบใน ~2-3 นาที แต่ยังสเกลตาม tier
 // 📜 Recipe Maps (endgame Phase R · R1 = data model + stash) — แผนที่แบบ PoE: ธีม(ด่าน)+Tier+mods
 const RECIPE_BAG_MAX=30, RECIPE_TIER_MAX=16;

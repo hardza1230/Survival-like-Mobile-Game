@@ -5291,3 +5291,12 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - **Lobby Shows Endgame After C3-5:** `lobbyStage()` now defaults to `STAGES.length` (Endgame) once `Save.endgameUnlocked()` is true; Lobby renders the purple-gold ENDGAME card and the main button opens Recipe Maps / Delve directly (while still allowing swiping left to replay C1–C3).
 - **Boss HP Bar Fix:** Reset `hudLiqG` / `hudBossLiqG` in `create()` and guarded `!g || g.active === false` in `liquidTube()` so the Boss HP bar never draws into a destroyed Graphics object after `scene.restart()`.
 - **Tests:** Added `tests/owner-fixes-8374.test.cjs` and updated `tests/support-v2-8363.test.cjs` and `tests/garden-8334.test.cjs`.
+
+# Delivery: v8.3.75 — Full Codebase Audit Polish Pack (7 Fixes)
+- **Support Hero Counts Toward Hero Daily Quests & Awards:** `Stats.end()` now also ticks `DailyQ.tick('win_' + g._supId)` and increments `Save.data.heroWins[g._supId].wins` when winning with a Support Hero, so hero-specific quests and awards stay completable with Main Hero Lock.
+- **Delve (`recipeMode`) Enabled in Endgame Drops:** Added `!!this.recipeMode` to `endgameDropActive()` and Delve depth (`_amapNode.d * 2`) to `endgameDepth()`, ensuring Delve runs drop proper Endgame tier and item-level gear.
+- **Pre-Stage Cards Synced With Rolled Situations + `cs105_rarity_frames`:** `c1PreviewDeal()` now pre-rolls all 4 wave situations into `d.waveSits` so pre-stage mission cards match the actual wave situations 100%, and renders `cs105_rarity_frames` (Weird purple / Rare cyan / Mythic gold) on rarity cards.
+- **Stale Graphics Guards After `scene.restart()`:** Reset and active-guarded `_menuScrollbar` and `_shellG` so menu scrollbars and shield bubbles never vanish on a 2nd run.
+- **Lobby ENDGAME Real Delve Floor:** Lobby ENDGAME card now reads `delveBestDepth()` so it displays the player’s true deepest Delve floor.
+- **Generic Talent Capstones Completed:** Replaced the 3 `Coming soon` fallback capstones (`capA`, `capB`, `capC`) in `_ptGeneric` with real Power, Tempo, and Fortress capstones.
+- **Tests:** Added `tests/audit-fixes-8375.test.cjs` and registered it in `package.json`.

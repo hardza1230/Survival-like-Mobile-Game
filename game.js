@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.81';
+const GAME_VERSION = '8.3.82';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -299,6 +299,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.82',date:'2026-12-03',title:'Story replays play like the first time',items:['Replaying a cleared stage now plays just like the first time: waves, Combat Situations, side missions and the boss — no more kill meter','Side missions on replays are their full versions (longer, with the extra surprises)','Random events (Treasure Room, Sugar Shrine, Rare Elite, Merchant) still pop up every 60–90 seconds on replays','Replays pay rewards per wave like a first clear']},
   {v:'8.3.81',date:'2026-12-03',title:'Delve as fun as Story: Situations, Streak, Risk, Shrine, special nodes, Pinnacle Guardian',items:['Combat Situations, Boss Twists and Gold Waves now happen in Delve (Mythic Situations twice as likely from Floor 10)','Delve Streak: each node cleared in a row adds +15% Sugar, Glaze/Icing chance and better gear (up to +75%); dying or leaving resets it','Risk Modifiers on the Delve panel: Frenzy, Twin Elites and Glass Cannon for bigger rewards','Delve Shrine: pick 1 of 3 blessings at the start of each node','New Delve nodes: Glaze Vein, Boss Gauntlet, Deep Delirium and the rare Golden Vault','Pinnacle Guardian every 5 floors with Crown Icing, Epic/Legend gear and a badge']},
   {v:'8.3.80',date:'2026-12-04',title:'Delirium Fog Rework, Longer C2–C3 Stages, Top Cut-in & Tab Fix',items:['Repositioned Support Cut-in to a slim non-blocking top ribbon (removed disruptive slow-mo) so it never covers your hero or controls','Increased stage waves from C2-1 onward (Chapter 2: 6 waves · Chapter 3: 7 waves) for richer mid/late-game runs','Fixed Upgrade → Equipment hiding the Weave & Rank top tab on notched/portrait screens','Clear the Fog now stays active during Miniboss fights so the fog never freezes or lets you walk out of it','Widened Clear the Fog lantern & lit zones, added Delirium mist empowerment VFX on monsters inside the fog, and added tiered Delirium Jackpot rewards (bonus EXP, Sugar, Twist Cream & Gear at Tier 3+)']},
   {v:'8.3.79',date:'2026-12-04',title:'Support Skill Release & Frozen Pantry Side Mission Fix',items:['Support Hero now expands target search to 560px after cast wind-up and always fires visible rain/beam/ring skill VFX even if nearby foes died mid-cast','Fixed Frozen Pantry side mission jar teleporting away on touch — it now stays right where you found it','Fixed Frozen Pantry "Open the Jar" button not responding to taps when triggered as a Side Mission']},
@@ -10494,7 +10495,7 @@ const RIFT_MODS=[
   {id:'titan',emoji:'🗿',name:'Titanic',desc:'Enemies have 55% more HP',hp:1.55,dmg:1,reward:1.30}
 ];
 const SUGAR_RUSH_SEC=5;
-const REPLAY_GOAL=240, REPLAY_QUOTA=340;   // v7.8.48 เจ้าของ: replay ไม่มีตัดเวลา ต้องฆ่าครบเท่านั้น
+const REPLAY_GOAL=240, REPLAY_QUOTA=340, REPLAY_EV_MIN=60, REPLAY_EV_MAX=90;   // v7.8.48 เจ้าของ: replay ไม่มีตัดเวลา ต้องฆ่าครบเท่านั้น
 const PINNACLE_KEY_COST=3, RECIPE_PAR=170, RECIPE_HUNGER_CAP=180, RECIPE_TIME_CAP=300, RECIPE_FRAGS_PER_KEY=4, RECIPE_BOSS_HP=0.7;   // R10: บอส recipe เบาลง 30% ให้รันจบใน ~2-3 นาที แต่ยังสเกลตาม tier
 // 📜 Recipe Maps (endgame Phase R · R1 = data model + stash) — แผนที่แบบ PoE: ธีม(ด่าน)+Tier+mods
 const RECIPE_BAG_MAX=30, RECIPE_TIER_MAX=16;
@@ -16703,7 +16704,7 @@ class Game extends Phaser.Scene {
   startStage(i){this._rubyOnce=null;this._rubyEpoch=(this._rubyEpoch|0)+1;this.rubyHide?.(true);this._rubyQ=[];this._qfRun={};this._a23AudioAt=0;this._holdFire=false;this.time?.delayedCall?.(0,()=>this.stageMood?.(this.recipeMode||this.riftMode?null:i));this.voiceStop?.();this._popN=0;this._huntUsed=false;this.time?.delayedCall?.(0,()=>{this.skinSwap?.(true);this.cosSetup?.();this.gmApply?.();});if(typeof VoiceActing!=='undefined')VoiceActing.preloadUnique?.(this);this.storyMusicStop?.();this._voiceSlipSeen=false;this._voiceLowHp=false;this._rubyLowHp=false;this._voiceLevelPending=this._voiceEvolvePending=false;this.time?.delayedCall?.(1600,()=>{if(this.state==='play'&&this.stageIndex===i)this.voiceBark?.('start');});this.stopHubMotion?.(); this._pathTeach=null; this._newSpecies=[]; try{ this._bestW=new Set(BESTIARY.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).map(m=>m.id)); }catch(e){ this._bestW=null; } this.rubyStoryAt?.(i);this._bossSayObj?.destroy();this._bossSayObj=null;this._lvlQueued=false;this._minHpPct=1;this._starRes=null;
     this.clearChapterCombatWave(true);
     this._c1Combat=null;
-    this._v83Run=false;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
+    this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
     this._runBoxes=[]; this._runCurrency={};   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
@@ -16743,6 +16744,8 @@ class Game extends Phaser.Scene {
     this._v83Run=i>=0&&i<15&&!this.riftMode&&!this._inTutorial&&!this.recipeMode&&!this.bossRush
       &&(typeof window==='undefined'||new URLSearchParams(window.location.search).get('combat83')!=='0');
     if(this._v83Run){
+      /* v8.3.82 เจ้าของ 3 ธ.ค.: เล่นซ้ำด่าน Story = เล่นเหมือนครั้งแรก (เลิกหลอด+Bounty) · ภารกิจรองฉบับเต็ม · อีเวนต์สุ่ม 60–90 วิ · ข้ามฉากเล่าเรื่องก่อนบอส */
+      this._storyReplay=!!(Save.data.stageMastery||{})[i]; if(this._storyReplay){ this._finalStoryShown=true; this._replayEvT=REPLAY_EV_MIN+Math.floor(Math.random()*(REPLAY_EV_MAX-REPLAY_EV_MIN+1)); }
       this._powerGuide=this.getPowerGuide(i);   /* v8.3.12 คิดใหม่หลังรู้ว่าเป็น C1 ต่อเนื่อง (ไม่สเกลตามพลังผู้เล่น) */
       this._c1Combat={deck:this.c1SideDeck(i),offered:new Set(),loot:new Map()};
       this._missionDeal=this.c1PreviewDeal?.(i)||null;this.updateWaveText();this.seasonEnvPick?.(i);
@@ -16759,7 +16762,9 @@ class Game extends Phaser.Scene {
     const step=()=>{if(token!==this._runWatchN){c.destroy(true);return;}c.removeAll(true);for(let n=0;n<12&&i<list.length;n++,i++)c.add(this.add.image(0,0,list[i]).setAlpha(.01).setScale(.05));if(i<list.length)setTimeout(step,16);else setTimeout(()=>{c.destroy(true);if(token===this._runWatchN)done();},32);};step();
   }
 
-  usesReplaySurvival(){return !!(Save.data.stageMastery||{})[this.stageIndex]&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush;}
+  usesReplaySurvival(){return !!(Save.data.stageMastery||{})[this.stageIndex]&&!this.storyReplayContinuous?.(this.stageIndex)&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush;}
+  storyReplayContinuous(i){ return i>=0&&i<15&&(typeof window==='undefined'||new URLSearchParams(window.location.search).get('combat83')!=='0'); }   /* v8.3.82 ด่าน C1–C3 เล่นซ้ำแบบต่อเนื่อง · หลอดเดิมเหลือไว้เฉพาะ ?combat83=0 */
+  tickStoryReplayEvent(dt){ if(!this._storyReplay||this.mode!=='wave'||this.state!=='play')return; if(this._shrine)this.tickRecipeShrine(dt); this._replayEvT-=dt; if(this._replayEvT>0)return; this._replayEvT=REPLAY_EV_MIN+Math.floor(Math.random()*(REPLAY_EV_MAX-REPLAY_EV_MIN+1)); this.triggerRecipeEvent?.(true); }
   startReplayRun(st){
     this.clearWaveObjective();this._finalStoryShown=true;if(this.pipG)this.pipG.setVisible(false);
     this._replayMeter={kills:0,goal:REPLAY_GOAL,time:0,miniTriggered:false,miniDone:false,done:false,nextEv:60+Math.floor(Math.random()*31),nextBounty:22,bounties:0};this._replayMission=null;
@@ -16873,12 +16878,12 @@ class Game extends Phaser.Scene {
     else if(ev==='shrine'){ this.clearRecipeShrine(); const a=Math.random()*Math.PI*2,x=p.x+Math.cos(a)*260,y=p.y+Math.sin(a)*260,g=this.camWorld(this.add.graphics().setDepth(3));
       this._shrine={x,y,t:0,life:22,g}; this.showBanner('⛩️ Sugar Shrine','Stand in the glowing circle for 2s to gain power',2200); }
     else if(ev==='merchant'){ this.showBanner('🧺 Wandering Merchant','A traveller offers you a relic',1800); this.time.delayedCall(900,()=>{ if(this.state==='play'&&!this.offerRelic())this.grantCurrencyReward(2,this.currencyTierFor(),'🧺 The merchant pays in currency'); }); }
-    else { const e=this.spawnElite(); if(e){ e.hp*=4; e.maxhp=e.hp; e._rareElite=true; e.tintColor=0xffd166; e.setTint(0xffd166); e.setScale((e.baseScale||1)*1.25); } this.showBanner('✨ Rare Elite',replay?'A golden elite appeared — worth a big chunk of the meter':'A golden elite appeared — worth big Hunger and currency',2200); } }
+    else { const e=this.spawnElite(); if(e){ e.hp*=4; e.maxhp=e.hp; e._rareElite=true; e.tintColor=0xffd166; e.setTint(0xffd166); e.setScale((e.baseScale||1)*1.25); } this.showBanner('✨ Rare Elite',replay?(this._replayMeter?'A golden elite appeared — worth a big chunk of the meter':'A golden elite appeared — a tough one, take it down'):'A golden elite appeared — worth big Hunger and currency',2200); } }
   tickRecipeShrine(dt){ const sh=this._shrine; if(!sh)return; sh.life-=dt; const p=this.player,inside=Phaser.Math.Distance.Between(p.x,p.y,sh.x,sh.y)<90;
     if(inside)sh.t+=dt; const g=sh.g; g.clear(); g.lineStyle(4,0xffd166,0.9); g.strokeCircle(sh.x,sh.y,90); g.fillStyle(0xffd166,0.12+0.1*Math.sin(this.elapsed*6)); g.fillCircle(sh.x,sh.y,90);
     if(sh.t>0){ g.fillStyle(0xffffff,0.35); g.slice(sh.x,sh.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,sh.t/2),false); g.fillPath(); }
     if(sh.t>=2){ this.clearRecipeShrine(); p.dmgMul+=(1.3)-1; p.cdMul*=0.85; this.burst(p.x,p.y,0xffd166); this.showBanner('⛩️ Shrine Blessing','+30% damage · faster attacks for 25s',1800);
-      const run=this._artEpoch||0; this.time.delayedCall(25000,()=>{ if((this.recipeMode||this._replayMeter)&&(this._artEpoch||0)===run){p.dmgMul-=0.3;p.cdMul/=0.85;} }); }
+      const run=this._artEpoch||0; this.time.delayedCall(25000,()=>{ if((this.recipeMode||this._replayMeter||this._storyReplay)&&(this._artEpoch||0)===run){p.dmgMul-=0.3;p.cdMul/=0.85;} }); }
     else if(sh.life<=0)this.clearRecipeShrine(); }
   // v6.33: Biome ต่อรส (เริ่มที่ 🌶️ Spicy) · พื้นของตัวเอง + กลไกฉาก + มอนประจำรส
   makeSpicyFloor(){ if(this.textures.exists('biome_spicy_floor'))return; const S=512,c=this.textures.createCanvas('biome_spicy_floor',S,S),x=c.getContext(),R=mulberry32(7331);
@@ -18872,7 +18877,7 @@ class Game extends Phaser.Scene {
   }
   c1FirstPool(pool){ const idx=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{}; if(!(d.stageMastery||{})[3]&&pool.includes('grandmasPot')){ const p2=pool.filter(t=>t!=='grandmasPot'); if(p2.length)pool=p2; }   /* v8.1.115 Pot ปลดหลังเจอคุณยาย (ผ่าน C1-4) แม้เล่นซ้ำ */ if(idx>4||this.recipeMode||this.riftMode||this.bossRush||this._replayMeter||(d.stageMastery||{})[idx]||(typeof storyCleared==='function'&&storyCleared()>=5))return pool;
     const out=pool.filter(t=>!C1_LATER_LEAGUE.includes(t)); return out.length?out:pool; }
-  fpFull(){ if(this._sigForceFull)return true;   /* v8.3.30 C1 ฉบับเต็มหาร 2 */ return !!(this._replayMeter||this.riftMode||(typeof storyCleared==='function'&&storyCleared()>=10)); }
+  fpFull(){ if(this._sigForceFull)return true;   /* v8.3.30 C1 ฉบับเต็มหาร 2 */ return !!(this._replayMeter||this._storyReplay||this.riftMode||(typeof storyCleared==='function'&&storyCleared()>=10)); }
   /* v8.1.111 เจ้าของ: Frozen Pantry ยังจืด → ทำแบบเสา Legion ของ PoE ทั้งหมด (ปรับอาร์ตเข้าธีม)
      เดินไปโหล = ปุ่ม "Open the Jar" ขึ้นบนจอ · กด → กองทัพโมจิแช่แข็งเยอะ ๆ ผุดจากพื้นเป็นกลุ่มพร้อมเอฟเฟกต์น้ำแข็ง · นับถอยหลัง
      เดินแล้วพื้นเป็นสีระบาย (ไม่มีวง) · ตัวที่โดนสีระบาย = ตื่นมาสู้ได้ · หมดเวลา/ทาครบ = ทุกตัวแตกน้ำแข็งพร้อมกัน (ตัวที่ไม่โดนสี = แตกหายไปพร้อมรางวัล)
@@ -20340,7 +20345,7 @@ class Game extends Phaser.Scene {
   chapterSideObjectStart(d,o){ try{ if(!o._found){ o._found=true; Sfx.playFile?.('sfx_a25_side_found',.4,1); } }catch(e){}   /* v8.3.57 A25 */ if(o.def.g2){ this.g2OvenOpen(o); return; }   /* v8.3.27 */
     if(o.def.mission==='cleanAir'&&!this._stack&&!this._v83Mission)this.fogWispIntro();   /* v8.3.29 ใบ 96: Wisp ดำบินเข้าจอ → มืด */
     if(o.def.mission==='creepingRoots'&&!this._stack&&!this._v83Mission)this.rootGrowFx(o.x,o.y);   /* v8.3.29 รากงอก */
-    if(o.def.mission){ if(this._stack||this._v83Mission)return; this._sideStartPos={x:o.x,y:o.y}; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return; this._sideStartPos=null;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
+    if(o.def.mission){ if(this._stack||this._v83Mission)return; this._sideStartPos={x:o.x,y:o.y}; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half&&!this._storyReplay?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return; this._sideStartPos=null;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
     o.done=true;for(const v of o.visuals)v.destroy();o.visuals=[];this.startChapterSideEvent(d,o.def,o);}
   tickChapterSideObjects(d){
     if(!d.objects)this.placeChapterSideObjects(d);
@@ -20467,7 +20472,7 @@ class Game extends Phaser.Scene {
       if(this._waveTimed&&!this._hurrySaid&&this.waveTimer>0&&this.waveTimer<=10&&this.waveObjective&&!this.waveObjective.done){ this._hurrySaid=true; this.rubyVoiceReact?.('hurry'); }   // v8.2.24 A16
       if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);
       if(this.mode!=='wave')return;
-      if(this.recipeMode)this.tickRecipeHunger(dt);else if(this.checkEndgameCurse(this.bossRush?(this._rushPos||0)/Math.max(1,this._rushList.length):this.waveIndex/Math.max(1,STAGES[this.stageIndex].waves)))return;if(this.state!=='play')return;if(this._replayMeter)this.tickReplayProgress(dt); if(this.mode!=='wave')return;
+      if(this.recipeMode)this.tickRecipeHunger(dt);else if(this.checkEndgameCurse(this.bossRush?(this._rushPos||0)/Math.max(1,this._rushList.length):this.waveIndex/Math.max(1,STAGES[this.stageIndex].waves)))return;if(this.state!=='play')return;if(this._replayMeter)this.tickReplayProgress(dt);else this.tickStoryReplayEvent?.(dt); if(this.mode!=='wave')return;
       if(this._v83Run||this._c1Combat?.delve)this.tickChapterCombat(dt);
       if(this.state!=='play')return;
       this.spawnAcc-=dt*(this.rpMul?.('spawn')||1);

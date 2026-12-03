@@ -63,7 +63,7 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
   A.ok(src.includes("{g2:true,home:5,generic:true"),'golem oven can appear as a C2–C3 side object'); }
 // v8.3.28 base missions (hunt/purge/capture/cleanAir/breakRoots) run as the main objective in continuous runs and persist across waves
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
-  A.ok(src.includes("const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return;"),'base missions are not sent to the side stack');
+  A.ok(src.includes("const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half&&!this._storyReplay?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return;"),'base missions are not sent to the side stack');
   // v8.3.30 owner 27 Nov: C1 side objects start the full league mission at half time / half target
   for(const [n,m] of [['Hunger Herald','hungerHerald'],['Hunger’s Mouth','hungersMouth'],['Grandma’s Pot','grandmasPot'],['Frozen Pantry','frozenPantry']]){ const e=C1_SIDE_EVENTS.find(x=>x.name===n); A.equal(e.mission,m); A.equal(e.half,true); }
   A.equal(C1_SIDE_EVENTS.find(x=>x.g2).mission,undefined,'golem keeps the oven popup');

@@ -116,7 +116,7 @@
   startStage(i){this._rubyOnce=null;this._rubyEpoch=(this._rubyEpoch|0)+1;this.rubyHide?.(true);this._rubyQ=[];this._qfRun={};this._a23AudioAt=0;this._holdFire=false;this.time?.delayedCall?.(0,()=>this.stageMood?.(this.recipeMode||this.riftMode?null:i));this.voiceStop?.();this._popN=0;this._huntUsed=false;this.time?.delayedCall?.(0,()=>{this.skinSwap?.(true);this.cosSetup?.();this.gmApply?.();});if(typeof VoiceActing!=='undefined')VoiceActing.preloadUnique?.(this);this.storyMusicStop?.();this._voiceSlipSeen=false;this._voiceLowHp=false;this._rubyLowHp=false;this._voiceLevelPending=this._voiceEvolvePending=false;this.time?.delayedCall?.(1600,()=>{if(this.state==='play'&&this.stageIndex===i)this.voiceBark?.('start');});this.stopHubMotion?.(); this._pathTeach=null; this._newSpecies=[]; try{ this._bestW=new Set(BESTIARY.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).map(m=>m.id)); }catch(e){ this._bestW=null; } this.rubyStoryAt?.(i);this._bossSayObj?.destroy();this._bossSayObj=null;this._lvlQueued=false;this._minHpPct=1;this._starRes=null;
     this.clearChapterCombatWave(true);
     this._c1Combat=null;
-    this._v83Run=false;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
+    this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
     this._runBoxes=[]; this._runCurrency={};   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
@@ -156,6 +156,8 @@
     this._v83Run=i>=0&&i<15&&!this.riftMode&&!this._inTutorial&&!this.recipeMode&&!this.bossRush
       &&(typeof window==='undefined'||new URLSearchParams(window.location.search).get('combat83')!=='0');
     if(this._v83Run){
+      /* v8.3.82 เจ้าของ 3 ธ.ค.: เล่นซ้ำด่าน Story = เล่นเหมือนครั้งแรก (เลิกหลอด+Bounty) · ภารกิจรองฉบับเต็ม · อีเวนต์สุ่ม 60–90 วิ · ข้ามฉากเล่าเรื่องก่อนบอส */
+      this._storyReplay=!!(Save.data.stageMastery||{})[i]; if(this._storyReplay){ this._finalStoryShown=true; this._replayEvT=REPLAY_EV_MIN+Math.floor(Math.random()*(REPLAY_EV_MAX-REPLAY_EV_MIN+1)); }
       this._powerGuide=this.getPowerGuide(i);   /* v8.3.12 คิดใหม่หลังรู้ว่าเป็น C1 ต่อเนื่อง (ไม่สเกลตามพลังผู้เล่น) */
       this._c1Combat={deck:this.c1SideDeck(i),offered:new Set(),loot:new Map()};
       this._missionDeal=this.c1PreviewDeal?.(i)||null;this.updateWaveText();this.seasonEnvPick?.(i);
@@ -172,7 +174,9 @@
     const step=()=>{if(token!==this._runWatchN){c.destroy(true);return;}c.removeAll(true);for(let n=0;n<12&&i<list.length;n++,i++)c.add(this.add.image(0,0,list[i]).setAlpha(.01).setScale(.05));if(i<list.length)setTimeout(step,16);else setTimeout(()=>{c.destroy(true);if(token===this._runWatchN)done();},32);};step();
   }
 
-  usesReplaySurvival(){return !!(Save.data.stageMastery||{})[this.stageIndex]&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush;}
+  usesReplaySurvival(){return !!(Save.data.stageMastery||{})[this.stageIndex]&&!this.storyReplayContinuous?.(this.stageIndex)&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush;}
+  storyReplayContinuous(i){ return i>=0&&i<15&&(typeof window==='undefined'||new URLSearchParams(window.location.search).get('combat83')!=='0'); }   /* v8.3.82 ด่าน C1–C3 เล่นซ้ำแบบต่อเนื่อง · หลอดเดิมเหลือไว้เฉพาะ ?combat83=0 */
+  tickStoryReplayEvent(dt){ if(!this._storyReplay||this.mode!=='wave'||this.state!=='play')return; if(this._shrine)this.tickRecipeShrine(dt); this._replayEvT-=dt; if(this._replayEvT>0)return; this._replayEvT=REPLAY_EV_MIN+Math.floor(Math.random()*(REPLAY_EV_MAX-REPLAY_EV_MIN+1)); this.triggerRecipeEvent?.(true); }
   startReplayRun(st){
     this.clearWaveObjective();this._finalStoryShown=true;if(this.pipG)this.pipG.setVisible(false);
     this._replayMeter={kills:0,goal:REPLAY_GOAL,time:0,miniTriggered:false,miniDone:false,done:false,nextEv:60+Math.floor(Math.random()*31),nextBounty:22,bounties:0};this._replayMission=null;
@@ -286,12 +290,12 @@
     else if(ev==='shrine'){ this.clearRecipeShrine(); const a=Math.random()*Math.PI*2,x=p.x+Math.cos(a)*260,y=p.y+Math.sin(a)*260,g=this.camWorld(this.add.graphics().setDepth(3));
       this._shrine={x,y,t:0,life:22,g}; this.showBanner('⛩️ Sugar Shrine','Stand in the glowing circle for 2s to gain power',2200); }
     else if(ev==='merchant'){ this.showBanner('🧺 Wandering Merchant','A traveller offers you a relic',1800); this.time.delayedCall(900,()=>{ if(this.state==='play'&&!this.offerRelic())this.grantCurrencyReward(2,this.currencyTierFor(),'🧺 The merchant pays in currency'); }); }
-    else { const e=this.spawnElite(); if(e){ e.hp*=4; e.maxhp=e.hp; e._rareElite=true; e.tintColor=0xffd166; e.setTint(0xffd166); e.setScale((e.baseScale||1)*1.25); } this.showBanner('✨ Rare Elite',replay?'A golden elite appeared — worth a big chunk of the meter':'A golden elite appeared — worth big Hunger and currency',2200); } }
+    else { const e=this.spawnElite(); if(e){ e.hp*=4; e.maxhp=e.hp; e._rareElite=true; e.tintColor=0xffd166; e.setTint(0xffd166); e.setScale((e.baseScale||1)*1.25); } this.showBanner('✨ Rare Elite',replay?(this._replayMeter?'A golden elite appeared — worth a big chunk of the meter':'A golden elite appeared — a tough one, take it down'):'A golden elite appeared — worth big Hunger and currency',2200); } }
   tickRecipeShrine(dt){ const sh=this._shrine; if(!sh)return; sh.life-=dt; const p=this.player,inside=Phaser.Math.Distance.Between(p.x,p.y,sh.x,sh.y)<90;
     if(inside)sh.t+=dt; const g=sh.g; g.clear(); g.lineStyle(4,0xffd166,0.9); g.strokeCircle(sh.x,sh.y,90); g.fillStyle(0xffd166,0.12+0.1*Math.sin(this.elapsed*6)); g.fillCircle(sh.x,sh.y,90);
     if(sh.t>0){ g.fillStyle(0xffffff,0.35); g.slice(sh.x,sh.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,sh.t/2),false); g.fillPath(); }
     if(sh.t>=2){ this.clearRecipeShrine(); p.dmgMul+=(1.3)-1; p.cdMul*=0.85; this.burst(p.x,p.y,0xffd166); this.showBanner('⛩️ Shrine Blessing','+30% damage · faster attacks for 25s',1800);
-      const run=this._artEpoch||0; this.time.delayedCall(25000,()=>{ if((this.recipeMode||this._replayMeter)&&(this._artEpoch||0)===run){p.dmgMul-=0.3;p.cdMul/=0.85;} }); }
+      const run=this._artEpoch||0; this.time.delayedCall(25000,()=>{ if((this.recipeMode||this._replayMeter||this._storyReplay)&&(this._artEpoch||0)===run){p.dmgMul-=0.3;p.cdMul/=0.85;} }); }
     else if(sh.life<=0)this.clearRecipeShrine(); }
   // v6.33: Biome ต่อรส (เริ่มที่ 🌶️ Spicy) · พื้นของตัวเอง + กลไกฉาก + มอนประจำรส
   makeSpicyFloor(){ if(this.textures.exists('biome_spicy_floor'))return; const S=512,c=this.textures.createCanvas('biome_spicy_floor',S,S),x=c.getContext(),R=mulberry32(7331);
