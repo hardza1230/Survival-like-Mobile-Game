@@ -27,7 +27,7 @@ assert(g.includes("const cat=AFFIX_CATEGORY[{power:'offense',sustain:'defense',p
 assert(g.includes("?!GRADE_NEXT[gearGrade(selected)]:selected.grade==='legend')?'Max rarity'"),'merge button allows beyond Legend');
 assert(g.includes('for(let {a,d} of mods){const live=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),open=!!live;if(live)a=live;'),'upgraded mods stay active in the list');
 assert(g.includes("divine:40}")&&g.includes("const DELVE_CUR={glaze:")&&g.includes("DELVE_GLAZE_BOSS=2,DELVE_GLAZE_ELITE=.25,DELVE_CROWN_DEPTH=10;"),'v8.3.37 Divine cap 40 and Delve currencies');
-assert(g.includes("const dg=isBoss?DELVE_GLAZE_BOSS:(isElite&&Math.random()<DELVE_GLAZE_ELITE?1:0),dc=isBoss&&(this._amapNode.d||1)>=DELVE_CROWN_DEPTH?1:0;"),'Delve-only drops');
+assert(g.includes("dg=isBoss?DELVE_GLAZE_BOSS+(Math.random()<gb?1:0):(isElite&&Math.random()<DELVE_GLAZE_ELITE*(1+gb)?1:0),dc=isBoss&&(this._amapNode.d||1)>=DELVE_CROWN_DEPTH?1+(Math.random()<gb?1:0):0;"),'Delve-only drops (v8.3.81 + Streak/Frenzy chance)');
 assert(g.includes("&&!!Save.endgameUnlocked?.()&&!selIt.locked")&&g.includes("gearModReroll(it,l.ln)")&&g.includes("gearModTierUp(it,l.ln)"),'row tap → reroll / tier up after Delve opens');
 { const vm=require('node:vm');vm.runInContext(source.slice(source.indexOf('function gearModReroll('),source.indexOf('function gearUpCost(')),ctx);
   const it={uid:'r',baseId:'test',slot:'weapon',grade:'epic',itemLevel:60,affixes:[{id:'f_might',v:5,t:5,line:0}]};ctx.gearFillLines(it);const before=ctx.forgeLines(it)[0];const up=ctx.gearModTierUp(it,0);assert.equal(up.t,before.t-1,'tier up one step');

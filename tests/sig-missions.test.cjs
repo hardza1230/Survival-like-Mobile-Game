@@ -145,7 +145,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
 
 { // v8.1.86 League phase 4: Siege of the Hunger (Legion 5 Way, Delve room)
   for(const n of ['hsSetup','hsTick','hsOnKill','hsBurst'])m(n);
-  assert.ok(src.includes("(d>=3&&n.r<0.205)?'siege':'normal'")&&src.includes("if(n.type==='siege')return 'hungerSiege';")&&/siege:\{emoji:'🏰'/.test(src),'Delve siege room');
+  assert.ok(src.includes("(d>=3&&n.r<0.205)?'siege':")&&src.includes("if(n.type==='siege')return 'hungerSiege';")&&/siege:\{emoji:'🏰'/.test(src),'Delve siege room');
   const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,console};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setText(t){o.text=t;return o},setVisible(){return o},setOrigin(){return o},setRotation(){return o}};return o;};
   vm.runInContext('class S{'+['hsSetup','hsTick','hsExtrasTick','hsOnKill','hsBurst','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);

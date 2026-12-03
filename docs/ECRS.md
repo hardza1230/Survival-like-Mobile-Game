@@ -59,7 +59,7 @@
 ## E ที่ยังเหลือ (รอเลือก)
 | # | ระบบ | ข้อเสนอ |
 |---|---|---|
-| — | Endgame (Recipe Maps / Delve / Pinnacle) | ไม่ตัด · หยุดเพิ่มระบบใหม่จนหลัง Closed test |
+| — | Endgame (Recipe Maps / Delve / Pinnacle) | ไม่ตัด · หยุดเพิ่มระบบใหม่จนหลัง Closed test · **ยกเว้น v8.3.81 เจ้าของสั่ง 6 ข้อ Delve (3 ธ.ค.)** ใช้ระบบเดิมซ้ำ (Situation/Twist/Gold Wave/อาร์ต Pinnacle) |
 | — | Bestiary / Codex | รอรวมตอนทำ C (≤ 3 ครั้ง) |
 
 ## S ที่เหลือ

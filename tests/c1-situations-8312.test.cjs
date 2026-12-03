@@ -40,7 +40,7 @@ g.stageIndex=3;assert.equal(g.chapterCombatPatternScore('Hazard Shift','escalati
 g._v83Run=true;g.level=30;let pg=g.getPowerGuide(3);assert.equal(pg.enemyHp,1);assert.equal(pg.enemyDmg,1);g._powerGuide=pg;assert.equal(g.bossHpMul(),1);
 g._v83Run=false;g._powerGuide=null;pg=g.getPowerGuide(3);assert(pg.enemyHp>1,'other modes keep their old rule');
 // wiring
-assert(s.includes('this.startChapterSituationWave?.(w);'));assert(s.includes('else this.tickChapterSideObjects(d);'));
+assert(s.includes('this.startChapterSituationWave?.(w);'));assert(s.includes('else if(!d.delve)this.tickChapterSideObjects(d);'));
 assert(!/d\.nextEvent=w===1\|\|w===3/.test(s),'side events no longer start on a timer');
 assert(s.includes("die(){this.clearChapterCombatWave?.(true);"),'objects cleaned on death');
 console.log('C1 situations: 5×4 combat situations, side objects (own + met), director identity/field/time pick, no power HP scaling passed');

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **3 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.80** · `game.js` ~28.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **4 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.81** · `game.js` ~28.5k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -15,6 +15,7 @@
 | ภารกิจ | 23 แบบใน `WAVE_OBJECTIVES` · ในโหมดต่อเนื่องมีวัตถุ **Side Mission** ในแมพให้เดินชนเพื่อเริ่มภารกิจเสริม (C1 ฉบับครึ่งเวลา/เป้า · C2–C3 ฉบับเต็มข้ามเวฟ) + เตาประกอบ **Grandma’s Golem** แบบ Metamorph · Pact Relics · Mission Atlas |
 | บอส | มินิบอสกลางด่านพร้อมทางเลือก Crossroads (แลกเลือดเอาดาเมจ / ฟื้น HP) · บอสใหญ่ 3 เฟสพร้อมท่าสนามและวัตถุให้ Dash เตะสวนกลับ (สตั้น 2 วิ) · บอส Ch2–3 มี **Boss Twist** ที่เลือด 60% และ 30% · ปิด Boss Rage และไม่เร่งคูลดาวน์ท่าใน Story (`STORY_BOSS_AGGRO=1`) |
 | Endgame | Mochi Delve (Recipe Maps · ความดุบอสไต่ตามความลึก `DELVE_AGGRO_STEP`) · Rift · Pinnacle · ห้อง Trial/Siege/Domain · Boss Rush ซ่อน |
+| Delve สนุกเท่า Story (v8.3.81) | Situation ตามหลอด Hunger (`DELVE_SIT_AT` 20/45/70% · Floor 10+ Mythic ×2) · Boss Twist (ชั้นตื้นยืมชุด Ch2) · Gold Wave 5%/node · Streak `delveStreak` +15%/ขั้น สูงสุด 5 (Sugar · โอกาส Glaze/Icing · เลื่อนเกรด Gear · ตาย/ออกกลางทาง = 0) · Risk `DELVE_RISKS` (Frenzy มอน +25% เร็ว → Sugar/Glaze +30% · Twin Elites → Epic/Legend +40% · Glass Cannon HP −25% ดาเมจ +20% → Thread/EXP +35%) · Shrine `DELVE_SHRINE` เลือก 1 ใน 3 ต่อ node (ตัวช่วย CD −40% · ศัตรูตายระเบิด · ระยะ +45% วิ่ง +20%) · node พิเศษ Glaze Vein (มอน HP +30% · 💎×2 👑×1) / Boss Gauntlet (ไม่มีฝูง · แชมป์ 3 ตัว · Rare+Epic) / Deep Delirium (ภารกิจหมอกวนทั้ง node) / Golden Vault (หายาก · Piñata/Caravan · Sugar 150+20×ชั้น + Gear 3) · Pinnacle Guardian ทุก 5 ชั้น (อาร์ต Pinnacle · HP ×1.8 · 👑×1 + Epic/Legend · เหรียญ 🏅 ครั้งแรก) |
 | ความก้าวหน้า | **Gear แบบ Archero 2** (`GEAR_SIMPLE=true`: มีแถว Mod ตามระดับ อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards · **🌸 Mochi Garden** (`GARDEN_ON=true` ส่งฮีโร่ 1–3 ตัว + โมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary) |
 | ปิด/ซ่อน | หน้า Affix Forge เดิม (`GEAR_SIMPLE=true` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · ฉากช่วยฮีโร่แบบเก่า (`HERO_RESCUE_SCENES_ON=false` v8.3.42) · Kitchen (`KITCHEN_ON=false` v8.2.52) · Reward Inbox / Miners (`v8.2.54`) · Dig/Patrol · Overcharge · Midnight Kitchen Endless |
 | รายได้ | โฆษณา rewarded (AdMob + UMP · `ADS_TEST=true` ช่วงทดสอบ) · ห้ามขายพลัง · เงินจริงอนาคตซื้อ **🍭 Lollipops** ใช้ได้เฉพาะของแต่งตัวและ Pass · **🧶 Threads** ได้จากการเล่นเท่านั้น |

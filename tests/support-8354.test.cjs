@@ -5,7 +5,7 @@ for(const h of ['momo','mint','cocoa','taro','yuzu','sesame'])assert(new RegExp(
 assert(s.includes('  supportOpen(){')&&s.includes('  supportHero(main){'),'save helpers');
 assert(s.includes("id===m"),'support cannot be the hero you play');
 assert(s.includes('  supportAssist(){')&&s.includes('mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1))'),'assist scales with support level');
-assert(s.includes("if(this._supId&&!this._inTutorial){ this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD)"),'assist timer, not in tutorial');
+assert(s.includes("if(this._supId&&!this._inTutorial){ this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1))"),'assist timer, not in tutorial');
 assert(s.includes("Save.data.support=on?null:id;")&&s.includes("z.tag='hero_support'"),'support picker on the Heroes tab (v8.3.58)');
 assert(s.includes("Support hero unlocks after clearing C1-2"),'locked hint');
 assert(s.includes("if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);"),'cocoa passive');

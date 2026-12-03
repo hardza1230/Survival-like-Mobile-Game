@@ -156,7 +156,7 @@ const AMAP_ADJ=['Sticky','Crumbling','Frosted','Silent','Bubbling','Hollow','Gil
 // v6.30 Mochi Delve (แบบ Delve ของ PoE) · Mochitopia บนสุด ลงล่างไม่รู้จบ · ลึก = ยาก (ไม่มีเพดาน) · ซ้าย/ขวา = เขตรส 5 แบบ (noise)
 // แถวสร้างจาก seed ต่อความลึก (กลับมาดูก็เหมือนเดิม) · ทุก 10 ชั้น = ชั้นบอส node เดียว (คอขวด) · ปลายทางตัน = 💎/⛩️ · 🏰 Candy City หายาก
 const DELVE_W=12, DELVE_SEG=10, _DROWS=new Map(), _DLINKS=new Map();
-const AMAP_TYPES={home:{emoji:'🏠',name:'Mochitopia'},normal:{emoji:'',name:'Cave'},vault:{emoji:'💎',name:'Treasure Pocket',desc:'Dead end · Sugar + extra gear'},shrine:{emoji:'⛩️',name:'Shrine',desc:'First clear: +1 Delve point'},elite:{emoji:'💀',name:'Elite Den',desc:'Boss +50% HP · guaranteed epic gear'},city:{emoji:'🏰',name:'Candy City',desc:'Rare landmark · big Sugar + Pinnacle key'},boss:{emoji:'👑',name:'Boss Floor',desc:'Boss HP ×2 · checkpoint · +3 Delve points'},trial:{emoji:'⚖️',name:'Sugar Crown Trial',desc:'Ultimatum · 4 rounds of stacking curses · take the pot or risk it'},siege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Legion · hold the circle against 5 gates · the pot bursts at the end'}};
+const AMAP_TYPES={home:{emoji:'🏠',name:'Mochitopia'},normal:{emoji:'',name:'Cave'},vault:{emoji:'💎',name:'Treasure Pocket',desc:'Dead end · Sugar + extra gear'},shrine:{emoji:'⛩️',name:'Shrine',desc:'First clear: +1 Delve point'},elite:{emoji:'💀',name:'Elite Den',desc:'Boss +50% HP · guaranteed epic gear'},city:{emoji:'🏰',name:'Candy City',desc:'Rare landmark · big Sugar + Pinnacle key'},boss:{emoji:'👑',name:'Boss Floor',desc:'Boss HP ×2 · checkpoint · +3 Delve points'},trial:{emoji:'⚖️',name:'Sugar Crown Trial',desc:'Ultimatum · 4 rounds of stacking curses · take the pot or risk it'},siege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Legion · hold the circle against 5 gates · the pot bursts at the end'},glaze:{emoji:'🔷',name:'Glaze Vein',desc:'Foes +30% HP · guaranteed 💎 Crystal Glaze + 👑 Crown Icing'},gauntlet:{emoji:'⚔️',name:'Boss Gauntlet',desc:'No swarms · 3 champions, then the boss · guaranteed Rare + Epic gear'},delirium:{emoji:'🌫️',name:'Deep Delirium',desc:'Fog all node long · free the Wisps again and again for Delirium jackpots'},goldvault:{emoji:'🎰',name:'Golden Vault',desc:'Very rare · golden foes, Piñata and Caravan · big Sugar + 3 gear'}};   /* v8.3.81 เจ้าของ: 4 node พิเศษ */
 const DELVE_PLACES={spicy:['Ember Tunnels','Chili Vents','Pepper Mine','Cinder Hollow','Salsa Falls'],frosty:['Ice Caves','Frost Vault','Sherbet Hollow','Snowdrop Mine','Glacier Pass'],sweet:['Candy Grotto','Frosting Halls','Syrup Pools','Sprinkle Mine','Marzipan Cave'],sour:['Citrus Seep','Lemon Galleries','Tart Springs','Lime Hollows','Zest Mine'],fermented:['Spore Caverns','Mold Depths','Brew Cellar','Mushroom Hollow','Yeast Pits']};
 const DELVE_HUE={spicy:10,frosty:200,sweet:330,sour:75,fermented:280};
 function _dh(a,b){ let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+62300)|0; h=Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0)/4294967296; }
@@ -180,7 +180,7 @@ function delveCityRow(s){ return _dh(s,313)<0.5?s*DELVE_SEG+5:-1; }
 function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','),x=+p[0],d=+p[1]; if(!(d>=0))return null; const n=delveRow(d).find(q=>q.x===x); if(!n)return null; if(n._f)return n;
   const fl=delveFlavorAt(n.x,d),hw=delveHW(d); let type='normal';
   if(d===0)type='home'; else if(hw===0)type='boss'; else if(delveLinks(d).dead.has(id))type=n.r<0.6?'vault':'shrine';
-  else { const cr=delveCityRow(Math.floor(d/DELVE_SEG)); if(cr===d){ const live=delveRow(d).filter(q=>!delveLinks(d).dead.has(q.id)); if(live[Math.floor(_dh(d,571)*live.length)]===n)type='city'; } if(type==='normal')type=n.r<0.08?'elite':n.r<0.12?'shrine':(d>=4&&n.r<0.165)?'trial':(d>=3&&n.r<0.205)?'siege':'normal'; }   /* v8.1.86 ห้อง Siege (Legion 5 Way) */   /* v8.1.80 ห้อง Ultimatum */
+  else { const cr=delveCityRow(Math.floor(d/DELVE_SEG)); if(cr===d){ const live=delveRow(d).filter(q=>!delveLinks(d).dead.has(q.id)); if(live[Math.floor(_dh(d,571)*live.length)]===n)type='city'; } if(type==='normal')type=n.r<0.08?'elite':n.r<0.12?'shrine':(d>=4&&n.r<0.165)?'trial':(d>=3&&n.r<0.205)?'siege':(d>=3&&n.r<0.25)?'delirium':(d>=5&&n.r<0.295)?'glaze':(d>=5&&n.r<0.34)?'gauntlet':'normal'; if(type==='normal'&&d>=6&&n.r2<0.05)type='goldvault'; else if(type==='normal'&&d>=3&&n.r2>0.95)type='delirium'; }   /* v8.3.81 node พิเศษใช้ช่วง r ของ node ธรรมดา (ชนิดพิเศษเดิมไม่เปลี่ยน) */   /* v8.1.86 ห้อง Siege (Legion 5 Way) */   /* v8.1.80 ห้อง Ultimatum */
   const pl=DELVE_PLACES[fl.id],ty=AMAP_TYPES[type];
   Object.assign(n,{_f:1,flavor:fl,type,tier:Math.max(1,Math.min(RECIPE_TIER_MAX,1+Math.floor(d/3))),eng:(d<10?0:d<20?5:10)+AMAP_FLAVORS.indexOf(fl),hue:DELVE_HUE[fl.id],
     imp:null,
@@ -188,8 +188,8 @@ function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','
     emoji:ty.emoji||fl.emoji}); n.mods=delveMods(n); n.mission=delveMission(n); return n; }
 // v6.31: mod ติดมากับถ้ำ (seed) · ยิ่งลึกยิ่งหลายตัว · mod กลไกตั้งแต่ชั้น 10
 const DELVE_MISSIONS=['hunt','purge','capture','cleanAir','defendNectar','breakRoots'];
-function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine')return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }
-function delveModCount(n){ if(n.d<=0)return 0; let k=Math.floor(n.d/6)+(n.r2<0.35?1:0); if(n.type==='elite')k++; if(n.type==='boss')k=Math.max(2,k); if(n.type==='vault'||n.type==='shrine'||n.type==='city')k--; return Math.max(0,Math.min(4,k)); }
+function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='delirium')return 'cleanAir'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine'||n.type==='gauntlet'||n.type==='goldvault')return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }
+function delveModCount(n){ if(n.d<=0)return 0; let k=Math.floor(n.d/6)+(n.r2<0.35?1:0); if(n.type==='elite')k++; if(n.type==='boss')k=Math.max(2,k); if(n.type==='vault'||n.type==='shrine'||n.type==='city'||n.type==='goldvault')k--; return Math.max(0,Math.min(4,k)); }
 function delveMods(n){ const k=delveModCount(n),R=mulberry32(Math.floor(_dh(n.x,n.d+911)*1e9)),pool=RECIPE_MODS.filter(m=>m.play||!m.mech||n.d>=10).map(m=>m.id),out=[];
   if(k>0){ const pp=pool.filter(id=>RECIPE_MODS.find(q=>q.id===id).play); const id=pp[Math.floor(R()*pp.length)]; out.push(id); pool.splice(pool.indexOf(id),1); }
   while(out.length<k&&pool.length)out.push(pool.splice(Math.floor(R()*pool.length),1)[0]); return out; }
@@ -215,6 +215,22 @@ const HUNGER_PER_KILL=0.19, FEAST_SHARE=0.12, FEAST_EVERY=16, FEAST_FIRST=6, FEA
 /* v7.8.86 เจ้าของ: "ความยาก" ของ endgame = ความลึก Delve — ยิ่งลึก สกุลเงิน Forge ดีขึ้น (ระดับ+จำนวน) · Story เล่นระดับเดียว */
 function delveLoot(d){d=Math.max(1,d||1);return {tier:d>=10?'legend':'epic',mul:Math.min(3,1+0.05*d)};}
 function delveMul(d){ const a=Math.min(d,20),b=Math.max(0,d-20); return {hp:Math.pow(1.08,a)*Math.pow(1.05,b),dmg:Math.pow(1.06,a)*Math.pow(1.04,b),reward:1+0.05*d}; }
+/* v8.3.81 เจ้าของ 3 ธ.ค.: Delve สนุกเท่า Story — Streak · Risk · Shrine · Situation · Guardian ทุก 5 ชั้น */
+const DELVE_STREAK_MAX=5, DELVE_STREAK_STEP=0.15, DELVE_GUARD_EVERY=5, DELVE_GUARD_HP=1.8, DELVE_GLAZE_HP=1.3;
+const DELVE_SIT_AT=[0.2,0.45,0.7], DELVE_VAULT_SIT_AT=[0.15,0.35,0.55,0.75], DELVE_MYTHIC_DEPTH=10, DELVE_GAUNTLET_N=3;
+const DELVE_RISKS=[
+  {id:'frenzy',emoji:'💨',name:'Frenzy',desc:'Enemies +25% speed',rew:'+30% Sugar & Glaze'},
+  {id:'twin',emoji:'👥',name:'Twin Elites',desc:'Elites come in pairs',rew:'+40% Epic/Legend chance'},
+  {id:'glass',emoji:'💔',name:'Glass Cannon',desc:'You: −25% HP, +20% damage',rew:'+35% Thread & EXP'}];
+const DELVE_SHRINE=[
+  {id:'overdrive',emoji:'🤝',name:'Support Overdrive',desc:'Support hero cooldown −40%'},
+  {id:'chain',emoji:'💥',name:'Chain Detonation',desc:'Slain enemies burst and hurt foes nearby'},
+  {id:'reach',emoji:'🎯',name:'Hyper Reach',desc:'+45% attack range · +20% move speed'}];
+function delveStreak(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; return Math.max(0,Math.min(DELVE_STREAK_MAX,d.delveStreak|0)); }
+function delveRisk(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; if(!d.delveRisk||typeof d.delveRisk!=='object')d.delveRisk={}; return d.delveRisk; }
+function delveGuardianFloor(d){ return d>0&&d%DELVE_GUARD_EVERY===0; }
+function delveGuardBadges(){ const g=((typeof Save!=='undefined'&&Save.data)||{}).delveGuard||{}; return Object.keys(g).filter(k=>g[k]).length; }
+function delveRunBonus(k,R){ R=R||{}; const st=k*DELVE_STREAK_STEP; return {sugar:st+(R.frenzy?0.3:0),glaze:st+(R.frenzy?0.3:0),gear:st+(R.twin?0.4:0),thread:R.glass?0.35:0,xp:R.glass?0.35:0}; }
 // v6.22 Atlas Influence (3A): ทุกแมพมีรสประจำตัว · เคลียร์แล้วรสซึมไปแมพที่เชื่อม (+1 ชั้น/การเคลียร์ เพดาน 3/รส) · ชั้นละ ยาก+10% รางวัล+15% (กฎเหล็ก)
 const AMAP_FLAVORS=[
   {id:'spicy',emoji:'🌶️',name:'Spicy',color:0xff6b4a,eff:'Enemies may leave fire puddles',rew:'+currency'},

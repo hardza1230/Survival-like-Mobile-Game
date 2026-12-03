@@ -26,7 +26,7 @@ function jobs(){const J=[],add=(persona,o)=>J.push({id:persona+':'+(o.tag||o.sta
   [['tablet',{width:800,height:1280,isMobile:true,hasTouch:true,deviceScaleFactor:1},2],['rotate',{width:800,height:1280,isMobile:true,hasTouch:true,deviceScaleFactor:1},5],['small',{width:360,height:640,isMobile:true,hasTouch:true,deviceScaleFactor:1},1]]
     .forEach(([t,v,s])=>add('screens',{tag:t,view:v,stage:s,hero:'yuzu',card:'random',dmg:true,rotate:t==='rotate'}));   // landscape alone only shows "turn your phone upright" (portrait game) → rotate mid-run and back instead
   [2,9].forEach(s=>add('stress',{tag:'s'+s,stage:s,quality:1,speed:3,hero:'taro',card:'random',dmg:true}));
-  ['d:normal','d:elite','d:vault','d:shrine','d:trial','d:siege','d:boss','d:city','pinnacle'].forEach(s=>add('endgame',{tag:s,stage:s,hero:'mint',card:'random',dmg:true,speed:2}));
+  ['d:normal','d:elite','d:vault','d:shrine','d:trial','d:siege','d:boss','d:city','d:glaze','d:gauntlet','d:delirium','d:goldvault','pinnacle'].forEach(s=>add('endgame',{tag:s,stage:s,hero:'mint',card:'random',dmg:true,speed:2}));
   // v8.2.2 (owner D1): bugs the phone found that bots missed
   for(const [h,paths] of Object.entries(HEROES))for(const p of paths)add('unique',{tag:h+'.'+p,hero:h,card:'path:'+p,stage:h==='momo'||h==='mint'?4:9,move:'kite',unique:true});   // every hero/path casts its Unique (Titan hold+release, charge aims) → Unique must deal damage
   [[2,'cocoa'],[6,'taro']].forEach(([s,h])=>add('replay',{tag:h+'@'+s,stage:s,hero:h,god:false,move:'idle',card:'random',speed:1,replay:true}));   // lose → Replay → HUD art must come back

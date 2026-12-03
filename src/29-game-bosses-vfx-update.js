@@ -428,6 +428,11 @@
     else if(r<0.75){ const p=this.player,v=p.body?p.body.velocity:{x:0,y:0}; for(let i=0;i<(hot?3:2);i++)this.spawnHazard(p.x+v.x*(0.45+i*0.3),p.y+v.y*(0.45+i*0.3),60,d,0xff7a5c); }
     else if(b.isBoss||b.isMini){ this.chargeTelegraph(b,520,640,20); } }
   // v6.39 บอสเฉพาะ Delve: ชั้นบอสลงท้าย 10 = Jelly Warden · ลงท้าย 20 = Madame Candlewick (สลับไปเรื่อย ๆ)
+  /* v8.3.81 เจ้าของ: Pinnacle Guardian ทุก 5 ชั้น (ชั้นที่ไม่ใช่ Boss Floor) · ใช้อาร์ต Pinnacle เดิม · HP ×1.8 บนตัวคูณความลึก */
+  delveGuardianBoss(b){ const nd=this._amapNode; if(!this.recipeMode||!nd||this._pinnacleRun||nd.type==='boss'||typeof delveGuardianFloor!=='function'||!delveGuardianFloor(nd.d))return false;
+    b.hp*=DELVE_GUARD_HP; b.maxhp=b.hp; b.dmg=Math.round(b.dmg*1.15); b._delveGuard=true;
+    if(this.textures.exists('boss_pinnacle')){ if(b.anims)b.anims.stop(); b.setTexture('boss_pinnacle',0); b._pinnacleArt=true; b.tintColor=null; b.clearTint(); b.setScale((b.baseScale||1.55)*1.25); b.baseScale=(b.baseScale||1.55)*1.25; b._baseScale=b.baseScale; } else { b.tintColor=0x8a4dff; b.setTint(0x8a4dff); }
+    if(this.bossName)this.bossName.setText('👹 Pinnacle Guardian · Floor '+nd.d); this.applyBossInk?.(b); this.bossIntro(b,'✦ PINNACLE GUARDIAN · Floor '+nd.d); return true; }
   setupDelveBoss(b){
     const nd=this._amapNode; if(!this.recipeMode||!nd||nd.type!=='boss'||this._pinnacleRun)return null;
     const kind=(nd.d%20===10)?'warden':'candle', key=kind==='warden'?'boss_delve10':'boss_delve20';
@@ -1127,7 +1132,7 @@
   jelly(vx,vy){ this._sqVX=(this._sqVX||0)+vx; this._sqVY=(this._sqVY||0)+vy; }
 
   /* ---------- DEATH ---------- */
-  die(){this.clearChapterCombatWave?.(true);this.clearBossStory?.();this.clearSesRune?.(); this.clearTaroCombat?.();this._heroScreen?.kill();if(this._uniqueNotice?.active)this._uniqueNotice.destroy(); if(this.state==='dead')return; Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.(); this.cancelBeat();
+  die(){this.clearChapterCombatWave?.(true);if(this.recipeMode)this.delveRunFail?.();this.clearBossStory?.();this.clearSesRune?.(); this.clearTaroCombat?.();this._heroScreen?.kill();if(this._uniqueNotice?.active)this._uniqueNotice.destroy(); if(this.state==='dead')return; Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.(); this.cancelBeat();
     // v5.30 🗿 Ancient Guard: ตายครั้งแรกของด่าน = รอด 1 HP + อมตะ 3 วิ
     if(Save.ancientHas('ancientGuard')&&!this._agUsed&&!this._inTutorial){ this._agUsed=true; this.player.hp=1; if(this.player.body)this.player.body.enable=true; this.player.iframe=3; this.screenFlash(0xc7a6ff,0.45,380); this.showBanner('🗿 Ancient Guard!','The temple shields you · 3s invulnerable',1600); return; }
     this.clearSugarCoins();
@@ -1313,7 +1318,7 @@
     this.drawDashRing();
     if(this.player.forgeMods)forgeTick(this,dt);this.updatePickupReadability(); this.tickLootMagnet(dt); this.tickProximityObjects(dt); this.animateProgressBar(dt);
     if(this.isSesRune?.())this.sesRuneCooldownTick(dt);else if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-dt);
-    if(this._supId&&!this._inTutorial){ this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD){ this._supT=0; this.supportAssist?.(); } } /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
+    if(this._supId&&!this._inTutorial){ this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
     this.tickAura(dt); this.tickDropShadows?.();
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);

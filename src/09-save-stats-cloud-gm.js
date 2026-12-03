@@ -284,7 +284,7 @@ const Save = {
   perkResetCost(){ return 6+3*(this.data.rank||0); },
   kitchenResetCost(){ return 5+2*(this.data.rank||0); },
   threads(){ return this.data.threads||0; },
-  addThreads(n){ this.data.threads=this.threads()+n; this.save(); },
+  addThreads(n){ if(n>0&&this._threadMul>1)n=Math.round(n*this._threadMul); this.data.threads=this.threads()+n; this.save(); },   // v8.3.81 Glass Cannon ใน Delve +35%
   /* v8.2.55 🍭 Lollipops = สกุลเงินจริง · ได้จาก IAP/Pass เท่านั้น · ใช้ได้แค่ของแต่งตัว (Cos.buy/buySkin) · ห้ามแปลงเป็นอย่างอื่น */
   lollipops(){ return Math.max(0,this.data.lollipops||0); },
   addLollipops(n){ this.data.lollipops=this.lollipops()+Math.max(0,n|0); this.save(); },

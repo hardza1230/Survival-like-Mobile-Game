@@ -1116,7 +1116,7 @@
     if(Save.data.delveComp){ const N=Save.data.delveComp; delete Save.data.delveComp; Save.addSugar(40*N); Save.addCurrency('chaos',Math.ceil(N/4)); Save.save(); this.menuToast('⛏ The Atlas became Mochi Delve · '+N+' old maps refunded: 🍬'+(40*N)+' + chaos ×'+Math.ceil(N/4),'#9dff9d'); }
     const T=(x,y,t,sz,c,st,o)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center'}).setOrigin(0.5,o===undefined?0.5:o);this.menu.add(q);return q;};
     T(w/2,top+6,'⛏ Mochi Delve · Record Depth '+(dv.best||0)+' · Bosses '+delveBossesDown(),w<360?10:12,'#ffe08a','bold');
-    const selN=this._amapSel!=null?amapNode(this._amapSel):null,panel=!!(selN&&selN.d>0&&amapOpen(selN.id)),PH=panel?232:0;
+    const selN=this._amapSel!=null?amapNode(this._amapSel):null,panel=!!(selN&&selN.d>0&&amapOpen(selN.id)),PH=panel?264:0;   /* v8.3.81 +แถว Streak/Risk */
     const R=this._amRect={x:cx,y:top+62,w:cw,h:h-62-(top+62)-PH};
     const fit=R.w/L.MW; if(!this._amv){ this._amv={x:0,y:0,s:0.8,min:fit}; const nn=next&&amapNode(next),q=nn?L.pos(nn):{x:L.C0,y:L.top}; this._amv.x=R.w/2-q.x*0.8; this._amv.y=R.h/2-q.y*0.8; } this._amv.min=fit;
     const tb=(cw-3*8)/4; [{e:'🏠',lbl:'Mochitopia',fn:()=>this.atlasViewFocus(L.C0,L.top,Math.max(this._amv.s,0.8))},
@@ -1180,6 +1180,12 @@
           const l=TL(x+6,my,d.emoji+' '+d.name,10,'#ffffff'); if(l.width>tw-10)l.setScale((tw-10)/l.width); this._zone(x,my-12,tw,24,()=>this.menuToast(d.emoji+' '+d.name+': '+d.desc+' · rewards ×'+d.reward.toFixed(2),'#e6dcf0')); x+=tw+gap; }); }
       const heat=0;
       TL(cx+14,y0+166,'❤ Enemy HP ×'+(m.hp*(1+0.1*IL)).toFixed(1)+'      🎁 Rewards ×'+(m.reward*(1+0.15*IL)*(1+PACT_REWARD_PER_HEAT*heat)).toFixed(2),11,'#ffe08a','bold');
+      { const k=delveStreak(),R=delveRisk(),ry=y0+196,lw=64,gap=5,tw=(cw-28-lw-gap*2)/3;   /* v8.3.81 เจ้าของ: Streak + Risk Modifiers (0–3) */
+        const sl=TL(cx+14,ry,'🔥 '+k+'/'+DELVE_STREAK_MAX,12,k?'#ffb070':'#8d8499','bold'); this._zone(cx+10,ry-12,lw,24,()=>this.menuToast('🔥 Delve Streak '+k+'/'+DELVE_STREAK_MAX+': each node cleared in a row gives +15% Sugar, Glaze/Icing chance and better gear (max +75%) · dying or leaving resets it','#ffd9b0'));
+        { const gb=delveGuardBadges(); if(gb)TL(cx+14,ry+15,'🏅'+gb,9,'#ffe08a','bold'); }
+        DELVE_RISKS.forEach((q,i)=>{ const on=!!R[q.id],x=cx+14+lw+i*(tw+gap),g=this.add.graphics(); g.fillStyle(on?0x6a2a3a:0x241a30,1); g.fillRoundedRect(x,ry-12,tw,24,8); g.lineStyle(2,on?0xff7a6a:0x4a4059,1); g.strokeRoundedRect(x,ry-12,tw,24,8); this.menu.add(g);
+          const l=TL(x+6,ry,(on?'✓ ':'')+q.emoji+' '+q.name,10,on?'#ffffff':'#bfb5ca','bold'); if(l.width>tw-10)l.setScale((tw-10)/l.width);
+          this._zone(x,ry-12,tw,24,()=>{ R[q.id]=!R[q.id]; Save.save(); this.menuToast((R[q.id]?'✓ ':'✗ ')+q.emoji+' '+q.name+': '+q.desc+' → '+q.rew,R[q.id]?'#ffd0c0':'#cfc6dc'); this.buildAtlas(); }); }); }
       const by=y0+PH-30,bw=(cw-24)/3;
       const chip=(bx,label,col,fn)=>{const g=this.add.graphics(); g.fillStyle(0x241a30,1); g.fillRoundedRect(bx,by-16,bw,32,9); g.lineStyle(2,col,0.9); g.strokeRoundedRect(bx,by-16,bw,32,9); this.menu.add(g); T(bx+bw/2,by,label,11,'#ffffff','bold'); this._zone(bx,by-16,bw,32,fn);};
       const stones=Save.data.hungerStones|0,dom=stones>0&&!['home','boss','vault','shrine'].includes(sn.type),sw=dom?(cw-24)*.58:cw-16;   /* v8.1.92 🪨 Hunger Stone → Hunger's Domain */
