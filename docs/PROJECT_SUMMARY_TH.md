@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **4 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.82** · `game.js` ~28.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.83** · `game.js` ~28.5k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -10,13 +10,14 @@
 
 | ส่วน | สถานะในโค้ด |
 |---|---|
-| Story | Rise from Below (0–4) · The Ferment Garden (5–9) · Throne of the First Seed (10–14) · เนื้อเรื่อง Draft 4 (*Seedbearers*) · บทเปิดและฉากเนื้อเรื่องแบบ Full-screen Painted Cinematic พร้อมเสียงพากย์ Ruby (`eleven_v4`) · ระบบต่อสู้ต่อเนื่อง (`_v83Run`) มี **Combat Situations** ประจำเวฟทุกด่าน + การ์ดพรีวิวก่อนเข้าด่าน |
+| Story | Rise from Below (0–4) · The Ferment Garden (5–9) · Throne of the First Seed (10–14) · เนื้อเรื่อง Draft 4 (*Seedbearers*) · บทเปิดและฉากเนื้อเรื่องแบบ Full-screen Painted Cinematic พร้อมเสียงพากย์ Ruby (`eleven_v4`) · ระบบต่อสู้ต่อเนื่อง (`_v83Run`) มี **Combat Situations** ทุกเวฟ สุ่มจากกองเดียว `SIT_POOL` 46 ใบ 5 เทียร์แบบไอเทม (v8.3.83) + การ์ดพรีวิวก่อนเข้าด่าน |
 | ฮีโร่ & ตัวช่วย | 6 ตัวเปิดให้เล่นครบตั้งแต่เริ่ม (`HEROES_ALL_OPEN=true`: momo, mint, cocoa, taro, yuzu, sesame) พร้อมป้ายสไตล์และความยาก · คนละ 3 Build Path + Unique + Talent ราย Build · **Support Hero** (ปลดหลังผ่าน C1-2): เลือกตัวช่วย 1 ตัวได้โบนัสติดตัว +5% และกระโดดลงมาร่าย Unique ทุก 25 วินาที · สกินและแฟชั่นเคลื่อนไหวใน Wardrobe |
 | ภารกิจ | 23 แบบใน `WAVE_OBJECTIVES` · ในโหมดต่อเนื่องมีวัตถุ **Side Mission** ในแมพให้เดินชนเพื่อเริ่มภารกิจเสริม (C1 ฉบับครึ่งเวลา/เป้า · C2–C3 ฉบับเต็มข้ามเวฟ) + เตาประกอบ **Grandma’s Golem** แบบ Metamorph · Pact Relics · Mission Atlas |
 | บอส | มินิบอสกลางด่านพร้อมทางเลือก Crossroads (แลกเลือดเอาดาเมจ / ฟื้น HP) · บอสใหญ่ 3 เฟสพร้อมท่าสนามและวัตถุให้ Dash เตะสวนกลับ (สตั้น 2 วิ) · บอส Ch2–3 มี **Boss Twist** ที่เลือด 60% และ 30% · ปิด Boss Rage และไม่เร่งคูลดาวน์ท่าใน Story (`STORY_BOSS_AGGRO=1`) |
 | Endgame | Mochi Delve (Recipe Maps · ความดุบอสไต่ตามความลึก `DELVE_AGGRO_STEP`) · Rift · Pinnacle · ห้อง Trial/Siege/Domain · Boss Rush ซ่อน |
 | Delve สนุกเท่า Story (v8.3.81) | Situation ตามหลอด Hunger (`DELVE_SIT_AT` 20/45/70% · Floor 10+ Mythic ×2) · Boss Twist (ชั้นตื้นยืมชุด Ch2) · Gold Wave 5%/node · Streak `delveStreak` +15%/ขั้น สูงสุด 5 (Sugar · โอกาส Glaze/Icing · เลื่อนเกรด Gear · ตาย/ออกกลางทาง = 0) · Risk `DELVE_RISKS` (Frenzy มอน +25% เร็ว → Sugar/Glaze +30% · Twin Elites → Epic/Legend +40% · Glass Cannon HP −25% ดาเมจ +20% → Thread/EXP +35%) · Shrine `DELVE_SHRINE` เลือก 1 ใน 3 ต่อ node (ตัวช่วย CD −40% · ศัตรูตายระเบิด · ระยะ +45% วิ่ง +20%) · node พิเศษ Glaze Vein (มอน HP +30% · 💎×2 👑×1) / Boss Gauntlet (ไม่มีฝูง · แชมป์ 3 ตัว · Rare+Epic) / Deep Delirium (ภารกิจหมอกวนทั้ง node) / Golden Vault (หายาก · Piñata/Caravan · Sugar 150+20×ชั้น + Gear 3) · Pinnacle Guardian ทุก 5 ชั้น (อาร์ต Pinnacle · HP ×1.8 · 👑×1 + Epic/Legend · เหรียญ 🏅 ครั้งแรก) |
 | เล่นซ้ำ Story (v8.3.82) | ด่าน C1–C3 ที่เคลียร์แล้วเล่นเหมือนครั้งแรก (`storyReplayContinuous` · `_storyReplay`) · ภารกิจรองฉบับเต็ม · อีเวนต์สุ่ม Treasure/Shrine/Rare Elite/Merchant ทุก 60–90 วิ · Run Trait คงเดิม · รางวัลตามเวฟเท่าครั้งแรก · หลอด `REPLAY_GOAL`/Bounty เลิกใช้ใน Story |
+| Combat Situations กองเดียว (v8.3.83) | 46 ใบใน `SIT_POOL` · เทียร์ Common/Rare/Epic/Legend/Mythic น้ำหนัก `SIT_RARITY_WEIGHT` 60/25/10/4/1 · Sugar โบนัส 0/12/22/40/60 · XP ×1/1.25/1.5/2/2.5 · C1 Epic+ ×`SIT_C1_HIGH_MUL` 0.5 · ท่าประจำด่าน `SIT_STAGE_THEME` ×2 · แจ็กพอต: Epic = ของ Rare เดิม, Legend/Mythic = ของ Mythic เดิม · กรอบการ์ดพรีวิวใช้สีเทียร์ (วาดด้วยโค้ด) |
 | ความก้าวหน้า | **Gear แบบ Archero 2** (`GEAR_SIMPLE=true`: มีแถว Mod ตามระดับ อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards · **🌸 Mochi Garden** (`GARDEN_ON=true` ส่งฮีโร่ 1–3 ตัว + โมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary) |
 | ปิด/ซ่อน | หน้า Affix Forge เดิม (`GEAR_SIMPLE=true` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · ฉากช่วยฮีโร่แบบเก่า (`HERO_RESCUE_SCENES_ON=false` v8.3.42) · Kitchen (`KITCHEN_ON=false` v8.2.52) · Reward Inbox / Miners (`v8.2.54`) · Dig/Patrol · Overcharge · Midnight Kitchen Endless |
 | รายได้ | โฆษณา rewarded (AdMob + UMP · `ADS_TEST=true` ช่วงทดสอบ) · ห้ามขายพลัง · เงินจริงอนาคตซื้อ **🍭 Lollipops** ใช้ได้เฉพาะของแต่งตัวและ Pass · **🧶 Threads** ได้จากการเล่นเท่านั้น |

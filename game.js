@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.82';
+const GAME_VERSION = '8.3.83';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -145,114 +145,77 @@ const C2_SIDE_MISSIONS=[
 ];
 /* v8.3.12 เจ้าของ: ภารกิจหลัก C1 = สถานการณ์การต่อสู้ทุกเวฟ (เวฟ 1,2,4,5 · เวฟ 3 = มินิบอส) · pattern = รูปแบบศัตรู · goal = เป้าโบนัส EXP
    goal 'leader' = ล้มหัวหน้า · 'pack' = ล้มทั้งกลุ่มภายใน C1_SIT_SEC · 'dodge' = ไม่โดนพื้นอันตรายจนจบ */
-const C1_SITUATIONS=[
-  [{name:'Tunnel Ambush',pattern:'Ambush',hint:'Ants burst from tunnels around you — break out of the ring',goal:'pack'},
-   {name:'Soldier Line',pattern:'Fortress',hint:'Shields in front, spitters behind — go around the line',goal:'pack'},
-   {name:'Spitter Barrage',pattern:'Barrage',hint:'Spitters fire from range — close in and take them out',goal:'pack'},
-   {name:'Colony Swarm',pattern:'Stampede',hint:'The colony charges in a line — dash through the gap',goal:'pack'}],
-  [{name:'Pipe Burst',pattern:'Pincer',hint:'They pour from pipes on both sides — don’t get caught between',goal:'pack'},
-   {name:'Clog Commander',pattern:'Commander',hint:'The commander speeds up its pack — defeat it first',goal:'leader'},
-   {name:'Sewage Shift',pattern:'Hazard Shift',hint:'Toxic sludge drifts across the floor — keep moving',goal:'dodge'},
-   {name:'Flood Swarm',pattern:'Last Stand',hint:'A flood of monsters — stay at the edge of the crowd',goal:'pack'}],
-  [{name:'Hunter Pack',pattern:'Hunter Pack',hint:'Fast hunters chase you — turn and fight, don’t run straight',goal:'pack'},
-   {name:'Furnace Barrage',pattern:'Barrage',hint:'Burners fire from range — close in and take them out',goal:'pack'},
-   {name:'Pan Fortress',pattern:'Fortress',hint:'Heavy pans block the way — circle behind them',goal:'pack'},
-   {name:'Heat Rush',pattern:'Stampede',hint:'A rush of hot mochi charges — dash through the gap',goal:'pack'}],
-  [{name:'Ice Squad Commander',pattern:'Commander',hint:'The captain speeds up its squad — defeat it first',goal:'leader'},
-   {name:'Frozen Fortress',pattern:'Fortress',hint:'Frozen guards block the way — circle behind them',goal:'pack'},
-   {name:'Ice Floor Shift',pattern:'Hazard Shift',hint:'Ice drifts across the floor — keep moving',goal:'dodge'},
-   {name:'Frost Pincer',pattern:'Pincer',hint:'Squads close in from both sides — break out to one side',goal:'pack'}],
-  [{name:'Banquet Commander',pattern:'Commander',hint:'The commander speeds up its pack — defeat it first',goal:'leader'},
-   {name:'Oven Barrage',pattern:'Barrage',hint:'Oven guards fire from range — close in and take them out',goal:'pack'},
-   {name:'Crumb Shift',pattern:'Hazard Shift',hint:'Burning crumbs drift across the floor — keep moving',goal:'dodge'},
-   {name:'Last Stand',pattern:'Last Stand',hint:'The Hunger throws everything — stay at the edge of the crowd',goal:'pack'}],
-  /* v8.3.23 เจ้าของ: Combat Situations ขยายไป C2–C3 (ด่าน 6–15) + pattern ใหม่ Spore Bloom · Splitters · Sniper Nest · Shield Carrier · Elite Duo · Shrinking Arena */
-  [{name:'Canopy Ambush',pattern:'Ambush',hint:'Vines drop monsters all around you — break out of the ring',goal:'pack'},
-   {name:'Splitter Brew',pattern:'Splitters',hint:'Big fermented blobs split in two when they pop — finish the small ones too',goal:'pack'},
-   {name:'Sap Shift',pattern:'Hazard Shift',hint:'Sticky sap drifts across the floor — keep moving',goal:'dodge'},
-   {name:'Canopy Last Stand',pattern:'Last Stand',hint:'The canopy empties out — stay at the edge of the crowd',goal:'pack'}],
-  [{name:'Spore Bloom',pattern:'Spore Bloom',hint:'Fallen mushrooms burst after 2 seconds — lure the pack into the blast',goal:'pack'},
-   {name:'Marsh Pincer',pattern:'Pincer',hint:'They close in from both sides — break out to one side',goal:'pack'},
-   {name:'Fungus Commander',pattern:'Commander',hint:'The commander speeds up its pack — defeat it first',goal:'leader'},
-   {name:'Spore Storm',pattern:'Spore Bloom',hint:'Every fallen mochi leaves a spore — keep the crowd on top of them',goal:'pack'}],
-  [{name:'Hive Splitters',pattern:'Splitters',hint:'Fat drones split when they pop — sweep up the little ones',goal:'pack'},
-   {name:'Drone Stampede',pattern:'Stampede',hint:'Drones charge in a line — dash through the gap',goal:'pack'},
-   {name:'Royal Guards',pattern:'Elite Duo',hint:'Two elites guard each other when close — pull them apart',goal:'pack'},
-   {name:'Swarm of the Hive',pattern:'Last Stand',hint:'The whole hive pours out — stay at the edge of the crowd',goal:'pack'}],
-  [{name:'Season Pincer',pattern:'Pincer',hint:'Squads close in from both sides — break out to one side',goal:'pack'},
-   {name:'Frost Fortress',pattern:'Fortress',hint:'Frozen guards block the way — circle behind them',goal:'pack'},
-   {name:'Season Twins',pattern:'Elite Duo',hint:'Two elites share their strength when close — split them up',goal:'pack'},
-   {name:'Season Shift',pattern:'Hazard Shift',hint:'The weather sweeps the floor — keep moving',goal:'dodge'}],
-  [{name:'Root Ambush',pattern:'Ambush',hint:'Roots burst up around you — break out of the ring',goal:'pack'},
-   {name:'Thorn Fortress',pattern:'Fortress',hint:'Thorny guards hold the line — circle behind them',goal:'pack'},
-   {name:'Crown Root Lure',pattern:'Root Lure',hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone',goal:'lure'},
-   {name:'Throne Last Stand',pattern:'Last Stand',hint:'The throne calls everyone — stay at the edge of the crowd',goal:'pack'}],
-  [{name:'Ash Snipers',pattern:'Sniper Nest',hint:'Snipers hide behind a thorn wall — go around it, don’t touch it',goal:'pack'},
-   {name:'Ash Root Lure',pattern:'Root Lure',hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone',goal:'lure'},
-   {name:'Ash Shield',pattern:'Shield Carrier',hint:'The carrier shields its pack — break the carrier first',goal:'leader'},
-   {name:'Closing Embers',pattern:'Shrinking Arena',hint:'The safe ground shrinks — clear the pack before the embers close in',goal:'pack'}],
-  [{name:'Orchard Ambush',pattern:'Ambush',hint:'Fruit monsters drop from the trees — break out of the ring',goal:'pack'},
-   {name:'Seed Splitters',pattern:'Splitters',hint:'Big seeds split in two when they pop — finish the small ones too',goal:'pack'},
-   {name:'Orchard Snipers',pattern:'Sniper Nest',hint:'Snipers hide behind a thorn wall — go around it, don’t touch it',goal:'pack'},
-   {name:'Harvest Stampede',pattern:'Stampede',hint:'A rush of fruit charges — dash through the gap',goal:'pack'}],
-  [{name:'Glass Snipers',pattern:'Sniper Nest',hint:'Snipers hide behind glass thorns — go around, don’t touch them',goal:'pack'},
-   {name:'Shard Shield',pattern:'Shield Carrier',hint:'The carrier shields its pack — break the carrier first',goal:'leader'},
-   {name:'Glass Root Lure',pattern:'Root Lure',hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone',goal:'lure'},
-   {name:'Glass Collapse',pattern:'Shrinking Arena',hint:'The floor cracks inward — clear the pack before it closes',goal:'pack'}],
-  [{name:'Vault Guard',pattern:'Shield Carrier',hint:'The carrier shields its pack — break the carrier first',goal:'leader'},
-   {name:'Vault Fortress',pattern:'Fortress',hint:'Heavy wardens block the way — circle behind them',goal:'pack'},
-   {name:'Vault Wardens',pattern:'Elite Duo',hint:'Two elites guard each other when close — pull them apart',goal:'pack'},
-   {name:'Vault Root Lure',pattern:'Root Lure',hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone',goal:'lure'}],
-  [{name:'First Seed Commander',pattern:'Commander',hint:'The commander speeds up its pack — defeat it first',goal:'leader'},
-   {name:'Last Seed Snipers',pattern:'Sniper Nest',hint:'Snipers hide behind a thorn wall — go around it, don’t touch it',goal:'pack'},
-   {name:'Shrinking Throne',pattern:'Shrinking Arena',hint:'The safe ground shrinks — clear the pack before it closes',goal:'pack'},
-   {name:'Final Stand',pattern:'Last Stand',hint:'Everything comes at once — stay at the edge of the crowd',goal:'pack'}]
+/* v8.3.83 เจ้าของ 3 ธ.ค.: ยุบกองประจำด่าน 60 อันเป็นการ์ดละท่าเข้ากองกลาง SIT_POOL · ตารางนี้เหลือแค่ "ท่าประจำด่าน" (น้ำหนักสุ่ม ×SIT_STAGE_THEME_MUL ในด่านนั้น) */
+const SIT_STAGE_THEME=[
+  ['Ambush','Fortress','Barrage','Stampede'],['Pincer','Commander','Hazard Shift','Last Stand'],['Hunter Pack','Barrage','Fortress','Stampede'],['Commander','Fortress','Hazard Shift','Pincer'],['Commander','Barrage','Hazard Shift','Last Stand'],
+  ['Ambush','Splitters','Hazard Shift','Last Stand'],['Spore Bloom','Pincer','Commander'],['Splitters','Stampede','Elite Duo','Last Stand'],['Pincer','Fortress','Elite Duo','Hazard Shift'],['Ambush','Fortress','Root Lure','Last Stand'],
+  ['Sniper Nest','Root Lure','Shield Carrier','Shrinking Arena'],['Ambush','Splitters','Sniper Nest','Stampede'],['Sniper Nest','Shield Carrier','Root Lure','Shrinking Arena'],['Shield Carrier','Fortress','Elite Duo','Root Lure'],['Commander','Sniper Nest','Shrinking Arena','Last Stand']
 ];
+const SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID='ambush';
 const C1_SIT_SEC=20,C1_SIT_XP=.5;
 const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅','Golden Caravan':'🛒','Blessing Circle':'✨','Secret Ingredient':'🍯','Elite Triumvirate':'👑','Rift Tear':'🌀','Secret Feast':'🍽️','Rainbow Stampede':'🌈','Rift Overdrive':'⚡','Vault Guard':'🗝️',Starfall:'🌠'};
 /* v8.3.71 Phase 2: Combat Situation Rarity Weight system + 15 Common + 5 Weird situations (Rare/Mythic pool expands in Phase 3) */
-const SIT_RARITY_WEIGHT={common:68,weird:18,rare:10,mythic:4};
+/* v8.3.83 เจ้าของ: 5 เทียร์แบบไอเทม Common→Rare→Epic→Legend→Mythic · น้ำหนัก 60/25/10/4/1 · C1 (ด่าน 1–5) Epic ขึ้นไป ×SIT_C1_HIGH_MUL · รางวัล Sugar/XP ต่อเทียร์ = AI ตั้ง */
+const SIT_RARITY_WEIGHT={common:60,rare:25,epic:10,legend:4,mythic:1};
 const SIT_RARITY_META={
   common:{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0},
-  weird:{label:'🌀 Weird',col:'#e6b8ff',bar:0xc98cff,xpMul:1.25,sugar:12},
-  rare:{label:'💎 Rare',col:'#8fe6ff',bar:0x5cd6ff,xpMul:1.5,sugar:22},
-  mythic:{label:'🌟 Mythic',col:'#ffe066',bar:0xffc43d,xpMul:2.0,sugar:40}
+  rare:{label:'✦ Rare',col:'#ffcf5a',bar:0xffcf5a,xpMul:1.25,sugar:12},
+  epic:{label:'💜 Epic',col:'#c9a3ff',bar:0xc9a3ff,xpMul:1.5,sugar:22},
+  legend:{label:'🔥 Legend',col:'#ff8f3a',bar:0xff8f3a,xpMul:2.0,sugar:40},
+  mythic:{label:'🌟 Mythic',col:'#ff5d8f',bar:0xff5d8f,xpMul:2.5,sugar:60}
 };
 const SIT_POOL=[
+  // v8.3.83 การ์ดจากกองประจำด่านเดิม (ยุบเป็นการ์ดละท่า)
+  {id:'ambush',name:'Ambush',pattern:'Ambush',rarity:'common',goal:'pack',hint:'Monsters burst out all around you — break out of the ring'},
+  {id:'fortress',name:'Fortress',pattern:'Fortress',rarity:'common',goal:'pack',hint:'Shields in front, shooters behind — go around the line'},
+  {id:'barrage',name:'Barrage',pattern:'Barrage',rarity:'common',goal:'pack',hint:'Shooters fire from range — close in and take them out'},
+  {id:'stampede',name:'Stampede',pattern:'Stampede',rarity:'common',goal:'pack',hint:'A pack charges in a line — dash through the gap'},
+  {id:'pincer',name:'Pincer',pattern:'Pincer',rarity:'common',goal:'pack',hint:'They close in from both sides — break out to one side'},
+  {id:'commander',name:'Commander',pattern:'Commander',rarity:'common',goal:'leader',hint:'The commander speeds up its pack — defeat it first'},
+  {id:'hazard_shift',name:'Hazard Shift',pattern:'Hazard Shift',rarity:'common',goal:'dodge',hint:'Hazards drift across the floor — keep moving'},
+  {id:'hunter_pack',name:'Hunter Pack',pattern:'Hunter Pack',rarity:'common',goal:'pack',hint:'Fast hunters chase you — turn and fight, don’t run straight'},
+  {id:'last_stand',name:'Last Stand',pattern:'Last Stand',rarity:'common',goal:'pack',hint:'A flood of monsters — stay at the edge of the crowd'},
+  {id:'spore_bloom',name:'Spore Bloom',pattern:'Spore Bloom',rarity:'rare',goal:'pack',hint:'Fallen monsters burst after 2 seconds — lure the pack into the blast'},
+  {id:'splitters',name:'Splitters',pattern:'Splitters',rarity:'rare',goal:'pack',hint:'Big blobs split in two when they pop — finish the small ones too'},
+  {id:'elite_duo',name:'Elite Duo',pattern:'Elite Duo',rarity:'rare',goal:'pack',hint:'Two elites guard each other when close — pull them apart'},
+  {id:'sniper_nest',name:'Sniper Nest',pattern:'Sniper Nest',rarity:'rare',goal:'pack',hint:'Snipers hide behind a thorn wall — go around it, don’t touch it'},
+  {id:'shield_carrier',name:'Shield Carrier',pattern:'Shield Carrier',rarity:'rare',goal:'leader',hint:'The carrier shields its pack — break the carrier first'},
+  {id:'shrinking_arena',name:'Shrinking Arena',pattern:'Shrinking Arena',rarity:'rare',goal:'pack',hint:'The safe ground shrinks — clear the pack before it closes'},
+  {id:'root_lure',name:'Root Lure',pattern:'Root Lure',rarity:'rare',goal:'lure',only:[9,10,12,13],hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone'},
   // 15 Common Combat Situations
-  {id:'crossfire',name:'Crossfire Alley',pattern:'Crossfire',rarity:'common',minStage:0,goal:'pack',hint:'Shooters line up on two sides — cut across one flank first'},
-  {id:'shield_wall',name:'Shield Wall',pattern:'Shield Wall',rarity:'common',minStage:1,goal:'pack',hint:'Heavy tanks march in a wall — flank behind their shields'},
-  {id:'spiral_swarm',name:'Vortex Swarm',pattern:'Spiral',rarity:'common',minStage:0,goal:'pack',hint:'Fast monsters spiral inward — break the ring before it closes'},
-  {id:'sniper_line',name:'Sniper Line',pattern:'Sniper Line',rarity:'common',minStage:2,goal:'pack',hint:'Snipers form a firing line — close the gap fast'},
-  {id:'dasher_wave',name:'Leapfrogs',pattern:'Dasher Wave',rarity:'common',minStage:1,goal:'pack',hint:'Dashers leap from every angle — sidestep and punish them'},
-  {id:'twin_flanks',name:'Twin Flanks',pattern:'Twin Flanks',rarity:'common',minStage:0,goal:'pack',hint:'Two squads pinch from diagonal corners — clear one side first'},
-  {id:'boiling_floor',name:'Boiling Floor',pattern:'Boiling Floor',rarity:'common',minStage:1,goal:'dodge',hint:'Bubbling rings erupt under your feet — keep moving until they cool'},
-  {id:'juggernaut',name:'Juggernaut Charge',pattern:'Juggernaut',rarity:'common',minStage:2,goal:'leader',hint:'A giant armored leader charges in — bring down the Juggernaut'},
-  {id:'mortar_rain',name:'Mortar Rain',pattern:'Mortar Rain',rarity:'common',minStage:2,goal:'dodge',hint:'Artillery rings rain across the arena — dodge every blast'},
-  {id:'box_in',name:'Box-In',pattern:'Box-In',rarity:'common',minStage:1,goal:'pack',hint:'Four corners close into a square — punch out through one corner'},
-  {id:'relay_runners',name:'Relay Runners',pattern:'Relay',rarity:'common',minStage:0,goal:'pack',hint:'Speedy runners sprint across the field — intercept the whole squad'},
-  {id:'healer_cult',name:'Healer Cult',pattern:'Healer Cult',rarity:'common',minStage:3,goal:'leader',hint:'The glowing healer mends its pack — take out the healer first'},
-  {id:'mirror_squad',name:'Mirror Squad',pattern:'Mirror Squad',rarity:'common',minStage:2,goal:'pack',hint:'Twin squads mirror each other left and right — sweep both sides'},
-  {id:'minefield',name:'Minefield March',pattern:'Minefield',rarity:'common',minStage:3,goal:'pack',hint:'Monsters drop ticking sugar mines behind them — watch your step'},
-  {id:'blitz_rush',name:'Blitz Rush',pattern:'Blitz Rush',rarity:'common',minStage:0,goal:'pack',hint:'A tight wedge charges straight at you — dodge sideways and counter'},
+  {id:'crossfire',name:'Crossfire Alley',pattern:'Crossfire',rarity:'common',goal:'pack',hint:'Shooters line up on two sides — cut across one flank first'},
+  {id:'shield_wall',name:'Shield Wall',pattern:'Shield Wall',rarity:'common',goal:'pack',hint:'Heavy tanks march in a wall — flank behind their shields'},
+  {id:'spiral_swarm',name:'Vortex Swarm',pattern:'Spiral',rarity:'common',goal:'pack',hint:'Fast monsters spiral inward — break the ring before it closes'},
+  {id:'sniper_line',name:'Sniper Line',pattern:'Sniper Line',rarity:'common',goal:'pack',hint:'Snipers form a firing line — close the gap fast'},
+  {id:'dasher_wave',name:'Leapfrogs',pattern:'Dasher Wave',rarity:'common',goal:'pack',hint:'Dashers leap from every angle — sidestep and punish them'},
+  {id:'twin_flanks',name:'Twin Flanks',pattern:'Twin Flanks',rarity:'common',goal:'pack',hint:'Two squads pinch from diagonal corners — clear one side first'},
+  {id:'boiling_floor',name:'Boiling Floor',pattern:'Boiling Floor',rarity:'common',goal:'dodge',hint:'Bubbling rings erupt under your feet — keep moving until they cool'},
+  {id:'juggernaut',name:'Juggernaut Charge',pattern:'Juggernaut',rarity:'common',goal:'leader',hint:'A giant armored leader charges in — bring down the Juggernaut'},
+  {id:'mortar_rain',name:'Mortar Rain',pattern:'Mortar Rain',rarity:'common',goal:'dodge',hint:'Artillery rings rain across the arena — dodge every blast'},
+  {id:'box_in',name:'Box-In',pattern:'Box-In',rarity:'common',goal:'pack',hint:'Four corners close into a square — punch out through one corner'},
+  {id:'relay_runners',name:'Relay Runners',pattern:'Relay',rarity:'common',goal:'pack',hint:'Speedy runners sprint across the field — intercept the whole squad'},
+  {id:'healer_cult',name:'Healer Cult',pattern:'Healer Cult',rarity:'common',goal:'leader',hint:'The glowing healer mends its pack — take out the healer first'},
+  {id:'mirror_squad',name:'Mirror Squad',pattern:'Mirror Squad',rarity:'common',goal:'pack',hint:'Twin squads mirror each other left and right — sweep both sides'},
+  {id:'minefield',name:'Minefield March',pattern:'Minefield',rarity:'common',goal:'pack',hint:'Monsters drop ticking sugar mines behind them — watch your step'},
+  {id:'blitz_rush',name:'Blitz Rush',pattern:'Blitz Rush',rarity:'common',goal:'pack',hint:'A tight wedge charges straight at you — dodge sideways and counter'},
   // 5 Weird Combat Situations
-  {id:'hot_potato',name:'Hot Potato',pattern:'Hot Potato',rarity:'weird',minStage:0,goal:'pack',hint:'A hot bun bomb ticks above you — brush a marked foe to pass it before it booms'},
-  {id:'syrup_floor',name:'Syrup Floor',pattern:'Syrup Floor',rarity:'weird',minStage:0,goal:'pack',hint:'Sticky caramel puddles slow both you and monsters — lure them into the goo'},
-  {id:'giant_tiny',name:'Giant & Tiny',pattern:'Giant & Tiny',rarity:'weird',minStage:1,goal:'pack',hint:'One giant slow mochi and six tiny speedsters — clear the whole odd squad'},
-  {id:'red_light',name:'Red Light, Green Light',pattern:'Red Light',rarity:'weird',minStage:1,goal:'pack',hint:'Green speeds everyone up, Red freezes marked foes for bonus damage'},
-  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'},
+  {id:'hot_potato',name:'Hot Potato',pattern:'Hot Potato',rarity:'rare',goal:'pack',hint:'A hot bun bomb ticks above you — brush a marked foe to pass it before it booms'},
+  {id:'syrup_floor',name:'Syrup Floor',pattern:'Syrup Floor',rarity:'rare',goal:'pack',hint:'Sticky caramel puddles slow both you and monsters — lure them into the goo'},
+  {id:'giant_tiny',name:'Giant & Tiny',pattern:'Giant & Tiny',rarity:'rare',goal:'pack',hint:'One giant slow mochi and six tiny speedsters — clear the whole odd squad'},
+  {id:'red_light',name:'Red Light, Green Light',pattern:'Red Light',rarity:'rare',goal:'pack',hint:'Green speeds everyone up, Red freezes marked foes for bonus damage'},
+  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'rare',goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'},
   // 5 Rare Combat Situations (v8.3.72 Phase 3)
-  {id:'golden_caravan',name:'Golden Caravan',pattern:'Golden Caravan',rarity:'rare',minStage:0,goal:'pack',hint:'A gilded treasure convoy sprints across — stop all four for a Rare+ Gear box'},
-  {id:'blessing_circle',name:'Blessing Circle',pattern:'Blessing Circle',rarity:'rare',minStage:0,goal:'pack',hint:'Stand inside the golden sanctuary ring for speed and healing while clearing the pack'},
-  {id:'secret_ingredient',name:'Secret Ingredient Hunt',pattern:'Secret Ingredient',rarity:'rare',minStage:1,goal:'collect',hint:'Grab all three rare glowing ingredients guarded by monsters before time runs out'},
-  {id:'elite_triumvirate',name:'Elite Triumvirate',pattern:'Elite Triumvirate',rarity:'rare',minStage:2,goal:'pack',hint:'Three specialized elites drop in a triangle — defeat all three for a Rare+ Gear box'},
-  {id:'rift_tear',name:'Rift Tear',pattern:'Rift Tear',rarity:'rare',minStage:2,goal:'pack',hint:'A dimensional rift spills purple foes — seal it by clearing the pack for Recipe Ink'},
+  {id:'golden_caravan',name:'Golden Caravan',pattern:'Golden Caravan',rarity:'epic',goal:'pack',hint:'A gilded treasure convoy sprints across — stop all four for a Rare+ Gear box'},
+  {id:'blessing_circle',name:'Blessing Circle',pattern:'Blessing Circle',rarity:'epic',goal:'pack',hint:'Stand inside the golden sanctuary ring for speed and healing while clearing the pack'},
+  {id:'secret_ingredient',name:'Secret Ingredient Hunt',pattern:'Secret Ingredient',rarity:'epic',goal:'collect',hint:'Grab all three rare glowing ingredients guarded by monsters before time runs out'},
+  {id:'elite_triumvirate',name:'Elite Triumvirate',pattern:'Elite Triumvirate',rarity:'epic',goal:'pack',hint:'Three specialized elites drop in a triangle — defeat all three for a Rare+ Gear box'},
+  {id:'rift_tear',name:'Rift Tear',pattern:'Rift Tear',rarity:'epic',goal:'pack',hint:'A dimensional rift spills purple foes — seal it by clearing the pack for Recipe Ink'},
   // 5 Very Rare / Mythic Combat Situations (v8.3.72 Phase 3)
-  {id:'secret_feast',name:'Grandma’s Secret Feast',pattern:'Secret Feast',rarity:'mythic',minStage:0,goal:'pack',hint:'A golden feast ring blesses the field — clear the feast guards for a Mythic Epic box'},
-  {id:'rainbow_stampede',name:'Rainbow Mochi Stampede',pattern:'Rainbow Stampede',rarity:'mythic',minStage:0,goal:'pack',hint:'Eight rainbow mochis scatter Sugar as they run — pop them all for an Epic jackpot'},
-  {id:'rift_overdrive',name:'Dimensional Overdrive',pattern:'Rift Overdrive',rarity:'mythic',minStage:2,goal:'pack',hint:'Twin rifts grant you overdrive speed — shred the rift elites for Epic gear and Ink'},
-  {id:'vault_guard',name:'Crown Vault Guard',pattern:'Vault Guard',rarity:'mythic',minStage:3,goal:'leader',hint:'A golden Vault Captain leads royal shields — topple the Captain for the Crown Jackpot'},
-  {id:'starfall',name:'Starfall Blessing',pattern:'Starfall',rarity:'mythic',minStage:1,goal:'collect',hint:'Catch five falling star ingredients — each triggers a star blast and unlocks the Mythic jackpot'}
+  {id:'secret_feast',name:'Grandma’s Secret Feast',pattern:'Secret Feast',rarity:'mythic',goal:'pack',hint:'A golden feast ring blesses the field — clear the feast guards for a Mythic Epic box'},
+  {id:'rainbow_stampede',name:'Rainbow Mochi Stampede',pattern:'Rainbow Stampede',rarity:'legend',goal:'pack',hint:'Eight rainbow mochis scatter Sugar as they run — pop them all for an Epic jackpot'},
+  {id:'rift_overdrive',name:'Dimensional Overdrive',pattern:'Rift Overdrive',rarity:'legend',goal:'pack',hint:'Twin rifts grant you overdrive speed — shred the rift elites for Epic gear and Ink'},
+  {id:'vault_guard',name:'Crown Vault Guard',pattern:'Vault Guard',rarity:'mythic',goal:'leader',hint:'A golden Vault Captain leads royal shields — topple the Captain for the Crown Jackpot'},
+  {id:'starfall',name:'Starfall Blessing',pattern:'Starfall',rarity:'legend',goal:'collect',hint:'Catch five falling star ingredients — each triggers a star blast and unlocks the Mythic jackpot'}
 ];
 const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;   // v8.3.26 เจ้าของ: Seasonal Harvest = Environment Event · หลัง C2-4 · ด่านละ 1 ฤดู สุ่มเวฟเดียว · ผลเดิมของ C2-4 ทุก 10 วิ · จบเวฟ = จบ   // เป้าโบนัสภายใน 20 วิ · EXP burst = 50% ของ EXP ที่ต้องใช้ขึ้นเลเวลถัดไป
 /* v8.3.12 เจ้าของ: Combat Director เลือก pattern ตาม เอกลักษณ์ด่าน × ช่วงเวลา × จำนวนศัตรูในสนาม (ไม่สุ่มลอย ๆ) · น้ำหนักเอกลักษณ์ด่าน (ไม่มี = 1) */
@@ -299,6 +262,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.83',date:'2026-12-03',title:'One Combat Situation deck with item tiers',items:['Every Combat Situation is now in one deck and can appear in any Story stage','Situations have item tiers: Common, Rare, Epic, Legend and Mythic — higher tiers pay more Sugar and EXP','Chapter 1 can roll every tier too (rare tiers are a little rarer there)','Each stage still favours its own signature situations']},
   {v:'8.3.82',date:'2026-12-03',title:'Story replays play like the first time',items:['Replaying a cleared stage now plays just like the first time: waves, Combat Situations, side missions and the boss — no more kill meter','Side missions on replays are their full versions (longer, with the extra surprises)','Random events (Treasure Room, Sugar Shrine, Rare Elite, Merchant) still pop up every 60–90 seconds on replays','Replays pay rewards per wave like a first clear']},
   {v:'8.3.81',date:'2026-12-03',title:'Delve as fun as Story: Situations, Streak, Risk, Shrine, special nodes, Pinnacle Guardian',items:['Combat Situations, Boss Twists and Gold Waves now happen in Delve (Mythic Situations twice as likely from Floor 10)','Delve Streak: each node cleared in a row adds +15% Sugar, Glaze/Icing chance and better gear (up to +75%); dying or leaving resets it','Risk Modifiers on the Delve panel: Frenzy, Twin Elites and Glass Cannon for bigger rewards','Delve Shrine: pick 1 of 3 blessings at the start of each node','New Delve nodes: Glaze Vein, Boss Gauntlet, Deep Delirium and the rare Golden Vault','Pinnacle Guardian every 5 floors with Crown Icing, Epic/Legend gear and a badge']},
   {v:'8.3.80',date:'2026-12-04',title:'Delirium Fog Rework, Longer C2–C3 Stages, Top Cut-in & Tab Fix',items:['Repositioned Support Cut-in to a slim non-blocking top ribbon (removed disruptive slow-mo) so it never covers your hero or controls','Increased stage waves from C2-1 onward (Chapter 2: 6 waves · Chapter 3: 7 waves) for richer mid/late-game runs','Fixed Upgrade → Equipment hiding the Weave & Rank top tab on notched/portrait screens','Clear the Fog now stays active during Miniboss fights so the fog never freezes or lets you walk out of it','Widened Clear the Fog lantern & lit zones, added Delirium mist empowerment VFX on monsters inside the fog, and added tiered Delirium Jackpot rewards (bonus EXP, Sugar, Twist Cream & Gear at Tier 3+)']},
@@ -16845,7 +16809,7 @@ class Game extends Phaser.Scene {
     const def=this.delveSitPick(d); if(def)d.sit={def,wave:this.waveIndex,state:'pending',delay:1.5,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}; }
   delveSitPick(d){ if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null; const nd=this._amapNode,vault=nd&&nd.type==='goldvault',seen=d.sitSeen||[],ok=s=>s.goal!=='lure'&&(!vault||s.pattern==='Pinata Parade'||s.pattern==='Golden Caravan');
     let avail=SIT_POOL.filter(s=>ok(s)&&!seen.includes(s.id)); if(!avail.length)avail=SIT_POOL.filter(ok); if(!avail.length)return null;
-    const W0=typeof SIT_RARITY_WEIGHT!=='undefined'?SIT_RARITY_WEIGHT:{common:68,weird:18,rare:10,mythic:4},deep=((nd&&nd.d)||0)>=DELVE_MYTHIC_DEPTH,w=avail.map(s=>{ const r=s.rarity||'common'; return (W0[r]||10)*(r==='mythic'&&deep?2:1)/Math.max(1,avail.filter(q=>(q.rarity||'common')===r).length); });
+    const W0=SIT_RARITY_WEIGHT,deep=((nd&&nd.d)||0)>=DELVE_MYTHIC_DEPTH,w=avail.map(s=>{ const r=s.rarity||'common'; return (W0[r]||10)*((r==='mythic'||r==='legend')&&deep?2:1)/Math.max(1,avail.filter(q=>(q.rarity||'common')===r).length); });
     let roll=Math.random()*w.reduce((a,b)=>a+b,0),i=0; for(;i<avail.length-1;i++){ roll-=w[i]; if(roll<=0)break; } const c=avail[i]; d.sitSeen=[c.id,...seen].slice(0,6); return c; }
   delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[];
     if(nd.type==='glaze'){ Save.addCurrency('glaze',2); Save.addCurrency('crown',1); got.push('🔷 💎×2 👑×1'); }
@@ -18826,7 +18790,7 @@ class Game extends Phaser.Scene {
       const num=this.add.text(-cw/2+5,-chh/2+3,String(w+1),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:'#d8cce0'}).setOrigin(0,0);
       const fi=MC86_ORDER.indexOf(isBoss?'boss':isMini?'miniboss':t),em=fi>=0&&this.realTex?.('mc86_faces')&&this.add.image?this.add.image(0,-chh*.1,'mc86_faces',fi).setDisplaySize(cw*.86,cw*.86):this.add.text(0,-chh*.1,isBoss?'👑':isMini?'💀':(o.emoji||'✨'),{fontSize:Math.round(cw*.42)+'px'}).setOrigin(.5);   /* v8.2.24 ใบ 86 ภาพหน้าการ์ด (ไม่มีภาพ = อีโมจิเดิม) */
       const nm=this.add.text(0,chh*.2,isBoss?'Boss':isMini?'Miniboss':(o.name||''),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:(cw<56?7:8)+'px',color:'#ffffff',align:'center',wordWrap:{width:cw-6},lineSpacing:-2}).setOrigin(.5,0);
-      const parts=[g,num,em,nm]; const rar=lab&&lab.rarity,rfIdx=rar==='weird'?0:rar==='rare'?1:rar==='mythic'?2:-1; if(rfIdx>=0){ if(this.realTex?.('cs105_rarity_frames')&&this.add.image){ parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188)); } else { const rc=rfIdx===2?0xffe066:rfIdx===1?0x5cd6ff:0xc98cff,rg=this.add.graphics(); rg.lineStyle(3,rc,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); parts.push(rg); } } if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
+      const parts=[g,num,em,nm]; const rar=lab&&lab.rarity,rm=rar&&rar!=='common'&&typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[rar],rfIdx=rar==='epic'?0:(rar==='legend'||rar==='mythic')?2:-1; if(rm){ if(rfIdx>=0&&this.realTex?.('cs105_rarity_frames')&&this.add.image)parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188)); if(rfIdx<0||rar==='mythic'||!this.realTex?.('cs105_rarity_frames')){ const rg=this.add.graphics(); rg.lineStyle(rar==='mythic'?4:3,rm.bar,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); parts.push(rg); } }   /* v8.3.83 กรอบเทียร์: อาร์ต cs105 ม่วง=Epic ทอง=Legend/Mythic (Mythic เพิ่มเส้นชมพู) · Rare วาดเส้นเหลือง */ if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
       if(!isMini&&t&&!lab&&!log[t]){ const nw=this.add.text(cw/2-2,-chh/2+2,'NEW',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#ffffff',backgroundColor:'#ff4d8f',padding:{x:2,y:1}}).setOrigin(1,0); parts.push(nw); }
       parts.forEach(q=>q.setVisible(false)); c.add(parts); c._face=parts; c._sig=sig; };
     const cards=[]; for(let i=0;i<n;i++){ const c=mk(i); c.x=W/2+(i-n/2)*1.5; c.y=cy-i*1.5; face(c,i); cards.push(c); }
@@ -19819,12 +19783,11 @@ class Game extends Phaser.Scene {
   c1SideDeckC1(i){const own=C1_SIDE_EVENTS.filter(e=>e.home===i),past=Phaser.Utils.Array.Shuffle(C1_SIDE_EVENTS.filter(e=>e.home<i));return own.concat(past).slice(0,2);}   /* v8.3.12 ของด่านนี้ 1 + ที่เคยเจอ 1 */
   /* v8.3.10 เจ้าของ: แจกไพ่ก่อนด่าน C1 แบบใหม่ = บอกเฉย ๆ ว่าแต่ละเวฟเจออะไร (ไม่มี Reroll) · ภารกิจแทรกโผล่ในเวฟ 2 และ 4 */
   /* v8.3.12 เจ้าของ: การ์ดก่อนด่าน = ชื่อสถานการณ์ของแต่ละเวฟ + ภารกิจรองที่มีในแมพ (ไม่มี Reroll) */
-  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const sits=C1_SITUATIONS[i]||[],labels={},waves={},slots=[],d=this._c1Combat;
+  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const labels={},waves={},slots=[],d=this._c1Combat;
     if(d)d.waveSits={};
-    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const base=sits[k++],sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):base;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
+    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):null;k++;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
     const side=(this._c1Combat?.deck||[]).map(e=>e.name);
     return {waves,slots,lead:null,plan:true,preview:true,labels,side};}
-  c1SituationFor(w){const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;const order=[];for(let k=0;k<(st.waves||5);k++)if(k!==st.miniAt)order.push(k);return (C1_SITUATIONS[this.stageIndex]||[])[order.indexOf(w)]||null;}
   chapterCombatPhase(){
     if(this.waveIndex===0)return 'warm';
     if(this.waveIndex===1)return 'pressure';
@@ -19888,25 +19851,24 @@ class Game extends Phaser.Scene {
     return pick[Math.floor(Math.random()*pick.length)];
   }
   /* v8.3.12 เจ้าของ: ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ · เริ่มหลังต้นเวฟ 2 วิ (เวฟ 4 รอช่วงพักจบ) · ทำเป้าได้ = EXP burst */
+  /* v8.3.83 เจ้าของ 3 ธ.ค.: ทุกเวฟสุ่มจากกองเดียว SIT_POOL · เลือกเทียร์ตามน้ำหนัก (C1 Epic+ ×SIT_C1_HIGH_MUL) แล้วสุ่มใบในเทียร์ (ท่าประจำด่าน ×SIT_STAGE_THEME_MUL) · C1-1 เวฟแรก = Ambush สอนเล่น */
+  sitAvail(si,seen){ return SIT_POOL.filter(s=>!seen.includes(s.id)&&(!s.only||s.only.includes(si))); }
   rollCombatSituation(d,w){
-    const base=this.c1SituationFor(w);
-    if(!base)return null;
-    if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return base;
-    const si=this.stageIndex||0;
-    // Keep C1-1 Wave 0 signature intro guaranteed; on other waves 60% roll from rarity-weighted SIT_POOL
-    if((si===0&&w===0)||Math.random()<.4)return base;
-    const seen=d?.sitSeen||[];
-    const avail=SIT_POOL.filter(s=>(s.minStage||0)<=si&&!seen.includes(s.id)&&(si>=5||(s.rarity||'common')==='common'));
-    if(!avail.length)return base;
-    const buckets={};
-    for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
-    const W=typeof SIT_RARITY_WEIGHT!=='undefined'?SIT_RARITY_WEIGHT:{common:68,weird:18,rare:10,mythic:4};
-    let tot=0;
-    for(const r of Object.keys(buckets))tot+=(W[r]||10);
-    let roll=Math.random()*tot,pickedR='common';
-    for(const r of Object.keys(buckets)){roll-=(W[r]||10);if(roll<=0){pickedR=r;break;}}
-    const list=buckets[pickedR]||avail;
-    const chosen=list[Math.floor(Math.random()*list.length)];
+    const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;
+    if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null;
+    const si=this.stageIndex||0,seen=d?.sitSeen||[];
+    let chosen=si===0&&w===0?SIT_POOL.find(s=>s.id===SIT_FIRST_ID):null;
+    if(!chosen){
+      let avail=this.sitAvail(si,seen);if(!avail.length)avail=this.sitAvail(si,[]);if(!avail.length)return null;
+      const buckets={};for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
+      const W=SIT_RARITY_WEIGHT,hi=si<5?SIT_C1_HIGH_MUL:1,tw=r=>(W[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1);
+      let tot=0;for(const r of Object.keys(buckets))tot+=tw(r);
+      let roll=Math.random()*tot,pickedR=Object.keys(buckets)[0];
+      for(const r of Object.keys(buckets)){roll-=tw(r);if(roll<=0){pickedR=r;break;}}
+      const list=buckets[pickedR],theme=SIT_STAGE_THEME[si]||[],cw=list.map(s=>theme.includes(s.pattern)?SIT_STAGE_THEME_MUL:1);
+      let r2=Math.random()*cw.reduce((a,b)=>a+b,0),k=0;for(;k<list.length-1;k++){r2-=cw[k];if(r2<=0)break;}
+      chosen=list[k];
+    }
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
@@ -20174,20 +20136,20 @@ class Game extends Phaser.Scene {
     const pat=S.def.pattern,rar=S.def.rarity||'common',si=this.stageIndex||0;
     const dropBox=(tier)=>{ if(!this.spawnLoot)return; this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,tier); if(g){ if(tier>=3&&g.lootTier!=='legend')g.lootTier='epic'; this.lootHold?.(g,1800); } }finally{ this._lootMinRare=false; } };
     const addCur=(id,n)=>{ if(typeof Save!=='undefined')Save.addCurrency?.(id,n); const rc=this._runCurrency||(this._runCurrency={}); rc[id]=(rc[id]||0)+n; };
-    if(rar==='rare'){
+    if(rar==='epic'){   /* v8.3.83 Epic = แจ็กพอต Rare เดิม · Legend/Mythic = แจ็กพอต Mythic เดิม */
       if(pat==='Golden Caravan'||pat==='Elite Triumvirate'){ dropBox(2); this.floatText?.(P.x,P.y-106,'💎 Rare+ Gear box!',0x8fe6ff); }
       else if(pat==='Blessing Circle'){ addCur('transmute',1); this.floatText?.(P.x,P.y-106,'💎 +1 Twist Cream!',0x8fe6ff); }
       else if(pat==='Secret Ingredient'){ addCur('berryjam',1); addCur('honeydrop',1); this.floatText?.(P.x,P.y-106,'💎 Rare Ingredients collected!',0x8fe6ff); }
       else if(pat==='Rift Tear'){ addCur('recipeink',1); this.hmSplinters?.(5); this.floatText?.(P.x,P.y-106,'💎 Rift sealed · +1 Recipe Ink!',0xc98cff); }
-    }else if(rar==='mythic'){
-      this.screenFlash?.(0xffe066,.26,300);
+    }else if(rar==='legend'||rar==='mythic'){
+      this.screenFlash?.(rar==='mythic'?0xff5d8f:0xff8f3a,.26,300);
       dropBox(3);
       if(pat==='Secret Feast'){ addCur('berryjam',1); addCur('honeydrop',1); if(P.maxhp)P.hp=Math.min(P.maxhp,(P.hp||0)+Math.round(P.maxhp*.35)); }
       else if(pat==='Rainbow Stampede'){ this.spawnSugarCoins?.(30+si*3,P); }
       else if(pat==='Rift Overdrive'){ addCur('recipeink',3); }
       else if(pat==='Vault Guard'){ addCur('transmute',2); this.spawnSugarCoins?.(24+si*2,P); }
       else if(pat==='Starfall'){ this.spawnSugarCoins?.(25+si*2,P); const x2=Math.max(6,Math.round(storyXpNext(this.level||1)*C1_SIT_XP)); this.dropOrb?.(P.x,P.y-40,x2); }
-      this.floatText?.(P.x,P.y-112,'🌟 MYTHIC JACKPOT · Epic Gear!',0xffe066);
+      this.floatText?.(P.x,P.y-112,rar==='mythic'?'🌟 MYTHIC JACKPOT · Epic Gear!':'🔥 LEGEND JACKPOT · Epic Gear!',rar==='mythic'?0xff5d8f:0xff8f3a);
     }
   }
   clearSituationMechanics(d,S){

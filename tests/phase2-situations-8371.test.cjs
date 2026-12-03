@@ -31,7 +31,7 @@ vm.runInContext(
   consts.replace(/^const /gm, 'var ') +
   '\nfunction inMapPt(x,y,m=80){const L=WORLD/2-m;return[Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];}' +
   '\nclass G{\n' +
-  ['c1SituationFor', 'rollCombatSituation', 'chapterCombatFormation', 'initSituationMechanics', 'tickSituationMechanics', 'clearSituationMechanics', 'endChapterSituation'].map(method).join('\n') +
+  ['sitAvail', 'rollCombatSituation', 'chapterCombatFormation', 'initSituationMechanics', 'tickSituationMechanics', 'clearSituationMechanics', 'endChapterSituation'].map(method).join('\n') +
   '\n}\nthis.G=G;',
   ctx
 );
@@ -39,11 +39,12 @@ vm.runInContext(
 const { SIT_POOL, SIT_RARITY_WEIGHT, SIT_RARITY_META, C1_SIT_EMOJI } = ctx;
 
 // 1) Verify pool counts: 15 Common + 5 Weird
+// v8.3.83: one deck, 5 item tiers (old Weird -> Rare)
 const commons = SIT_POOL.filter(s => s.rarity === 'common');
-const weirds = SIT_POOL.filter(s => s.rarity === 'weird');
-assert.equal(commons.length, 15, '15 Common combat situations');
-assert.equal(weirds.length, 5, '5 Weird combat situations');
-assert.deepEqual({ ...SIT_RARITY_WEIGHT }, { common: 68, weird: 18, rare: 10, mythic: 4 }, 'Rarity weights match design');
+const weirds = SIT_POOL.filter(s => ['hot_potato','syrup_floor','giant_tiny','red_light','pinata_parade'].includes(s.id));
+assert.equal(commons.length, 24, '24 Common combat situations');
+assert(weirds.length === 5 && weirds.every(s => s.rarity === 'rare'), 'old Weird situations are Rare now');
+assert.deepEqual({ ...SIT_RARITY_WEIGHT }, { common: 60, rare: 25, epic: 10, legend: 4, mythic: 1 }, 'Rarity weights match design');
 
 // 2) Every situation has unique id, English name/hint, valid goal, emoji, and non-empty formation
 const g = new ctx.G();
@@ -52,15 +53,16 @@ for (const sit of SIT_POOL) {
   assert(!ids.has(sit.id), 'unique id: ' + sit.id);
   ids.add(sit.id);
   assert(sit.hint.length > 15 && !/[\u0E00-\u0E7F]/.test(sit.name + sit.hint), 'English name & hint: ' + sit.name);
-  assert(['pack', 'leader', 'dodge', 'collect'].includes(sit.goal), 'valid goal: ' + sit.goal);
+  assert(['pack', 'leader', 'dodge', 'collect', 'lure'].includes(sit.goal), 'valid goal: ' + sit.goal);
   assert(C1_SIT_EMOJI[sit.pattern], 'emoji defined for ' + sit.pattern);
+  if (sit.goal === 'lure') continue;
   const pts = g.chapterCombatFormation(sit.pattern, sit.pattern === 'Giant & Tiny' ? 7 : 6, 260);
   assert(pts.length >= 4, 'formation produces points for ' + sit.pattern);
 }
 
 // 3) C1-1 Wave 0 always keeps signature Tunnel Ambush; later stages roll from SIT_POOL with rarity weights & non-repeat
 g.stageIndex = 0;
-assert.equal(g.rollCombatSituation({}, 0).name, 'Tunnel Ambush', 'C1-1 Wave 0 keeps signature intro');
+assert.equal(g.rollCombatSituation({}, 0).id, 'ambush', 'C1-1 Wave 0 keeps signature intro');
 g.stageIndex = 5;
 const seenRarities = new Set();
 const dRoll = { sitSeen: [] };
@@ -68,7 +70,7 @@ for (let k = 0; k < 80; k++) {
   const r = g.rollCombatSituation(dRoll, 1);
   if (r && r.rarity) seenRarities.add(r.rarity);
 }
-assert(seenRarities.has('common') && seenRarities.has('weird'), 'Rarity weight roll picks both common and weird situations');
+assert(seenRarities.has('common') && seenRarities.has('rare'), 'Rarity weight roll picks both common and rare situations');
 assert(dRoll.sitSeen.length <= 6 && dRoll.sitSeen.length > 0, 'Recent situation history tracked for non-repeat');
 
 // 4) Weird mechanics behavioral tests: Hot Potato pass & boom, Red Light freeze, Syrup Floor slow, Weird reward bonus
@@ -87,7 +89,7 @@ g.enemies = { children: { iterate: fn => { for (const [f] of hpSit.marks) fn(f);
 
 // 4a) Hot Potato
 const foe1 = { active: true, x: 30, y: 0, _c1SpawnId: 1 };
-const hpSit = { def: SIT_POOL.find(s => s.id === 'hot_potato'), state: 'active', marks: new Map([[foe1, 1]]), left: 15, meta: SIT_RARITY_META.weird };
+const hpSit = { def: SIT_POOL.find(s => s.id === 'hot_potato'), state: 'active', marks: new Map([[foe1, 1]]), left: 15, meta: SIT_RARITY_META.rare };
 g.initSituationMechanics({}, hpSit);
 assert.equal(hpSit.mech.holder, 'player', 'Hot Potato starts on player');
 g.tickSituationMechanics({}, hpSit, 0.1);

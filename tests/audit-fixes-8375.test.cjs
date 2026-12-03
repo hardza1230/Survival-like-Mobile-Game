@@ -39,7 +39,7 @@ assert.equal(g2.endgameDepth(), 20, 'Delve depth feeds into endgameDepth()');
 
 // 3 & 4) Pre-stage mission cards sync with waveSits & draw cs105_rarity_frames
 assert(src.includes('if(d)d.waveSits={};') && src.includes('const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);'), 'c1PreviewDeal pre-rolls waveSits consumed by startChapterSituationWave');
-assert(src.includes("parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188))"), 'Pre-stage mission cards draw cs105_rarity_frames for Weird/Rare/Mythic');
+assert(src.includes("parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188))"), 'Pre-stage mission cards draw cs105_rarity_frames (v8.3.83: Epic/Legend/Mythic)');
 
 // 5) _menuScrollbar & _shellG reset and active-guarded
 assert(src.includes('this._menuScrollbar=null; this._shellG=null;'), 'create() resets _menuScrollbar and _shellG');

@@ -312,7 +312,7 @@
       const num=this.add.text(-cw/2+5,-chh/2+3,String(w+1),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:'#d8cce0'}).setOrigin(0,0);
       const fi=MC86_ORDER.indexOf(isBoss?'boss':isMini?'miniboss':t),em=fi>=0&&this.realTex?.('mc86_faces')&&this.add.image?this.add.image(0,-chh*.1,'mc86_faces',fi).setDisplaySize(cw*.86,cw*.86):this.add.text(0,-chh*.1,isBoss?'👑':isMini?'💀':(o.emoji||'✨'),{fontSize:Math.round(cw*.42)+'px'}).setOrigin(.5);   /* v8.2.24 ใบ 86 ภาพหน้าการ์ด (ไม่มีภาพ = อีโมจิเดิม) */
       const nm=this.add.text(0,chh*.2,isBoss?'Boss':isMini?'Miniboss':(o.name||''),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:(cw<56?7:8)+'px',color:'#ffffff',align:'center',wordWrap:{width:cw-6},lineSpacing:-2}).setOrigin(.5,0);
-      const parts=[g,num,em,nm]; const rar=lab&&lab.rarity,rfIdx=rar==='weird'?0:rar==='rare'?1:rar==='mythic'?2:-1; if(rfIdx>=0){ if(this.realTex?.('cs105_rarity_frames')&&this.add.image){ parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188)); } else { const rc=rfIdx===2?0xffe066:rfIdx===1?0x5cd6ff:0xc98cff,rg=this.add.graphics(); rg.lineStyle(3,rc,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); parts.push(rg); } } if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
+      const parts=[g,num,em,nm]; const rar=lab&&lab.rarity,rm=rar&&rar!=='common'&&typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[rar],rfIdx=rar==='epic'?0:(rar==='legend'||rar==='mythic')?2:-1; if(rm){ if(rfIdx>=0&&this.realTex?.('cs105_rarity_frames')&&this.add.image)parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188)); if(rfIdx<0||rar==='mythic'||!this.realTex?.('cs105_rarity_frames')){ const rg=this.add.graphics(); rg.lineStyle(rar==='mythic'?4:3,rm.bar,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); parts.push(rg); } }   /* v8.3.83 กรอบเทียร์: อาร์ต cs105 ม่วง=Epic ทอง=Legend/Mythic (Mythic เพิ่มเส้นชมพู) · Rare วาดเส้นเหลือง */ if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
       if(!isMini&&t&&!lab&&!log[t]){ const nw=this.add.text(cw/2-2,-chh/2+2,'NEW',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#ffffff',backgroundColor:'#ff4d8f',padding:{x:2,y:1}}).setOrigin(1,0); parts.push(nw); }
       parts.forEach(q=>q.setVisible(false)); c.add(parts); c._face=parts; c._sig=sig; };
     const cards=[]; for(let i=0;i<n;i++){ const c=mk(i); c.x=W/2+(i-n/2)*1.5; c.y=cy-i*1.5; face(c,i); cards.push(c); }
@@ -1305,12 +1305,11 @@
   c1SideDeckC1(i){const own=C1_SIDE_EVENTS.filter(e=>e.home===i),past=Phaser.Utils.Array.Shuffle(C1_SIDE_EVENTS.filter(e=>e.home<i));return own.concat(past).slice(0,2);}   /* v8.3.12 ของด่านนี้ 1 + ที่เคยเจอ 1 */
   /* v8.3.10 เจ้าของ: แจกไพ่ก่อนด่าน C1 แบบใหม่ = บอกเฉย ๆ ว่าแต่ละเวฟเจออะไร (ไม่มี Reroll) · ภารกิจแทรกโผล่ในเวฟ 2 และ 4 */
   /* v8.3.12 เจ้าของ: การ์ดก่อนด่าน = ชื่อสถานการณ์ของแต่ละเวฟ + ภารกิจรองที่มีในแมพ (ไม่มี Reroll) */
-  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const sits=C1_SITUATIONS[i]||[],labels={},waves={},slots=[],d=this._c1Combat;
+  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const labels={},waves={},slots=[],d=this._c1Combat;
     if(d)d.waveSits={};
-    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const base=sits[k++],sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):base;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
+    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):null;k++;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
     const side=(this._c1Combat?.deck||[]).map(e=>e.name);
     return {waves,slots,lead:null,plan:true,preview:true,labels,side};}
-  c1SituationFor(w){const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;const order=[];for(let k=0;k<(st.waves||5);k++)if(k!==st.miniAt)order.push(k);return (C1_SITUATIONS[this.stageIndex]||[])[order.indexOf(w)]||null;}
   chapterCombatPhase(){
     if(this.waveIndex===0)return 'warm';
     if(this.waveIndex===1)return 'pressure';
@@ -1374,25 +1373,24 @@
     return pick[Math.floor(Math.random()*pick.length)];
   }
   /* v8.3.12 เจ้าของ: ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ · เริ่มหลังต้นเวฟ 2 วิ (เวฟ 4 รอช่วงพักจบ) · ทำเป้าได้ = EXP burst */
+  /* v8.3.83 เจ้าของ 3 ธ.ค.: ทุกเวฟสุ่มจากกองเดียว SIT_POOL · เลือกเทียร์ตามน้ำหนัก (C1 Epic+ ×SIT_C1_HIGH_MUL) แล้วสุ่มใบในเทียร์ (ท่าประจำด่าน ×SIT_STAGE_THEME_MUL) · C1-1 เวฟแรก = Ambush สอนเล่น */
+  sitAvail(si,seen){ return SIT_POOL.filter(s=>!seen.includes(s.id)&&(!s.only||s.only.includes(si))); }
   rollCombatSituation(d,w){
-    const base=this.c1SituationFor(w);
-    if(!base)return null;
-    if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return base;
-    const si=this.stageIndex||0;
-    // Keep C1-1 Wave 0 signature intro guaranteed; on other waves 60% roll from rarity-weighted SIT_POOL
-    if((si===0&&w===0)||Math.random()<.4)return base;
-    const seen=d?.sitSeen||[];
-    const avail=SIT_POOL.filter(s=>(s.minStage||0)<=si&&!seen.includes(s.id)&&(si>=5||(s.rarity||'common')==='common'));
-    if(!avail.length)return base;
-    const buckets={};
-    for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
-    const W=typeof SIT_RARITY_WEIGHT!=='undefined'?SIT_RARITY_WEIGHT:{common:68,weird:18,rare:10,mythic:4};
-    let tot=0;
-    for(const r of Object.keys(buckets))tot+=(W[r]||10);
-    let roll=Math.random()*tot,pickedR='common';
-    for(const r of Object.keys(buckets)){roll-=(W[r]||10);if(roll<=0){pickedR=r;break;}}
-    const list=buckets[pickedR]||avail;
-    const chosen=list[Math.floor(Math.random()*list.length)];
+    const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;
+    if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null;
+    const si=this.stageIndex||0,seen=d?.sitSeen||[];
+    let chosen=si===0&&w===0?SIT_POOL.find(s=>s.id===SIT_FIRST_ID):null;
+    if(!chosen){
+      let avail=this.sitAvail(si,seen);if(!avail.length)avail=this.sitAvail(si,[]);if(!avail.length)return null;
+      const buckets={};for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
+      const W=SIT_RARITY_WEIGHT,hi=si<5?SIT_C1_HIGH_MUL:1,tw=r=>(W[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1);
+      let tot=0;for(const r of Object.keys(buckets))tot+=tw(r);
+      let roll=Math.random()*tot,pickedR=Object.keys(buckets)[0];
+      for(const r of Object.keys(buckets)){roll-=tw(r);if(roll<=0){pickedR=r;break;}}
+      const list=buckets[pickedR],theme=SIT_STAGE_THEME[si]||[],cw=list.map(s=>theme.includes(s.pattern)?SIT_STAGE_THEME_MUL:1);
+      let r2=Math.random()*cw.reduce((a,b)=>a+b,0),k=0;for(;k<list.length-1;k++){r2-=cw[k];if(r2<=0)break;}
+      chosen=list[k];
+    }
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
@@ -1660,20 +1658,20 @@
     const pat=S.def.pattern,rar=S.def.rarity||'common',si=this.stageIndex||0;
     const dropBox=(tier)=>{ if(!this.spawnLoot)return; this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,tier); if(g){ if(tier>=3&&g.lootTier!=='legend')g.lootTier='epic'; this.lootHold?.(g,1800); } }finally{ this._lootMinRare=false; } };
     const addCur=(id,n)=>{ if(typeof Save!=='undefined')Save.addCurrency?.(id,n); const rc=this._runCurrency||(this._runCurrency={}); rc[id]=(rc[id]||0)+n; };
-    if(rar==='rare'){
+    if(rar==='epic'){   /* v8.3.83 Epic = แจ็กพอต Rare เดิม · Legend/Mythic = แจ็กพอต Mythic เดิม */
       if(pat==='Golden Caravan'||pat==='Elite Triumvirate'){ dropBox(2); this.floatText?.(P.x,P.y-106,'💎 Rare+ Gear box!',0x8fe6ff); }
       else if(pat==='Blessing Circle'){ addCur('transmute',1); this.floatText?.(P.x,P.y-106,'💎 +1 Twist Cream!',0x8fe6ff); }
       else if(pat==='Secret Ingredient'){ addCur('berryjam',1); addCur('honeydrop',1); this.floatText?.(P.x,P.y-106,'💎 Rare Ingredients collected!',0x8fe6ff); }
       else if(pat==='Rift Tear'){ addCur('recipeink',1); this.hmSplinters?.(5); this.floatText?.(P.x,P.y-106,'💎 Rift sealed · +1 Recipe Ink!',0xc98cff); }
-    }else if(rar==='mythic'){
-      this.screenFlash?.(0xffe066,.26,300);
+    }else if(rar==='legend'||rar==='mythic'){
+      this.screenFlash?.(rar==='mythic'?0xff5d8f:0xff8f3a,.26,300);
       dropBox(3);
       if(pat==='Secret Feast'){ addCur('berryjam',1); addCur('honeydrop',1); if(P.maxhp)P.hp=Math.min(P.maxhp,(P.hp||0)+Math.round(P.maxhp*.35)); }
       else if(pat==='Rainbow Stampede'){ this.spawnSugarCoins?.(30+si*3,P); }
       else if(pat==='Rift Overdrive'){ addCur('recipeink',3); }
       else if(pat==='Vault Guard'){ addCur('transmute',2); this.spawnSugarCoins?.(24+si*2,P); }
       else if(pat==='Starfall'){ this.spawnSugarCoins?.(25+si*2,P); const x2=Math.max(6,Math.round(storyXpNext(this.level||1)*C1_SIT_XP)); this.dropOrb?.(P.x,P.y-40,x2); }
-      this.floatText?.(P.x,P.y-112,'🌟 MYTHIC JACKPOT · Epic Gear!',0xffe066);
+      this.floatText?.(P.x,P.y-112,rar==='mythic'?'🌟 MYTHIC JACKPOT · Epic Gear!':'🔥 LEGEND JACKPOT · Epic Gear!',rar==='mythic'?0xff5d8f:0xff8f3a);
     }
   }
   clearSituationMechanics(d,S){

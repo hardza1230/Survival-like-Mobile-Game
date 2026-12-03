@@ -31,7 +31,7 @@ vm.runInContext(
   consts.replace(/^const /gm, 'var ') +
   '\nfunction inMapPt(x,y,m=80){const L=WORLD/2-m;return[Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];}' +
   '\nclass G{\n' +
-  ['c1SituationFor', 'rollCombatSituation', 'chapterCombatFormation', 'initSituationMechanics', 'tickSituationMechanics', 'clearSituationMechanics', 'endChapterSituation', 'awardSituationJackpot', 'c1SitArrowTarget'].map(method).join('\n') +
+  ['sitAvail', 'rollCombatSituation', 'chapterCombatFormation', 'initSituationMechanics', 'tickSituationMechanics', 'clearSituationMechanics', 'endChapterSituation', 'awardSituationJackpot', 'c1SitArrowTarget'].map(method).join('\n') +
   '\n}\nthis.G=G;',
   ctx
 );
@@ -39,14 +39,16 @@ vm.runInContext(
 const { SIT_POOL, SIT_RARITY_META, C1_SIT_EMOJI } = ctx;
 
 // 1) Full 30-situation pool: 15 Common + 5 Weird + 5 Rare + 5 Mythic
-assert.equal(SIT_POOL.length, 30, 'Total 30 new Combat Situations in SIT_POOL');
-assert.equal(SIT_POOL.filter(s => s.rarity === 'common').length, 15, '15 Common');
-assert.equal(SIT_POOL.filter(s => s.rarity === 'weird').length, 5, '5 Weird');
-assert.equal(SIT_POOL.filter(s => s.rarity === 'rare').length, 5, '5 Rare');
-assert.equal(SIT_POOL.filter(s => s.rarity === 'mythic').length, 5, '5 Very Rare / Mythic');
+// v8.3.83: one deck of 46 cards in 5 item tiers
+assert.equal(SIT_POOL.length, 46, '46 Combat Situations in one deck');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'common').length, 24, '24 Common');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'rare').length, 12, '12 Rare');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'epic').length, 5, '5 Epic');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'legend').length, 3, '3 Legend');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'mythic').length, 2, '2 Mythic');
 
 const g = new ctx.G();
-for (const sit of SIT_POOL.filter(s => s.rarity === 'rare' || s.rarity === 'mythic')) {
+for (const sit of SIT_POOL.filter(s => ['epic','legend','mythic'].includes(s.rarity))) {
   assert(C1_SIT_EMOJI[sit.pattern], 'emoji exists for ' + sit.pattern);
   const pts = g.chapterCombatFormation(sit.pattern, sit.pattern === 'Elite Triumvirate' ? 3 : 6, 260);
   assert(pts.length >= 3, 'formation works for ' + sit.pattern);
@@ -56,11 +58,11 @@ for (const sit of SIT_POOL.filter(s => s.rarity === 'rare' || s.rarity === 'myth
 g.stageIndex = 10;
 const seenR = new Set();
 const dRoll = { sitSeen: [] };
-for (let k = 0; k < 400; k++) {
+for (let k = 0; k < 4000; k++) {
   const r = g.rollCombatSituation(dRoll, 1);
   if (r?.rarity) seenR.add(r.rarity);
 }
-for (const r of ['common', 'weird', 'rare', 'mythic']) {
+for (const r of ['common', 'rare', 'epic', 'legend', 'mythic']) {
   assert(seenR.has(r), 'Rarity roll produces ' + r);
 }
 
@@ -86,7 +88,7 @@ g.lootHold = () => {};
 g.level = 1;
 
 const starDef = SIT_POOL.find(s => s.id === 'starfall');
-const starSit = { def: starDef, state: 'active', marks: new Map(), left: 18, meta: SIT_RARITY_META.mythic };
+const starSit = { def: starDef, state: 'active', marks: new Map(), left: 18, meta: SIT_RARITY_META.legend };
 g.initSituationMechanics({}, starSit);
 assert.equal(starSit.mech.total, 5, 'Starfall spawns 5 star ingredients');
 g._c1Combat = { sit: starSit };
@@ -113,7 +115,7 @@ assert(orbs.reduce((a, b) => a + b, 0) >= 120, 'Mythic Starfall awards massive E
 let splinters = 0;
 g.hmSplinters = n => { splinters += n; };
 g._runCurrency = {};
-const riftSit = { def: SIT_POOL.find(s => s.id === 'rift_tear'), state: 'active', marks: new Map(), left: 10, meta: SIT_RARITY_META.rare };
+const riftSit = { def: SIT_POOL.find(s => s.id === 'rift_tear'), state: 'active', marks: new Map(), left: 10, meta: SIT_RARITY_META.epic };
 g.awardSituationJackpot(riftSit, g.player);
 assert.equal(g._runCurrency.recipeink, 1, 'Rift Tear awards Recipe Ink');
 assert.equal(splinters, 5, 'Rift Tear awards Hunger Splinters');

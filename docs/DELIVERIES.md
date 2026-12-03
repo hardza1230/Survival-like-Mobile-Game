@@ -1,21 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.82 — Story replays play like the first time
+# Latest delivery: v8.3.83 — One Combat Situation deck with item tiers
+
+- Owner (3 Dec): every Combat Situation sits in one deck and can roll in any Story stage, with tiers like items. Before: 60 fixed stage situations (40% per wave, own stage only), C1 locked to Common, many pool cards gated by `minStage`.
+- The 60-entry stage pile (`C1_SITUATIONS`) is folded into 16 cards (one per pattern: Ambush, Fortress, Barrage, Stampede, Pincer, Commander, Hazard Shift, Hunter Pack, Last Stand = Common; Spore Bloom, Splitters, Elite Duo, Sniper Nest, Shield Carrier, Shrinking Arena, Root Lure = Rare). `SIT_POOL` = 46 cards.
+- Tiers Common/Rare/Epic/Legend/Mythic, weights 60/25/10/4/1 (`SIT_RARITY_WEIGHT`). Old Weird → Rare, old Rare → Epic, old Mythic → Legend ×3 (Rainbow Stampede, Dimensional Overdrive, Starfall) + Mythic ×2 (Secret Feast, Crown Vault Guard). Bonus Sugar 0/12/22/40/60, EXP ×1/1.25/1.5/2/2.5. Epic keeps the old Rare jackpots; Legend/Mythic keep the old Mythic jackpot.
+- Chapter 1 now rolls every tier, Epic and above at half weight (`SIT_C1_HIGH_MUL`). Each stage's own patterns (`SIT_STAGE_THEME`) weigh ×2 inside their tier. `minStage` removed; Root Lure stays in the 4 stages with crown-root stones. C1-1 wave 1 still teaches Ambush. Delve Floor 10+ doubles Legend and Mythic.
+- Preview card frames use tier colours drawn in code (the old cs105 frame art only has the 3 old colours).
+- Test: `scripts/check-sit-deck-8383.mjs`; phase2/phase3/c1-situations tests updated. Headless probe ran all 46 cards in C1-1: 0 errors.
+
+# Previous delivery: v8.3.82 — Story replays play like the first time
 
 - Owner (3 Dec): replays of cleared Story stages (C1–C3) used the old survival rules from v6.0.31 — fill a kill meter, Bounty missions every 50–70s, miniboss at half, boss when full — made when missions were the main goal. Missions are side missions now, so replays use the same Continuous Combat as a first clear.
 - Replay = first play: waves with Combat Situations, side missions on the map, miniboss, boss twists, Gold Wave, wave-based rewards (no more fixed 200 Sugar budget). Run Trait unchanged.
 - Kept from old replays: side missions run their full version (not halved: e.g. Hunger’s Mouth 90s with Hand of the Hunger, Frozen Pantry 100s with refreeze) via `_storyReplay`; random events (Treasure Room / Sugar Shrine / Rare Elite / Merchant) every 60–90s (`REPLAY_EV_MIN/MAX`); the pre-boss story panel is skipped.
 - Old meter run (`startReplayRun`) only remains behind `?combat83=0`. Delve unchanged.
 - Test: `scripts/check-story-replay-8382.mjs`; `tests/c1-situations-8312` updated. Headless probe on C1-2/C1-4/C2-2 replays: 0 errors.
-
-# Previous delivery: v8.3.81 — Delve as fun as Story: Situations, Streak, Risk, Shrine, special nodes, Pinnacle Guardian
-
-- Owner's 6-point Delve plan (3 Dec). Delve used to switch off Combat Situations, Gold Waves and Boss Twists (`recipeMode`) — now on:
-  - Combat Situations start at 20/45/70% of the Hunger meter (`DELVE_SIT_AT`), all rarities allowed, Mythic weight ×2 from Floor 10 (`DELVE_MYTHIC_DEPTH`); no side objects or random patterns in Delve.
-  - Boss Twists run on the Delve boss (shallow floors borrow the Chapter 2 set). Gold Wave rolls once per node (5%); Delve mission Sugar ×2 while golden.
-- 🔥 Delve Streak (`Save.data.delveStreak`): +1 per node cleared in a row, +15% per step up to 5 (+75%) to Sugar, Glaze/Icing drop chance and a gear tier-up chance. Dying or leaving a node resets it (`delveLive` flag also catches app kills).
-- Risk Modifiers (Delve panel, toggle 0–3, saved): 💨 Frenzy (foes +25% speed → +30% Sugar & Glaze) · 👥 Twin Elites (elites spawn in pairs → +40% Epic/Legend chance) · 💔 Glass Cannon (−25% HP, +20% damage → +35% Thread & EXP).
-- ⛩️ Delve Shrine: after the Starting Relic, pick 1 of 3 for the node — Support Overdrive (support CD −40%), Chain Detonation (slain foes burst for 35% of their HP), Hyper Reach (+45% range, +20% move).
-- 4 special nodes (rolled from part of the old "normal" range; other room types unchanged): 🔷 Glaze Vein (foes +30% HP · 💎×2 👑×1), ⚔️ Boss Gauntlet (no swarms · 3 champions then the boss · Rare + Epic gear), 🌫️ Deep Delirium (the fog mission re-arms all node long), 🎰 Golden Vault (rare, Floor 6+ · golden foes, Piñata/Caravan situations · Sugar 150+20×floor + 3 gear).
-- ✦ Pinnacle Guardian on every floor divisible by 5 (Pinnacle art, HP ×1.8); Boss Floors 10/20/… keep their own bosses. Each clear: 👑×1 + Epic (Legend from Floor 10) gear; first clear gives a 🏅 badge (count shown in the Delve panel).
-- Test: `scripts/check-delve-plus-8381.mjs` · nightly bots now also play the 4 new rooms.

@@ -7,13 +7,14 @@ const consts=s.slice(s.indexOf('const C1_COMBAT_PATTERNS='),s.indexOf('// v7.9.5
 const ctx={Math,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},STAGES:[{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2}],
   Save:{power:()=>9999},stageRecommendedPower:()=>100};
 vm.createContext(ctx);
-vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','c1SideDeckC1','c1SituationFor','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
-const {C1_SITUATIONS,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
+vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','c1SideDeckC1','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
+const {SIT_POOL,SIT_STAGE_THEME,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
 // every C1 stage: 4 situations (waves 1,2,4,5), valid patterns + goals, readable hint
 const formation=method('chapterCombatFormation');
-assert.equal(C1_SITUATIONS.length,15);   /* v8.3.23 all 15 story stages */
-for(const row of C1_SITUATIONS){assert.equal(row.length,4);for(const x of row){assert(['pack','leader','dodge','lure'].includes(x.goal),x.name);if(x.goal==='lure')continue;assert(x.hint.length>12&&!/[฀-๿]/.test(x.hint+x.name));
-  assert(x.pattern==='Last Stand'||formation.includes("'"+x.pattern+"'"),x.pattern);if(x.goal==='leader')assert(['Commander','Shield Carrier'].includes(x.pattern),x.pattern);if(x.goal==='dodge')assert.equal(x.pattern,'Hazard Shift');}}
+assert.equal(SIT_STAGE_THEME.length,15);   /* v8.3.83 stage pile folded into SIT_POOL; only stage theme weights remain */
+const old=SIT_POOL.filter(x=>SIT_STAGE_THEME.some(r=>r.includes(x.pattern)));assert.equal(old.length,16);
+for(const x of old){assert(['pack','leader','dodge','lure'].includes(x.goal),x.name);if(x.goal==='lure')continue;assert(x.hint.length>12&&!/[฀-๿]/.test(x.hint+x.name));
+  assert(x.pattern==='Last Stand'||formation.includes("'"+x.pattern+"'"),x.pattern);if(x.goal==='leader')assert(['Commander','Shield Carrier'].includes(x.pattern),x.pattern);if(x.goal==='dodge')assert.equal(x.pattern,'Hazard Shift');}
 const g=new ctx.G();g.stageIndex=0;
 // side objects: own stage + 1 met before (C1-1 only its own)
 let deck=g.c1SideDeck(0);assert.equal(JSON.stringify(deck.map(e=>e.name)),'["Hunger Herald"]');
@@ -24,8 +25,6 @@ if(typeof ctx.C2_SIDE_MISSIONS!=='undefined'||/C2_SIDE_MISSIONS/.test(consts)){ 
   let d5=g.c1SideDeck(5);assert.equal(d5[0].mission,'purge');assert.equal(d5.length,2);assert(['hunt','capture'].includes(d5[1].mission)||d5[1].g2);
   for(let i=6;i<15;i++){const dk=g.c1SideDeck(i);assert(dk.every(m=>(m.mission||m.g2)&&m.mission!=='purge'),'Escort only in C2-1');}
   assert.equal(g.c1SideDeck(6)[0].mission,'cleanAir');assert.equal(g.c1SideDeck(7)[0].mission,'creepingRoots');assert.equal(g.c1SideDeck(11)[0].mission,'shakeTrees'); }
-// situation per wave, none on the miniboss wave
-assert.equal(g.c1SituationFor(0).name,'Tunnel Ambush');assert.equal(g.c1SituationFor(2),null);assert.equal(g.c1SituationFor(4).name,'Colony Swarm');
 // Director: identity weight wins on an even field; full field avoids heavy patterns; last 2 never repeat
 Object.assign(g,{maxLive:40,storyLiveCap:()=>40,waveDur:35,waveTimer:30});
 const pick=(st,phase,room,recent=[])=>{g.stageIndex=st;return g.chapterCombatPick({recent},phase,room);};
@@ -53,7 +52,7 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;/.test(src)&&src.includes('  seasonEnvPick(i){')&&src.includes('this.seasonEnvPick?.(i);'),'season environment picked per continuous stage');
   A.ok(src.includes("if(S.def.pattern==='Root Lure'){ const K=!this._stack&&this.v83MissionStart?.('breakRoots');"),'Root Lure starts Lure the Crown Root');
-  A.equal((src.match(/pattern:'Root Lure'/g)||[]).length,4,'Root Lure in 4 stages from C2-5'); }
+  A.ok(src.includes("pattern:'Root Lure',rarity:'rare',goal:'lure',only:[9,10,12,13]"),'Root Lure only where the crown root stones are'); }
 // v8.3.27 Grandma's Golem (Metamorph)
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/G2_DROP_MOB=\.03,G2_SLOTS=3,G2_MAX_INV=12/.test(src),'approved defaults: 3% mob drop, 3 slots, bag 12');
