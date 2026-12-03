@@ -1380,7 +1380,7 @@
     // Keep C1-1 Wave 0 signature intro guaranteed; on other waves 60% roll from rarity-weighted SIT_POOL
     if((si===0&&w===0)||Math.random()<.4)return base;
     const seen=d?.sitSeen||[];
-    const avail=SIT_POOL.filter(s=>(s.minStage||0)<=si&&!seen.includes(s.id));
+    const avail=SIT_POOL.filter(s=>(s.minStage||0)<=si&&!seen.includes(s.id)&&(si>=5||(s.rarity||'common')==='common'));
     if(!avail.length)return base;
     const buckets={};
     for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
@@ -1405,7 +1405,7 @@
       const rm=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[S.def.rarity||'common'])||{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0};
       S.meta=rm;
       const em=(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[S.def.pattern])||'⚔️';
-      this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,3000);
+      if(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil)this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,2200);
       if(S.def.pattern==='Root Lure'){ const K=!this._stack&&this.v83MissionStart?.('breakRoots'); if(K){ S.lure=K; S.left=(MISSION_WAVE_DUR.breakRoots||100); d.delay=Math.max(d.delay||0,8); return; } S.def={...S.def,pattern:'Commander',goal:'leader'}; }   /* v8.3.26 Root Lure = Lure the Crown Root แบบ situation · ภารกิจรองทำอยู่ = ใช้ Commander แทน */
       this.spawnChapterCombatPattern(d,S.def.pattern,Math.max(room,5),S);
       S.total=Math.max(S.total||0,S.marks.size);

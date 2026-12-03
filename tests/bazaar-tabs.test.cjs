@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const src=fs.readFileSync('game.js','utf8');
 function method(n){const a=src.indexOf('\n  '+n+'(');assert(a>0,n);let i=src.indexOf('{',a),d=0;for(;i<src.length;i++){if(src[i]==='{')d++;else if(src[i]==='}'&&--d===0)break;}return src.slice(a+3,i+1);}
-assert(src.includes("bTabs=[['chests','Chests'],['trade','Trade'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']]")&&src.includes("if(id==='wardrobe'){ this.menuScreen='wardrobe';"),'3 tabs after removing Bazaar Shop (v8.3.69); Wardrobe replaces Thread while IAP is off');
-assert(src.includes("TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'trade'}"),'old tab ids map to chests/trade');
+assert(src.includes("bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']]")&&src.includes("if(id==='wardrobe'){ this.menuScreen='wardrobe';"),'2 tabs after moving Trade-in to Equipment (v8.3.77); Wardrobe replaces Thread while IAP is off');
+assert(src.includes("TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'chests',trade:'chests'}"),'old tab ids map to chests');
 assert(method('buildChestShop').includes("id:'sugar',name:'Sugar Chest'"),'Sugar chest in chest tab');
 assert(method('buildChestShop').includes("more '+(pity===1?'open':'opens')+' → guaranteed Legend'"),'gold pity shown');
 // stock: 4 gear, first in weakest slot, 2 materials

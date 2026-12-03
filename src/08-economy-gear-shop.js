@@ -244,10 +244,10 @@ function frRollPart(){ const r=Math.random(), k=r<0.4?'t':r<0.8?'e':'m'; let poo
 /* ---- HUB_GROUPS: รวมปุ่มเมนูย่อยเป็นกลุ่ม ให้หน้า Hub สะอาดขึ้น (rows: [targetScreen,emoji,label,sub]) ---- */
 const HUB_GROUPS = {
   gLoadout:{ title:'🎒 Gear & Power', rows:[
-    ['upgrade','✦','Flavor Weave & Rank','Cores, Rank up & 🏅 Passive tree'],
-    ['gear','◆','Equipment','Equip, compare and dismantle'],
-    ['craft','🧪','Affix Forge','Choose gear and a line, then roll one compatible stat'],
-    ['bazaar','🏪','Mochi Bazaar','Buy · Gamble · Sell for 🍬'],
+    ['upgrade','✦','Flavor Weave & Rank','Cores, Rank up & Rank Rewards'],
+    ['gear','◆','Equipment','Equip, upgrade, merge & trade-in'],
+    ...((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?[]:[['craft','🧪','Affix Forge','Roll one compatible stat']]),
+    ['bazaar','🏪','Mochi Bazaar','Open chests & Wardrobe'],
     ...(GEAR_INBOX_ON?[['gearInbox','📦','Reward Inbox','Overflow loot waiting to be claimed']]:[]) ],
     // v5.48: หน้าเป็นหมวด + ไทล์ 2 คอลัมน์ (tiles: [target,emoji,ชื่อสั้น])
     sections:[ ['POWER',0xffd36e,[['upgrade','✦','Weave & Rank']]],
@@ -687,11 +687,11 @@ function sortAffixesByKind(affs){return affs.slice().sort((a,b)=>(a.line??0)-(b.
 const RARITY_LABEL = { common:{name:'Common',color:'#c7bdd6'}, magic:{name:'Magic',color:'#7fb0ff'}, rare:{name:'Rare',color:'#ffd166'} };
 function baseDefaultRarity(baseTier){ if(baseTier==='start')return 'common'; if(baseTier==='common')return 'magic'; return 'rare'; }
 const CURRENCY = [
-  {key:'transmute',emoji:'🟢',asset:'currency_twist_cream',name:'Twist Cream',desc:'Forge: add or remove a mod · upgrade the mods in rows 1–3'},
+  {key:'transmute',emoji:'🟢',asset:'currency_twist_cream',name:'Twist Cream',desc:'Upgrade gear level & mods'},
   /* v8.1.84 เจ้าของ (League phase 5 · Reforge): อัปเกรดใช้สกุลเงินตามแถว · เพิ่ม/ลบ ใช้ Twist Cream ทุกแถว · Recipe Ink ย้าย mod ไปอีกชิ้น · ยังไม่มีอาร์ตไอคอน → ใช้ภาพกลาง + ย้อมสี */
   /* v8.2.52 เจ้าของ (ECRS · S): Berry Jam + Honey Drop รวมเข้า Twist Cream (CUR_ALIAS) · เซฟเก่าแลก 1 → 2 */
-  {key:'starsugar',emoji:'⭐',asset:'currency_wish_candy',tint:0xc3a6ff,name:'Star Sugar',desc:'Forge: upgrade the mods in rows 4–6'},
-  {key:'recipeink',emoji:'🖋️',asset:'currency_recipe_ink',tint:0x7fd8ff,name:'Recipe Ink',desc:'Forge: move one mod to an empty row on another item'},   // v7.8.88 Spark Sugar/Twist Cream/Wild Jam รวมเป็นตัวเดียว
+  {key:'starsugar',emoji:'⭐',asset:'currency_wish_candy',tint:0xc3a6ff,name:'Star Sugar',desc:'Legacy · converts to Twist Cream'},
+  {key:'recipeink',emoji:'🖋️',asset:'currency_recipe_ink',tint:0x7fd8ff,name:'Recipe Ink',desc:'Legacy · converts to Twist Cream'},   // v7.8.88 Spark Sugar/Twist Cream/Wild Jam รวมเป็นตัวเดียว
 ];   // v8.0.83 Crystal Glaze (divine) เลิกใช้ → เซฟเก่าแลก 1 → 3 Twist Cream (_glazeMig) · ของที่ยังให้ divine = Twist Cream
 const CUR_ALIAS={berryjam:'transmute',honeydrop:'transmute',divine:'transmute',exalt:'transmute',regal:'transmute',annul:'transmute',scour:'transmute',alt:'transmute',chaos:'transmute'};
 function curKey(k){ return CUR_ALIAS[k]||k; }

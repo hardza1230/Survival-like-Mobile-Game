@@ -28,7 +28,7 @@
       if(on&&fromI>=0){ const s1x=icO.scaleX,s1y=icO.scaleY; icO.setScale(s1x*.78,s1y*.78); this.tweens.add({targets:icO,scaleX:s1x,scaleY:s1y,duration:260,delay:90,ease:'Back.easeOut'}); }
       const lbO=fix(this.add.text(cx,y0+NAV_H-(on?15:11),lab,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:(on?12:10)+'px',color:on?'#3a1d08':'#f3dcc0',stroke:on?'#fff3cf':'#1a1024',strokeThickness:on?3:2}).setOrigin(.5)); if(on&&fromI>=0){ lbO.setAlpha(0); this.tweens.add({targets:lbO,alpha:1,duration:200,delay:120}); }
       if(this.navBadge?.(t)){   /* v8.0.75 เจ้าของ: จุดแดงเยอะเกิน → แถบล่างโชว์เฉพาะของที่รับได้ตอนนี้ */ const n0=this.menu.list.length; this.drawBadgeDot(this.menu,cx+sz/2,y0+10); for(let k=n0;k<this.menu.list.length;k++){const o=this.menu.list[k];o._menuBackdrop=true;o._menuFixedY=o.y;} }
-      this._zone(cx-cw/2,y0,cw,NAV_H,()=>{ if(t===s)return; this._navFrom={t:act,at:Date.now()}; { const a=tabs.findIndex(q=>q[0]===act),b=tabs.findIndex(q=>q[0]===t); this._navDir={d:b>a?1:-1,at:Date.now()}; } this._navStack=[]; this._curMenu='hub'; if(t==='chapter')this.selectedChapter=this.selectedChapter||0; this.menuScreen=t; this.buildMenuScreen(); });
+      this._zone(cx-cw/2,y0,cw,NAV_H,()=>{ if(t===s)return; this._navFrom={t:act,at:Date.now()}; { const a=tabs.findIndex(q=>q[0]===act),b=tabs.findIndex(q=>q[0]===t); this._navDir={d:b>a?1:-1,at:Date.now()}; } this._navStack=[]; this._curMenu='hub'; if(t==='chapter')this.selectedChapter=this.selectedChapter||0; const dest=(t==='gLoadout'&&!this._weaveTour&&!(Save.data?.gearTut>=0&&Save.data.gearTut<=4))?'gear':t; this.menuScreen=dest; this.buildMenuScreen(); });
       const z=this.tapZones[this.tapZones.length-1]; z.fixedY=y0; z.tag=t; z.nav=true; }); }
   // v7.9.47 ปุ่มย้อนกลับของมือถือ (Android back / ปัดย้อนกลับในเบราว์เซอร์) · คืน 'exit' เมื่อกดซ้ำที่ Hub ภายใน 2 วิ
   handleBackKey(){ const st=this.state;
@@ -634,8 +634,34 @@
     this.menu.setVisible(true);
   }
   // 🍳 สมุดสูตร — โชว์สูตร (COMBOS) แยกตามตัวละคร · ค้นพบแล้ว (Save.cookbook) / ยังไม่พบ / Signature Recipe ⭐
+  drawUpgradeTabs(active){
+    const w=this.W,y=50+(this._hdrShift?.()||0),bw=Math.min(w-28,360),x0=(w-bw)/2,tw=bw/2,F='NunitoUI, sans-serif';
+    [['gear','⚔ Equipment'],['upgrade','✦ Weave & Rank']].forEach(([id,lbl],i)=>{
+      const tx=x0+i*tw,on=id===active,g=this.add.graphics();
+      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,26,13);
+      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,26,13);
+      this.menu.add(g);
+      this.menu.add(this.add.text(tx+tw/2,y+13,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      if(id==='upgrade'&&this.hasTargetBadge?.('upgrade'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
+      if(id==='gear'&&this.hasTargetBadge?.('gear'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
+      this._zone(tx+2,y,tw-4,26,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this.tapZones[this.tapZones.length-1].tag='upg_tab_'+id;
+    });
+  }
+  drawCodexTabs(active){
+    const w=this.W,y=50+(this._hdrShift?.()||0),bw=Math.min(w-28,390),x0=(w-bw)/2,tabs=[['skills','📖 Recipes'],['bestiary','👾 Bestiary'],['story','📜 Story']],tw=bw/tabs.length,F='NunitoUI, sans-serif';
+    tabs.forEach(([id,lbl],i)=>{
+      const tx=x0+i*tw,on=id===active,g=this.add.graphics();
+      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,24,12);
+      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,24,12);
+      this.menu.add(g);
+      this.menu.add(this.add.text(tx+tw/2,y+12,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'10.5px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      this._zone(tx+2,y,tw-4,24,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this.tapZones[this.tapZones.length-1].tag='codex_tab_'+id;
+    });
+  }
   buildBestiary(){   // v8.0.30 เจ้าของ: 3 ขั้น (พบ/100/1,000 · บอส 1/5/25) · ขั้น 3 = เกร็ด + จุดอ่อน +5% · เรียงตามด่าน · แตะดูรายละเอียด
-    this.menu.removeAll(true); this.tapZones=[]; this._screenBg('📖 Bestiary','screen_bestiary');
+    this.menu.removeAll(true); this.tapZones=[]; this._screenBg('📖 Bestiary','screen_bestiary'); this.drawCodexTabs?.('bestiary');
     const w=this.W,h=this.H,hs=this._hdrShift(),L=BESTIARY.slice().sort((x,y)=>x.ord-y.ord),seen=L.filter(m=>Save.kills(m.id)>0).length,weak=L.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).length;
     const paperAreas=[];const T=(x,y,t,sz,c,st,ox=0,oy=0)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:paperAreas.some(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)?this.menuArtInk(c):c||'#fff'}).setOrigin(ox,oy);this.menu.add(q);return q;};
     T(w/2,48+hs,'Found '+seen+' / '+L.length+' · Weak spots '+weak+' · 💭 '+(Save.data.memories|0)+' Memories',11,'#ffe08a','bold',.5,.5);
@@ -812,7 +838,7 @@
       const tx=bx+bw*0.47; let ly=y+32; Object.keys(d.bonuses).forEach(n=>{ const on=wear>=+n,l=this.add.text(tx,ly,(on?'✅ ':'▫️ ')+d.bonuses[n].desc,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10.5px',color:on?'#8ff0b0':'#cfc3dd',wordWrap:{width:bw*0.5}}).setOrigin(0,0);this.menu.add(l);ly+=l.height+4; });
       y+=ch+8; }); }
   buildSkillArchive(){
-    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Recipe Book','screen_codex');
+    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Recipe Book','screen_codex');this.drawCodexTabs?.('skills');
     const w=this.W,h=this.H,portrait=w<=h;let tab=this._skillArchiveTab||'builds';if(tab==='attack'||tab==='passive'||tab==='weapons')tab='builds';   // v8.0.29 Weapons → Heroes & Builds   // v4.62: สกิล/passive เดิมเลิกใช้แล้ว (character-first)
     const tabY=portrait?82:50,tabH=32,tabGap=6,tabN=5,tabW=Math.min(120,(w-32-tabGap*(tabN-1))/tabN),tabX=w/2-(tabW*tabN+tabGap*(tabN-1))/2;
     const drawTab=(x,label,on,fn,color)=>{const g=this.add.graphics();g.fillStyle(on?this._darken(color,.55):0x292032,0.96);g.fillRoundedRect(x,tabY,tabW,tabH,10);g.lineStyle(1.8,on?color:0x51445f,1);g.strokeRoundedRect(x,tabY,tabW,tabH,10);const t=this.add.text(x+tabW/2,tabY+tabH/2,label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:tabW<72?'8px':tabW<110?'9px':'10px',color:on?'#ffffff':'#998da7'}).setOrigin(0.5);this.menu.add([g,t]);this._zone(x,tabY,tabW,tabH,fn);};
@@ -1735,7 +1761,7 @@
     // v7.9.63 ขวา 3 (ของรายวัน) · ซ้าย 2 (สะสม) ให้สมดุล
     const shortcuts=(x,rows)=>rows.filter(q=>featureOpen(q[2])).forEach(([em,lab,t,ik],i)=>sideBtn(x,top+ph+28+i*62,em,lab,t,ik,t==='gCodex'?false:this.hasTargetBadge(t)));
     shortcuts(w-side-54,[['📰','News','news','ic_side_news'],['🎁','Rewards','rewards','ic_side_daily']]);   // v8.0.71 เจ้าของ: Daily + Login + Awards รวมเป็นปุ่มเดียว
-    shortcuts(side,[['📖','Codex','gCodex','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);
+    shortcuts(side,[['📖','Codex','skills','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);
     // ── v7.9.51 ใบ 33: กล่องด่าน (ข้อมูล) แยกจากปุ่ม BATTLE (กดเล่น) · ฮีโร่ยืนเหนือกล่อง
     const ready=isEndgame||isStageReady(si),btnW=Math.min(w*.78,300),btnH=Math.round(btnW*90/320),btnY=h-btnH-Math.max(10,h*.014),bx=(w-btnW)/2;
     const arW=36,panW=Math.min(300,w-2*(side+arW+6)),panH=Math.max(80,Math.min(96,h*.115)),panY=btnY-panH-8,px=(w-panW)/2;
@@ -1776,6 +1802,27 @@
     { const cy0=panY+panH-1,ct=this.add.text(w/2,cy0,'📜 All stages ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#3a2208'}).setOrigin(.5),cbw=ct.width+18,cg=this.add.graphics();   // v7.9.68 เจ้าของ: แตะกล่องด่าน = เลือกด่าน (แทนแท็บ Stages)
       cg.fillStyle(0x000000,.35).fillRoundedRect(w/2-cbw/2+1,cy0-8,cbw,17,8).fillStyle(0xffe08a,1).fillRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8).lineStyle(1.5,0x8a5a12,1).strokeRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8);this.menu.add(cg);this.menu.add(ct);
       this._zone(px,panY,panW,panH+8,()=>{ this.selectedChapter=chN; this.menuScreen='chapter'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='chapter'; }
+    if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&Save.supportOpen?.()){
+      const supId=Save.supportHero?.(d.character),supCh=supId&&CHARACTERS[supId],suq=supId&&Save.supportUq?.(supId);
+      const slbl=supCh?('🤝 '+supCh.name+(suq?' · '+suq.em:'')):'🤝 Pick Support';
+      const st2=this.add.text(0,panY-1,slbl,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#eafff4'}).setOrigin(.5);
+      const sbw=Math.min(panW*.52,st2.width+16),sx0=px+10+sbw/2;
+      if(st2.width>sbw-12)st2.setScale((sbw-12)/st2.width);
+      st2.setX(sx0);
+      const sg=this.add.graphics(); sg.fillStyle(supCh?0x1f573c:0x2c223c,.96).fillRoundedRect(sx0-sbw/2,panY-11,sbw,20,10).lineStyle(1.5,supCh?0x7ee8b4:0x9e88c4,1).strokeRoundedRect(sx0-sbw/2,panY-11,sbw,20,10);
+      this.menu.add([sg,st2]);
+      this._zone(sx0-sbw/2-4,panY-22,sbw+8,44,()=>{
+        if(!supId){ Sfx.select?.(); this.menuScreen='char'; this.buildMenuScreen(); return; }
+        const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[supId])||[];
+        if(L.length>1){
+          const cur=Save.supportUq?.(supId),idx=Math.max(0,L.findIndex(u=>cur&&u.id===cur.id)),nxt=L[(idx+1)%L.length];
+          (Save.data.supportUq||(Save.data.supportUq={}))[supId]=nxt.id; Save.save(); Sfx.select?.();
+          this.menuToast?.('🤝 '+supCh.name+': '+nxt.em+' '+nxt.name,'#9dffcf');
+          this.buildMenuScreen();
+        } else { Sfx.select?.(); this.menuScreen='char'; this.buildMenuScreen(); }
+      });
+      this.tapZones[this.tapZones.length-1].tag='lobby_support';
+    }
     let spw=0; if(typeof MC_GALLERY!=='undefined'&&MC_GALLERY.some(g=>this.mcOpen?.(g[0]))){ const t=this.add.text(0,panY-1,'📖 Story',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#3a1530'}).setOrigin(.5);spw=t.width+16;const cx=px+panW-spw/2-6,g=this.add.graphics();t.x=cx;   // v8.0.4 แท็กดูเรื่องย้อนหลัง มุมขวาบนของกล่องด่าน
       g.fillStyle(0x000000,.35).fillRoundedRect(cx-spw/2+1,panY-9+2,spw,17,8).fillStyle(0xffc6e0,1).fillRoundedRect(cx-spw/2,panY-9,spw,17,8).lineStyle(1.5,0x8a3a5a,1).strokeRoundedRect(cx-spw/2,panY-9,spw,17,8);this.menu.add(g);this.menu.add(t);
       const zw=Math.max(64,spw+16);this._zone(cx-zw/2,panY-22,zw,44,()=>{ this.menuScreen='story'; this.buildMenuScreen(); });this.tapZones[this.tapZones.length-1].tag='story'; }

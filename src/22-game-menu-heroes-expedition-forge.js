@@ -43,13 +43,15 @@
       if(HEROES_WIP.includes(key)&&key!=='sesame'){const bh=Math.max(18,30*p),bt=this.add.text(x+cw/2,y+10*p+bh/2,'🚧 In development',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(10,20*p)+'px',color:'#2a1a00'}).setOrigin(.5),bw2=Math.min(cw-8,bt.width+16),bg=this.add.graphics();bg.fillStyle(0xffc94a,.95).fillRoundedRect(x+cw/2-bw2/2,y+10*p,bw2,bh,bh/2);this.menu.add([bg,bt]);}
       if(typeof heroTalentSpendable==='function'&&(!(typeof heroMainLocked==='function'&&heroMainLocked())||chosen)&&heroTalentSpendable(key))this.drawBadgeDot(this.menu,x+cw-10,y+10);   // v8.3.76
       if(chosen)this.rosterIcon('check',x+cw-34*p,y+34*p,59*p);
+      if(mainLocked&&!chosen&&owned&&typeof Save.cp==='function'){ const slv=Save.cp(key)?.lvl||1; const lbg=this.add.text(x+10*p,y+12*p,'Lv '+slv,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(10,19*p)+'px',color:'#fff3cf',backgroundColor:'#261a36',padding:{x:5,y:2}}).setOrigin(0,0); this.menu.add(lbg); }
       if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&!chosen&&Save.supportHero?.(Save.data.character)===key){ const sb=this.add.text(x+cw-10*p,y+12*p,'🤝 Support',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(10,20*p)+'px',color:'#0e2a1c',backgroundColor:'#9dffcf',padding:{x:5,y:2}}).setOrigin(1,0); this.menu.add(sb); }   /* v8.3.58 */
       this._zone(x,y,cw,ch,()=>{this._heroPreview=key;Sfx.select();this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='char_'+key;
     });
     const rows=Math.ceil(roster.length/cols),fy=y0+rows*ch+(rows-1)*rowGap+70*p+Math.min(extra*.25,24*p),bw=Math.min(panelW*.78,390),buttonH=Math.max(44,Math.min(60,110*p)),owned=FIGHTER_PLAYTEST_ALL||Save.data.chars.includes(id),chosen=Save.data.character===id,button=this.add.graphics();
     this.rosterChrome('footer',w/2-bw/2,fy-buttonH/2,bw,buttonH);
-    this.menu.add(this.add.text(w/2,fy,chosen?(mainLocked?'★ Main Hero: '+c.name:'Selected: '+c.name):mainLocked?'🔒 Main Hero Locked':owned?'Select '+c.name:'Locked: '+c.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(14,38*p)+'px',color:'#fff5ed',stroke:'#81334e',strokeThickness:1}).setOrigin(.5));
-    this._zone(w/2-bw/2,fy-buttonH/2,bw,buttonH,()=>{if(!owned){this.showCharacterInfo(id);return;}if(chosen)return;if(mainLocked){Sfx.error?.();this.menuToast?.('Main Hero is locked · set '+c.name+' as Support below!','#ffe08a');return;}Save.data.character=id;Save.save();this.character=id;Sfx.select();this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='hero_confirm';
+    const supLv=Save.cp?.(id)?.lvl||1;
+    this.menu.add(this.add.text(w/2,fy,chosen?(mainLocked?'★ Main: '+c.name+' · Talents ›':'Selected: '+c.name):mainLocked?('🤝 Support Partner · Lv '+supLv):owned?'Select '+c.name:'Locked: '+c.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(14,36*p)+'px',color:'#fff5ed',stroke:'#81334e',strokeThickness:1}).setOrigin(.5));
+    this._zone(w/2-bw/2,fy-buttonH/2,bw,buttonH,()=>{if(!owned){this.showCharacterInfo(id);return;}if(chosen){if(mainLocked&&(typeof talentsOpen!=='function'||talentsOpen())){this._heroesTab='talents';Sfx.select?.();this.buildMenuScreen();}return;}if(mainLocked){if(Save.supportOpen?.()&&SUPPORT_KIT[id]){Save.data.support=Save.data.support===id?null:id;Save.save();Sfx.select?.();this.buildMenuScreen();return;}Sfx.error?.();this.menuToast?.('Main Hero is locked · Support unlocks after C1-2','#ffe08a');return;}Save.data.character=id;Save.save();this.character=id;Sfx.select();this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='hero_confirm';
     /* v8.3.58 เจ้าของ: เลือกตัวช่วย (Support) ที่หน้า Heroes · ปุ่มรองใต้ปุ่มเลือก · ฮีโร่ที่เล่นอยู่เป็นตัวช่วยไม่ได้ */
     { const sy=fy+buttonH/2+28,sw=Math.min(bw,320),sh=34,F='NunitoUI, sans-serif',SO=typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON;
       if(!SO)this.menu.add(this.add.text(w/2,fy+buttonH/2+13,'Tap a hero to preview',{fontFamily:F,fontSize:Math.max(10,24*p)+'px',color:'#cbb6d1'}).setOrigin(.5));
@@ -373,13 +375,13 @@
   }
   // v8.0.77 Weave ธีม Power: การ์ดสรุป · YOUR CORES 3 แถว · RANK UP · ทางไป Rank Rewards / Depths · ระบบ/ราคา/บทสอนเดิม
   buildWeavePW(){
-    this.menu.removeAll(true); this.tapZones=[]; this._screenBg('Flavor Weave','screen_gear_power_789');
+    this.menu.removeAll(true); this.tapZones=[]; this._screenBg('Flavor Weave','screen_gear_power_789'); this.drawUpgradeTabs?.('upgrade');
     const w=this.W,h=this.H,d=Save.data,rank=d.rank||0,allMax=Save.talAllMax(),bw=Math.min(w-28,480),x=(w-bw)/2,F='NunitoUI, sans-serif',gap=8;
     const T=(tx,ty,str,sz,col,bold,ox=0,oy=.5)=>{ const t=this.add.text(tx,ty,str,{fontFamily:F,fontStyle:bold?'bold':'normal',fontSize:sz+'px',color:col}).setOrigin(ox,oy); this.menu.add(t); return t; };
     const icon=(k,ix,iy,sz,fb)=>this.pwIcon(k,ix,iy,sz)||T(ix,iy,fb,Math.round(sz*.6),'#fff',false,.5);
     const pill=(px,py,pw,ph,label,on,fn,ic)=>{ const g=this.add.graphics(); g.fillStyle(on?0x2f6b55:0x2c2338,1).fillRoundedRect(px,py,pw,ph,ph/2).lineStyle(1.5,on?0x85d5b2:0x6d536d,.9).strokeRoundedRect(px,py,pw,ph,ph/2); this.menu.add(g);
       const hasIc=ic&&this.textures.exists(ic),t=T(px+pw/2+(hasIc?9:0),py+ph/2,label,13,on?'#ffffff':'#cfc1d4',true,.5); if(hasIc)this.menu.add(this.add.image(t.x-t.width/2-11,py+ph/2,ic).setDisplaySize(18,18)); if(t.width>pw-(hasIc?34:14))t.setScale((pw-(hasIc?34:14))/t.width); if(fn)this._zone(px,py,pw,ph,fn); return t; };
-    let y=82+(this._hdrShift?.()||0);
+    let y=86+(this._hdrShift?.()||0);
     // สรุป: ตรา · ชื่ออันดับ · แถบพลังแก่น · Thread
     const need=UPG_ORDER.length*TAL_MAX,filled=Save.talFilled(),frac=Phaser.Math.Clamp(filled/need,0,1),sh=104; this.pwCard(x,y,bw,sh,false); this.pwArt?.('pw_hero_weave',x+bw-sh*.95,y+sh*.55,sh*1.8,sh*.9)?.setAlpha(.3);   /* ใบ 58 */
     icon('weave_crest',x+36,y+40,56,'⭐'); T(x+72,y+22,'Weave rank',11,'#cfc1d4',true); { const rnT=T(x+72,y+44,rankName(rank),20,'#fff1e7',true),rr=bw-72-112; if(rnT.width>rr)rnT.setScale(rr/rnT.width); }
@@ -737,12 +739,12 @@
   // ข้อความบนกระดาษ: เปลี่ยนสีอ่อน (ธีมม่วง) เป็นหมึก · ข้ามข้อความบนปุ่ม/ช่องมืด (_jrKeep) และข้อความมีพื้นหลัง
   jrInkPass(){ if(!this._jrSkin)return; for(const o of this.menu.list){ if(!o||o.type!=='Text'||o._jrKeep||o.style.backgroundColor)continue; const c=JR_INK[String(o.style.color).toLowerCase()]; if(c)o.setColor(c); if(o.style.strokeThickness>0)o.setStroke('#f3e6c8',Math.min(2,o.style.strokeThickness)); } }
   buildGear(){
-    this.menu.removeAll(true); this.tapZones=[]; const J=this._jrSkin=false; this._screenBg('Equipment','screen_gear_power_789');   /* v8.0.78 ธีม Power */   /* v8.0.75 เจ้าของ: เลือกแผงม่วงเหมือนหน้าอื่นแทนกระดาษ (โค้ดสมุดเก็บไว้ · jrOn) */
+    this.menu.removeAll(true); this.tapZones=[]; const J=this._jrSkin=false; this._screenBg('Equipment','screen_gear_power_789'); this.drawUpgradeTabs?.('gear');   /* v8.0.78 ธีม Power */   /* v8.0.75 เจ้าของ: เลือกแผงม่วงเหมือนหน้าอื่นแทนกระดาษ (โค้ดสมุดเก็บไว้ · jrOn) */
     { const mv=Save.drainGearInbox?.()||0; if(mv)this.time.delayedCall(60,()=>this.menuToast?.('📦 '+mv+' item'+(mv>1?'s':'')+' moved from Inbox to your bag','#8bd3a0')); }
     const w=this.W,h=this.H, id=this.character||Save.data.character||'momo';
     const sel=this.gearSlot||'weapon';
     /* v7.9.2 เจ้าของ ECRS ชุดแรก: E1 เอารูปตัวละครใหญ่ออก (เหลือแถบชื่อ + ATK/DEF) · C1 ช่องสวมใส่ = ตัวกรองกระเป๋า (แตะซ้ำ = ดูทั้งหมด) · กระเป๋า 2 แถวตามเจ้าของ */
-    const cols=this.W>this.H?10:5, invRows=2, cy0=Math.max(58,112*w/941), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
+    const cols=this.W>this.H?10:5, invRows=2, cy0=Math.max(76,112*w/941), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
     this._pwBox=[ax,ay,w-24,pbh];
     { const cp=Save.cp?Save.cp(id):null,[px,py,pw]=this._pwBox,ad=this._adBase=heroAD(id,null),pg=this.add.graphics(); if(J)this.jrPanel('jr_panel',0,px-2,py-3,pw+4,pbh+6,.4); else {pg.fillStyle(0x261e30,.97); pg.fillRoundedRect(px,py,pw,pbh,12); pg.lineStyle(1,0x6d536d,.8).strokeRoundedRect(px,py,pw,pbh,12);} this._pwG=pg;
       this._pwT=this.add.text(px+pw/2,py+pbh/2,((CHARACTERS[id]&&CHARACTERS[id].name)||id)+(cp?' Lv'+cp.lvl:'')+'    ⚔ ATK '+ad.a+'    🛡 DEF '+ad.d,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff',align:'center'}).setOrigin(.5); if(this._pwT.width>pw-10)this._pwT.setScale((pw-10)/this._pwT.width); this.menu.add([pg,this._pwT]); }
@@ -772,13 +774,14 @@
     const cap=Save.data.gearInventoryCap||100;
     const hdr=this.add.text(14,y,flt?((GEAR_SLOTS.find(g=>g.slot===flt)||{}).label||flt)+' ✕':'Inventory',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'18px',color:flt?'#ffb3cf':'#fff0e7'}); if(flt)this._zone(10,y-4,hdr.width+10,30,()=>{this.gearFilter=null;this.gearInvPage=0;this.buildMenuScreen();});
     /* v7.9.4 R2 Salvage weaker / Equip Best เป็นไอคอนเล็กบนหัวกระเป๋า · Inbox โชว์เฉพาะตอนมีของค้าง */
-    const ib=36,ix2=w-14-ib,ix1=ix2-6-ib,salArm=this._gearConfirm==='salw';
+    const ib=34,ix2=w-14-ib,ix1=ix2-5-ib,ix0=ix1-5-ib,salArm=this._gearConfirm==='salw';
+    this.heroButton(ix0,y-3,ib,26,'🔄',()=>{this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();},{fontSize:13});{const tz=this.tapZones[this.tapZones.length-1];if(tz){tz.tag='gear_tradein';tz.label='🔄';}}
     this.heroButton(ix1,y-3,ib,26,salArm?'⚠':(this.textures.exists('power57_icons')?'':'♻'),()=>{const worse=this.gearWorseItems();if(!worse.length){this._gearConfirm=null;this.showBanner('♻ Nothing to salvage','No weaker unlocked items in the bag',1300);return;}
       if(this._gearConfirm!=='salw'){const t=worse.reduce((o,it)=>({sh:o.sh+gearDismantleValue(it),su:o.su+gearSellSugar(it)}),{sh:0,su:0});this._gearConfirm='salw';Sfx.error();this.buildMenuScreen();this.showBanner('♻ Salvage '+worse.length+' weaker items?','🧶 +'+t.sh+'  🍬 +'+t.su+' · tap ⚠ again to confirm (locked kept)',2200);return;}
       this._gearConfirm=null;let sh=0,su=0;for(const it of worse){const r=Save.salvageGearInstance(it.uid);if(r){sh+=r.shards;su+=r.sugar;}}this.gearSelectedUid=null;this._adBase=null;Sfx.equipment('dismantle');this.buildMenuScreen();this.showBanner('♻ Salvaged '+worse.length+' items','🧶 +'+sh+'   🍬 +'+su,1600);},{fontSize:14});
     const _q57=this.textures.exists('power57_icons'); this.heroButton(ix2,y-3,ib,26,_q57?'':'⚡',()=>{this._gearConfirm=null;this.gearEquipBest();},{fontSize:14});{const qz=this.tapZones[this.tapZones.length-1];if(qz){qz.tag='gear_best';qz.label='⚡';}} { const sz=this.tapZones.find(z=>z.x===ix1&&z.y===y-3); if(sz&&!sz.label)sz.label=salArm?'⚠':'♻'; } if(_q57){ this.pwIcon?.('equip_best',ix2+ib/2,y+10,24); if(!salArm)this.pwIcon?.('salvage',ix1+ib/2,y+10,24); } else this.loadPower57?.();
     if(this._gearBetter?.())this.drawBadgeDot?.(this.menu,ix2+ib-3,y);   // v7.9.56 มีของที่ดีกว่าให้สวม
-    const count=this.add.text(ix1-8,y+4,Save.gearInventoryCount()+' / '+cap,{fontFamily:'NunitoUI, sans-serif',fontSize:'11px',color:Save.gearInventoryFull()?'#ff8da2':'#b9abc5'}).setOrigin(1,0);this.menu.add([hdr,count]);
+    const count=this.add.text(ix0-6,y+4,Save.gearInventoryCount()+' / '+cap,{fontFamily:'NunitoUI, sans-serif',fontSize:'11px',color:Save.gearInventoryFull()?'#ff8da2':'#b9abc5'}).setOrigin(1,0);this.menu.add([hdr,count]);
     let rightX=count.x-count.width; const inboxN=Save.gearInboxCount();
     if(inboxN){const inbox=this.add.text(rightX-8,y+4,'📦 '+inboxN,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffd166'}).setOrigin(1,0);this.menu.add(inbox);this._zone(inbox.x-inbox.width-4,y-2,inbox.width+8,28,()=>{this.menuScreen='gearInbox';this.buildMenuScreen();});rightX=inbox.x-inbox.width;}
     {const sc=gearSetCounts(),k=SET_ORDER.filter(x=>sc[x]).sort((p,q)=>sc[q]-sc[p])[0],lbl=k?GEAR_SETS[k].emoji+' '+GEAR_SETS[k].name.replace(/ Set$/,'').split(' ').pop()+' '+sc[k]+'/'+gearSetPieces(k).length:'🧩 Sets',bx=14+hdr.width+10,bw=Math.max(56,Math.min(110,rightX-10-bx));
@@ -1172,22 +1175,11 @@
     this.time.delayedCall(T,()=>{ this.screenFlash?.(0xffffff,.9,380); for(const o of objs)if(o.active)this.tweens.add({targets:o,alpha:0,duration:260,onComplete:()=>o.destroy()}); if(chest.active)chest.setScale(sc); done(); }); }
   buildBazaar(){ this.chestSfxLoad?.(); if(!this._chestOpen)this._gachaBusy=false;   /* v8.1.147 preload A14 chest sounds while browsing */
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Mochi Bazaar','screen_bazaar','gLoadout');
-    /* v8.3.69 เจ้าของ: เอาแท็บ Shop ใน Bazaar ออก — เหลือ Chests · Trade · Wardrobe */
-    const TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'trade'},w=this.W,h=this.H,hs=this._hdrShift(),tab=this._bazTab=(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED&&this._bazTab==='thread')?'chests':(TAB[this._bazTab]||this._bazTab||'chests'),top=121+hs;
-    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],['trade','Trade'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
-    if(tab==='chests'){ this.buildChestShop(top); this.menu.setVisible(true); return; }
+    /* v8.3.77 ECRS E2+C2: Trade-in moved to Equipment; Bazaar streamlined to Chests & Wardrobe/Shop */
+    const TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'chests',trade:'chests'},w=this.W,h=this.H,hs=this._hdrShift(),tab=this._bazTab=(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED&&this._bazTab==='thread')?'chests':(TAB[this._bazTab]||this._bazTab||'chests'),top=121+hs;
+    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
     if(tab==='thread'){ this.buildThreadShop(top); this.menu.setVisible(true); return; }
-    let y=top;
-    const heading=(title)=>{this.menu.add(this.add.text(14,y,title,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe3ac'}));y+=23;};
-    const grid=(products,cardH,cols)=>{cols=cols||(w>h?3:2);const gap=8,cw=(w-28-gap*(cols-1))/cols;products.forEach((p,i)=>this.bazaarProductCard(14+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(cardH+gap),cw,cardH,p));y+=Math.ceil(products.length/cols)*(cardH+gap);};
-    const ch=Math.min(96,Math.max(70,h*.12));
-    grid([{art:'prize_chest',name:'Gear Trade-in',desc:'Give 3 gear · get 1 new piece at their item level',price:'Trade 3 → 1',afford:true,color:0xffd166,fn:()=>{this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();}}],ch,1);
-    y+=4;heading('Sell surplus materials');
-    const owned=CURRENCY.filter(c=>Save.currency(c.key)>0),perPage=Math.max(1,Math.floor((h-y-48)/51)),pages=Math.max(1,Math.ceil(owned.length/perPage));this._bazSellPage=Math.max(0,Math.min(pages-1,this._bazSellPage||0));
-    if(!owned.length)this.menu.add(this.add.text(w/2,y+10,'No materials to sell yet',{fontFamily:'sans-serif',fontSize:'11px',color:'#c5b5d1'}).setOrigin(.5,0));
-    owned.slice(this._bazSellPage*perPage,(this._bazSellPage+1)*perPage).forEach(c=>{const val=Math.round((CURRENCY_BUY[c.key]||60)*.9);this._rowBtn(y,44,c.asset,c.name+' ×'+Save.currency(c.key),'Sell one material','🍬 '+val,'#a8edc6',()=>this.bazaarSellCurrency(c.key,val));y+=51;});
-    if(pages>1)this.uiPillBtn(this.menu,w/2,h-25,w-28,32,COLORS.grape,'','Page '+(this._bazSellPage+1)+' / '+pages+' · Next',()=>{this._bazSellPage=(this._bazSellPage+1)%pages;this.buildBazaar();});
-    this.menu.setVisible(true);
+    this.buildChestShop(top); this.menu.setVisible(true);
   }
   buildThreadShop(top){ const w=this.W,h=this.H,d=Save.data,live=Iap.available(); let y=top;
     this.menu.add(this.add.text(14,y,'🍭 '+(Save.lollipops?.()||0)+' Lollipops',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffc6df'}));   /* v8.2.55 ร้านเงินจริงขาย 🍭 (ใช้กับของแต่งตัวเท่านั้น) */
@@ -1457,7 +1449,7 @@
   tradeInCandidates(){ return (Save.data.gearItems||[]).filter(x=>x&&!x.locked&&!x.favorite&&x.grade!=='start'&&!this.tradeWorn(x)).sort((a,b)=>(b.itemLevel||1)-(a.itemLevel||1)); }
   tradeInPreview(sel){ if(sel.length<3)return null; const avg=sel.reduce((t,x)=>t+(x.itemLevel||1),0)/sel.length; return {lo:Math.min(100,Math.round(avg)+2),hi:Math.min(100,Math.round(avg)+5)}; }
   buildTradeIn(){
-    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_bazaar','bazaar');
+    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789','gear');
     const w=this.W,h=this.H,hs=this._hdrShift(),items=this.tradeInCandidates();this._tradeSel=(this._tradeSel||[]).filter(u=>items.some(x=>x.uid===u));
     const sel=items.filter(x=>this._tradeSel.includes(x.uid)),pv=this.tradeInPreview(sel);
     const T=(x,y,t,sz,c,o)=>{const tx=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:w-30}}).setOrigin(o??.5,.5);this.menu.add(tx);return tx;};
