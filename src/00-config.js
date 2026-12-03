@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.71';
+const GAME_VERSION = '8.3.72';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -209,7 +209,7 @@ const C1_SITUATIONS=[
    {name:'Final Stand',pattern:'Last Stand',hint:'Everything comes at once — stay at the edge of the crowd',goal:'pack'}]
 ];
 const C1_SIT_SEC=20,C1_SIT_XP=.5;
-const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅'};
+const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅','Golden Caravan':'🛒','Blessing Circle':'✨','Secret Ingredient':'🍯','Elite Triumvirate':'👑','Rift Tear':'🌀','Secret Feast':'🍽️','Rainbow Stampede':'🌈','Rift Overdrive':'⚡','Vault Guard':'🗝️',Starfall:'🌠'};
 /* v8.3.71 Phase 2: Combat Situation Rarity Weight system + 15 Common + 5 Weird situations (Rare/Mythic pool expands in Phase 3) */
 const SIT_RARITY_WEIGHT={common:68,weird:18,rare:10,mythic:4};
 const SIT_RARITY_META={
@@ -240,7 +240,19 @@ const SIT_POOL=[
   {id:'syrup_floor',name:'Syrup Floor',pattern:'Syrup Floor',rarity:'weird',minStage:0,goal:'pack',hint:'Sticky caramel puddles slow both you and monsters — lure them into the goo'},
   {id:'giant_tiny',name:'Giant & Tiny',pattern:'Giant & Tiny',rarity:'weird',minStage:1,goal:'pack',hint:'One giant slow mochi and six tiny speedsters — clear the whole odd squad'},
   {id:'red_light',name:'Red Light, Green Light',pattern:'Red Light',rarity:'weird',minStage:1,goal:'pack',hint:'Green speeds everyone up, Red freezes marked foes for bonus damage'},
-  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'}
+  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'},
+  // 5 Rare Combat Situations (v8.3.72 Phase 3)
+  {id:'golden_caravan',name:'Golden Caravan',pattern:'Golden Caravan',rarity:'rare',minStage:0,goal:'pack',hint:'A gilded treasure convoy sprints across — stop all four for a Rare+ Gear box'},
+  {id:'blessing_circle',name:'Blessing Circle',pattern:'Blessing Circle',rarity:'rare',minStage:0,goal:'pack',hint:'Stand inside the golden sanctuary ring for speed and healing while clearing the pack'},
+  {id:'secret_ingredient',name:'Secret Ingredient Hunt',pattern:'Secret Ingredient',rarity:'rare',minStage:1,goal:'collect',hint:'Grab all three rare glowing ingredients guarded by monsters before time runs out'},
+  {id:'elite_triumvirate',name:'Elite Triumvirate',pattern:'Elite Triumvirate',rarity:'rare',minStage:2,goal:'pack',hint:'Three specialized elites drop in a triangle — defeat all three for a Rare+ Gear box'},
+  {id:'rift_tear',name:'Rift Tear',pattern:'Rift Tear',rarity:'rare',minStage:2,goal:'pack',hint:'A dimensional rift spills purple foes — seal it by clearing the pack for Recipe Ink'},
+  // 5 Very Rare / Mythic Combat Situations (v8.3.72 Phase 3)
+  {id:'secret_feast',name:'Grandma’s Secret Feast',pattern:'Secret Feast',rarity:'mythic',minStage:0,goal:'pack',hint:'A golden feast ring blesses the field — clear the feast guards for a Mythic Epic box'},
+  {id:'rainbow_stampede',name:'Rainbow Mochi Stampede',pattern:'Rainbow Stampede',rarity:'mythic',minStage:0,goal:'pack',hint:'Eight rainbow mochis scatter Sugar as they run — pop them all for an Epic jackpot'},
+  {id:'rift_overdrive',name:'Dimensional Overdrive',pattern:'Rift Overdrive',rarity:'mythic',minStage:2,goal:'pack',hint:'Twin rifts grant you overdrive speed — shred the rift elites for Epic gear and Ink'},
+  {id:'vault_guard',name:'Crown Vault Guard',pattern:'Vault Guard',rarity:'mythic',minStage:3,goal:'leader',hint:'A golden Vault Captain leads royal shields — topple the Captain for the Crown Jackpot'},
+  {id:'starfall',name:'Starfall Blessing',pattern:'Starfall',rarity:'mythic',minStage:1,goal:'collect',hint:'Catch five falling star ingredients — each triggers a star blast and unlocks the Mythic jackpot'}
 ];
 const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;   // v8.3.26 เจ้าของ: Seasonal Harvest = Environment Event · หลัง C2-4 · ด่านละ 1 ฤดู สุ่มเวฟเดียว · ผลเดิมของ C2-4 ทุก 10 วิ · จบเวฟ = จบ   // เป้าโบนัสภายใน 20 วิ · EXP burst = 50% ของ EXP ที่ต้องใช้ขึ้นเลเวลถัดไป
 /* v8.3.12 เจ้าของ: Combat Director เลือก pattern ตาม เอกลักษณ์ด่าน × ช่วงเวลา × จำนวนศัตรูในสนาม (ไม่สุ่มลอย ๆ) · น้ำหนักเอกลักษณ์ด่าน (ไม่มี = 1) */

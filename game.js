@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.71';
+const GAME_VERSION = '8.3.72';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -209,7 +209,7 @@ const C1_SITUATIONS=[
    {name:'Final Stand',pattern:'Last Stand',hint:'Everything comes at once — stay at the edge of the crowd',goal:'pack'}]
 ];
 const C1_SIT_SEC=20,C1_SIT_XP=.5;
-const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅'};
+const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅','Golden Caravan':'🛒','Blessing Circle':'✨','Secret Ingredient':'🍯','Elite Triumvirate':'👑','Rift Tear':'🌀','Secret Feast':'🍽️','Rainbow Stampede':'🌈','Rift Overdrive':'⚡','Vault Guard':'🗝️',Starfall:'🌠'};
 /* v8.3.71 Phase 2: Combat Situation Rarity Weight system + 15 Common + 5 Weird situations (Rare/Mythic pool expands in Phase 3) */
 const SIT_RARITY_WEIGHT={common:68,weird:18,rare:10,mythic:4};
 const SIT_RARITY_META={
@@ -240,7 +240,19 @@ const SIT_POOL=[
   {id:'syrup_floor',name:'Syrup Floor',pattern:'Syrup Floor',rarity:'weird',minStage:0,goal:'pack',hint:'Sticky caramel puddles slow both you and monsters — lure them into the goo'},
   {id:'giant_tiny',name:'Giant & Tiny',pattern:'Giant & Tiny',rarity:'weird',minStage:1,goal:'pack',hint:'One giant slow mochi and six tiny speedsters — clear the whole odd squad'},
   {id:'red_light',name:'Red Light, Green Light',pattern:'Red Light',rarity:'weird',minStage:1,goal:'pack',hint:'Green speeds everyone up, Red freezes marked foes for bonus damage'},
-  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'}
+  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'},
+  // 5 Rare Combat Situations (v8.3.72 Phase 3)
+  {id:'golden_caravan',name:'Golden Caravan',pattern:'Golden Caravan',rarity:'rare',minStage:0,goal:'pack',hint:'A gilded treasure convoy sprints across — stop all four for a Rare+ Gear box'},
+  {id:'blessing_circle',name:'Blessing Circle',pattern:'Blessing Circle',rarity:'rare',minStage:0,goal:'pack',hint:'Stand inside the golden sanctuary ring for speed and healing while clearing the pack'},
+  {id:'secret_ingredient',name:'Secret Ingredient Hunt',pattern:'Secret Ingredient',rarity:'rare',minStage:1,goal:'collect',hint:'Grab all three rare glowing ingredients guarded by monsters before time runs out'},
+  {id:'elite_triumvirate',name:'Elite Triumvirate',pattern:'Elite Triumvirate',rarity:'rare',minStage:2,goal:'pack',hint:'Three specialized elites drop in a triangle — defeat all three for a Rare+ Gear box'},
+  {id:'rift_tear',name:'Rift Tear',pattern:'Rift Tear',rarity:'rare',minStage:2,goal:'pack',hint:'A dimensional rift spills purple foes — seal it by clearing the pack for Recipe Ink'},
+  // 5 Very Rare / Mythic Combat Situations (v8.3.72 Phase 3)
+  {id:'secret_feast',name:'Grandma’s Secret Feast',pattern:'Secret Feast',rarity:'mythic',minStage:0,goal:'pack',hint:'A golden feast ring blesses the field — clear the feast guards for a Mythic Epic box'},
+  {id:'rainbow_stampede',name:'Rainbow Mochi Stampede',pattern:'Rainbow Stampede',rarity:'mythic',minStage:0,goal:'pack',hint:'Eight rainbow mochis scatter Sugar as they run — pop them all for an Epic jackpot'},
+  {id:'rift_overdrive',name:'Dimensional Overdrive',pattern:'Rift Overdrive',rarity:'mythic',minStage:2,goal:'pack',hint:'Twin rifts grant you overdrive speed — shred the rift elites for Epic gear and Ink'},
+  {id:'vault_guard',name:'Crown Vault Guard',pattern:'Vault Guard',rarity:'mythic',minStage:3,goal:'leader',hint:'A golden Vault Captain leads royal shields — topple the Captain for the Crown Jackpot'},
+  {id:'starfall',name:'Starfall Blessing',pattern:'Starfall',rarity:'mythic',minStage:1,goal:'collect',hint:'Catch five falling star ingredients — each triggers a star blast and unlocks the Mythic jackpot'}
 ];
 const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;   // v8.3.26 เจ้าของ: Seasonal Harvest = Environment Event · หลัง C2-4 · ด่านละ 1 ฤดู สุ่มเวฟเดียว · ผลเดิมของ C2-4 ทุก 10 วิ · จบเวฟ = จบ   // เป้าโบนัสภายใน 20 วิ · EXP burst = 50% ของ EXP ที่ต้องใช้ขึ้นเลเวลถัดไป
 /* v8.3.12 เจ้าของ: Combat Director เลือก pattern ตาม เอกลักษณ์ด่าน × ช่วงเวลา × จำนวนศัตรูในสนาม (ไม่สุ่มลอย ๆ) · น้ำหนักเอกลักษณ์ด่าน (ไม่มี = 1) */
@@ -282,6 +294,7 @@ const SUPPORT_UQ={momo:[{id:'berryRebound',name:'Strawberry Rebound',em:'🍓',s
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1000,SUPPORT_CUTIN_SLOW_MS=500;
 const CHANGELOG = [
+  {v:'8.3.72',date:'2026-12-03',title:'Rare & Mythic Combat Situations with Jackpots',items:['Added 5 Rare Combat Situations with bonus EXP, Sugar, crafting materials, and Rare+ Gear boxes: Golden Caravan, Blessing Circle, Secret Ingredient Hunt, Elite Triumvirate, and Rift Tear.','Added 5 Very Rare Mythic Combat Situations with guaranteed Epic Gear jackpots: Grandma’s Secret Feast, Rainbow Mochi Stampede, Dimensional Overdrive, Crown Vault Guard, and Starfall Blessing.','Completed the 30-situation Combat Director pool with collect-objective support, offscreen target arrows, and Art Order 105 drop-in readiness.']},
   {v:'8.3.71',date:'2026-12-03',title:'20 New Combat Situations & Weird Events',items:['Added 15 new tactical Common Combat Situations including Crossfire Alley, Shield Wall, Vortex Swarm, Boiling Floor, Mortar Rain, Healer Cult, and Minefield March.','Added 5 quirky Weird Combat Situations with bonus EXP and Sugar: Hot Potato, Syrup Floor, Giant & Tiny, Red Light Green Light, and Sugar Piñata Parade.','Added a Rarity Weight system to the Combat Director with rarity-colored banners, progress bars, and non-repeating wave variety.']},
   {v:'8.3.70',date:'2026-12-03',title:'Mission Progress & Side Mission Polish',items:['Combat Situations now show a live progress bar, gold target rings, offscreen arrow, co-existing mini-pill, and partial EXP at 60%+ progress.','Wave objectives now show clearer hit-bonus tags, countdown alerts in the final 10s, and 50%/Almost done milestone popups.','Polished 7 Side Missions: Grandma’s Golem (HP bar, Auto-Fill Best, slowing splash, Master Roast), Shake Trees, Hunger Herald, Grandma’s Pot, Frozen Pantry, Mirror Path & Last Light, and Fog/Wisp buffs.']},
   {v:'8.3.69',date:'2026-12-03',title:'8.3.69',items:['Main Hero lock, per-hero scalable attack range, Patrol cleanup & Bazaar fixes']},
@@ -19568,6 +19581,12 @@ class Game extends Phaser.Scene {
       else if(pattern==='Blitz Rush'){const k=i===0?0:Math.ceil(i/2),sg=i%2?1:-1;add(r+k*36,sg*k*42,'fast');}
       else if(pattern==='Hot Potato'||pattern==='Syrup Floor'||pattern==='Red Light'||pattern==='Pinata Parade'){const a=i*TAU/n;add(Math.cos(a)*r*.9,Math.sin(a)*r*.9,pattern==='Pinata Parade'?'fast':i%3===0?'tank':'basic');}
       else if(pattern==='Giant & Tiny'){const a=i*TAU/n;add(i===0?r*.85:Math.cos(a)*r*.9,i===0?0:Math.sin(a)*r*.9,i===0?'tank':'fast');}
+      else if(pattern==='Golden Caravan'||pattern==='Rainbow Stampede')add(r+i*44,(i%3-1)*68,'fast');
+      else if(pattern==='Blessing Circle'||pattern==='Secret Feast'){const a=i*TAU/n;add(Math.cos(a)*r*.95,Math.sin(a)*r*.95,i===0?'elite':i%2?'fast':'basic');}
+      else if(pattern==='Secret Ingredient'||pattern==='Starfall'){const a=i*TAU/n;add(Math.cos(a)*r*.9,Math.sin(a)*r*.9,i%2?'fast':'basic');}
+      else if(pattern==='Elite Triumvirate'){const a=i*TAU/3;add(Math.cos(a)*r*.85,Math.sin(a)*r*.85,'elite');}
+      else if(pattern==='Rift Tear'||pattern==='Rift Overdrive'){const a=i*TAU/n;add(Math.cos(a)*r*.88,Math.sin(a)*r*.88,(pattern==='Rift Overdrive'&&i<2)?'elite':'fast');}
+      else if(pattern==='Vault Guard')add(r+(i===0?35:0),i===0?0:(i%2?1:-1)*Math.ceil(i/2)*54,i===0?'elite':'tank');
       else add(side*(r+Math.floor(i/2)*36),side*(Math.floor(i/2)-1)*50,i%3===0?'fast':'basic');
     }
     return points;
@@ -19692,6 +19711,7 @@ class Game extends Phaser.Scene {
     if(S.def.goal==='pack'){for(const [foe,id] of S.marks)if(!foe.active||foe._c1SpawnId!==id)S.marks.delete(foe);S.total=Math.max(S.total||0,S.marks.size);done=S.marks.size===0;}
     else if(S.def.goal==='leader')done=!d.command||d.command.id!==S.leaderId;
     else if(S.def.goal==='dodge'){if(S.hit){this.endChapterSituation(d,false);return;}done=!d.hazard;}
+    else if(S.def.goal==='collect'){ done=!!(S.mech&&S.mech.total>0&&S.mech.got>=S.mech.total); }
     else if(S.def.goal==='lure'){ if(S.lure&&this._v83Mission!==S.lure){ this.endChapterSituation(d,!!S.lure.won); return; } }
     if(done){this.endChapterSituation(d,true);return;}
     if(S.left<=0){this.endChapterSituation(d,false);return;}
@@ -19701,11 +19721,11 @@ class Game extends Phaser.Scene {
       if(S.def.goal==='pack'){ for(const [foe] of S.marks){ if(!foe?.active)continue; const rx=Math.max(18,(foe.displayWidth||38)*.48),ry=rx*.56; g.lineStyle(2.5,barCol,pulse).strokeEllipse(foe.x,foe.y+12,rx*2,ry*2); } }
       else if(d.command?.leader?.active){ const L=d.command.leader,rx=Math.max(24,(L.displayWidth||48)*.55); g.lineStyle(3,barCol,.85).strokeEllipse(L.x,L.y+14,rx*2,rx*1.12); } }
     if(S.def.goal==='lure'){ d.sitPill?.setVisible?.(false); return; }
-    const what=S.def.goal==='pack'?(S.total?((S.total-S.marks.size)+'/'+S.total):S.marks.size+' left'):S.def.goal==='leader'?'Defeat the leader':'Don’t get hit';
+    const what=S.def.goal==='pack'?(S.total?((S.total-S.marks.size)+'/'+S.total):S.marks.size+' left'):S.def.goal==='collect'?((S.mech?.got||0)+'/'+(S.mech?.total||3)):S.def.goal==='leader'?'Defeat the leader':'Don’t get hit';
     const badge=(S.meta?.label?S.meta.label+' · ':'⚔️ ');
     if(this._v83Mission){ if(!d.sitPill&&this.add?.text&&this.camUI){ const y=(this.waveObjBg?.y||92)+18; d.sitPill=this.camUI(this.add.text(this.W/2,y,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:txtCol,backgroundColor:'#261436cc',padding:{x:8,y:2},stroke:'#14081d',strokeThickness:2}).setOrigin(.5,0).setScrollFactor(1).setDepth(55)); } d.sitPill?.setText(badge+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setColor(txtCol).setVisible(true); return; }
     d.sitPill?.setVisible?.(false);
-    if(!d.event){ const bw=Math.min(230,(this.W||390)-84),frac=S.def.goal==='pack'?((S.total||1)-S.marks.size)/Math.max(1,S.total||1):S.def.goal==='leader'?(d.command?.leader?.maxhp?1-d.command.leader.hp/d.command.leader.maxhp:0):1-Math.max(0,S.left)/C1_SIT_SEC;
+    if(!d.event){ const bw=Math.min(230,(this.W||390)-84),frac=S.def.goal==='pack'?((S.total||1)-S.marks.size)/Math.max(1,S.total||1):S.def.goal==='collect'?(S.mech?.got||0)/Math.max(1,S.mech?.total||1):S.def.goal==='leader'?(d.command?.leader?.maxhp?1-d.command.leader.hp/d.command.leader.maxhp:0):1-Math.max(0,S.left)/C1_SIT_SEC;
       this.waveObjTxt?.setText(badge+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setVisible(true).setColor(S.left<=5?'#ffb347':txtCol);this.waveObjBg?.setVisible(true);if(this.waveObjBar){this.waveObjBar.setVisible(true).setFillStyle(barCol);this.waveObjBar.width=Math.max(2,bw*Phaser.Math.Clamp(frac,0,1));} }
   }
   endChapterSituation(d,success){
@@ -19720,6 +19740,7 @@ class Game extends Phaser.Scene {
       for(let i=0;i<n;i++){const a=i*TAU/n;this.dropOrb?.(P.x+Math.cos(a)*70,P.y+Math.sin(a)*70,Math.max(1,Math.round(total/n)));}
       if(rm.sugar>0){ const su=Math.round(rm.sugar+(this.stageIndex||0)*2); this.spawnSugarCoins?.(su,P); this.floatText?.(P.x,P.y-82,'🍬 +'+su+' bonus Sugar!',0xffd166); }
       if(S.def.pattern==='Pinata Parade'){ this.spawnSugarCoins?.(18+(this.stageIndex||0)*2,P); this.vfxHitRing?.(P.x,P.y,0xffb3e6,true); }
+      this.awardSituationJackpot?.(S,P);
       this.floatText?.(P.x,P.y-60,S.def.name+' cleared · EXP burst!',0x9fffb0);Sfx.clear?.();
     }else if(S.def.goal==='pack'&&S.total>0&&(S.total-S.marks.size)/S.total>=.6){
       const cleared=S.total-S.marks.size,part=Math.max(2,Math.round(storyXpNext(this.level||1)*C1_SIT_XP*.25));
@@ -19735,7 +19756,7 @@ class Game extends Phaser.Scene {
     const P=this.player,angle=Math.random()*TAU,c=Math.cos(angle),s=Math.sin(angle);
     const r=Math.max(210,Math.min(330,this.W/(this.viewZoom||1)*.66));
     const [ox,oy]=[P.x,P.y];
-    const n=pattern==='Elite Duo'?2:pattern==='Giant & Tiny'?7:Math.min(room,pattern==='Last Stand'||pattern==='Box-In'||pattern==='Spiral'||pattern==='Pinata Parade'?7:pattern==='Loot Rush'||pattern==='Sniper Line'||pattern==='Juggernaut'?4:pattern==='Splitters'?3:pattern==='Shrinking Arena'||pattern==='Shield Wall'||pattern==='Crossfire'||pattern==='Twin Flanks'||pattern==='Mirror Squad'||pattern==='Healer Cult'?6:5);
+    const n=pattern==='Elite Duo'?2:pattern==='Elite Triumvirate'?3:pattern==='Giant & Tiny'?7:pattern==='Rainbow Stampede'?8:Math.min(room,pattern==='Last Stand'||pattern==='Box-In'||pattern==='Spiral'||pattern==='Pinata Parade'||pattern==='Rift Overdrive'||pattern==='Secret Feast'?7:pattern==='Loot Rush'||pattern==='Sniper Line'||pattern==='Juggernaut'||pattern==='Golden Caravan'?4:pattern==='Splitters'?3:pattern==='Shrinking Arena'||pattern==='Shield Wall'||pattern==='Crossfire'||pattern==='Twin Flanks'||pattern==='Mirror Squad'||pattern==='Healer Cult'||pattern==='Rift Tear'||pattern==='Blessing Circle'?6:5);
     const points=this.chapterCombatFormation(pattern,n,r),followers=[],routes=[];
     let leader=null;const duo=[];
     for(const p of points){
@@ -19771,15 +19792,19 @@ class Game extends Phaser.Scene {
       if(pattern==='Minefield')enemy._c1Miner=id;
       if(pattern==='Giant & Tiny'){ if(p.type==='tank'){ enemy.setScale?.((enemy.scaleX||1)*2.1); enemy.hp*=2.2; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||80)*.65; } else { enemy.setScale?.((enemy.scaleX||1)*.65); enemy.hp*=.45; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||100)*1.35; } }
       if(pattern==='Pinata Parade'){ enemy._c1Pinata=id; enemy.hp*=.85; enemy.maxhp=enemy.hp; enemy.setTint?.(0xffa6e8); enemy.tintColor=0xffa6e8; d.loot.set(enemy,id); }
+      if(pattern==='Golden Caravan'||pattern==='Rainbow Stampede'){ const [x,y]=inMapPt(ox-r*1.15*c-p.y*s,oy-r*1.15*s+p.y*c); const target={x,y}; enemy._goTo=target; enemy.spd=(enemy.spd||100)*1.3; enemy.hp*=.8; enemy.maxhp=enemy.hp; const tint=pattern==='Golden Caravan'?0xffd166:([0xff76a8,0xffd166,0x7dff9b,0x8fe6ff,0xc98cff][routes.length%5]); enemy.setTint?.(tint); enemy.tintColor=tint; routes.push({enemy,id,target}); d.loot.set(enemy,id); }
+      if(pattern==='Rift Tear'||pattern==='Rift Overdrive'){ enemy.setTint?.(0xc48cff); enemy.tintColor=0xc48cff; }
+      if(pattern==='Vault Guard'&&p.type==='elite'){ enemy.hp*=1.5; enemy.maxhp=enemy.hp; enemy.setTint?.(0xffd166); enemy.tintColor=0xffd166; }
+      if(pattern==='Vault Guard'&&p.type!=='elite')followers.push({enemy,id,speed:enemy.spd});
     }
-    if(leader)d.command={leader,id:leader._c1SpawnId,followers,shield:pattern==='Shield Carrier',healer:pattern==='Healer Cult'};
+    if(leader)d.command={leader,id:leader._c1SpawnId,followers,shield:pattern==='Shield Carrier'||pattern==='Vault Guard',healer:pattern==='Healer Cult'};
     if(duo.length===2)d.duo=duo;
     if(pattern==='Sniper Nest')this.startChapterThornWall(d,angle,r);
     if(pattern==='Shrinking Arena')this.startChapterArena(d);
     if(routes.length)d.route={left:5.8,entries:routes};
     if(pattern==='Hazard Shift')this.startChapterCombatHazard(d,angle,sit?.def?.hint);
     if(pattern==='Boiling Floor'||pattern==='Mortar Rain')this.startSituationFloorHazard(d,pattern,sit);
-    if(sit&&['Hot Potato','Syrup Floor','Red Light','Minefield','Pinata Parade','Healer Cult'].includes(pattern))this.initSituationMechanics?.(d,sit);
+    if(sit&&['Hot Potato','Syrup Floor','Red Light','Minefield','Pinata Parade','Healer Cult','Blessing Circle','Secret Feast','Secret Ingredient','Starfall','Rift Tear','Rift Overdrive'].includes(pattern))this.initSituationMechanics?.(d,sit);
     if(pattern==='Loot Rush'||pattern==='Last Stand')this.floatText?.(ox,oy-58,pattern,0xffd166);
   }
   startSituationFloorHazard(d,pattern,sit){
@@ -19814,6 +19839,26 @@ class Game extends Phaser.Scene {
       S.mech.mines=[]; S.mech.dropT=1.2;
     }else if(pat==='Healer Cult'){
       S.mech.healT=2.5;
+    }else if(pat==='Blessing Circle'||pat==='Secret Feast'){
+      const isFeast=pat==='Secret Feast',R=isFeast?155:130;
+      const spr=this.realTex?.('cs105_blessing_ring')?this.camWorld(this.add.sprite(P.x,P.y,'cs105_blessing_ring',0).setDisplaySize(R*2,R*1.5).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(-987)):this.camWorld(this.add.ellipse(P.x,P.y,R*2,R*1.45,0xffd166,.14).setStrokeStyle(3.5,isFeast?0xffe066:0xfff0a6,.9).setDepth(-987));
+      S.mech.ring={x:P.x,y:P.y,r:R,spr}; S.mech.healCd=0; S.mech.objs.push(spr);
+    }else if(pat==='Secret Ingredient'||pat==='Starfall'){
+      const isStar=pat==='Starfall',cnt=isStar?5:3,ems=['🍯','🍄','⭐','🌟','✨'];
+      S.mech.items=[]; S.mech.got=0; S.mech.total=cnt;
+      for(let i=0;i<cnt;i++){
+        const a=i*TAU/cnt+Math.random()*.4,rr=150+Math.random()*110,[x,y]=inMapPt(P.x+Math.cos(a)*rr,P.y+Math.sin(a)*rr);
+        const spr=this.realTex?.('cs105_secret_ing')?this.camWorld(this.add.image(x,y,'cs105_secret_ing',i%3).setDisplaySize(44,44).setDepth(y+8)):this.camWorld(this.add.text(x,y,ems[i%ems.length],{fontSize:'26px',stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5).setDepth(y+8));
+        const halo=this.camWorld(this.add.circle(x,y,26,isStar?0xffe066:0x8fe6ff,.2).setStrokeStyle(2.5,isStar?0xffe066:0x8fe6ff,.9).setDepth(y+7));
+        S.mech.items.push({x,y,spr,halo,got:false}); S.mech.objs.push(spr,halo);
+      }
+    }else if(pat==='Rift Tear'||pat==='Rift Overdrive'){
+      const nR=pat==='Rift Overdrive'?2:1; S.mech.rifts=[];
+      for(let i=0;i<nR;i++){
+        const a=i*Math.PI+.6,[x,y]=inMapPt(P.x+Math.cos(a)*190,P.y+Math.sin(a)*150);
+        const spr=this.realTex?.('cs105_rift_tear')?this.camWorld(this.add.sprite(x,y,'cs105_rift_tear',0).setDisplaySize(170,170).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(y-2)):this.camWorld(this.add.ellipse(x,y,74,132,0x8b3dff,.32).setStrokeStyle(4,0xe0aaff,.95).setDepth(y-2));
+        S.mech.rifts.push({x,y,spr}); S.mech.objs.push(spr);
+      }
     }
   }
   tickSituationMechanics(d,S,dt){
@@ -19877,6 +19922,48 @@ class Game extends Phaser.Scene {
         if(!foe?.active)continue;
         if(this.dist(P.x,P.y,foe.x,foe.y)<220){ const away=Math.atan2(foe.y-P.y,foe.x-P.x)+Math.sin(M.t*3)*.6; const [tx,ty]=inMapPt(foe.x+Math.cos(away)*160,foe.y+Math.sin(away)*160); foe._goTo={x:tx,y:ty}; }
       }
+    }else if(M.pat==='Blessing Circle'||M.pat==='Secret Feast'){
+      const R=M.ring; if(!R)return;
+      if(this.dist(P.x,P.y,R.x,R.y)<=R.r){
+        this.pathHasteT=Math.max(this.pathHasteT||0,.25);
+        M.healCd-=dt;
+        if(M.healCd<=0&&P.maxhp){ M.healCd=1.0; const h=Math.max(1,Math.round(P.maxhp*(M.pat==='Secret Feast'?.03:.02))); P.hp=Math.min(P.maxhp,(P.hp||0)+h); }
+      }
+    }else if(M.pat==='Secret Ingredient'||M.pat==='Starfall'){
+      for(const it of M.items||[]){
+        if(it.got)continue;
+        if(this.dist(P.x,P.y,it.x,it.y)<52){
+          it.got=true; M.got++; it.spr?.setVisible?.(false); it.halo?.setVisible?.(false);
+          this.vfxHitRing?.(it.x,it.y,M.pat==='Starfall'?0xffe066:0x8fe6ff,true);
+          this.floatText?.(it.x,it.y-40,(M.pat==='Starfall'?'🌠 ':'🍯 ')+M.got+'/'+M.total,M.pat==='Starfall'?0xffe066:0x8fe6ff);
+          if(M.pat==='Starfall'){
+            const dmg=Math.round((50+(this.stageIndex||0)*14)*(P.dmgMul||1));
+            this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&!e.isBoss&&this.dist(e.x,e.y,it.x,it.y)<180)this.damage?.(e,dmg,e.x,e.y); });
+          }
+        }
+      }
+    }else if(M.pat==='Rift Overdrive'){
+      this.pathHasteT=Math.max(this.pathHasteT||0,.25);
+    }
+  }
+  awardSituationJackpot(S,P){
+    const pat=S.def.pattern,rar=S.def.rarity||'common',si=this.stageIndex||0;
+    const dropBox=(tier)=>{ if(!this.spawnLoot)return; this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,tier); if(g){ if(tier>=3&&g.lootTier!=='legend')g.lootTier='epic'; this.lootHold?.(g,1800); } }finally{ this._lootMinRare=false; } };
+    const addCur=(id,n)=>{ if(typeof Save!=='undefined')Save.addCurrency?.(id,n); const rc=this._runCurrency||(this._runCurrency={}); rc[id]=(rc[id]||0)+n; };
+    if(rar==='rare'){
+      if(pat==='Golden Caravan'||pat==='Elite Triumvirate'){ dropBox(2); this.floatText?.(P.x,P.y-106,'💎 Rare+ Gear box!',0x8fe6ff); }
+      else if(pat==='Blessing Circle'){ addCur('transmute',1); this.floatText?.(P.x,P.y-106,'💎 +1 Twist Cream!',0x8fe6ff); }
+      else if(pat==='Secret Ingredient'){ addCur('berryjam',1); addCur('honeydrop',1); this.floatText?.(P.x,P.y-106,'💎 Rare Ingredients collected!',0x8fe6ff); }
+      else if(pat==='Rift Tear'){ addCur('recipeink',1); this.hmSplinters?.(5); this.floatText?.(P.x,P.y-106,'💎 Rift sealed · +1 Recipe Ink!',0xc98cff); }
+    }else if(rar==='mythic'){
+      this.screenFlash?.(0xffe066,.26,300);
+      dropBox(3);
+      if(pat==='Secret Feast'){ addCur('berryjam',1); addCur('honeydrop',1); if(P.maxhp)P.hp=Math.min(P.maxhp,(P.hp||0)+Math.round(P.maxhp*.35)); }
+      else if(pat==='Rainbow Stampede'){ this.spawnSugarCoins?.(30+si*3,P); }
+      else if(pat==='Rift Overdrive'){ addCur('recipeink',3); }
+      else if(pat==='Vault Guard'){ addCur('transmute',2); this.spawnSugarCoins?.(24+si*2,P); }
+      else if(pat==='Starfall'){ this.spawnSugarCoins?.(25+si*2,P); const x2=Math.max(6,Math.round(storyXpNext(this.level||1)*C1_SIT_XP)); this.dropOrb?.(P.x,P.y-40,x2); }
+      this.floatText?.(P.x,P.y-112,'🌟 MYTHIC JACKPOT · Epic Gear!',0xffe066);
     }
   }
   clearSituationMechanics(d,S){
@@ -27954,7 +28041,7 @@ class Game extends Phaser.Scene {
   stackArrowTarget(){ const K=this._stack,p=this.player; if(!K||K.o.done||!p)return null; const now=this.elapsed||0; if(K._arT!=null&&now-K._arT<.25)return K._ar; K._arT=now;
     let tg=[]; try{ tg=this.stackRun(()=>this.questFocusTargets(K.type))||[]; }catch(e){ tg=[]; } let best=null,bd=Infinity; for(const t of tg){ const d=Math.hypot(t.x-p.x,t.y-p.y)-(t.r||0)*.5; if(d<bd){ bd=d; best=t; } } K._ar=best; return best; }
   /* v8.3.56 เจ้าของ: วัตถุภารกิจรองในแมพ C1 มองไม่ค่อยเห็น → ลูกศรฟ้าชี้วัตถุที่ยังไม่ได้เริ่มที่ใกล้สุด (ตอนไม่มีภารกิจรองทำอยู่) */
-  c1SitArrowTarget(){ const d=this._c1Combat,S=d?.sit,p=this.player; if(!S||S.state!=='active'||!p||this._v83Mission)return null; if(S.def.goal==='leader'&&d.command?.leader?.active)return d.command.leader; if(S.def.goal==='pack'){ let best=null,bd=Infinity; for(const [foe] of S.marks){ if(!foe?.active)continue; const q=Math.hypot(foe.x-p.x,foe.y-p.y); if(q<bd){ bd=q; best=foe; } } return best; } return null; }
+  c1SitArrowTarget(){ const d=this._c1Combat,S=d?.sit,p=this.player; if(!S||S.state!=='active'||!p||this._v83Mission)return null; if(S.def.goal==='leader'&&d.command?.leader?.active)return d.command.leader; if(S.def.goal==='collect'&&S.mech?.items){ let best=null,bd=Infinity; for(const it of S.mech.items){ if(it.got)continue; const q=Math.hypot(it.x-p.x,it.y-p.y); if(q<bd){ bd=q; best=it; } } return best; } if(S.def.goal==='pack'){ let best=null,bd=Infinity; for(const [foe] of S.marks){ if(!foe?.active)continue; const q=Math.hypot(foe.x-p.x,foe.y-p.y); if(q<bd){ bd=q; best=foe; } } return best; } return null; }
   c1SideObjTarget(){ const d=this._c1Combat,p=this.player; if(!d?.objects?.length||!p||this._stack||this._v83Mission)return null; let best=null,bd=Infinity; for(const o of d.objects){ if(o.done||o._in)continue; const q=Math.hypot(o.x-p.x,o.y-p.y); if(q<bd){ bd=q; best=o; } } return best; }
   updateSideArrow(px,py){ const A=this.sideArrow; if(!A)return; const g2e=this._g2?.golem?.e?.active?this._g2.golem.e:null; const t=g2e||((this.mode==='wave'||this._stack?.boss)?(this.stackArrowTarget()||this.c1SideObjTarget?.()):null),p=this.player; if(!t||!p||px==null){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; }
     const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy); if(d<Math.max(120,(t.r||0)*.8)){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; } const a=Math.atan2(dy,dx),R=88+Math.sin((this.elapsed||0)*6+1.6)*4;

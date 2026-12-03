@@ -52,7 +52,7 @@ for (const sit of SIT_POOL) {
   assert(!ids.has(sit.id), 'unique id: ' + sit.id);
   ids.add(sit.id);
   assert(sit.hint.length > 15 && !/[\u0E00-\u0E7F]/.test(sit.name + sit.hint), 'English name & hint: ' + sit.name);
-  assert(['pack', 'leader', 'dodge'].includes(sit.goal), 'valid goal: ' + sit.goal);
+  assert(['pack', 'leader', 'dodge', 'collect'].includes(sit.goal), 'valid goal: ' + sit.goal);
   assert(C1_SIT_EMOJI[sit.pattern], 'emoji defined for ' + sit.pattern);
   const pts = g.chapterCombatFormation(sit.pattern, sit.pattern === 'Giant & Tiny' ? 7 : 6, 260);
   assert(pts.length >= 4, 'formation produces points for ' + sit.pattern);
