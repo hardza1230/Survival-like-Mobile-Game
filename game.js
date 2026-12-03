@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.83';
+const GAME_VERSION = '8.3.84';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -262,6 +262,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.84',date:'2026-12-03',title:'Post-boss scenes follow the story',items:['After a boss falls, the scene now shows its defeat once, then its past, its last words, and the flavor flowing home to the Heart Seed as a new sprout wakes','Bosses grown from the Hunger’s roots wither instead of being freed','The final boss goes straight into the ending']},
   {v:'8.3.83',date:'2026-12-03',title:'One Combat Situation deck with item tiers',items:['Every Combat Situation is now in one deck and can appear in any Story stage','Situations have item tiers: Common, Rare, Epic, Legend and Mythic — higher tiers pay more Sugar and EXP','Chapter 1 can roll every tier too (rare tiers are a little rarer there)','Each stage still favours its own signature situations']},
   {v:'8.3.82',date:'2026-12-03',title:'Story replays play like the first time',items:['Replaying a cleared stage now plays just like the first time: waves, Combat Situations, side missions and the boss — no more kill meter','Side missions on replays are their full versions (longer, with the extra surprises)','Random events (Treasure Room, Sugar Shrine, Rare Elite, Merchant) still pop up every 60–90 seconds on replays','Replays pay rewards per wave like a first clear']},
   {v:'8.3.81',date:'2026-12-03',title:'Delve as fun as Story: Situations, Streak, Risk, Shrine, special nodes, Pinnacle Guardian',items:['Combat Situations, Boss Twists and Gold Waves now happen in Delve (Mythic Situations twice as likely from Floor 10)','Delve Streak: each node cleared in a row adds +15% Sugar, Glaze/Icing chance and better gear (up to +75%); dying or leaving resets it','Risk Modifiers on the Delve panel: Frenzy, Twin Elites and Glass Cannon for bigger rewards','Delve Shrine: pick 1 of 3 blessings at the start of each node','New Delve nodes: Glaze Vein, Boss Gauntlet, Deep Delirium and the rare Golden Vault','Pinnacle Guardian every 5 floors with Crown Icing, Epic/Legend gear and a badge']},
@@ -10304,17 +10305,25 @@ const BOSS_MOTION_BEATS=[
     "He called the Crown salvation. Defeat finally made him face what his wish had cost."
   ]
 ];
+const BOSS_HUNGER_ROOT=[4,5,9],BOSS_FALL_TINT=0x8f86a3,BOSS_SPROUT_LINE='🌱 The flavor flows home to the Heart Seed. A new sprout wakes — someone remembers their name.',BOSS_ROOT_LINE='The root withers. Every flavor it swallowed runs home.';   // v8.3.84
 // v8.0.84 ใบ 61 (เจ้าของ): ฉากหลังล้มบอสจริง 3 ช็อต — Fall (ภาพทรุด + มงกุฎแตกที่จุด crown) · Freed (ความทรงจำเดิม + รูปจริงลอยขึ้น + คำสุดท้าย) · Onward (ทางเดินของบท + แสงรสชาติ + ไปไหนต่อ)
 function bossCutscene61(idx,story,beats){
   const n=String(idx+1).padStart(2,'0'),fall='cs61_b'+n+'_fall',freed='cs61_b'+n+'_freed',on='cs61_ch'+(Math.floor(idx/5)+1)+'_onward',mem='cs_boss_'+String(idx).padStart(2,'0')+'_memory';
   if(typeof ASSET_IMAGES==='undefined'||![fall,freed,on,mem].every(k=>ASSET_IMAGES[k])||typeof ASSET_FX==='undefined'||!ASSET_FX.vfx_cs61_crown_shatter||!ASSET_FX.vfx_cs61_flavor_return)return null;
   const col=(typeof BOSS_SHOT!=='undefined'&&BOSS_SHOT[idx]?.c)||0x9265cf,cr=CS61_CROWN[idx]||[.5,.35],nx=typeof STAGES!=='undefined'&&STAGES[idx+1],nl=nx?'C'+((nx.chapter|0)+1)+'-'+(nx.chapterStage||((idx+1)%5+1))+' · '+nx.name:'';
   const why=idx===14?'The First Tree waits. The Crown must come off.':((typeof STAGE_EPILOGUE!=='undefined'&&STAGE_EPILOGUE[idx]?.why)||story.goal),where=nl?why+'\nNext: '+nl:why;
-  return{title:story.title,tag:'A memory released after the battle',boss:true,noTitle:true,fast:true,v61:true,mote:idx===3?'snow':idx===2||idx===4?'ember':'spark',shots:[
-    {bg:[fall],fit:'portrait',zoom:[1,1.05],ms:2600,shake:[650,380,.008],flash:[640,col],pow:['CRACK!','KRAK!','SHATTER!','CRACK!'][idx%4],powAt:650,cap:'👑 '+story.title+'\n'+beats[0],L:[['vfx_cs61_crown_shatter',0,0,0,0,{bgPt:cr,bgW:.42,at:520,loop:false,fps:12}]]},
-    {bg:[fall],fit:'portrait',zoom:[1.05,1.08],ms:2600,cap:beats[1],L:[]},
-    {bg:[mem],zoom:[1.06,1],ms:2900,flash:[420,0xffe2b3],pow:['POP!','POOF!','SHINE!','FREE!'][idx%4],cap:'“'+story.release+'”',L:[[freed,180,330,250,333,{at:300,fade:700,to:[180,300],ms:2400,bob:3}],['cs_fx_sparkle',180,250,170,170,{fps:10,at:500}]]},
-    {bg:[on],fit:'portrait',zoom:[1.04,1],ms:2700,cap:where,L:[['vfx_cs61_flavor_return',180,300,210,420,{at:250,loop:false,hold:true,fps:10}]]}
+  /* v8.3.84 เจ้าของ 3 ธ.ค.: ฉากหลังบอสไม่เข้าเนื้อเรื่อง → เรียงใหม่ตาม STORY_CANON
+     ช็อต Fall ซ้ำ 2 ครั้ง (บอสใส่มงกุฎดูยังไม่แพ้ และเอฟเฟกต์มงกุฎแตกถูกปิดตั้งแต่ v8.0.90) → Fall 1 ช็อต หรี่สี+สั่น แล้วไปภาพความทรงจำ
+     บอสที่เป็นรากของ Hunger (C1-5, C2-1, C2-5) = รากถูกตัด รสที่กลืนไว้ไหลกลับ (ไม่ใช่ 'ได้รับอิสรภาพ') · ช็อตจบ = รสคืนเมล็ด → แตกหน่อ (canon)
+     C3-5 = 2 ช็อตแล้วต่อคอมิกตอนจบ s16 (ไม่เล่าเรื่องถอดมงกุฎซ้ำ) */
+  const root=BOSS_HUNGER_ROOT.includes(idx),last=idx===14,fallSh={bg:[fall],fit:'portrait',zoom:[1.06,1],tint:BOSS_FALL_TINT,ms:2600,shake:[300,450,.006],cap:(root?'🥀 ':'👑 ')+story.title+'\n'+beats[0],L:[]},pastSh={bg:[mem],zoom:[1,1.06],ms:2700,cap:beats[1],L:[]};
+  if(last)return{title:story.title,tag:'The First Planter falls',boss:true,noTitle:true,fast:true,v61:true,mote:'spark',shots:[fallSh,pastSh]};
+  const home=BOSS_SPROUT_LINE+'\n'+why,onCap=nl&&(home.length+nl.length)<150?home+'\nNext: '+nl:home;
+  return{title:story.title,tag:root?'A root of the Hunger is cut':'A memory released after the battle',boss:true,noTitle:true,fast:true,v61:true,mote:idx===3?'snow':idx===2||idx===4?'ember':'spark',shots:[
+    fallSh,pastSh,
+    root?{bg:[mem],zoom:[1.06,1],ms:2900,cap:'“'+story.release+'”\n'+BOSS_ROOT_LINE,L:[]}
+        :{bg:[mem],zoom:[1.06,1],ms:2900,cap:'“'+story.release+'”',L:[[freed,180,330,250,333,{at:300,fade:700,to:[180,300],ms:2400,bob:3}]]},
+    {bg:[on],fit:'portrait',zoom:[1.04,1],ms:2900,cap:onCap,L:[]}
   ]};
 }
 const BOSS_MOTION_TEX=['boss1','boss2','boss3','boss4','boss5_sovereign','boss6_rootmother','boss7_mycelium_behemoth','boss8_hornet_queen','boss9_chronobloom_orchid','boss10_true_rootmother','c3_boss1','c3_boss2','c3_boss3','c3_boss4','c3_boss5'];

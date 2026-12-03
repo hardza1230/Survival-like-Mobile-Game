@@ -16,12 +16,16 @@ const ep=src.indexOf('const STAGE_EPILOGUE =');vm.runInContext(src.slice(src.ind
 vm.runInContext(src.slice(src.indexOf('const BOSS_MOTION_BEATS='),src.indexOf('const STAGE_TAGLINES='))+';this.api={bossMotionScene,CS61_CROWN,BS:BOSS_STORIES,beats:BOSS_MOTION_BEATS};',sc);
 for(let i=0;i<15;i++){const legacy=sc.api.bossMotionScene(i);assert.equal(legacy.shots.length,2,'no registry → v8.0.73 scene');}
 sc.ASSET_IMAGES=ASSET_IMAGES;sc.ASSET_FX=ASSET_FX;
-for(let i=0;i<15;i++){const s=sc.api.bossMotionScene(i),n=String(i+1).padStart(2,'0'),keys=s.shots.flatMap(sh=>[...(sh.bg||[]),...(sh.L||[]).map(l=>l[0])]);assert(s.v61);assert.equal(s.shots.length,4);
-  assert.deepEqual([...s.shots.map(sh=>sh.bg[0])],['cs61_b'+n+'_fall','cs61_b'+n+'_fall','cs_boss_'+String(i).padStart(2,'0')+'_memory','cs61_ch'+(Math.floor(i/5)+1)+'_onward']);
-  for(const k of keys)assert(ASSET_IMAGES[k]||ASSET_FX[k],k+' registered');assert(keys.includes('cs61_b'+n+'_freed'));
-  const crown=s.shots[0].L.find(l=>l[0]==='vfx_cs61_crown_shatter');const m=man.assets.find(a=>a.key==='cs61_b'+n+'_fall');assert.deepEqual([...crown[5].bgPt],[+(m.crown[0]/1080).toFixed(3),+(m.crown[1]/1920).toFixed(3)]);
+// v8.3.84: Fall once (dimmed) → memory past → release (freed sprite; Hunger roots: no sprite, root withers) → sprout onward · C3-5 = 2 shots then the ending comic
+for(let i=0;i<15;i++){const s=sc.api.bossMotionScene(i),n=String(i+1).padStart(2,'0'),m2=String(i).padStart(2,'0'),keys=s.shots.flatMap(sh=>[...(sh.bg||[]),...(sh.L||[]).map(l=>l[0])]);assert(s.v61);
+  const root=[4,5,9].includes(i),bgs=s.shots.map(sh=>sh.bg[0]);
+  if(i===14)assert.equal(bgs.join(),'cs61_b15_fall,cs_boss_14_memory');
+  else assert.equal(bgs.join(),['cs61_b'+n+'_fall','cs_boss_'+m2+'_memory','cs_boss_'+m2+'_memory','cs61_ch'+(Math.floor(i/5)+1)+'_onward'].join());
+  for(const k of keys)assert(ASSET_IMAGES[k]||ASSET_FX[k],k+' registered');assert.equal(keys.includes('cs61_b'+n+'_freed'),!root&&i!==14,'freed sprite only for released bosses');
+  assert(!keys.some(k=>/^vfx_cs61/.test(k)),'no stripped FX layers'); assert(s.shots[0].tint,'fall shot dimmed');
   const cat=JSON.parse(src.match(/const A07_CATALOG = (\{[^\n]+\});/)[1]);for(let j=0;j<2;j++){const key='vo_story_b'+n+'_memory_'+(j+1);assert.equal(s.shots[j].cap.includes(cat[key].text),true,key+' caption matches narration');}
-  assert(s.shots[0].cap.includes(sc.api.BS[i].title));assert(s.shots[2].cap.includes(sc.api.BS[i].release));assert(i===14||/Next: /.test(s.shots[3].cap));
+  assert(s.shots[0].cap.includes(sc.api.BS[i].title));
+  if(i!==14){assert(s.shots[2].cap.includes(sc.api.BS[i].release));assert(/Heart Seed/.test(s.shots[3].cap),'sprout beat');if(root)assert(/root withers/.test(s.shots[2].cap));}
   assert.equal(sc.api.bossMotionScene(i,true).shots.length,2,'legacy kept');}
 // Player hooks: bgPt placement, portrait fit on landscape, texture drop, load-failure retry with the legacy scene
 assert(/o\.bgPt&&bg0\?\[bg0\.x\+\(o\.bgPt\[0\]-\.5\)\*bg0\.displayWidth/.test(src));assert(/sh\.fit==='portrait'&&W>H/.test(src));
