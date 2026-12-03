@@ -25,7 +25,7 @@ function method(name) {
 
 // 1) Support Hero counts toward win_<hero> & heroWins
 assert(src.includes("if(g&&g._supId&&g._supId!==g.character)DailyQ.tick('win_'+g._supId);"), 'Support hero ticks DailyQ win_<hero>');
-assert(src.includes("if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; }"), 'Support hero increments Save.data.heroWins');
+assert(src.includes("if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1;"), 'Support hero increments Save.data.heroWins');
 
 // 2) Delve (recipeMode) enabled in endgameDropActive & endgameDepth
 const ctx2 = { storyComplete: () => true };

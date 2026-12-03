@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.75';
+const GAME_VERSION = '8.3.76';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -278,6 +278,7 @@ const XP_LATE_GROW=.02;
 
 /* v8.3.54 เจ้าของ: ระบบตัวช่วย (Support) · ตัวนำ = ตัวที่เล่น + ตัวช่วย 1 ช่อง · เปิดหลังชนะ C1-2 · ท่าช่วยทุก 25 วิ แรง 40% ของ Unique · โบนัสติดตัว +5% ตามสไตล์ · เก่งขึ้นตามเลเวลฮีโร่ตัวช่วย */
 const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, SUPPORT_PASSIVE=.05, SUPPORT_LV_STEP=.04;
+const SUPPORT_EXP_SHARE=.25;
 /* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */
 const SUPPORT_KIT={
   momo:{name:'Seed Volley',n:8,dmg:34,r:320,col:0xff76a8,bonus:'+5% crit chance'},

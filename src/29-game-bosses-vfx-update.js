@@ -356,10 +356,11 @@
     const W=this.W,top=this.heroesContentTop()+18,bw=Math.min(W-32,400),bx=W/2-bw/2;
     const need=charExpNeed(cp.lvl),g=this.add.graphics();
     // v5.41 ‹ › เปลี่ยนตัวละคร (เฉพาะที่มีแล้ว) — เปลี่ยนตัวที่ใช้เล่นด้วย
-    const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):(FIGHTER_PLAYTEST_ALL||(Save.data.chars||[]).includes(c))),oi=Math.max(0,own.indexOf(id));
-    if(own.length>1){ const sw=d=>{ const n=own[(oi+d+own.length)%own.length]; Save.data.character=n; Save.save(); this.character=n; Sfx.select(); this.buildMenuScreen(); };
+    const mainLocked=typeof heroMainLocked==='function'&&heroMainLocked();
+    const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):(FIGHTER_PLAYTEST_ALL||(Save.data.chars||[]).includes(c))),oi=Math.max(0,own.indexOf(id)),canSwitch=!mainLocked&&own.length>1;
+    if(canSwitch){ const sw=d=>{ const n=own[(oi+d+own.length)%own.length]; Save.data.character=n; Save.save(); this.character=n; Sfx.select(); this.buildMenuScreen(); };
       const la=this.add.text(bx+12,top,'‹',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'24px',color:'#ffd166'}).setOrigin(0.5); this.menu.add(la); this._zone(bx-6,top-18,40,36,()=>sw(-1)); }
-    const hx=own.length>1?bx+28:bx;
+    const hx=canSwitch?bx+28:bx;
     const hd=this.add.text(hx,top,(ch.emoji||'🍡')+' '+(ch.name||id)+'  ·  Lv '+cp.lvl,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffe9b0'}).setOrigin(0,0.5);
     const tp=this.add.text(bx+bw,top,'🌟 '+(cp.tp||0)+' TP',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:(cp.tp||0)>0?'#8ff0b0':'#9a90ab'}).setOrigin(1,0.5);
     g.fillStyle(0x2c2338,1);g.fillRoundedRect(bx,top+14,bw,8,4);g.fillStyle(0xffc85a,1);g.fillRoundedRect(bx,top+14,Math.max(6,bw*Math.min(1,(cp.exp||0)/need)),8,4);
@@ -368,7 +369,7 @@
     const pt=this.add.text(bx+12,py+13,(ps?ps.emoji+' Passive · '+ps.name:'Passive'),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#f3e4ff'}).setOrigin(0,0.5);
     const pd=this.add.text(bx+12,py+31,(ps?ps.desc:'')+'  (power ×'+sc.toFixed(2)+' from Lv)',{fontFamily:'NunitoUI, sans-serif',fontSize:'9.5px',color:'#d4c2e6'}).setOrigin(0,0.5);
     this.menu.add([g,hd,tp,ex,pt,pd]);
-    if(own.length>1){ const ra=this.add.text(hd.x+hd.width+14,top,'›',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'24px',color:'#ffd166'}).setOrigin(0.5); this.menu.add(ra); this._zone(ra.x-20,top-18,40,36,()=>{ const n=own[(oi+1)%own.length]; Save.data.character=n; Save.save(); this.character=n; Sfx.select(); this.buildMenuScreen(); }); }
+    if(canSwitch){ const ra=this.add.text(hd.x+hd.width+14,top,'›',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'24px',color:'#ffd166'}).setOrigin(0.5); this.menu.add(ra); this._zone(ra.x-20,top-18,40,36,()=>{ const n=own[(oi+1)%own.length]; Save.data.character=n; Save.save(); this.character=n; Sfx.select(); this.buildMenuScreen(); }); }
     // v6.52.2: Skill tree แบบ Tap Titans 2 — แท็บสาย · root แตก 3 สาย · ราคาแต้มเพิ่มตามเลเวล (ต้องเลือก)
     const tal=cp.tal||{},cols=[{key:'core',name:'Core',emoji:'⭐',col:0xffd166,nodes:defs}].concat(sesTalentPaths(id).map((pt,k)=>({key:pt.id,name:String(pt.name).replace(/ Build$/,''),emoji:pt.emoji,col:[0x7fd4ff,0xff8fb5,0x8ff0b0][k%3],nodes:talentBranch(pt)})));
     if(!cols.some(c=>c.key===this._talTab))this._talTab='core'; const C=cols.find(c=>c.key===this._talTab),tTop=py+56,tw=bw/cols.length;

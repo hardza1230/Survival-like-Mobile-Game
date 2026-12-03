@@ -1318,7 +1318,7 @@
     const ox=v.x-PAD,oy=v.y-PAD,B=this._fogBrush; rt.setPosition?.(ox,oy); rt.clear(); rt.fill(0x0b0814,.76*c.dark); let n=0;
     const hole=(wx,wy,r)=>{ if(!B)return; const sx=wx-ox,sy=wy-oy; if(sx<-r||sy<-r||sx>VW+r||sy>VH+r)return; B.setPosition(sx,sy).setScale(r*2/128); rt.erase(B); n++; };
     for(const q of R)hole(q.x,q.y,q.r); hole(c.x,c.y,c.r*1.12); const P=this.player; if(P)hole(P.x,P.y,90); return n; }
-  cleanAirPreview(c,o){ const g=this._cleanAirPath||(this._cleanAirPath=this.camWorld(this.add.graphics().setDepth(2))); if(!g.scene)return; g.clear(); const pts=[[c.x,c.y],[c.tx,c.ty],[c.nx,c.ny]],a=.35+.25*Math.sin((c.t||0)*5);
+  cleanAirPreview(c,o){ let g=this._cleanAirPath; if(!g||!g.scene||g.active===false)g=this._cleanAirPath=this.camWorld(this.add.graphics().setDepth(2)); g.clear(); const pts=[[c.x,c.y],[c.tx,c.ty],[c.nx,c.ny]],a=.35+.25*Math.sin((c.t||0)*5);
     for(let k=0;k<2;k++){ const [x0,y0]=pts[k],[x1,y1]=pts[k+1],d=Math.hypot(x1-x0,y1-y0); if(d<20)continue; const n=Math.floor(d/26); for(let i=0;i<n;i+=2){ const t0=i/n,t1=Math.min(1,(i+1)/n); g.lineStyle(5,o.color,a*(k?0.55:1)).lineBetween(x0+(x1-x0)*t0,y0+(y1-y0)*t0,x0+(x1-x0)*t1,y0+(y1-y0)*t1); } }
     g.lineStyle(3,o.color,a*.8).strokeEllipse(c.tx,c.ty,c.r*1.6,c.r*1.1); g.lineStyle(2,o.color,a*.45).strokeEllipse(c.nx,c.ny,c.r*1.2,c.r*.8); }
   tickCleanAir(dt){ if(this._cleanAir?.v2)return this.cleanAirV2Tick?.(dt,this.waveObjective);
