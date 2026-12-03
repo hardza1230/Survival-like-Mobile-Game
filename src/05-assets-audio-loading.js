@@ -1075,7 +1075,7 @@ Object.assign(TEMPLE_UI,{"ic_lb_settings":[128,128,1,null],"lb_currency_plain":[
 /* v7.9.58 ใบสั่งอาร์ต 34: ฮีโร่ขยับในหน้า Lobby (แพ็ก 75% = 384×480/เฟรม, เท้า y450) · โหลดเฉพาะฮีโร่ที่เลือก ไม่โหลดตอนบูต · Sesame ผูกด้วย (เจ้าของ 22 ต.ค.) */
 /* v8.2.36 E1: LH_SHEETS/LH_USE_SHEETS ลบแล้ว (ใบ 34 ปิดตั้งแต่ v7.9.61) */
 const CODE_TELEGRAPH=true;
-const CA_LANTERN=[200,150],CA_LOBES=9,CA_CLAWS=7;   /* v8.2.80 เจ้าของ: Clear the Fog แสงรอบตัวกว้างขึ้น (130→85 เดิม) · ขอบมืดขยับน่ากลัว */
+const CA_LANTERN=[270,200],CA_LOBES=9,CA_CLAWS=7;   /* v8.2.80 เจ้าของ: Clear the Fog แสงรอบตัวกว้างขึ้น (130→85 เดิม) · ขอบมืดขยับน่ากลัว */
 const CR_ESC_SPD=.18,CR_WARN=[.9,.12,.6],CR_LOCK_D=190,CR_LOCK_T=2.2,CR_PULL_R=170,CR_HIT_R=120,CR_PERFECT=.35,CR_STUCK=8,CR_HEAD_HP=6,CR_HEAD_POP=.1;   /* v8.2.81 Lure the Crown Root SCAMPER 1–4 */
 const CAPTURE_CRACK=true,HC_NEAR=95,HC_SEC=22,HC_TOUCH=70,HC_SPEED=460,HC_HOLES=[.3,.55,.8,1];
 /* v8.2.44 เจ้าของ: แบบ Abyss ใน PoE — รอยแยกยาว/ช้า คืบเมื่อผู้เล่นอยู่ใกล้ปลาย · มอนค่อย ๆ คลานออกตามรอยแยก · หลุมปล่อยมอนต่อเนื่อง (ฆ่าครบ = ของ) · ปลายทาง 3 ระลอก + Elite + หีบ Abyss · [Ch1, Ch2+] */

@@ -381,7 +381,7 @@
     const icon=(k,ix,iy,sz,fb)=>this.pwIcon(k,ix,iy,sz)||T(ix,iy,fb,Math.round(sz*.6),'#fff',false,.5);
     const pill=(px,py,pw,ph,label,on,fn,ic)=>{ const g=this.add.graphics(); g.fillStyle(on?0x2f6b55:0x2c2338,1).fillRoundedRect(px,py,pw,ph,ph/2).lineStyle(1.5,on?0x85d5b2:0x6d536d,.9).strokeRoundedRect(px,py,pw,ph,ph/2); this.menu.add(g);
       const hasIc=ic&&this.textures.exists(ic),t=T(px+pw/2+(hasIc?9:0),py+ph/2,label,13,on?'#ffffff':'#cfc1d4',true,.5); if(hasIc)this.menu.add(this.add.image(t.x-t.width/2-11,py+ph/2,ic).setDisplaySize(18,18)); if(t.width>pw-(hasIc?34:14))t.setScale((pw-(hasIc?34:14))/t.width); if(fn)this._zone(px,py,pw,ph,fn); return t; };
-    let y=86+(this._hdrShift?.()||0);
+    let y=88+(this._hdrShift?.()||0);
     // สรุป: ตรา · ชื่ออันดับ · แถบพลังแก่น · Thread
     const need=UPG_ORDER.length*TAL_MAX,filled=Save.talFilled(),frac=Phaser.Math.Clamp(filled/need,0,1),sh=104; this.pwCard(x,y,bw,sh,false); this.pwArt?.('pw_hero_weave',x+bw-sh*.95,y+sh*.55,sh*1.8,sh*.9)?.setAlpha(.3);   /* ใบ 58 */
     icon('weave_crest',x+36,y+40,56,'⭐'); T(x+72,y+22,'Weave rank',11,'#cfc1d4',true); { const rnT=T(x+72,y+44,rankName(rank),20,'#fff1e7',true),rr=bw-72-112; if(rnT.width>rr)rnT.setScale(rr/rnT.width); }
@@ -760,7 +760,7 @@
     const w=this.W,h=this.H, id=this.character||Save.data.character||'momo';
     const sel=this.gearSlot||'weapon';
     /* v7.9.2 เจ้าของ ECRS ชุดแรก: E1 เอารูปตัวละครใหญ่ออก (เหลือแถบชื่อ + ATK/DEF) · C1 ช่องสวมใส่ = ตัวกรองกระเป๋า (แตะซ้ำ = ดูทั้งหมด) · กระเป๋า 2 แถวตามเจ้าของ */
-    const cols=this.W>this.H?10:5, invRows=2, cy0=Math.max(76,112*w/941), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
+    const cols=this.W>this.H?10:5, invRows=2, cy0=Math.max(86,112*w/941)+(this._hdrShift?.()||0), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
     this._pwBox=[ax,ay,w-24,pbh];
     { const cp=Save.cp?Save.cp(id):null,[px,py,pw]=this._pwBox,ad=this._adBase=heroAD(id,null),pg=this.add.graphics(); if(J)this.jrPanel('jr_panel',0,px-2,py-3,pw+4,pbh+6,.4); else {pg.fillStyle(0x261e30,.97); pg.fillRoundedRect(px,py,pw,pbh,12); pg.lineStyle(1,0x6d536d,.8).strokeRoundedRect(px,py,pw,pbh,12);} this._pwG=pg;
       this._pwT=this.add.text(px+pw/2,py+pbh/2,((CHARACTERS[id]&&CHARACTERS[id].name)||id)+(cp?' Lv'+cp.lvl:'')+'    ⚔ ATK '+ad.a+'    🛡 DEF '+ad.d,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff',align:'center'}).setOrigin(.5); if(this._pwT.width>pw-10)this._pwT.setScale((pw-10)/this._pwT.width); this.menu.add([pg,this._pwT]); }

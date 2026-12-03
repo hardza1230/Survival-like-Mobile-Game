@@ -32,7 +32,7 @@ assert(src.includes("/* v8.1.162 เจ้าของ (Taro C): โซ่ Uniqu
 console.log('Clean Air V2 (Lost Wisps) + Taro zap/stop/sequence passed');
 // v8.2.80 owner: wider light, no white drifting puffs, creeping dark edge
 { const src=require('fs').readFileSync(__dirname+'/../game.js','utf8'); const A=require('assert');
-  A(src.includes('const CA_LANTERN=[200,150],CA_LOBES=9,CA_CLAWS=7;'));
+  A(src.includes('const CA_LANTERN=[270,200],CA_LOBES=9,CA_CLAWS=7;'));
   A(!src.includes('rt.draw?.(B,px,py,.22*alpha'),'white puffs removed');
   A(src.includes('{x:P.x,y:P.y,r:lr,wob:true}'),'player light has a wobbling edge');
   A(src.includes('cleanAirDarkBrush(){'),'dark claws brush'); console.log('Clear the Fog 8.2.80 visuals passed'); }

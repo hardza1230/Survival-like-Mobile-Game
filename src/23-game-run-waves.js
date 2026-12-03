@@ -1231,11 +1231,11 @@
      dark: เห็นแค่ตะเกียงรอบตัว (130→85 หรี่ช้า ๆ · ปลดได้ = เต็มใหม่) · Wisp กะพริบให้เห็นในความมืด · มอนโผล่จากความมืดข้างหน้า (ตาเรืองแสงก่อน 0.6 วิ) ·
      ยืนใกล้ 1.5 วิ (ออกแล้วหยุดไว้ ไม่รีเซ็ต) → ระเบิดแสง ผลัก/ดาเมจมอนรอบ ๆ · สว่างถาวร r260 · Sugar นิดหน่อย ·
      ครบ = Wisp บินกลับหาเรา แสงวาบ หมอกสลาย 1 วิ · จบใน 45 วิ (นับจากมืด) = โบนัส Sugar ===== */
-  cleanAirV2Spawn(o){ const pos=this.objectivePosition(0,1,170,250); const c=this._cleanAir={v2:true,phase:'lure',x:pos.x,y:pos.y,r:70,t:0,darkT:0,lantern:130,wisps:[],lit:[],eyes:[],spawnT:1.6,dark:0,objs:[]}; c.lantern=CA_LANTERN[0];
+  cleanAirV2Spawn(o){ const pos=this.objectivePosition(0,1,170,250); const c=this._cleanAir={v2:true,phase:'lure',x:pos.x,y:pos.y,r:70,t:0,darkT:0,lantern:130,wisps:[],lit:[],eyes:[],spawnT:1.6,dark:0,kills:0,tier:1,objs:[]}; c.lantern=CA_LANTERN[0];
     const glow=this.camWorld(this.add.circle(pos.x,pos.y-20,46,0xbff6ff,.22).setDepth(94590)); this.tweens.add({targets:glow,scale:{from:.85,to:1.25},alpha:{from:.32,to:.12},duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     const bub=this.realTex?.('msn71_bubble'),spr=this.camWorld(bub?this.add.image(pos.x,pos.y-22,'msn71_bubble',0).setDisplaySize(74,74).setDepth(94600):this.add.image(pos.x,pos.y-22,'ch2_mycelium_enemy_atlas',7).setScale(.26).setDepth(94600)); this.tweens.add({targets:spr,y:pos.y-30,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});   /* v8.2.8 ฟองอากาศดี */
     c.lure=[glow,spr]; c.objs.push(glow,spr); c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); return c; }
-  cleanAirV2Clear(){ const c=this._cleanAir; if(!c?.v2)return; if(c.charging)Sfx.eventLoopStop?.('event_wisp_purify_charge'); for(const q of [...c.objs,...c.wisps.map(w=>w.spr),...c.wisps.map(w=>w.glow),...c.eyes.map(e=>e.g)]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } c.objs=[]; c.eyes=[]; }
+  cleanAirV2Clear(){ const c=this._cleanAir; if(!c?.v2)return; (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e._fogDelirium){ e._fogDelirium=false; e.clearTint?.(); } }); if(c.charging)Sfx.eventLoopStop?.('event_wisp_purify_charge'); for(const q of [...c.objs,...c.wisps.map(w=>w.spr),...c.wisps.map(w=>w.glow),...c.eyes.map(e=>e.g)]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } c.objs=[]; c.eyes=[]; }
   cleanAirV2Fog(c,holes,alpha){ const cam=this.cameras?.main; if(!cam||!this.add?.renderTexture)return; const v=cam.worldView,PAD=60,VW=Math.ceil((v.width||this.W||390)+PAD*2),VH=Math.ceil((v.height||this.H||844)+PAD*2);
     let rt=this._cleanAirFogRT; if(rt&&rt.scene&&(rt.width<VW||rt.height<VH)){ rt.destroy(); rt=null; } if(!rt||!rt.scene){ rt=this._cleanAirFogRT=this.camWorld(this.add.renderTexture(0,0,VW+80,VH+80).setOrigin(0)); rt.setDepth?.(94500); }
     if(!(alpha>0)){ rt.setVisible?.(false); return; } rt.setVisible?.(true);
@@ -1272,14 +1272,28 @@
     c.spawnT-=dt; if(c.spawnT<=0&&this.state==='play'){ c.spawnT=2.4; const mv=this.player.body?.velocity,ang0=mv&&Math.hypot(mv.x,mv.y)>20?Math.atan2(mv.y,mv.x):Math.random()*Math.PI*2,n=2+((this.stageIndex||0)>=10?1:0);
       for(let i=0;i<n;i++){ const a=ang0+(Math.random()*2-1)*.9,d=lr+70+Math.random()*90,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d; if(c.lit.some(L=>this.dist(x,y,L.x,L.y)<L.r*.8))continue; this.cleanAirV2Eyes(c,x,y); } }
     for(let i=c.eyes.length-1;i>=0;i--){ const E=c.eyes[i]; E.t-=dt; if(E.t<=0){ c.eyes.splice(i,1); if(E.g?.active)E.g.destroy(); if(this.state!=='play')continue; const types=this.waveTypes&&this.waveTypes.length?this.waveTypes:['basic'],e=this.spawnEnemy?.(types[Math.floor(Math.random()*types.length)]); if(e){ e.setPosition(E.x,E.y); if(e.body)e.body.reset?.(E.x,E.y); this.spawnRise?.(e,E.x,E.y); } } }
-    this.cleanAirV2Fog(c,[{x:P.x,y:P.y,r:lr,wob:true},...c.lit,...c.wisps.filter(w=>!w.freed).map(w=>({x:w.x,y:w.y,r:34}))],.9); }
+    (this.enemies?.getChildren?.()||[]).forEach(e=>{
+      if(!e||!e.active||e.isBoss||e.isDummy)return;
+      if(!e._fogDelirium){ e._fogDelirium=true; e.spd=(e.spd||100)*1.18; e.setTint?.(0xc98cff); e.tintColor=0xc98cff; }
+      const pulse=.35+.25*Math.sin(c.t*6+(e.x||0)*.02);
+      g?.lineStyle?.(2.5,0xc98cff,pulse); g?.strokeCircle?.(e.x,e.y,22);
+    });
+    this.cleanAirV2Fog(c,[{x:P.x,y:P.y,r:lr,wob:true},...c.lit,...c.wisps.filter(w=>!w.freed).map(w=>({x:w.x,y:w.y,r:48}))],.88); }
   cleanAirV2Eyes(c,x,y){ const g=this.camWorld(this.add.graphics().setDepth(94605)); g.fillStyle(0xffe066,.95).fillCircle(x-7,y-4,3.2).fillCircle(x+7,y-4,3.2); g.fillStyle(0xff4d6d,.4).fillCircle(x-7,y-4,6).fillCircle(x+7,y-4,6); g.setAlpha(0); this.tweens.add({targets:g,alpha:1,duration:250}); c.eyes.push({x,y,t:.6,g}); }
   cleanAirV2Burst(c,x,y,R,dmg){ this.codeShock?.(x,y,R,0xbff6ff,{depth:94606,dust:14,rings:2,dur:520,flat:.8}); if(!dmg)return 0; let n=0; (this.enemies?.getChildren?.()||[]).slice().forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy)return; const d=this.dist(e.x,e.y,x,y); if(d>R)return; const hard=e.isElite||e.isMini,a=Math.atan2(e.y-y,e.x-x); this.damage?.(e,(e.maxhp||e.hp||10)*(hard?.15:.6),e.x,e.y); if(e.active&&!hard){ e.knock=Math.max(e.knock||0,.35); e.setVelocity?.(Math.cos(a)*560,Math.sin(a)*560); } n++; }); return n; }
-  cleanAirV2Free(c,o,w){ w.freed=true; w.charge=1.5; c.lit.push({x:w.x,y:w.y,r:260}); c.lantern=CA_LANTERN[0]; o.progress=Math.min(o.target,(o.progress||0)+1); this.screenFlash?.(0xe8fbff,.35,260); this.cleanAirV2Burst(c,w.x,w.y,230,true); Sfx.orderCue?.('mission_tube_pop',.45,.3);
+  cleanAirV2Free(c,o,w){ w.freed=true; w.charge=1.5; c.lit.push({x:w.x,y:w.y,r:360}); c.lantern=CA_LANTERN[0]; o.progress=Math.min(o.target,(o.progress||0)+1); this.screenFlash?.(0xe8fbff,.35,260); this.cleanAirV2Burst(c,w.x,w.y,230,true); Sfx.orderCue?.('mission_tube_pop',.45,.3);
     this.pathHasteT=Math.max(this.pathHasteT||0,3); (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e.active&&e._fogShade&&this.dist(e.x,e.y,w.x,w.y)<360){ e.stunT=Math.max(e.stunT||0,1.5); e.knock=Math.max(e.knock||0,1.5); e.setVelocity?.(0,0); } });
     const su=Math.round(4+(this.stageIndex||0)*1.2); this.sugarStage=(this.sugarStage||0)+su; this.sugarRun=(this.sugarRun||0)+su; this.floatText?.(w.x,w.y-60,'🌟 '+o.progress+'/'+o.target+'  💨  🍬+'+su,0xbff6ff); this.renderWaveObjectiveHUD?.();
     if(o.progress>=o.target){ if(c.charging){ c.charging=false; Sfx.eventLoopStop?.('event_wisp_purify_charge'); } const P=this.player; for(const q of c.wisps){ if(q.spr?.active)this.tweens.add({targets:q.spr,x:P.x,y:P.y-24,alpha:0,duration:700,ease:'Cubic.in'}); }
-      if(c.darkT<=45){ const b=Math.round(su*3); this.sugarStage+=b; this.sugarRun+=b; this.floatText?.(P.x,P.y-90,'⚡ Fast clear! 🍬+'+b,0xffe08a); }
+      const tier=Math.max(1,c.tier||1),jSugar=tier*25+(this.stageIndex||0)*6+(c.darkT<=45?Math.round(su*3):0),jCream=Math.max(1,Math.floor((tier+1)/2));
+      this.sugarStage+=jSugar; this.sugarRun+=jSugar;
+      if(typeof Save!=='undefined')Save.addCurrency?.('transmute',jCream);
+      let jGear='';
+      if(tier>=3&&typeof GEAR_ALL!=='undefined'&&typeof Save!=='undefined'){
+        const gTier=tier>=4?'epic':'rare',pool=GEAR_ALL.filter(b=>b.tier===gTier&&!b.unique),pick=pool[Math.floor(Math.random()*pool.length)];
+        if(pick&&typeof rollItemLevel==='function'){ const il=rollItemLevel(this.stageIndex||0,1); Save.receiveGearInstance?.(pick.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); jGear=' · 🎁 '+gTier.toUpperCase()+' Gear!'; }
+      }
+      this.showBanner?.('🌫️ DELIRIUM CLEAR · T'+tier,'🍬 +'+jSugar+'  ·  🟢 +'+jCream+jGear,2400);
       this.time?.delayedCall?.(650,()=>{ if(this._cleanAir!==c)return; this.screenFlash?.(0xffffff,.8,420); c.phase='end'; c.t=0; }); } }
   spawnCleanAirZone(){
     const o=this.waveObjective;if(!o||o.type!=='cleanAir')return;const pos=this.objectivePosition(0,1,110,220),r=145;
