@@ -7708,7 +7708,6 @@ const HUB_GROUPS = {
   gLoadout:{ title:'🎒 Gear & Power', rows:[
     ['upgrade','✦','Flavor Weave & Rank','Cores, Rank up & Rank Rewards'],
     ['gear','◆','Equipment','Equip, upgrade, merge & trade-in'],
-    ...((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?[]:[['craft','🧪','Affix Forge','Roll one compatible stat']]),
     ['bazaar','🏪','Mochi Bazaar','Open chests & Wardrobe'],
     ...(GEAR_INBOX_ON?[['gearInbox','📦','Reward Inbox','Overflow loot waiting to be claimed']]:[]) ],
     // v5.48: หน้าเป็นหมวด + ไทล์ 2 คอลัมน์ (tiles: [target,emoji,ชื่อสั้น])
