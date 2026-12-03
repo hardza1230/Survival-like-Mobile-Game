@@ -214,7 +214,7 @@
   setMenuScroll(v){const max=this._mScrollMax||0;this._mScroll=Math.max(0,Math.min(max,Number.isFinite(v)?v:0));if(this.menu){this.menu.y=-this._mScroll;for(const o of this.menu.list||[])if(o&&o._menuBackdrop)o.y=o._menuFixedY+this._mScroll;}
     if(this._gearPinned)this._gearPinned.y=this._mScroll;for(const z of this.tapZones||[])if(z.fixedY!=null)z.y=z.fixedY+this._mScroll;this.drawMenuScrollIndicator?.();}
   drawMenuScrollIndicator(){if(!this.add||!this.camUI)return;const max=this._mScrollMax||0,visible=this.state==='menu'&&max>0&&!this._craftRolling&&!this._bazBusy&&!this._gachaBusy;
-    if(!visible){this._menuScrollbar?.setVisible(false);return;}if(!this._menuScrollbar)this._menuScrollbar=this.camUI(this.add.graphics().setScrollFactor(1).setDepth(138));
+    if(!visible){if(this._menuScrollbar?.active)this._menuScrollbar.setVisible(false);return;}if(!this._menuScrollbar||this._menuScrollbar.active===false)this._menuScrollbar=this.camUI(this.add.graphics().setScrollFactor(1).setDepth(138));
     const g=this._menuScrollbar,top=Math.min(100,this.H*.2),track=Math.max(40,this.H-top-24),thumb=Math.max(24,track*this.H/(this.H+max)),y=top+(track-thumb)*(this._mScroll||0)/max;
     g.clear().setVisible(true);g.fillStyle(0xffffff,this._mDrag||Math.abs(this._mVelocity||0)>8?.6:.22).fillRoundedRect(this.W-6,y,3,thumb,1.5);}
   _tapFeedback(z,px,py){ try{
@@ -1763,7 +1763,7 @@
     this.hubText(tcx,panY+panH*.2,isEndgame?'✦  E N D G A M E  ✦':'✦  C H A P T E R  '+(chN+1)+'  ✦',10,isEndgame?'#e2b8ff':'#ffd98a',.5);
     const big=this.add.text(tcx,panY+panH*.5,lab,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.round(panH*(isEndgame?.30:.33))+'px',color:isEndgame?'#f6e8ff':'#fff3df',stroke:'#2a1a3a',strokeThickness:3}).setOrigin(.5);this.menu.add(big);
     if(isEndgame){
-      const depth=Math.max(1,(d.atlasDepth||d.delveBest||1));
+      const depth=Math.max(1,(typeof delveBestDepth==='function'?delveBestDepth():0)||d.atlasDepth||d.delveBest||1);
       this.hubText(w/2,panY+panH*.78,'📜 Delve · Recipe Maps · Floor '+depth,11,'#dfc8f5',.5);
     } else {
     const nm=this.hubText(tcx,panY+panH*.82,st.name||'',11,'#f3dcc0',.5),nameRoom=panW-starW*3-SM-64;fit(nm,nameRoom,10);let stageName=st.name||'';while(nm.width>nameRoom&&stageName.length>1){stageName=stageName.slice(0,-1);nm.setText(stageName+'…');}

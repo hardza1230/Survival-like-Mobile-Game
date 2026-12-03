@@ -312,7 +312,7 @@
       const num=this.add.text(-cw/2+5,-chh/2+3,String(w+1),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:'#d8cce0'}).setOrigin(0,0);
       const fi=MC86_ORDER.indexOf(isBoss?'boss':isMini?'miniboss':t),em=fi>=0&&this.realTex?.('mc86_faces')&&this.add.image?this.add.image(0,-chh*.1,'mc86_faces',fi).setDisplaySize(cw*.86,cw*.86):this.add.text(0,-chh*.1,isBoss?'👑':isMini?'💀':(o.emoji||'✨'),{fontSize:Math.round(cw*.42)+'px'}).setOrigin(.5);   /* v8.2.24 ใบ 86 ภาพหน้าการ์ด (ไม่มีภาพ = อีโมจิเดิม) */
       const nm=this.add.text(0,chh*.2,isBoss?'Boss':isMini?'Miniboss':(o.name||''),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:(cw<56?7:8)+'px',color:'#ffffff',align:'center',wordWrap:{width:cw-6},lineSpacing:-2}).setOrigin(.5,0);
-      const parts=[g,num,em,nm]; if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
+      const parts=[g,num,em,nm]; const rar=lab&&lab.rarity,rfIdx=rar==='weird'?0:rar==='rare'?1:rar==='mythic'?2:-1; if(rfIdx>=0){ if(this.realTex?.('cs105_rarity_frames')&&this.add.image){ parts.push(this.add.image(0,0,'cs105_rarity_frames',rfIdx).setDisplaySize(cw*160/132,chh*208/188)); } else { const rc=rfIdx===2?0xffe066:rfIdx===1?0x5cd6ff:0xc98cff,rg=this.add.graphics(); rg.lineStyle(3,rc,1).strokeRoundedRect(-cw/2-1,-chh/2-1,cw+2,chh+2,9); parts.push(rg); } } if(sig){ const r=this.add.text(0,-chh/2-1,'STAGE',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#24172c',backgroundColor:'#ffd166',padding:{x:3,y:1}}).setOrigin(.5); parts.push(r); }
       if(!isMini&&t&&!lab&&!log[t]){ const nw=this.add.text(cw/2-2,-chh/2+2,'NEW',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'7px',color:'#ffffff',backgroundColor:'#ff4d8f',padding:{x:2,y:1}}).setOrigin(1,0); parts.push(nw); }
       parts.forEach(q=>q.setVisible(false)); c.add(parts); c._face=parts; c._sig=sig; };
     const cards=[]; for(let i=0;i<n;i++){ const c=mk(i); c.x=W/2+(i-n/2)*1.5; c.y=cy-i*1.5; face(c,i); cards.push(c); }
@@ -1304,8 +1304,9 @@
   c1SideDeckC1(i){const own=C1_SIDE_EVENTS.filter(e=>e.home===i),past=Phaser.Utils.Array.Shuffle(C1_SIDE_EVENTS.filter(e=>e.home<i));return own.concat(past).slice(0,2);}   /* v8.3.12 ของด่านนี้ 1 + ที่เคยเจอ 1 */
   /* v8.3.10 เจ้าของ: แจกไพ่ก่อนด่าน C1 แบบใหม่ = บอกเฉย ๆ ว่าแต่ละเวฟเจออะไร (ไม่มี Reroll) · ภารกิจแทรกโผล่ในเวฟ 2 และ 4 */
   /* v8.3.12 เจ้าของ: การ์ดก่อนด่าน = ชื่อสถานการณ์ของแต่ละเวฟ + ภารกิจรองที่มีในแมพ (ไม่มี Reroll) */
-  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const sits=C1_SITUATIONS[i]||[],labels={},waves={},slots=[];
-    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const sit=sits[k++];labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️'}:{name:'Combat',emoji:'⚔️'};}
+  c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const sits=C1_SITUATIONS[i]||[],labels={},waves={},slots=[],d=this._c1Combat;
+    if(d)d.waveSits={};
+    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const base=sits[k++],sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):base;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
     const side=(this._c1Combat?.deck||[]).map(e=>e.name);
     return {waves,slots,lead:null,plan:true,preview:true,labels,side};}
   c1SituationFor(w){const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;const order=[];for(let k=0;k<(st.waves||5);k++)if(k!==st.miniAt)order.push(k);return (C1_SITUATIONS[this.stageIndex]||[])[order.indexOf(w)]||null;}
@@ -1393,7 +1394,7 @@
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
-  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;const def=this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
+  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
   tickChapterSituation(d,dt){
     const S=d.sit;if(!S||S.wave!==this.waveIndex)return;
     if(S.state==='pending'){

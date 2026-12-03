@@ -1133,9 +1133,9 @@ function _ptGeneric(pt){ return {
   b2:{emoji:'💨',name:'Quick Step',max:3,per:'−6% dash cooldown',apply:(p,r)=>{p.dashCdMul=(p.dashCdMul||1)*(1-0.06*r);}},
   c1:{emoji:'🛡️',name:'Resolve',max:3,per:'+6% max HP',apply:(p,r)=>{const f=1+0.06*r;p.maxhp*=f;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*f);}},
   c2:{emoji:'🧱',name:'Guard',max:2,per:'−5% damage taken',apply:(p,r)=>{p.dmgTakenMul*=(1-0.05*r);}},
-  capA:{emoji:'💥',name:'Power Capstone',max:1,soon:true,per:'Coming soon'},
-  capB:{emoji:'⚙️',name:'Mechanic Capstone',max:1,soon:true,per:'Coming soon'},
-  capC:{emoji:'🛡️',name:'Survival Capstone',max:1,soon:true,per:'Coming soon'} }; }
+  capA:{emoji:'💥',name:'Power Capstone',max:1,per:'+18% all damage · +10% boss damage',apply:(p)=>{p.dmgMul+=0.18;p.bossDmg=(p.bossDmg||0)+0.10;}},
+  capB:{emoji:'⚙️',name:'Tempo Capstone',max:1,per:'−10% cooldown · −12% dash cooldown',apply:(p)=>{p.cdMul*=0.90;p.dashCdMul=(p.dashCdMul||1)*0.88;}},
+  capC:{emoji:'🛡️',name:'Fortress Capstone',max:1,per:'+18% max HP · −8% damage taken',apply:(p)=>{p.maxhp*=1.18;p.hp=Math.min(p.maxhp,(p.hp||p.maxhp)*1.18);p.dmgTakenMul*=(1-0.08);}} }; }
 function talentBranch(pt){ const g=_ptGeneric(pt),o=PATH_TALENTS[pt.id]||{},b='pt_'+pt.id+'_';
   return TAL_SLOTS.map(sl=>{const node=Object.assign({},g[sl],o[sl]||{},{id:b+sl,slot:sl,cap:sl.startsWith('cap')});const overlay=pt.name==='Spark Build'?{root:['Charged Sparks','+6% Spark power'],b1:['Quick Sparks','−4% Spark cast interval'],b2:['Long Current','+8% Spark targeting/travel range'],capB:['Heavy Current','+30% Spark power · casts 10% slower']}:pt.name==='Sentry Build'?{root:['Quick Setup','−4% sentry pulse interval'],b1:['Rapid Circuit','−4% sentry pulse interval'],b2:['Long Conductor','+8% sentry targeting range'],capA:['Rapid Grid','−25% sentry pulse interval']}:{};if(overlay[sl]){node.name=overlay[sl][0];node.per=overlay[sl][1];}return node;}); }
 function talNodeCost(n,r){ return n&&n.cap?TAL_CAP_COST:r+1; }

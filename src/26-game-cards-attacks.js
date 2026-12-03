@@ -549,7 +549,7 @@
       const r=36+Math.sin((this.elapsed||0)*5)*2.5+Math.min(3,n-1)*2,wb=cb?Math.sin((this.elapsed||0)*7)*.04:0,sz=cb?r*2.15:r*2.5;
       this._shellArt.setVisible(true).setPosition(p.x,p.y).setDisplaySize(sz*(1+wb),sz*(1-wb)).setAlpha(cb?Math.min(.85,.6+n*.08):Math.min(0.55,0.32+n*0.07));return;
     }
-    if(!this._shellG){ if(!n)return; this._shellG=this.camWorld(this.add.graphics().setDepth(95500)); }
+    if(!this._shellG||this._shellG.active===false){ if(!n)return; this._shellG=this.camWorld(this.add.graphics().setDepth(95500)); }
     const g=this._shellG; g.clear(); if(!n||!p||this.state==='menu')return;
     const t=this.elapsed||0,r=36+Math.sin(t*5)*2.5;
     g.fillStyle(0x9fe8ff,0.16).fillCircle(p.x,p.y,r);
