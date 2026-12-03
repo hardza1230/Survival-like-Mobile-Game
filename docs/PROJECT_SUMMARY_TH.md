@@ -26,7 +26,7 @@
 ## งานถัดไป
 
 1. เจ้าของ QA มือถือเพื่อเช็กสมดุลช่วงต้น–กลางเกมหลังเพิ่มระบบ v8.3 และเคลียร์รายการใน `docs/QA_PENDING.md`
-2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ (`docs/STATUS.md` · `docs/PENDING_ART_AUDIO_ORDERS.md`)
+2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ และอาร์ตใบ 105 ที่ส่งครบ 9 ไฟล์แล้ว (`docs/STATUS.md` · `docs/PENDING_ART_AUDIO_ORDERS.md`)
 3. รอตัดสินใจ: ปรับ Seal the Seed Rift ให้สั้นลง · ตั้งค่า Android OAuth client SHA-1 สำหรับล็อกอิน Google แบบ native
 4. Closed test 13 ธ.ค. → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
 

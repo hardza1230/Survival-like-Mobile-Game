@@ -1,0 +1,403 @@
+[
+  {
+    "key": "cs105_hot_potato",
+    "passed": true,
+    "grid": [
+      3,
+      2
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 6,
+    "framesDistinct": 6,
+    "frameBounds": [
+      [
+        31,
+        16,
+        102,
+        123
+      ],
+      [
+        31,
+        19,
+        109,
+        117
+      ],
+      [
+        28,
+        22,
+        115,
+        118
+      ],
+      [
+        31,
+        16,
+        98,
+        118
+      ],
+      [
+        31,
+        21,
+        97,
+        117
+      ],
+      [
+        31,
+        23,
+        97,
+        118
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": [
+      0.02849,
+      0.02828,
+      0.04878,
+      0.02086,
+      0.01366,
+      0.03557
+    ]
+  },
+  {
+    "key": "cs105_blessing_ring",
+    "passed": true,
+    "grid": [
+      4,
+      2
+    ],
+    "mode": "RGBA",
+    "background": "black",
+    "framesNonempty": 8,
+    "framesDistinct": 8,
+    "frameBounds": [
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ],
+      [
+        12,
+        70,
+        243,
+        186
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": [
+      0.0143,
+      0.01319,
+      0.01389,
+      0.0215,
+      0.02139,
+      0.0094,
+      0.00581,
+      0.00538
+    ]
+  },
+  {
+    "key": "cs105_secret_ing",
+    "passed": true,
+    "grid": [
+      3,
+      1
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 3,
+    "framesDistinct": 3,
+    "frameBounds": [
+      [
+        13,
+        14,
+        114,
+        113
+      ],
+      [
+        13,
+        14,
+        114,
+        114
+      ],
+      [
+        13,
+        18,
+        114,
+        110
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": null
+  },
+  {
+    "key": "cs105_rift_tear",
+    "passed": true,
+    "grid": [
+      4,
+      2
+    ],
+    "mode": "RGBA",
+    "background": "black",
+    "framesNonempty": 8,
+    "framesDistinct": 8,
+    "frameBounds": [
+      [
+        78,
+        14,
+        177,
+        240
+      ],
+      [
+        79,
+        14,
+        178,
+        240
+      ],
+      [
+        78,
+        14,
+        178,
+        240
+      ],
+      [
+        78,
+        14,
+        178,
+        241
+      ],
+      [
+        78,
+        14,
+        178,
+        241
+      ],
+      [
+        79,
+        15,
+        177,
+        239
+      ],
+      [
+        78,
+        14,
+        177,
+        239
+      ],
+      [
+        78,
+        15,
+        178,
+        240
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": [
+      0.00698,
+      0.01696,
+      0.01291,
+      0.01451,
+      0.01305,
+      0.01798,
+      0.00539,
+      0.00429
+    ]
+  },
+  {
+    "key": "cs105_syrup_puddle",
+    "passed": true,
+    "grid": [
+      1,
+      1
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 1,
+    "framesDistinct": 1,
+    "frameBounds": [
+      [
+        7,
+        61,
+        185,
+        130
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": null
+  },
+  {
+    "key": "cs105_rarity_frames",
+    "passed": true,
+    "grid": [
+      3,
+      1
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 3,
+    "framesDistinct": 3,
+    "frameBounds": [
+      [
+        2,
+        2,
+        158,
+        206
+      ],
+      [
+        2,
+        2,
+        158,
+        206
+      ],
+      [
+        2,
+        2,
+        158,
+        206
+      ]
+    ],
+    "exactEmptyWindow": [
+      132,
+      188
+    ],
+    "cyclicMeanDelta": null
+  },
+  {
+    "key": "cs105_mirror_obj",
+    "passed": true,
+    "grid": [
+      1,
+      1
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 1,
+    "framesDistinct": 1,
+    "frameBounds": [
+      [
+        41,
+        2,
+        87,
+        117
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": null
+  },
+  {
+    "key": "cs105_lantern_obj",
+    "passed": true,
+    "grid": [
+      1,
+      1
+    ],
+    "mode": "RGBA",
+    "background": "transparent",
+    "framesNonempty": 1,
+    "framesDistinct": 1,
+    "frameBounds": [
+      [
+        28,
+        2,
+        100,
+        117
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": null
+  },
+  {
+    "key": "cs105_golem_ready",
+    "passed": true,
+    "grid": [
+      3,
+      2
+    ],
+    "mode": "RGBA",
+    "background": "black",
+    "framesNonempty": 6,
+    "framesDistinct": 6,
+    "frameBounds": [
+      [
+        25,
+        5,
+        103,
+        117
+      ],
+      [
+        25,
+        5,
+        103,
+        117
+      ],
+      [
+        25,
+        5,
+        103,
+        117
+      ],
+      [
+        25,
+        5,
+        103,
+        117
+      ],
+      [
+        25,
+        5,
+        103,
+        117
+      ],
+      [
+        25,
+        5,
+        103,
+        117
+      ]
+    ],
+    "exactEmptyWindow": null,
+    "cyclicMeanDelta": [
+      0.01832,
+      0.02046,
+      0.01831,
+      0.02049,
+      0.0103,
+      0.00763
+    ]
+  }
+]

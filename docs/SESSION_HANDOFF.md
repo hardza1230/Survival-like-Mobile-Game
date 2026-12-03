@@ -1,3 +1,7 @@
+# Current checkpoint — Combat Situations and side mission art 105 (2026-12-03)
+
+Delivered 9 PNG32 source files under assets/incoming/cs105, based on v8.3.70. Includes 4 looping effects, the 3 secret ingredients and rarity frames, caramel puddle, Mirror Path crystal mirror and Last Light lantern. Verified dimensions, grids, alpha, black borders, loop transitions and 132x188 clear rarity windows. Manifest, prompts and QA are included. Integration owner packs and wires stage-lazy against existing placeholders. No runtime or release edits.
+
 # Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
 
 Fixed 6 urgent bugs on top of v8.3.66 (`c888649a`):

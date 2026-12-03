@@ -64,6 +64,7 @@
 | 102 | `102_CINE_STORY_C2_C3_END.md` | ฉากเรื่อง C2–C3 · ตอนจบ · Delve แบบ cinematic (s12–s17) แทน Strawberry/ทีมฮีโร่ + ภาพปิดงานเลี้ยง | 48 | P1 | ✅ ผูกแล้ว v8.3.59 · รอ QA มือถือ |
 | 103 | `103_CHAPTER_COVERS_STORY.md` | ปกบท 1–3 + ภาพเปิดบอส C1-5 ไม่มีฮีโร่ (คีย์เดิม) | 4 | P1 | ✅ ผูกแล้ว v8.3.59 · รอ QA มือถือ |
 | 104 | `104_SUPPORT_CUTIN_ACTION.md` | ตัวช่วย Support: แถบ cut-in 6 + ท่ากระโดด/ร่าย/ปล่อย 6 + ฝุ่น | 13 | P1 | 🟡 รออาร์ต |
+| 105 | `105_COMBAT_SITUATIONS_AND_SIDES.md` | Combat Situations VFX + วัตถุภารกิจรอง | 9 | P1 | 📦 ส่งแล้ว รอผูก |
 | 56 | `56_YUZU_SEEDLINGS.md` | Yuzu Seedlings ลูกกระจ๊อก 4 ชนิด (Bite/Tank/Throw/Pop) เดิน+โจมตี, แตก/งอกใหม่/เมล็ดปา/ระเบิดเปรี้ยว, ไอคอนการ์ด | 9 | กลาง | 🟢 ส่งครบ 9 · ผูกแล้ว v8.0.69 |
 | 57 | `57_POWER_FAMILY_ICONS.md` | ไอคอนชุดหน้า Power family: แก่น Weave 3 สี, ตรา/ด้าย/เลื่อนอันดับ, ช่องอุปกรณ์ว่าง 6 ช่อง, Equip best/Salvage/Sets/Lock, Merge keep/rarity up, Forge FP/Add/Swap/Star up/Remove/Lucky (1 atlas 6×4) | 24 | กลาง | 🟢 ผูกแล้ว v8.0.77 (Weave) · Equipment/Merge/Forge ถัดไป |
 | 58 | `58_POWER_FAMILY_EXTRA.md` | ภาพประกอบการ์ดสรุป Weave/Equipment/Merge/Forge + ภาพหน้าว่าง 3 แบบ | 7 | เล็ก | 🟢 ผูกแล้ว v8.0.79 |
