@@ -5231,3 +5231,12 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
   - Replaced CSS `filter: blur(28px)` on `#load-fog i` with smooth multi-stop `radial-gradient`.
   - Guarded Memory Jam mark tracking (`_memMarks`), guarded `bossHpTxt.setText()` on string change, and quantized `setDepth` Y-sorting to integer pixels with change checks.
 - **Regression test:** Added `tests/perf-vram-8368.test.cjs` and registered in `package.json`.
+
+# Delivery: v8.3.69 — Owner feedback: Main Hero lock, per-hero scalable attack range, Patrol cleanup & Bazaar fixes
+
+- **Main Hero Lock:** Locked the player’s chosen Main Hero after initial selection (`heroMainLocked()`, `d.mainHeroLocked = 1`) across Heroes, Stage Select hero bar, and coach flows so the first choice stays meaningful while other heroes serve as Support.
+- **Per-Hero Attack Range & Scaling:** Defined distinct starting attack ranges per hero (`HERO_BASE_RANGE`: Cocoa 150, Mint 270, Yuzu 300, Taro 310, Strawberry 340, Sesame 360) enforced on both targeting and projectile lifetime/length, and added progression scaling via the new `Long Reach` passive card, `Attack Range` (`atkrange`) gear affix, existing `Attack Area` (`reach`) affix, Weave Rank, Hero Level, and Strawberry Support.
+- **Removed C1-3 Mochi Patrol unlock:** Removed `patrol: 3` from `FEATURE_OPEN` and `FEATURE_NAME` so only Mochi Garden (`dig: 5`, after Chapter 1) unlocks as intended.
+- **Fixed Bazaar Chest multi-open bug:** Set `_chestOpen = true` in `openGachaReveal()`, guarded `openChest()` / `openGachaReveal()` with reset on early return / error / claim, cleared `_gachaBusy` on `buildBazaar()`, and made Back key cleanly close `_chestOpen`.
+- **Removed Shop tab in Bazaar:** Removed `['shop','Shop']` from Bazaar tabs (now Chests · Trade · Wardrobe) and redirected legacy shop/buy tab IDs to Chests.
+- **Tests:** Added `tests/owner-feedback-8369.test.cjs` and updated affected contracts in `validate-game-content.mjs`, `bazaar-tabs.test.cjs`, `stage-hero-bar-8341.test.cjs`, `progression-polish.test.cjs`, `taro-chain.test.cjs`, and `taro-needle-arc.test.cjs`.

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.70';
+const GAME_VERSION = '8.3.71';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -209,7 +209,39 @@ const C1_SITUATIONS=[
    {name:'Final Stand',pattern:'Last Stand',hint:'Everything comes at once — stay at the edge of the crowd',goal:'pack'}]
 ];
 const C1_SIT_SEC=20,C1_SIT_XP=.5;
-const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛'};
+const C1_SIT_EMOJI={Ambush:'🕳️',Fortress:'🛡️',Barrage:'🎯',Stampede:'💨',Pincer:'↔️',Commander:'👑','Hazard Shift':'⚠️','Last Stand':'🔥','Hunter Pack':'🐺','Spore Bloom':'🍄','Splitters':'🫧','Sniper Nest':'🏹','Shield Carrier':'🛡️','Elite Duo':'👥','Shrinking Arena':'⭕','Root Lure':'🐛',Crossfire:'✚','Shield Wall':'🧱',Spiral:'🌀','Sniper Line':'🎯','Dasher Wave':'⚡','Twin Flanks':'⚔️','Boiling Floor':'🫧',Juggernaut:'🦏','Mortar Rain':'☄️','Box-In':'📦',Relay:'🏃','Healer Cult':'💚','Mirror Squad':'🪞',Minefield:'💣','Blitz Rush':'🔺','Hot Potato':'🥔','Syrup Floor':'🍯','Giant & Tiny':'🐘','Red Light':'🚦','Pinata Parade':'🪅'};
+/* v8.3.71 Phase 2: Combat Situation Rarity Weight system + 15 Common + 5 Weird situations (Rare/Mythic pool expands in Phase 3) */
+const SIT_RARITY_WEIGHT={common:68,weird:18,rare:10,mythic:4};
+const SIT_RARITY_META={
+  common:{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0},
+  weird:{label:'🌀 Weird',col:'#e6b8ff',bar:0xc98cff,xpMul:1.25,sugar:12},
+  rare:{label:'💎 Rare',col:'#8fe6ff',bar:0x5cd6ff,xpMul:1.5,sugar:22},
+  mythic:{label:'🌟 Mythic',col:'#ffe066',bar:0xffc43d,xpMul:2.0,sugar:40}
+};
+const SIT_POOL=[
+  // 15 Common Combat Situations
+  {id:'crossfire',name:'Crossfire Alley',pattern:'Crossfire',rarity:'common',minStage:0,goal:'pack',hint:'Shooters line up on two sides — cut across one flank first'},
+  {id:'shield_wall',name:'Shield Wall',pattern:'Shield Wall',rarity:'common',minStage:1,goal:'pack',hint:'Heavy tanks march in a wall — flank behind their shields'},
+  {id:'spiral_swarm',name:'Vortex Swarm',pattern:'Spiral',rarity:'common',minStage:0,goal:'pack',hint:'Fast monsters spiral inward — break the ring before it closes'},
+  {id:'sniper_line',name:'Sniper Line',pattern:'Sniper Line',rarity:'common',minStage:2,goal:'pack',hint:'Snipers form a firing line — close the gap fast'},
+  {id:'dasher_wave',name:'Leapfrogs',pattern:'Dasher Wave',rarity:'common',minStage:1,goal:'pack',hint:'Dashers leap from every angle — sidestep and punish them'},
+  {id:'twin_flanks',name:'Twin Flanks',pattern:'Twin Flanks',rarity:'common',minStage:0,goal:'pack',hint:'Two squads pinch from diagonal corners — clear one side first'},
+  {id:'boiling_floor',name:'Boiling Floor',pattern:'Boiling Floor',rarity:'common',minStage:1,goal:'dodge',hint:'Bubbling rings erupt under your feet — keep moving until they cool'},
+  {id:'juggernaut',name:'Juggernaut Charge',pattern:'Juggernaut',rarity:'common',minStage:2,goal:'leader',hint:'A giant armored leader charges in — bring down the Juggernaut'},
+  {id:'mortar_rain',name:'Mortar Rain',pattern:'Mortar Rain',rarity:'common',minStage:2,goal:'dodge',hint:'Artillery rings rain across the arena — dodge every blast'},
+  {id:'box_in',name:'Box-In',pattern:'Box-In',rarity:'common',minStage:1,goal:'pack',hint:'Four corners close into a square — punch out through one corner'},
+  {id:'relay_runners',name:'Relay Runners',pattern:'Relay',rarity:'common',minStage:0,goal:'pack',hint:'Speedy runners sprint across the field — intercept the whole squad'},
+  {id:'healer_cult',name:'Healer Cult',pattern:'Healer Cult',rarity:'common',minStage:3,goal:'leader',hint:'The glowing healer mends its pack — take out the healer first'},
+  {id:'mirror_squad',name:'Mirror Squad',pattern:'Mirror Squad',rarity:'common',minStage:2,goal:'pack',hint:'Twin squads mirror each other left and right — sweep both sides'},
+  {id:'minefield',name:'Minefield March',pattern:'Minefield',rarity:'common',minStage:3,goal:'pack',hint:'Monsters drop ticking sugar mines behind them — watch your step'},
+  {id:'blitz_rush',name:'Blitz Rush',pattern:'Blitz Rush',rarity:'common',minStage:0,goal:'pack',hint:'A tight wedge charges straight at you — dodge sideways and counter'},
+  // 5 Weird Combat Situations
+  {id:'hot_potato',name:'Hot Potato',pattern:'Hot Potato',rarity:'weird',minStage:0,goal:'pack',hint:'A hot bun bomb ticks above you — brush a marked foe to pass it before it booms'},
+  {id:'syrup_floor',name:'Syrup Floor',pattern:'Syrup Floor',rarity:'weird',minStage:0,goal:'pack',hint:'Sticky caramel puddles slow both you and monsters — lure them into the goo'},
+  {id:'giant_tiny',name:'Giant & Tiny',pattern:'Giant & Tiny',rarity:'weird',minStage:1,goal:'pack',hint:'One giant slow mochi and six tiny speedsters — clear the whole odd squad'},
+  {id:'red_light',name:'Red Light, Green Light',pattern:'Red Light',rarity:'weird',minStage:1,goal:'pack',hint:'Green speeds everyone up, Red freezes marked foes for bonus damage'},
+  {id:'pinata_parade',name:'Sugar Piñata Parade',pattern:'Pinata Parade',rarity:'weird',minStage:0,goal:'pack',hint:'Festive piñata mochis scatter Sugar on hit — pop the whole parade'}
+];
 const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;   // v8.3.26 เจ้าของ: Seasonal Harvest = Environment Event · หลัง C2-4 · ด่านละ 1 ฤดู สุ่มเวฟเดียว · ผลเดิมของ C2-4 ทุก 10 วิ · จบเวฟ = จบ   // เป้าโบนัสภายใน 20 วิ · EXP burst = 50% ของ EXP ที่ต้องใช้ขึ้นเลเวลถัดไป
 /* v8.3.12 เจ้าของ: Combat Director เลือก pattern ตาม เอกลักษณ์ด่าน × ช่วงเวลา × จำนวนศัตรูในสนาม (ไม่สุ่มลอย ๆ) · น้ำหนักเอกลักษณ์ด่าน (ไม่มี = 1) */
 const C1_STAGE_PATTERN_WEIGHT=[

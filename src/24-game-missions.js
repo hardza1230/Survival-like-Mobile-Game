@@ -1272,6 +1272,22 @@
       else if(pattern==='Shield Carrier')add(r+(i===0?40:0),i===0?0:(i%2?1:-1)*Math.ceil(i/2)*52,i===0?'tank':'basic');
       else if(pattern==='Elite Duo')add(r,(i?1:-1)*90,'elite');
       else if(pattern==='Shrinking Arena'){const a=i*TAU/n;add(Math.cos(a)*r*.8,Math.sin(a)*r*.8,i%3===0?'fast':'basic');}
+      else if(pattern==='Crossfire'){const perp=i%2===0;add(perp?r:(i-n/2)*56,perp?(i-n/2)*56:r,i<4?'shooter':'basic');}
+      else if(pattern==='Shield Wall')add(r+(i<3?0:68),(i%3-1)*64,i<3?'tank':'fast');
+      else if(pattern==='Spiral'){const a=i*TAU/n+i*.35,rr=r*(.75+.08*(i%3));add(Math.cos(a)*rr,Math.sin(a)*rr,i%2?'fast':'basic');}
+      else if(pattern==='Sniper Line')add(r+40,(i-(n-1)/2)*66,i<4?'shooter':'basic');
+      else if(pattern==='Dasher Wave'){const a=i*TAU/n;add(Math.cos(a)*r,Math.sin(a)*r,i<4?'dasher':'fast');}
+      else if(pattern==='Twin Flanks'){const k=i<Math.ceil(n/2)?1:-1,j=i%Math.ceil(n/2);add(k*r*.85+j*24,k*r*.55+(j-1)*44,j===0?'tank':'fast');}
+      else if(pattern==='Boiling Floor'||pattern==='Mortar Rain'){const a=i*TAU/n;add(Math.cos(a)*r,Math.sin(a)*r,pattern==='Mortar Rain'&&i<2?'shooter':'fast');}
+      else if(pattern==='Juggernaut')add(r+(i===0?-10:55),i===0?0:(i%2?1:-1)*Math.ceil(i/2)*54,i===0?'elite':'basic');
+      else if(pattern==='Box-In'){const q=i%4,sx=q<2?1:-1,sy=q%2?1:-1;add(sx*r*.82+(i>=4?sx*40:0),sy*r*.82,i%2?'fast':'basic');}
+      else if(pattern==='Relay')add(r+i*42,(i%3-1)*72,'fast');
+      else if(pattern==='Healer Cult')add(r+(i===0?45:0),i===0?0:(i%2?1:-1)*Math.ceil(i/2)*52,i===0?'elite':'basic');
+      else if(pattern==='Mirror Squad'){const j=Math.floor(i/2);add(side*r,(j-1)*60,j===0?'shooter':'basic');}
+      else if(pattern==='Minefield')add(r+row*48,col*62,i%2?'fast':'basic');
+      else if(pattern==='Blitz Rush'){const k=i===0?0:Math.ceil(i/2),sg=i%2?1:-1;add(r+k*36,sg*k*42,'fast');}
+      else if(pattern==='Hot Potato'||pattern==='Syrup Floor'||pattern==='Red Light'||pattern==='Pinata Parade'){const a=i*TAU/n;add(Math.cos(a)*r*.9,Math.sin(a)*r*.9,pattern==='Pinata Parade'?'fast':i%3===0?'tank':'basic');}
+      else if(pattern==='Giant & Tiny'){const a=i*TAU/n;add(i===0?r*.85:Math.cos(a)*r*.9,i===0?0:Math.sin(a)*r*.9,i===0?'tank':'fast');}
       else add(side*(r+Math.floor(i/2)*36),side*(Math.floor(i/2)-1)*50,i%3===0?'fast':'basic');
     }
     return points;
@@ -1349,7 +1365,29 @@
     return pick[Math.floor(Math.random()*pick.length)];
   }
   /* v8.3.12 เจ้าของ: ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ · เริ่มหลังต้นเวฟ 2 วิ (เวฟ 4 รอช่วงพักจบ) · ทำเป้าได้ = EXP burst */
-  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;const def=this.c1SituationFor(w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
+  rollCombatSituation(d,w){
+    const base=this.c1SituationFor(w);
+    if(!base)return null;
+    if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return base;
+    const si=this.stageIndex||0;
+    // Keep C1-1 Wave 0 signature intro guaranteed; on other waves 60% roll from rarity-weighted SIT_POOL
+    if((si===0&&w===0)||Math.random()<.4)return base;
+    const seen=d?.sitSeen||[];
+    const avail=SIT_POOL.filter(s=>(s.minStage||0)<=si&&!seen.includes(s.id));
+    if(!avail.length)return base;
+    const buckets={};
+    for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
+    const W=typeof SIT_RARITY_WEIGHT!=='undefined'?SIT_RARITY_WEIGHT:{common:68,weird:18,rare:10,mythic:4};
+    let tot=0;
+    for(const r of Object.keys(buckets))tot+=(W[r]||10);
+    let roll=Math.random()*tot,pickedR='common';
+    for(const r of Object.keys(buckets)){roll-=(W[r]||10);if(roll<=0){pickedR=r;break;}}
+    const list=buckets[pickedR]||avail;
+    const chosen=list[Math.floor(Math.random()*list.length)];
+    if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
+    return chosen;
+  }
+  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;const def=this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
   tickChapterSituation(d,dt){
     const S=d.sit;if(!S||S.wave!==this.waveIndex)return;
     if(S.state==='pending'){
@@ -1357,7 +1395,10 @@
       S.delay-=dt;if(S.delay>0||d.hazard||d.route)return;
       const room=Math.min(this.maxLive,this.storyLiveCap())-this.enemies.countActive(true);if(room<3)return;
       S.state='active';
-      this.showBanner?.('⚔️ '+S.def.name,S.def.hint,3000);
+      const rm=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[S.def.rarity||'common'])||{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0};
+      S.meta=rm;
+      const em=(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[S.def.pattern])||'⚔️';
+      this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,3000);
       if(S.def.pattern==='Root Lure'){ const K=!this._stack&&this.v83MissionStart?.('breakRoots'); if(K){ S.lure=K; S.left=(MISSION_WAVE_DUR.breakRoots||100); d.delay=Math.max(d.delay||0,8); return; } S.def={...S.def,pattern:'Commander',goal:'leader'}; }   /* v8.3.26 Root Lure = Lure the Crown Root แบบ situation · ภารกิจรองทำอยู่ = ใช้ Commander แทน */
       this.spawnChapterCombatPattern(d,S.def.pattern,Math.max(room,5),S);
       S.total=Math.max(S.total||0,S.marks.size);
@@ -1374,24 +1415,31 @@
     else if(S.def.goal==='lure'){ if(S.lure&&this._v83Mission!==S.lure){ this.endChapterSituation(d,!!S.lure.won); return; } }
     if(done){this.endChapterSituation(d,true);return;}
     if(S.left<=0){this.endChapterSituation(d,false);return;}
+    this.tickSituationMechanics?.(d,S,dt);
+    const barCol=S.meta?.bar||0xffd166,txtCol=S.meta?.col||'#ffe9bd';
     if(this.add?.graphics&&this.camWorld&&(S.def.goal==='pack'||S.def.goal==='leader')){ const g=(d.sitMarkG&&d.sitMarkG.scene)?d.sitMarkG:(d.sitMarkG=this.camWorld(this.add.graphics().setDepth(-975))); g.clear(); const pulse=.55+.3*Math.sin((this.elapsed||0)*7);
-      if(S.def.goal==='pack'){ for(const [foe] of S.marks){ if(!foe?.active)continue; const rx=Math.max(18,(foe.displayWidth||38)*.48),ry=rx*.56; g.lineStyle(2.5,0xffd166,pulse).strokeEllipse(foe.x,foe.y+12,rx*2,ry*2); } }
-      else if(d.command?.leader?.active){ const L=d.command.leader,rx=Math.max(24,(L.displayWidth||48)*.55); g.lineStyle(3,0xffd166,.85).strokeEllipse(L.x,L.y+14,rx*2,rx*1.12); } }
+      if(S.def.goal==='pack'){ for(const [foe] of S.marks){ if(!foe?.active)continue; const rx=Math.max(18,(foe.displayWidth||38)*.48),ry=rx*.56; g.lineStyle(2.5,barCol,pulse).strokeEllipse(foe.x,foe.y+12,rx*2,ry*2); } }
+      else if(d.command?.leader?.active){ const L=d.command.leader,rx=Math.max(24,(L.displayWidth||48)*.55); g.lineStyle(3,barCol,.85).strokeEllipse(L.x,L.y+14,rx*2,rx*1.12); } }
     if(S.def.goal==='lure'){ d.sitPill?.setVisible?.(false); return; }
     const what=S.def.goal==='pack'?(S.total?((S.total-S.marks.size)+'/'+S.total):S.marks.size+' left'):S.def.goal==='leader'?'Defeat the leader':'Don’t get hit';
-    if(this._v83Mission){ if(!d.sitPill&&this.add?.text&&this.camUI){ const y=(this.waveObjBg?.y||92)+18; d.sitPill=this.camUI(this.add.text(this.W/2,y,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe9bd',backgroundColor:'#261436cc',padding:{x:8,y:2},stroke:'#14081d',strokeThickness:2}).setOrigin(.5,0).setScrollFactor(1).setDepth(55)); } d.sitPill?.setText('⚔️ '+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setVisible(true); return; }
+    const badge=(S.meta?.label?S.meta.label+' · ':'⚔️ ');
+    if(this._v83Mission){ if(!d.sitPill&&this.add?.text&&this.camUI){ const y=(this.waveObjBg?.y||92)+18; d.sitPill=this.camUI(this.add.text(this.W/2,y,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:txtCol,backgroundColor:'#261436cc',padding:{x:8,y:2},stroke:'#14081d',strokeThickness:2}).setOrigin(.5,0).setScrollFactor(1).setDepth(55)); } d.sitPill?.setText(badge+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setColor(txtCol).setVisible(true); return; }
     d.sitPill?.setVisible?.(false);
     if(!d.event){ const bw=Math.min(230,(this.W||390)-84),frac=S.def.goal==='pack'?((S.total||1)-S.marks.size)/Math.max(1,S.total||1):S.def.goal==='leader'?(d.command?.leader?.maxhp?1-d.command.leader.hp/d.command.leader.maxhp:0):1-Math.max(0,S.left)/C1_SIT_SEC;
-      this.waveObjTxt?.setText('⚔️ '+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setVisible(true).setColor(S.left<=5?'#ffb347':'#ffe9bd');this.waveObjBg?.setVisible(true);if(this.waveObjBar){this.waveObjBar.setVisible(true).setFillStyle(0xffd166);this.waveObjBar.width=Math.max(2,bw*Phaser.Math.Clamp(frac,0,1));} }
+      this.waveObjTxt?.setText(badge+S.def.name+' · '+what+' · '+Math.ceil(S.left)+'s').setVisible(true).setColor(S.left<=5?'#ffb347':txtCol);this.waveObjBg?.setVisible(true);if(this.waveObjBar){this.waveObjBar.setVisible(true).setFillStyle(barCol);this.waveObjBar.width=Math.max(2,bw*Phaser.Math.Clamp(frac,0,1));} }
   }
   endChapterSituation(d,success){
     const S=d.sit;if(!S||S.state!=='active')return;S.state=success?'won':'lost';
+    this.clearSituationMechanics?.(d,S);
     d.sitMarkG?.clear?.();d.sitPill?.setVisible?.(false);
     if(!d.event&&!this._v83Mission)for(const o of [this.waveObjTxt,this.waveObjBg,this.waveObjBar])o?.setVisible(false);
     const P=this.player;if(!P)return;
+    const rm=S.meta||(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[S.def.rarity||'common'])||{xpMul:1,sugar:0};
     if(success){
-      const total=Math.max(4,Math.round(storyXpNext(this.level||1)*C1_SIT_XP)),n=6;
+      const total=Math.max(4,Math.round(storyXpNext(this.level||1)*C1_SIT_XP*(rm.xpMul||1))),n=6;
       for(let i=0;i<n;i++){const a=i*TAU/n;this.dropOrb?.(P.x+Math.cos(a)*70,P.y+Math.sin(a)*70,Math.max(1,Math.round(total/n)));}
+      if(rm.sugar>0){ const su=Math.round(rm.sugar+(this.stageIndex||0)*2); this.spawnSugarCoins?.(su,P); this.floatText?.(P.x,P.y-82,'🍬 +'+su+' bonus Sugar!',0xffd166); }
+      if(S.def.pattern==='Pinata Parade'){ this.spawnSugarCoins?.(18+(this.stageIndex||0)*2,P); this.vfxHitRing?.(P.x,P.y,0xffb3e6,true); }
       this.floatText?.(P.x,P.y-60,S.def.name+' cleared · EXP burst!',0x9fffb0);Sfx.clear?.();
     }else if(S.def.goal==='pack'&&S.total>0&&(S.total-S.marks.size)/S.total>=.6){
       const cleared=S.total-S.marks.size,part=Math.max(2,Math.round(storyXpNext(this.level||1)*C1_SIT_XP*.25));
@@ -1407,7 +1455,7 @@
     const P=this.player,angle=Math.random()*TAU,c=Math.cos(angle),s=Math.sin(angle);
     const r=Math.max(210,Math.min(330,this.W/(this.viewZoom||1)*.66));
     const [ox,oy]=[P.x,P.y];
-    const n=pattern==='Elite Duo'?2:Math.min(room,pattern==='Last Stand'?7:pattern==='Loot Rush'?4:pattern==='Splitters'?3:pattern==='Shrinking Arena'?6:5);
+    const n=pattern==='Elite Duo'?2:pattern==='Giant & Tiny'?7:Math.min(room,pattern==='Last Stand'||pattern==='Box-In'||pattern==='Spiral'||pattern==='Pinata Parade'?7:pattern==='Loot Rush'||pattern==='Sniper Line'||pattern==='Juggernaut'?4:pattern==='Splitters'?3:pattern==='Shrinking Arena'||pattern==='Shield Wall'||pattern==='Crossfire'||pattern==='Twin Flanks'||pattern==='Mirror Squad'||pattern==='Healer Cult'?6:5);
     const points=this.chapterCombatFormation(pattern,n,r),followers=[],routes=[];
     let leader=null;const duo=[];
     for(const p of points){
@@ -1435,14 +1483,127 @@
         enemy.hp*=.65;enemy.maxhp=enemy.hp;
         d.loot.set(enemy,id);
       }
+      if(pattern==='Juggernaut'&&p.type==='elite'){ enemy.hp*=1.45; enemy.maxhp=enemy.hp; enemy.setScale?.((enemy.scaleX||1)*1.35); enemy.setTint?.(0xff9b6a); enemy.tintColor=0xff9b6a; }
+      if(pattern==='Healer Cult'&&p.type==='elite'){ enemy._c1Healer=id; enemy.setTint?.(0x6dffb4); enemy.tintColor=0x6dffb4; }
+      if(pattern==='Healer Cult'&&p.type!=='elite')followers.push({enemy,id,speed:enemy.spd});
+      if(pattern==='Sniper Line'&&enemy.shooter)enemy.shootCd=1.3;
+      if(pattern==='Relay'){ const [x,y]=inMapPt(ox-r*1.1*c-p.y*s,oy-r*1.1*s+p.y*c); const target={x,y}; enemy._goTo=target; enemy.spd=(enemy.spd||100)*1.35; routes.push({enemy,id,target}); }
+      if(pattern==='Minefield')enemy._c1Miner=id;
+      if(pattern==='Giant & Tiny'){ if(p.type==='tank'){ enemy.setScale?.((enemy.scaleX||1)*2.1); enemy.hp*=2.2; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||80)*.65; } else { enemy.setScale?.((enemy.scaleX||1)*.65); enemy.hp*=.45; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||100)*1.35; } }
+      if(pattern==='Pinata Parade'){ enemy._c1Pinata=id; enemy.hp*=.85; enemy.maxhp=enemy.hp; enemy.setTint?.(0xffa6e8); enemy.tintColor=0xffa6e8; d.loot.set(enemy,id); }
     }
-    if(leader)d.command={leader,id:leader._c1SpawnId,followers,shield:pattern==='Shield Carrier'};
+    if(leader)d.command={leader,id:leader._c1SpawnId,followers,shield:pattern==='Shield Carrier',healer:pattern==='Healer Cult'};
     if(duo.length===2)d.duo=duo;
     if(pattern==='Sniper Nest')this.startChapterThornWall(d,angle,r);
     if(pattern==='Shrinking Arena')this.startChapterArena(d);
     if(routes.length)d.route={left:5.8,entries:routes};
     if(pattern==='Hazard Shift')this.startChapterCombatHazard(d,angle,sit?.def?.hint);
+    if(pattern==='Boiling Floor'||pattern==='Mortar Rain')this.startSituationFloorHazard(d,pattern,sit);
+    if(sit&&['Hot Potato','Syrup Floor','Red Light','Minefield','Pinata Parade','Healer Cult'].includes(pattern))this.initSituationMechanics?.(d,sit);
     if(pattern==='Loot Rush'||pattern==='Last Stand')this.floatText?.(ox,oy-58,pattern,0xffd166);
+  }
+  startSituationFloorHazard(d,pattern,sit){
+    const P=this.player;if(!P)return;
+    const isMortar=pattern==='Mortar Rain',n=isMortar?5:4,circles=[];
+    for(let i=0;i<n;i++){
+      const a=i*TAU/n+Math.random()*.5,dist=isMortar?(70+Math.random()*140):(50+i*48);
+      const [x,y]=inMapPt(P.x+Math.cos(a)*dist,P.y+Math.sin(a)*dist);
+      const col=isMortar?0xff6a5a:0xffa04d;
+      circles.push({vx:(Math.random()-.5)*(isMortar?16:34),vy:(Math.random()-.5)*(isMortar?16:34),ring:this.camWorld(this.add.circle(x,y,isMortar?56:48,col,.16).setStrokeStyle(2.5,col,.9).setDepth(-990))});
+    }
+    d.hazard={left:isMortar?6.5:6,cd:0,circles};
+    this.floatText?.(P.x,P.y-55,sit?.def?.hint||'Watch the floor!',isMortar?0xff8a7a:0xffc27a);
+  }
+  initSituationMechanics(d,S){
+    const P=this.player,pat=S.def.pattern; if(!P)return;
+    S.mech={pat,t:0,objs:[]};
+    if(pat==='Hot Potato'){
+      const g=this.realTex?.('cs105_hot_potato')?this.camWorld(this.add.sprite(P.x,P.y-44,'cs105_hot_potato',0).setDisplaySize(52,52).setDepth(90060)):this.camWorld(this.add.text(P.x,P.y-46,'🥔💣',{fontSize:'22px'}).setOrigin(.5).setDepth(90060));
+      S.mech.holder='player'; S.mech.fuse=4.0; S.mech.bomb=g; S.mech.objs.push(g);
+    }else if(pat==='Syrup Floor'){
+      S.mech.puddles=[];
+      for(let i=0;i<4;i++){
+        const a=i*TAU/4+.4,rr=115+Math.random()*65,[x,y]=inMapPt(P.x+Math.cos(a)*rr,P.y+Math.sin(a)*rr);
+        const spr=this.realTex?.('cs105_syrup_puddle')?this.camWorld(this.add.image(x,y,'cs105_syrup_puddle').setDisplaySize(160,120).setAlpha(.82).setDepth(-988)):this.camWorld(this.add.ellipse(x,y,150,104,0xd9822b,.34).setStrokeStyle(3,0xffcb70,.75).setDepth(-988));
+        S.mech.puddles.push({x,y,r:72,spr}); S.mech.objs.push(spr);
+      }
+    }else if(pat==='Red Light'){
+      S.mech.phase='green'; S.mech.swT=3.0;
+      this.floatText?.(P.x,P.y-74,'🟢 GREEN LIGHT!',0x7dff9b);
+    }else if(pat==='Minefield'){
+      S.mech.mines=[]; S.mech.dropT=1.2;
+    }else if(pat==='Healer Cult'){
+      S.mech.healT=2.5;
+    }
+  }
+  tickSituationMechanics(d,S,dt){
+    const M=S.mech,P=this.player; if(!M||!P)return;
+    M.t+=dt;
+    if(M.pat==='Hot Potato'){
+      M.fuse-=dt;
+      if(M.holder==='player'){
+        M.bomb?.setPosition?.(P.x,P.y-46);
+        for(const [foe] of S.marks){
+          if(!foe?.active)continue;
+          if(this.dist(P.x,P.y,foe.x,foe.y)<62){ M.holder=foe; M.fuse=Math.max(1.2,M.fuse); this.floatText?.(foe.x,foe.y-56,'🥔 Passed!',0xffb347); this.vfxHitRing?.(foe.x,foe.y,0xffb347,false); break; }
+        }
+        if(M.fuse<=0){ this.hurtPlayer?.(Math.max(4,Math.round(6+(this.stageIndex||0)*1.2)),.4); this.vfxHitRing?.(P.x,P.y,0xff5f7a,true); this.floatText?.(P.x,P.y-64,'💥 Scorched! Pass it!',0xff5f7a); M.fuse=4.0; }
+      }else{
+        const F=M.holder;
+        if(!F?.active){ M.holder='player'; M.fuse=4.0; return; }
+        M.bomb?.setPosition?.(F.x,F.y-46);
+        if(M.fuse<=0){
+          const bx=F.x,by=F.y,dmg=Math.round((45+(this.stageIndex||0)*12)*(P.dmgMul||1));
+          this.vfxHitRing?.(bx,by,0xff8a3d,true); this.screenShake?.(180,.008);
+          this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&!e.isBoss&&this.dist(e.x,e.y,bx,by)<150)this.damage?.(e,dmg,e.x,e.y); });
+          this.floatText?.(bx,by-60,'💥 BOOM!',0xffd166);
+          M.holder='player'; M.fuse=4.0;
+        }
+      }
+    }else if(M.pat==='Syrup Floor'){
+      const inPud=(x,y)=>M.puddles.some(q=>this.dist(x,y,q.x,q.y)<q.r);
+      if(inPud(P.x,P.y))this.moveSlowT=Math.max(this.moveSlowT||0,.18);
+      for(const [foe] of S.marks){ if(!foe?.active)continue; if(inPud(foe.x,foe.y)){ if(!foe._syrSpd)foe._syrSpd=foe.spd||100; foe.spd=foe._syrSpd*.65; } else if(foe._syrSpd){ foe.spd=foe._syrSpd; foe._syrSpd=0; } }
+    }else if(M.pat==='Red Light'){
+      M.swT-=dt;
+      if(M.swT<=0){
+        M.phase=M.phase==='green'?'red':'green'; M.swT=3.0;
+        const isRed=M.phase==='red';
+        this.floatText?.(P.x,P.y-74,isRed?'🔴 RED LIGHT! Freeze!':'🟢 GREEN LIGHT!',isRed?0xff5f7a:0x7dff9b);
+        for(const [foe] of S.marks){ if(!foe?.active)continue; if(!foe._rlSpd)foe._rlSpd=foe.spd||100; foe.spd=isRed?0:foe._rlSpd*1.25; foe._c1Dr=isRed?-.35:0; if(isRed)foe.setTint?.(0xff7a90); else foe.clearTint?.(); }
+      }
+      if(M.phase==='green')this.pathHasteT=Math.max(this.pathHasteT||0,.2);
+    }else if(M.pat==='Minefield'){
+      M.dropT-=dt;
+      if(M.dropT<=0&&M.mines.length<10){
+        M.dropT=1.4;
+        for(const [foe] of S.marks){ if(!foe?.active)continue; const g=this.camWorld(this.add.circle(foe.x,foe.y,14,0xff5f7a,.45).setStrokeStyle(2.5,0xffd166,.95).setDepth(-986)); M.mines.push({x:foe.x,y:foe.y,t:2.2,g}); M.objs.push(g); break; }
+      }
+      for(const mn of M.mines){
+        if(mn.done)continue; mn.t-=dt;
+        if(mn.t<=0||this.dist(P.x,P.y,mn.x,mn.y)<26){ mn.done=true; mn.g?.destroy?.(); this.vfxHitRing?.(mn.x,mn.y,0xff7a5a,false); if(this.dist(P.x,P.y,mn.x,mn.y)<64)this.hurtPlayer?.(Math.round(6+(this.stageIndex||0)*1.3),.35); }
+      }
+      M.mines=M.mines.filter(mn=>!mn.done);
+    }else if(M.pat==='Healer Cult'){
+      M.healT-=dt;
+      const L=d.command?.leader;
+      if(M.healT<=0&&L?.active&&L._c1Healer===L._c1SpawnId){
+        M.healT=2.5; this.vfxHitRing?.(L.x,L.y,0x6dffb4,true);
+        for(const f of d.command.followers||[])if(f.enemy?.active&&f.enemy.maxhp)f.enemy.hp=Math.min(f.enemy.maxhp,f.enemy.hp+f.enemy.maxhp*.15);
+        this.floatText?.(L.x,L.y-52,'💚 Pack healed!',0x6dffb4);
+      }
+    }else if(M.pat==='Pinata Parade'){
+      for(const [foe] of S.marks){
+        if(!foe?.active)continue;
+        if(this.dist(P.x,P.y,foe.x,foe.y)<220){ const away=Math.atan2(foe.y-P.y,foe.x-P.x)+Math.sin(M.t*3)*.6; const [tx,ty]=inMapPt(foe.x+Math.cos(away)*160,foe.y+Math.sin(away)*160); foe._goTo={x:tx,y:ty}; }
+      }
+    }
+  }
+  clearSituationMechanics(d,S){
+    const M=S?.mech; if(!M)return;
+    for(const o of M.objs||[])o?.destroy?.();
+    for(const [foe] of S.marks||[]){ if(!foe)continue; if(foe._syrSpd){ foe.spd=foe._syrSpd; foe._syrSpd=0; } if(foe._rlSpd){ foe.spd=foe._rlSpd; foe._rlSpd=0; foe._c1Dr=0; foe.clearTint?.(); } if(foe._c1Pinata)foe._goTo=null; }
+    S.mech=null;
   }
   clearChapterCombatRoute(d){
     for(const {enemy,id,target} of d.route?.entries||[]){
@@ -1681,7 +1842,7 @@
     const d=this._c1Combat;
     if(!d)return;
     if(all)this.endChapterSideEvent(d,false,true);   /* v8.3.19 เจ้าของ: วัตถุโผล่แล้วหายไปเอง = เวฟจบตัดภารกิจรองทิ้ง → ทำต่อข้ามเวฟได้ จบเมื่อหมดเวลา/ออกด่าน */
-    if(d.sit&&d.sit.state!=='won'){d.sit.state='lost';if(!this._v83Mission)for(const o of [this.waveObjTxt,this.waveObjBg,this.waveObjBar])o?.setVisible(false);}
+    if(d.sit&&d.sit.state!=='won'){this.clearSituationMechanics?.(d,d.sit);d.sit.state='lost';if(!this._v83Mission)for(const o of [this.waveObjTxt,this.waveObjBg,this.waveObjBar])o?.setVisible(false);}
     d.sitMarkG?.clear?.();if(all){d.sitMarkG?.destroy?.();d.sitMarkG=null;d.sitPill?.destroy?.();d.sitPill=null;}else d.sitPill?.setVisible?.(false);
     d.sit=null;
     if(all)this.clearChapterSideObjects(d);   /* v8.3.12 วัตถุภารกิจรองอยู่ข้ามเวฟ · ลบเมื่อจบ/ออกด่าน */
