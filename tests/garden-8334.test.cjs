@@ -10,7 +10,7 @@ const z=ctx.GARDEN_ZONES[0];assert.equal(G.gardenEstimate(z,['momo'],[],4).sugar
 assert.equal(G.gardenEstimate(z,['momo'],['h0'],1).sugar,Math.round(60*1.15*1.05),'Sugar helper +5%');
 assert(s.includes("buildDig(){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)return this.buildGarden();"),'Expedition route opens the garden');
 assert(s.includes("expReady(){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)return this.gardenReady();"),'red dot = trip done or zone idle');
-assert(s.includes("if(e&&e.crumbs>0){ d.sugar=clampSugar((d.sugar||0)+Math.floor(e.crumbs)); e.crumbs=0; }")&&s.includes("addCrumbs(n){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ this.addSugar("),'Crumbs become Sugar');
+assert(s.includes("if(e&&e.crumbs>0){ d.sugar=clampSugar((d.sugar||0)+Math.min(5000,Math.floor(e.crumbs))); e.crumbs=0; }")&&s.includes("addCrumbs(n){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ this.addSugar("),'Crumbs become Sugar');
 assert(s.includes("if(now<t.start)t.start=now;"),'clock rollback cannot finish a trip early');
 assert(s.includes("dig:'🌸 Mochi Garden'")&&s.includes("['dig','🌸','Mochi Garden','Send heroes on trips · collect while away']"),'renamed everywhere');
 console.log('Mochi Garden 8.3.34: zones/rates, camp, helpers, estimates, route, red dot, crumbs, clock guard, names passed');

@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.73**. Next release:8.3.74. Fetch the deploy branch before new work.
+Current release: **8.3.74**. Next release:8.3.75. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.73 — Wire Art Order 105 (cs105) painted art & VFX for 30 Combat Situations and Side Missions** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.74 — Owner Feedback Pack: All-Hero Support Builds, Cut-in/Cast Timing, Sugar Guard, Lobby Endgame, and Boss HP Bar Fix** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.73';
+const GAME_VERSION = '8.3.74';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -287,9 +287,11 @@ const SUPPORT_KIT={
   yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 /* v8.3.63 เจ้าของ: ตัวช่วยกระโดดเข้ามา ร่าย ~1 วิ แล้วปล่อยหน้าตา Unique ของตัวเอง (แรงเท่าเดิม 40%) · ผู้เล่นเลือกแบบ Unique ที่หน้า Heroes · style = ring (วงรอบตัว) / beam (ลำแสงใส่เป้า) / rain (ตกใส่เป้า) */
-const SUPPORT_UQ={momo:[{id:'berryRebound',name:'Strawberry Rebound',em:'🍓',style:'rain'}],mint:[{id:'mintSanctuary',name:'Mint Gale',em:'🌬️',style:'ring'}],
+const SUPPORT_UQ={
+  momo:[{id:'berryRebound',name:'Strawberry Rebound',em:'🍓',style:'rain'},{id:'sniper',name:'Heart Sniper',em:'🎯',style:'beam'},{id:'shotgun',name:'Berry Burst',em:'💥',style:'ring'}],
+  mint:[{id:'mintSanctuary',name:'Mint Gale',em:'🌬️',style:'ring'},{id:'barrage',name:'Icicle Rain',em:'🧊',style:'rain'},{id:'pierce',name:'Frost Lance',em:'💠',style:'beam'}],
   cocoa:[{id:'brawler',name:'Rocket Gauntlet',em:'🚀',style:'beam'},{id:'titan',name:'Colossus Fist',em:'👊',style:'ring'},{id:'dashboxer',name:'Phantom Rush',em:'👻',style:'rain'}],
   taro:[{id:'plasma',name:'Plasma Field',em:'🌀',style:'ring'},{id:'overcharge',name:'Sentry Overdrive',em:'💥',style:'rain'},{id:'stormmark',name:'Storm Mark',em:'🎯',style:'beam'}],
   yuzu:[{id:'citrusGuardian',name:'Meteor Peel',em:'🛡️',style:'rain'},{id:'zestSwarm',name:'Piercing Shot',em:'🏹',style:'beam'},{id:'juiceWorkshop',name:'Flavor Storm',em:'🔮',style:'ring'}],
-  sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'}]},
-  SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1000,SUPPORT_CUTIN_SLOW_MS=500;
+  sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
+  SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
