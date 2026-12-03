@@ -281,3 +281,10 @@ Owner authorized A20 production, source files only. Branch asset-delivery/audio-
 - Android/Capacitor VRAM budget capped at 340 MB (menu 240 MB), `texEvict` 20s shield bypassed for explicit `texFreeForRun`/`texFreeStages`/`texMemRelief`, menu evicts finished `stage` textures first, `antialiasGL` off on Android Auto/Low while keeping `antialias: true`.
 - Visual-safe perf: non-physics EXP orbs, pre-baked `mm_dmg_font` BitmapFont in `popDmg`, blur-free `#load-fog i`, `_memMarks` guard, `bossHpTxt` change guard, quantized `setDepth`.
 - Test: `tests/perf-vram-8368.test.cjs`.
+
+## v8.3.69 (Owner Feedback Pack)
+- Locked Main Hero after first pick (`heroMainLocked()`); other heroes remain selectable as Support.
+- Added distinct per-hero base attack ranges (`HERO_BASE_RANGE`) enforced on targeting & projectile distance, scalable via `Long Reach` card, `atkrange` / `reach` gear affixes, Weave Rank, Hero Level, and Strawberry Support.
+- Removed C1-3 `patrol` feature unlock (Mochi Garden stays at post-Ch1 `dig: 5`).
+- Fixed Bazaar chest multi-open lock (`_chestOpen` / `_gachaBusy` resets) and removed Shop tab from Bazaar.
+- Test: `tests/owner-feedback-8369.test.cjs`.

@@ -854,9 +854,9 @@
   yuzuTickMark(dt){const k=this._yzMark;if(k){k.t-=dt;k.age=(k.age||0)+dt;}const e=this.yuzuMarked();let g=this._yzMarkG;if(!e){g?.clear?.();return;}
     if(!g||g.active===false)g=this._yzMarkG=this.camWorld(this.add.graphics());const r=(e.body?.halfWidth||16)+12,s=(this.elapsed||0)*3;g.clear().setDepth((e.depth||e.y||0)+1);g.lineStyle(2.5,0xffd34d,.9);
     for(let i=0;i<4;i++){const a=s+i*Math.PI/2;g.beginPath?.();g.arc?.(e.x,e.y,r,a,a+.9);g.strokePath?.();}g.fillStyle?.(0xffd34d,.9);g.fillTriangle?.(e.x,e.y-r-4,e.x-6,e.y-r-14,e.x+6,e.y-r-14);}
-  yuzuSeedAim(p){const v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0;
-    if(Math.hypot(vx,vy)>20){const a=Math.atan2(vy,vx);let best=null,bd=Infinity;for(const e of this.yuzuEnemies()){const d=this.dist(p.x,p.y,e.x,e.y);if(d>440)continue;const t=Math.atan2(e.y-p.y,e.x-p.x)-a;if(Math.abs(Math.atan2(Math.sin(t),Math.cos(t)))<.6&&d<bd){bd=d;best=e;}}if(best)return best;}
-    return this.yuzuTarget(p.x,p.y,440);}
+  yuzuSeedAim(p){const v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0,rng=typeof heroAttackRange==='function'?heroAttackRange('yuzu',p):300;
+    if(Math.hypot(vx,vy)>20){const a=Math.atan2(vy,vx);let best=null,bd=Infinity;for(const e of this.yuzuEnemies()){const d=this.dist(p.x,p.y,e.x,e.y);if(d>rng)continue;const t=Math.atan2(e.y-p.y,e.x-p.x)-a;if(Math.abs(Math.atan2(Math.sin(t),Math.cos(t)))<.6&&d<bd){bd=d;best=e;}}if(best)return best;}
+    return this.yuzuTarget(p.x,p.y,rng);}
   // v8.0.60 owner: start with normal + one skill + Unique; the matching path card unlocks each extra skill (Evolution = all).
   yuzuHasSkill(k){if(this.basicAttack?.evolved)return true;const id=({trap:'y_bigsplat',vault:'p_pulp',pin:'y_strongarm',breaker:'y_giantslam',garden:'y_longroot',bloom:'y_elder',honey:'y_seedluck'})[k];return !id||this.yuzuRank(id)>0;}
   // v8.0.61 ง: after the Build, a card that unlocks a skill shows up within 2 level-ups (while one is still locked).

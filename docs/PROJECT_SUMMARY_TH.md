@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **2 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.68** · `game.js` ~28.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **3 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.69** · `game.js` ~28.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน

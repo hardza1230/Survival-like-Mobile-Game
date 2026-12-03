@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.69',date:'2026-12-03',title:'8.3.69',items:['Main Hero lock, per-hero scalable attack range, Patrol cleanup & Bazaar fixes']},
   {v:'8.3.68',date:'2026-12-02',title:'8.3.68',items:['Visual-safe performance pack + OPPO A94 GPU VRAM fix']},
   {v:'8.3.67',date:'2026-12-02',title:'Protect Unique gear, fix Equipment layout & Set compare, Garden quest, Power tips & Support stats',items:['Unique gear is now protected from Auto-Merge and Salvage weaker','Equipment x5/Max bar no longer overlaps mods, and all 6 mod rows are viewable/craftable','Gear compare and Equip Best now count Set Bonuses, and Support Hero bonuses show in Power/Stats','Daily Quest updated for Mochi Garden and Power tips keep recommending gear upgrades']},
   {v:'8.3.66',date:'2026-12-01',title:'Clearer boss warnings and smoother saving',items:['Boss warning banners now match each attack without false pull prompts','Old cached files are cleaned up automatically and combat saving is smoother']},

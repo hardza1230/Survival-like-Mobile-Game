@@ -1085,13 +1085,14 @@
     // v7.9.40 Mirror Network: เส้นแสง งาดำ → กระจกเก่าสุด → … → ใหม่สุด → ศัตรู (บอส/มินิก่อน) · กระจกเกิน 700px ไม่นับ · ไม่มีกระจก = ยิงตรงแบบเดิม
     const pts=[{x:px,y:py}]; for(const m of this._sesMirrors||[])if(m.ring&&m.ring.active&&this.dist(m.x,m.y,px,py)<=SES_MIRROR_REACH)pts.push(m);
     const L=pts[pts.length-1], bounces=pts.length-1;
-    let t=null,td=1e9; this.enemies.children.iterate(e=>{ if(!e||!e.active||!(e.isBoss||e.isMini))return; const d=this.dist(e.x,e.y,L.x,L.y); if(d<td&&d<1300){td=d;t=e;} });
-    if(!t){ let nd=1300; this.enemies.children.iterate(e=>{ if(!e||!e.active)return; const d=this.dist(e.x,e.y,L.x,L.y); if(d<nd){nd=d;t=e;} }); }
+    const sesAimR=typeof heroAttackRange==='function'?heroAttackRange('sesame',this.player,1.15):414;
+    let t=null,td=1e9; this.enemies.children.iterate(e=>{ if(!e||!e.active||!(e.isBoss||e.isMini))return; const d=this.dist(e.x,e.y,L.x,L.y); if(d<td&&d<sesAimR){td=d;t=e;} });
+    if(!t){ let nd=sesAimR; this.enemies.children.iterate(e=>{ if(!e||!e.active)return; const d=this.dist(e.x,e.y,L.x,L.y); if(d<nd){nd=d;t=e;} }); }
     const ang=t?Math.atan2(t.y-L.y,t.x-L.x):((!bounces&&this.moveDir&&(this.moveDir.x||this.moveDir.y))?this.moveDir.angle():(this._sesBeamAng||0));
     this._sesBeamAng=ang;
     const over=bounces>=3;   // เด้งครบ 3 บาน = รอย Mirror Mark ×2
     const bRad=1+(basic?.ranks.radius||0)*0.12, bPane=basic?.ranks.pane||0, bPow=basic?.ranks.power||0;
-    const len=(360+lvl*26)*bRad*(aw?1.2:1)*(evo?1.15:1)*(1+(basic?._pm?.range||0));
+    const len=(typeof heroAttackRange==='function'?heroAttackRange('sesame',this.player,1+Math.max(0,lvl-1)*0.04):360+lvl*26)*bRad*(aw?1.2:1)*(evo?1.15:1)*(1+(basic?._pm?.range||0));
     const wide=(10+lvl*0.9+bPane*2+bounces*1.5)*(basic?.mutation==='fortress'?1.25:1);
     const SL=basic?.lv||{},retreat=SL.p_swift&&(this.elapsed||0)<(this._sesRetreatT||0)?1+.3*SL.p_swift:1; if(retreat>1)this._sesRetreatT=0;   // v7.9.17 Retreat Shot
     const dmg=(20+lvl*6)*dm*(1+bPow*0.12)*(evo?1.3:1)*(aw?1.25:1)*(basic?.mutation==='retaliate'?1.25:1)*retreat;
@@ -1127,12 +1128,13 @@
     if(this._berryFxCount<3){this._berryFxCount++;if(!this.heroFx?.('bpx_momo_seed_pop',x,y,Math.max(56,r*1.6)))this.vfxHitRing(x,y,0xff9ec4,false);}
   }
   castBerryBlaster(lvl,aw,dm,basic){
-    if(!this.nearestEnemy(900))return;
-    const profile=berryShotProfile(lvl,aw,basic,this.player),path=basic.path,PT=this.player._pt||{};
+    const path=basic.path,rngMul=(aw?1.15:1)*(path==='sniper'?1.25:path==='shotgun'?0.78:1),atkR=typeof heroAttackRange==='function'?heroAttackRange('momo',this.player,rngMul):340;
+    if(!this.nearestEnemy(atkR))return;
+    const profile=berryShotProfile(lvl,aw,basic,this.player),PT=this.player._pt||{};
     const power=(5.25+lvl*1.5)*dm*(aw?1.12:1)*(this.player.twinSprinkle?1.2:1)*profile.power*(path?1:1.5)*(path==='sniper'||path==='shotgun'?1.15:1);   /* v8.0.18 เจ้าของ: Sniper/Shotgun ตีธรรมดาแรงขึ้น +15% */
     if(path==='sniper'){
       if(this._berryCharge)return;
-      const ms=340+60*(basic.lv.s_draw||0),t=this.nearestEnemy(1100),a=t?Math.atan2(t.y-this.player.y,t.x-this.player.x):0;
+      const ms=340+60*(basic.lv.s_draw||0),t=this.nearestEnemy(atkR),a=t?Math.atan2(t.y-this.player.y,t.x-this.player.x):0;
       const glow=this.textures.exists('vfx_strawberry_charge')?this.trackArtVfx(this.camWorld(this.add.image(this.player.x,this.player.y-24,'vfx_strawberry_charge').setDisplaySize(88,88).setDepth(90490).setAlpha(.6))):null;
       const c={basic,lvl,aw,power,ms,start:this.time.now,angle:a,epoch:this._artEpoch||0,glow};this._berryCharge=c;Sfx.bpLoopStart?.('strawberry_sniper_charge',.2);
       this.poseAttack(ms+200);c.timer=this.artDelay(ms,()=>{if(this._berryCharge===c)this.releaseBerryCharge(true);});return;
@@ -1140,13 +1142,14 @@
     this.poseAttack(340);const epoch=this._artEpoch||0,shots=profile.count+(Math.random()<.15*(basic.lv?.size||0)?1:0);   /* v8.0.70 Twin Seed */
     const fire=(idx,repeat=false)=>{
       if(!this.player?.active||this.state!=='play'||this.basicAttack!==basic||(this._artEpoch||0)!==epoch)return;
-      const t=this.nearestEnemy(900);if(!t)return;
+      const t=this.nearestEnemy(atkR);if(!t)return;
       const b=this.berryBullet(this.player.x,this.player.y,.12+lvl*.008+(aw?.03:0),basic);if(!b)return;
-      b.setTexture('proj_sprinkle').setTint(idx%2?0xffd166:0xff76a8);b.faceVel=true;b.dmg=power;b.life=aw?2.2:1.9;b.homing=0;
+      const spd=aw?1180:980;
+      b.setTexture('proj_sprinkle').setTint(idx%2?0xffd166:0xff76a8);b.faceVel=true;b.dmg=power;b.life=Math.max(0.28,atkR/spd);b.homing=0;
       b.seedPop=0;b.pierce=false;b.bounce=(basic.mutation==='ricochet'?2:0)+(this.player.gearBounce||0);b.bounceGain=0;b.seekMul=1;
       const meta=b.berrySeed;meta.path=path;meta.evolved=!!basic.evolved;
       if(path==='shotgun'){
-        b.dmg*=(typeof SG_PELLET_MUL!=='undefined'?SG_PELLET_MUL:.45)*(basic.evolved?1.35:1);b.life=.3;b.sgPellet=true;b.sgBlast=this.time?.now||0;b.closeMul=.4+.15*(basic.ranks.pointblank||0)+(PT.close||0);b.cqMul=PT.cq||0;b.knockback=110+(PT.kb||0)*60;b.dragon=!!PT.dragon;
+        b.dmg*=(typeof SG_PELLET_MUL!=='undefined'?SG_PELLET_MUL:.45)*(basic.evolved?1.35:1);b.life=Math.max(0.22,atkR/spd);b.sgPellet=true;b.sgBlast=this.time?.now||0;b.closeMul=.4+.15*(basic.ranks.pointblank||0)+(PT.close||0);b.cqMul=PT.cq||0;b.knockback=110+(PT.kb||0)*60;b.dragon=!!PT.dragon;
         if(idx===Math.floor((shots-1)/2)){b.dmg*=1+.6*(basic.lv.s_slug||0)+(basic.evolved?.6:0)+(PT.slug||0);if(basic.evolved||basic.lv.s_slug)this.attachChargedSeed(b,30);}
         meta.nearBonus=basic.evolved?1.2:1;
       }else if(path==='ricochet'){
@@ -1183,9 +1186,10 @@
     b.dmg=c.power*3.84*(.55+(.45+.15*(b0.lv.s_draw||0))*p)*(complete&&b0.evolved?1.3:1)*(1+(PT.sDmg||0));
     b.headshot=.07*(b0.ranks.headshot||0)+(PT.hs||0);b.bigMul=.15*(b0.ranks.deadeye||0)+(PT.big||0);b.penGain=PT.pen||0;b.oneShot=!!PT.oneShot;b._ptSniper=true;
     if(this._ptHsNext){b.forceHs=true;this._ptHsNext=false;}if(PT.ghillie&&(this._ptStill||0)>=1.5&&!this._ptGhUsed){b.dmg*=2;this._ptGhUsed=true;}
-    b.pierce=true;b.seedPierce=true;b.hitTargets=new Set();b.seedPop=0;b.life=c.aw?2.2:1.9;b.homing=0;
+    const snipeR=typeof heroAttackRange==='function'?heroAttackRange('momo',this.player,(c.aw?1.15:1)*1.25):425,snipeSpd=(c.aw?1180:980)*1.35;
+    b.pierce=true;b.seedPierce=true;b.hitTargets=new Set();b.seedPop=0;b.life=Math.max(0.32,snipeR/snipeSpd);b.homing=0;
     Object.assign(b.berrySeed,{path:'sniper',full:!!complete,base:b.dmg,pierces:(complete&&b0.evolved?10:6)+(b0.mutation==='ricochet'?2:0)+Math.min(6,this.player.gearBounce||0)+Math.min(3,b0.lv.size||0)});
-    const t=this.nearestEnemy(1100),a=t?Math.atan2(t.y-this.player.y,t.x-this.player.x):c.angle;this.attachChargedSeed(b,complete&&b0.evolved?64:38+c.lvl*2);
+    const t=this.nearestEnemy(snipeR),a=t?Math.atan2(t.y-this.player.y,t.x-this.player.x):c.angle;this.attachChargedSeed(b,complete&&b0.evolved?64:38+c.lvl*2);
     this.physics.velocityFromRotation(a,(c.aw?1180:980)*1.35,b.body.velocity);this.poseAttack(340);Sfx.bp?.('strawberry_sniper_shot',complete?.62:.45,.1)||Sfx.shoot();
   }
   hitBerrySeed(b,e){
@@ -1252,7 +1256,8 @@
   }
   castImpalerLance(lvl,aw,dm,basic){
     if(this._impalerCharge||!this.player?.active||(this.state!=='play'&&this.state!=='levelup'))return;
-    const ms=320+80*(basic.lv.p_heavydraw||0),target=this.impalerTarget(1100);
+    const impR=typeof heroAttackRange==='function'?heroAttackRange('mint',this.player,(aw?1.2:1)*(1+.1*(basic.ranks.chill||0))*(1+(basic._pm?.range||0))*(1+Math.max(0,lvl-1)*0.04)):340;
+    const ms=320+80*(basic.lv.p_heavydraw||0),target=this.impalerTarget(impR);
     const angle=target?Math.atan2(target.y-this.player.y,target.x-this.player.x):(this._lanceAng||0);
     const c=this._impalerCharge={basic,player:this.player,lvl,aw,dm,ms,start:this.time.now,angle,glow:null,bp:null,epoch:this._artEpoch||0};
     this.poseAttack(ms+200);this.tickImpalerCharge();Sfx.bpLoopStart?.('mint_impaler_charge',.22);
@@ -1268,11 +1273,11 @@
     if(c.glow?.active)c.glow.destroy();if(c.bp?.active)c.bp.destroy();
     if(!this.player?.active||c.player&&c.player!==this.player||(this.state!=='play'&&this.state!=='levelup')||(this._artEpoch||0)!==c.epoch||this.basicAttack!==c.basic||c.basic.path!=='pierce')return;
     const {basic,lvl,aw,dm}=c,progress=complete?1:Math.max(0,Math.min(0.98,(this.time.now-c.start)/c.ms)),full=!!complete;
-    const target=this.impalerTarget(1100),angle=target?Math.atan2(target.y-this.player.y,target.x-this.player.x):c.angle;
+    const range=typeof heroAttackRange==='function'?heroAttackRange('mint',this.player,(aw?1.2:1)*(1+.1*(basic.ranks.chill||0))*(1+(basic._pm?.range||0))*(1+Math.max(0,lvl-1)*0.04)):(340+lvl*22)*(aw?1.28:1)*(1+.1*(basic.ranks.chill||0))*(1+(basic._pm?.range||0)),speed=1000;
+    const target=this.impalerTarget(range),angle=target?Math.atan2(target.y-this.player.y,target.x-this.player.x):c.angle;
     this._lanceAng=angle;if(Math.abs(Math.cos(angle))>.1)this.player.setFlipX?.(Math.cos(angle)<0);this.poseAttack(360,this.textures?.exists?.('char_mint_impaler_release')?'char_mint_impaler_release':full?'char_mint_lance_charged':undefined);
     const raw=(basic.evolved?3:(lvl>=4?2:1))+(basic._pm?.count||0),countBonus=1+0.12*Math.max(0,raw-1);
     const damage=(16+lvl*4)*dm*(aw?1.2:1)*(basic.mutation==='permafrost'?1.15:1)*(.65+(.65+.18*(basic.lv.p_heavydraw||0))*progress)*countBonus*1.35;
-    const range=(340+lvl*22)*(aw?1.28:1)*(1+.1*(basic.ranks.chill||0))*(1+(basic._pm?.range||0)),speed=1000;
     const b=this.mintBullet(this.player.x,this.player.y,0xffffff,0.4+lvl*.028);if(!b)return;
     if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-.5);   /* v8.1.121 เจ้าของ: Mint สาย Impaler ยิงหอกแต่ละครั้ง = Unique คูลดาวน์ลด 0.5 วิ */
     if(full&&basic.evolved)basic._impalerFullShots=(basic._impalerFullShots||0)+1;
@@ -1325,12 +1330,12 @@
     {const ec=basic?.path==='barrage'?(basic.lv?.p_bar_echo||0):0;if(ec&&!this._barEcho&&(this._barEchoN=(this._barEchoN||0)+1)%(ec>=2?3:4)===0)this.artDelay?.(250,()=>{if(this.state!=='play'||this.basicAttack!==basic)return;this._barEcho=true;try{this.castFrostLance(lvl,aw,dm,basic);}finally{this._barEcho=false;}});}   // v7.9.23 Lance Echo
     if(basic?.path==='pierce'){this.castImpalerLance(lvl,aw,dm,basic);return;}
     const evo=basic&&basic.evolved, permafrost=basic?.mutation==='permafrost', blizzard=basic?.mutation==='blizzard';
-    const t=this.nearestEnemy(1000);
+    const range=typeof heroAttackRange==='function'?heroAttackRange('mint',this.player,(aw?1.2:1)*(1+(basic?.ranks.chill||0)*0.1)*(1+(basic?._pm?.range||0))*(1+Math.max(0,lvl-1)*0.04)):(340+lvl*22)*(aw?1.28:1)*(1+(basic?.ranks.chill||0)*0.1)*(1+(basic?._pm?.range||0));
+    const t=this.nearestEnemy(range);
     const ang=t?Math.atan2(t.y-this.player.y,t.x-this.player.x):((this.moveDir&&(this.moveDir.x||this.moveDir.y))?this.moveDir.angle():(this._lanceAng||0));
     this.poseAttack(360);
     this._lanceAng=ang;
     const dmg=(16+lvl*4)*dm*(aw?1.2:1)*(permafrost?1.15:1);
-    const range=(340+lvl*22)*(aw?1.28:1)*(1+(basic?.ranks.chill||0)*0.1)*(1+(basic?._pm?.range||0));
     const volley=mintVolleyProfile(lvl,evo&&basic?.path!=='glacier',basic?._pm?.count||0,basic?.path),lances=volley.count,   // v5.24 เพดาน 4 หอก
       spread=0.16*(1+(basic?.path==='barrage'?0.2*(basic?.lv.p_quickdraw||0):0)), centerL=(lances-1)/2, flightT=range/900;   // Lv1 หอกเดียว · Lv4+ 2 หอก · evo 3 หอก (ยิงตรง ไม่โฮมมิ่ง)
     // Shard Bloom investment stays intact; shared budgets bound Barrage and Glacier maps it to bloom power.
@@ -1772,8 +1777,8 @@
   }
   clearSesRune(){const s=this._sesRune;if(s){s.actors.forEach(q=>{q.g?.destroy();q.images?.forEach(i=>i?.destroy());});s.flares?.forEach(f=>f.image?.destroy());s.fx?.forEach(f=>f.image?.destroy());s.orbSprites?.forEach(o=>o?.destroy());s.armIcon?.destroy?.();s.g?.destroy();}this._sesRune=null;this._sesRunePointers?.clear();this._sesRuneUI?.forEach(o=>o.setVisible(false));}
   sesRuneFireFlares(s,shot){
-    if(s!==this._sesRune||this.state!=='play')return;if(!shot.echo)Sfx.a21?.('sesame_flare',.26,.12);const p=this.player,t=this.sesRuneTarget(p.x,p.y,650),a=t?Math.atan2(t.y-p.y,t.x-p.x):Math.atan2(this.moveDir?.y||0,this.moveDir?.x||1);
-    for(let i=0;i<shot.count&&s.flares.length<18;i++){const angle=a+(i-(shot.count-1)/2)*(shot.empowered?.3:.16),image=this.sesRuneImage(3,p.x,p.y,shot.empowered?64:48,p.y+2,'flare');image?.setDisplaySize(shot.empowered?72:54,shot.empowered?38:28).setRotation(angle).setAlpha(shot.echo?.65:1);s.flares.push({x:p.x,y:p.y,angle,life:1.3,dmg:shot.dmg,radius:shot.radius,image});}
+    if(s!==this._sesRune||this.state!=='play')return;if(!shot.echo)Sfx.a21?.('sesame_flare',.26,.12);const p=this.player,sesR=typeof heroAttackRange==='function'?heroAttackRange('sesame',p):360,t=this.sesRuneTarget(p.x,p.y,sesR),a=t?Math.atan2(t.y-p.y,t.x-p.x):Math.atan2(this.moveDir?.y||0,this.moveDir?.x||1),fLife=Math.max(0.42,sesR/540);
+    for(let i=0;i<shot.count&&s.flares.length<18;i++){const angle=a+(i-(shot.count-1)/2)*(shot.empowered?.3:.16),image=this.sesRuneImage(3,p.x,p.y,shot.empowered?64:48,p.y+2,'flare');image?.setDisplaySize(shot.empowered?72:54,shot.empowered?38:28).setRotation(angle).setAlpha(shot.echo?.65:1);s.flares.push({x:p.x,y:p.y,angle,life:fLife,dmg:shot.dmg,radius:shot.radius,image});}
   }
   castSesRuneFlare(lvl,dm,basic){
     if(this.state!=='play')return;const s=this.sesRuneEnsure();if(!s)return;const v=this.sesRuneStats(),shot={count:Math.min(3,1+Math.max(0,Math.floor(basic?._pm?.count||0)))+(s.empowerT>0?2:0),dmg:(19+lvl*5)*dm*v.basicDamage,radius:(36+v.p*8)*v.area,empowered:s.empowerT>0};this.sesRuneFireFlares(s,shot);

@@ -344,7 +344,8 @@ const ACHIEVEMENTS=[
 // Taro pre-build needles: no chain/mark/charge loop, saved ranks keep their IDs.
 function taroNeedleProfile(b,p,level,dm){const r=b?.ranks||{},evo=!!b?.evolved,cl=b?.mutation==='chainlord',sc=b?.mutation==='stormcaller';
   const reach=Math.max(0,r.arc||0)+Math.max(0,p.weaponChains||0)+(cl?2:0)+(evo?3:0),raw=(level>=6?3:level>=4?2:1)+Math.max(0,r.surge||0)+(sc?2:0)+(evo?2:0)+Math.max(0,p.gearCount||0);
-  return {shots:Math.min(3,raw),range:Math.min(900,(level>=6?760:520)*(1+reach*.1+Math.max(0,p.gearArea||0))*(cl?1.4:1)*(evo?1.5:1)),damage:(14+level*4.2)*dm*(level>=6?1.15:1)*(sc?1.2:1)*(evo?1.2:1)*(1+Math.min(.25,Math.max(0,raw-3)*.05))};
+  const baseR=typeof heroAttackRange==='function'?heroAttackRange('taro',p,level>=6?1.25:1):(level>=6?420:310);
+  return {shots:Math.min(3,raw),range:Math.min(900,baseR*(1+reach*.08+Math.max(0,p.gearArea||0))*(cl?1.35:1)*(evo?1.4:1)),damage:(14+level*4.2)*dm*(level>=6?1.15:1)*(sc?1.2:1)*(evo?1.2:1)*(1+Math.min(.25,Math.max(0,raw-3)*.05))};
 }
 // Taro T1: pure foundation. T2/T3/T4 enable the three path resolvers.
 const TARO_SOURCE_POLICY=Object.freeze({spark:false,sparkChild:true,sentry:true,beacon:true,chain:false,unique:false,smite:false,tempestBasic:false,sweep:false,repeat:true,splash:true,shrapnel:true,nova:true,bomb:true});
@@ -378,7 +379,7 @@ function taroCombatProfile(b,p,level,paths,options={}){
   const victims=Math.min(10,4+arc),chainExcess=Math.min(.15,Math.max(0,4+arc-10)*.03),rootExcess=Math.min(.25,Math.max(0,rawRoots-3)*.05);
   return {path:b.path,unitD,unitC,primaryDamage:unitD*base.dmg,interval:Math.max(.35,unitC*base.cd),rawRoots,arc,
     roots:b.path==='storm'?Math.min(3,rawRoots):1,victims,chainBonus:1+chainExcess,rootBonus:1+rootExcess,
-    jumpRange:Math.min(360,180*(chainlord?1.4:1)*(evo?1.5:1)*(1+inv.range)),rootRange:Math.min(900,(aw?760:520)*(1+inv.range)),
+    jumpRange:Math.min(360,180*(chainlord?1.4:1)*(evo?1.5:1)*(1+inv.range)),rootRange:Math.min(900,(typeof heroAttackRange==='function'?heroAttackRange('taro',p,aw?1.25:1):(aw?420:310))*(1+inv.range)),
     extraStrikeBonus:1+Math.min(.4,Math.max(0,rawRoots-1)*.08),splashTargets:Math.min(3,arc),splashBonus:1+Math.min(.25,Math.max(0,arc-3)*.05),
     novaRadius:Math.min(280,(180+Math.min(60,arc*8))*(chainlord?1.15:1)*(evo?1.15:1)),
     dashCooldownMul:taroGaleCooldown(b)};

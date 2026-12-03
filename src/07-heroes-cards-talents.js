@@ -88,6 +88,8 @@ const PASSIVES = {
     apply(p){ p.lifeOnKill=(p.lifeOnKill||0)+1; } },
   bitterResolve:{ name:'Bitter Resolve', emoji:'🖤', color:0x9fa7c8, max:5, desc:'+8% damage while below 40% HP',
     apply(p){ p.lowHpDmg=(p.lowHpDmg||0)+0.08; } },
+  longreach:{ name:'Long Reach', emoji:'🔭', color:0x7fd6ff, max:5, desc:'+12% attack range',
+    apply(p){ p.atkRangeMul=(p.atkRangeMul||1)+0.12; } },
   // v4.16: ยุบการ์ดซ้ำ — flavorCore (ซ้ำ power+heart) และ returningTaste (ซ้ำ regen+haste) ถูกเอาออก
 };
 /* ---- 🔮 RELICS (v4.57): ของวิเศษในรัน — เปลี่ยน "กลไก" ไม่ใช่แค่ +ตัวเลข · ถือได้ RELIC_CAP ชิ้น/ด่าน (รีเซ็ตพร้อม loadout)
@@ -168,6 +170,10 @@ const CHARACTERS = {
 const CHAR_ORDER=['momo','mint','cocoa','taro','yuzu','sesame'];   // Berryคอร์ถูกพักไว้ก่อน (v2.46.0) — ยังคงนิยามใน CHARACTERS กันเซฟเก่าพัง
 /* v8.3.39 เจ้าของ 28 พ.ย.: ฮีโร่ทุกตัวเลือกได้ตั้งแต่เริ่ม (ไม่ผูกด่าน · รองรับตัวใหม่) + แท็กแนวเล่น + ระดับความยาก · ฉากช่วยฮีโร่ใน C1 ยังเล่นเป็นเนื้อเรื่องเหมือนเดิม */
 const HEROES_ALL_OPEN=true;
+/* v8.3.69 เจ้าของ: ล็อกตัวละครหลักหลังเลือกครั้งแรก (ใช้ตัวอื่นเป็น Support) + ระยะโจมตีพื้นฐานแยกตามฮีโร่ โตจากการ์ด/ของสวมใส่/Weave */
+const HERO_BASE_RANGE={cocoa:150,mint:270,yuzu:300,taro:310,momo:340,sesame:360,berry:330};
+function heroAttackRange(id,p,mul=1){ const base=HERO_BASE_RANGE[id]||320,bonus=Math.max(0.6,Math.min(2.2,(p?.atkRangeMul||1)+(p?.gearRange||0))); return Math.round(base*bonus*mul); }
+function heroMainLocked(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; return !!(d.mainHeroLocked||d.heroPicked||d.tutorialDone); }
 const HERO_RESCUE_SCENES_ON=false;   // v8.3.42 เจ้าของ: เอาฉากปลดฮีโร่รายด่านออก (คอมิก A FRIEND RETURNS + หน้าต่าง Try me) · ขัดกับทุกตัวเปิดตั้งแต่ต้น · เปิดกลับ = true
 const HERO_TAGS={momo:{tags:['🏹 Ranged','🎯 Crit'],diff:1},mint:{tags:['🏹 Ranged','❄️ Crowd control'],diff:2},cocoa:{tags:['👊 Melee','🛡️ Tank'],diff:2},taro:{tags:['🏹 Ranged','⚡ Area damage'],diff:2},yuzu:{tags:['🍊 Companion','💚 Support'],diff:2},sesame:{tags:['🏹 Ranged','🔮 Spell combos'],diff:3}},HERO_DIFF_LABEL=['','Easy','Normal','Hard'];
 function heroTagLine(id){const t=HERO_TAGS[id];return t?t.tags.join('  ·  '):'';}
