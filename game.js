@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.72';
+const GAME_VERSION = '8.3.73';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -140,8 +140,8 @@ const C2_SIDE_MISSIONS=[
   {mission:'cleanAir',home:6,key:'mo96_fog_wisp',icon:'🫧',color:0x9fe0c0},
   {mission:'creepingRoots',home:7,key:'mo96_roots_flower',icon:'🌱',color:0x8fd06a},
   {mission:'shakeTrees',home:11,key:'msn71_tree',icon:'🌳',color:0xc9e07a},
-  {mission:'mirrorPath',home:12,key:'msn71_mirror',icon:'🔮',color:0x9fe0ff},
-  {mission:'lastLight',home:14,key:'msn71_lantern',icon:'🏮',color:0xffb347}
+  {mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff},
+  {mission:'lastLight',home:14,key:'cs105_lantern_obj',icon:'🏮',color:0xffb347}
 ];
 /* v8.3.12 เจ้าของ: ภารกิจหลัก C1 = สถานการณ์การต่อสู้ทุกเวฟ (เวฟ 1,2,4,5 · เวฟ 3 = มินิบอส) · pattern = รูปแบบศัตรู · goal = เป้าโบนัส EXP
    goal 'leader' = ล้มหัวหน้า · 'pack' = ล้มทั้งกลุ่มภายใน C1_SIT_SEC · 'dodge' = ไม่โดนพื้นอันตรายจนจบ */
@@ -294,6 +294,7 @@ const SUPPORT_UQ={momo:[{id:'berryRebound',name:'Strawberry Rebound',em:'🍓',s
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1000,SUPPORT_CUTIN_SLOW_MS=500;
 const CHANGELOG = [
+  {v:'8.3.73',date:'2026-12-03',title:'Art Order 105: Combat Situations & Side Mission Art',items:['Wired painted sprite sheets and VFX for the new Combat Situations: Hot Potato bomb, Golden Blessing Ring, Secret Ingredients, Dimensional Rift Tear, Caramel Syrup Puddle, and Rarity Frames.','Added custom map object art for Chapter 3 Mirror Path and Last Light side missions, plus glowing oven-ready steam and sparks for Grandma’s Golem.','All 9 Art Order 105 assets are WebP-packed (280 KB total) and loaded stage-lazy to keep mobile VRAM light.']},
   {v:'8.3.72',date:'2026-12-03',title:'Rare & Mythic Combat Situations with Jackpots',items:['Added 5 Rare Combat Situations with bonus EXP, Sugar, crafting materials, and Rare+ Gear boxes: Golden Caravan, Blessing Circle, Secret Ingredient Hunt, Elite Triumvirate, and Rift Tear.','Added 5 Very Rare Mythic Combat Situations with guaranteed Epic Gear jackpots: Grandma’s Secret Feast, Rainbow Mochi Stampede, Dimensional Overdrive, Crown Vault Guard, and Starfall Blessing.','Completed the 30-situation Combat Director pool with collect-objective support, offscreen target arrows, and Art Order 105 drop-in readiness.']},
   {v:'8.3.71',date:'2026-12-03',title:'20 New Combat Situations & Weird Events',items:['Added 15 new tactical Common Combat Situations including Crossfire Alley, Shield Wall, Vortex Swarm, Boiling Floor, Mortar Rain, Healer Cult, and Minefield March.','Added 5 quirky Weird Combat Situations with bonus EXP and Sugar: Hot Potato, Syrup Floor, Giant & Tiny, Red Light Green Light, and Sugar Piñata Parade.','Added a Rarity Weight system to the Combat Director with rarity-colored banners, progress bars, and non-repeating wave variety.']},
   {v:'8.3.70',date:'2026-12-03',title:'Mission Progress & Side Mission Polish',items:['Combat Situations now show a live progress bar, gold target rings, offscreen arrow, co-existing mini-pill, and partial EXP at 60%+ progress.','Wave objectives now show clearer hit-bonus tags, countdown alerts in the final 10s, and 50%/Almost done milestone popups.','Polished 7 Side Missions: Grandma’s Golem (HP bar, Auto-Fill Best, slowing splash, Master Roast), Shake Trees, Hunger Herald, Grandma’s Pot, Frozen Pantry, Mirror Path & Last Light, and Fog/Wisp buffs.']},
@@ -2214,6 +2215,8 @@ const ASSET_IMAGES = {
   /* v8.3.57 ใบ 100 ป้ายตัวช่วย (stage-lazy เฉพาะตัวช่วยที่เลือก) */
   sup100_badge_momo:'assets/art/support100/sup100_badge_momo.webp',sup100_badge_mint:'assets/art/support100/sup100_badge_mint.webp',sup100_badge_cocoa:'assets/art/support100/sup100_badge_cocoa.webp',sup100_badge_taro:'assets/art/support100/sup100_badge_taro.webp',sup100_badge_yuzu:'assets/art/support100/sup100_badge_yuzu.webp',sup100_badge_sesame:'assets/art/support100/sup100_badge_sesame.webp',
   cb93_back_shine:'assets/art/card_back93/cb93_back_shine.webp',
+  /* v8.3.73 ใบ 105 สถานการณ์การต่อสู้ + วัตถุภารกิจรอง (stage-lazy) */
+  cs105_syrup_puddle:'assets/art/cs105/cs105_syrup_puddle.webp',cs105_mirror_obj:'assets/art/cs105/cs105_mirror_obj.webp',cs105_lantern_obj:'assets/art/cs105/cs105_lantern_obj.webp',
   /* v8.1.137 ใบ 80 หน้าเลือกพิเศษ (stage lazy · pathcard80 โหลดเฉพาะ 3 ใบของฮีโร่ที่เล่น) */
   vault80_bg:'assets/art/special_picks80/vault80_bg.webp',
   vault80_pedestal:'assets/art/special_picks80/vault80_pedestal.webp',
@@ -3945,6 +3948,13 @@ const ASSET_FX = {
   cb100_danger_flip:{url:'assets/art/support100/cb100_danger_flip.webp',fw:256,fh:256,frames:8,rate:30,anchor:'center'},
   so100_beacon:{url:'assets/art/support100/so100_beacon.webp',fw:192,fh:384,frames:10,rate:12,anchor:'center',loop:true},
   so100_ping:{url:'assets/art/support100/so100_ping.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
+  /* v8.3.73 ใบ 105 สถานการณ์การต่อสู้ 30 แบบ + เตาอบโกเลมพร้อมอบ (stage-lazy) */
+  cs105_hot_potato:{url:'assets/art/cs105/cs105_hot_potato.webp',fw:128,fh:128,frames:6,rate:12,anchor:'center',loop:true},
+  cs105_blessing_ring:{url:'assets/art/cs105/cs105_blessing_ring.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center',loop:true},
+  cs105_secret_ing:{url:'assets/art/cs105/cs105_secret_ing.webp',fw:128,fh:128,frames:3,rate:6,anchor:'center'},
+  cs105_rift_tear:{url:'assets/art/cs105/cs105_rift_tear.webp',fw:256,fh:256,frames:8,rate:14,anchor:'center',loop:true},
+  cs105_rarity_frames:{url:'assets/art/cs105/cs105_rarity_frames.webp',fw:160,fh:208,frames:3,rate:6,anchor:'center'},
+  cs105_golem_ready:{url:'assets/art/cs105/cs105_golem_ready.webp',fw:128,fh:128,frames:6,rate:12,anchor:'center',loop:true},
   cb93_flip:{url:'assets/art/card_back93/cb93_flip.webp',fw:256,fh:256,frames:6,rate:30,anchor:'center'},
   hh_herald_attack:{url:'assets/art/motion77/hh_herald_attack.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   hh_herald_death:{url:'assets/art/motion77/hh_herald_death.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},
@@ -11031,7 +11041,7 @@ class Game extends Phaser.Scene {
     { const hh=this.character||Save.data.character; keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('ev90_')),...Object.keys(ASSET_IMAGES).filter(k=>/^(?:relic|trade)_/.test(k)&&/relics8[18]\//.test(ASSET_IMAGES[k])),...(((typeof MODIFIERS!=='undefined'&&MODIFIERS[hh])||[]).map(m=>'mod_'+m.id.slice(2)))); }   /* v8.1.151 ใบ 81: Relic 8 + Trade-off 5 + Modifier ของฮีโร่ที่เล่น 6 (~1.2 MB GPU) */
     { const A=k=>keys.push(...[...Object.keys(ASSET_FX),...Object.keys(ASSET_IMAGES)].filter(x=>x.startsWith(k))), ob=((typeof STAGES!=='undefined'&&STAGES[idx])||{}).objectives||[], roam=this._roamMissions||[], has=t=>ob.includes(t)||roam.includes(t);   /* v8.2.86 ใบ 94/95 */
       A('fb94_'); if(idx>=5){ A('tw95_'); A('sr94_'); keys.push('mo96_escort','mo96_hunt','mo96_crack','mo96_fog_wisp','mo96_roots_flower','msn71_tree','ult_altar'); }   /* v8.3.29 ใบ 96 วัตถุภารกิจรอง */
-      if(idx>=6)keys.push('e96_shade_walk'); if(idx>=4)keys.push('gp96_parts','ui96_oven_slot','gg_oven','gg_golem'); if(idx>=2&&idx<=4)keys.push('fx96_pot_dust'); if(idx===13)keys.push('fx96_vault_ring'); if(idx===9||has('breakRoots'))A('cr94_'); if(idx===6||has('cleanAir'))A('fg94_'); if(has('capture'))A('hc94_'); }
+      if(idx>=6)keys.push('e96_shade_walk'); if(idx>=4)keys.push('gp96_parts','ui96_oven_slot','gg_oven','gg_golem','cs105_golem_ready'); keys.push('cs105_hot_potato','cs105_blessing_ring','cs105_secret_ing','cs105_rift_tear','cs105_syrup_puddle','cs105_rarity_frames'); if(idx>=12)keys.push('cs105_mirror_obj','cs105_lantern_obj'); if(idx>=2&&idx<=4)keys.push('fx96_pot_dust'); if(idx===13)keys.push('fx96_vault_ring'); if(idx===9||has('breakRoots'))A('cr94_'); if(idx===6||has('cleanAir'))A('fg94_'); if(has('capture'))A('hc94_'); }
     const decor=STAGE_DECOR[idx];if(decor)for(const it of decor.items)keys.push(it.key);
     return [...new Set(keys)].filter(k=>ASSET_IMAGES[k]||ASSET_SHEETS[k]||ASSET_FX[k]);   // v7.8.32 ASSET_FX เฉพาะด่าน (C2-4) โหลดพร้อมด่าน
   }
@@ -19823,7 +19833,7 @@ class Game extends Phaser.Scene {
     const P=this.player,pat=S.def.pattern; if(!P)return;
     S.mech={pat,t:0,objs:[]};
     if(pat==='Hot Potato'){
-      const g=this.realTex?.('cs105_hot_potato')?this.camWorld(this.add.sprite(P.x,P.y-44,'cs105_hot_potato',0).setDisplaySize(52,52).setDepth(90060)):this.camWorld(this.add.text(P.x,P.y-46,'🥔💣',{fontSize:'22px'}).setOrigin(.5).setDepth(90060));
+      const g=this.realTex?.('cs105_hot_potato')?this.camWorld(this.add.sprite(P.x,P.y-44,'cs105_hot_potato',0).setDisplaySize(52,52).setDepth(90060)):this.camWorld(this.add.text(P.x,P.y-46,'🥔💣',{fontSize:'22px'}).setOrigin(.5).setDepth(90060)); if(g?.play&&this.bpAnim?.('cs105_hot_potato'))g.play('cs105_hot_potato');
       S.mech.holder='player'; S.mech.fuse=4.0; S.mech.bomb=g; S.mech.objs.push(g);
     }else if(pat==='Syrup Floor'){
       S.mech.puddles=[];
@@ -19841,7 +19851,7 @@ class Game extends Phaser.Scene {
       S.mech.healT=2.5;
     }else if(pat==='Blessing Circle'||pat==='Secret Feast'){
       const isFeast=pat==='Secret Feast',R=isFeast?155:130;
-      const spr=this.realTex?.('cs105_blessing_ring')?this.camWorld(this.add.sprite(P.x,P.y,'cs105_blessing_ring',0).setDisplaySize(R*2,R*1.5).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(-987)):this.camWorld(this.add.ellipse(P.x,P.y,R*2,R*1.45,0xffd166,.14).setStrokeStyle(3.5,isFeast?0xffe066:0xfff0a6,.9).setDepth(-987));
+      const spr=this.realTex?.('cs105_blessing_ring')?this.camWorld(this.add.sprite(P.x,P.y,'cs105_blessing_ring',0).setDisplaySize(R*2,R*1.5).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(-987)):this.camWorld(this.add.ellipse(P.x,P.y,R*2,R*1.45,0xffd166,.14).setStrokeStyle(3.5,isFeast?0xffe066:0xfff0a6,.9).setDepth(-987)); if(spr?.play&&this.bpAnim?.('cs105_blessing_ring'))spr.play('cs105_blessing_ring');
       S.mech.ring={x:P.x,y:P.y,r:R,spr}; S.mech.healCd=0; S.mech.objs.push(spr);
     }else if(pat==='Secret Ingredient'||pat==='Starfall'){
       const isStar=pat==='Starfall',cnt=isStar?5:3,ems=['🍯','🍄','⭐','🌟','✨'];
@@ -19856,7 +19866,7 @@ class Game extends Phaser.Scene {
       const nR=pat==='Rift Overdrive'?2:1; S.mech.rifts=[];
       for(let i=0;i<nR;i++){
         const a=i*Math.PI+.6,[x,y]=inMapPt(P.x+Math.cos(a)*190,P.y+Math.sin(a)*150);
-        const spr=this.realTex?.('cs105_rift_tear')?this.camWorld(this.add.sprite(x,y,'cs105_rift_tear',0).setDisplaySize(170,170).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(y-2)):this.camWorld(this.add.ellipse(x,y,74,132,0x8b3dff,.32).setStrokeStyle(4,0xe0aaff,.95).setDepth(y-2));
+        const spr=this.realTex?.('cs105_rift_tear')?this.camWorld(this.add.sprite(x,y,'cs105_rift_tear',0).setDisplaySize(170,170).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(y-2)):this.camWorld(this.add.ellipse(x,y,74,132,0x8b3dff,.32).setStrokeStyle(4,0xe0aaff,.95).setDepth(y-2)); if(spr?.play&&this.bpAnim?.('cs105_rift_tear'))spr.play('cs105_rift_tear');
         S.mech.rifts.push({x,y,spr}); S.mech.objs.push(spr);
       }
     }
@@ -20127,7 +20137,7 @@ class Game extends Phaser.Scene {
     if(!d.objects)this.placeChapterSideObjects(d);
     const P=this.player;if(!P)return;
     { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in)this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
-    for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); } else o._g2Badge?.setVisible?.(false); const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
+    for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); if(nParts>=3&&this.realTex?.('cs105_golem_ready')&&this.bpAnim?.('cs105_golem_ready')){ if(!o._g2Fx||!o._g2Fx.scene){ o._g2Fx=this.camWorld(this.add.sprite(o.x,o.y-22,'cs105_golem_ready',0).setDisplaySize(84,84).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(o.y+8)); o._g2Fx.play('cs105_golem_ready'); o.visuals.push(o._g2Fx); } o._g2Fx.setVisible(true); } else o._g2Fx?.setVisible?.(false); } else { o._g2Badge?.setVisible?.(false); o._g2Fx?.setVisible?.(false); } const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
     if(this._stack||this._v83Mission)return;   /* v8.3.24 ทำได้ทีละอัน */
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){this.chapterSideObjectStart(d,o);return;}}
   }

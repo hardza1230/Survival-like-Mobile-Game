@@ -1530,7 +1530,7 @@
     const P=this.player,pat=S.def.pattern; if(!P)return;
     S.mech={pat,t:0,objs:[]};
     if(pat==='Hot Potato'){
-      const g=this.realTex?.('cs105_hot_potato')?this.camWorld(this.add.sprite(P.x,P.y-44,'cs105_hot_potato',0).setDisplaySize(52,52).setDepth(90060)):this.camWorld(this.add.text(P.x,P.y-46,'🥔💣',{fontSize:'22px'}).setOrigin(.5).setDepth(90060));
+      const g=this.realTex?.('cs105_hot_potato')?this.camWorld(this.add.sprite(P.x,P.y-44,'cs105_hot_potato',0).setDisplaySize(52,52).setDepth(90060)):this.camWorld(this.add.text(P.x,P.y-46,'🥔💣',{fontSize:'22px'}).setOrigin(.5).setDepth(90060)); if(g?.play&&this.bpAnim?.('cs105_hot_potato'))g.play('cs105_hot_potato');
       S.mech.holder='player'; S.mech.fuse=4.0; S.mech.bomb=g; S.mech.objs.push(g);
     }else if(pat==='Syrup Floor'){
       S.mech.puddles=[];
@@ -1548,7 +1548,7 @@
       S.mech.healT=2.5;
     }else if(pat==='Blessing Circle'||pat==='Secret Feast'){
       const isFeast=pat==='Secret Feast',R=isFeast?155:130;
-      const spr=this.realTex?.('cs105_blessing_ring')?this.camWorld(this.add.sprite(P.x,P.y,'cs105_blessing_ring',0).setDisplaySize(R*2,R*1.5).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(-987)):this.camWorld(this.add.ellipse(P.x,P.y,R*2,R*1.45,0xffd166,.14).setStrokeStyle(3.5,isFeast?0xffe066:0xfff0a6,.9).setDepth(-987));
+      const spr=this.realTex?.('cs105_blessing_ring')?this.camWorld(this.add.sprite(P.x,P.y,'cs105_blessing_ring',0).setDisplaySize(R*2,R*1.5).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(-987)):this.camWorld(this.add.ellipse(P.x,P.y,R*2,R*1.45,0xffd166,.14).setStrokeStyle(3.5,isFeast?0xffe066:0xfff0a6,.9).setDepth(-987)); if(spr?.play&&this.bpAnim?.('cs105_blessing_ring'))spr.play('cs105_blessing_ring');
       S.mech.ring={x:P.x,y:P.y,r:R,spr}; S.mech.healCd=0; S.mech.objs.push(spr);
     }else if(pat==='Secret Ingredient'||pat==='Starfall'){
       const isStar=pat==='Starfall',cnt=isStar?5:3,ems=['🍯','🍄','⭐','🌟','✨'];
@@ -1563,7 +1563,7 @@
       const nR=pat==='Rift Overdrive'?2:1; S.mech.rifts=[];
       for(let i=0;i<nR;i++){
         const a=i*Math.PI+.6,[x,y]=inMapPt(P.x+Math.cos(a)*190,P.y+Math.sin(a)*150);
-        const spr=this.realTex?.('cs105_rift_tear')?this.camWorld(this.add.sprite(x,y,'cs105_rift_tear',0).setDisplaySize(170,170).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(y-2)):this.camWorld(this.add.ellipse(x,y,74,132,0x8b3dff,.32).setStrokeStyle(4,0xe0aaff,.95).setDepth(y-2));
+        const spr=this.realTex?.('cs105_rift_tear')?this.camWorld(this.add.sprite(x,y,'cs105_rift_tear',0).setDisplaySize(170,170).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(y-2)):this.camWorld(this.add.ellipse(x,y,74,132,0x8b3dff,.32).setStrokeStyle(4,0xe0aaff,.95).setDepth(y-2)); if(spr?.play&&this.bpAnim?.('cs105_rift_tear'))spr.play('cs105_rift_tear');
         S.mech.rifts.push({x,y,spr}); S.mech.objs.push(spr);
       }
     }
@@ -1834,7 +1834,7 @@
     if(!d.objects)this.placeChapterSideObjects(d);
     const P=this.player;if(!P)return;
     { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in)this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
-    for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); } else o._g2Badge?.setVisible?.(false); const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
+    for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); if(nParts>=3&&this.realTex?.('cs105_golem_ready')&&this.bpAnim?.('cs105_golem_ready')){ if(!o._g2Fx||!o._g2Fx.scene){ o._g2Fx=this.camWorld(this.add.sprite(o.x,o.y-22,'cs105_golem_ready',0).setDisplaySize(84,84).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(o.y+8)); o._g2Fx.play('cs105_golem_ready'); o.visuals.push(o._g2Fx); } o._g2Fx.setVisible(true); } else o._g2Fx?.setVisible?.(false); } else { o._g2Badge?.setVisible?.(false); o._g2Fx?.setVisible?.(false); } const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
     if(this._stack||this._v83Mission)return;   /* v8.3.24 ทำได้ทีละอัน */
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){this.chapterSideObjectStart(d,o);return;}}
   }

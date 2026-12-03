@@ -462,6 +462,13 @@ const ASSET_FX = {
   cb100_danger_flip:{url:'assets/art/support100/cb100_danger_flip.webp',fw:256,fh:256,frames:8,rate:30,anchor:'center'},
   so100_beacon:{url:'assets/art/support100/so100_beacon.webp',fw:192,fh:384,frames:10,rate:12,anchor:'center',loop:true},
   so100_ping:{url:'assets/art/support100/so100_ping.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
+  /* v8.3.73 ใบ 105 สถานการณ์การต่อสู้ 30 แบบ + เตาอบโกเลมพร้อมอบ (stage-lazy) */
+  cs105_hot_potato:{url:'assets/art/cs105/cs105_hot_potato.webp',fw:128,fh:128,frames:6,rate:12,anchor:'center',loop:true},
+  cs105_blessing_ring:{url:'assets/art/cs105/cs105_blessing_ring.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center',loop:true},
+  cs105_secret_ing:{url:'assets/art/cs105/cs105_secret_ing.webp',fw:128,fh:128,frames:3,rate:6,anchor:'center'},
+  cs105_rift_tear:{url:'assets/art/cs105/cs105_rift_tear.webp',fw:256,fh:256,frames:8,rate:14,anchor:'center',loop:true},
+  cs105_rarity_frames:{url:'assets/art/cs105/cs105_rarity_frames.webp',fw:160,fh:208,frames:3,rate:6,anchor:'center'},
+  cs105_golem_ready:{url:'assets/art/cs105/cs105_golem_ready.webp',fw:128,fh:128,frames:6,rate:12,anchor:'center',loop:true},
   cb93_flip:{url:'assets/art/card_back93/cb93_flip.webp',fw:256,fh:256,frames:6,rate:30,anchor:'center'},
   hh_herald_attack:{url:'assets/art/motion77/hh_herald_attack.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   hh_herald_death:{url:'assets/art/motion77/hh_herald_death.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},

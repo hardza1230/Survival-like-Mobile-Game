@@ -17,6 +17,8 @@ const ASSET_IMAGES = {
   /* v8.3.57 ใบ 100 ป้ายตัวช่วย (stage-lazy เฉพาะตัวช่วยที่เลือก) */
   sup100_badge_momo:'assets/art/support100/sup100_badge_momo.webp',sup100_badge_mint:'assets/art/support100/sup100_badge_mint.webp',sup100_badge_cocoa:'assets/art/support100/sup100_badge_cocoa.webp',sup100_badge_taro:'assets/art/support100/sup100_badge_taro.webp',sup100_badge_yuzu:'assets/art/support100/sup100_badge_yuzu.webp',sup100_badge_sesame:'assets/art/support100/sup100_badge_sesame.webp',
   cb93_back_shine:'assets/art/card_back93/cb93_back_shine.webp',
+  /* v8.3.73 ใบ 105 สถานการณ์การต่อสู้ + วัตถุภารกิจรอง (stage-lazy) */
+  cs105_syrup_puddle:'assets/art/cs105/cs105_syrup_puddle.webp',cs105_mirror_obj:'assets/art/cs105/cs105_mirror_obj.webp',cs105_lantern_obj:'assets/art/cs105/cs105_lantern_obj.webp',
   /* v8.1.137 ใบ 80 หน้าเลือกพิเศษ (stage lazy · pathcard80 โหลดเฉพาะ 3 ใบของฮีโร่ที่เล่น) */
   vault80_bg:'assets/art/special_picks80/vault80_bg.webp',
   vault80_pedestal:'assets/art/special_picks80/vault80_pedestal.webp',

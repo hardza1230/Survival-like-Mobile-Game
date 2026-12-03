@@ -5258,3 +5258,14 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
   - **Clear the Fog & Escort the Wisp:** Lighting a fog Wisp now stuns nearby fog shades (1.5s) and grants a 3s speed burst; purifying an Escort core emits a gentle pushback and 8% max-HP heal.
 - **Art Order 105:** Added `docs/art_orders/105_COMBAT_SITUATIONS_AND_SIDES.md` covering 9 painted/sprite-sheet assets for Phase 1–3 with graceful code fallbacks.
 - **Tests:** Added `tests/phase1-missions-8370.test.cjs` and updated `tests/objective-bonus.test.cjs`.
+
+# Delivery: v8.3.71 — Phase 2: 15 Common + 5 Weird Combat Situations and Rarity Weight Director
+- **Rarity Weight System (`SIT_RARITY_WEIGHT`, `SIT_RARITY_META`, `rollCombatSituation`):**
+  - Combat Director now rolls wave situations from `SIT_POOL` using rarity weights (`common: 68`, `weird: 18`, `rare: 10`, `mythic: 4`) with stage gating (`minStage`) and a 6-situation non-repeat window, while preserving C1-1 Wave 0’s signature intro and stage identity.
+  - Added rarity-colored HUD bars, banner tags (`🌀 Weird`), +25% EXP and bonus Sugar rewards for Weird situations.
+- **15 New Common Combat Situations:**
+  - Crossfire Alley, Shield Wall, Vortex Swarm, Sniper Line, Leapfrogs, Twin Flanks, Boiling Floor, Juggernaut Charge, Mortar Rain, Box-In, Relay Runners, Healer Cult, Mirror Squad, Minefield March, and Blitz Rush — each with custom formations and mechanics (floor hazards, healer pulse, ticking mines, relay sprint, armored Juggernaut).
+- **5 New Weird Combat Situations:**
+  - **Hot Potato** (pass ticking bomb to marked foes for AoE blast), **Syrup Floor** (sticky caramel puddles slowing both player & foes), **Giant & Tiny** (1 giant slow mochi + 6 tiny speedsters), **Red Light, Green Light** (alternating speed-up and freeze + bonus damage), and **Sugar Piñata Parade** (fleeing festive mochis that scatter bonus Sugar).
+  - Ready for drop-in Art Order 105 sprites (`cs105_hot_potato`, `cs105_syrup_puddle`) with crisp code-drawn fallbacks.
+- **Tests:** Added `tests/phase2-situations-8371.test.cjs` and registered it in `package.json`.

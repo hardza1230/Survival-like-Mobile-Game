@@ -1,0 +1,65 @@
+[
+  {
+    "key": "cs105_hot_potato",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. Wide 3 by 2 contact sheet of precisely six square cells. In every cell the very same small round baked bread-fuse bomb, honey-brown brioche crust with a tense pinched expression and swollen cheeks, small curled rope fuse burning at the top. Keep its actual location, proportions, face and outline nearly identical; a tiny breathing pulse and the warm sparks and short pale smoke curling from the lit fuse are the only changes. Complete a smooth cycle over six evenly spaced frames. Clearly recognizable when displayed at 52px, isolated object, no cast shadow. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "registered original frames"
+  },
+  {
+    "key": "cs105_blessing_ring",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. An exact 4-column 2-row technical sprite atlas of one repeated 3/4 top-down oval blessing ring. Eight square cells. Solid absolute black #000 outside and through the middle. Ring made from golden ivory glowing floral petals and crisp starlight, strongly elliptical like a ring painted on the floor, not a round icon. Preserve one stable outer elliptical shape identical position, scale and perspective on all eight cells; move only the little points of light and shimmer of floral highlights through a gentle full cycle. Bright but refined, central opening is black and empty and wide enough to fit the heroes. No lettering or glyphs. Broad black gutter and zero scene lighting or haze outside the sprite. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. Pure black #000 background.",
+    "transparentRequested": false,
+    "processing": "registered original frames"
+  },
+  {
+    "key": "cs105_secret_ing",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. Wide 3-column single-row exact atlas of three equally sized square cells, one distinct cutout centered per cell, plain transparent surroundings and alpha gutters. Left cell a glossy round golden honey droplet with tiny warm golden glints. Middle cell one bright pink crystal mushroom, faceted magenta cap and pearly stem with soft pink rim glint. Right cell one irregular ice-blue meteor salt crystal cluster with a tiny cyan trail-glint and chunky facets. Wide readable silhouettes at 44 px. Restrained glows, no floor or cast shadows. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "packed generated cutouts"
+  },
+  {
+    "key": "cs105_rift_tear",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. Eight square animation cells, 4 columns and 2 rows, single repeated upright dimensional tear on absolutely pure solid black. Magenta neon purple edge and a thin hot ivory inner edge, crooked elongated vertical oval like a split in fabric of space, narrow and open core with deep purple, little side electric tendrils. Same stable seam shape and position in every cell. Vary only tiny accent arcs on the edge and subtle cyclic hot pink-to-pale highlights. A premium bakery fantasy magic effect with clear diagonal small lightning strokes and breathing glow, no sparks that touch the grid margin. True black #000 remains in large clear margins, no shadow backdrop. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. Pure black #000 background.",
+    "transparentRequested": false,
+    "processing": "registered original frames"
+  },
+  {
+    "key": "cs105_syrup_puddle",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. Single isolated low flat caramel syrup puddle viewed at a three-quarter overhead angle, asymmetrical soft flowing oval, clear glossy amber caramel with tiny air bubbles and a controlled ivory and amber reflected rim. A translucent thin flatter perimeter, warm sugar-caramel medium saturated center with attractive specular highlights. Readable sticky ground hazard in a bakery themed game. No scenery, dish, glass, lettering or shadow; transparent exterior and naturally feathered edge. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "packed generated cutouts"
+  },
+  {
+    "key": "cs105_rarity_frames",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. A very precise single-row atlas of THREE equal portrait card UI frames with aspect 160:208 per cell. Each border thin, about 9 percent of card width and 5 percent of card height. Leave a truly transparent rectangular interior occupying 82.5 percent of frame width and 90.4 percent height; there must be no inset art, no glass color fill, no star or stray particle in the center. Small jewelry decorations live within a thin rim. Left: Weird wavy violet-magenta ornamental rim with mischievous scallops at corners. Middle: Rare sharply cut icy blue crystal frame with crystalline corners. Right: Mythic bright gold jewelry rim with very small rainbow gem stud accents. Three original minimal luxurious 2D game UI frames. Flat orthographic front view, no perspective, no floor, transparent between the frames. Each complete closed shape completely inside its own cell. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "packed generated cutouts"
+  },
+  {
+    "key": "cs105_mirror_obj",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. One free-standing full-length magical crystal mirror meant as a side-mission marker prop on the ground. Three-quarter top-down with visible footing, tall upright design, pale silver and ice-blue ornamental frame tapered at the top like a faceted cut sapphire. Clearly reflective blue glass and one broad reflective diagonal highlight. Compact stable floor base of frosted silver-blue stone, no human reflection, no scene, no cast shadow. Center full silhouette with floor anchor low, strong contrast on a dark maps background. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "packed generated cutouts"
+  },
+  {
+    "key": "cs105_lantern_obj",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. One old hand-carved slightly crooked wood post with a hanging enclosed little lantern beaming soft warm orange-gold on its right from a crooked curved branch. Elegant antique bakery fantasy village mission marker, gold flame inside glass, moss-free compact carved wood ground footing in seen-from-above 3/4 perspective and warm brown wood. Strong clear hooked silhouette and visible base. No actual ground or cast shadow, no giant bloom, readable at 72px. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. True transparent PNG-style background.",
+    "transparentRequested": true,
+    "processing": "packed generated cutouts"
+  },
+  {
+    "key": "cs105_golem_ready",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Production raster game art for Mochi Mayhem, cute pastel confectionery fantasy on mobile. Three-quarter top-down unless vertical object noted, clean readable silhouette, soft dark colored outline for solid objects, glossy warm candy highlights. Precise 3-column 2-row atlas, six equal square cells of a gentle golden-orange warm oven aura intended to float ABOVE an existing oven. No visible oven or objects at all. Magic heat haze in two tapering upward curls and little golden sparks, rises above a stable invisible emitter near the lower middle. The overall cone profile, color and scale stay consistent between frames, only tiny secondary embers and changing interior curls make a smooth full cycle. Pure black #000 throughout untouched background, no gray fog behind. Each flame and thin curl is revealed against pure black, a soft amber presence suggesting the oven is ready, no dangerous fireball. No labels, letters, glyphs, numbers, symbols resembling type, watermark, borders around cells, separators, background texture or room. Keep a generous clear margin within every cell, no clipping. Pure black #000 background.",
+    "transparentRequested": false,
+    "processing": "registered original frames"
+  }
+]
