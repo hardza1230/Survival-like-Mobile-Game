@@ -371,7 +371,7 @@
      v8.2.16 เจ้าของ: กว้างขึ้น (โดม FP_DOME) มอนเยอะ/หลายแบบเป็นหมู่ (FP_ROLES) มี Captain 👑 ต่อหมู่ (ล้ม Captain = ลูกหมู่อ่อนลง) + Frost General ทุกครั้ง
      ลังแช่แข็ง (FP_CRATES) เดินไปทาสีเหมือนรูปปั้น → ตอนเวลาเดินแตกเป็นของ · ไม่ทาสี = แตกหาย · แค่เดินปลดล็อก ไม่ตี มอนตื่นมาเลือดเต็ม
      ล้มกองทัพได้มาก = รางวัลท้ายภารกิจดีขึ้น (≥50% Honey Drop · ≥80% กล่อง Gear) */
-  fpSetup(o,S){ const full=this.fpFull(),q=this._sideStartPos?{x:this._sideStartPos.x,y:this._sideStartPos.y}:this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,phase:'seek',full,st:[],cr:[],sq:[],PR:95,T:full?10:12,blobs:0,lx:null,ly:null,fight:0}); S.T0=S.T;
+  fpSetup(o,S){ const full=this.fpFull(),q=this._sideStartPos?{x:this._sideStartPos.x,y:this._sideStartPos.y}:this.objectivePosition(0,1,220,320); this._sideStartPos=null; Object.assign(S,{x:q.x,y:q.y,phase:'seek',full,st:[],cr:[],sq:[],PR:95,T:full?10:12,blobs:0,lx:null,ly:null,fight:0}); S.T0=S.T;
     o.target=full?FP_ARMY[1]:FP_ARMY[0];   /* v8.2.16 เจ้าของ: กองทัพใหญ่ขึ้น หลายแบบ มีหัวหน้า + ลังแช่แข็ง (แบบ Legion) */ o.progress=0; o.desc='Open Grandma’s sugar jar · walk through the frozen army and crates before time runs out · painted ones break free · beat the 👑 Captains first';
     S.jar=this.sigArt('fp_jar',0,q.x,q.y+30,90,'🫙',46,q.y-10); S.glow=this.sigAdd(this.add.circle(q.x,q.y+10,70,0x9fe0ff,.12).setDepth(q.y-3)); this.tweens.add({targets:S.glow,alpha:{from:.5,to:1},scale:{from:.9,to:1.1},duration:800,yoyo:true,repeat:-1});
     S.paint=this.sigAdd(this.add.graphics().setDepth(-98000));   /* เหนือพื้น ใต้ทุกอย่างที่เรียงตาม y */ S.fx=this.sigAdd(this.add.graphics().setDepth(90010));
@@ -1830,7 +1830,7 @@
   chapterSideObjectStart(d,o){ try{ if(!o._found){ o._found=true; Sfx.playFile?.('sfx_a25_side_found',.4,1); } }catch(e){}   /* v8.3.57 A25 */ if(o.def.g2){ this.g2OvenOpen(o); return; }   /* v8.3.27 */
     if(o.def.mission==='cleanAir'&&!this._stack&&!this._v83Mission)this.fogWispIntro();   /* v8.3.29 ใบ 96: Wisp ดำบินเข้าจอ → มืด */
     if(o.def.mission==='creepingRoots'&&!this._stack&&!this._v83Mission)this.rootGrowFx(o.x,o.y);   /* v8.3.29 รากงอก */
-    if(o.def.mission){ if(this._stack||this._v83Mission)return; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); let ok=false; this._sideStartPos={x:o.x,y:o.y}; try{ ok=!!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)); }finally{ this._sideStartPos=null; } if(!ok)return;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
+    if(o.def.mission){ if(this._stack||this._v83Mission)return; this._sideStartPos={x:o.x,y:o.y}; const sig=typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(o.def.mission); if(!(sig?this.stackStart?.(o.def.mission,o.def.half?{half:true}:undefined):this.v83MissionStart(o.def.mission)))return; this._sideStartPos=null;   /* v8.3.28 ภารกิจพื้นฐานเป็นภารกิจหลัก · sig เป็น side stack */ o.done=true; for(const v of o.visuals)v.destroy(); o.visuals=[]; return; }   /* v8.3.24 ภารกิจเต็มแบบ side mission */
     o.done=true;for(const v of o.visuals)v.destroy();o.visuals=[];this.startChapterSideEvent(d,o.def,o);}
   tickChapterSideObjects(d){
     if(!d.objects)this.placeChapterSideObjects(d);
