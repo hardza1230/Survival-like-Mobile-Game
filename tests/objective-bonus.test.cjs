@@ -4,7 +4,7 @@ const names=['objBonusInit','objBonusFail','objBonusHit','objBonusTick','objBonu
 const ctx={Sfx:{},Math};vm.createContext(ctx);vm.runInContext('class S{'+names.map(method).join('\n')+'};this.S=S;',ctx);
 const s=new ctx.S();s.player={x:0,y:0};s.floatText=()=>{};s.dist=(a,b,c,d)=>Math.hypot(a-c,b-d);s.sugarStage=0;s.sugarRun=0;let xp=0;s.gainXp=n=>xp+=n;s._storyBudget={reward:40};
 let o={type:'survive',progress:0,target:48};s.waveObjective=o;s.objBonusInit(o,false);assert.ok(o.bonus.ok);
-for(let i=0;i<5;i++)s.objBonusHit();assert.ok(o.bonus.ok);assert.strictEqual(s.objBonusTag(o),' · ⭐ 0');
+for(let i=0;i<4;i++)s.objBonusHit();assert.strictEqual(s.objBonusTag(o),' · ⭐ 1 hit left!');s.objBonusHit();assert.ok(o.bonus.ok);assert.strictEqual(s.objBonusTag(o),' · ⭐ ≤0 hits');
 assert.strictEqual(s.objBonusPay(o,20),10);assert.strictEqual(xp,20);s.objBonusHit();assert.ok(!o.bonus.ok);assert.strictEqual(s.objBonusPay(o,20),0);
 o={type:'capture'};s.waveObjective=o;s.objBonusInit(o,false);o._bleedStk=1;s.objBonusTick(.1);assert.ok(o.bonus.ok,'walking to the ring does not cost the bonus');s._captureZone={x:0,y:0,radiusGoal:100};o._bleedStk=0;s.objBonusTick(.1);o._bleedStk=1;s.objBonusTick(.1);assert.ok(!o.bonus.ok);s._captureZone=null;
 o={type:'hunt'};s.waveObjective=o;s.objBonusInit(o,true);assert.strictEqual(o.bonus,null);

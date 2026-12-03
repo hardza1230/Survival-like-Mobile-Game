@@ -1276,7 +1276,8 @@
   cleanAirV2Eyes(c,x,y){ const g=this.camWorld(this.add.graphics().setDepth(94605)); g.fillStyle(0xffe066,.95).fillCircle(x-7,y-4,3.2).fillCircle(x+7,y-4,3.2); g.fillStyle(0xff4d6d,.4).fillCircle(x-7,y-4,6).fillCircle(x+7,y-4,6); g.setAlpha(0); this.tweens.add({targets:g,alpha:1,duration:250}); c.eyes.push({x,y,t:.6,g}); }
   cleanAirV2Burst(c,x,y,R,dmg){ this.codeShock?.(x,y,R,0xbff6ff,{depth:94606,dust:14,rings:2,dur:520,flat:.8}); if(!dmg)return 0; let n=0; (this.enemies?.getChildren?.()||[]).slice().forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy)return; const d=this.dist(e.x,e.y,x,y); if(d>R)return; const hard=e.isElite||e.isMini,a=Math.atan2(e.y-y,e.x-x); this.damage?.(e,(e.maxhp||e.hp||10)*(hard?.15:.6),e.x,e.y); if(e.active&&!hard){ e.knock=Math.max(e.knock||0,.35); e.setVelocity?.(Math.cos(a)*560,Math.sin(a)*560); } n++; }); return n; }
   cleanAirV2Free(c,o,w){ w.freed=true; w.charge=1.5; c.lit.push({x:w.x,y:w.y,r:260}); c.lantern=CA_LANTERN[0]; o.progress=Math.min(o.target,(o.progress||0)+1); this.screenFlash?.(0xe8fbff,.35,260); this.cleanAirV2Burst(c,w.x,w.y,230,true); Sfx.orderCue?.('mission_tube_pop',.45,.3);
-    const su=Math.round(4+(this.stageIndex||0)*1.2); this.sugarStage=(this.sugarStage||0)+su; this.sugarRun=(this.sugarRun||0)+su; this.floatText?.(w.x,w.y-60,'🌟 '+o.progress+'/'+o.target+'  🍬+'+su,0xbff6ff); this.renderWaveObjectiveHUD?.();
+    this.pathHasteT=Math.max(this.pathHasteT||0,3); (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e.active&&e._fogShade&&this.dist(e.x,e.y,w.x,w.y)<360){ e.stunT=Math.max(e.stunT||0,1.5); e.knock=Math.max(e.knock||0,1.5); e.setVelocity?.(0,0); } });
+    const su=Math.round(4+(this.stageIndex||0)*1.2); this.sugarStage=(this.sugarStage||0)+su; this.sugarRun=(this.sugarRun||0)+su; this.floatText?.(w.x,w.y-60,'🌟 '+o.progress+'/'+o.target+'  💨  🍬+'+su,0xbff6ff); this.renderWaveObjectiveHUD?.();
     if(o.progress>=o.target){ if(c.charging){ c.charging=false; Sfx.eventLoopStop?.('event_wisp_purify_charge'); } const P=this.player; for(const q of c.wisps){ if(q.spr?.active)this.tweens.add({targets:q.spr,x:P.x,y:P.y-24,alpha:0,duration:700,ease:'Cubic.in'}); }
       if(c.darkT<=45){ const b=Math.round(su*3); this.sugarStage+=b; this.sugarRun+=b; this.floatText?.(P.x,P.y-90,'⚡ Fast clear! 🍬+'+b,0xffe08a); }
       this.time?.delayedCall?.(650,()=>{ if(this._cleanAir!==c)return; this.screenFlash?.(0xffffff,.8,420); c.phase='end'; c.t=0; }); } }
@@ -1855,5 +1856,7 @@
   purifyCore(node){
     if(!node||node._purified)return;node._purified=true; if(this._wispSnd){this._wispSnd=false;Sfx.eventLoopStop?.('event_wisp_purify_charge');} Sfx.ev?.('wisp_purify_complete',.6,.5);const x=node.x,y=node.y;
     for(let i=0;i<3;i++)this.time.delayedCall(i*90,()=>this.vfxHitRing(x,y,0xfff2b8,false));
+    (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy)return; const d=this.dist(e.x,e.y,x,y); if(d>0&&d<220){ const a=Math.atan2(e.y-y,e.x-x); e.knock=Math.max(e.knock||0,.35); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); } });
+    const P=this.player; if(P&&P.active&&P.maxhp){ const h=Math.max(1,Math.round(P.maxhp*.08)); P.hp=Math.min(P.maxhp,(P.hp||0)+h); this.floatText?.(P.x,P.y-52,'💚 +'+h,0x8affb8); }
     this.destroyWaveObjectiveNode(node);   // นับ progress + เช็คจบ
   }

@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.69**. Next release:8.3.70. Fetch the deploy branch before new work.
+Current release: **8.3.70**. Next release:8.3.71. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.69 — Owner feedback: Main Hero lock, per-hero scalable attack range, Patrol cleanup & Bazaar fixes** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.70 — Phase 1: Mission Progress 5 upgrades, 7 Side Mission completions, and Art Order 105** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด

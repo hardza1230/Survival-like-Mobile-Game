@@ -1226,7 +1226,7 @@
   updateObjectiveArrow(){
     let target=(this.boss&&this.boss.active)?this.boss:(this.portalTarget&&this.portalTarget.active?this.portalTarget:null);
     if(!target&&this.mode==='wave'&&this._feastOn&&this._feastOn.active)target=this._feastOn;
-    if(!target&&this.mode==='wave')target=this._nearestWaveObjective();
+    if(!target&&this.mode==='wave')target=this._nearestWaveObjective()||this.c1SitArrowTarget?.();
     if(!target&&this.mode==='wave'&&this._waveEvent){const ev=this._waveEvent;if(ev.type==='courier'&&ev.courier&&ev.courier.active)target=ev.courier;
       else if(ev.type==='cache'){let nearest=Infinity;for(const c of ev.crates||[]){if(!c.active)continue;const d=this.dist(this.player.x,this.player.y,c.x,c.y);if(d<nearest){nearest=d;target=c;}}}}
     if(!target && this.mode==='waveclear') target=this._nearestEnemy();   // ชี้ไปหาศัตรูที่เหลือตอนต้องเคลียร์
@@ -1251,8 +1251,9 @@
   stackArrowTarget(){ const K=this._stack,p=this.player; if(!K||K.o.done||!p)return null; const now=this.elapsed||0; if(K._arT!=null&&now-K._arT<.25)return K._ar; K._arT=now;
     let tg=[]; try{ tg=this.stackRun(()=>this.questFocusTargets(K.type))||[]; }catch(e){ tg=[]; } let best=null,bd=Infinity; for(const t of tg){ const d=Math.hypot(t.x-p.x,t.y-p.y)-(t.r||0)*.5; if(d<bd){ bd=d; best=t; } } K._ar=best; return best; }
   /* v8.3.56 เจ้าของ: วัตถุภารกิจรองในแมพ C1 มองไม่ค่อยเห็น → ลูกศรฟ้าชี้วัตถุที่ยังไม่ได้เริ่มที่ใกล้สุด (ตอนไม่มีภารกิจรองทำอยู่) */
+  c1SitArrowTarget(){ const d=this._c1Combat,S=d?.sit,p=this.player; if(!S||S.state!=='active'||!p||this._v83Mission)return null; if(S.def.goal==='leader'&&d.command?.leader?.active)return d.command.leader; if(S.def.goal==='pack'){ let best=null,bd=Infinity; for(const [foe] of S.marks){ if(!foe?.active)continue; const q=Math.hypot(foe.x-p.x,foe.y-p.y); if(q<bd){ bd=q; best=foe; } } return best; } return null; }
   c1SideObjTarget(){ const d=this._c1Combat,p=this.player; if(!d?.objects?.length||!p||this._stack||this._v83Mission)return null; let best=null,bd=Infinity; for(const o of d.objects){ if(o.done||o._in)continue; const q=Math.hypot(o.x-p.x,o.y-p.y); if(q<bd){ bd=q; best=o; } } return best; }
-  updateSideArrow(px,py){ const A=this.sideArrow; if(!A)return; const t=(this.mode==='wave'||this._stack?.boss)?(this.stackArrowTarget()||this.c1SideObjTarget?.()):null,p=this.player; if(!t||!p||px==null){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; }
+  updateSideArrow(px,py){ const A=this.sideArrow; if(!A)return; const g2e=this._g2?.golem?.e?.active?this._g2.golem.e:null; const t=g2e||((this.mode==='wave'||this._stack?.boss)?(this.stackArrowTarget()||this.c1SideObjTarget?.()):null),p=this.player; if(!t||!p||px==null){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; }
     const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy); if(d<Math.max(120,(t.r||0)*.8)){ A.setVisible(false); this._sideArrowImg?.setVisible(false); return; } const a=Math.atan2(dy,dx),R=88+Math.sin((this.elapsed||0)*6+1.6)*4;
     A.setPosition(px+Math.cos(a)*R,py+Math.sin(a)*R).setRotation(a).setScale(.75).setVisible(true); this.arrowArt?.(A,'_sideArrowImg',1,20,null); }
   /* ---------- UPDATE ---------- */
