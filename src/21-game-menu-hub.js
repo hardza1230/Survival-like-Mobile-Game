@@ -1407,6 +1407,7 @@
       {k:'musicVol',e:'🎵',n:'Music Volume',sub:'Background music level',value:()=>Math.round((st.musicVol==null?1:st.musicVol)*100)+'%',toggle:()=>{const c=st.musicVol==null?1:st.musicVol,i=VOL_STEPS.indexOf(c);st.musicVol=VOL_STEPS[(i+1)%VOL_STEPS.length];applyVolSettings(st);}},
       {k:'sfxVol',e:'🔔',n:'Effects Volume',sub:'Hits, pickups and skill sounds',value:()=>Math.round((st.sfxVol==null?1:st.sfxVol)*100)+'%',toggle:()=>{const c=st.sfxVol==null?1:st.sfxVol,i=VOL_STEPS.indexOf(c);st.sfxVol=VOL_STEPS[(i+1)%VOL_STEPS.length];applyVolSettings(st);}},
       {k:'voices',e:'💬',n:'Character Voices',sub:'Spoken dialogue and character sounds',value:()=>st.voices!==false?'On':'Off',toggle:()=>{st.voices=st.voices===false;if(!st.voices)this.voiceStop?.();}},
+      {k:'notify',e:'⏰',n:'Reminders',sub:'Garden trips, daily quests and notes from Ruby',value:()=>!Save.data.notifyOk?'Allow':(st.notify===false?'Off':'On'),toggle:()=>{ if(typeof Notify==='undefined')return; if(!Notify.P()){this.menuToast('Reminders work in the Android app','#ffd9b0');return;} if(!Save.data.notifyOk){ Notify.ask().then(ok=>{ if(!ok)this.menuToast('Allow notifications for Mochi Mayhem in your phone settings','#ffd9b0'); if(this.menuScreen==='settings')this.buildMenuScreen(); }); return; } st.notify=st.notify===false; Save.data.settings=st; if(st.notify===false)Notify.cancel(); else Notify.schedule(); }},   /* v8.3.85 */
       {k:'shake',e:'📳',n:'Screen Shake',sub:'Camera shake strength',value:()=>['Off','Light','Normal'][st.shake||0],toggle:()=>{st.shake=((st.shake||0)+1)%3;}},
       {k:'flash',e:'✨',n:'Screen Flash',sub:'Flashes on big moves & phase changes',value:()=>st.flash?'On':'Off',toggle:()=>{st.flash=!st.flash;}},
       {k:'damageNumbers',e:'💥',n:'Damage Numbers',sub:'Show damage and criticals',value:()=>st.damageNumbers?'On':'Off',toggle:()=>{st.damageNumbers=!st.damageNumbers;}},
@@ -1482,6 +1483,20 @@
     this.menu.setVisible(true);
   }
   // toast ที่เห็นได้ในหน้าเมนู (showBanner ผูกกล้องโลก ไม่โชว์ตอนอยู่เมนู)
+  /* v8.3.85 🔥 Daily Streak + Ruby แจ้งเตือน (แนว Duolingo) */
+  streakClearCue(){ if(typeof Streak==='undefined')return; const r=Streak.tick(); if(!r)return; this.time?.delayedCall?.(1600,()=>{ this.showBanner?.('🔥 '+r.n+'-day streak!',r.ms?'Milestone! +'+r.ms.sugar+' Sugar · +'+r.ms.thr+' Thread':(r.froze?'🧊 A Streak Freeze saved your streak':'Come back tomorrow to keep it going'),2200); }); }
+  lobbyStreakChip(x,y){ if(typeof Streak==='undefined'||!Save.data.tutorialDone)return; const n=Streak.current(),done=Streak.doneToday(),s=Streak.data(),w0=74,h0=22,g=this.add.graphics();
+    g.fillStyle(done?0x5a2a14:0x2a2030,.92).fillRoundedRect(x,y,w0,h0,11).lineStyle(1.5,done?0xffa040:0x8d7a99,1).strokeRoundedRect(x,y,w0,h0,11); this.menu.add(g);
+    this.hubText(x+w0/2,y+h0/2,'🔥 '+n+(s.frz>0?' 🧊':''),12,done?'#ffd08a':'#c9bcd6',.5); if(!done&&n>0)this.drawBadgeDot(this.menu,x+w0-4,y+3);
+    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Delve node today')+' · 🧊 Freeze '+s.frz+'/'+STREAK_FREEZE_WEEK+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
+  lobbyRubyReturn(){ const d=Save.data; if(!d||!d.tutorialDone||this._rubyReturnDone)return; this._rubyReturnDone=true; const t=localDayKey(),last=d.lastOpenDay; d.lastOpenDay=t; Save.save(); if(!last||last===t)return;
+    const gap=Math.round((new Date(t+'T12:00')-new Date(last+'T12:00'))/864e5),n=typeof Streak!=='undefined'?Streak.current():0;
+    const lines=gap>=7?['You’re back!! I wasn’t worried. At all. …Okay, I was. 🥲','A whole week! The Hunger got cocky — let’s remind it who we are.']:gap>=2?['Hmph. '+gap+' whole days. …Welcome back. 😤','I kept the Heart Seed warm for you. Don’t do that again~']:null;
+    let tries=0; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk?.active||this._loginC?.active||this._chestOpen){ if(++tries<=8)setTimeout(go,2000); return; }   // รอ Login popup ปิดก่อน
+      if(lines&&!d.settings?.noRuby)this.rubyGuide?.(lines,()=>{},{target:'hub'}); else if(n>=2)this.menuToast('🔥 '+n+'-day streak — Ruby is proud of you!','#ffd08a'); }; setTimeout(go,1800); }   // setTimeout: Lobby วาดใหม่หลายรอบตอนเปิดแล้วล้าง timer ของ scene
+  lobbyNotifyAsk(){ const d=Save.data; if(!d||d.notifyAsked||typeof Notify==='undefined'||!Notify.P()||!(d.stageMastery||{})[1]||d.settings?.noRuby)return;
+    setTimeout(()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; d.notifyAsked=1; Save.save();
+      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); },2400); }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};const w=this.W,y=this.H-88; const g=this.add.graphics(); g.fillStyle(chrome.surface,0.94); g.fillRoundedRect(w/2-170,y-20,340,40,12); g.lineStyle(1.5,chrome.border,1); g.strokeRoundedRect(w/2-170,y-20,340,40,12);
     const t=this.add.text(w/2,y,msg,{fontFamily:chrome.font,fontStyle:'bold',fontSize:'12px',color:color||chrome.currency,align:'center',wordWrap:{width:320}}).setOrigin(0.5);
@@ -1791,6 +1806,7 @@
       this.hubText(x+s0/2,y+s0-9,lab,9,'#fff0df',.5);
       this._zone(x,y,s0,s0,()=>{this.menuScreen=t;this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='side_'+t; if(badge)this.drawBadgeDot(this.menu,x+s0-5,y+5); };
     // v7.9.63 ขวา 3 (ของรายวัน) · ซ้าย 2 (สะสม) ให้สมดุล
+    this.lobbyStreakChip?.(side,top+ph+3); this.lobbyRubyReturn?.(); this.lobbyNotifyAsk?.();   /* v8.3.85 */
     const shortcuts=(x,rows)=>rows.filter(q=>featureOpen(q[2])).forEach(([em,lab,t,ik],i)=>sideBtn(x,top+ph+28+i*62,em,lab,t,ik,t==='gCodex'?false:this.hasTargetBadge(t)));
     shortcuts(w-side-54,[['📰','News','news','ic_side_news'],['🎁','Rewards','rewards','ic_side_daily']]);   // v8.0.71 เจ้าของ: Daily + Login + Awards รวมเป็นปุ่มเดียว
     shortcuts(side,[['📖','Codex','skills','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);

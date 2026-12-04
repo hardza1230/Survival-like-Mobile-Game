@@ -418,6 +418,7 @@
     Sfx.clear();
     const next=this.stageIndex+1,last=!isStageReady(next),guide=this._powerGuide||this.getPowerGuide(this.stageIndex);this._powerBefore=Save.power(this.character);
     this._firstMastery=!Save.data.stageMastery[this.stageIndex];if(this._firstMastery){Save.data.stageMastery[this.stageIndex]=true;this.sugarStage+=40+this.stageIndex*25;Save.unlockCoreCharacters();Save.save();}
+    if(!this._inTutorial)this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
     this._dailyBonus=0;
     if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);}   // ฝาก Sugar + โบนัส Mastery/Daily (กันฝากซ้ำ)
     sweepRecord(this.stageIndex,this.sugarStage-(this._firstMastery?40+this.stageIndex*25:0));   // v8.1.70 จำรางวัลด่านไว้ให้ Sweep/Patrol

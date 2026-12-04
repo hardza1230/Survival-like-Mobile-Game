@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.84';
+const GAME_VERSION = '8.3.85';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -262,6 +262,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.85',date:'2026-12-04',title:'Reminders from Ruby + Daily Streak',items:['Ruby can now remind you on your phone: when a garden trip is back, when daily quests are waiting, and if you have been away for a while','🔥 Daily Streak: clear a stage or Delve node every day — a weekly Streak Freeze saves one missed day, with rewards at 7, 30 and 100 days','Ruby has something to say when you come back after a few days','Reminders can be turned off in Settings']},
   {v:'8.3.84',date:'2026-12-03',title:'Post-boss scenes follow the story',items:['After a boss falls, the scene now shows its defeat once, then its past, its last words, and the flavor flowing home to the Heart Seed as a new sprout wakes','Bosses grown from the Hunger’s roots wither instead of being freed','The final boss goes straight into the ending']},
   {v:'8.3.83',date:'2026-12-03',title:'One Combat Situation deck with item tiers',items:['Every Combat Situation is now in one deck and can appear in any Story stage','Situations have item tiers: Common, Rare, Epic, Legend and Mythic — higher tiers pay more Sugar and EXP','Chapter 1 can roll every tier too (rare tiers are a little rarer there)','Each stage still favours its own signature situations']},
   {v:'8.3.82',date:'2026-12-03',title:'Story replays play like the first time',items:['Replaying a cleared stage now plays just like the first time: waves, Combat Situations, side missions and the boss — no more kill meter','Side missions on replays are their full versions (longer, with the extra surprises)','Random events (Treasure Room, Sugar Shrine, Rare Elite, Merchant) still pop up every 60–90 seconds on replays','Replays pay rewards per wave like a first clear']},
@@ -9341,6 +9342,50 @@ for(const m of BESTIARY){ if(m.stage==null){ const q=/^(?:boss|mini)(\d+)$/.exec
 const BESTIARY_IDS=new Set(BESTIARY.map(m=>m.id));
 // โบนัสสแตตของ tier ที่ระบุ (tier 0-4 = ค่าใน bonus[] · tier 5-7 = สเกลจาก tier 5)
 
+
+/* v8.3.85 เจ้าของ 4 ธ.ค. (แนว Duolingo): 🔥 Daily Streak = วันที่เคลียร์ด่าน/Delve node อย่างน้อย 1 ครั้งติดกัน
+   Streak Freeze 1 อัน/สัปดาห์ (คืนทุกวันจันทร์) กันพลาดได้ 1 วัน · ป้ายรางวัล 7/30/100 วัน (ตัวเลข AI ตั้ง) */
+const STREAK_FREEZE_WEEK=1,STREAK_MILESTONES=[{n:7,sugar:500,thr:10},{n:30,sugar:2000,thr:40},{n:100,sugar:6000,thr:120}];
+const Streak={
+  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; if(s.frzWk!==wk){ s.frz=STREAK_FREEZE_WEEK; s.frzWk=wk; } if(!s.paid)s.paid={}; return s; },
+  // นับที่เห็นตอนนี้: วันนี้/เมื่อวานเล่นแล้ว = ยังต่อได้ · พลาด 1 วันแต่มี Freeze = ยังต่อได้ · นอกนั้น = 0
+  current(){ const s=this.data(); if(!s.last||!s.n)return 0; const t=localDayKey(),y=localDayKey(-1),y2=localDayKey(-2); return s.last===t||s.last===y||(s.last===y2&&s.frz>0)?s.n:0; },
+  doneToday(){ return this.data().last===localDayKey(); },
+  tick(){ const s=this.data(),t=localDayKey(); if(s.last===t)return null; let froze=false;
+    if(s.last===localDayKey(-1))s.n++; else if(s.last===localDayKey(-2)&&s.frz>0&&s.n>0){ s.frz--; s.n++; froze=true; } else s.n=1;
+    s.last=t; s.best=Math.max(s.best||0,s.n); let ms=null; for(const m of STREAK_MILESTONES)if(s.n>=m.n&&!s.paid[m.n]){ s.paid[m.n]=1; ms=m; Save.addSugar(m.sugar); Save.data.threads=(Save.threads?.()||0)+m.thr; }
+    Save.save(); return {n:s.n,froze,ms}; }
+};
+
+/* v8.3.85 เจ้าของ: แจ้งเตือนบนมือถือ (Capacitor LocalNotifications · ไม่ต้องมีเซิร์ฟเวอร์) · Ruby พูดกวน ๆ ยิ่งหายนานยิ่งดราม่า
+   สวนเก็บของเสร็จ (ตรงเวลา) · ภารกิจรายวัน 19:00 วันพรุ่งนี้ (ตั้งใหม่ทุกครั้งที่ออกจากแอป = เตือนเฉพาะวันที่ยังไม่เปิด) · หายไป 48 ชม. · 7 วัน แล้วเงียบ
+   ขอสิทธิ์หลังชนะ C1-2 โดย Ruby อธิบายก่อน · ปิดได้ใน Settings */
+const NOTIFY_HOUR=19,NOTIFY_ID0=7100,NOTIFY_IDS=[7100,7101,7102,7103,7110,7111,7112];
+const NOTIFY_LINES={
+  daily:['Ruby here! Today’s quests are waiting — and so am I. 🍓','The Heart Seed is humming. Want to go bonk some Hunger?','I polished your Battle Recipes. Just saying. 👀','Grandma would want you to eat… I mean FIGHT. Quests are up!'],
+  streak:['Your 🔥 {n}-day streak ends at midnight! Don’t make me watch it go out~','🔥 {n} days in a row! It would be a shame if something… happened to it.'],
+  away2:['Two days?! I’ve been talking to the jam jars. They don’t talk back. 😤','The Hunger keeps sneaking roots in while you’re gone. I can’t hold them alone!','I saved your seat by the Heart Seed. It’s getting cold… 🥺'],
+  away7:['A whole week… fine. I’ll guard the seed alone then. (Please come back.) 💔','I told the garden you were just busy. They’re starting to doubt me…','Mochitopia misses you. Mostly me. Okay, only me. 🥲'],
+  garden:['Your garden trip is back with goodies! 🌸','The helpers are home — come see what they dug up!']
+};
+const Notify={
+  P(){ try{ return window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.LocalNotifications||null; }catch(e){ return null; } },
+  on(){ const d=Save.data||{}; return !!d.notifyOk&&d.settings?.notify!==false; },
+  pick(k,n){ const L=NOTIFY_LINES[k]; return L[Math.floor(Math.random()*L.length)].replace('{n}',n); },
+  async ask(){ const P=this.P(); if(!P)return false; let ok=false; try{ const r=await P.requestPermissions(); ok=r&&r.display==='granted'; }catch(e){} Save.data.notifyOk=ok; Save.save(); if(ok)this.schedule(); return ok; },
+  async cancel(){ const P=this.P(); if(!P)return; try{ await P.cancel({notifications:NOTIFY_IDS.map(id=>({id}))}); }catch(e){} },
+  plan(now=Date.now()){ const L=[],d=Save.data||{};
+    try{ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ const g=Save.garden(); GARDEN_ZONES.forEach((z,i)=>{ const left=g.trips[z.id]?Save.gardenTripLeft(z.id):null; if(left>60e3&&i<4)L.push({id:NOTIFY_ID0+i,title:'🌸 Mochi Garden',body:this.pick('garden'),at:now+left}); }); } }catch(e){}
+    const t=new Date(now); t.setDate(t.getDate()+1); t.setHours(NOTIFY_HOUR,0,0,0); const sn=typeof Streak!=='undefined'?Streak.current():0;
+    L.push({id:7110,title:'Ruby',body:sn>=2?this.pick('streak',sn+(Streak.doneToday()?0:1)):this.pick('daily'),at:t.getTime()});
+    L.push({id:7111,title:'Ruby',body:this.pick('away2'),at:now+48*3600e3});
+    L.push({id:7112,title:'Ruby',body:this.pick('away7'),at:now+7*24*3600e3});
+    return d.tutorialDone?L:[]; },
+  async schedule(){ const P=this.P(); if(!P||!this.on())return; await this.cancel(); const L=this.plan(); if(!L.length)return;
+    try{ await P.schedule({notifications:L.map(n=>({id:n.id,title:n.title,body:n.body,schedule:{at:new Date(n.at),allowWhileIdle:true}}))}); }catch(e){} },
+  init(){ try{ const A=window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.App; if(A?.addListener)A.addListener('appStateChange',s=>{ if(s&&!s.isActive)this.schedule(); }); }catch(e){} }
+};
+try{ if(typeof window!=='undefined')setTimeout(()=>Notify.init(),0); }catch(e){}
 /* ---- STAGES: 5 โซนครัว · แต่ละStage = Wave → Miniboss (กลางด่าน) → บอสใหญ่ (จบด่าน) ---- */
 /* ---- STAGE_PROPS: เลย์เอาต์ props ต่อStage [key,x,y,solid,scale] — ทำแผนที่ให้เป็น "Room" ที่ออกแบบไว้ ----
    ผู้เล่นเกิดที่ (0,0) · solid=true แลนด์มาร์กชนได้ · ที่เหลือเดินทะลุ · เว้นกลางRoomโล่งให้สู้ */
@@ -13913,6 +13958,7 @@ class Game extends Phaser.Scene {
       {k:'musicVol',e:'🎵',n:'Music Volume',sub:'Background music level',value:()=>Math.round((st.musicVol==null?1:st.musicVol)*100)+'%',toggle:()=>{const c=st.musicVol==null?1:st.musicVol,i=VOL_STEPS.indexOf(c);st.musicVol=VOL_STEPS[(i+1)%VOL_STEPS.length];applyVolSettings(st);}},
       {k:'sfxVol',e:'🔔',n:'Effects Volume',sub:'Hits, pickups and skill sounds',value:()=>Math.round((st.sfxVol==null?1:st.sfxVol)*100)+'%',toggle:()=>{const c=st.sfxVol==null?1:st.sfxVol,i=VOL_STEPS.indexOf(c);st.sfxVol=VOL_STEPS[(i+1)%VOL_STEPS.length];applyVolSettings(st);}},
       {k:'voices',e:'💬',n:'Character Voices',sub:'Spoken dialogue and character sounds',value:()=>st.voices!==false?'On':'Off',toggle:()=>{st.voices=st.voices===false;if(!st.voices)this.voiceStop?.();}},
+      {k:'notify',e:'⏰',n:'Reminders',sub:'Garden trips, daily quests and notes from Ruby',value:()=>!Save.data.notifyOk?'Allow':(st.notify===false?'Off':'On'),toggle:()=>{ if(typeof Notify==='undefined')return; if(!Notify.P()){this.menuToast('Reminders work in the Android app','#ffd9b0');return;} if(!Save.data.notifyOk){ Notify.ask().then(ok=>{ if(!ok)this.menuToast('Allow notifications for Mochi Mayhem in your phone settings','#ffd9b0'); if(this.menuScreen==='settings')this.buildMenuScreen(); }); return; } st.notify=st.notify===false; Save.data.settings=st; if(st.notify===false)Notify.cancel(); else Notify.schedule(); }},   /* v8.3.85 */
       {k:'shake',e:'📳',n:'Screen Shake',sub:'Camera shake strength',value:()=>['Off','Light','Normal'][st.shake||0],toggle:()=>{st.shake=((st.shake||0)+1)%3;}},
       {k:'flash',e:'✨',n:'Screen Flash',sub:'Flashes on big moves & phase changes',value:()=>st.flash?'On':'Off',toggle:()=>{st.flash=!st.flash;}},
       {k:'damageNumbers',e:'💥',n:'Damage Numbers',sub:'Show damage and criticals',value:()=>st.damageNumbers?'On':'Off',toggle:()=>{st.damageNumbers=!st.damageNumbers;}},
@@ -13988,6 +14034,20 @@ class Game extends Phaser.Scene {
     this.menu.setVisible(true);
   }
   // toast ที่เห็นได้ในหน้าเมนู (showBanner ผูกกล้องโลก ไม่โชว์ตอนอยู่เมนู)
+  /* v8.3.85 🔥 Daily Streak + Ruby แจ้งเตือน (แนว Duolingo) */
+  streakClearCue(){ if(typeof Streak==='undefined')return; const r=Streak.tick(); if(!r)return; this.time?.delayedCall?.(1600,()=>{ this.showBanner?.('🔥 '+r.n+'-day streak!',r.ms?'Milestone! +'+r.ms.sugar+' Sugar · +'+r.ms.thr+' Thread':(r.froze?'🧊 A Streak Freeze saved your streak':'Come back tomorrow to keep it going'),2200); }); }
+  lobbyStreakChip(x,y){ if(typeof Streak==='undefined'||!Save.data.tutorialDone)return; const n=Streak.current(),done=Streak.doneToday(),s=Streak.data(),w0=74,h0=22,g=this.add.graphics();
+    g.fillStyle(done?0x5a2a14:0x2a2030,.92).fillRoundedRect(x,y,w0,h0,11).lineStyle(1.5,done?0xffa040:0x8d7a99,1).strokeRoundedRect(x,y,w0,h0,11); this.menu.add(g);
+    this.hubText(x+w0/2,y+h0/2,'🔥 '+n+(s.frz>0?' 🧊':''),12,done?'#ffd08a':'#c9bcd6',.5); if(!done&&n>0)this.drawBadgeDot(this.menu,x+w0-4,y+3);
+    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Delve node today')+' · 🧊 Freeze '+s.frz+'/'+STREAK_FREEZE_WEEK+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
+  lobbyRubyReturn(){ const d=Save.data; if(!d||!d.tutorialDone||this._rubyReturnDone)return; this._rubyReturnDone=true; const t=localDayKey(),last=d.lastOpenDay; d.lastOpenDay=t; Save.save(); if(!last||last===t)return;
+    const gap=Math.round((new Date(t+'T12:00')-new Date(last+'T12:00'))/864e5),n=typeof Streak!=='undefined'?Streak.current():0;
+    const lines=gap>=7?['You’re back!! I wasn’t worried. At all. …Okay, I was. 🥲','A whole week! The Hunger got cocky — let’s remind it who we are.']:gap>=2?['Hmph. '+gap+' whole days. …Welcome back. 😤','I kept the Heart Seed warm for you. Don’t do that again~']:null;
+    let tries=0; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk?.active||this._loginC?.active||this._chestOpen){ if(++tries<=8)setTimeout(go,2000); return; }   // รอ Login popup ปิดก่อน
+      if(lines&&!d.settings?.noRuby)this.rubyGuide?.(lines,()=>{},{target:'hub'}); else if(n>=2)this.menuToast('🔥 '+n+'-day streak — Ruby is proud of you!','#ffd08a'); }; setTimeout(go,1800); }   // setTimeout: Lobby วาดใหม่หลายรอบตอนเปิดแล้วล้าง timer ของ scene
+  lobbyNotifyAsk(){ const d=Save.data; if(!d||d.notifyAsked||typeof Notify==='undefined'||!Notify.P()||!(d.stageMastery||{})[1]||d.settings?.noRuby)return;
+    setTimeout(()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; d.notifyAsked=1; Save.save();
+      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); },2400); }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};const w=this.W,y=this.H-88; const g=this.add.graphics(); g.fillStyle(chrome.surface,0.94); g.fillRoundedRect(w/2-170,y-20,340,40,12); g.lineStyle(1.5,chrome.border,1); g.strokeRoundedRect(w/2-170,y-20,340,40,12);
     const t=this.add.text(w/2,y,msg,{fontFamily:chrome.font,fontStyle:'bold',fontSize:'12px',color:color||chrome.currency,align:'center',wordWrap:{width:320}}).setOrigin(0.5);
@@ -14297,6 +14357,7 @@ class Game extends Phaser.Scene {
       this.hubText(x+s0/2,y+s0-9,lab,9,'#fff0df',.5);
       this._zone(x,y,s0,s0,()=>{this.menuScreen=t;this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='side_'+t; if(badge)this.drawBadgeDot(this.menu,x+s0-5,y+5); };
     // v7.9.63 ขวา 3 (ของรายวัน) · ซ้าย 2 (สะสม) ให้สมดุล
+    this.lobbyStreakChip?.(side,top+ph+3); this.lobbyRubyReturn?.(); this.lobbyNotifyAsk?.();   /* v8.3.85 */
     const shortcuts=(x,rows)=>rows.filter(q=>featureOpen(q[2])).forEach(([em,lab,t,ik],i)=>sideBtn(x,top+ph+28+i*62,em,lab,t,ik,t==='gCodex'?false:this.hasTargetBadge(t)));
     shortcuts(w-side-54,[['📰','News','news','ic_side_news'],['🎁','Rewards','rewards','ic_side_daily']]);   // v8.0.71 เจ้าของ: Daily + Login + Awards รวมเป็นปุ่มเดียว
     shortcuts(side,[['📖','Codex','skills','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);
@@ -15215,7 +15276,7 @@ class Game extends Phaser.Scene {
     const mul=(1+GARDEN_HERO_BONUS*Math.max(1,(heroes||[]).length))*(1+(h>=8?GARDEN_LONG_BONUS:0))*(1+camp.bonus); return {mul,m}; }
   gardenEstimate(z,heroes,help,h){ const {mul,m}=this.gardenMods(z.id,heroes,help,h),glv=Math.max(1,(Save.garden?.().lv||1)),bm=1+(glv-1)*(typeof GARDEN_LV_BONUS!=='undefined'?GARDEN_LV_BONUS:.15); return {sugar:Math.round(z.sugar*h*mul*bm*(1+m.sugar)),cream:Math.round(z.cream*h*mul*bm*(1+m.cream)*10)/10,box:Math.min(.95,GARDEN_BOX_P+m.box),card:Math.min(.95,GARDEN_CARD_P+m.card)}; }
   gardenAmbient(on){ try{ const k='sfx_a27_garden_ambient'; if(on){ if(this._gardenAmb||!this.cache.audio.exists(k)){ if(!this._gardenAmb&&!this._gardenAmbWait){ this._gardenAmbWait=true; this.load?.once?.('filecomplete-audio-'+k,()=>{ this._gardenAmbWait=false; if(this.menuScreen==='dig')this.gardenAmbient(true); }); } return; } this._gardenAmb=this.sound.add(k,{loop:true,volume:.35*(Sfx.sv??1)}); if(!Sfx.muted)this._gardenAmb.play(); } else if(this._gardenAmb){ this._gardenAmb.stop(); this._gardenAmb.destroy(); this._gardenAmb=null; } }catch(e){} }
-  gardenStart(z,heroes,h){ const g=Save.garden(); if(g.trips[z.id]||!heroes.length)return false; g.trips[z.id]={start:Date.now(),h,heroes:heroes.slice(0,3),help:this.gardenAssigned(z.id)}; this.advanceDaily?.('dig',1); Save.save(); Sfx.playFile?.('sfx_a27_garden_send',.5,1)||Sfx.menuCue?.('miners_collect',.3)||Sfx.select?.(); this.showBanner?.(z.em+' '+z.name,heroes.length+' hero'+(heroes.length>1?'es':'')+' set off for '+h+'h',1500); return true; }
+  gardenStart(z,heroes,h){ const g=Save.garden(); if(g.trips[z.id]||!heroes.length)return false; g.trips[z.id]={start:Date.now(),h,heroes:heroes.slice(0,3),help:this.gardenAssigned(z.id)}; this.advanceDaily?.('dig',1); Save.save(); if(typeof Notify!=='undefined')Notify.schedule();   /* v8.3.85 */ Sfx.playFile?.('sfx_a27_garden_send',.5,1)||Sfx.menuCue?.('miners_collect',.3)||Sfx.select?.(); this.showBanner?.(z.em+' '+z.name,heroes.length+' hero'+(heroes.length>1?'es':'')+' set off for '+h+'h',1500); return true; }
   gardenCollect(z){ const g=Save.garden(),t=g.trips[z.id]; if(!t||Save.gardenTripLeft(z.id)>0)return null; const e=this.gardenEstimate(z,t.heroes,t.help,t.h);
     let cream=Math.floor(e.cream); if(Math.random()<e.cream-cream)cream++; const lucky=Math.random()<(typeof GARDEN_LUCKY_P!=='undefined'?GARDEN_LUCKY_P:.2); if(lucky){ cream++; Save.addThreads?.(5); } const got=['🍬 +'+e.sugar]; Save.addSugar(e.sugar); if(cream>0){ Save.addCurrency('transmute',cream); got.push('🟢 +'+cream); } if(lucky)got.push('✨ Lucky +5🧶');
     let boxes=0; for(let i=0;i<t.h;i++)if(Math.random()<e.box)boxes++; for(let i=0;i<boxes;i++){ const r=Math.random(),tier=r<.6?'common':r<.9?'rare':'epic',pool=GEAR_ALL.filter(b=>b.tier===tier&&!b.unique),b=pool[Math.floor(Math.random()*pool.length)]; if(b){ const il=rollItemLevel(Math.min(STAGES.length-1,z.ch*5+4),1); Save.receiveGearInstance(b.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); } } if(boxes)got.push('🎁 ×'+boxes);
@@ -16820,7 +16881,7 @@ class Game extends Phaser.Scene {
     let avail=SIT_POOL.filter(s=>ok(s)&&!seen.includes(s.id)); if(!avail.length)avail=SIT_POOL.filter(ok); if(!avail.length)return null;
     const W0=SIT_RARITY_WEIGHT,deep=((nd&&nd.d)||0)>=DELVE_MYTHIC_DEPTH,w=avail.map(s=>{ const r=s.rarity||'common'; return (W0[r]||10)*((r==='mythic'||r==='legend')&&deep?2:1)/Math.max(1,avail.filter(q=>(q.rarity||'common')===r).length); });
     let roll=Math.random()*w.reduce((a,b)=>a+b,0),i=0; for(;i<avail.length-1;i++){ roll-=w[i]; if(roll<=0)break; } const c=avail[i]; d.sitSeen=[c.id,...seen].slice(0,6); return c; }
-  delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[];
+  delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[]; this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
     if(nd.type==='glaze'){ Save.addCurrency('glaze',2); Save.addCurrency('crown',1); got.push('🔷 💎×2 👑×1'); }
     if(nd.type==='gauntlet'){ this.grantGear('rare'); this.grantGear('epic'); got.push('⚔️ Rare + Epic gear'); }
     if(nd.type==='goldvault'){ const n=Math.round((150+nd.d*20)*dr); this.sugarStage+=n; for(const t of ['rare','rare','epic'])this.grantGear(t); got.push('🎰 🍬 +'+n+' · 3 gear'); }
@@ -21041,6 +21102,7 @@ class Game extends Phaser.Scene {
     Sfx.clear();
     const next=this.stageIndex+1,last=!isStageReady(next),guide=this._powerGuide||this.getPowerGuide(this.stageIndex);this._powerBefore=Save.power(this.character);
     this._firstMastery=!Save.data.stageMastery[this.stageIndex];if(this._firstMastery){Save.data.stageMastery[this.stageIndex]=true;this.sugarStage+=40+this.stageIndex*25;Save.unlockCoreCharacters();Save.save();}
+    if(!this._inTutorial)this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
     this._dailyBonus=0;
     if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);}   // ฝาก Sugar + โบนัส Mastery/Daily (กันฝากซ้ำ)
     sweepRecord(this.stageIndex,this.sugarStage-(this._firstMastery?40+this.stageIndex*25:0));   // v8.1.70 จำรางวัลด่านไว้ให้ Sweep/Patrol

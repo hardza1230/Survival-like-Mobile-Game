@@ -259,7 +259,7 @@
     let avail=SIT_POOL.filter(s=>ok(s)&&!seen.includes(s.id)); if(!avail.length)avail=SIT_POOL.filter(ok); if(!avail.length)return null;
     const W0=SIT_RARITY_WEIGHT,deep=((nd&&nd.d)||0)>=DELVE_MYTHIC_DEPTH,w=avail.map(s=>{ const r=s.rarity||'common'; return (W0[r]||10)*((r==='mythic'||r==='legend')&&deep?2:1)/Math.max(1,avail.filter(q=>(q.rarity||'common')===r).length); });
     let roll=Math.random()*w.reduce((a,b)=>a+b,0),i=0; for(;i<avail.length-1;i++){ roll-=w[i]; if(roll<=0)break; } const c=avail[i]; d.sitSeen=[c.id,...seen].slice(0,6); return c; }
-  delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[];
+  delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[]; this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
     if(nd.type==='glaze'){ Save.addCurrency('glaze',2); Save.addCurrency('crown',1); got.push('🔷 💎×2 👑×1'); }
     if(nd.type==='gauntlet'){ this.grantGear('rare'); this.grantGear('epic'); got.push('⚔️ Rare + Epic gear'); }
     if(nd.type==='goldvault'){ const n=Math.round((150+nd.d*20)*dr); this.sugarStage+=n; for(const t of ['rare','rare','epic'])this.grantGear(t); got.push('🎰 🍬 +'+n+' · 3 gear'); }

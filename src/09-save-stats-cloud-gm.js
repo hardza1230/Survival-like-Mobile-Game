@@ -730,3 +730,47 @@ for(const m of BESTIARY){ if(m.stage==null){ const q=/^(?:boss|mini)(\d+)$/.exec
 const BESTIARY_IDS=new Set(BESTIARY.map(m=>m.id));
 // โบนัสสแตตของ tier ที่ระบุ (tier 0-4 = ค่าใน bonus[] · tier 5-7 = สเกลจาก tier 5)
 
+
+/* v8.3.85 เจ้าของ 4 ธ.ค. (แนว Duolingo): 🔥 Daily Streak = วันที่เคลียร์ด่าน/Delve node อย่างน้อย 1 ครั้งติดกัน
+   Streak Freeze 1 อัน/สัปดาห์ (คืนทุกวันจันทร์) กันพลาดได้ 1 วัน · ป้ายรางวัล 7/30/100 วัน (ตัวเลข AI ตั้ง) */
+const STREAK_FREEZE_WEEK=1,STREAK_MILESTONES=[{n:7,sugar:500,thr:10},{n:30,sugar:2000,thr:40},{n:100,sugar:6000,thr:120}];
+const Streak={
+  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; if(s.frzWk!==wk){ s.frz=STREAK_FREEZE_WEEK; s.frzWk=wk; } if(!s.paid)s.paid={}; return s; },
+  // นับที่เห็นตอนนี้: วันนี้/เมื่อวานเล่นแล้ว = ยังต่อได้ · พลาด 1 วันแต่มี Freeze = ยังต่อได้ · นอกนั้น = 0
+  current(){ const s=this.data(); if(!s.last||!s.n)return 0; const t=localDayKey(),y=localDayKey(-1),y2=localDayKey(-2); return s.last===t||s.last===y||(s.last===y2&&s.frz>0)?s.n:0; },
+  doneToday(){ return this.data().last===localDayKey(); },
+  tick(){ const s=this.data(),t=localDayKey(); if(s.last===t)return null; let froze=false;
+    if(s.last===localDayKey(-1))s.n++; else if(s.last===localDayKey(-2)&&s.frz>0&&s.n>0){ s.frz--; s.n++; froze=true; } else s.n=1;
+    s.last=t; s.best=Math.max(s.best||0,s.n); let ms=null; for(const m of STREAK_MILESTONES)if(s.n>=m.n&&!s.paid[m.n]){ s.paid[m.n]=1; ms=m; Save.addSugar(m.sugar); Save.data.threads=(Save.threads?.()||0)+m.thr; }
+    Save.save(); return {n:s.n,froze,ms}; }
+};
+
+/* v8.3.85 เจ้าของ: แจ้งเตือนบนมือถือ (Capacitor LocalNotifications · ไม่ต้องมีเซิร์ฟเวอร์) · Ruby พูดกวน ๆ ยิ่งหายนานยิ่งดราม่า
+   สวนเก็บของเสร็จ (ตรงเวลา) · ภารกิจรายวัน 19:00 วันพรุ่งนี้ (ตั้งใหม่ทุกครั้งที่ออกจากแอป = เตือนเฉพาะวันที่ยังไม่เปิด) · หายไป 48 ชม. · 7 วัน แล้วเงียบ
+   ขอสิทธิ์หลังชนะ C1-2 โดย Ruby อธิบายก่อน · ปิดได้ใน Settings */
+const NOTIFY_HOUR=19,NOTIFY_ID0=7100,NOTIFY_IDS=[7100,7101,7102,7103,7110,7111,7112];
+const NOTIFY_LINES={
+  daily:['Ruby here! Today’s quests are waiting — and so am I. 🍓','The Heart Seed is humming. Want to go bonk some Hunger?','I polished your Battle Recipes. Just saying. 👀','Grandma would want you to eat… I mean FIGHT. Quests are up!'],
+  streak:['Your 🔥 {n}-day streak ends at midnight! Don’t make me watch it go out~','🔥 {n} days in a row! It would be a shame if something… happened to it.'],
+  away2:['Two days?! I’ve been talking to the jam jars. They don’t talk back. 😤','The Hunger keeps sneaking roots in while you’re gone. I can’t hold them alone!','I saved your seat by the Heart Seed. It’s getting cold… 🥺'],
+  away7:['A whole week… fine. I’ll guard the seed alone then. (Please come back.) 💔','I told the garden you were just busy. They’re starting to doubt me…','Mochitopia misses you. Mostly me. Okay, only me. 🥲'],
+  garden:['Your garden trip is back with goodies! 🌸','The helpers are home — come see what they dug up!']
+};
+const Notify={
+  P(){ try{ return window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.LocalNotifications||null; }catch(e){ return null; } },
+  on(){ const d=Save.data||{}; return !!d.notifyOk&&d.settings?.notify!==false; },
+  pick(k,n){ const L=NOTIFY_LINES[k]; return L[Math.floor(Math.random()*L.length)].replace('{n}',n); },
+  async ask(){ const P=this.P(); if(!P)return false; let ok=false; try{ const r=await P.requestPermissions(); ok=r&&r.display==='granted'; }catch(e){} Save.data.notifyOk=ok; Save.save(); if(ok)this.schedule(); return ok; },
+  async cancel(){ const P=this.P(); if(!P)return; try{ await P.cancel({notifications:NOTIFY_IDS.map(id=>({id}))}); }catch(e){} },
+  plan(now=Date.now()){ const L=[],d=Save.data||{};
+    try{ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ const g=Save.garden(); GARDEN_ZONES.forEach((z,i)=>{ const left=g.trips[z.id]?Save.gardenTripLeft(z.id):null; if(left>60e3&&i<4)L.push({id:NOTIFY_ID0+i,title:'🌸 Mochi Garden',body:this.pick('garden'),at:now+left}); }); } }catch(e){}
+    const t=new Date(now); t.setDate(t.getDate()+1); t.setHours(NOTIFY_HOUR,0,0,0); const sn=typeof Streak!=='undefined'?Streak.current():0;
+    L.push({id:7110,title:'Ruby',body:sn>=2?this.pick('streak',sn+(Streak.doneToday()?0:1)):this.pick('daily'),at:t.getTime()});
+    L.push({id:7111,title:'Ruby',body:this.pick('away2'),at:now+48*3600e3});
+    L.push({id:7112,title:'Ruby',body:this.pick('away7'),at:now+7*24*3600e3});
+    return d.tutorialDone?L:[]; },
+  async schedule(){ const P=this.P(); if(!P||!this.on())return; await this.cancel(); const L=this.plan(); if(!L.length)return;
+    try{ await P.schedule({notifications:L.map(n=>({id:n.id,title:n.title,body:n.body,schedule:{at:new Date(n.at),allowWhileIdle:true}}))}); }catch(e){} },
+  init(){ try{ const A=window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.App; if(A?.addListener)A.addListener('appStateChange',s=>{ if(s&&!s.isActive)this.schedule(); }); }catch(e){} }
+};
+try{ if(typeof window!=='undefined')setTimeout(()=>Notify.init(),0); }catch(e){}
