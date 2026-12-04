@@ -1383,7 +1383,7 @@
     if(!chosen){
       let avail=this.sitAvail(si,seen);if(!avail.length)avail=this.sitAvail(si,[]);if(!avail.length)return null;
       const buckets={};for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
-      const W=SIT_RARITY_WEIGHT,hi=si<5?SIT_C1_HIGH_MUL:1,tw=r=>(W[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1);
+      const W=SIT_RARITY_WEIGHT,hi=si<5?SIT_C1_HIGH_MUL:1,tw=r=>(W[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1)*(typeof Events!=='undefined'?Events.luckyMul(r):1);   /* v8.3.86 🌟 Lucky week */
       let tot=0;for(const r of Object.keys(buckets))tot+=tw(r);
       let roll=Math.random()*tot,pickedR=Object.keys(buckets)[0];
       for(const r of Object.keys(buckets)){roll-=tw(r);if(roll<=0){pickedR=r;break;}}
@@ -1956,6 +1956,7 @@
       if(this._waveTimed&&!this._hurrySaid&&this.waveTimer>0&&this.waveTimer<=10&&this.waveObjective&&!this.waveObjective.done){ this._hurrySaid=true; this.rubyVoiceReact?.('hurry'); }   // v8.2.24 A16
       if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);
       if(this.mode!=='wave')return;
+      this.tickThief?.(dt);   /* v8.3.86 👾 Invasion */
       if(this.recipeMode)this.tickRecipeHunger(dt);else if(this.checkEndgameCurse(this.bossRush?(this._rushPos||0)/Math.max(1,this._rushList.length):this.waveIndex/Math.max(1,STAGES[this.stageIndex].waves)))return;if(this.state!=='play')return;if(this._replayMeter)this.tickReplayProgress(dt);else this.tickStoryReplayEvent?.(dt); if(this.mode!=='wave')return;
       if(this._v83Run||this._c1Combat?.delve)this.tickChapterCombat(dt);
       if(this.state!=='play')return;

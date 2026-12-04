@@ -230,7 +230,7 @@ function delveStreak(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; retu
 function delveRisk(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; if(!d.delveRisk||typeof d.delveRisk!=='object')d.delveRisk={}; return d.delveRisk; }
 function delveGuardianFloor(d){ return d>0&&d%DELVE_GUARD_EVERY===0; }
 function delveGuardBadges(){ const g=((typeof Save!=='undefined'&&Save.data)||{}).delveGuard||{}; return Object.keys(g).filter(k=>g[k]).length; }
-function delveRunBonus(k,R){ R=R||{}; const st=k*DELVE_STREAK_STEP; return {sugar:st+(R.frenzy?0.3:0),glaze:st+(R.frenzy?0.3:0),gear:st+(R.twin?0.4:0),thread:R.glass?0.35:0,xp:R.glass?0.35:0}; }
+function delveRunBonus(k,R){ R=R||{}; const st=k*(typeof Events!=='undefined'?Events.delveStep():DELVE_STREAK_STEP);   /* v8.3.86 🔥 Deep Delve week */ return {sugar:st+(R.frenzy?0.3:0),glaze:st+(R.frenzy?0.3:0),gear:st+(R.twin?0.4:0),thread:R.glass?0.35:0,xp:R.glass?0.35:0}; }
 // v6.22 Atlas Influence (3A): ทุกแมพมีรสประจำตัว · เคลียร์แล้วรสซึมไปแมพที่เชื่อม (+1 ชั้น/การเคลียร์ เพดาน 3/รส) · ชั้นละ ยาก+10% รางวัล+15% (กฎเหล็ก)
 const AMAP_FLAVORS=[
   {id:'spicy',emoji:'🌶️',name:'Spicy',color:0xff6b4a,eff:'Enemies may leave fire puddles',rew:'+currency'},

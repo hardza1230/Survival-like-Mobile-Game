@@ -24,7 +24,7 @@ const N=ctx.N; const L=N.plan(today.getTime()); const ids=L.map(x=>x.id).join();
 assert.equal(ids,'7100,7110,7111,7112','garden trip + daily + 48h + 7d');
 const daily=L.find(x=>x.id===7110),dd=new FD(daily.at); assert.equal(dd.getHours(),19); assert.equal(Math.round((daily.at-today.getTime())/36e5)>12,true,'tomorrow evening');
 assert.equal(L.find(x=>x.id===7111).at-today.getTime(),48*3600e3); assert.equal(L.find(x=>x.id===7112).at-today.getTime(),7*24*3600e3);
-assert(/streak/.test(daily.body),'daily reminder mentions a live streak');
+assert(/🔥/.test(daily.body),'daily reminder mentions a live streak');
 for(const k of Object.keys(ctx.NOTIFY_LINES))for(const t of ctx.NOTIFY_LINES[k])assert(!/[฀-๿]/.test(t),'English only');
 data.tutorialDone=false; assert.equal(N.plan().length,0,'nothing before the tutorial');
 assert.equal(N.on(),false,'off until permission granted');

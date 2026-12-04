@@ -774,3 +774,59 @@ const Notify={
   init(){ try{ const A=window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.App; if(A?.addListener)A.addListener('appStateChange',s=>{ if(s&&!s.isActive)this.schedule(); }); }catch(e){} }
 };
 try{ if(typeof window!=='undefined')setTimeout(()=>Notify.init(),0); }catch(e){}
+/* v8.3.86 🎪 Weekly Events (เจ้าของ 4 ธ.ค.) — หมุนทุกวันจันทร์ · เปิดหลังจบ C1 · เป้า 3 ขั้น · 🍪 Cookie + ร้านอีเวนต์ · เทศกาลฤดูหนาวตามปฏิทิน
+   ตัวเลขทั้งหมด AI ตั้ง (บันทึกใน docs/STATUS.md รอเจ้าของยืนยัน) */
+const EVENT_EPOCH='2026-01-05';   // วันจันทร์ — นับสัปดาห์จากวันนี้
+const WEEK_EVENTS=[
+  {id:'lucky',emoji:'🌟',name:'Lucky Situations',desc:'Epic, Legend and Mythic Combat Situations roll 3× as often.',play:'stage'},
+  {id:'goldrush',emoji:'💰',name:'Gold Rush',desc:'Gold Waves roll 20% of the time (normally 5%).',play:'stage'},
+  {id:'bossrush',emoji:'👑',name:'Boss Rush Week',desc:'Boss Rush is open! Each full Boss Rush counts as 3 event points.',play:'bossrush'},
+  {id:'delve',emoji:'🔥',name:'Deep Delve Week',desc:'Delve Streak gives +30% loot per step (normally +15%). Your first death each day keeps the streak.',play:'recipes',needs:'endgame'},
+  {id:'botw',emoji:'⚔️',name:'Boss of the Week',desc:'One boss on Hard. Beat it fast — the best time this week earns Cookies.',play:'botw'},
+  {id:'invasion',emoji:'👾',name:'Invasion Week',desc:'A Golden Thief sneaks into every story stage. Catch it in 20 s for Sugar and Cookies.',play:'stage'}];
+const EVENT_FESTIVAL={id:'winter',emoji:'❄️',name:'Winter Mochi Festival',desc:'Cookies ×2 and Gold Waves 10% all festival long. Finish all 3 goals for the “Snow Mochi” title.',play:'stage',from:[12,15],to:[1,5]};
+const EVENT_GOAL=[3,8,15];   // แต้มอีเวนต์: เคลียร์ด่าน/โหนด Delve = 1 · Boss Rush ครบ = 3 · Boss of the Week ชนะ = 2
+const EVENT_REWARD=[{sugar:300,gear:'rare',cookie:10},{sugar:800,gear:'epic',cookie:20},{sugar:1500,gear:'legend',cookie:30}];
+const EVENT_COOKIE_CLEAR=2, EVENT_FEST_MUL=2, EVENT_LUCKY_MUL=3, EVENT_GOLD_CHANCE=.20, EVENT_FEST_GOLD=.10, EVENT_DELVE_STEP=.30;
+const EVENT_THIEF_AT=40, EVENT_THIEF_LIFE=20, EVENT_THIEF_COOKIE=5;   // วินาทีในด่านที่โจรโผล่ · เวลาก่อนหนี · คุกกี้เมื่อจับได้
+const EVENT_BOTW_DIFF=2, EVENT_BOTW_TIERS=[[90,30],[150,20],[1e9,10]];   // [เวลาไม่เกิน(วิ), คุกกี้]
+const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสัปดาห์ · ไม่ขายพลังด้วยเงินจริง (คุกกี้ได้จากการเล่นเท่านั้น)
+  {id:'sugar',emoji:'🍬',name:'500 Sugar',cost:10,max:5},
+  {id:'thread',emoji:'🧶',name:'5 Weave Thread',cost:15,max:3},
+  {id:'epic',emoji:'🟣',name:'Epic gear',cost:40,max:2},
+  {id:'legend',emoji:'🟠',name:'Legend gear',cost:120,max:1},
+  {id:'title',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
+const Events={
+  weekIndex(now){ const a=new Date(EVENT_EPOCH+'T12:00'),d=now?new Date(now):new Date(); d.setHours(12,0,0,0); return Math.max(0,Math.floor(Math.round((d-a)/864e5)/7)); },
+  festival(now){ const d=now?new Date(now):new Date(),m=d.getMonth()+1,day=d.getDate(),F=EVENT_FESTIVAL; return (m===F.from[0]&&day>=F.from[1])||(m===F.to[0]&&day<=F.to[1]); },
+  open(){ try{ return typeof featureOpen==='function'?featureOpen('event'):false; }catch(e){ return false; } },
+  current(now){ if(this.festival(now))return EVENT_FESTIVAL; let e=WEEK_EVENTS[this.weekIndex(now)%WEEK_EVENTS.length];
+    if(e.needs==='endgame'&&!(typeof Save!=='undefined'&&Save.endgameUnlocked?.()))e=WEEK_EVENTS[0];   // ยังไม่เปิด Delve → Lucky แทน
+    return e; },
+  id(){ return this.open()?this.current().id:null; },
+  is(id){ return this.id()===id; },
+  data(){ const d=Save.data,wk=typeof dqWeekKey==='function'?dqWeekKey():''; let e=d.weekEvent; if(!e||e.wk!==wk){ e=d.weekEvent={wk,ev:this.current().id,pts:0,got:[0,0,0],buy:{},botw:0}; } return e; },
+  cookies(){ return Save.data.eventCookies|0; },
+  addCookies(n){ n=Math.round(n*(this.festival()?EVENT_FEST_MUL:1)); Save.data.eventCookies=this.cookies()+n; return n; },
+  add(n){ if(!this.open())return null; const e=this.data(),was=e.pts; e.pts+=n; const ck=this.addCookies(EVENT_COOKIE_CLEAR*n); Save.save?.();
+    const step=EVENT_GOAL.findIndex((g,i)=>was<g&&e.pts>=g); return {pts:e.pts,ck,step}; },
+  claimable(){ if(!this.open())return false; const e=this.data(); return EVENT_GOAL.some((g,i)=>e.pts>=g&&!e.got[i]); },
+  claim(i,scene){ const e=this.data(),R=EVENT_REWARD[i]; if(!R||e.got[i]||e.pts<EVENT_GOAL[i])return null; e.got[i]=1;
+    Save.addSugar(R.sugar); const ck=this.addCookies(R.cookie); try{ scene?.grantGear?.(R.gear); }catch(x){}
+    let title=null; if(i===2&&this.festival()){ title='Snow Mochi'; const d=Save.data; d.titles=d.titles||[]; if(!d.titles.includes(title))d.titles.push(title); }
+    Save.save(); return {sugar:R.sugar,gear:R.gear,ck,title}; },
+  buy(id,scene){ const it=EVENT_SHOP.find(q=>q.id===id),e=this.data(),d=Save.data; if(!it)return null; const n=e.buy[id]|0;
+    if(it.once&&(d.titles||[]).includes('Cookie Collector'))return null; if(n>=it.max||this.cookies()<it.cost)return null;
+    d.eventCookies=this.cookies()-it.cost; e.buy[id]=n+1;
+    if(id==='sugar')Save.addSugar(500); else if(id==='thread')Save.addThreads(5); else if(id==='epic'||id==='legend'){ try{ scene?.grantGear?.(id); }catch(x){} }
+    else if(id==='title'){ d.titles=d.titles||[]; d.titles.push('Cookie Collector'); }
+    Save.save(); return it; },
+  luckyMul(r){ const id=this.id(); return id==='lucky'&&(r==='epic'||r==='legend'||r==='mythic')?EVENT_LUCKY_MUL:1; },
+  goldChance(base){ const id=this.id(); return id==='goldrush'?Math.max(base,EVENT_GOLD_CHANCE):id==='winter'?Math.max(base,EVENT_FEST_GOLD):base; },
+  delveStep(){ return this.id()==='delve'?EVENT_DELVE_STEP:DELVE_STREAK_STEP; },
+  delveSave(){ if(this.id()!=='delve')return false; const d=Save.data,t=localDayKey(); if(d.delveSaveDay===t)return false; d.delveSaveDay=t; return true; },
+  botwBoss(){ const m=Save.data.stageMastery||{},L=[]; for(let i=0;i<STAGES.length;i++)if(m[i]&&isStageReady(i))L.push(i); return L.length?L[this.weekIndex()%L.length]:0; },
+  botwRecord(t){ const e=this.data(),k=(EVENT_BOTW_TIERS.find(q=>t<=q[0])||[0,0])[1],gain=Math.max(0,k-(e.botw|0)); if(k>(e.botw|0))e.botw=k;
+    if(t>0&&(!e.botwT||t<e.botwT))e.botwT=t; const ck=gain?this.addCookies(gain):0; Save.save(); return {ck,tier:k}; },
+  daysLeft(now){ const d=now?new Date(now):new Date(); return 7-((d.getDay()+6)%7); }
+};
