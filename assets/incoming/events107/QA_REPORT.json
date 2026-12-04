@@ -1,0 +1,186 @@
+[
+  {
+    "key": "ic_side_event",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      31,
+      18,
+      224,
+      238
+    ]
+  },
+  {
+    "key": "ic_ev_cookie",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      21,
+      18,
+      235,
+      238
+    ]
+  },
+  {
+    "key": "ev_lucky",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      18,
+      55,
+      238,
+      200
+    ]
+  },
+  {
+    "key": "ev_goldrush",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      22,
+      18,
+      234,
+      238
+    ]
+  },
+  {
+    "key": "ev_bossrush",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      18,
+      36,
+      238,
+      219
+    ]
+  },
+  {
+    "key": "ev_delve",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      20,
+      18,
+      236,
+      238
+    ]
+  },
+  {
+    "key": "ev_botw",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      34,
+      18,
+      221,
+      238
+    ]
+  },
+  {
+    "key": "ev_invasion",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      18,
+      50,
+      238,
+      205
+    ]
+  },
+  {
+    "key": "ev_winter",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      22,
+      18,
+      233,
+      238
+    ]
+  },
+  {
+    "key": "vfx_ev_snow",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 12,
+    "frameWidth": 360,
+    "frameHeight": 640,
+    "columns": 4,
+    "background": "black",
+    "loopMeanDelta": [
+      0.12853,
+      0.132,
+      0.13014,
+      0.13386,
+      0.12969,
+      0.12198,
+      0.1126,
+      0.11574,
+      0.1211,
+      0.12435,
+      0.12713,
+      0.12655
+    ]
+  },
+  {
+    "key": "lb_ev_winter_garland",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 720,
+    "frameHeight": 120,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      5,
+      3,
+      715,
+      115
+    ]
+  }
+]

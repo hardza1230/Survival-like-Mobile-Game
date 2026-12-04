@@ -1,0 +1,209 @@
+[
+  {
+    "key": "cs106_b01_fall",
+    "file": "cs106_b01_fall.png",
+    "bytes": 2874624,
+    "sha256": "27ba6463d1c7d81debe81c6eed62e11bc70b3499762599fe3c6e657948d96082",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "01"
+  },
+  {
+    "key": "cs106_b02_fall",
+    "file": "cs106_b02_fall.png",
+    "bytes": 3517921,
+    "sha256": "381077bafa003b36a0bb9698e41556c3bb118073b0d547d78ab1013fa100b2fa",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "02"
+  },
+  {
+    "key": "cs106_b03_fall",
+    "file": "cs106_b03_fall.png",
+    "bytes": 2760568,
+    "sha256": "3b4d980211c1ad2a72b889a6b1bb5fe54a773223427be208e05d26d1292b1c55",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "03"
+  },
+  {
+    "key": "cs106_b04_fall",
+    "file": "cs106_b04_fall.png",
+    "bytes": 3138322,
+    "sha256": "f8626b21fe62886717c1aa38fd5af9bb51ceb92c05a1c37ab413c3b870beb7aa",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "04"
+  },
+  {
+    "key": "cs106_b05_fall",
+    "file": "cs106_b05_fall.png",
+    "bytes": 2957924,
+    "sha256": "649e17597826d614507d95745af439aef04c7f2e618af1ca61ea025e3c94c1fa",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "05"
+  },
+  {
+    "key": "cs106_b06_fall",
+    "file": "cs106_b06_fall.png",
+    "bytes": 3442104,
+    "sha256": "dc10d604abbfe2ccf8ab4498e4bfbe3c7ce9d635c8c8164dec5eddd9f8e1af8a",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "06"
+  },
+  {
+    "key": "cs106_b07_fall",
+    "file": "cs106_b07_fall.png",
+    "bytes": 3120183,
+    "sha256": "8fd12967e4b68297a11dd3096e0a8c80ce541f313b67ece107112ee681f20398",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "07"
+  },
+  {
+    "key": "cs106_b08_fall",
+    "file": "cs106_b08_fall.png",
+    "bytes": 2872674,
+    "sha256": "64eaae54d832c515d4f6ae727917dd48c6156a1c00553cd059a32e50c2c27e72",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "08"
+  },
+  {
+    "key": "cs106_b09_fall",
+    "file": "cs106_b09_fall.png",
+    "bytes": 3543893,
+    "sha256": "7cbcf937516ee5479bd9548df0e542dce986a41a0dadbc60ff7acea743c264b2",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "09"
+  },
+  {
+    "key": "cs106_b10_fall",
+    "file": "cs106_b10_fall.png",
+    "bytes": 3475023,
+    "sha256": "ce368fdccc7632af1b1a20708883e46c0821385e046e23c3a69e7b6300809b25",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "10"
+  },
+  {
+    "key": "cs106_b11_fall",
+    "file": "cs106_b11_fall.png",
+    "bytes": 3314192,
+    "sha256": "57e92661d6a1cdc6f99230526fccd813bf1f9a49c8a3d81f86669a04dfe40a05",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "11"
+  },
+  {
+    "key": "cs106_b12_fall",
+    "file": "cs106_b12_fall.png",
+    "bytes": 3546142,
+    "sha256": "bd31ae8715d52a5afc6fd5fe5ab9b1d50529a92bece32dbbb95a1e4b2c310996",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "12"
+  },
+  {
+    "key": "cs106_b13_fall",
+    "file": "cs106_b13_fall.png",
+    "bytes": 4116664,
+    "sha256": "b26ab51d4ff95bb5cd3a4d3dab1de158068941715ce0693bc3eb4918d3cebe72",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "13"
+  },
+  {
+    "key": "cs106_b14_fall",
+    "file": "cs106_b14_fall.png",
+    "bytes": 3128288,
+    "sha256": "94db30680a3fa6b0ac984949852524f65c71e622b971fdcd80276a012e71f05f",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "boss": "14"
+  },
+  {
+    "key": "cs106_ch1_sprout",
+    "file": "cs106_ch1_sprout.png",
+    "bytes": 3733261,
+    "sha256": "374c3565e82142d7769cc31094af6d9da255a6be568e1d7e78dd8eddf91ea03b",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "chapter": 1
+  },
+  {
+    "key": "cs106_ch2_sprout",
+    "file": "cs106_ch2_sprout.png",
+    "bytes": 3865380,
+    "sha256": "631eccd14b847becfb499228febc0430bfd4444d13ba1e20631cc86e0a08a0b3",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "chapter": 2
+  },
+  {
+    "key": "cs106_ch3_sprout",
+    "file": "cs106_ch3_sprout.png",
+    "bytes": 4009761,
+    "sha256": "49b3fd5c04989cd48101ce295b7fc14106ebb0f3c3b9e5737e2b2c7a366e4553",
+    "width": 1080,
+    "height": 1920,
+    "frameCount": 1,
+    "background": "opaque",
+    "chapter": 3
+  },
+  {
+    "key": "icon106_sad_foreground",
+    "file": "icon106_sad_foreground.png",
+    "bytes": 438530,
+    "sha256": "41d8d956bb2e6448aab3ac46144a5d64825df6626a3869d95815068854dd43ab",
+    "width": 1024,
+    "height": 1024,
+    "frameCount": 1,
+    "background": "transparent"
+  },
+  {
+    "key": "icon106_sad_background",
+    "file": "icon106_sad_background.png",
+    "bytes": 938808,
+    "sha256": "9f9e67734cdaf06556ab31c0b5b052f62f21214bc3e2f721323f8f97a9037eee",
+    "width": 1024,
+    "height": 1024,
+    "frameCount": 1,
+    "background": "opaque"
+  }
+]

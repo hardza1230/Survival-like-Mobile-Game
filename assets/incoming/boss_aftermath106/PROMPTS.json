@@ -1,0 +1,194 @@
+[
+  {
+    "key": "cs106_b01_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Ant Empress, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Green ant queen crumples with all legs lowered in a sugary nest beside her eggs; shattered curse crystal sheds warm light, no headpiece. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b01_fall.webp",
+      "assets/generated/boss1_green_ant_queen_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b02_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Clogmaw, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Pipe beast slumps in the cistern with open valve and a stream of clean water; collected trinkets spill. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b02_fall.webp",
+      "assets/generated/boss2_clogmaw_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b03_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Mr. Griddle, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Wearied stove creature kneels in its furnace arena, belly fire dying down to coals, spatula dropped to ground. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b03_fall.webp",
+      "assets/boss3_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b04_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Frost Golem, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Ice golem slumped seated against the wall of its frosty sugar prison, head and fists hang low, melting ice droplets. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b04_fall.webp",
+      "assets/boss4_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b05_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Hunger’s Mouth, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Giant toothy root mouth visibly withers and sinks into the oven floor, cracked roots crumble to powder and multicolored flavor lights rise. It is a withering root without person or humanoid release. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b05_fall.webp",
+      "assets/boss5_sovereign_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b06_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Rootmother’s Bud, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. The root-borne flower bud in feminine flower form gently disintegrates into petals and thin root strands against the damp fermentation grove, delicate color-light escaping. All body natural roots and petals. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b06_fall.webp",
+      "assets/boss6_rootmother_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b07_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Mycelium Behemoth, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Giant mushroom beast is squashed and sunk, cap drooped, low on the floor of its fungus arena; purple spores fade into clear-white spores. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b07_fall.webp",
+      "assets/boss7_mycelium_behemoth_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b08_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Hornet Queen, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Hornet queen collapses with wings limp upon the honeycomb. Purple rotten honey drains away revealing glowing golden honey underneath. Natural antler-like hornet antennae. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b08_fall.webp",
+      "assets/boss8_hornet_queen_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b09_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called Chronobloom Orchid, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. Clock orchid leans very low with wilting head in the greenhouse. Clock hands stopped; four seasonal petals fall together around it. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b09_fall.webp",
+      "assets/boss9_chronobloom_orchid_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b10_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. One new original full-bleed opaque 9:16 Mochi Mayhem boss defeat cinematic still. Reference 1 guides the established fighting arena and cinematics painterly finish; the repeated sprite poses in reference 2 identify exactly one character called True Rootmother, match proportions, species, features and colors. Paint exactly one fighter in a clearly defeated, spent pose, central lower middle comfortably within central 82 percent of width and 88 percent of height. The massive root heart has withered and gone still, its trailing roots loosen into the dark throne room. Hundreds of amber and pastel memory motes escape in many directions. Keep the original arena dimmer, drifting settled dust. Fissures in black-violet curse root threads and vapor let warm flavor light leak out. The head and body have absolutely no crown, diadem, tiara or royal headband even if the refs show one. Nobody else, no heroes. Gentle fairy-tale defeat, no injury details, blood or gore. No words, letters, numerals, signatures or logos. Soft painted chibi fantasy, rich colored textures, natural light.",
+    "references": [
+      "assets/art/story/boss61/cs61_b10_fall.webp",
+      "assets/boss10_true_rootmother_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b11_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 defines the established arena and cinematic watercolor finish, reference 2 defines exactly one boss design and its colors. Paint a new defeat pose of Harvest Colossus, one character only. Huge straw guardian kneels defeated in a gray ash field. Scythe stuck blade-down in the earth nearby; ashes drift quietly. Body is visibly spent, slumped or disintegrating, never posed for attack; eyes closed, dim or dazed if applicable. Dark violet curse vapor and fine fissures disperse to reveal warm flavor light, settled soft dust, muted original arena. All creatures are completely bare of crowns, tiaras or regalia; existing crowns in a reference must be omitted. No heroes or people present. Gentle fairy tale defeat, no gore.",
+    "references": [
+      "assets/art/story/boss61/cs61_b11_fall.webp",
+      "assets/art/ch3_bosses/c3_boss1_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b12_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 defines the established arena and cinematic watercolor finish, reference 2 defines exactly one boss design and its colors. Paint a new defeat pose of Hollow Bloom, one character only. A tired hollow blossom bows very low in its old ash-orchard boss arena, the hollow central flower opening visibly recedes, dark root curse cracks. Body is visibly spent, slumped or disintegrating, never posed for attack; eyes closed, dim or dazed if applicable. Dark violet curse vapor and fine fissures disperse to reveal warm flavor light, settled soft dust, muted original arena. All creatures are completely bare of crowns, tiaras or regalia; existing crowns in a reference must be omitted. No heroes or people present. Gentle fairy tale defeat, no gore.",
+    "references": [
+      "assets/art/story/boss61/cs61_b12_fall.webp",
+      "assets/art/ch3_bosses/c3_boss2_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b13_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 defines the established arena and cinematic watercolor finish, reference 2 defines exactly one boss design and its colors. Paint a new defeat pose of Glass Gardener, one character only. The glass gardener sits defeated in the shattered greenhouse, cracks in its glass body allowing slender warm sunlight to stream through. Fragile and peaceful. Body is visibly spent, slumped or disintegrating, never posed for attack; eyes closed, dim or dazed if applicable. Dark violet curse vapor and fine fissures disperse to reveal warm flavor light, settled soft dust, muted original arena. All creatures are completely bare of crowns, tiaras or regalia; existing crowns in a reference must be omitted. No heroes or people present. Gentle fairy tale defeat, no gore.",
+    "references": [
+      "assets/art/story/boss61/cs61_b13_fall.webp",
+      "assets/art/ch3_bosses/c3_boss3_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_b14_fall",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 defines the established arena and cinematic watercolor finish, reference 2 defines exactly one boss design and its colors. Paint a new defeat pose of Seedwarden, one character only. The seed guardian slumps by the open seed vault, the special key fallen on the ground. The vault glows warmly behind the shadowed room. Body is visibly spent, slumped or disintegrating, never posed for attack; eyes closed, dim or dazed if applicable. Dark violet curse vapor and fine fissures disperse to reveal warm flavor light, settled soft dust, muted original arena. All creatures are completely bare of crowns, tiaras or regalia; existing crowns in a reference must be omitted. No heroes or people present. Gentle fairy tale defeat, no gore.",
+    "references": [
+      "assets/art/story/boss61/cs61_b14_fall.webp",
+      "assets/art/ch3_bosses/c3_boss4_sheet.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_ch1_sprout",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 is chapter mood only, reference 2 gives the Heart Seed's identity, reference 3 gives little Ruby's identity. Scene: a warmly lit orange-gold garden just outside the subterranean kitchen. Arrange the decisive story beats in clear visual order in ONE illustration: warm multicolored ribbons travel from the far edge and visibly curve down into a small luminous pink-gold heart-shaped Heart Seed planted in a little garden bed, bottom-center, where two tender brand-new leaves have opened. Right beside it a single ordinary villager transforms from plain white round mochi lower body into a golden backlit human upper-body outline emerging upward. It is one transforming figure without any eyes, face, costume, hair details or weapons. Tiny pomegranate-jam sprite Ruby with ruby jewel and check apron watches joyfully nearby, unobstructing. Absolutely no recognizable playable heroes or anybody copied from the first reference. Cool shadow against warm homecoming light.",
+    "references": [
+      "assets/art/story/boss61/cs61_ch1_onward.webp",
+      "assets/art/storybook98/sb_p07b.webp",
+      "assets/art/mascot/ruby_talk_proud.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_ch2_sprout",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 is chapter mood only, reference 2 gives the Heart Seed's identity, reference 3 gives little Ruby's identity. Scene: a Fermented Canopy garden with luminescent mushrooms, blooms and mint-pink light. Arrange the decisive story beats in clear visual order in ONE illustration: warm multicolored ribbons travel from the far edge and visibly curve down into a small luminous pink-gold heart-shaped Heart Seed planted in a little garden bed, bottom-center, where two tender brand-new leaves have opened. Right beside it a single ordinary villager transforms from plain white round mochi lower body into a golden backlit human upper-body outline emerging upward. It is one transforming figure without any eyes, face, costume, hair details or weapons. Tiny pomegranate-jam sprite Ruby with ruby jewel and check apron watches joyfully nearby, unobstructing. Absolutely no recognizable playable heroes or anybody copied from the first reference. Cool shadow against warm homecoming light.",
+    "references": [
+      "assets/art/story/boss61/cs61_ch2_onward.webp",
+      "assets/art/storybook98/sb_p07b.webp",
+      "assets/art/mascot/ruby_talk_proud.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "cs106_ch3_sprout",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem fantasy story cinematic still with painted chibi anime characters, the rich soft color and intricate brush finish of sheet 61. Full-bleed opaque 9:16 portrait artwork. Readable centered composition with the key subject in central lower middle, safe in the central 82% width and 88% height. No captions, letters, numerals, logo, signature, borders or watermark. Reference 1 is chapter mood only, reference 2 gives the Heart Seed's identity, reference 3 gives little Ruby's identity. Scene: a quiet seedfield garden, distant First Tree on a hill, cool gold light. Arrange the decisive story beats in clear visual order in ONE illustration: warm multicolored ribbons travel from the far edge and visibly curve down into a small luminous pink-gold heart-shaped Heart Seed planted in a little garden bed, bottom-center, where two tender brand-new leaves have opened. Right beside it a single ordinary villager transforms from plain white round mochi lower body into a golden backlit human upper-body outline emerging upward. It is one transforming figure without any eyes, face, costume, hair details or weapons. Tiny pomegranate-jam sprite Ruby with ruby jewel and check apron watches joyfully nearby, unobstructing. Absolutely no recognizable playable heroes or anybody copied from the first reference. Cool shadow against warm homecoming light.",
+    "references": [
+      "assets/art/story/boss61/cs61_ch3_onward.webp",
+      "assets/art/storybook98/sb_p07b.webp",
+      "assets/art/mascot/ruby_talk_proud.webp"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  },
+  {
+    "key": "icon106_sad_foreground",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One original Mochi Mayhem adaptive launcher icon foreground on genuine transparent alpha. Reference 1 is placement and scale ONLY; reference 2 is exact character Ruby, round red pomegranate jam sprite with small ruby jewel, pink sweets body and checked apron, no strawberry traits. Ruby alone curls both small arms around herself with a tiny trembling pout, eyes wide slightly teary but sweet, brows raised softly. Head-on sticker-like silhouette, clean rich colored outline, same centered alignment and scale as first reference, core face and silhouette well inside center 66% circular safe zone, silhouette readable at 48px. No ground, surroundings, gray or checkerboard fill. No text or logo.",
+    "references": [
+      "resources/icon-foreground.png",
+      "assets/art/mascot/ruby_talk_proud.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "icon106_sad_background",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: illustration-story. Original Mochi Mayhem adaptive launcher icon background, solid filled 1024-square canvas, full bleed. Preserve the same recognizable candy town mood and palette in the reference, subtly muted dusky pink lavender tones in the same brightness family, tiny sparse sprinkles of candy rain falling, soft cheerful shapes. Center is calm and visually quiet so transparent Ruby foreground can be layered on top. No characters, words, text, glyphs, logos, or borders.",
+    "references": [
+      "resources/icon-background.png"
+    ],
+    "processing": "Center-fit opaque PNG32 at requested resolution."
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "key": "ic_side_event",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. Pink and ivory striped confectionery festival tent, small flag, cute rounded roof and dark opening. Bold simple silhouette.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ic_ev_cookie",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. A circular thick golden chocolate-chip cookie coin with a single prominent embossed mochi-heart shape in center, distinct even at 16px, handful of clearly dark chips near the edge.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_lucky",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. Three playing cards fanned, center one with a bright golden border and a large luminous star. No suit letters or card indices.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_goldrush",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. One round jar spilling shiny golden wrapped candies in a chunky pile, two bright sparkle accents.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_bossrush",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem mobile event icon. The main and largest object IS one playful gold crown, built from rounded yellow caramel-candy peaks capped by three round sugar beads and a pillowy circular crown band. An open hollow ring or cap with only three points, on its side two broad short rounded wooden practice swords cross diagonally behind the crown. Do not show a trophy cup, goblet, vessel, handle, bowl or pedestal. A stylized prize crown, no elaborate royal theme or curse. Match provided side icon's warm highlights and dark chocolate outline, restraint of details, strong silhouette at 34px on dark plum. Center compact isolated image, true alpha, no background or shadows, no text, numbers or logos.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_delve",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. An overhead three-quarter stone spiral staircase descending into a dark circular pit, small orange flames around the edge. Clear shape.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_botw",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. A chunky heraldic shield with a cute simplified skull emblem and a small stopwatch in front, dial expressed by ticks only without numbers.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_invasion",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. A tied shiny gold thief's sack leaning hurriedly, three tiny little boot footprints behind it as it runs away. No character.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "ev_winter",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Original Mochi Mayhem bakery-fantasy mobile HUD icon, match thickness and softness of the provided lobby side icon style example. One compact standalone object silhouette with warm highlights, stylized or round forms, tinted dark outline, tight accents, strong readability at 34px over dark violet. Genuine transparent background, no framing panel or drop shadow, no words, letters, numerals, signatures or real logos. A round snow mochi mascot in a cozy knitted winter hat, one recognizable icy-blue snowflake beside it. No named hero.",
+    "references": [
+      "assets/art/lobby/ic_side_awards.webp"
+    ],
+    "processing": "Preserve native alpha, crop transparent padding and center on exact output canvas."
+  },
+  {
+    "key": "vfx_ev_snow",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. Generate one exact technical 4-column by 3-row equal-cell atlas of twelve nearly identical portrait 9:16 lightly snowing fields. Each full-frame tile is pure solid black RGB (0,0,0) with only a few small isolated cool-white snow particles scattered across the whole width and height. The same airy snowfield gently travels a tiny step downward and sideways from frame to frame in row-major order, loop, no density change. Foreground and background snow small and sparse, delicate soft ivory glints, no large flakes, fog, blue haze, ground, scene, silhouettes, dividers, outlines, or text. Pure black between snow particles and at every cell edge. All frames have equal population distributed across the whole screen.",
+    "references": [],
+    "processing": "Extract ImageGen snow particles and register independent cyclic falling motion on pure black. Full frame seam is periodic."
+  },
+  {
+    "key": "lb_ev_winter_garland",
+    "tool": "Built-in ImageGen",
+    "prompt": "Use case: stylized-concept. One 6:1 panoramic transparent overlay for Mochi Mayhem. A charming bakery winter festival garland with delicate warm string lights and hanging snowflake ornaments. Keep all decoration in two equal compact corner clusters within outer quarters of canvas left and right, hanging down from the top. Leave the entire middle half across the entire height absolutely empty and alpha-transparent, so the game's profile and currency stay readable, do not connect clusters with a string. Pastel evergreen, ice-blue crystal flakes and gold candy lights, sparse and readable on dark purple. Real transparent alpha, no white or checkers, no text, no watermark.",
+    "references": [],
+    "processing": "Separate the two generated corner cutouts and fit them to the 720x120 overlay outside the clear center."
+  }
+]

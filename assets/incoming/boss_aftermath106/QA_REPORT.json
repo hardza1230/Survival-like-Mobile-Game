@@ -1,0 +1,198 @@
+[
+  {
+    "key": "cs106_b01_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b02_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b03_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b04_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b05_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b06_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b07_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b08_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b09_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b10_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b11_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b12_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b13_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_b14_fall",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_ch1_sprout",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_ch2_sprout",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "cs106_ch3_sprout",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1080,
+    "frameHeight": 1920,
+    "columns": 1,
+    "background": "opaque"
+  },
+  {
+    "key": "icon106_sad_foreground",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1024,
+    "frameHeight": 1024,
+    "columns": 1,
+    "background": "transparent",
+    "visibleBounds": [
+      200,
+      228,
+      825,
+      796
+    ]
+  },
+  {
+    "key": "icon106_sad_background",
+    "passed": true,
+    "mode": "RGBA",
+    "frameCount": 1,
+    "frameWidth": 1024,
+    "frameHeight": 1024,
+    "columns": 1,
+    "background": "opaque"
+  }
+]

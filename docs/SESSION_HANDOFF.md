@@ -1,3 +1,7 @@
+# Current checkpoint — Art orders 106 and 107 source delivery (2026-12-04)
+
+Delivered 19 PNG32 assets for order 106 (14 falls, 3 sprouts, 2 adaptive icon layers with owner-approved Ruby) and 11 PNG32 assets for order 107 (9 event icons, 12-frame snow and a clear-center garland). Each batch includes a manifest, actual prompts and QA. Based on v8.3.86. Source-only branch asset-delivery/art106-107; wire cinematic and weekly events per order, and keep adaptive icon integration after Closed test as planned.
+
 # Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
 
 Fixed 6 urgent bugs on top of v8.3.66 (`c888649a`):
