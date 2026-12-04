@@ -5337,3 +5337,13 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - Existing narration still plays (captions keep the recorded text). The two new lines have no voice yet.
 - Art order 106 written: 14 crownless Fall images, 3 chapter Sprout images, sad app icon (character to confirm).
 - Test: `tests/boss-cutscene61-art.test.cjs` updated to the new shot order. Headless: b00/b04/b14 scenes play, 0 errors.
+
+# Delivery: v8.3.85 — Reminders from Ruby + Daily Streak
+
+- Owner (4 Dec, Duolingo-style): phone reminders and a daily streak.
+- `Notify` (src/09, `@capacitor/local-notifications` 8.3.1, no server): re-planned every time the app goes to the background — garden trip done (exact time, ids 7100–7103), daily quests tomorrow 19:00 (`NOTIFY_HOUR`, so it only fires on days the game was not opened), away 48 h, away 7 days, then silent. Ruby's lines get more dramatic the longer you are away (`NOTIFY_LINES`); the daily one mentions a live streak.
+- Permission: asked once after C1-2 is cleared, with Ruby explaining first (`lobbyNotifyAsk`). Settings ⏰ Reminders (Allow / On / Off).
+- `Streak` 🔥: +1 per day with at least one stage or Delve node cleared; 1 Streak Freeze per week covers one missed day (refills Monday); milestones 7/30/100 days pay Sugar 500/2000/6000 + Thread 10/40/120. Chip under the Lobby profile; banner on clear.
+- Ruby greets you after 2+ days away (`lobbyRubyReturn`, waits for the login popup); a live streak gets a proud toast.
+- Sad app icon: art order 106 C (character to confirm), native switch planned after Closed test.
+- Test: `scripts/check-notify-streak-8385.mjs`. Headless: lobby chip, Ruby return line, streak tick — 0 errors.

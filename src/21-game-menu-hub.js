@@ -1513,9 +1513,15 @@
     this.showBanner('👾 A Golden Thief sneaks in!','Catch it within '+EVENT_THIEF_LIFE+' s',1600); }
   thiefCaught(e){ e._thief=false; e._huntFlee=false; this._thief=null; const si=this.stageIndex||0,sug=120+si*20; this.sugarStage+=sug; this.sugarRun=(this.sugarRun||0)+sug; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun);
     const ck=typeof Events!=='undefined'?Events.addCookies(EVENT_THIEF_COOKIE):0; Save.save?.(); this.showBanner('👾 Golden Thief caught!','+🍬'+sug+' · 🍪 +'+ck,1800); }
-  lobbyEventBtn(x,y){ if(typeof Events==='undefined'||!Events.open())return; const ev=Events.current(),s0=54,g=this.add.graphics(),fest=ev.id==='winter';
+  loadEventArt(){ if(this._evArt||typeof EVENT_ART_KEYS==='undefined')return; const miss=EVENT_ART_KEYS.filter(k=>!this.realTex(k)); if(!miss.length)return; this._evArt=true;   /* v8.3.87 ใบ 107 · menu-lazy */
+    try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._evArt=false; if(this.state==='menu'&&(this.menuScreen==='event'||this.menuScreen==='hub')&&!this._chestOpen&&!this._rubyTalk)this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._evArt=false; } }
+  evIcon(k,x,y,s){ if(!this.realTex?.(k))return null; const im=this.add.image(x,y,k).setDisplaySize(s,s); this.menu.add(im); return im; }
+  lobbyFestival(){ if(typeof Events==='undefined'||!Events.open()||!Events.festival())return; const w=this.W,h=this.H;   /* v8.3.87 ใบ 107: หิมะ + พวงมาลัยช่วงเทศกาล */
+    if(this.realTex('vfx_ev_snow')){ this.tuFrames('vfx_ev_snow'); const sn=this.add.image(w/2,h/2,'vfx_ev_snow','cell0').setDisplaySize(w,h).setAlpha(.85); this.menu.add(sn); let f=0; this.hubEvery(90,0,()=>{ if(sn.active)sn.setFrame('cell'+(f=(f+1)%12)); }); }
+    if(this.realTex('lb_ev_winter_garland')){ const gw=Math.min(w,420),ga=this.add.image(w/2,0,'lb_ev_winter_garland').setOrigin(.5,0).setDisplaySize(gw,gw/6); this.menu.add(ga); } }
+  lobbyEventBtn(x,y){ if(typeof Events==='undefined'||!Events.open())return; this.loadEventArt(); const ev=Events.current(),s0=54,g=this.add.graphics(),fest=ev.id==='winter';
     g.fillStyle(fest?0x1d3550:0x3a1f48,.95).fillRoundedRect(x,y,s0,s0,12).lineStyle(2,fest?0xbfe6ff:0xffd166,1).strokeRoundedRect(x,y,s0,s0,12); this.menu.add(g);
-    this.menu.add(this.add.text(x+s0/2,y+s0*.4,ev.emoji,{fontSize:'22px'}).setOrigin(.5)); this.hubText(x+s0/2,y+s0-9,'Event',9,'#fff0df',.5);
+    if(!this.evIcon('ic_side_event',x+s0/2,y+s0*.42,34))this.menu.add(this.add.text(x+s0/2,y+s0*.4,ev.emoji,{fontSize:'22px'}).setOrigin(.5)); this.hubText(x+s0/2,y+s0-9,'Event',9,'#fff0df',.5);
     this._zone(x,y,s0,s0,()=>{ this.menuScreen='event'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='side_event'; if(Events.claimable())this.drawBadgeDot(this.menu,x+s0-5,y+5); }
   startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this.startRun(i); }
   buildEvent(){ this.menu.removeAll(true); this.tapZones=[]; const ev=Events.current(),e=Events.data(); this._screenBg('Weekly Event',null);
@@ -1524,7 +1530,8 @@
     const box=(yy,hh,fill,line)=>{ const g=this.add.graphics(); g.fillStyle(fill,.9).fillRoundedRect(cx,yy,cw,hh,12).lineStyle(1.5,line,1).strokeRoundedRect(cx,yy,cw,hh,12); this.menu.add(g); };
     // หัวอีเวนต์
     box(y,96,ev.id==='winter'?0x1d3550:0x2a1838,ev.id==='winter'?0xbfe6ff:0xffd166);
-    T(y+8,ev.emoji+' '+ev.name,17,'#ffe08a','bold'); T(y+32,ev.desc,11,'#efe4f7'); T(y+74,(ev.id==='winter'?'❄️ Festival':'Ends in '+Events.daysLeft()+' day'+(Events.daysLeft()>1?'s':''))+'  ·  🍪 '+Events.cookies()+' Cookies',11,'#cfe9ff','bold');
+    this.loadEventArt(); const hi=this.evIcon('ev_'+ev.id,cx+38,y+48,64); if(hi)T(y+8,ev.name,17,'#ffe08a','bold').setX(w/2+30); else T(y+8,ev.emoji+' '+ev.name,17,'#ffe08a','bold');
+    { const d0=T(y+32,ev.desc,11,'#efe4f7'); if(hi){ d0.setX(w/2+30); d0.setWordWrapWidth(cw-90); } } T(y+74,(ev.id==='winter'?'❄️ Festival':'Ends in '+Events.daysLeft()+' day'+(Events.daysLeft()>1?'s':''))+'  ·  🍪 '+Events.cookies()+' Cookies',11,'#cfe9ff','bold');
     y+=106;
     // เป้า 3 ขั้น
     box(y,118,0x1a1222,0x4a4059); T(y+8,'Event goal · '+e.pts+' pts',13,'#ffffff','bold'); T(y+26,'Clear a stage or Delve node = 1 pt · full Boss Rush = 3 · Boss of the Week win = 2',10,'#a89cb6');
@@ -1546,7 +1553,7 @@
     EVENT_SHOP.forEach((it,i)=>{ const n=e.buy[it.id]|0,owned=it.once&&(Save.data.titles||[]).includes('Cookie Collector'),left=owned?0:it.max-n,can=left>0&&Events.cookies()>=it.cost,yy=y+i*(rh+6),g=this.add.graphics();
       g.fillStyle(0x1a1222,.92).fillRoundedRect(cx,yy,cw,rh,10).lineStyle(1.5,can?0xffb347:0x4a4059,1).strokeRoundedRect(cx,yy,cw,rh,10); this.menu.add(g);
       this.menu.add(this.add.text(cx+12,yy+rh/2,it.emoji+' '+it.name+'  ('+left+' left)',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:left?'#ffffff':'#7d7088'}).setOrigin(0,.5));
-      this.menu.add(this.add.text(cx+cw-12,yy+rh/2,'🍪 '+it.cost,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:can?'#ffd08a':'#7d7088'}).setOrigin(1,.5));
+      { const ck=this.realTex?.('ic_ev_cookie'),pt=this.add.text(cx+cw-12,yy+rh/2,(ck?'':'🍪 ')+it.cost,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:can?'#ffd08a':'#7d7088'}).setOrigin(1,.5); this.menu.add(pt); if(ck)this.evIcon('ic_ev_cookie',pt.x-pt.width-11,yy+rh/2,18); }
       this._zone(cx,yy,cw,rh,()=>{ if(!can){ this.menuToast(left?'Need 🍪 '+it.cost+' Cookies — clear stages to earn them':'Sold out this week','#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
@@ -1859,7 +1866,7 @@
       this._zone(x,y,s0,s0,()=>{this.menuScreen=t;this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='side_'+t; if(badge)this.drawBadgeDot(this.menu,x+s0-5,y+5); };
     // v7.9.63 ขวา 3 (ของรายวัน) · ซ้าย 2 (สะสม) ให้สมดุล
     this.lobbyStreakChip?.(side,top+ph+3); this.lobbyRubyReturn?.(); this.lobbyNotifyAsk?.();   /* v8.3.85 */
-    this.lobbyEventBtn?.(side,top+ph+28+2*62);   /* v8.3.86 🎪 ใต้ Codex/Mail */
+    this.lobbyEventBtn?.(side,top+ph+28+2*62); this.lobbyFestival?.();   /* v8.3.86 🎪 ใต้ Codex/Mail · v8.3.87 หิมะเทศกาล */
     const shortcuts=(x,rows)=>rows.filter(q=>featureOpen(q[2])).forEach(([em,lab,t,ik],i)=>sideBtn(x,top+ph+28+i*62,em,lab,t,ik,t==='gCodex'?false:this.hasTargetBadge(t)));
     shortcuts(w-side-54,[['📰','News','news','ic_side_news'],['🎁','Rewards','rewards','ic_side_daily']]);   // v8.0.71 เจ้าของ: Daily + Login + Awards รวมเป็นปุ่มเดียว
     shortcuts(side,[['📖','Codex','skills','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.86';
+const GAME_VERSION = '8.3.87';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -262,6 +262,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.87',date:'2026-12-04',title:'Art 106 + 107: crownless boss falls, sprout scenes, event icons',items:['New post-boss Fall scenes with no crowns, and a sprout scene for each chapter','Event button, event pictures and Cookie icons','Winter Festival snow and garland in the Lobby']},
   {v:'8.3.86',date:'2026-12-04',title:'Weekly Events + Cookie Shop',items:['Weekly events rotate every Monday after C1: Lucky Situations, Gold Rush, Boss Rush Week, Deep Delve Week, Boss of the Week, Invasion Week','3-step weekly goal with Sugar, gear and Cookie rewards','Cookie shop with weekly limits','Winter Mochi Festival (15 Dec - 5 Jan): Cookies x2 and more Gold Waves']},
   {v:'8.3.85',date:'2026-12-04',title:'Reminders from Ruby + Daily Streak',items:['Ruby can now remind you on your phone: when a garden trip is back, when daily quests are waiting, and if you have been away for a while','🔥 Daily Streak: clear a stage or Delve node every day — a weekly Streak Freeze saves one missed day, with rewards at 7, 30 and 100 days','Ruby has something to say when you come back after a few days','Reminders can be turned off in Settings']},
   {v:'8.3.84',date:'2026-12-03',title:'Post-boss scenes follow the story',items:['After a boss falls, the scene now shows its defeat once, then its past, its last words, and the flavor flowing home to the Heart Seed as a new sprout wakes','Bosses grown from the Hunger’s roots wither instead of being freed','The final boss goes straight into the ending']},
@@ -2480,15 +2481,20 @@ const ASSET_IMAGES = {
   cs_boss_13_memory:'assets/art/story/boss45/cs_boss_13_memory.webp',
   cs_boss_14_memory:'assets/art/story/boss45/cs_boss_14_memory.webp',
   // v8.0.84 ใบ 61: ฉากหลังล้มบอส (Fall ทึบ / Freed alpha ต่อบอส · Onward ต่อบท) · โหลดตอนเล่นฉากแล้วลบ (story lazy)
-  cs61_b01_fall:'assets/art/story/boss61/cs61_b01_fall.webp', cs61_b01_freed:'assets/art/story/boss61/cs61_b01_freed.webp', cs61_b02_fall:'assets/art/story/boss61/cs61_b02_fall.webp', cs61_b02_freed:'assets/art/story/boss61/cs61_b02_freed.webp',
-  cs61_b03_fall:'assets/art/story/boss61/cs61_b03_fall.webp', cs61_b03_freed:'assets/art/story/boss61/cs61_b03_freed.webp', cs61_b04_fall:'assets/art/story/boss61/cs61_b04_fall.webp', cs61_b04_freed:'assets/art/story/boss61/cs61_b04_freed.webp',
-  cs61_b05_fall:'assets/art/story/boss61/cs61_b05_fall.webp', cs61_b05_freed:'assets/art/story/boss61/cs61_b05_freed.webp', cs61_b06_fall:'assets/art/story/boss61/cs61_b06_fall.webp', cs61_b06_freed:'assets/art/story/boss61/cs61_b06_freed.webp',
-  cs61_b07_fall:'assets/art/story/boss61/cs61_b07_fall.webp', cs61_b07_freed:'assets/art/story/boss61/cs61_b07_freed.webp', cs61_b08_fall:'assets/art/story/boss61/cs61_b08_fall.webp', cs61_b08_freed:'assets/art/story/boss61/cs61_b08_freed.webp',
-  cs61_b09_fall:'assets/art/story/boss61/cs61_b09_fall.webp', cs61_b09_freed:'assets/art/story/boss61/cs61_b09_freed.webp', cs61_b10_fall:'assets/art/story/boss61/cs61_b10_fall.webp', cs61_b10_freed:'assets/art/story/boss61/cs61_b10_freed.webp',
-  cs61_b11_fall:'assets/art/story/boss61/cs61_b11_fall.webp', cs61_b11_freed:'assets/art/story/boss61/cs61_b11_freed.webp', cs61_b12_fall:'assets/art/story/boss61/cs61_b12_fall.webp', cs61_b12_freed:'assets/art/story/boss61/cs61_b12_freed.webp',
-  cs61_b13_fall:'assets/art/story/boss61/cs61_b13_fall.webp', cs61_b13_freed:'assets/art/story/boss61/cs61_b13_freed.webp', cs61_b14_fall:'assets/art/story/boss61/cs61_b14_fall.webp', cs61_b14_freed:'assets/art/story/boss61/cs61_b14_freed.webp',
-  cs61_b15_fall:'assets/art/story/boss61/cs61_b15_fall.webp', cs61_b15_freed:'assets/art/story/boss61/cs61_b15_freed.webp', cs61_ch1_onward:'assets/art/story/boss61/cs61_ch1_onward.webp', cs61_ch2_onward:'assets/art/story/boss61/cs61_ch2_onward.webp',
-  cs61_ch3_onward:'assets/art/story/boss61/cs61_ch3_onward.webp',
+  cs61_b01_freed:'assets/art/story/boss61/cs61_b01_freed.webp', cs61_b02_freed:'assets/art/story/boss61/cs61_b02_freed.webp',
+  cs61_b03_freed:'assets/art/story/boss61/cs61_b03_freed.webp', cs61_b04_freed:'assets/art/story/boss61/cs61_b04_freed.webp',
+  cs61_b05_freed:'assets/art/story/boss61/cs61_b05_freed.webp', cs61_b06_freed:'assets/art/story/boss61/cs61_b06_freed.webp',
+  cs61_b07_freed:'assets/art/story/boss61/cs61_b07_freed.webp', cs61_b08_freed:'assets/art/story/boss61/cs61_b08_freed.webp',
+  cs61_b09_freed:'assets/art/story/boss61/cs61_b09_freed.webp', cs61_b10_freed:'assets/art/story/boss61/cs61_b10_freed.webp',
+  cs61_b11_freed:'assets/art/story/boss61/cs61_b11_freed.webp', cs61_b12_freed:'assets/art/story/boss61/cs61_b12_freed.webp',
+  cs61_b13_freed:'assets/art/story/boss61/cs61_b13_freed.webp', cs61_b14_freed:'assets/art/story/boss61/cs61_b14_freed.webp',
+  cs61_b15_fall:'assets/art/story/boss61/cs61_b15_fall.webp', cs61_b15_freed:'assets/art/story/boss61/cs61_b15_freed.webp',
+ 
+  /* v8.3.87 ใบ 106: Fall ไม่มีมงกุฎ 14 + Sprout ต่อบท 3 (story-lazy) · แทน cs61_b01–b14_fall + cs61_chN_onward (เอาออกจากแอป ประหยัด 1.7 MB · ไฟล์เก่ายังอยู่ใน repo) */
+  cs106_b01_fall:'assets/art/story/boss106/cs106_b01_fall.webp', cs106_b02_fall:'assets/art/story/boss106/cs106_b02_fall.webp', cs106_b03_fall:'assets/art/story/boss106/cs106_b03_fall.webp', cs106_b04_fall:'assets/art/story/boss106/cs106_b04_fall.webp', cs106_b05_fall:'assets/art/story/boss106/cs106_b05_fall.webp', cs106_b06_fall:'assets/art/story/boss106/cs106_b06_fall.webp', cs106_b07_fall:'assets/art/story/boss106/cs106_b07_fall.webp', cs106_b08_fall:'assets/art/story/boss106/cs106_b08_fall.webp', cs106_b09_fall:'assets/art/story/boss106/cs106_b09_fall.webp', cs106_b10_fall:'assets/art/story/boss106/cs106_b10_fall.webp', cs106_b11_fall:'assets/art/story/boss106/cs106_b11_fall.webp', cs106_b12_fall:'assets/art/story/boss106/cs106_b12_fall.webp', cs106_b13_fall:'assets/art/story/boss106/cs106_b13_fall.webp', cs106_b14_fall:'assets/art/story/boss106/cs106_b14_fall.webp',
+  cs106_ch1_sprout:'assets/art/story/boss106/cs106_ch1_sprout.webp', cs106_ch2_sprout:'assets/art/story/boss106/cs106_ch2_sprout.webp', cs106_ch3_sprout:'assets/art/story/boss106/cs106_ch3_sprout.webp',
+  /* v8.3.87 ใบ 107: อีเวนต์รายสัปดาห์ (menu-lazy) */
+  ic_side_event:'assets/art/events107/ic_side_event.webp', ic_ev_cookie:'assets/art/events107/ic_ev_cookie.webp', ev_lucky:'assets/art/events107/ev_lucky.webp', ev_goldrush:'assets/art/events107/ev_goldrush.webp', ev_bossrush:'assets/art/events107/ev_bossrush.webp', ev_delve:'assets/art/events107/ev_delve.webp', ev_botw:'assets/art/events107/ev_botw.webp', ev_invasion:'assets/art/events107/ev_invasion.webp', ev_winter:'assets/art/events107/ev_winter.webp', lb_ev_winter_garland:'assets/art/events107/lb_ev_winter_garland.webp', vfx_ev_snow:'assets/art/events107/vfx_ev_snow.webp',
   bv46_key:'assets/art/boss_victory/bv46_key.webp',
   sc44_background:'assets/art/stage_clear/sc44_background.webp',
   sc44_frame:'assets/art/stage_clear/sc44_frame.webp',
@@ -5700,6 +5706,8 @@ const JR_INK=(()=>{const I='#3b2416',S='#6b4a33',G='#2f7a3c',R='#a8323e',Y='#8a5
 Object.assign(TEMPLE_UI,{"bk_open_long":[432,768,4,null],"bk_page_riffle":[432,768,4,null],"bk_clasp":[256,256,6,null],"bk_emblem_spin":[256,256,8,null],"vfx_bk_magic":[256,256,8,null],"vfx_bk_burst":[512,512,6,null],"bk_cover_clean_plate":[432,768,1,null],"ic_nav_bazaar":[256,256,1,null],"ic_nav_upgrade":[256,256,1,null],"ic_side_mail":[256,256,1,null]});
 Object.assign(TEMPLE_UI,{"hud_top_panel":[739,56,1,[24,8,24,8]],"hud_mission_card":[738,68,1,[24,8,24,8]],"hud_exp_frame":[300,14,1,[6,5,6,5]],"hud_exp_fill":[280,8,1,[3,3,3,3]],"hud_level_badge":[52,32,1,[11,11,11,11]],"hud_counter_pill":[80,28,1,[12,11,12,11]],"hud_mission_bar_frame":[240,12,1,[5,4,5,4]],"hud_mission_bar_fill":[230,8,1,[3,3,3,3]],"hud_boss_bar_frame":[320,22,1,[15,9,15,9]],"hud_boss_bar_fill":[300,12,1,[5,5,5,5]],"hud_boss_plate":[737,59,1,[24,8,24,8]],"hud_ic_kill":[32,32,1,null],"hud_ic_sugar":[32,32,1,null],"hud_wave_pips":[24,24,3,null],"hud_ic_pause":[32,32,1,null],"hud_ic_sound":[32,32,2,null],"hud_round_btn":[107,107,3,null],"hud_speed_ring":[64,64,4,null]});   // v8.0.10 ใบ 47 (scripts/pack-battle-hud-top.py)
 Object.assign(TEMPLE_UI,{chest_silver_open:[256,256,6,null],chest_gold_open:[256,256,6,null],bz_chest_card:[390,200,1,[32,32,32,32]]});   // v7.9.79 ใบ 40
+const EVENT_ART_KEYS=['ic_side_event','ic_ev_cookie','ev_lucky','ev_goldrush','ev_bossrush','ev_delve','ev_botw','ev_invasion','ev_winter','lb_ev_winter_garland','vfx_ev_snow'];   // v8.3.87 ใบ 107
+Object.assign(TEMPLE_UI,{vfx_ev_snow:[180,320,4,null]});
 const CHEST_KEYS=['chest_silver','chest_gold','chest_silver_open','chest_gold_open','bz_chest_card'];
 const RUBY_STAGE_KEYS=['mascot_ruby','mascot_ruby_happy','mascot_ruby_alert','mascot_ruby_think','mascot_ruby_cheer','mascot_ruby_sad','ruby_point','vfx_ruby_sparkle'];
 const RUBY_COMIC_KEYS=['ruby_comic_s1_1','ruby_comic_s1_2','ruby_comic_s1_3','ruby_comic_s2_1','ruby_comic_s2_2','ruby_comic_s2_3','ruby_comic_s3_1','ruby_comic_s3_2','ruby_comic_s3_3','ruby_comic_s4_1','ruby_comic_s4_2','ruby_comic_s4_3','ruby_comic_s5_1','ruby_comic_s5_2','ruby_comic_s5_3'];
@@ -5738,7 +5746,7 @@ function bootKeepAudio(k){return k==='bgm_main'||k.startsWith('sfx_ui_');}
 // v7.4 แผนหน่วยความจำกราฟิก: core = ถอดรหัสเข้า GPU ตอนบูต · lazy = ดาวน์โหลดเก็บเครื่องอย่างเดียว ถอดรหัสเมื่อใช้ และคืน GPU ได้
 const HERO_ART_IDS=['momo','mint','cocoa','taro','sesame','yuzu','berry'];
 function artHero(k){ if(k.startsWith('sg92_')||k==='sg_new_primary')return 'momo'; if(k.startsWith('ic_ses811_'))return 'sesame'; if(/^ses_(rune_btn|orb_[pmb]|spell_icons|cast_[pmb]{3}|talent_icons)$/.test(k))return 'sesame'; if(k.startsWith('minion_')||k.startsWith('yz_'))return 'yuzu'; if(k.startsWith('vfx_glacier_'))return 'mint'; const m=/^(?:char|bpx|hero_screen|fx)_([a-z]+)/.exec(k); return m&&HERO_ART_IDS.includes(m[1])?m[1]:null; }
-const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102)\/|ui\/temple\/|character_cards\/|art\/skins69\/)/;
+const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102|events107)\/|ui\/temple\/|character_cards\/|art\/skins69\/)/;
 const LAZY_MENU_KEYS=new Set(['craft_bench_bg','ui_talent_hall','dig_bg','reveal_theater']);   // พื้นหลังหน้าเมนูใหญ่ (_screenBg โหลดเอง)
 function artUrl(k){ return ASSET_IMAGES[k]||(ASSET_SHEETS[k]&&ASSET_SHEETS[k].url)||(ASSET_FX[k]&&ASSET_FX[k].url)||''; }
 // null = core · 'hero' (ฮีโร่ตัวอื่น) · 'stage' (ภาพเฉพาะด่าน) · 'endgame' · 'menu' (หน้าเมนูย่อย)
@@ -10410,7 +10418,8 @@ const BOSS_MOTION_BEATS=[
 const BOSS_HUNGER_ROOT=[4,5,9],BOSS_FALL_TINT=0x8f86a3,BOSS_SPROUT_LINE='🌱 The flavor flows home to the Heart Seed. A new sprout wakes — someone remembers their name.',BOSS_ROOT_LINE='The root withers. Every flavor it swallowed runs home.';   // v8.3.84
 // v8.0.84 ใบ 61 (เจ้าของ): ฉากหลังล้มบอสจริง 3 ช็อต — Fall (ภาพทรุด + มงกุฎแตกที่จุด crown) · Freed (ความทรงจำเดิม + รูปจริงลอยขึ้น + คำสุดท้าย) · Onward (ทางเดินของบท + แสงรสชาติ + ไปไหนต่อ)
 function bossCutscene61(idx,story,beats){
-  const n=String(idx+1).padStart(2,'0'),fall='cs61_b'+n+'_fall',freed='cs61_b'+n+'_freed',on='cs61_ch'+(Math.floor(idx/5)+1)+'_onward',mem='cs_boss_'+String(idx).padStart(2,'0')+'_memory';
+  const n=String(idx+1).padStart(2,'0'),A=k=>typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES[k],f106='cs106_b'+n+'_fall',s106='cs106_ch'+(Math.floor(idx/5)+1)+'_sprout',new106=A(f106),   /* v8.3.87 ใบ 106 */
+    fall=new106?f106:'cs61_b'+n+'_fall',freed='cs61_b'+n+'_freed',on=A(s106)?s106:'cs61_ch'+(Math.floor(idx/5)+1)+'_onward',mem='cs_boss_'+String(idx).padStart(2,'0')+'_memory';
   if(typeof ASSET_IMAGES==='undefined'||![fall,freed,on,mem].every(k=>ASSET_IMAGES[k])||typeof ASSET_FX==='undefined'||!ASSET_FX.vfx_cs61_crown_shatter||!ASSET_FX.vfx_cs61_flavor_return)return null;
   const col=(typeof BOSS_SHOT!=='undefined'&&BOSS_SHOT[idx]?.c)||0x9265cf,cr=CS61_CROWN[idx]||[.5,.35],nx=typeof STAGES!=='undefined'&&STAGES[idx+1],nl=nx?'C'+((nx.chapter|0)+1)+'-'+(nx.chapterStage||((idx+1)%5+1))+' · '+nx.name:'';
   const why=idx===14?'The First Tree waits. The Crown must come off.':((typeof STAGE_EPILOGUE!=='undefined'&&STAGE_EPILOGUE[idx]?.why)||story.goal),where=nl?why+'\nNext: '+nl:why;
@@ -10418,7 +10427,7 @@ function bossCutscene61(idx,story,beats){
      ช็อต Fall ซ้ำ 2 ครั้ง (บอสใส่มงกุฎดูยังไม่แพ้ และเอฟเฟกต์มงกุฎแตกถูกปิดตั้งแต่ v8.0.90) → Fall 1 ช็อต หรี่สี+สั่น แล้วไปภาพความทรงจำ
      บอสที่เป็นรากของ Hunger (C1-5, C2-1, C2-5) = รากถูกตัด รสที่กลืนไว้ไหลกลับ (ไม่ใช่ 'ได้รับอิสรภาพ') · ช็อตจบ = รสคืนเมล็ด → แตกหน่อ (canon)
      C3-5 = 2 ช็อตแล้วต่อคอมิกตอนจบ s16 (ไม่เล่าเรื่องถอดมงกุฎซ้ำ) */
-  const root=BOSS_HUNGER_ROOT.includes(idx),last=idx===14,fallSh={bg:[fall],fit:'portrait',zoom:[1.06,1],tint:BOSS_FALL_TINT,ms:2600,shake:[300,450,.006],cap:(root?'🥀 ':'👑 ')+story.title+'\n'+beats[0],L:[]},pastSh={bg:[mem],zoom:[1,1.06],ms:2700,cap:beats[1],L:[]};
+  const root=BOSS_HUNGER_ROOT.includes(idx),last=idx===14,fallSh={bg:[fall],fit:'portrait',zoom:[1.06,1],...(new106?{}:{tint:BOSS_FALL_TINT}),ms:2600,shake:[300,450,.006],cap:(root?'🥀 ':'👑 ')+story.title+'\n'+beats[0],L:[]},pastSh={bg:[mem],zoom:[1,1.06],ms:2700,cap:beats[1],L:[]};
   if(last)return{title:story.title,tag:'The First Planter falls',boss:true,noTitle:true,fast:true,v61:true,mote:'spark',shots:[fallSh,pastSh]};
   const home=BOSS_SPROUT_LINE+'\n'+why,onCap=nl&&(home.length+nl.length)<150?home+'\nNext: '+nl:home;
   return{title:story.title,tag:root?'A root of the Hunger is cut':'A memory released after the battle',boss:true,noTitle:true,fast:true,v61:true,mote:idx===3?'snow':idx===2||idx===4?'ember':'spark',shots:[
@@ -14121,9 +14130,15 @@ class Game extends Phaser.Scene {
     this.showBanner('👾 A Golden Thief sneaks in!','Catch it within '+EVENT_THIEF_LIFE+' s',1600); }
   thiefCaught(e){ e._thief=false; e._huntFlee=false; this._thief=null; const si=this.stageIndex||0,sug=120+si*20; this.sugarStage+=sug; this.sugarRun=(this.sugarRun||0)+sug; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun);
     const ck=typeof Events!=='undefined'?Events.addCookies(EVENT_THIEF_COOKIE):0; Save.save?.(); this.showBanner('👾 Golden Thief caught!','+🍬'+sug+' · 🍪 +'+ck,1800); }
-  lobbyEventBtn(x,y){ if(typeof Events==='undefined'||!Events.open())return; const ev=Events.current(),s0=54,g=this.add.graphics(),fest=ev.id==='winter';
+  loadEventArt(){ if(this._evArt||typeof EVENT_ART_KEYS==='undefined')return; const miss=EVENT_ART_KEYS.filter(k=>!this.realTex(k)); if(!miss.length)return; this._evArt=true;   /* v8.3.87 ใบ 107 · menu-lazy */
+    try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._evArt=false; if(this.state==='menu'&&(this.menuScreen==='event'||this.menuScreen==='hub')&&!this._chestOpen&&!this._rubyTalk)this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._evArt=false; } }
+  evIcon(k,x,y,s){ if(!this.realTex?.(k))return null; const im=this.add.image(x,y,k).setDisplaySize(s,s); this.menu.add(im); return im; }
+  lobbyFestival(){ if(typeof Events==='undefined'||!Events.open()||!Events.festival())return; const w=this.W,h=this.H;   /* v8.3.87 ใบ 107: หิมะ + พวงมาลัยช่วงเทศกาล */
+    if(this.realTex('vfx_ev_snow')){ this.tuFrames('vfx_ev_snow'); const sn=this.add.image(w/2,h/2,'vfx_ev_snow','cell0').setDisplaySize(w,h).setAlpha(.85); this.menu.add(sn); let f=0; this.hubEvery(90,0,()=>{ if(sn.active)sn.setFrame('cell'+(f=(f+1)%12)); }); }
+    if(this.realTex('lb_ev_winter_garland')){ const gw=Math.min(w,420),ga=this.add.image(w/2,0,'lb_ev_winter_garland').setOrigin(.5,0).setDisplaySize(gw,gw/6); this.menu.add(ga); } }
+  lobbyEventBtn(x,y){ if(typeof Events==='undefined'||!Events.open())return; this.loadEventArt(); const ev=Events.current(),s0=54,g=this.add.graphics(),fest=ev.id==='winter';
     g.fillStyle(fest?0x1d3550:0x3a1f48,.95).fillRoundedRect(x,y,s0,s0,12).lineStyle(2,fest?0xbfe6ff:0xffd166,1).strokeRoundedRect(x,y,s0,s0,12); this.menu.add(g);
-    this.menu.add(this.add.text(x+s0/2,y+s0*.4,ev.emoji,{fontSize:'22px'}).setOrigin(.5)); this.hubText(x+s0/2,y+s0-9,'Event',9,'#fff0df',.5);
+    if(!this.evIcon('ic_side_event',x+s0/2,y+s0*.42,34))this.menu.add(this.add.text(x+s0/2,y+s0*.4,ev.emoji,{fontSize:'22px'}).setOrigin(.5)); this.hubText(x+s0/2,y+s0-9,'Event',9,'#fff0df',.5);
     this._zone(x,y,s0,s0,()=>{ this.menuScreen='event'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='side_event'; if(Events.claimable())this.drawBadgeDot(this.menu,x+s0-5,y+5); }
   startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this.startRun(i); }
   buildEvent(){ this.menu.removeAll(true); this.tapZones=[]; const ev=Events.current(),e=Events.data(); this._screenBg('Weekly Event',null);
@@ -14132,7 +14147,8 @@ class Game extends Phaser.Scene {
     const box=(yy,hh,fill,line)=>{ const g=this.add.graphics(); g.fillStyle(fill,.9).fillRoundedRect(cx,yy,cw,hh,12).lineStyle(1.5,line,1).strokeRoundedRect(cx,yy,cw,hh,12); this.menu.add(g); };
     // หัวอีเวนต์
     box(y,96,ev.id==='winter'?0x1d3550:0x2a1838,ev.id==='winter'?0xbfe6ff:0xffd166);
-    T(y+8,ev.emoji+' '+ev.name,17,'#ffe08a','bold'); T(y+32,ev.desc,11,'#efe4f7'); T(y+74,(ev.id==='winter'?'❄️ Festival':'Ends in '+Events.daysLeft()+' day'+(Events.daysLeft()>1?'s':''))+'  ·  🍪 '+Events.cookies()+' Cookies',11,'#cfe9ff','bold');
+    this.loadEventArt(); const hi=this.evIcon('ev_'+ev.id,cx+38,y+48,64); if(hi)T(y+8,ev.name,17,'#ffe08a','bold').setX(w/2+30); else T(y+8,ev.emoji+' '+ev.name,17,'#ffe08a','bold');
+    { const d0=T(y+32,ev.desc,11,'#efe4f7'); if(hi){ d0.setX(w/2+30); d0.setWordWrapWidth(cw-90); } } T(y+74,(ev.id==='winter'?'❄️ Festival':'Ends in '+Events.daysLeft()+' day'+(Events.daysLeft()>1?'s':''))+'  ·  🍪 '+Events.cookies()+' Cookies',11,'#cfe9ff','bold');
     y+=106;
     // เป้า 3 ขั้น
     box(y,118,0x1a1222,0x4a4059); T(y+8,'Event goal · '+e.pts+' pts',13,'#ffffff','bold'); T(y+26,'Clear a stage or Delve node = 1 pt · full Boss Rush = 3 · Boss of the Week win = 2',10,'#a89cb6');
@@ -14154,7 +14170,7 @@ class Game extends Phaser.Scene {
     EVENT_SHOP.forEach((it,i)=>{ const n=e.buy[it.id]|0,owned=it.once&&(Save.data.titles||[]).includes('Cookie Collector'),left=owned?0:it.max-n,can=left>0&&Events.cookies()>=it.cost,yy=y+i*(rh+6),g=this.add.graphics();
       g.fillStyle(0x1a1222,.92).fillRoundedRect(cx,yy,cw,rh,10).lineStyle(1.5,can?0xffb347:0x4a4059,1).strokeRoundedRect(cx,yy,cw,rh,10); this.menu.add(g);
       this.menu.add(this.add.text(cx+12,yy+rh/2,it.emoji+' '+it.name+'  ('+left+' left)',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:left?'#ffffff':'#7d7088'}).setOrigin(0,.5));
-      this.menu.add(this.add.text(cx+cw-12,yy+rh/2,'🍪 '+it.cost,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:can?'#ffd08a':'#7d7088'}).setOrigin(1,.5));
+      { const ck=this.realTex?.('ic_ev_cookie'),pt=this.add.text(cx+cw-12,yy+rh/2,(ck?'':'🍪 ')+it.cost,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:can?'#ffd08a':'#7d7088'}).setOrigin(1,.5); this.menu.add(pt); if(ck)this.evIcon('ic_ev_cookie',pt.x-pt.width-11,yy+rh/2,18); }
       this._zone(cx,yy,cw,rh,()=>{ if(!can){ this.menuToast(left?'Need 🍪 '+it.cost+' Cookies — clear stages to earn them':'Sold out this week','#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
@@ -14467,7 +14483,7 @@ class Game extends Phaser.Scene {
       this._zone(x,y,s0,s0,()=>{this.menuScreen=t;this.buildMenuScreen();});this.tapZones[this.tapZones.length-1].tag='side_'+t; if(badge)this.drawBadgeDot(this.menu,x+s0-5,y+5); };
     // v7.9.63 ขวา 3 (ของรายวัน) · ซ้าย 2 (สะสม) ให้สมดุล
     this.lobbyStreakChip?.(side,top+ph+3); this.lobbyRubyReturn?.(); this.lobbyNotifyAsk?.();   /* v8.3.85 */
-    this.lobbyEventBtn?.(side,top+ph+28+2*62);   /* v8.3.86 🎪 ใต้ Codex/Mail */
+    this.lobbyEventBtn?.(side,top+ph+28+2*62); this.lobbyFestival?.();   /* v8.3.86 🎪 ใต้ Codex/Mail · v8.3.87 หิมะเทศกาล */
     const shortcuts=(x,rows)=>rows.filter(q=>featureOpen(q[2])).forEach(([em,lab,t,ik],i)=>sideBtn(x,top+ph+28+i*62,em,lab,t,ik,t==='gCodex'?false:this.hasTargetBadge(t)));
     shortcuts(w-side-54,[['📰','News','news','ic_side_news'],['🎁','Rewards','rewards','ic_side_daily']]);   // v8.0.71 เจ้าของ: Daily + Login + Awards รวมเป็นปุ่มเดียว
     shortcuts(side,[['📖','Codex','skills','ic_side_codex'],['📦','Mail','gearInbox',this.textures.exists('ic_side_mail')?'ic_side_mail':'ic_side_inbox']]);
@@ -17293,7 +17309,7 @@ class Game extends Phaser.Scene {
     const mc={id,sc,layer,i:-1,objs:[],tw:[],ev:[],done:false,ready:false,shotAt:0,t0:Date.now(),red:!(this.hubMotionAllowed?this.hubMotionAllowed():true)}; this._mc=mc;
     const veil=this.add.rectangle(0,0,W,H,0x07040b,1).setOrigin(0),lt=this.add.text(W/2,H/2,'✦ Loading story…\nTap to skip',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffd166',align:'center',lineSpacing:6}).setOrigin(.5).setAlpha(0);
     layer.add([veil,lt]); this.tweens.add({targets:lt,alpha:.85,duration:500,delay:700});
-    let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|vfx_cs61_|sb_|ss_|ssfx_|cf_|cfx_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
+    let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|cs106_|vfx_cs61_|sb_|ss_|ssfx_|cf_|cfx_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
     let to=null; const finish=seen=>{ if(mc.done)return;const owned=!owner||this.bossComicValid(owner);if(!owned)seen=false; mc.done=true; to&&to.remove(false); this.mcClearShot(mc); this._finishStoryCutscene=null; layer.removeAll(true); layer.setVisible(false); if(menuHid&&this.menu)this.menu.setVisible(true);
       const d=Save.data; if(seen){ (d.mcSeen||(d.mcSeen={}))[id]=1; if(id==='s00'||id==='s01'){ d.storyIntroSeen=true; (d.rubyStorybook||(d.rubyStorybook={}))[0]=3; (d.rubyStory||(d.rubyStory={}))[0]=1; } Save.save(); } else (this._mcFail||(this._mcFail={}))[id]=1;
       this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };

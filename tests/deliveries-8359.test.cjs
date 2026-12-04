@@ -6,7 +6,7 @@ for(const r of chk('audio_a27',24)){ const u=r.key.startsWith('vo_')?'assets/aud
 for(const r of chk('audio_a26',6))assert(s.includes("'assets/audio/sfx/a26/"+r.key+".mp3'"),r.key);
 for(const r of chk('cinestory101',40).concat(chk('cinestory102',48))){ const b=r.key.startsWith('cf_s0')||r.key.startsWith('cf_s11')||['cfx_ember_sparks','cfx_ice_glint','cfx_jar_pop'].includes(r.key)?'cinestory101':'cinestory102',u='assets/art/'+b+'/'+r.key+'.webp'; assert(fs.existsSync(u),u); assert(s.includes("'"+u+"'"),u); }
 chk('covers103',4); chk('mochi_garden97',4);
-assert(s.includes('|garden97|cinestory101|cinestory102)\\/'),'menu-lazy');
+assert(s.includes('|garden97|cinestory101|cinestory102|events107)\\/'),'menu-lazy');
 for(const k of ['s02','s03','s04','s05','s11','s12','s13','s14','s15','s16','s17'])assert(new RegExp('\\n  '+k+":\\{title:'[^']*',cineFull:true,scrollLayers:true,").test(s),'cinematic '+k);
 assert(s.includes("cap:'That night, the whole kingdom ate together — and every flavor was home.'"),'feast panel');
 assert(s.includes("vo:'vo_story_s00_2',")&&s.includes("this.voicePlay?.(vo,()=>this._mc===mc&&!mc.done&&cs.i===i,mc)"),'cinematic voice');

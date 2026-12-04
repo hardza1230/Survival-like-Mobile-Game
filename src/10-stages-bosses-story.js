@@ -965,7 +965,8 @@ const BOSS_MOTION_BEATS=[
 const BOSS_HUNGER_ROOT=[4,5,9],BOSS_FALL_TINT=0x8f86a3,BOSS_SPROUT_LINE='🌱 The flavor flows home to the Heart Seed. A new sprout wakes — someone remembers their name.',BOSS_ROOT_LINE='The root withers. Every flavor it swallowed runs home.';   // v8.3.84
 // v8.0.84 ใบ 61 (เจ้าของ): ฉากหลังล้มบอสจริง 3 ช็อต — Fall (ภาพทรุด + มงกุฎแตกที่จุด crown) · Freed (ความทรงจำเดิม + รูปจริงลอยขึ้น + คำสุดท้าย) · Onward (ทางเดินของบท + แสงรสชาติ + ไปไหนต่อ)
 function bossCutscene61(idx,story,beats){
-  const n=String(idx+1).padStart(2,'0'),fall='cs61_b'+n+'_fall',freed='cs61_b'+n+'_freed',on='cs61_ch'+(Math.floor(idx/5)+1)+'_onward',mem='cs_boss_'+String(idx).padStart(2,'0')+'_memory';
+  const n=String(idx+1).padStart(2,'0'),A=k=>typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES[k],f106='cs106_b'+n+'_fall',s106='cs106_ch'+(Math.floor(idx/5)+1)+'_sprout',new106=A(f106),   /* v8.3.87 ใบ 106 */
+    fall=new106?f106:'cs61_b'+n+'_fall',freed='cs61_b'+n+'_freed',on=A(s106)?s106:'cs61_ch'+(Math.floor(idx/5)+1)+'_onward',mem='cs_boss_'+String(idx).padStart(2,'0')+'_memory';
   if(typeof ASSET_IMAGES==='undefined'||![fall,freed,on,mem].every(k=>ASSET_IMAGES[k])||typeof ASSET_FX==='undefined'||!ASSET_FX.vfx_cs61_crown_shatter||!ASSET_FX.vfx_cs61_flavor_return)return null;
   const col=(typeof BOSS_SHOT!=='undefined'&&BOSS_SHOT[idx]?.c)||0x9265cf,cr=CS61_CROWN[idx]||[.5,.35],nx=typeof STAGES!=='undefined'&&STAGES[idx+1],nl=nx?'C'+((nx.chapter|0)+1)+'-'+(nx.chapterStage||((idx+1)%5+1))+' · '+nx.name:'';
   const why=idx===14?'The First Tree waits. The Crown must come off.':((typeof STAGE_EPILOGUE!=='undefined'&&STAGE_EPILOGUE[idx]?.why)||story.goal),where=nl?why+'\nNext: '+nl:why;
@@ -973,7 +974,7 @@ function bossCutscene61(idx,story,beats){
      ช็อต Fall ซ้ำ 2 ครั้ง (บอสใส่มงกุฎดูยังไม่แพ้ และเอฟเฟกต์มงกุฎแตกถูกปิดตั้งแต่ v8.0.90) → Fall 1 ช็อต หรี่สี+สั่น แล้วไปภาพความทรงจำ
      บอสที่เป็นรากของ Hunger (C1-5, C2-1, C2-5) = รากถูกตัด รสที่กลืนไว้ไหลกลับ (ไม่ใช่ 'ได้รับอิสรภาพ') · ช็อตจบ = รสคืนเมล็ด → แตกหน่อ (canon)
      C3-5 = 2 ช็อตแล้วต่อคอมิกตอนจบ s16 (ไม่เล่าเรื่องถอดมงกุฎซ้ำ) */
-  const root=BOSS_HUNGER_ROOT.includes(idx),last=idx===14,fallSh={bg:[fall],fit:'portrait',zoom:[1.06,1],tint:BOSS_FALL_TINT,ms:2600,shake:[300,450,.006],cap:(root?'🥀 ':'👑 ')+story.title+'\n'+beats[0],L:[]},pastSh={bg:[mem],zoom:[1,1.06],ms:2700,cap:beats[1],L:[]};
+  const root=BOSS_HUNGER_ROOT.includes(idx),last=idx===14,fallSh={bg:[fall],fit:'portrait',zoom:[1.06,1],...(new106?{}:{tint:BOSS_FALL_TINT}),ms:2600,shake:[300,450,.006],cap:(root?'🥀 ':'👑 ')+story.title+'\n'+beats[0],L:[]},pastSh={bg:[mem],zoom:[1,1.06],ms:2700,cap:beats[1],L:[]};
   if(last)return{title:story.title,tag:'The First Planter falls',boss:true,noTitle:true,fast:true,v61:true,mote:'spark',shots:[fallSh,pastSh]};
   const home=BOSS_SPROUT_LINE+'\n'+why,onCap=nl&&(home.length+nl.length)<150?home+'\nNext: '+nl:home;
   return{title:story.title,tag:root?'A root of the Hunger is cut':'A memory released after the battle',boss:true,noTitle:true,fast:true,v61:true,mote:idx===3?'snow':idx===2||idx===4?'ember':'spark',shots:[
