@@ -2102,9 +2102,30 @@
     return d; }
   /* v8.3.54 ท่าช่วยของตัวช่วย · โผล่เป็นวงหน้าฮีโร่ (emoji + ชื่อ) ข้างตัวนำ แล้วใช้ท่าฉบับย่อ 40% · แรงขึ้นตามเลเวลฮีโร่ตัวช่วย */
   /* v8.3.63 เจ้าของ: ตัวช่วยกระโดดเข้ามา (ฝุ่นที่เท้า) → แถบ cut-in เฉียงล่างจอ (สโลว์สั้น ๆ) → ร่าย ~1 วิ → ปล่อยหน้าตา Unique ที่เลือก (แรง 40% เท่าเดิม) → กระโดดออก */
-  supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return;
-    let near=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e.hp>0&&Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y)<=kit.r)near++; }); if(!near&&!kit.heal){ this._supT=SUPPORT_CD-3; return; }
-    if(this._supBusy)return; this._supBusy=true; const uq=Save.supportUq?.(id)||{name:kit.name,em:'✦',style:'rain'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
+  /* v8.3.88 เจ้าของ: กดเรียกตัวช่วยเอง · เกจ = เวลา + ฆ่าเร่ง (ธนาคารวินาทีจากการฆ่า ระบายได้ไม่เกิน dt ต่อเฟรม = เร็วสุด 2 เท่า) */
+  supportNeed(){ return SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1); }
+  supportReady(){ return !!this._supId&&!this._supBusy&&(this._supT||0)>=this.supportNeed(); }
+  supportChargeTick(dt){ const need=this.supportNeed(),t=this._supT||0; if(t>=need){ this._supT=need; return; } const kb=Math.min(this._supKb||0,dt); this._supKb=(this._supKb||0)-kb; this._supT=Math.min(need,t+dt+kb); if(this._supT>=need)this.supportReadyCue?.(); }
+  supportKillCharge(){ if(!this._supId||this._inTutorial||typeof SUPPORT_MANUAL==='undefined'||!SUPPORT_MANUAL)return; if((this._supT||0)>=this.supportNeed())return; this._supKb=Math.min(SUPPORT_CD,(this._supKb||0)+SUPPORT_KILL_SEC); }
+  supportReadyCue(){ const b=this.supBtn; if(!b||!b.visible||!this.tweens)return; const k=this.ctrlScale?.()||1; this.tweens.add({targets:[b,this.supIcon].filter(Boolean),scale:{from:1.18,to:1},duration:320,ease:'Back.out'}); }
+  supportCallTap(){ if(this.state!=='play'||!this._supId||this._inTutorial)return; if(!this.supportReady()){ Sfx.error?.(); return; }
+    const ok=this.supportAssist(); if(ok===false)return; this._supT=0; this._supKb=0; const b=this.supBtn; if(b&&this.tweens)this.tweens.add({targets:[b,this.supIcon].filter(Boolean),scale:{from:.86,to:1},duration:180,ease:'Quad.out'}); }
+  supportHudTick(){ const b=this.supBtn; if(!b)return; const hud=!!(this.dashBtn&&this.dashBtn.visible),on=!!(SUPPORT_MANUAL&&this._supId&&!this._inTutorial&&hud);
+    if(on&&this._supIconId!==this._supId){ this._supIconId=this._supId; this.supIcon?.destroy(); const id=this._supId,bk='sup100_badge_'+id,r=b.radius||30;
+      this.supIcon=this.textures.exists(bk)?this.add.image(b.x,b.y,bk).setDisplaySize(r*1.5,r*1.5):this.add.text(b.x,b.y,(CHARACTERS[id]&&CHARACTERS[id].emoji)||'🤝',{fontSize:Math.round(r*.8)+'px'}).setOrigin(.5);
+      this.supIcon.setScrollFactor(1).setDepth(51); this.camUI?.(this.supIcon); this.supIcon.setPosition(b.x,b.y); this._supIconSize=r; }
+    const rd=on&&this.supportReady(),need=this.supportNeed(),f=on?Phaser.Math.Clamp((this._supT||0)/need,0,1):0;
+    if(b.visible!==on){ b.setVisible(on); this.supRing?.setVisible(on); } this.supIcon?.setVisible(on); this.supHint?.setVisible(rd);
+    if(!on){ this.supRing?.clear(); if(this.supRing)this.supRing._sk=NaN; return; }
+    if(this.supIcon&&(this.supIcon.x!==b.x||this.supIcon.y!==b.y)){ this.supIcon.setPosition(b.x,b.y); if(this.supIcon.type==='Image')this.supIcon.setDisplaySize(b.radius*1.5,b.radius*1.5); }
+    this.supIcon?.setAlpha(rd?1:.45); this.supHint?.setPosition(b.x,b.y+b.radius*.62);
+    const g=this.supRing,sk=rd?(121+((this.time?.now||0)/120|0)%8):Math.round(f*120); if(!g||(g._sk===sk&&g._sx===b.x&&g._sy===b.y&&g._sr===b.radius))return; g._sk=sk;g._sx=b.x;g._sy=b.y;g._sr=b.radius; g.clear();
+    b.setFillStyle(0x6fdc9e,rd?.30:.10);
+    if(rd){ const p=.55+.45*Math.sin((this.time?.now||0)/160); g.lineStyle(3.5,0x9dffcf,.55+.4*p).strokeCircle(b.x,b.y,b.radius+3); }
+    else if(f>0){ g.lineStyle(3.5,0x6fdc9e,.95).beginPath().arc(b.x,b.y,b.radius+3,-Math.PI/2,-Math.PI/2+Math.PI*2*f).strokePath(); } }
+  supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return false;
+    let near=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e.hp>0&&Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y)<=kit.r)near++; }); if(!near&&!kit.heal){ if(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL){ Sfx.error?.(); this.popDmg?.('No enemies nearby',P.x,P.y-60,false); } else this._supT=SUPPORT_CD-3; return false; }
+    if(this._supBusy)return false; this._supBusy=true; const uq=Save.supportUq?.(id)||{name:kit.name,em:'✦',style:'rain'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
     const alive=()=>this.state==='play'&&P.active&&this._supId===id,objs=[],done=()=>{ this._supBusy=false; objs.forEach(o=>o?.active&&o.destroy()); };
     const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
     if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); } const base=sp.scaleY; sp.setDepth(gy+2);

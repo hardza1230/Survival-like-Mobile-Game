@@ -56,13 +56,13 @@
     { const sy=fy+buttonH/2+28,sw=Math.min(bw,320),sh=34,F='NunitoUI, sans-serif',SO=typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON;
       if(!SO)this.menu.add(this.add.text(w/2,fy+buttonH/2+13,'Tap a hero to preview',{fontFamily:F,fontSize:Math.max(10,24*p)+'px',color:'#cbb6d1'}).setOrigin(.5));
       else if(!Save.supportOpen())this.menu.add(this.add.text(w/2,sy,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#b7abc9'}).setOrigin(.5));
-      else if(chosen||!SUPPORT_KIT[id]||!owned){ const su=Save.supportHero(Save.data.character),kt=su&&SUPPORT_KIT[su]; this.menu.add(this.add.text(w/2,sy,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+(Save.supportUq?.(su)?.name||kt.name)+' every '+SUPPORT_CD+'s · '+kt.bonus:'🤝 Tap another hero to pick a Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5)); }
+      else if(chosen||!SUPPORT_KIT[id]||!owned){ const su=Save.supportHero(Save.data.character),kt=su&&SUPPORT_KIT[su]; this.menu.add(this.add.text(w/2,sy,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+(Save.supportUq?.(su)?.name||kt.name)+' · tap to call ('+SUPPORT_CD+'s charge) · '+kt.bonus:'🤝 Tap another hero to pick a Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5)); }
       else { const on=Save.data.support===id,kt=SUPPORT_KIT[id],g=this.add.graphics(); g.fillStyle(on?0x2f6b4c:0x1d3a2c,.96).fillRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); g.lineStyle(2,0x6fdc9e,on?1:.75).strokeRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); this.menu.add(g);
         const t=this.add.text(w/2,sy,on?'✓ Support: '+c.name+' (tap to remove)':'🤝 Set '+c.name+' as Support',{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:'#eafff4'}).setOrigin(.5); if(t.width>sw-16)t.setScale((sw-16)/t.width); this.menu.add(t);
         { const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[id])||[],cur=Save.supportUq?.(id);   /* v8.3.63 เจ้าของ: เลือกแบบ Unique ที่ตัวช่วยจะปล่อย */
           if(L.length>1){ const cy2=sy+sh/2+20,cw2=Math.min(110,(sw-(L.length-1)*6)/L.length),x02=w/2-(cw2*L.length+6*(L.length-1))/2; L.forEach((u,k)=>{ const x=x02+k*(cw2+6),sel=cur&&cur.id===u.id,gg=this.add.graphics(); gg.fillStyle(sel?0x2f6b4c:0x241a2e,1).fillRoundedRect(x,cy2-12,cw2,24,12); gg.lineStyle(1.5,sel?0x9dffcf:0x5b4f6b,1).strokeRoundedRect(x,cy2-12,cw2,24,12); this.menu.add(gg); const t2=this.add.text(x+cw2/2,cy2,u.em+' '+u.name,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:sel?'#eafff4':'#cbb6d1'}).setOrigin(.5); if(t2.width>cw2-8)t2.setScale((cw2-8)/t2.width); this.menu.add(t2); this._zone(x,cy2-12,cw2,24,()=>{ (Save.data.supportUq||(Save.data.supportUq={}))[id]=u.id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z2=this.tapZones[this.tapZones.length-1]; if(z2)z2.tag='hero_support_uq_'+u.id; });
-            this.menu.add(this.add.text(w/2,cy2+22,'Support Unique every '+SUPPORT_CD+'s · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
-          else this.menu.add(this.add.text(w/2,sy+sh/2+11,(cur?cur.em+' '+cur.name:kt.name)+' every '+SUPPORT_CD+'s · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
+            this.menu.add(this.add.text(w/2,cy2+22,'Tap to call · charges in '+SUPPORT_CD+'s (faster with KOs) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
+          else this.menu.add(this.add.text(w/2,sy+sh/2+11,(cur?cur.em+' '+cur.name:kt.name)+' · tap to call ('+SUPPORT_CD+'s charge) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
         this._zone(w/2-sw/2,sy-sh/2,sw,sh,()=>{ Save.data.support=on?null:id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='hero_support'; } }
     this.menu.setVisible(true);
   }
@@ -1579,7 +1579,7 @@
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
     if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
-    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } }
+    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)

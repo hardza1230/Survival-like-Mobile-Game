@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.87**. Next release:8.3.88. Fetch the deploy branch before new work.
+Current release: **8.3.88**. Next release:8.3.89. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.87 — Art 106 + 107: crownless boss falls, sprout scenes, event icons** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.88 — Tap to call your Support hero** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด

@@ -456,6 +456,7 @@ class Game extends Phaser.Scene {
       if(this.sesRunePointerDown?.(p))return;
       if(this.flickerBtn?.visible&&Math.abs(p.x-this.flickerBtn.x)<=this.flickerBtn.width/2&&Math.abs(p.y-this.flickerBtn.y)<=this.flickerBtn.height/2){this.toggleCocoaFlicker();return;}
       if(this.uniqueBtn && this.uniqueBtn.visible && this.dist(p.x,p.y,this.uniqueBtn.x,this.uniqueBtn.y)<this.uniqueBtn.radius+8){ if(this.isTitanHold?.()){ if(this.uniqueCd<=0&&!this._titanHold)this._titanHold={id:p.id}; return; } if(this.isSniperUnique()||this.isBlastUnique()||this.mintChargeKind()||this.isYuzuCommand?.()){ if(this.uniqueCd<=0)this.startSnipeCharge(p); return; } this.useCharacterSkill(); return; }
+      if(this.supBtn&&this.supBtn.visible&&this.dist(p.x,p.y,this.supBtn.x,this.supBtn.y)<this.supBtn.radius+8){ this.supportCallTap?.(); return; }   // v8.3.88 ปุ่มเรียกตัวช่วย
       // กดปุ่ม Dash เฉพาะในขอบเขตปุ่ม (มุมขวาล่าง)
       if(this.dashBtn && this.dashBtn.visible && this.dist(p.x,p.y,this.dashBtn.x,this.dashBtn.y)<this.dashBtn.radius+8){ this.mxDash?.();if(this.state==='play')this.dashPress?.();this.doDash(); return; }   // v8.0.17 ปุ่มยุบตอนกด
 
@@ -494,7 +495,7 @@ class Game extends Phaser.Scene {
     if(len>max){ const k=(len-max)/len; j.bx+=dx*k; j.by+=dy*k; dx=p.x-j.bx; dy=p.y-j.by; len=max; this.joyBase.setPosition(j.bx,j.by); }
     const m=len<=dead?0:Math.min(1,(len-dead)/(full-dead)); j.dx=len?dx/len*m:0; j.dy=len?dy/len*m:0; this.joyKnob.setPosition(j.bx+dx,j.by+dy); }
   joyEnd(){ const j=this.joy; j.active=false; j.id=-1; j.dx=0; j.dy=0; this.joyBase.setVisible(false); this.joyKnob.setVisible(false); }
-  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;const mid=(this.W||390)/2;if(this._actionPointers?.has(p.id)||(Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid))return true; if(this.sesRuneHit?.(p))return true;const near=(b,r)=>b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<r; return near(this.uniqueBtn,(this.uniqueBtn?.radius||0)+8)||near(this.dashBtn,(this.dashBtn?.radius||0)+8)||!!(this.flickerBtn?.visible&&Math.abs(p.x-this.flickerBtn.x)<=this.flickerBtn.width/2&&Math.abs(p.y-this.flickerBtn.y)<=this.flickerBtn.height/2); }
+  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;const mid=(this.W||390)/2;if(this._actionPointers?.has(p.id)||(Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid))return true; if(this.sesRuneHit?.(p))return true;const near=(b,r)=>b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<r; return near(this.uniqueBtn,(this.uniqueBtn?.radius||0)+8)||near(this.supBtn,(this.supBtn?.radius||0)+8)||near(this.dashBtn,(this.dashBtn?.radius||0)+8)||!!(this.flickerBtn?.visible&&Math.abs(p.x-this.flickerBtn.x)<=this.flickerBtn.width/2&&Math.abs(p.y-this.flickerBtn.y)<=this.flickerBtn.height/2); }
   // v7.0 KEYBOARD (เล่นบนเบราว์เซอร์คอม): WASD/ลูกศร=เดิน · Space/Shift=Dash · E/J (กดค้าง)=Unique · F=Flicker · Esc/P=หยุด · 1-4=เลือกการ์ด
   setupKeyboard(){ const kb=this.input.keyboard; if(!kb)return; this._kbKeys=kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT',false);
     const fake=(type,btn,id)=>{ if(!btn)return; this.input.emit(type,{x:btn.x*RENDER_DPR,y:btn.y*RENDER_DPR,id}); };
@@ -507,6 +508,7 @@ class Game extends Phaser.Scene {
       if(this.state!=='play')return;
       if(k==='Space'||k==='ShiftLeft'||k==='ShiftRight'){ if(this.dashBtn&&this.dashBtn.visible)this.mxDash?.();this.doDash(); return; }
       if(k==='KeyE'||k==='KeyJ'){ if(this.uniqueBtn&&this.uniqueBtn.visible){ this._kbUnique=true; fake('pointerdown',this.uniqueBtn,-77); } return; }
+      if(k==='KeyQ'){ if(this.supBtn&&this.supBtn.visible)this.supportCallTap?.(); return; }   // v8.3.88 PC: Q = เรียกตัวช่วย
       if(k==='KeyF'){ if(this.flickerBtn&&this.flickerBtn.visible)this.toggleCocoaFlicker(); return; } });
     kb.on('keyup',ev=>{ const k=ev.code; if((k==='KeyE'||k==='KeyJ')&&this._kbUnique){ this._kbUnique=false; fake('pointerup',this.uniqueBtn,-77); } });
     if(kb.addCapture)kb.addCapture('SPACE,UP,DOWN,LEFT,RIGHT'); }
@@ -1082,6 +1084,10 @@ class Game extends Phaser.Scene {
     this.uniqueHint=this.add.text(ubX,ubY+19,'TAP',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff',align:'center'}).setOrigin(.5).setScrollFactor(1).setDepth(53);
     this.flickerBtn=this.add.rectangle(ubX-86,ubY,62,46,0x33243f,.92).setScrollFactor(1).setDepth(50).setStrokeStyle(2,0x9d83bd,.8);
     this.flickerTxt=this.add.text(ubX-86,ubY,'Flicker\nOFF',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#dbc9ee',align:'center'}).setOrigin(.5).setScrollFactor(1).setDepth(51);
+    /* v8.3.88 เจ้าของ: ปุ่มเรียกตัวช่วย (ซ้ายปุ่ม Dash) · กดเองอย่างเดียว */
+    this.supBtn=this.add.circle(dbX-80,dbY,30,0x6fdc9e,0.10).setScrollFactor(1).setDepth(50).setStrokeStyle(2.5,0x6fdc9e,.85).setVisible(false);
+    this.supRing=this.add.graphics().setScrollFactor(1).setDepth(52);
+    this.supHint=this.add.text(dbX-80,dbY+19,'TAP',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff',stroke:'#0e2a1c',strokeThickness:3,align:'center'}).setOrigin(.5).setScrollFactor(1).setDepth(53).setVisible(false); this.supIcon=null; this._supIconId=null;
     this.refreshUniqueSkillUI();this.layoutControls();
 
     // top bars: HP + XP (โค้งมน วาดด้วย graphics)
@@ -1139,7 +1145,7 @@ class Game extends Phaser.Scene {
     this.pOverLv=this.add.text(0,0,'1',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe27a',stroke:'#2a1830',strokeThickness:3}).setOrigin(0.5,0.5).setScrollFactor(1).setDepth(82); this.camUI(this.pOverLv);
     this.pOverHp=this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:'#ffffff',stroke:'#2a1830',strokeThickness:3}).setOrigin(0.5,0.5).setScrollFactor(1).setDepth(83); this.camUI(this.pOverHp);
     this.hudArtC=this.add.container(0,0).setScrollFactor(1).setDepth(50.5); this.hudBtnC=this.add.container(0,0).setScrollFactor(1).setDepth(58.5); this._hudL=null; this._hudBtns=null; this._hudArt=false; this._hudArtChk=0; this.hudLiqG=null; this.hudBossLiqG=null; this._menuScrollbar=null; this._shellG=null;   /* v8.2.1 owner 🐞: these live on the scene object and survived scene.restart → after a lost run the HUD art was drawn into the destroyed containers of the old run (top panel, buttons, icons gone) */   // v8.0.10 ใบ 47 อาร์ต HUD
-    this.hudList=[this.hudArtC,this.hudBtnC,this.controlBase,this.uniqueHint,this.flickerBtn,this.flickerTxt,this.dashBtn,this.dashTxt,this.dashRing,this.uniqueBtn,this.uniqueTxt,this.uniqueRing,this.barG,this.hpIcon,this.xpIcon,this.timeTxt,this.killTxt,this.statTxt,this.runSugarTxt,this.lvlTxt,this.stageTxt,this.pipG,this.replayProgressFrame,this.replayProgressFill,this.waveObjTxt,this.waveObjBg,this.waveObjBar,this.pauseBtn,this.pauseTxt,this.speedBtn,this.speedTxt,this.pOverG,this.pOverLv,this.pOverHp,this.muteBtn,this.muteTxt];
+    this.hudList=[this.hudArtC,this.hudBtnC,this.controlBase,this.uniqueHint,this.flickerBtn,this.flickerTxt,this.dashBtn,this.dashTxt,this.dashRing,this.uniqueBtn,this.uniqueTxt,this.uniqueRing,this.supBtn,this.supRing,this.supHint,this.barG,this.hpIcon,this.xpIcon,this.timeTxt,this.killTxt,this.statTxt,this.runSugarTxt,this.lvlTxt,this.stageTxt,this.pipG,this.replayProgressFrame,this.replayProgressFill,this.waveObjTxt,this.waveObjBg,this.waveObjBar,this.pauseBtn,this.pauseTxt,this.speedBtn,this.speedTxt,this.pOverG,this.pOverLv,this.pOverHp,this.muteBtn,this.muteTxt];
     this.sesRuneCreateControls();
     this.objectiveArrow=this.add.text(w/2,pad+184,'➤',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'32px',color:'#ffef7a',stroke:'#3b2148',strokeThickness:5}).setOrigin(0.5).setScrollFactor(1).setDepth(69);
     this.objectiveDist=this.add.text(w/2,pad+210,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#fff4b0',stroke:'#27172f',strokeThickness:3}).setOrigin(0.5).setScrollFactor(1).setDepth(69);
@@ -1426,6 +1432,7 @@ class Game extends Phaser.Scene {
     this.uniqueBtn.setPosition(x,uy).setRadius(r); this.uniqueTxt.setPosition(x,uy-6*k).setScale(k);
     this.uniqueHint?.setPosition(x,uy+19*k).setScale(k);
     const fx=x+(st.ctrlLeft?1:-1)*(r+12*k+31*k);
+    if(this.supBtn){ const sr=30*k,sx=x+(st.ctrlLeft?1:-1)*(r+sr+16*k); this.supBtn.setPosition(sx,dy).setRadius(sr); this.supHint?.setScale(k); }
     this.sesRuneLayout?.();this.flickerBtn?.setPosition(fx,uy).setSize(62*k,46*k);this.flickerTxt?.setPosition(fx,uy).setScale(k);this.drawCombatControlBase?.(); }
   drawDashRing(){
     const g=this.dashRing; if(!g)return; const b=this.dashBtn; if(!b||!b.visible){ g.clear(); g._sk=NaN; this._dpTxt&&this._dpTxt.setVisible(false); return; }

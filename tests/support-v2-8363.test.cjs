@@ -5,5 +5,5 @@ for(const h of ['momo','mint','cocoa','taro','yuzu','sesame'])assert(new RegExp(
 assert(s.includes('  supportUq(id){')&&s.includes('  supportCutin(id,uq,col){')&&s.includes('  supportRelease(id,kit,uq,ax,ay){'),'pieces');
 assert(s.includes('mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1))'),'same power');
 assert(s.includes("z2.tag='hero_support_uq_'+u.id")&&s.includes('(Save.data.supportUq||(Save.data.supportUq={}))[id]=u.id'),'picker on Heroes');
-assert(s.includes("if(this._supBusy)return; this._supBusy=true;"),'one assist at a time');
+assert(s.includes("if(this._supBusy)return false; this._supBusy=true;"),'one assist at a time');
 console.log('support v2 ok');

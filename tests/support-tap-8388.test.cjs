@@ -1,0 +1,20 @@
+// v8.3.88 owner: Support is called by tapping its button (no auto) · gauge = 25 s + KOs speed it up (max 2x) · button left of Dash
+const assert=require('node:assert/strict'),fs=require('node:fs');const s=fs.readFileSync('game.js','utf8');
+assert(s.includes('const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;'),'owner numbers');
+const vm=require('node:vm');
+const src=s.slice(s.indexOf('  supportNeed(){'),s.indexOf('  supportReadyCue(){'));
+const T=vm.runInNewContext('(class{'+src+'})',{SUPPORT_CD:25,SUPPORT_KILL_SEC:.15,SUPPORT_MANUAL:true});
+const t=new T(); t._supId='mint'; t._supT=0;
+for(let i=0;i<240;i++)t.supportChargeTick(.1); assert(Math.abs(t._supT-24)<1e-6,'time only: 24 s after 24 s');
+t._supT=0; for(let i=0;i<500;i++)t.supportKillCharge(); assert.equal(t._supKb,25,'kill bank capped');
+for(let i=0;i<125;i++)t.supportChargeTick(.1); assert(t._supT>=25-1e-6&&t.supportReady(),'KOs make it at most 2x faster (12.5 s)');
+t._supT=0;t._supKb=0; for(let i=0;i<124;i++)t.supportChargeTick(.1); for(let i=0;i<60;i++)t.supportKillCharge(); for(let i=0;i<126;i++)t.supportChargeTick(.1); assert(t.supportReady(),'fills');
+const before=t._supKb; t.supportKillCharge(); assert.equal(t._supKb,before,'no banking while full');
+t._delveShrine='overdrive'; assert.equal(t.supportNeed(),15,'overdrive shrine -40%');
+t._supBusy=true; assert(!t.supportReady(),'not while casting');
+assert(s.includes("if(this.supBtn&&this.supBtn.visible&&this.dist(p.x,p.y,this.supBtn.x,this.supBtn.y)<this.supBtn.radius+8){ this.supportCallTap?.(); return; }"),'tap handler');
+assert(s.includes("near(this.supBtn,(this.supBtn?.radius||0)+8)"),'button blocks joystick');
+assert(s.includes("const ok=this.supportAssist(); if(ok===false)return; this._supT=0;"),'charge kept when no target');
+assert(s.includes("sx=x+(st.ctrlLeft?1:-1)*(r+sr+16*k); this.supBtn.setPosition(sx,dy)"),'left of Dash (mirrored for left-hand)');
+assert(s.includes("this.supportKillCharge?.();"),'KO hook');
+console.log('support tap ok');

@@ -4,14 +4,14 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **4 ธันวาคม 2026 · โค้ดเกม v8.3.87** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **5 ธันวาคม 2026 · โค้ดเกม v8.3.88** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
 ## สิ่งที่มีในเกมปัจจุบัน
 
 - **Story 3 Chapter รวม 15 ด่าน** (Rise from Below → The Ferment Garden → Throne of the First Seed) · บทเปิดและฉากเนื้อเรื่องแบบ Full-screen Painted Cinematic พร้อมเสียงพากย์ Ruby · ระบบต่อสู้ต่อเนื่อง (`_v83Run`): ทุกเวฟสุ่ม **Combat Situations** จากกองเดียว 46 ใบ (`SIT_POOL` · 5 เทียร์แบบไอเทม Common/Rare/Epic/Legend/Mythic 60/25/10/4/1 · ท่าประจำด่าน ×2 · v8.3.83) + การ์ดพรีวิวก่อนเริ่ม + วัตถุ **Side Mission** ในแมพให้เดินชนเพื่อเปิดภารกิจเสริม (รวมเตาประกอบ **Grandma’s Golem** แบบ Metamorph) · มินิบอส (Crossroads) · บอส 3 เฟสพร้อมกลไกเตะของสวนกลับและ Boss Twist (Ch2–3)
-- **6 ฮีโร่ + ระบบตัวช่วย (Support):** Strawberry/Momo · Mint · Cocoa · Taro · Yuzu · Sesame (เปิดครบทุกตัวตั้งแต่เริ่ม พร้อมป้ายสไตล์และความยาก) คนละ 3 Build Path + Unique + Talent ราย Build · หลังผ่าน C1-2 เลือก **Support Hero** ได้ 1 ตัว (+5% โบนัสติดตัว และกระโดดลงมาช่วยร่าย Unique ทุก 25 วินาที) · สกินและแฟชั่นเคลื่อนไหวใน Wardrobe
+- **6 ฮีโร่ + ระบบตัวช่วย (Support):** Strawberry/Momo · Mint · Cocoa · Taro · Yuzu · Sesame (เปิดครบทุกตัวตั้งแต่เริ่ม พร้อมป้ายสไตล์และความยาก) คนละ 3 Build Path + Unique + Talent ราย Build · หลังผ่าน C1-2 เลือก **Support Hero** ได้ 1 ตัว (+5% โบนัสติดตัว · **กดปุ่มเรียกเอง** ซ้ายปุ่ม Dash: เกจเต็มใน 25 วิ ฆ่าศัตรูเร่งได้ถึง 2 เท่า แล้วกระโดดลงมาร่าย Unique · v8.3.88) · สกินและแฟชั่นเคลื่อนไหวใน Wardrobe
 - **ภารกิจและกิจกรรมในสนาม:** ภารกิจกว่า 23 แบบใน `WAVE_OBJECTIVES` (เช่น Hunger Crack, Escort the Wisp, Clear the Fog, Lure the Crown Root, Grandma’s Pot, Frozen Pantry, Vault Altar) · Pact Relics · Mission Atlas
 - **Endgame:** Mochi Delve (Recipe Maps · บอสดุขึ้นตามความลึก) · Rift · Pinnacle Boss · ยิ่งลึกยิ่งยาก ยิ่งได้ของดี (Boss Rush ซ่อนไว้)
   - **Delve v8.3.81:** Combat Situation ตามหลอด Hunger 20/45/70% (Floor 10+ Mythic ×2) · Boss Twist · Gold Wave 5%/node · 🔥 Streak เคลียร์ติดกัน +15%/ขั้น สูงสุด 5 (ตาย/ออก = 0) · Risk 💨 Frenzy / 👥 Twin Elites / 💔 Glass Cannon · ⛩️ Shrine เลือก 1 ใน 3 ทุก node · node พิเศษ 🔷 Glaze Vein / ⚔️ Boss Gauntlet / 🌫️ Deep Delirium / 🎰 Golden Vault · ✦ Pinnacle Guardian ทุก 5 ชั้น + เหรียญ 🏅
