@@ -695,7 +695,7 @@
     this._weaveTour='hub'; this.exitStage(); this.menuScreen='hub'; this.buildMenuScreen();   // v7.9.45 เจ้าของ: เดิมวาปเข้าหน้า Weave ตรง ๆ แล้ววาปไปหน้าเลือกด่าน → พาเดินจาก Hub ทีละปุ่มแทน
     this.menuToast&&this.menuToast('🍓 Let’s power up! Follow the glowing buttons','#ffe08a');
   }
-  showBanner(title,sub,ms){
+  showBanner(title,sub,ms){ this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
     if(!this.bannerT||!this.bannerS)return;   // กันเรียกตอนยังNone HUD (เช่นจากหน้าเมนู) → ไม่ให้ crash
     { const rb=this._ruby?this._ruby.bottom+34:0; this.bannerT.y=Math.max(this.H*0.30,rb); this.bannerS.y=this.bannerT.y+this.H*0.06; }   // v7.9.60 ไม่ทับกรอบ Ruby
     /* v8.2.40 เจ้าของ: คำอธิบายยาวกลางจอบังสนามตอนเล่น → ระหว่างเล่น ชื่อกลางจอ ~1 วิ · คำอธิบายบรรทัดเดียวใต้แถบภารกิจ ~3 วิ */

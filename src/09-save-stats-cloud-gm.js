@@ -398,7 +398,7 @@ const Stats={
     if(result==='win'&&g&&g.character&&!g._inTutorial&&typeof Save!=='undefined'&&Save.data){ const hw=Save.data.heroWins||(Save.data.heroWins={}),r=hw[g.character]||(hw[g.character]={wins:0,builds:{}}); r.wins=(r.wins||0)+1; const pth=g.basicAttack&&g.basicAttack.path; if(pth)r.builds[pth]=1; if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; }   /* v8.3.90 ตัวช่วยไม่มี Build แล้ว (บัพ) → นับแค่ชนะ */ const sc=Save.data.secrets||(Save.data.secrets={}); if((g.gameSpeed||1)>=4)sc.x4=1; const pl=g.player; if(pl&&pl.maxhp>0&&pl.hp>0&&pl.hp/pl.maxhp<=.05)sc.close=1; }   // v8.0.23 Awards: ชนะด้วยฮีโร่/Build
     try{ const by=g._dmgBy||{},top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0]||null;
       c.result=result; if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d; c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
-      c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top;
+      c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top; if(result==='quit')c.ui=quitContext(g);
       try{ const tot=Object.values(by).reduce((x,y)=>x+y,0)||1; c.dmg=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,5).map(k=>k+' '+Math.round(100*by[k]/tot)+'%').join(', '); c.maxhp=Math.round((g.player&&g.player.maxhp)||0); c.pwEnd=typeof heroPower==='function'?heroPower(c.hero,g.basicAttack):null; }catch(e){}
       try{ c.mx=g.mxSummary?.(); }catch(e){}
       const a=this.load(); a.push(c); this.saveAll(a); try{ Tele.enqueue(c,this.stageLab(c.stage)); }catch(e){} try{ Cloud.queueStats(); }catch(e){} }catch(e){} },
@@ -421,13 +421,17 @@ const Stats={
     try{ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>true,()=>fb()); }catch(e){} return Promise.resolve(fb()); }
 };
 /* v7.8.44 ช่วงที่ 1: ส่งสถิติจบด่านขึ้น Supabase (ตาราง run_stats · เพิ่มได้อย่างเดียว อ่านไม่ได้) · เปิดเองใน Settings (ค่าเริ่มต้นปิด) · ไม่มีข้อมูลระบุตัวตน มีแค่รหัสสุ่มประจำเครื่อง · คิวในเครื่องไว้ส่งทีหลังถ้าออฟไลน์ */
+/* v8.3.96 เจ้าของ (User Journey ②): ผู้ทดสอบกด Quit ใน 4–15 วิแรก → เก็บว่าตอนกดออกจอมีอะไรอยู่ (ไม่ระบุตัวตน · ไปกับแถว quit เดิม) */
+function quitContext(g){ try{ const P=g.player,o=g.waveObjective,b=g._lastBanner,now=g.elapsed||0;
+  return { sec:Math.round(now), move:g._firstMoveAt!=null?Math.round(g._firstMoveAt*10)/10:null, banner:b&&now-b.at<6?b.t:null, ruby:!!(g._rubyTalk||g._ruby?.visible), deal:!!g._dealL,
+    mission:o?.type||null, wave:g.waveIndex|0, mode:g.mode||null, hp:P&&P.maxhp?Math.round(100*P.hp/P.maxhp):null, foes:g.enemies?.countActive?.(true)||0, fps:Math.round(g.game?.loop?.actualFps||0), speed:g.gameSpeed||1 }; }catch(e){ return null; } }
 const Tele={ Q:'mochi_tele_q', MAX:120,
   on(){ try{ return (typeof BETA_BUILD!=='undefined'&&BETA_BUILD)||!!(Save.data.settings&&Save.data.settings.share); }catch(e){ return false; } },   /* v8.1.139 ช่วงทดสอบส่งสถิติจบด่านทุกคน (ไม่ระบุตัวตน) */
   id(){ try{ let v=localStorage.getItem('mochi_install_id'); if(!v){ v=(crypto.randomUUID?crypto.randomUUID():'i'+Date.now().toString(36)+Math.random().toString(36).slice(2)); localStorage.setItem('mochi_install_id',v); } return v; }catch(e){ return 'unknown'; } },
   load(){ try{ const a=JSON.parse(localStorage.getItem(this.Q)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } },
   save(a){ try{ localStorage.setItem(this.Q,JSON.stringify(a.slice(-this.MAX))); }catch(e){} },
   enqueue(c,stageLab){ if(!this.on()||!c)return; const row={install_id:this.id(),v:typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?',hero:c.hero||null,path:c.path||null,mode:c.mode||null,stage:stageLab||null,diff:c.diff|0,result:c.result||null,sec:c.sec|0,
-      data:{level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
+      data:{ui:c.ui||undefined,level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
     try{ if(JSON.stringify(row).length>30000){ row.data.cards=(row.data.cards||[]).slice(0,20); if(row.data.mx)row.data.mx.picks=(row.data.mx.picks||[]).slice(0,20); } }catch(e){}
     const a=this.load(); a.push(row); this.save(a); this.flush(); },
   flush(){ if(this._busy||!this.on()||typeof fetch!=='function')return; const a=this.load(); if(!a.length)return; this._busy=true; const batch=a.slice(0,10);

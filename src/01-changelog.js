@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.96',date:'2026-12-05',title:'Gentler first 15 minutes',items:['New features now open a little at a time through Chapter 1 instead of all at once after the first stage','New players who end up in the Lobby are taken straight to the tutorial']},
   {v:'8.3.95',date:'2026-12-05',title:'Smoother on 90/120 Hz phones',items:['Game now runs at a steady 60 FPS on 90/120 Hz screens (less heat, less stutter)','Lighter shadows under orbs and loot','Effects are reused instead of rebuilt (fewer hitches in big fights)','Bug report button removed']},
   {v:'8.3.94',date:'2026-12-05',title:'ECRS app size 159.7 MB',items:['Retired art (Expedition/Patrol/Lost Wisps) no longer shipped','Music 48k, voice 32k mono','Big WebP recompressed q65, same size','App 189.3 -> 159.7 MB']},
   {v:'8.3.93',date:'2026-12-05',title:'Clear the Fog becomes fog weather',items:['Light fog 45 s, no darkness','Monsters +25% HP +15% dmg','Fog Wraith every 6 s, +10% reward each (max +100%)']},

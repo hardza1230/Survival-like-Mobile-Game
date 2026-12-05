@@ -5,5 +5,5 @@ assert(/else if\(s==='rewards'\)\{/.test(src),'rewards route');
 assert(/rewardsTabs\(active\)\{/.test(src)&&/'rw_'\+k/.test(src),'tab strip with tags');
 assert(/rewardsTabs\?\.\('daily'\)/.test(src)&&/rewardsTabs\?\.\('achievements'\)/.test(src),'both pages draw tabs');
 assert(/target==='rewards'\)return this\.hasTargetBadge\('daily'\)\|\|this\.hasTargetBadge\('achievements'\)/.test(src),'badge');
-assert(/rewards:1/.test(src)&&/rewards:'side_rewards'/.test(src),'feature open + reveal target');
+assert(/rewards:2/.test(src)&&/rewards:'side_rewards'/.test(src),'feature open + reveal target');
 console.log('Rewards hub: one Lobby button, Login/Daily/Awards tabs, badge and feature reveal passed');

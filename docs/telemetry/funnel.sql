@@ -53,3 +53,8 @@ select install_id,
 from run_stats
 where mode in ('delve','pinnacle','rift') and created_at > now() - interval '30 days'
 group by install_id order by farm_days desc, deepest_delve desc nulls last limit 50;
+
+-- 7) v8.3.96 Why players press Quit early: what was on screen (data.ui) · move=null means they never moved
+select stage, data->'ui'->>'sec' as sec, data->'ui'->>'move' as first_move_sec, data->'ui'->>'banner' as banner,
+  data->'ui'->>'ruby' as ruby_talking, data->'ui'->>'deal' as deal_panel, data->'ui'->>'mission' as mission, data->'ui'->>'fps' as fps, v
+from run_stats where result='quit' and data ? 'ui' order by created_at desc limit 50;
