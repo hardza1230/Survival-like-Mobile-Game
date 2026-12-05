@@ -259,25 +259,25 @@
     if(!g) g=this.loots.create(x,y,box); else { g.setActive(true).setVisible(true); g.body.enable=true; g.setPosition(x,y); } if(g){ g._mag=false; g._holdUntil=0; g._vac=false; }
     if(!g)return;g.setTexture(box);g.dropType='gear';g.curKey=null;g.lootTier=rollFieldGearTier(this.stageIndex,this.stageDiff||1,boost+(this.endgameDropActive()?1:0)+(Math.random()<(this.rpAdd?.('lootUp')||0)?1:0));if(this._lootMinRare&&g.lootTier==='common')g.lootTier='rare';const rarity=FIELD_DROP_TABLE[g.lootTier]||FIELD_DROP_TABLE.common;
     g.forgeExtra=Math.random()<forgeLootValue(this,119);g.body.setAllowGravity(false);g.clearTint();g.setAlpha(1);this.camWorld(g);this.showPickupCue(g,rarity.color,1.4);this.spawnDropBeam(g,rarity.color); if(this.iso)g.setDepth(Math.max(80000,g.y));
-    this.lootPopIn?.(g,y); return g; }
+    this._msnCollect?.push(g); this.lootPopIn?.(g,y); return g; }
   // 🧪 Currency ดรอปเป็นชิ้นในสนาม (เก็บ = สะสมเข้า _runCurrency + Save · โชว์ในสรุปด่าน)
   spawnCurrencyDrop(x,y,key){ let g=this.loots.getFirstDead(false);
     if(!g) g=this.loots.create(x,y,'gift'); else { g.setActive(true).setVisible(true); g.body.enable=true; g.setPosition(x,y); }
     if(!g)return;g._mag=false;g._holdUntil=0;g._vac=false;g.dropType='currency';g.curKey=key;g.forgeExtra=false;g.forgeQuantity=1+(Math.random()<forgeLootValue(this,120)?1:0);g.lootTier=null;const col=0x9fe8ff,d=currencyDef(key);
     g.setTexture(d.asset&&this.textures.exists(d.asset)?d.asset:'prize_currency').clearTint().setAlpha(1); if(d.tint&&!(d.asset&&this.textures.exists(d.asset)))g.setTint(d.tint);
     g.body.setAllowGravity(false);this.camWorld(g);this.showPickupCue(g,col,1.0);this.spawnDropBeam(g,col); if(this.iso)g.setDepth(Math.max(80000,g.y));
-    this.lootPopIn?.(g,y); return g; }
+    this._msnCollect?.push(g); this.lootPopIn?.(g,y); return g; }
   /* v8.2.10 เจ้าของ (วิจารณ์แอนิเมชัน): ของดรอปเด้งออกมาเป็นวิถีโค้ง กระดอนพื้น แล้วค่อยลอยขึ้นลงเหมือนเดิม */
   lootPopIn(g,y){ if(!g||!this.tweens)return; const sx=g.scaleX||1,sy=g.scaleY||1; this.tweens.killTweensOf(g); g.y=y-34; g.setScale(sx*.2,sy*.2);
     this.tweens.add({targets:g,scaleX:sx,scaleY:sy,duration:240,ease:'Back.out'});
     this.tweens.add({targets:g,y,duration:420,ease:'Bounce.out',onComplete:()=>{ if(g.active)this.tweens.add({targets:g,y:y-11,duration:520,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }}); }
   collectLoot(player,g){ if(!g.active||(g._holdUntil&&(this.time?.now||0)<g._holdUntil))return; g._vac=false; this.tweens.killTweensOf(g); this.hidePickupCue(g); g.setActive(false).setVisible(false); if(g.body)g.body.enable=false; g.clearTint();
-    if(g.dropType==='sugar'){ const v=g.sugarVal||0; this.sugarStage+=v; this.sugarRun+=v; (Sfx.orderCue?.('pickup_sugar_piece',.3,.06,.9+Math.random()*.25)||Sfx.ev?.('pickup_currency',.4,.08)||Sfx.select()); this.burst(g.x,g.y,0xffc6df); return; }
-    if(g.dropType==='currency'&&g.curKey){ const k=g.curKey,n=g.forgeQuantity||1; Save.addCurrency(k,n); if(!this._runCurrency)this._runCurrency={}; this._runCurrency[k]=(this._runCurrency[k]||0)+n;
+    if(g.dropType==='sugar'){ const v=g.sugarVal||0; this.sugarStage+=v; this.sugarRun+=v; this.pickupLog?.('sugar',v,'Sugar','ic_sugar','🍬',0xffc6df); (Sfx.orderCue?.('pickup_sugar_piece',.3,.06,.9+Math.random()*.25)||Sfx.ev?.('pickup_currency',.4,.08)||Sfx.select()); this.burst(g.x,g.y,0xffc6df); return; }
+    if(g.dropType==='currency'&&g.curKey){ const k=g.curKey,n=g.forgeQuantity||1; Save.addCurrency(k,n); if(!this._runCurrency)this._runCurrency={}; this._runCurrency[k]=(this._runCurrency[k]||0)+n; { const d=typeof currencyDef==='function'?currencyDef(k):null; this.pickupLog?.('c_'+(d?.name||k),n,d?.name||k,d?.asset,d?.emoji||'💠',0x9fe8ff); }
       (Sfx.ev?.('pickup_currency',.5,.08)||Sfx.select());this.burst(g.x,g.y,0x9fe8ff); return; }
     // ไอเทม = เก็บเป็น "กล่อง" ไว้ก่อน เปิดลุ้นตอนจบด่าน (suspense)
     const tier=g.lootTier||'common',rarity=FIELD_DROP_TABLE[tier]||FIELD_DROP_TABLE.common;((tier!=='common'&&Sfx.orderCue?.('pickup_gear_rare',.5,.1))||Sfx.ev?.('pickup_gear',.5,.08)||Sfx.select());this.burst(g.x,g.y,rarity.color);
-    if(!this._runBoxes)this._runBoxes=[]; this._runBoxes.push(tier);if(g.forgeExtra)this._runBoxes.push(tier);
+    if(!this._runBoxes)this._runBoxes=[]; this._runBoxes.push(tier);if(g.forgeExtra)this._runBoxes.push(tier); this.pickupLog?.('g_'+tier,g.forgeExtra?2:1,rarity.name.charAt(0)+rarity.name.slice(1).toLowerCase()+' Gear box','gift','🎁',rarity.color);
   }
   // เปิดกล่องไอเทมที่สะสมมาทั้งด่าน → แจกจริง คืน list สำหรับหน้าสรุป
   openRunBoxes(){ const boxes=this._runBoxes||[]; const opened=[]; for(const tier of boxes){ const got=this.grantGear(tier);

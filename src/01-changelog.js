@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.92',date:'2026-12-05',title:'Side-mission reward boxes & pickup log',items:['Reward preview at mission start','Rarity box + beam + slow-mo on complete','Left-side pickup log']},
   {v:'8.3.91',date:'2026-12-05',title:'Wheel buffs & gambles',items:['Wheel Sugar x1.5','4 timed buff slots','3 penalty slots with compensation (none in Chapter 1)']},
   {v:'8.3.90',date:'2026-12-05',title:'Support Buffs',items:['Your Support hero now jumps in to buff you for 8 seconds, with a different boost for each hero','Boss fights zoom in a little closer','Overflow Cream no longer turns regeneration into a shield','Taro’s Sentry Ball Lightning fires less often']},
   {v:'8.3.89',date:'2026-12-05',title:'Bug Fixes: Support, Art and Heroes',items:['Your Support hero now finishes its move even if you level up mid-cast','Fixed hero effects turning into placeholder art after playing for a while','You can change your Main Hero again: tap a hero in Heroes and pick Set as Main','The bottom skill icon bar no longer reappears after cutscenes']},

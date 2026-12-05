@@ -17,7 +17,7 @@ assert(cw.indexOf('missionRewardGive')<cw.indexOf('this.clearWaveObjective();con
 const bw=method('beginWave');assert(bw.includes('this.missionIntro?.(o,!!o._armPad)')&&bw.includes('if(!_card)this.showSpeechBubble'),'intro card replaces banner + duplicate bubble');
 assert(method('missionArm').includes("'🎁 '+R.txt"),'reward floats above the start pad');assert(method('missionArmTick').includes('this.missionGo(o,A.x,A.y,true)'));
 assert(method('setupWaveObjective').includes('this.missionGo?.(o,null,null,false)'));
-const it=method('missionIntro');assert(it.includes("'🎁 '+R.txt")&&it.includes('this.camUI(c)')&&it.includes("'Step on ✨ to begin'")&&it.includes('delayedCall?.(5500'),'v8.1.121: 3 lines, 5.5 s');
+const it=method('missionIntro');assert(it.includes('this.missionRewardLine(o)')&&it.includes('this.camUI(c)')&&it.includes("'Step on ✨ to begin'")&&it.includes('delayedCall?.(5500'),'v8.1.121: 3 lines, 5.5 s');
 assert(method('setupWaveObjective').includes("this._inTutorial?650:6200")&&method('objBonusInit').includes('delayedCall?.(6600'),'Ruby tip + bonus text wait for the card');
 {const ri=method('releaseImpalerCharge');assert(ri.includes('if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-.5);'),'Mint Impaler: each lance cuts Unique cooldown by 0.5 s');}
 console.log('mission-template ok');
@@ -28,8 +28,8 @@ assert((s.match(/this\.bossSay\([^;]*,b\);/g)||[]).length>=4,'callers pass the s
 console.log('speech layout ok');
 { // smoke: run the presentation methods against chainable stubs (catches runtime TypeErrors)
   const mk=()=>{const o=new Proxy(function(){},{get(t,k){if(k==='width'||k==='height')return 40;if(k==='active')return true;if(k==='visible')return true;if(k==='x'||k==='y')return 10;if(k==='then')return undefined;if(!(k in t))t[k]=(...a)=>o;return t[k];},apply(){return o;}});return o;};
-  const ctx2=vm.createContext({Sfx:{orderCue(){},voiceBlip(){},select(){}},rubyWrap:(t)=>[t],RUBY_TIPS:{},MISSION_REWARDS:R,currencyDef:k=>({emoji:'🍓',name:k}),Math,Date});
-  const D=vm.runInContext('class D{'+['missionReward','missionRewardGive','missionCardClear','missionPanel','missionIntro','missionGo','missionStamp','rubyNext','bossSay'].map(method).join('\n')+'}D',ctx2);
+  const ctx2=vm.createContext({Sfx:{orderCue(){},voiceBlip(){},select(){}},rubyWrap:(t)=>[t],RUBY_TIPS:{},MISSION_REWARDS:R,currencyDef:k=>({emoji:'🍓',name:k}),Math,Date,MSN_BOX:{white:{em:'⬜',name:'White'},blue:{em:'🟦',name:'Blue'},purple:{em:'🟪',name:'Purple'},gold:{em:'🟨',name:'Gold'}},GOLD_WAVE_MUL:2});
+  const D=vm.runInContext('class D{'+['missionReward','missionRewardGive','missionSugarPreview','missionBoxTier','missionRewardLine','missionCardClear','missionPanel','missionIntro','missionGo','missionStamp','rubyNext','bossSay'].map(method).join('\n')+'}D',ctx2);
   const d=Object.assign(new D(),{W:390,H:844,_pad:14,stageIndex:3,player:{x:0,y:0},add:{container:mk,graphics:mk,text:mk,circle:mk,image:mk},tweens:{add(c){c.onComplete?.();},killTweensOf(){}},time:{now:0,delayedCall(ms,f){this.q=(this.q||[]);this.q.push(f);return mk();},addEvent(c){c.callback?.();return mk();}},cameras:{main:{zoom:1.05}},camUI:x=>x,camWorld:x=>x,missionPoint:()=>({x:5,y:5}),spawnCurrencyDrop:()=>({}),lootHold(){},rubyOn:()=>true,rubyAvatar:()=>mk(),rubySparkle(){},waveObjTxt:mk()});
   const o={type:'capture',name:'Capture',emoji:'🎯',desc:'Hold the ring',color:0xff88aa};
   assert.equal(d.missionIntro(o,true),true);assert(o._rw);d.missionGo(o,1,1,true);assert.equal(d.missionStamp(o,'✅ MISSION COMPLETE','Sugar +10\nnext',o._rw.txt),true);

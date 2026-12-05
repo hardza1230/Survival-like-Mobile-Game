@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.91';
+const GAME_VERSION = '8.3.92';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -248,6 +248,10 @@ const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;
 const BOSS_ZOOM_IN=1.10;
 /* v8.3.91 เจ้าของ: วงล้อเพิ่มบัพ 30 วิ + ช่องโทษที่มีของชดเชย (แบบ Dokapon) · Sugar ทุกช่อง ×1.5 */
 const WHEEL_SUGAR_MUL=1.5, WHEEL_BUFF_SEC=30, WHEEL_BUFF_W=5, WHEEL_BAD_W=3, WHEEL_STICKY_SEC=15, WHEEL_STICKY=.20, WHEEL_SWIFT=.20, WHEEL_RUSH_DMG=.25, WHEEL_SHELL=3, WHEEL_SOUR_HP=.15, WHEEL_AMBUSH=3;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
+// v8.3.92 เจ้าของ (5 ธ.ค.): จบภารกิจรอง = กล่องตก + ลำแสงสีตามระดับ (ขาว/ฟ้า/ม่วง/ทอง แบบ PoE) + slow-mo สั้น ๆ · เก็บของ = ประวัติลอยด้านซ้ายแล้วจางหาย (ตัวเลขเวลา/ความเร็ว AI ตั้ง)
+const MSN_BOX={white:{c:0xffffff,em:'⬜',name:'White',sfx:'common',h:240},blue:{c:0x6fc8ff,em:'🟦',name:'Blue',sfx:'rare',h:300},purple:{c:0xc06bff,em:'🟪',name:'Purple',sfx:'epic',h:380},gold:{c:0xffd166,em:'🟨',name:'Gold',sfx:'legend',h:470}};
+const MSN_BOX_OPEN_MS=650, MSN_SLOW_MS=600, MSN_SLOW=.35;
+const PICKUP_LOG_ON=true, PICKUP_LOG_MS=2600, PICKUP_LOG_MAX=5, PICKUP_LOG_Y=.42;
 const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
 const SUPPORT_BUFF={
   momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},
