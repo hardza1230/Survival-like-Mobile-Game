@@ -196,8 +196,12 @@
     this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true); this.menu.add(this.add.rectangle(0,0,w,h,0x120a18,1).setOrigin(0));
     if(this.realTex?.('sb_p09')){ const im=this.add.image(w/2,h*.4,'sb_p09'); im.setScale(Math.max(w/im.width,h*.7/im.height)).setAlpha(.55); this.menu.add(im); }
     const glow=this.add.circle(w/2,h*.42,Math.min(w,h)*.22,col,.0).setBlendMode(Phaser.BlendModes.ADD),core=this.add.circle(w/2,h*.42,Math.min(w,h)*.09,0xffffff,0).setBlendMode(Phaser.BlendModes.ADD);
-    const fig=this.add.graphics({x:w/2,y:h*.42}); fig.fillStyle(col,1).fillCircle(0,-48,22).fillRoundedRect(-30,-24,60,86,26); fig.setAlpha(0).setBlendMode(Phaser.BlendModes.ADD);   // เงาคนเรียบ ๆ ไม่มีหน้า (ไม่ใช่ภาพฮีโร่)
-    this.menu.add([glow,fig,core]); this.tweens.add({targets:glow,fillAlpha:.35,scale:1.25,duration:900,ease:'Sine.out'}); this.tweens.add({targets:fig,alpha:.9,duration:900,delay:200}); this.tweens.add({targets:core,fillAlpha:.8,duration:300,yoyo:true,delay:350});
+    /* v8.3.100 เจ้าของ: เดิมเป็นเงาคนวาดด้วยโค้ด (ดูเหมือนภาพสำรอง) → ใช้อาร์ตการ์ดฮีโร่ที่หน้าเลือกตัวโหลดไว้แล้ว · ไม่มีภาพ = เงาเดิม */
+    const ck=this.skinKey?.('card_'+id,id)||('card_'+id),art=this.realTex?.(ck); let fig;
+    if(art){ fig=this.add.image(w/2,h*.42,ck); fig.setScale(Math.min(w*.62/fig.width,h*.36/fig.height)*.86).setAlpha(0); }
+    else { fig=this.add.graphics({x:w/2,y:h*.42}); fig.fillStyle(col,1).fillCircle(0,-48,22).fillRoundedRect(-30,-24,60,86,26); fig.setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); }
+    this.menu.add(art?[glow,core,fig]:[glow,fig,core]); this.tweens.add({targets:glow,fillAlpha:.35,scale:1.25,duration:900,ease:'Sine.out'}); this.tweens.add({targets:fig,alpha:art?1:.9,duration:900,delay:200});
+    if(art)this.tweens.add({targets:fig,scale:fig.scale/.86,duration:900,delay:200,ease:'Back.out'}); this.tweens.add({targets:core,fillAlpha:.8,duration:300,yoyo:true,delay:350});
     for(let j=0;j<18;j++){ const s=this.add.circle(w/2,h*.42,2+Math.random()*3,j%2?col:0xffffff,1).setBlendMode(Phaser.BlendModes.ADD); this.menu.add(s); const a=Math.random()*Math.PI*2,r=Math.min(w,h)*(.25+Math.random()*.3); this.tweens.add({targets:s,x:w/2+Math.cos(a)*r,y:h*.42+Math.sin(a)*r,alpha:0,duration:1100+Math.random()*600,delay:300,ease:'Quad.easeOut'}); }
     const nm=this.add.text(w/2,h*.66,(ch.emoji||'')+' '+(ch.name||id),{fontFamily:F,fontStyle:'bold',fontSize:'26px',color:hex,stroke:'#120a18',strokeThickness:6}).setOrigin(.5).setAlpha(0); this.menu.add(nm); this.tweens.add({targets:nm,alpha:1,y:nm.y-8,duration:600,delay:700});
     const say=this.add.text(w/2,h*.75,'“A sprout chose you, '+(ch.name||id)+'. Welcome back!”',{fontFamily:F,fontStyle:'bold',fontSize:'15px',color:'#ffe9f2',align:'center',wordWrap:{width:w-60}}).setOrigin(.5).setAlpha(0); this.menu.add(say); this.tweens.add({targets:say,alpha:1,duration:500,delay:1200});

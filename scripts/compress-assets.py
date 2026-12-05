@@ -1,7 +1,7 @@
 """Recompress shipped assets in place (packing standard v8.1.139 · docs: .claude/skills/wire-art/SKILL.md "Packing standard").
 Only files referenced by game.js as 'assets/...'. Keeps a new file only if it is >=10% smaller. Sources stay in git history and assets/incoming/.
 WebP (v8.3.94 ECRS): quality 80 (75 > 150 KB) · files >= 60 KB q65 alpha 80 (same dimensions: sheet frame sizes are fixed). PNG/JPG untouched (renaming would change keys).
-MP3 (v8.3.94 ECRS): music/story 48k (channels kept) · voice/acting mono 24 kHz 32k · other SFX mono 64k. WAV untouched.
+MP3 (v8.3.94 ECRS): music/story 48k (channels kept; boss themes in KEEP_HQ stay original, v8.3.100) · voice/acting mono 24 kHz 32k · other SFX mono 64k. WAV untouched.
 Usage: python3 scripts/compress-assets.py [--dry] [--jobs 3] [--only list.txt]
 After writing, refresh the ledger: python3 scripts/compress-assets.py --ledger (records original sha/bytes of every changed file vs git HEAD into assets/RECOMPRESSED.json; tests/_packed.cjs uses it)"""
 import os,re,io,sys,subprocess,tempfile
@@ -23,8 +23,11 @@ def webp(f):
             return f,a,len(d)
     except Exception as e: print('skip',f,e,file=sys.stderr)
     return f,a,a
+# v8.3.100 owner 5 Dec: boss music sounded poor at 48k -> keep the original delivery quality (~80-85k stereo, never recompressed)
+KEEP_HQ={'assets/audio/bgm/gates_of_the_calamity.mp3','assets/audio/bgm/skyfall_sprint.mp3','assets/audio/bgm/skyfire_pursuit.mp3','assets/audio/bgm/bgm_endgame_boss.mp3','assets/audio/bgm/expedition_a19/bgm_ex_boss.mp3'}
 def mp3(f):
     a=os.path.getsize(f); low=f.lower()
+    if f in KEEP_HQ: return f,a,a
     if any(k in low for k in ('/acting/','/voices/','vo_')): args=['-ac','1','-ar','24000','-b:a','32k']
     elif any(k in low for k in ('/bgm/','/story_music/','bgm_')): args=['-b:a','48k']
     else: args=['-ac','1','-ar','44100','-b:a','64k']

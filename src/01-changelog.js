@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.100',date:'2026-12-05',title:'Fresh-play fixes: stuck Next, story skip, hero reveal, boss music',items:['Fixed the Next button not working when Ruby asks about notifications while an update notice is open.','Story pages no longer skip all at once when you tap quickly.','Your first hero now appears with real art after you pick them.','Daily Quests and Achievements now open right after stage C1-1.','Boss music sounds clearer.']},
   {v:'8.3.99',date:'2026-12-05',title:'Game feel: Unique nudge and punch, clearer boss warnings',items:['Your Unique now pulses when it has been ready for a while and hits with a stronger impact.','Story boss warning circles and charge lanes are clearer and give you a little more time to dodge.']},
   {v:'8.3.98',date:'2026-12-05',title:'Speed button is GM-only',items:['The in-battle speed button was a test tool and is now hidden.']},
   {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **5 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.99** · `game.js` ~28.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.100** · `game.js` ~28.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -28,7 +28,7 @@
 | รายได้ | โฆษณา rewarded (AdMob + UMP · `ADS_TEST=true` ช่วงทดสอบ) · ห้ามขายพลัง · เงินจริงอนาคตซื้อ **🍭 Lollipops** ใช้ได้เฉพาะของแต่งตัวและ Pass · **🧶 Threads** ได้จากการเล่นเท่านั้น |
 | ความรู้สึกตอนเล่น | สกิล Unique พร้อมแล้ววงเรืองแสงชัดขึ้น · ปล่อยไว้ 10 วิ = ปุ่มเด้ง + เสียงเตือน (ไม่เกิน 1 ครั้ง/20 วิ) · กด Unique = หยุดภาพ 60ms + จอสั่นเบา + ซูมเข้า 6% ครึ่งวิ (ไม่เกิน 1 ครั้ง/3 วิ · ตั้งค่าลดเอฟเฟกต์ = ไม่ซูม) (`uniqueNudge` / `uniquePunch` · v8.3.99) |
 | QA & ความลื่น | ปุ่มเร่งความเร็ว x1–x4 ในด่าน = เครื่องมือทดสอบ เห็นเฉพาะ GM (`speedBtnOn` · v8.3.98) · ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · Settings → 🔋 Frame Rate เลือก 30 FPS ประหยัดแบตได้ มีผลทันที (`FPS_CAP_SET` v8.3.97 · เกณฑ์ลดเอฟเฟกต์เทียบเพดาน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
-| เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) · C1-2 Forge/Merge + Rewards (ปฏิทินล็อกอิน) · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
+| เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 (แตะข้ามหน้าได้หลังค้าง 1.2 วิ `CINE_TAP_MIN_MS`) → เลือกฮีโร่แรก (หน้าเผยฮีโร่ใช้อาร์ตการ์ด) → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) + Rewards (Daily Quests · Achievements · ปฏิทินล็อกอิน · v8.3.100 เจ้าของ) · C1-2 Forge/Merge · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
 | Cloud | Cloud Save (Google sign-in · ตรวจเซฟชนกันข้ามเครื่อง) · Ranking ซ่อนไว้รอเซิร์ฟเวอร์ตรวจคะแนน |
 
 สถานะในโค้ดไม่ได้ยืนยันว่าผ่านบาลานซ์/FPS บนมือถือทุกระบบ — เจ้าของทดสอบบนมือถือเอง รายการรอตรวจอยู่ที่ `docs/QA_PENDING.md`

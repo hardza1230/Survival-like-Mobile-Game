@@ -5,10 +5,10 @@ function method(name){const at=src.indexOf('\n  '+name+'(');assert(at>=0,name);c
 // ①
 const F=vm.runInNewContext('('+/const FEATURE_OPEN=(\{[^}]*\})/.exec(src)[1]+')'),NAME=vm.runInNewContext('('+/const FEATURE_NAME=(\{[^}]*\})/.exec(src)[1]+')');
 const revealAt=n=>Object.keys(NAME).filter(t=>F[t]===n&&t!=='daily'&&t!=='achievements');
-assert.deepEqual(revealAt(1).sort(),['bazaar','gear','gearInbox'].sort(),'after C1-1 only what the Gear lesson needs (Mail only shows when it has items)');
-assert(F.craft===2&&F.merge===2&&F.rewards===2&&F.daily===2,'C1-2: Forge lesson + Rewards (login calendar follows daily)');
+assert.deepEqual(revealAt(1).sort(),['bazaar','gear','gearInbox','rewards'].sort(),'after C1-1: Gear lesson + Rewards (owner 5 Dec: Daily Quests and Achievements from C1-1)');
+assert(F.craft===2&&F.merge===2&&F.rewards===1&&F.daily===1&&F.achievements===1,'C1-2: Forge lesson · Rewards/Daily/Achievements open at C1-1 (v8.3.100)');
 assert(F.gActivity===3&&F.news===3&&F.gCodex===4&&F.skills===4&&F.bestiary===4&&F.dig===5&&F.event===5);
-for(let n=1;n<=5;n++)assert(revealAt(n).filter(t=>t!=='gearInbox').length<=2,'at most 2 reveals per clear: C1-'+n);
+for(let n=1;n<=5;n++)assert(revealAt(n).filter(t=>t!=='gearInbox').length<=(n===1?3:2),'at most 2 reveals per clear: C1-'+n);
 assert(method('loginPopup').includes("featureOpen('daily')"),'login calendar waits for Rewards');
 // ②
 const qc=/function quitContext\(g\)\{[\s\S]*?catch\(e\)\{ return null; \} \}/.exec(src)[0];const quitContext=vm.runInNewContext('('+qc+')');

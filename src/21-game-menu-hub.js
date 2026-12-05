@@ -1498,8 +1498,8 @@
     let tries=0; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk?.active||this._loginC?.active||this._chestOpen){ if(++tries<=8)setTimeout(go,2000); return; }   // รอ Login popup ปิดก่อน
       if(lines&&!d.settings?.noRuby)this.rubyGuide?.(lines,()=>{},{target:'hub'}); else if(n>=2)this.menuToast('🔥 '+n+'-day streak — Ruby is proud of you!','#ffd08a'); }; setTimeout(go,1800); }   // setTimeout: Lobby วาดใหม่หลายรอบตอนเปิดแล้วล้าง timer ของ scene
   lobbyNotifyAsk(){ const d=Save.data; if(!d||d.notifyAsked||typeof Notify==='undefined'||!Notify.P()||!(d.stageMastery||{})[1]||d.settings?.noRuby)return;
-    setTimeout(()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; d.notifyAsked=1; Save.save();
-      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); },2400); }
+    const ask=()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; if(this._apkOv?.active||this._chestOpen){ setTimeout(ask,1500); return; } d.notifyAsked=1; Save.save();   /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอ (ไม่นับว่าถามแล้ว) */
+      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); }; setTimeout(ask,2400); }
   /* v8.3.86 🎪 Weekly Events */
   eventClearCue(n){ if(typeof Events==='undefined'||this._inTutorial)return; const r=Events.add(n); if(!r||r.step<0)return;
     this.time?.delayedCall?.(3200,()=>this.showBanner?.('🎪 Event goal '+(r.step+1)+'/3 reached!','Claim your reward on the Event screen',2200)); }
@@ -1739,7 +1739,7 @@
   // v8.0.24 ป๊อปอัปปฏิทินเข้าเกม 7 วัน ตอนเปิด Lobby ครั้งแรกของวัน (หรือเปิดหน้า Daily) · รอให้บทสอน/เปิดฟีเจอร์ใหม่จบก่อน
   loginPopup(from){ const d=Save.data; if(!d||typeof LoginCal==='undefined'||(from!=='preview'&&!LoginCal.ready())||!d.tutorialDone||!featureOpen('daily')||this.state!=='menu'||this._loginC?.active||this._chestOpen||this._gachaBusy)return;
     if(from!=='daily'&&from!=='preview'&&this.menuScreen!=='hub')return;   // v8.1.44 preview = ดูปฏิทินซ้ำหลังรับแล้ว (ไม่ให้ของ)
-    if(this._rubyTalk||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour||this._stage1Coach||(d.gearTut>=0&&d.gearTut<=1)||this._bookCover){ if(from!=='daily'&&from!=='preview')this.time?.delayedCall(1500,()=>this.loginPopup()); return; }
+    if(this._rubyTalk||this._apkOv?.active||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour||this._stage1Coach||(d.gearTut>=0&&d.gearTut<=1)||this._bookCover){ if(from!=='daily'&&from!=='preview')this.time?.delayedCall(1500,()=>this.loginPopup()); return; }
     if(this.ensureGroup&&!this.tuHas?.('l30_panel')&&Date.now()-(this._loginArtTriedAt||0)>15000){if(this._loginArtLoading)return;this._loginArtLoading=true;const screen=this.menuScreen;
       this.ensureGroup(k=>/^(login_|day_reward|l30_)/.test(k),()=>{this._loginArtLoading=false;this._loginArtTriedAt=Date.now();if(this.state==='menu'&&this.menuScreen===screen)this.loginPopup(from);},{all:true,quiet:true});return;}
     const W=this.W,H=this.H,cal=LoginCal.data(),cur=((cal.i%LOGIN_DAYS)+LOGIN_DAYS)%LOGIN_DAYS,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); this._loginC=c;Sfx.menuCue?.('login_open',.32);

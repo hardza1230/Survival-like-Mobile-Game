@@ -1038,6 +1038,8 @@
   // v6.50.6 สปอตไลต์ tutorial: มืดรอบนอก เจาะรูที่ปุ่ม + กรอบทองเต้น + นิ้วชี้
   // v7.9.75 เจ้าของ: บทสอนในเมนูมีคนสอน · Ruby พูดทีละประโยค (แตะ = ถัดไป, แตะได้หลัง .6 วิ) · ใช้ในทัวร์ Weave
   rubyGuide(lines,done,opt={}){ if(this._rubyTalk?.active)return;
+    /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอให้ปิดก่อน (เดิมซ้อนกันแล้ว tap zone ของ Ruby ถูกแย่ง) · เปลี่ยนหน้า/ออกจากเมนูระหว่างรอ = ไม่โผล่ */
+    if(this._apkOv?.active){ const scr=this.menuScreen,n=(opt._apkWait|0)+1; if(n<=60)setTimeout(()=>{ if(this.state==='menu'&&this.menuScreen===scr)this.rubyGuide(lines,done,{...opt,_apkWait:n}); },1000); return; }
     const W=this.W,H=this.H,oldZones=this.tapZones.slice(),target=oldZones.find(z=>z.tag===(opt.target||'chapter'))||oldZones.find(z=>!z.back),c=this.add.container();this.menu.add(c);this._rubyTalk=c;
     let i=0,at=Date.now(),closed=false;const tweens=[];
     c.once('destroy',()=>{tweens.forEach(t=>t.remove());if(this._rubyTalk===c)this._rubyTalk=null;});

@@ -818,7 +818,7 @@
   /* v8.3.14 หน้า Updates วาดใหม่เมื่อรู้เวอร์ชันล่าสุด · เจ้าของ: ป๊อปอัปอัปเดตหายเมื่อหน้าเมนูวาดใหม่/เปลี่ยนหน้า → วนเช็กทุก 1.5 วิ ถ้ายังไม่ได้กด Download/Later และอยู่หน้า Hub แต่ป๊อปอัปไม่อยู่ ให้ขึ้นใหม่ */
   storeShowLoop(){ const tok=this._apkLoopTok=(this._apkLoopTok||0)+1;
     const go=()=>{ if(tok!==this._apkLoopTok||!this._apkPending)return;
-      if(!(this._apkOv&&this._apkOv.active)&&this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&!this._chestOpen)this.showApkUpdate(GAME_VERSION,this._apkPending,STORE_APK_URL);
+      if(!(this._apkOv&&this._apkOv.active)&&!this._rubyTalk?.active&&!this._loginC?.active&&this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&!this._chestOpen)this.showApkUpdate(GAME_VERSION,this._apkPending,STORE_APK_URL);
       this.time?.delayedCall?.(1500,go); }; go(); }
   /* v8.3.14 เช็กซ้ำตอนกลับ Hub (ห่าง ≥60 วิ) และตอนกลับจากพื้นหลัง (ห่าง ≥5 วิ) · ถ้ามีเวอร์ชันรออยู่แล้วแค่ต่อวงป๊อปอัป */
   storeUpdateTick(resume){ try{ if(!this._isStoreApp)return; if(Date.now()-(this._storeChkT||0)<(resume?5000:60000)){ if(this._apkPending)this.storeShowLoop(); return; } this.checkStoreApkUpdate(); }catch(e){} }
@@ -826,7 +826,11 @@
     const f=()=>{ try{ const g=window.__storeScene; if(g&&g.sys?.isActive?.()!==false)g.storeUpdateTick?.(true); }catch(e){} };
     try{ window.Capacitor?.Plugins?.App?.addListener?.('appStateChange',st=>{ if(st&&st.isActive)f(); }); }catch(e){}
     try{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible')f(); }); }catch(e){} }
-  showApkUpdate(cur,latest,url){ if(this.state!=='menu')return; const w=this.W,h=this.H,ov=this.add.container(0,0).setDepth(9000);
+  showApkUpdate(cur,latest,url){ if(this.state!=='menu')return;
+    /* v8.3.100 🐞 เจ้าของ: ป๊อปอัปอัปเดต APK ขึ้นพร้อม Ruby (ขอสิทธิ์แจ้งเตือนหลัง C1-2) → ป๊อปอัปแย่ง tap zone แต่ถูก Ruby บัง = กด Next ไม่ได้ · Ruby คุยอยู่ = รอให้จบก่อน */
+    const busy=()=>!!(this._rubyTalk?.active||this._loginC?.active);   // Ruby คุย / ปฏิทิน Login เปิดอยู่
+    if(busy()){ if(!this._apkDefer){ this._apkDefer=1; const retry=()=>{ if(busy()&&this.state==='menu'){ setTimeout(retry,1000); return; } this._apkDefer=0; if(this.state==='menu'&&!(this._apkOv&&this._apkOv.active))this.showApkUpdate(cur,latest,url); }; setTimeout(retry,1000); } return; }
+    const w=this.W,h=this.H,ov=this.add.container(0,0).setDepth(9000);
     const sh=this.add.rectangle(0,0,w,h,0x0a0612,0.82).setOrigin(0),bw=Math.min(w-32,400),bh=210,bx=(w-bw)/2,by=(h-bh)/2,g=this.add.graphics();
     g.fillStyle(0x2a2038,1).fillRoundedRect(bx,by,bw,bh,18); g.lineStyle(2.5,0xffd166,1).strokeRoundedRect(bx,by,bw,bh,18);
     const t=this.add.text(w/2,by+26,'📲 New app version',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'18px',color:'#ffe08a'}).setOrigin(0.5);

@@ -26,6 +26,7 @@ const PERF={lvl:0,low:0,high:0,acc:0};
 const STORY_TELE_ADD_MS=200;
 // สกิล Unique: พร้อมแล้วปล่อยไว้ 10 วิ = ปุ่มเด้ง+เสียงเตือน (ไม่เกิน 1 ครั้ง/20 วิ) · กดแล้ว = หยุดภาพ 60ms + จอสั่น + ซูม 0.5 วิ (ไม่เกิน 1 ครั้ง/3 วิ)
 const UQ_NUDGE_IDLE_MS=10000,UQ_NUDGE_GAP_MS=20000,UQ_PUNCH_GAP_MS=3000,UQ_PUNCH_ZOOM=1.06;
+const CINE_TAP_MIN_MS=1200;   // v8.3.100 ฉากเรื่อง: แตะข้ามได้หลังหน้าค้าง 1.2 วิ (กันกดรัวแล้วข้ามทั้งเรื่อง)
 // v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
 function speedBtnOn(){ return typeof GM!=='undefined'&&!!GM.on?.(); }
 let FPS_CAP_SET=60;
@@ -61,7 +62,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.99';
+const GAME_VERSION = '8.3.100';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -290,6 +291,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.100',date:'2026-12-05',title:'Fresh-play fixes: stuck Next, story skip, hero reveal, boss music',items:['Fixed the Next button not working when Ruby asks about notifications while an update notice is open.','Story pages no longer skip all at once when you tap quickly.','Your first hero now appears with real art after you pick them.','Daily Quests and Achievements now open right after stage C1-1.','Boss music sounds clearer.']},
   {v:'8.3.99',date:'2026-12-05',title:'Game feel: Unique nudge and punch, clearer boss warnings',items:['Your Unique now pulses when it has been ready for a while and hits with a stronger impact.','Story boss warning circles and charge lanes are clearer and give you a little more time to dodge.']},
   {v:'8.3.98',date:'2026-12-05',title:'Speed button is GM-only',items:['The in-battle speed button was a test tool and is now hidden.']},
   {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},
@@ -7619,7 +7621,7 @@ const MENU59=['tab_login','tab_daily','tab_awards','row_rewards','row_kitchen','
 const M59_ROW={rewards:'row_rewards',kitchen:'row_kitchen',recipes:'row_recipe_maps',__tutorial:'set_tutorial',skills:'codex_recipe',bestiary:'codex_bestiary',news:'news',gearInbox:'mail',daily:'tab_daily',achievements:'tab_awards'},M59_EMOJI={'🔊':'set_sound','🎵':'set_music','🔔':'set_sound','💬':'set_voice','📳':'set_shake','✨':'set_flash','🎆':'set_vfx','☁️':'set_cloud','✅':'set_cloud'};
 const BOSS_NO_SHOT=new Set([0,3,6,10,14]);   // C1-1 Ant Empress · C1-4 Frost Golem · C2-2 Behemoth · C3-1 Colossus · C3-5 First Planter (บอส + มินิด่านนั้น; Pinnacle/Delve ยิงเหมือนเดิม)
 /* v8.3.96 เจ้าของ (User Journey ①): หลัง C1-1 เคยเปิด 5 ระบบ + ปฏิทินล็อกอิน + บทสอน Gear พร้อมกัน → ทยอยเปิด · C1-1 เฉพาะที่บทสอน Gear ใช้ (Bazaar หีบ + Equipment) · C1-2 Forge/Merge + Rewards (ปฏิทินล็อกอินตาม) · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary */
-const FEATURE_OPEN={event:5,dig:5,bazaar:1,gActivity:3,daily:2,achievements:2,rewards:2,news:3,gear:1,gearInbox:1,craft:2,merge:2,char:0,gCodex:4,skills:4,bestiary:4};
+const FEATURE_OPEN={event:5,dig:5,bazaar:1,gActivity:3,daily:1,achievements:1,rewards:1,news:3,gear:1,gearInbox:1,craft:2,merge:2,char:0,gCodex:4,skills:4,bestiary:4};
 const FEAT_TAG={dig:'gActivity',bazaar:'bazaar',gActivity:'gActivity',char:'char',daily:'side_rewards',achievements:'side_rewards',rewards:'side_rewards',news:'side_news',gearInbox:'side_gearInbox',gCodex:'side_gCodex',gear:'gLoadout',craft:'gLoadout'};
 const FEAT_ICON={dig:'tile_dig',rewards:'ic_side_daily',bazaar:'ic_nav_bazaar',gActivity:'ic_nav_activities',char:'ic_nav_heroes',daily:'ic_side_daily',achievements:'ic_side_awards',news:'ic_side_news',gearInbox:'ic_side_mail',gCodex:'ic_side_codex',gear:'ic_nav_upgrade',craft:'ic_nav_upgrade'};
 const FEAT_LINE={dig:'Mochi Garden is open! Send heroes on garden trips — they keep collecting Sugar and Twist Cream while you’re away. Find it in Activities.',rewards:'Rewards is open! Your daily login gift, Daily Quests and Awards are all here.',bazaar:'The Bazaar is open! Open treasure chests and trade gear with your Sugar.',gActivity:'Activities: daily goals and side fun that pay out rewards.',daily:'Daily Quests reset every day — finish them for reward boxes!',achievements:'Awards count your big moments and pay Sugar for each one.',news:'News shows what changed in each update.',gearInbox:'Mail keeps loot that did not fit your bag. Check it often!',gear:'Equipment! Put on the gear you find — it lives in the Upgrade tab.',craft:'Gear Merge is open! Merge 3 items of the same slot and rarity for a higher rarity and a new mod. Upgrade gear with Sugar and Twist Cream.',char:'Heroes! View your Main Hero, spend Talent points and pick a Support hero here.',gCodex:'The Recipe Book remembers every Build card, relic and monster you meet.'};
@@ -14179,8 +14181,8 @@ class Game extends Phaser.Scene {
     let tries=0; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk?.active||this._loginC?.active||this._chestOpen){ if(++tries<=8)setTimeout(go,2000); return; }   // รอ Login popup ปิดก่อน
       if(lines&&!d.settings?.noRuby)this.rubyGuide?.(lines,()=>{},{target:'hub'}); else if(n>=2)this.menuToast('🔥 '+n+'-day streak — Ruby is proud of you!','#ffd08a'); }; setTimeout(go,1800); }   // setTimeout: Lobby วาดใหม่หลายรอบตอนเปิดแล้วล้าง timer ของ scene
   lobbyNotifyAsk(){ const d=Save.data; if(!d||d.notifyAsked||typeof Notify==='undefined'||!Notify.P()||!(d.stageMastery||{})[1]||d.settings?.noRuby)return;
-    setTimeout(()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; d.notifyAsked=1; Save.save();
-      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); },2400); }
+    const ask=()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; if(this._apkOv?.active||this._chestOpen){ setTimeout(ask,1500); return; } d.notifyAsked=1; Save.save();   /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอ (ไม่นับว่าถามแล้ว) */
+      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); }; setTimeout(ask,2400); }
   /* v8.3.86 🎪 Weekly Events */
   eventClearCue(n){ if(typeof Events==='undefined'||this._inTutorial)return; const r=Events.add(n); if(!r||r.step<0)return;
     this.time?.delayedCall?.(3200,()=>this.showBanner?.('🎪 Event goal '+(r.step+1)+'/3 reached!','Claim your reward on the Event screen',2200)); }
@@ -14420,7 +14422,7 @@ class Game extends Phaser.Scene {
   // v8.0.24 ป๊อปอัปปฏิทินเข้าเกม 7 วัน ตอนเปิด Lobby ครั้งแรกของวัน (หรือเปิดหน้า Daily) · รอให้บทสอน/เปิดฟีเจอร์ใหม่จบก่อน
   loginPopup(from){ const d=Save.data; if(!d||typeof LoginCal==='undefined'||(from!=='preview'&&!LoginCal.ready())||!d.tutorialDone||!featureOpen('daily')||this.state!=='menu'||this._loginC?.active||this._chestOpen||this._gachaBusy)return;
     if(from!=='daily'&&from!=='preview'&&this.menuScreen!=='hub')return;   // v8.1.44 preview = ดูปฏิทินซ้ำหลังรับแล้ว (ไม่ให้ของ)
-    if(this._rubyTalk||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour||this._stage1Coach||(d.gearTut>=0&&d.gearTut<=1)||this._bookCover){ if(from!=='daily'&&from!=='preview')this.time?.delayedCall(1500,()=>this.loginPopup()); return; }
+    if(this._rubyTalk||this._apkOv?.active||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour||this._stage1Coach||(d.gearTut>=0&&d.gearTut<=1)||this._bookCover){ if(from!=='daily'&&from!=='preview')this.time?.delayedCall(1500,()=>this.loginPopup()); return; }
     if(this.ensureGroup&&!this.tuHas?.('l30_panel')&&Date.now()-(this._loginArtTriedAt||0)>15000){if(this._loginArtLoading)return;this._loginArtLoading=true;const screen=this.menuScreen;
       this.ensureGroup(k=>/^(login_|day_reward|l30_)/.test(k),()=>{this._loginArtLoading=false;this._loginArtTriedAt=Date.now();if(this.state==='menu'&&this.menuScreen===screen)this.loginPopup(from);},{all:true,quiet:true});return;}
     const W=this.W,H=this.H,cal=LoginCal.data(),cur=((cal.i%LOGIN_DAYS)+LOGIN_DAYS)%LOGIN_DAYS,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); this._loginC=c;Sfx.menuCue?.('login_open',.32);
@@ -15078,8 +15080,12 @@ class Game extends Phaser.Scene {
     this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true); this.menu.add(this.add.rectangle(0,0,w,h,0x120a18,1).setOrigin(0));
     if(this.realTex?.('sb_p09')){ const im=this.add.image(w/2,h*.4,'sb_p09'); im.setScale(Math.max(w/im.width,h*.7/im.height)).setAlpha(.55); this.menu.add(im); }
     const glow=this.add.circle(w/2,h*.42,Math.min(w,h)*.22,col,.0).setBlendMode(Phaser.BlendModes.ADD),core=this.add.circle(w/2,h*.42,Math.min(w,h)*.09,0xffffff,0).setBlendMode(Phaser.BlendModes.ADD);
-    const fig=this.add.graphics({x:w/2,y:h*.42}); fig.fillStyle(col,1).fillCircle(0,-48,22).fillRoundedRect(-30,-24,60,86,26); fig.setAlpha(0).setBlendMode(Phaser.BlendModes.ADD);   // เงาคนเรียบ ๆ ไม่มีหน้า (ไม่ใช่ภาพฮีโร่)
-    this.menu.add([glow,fig,core]); this.tweens.add({targets:glow,fillAlpha:.35,scale:1.25,duration:900,ease:'Sine.out'}); this.tweens.add({targets:fig,alpha:.9,duration:900,delay:200}); this.tweens.add({targets:core,fillAlpha:.8,duration:300,yoyo:true,delay:350});
+    /* v8.3.100 เจ้าของ: เดิมเป็นเงาคนวาดด้วยโค้ด (ดูเหมือนภาพสำรอง) → ใช้อาร์ตการ์ดฮีโร่ที่หน้าเลือกตัวโหลดไว้แล้ว · ไม่มีภาพ = เงาเดิม */
+    const ck=this.skinKey?.('card_'+id,id)||('card_'+id),art=this.realTex?.(ck); let fig;
+    if(art){ fig=this.add.image(w/2,h*.42,ck); fig.setScale(Math.min(w*.62/fig.width,h*.36/fig.height)*.86).setAlpha(0); }
+    else { fig=this.add.graphics({x:w/2,y:h*.42}); fig.fillStyle(col,1).fillCircle(0,-48,22).fillRoundedRect(-30,-24,60,86,26); fig.setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); }
+    this.menu.add(art?[glow,core,fig]:[glow,fig,core]); this.tweens.add({targets:glow,fillAlpha:.35,scale:1.25,duration:900,ease:'Sine.out'}); this.tweens.add({targets:fig,alpha:art?1:.9,duration:900,delay:200});
+    if(art)this.tweens.add({targets:fig,scale:fig.scale/.86,duration:900,delay:200,ease:'Back.out'}); this.tweens.add({targets:core,fillAlpha:.8,duration:300,yoyo:true,delay:350});
     for(let j=0;j<18;j++){ const s=this.add.circle(w/2,h*.42,2+Math.random()*3,j%2?col:0xffffff,1).setBlendMode(Phaser.BlendModes.ADD); this.menu.add(s); const a=Math.random()*Math.PI*2,r=Math.min(w,h)*(.25+Math.random()*.3); this.tweens.add({targets:s,x:w/2+Math.cos(a)*r,y:h*.42+Math.sin(a)*r,alpha:0,duration:1100+Math.random()*600,delay:300,ease:'Quad.easeOut'}); }
     const nm=this.add.text(w/2,h*.66,(ch.emoji||'')+' '+(ch.name||id),{fontFamily:F,fontStyle:'bold',fontSize:'26px',color:hex,stroke:'#120a18',strokeThickness:6}).setOrigin(.5).setAlpha(0); this.menu.add(nm); this.tweens.add({targets:nm,alpha:1,y:nm.y-8,duration:600,delay:700});
     const say=this.add.text(w/2,h*.75,'“A sprout chose you, '+(ch.name||id)+'. Welcome back!”',{fontFamily:F,fontStyle:'bold',fontSize:'15px',color:'#ffe9f2',align:'center',wordWrap:{width:w-60}}).setOrigin(.5).setAlpha(0); this.menu.add(say); this.tweens.add({targets:say,alpha:1,duration:500,delay:1200});
@@ -17572,7 +17578,7 @@ class Game extends Phaser.Scene {
     const move=p=>{ if(cs.done||!cs.drag||!p.isDown)return; if(cs.lock&&cs.lock.act==='swipe'){ const dy=Math.max(0,cs.drag.y0-p.y); cs.swipeK=Math.min(1,dy/130);   /* v8.3.53 เจ้าของ: ปัดแล้วต้องรู้สึก · เมล็ดยืดตามนิ้ว + ประกายตามนิ้ว · ถึงระยะ = พุ่ง */
         if(Math.random()<.6){ const sp=this.add.circle(p.x+(Math.random()-.5)*14,p.y,2+Math.random()*3,Math.random()<.5?0xffd27a:0xffb6d5,1).setBlendMode(Phaser.BlendModes.ADD); cs.ov.add(sp); this.tweens.add({targets:sp,y:sp.y+30+Math.random()*30,alpha:0,scale:.3,duration:500,onComplete:()=>sp.destroy()}); }
         if(Math.random()<.2)this.scrollBuzz?.(6); if(dy>130)this.cineAct(mc); } };
-    const up=p=>{ if(cs.done)return; if(cs.skipHit){ cs.skipHit=false; Sfx.select?.(); this.cineEnd(mc,true); return; } const tap=cs.drag&&Math.abs(cs.drag.y0-p.y)<10&&Date.now()-cs.drag.t<350; cs.drag=null; cs.hold=0; if(cs.lock&&cs.lock.act==='swipe'&&cs.swipeK>0)this.tweens.add({targets:cs,swipeK:0,duration:380,ease:'Back.out'}); if(tap&&!cs.lock)this.cineNext(mc); };
+    const up=p=>{ if(cs.done)return; if(cs.skipHit){ cs.skipHit=false; Sfx.select?.(); this.cineEnd(mc,true); return; } const tap=cs.drag&&Math.abs(cs.drag.y0-p.y)<10&&Date.now()-cs.drag.t<350; cs.drag=null; cs.hold=0; if(cs.lock&&cs.lock.act==='swipe'&&cs.swipeK>0)this.tweens.add({targets:cs,swipeK:0,duration:380,ease:'Back.out'}); if(tap&&!cs.lock&&Date.now()-(cs.shownAt||0)>=CINE_TAP_MIN_MS)this.cineNext(mc); };   /* v8.3.100 🐞 เจ้าของ: กดรัว = ข้ามทุกฉากไปถึงหน้าเลือกตัว → หน้าต้องค้าง ≥1.2 วิ ก่อนแตะข้ามได้ (ปุ่ม Skip เหมือนเดิม) */
     this.input.on('pointerdown',down); this.input.on('pointermove',move); this.input.on('pointerup',up); cs.off=()=>{ this.input.off('pointerdown',down); this.input.off('pointermove',move); this.input.off('pointerup',up); };
     this._finishStoryCutscene=()=>{}; const fin=mc.finish; mc.finish=seen=>{ cs.done=true; cs.off?.(); fin(seen); };
     { const vk=(mc.sc.scroll||[]).map((d,j)=>this.cineVo(mc,d,j)).filter(k=>k&&A07_CATALOG[k]&&!this.cache.audio.exists(k)); try{ vk.forEach(k=>this.load.audio(k,verUrl(A07_CATALOG[k].url))); if(vk.length&&!this.load.isLoading())this.load.start(); }catch(e){} }   /* v8.3.61 🐞 เจ้าของ: เสียงโดนตัด/บางฉากเงียบ → โหลดเสียงทั้งฉากไว้ก่อน (เดิมโหลดตอนถึงช่อง = เริ่มช้า แล้วช่องถัดไปตัดทิ้ง) */
@@ -17584,7 +17590,7 @@ class Game extends Phaser.Scene {
     if(busy&&now-t0<12000){ const e=this.time.delayedCall(200,()=>this.cineNextQuiet(mc,i,t0)); cs.ev.push(e); mc.ev.push(e); return; } if(t0!==now&&!busy){ const e=this.time.delayedCall(450,()=>{ if(cs.i===i)this.cineNext(mc); }); cs.ev.push(e); mc.ev.push(e); return; } this.cineNext(mc); }
   a27Ensure(pre){ try{ const ks=Object.keys(ASSET_AUDIO).filter(k=>k.startsWith(pre)&&!this.cache.audio.exists(k)); if(!ks.length||!this.load?.audio)return; ks.forEach(k=>this.load.audio(k,verUrl(ASSET_AUDIO[k]))); if(!this.load.isLoading())this.load.start(); }catch(e){} }
   cineHoldSnd(cs,on){ try{ if(on){ if(!cs.holdSnd&&this.cache.audio.exists('sfx_a27_cine_hold_loop')){ cs.holdSnd=this.sound.add('sfx_a27_cine_hold_loop',{loop:true,volume:.4*(Sfx.sv??1)}); if(!Sfx.muted)cs.holdSnd.play(); } cs.holdSnd?.setRate?.(.9+.45*(cs.holdK||0)); } else if(cs.holdSnd){ cs.holdSnd.stop(); cs.holdSnd.destroy(); cs.holdSnd=null; } }catch(e){} }
-  cineNext(mc){ const cs=mc.cineS; if(!cs||cs.done)return; cs.ev.forEach(e=>e.remove(false)); cs.ev=[]; const list=mc.sc.scroll,i=++cs.i; if(i>=list.length){ this.cineEnd(mc,true); return; }
+  cineNext(mc){ const cs=mc.cineS; if(!cs||cs.done)return; cs.shownAt=Date.now(); cs.ev.forEach(e=>e.remove(false)); cs.ev=[]; const list=mc.sc.scroll,i=++cs.i; if(i>=list.length){ this.cineEnd(mc,true); return; }
     const W=this.W,H=this.H,F='NunitoUI, sans-serif',d=list[i],box=k=>(typeof SS99_BOX!=='undefined'&&SS99_BOX[k])||(typeof CF_BOX!=='undefined'&&CF_BOX[k])||[0,0,720,960],after=(ms,fn)=>{ const e=this.time.delayedCall(ms,fn); cs.ev.push(e); mc.ev.push(e); };
     const old=cs.cur,tint=d.tone||0xfff1e0; if(old){ this.tweens.add({targets:old.cam,z:old.cam.z*1.45,duration:520,ease:'Quad.in'}); this.tweens.add({targets:old.C,alpha:0,duration:480,delay:120,ease:'Quad.in',onComplete:()=>{ old.C.destroy(); }});   /* v8.3.52 เจ้าของ: transition แรงขึ้น · พุ่งซูมเข้า + แฟลชสีฉาก + ฉากใหม่ถอยเข้าที่ + เสียงวูบ */
       const fl=this.add.rectangle(0,0,W,H,tint,0).setOrigin(0); cs.ov.addAt(fl,0); this.tweens.add({targets:fl,fillAlpha:.75,duration:300,delay:260,yoyo:true,hold:80,ease:'Quad.out',onComplete:()=>fl.destroy()}); try{ Sfx.playFile?.('sfx_a27_cine_whoosh_'+(1+i%2),.55,1)||Sfx.orderCue?.('story_title',.25,.5); }catch(e){} }
@@ -21972,6 +21978,8 @@ class Game extends Phaser.Scene {
   // v6.50.6 สปอตไลต์ tutorial: มืดรอบนอก เจาะรูที่ปุ่ม + กรอบทองเต้น + นิ้วชี้
   // v7.9.75 เจ้าของ: บทสอนในเมนูมีคนสอน · Ruby พูดทีละประโยค (แตะ = ถัดไป, แตะได้หลัง .6 วิ) · ใช้ในทัวร์ Weave
   rubyGuide(lines,done,opt={}){ if(this._rubyTalk?.active)return;
+    /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอให้ปิดก่อน (เดิมซ้อนกันแล้ว tap zone ของ Ruby ถูกแย่ง) · เปลี่ยนหน้า/ออกจากเมนูระหว่างรอ = ไม่โผล่ */
+    if(this._apkOv?.active){ const scr=this.menuScreen,n=(opt._apkWait|0)+1; if(n<=60)setTimeout(()=>{ if(this.state==='menu'&&this.menuScreen===scr)this.rubyGuide(lines,done,{...opt,_apkWait:n}); },1000); return; }
     const W=this.W,H=this.H,oldZones=this.tapZones.slice(),target=oldZones.find(z=>z.tag===(opt.target||'chapter'))||oldZones.find(z=>!z.back),c=this.add.container();this.menu.add(c);this._rubyTalk=c;
     let i=0,at=Date.now(),closed=false;const tweens=[];
     c.once('destroy',()=>{tweens.forEach(t=>t.remove());if(this._rubyTalk===c)this._rubyTalk=null;});
@@ -24665,7 +24673,7 @@ class Game extends Phaser.Scene {
   /* v8.3.14 หน้า Updates วาดใหม่เมื่อรู้เวอร์ชันล่าสุด · เจ้าของ: ป๊อปอัปอัปเดตหายเมื่อหน้าเมนูวาดใหม่/เปลี่ยนหน้า → วนเช็กทุก 1.5 วิ ถ้ายังไม่ได้กด Download/Later และอยู่หน้า Hub แต่ป๊อปอัปไม่อยู่ ให้ขึ้นใหม่ */
   storeShowLoop(){ const tok=this._apkLoopTok=(this._apkLoopTok||0)+1;
     const go=()=>{ if(tok!==this._apkLoopTok||!this._apkPending)return;
-      if(!(this._apkOv&&this._apkOv.active)&&this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&!this._chestOpen)this.showApkUpdate(GAME_VERSION,this._apkPending,STORE_APK_URL);
+      if(!(this._apkOv&&this._apkOv.active)&&!this._rubyTalk?.active&&!this._loginC?.active&&this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&!this._chestOpen)this.showApkUpdate(GAME_VERSION,this._apkPending,STORE_APK_URL);
       this.time?.delayedCall?.(1500,go); }; go(); }
   /* v8.3.14 เช็กซ้ำตอนกลับ Hub (ห่าง ≥60 วิ) และตอนกลับจากพื้นหลัง (ห่าง ≥5 วิ) · ถ้ามีเวอร์ชันรออยู่แล้วแค่ต่อวงป๊อปอัป */
   storeUpdateTick(resume){ try{ if(!this._isStoreApp)return; if(Date.now()-(this._storeChkT||0)<(resume?5000:60000)){ if(this._apkPending)this.storeShowLoop(); return; } this.checkStoreApkUpdate(); }catch(e){} }
@@ -24673,7 +24681,11 @@ class Game extends Phaser.Scene {
     const f=()=>{ try{ const g=window.__storeScene; if(g&&g.sys?.isActive?.()!==false)g.storeUpdateTick?.(true); }catch(e){} };
     try{ window.Capacitor?.Plugins?.App?.addListener?.('appStateChange',st=>{ if(st&&st.isActive)f(); }); }catch(e){}
     try{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible')f(); }); }catch(e){} }
-  showApkUpdate(cur,latest,url){ if(this.state!=='menu')return; const w=this.W,h=this.H,ov=this.add.container(0,0).setDepth(9000);
+  showApkUpdate(cur,latest,url){ if(this.state!=='menu')return;
+    /* v8.3.100 🐞 เจ้าของ: ป๊อปอัปอัปเดต APK ขึ้นพร้อม Ruby (ขอสิทธิ์แจ้งเตือนหลัง C1-2) → ป๊อปอัปแย่ง tap zone แต่ถูก Ruby บัง = กด Next ไม่ได้ · Ruby คุยอยู่ = รอให้จบก่อน */
+    const busy=()=>!!(this._rubyTalk?.active||this._loginC?.active);   // Ruby คุย / ปฏิทิน Login เปิดอยู่
+    if(busy()){ if(!this._apkDefer){ this._apkDefer=1; const retry=()=>{ if(busy()&&this.state==='menu'){ setTimeout(retry,1000); return; } this._apkDefer=0; if(this.state==='menu'&&!(this._apkOv&&this._apkOv.active))this.showApkUpdate(cur,latest,url); }; setTimeout(retry,1000); } return; }
+    const w=this.W,h=this.H,ov=this.add.container(0,0).setDepth(9000);
     const sh=this.add.rectangle(0,0,w,h,0x0a0612,0.82).setOrigin(0),bw=Math.min(w-32,400),bh=210,bx=(w-bw)/2,by=(h-bh)/2,g=this.add.graphics();
     g.fillStyle(0x2a2038,1).fillRoundedRect(bx,by,bw,bh,18); g.lineStyle(2.5,0xffd166,1).strokeRoundedRect(bx,by,bw,bh,18);
     const t=this.add.text(w/2,by+26,'📲 New app version',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'18px',color:'#ffe08a'}).setOrigin(0.5);
