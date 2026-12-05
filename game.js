@@ -21,6 +21,9 @@ const FX_POOL_MAX = 24;   // v8.3.95 perf C: เก็บเอฟเฟกต�
 const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่งสร้างได้ไม่เกินนี้ต่อเฟรม
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const PERF={lvl:0,low:0,high:0,acc:0};
+/* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
+let FPS_CAP_SET=60;
+function fpsCapNow(){ return FPS_CAP_SET===30?30:60; }
 function perfQuality(){ const st=Save.data&&Save.data.settings; const q=st&&st.quality; return q===0||q===1||q===2?q:0; }
 const COLORS = {
   bg1: 0x3b3357, mochi: 0xfff2f7, mochiEdge: 0xff9ec4, candy: 0xffd166,
@@ -52,7 +55,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.96';
+const GAME_VERSION = '8.3.97';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -281,6 +284,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},
   {v:'8.3.96',date:'2026-12-05',title:'Gentler first 15 minutes',items:['New features now open a little at a time through Chapter 1 instead of all at once after the first stage','New players who end up in the Lobby are taken straight to the tutorial']},
   {v:'8.3.95',date:'2026-12-05',title:'Smoother on 90/120 Hz phones',items:['Game now runs at a steady 60 FPS on 90/120 Hz screens (less heat, less stutter)','Lighter shadows under orbs and loot','Effects are reused instead of rebuilt (fewer hitches in big fights)','Bug report button removed']},
   {v:'8.3.94',date:'2026-12-05',title:'ECRS app size 159.7 MB',items:['Retired art (Expedition/Patrol/Lost Wisps) no longer shipped','Music 48k, voice 32k mono','Big WebP recompressed q65, same size','App 189.3 -> 159.7 MB']},
@@ -14078,6 +14082,7 @@ class Game extends Phaser.Scene {
       {k:'ctrlLeft',e:'✋',n:'Button Side',sub:'Left-handed? Move buttons left',value:()=>st.ctrlLeft?'Left':'Right',toggle:()=>{st.ctrlLeft=!st.ctrlLeft;}},
       {k:'vfx',e:'🎆',n:'VFX Quality',sub:'Particle count and boss effects',value:()=>['Low','Mid','High'][st.vfx||0],toggle:()=>{st.vfx=((st.vfx||0)+1)%3;}},
       {k:'quality',e:'⚡',n:'Performance',sub:'Auto adapts to your phone · resolution applies on restart',value:()=>(_lowMemFlag?'Low-memory · ':'')+['Auto','Low','High'][st.quality||0],toggle:()=>{st.quality=((st.quality||0)+1)%3;clearLowMem();this.menuToast&&this.menuToast('Resolution changes apply next launch');}},
+      {k:'fps',e:'🔋',n:'Frame Rate',sub:'30 FPS saves battery and keeps the phone cooler',value:()=>st.fps===30?'30 FPS':'60 FPS',toggle:()=>{st.fps=st.fps===30?60:30;FPS_CAP_SET=st.fps;}},
       {k:'share',e:'📡',n:'Share Play Stats',sub:'Send each finished stage’s stats to the developer · anonymous',value:()=>Tele.status(),toggle:()=>{st.share=!st.share;Save.data.settings=st;if(st.share)setTimeout(()=>Tele.flush(),50);}},
             ...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON&&!(typeof GM!=='undefined'&&GM.on()))?[]:[{k:'mx',e:'📈',n:'Combat Meter',sub:'Live DPS / boss / FPS numbers in battle · full report in Play Stats',value:()=>st.mx?'On':'Off',toggle:()=>{st.mx=!st.mx;}}]),   /* v8.2.54 ECRS2 E4: เครื่องมือพัฒนา → เห็นเฉพาะ GM */
       ...(AdManager.privacyRequired?[{k:'adPrivacy',e:'🛡',n:'Ad Privacy',sub:'Change your ad consent choices',value:()=>'Open',toggle:()=>{AdManager.privacyForm();}}]:[]),
@@ -14660,7 +14665,7 @@ class Game extends Phaser.Scene {
     this.hubTween({targets:st,t:st.t+TAU*20,duration:120000,repeat:-1,onUpdate:upd}); upd();
     this._zone(x-H*.3,y-H*.95,H*.6,H*.95,()=>this.lobbyHeroTap()); const hz=this.tapZones[this.tapZones.length-1]; hz.tag='lobby_hero'; hz.noBounce=true;
     /* v8.1.148 เจ้าของ: ยืนเฉย ๆ นานแล้วขยับเอง (เขย่งดู / เอียงมอง / ยืดตัว / ส่ายดีใจ / กระโดดเบา ๆ) · ไม่เล่นถ้า FPS ต่ำ */
-    this._lhIdleAt=Date.now(); this.hubEvery?.(5500,4000,()=>{ if(this._lhWarp?.st!==st||!c.active||st.busy||Date.now()-(this._lhIdleAt||0)<5000||(this.game?.loop?.actualFps||60)<35)return; this.lobbyHeroAct(st); });
+    this._lhIdleAt=Date.now(); this.hubEvery?.(5500,4000,()=>{ if(this._lhWarp?.st!==st||!c.active||st.busy||Date.now()-(this._lhIdleAt||0)<5000||(this.game?.loop?.actualFps||60)<(typeof fpsCapNow==='function'?fpsCapNow():60)*.58)return; this.lobbyHeroAct(st); });
     return true; }
   lobbyHeroAct(st,pick){ if(!this.tweens||!st)return; const H=st.H||300,acts=['peek','look','stretch','wiggle','hop'],a=pick||acts.filter(v=>v!==st.last)[Math.floor(Math.random()*(acts.length-1))]; st.last=a; st.busy=true;
     const done=()=>{ st.busy=false; },T=(cfg)=>this.tweens.add(Object.assign({targets:st},cfg));
@@ -25706,7 +25711,7 @@ class Game extends Phaser.Scene {
   tickPerf(dt){
     const q=perfQuality(); if(q===1){if(PERF.lvl!==2){PERF.lvl=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl!==0){PERF.lvl=0;this.applyPerfLive();}return;}
     PERF.acc+=dt; if(PERF.acc<1)return; PERF.acc=0; const fps=this.game.loop.actualFps||60;
-    if(fps<42){PERF.low++;PERF.high=0;}else if(fps>55){PERF.high++;PERF.low=0;}else{PERF.low=0;PERF.high=0;}
+    const cap=typeof fpsCapNow==='function'?fpsCapNow():60; if(fps<cap*.7){PERF.low++;PERF.high=0;}else if(fps>cap*.92){PERF.high++;PERF.low=0;}   /* v8.3.97 เกณฑ์เทียบเพดาน FPS (30 FPS ไม่ถูกนับว่าช้า) */else{PERF.low=0;PERF.high=0;}
     PERF.hold=Math.max(0,(PERF.hold||0)-1);   // v8.1.41 เจ้าของ: ลดเอฟเฟกต์แล้วค้างไว้ ≥30 วิ ก่อนคืน (กันภาพกระพริบขึ้นลง)
     if(PERF.low>=3&&PERF.lvl<2){PERF.lvl++;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
     else if(PERF.high>=10&&PERF.lvl>0&&!PERF.hold){PERF.lvl--;PERF.high=0;this.applyPerfLive();}
@@ -26876,7 +26881,7 @@ class Game extends Phaser.Scene {
   mxDash(){if(this._mx&&this.state==='play')this._mx.dash++;}
   mxKill(e){const m=this._mx;if(!m||e.isDummy)return;m.kills++;if(m.cw)m.cw.k++;if(!e.isBoss&&!e.isMini&&e._mxBorn!=null){m.life+=Math.max(0,(this.elapsed||0)-e._mxBorn);m.lifeN++;m.mobHp+=e.maxhp||0;}const f=m.fights.get(e);if(f){f.done=true;f.t1=this.elapsed||0;m.done.push(f);m.fights.delete(e);}}
   mxTick(dt){const m=this._mx;if(!m)return;const now=this.elapsed||0;
-    if(this.state==='play'){const fps=this.game?.loop?.actualFps||60,dm=this.game?.loop?.delta||16;if(dm>50)m.spikes++;m.acc+=dt;if(m.acc>=1){m.acc=0;m.fpsN++;m.fpsSum+=fps;m.fpsMin=Math.min(m.fpsMin,fps);if(fps<30)m.lowSec++;
+    if(this.state==='play'){const fps=this.game?.loop?.actualFps||60,dm=this.game?.loop?.delta||16;if(dm>50)m.spikes++;m.acc+=dt;if(m.acc>=1){m.acc=0;m.fpsN++;m.fpsSum+=fps;m.fpsMin=Math.min(m.fpsMin,fps);if(fps<(typeof fpsCapNow==='function'?fpsCapNow():60)*.5)m.lowSec++;
         const b=Math.floor(now-m.t0);let s5=0;for(let i=b-5;i<b;i++)s5+=m.sec[i]||0;m.peak5=Math.max(m.peak5,s5/5);if((m.sec[b-1]||0)>0)m.active++;for(const k in m.sec)if(+k<b-6)delete m.sec[k];
         m.pFoe=Math.max(m.pFoe,this.enemies?.countActive?.(true)||0);m.pShot=Math.max(m.pShot,this.foeBullets?.countActive?.(true)||0);m.pFx=Math.max(m.pFx,(this._artVfx?.size||0)+(this._taroFxLive||0)+(this._c24Live||0));}
       if(m.lvAt==null)m.lvAt=this.level||1;while((this.level||1)>m.lvAt){m.lvAt++;m.lv.push('L'+m.lvAt+' '+mxClock(now-m.t0));}   /* v7.8.40 นับทีละเลเวล · เริ่มจากเลเวลตอนเฟรมแรกของรอบ (เดิมใช้เลเวลรอบก่อน) */
@@ -28845,12 +28850,13 @@ for(const n of NAV_WRAP){ const f=Game.prototype[n]; if(typeof f==='function')Ga
    ตัวจำกัดของ Phaser ข้ามเฟรมผิดบนจอ 90Hz (เหลือ 45) และจอ 60Hz ที่ rAF แกว่ง (เหลือ 30) → ใช้เวลาเป้าหมายสะสม + ผ่อน 1 ms
    actualFps นับเฉพาะเฟรมที่วาดจริง (ระบบลดเอฟเฟกต์อัตโนมัติ tickPerf อ่านค่านี้) */
 const FPS_CAP=60;
+try{ const _sv=JSON.parse(localStorage.getItem('mochi_save')||'{}'); if(_sv&&_sv.settings&&_sv.settings.fps===30)FPS_CAP_SET=30; }catch(e){}
 function fpsCapStep(t,rate){ this.now=t; const e=Math.max(0,t-this.lastTime); this.rawDelta=e; this.time+=e; this.lastTime=t; this.frame++;
   if(t>=this.nextFpsUpdate)this.updateFPS(t);
   if(this._capNext==null||this._capNext<t-rate)this._capNext=t;
   if(t<this._capNext-1)return false;
   this._capNext+=rate; let d=t-(this._capLast??(t-rate)); this._capLast=t; if(this.smoothStep)d=this.smoothDelta(d); this.delta=d; this.framesThisSecond++; this.callback(t,d); return true; }
-if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/FPS_CAP); };
+if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
   backgroundColor: '#3a3355',

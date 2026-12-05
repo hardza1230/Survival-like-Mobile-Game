@@ -1880,7 +1880,7 @@
   tickPerf(dt){
     const q=perfQuality(); if(q===1){if(PERF.lvl!==2){PERF.lvl=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl!==0){PERF.lvl=0;this.applyPerfLive();}return;}
     PERF.acc+=dt; if(PERF.acc<1)return; PERF.acc=0; const fps=this.game.loop.actualFps||60;
-    if(fps<42){PERF.low++;PERF.high=0;}else if(fps>55){PERF.high++;PERF.low=0;}else{PERF.low=0;PERF.high=0;}
+    const cap=typeof fpsCapNow==='function'?fpsCapNow():60; if(fps<cap*.7){PERF.low++;PERF.high=0;}else if(fps>cap*.92){PERF.high++;PERF.low=0;}   /* v8.3.97 เกณฑ์เทียบเพดาน FPS (30 FPS ไม่ถูกนับว่าช้า) */else{PERF.low=0;PERF.high=0;}
     PERF.hold=Math.max(0,(PERF.hold||0)-1);   // v8.1.41 เจ้าของ: ลดเอฟเฟกต์แล้วค้างไว้ ≥30 วิ ก่อนคืน (กันภาพกระพริบขึ้นลง)
     if(PERF.low>=3&&PERF.lvl<2){PERF.lvl++;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
     else if(PERF.high>=10&&PERF.lvl>0&&!PERF.hold){PERF.lvl--;PERF.high=0;this.applyPerfLive();}

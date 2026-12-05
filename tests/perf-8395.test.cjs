@@ -11,6 +11,14 @@ function run(hz,sec,jitter=0){ let calls=0,ds=[];const L={lastTime:0,time:0,fram
 for(const [hz,want] of [[60,60],[90,60],[120,60],[144,60],[30,30]]){ const r=run(hz,5); assert(Math.abs(r.fps-want)<=1,hz+' Hz -> '+r.fps+' fps'); }
 assert(Math.abs(run(60,5,.4).fps-60)<=1,'60 Hz with rAF jitter is not halved');
 assert(run(120,2).ds.slice(2).every(d=>Math.abs(d-16.67)<.1),'delta = real time between drawn frames');
+// v8.3.97 owner: 30 FPS option in Settings
+function run30(hz,sec){ let calls=0;const L={lastTime:0,time:0,frame:0,nextFpsUpdate:1e9,framesThisSecond:0,smoothStep:false,updateFPS(){},callback:()=>calls++};for(let i=1;i<=hz*sec;i++)step.call(L,i*1000/hz,1000/30);return calls/sec; }
+for(const hz of [60,90,120])assert(Math.abs(run30(hz,5)-30)<=1,'30 cap at '+hz+' Hz');
+assert(src.includes('stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };'),'live cap (applies without restart)');
+assert(/function fpsCapNow\(\)\{ return FPS_CAP_SET===30\?30:60; \}/.test(src)&&src.includes("_sv.settings.fps===30)FPS_CAP_SET=30;"),'saved choice read at boot');
+assert(src.includes("{k:'fps',e:'🔋',n:'Frame Rate',")&&src.includes("toggle:()=>{st.fps=st.fps===30?60:30;FPS_CAP_SET=st.fps;}"),'Settings row');
+assert(method('tickPerf').includes('fps<cap*.7')&&method('tickPerf').includes('fps>cap*.92'),'auto effect reducer judges FPS against the cap');
+
 // B: shadows
 const sh=method('tickDropShadows');assert(!sh.includes('fillEllipse'),'no per-frame ellipse drawing');assert(sh.includes('this.dropShadowTex?.()'));
 { const made=[],img=()=>{const o={scene:1,visible:true,x:0,y:0,setPosition(x,y){o.x=x;o.y=y;return o;},setDisplaySize(w,h){o.w=w;o.h=h;return o;},setVisible(v){o.visible=v;return o;},setDepth(){return o;}};made.push(o);return o;};

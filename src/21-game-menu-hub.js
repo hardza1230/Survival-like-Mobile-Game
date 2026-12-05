@@ -1417,6 +1417,7 @@
       {k:'ctrlLeft',e:'✋',n:'Button Side',sub:'Left-handed? Move buttons left',value:()=>st.ctrlLeft?'Left':'Right',toggle:()=>{st.ctrlLeft=!st.ctrlLeft;}},
       {k:'vfx',e:'🎆',n:'VFX Quality',sub:'Particle count and boss effects',value:()=>['Low','Mid','High'][st.vfx||0],toggle:()=>{st.vfx=((st.vfx||0)+1)%3;}},
       {k:'quality',e:'⚡',n:'Performance',sub:'Auto adapts to your phone · resolution applies on restart',value:()=>(_lowMemFlag?'Low-memory · ':'')+['Auto','Low','High'][st.quality||0],toggle:()=>{st.quality=((st.quality||0)+1)%3;clearLowMem();this.menuToast&&this.menuToast('Resolution changes apply next launch');}},
+      {k:'fps',e:'🔋',n:'Frame Rate',sub:'30 FPS saves battery and keeps the phone cooler',value:()=>st.fps===30?'30 FPS':'60 FPS',toggle:()=>{st.fps=st.fps===30?60:30;FPS_CAP_SET=st.fps;}},
       {k:'share',e:'📡',n:'Share Play Stats',sub:'Send each finished stage’s stats to the developer · anonymous',value:()=>Tele.status(),toggle:()=>{st.share=!st.share;Save.data.settings=st;if(st.share)setTimeout(()=>Tele.flush(),50);}},
             ...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON&&!(typeof GM!=='undefined'&&GM.on()))?[]:[{k:'mx',e:'📈',n:'Combat Meter',sub:'Live DPS / boss / FPS numbers in battle · full report in Play Stats',value:()=>st.mx?'On':'Off',toggle:()=>{st.mx=!st.mx;}}]),   /* v8.2.54 ECRS2 E4: เครื่องมือพัฒนา → เห็นเฉพาะ GM */
       ...(AdManager.privacyRequired?[{k:'adPrivacy',e:'🛡',n:'Ad Privacy',sub:'Change your ad consent choices',value:()=>'Open',toggle:()=>{AdManager.privacyForm();}}]:[]),
@@ -1999,7 +2000,7 @@
     this.hubTween({targets:st,t:st.t+TAU*20,duration:120000,repeat:-1,onUpdate:upd}); upd();
     this._zone(x-H*.3,y-H*.95,H*.6,H*.95,()=>this.lobbyHeroTap()); const hz=this.tapZones[this.tapZones.length-1]; hz.tag='lobby_hero'; hz.noBounce=true;
     /* v8.1.148 เจ้าของ: ยืนเฉย ๆ นานแล้วขยับเอง (เขย่งดู / เอียงมอง / ยืดตัว / ส่ายดีใจ / กระโดดเบา ๆ) · ไม่เล่นถ้า FPS ต่ำ */
-    this._lhIdleAt=Date.now(); this.hubEvery?.(5500,4000,()=>{ if(this._lhWarp?.st!==st||!c.active||st.busy||Date.now()-(this._lhIdleAt||0)<5000||(this.game?.loop?.actualFps||60)<35)return; this.lobbyHeroAct(st); });
+    this._lhIdleAt=Date.now(); this.hubEvery?.(5500,4000,()=>{ if(this._lhWarp?.st!==st||!c.active||st.busy||Date.now()-(this._lhIdleAt||0)<5000||(this.game?.loop?.actualFps||60)<(typeof fpsCapNow==='function'?fpsCapNow():60)*.58)return; this.lobbyHeroAct(st); });
     return true; }
   lobbyHeroAct(st,pick){ if(!this.tweens||!st)return; const H=st.H||300,acts=['peek','look','stretch','wiggle','hop'],a=pick||acts.filter(v=>v!==st.last)[Math.floor(Math.random()*(acts.length-1))]; st.last=a; st.busy=true;
     const done=()=>{ st.busy=false; },T=(cfg)=>this.tweens.add(Object.assign({targets:st},cfg));

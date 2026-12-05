@@ -42,12 +42,13 @@ for(const n of NAV_WRAP){ const f=Game.prototype[n]; if(typeof f==='function')Ga
    ตัวจำกัดของ Phaser ข้ามเฟรมผิดบนจอ 90Hz (เหลือ 45) และจอ 60Hz ที่ rAF แกว่ง (เหลือ 30) → ใช้เวลาเป้าหมายสะสม + ผ่อน 1 ms
    actualFps นับเฉพาะเฟรมที่วาดจริง (ระบบลดเอฟเฟกต์อัตโนมัติ tickPerf อ่านค่านี้) */
 const FPS_CAP=60;
+try{ const _sv=JSON.parse(localStorage.getItem('mochi_save')||'{}'); if(_sv&&_sv.settings&&_sv.settings.fps===30)FPS_CAP_SET=30; }catch(e){}
 function fpsCapStep(t,rate){ this.now=t; const e=Math.max(0,t-this.lastTime); this.rawDelta=e; this.time+=e; this.lastTime=t; this.frame++;
   if(t>=this.nextFpsUpdate)this.updateFPS(t);
   if(this._capNext==null||this._capNext<t-rate)this._capNext=t;
   if(t<this._capNext-1)return false;
   this._capNext+=rate; let d=t-(this._capLast??(t-rate)); this._capLast=t; if(this.smoothStep)d=this.smoothDelta(d); this.delta=d; this.framesThisSecond++; this.callback(t,d); return true; }
-if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/FPS_CAP); };
+if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
   backgroundColor: '#3a3355',

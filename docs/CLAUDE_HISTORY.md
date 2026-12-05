@@ -5424,3 +5424,10 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - S3: WebP ≥ 60 KB (840 files) recompressed at q65, same dimensions (sheet frame sizes are fixed): 110.8 → 90.9 MB.
 - New packing standard in `scripts/compress-assets.py` and wire-art §2b; ledger `assets/RECOMPRESSED.json` refreshed. Owner QA: check art and voice on the phone for visible artefacts.
 - Docs: `docs/ECRS.md` round 5.
+
+# Delivery: v8.3.95 — 60 FPS cap, lighter shadows and pooled VFX; bug button removed
+- A `FPS_CAP=60`: 90/120 Hz phones drew the game 90–120 times a second (heat → throttling → stutter). Own limiter `fpsCapStep` (src/30) because Phaser's `fps.limit` drops 90 Hz to 45 and jittery 60 Hz to 30; `actualFps` counts drawn frames only, so the auto effect reducer (`tickPerf`) still sees real FPS.
+- B drop shadows under orbs/loot: one canvas texture `mm_drop_shadow` + image pool instead of redrawing 2 ellipses per item every frame (up to 260 items). Same size, position and darkness.
+- C pools: `spawnFxAnim` one-shot sprites reuse via `fxAnimGet`/`fxAnimFree` (trackers released through the 'destroy' event, outline sprites still destroyed); 8 vfx_ring/glow/line one-shots via `fxImg`/`fxFree`. `FX_POOL_MAX=24` per key.
+- Owner: bug reporting removed for players (`QA_PLAYER_ON=false`: no 🐞 button, no auto error/screenshot upload). GM and nightly QA bots still report. Play stats + events (`run_stats`) kept until the end of Closed test, then opt-in (Settings → Share Play Stats).
+- Test: tests/perf-8395.test.cjs; qa-report updated.
