@@ -1,7 +1,7 @@
 """Recompress shipped assets in place (packing standard v8.1.139 · docs: .claude/skills/wire-art/SKILL.md "Packing standard").
 Only files referenced by game.js as 'assets/...'. Keeps a new file only if it is >=10% smaller. Sources stay in git history and assets/incoming/.
-WebP: quality 80 (75 for files > 150 KB), alpha 85. PNG/JPG untouched (renaming would change keys).
-MP3 (v8.3.8 ECRS): music/story 64k (channels kept) 44.1 kHz · voice/acting mono 48k · other SFX mono 64k. WAV untouched.
+WebP (v8.3.94 ECRS): quality 80 (75 > 150 KB) · files >= 60 KB q65 alpha 80 (same dimensions: sheet frame sizes are fixed). PNG/JPG untouched (renaming would change keys).
+MP3 (v8.3.94 ECRS): music/story 48k (channels kept) · voice/acting mono 24 kHz 32k · other SFX mono 64k. WAV untouched.
 Usage: python3 scripts/compress-assets.py [--dry] [--jobs 3] [--only list.txt]
 After writing, refresh the ledger: python3 scripts/compress-assets.py --ledger (records original sha/bytes of every changed file vs git HEAD into assets/RECOMPRESSED.json; tests/_packed.cjs uses it)"""
 import os,re,io,sys,subprocess,tempfile
@@ -17,7 +17,7 @@ def webp(f):
     try:
         im=Image.open(f); im.load(); n_frames=getattr(im,'n_frames',1)
         if n_frames>1: return f,a,a
-        b=io.BytesIO(); im.save(b,'WEBP',quality=75 if a>150_000 else 80,alpha_quality=85,method=6); d=b.getvalue()
+        b=io.BytesIO(); im.save(b,'WEBP',quality=65 if a>=60_000 else 80,alpha_quality=80 if a>=60_000 else 85,method=6); d=b.getvalue()
         if len(d)<=a*0.9:
             if not DRY: open(f,'wb').write(d)
             return f,a,len(d)
@@ -25,8 +25,8 @@ def webp(f):
     return f,a,a
 def mp3(f):
     a=os.path.getsize(f); low=f.lower()
-    if any(k in low for k in ('/acting/','/voices/','vo_')): args=['-ac','1','-ar','44100','-b:a','48k']
-    elif any(k in low for k in ('/bgm/','/story_music/','bgm_')): args=['-ar','44100','-b:a','64k']
+    if any(k in low for k in ('/acting/','/voices/','vo_')): args=['-ac','1','-ar','24000','-b:a','32k']
+    elif any(k in low for k in ('/bgm/','/story_music/','bgm_')): args=['-b:a','48k']
     else: args=['-ac','1','-ar','44100','-b:a','64k']
     fd,o=tempfile.mkstemp(suffix='.mp3'); os.close(fd)
     try:

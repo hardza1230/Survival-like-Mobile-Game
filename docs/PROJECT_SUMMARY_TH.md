@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **5 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.93** · `game.js` ~28.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.94** · `game.js` ~28.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -42,7 +42,7 @@
 
 - แก้โค้ดใน `src/NN-*.js` แล้วรัน `npm run build:game` · ปล่อยเวอร์ชันด้วย skill `release` (`scripts/bump-version.mjs` ซิงก์เลขเวอร์ชันและวันที่ในเอกสารหลักให้อัตโนมัติ)
 - ตรวจ run **Deploy Web (GitHub Pages)** + **Build Android APK** ทุกครั้ง
-- Debug APK โหลดเกมจาก Pages (`server.url`) · Store-like APK (`store-apk-latest`) และ release AAB (`release-aab.yml`) ลบ `server.url` แล้วฝังไฟล์ในแอป · ขนาดแอปต้อง < 190 MB (`scripts/check-app-size.mjs`)
+- Debug APK โหลดเกมจาก Pages (`server.url`) · Store-like APK (`store-apk-latest`) และ release AAB (`release-aab.yml`) ลบ `server.url` แล้วฝังไฟล์ในแอป · ขนาดแอปต้อง < 190 MB (`scripts/check-app-size.mjs` · v8.3.94 = 159.7 MB)
 - Store listing ฉบับใช้จริง: `STORE_LISTING.md` · ภาพ `store/screenshots_v8_1/`
 
 ## ประวัติย่อ

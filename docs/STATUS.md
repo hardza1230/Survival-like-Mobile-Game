@@ -1,6 +1,6 @@
 # สถานะงานรออาร์ต/เสียง และรอ QA มือถือ
 
-(อัปเดต 5 ธ.ค. 2026 · เกม v8.3.93 · อัปเดตไฟล์นี้เมื่อผูกอาร์ต/เสียงหรือเจ้าของ QA แล้ว)
+(อัปเดต 5 ธ.ค. 2026 · เกม v8.3.94 · อัปเดตไฟล์นี้เมื่อผูกอาร์ต/เสียงหรือเจ้าของ QA แล้ว)
 รายการ "รอ QA" รายเวอร์ชันอยู่ที่ `docs/QA_PENDING.md` · เคสเครื่องจริงที่ต้องตรวจซ้ำ `docs/PLAYTEST_CASES.md` หมวด J
 
 ## รออาร์ต/เสียง (ยังไม่ส่ง)
@@ -49,7 +49,7 @@
 - Boss Rush ซ่อน (v7.8.89) · Midnight Kitchen Endless เลิก (v6.80)
 
 ## รอเจ้าของตัดสินใจ
-- **ขนาดแอป (5 ธ.ค.):** เจ้าของเลือกคงเพดาน 190 MB จนส่ง Closed test · หลัง 13 ธ.ค. พิจารณาย้ายไฟล์เกมไป install-time asset pack (Play Asset Delivery) · ขอเลข "ขนาดดาวน์โหลด" จากหน้า App size ใน Play Console เพื่อตั้งเพดานใหม่ · เหลือที่ 0.7 MB (v8.3.87)
+- **ขนาดแอป (5 ธ.ค.):** เจ้าของเลือกคงเพดาน 190 MB จนส่ง Closed test · หลัง 13 ธ.ค. พิจารณาย้ายไฟล์เกมไป install-time asset pack (Play Asset Delivery) · ขอเลข "ขนาดดาวน์โหลด" จากหน้า App size ใน Play Console เพื่อตั้งเพดานใหม่ · v8.3.94 ECRS ลดเหลือ 159.7 MB (เหลือที่ 30 MB) · ตรวจภาพ/เสียงบนมือถือว่าไม่แตก
 - Mochi Garden: รออาร์ตใบ 97 · ตัวเลขรางวัลจูนหลัง Closed test (`docs/PLANS_GEAR_GARDEN.html`)
 - Seal the Seed Rift ให้สั้นลง (ดูหัวข้อด้านล่าง)
 - ECRS ข้อ E ถัดไป (`docs/ECRS.md`)
@@ -63,7 +63,7 @@
 - แอนิเมชัน 8/12 เฟรม เฟส 3–6: ผูกครบ v8.2.74/75/84 · รอ QA (`docs/design/animation-frame-upgrade-plan.md`)
 - เสียง A22: ผูกแล้ว v8.2.87 · SFX 20 + Ruby 8 บทอนุมัติ · รอฟังบนมือถือ
 - ใบ 92 + 93: ผูกแล้ว v8.2.55 · ใบ 94 + 95: ผูกแล้ว v8.2.86 · รอ QA มือถือ
-- ECRS ก่อน Closed test (`docs/ECRS.md`): รอบ 1 v8.2.52 (Kitchen ซ่อน · Forge 5→3 สกุล) · รอบ 2 v8.2.54 (Inbox/Miners/Daily chest Expedition เลิก · Play Stats/Ranking ซ่อน · กล่อง Gear จ่าย Sugar · Ch1 ไม่มี Run trait/Mimic) · v8.2.59 เงินจริง → 🍭 Lollipops · รอบขนาดแอป v8.3.8 (188.3 → 175.7 MB) · C/R หลัง test
+- ECRS ก่อน Closed test (`docs/ECRS.md`): รอบ 1 v8.2.52 (Kitchen ซ่อน · Forge 5→3 สกุล) · รอบ 2 v8.2.54 (Inbox/Miners/Daily chest Expedition เลิก · Play Stats/Ranking ซ่อน · กล่อง Gear จ่าย Sugar · Ch1 ไม่มี Run trait/Mimic) · v8.2.59 เงินจริง → 🍭 Lollipops · รอบขนาดแอป v8.3.8 (188.3 → 175.7 MB) · รอบ 5 v8.3.94 (189.3 → 159.7 MB) · C/R หลัง test
 - **Seal the Seed Rift สั้นลง (รออนุมัติ):** เสนอเป้า 8→6 · ตัวขนเมล็ดทุก 2.1→1.4 วิ ระยะ 560→420 · เวฟ 100→75 วิ
 - ความถี่แท่นเริ่มภารกิจ: ดูหลังเล่นจริง · Overcharge ลบแล้ว (8.2.36 + 8.2.52)
 - Kitchen: ซ่อน v8.2.52 · หลัง Closed test ตัดสิน Cookbook หรือลบ (`docs/IDEAS.md`)

@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **5 ธันวาคม 2026 · โค้ดเกม v8.3.93** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **5 ธันวาคม 2026 · โค้ดเกม v8.3.94** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -22,7 +22,7 @@
   - **🎪 อีเวนต์รายสัปดาห์ v8.3.86 (อาร์ตใบ 107 v8.3.87: ไอคอน + หิมะเทศกาล):** `Events` (src/09) หมุน 6 อันทุกวันจันทร์ (`WEEK_EVENTS`: Lucky Situations · Gold Rush · Boss Rush Week · Deep Delve Week · Boss of the Week · Invasion Week) · เปิดหลังจบ C1 (`FEATURE_OPEN.event=5`) · เป้า 3 ขั้น `EVENT_GOAL` 3/8/15 แต้ม · 🍪 Cookie + ร้าน `EVENT_SHOP` (จำกัดต่อสัปดาห์) · ❄️ Winter Festival 15 ธ.ค.–5 ม.ค. (`EVENT_FESTIVAL`) · หน้า `buildEvent` + ปุ่ม `lobbyEventBtn` · อาร์ตใบ 107 ส่งครบ 11 ไฟล์ · รอผูก
 - **ความก้าวหน้า:** **Gear แบบ Archero 2** (`GEAR_SIMPLE`: มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards · **🌸 Mochi Garden** (ส่งฮีโร่และโมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary)
 - **บริการและรายได้:** Cloud Save (Google) · โฆษณา rewarded แบบทดสอบ (`ADS_TEST=true`) · ห้ามขายพลัง (เงินจริงอนาคตได้ 🍭 Lollipops ใช้เฉพาะแฟชั่น/Pass · 🧶 Thread ได้จากการเล่นเท่านั้น) · ปุ่ม 🐞 รายงานบั๊ก/ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA เล่นอัตโนมัติทุกคืน
-- **ระบบที่ซ่อน/เลิกแล้ว:** หน้า Affix Forge เดิม (`→ Archero Gear` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · Kitchen (ซ่อน v8.2.52) · Reward Inbox / Miners (เลิก v8.2.54) · Dig/Patrol · Overcharge · Midnight Kitchen Endless
+- **ระบบที่ซ่อน/เลิกแล้ว:** หน้า Affix Forge เดิม (`→ Archero Gear` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · Kitchen (ซ่อน v8.2.52) · Reward Inbox / Miners (เลิก v8.2.54) · Dig/Patrol · Overcharge · Midnight Kitchen Endless · ไฟล์อาร์ตของ Expedition/Patrol/Lost Wisps เลิกส่งในแอป (v8.3.94 ECRS ขนาดแอป → 159.7 MB)
 
 ## อัปเดตล่าสุด
 

@@ -5402,3 +5402,9 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - 3 penalty slots with compensation (weight 3, `bad:true`): Sticky Feet −20% speed 15 s + Sugar · Ambush 3 elites, kill all → Gear box · Sour Candy −15% HP + Sugar.
 - Chapter 1 (`CH1_CALM_UNTIL`) never shows penalty slots.
 - Test: tests/wheel-8391.test.cjs.
+
+# Delivery: v8.3.92 — Side-mission reward boxes & pickup log
+- Reward preview at mission start (`missionRewardLine`): Sugar estimate + reward + box colour on the mission card, side-mission banner and stacked mission banner.
+- On complete (`missionBox` via `msnGive`): a box drops with a PoE-style beam by tier (`MSN_BOX` white Sugar-only · blue currency · purple Gear box · gold Gold wave / bonus), `box_reveal_*` sound, 0.6 s slow-mo (`msnSlowMo`), loot hidden until the box opens at 0.65 s. Reward numbers unchanged.
+- Left-side pickup log (`pickupLog`): Sugar / currency / Gear box pickups slide in from the left, same kind merges, max 5 rows, fades after 2.6 s.
+- Test: tests/mission-box-8392.test.cjs.

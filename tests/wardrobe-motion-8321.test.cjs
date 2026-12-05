@@ -1,6 +1,6 @@
 // v8.3.21 Wardrobe art (commit 58416b67): 24 motion sheets, 8 painted wing icons, accessory icon atlas
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm');
-const s=fs.readFileSync('game.js','utf8'),sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const s=fs.readFileSync('game.js','utf8'),sha=f=>require('./_packed.cjs').h(fs.readFileSync(f));
 const mot=JSON.parse(fs.readFileSync('assets/incoming/wardrobe_motion/MANIFEST.json','utf8')),wing=JSON.parse(fs.readFileSync('assets/incoming/wardrobe_wings/MANIFEST.json','utf8')),acc=JSON.parse(fs.readFileSync('assets/incoming/wardrobe_accessories/MANIFEST.json','utf8'));
 const W=Array.isArray(wing)?wing:wing.assets;
 assert.equal(mot.length,24);assert.equal(W.length,8);

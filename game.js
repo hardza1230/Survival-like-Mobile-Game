@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.93';
+const GAME_VERSION = '8.3.94';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -280,6 +280,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.94',date:'2026-12-05',title:'ECRS app size 159.7 MB',items:['Retired art (Expedition/Patrol/Lost Wisps) no longer shipped','Music 48k, voice 32k mono','Big WebP recompressed q65, same size','App 189.3 -> 159.7 MB']},
   {v:'8.3.93',date:'2026-12-05',title:'Clear the Fog becomes fog weather',items:['Light fog 45 s, no darkness','Monsters +25% HP +15% dmg','Fog Wraith every 6 s, +10% reward each (max +100%)']},
   {v:'8.3.92',date:'2026-12-05',title:'Side-mission reward boxes & pickup log',items:['Reward preview at mission start','Rarity box + beam + slow-mo on complete','Left-side pickup log']},
   {v:'8.3.91',date:'2026-12-05',title:'Wheel buffs & gambles',items:['Wheel Sugar x1.5','4 timed buff slots','3 penalty slots with compensation (none in Chapter 1)']},
@@ -2213,8 +2214,8 @@ const Sfx = {
 const ASSET_IMAGES = {
   /* v8.3.59 ใบ 101/102 ฉากเรื่อง cinematic (menu-lazy) */
   cf_s02_p1_bg:'assets/art/cinestory101/cf_s02_p1_bg.webp',cf_s02_p1_mid:'assets/art/cinestory101/cf_s02_p1_mid.webp',cf_s02_p1_ruby:'assets/art/cinestory101/cf_s02_p1_ruby.webp',cf_s02_p2_bg:'assets/art/cinestory101/cf_s02_p2_bg.webp',cf_s02_p2_grandma:'assets/art/cinestory101/cf_s02_p2_grandma.webp',cf_s02_p2_jar:'assets/art/cinestory101/cf_s02_p2_jar.webp',cf_s02_p3_bg:'assets/art/cinestory101/cf_s02_p3_bg.webp',cf_s02_p3_jar:'assets/art/cinestory101/cf_s02_p3_jar.webp',cf_s02_p3_jar_open:'assets/art/cinestory101/cf_s02_p3_jar_open.webp',cf_s02_p3_ruby:'assets/art/cinestory101/cf_s02_p3_ruby.webp',cf_s03_p1_bg:'assets/art/cinestory101/cf_s03_p1_bg.webp',cf_s03_p1_mid:'assets/art/cinestory101/cf_s03_p1_mid.webp',cf_s03_p2_bg:'assets/art/cinestory101/cf_s03_p2_bg.webp',cf_s03_p2_jars:'assets/art/cinestory101/cf_s03_p2_jars.webp',cf_s03_p2_ruby:'assets/art/cinestory101/cf_s03_p2_ruby.webp',cf_s03_p3_bg:'assets/art/cinestory101/cf_s03_p3_bg.webp',cf_s03_p3_jars_dim:'assets/art/cinestory101/cf_s03_p3_jars_dim.webp',cf_s03_p3_jars_free:'assets/art/cinestory101/cf_s03_p3_jars_free.webp',cf_s04_p1_bg:'assets/art/cinestory101/cf_s04_p1_bg.webp',cf_s04_p1_mid:'assets/art/cinestory101/cf_s04_p1_mid.webp',cf_s04_p1_fg:'assets/art/cinestory101/cf_s04_p1_fg.webp',cf_s04_p2_bg:'assets/art/cinestory101/cf_s04_p2_bg.webp',cf_s04_p2_grandma:'assets/art/cinestory101/cf_s04_p2_grandma.webp',cf_s04_p2_ruby:'assets/art/cinestory101/cf_s04_p2_ruby.webp',cf_s04_p3_bg:'assets/art/cinestory101/cf_s04_p3_bg.webp',cf_s04_p3_crown:'assets/art/cinestory101/cf_s04_p3_crown.webp',cf_s05_p1_bg:'assets/art/cinestory101/cf_s05_p1_bg.webp',cf_s05_p1_root:'assets/art/cinestory101/cf_s05_p1_root.webp',cf_s05_p2_bg:'assets/art/cinestory101/cf_s05_p2_bg.webp',cf_s05_p2_ruby_scared:'assets/art/cinestory101/cf_s05_p2_ruby_scared.webp',cf_s05_p2_ruby_brave:'assets/art/cinestory101/cf_s05_p2_ruby_brave.webp',cf_s05_p3_bg:'assets/art/cinestory101/cf_s05_p3_bg.webp',cf_s05_p3_team:'assets/art/cinestory101/cf_s05_p3_team.webp',cf_s11_p1_bg:'assets/art/cinestory101/cf_s11_p1_bg.webp',cf_s11_p1_root:'assets/art/cinestory101/cf_s11_p1_root.webp',cf_s11_p2_bg:'assets/art/cinestory101/cf_s11_p2_bg.webp',cf_s11_p2_root:'assets/art/cinestory101/cf_s11_p2_root.webp',cf_s12_p1_bg:'assets/art/cinestory102/cf_s12_p1_bg.webp',cf_s12_p1_mid:'assets/art/cinestory102/cf_s12_p1_mid.webp',cf_s12_p1_root:'assets/art/cinestory102/cf_s12_p1_root.webp',cf_s12_p2_bg:'assets/art/cinestory102/cf_s12_p2_bg.webp',cf_s12_p2_body:'assets/art/cinestory102/cf_s12_p2_body.webp',cf_s13_p1_bg:'assets/art/cinestory102/cf_s13_p1_bg.webp',cf_s13_p1_throne:'assets/art/cinestory102/cf_s13_p1_throne.webp',cf_s13_p2_bg:'assets/art/cinestory102/cf_s13_p2_bg.webp',cf_s13_p2_ruby_seed:'assets/art/cinestory102/cf_s13_p2_ruby_seed.webp',cf_s14_p1_bg:'assets/art/cinestory102/cf_s14_p1_bg.webp',cf_s14_p1_mid:'assets/art/cinestory102/cf_s14_p1_mid.webp',cf_s14_p2_bg:'assets/art/cinestory102/cf_s14_p2_bg.webp',cf_s14_p2_roots:'assets/art/cinestory102/cf_s14_p2_roots.webp',cf_s15_p1_bg:'assets/art/cinestory102/cf_s15_p1_bg.webp',cf_s15_p1_mirrors:'assets/art/cinestory102/cf_s15_p1_mirrors.webp',cf_s15_p2_bg:'assets/art/cinestory102/cf_s15_p2_bg.webp',cf_s15_p2_mirror:'assets/art/cinestory102/cf_s15_p2_mirror.webp',cf_s15_p2_ruby:'assets/art/cinestory102/cf_s15_p2_ruby.webp',cf_s16_p1_bg:'assets/art/cinestory102/cf_s16_p1_bg.webp',cf_s16_p1_planter:'assets/art/cinestory102/cf_s16_p1_planter.webp',cf_s16_p2_bg:'assets/art/cinestory102/cf_s16_p2_bg.webp',cf_s16_p2_crown:'assets/art/cinestory102/cf_s16_p2_crown.webp',cf_s16_p2_crown_cracked:'assets/art/cinestory102/cf_s16_p2_crown_cracked.webp',cf_s16_p3_bg:'assets/art/cinestory102/cf_s16_p3_bg.webp',cf_s16_p3_hands:'assets/art/cinestory102/cf_s16_p3_hands.webp',cf_s16_p3_seed:'assets/art/cinestory102/cf_s16_p3_seed.webp',cf_s16_p4_bg:'assets/art/cinestory102/cf_s16_p4_bg.webp',cf_s16_p4_sprout:'assets/art/cinestory102/cf_s16_p4_sprout.webp',cf_s16_p4_tree:'assets/art/cinestory102/cf_s16_p4_tree.webp',cf_s16_p5_bg:'assets/art/cinestory102/cf_s16_p5_bg.webp',cf_s16_p5_mochi:'assets/art/cinestory102/cf_s16_p5_mochi.webp',cf_s16_p5_people:'assets/art/cinestory102/cf_s16_p5_people.webp',cf_s16_p6_bg:'assets/art/cinestory102/cf_s16_p6_bg.webp',cf_s16_p6_hug:'assets/art/cinestory102/cf_s16_p6_hug.webp',cf_s16_p7_bg:'assets/art/cinestory102/cf_s16_p7_bg.webp',cf_s16_p7_hunger:'assets/art/cinestory102/cf_s16_p7_hunger.webp',cf_s16_p8_bg:'assets/art/cinestory102/cf_s16_p8_bg.webp',cf_s16_p8_table:'assets/art/cinestory102/cf_s16_p8_table.webp',cf_s16_p8_people:'assets/art/cinestory102/cf_s16_p8_people.webp',cf_s17_p1_bg:'assets/art/cinestory102/cf_s17_p1_bg.webp',cf_s17_p1_eye_closed:'assets/art/cinestory102/cf_s17_p1_eye_closed.webp',cf_s17_p1_eye_open:'assets/art/cinestory102/cf_s17_p1_eye_open.webp',cf_s17_p2_bg:'assets/art/cinestory102/cf_s17_p2_bg.webp',cf_s17_p2_team:'assets/art/cinestory102/cf_s17_p2_team.webp',
-  fg94_fog_tile:'assets/art/mission94/fg94_fog_tile.webp',
-  fg94_lantern_edge:'assets/art/mission94/fg94_lantern_edge.webp',
+
+
   tw95_dark_vignette:'assets/art/twist95/tw95_dark_vignette.webp',
   tw95_chip:'assets/art/twist95/tw95_chip.webp',   /* v8.2.86 ใบ 94/95 */
   cb93_back:'assets/art/card_back93/cb93_back.webp',
@@ -3476,18 +3477,18 @@ const ASSET_IMAGES = {
   amap_trial:'assets/art/menu74/amap_trial.webp',
   amap_siege:'assets/art/menu74/amap_siege.webp',
   ic_memory_book:'assets/art/menu74/ic_memory_book.webp',
-  ex91_bg_c1:'assets/art/expedition91/ex91_bg_c1.webp',ex91_bg_c2:'assets/art/expedition91/ex91_bg_c2.webp',ex91_bg_c3:'assets/art/expedition91/ex91_bg_c3.webp',   /* v8.2.33 ใบ 91 */
-  pt_c1_sky:'assets/art/patrol70/pt_c1_sky.webp',
-  pt_c1_mid:'assets/art/patrol70/pt_c1_mid.webp',
-  pt_c1_ground:'assets/art/patrol70/pt_c1_ground.webp',
-  pt_c2_sky:'assets/art/patrol70/pt_c2_sky.webp',
-  pt_c2_mid:'assets/art/patrol70/pt_c2_mid.webp',
-  pt_c2_ground:'assets/art/patrol70/pt_c2_ground.webp',
-  pt_c3_sky:'assets/art/patrol70/pt_c3_sky.webp',
-  pt_c3_mid:'assets/art/patrol70/pt_c3_mid.webp',
-  pt_c3_ground:'assets/art/patrol70/pt_c3_ground.webp',
-  pt_dim:'assets/art/patrol70/pt_dim.webp',
-  tile_patrol:'assets/art/patrol70/tile_patrol.webp',
+   /* v8.2.33 ใบ 91 */
+
+
+
+
+
+
+
+
+
+
+
 };
 // map skills/พร → ไอคอนรูปจริง (มีเท่าที่อาร์ตทำมา · null=ใช้อีโมจิ)
 const YUZU_SEEDLING_ART_KEYS=['yzs_seed_bite','yzs_seed_tank','yzs_seed_throw','yzs_seed_pop','yzs_pop','yzs_regrow','yzs_seed_shot','vfx_yzs_sour_burst','ic_yz_seedling'];
@@ -3515,16 +3516,16 @@ function registerEnemyActionAnimations(scene,keys=Object.keys(ASSET_SHEETS)){
 const BOSS_BODY816_MAP={"boss1":{"key":"boss_ink816_boss1","stage":0,"oldFrame":160,"frames":18},"boss2":{"key":"boss_ink816_boss2","stage":1,"oldFrame":256,"frames":18},"boss3":{"key":"boss_ink816_boss3","stage":2,"oldFrame":256,"frames":18},"boss4":{"key":"boss_ink816_boss4","stage":3,"oldFrame":256,"frames":18},"boss5_sovereign":{"key":"boss_ink816_boss5_sovereign","stage":4,"oldFrame":256,"frames":18},"boss6_rootmother":{"key":"boss_ink816_boss6_rootmother","stage":5,"oldFrame":256,"frames":18},"boss7_mycelium_behemoth":{"key":"boss_ink816_boss7_mycelium_behemoth","stage":6,"oldFrame":256,"frames":18},"boss8_hornet_queen":{"key":"boss_ink816_boss8_hornet_queen","stage":7,"oldFrame":256,"frames":18},"boss9_chronobloom_orchid":{"key":"boss_ink816_boss9_chronobloom_orchid","stage":8,"oldFrame":256,"frames":18},"boss10_true_rootmother":{"key":"boss_ink816_boss10_true_rootmother","stage":9,"oldFrame":256,"frames":18},"c3_boss1":{"key":"boss_ink816_c3_boss1","stage":10,"oldFrame":256,"frames":18},"c3_boss2":{"key":"boss_ink816_c3_boss2","stage":11,"oldFrame":256,"frames":18},"c3_boss3":{"key":"boss_ink816_c3_boss3","stage":12,"oldFrame":256,"frames":18},"c3_boss4":{"key":"boss_ink816_c3_boss4","stage":13,"oldFrame":256,"frames":18},"c3_boss5":{"key":"boss_ink816_c3_boss5","stage":14,"oldFrame":256,"frames":18},"boss_pinnacle":{"key":"boss_ink816_boss_pinnacle","stage":14,"oldFrame":256,"frames":18},"c3_mini1":{"key":"boss_ink816_c3_mini1","stage":10,"oldFrame":256,"frames":12},"c3_mini2":{"key":"boss_ink816_c3_mini2","stage":11,"oldFrame":256,"frames":12},"c3_mini3":{"key":"boss_ink816_c3_mini3","stage":12,"oldFrame":256,"frames":12},"c3_mini4":{"key":"boss_ink816_c3_mini4","stage":13,"oldFrame":256,"frames":12},"c3_mini5":{"key":"boss_ink816_c3_mini5","stage":14,"oldFrame":256,"frames":24,"phaseStride":12},"mb1":{"key":"boss_ink816_mb1","stage":0,"oldFrame":160,"frames":12},"mb2":{"key":"boss_ink816_mb2","stage":1,"oldFrame":192,"frames":12},"mb3":{"key":"boss_ink816_mb3","stage":2,"oldFrame":140,"frames":12},"mb4":{"key":"boss_ink816_mb4","stage":3,"oldFrame":140,"frames":12},"mb5_banquet_executioner":{"idle8":[12,13,14,15,16,17,18,19],"key":"boss_ink816_mb5_banquet_executioner","stage":4,"oldFrame":256,"frames":12},"mb6_sporewarden":{"key":"boss_ink816_mb6_sporewarden","stage":5,"oldFrame":256,"frames":12},"mb7_fungal_juggernaut":{"idle8":[12,13,14,15,16,17,18,19],"key":"boss_ink816_mb7_fungal_juggernaut","stage":6,"oldFrame":256,"frames":12},"mb8_royal_stinger":{"idle8":[12,13,14,15,16,17,18,19],"key":"boss_ink816_mb8_royal_stinger","stage":7,"oldFrame":256,"frames":12},"mb9_season_keeper":{"idle8":[12,13,14,15,16,17,18,19],"key":"boss_ink816_mb9_season_keeper","stage":8,"oldFrame":256,"frames":12}};
 const ASSET_SHEETS = {
   /* v8.2.33 ใบ 91 Temple Expedition (menu-lazy · หน้า dig) */
-  ex91_back_momo:{url:'assets/art/expedition91/ex91_back_momo.webp',frame:192},
-  ex91_back_mint:{url:'assets/art/expedition91/ex91_back_mint.webp',frame:192},
-  ex91_back_cocoa:{url:'assets/art/expedition91/ex91_back_cocoa.webp',frame:192},
-  ex91_back_taro:{url:'assets/art/expedition91/ex91_back_taro.webp',frame:192},
-  ex91_back_yuzu:{url:'assets/art/expedition91/ex91_back_yuzu.webp',frame:192},
-  ex91_back_sesame:{url:'assets/art/expedition91/ex91_back_sesame.webp',frame:192},
-  ex91_titans:{url:'assets/art/expedition91/ex91_titans.webp',frame:320},
-  ex91_bosses:{url:'assets/art/expedition91/ex91_bosses.webp',frame:448},
-  ex91_hit:{url:'assets/art/expedition91/ex91_hit.webp',frame:160},
-  ex91_icons:{url:'assets/art/expedition91/ex91_icons.webp',frame:48},
+
+
+
+
+
+
+
+
+
+
   vfx78_ink_move:{url:'assets/art/menu74/vfx78_ink_move.webp',frame:256},
   vfx78_codex_up:{url:'assets/art/menu74/vfx78_codex_up.webp',frame:256},
   boss_ink816_mb1:{url:'assets/art/boss_body818/boss_ink816_mb1.webp',frame:256},
@@ -3882,9 +3883,9 @@ const ASSET_SHEETS = {
   char_yuzu_run__summer:{url:'assets/art/skins69/yuzu/char_yuzu_run__summer.webp',frame:128},
   /* v8.1.93 ใบ 70/73 ชีตเมนู */
   codex_badges:{url:'assets/art/menu74/codex_badges.webp',frame:128},
-  pt_foes:{url:'assets/art/patrol70/pt_foes.webp',frame:128},
-  pt_pop:{url:'assets/art/patrol70/pt_pop.webp',frame:128},
-  pt_loot:{url:'assets/art/patrol70/pt_loot.webp',frame:64},
+
+
+
 };
 
 /* ---- VFX flipbook sheets (อนิเมชันหลายเฟรม เล่นไล่เฟรม) ----
@@ -3912,7 +3913,7 @@ const ASSET_FX = {
   cr94_anchor_break:{url:'assets/art/mission94/cr94_anchor_break.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},
   sr94_rift_warn:{url:'assets/art/mission94/sr94_rift_warn.webp',fw:256,fh:160,frames:8,rate:12,anchor:'center',loop:true},
   cr94_crown_burst:{url:'assets/art/mission94/cr94_crown_burst.webp',fw:256,fh:256,frames:12,rate:16,anchor:'center'},
-  fg94_dark_claw:{url:'assets/art/mission94/fg94_dark_claw.webp',fw:128,fh:128,frames:8,rate:8,anchor:'center',loop:true},
+
   hc94_abyss_brute:{url:'assets/art/mission94/hc94_abyss_brute.webp',fw:256,fh:256,frames:16,rate:8,anchor:'feet'},
   cr94_crown_hurt:{url:'assets/art/mission94/cr94_crown_hurt.webp',fw:256,fh:256,frames:6,rate:18,anchor:'feet'},
   fb94_combo_badge:{url:'assets/art/mission94/fb94_combo_badge.webp',fw:256,fh:96,frames:6,rate:20,anchor:'center'},
@@ -4077,9 +4078,9 @@ const ASSET_FX = {
   cos_pet_fox_motion:{url:'assets/art/wardrobe_motion/cos_pet_fox_motion.webp',fw:144,fh:144,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5000},
   cos_accessories_paint:{url:'assets/art/cosmetics/cos_accessories_paint.webp',fw:144,fh:144,frames:16,rate:8,anchor:'center',loop:false},   // v8.3.21 shop icons: trails, dashes, pops, fox
   // v8.3.29 ใบ 96 (stage / on demand)
-  fx96_wisp_fly:{url:'assets/art/mission96/fx96_wisp_fly.webp',fw:256,fh:256,frames:12,rate:16,anchor:'center',loop:false},
+
   fx96_root_grow:{url:'assets/art/mission96/fx96_root_grow.webp',fw:256,fh:256,frames:12,rate:16,anchor:'center',loop:false},
-  e96_shade_walk:{url:'assets/art/mission96/e96_shade_walk.webp',fw:112,fh:112,frames:8,rate:9,anchor:'center',loop:true},
+
   gp96_parts:{url:'assets/art/mission96/gp96_parts.webp',fw:112,fh:112,frames:15,rate:8,anchor:'center',loop:false},
   fx96_pot_dust:{url:'assets/art/mission96/fx96_pot_dust.webp',fw:256,fh:256,frames:8,rate:10,anchor:'center',loop:true},
   cos_icons2:{url:'assets/art/cosmetics/cos_icons2.webp',fw:128,fh:128,frames:19,rate:8,anchor:'center',loop:false},
@@ -11213,7 +11214,7 @@ class Game extends Phaser.Scene {
     { const hh=this.character||Save.data.character; keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('ev90_')),...Object.keys(ASSET_IMAGES).filter(k=>/^(?:relic|trade)_/.test(k)&&/relics8[18]\//.test(ASSET_IMAGES[k])),...(((typeof MODIFIERS!=='undefined'&&MODIFIERS[hh])||[]).map(m=>'mod_'+m.id.slice(2)))); }   /* v8.1.151 ใบ 81: Relic 8 + Trade-off 5 + Modifier ของฮีโร่ที่เล่น 6 (~1.2 MB GPU) */
     { const A=k=>keys.push(...[...Object.keys(ASSET_FX),...Object.keys(ASSET_IMAGES)].filter(x=>x.startsWith(k))), ob=((typeof STAGES!=='undefined'&&STAGES[idx])||{}).objectives||[], roam=this._roamMissions||[], has=t=>ob.includes(t)||roam.includes(t);   /* v8.2.86 ใบ 94/95 */
       A('fb94_'); if(idx>=5){ A('tw95_'); A('sr94_'); keys.push('mo96_escort','mo96_hunt','mo96_crack','mo96_fog_wisp','mo96_roots_flower','msn71_tree','ult_altar'); }   /* v8.3.29 ใบ 96 วัตถุภารกิจรอง */
-      if(idx>=6)keys.push('e96_shade_walk'); if(idx>=4)keys.push('gp96_parts','ui96_oven_slot','gg_oven','gg_golem','cs105_golem_ready'); keys.push('cs105_hot_potato','cs105_blessing_ring','cs105_secret_ing','cs105_rift_tear','cs105_syrup_puddle','cs105_rarity_frames'); if(idx>=12)keys.push('cs105_mirror_obj','cs105_lantern_obj'); if(idx>=2&&idx<=4)keys.push('fx96_pot_dust'); if(idx===13)keys.push('fx96_vault_ring'); if(idx===9||has('breakRoots'))A('cr94_'); if(idx===6||has('cleanAir'))A('fg94_'); if(has('capture'))A('hc94_'); }
+      if(idx>=4)keys.push('gp96_parts','ui96_oven_slot','gg_oven','gg_golem','cs105_golem_ready'); keys.push('cs105_hot_potato','cs105_blessing_ring','cs105_secret_ing','cs105_rift_tear','cs105_syrup_puddle','cs105_rarity_frames'); if(idx>=12)keys.push('cs105_mirror_obj','cs105_lantern_obj'); if(idx>=2&&idx<=4)keys.push('fx96_pot_dust'); if(idx===13)keys.push('fx96_vault_ring'); if(idx===9||has('breakRoots'))A('cr94_'); if(idx===6||has('cleanAir'))A('fg94_'); if(has('capture'))A('hc94_'); }
     const decor=STAGE_DECOR[idx];if(decor)for(const it of decor.items)keys.push(it.key);
     return [...new Set(keys)].filter(k=>ASSET_IMAGES[k]||ASSET_SHEETS[k]||ASSET_FX[k]);   // v7.8.32 ASSET_FX เฉพาะด่าน (C2-4) โหลดพร้อมด่าน
   }

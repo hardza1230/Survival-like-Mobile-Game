@@ -9,8 +9,8 @@
 const ASSET_IMAGES = {
   /* v8.3.59 ใบ 101/102 ฉากเรื่อง cinematic (menu-lazy) */
   cf_s02_p1_bg:'assets/art/cinestory101/cf_s02_p1_bg.webp',cf_s02_p1_mid:'assets/art/cinestory101/cf_s02_p1_mid.webp',cf_s02_p1_ruby:'assets/art/cinestory101/cf_s02_p1_ruby.webp',cf_s02_p2_bg:'assets/art/cinestory101/cf_s02_p2_bg.webp',cf_s02_p2_grandma:'assets/art/cinestory101/cf_s02_p2_grandma.webp',cf_s02_p2_jar:'assets/art/cinestory101/cf_s02_p2_jar.webp',cf_s02_p3_bg:'assets/art/cinestory101/cf_s02_p3_bg.webp',cf_s02_p3_jar:'assets/art/cinestory101/cf_s02_p3_jar.webp',cf_s02_p3_jar_open:'assets/art/cinestory101/cf_s02_p3_jar_open.webp',cf_s02_p3_ruby:'assets/art/cinestory101/cf_s02_p3_ruby.webp',cf_s03_p1_bg:'assets/art/cinestory101/cf_s03_p1_bg.webp',cf_s03_p1_mid:'assets/art/cinestory101/cf_s03_p1_mid.webp',cf_s03_p2_bg:'assets/art/cinestory101/cf_s03_p2_bg.webp',cf_s03_p2_jars:'assets/art/cinestory101/cf_s03_p2_jars.webp',cf_s03_p2_ruby:'assets/art/cinestory101/cf_s03_p2_ruby.webp',cf_s03_p3_bg:'assets/art/cinestory101/cf_s03_p3_bg.webp',cf_s03_p3_jars_dim:'assets/art/cinestory101/cf_s03_p3_jars_dim.webp',cf_s03_p3_jars_free:'assets/art/cinestory101/cf_s03_p3_jars_free.webp',cf_s04_p1_bg:'assets/art/cinestory101/cf_s04_p1_bg.webp',cf_s04_p1_mid:'assets/art/cinestory101/cf_s04_p1_mid.webp',cf_s04_p1_fg:'assets/art/cinestory101/cf_s04_p1_fg.webp',cf_s04_p2_bg:'assets/art/cinestory101/cf_s04_p2_bg.webp',cf_s04_p2_grandma:'assets/art/cinestory101/cf_s04_p2_grandma.webp',cf_s04_p2_ruby:'assets/art/cinestory101/cf_s04_p2_ruby.webp',cf_s04_p3_bg:'assets/art/cinestory101/cf_s04_p3_bg.webp',cf_s04_p3_crown:'assets/art/cinestory101/cf_s04_p3_crown.webp',cf_s05_p1_bg:'assets/art/cinestory101/cf_s05_p1_bg.webp',cf_s05_p1_root:'assets/art/cinestory101/cf_s05_p1_root.webp',cf_s05_p2_bg:'assets/art/cinestory101/cf_s05_p2_bg.webp',cf_s05_p2_ruby_scared:'assets/art/cinestory101/cf_s05_p2_ruby_scared.webp',cf_s05_p2_ruby_brave:'assets/art/cinestory101/cf_s05_p2_ruby_brave.webp',cf_s05_p3_bg:'assets/art/cinestory101/cf_s05_p3_bg.webp',cf_s05_p3_team:'assets/art/cinestory101/cf_s05_p3_team.webp',cf_s11_p1_bg:'assets/art/cinestory101/cf_s11_p1_bg.webp',cf_s11_p1_root:'assets/art/cinestory101/cf_s11_p1_root.webp',cf_s11_p2_bg:'assets/art/cinestory101/cf_s11_p2_bg.webp',cf_s11_p2_root:'assets/art/cinestory101/cf_s11_p2_root.webp',cf_s12_p1_bg:'assets/art/cinestory102/cf_s12_p1_bg.webp',cf_s12_p1_mid:'assets/art/cinestory102/cf_s12_p1_mid.webp',cf_s12_p1_root:'assets/art/cinestory102/cf_s12_p1_root.webp',cf_s12_p2_bg:'assets/art/cinestory102/cf_s12_p2_bg.webp',cf_s12_p2_body:'assets/art/cinestory102/cf_s12_p2_body.webp',cf_s13_p1_bg:'assets/art/cinestory102/cf_s13_p1_bg.webp',cf_s13_p1_throne:'assets/art/cinestory102/cf_s13_p1_throne.webp',cf_s13_p2_bg:'assets/art/cinestory102/cf_s13_p2_bg.webp',cf_s13_p2_ruby_seed:'assets/art/cinestory102/cf_s13_p2_ruby_seed.webp',cf_s14_p1_bg:'assets/art/cinestory102/cf_s14_p1_bg.webp',cf_s14_p1_mid:'assets/art/cinestory102/cf_s14_p1_mid.webp',cf_s14_p2_bg:'assets/art/cinestory102/cf_s14_p2_bg.webp',cf_s14_p2_roots:'assets/art/cinestory102/cf_s14_p2_roots.webp',cf_s15_p1_bg:'assets/art/cinestory102/cf_s15_p1_bg.webp',cf_s15_p1_mirrors:'assets/art/cinestory102/cf_s15_p1_mirrors.webp',cf_s15_p2_bg:'assets/art/cinestory102/cf_s15_p2_bg.webp',cf_s15_p2_mirror:'assets/art/cinestory102/cf_s15_p2_mirror.webp',cf_s15_p2_ruby:'assets/art/cinestory102/cf_s15_p2_ruby.webp',cf_s16_p1_bg:'assets/art/cinestory102/cf_s16_p1_bg.webp',cf_s16_p1_planter:'assets/art/cinestory102/cf_s16_p1_planter.webp',cf_s16_p2_bg:'assets/art/cinestory102/cf_s16_p2_bg.webp',cf_s16_p2_crown:'assets/art/cinestory102/cf_s16_p2_crown.webp',cf_s16_p2_crown_cracked:'assets/art/cinestory102/cf_s16_p2_crown_cracked.webp',cf_s16_p3_bg:'assets/art/cinestory102/cf_s16_p3_bg.webp',cf_s16_p3_hands:'assets/art/cinestory102/cf_s16_p3_hands.webp',cf_s16_p3_seed:'assets/art/cinestory102/cf_s16_p3_seed.webp',cf_s16_p4_bg:'assets/art/cinestory102/cf_s16_p4_bg.webp',cf_s16_p4_sprout:'assets/art/cinestory102/cf_s16_p4_sprout.webp',cf_s16_p4_tree:'assets/art/cinestory102/cf_s16_p4_tree.webp',cf_s16_p5_bg:'assets/art/cinestory102/cf_s16_p5_bg.webp',cf_s16_p5_mochi:'assets/art/cinestory102/cf_s16_p5_mochi.webp',cf_s16_p5_people:'assets/art/cinestory102/cf_s16_p5_people.webp',cf_s16_p6_bg:'assets/art/cinestory102/cf_s16_p6_bg.webp',cf_s16_p6_hug:'assets/art/cinestory102/cf_s16_p6_hug.webp',cf_s16_p7_bg:'assets/art/cinestory102/cf_s16_p7_bg.webp',cf_s16_p7_hunger:'assets/art/cinestory102/cf_s16_p7_hunger.webp',cf_s16_p8_bg:'assets/art/cinestory102/cf_s16_p8_bg.webp',cf_s16_p8_table:'assets/art/cinestory102/cf_s16_p8_table.webp',cf_s16_p8_people:'assets/art/cinestory102/cf_s16_p8_people.webp',cf_s17_p1_bg:'assets/art/cinestory102/cf_s17_p1_bg.webp',cf_s17_p1_eye_closed:'assets/art/cinestory102/cf_s17_p1_eye_closed.webp',cf_s17_p1_eye_open:'assets/art/cinestory102/cf_s17_p1_eye_open.webp',cf_s17_p2_bg:'assets/art/cinestory102/cf_s17_p2_bg.webp',cf_s17_p2_team:'assets/art/cinestory102/cf_s17_p2_team.webp',
-  fg94_fog_tile:'assets/art/mission94/fg94_fog_tile.webp',
-  fg94_lantern_edge:'assets/art/mission94/fg94_lantern_edge.webp',
+
+
   tw95_dark_vignette:'assets/art/twist95/tw95_dark_vignette.webp',
   tw95_chip:'assets/art/twist95/tw95_chip.webp',   /* v8.2.86 ใบ 94/95 */
   cb93_back:'assets/art/card_back93/cb93_back.webp',
@@ -1272,18 +1272,18 @@ const ASSET_IMAGES = {
   amap_trial:'assets/art/menu74/amap_trial.webp',
   amap_siege:'assets/art/menu74/amap_siege.webp',
   ic_memory_book:'assets/art/menu74/ic_memory_book.webp',
-  ex91_bg_c1:'assets/art/expedition91/ex91_bg_c1.webp',ex91_bg_c2:'assets/art/expedition91/ex91_bg_c2.webp',ex91_bg_c3:'assets/art/expedition91/ex91_bg_c3.webp',   /* v8.2.33 ใบ 91 */
-  pt_c1_sky:'assets/art/patrol70/pt_c1_sky.webp',
-  pt_c1_mid:'assets/art/patrol70/pt_c1_mid.webp',
-  pt_c1_ground:'assets/art/patrol70/pt_c1_ground.webp',
-  pt_c2_sky:'assets/art/patrol70/pt_c2_sky.webp',
-  pt_c2_mid:'assets/art/patrol70/pt_c2_mid.webp',
-  pt_c2_ground:'assets/art/patrol70/pt_c2_ground.webp',
-  pt_c3_sky:'assets/art/patrol70/pt_c3_sky.webp',
-  pt_c3_mid:'assets/art/patrol70/pt_c3_mid.webp',
-  pt_c3_ground:'assets/art/patrol70/pt_c3_ground.webp',
-  pt_dim:'assets/art/patrol70/pt_dim.webp',
-  tile_patrol:'assets/art/patrol70/tile_patrol.webp',
+   /* v8.2.33 ใบ 91 */
+
+
+
+
+
+
+
+
+
+
+
 };
 // map skills/พร → ไอคอนรูปจริง (มีเท่าที่อาร์ตทำมา · null=ใช้อีโมจิ)
 const YUZU_SEEDLING_ART_KEYS=['yzs_seed_bite','yzs_seed_tank','yzs_seed_throw','yzs_seed_pop','yzs_pop','yzs_regrow','yzs_seed_shot','vfx_yzs_sour_burst','ic_yz_seedling'];

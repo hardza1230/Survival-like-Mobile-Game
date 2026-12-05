@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.94',date:'2026-12-05',title:'ECRS app size 159.7 MB',items:['Retired art (Expedition/Patrol/Lost Wisps) no longer shipped','Music 48k, voice 32k mono','Big WebP recompressed q65, same size','App 189.3 -> 159.7 MB']},
   {v:'8.3.93',date:'2026-12-05',title:'Clear the Fog becomes fog weather',items:['Light fog 45 s, no darkness','Monsters +25% HP +15% dmg','Fog Wraith every 6 s, +10% reward each (max +100%)']},
   {v:'8.3.92',date:'2026-12-05',title:'Side-mission reward boxes & pickup log',items:['Reward preview at mission start','Rarity box + beam + slow-mo on complete','Left-side pickup log']},
   {v:'8.3.91',date:'2026-12-05',title:'Wheel buffs & gambles',items:['Wheel Sugar x1.5','4 timed buff slots','3 penalty slots with compensation (none in Chapter 1)']},
