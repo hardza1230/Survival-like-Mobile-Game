@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.93',date:'2026-12-05',title:'Clear the Fog becomes fog weather',items:['Light fog 45 s, no darkness','Monsters +25% HP +15% dmg','Fog Wraith every 6 s, +10% reward each (max +100%)']},
   {v:'8.3.92',date:'2026-12-05',title:'Side-mission reward boxes & pickup log',items:['Reward preview at mission start','Rarity box + beam + slow-mo on complete','Left-side pickup log']},
   {v:'8.3.91',date:'2026-12-05',title:'Wheel buffs & gambles',items:['Wheel Sugar x1.5','4 timed buff slots','3 penalty slots with compensation (none in Chapter 1)']},
   {v:'8.3.90',date:'2026-12-05',title:'Support Buffs',items:['Your Support hero now jumps in to buff you for 8 seconds, with a different boost for each hero','Boss fights zoom in a little closer','Overflow Cream no longer turns regeneration into a shield','Taro’s Sentry Ball Lightning fires less often']},

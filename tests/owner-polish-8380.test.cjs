@@ -26,7 +26,7 @@ assert.ok((stages.match(/waves:7,/g) || []).length === 5, 'All 5 Chapter 3 stage
 assert.ok(menu.includes('cy0=Math.max(86,112*w/941)+(this._hdrShift?.()||0)'), 'buildGear offsets cy0 by _hdrShift()');
 
 // 4. Clear the Fog: Miniboss persistence + wider lantern + Delirium monster VFX & tiered Jackpot rewards
-assert.ok(missions.includes("if((this.mode==='miniWarning'||this.mode==='mini')&&this._cleanAir?.v2"), 'Clean Air keeps ticking during Miniboss');
+assert.ok(missions.includes("if((this.mode==='miniWarning'||this.mode==='mini')&&(this._cleanAir?.v2||this._cleanAir?.v3)"), 'Clean Air keeps ticking during Miniboss');
 assert.ok(audio.includes('const CA_LANTERN=[270,200]'), 'Clean Air lantern radius widened');
 assert.ok(waves.includes('e._fogDelirium=true') && waves.includes('DELIRIUM CLEAR'), 'Delirium monster empowerment & jackpot rewards wired');
 assert.ok(missions.includes('if(e&&e._fogDelirium)'), 'Delirium kills grant bonus EXP, Sugar, and Tier climb');

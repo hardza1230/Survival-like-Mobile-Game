@@ -5395,3 +5395,10 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - Overflow Cream no longer turns per-second regen (incl. Phoenix Amulet regen and Quiet Recovery) into barrier.
 - Taro Sentry Ball Lightning fires 40% slower at every level (`TARO_SENTRY_SLOW=1.4`, fastest 0.65→0.91 s).
 - Test: `tests/support-buff-8390.test.cjs`; old Unique-release tests updated. Headless: all 6 buffs apply and restore stats exactly, Mint slow 0.7 near, 0 errors.
+
+# Delivery: v8.3.91 — Wheel buffs & gambles
+- Mini-boss prize wheel: all Sugar slots ×1.5 (`WHEEL_SUGAR_MUL`).
+- 4 buff slots (weight 5, 30 s, refresh not stack): Sugar Rush +25% damage · Swift Feet +20% speed · Magnet pulls all EXP · Candy Shield blocks 3 hits.
+- 3 penalty slots with compensation (weight 3, `bad:true`): Sticky Feet −20% speed 15 s + Sugar · Ambush 3 elites, kill all → Gear box · Sour Candy −15% HP + Sugar.
+- Chapter 1 (`CH1_CALM_UNTIL`) never shows penalty slots.
+- Test: tests/wheel-8391.test.cjs.

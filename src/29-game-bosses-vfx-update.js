@@ -1220,6 +1220,7 @@
   _nearestEnemy(){ let best=null,bd=Infinity; this.enemies.children.iterate(e=>{ if(!e||!e.active)return; const d=this.dist(e.x,e.y,this.player.x,this.player.y); if(d<bd){bd=d;best=e;} }); return best; }
   _nearestWaveObjective(){
     const o=this.waveObjective;if(!o)return null;if(o.type==='capture'&&this._crack){const T=this._crack.st==='final'?this._crack.holes[this._crack.holes.length-1]:this._crack.tip;return this.dist(this.player.x,this.player.y,T.x,T.y)<=HC_TOUCH?null:T;}if(o.type==='capture'&&this._captureZone)return this.dist(this.player.x,this.player.y,this._captureZone.x,this._captureZone.y)<=this._captureZone.radiusGoal?null:this._captureZone;
+    if(o.type==='cleanAir'&&this._cleanAir?.v3){ const P=this.player; let b=null,bd=Infinity; for(const e of this._cleanAir.wraiths||[]){ if(!e||!e.active||!e._fogWraith)continue; const d=this.dist(P.x,P.y,e.x,e.y); if(d<bd){ bd=d; b=e; } } return b&&bd>260?b:null; }
     if(o.type==='cleanAir'&&this._cleanAir?.v2){ const c=this._cleanAir,P=this.player; if(c.phase==='lure')return this.dist(P.x,P.y,c.x,c.y)<70?null:c; let b=null,bd=Infinity; for(const w of c.wisps||[]){ if(w.freed)continue; const d=this.dist(P.x,P.y,w.x,w.y); if(d<bd){bd=d;b=w;} } return b&&bd>85?b:null; }
     if(o.type==='cleanAir'&&this._cleanAir)return this.dist(this.player.x,this.player.y,this._cleanAir.x,this._cleanAir.y)<=this._cleanAir.r?null:this._cleanAir;
     let best=null,bd=Infinity;

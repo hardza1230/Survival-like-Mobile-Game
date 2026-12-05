@@ -1253,7 +1253,7 @@
     }else if(type==='purge'){
       o.target=3+(w>=4?1:0);o.desc='Protect the wisp as it purifies '+o.target+' cores — clear raiders near it';for(let i=0;i<o.target;i++)this.spawnWaveObjectiveNode(i,o.target);this.spawnPurifyWisp();
     }else if(type==='cleanAir'){
-      o.target=Math.max(20,Math.round((p.dur||52)*0.45));if(typeof CLEANAIR_V2!=='undefined'&&CLEANAIR_V2){ o._v2=true; o.target=(this.stageIndex||0)>=10?5:4; o.desc='Find '+o.target+' lost Wisps in the dark'; this.cleanAirV2Spawn?.(o); } else { o.desc='Follow the Wisp '+o.target+'s · the fog lifts where it walks';this.spawnCleanAirZone(); }
+      o.target=Math.max(20,Math.round((p.dur||52)*0.45));if(typeof CLEANAIR_V3!=='undefined'&&CLEANAIR_V3){ o._v3=true; this.fogWxSpawn(o); } else if(typeof CLEANAIR_V2!=='undefined'&&CLEANAIR_V2){ o._v2=true; o.target=(this.stageIndex||0)>=10?5:4; o.desc='Find '+o.target+' lost Wisps in the dark'; this.cleanAirV2Spawn?.(o); } else { o.desc='Follow the Wisp '+o.target+'s · the fog lifts where it walks';this.spawnCleanAirZone(); }
     }else if(type==='defendNectar'){
       o.target=Math.max(34,Math.round((p.dur||52)*.74));o.desc='Protect 1 flower · '+o.target+'s · stand close to heal it';this.spawnNectarGarden();
     }else if(type==='seasonCycle'){
@@ -1281,17 +1281,36 @@
      dark: เห็นแค่ตะเกียงรอบตัว (130→85 หรี่ช้า ๆ · ปลดได้ = เต็มใหม่) · Wisp กะพริบให้เห็นในความมืด · มอนโผล่จากความมืดข้างหน้า (ตาเรืองแสงก่อน 0.6 วิ) ·
      ยืนใกล้ 1.5 วิ (ออกแล้วหยุดไว้ ไม่รีเซ็ต) → ระเบิดแสง ผลัก/ดาเมจมอนรอบ ๆ · สว่างถาวร r260 · Sugar นิดหน่อย ·
      ครบ = Wisp บินกลับหาเรา แสงวาบ หมอกสลาย 1 วิ · จบใน 45 วิ (นับจากมืด) = โบนัส Sugar ===== */
+  /* ===== v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog แบบสภาพอากาศ (แนว Delirium ของ PoE) · หมอกบางทั้งจอ ไม่มืด · มอนแรงขึ้น · Fog Wraith (ภาพมอนเดิมย้อมสีหมอก · รอใบสั่งอาร์ต) · รอดครบ 45 วิ = ผ่าน · ฆ่า Wraith = รางวัลเพิ่ม ===== */
+  fogWxSpawn(o){ const c=this._cleanAir={v3:true,phase:'in',t:0,wcd:2,kills:0,objs:[],wisps:[],eyes:[],wraiths:[],puffs:[],lit:[]}; o.target=FOG_SEC; o.progress=0; o.desc='Survive the fog '+FOG_SEC+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward';
+    for(let i=0;i<9;i++)c.puffs.push({x:Math.random(),y:Math.random(),s:.6+Math.random()*.9,v:.008+Math.random()*.012,ph:Math.random()*6});
+    if(this.add?.graphics){ c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); } return c; }
+  fogWxPct(c){ return Math.min(FOG_WRAITH_MAX,(c?.kills||0)*FOG_WRAITH_PCT); }
+  fogWxTick(dt,o){ const c=this._cleanAir,P=this.player; if(!c||!o||!P)return; c.t+=dt; const g=c.g; g?.clear?.();
+    if(c.phase==='in'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.min(1,c.t/1.5)); this.fogWxBuff(g); if(c.t>=1.5){ c.phase='fog'; c.t=0; this.floatText?.(P.x,P.y-80,'🌫️ The fog rolls in · monsters grow stronger',0xe8eef6); } return; }
+    if(c.phase==='end'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.max(0,1-c.t)); if(c.t>=1&&!c.done){ c.done=true; this.cleanAirV2Fog(c,[],0); o._fogMul=1+this.fogWxPct(c); this.completeWaveObjective(); } return; }
+    this.cleanAirV2Fog(c,[],FOG_ALPHA); const s=Math.min(o.target,Math.floor(c.t)); if(s!==o.progress){ o.progress=s; this.renderWaveObjectiveHUD?.(); }
+    c.wcd-=dt; if(c.wcd<=0&&this.state==='play'){ c.wcd=FOG_WRAITH_CD; this.fogWraith(c); }
+    this.fogWxBuff(g); for(const e of c.wraiths)if(e&&e.active&&e._fogWraith&&g){ g.lineStyle?.(3,0xe8eef6,.45+.3*Math.sin(c.t*5)); g.strokeEllipse?.(e.x,e.y+16,64,22); }
+    if(c.t>=FOG_SEC){ o.progress=o.target; c.phase='end'; c.t=0; this.screenFlash?.(0xf2fbff,.3,260); this.floatText?.(P.x,P.y-80,'🌤️ The fog lifts!'+(c.kills?' · 👻 '+c.kills+' Wraiths · reward +'+Math.round(this.fogWxPct(c)*100)+'%':''),0xe8eef6); } }
+  fogWxBuff(){ (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy||e._fogWx)return; e._fogWx=true; const m=1+FOG_HP; e.maxhp=Math.round((e.maxhp||e.hp||10)*m); e.hp=Math.round((e.hp||e.maxhp)*m); e.dmg=Math.round((Number.isFinite(e.dmg)?e.dmg:10)*(1+FOG_DMG)); }); }
+  fogWraith(c){ const P=this.player; c.wraiths=c.wraiths.filter(e=>e&&e.active&&e._fogWraith); if(!P||c.wraiths.length>=FOG_WRAITH_LIVE)return null; const types=this.waveTypes&&this.waveTypes.length?this.waveTypes:['basic'],a=Math.random()*TAU;
+    const sf=this._sigForce; this._sigForce=true; let e; try{ e=this.spawnEnemy?.(types[Math.floor(Math.random()*types.length)],a,340+Math.random()*80); }finally{ this._sigForce=sf; } if(!e)return null;
+    e._fogWx=true; e._fogWraith=true; e.maxhp=e.hp=Math.round((e.maxhp||e.hp||10)*FOG_WRAITH_HP*(1+FOG_HP)); e.dmg=Math.round((Number.isFinite(e.dmg)?e.dmg:10)*(1+FOG_DMG)); e.spd=(e.spd||60)*1.1; e.setTint?.(0xdfe8ff); e.tintColor=0xdfe8ff; e.setAlpha?.(.85); e.setScale?.((e.scaleX||1)*1.2);
+    this.vfxSpawnPoof?.(e.x,e.y); this.floatText?.(e.x,e.y-50,'👻 Fog Wraith',0xe8eef6); c.wraiths.push(e); return e; }
+  fogWraithKill(e){ e._fogWraith=false; e.setAlpha?.(1); const c=this._cleanAir; if(!c?.v3||c.done)return false; c.kills++; const pct=this.fogWxPct(c); this.floatText?.(e.x,e.y-60,'👻 Wraith slain · reward +'+Math.round(pct*100)+'%',0xe8eef6); this.vfxHitRing?.(e.x,e.y,0xe8eef6,false); Sfx.orderCue?.('mission_bonus_get',.35,.3); this.renderWaveObjectiveHUD?.(); return true; }
   cleanAirV2Spawn(o){ const pos=this.objectivePosition(0,1,170,250); const c=this._cleanAir={v2:true,phase:'lure',x:pos.x,y:pos.y,r:70,t:0,darkT:0,lantern:130,wisps:[],lit:[],eyes:[],spawnT:1.6,dark:0,kills:0,tier:1,objs:[]}; c.lantern=CA_LANTERN[0];
     const glow=this.camWorld(this.add.circle(pos.x,pos.y-20,46,0xbff6ff,.22).setDepth(94590)); this.tweens.add({targets:glow,scale:{from:.85,to:1.25},alpha:{from:.32,to:.12},duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     const bub=this.realTex?.('msn71_bubble'),spr=this.camWorld(bub?this.add.image(pos.x,pos.y-22,'msn71_bubble',0).setDisplaySize(74,74).setDepth(94600):this.add.image(pos.x,pos.y-22,'ch2_mycelium_enemy_atlas',7).setScale(.26).setDepth(94600)); this.tweens.add({targets:spr,y:pos.y-30,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});   /* v8.2.8 ฟองอากาศดี */
     c.lure=[glow,spr]; c.objs.push(glow,spr); c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); return c; }
-  cleanAirV2Clear(){ const c=this._cleanAir; if(!c?.v2)return; (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e._fogDelirium){ e._fogDelirium=false; e.clearTint?.(); } }); if(c.charging)Sfx.eventLoopStop?.('event_wisp_purify_charge'); for(const q of [...c.objs,...c.wisps.map(w=>w.spr),...c.wisps.map(w=>w.glow),...c.eyes.map(e=>e.g)]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } c.objs=[]; c.eyes=[]; }
+  cleanAirV2Clear(){ const c=this._cleanAir; if(!c?.v2&&!c?.v3)return; if(c.v3)this.cleanAirV2Fog?.(c,[],0); (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e._fogDelirium){ e._fogDelirium=false; e.clearTint?.(); } if(e&&e._fogWx){ e._fogWx=false; if(Number.isFinite(e.dmg))e.dmg=Math.round(e.dmg/(1+FOG_DMG)); } if(e&&e._fogWraith){ e._fogWraith=false; e.clearTint?.(); e.tintColor=null; e.setAlpha?.(1); } }); if(c.charging)Sfx.eventLoopStop?.('event_wisp_purify_charge'); for(const q of [...c.objs,...c.wisps.map(w=>w.spr),...c.wisps.map(w=>w.glow),...c.eyes.map(e=>e.g)]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } c.objs=[]; c.eyes=[]; }
   cleanAirV2Fog(c,holes,alpha){ const cam=this.cameras?.main; if(!cam||!this.add?.renderTexture)return; const v=cam.worldView,PAD=60,VW=Math.ceil((v.width||this.W||390)+PAD*2),VH=Math.ceil((v.height||this.H||844)+PAD*2);
     let rt=this._cleanAirFogRT; if(rt&&rt.scene&&(rt.width<VW||rt.height<VH)){ rt.destroy(); rt=null; } if(!rt||!rt.scene){ rt=this._cleanAirFogRT=this.camWorld(this.add.renderTexture(0,0,VW+80,VH+80).setOrigin(0)); rt.setDepth?.(94500); }
     if(!(alpha>0)){ rt.setVisible?.(false); return; } rt.setVisible?.(true);
     if(!this._fogBrush){ if(!this.textures.exists('fog_brush')&&typeof document!=='undefined'){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const x=cv.getContext('2d'),g=x.createRadialGradient(64,64,8,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.62,'rgba(255,255,255,.92)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas('fog_brush',cv); } this._fogBrush=this.make?.image?.({key:'fog_brush',add:false})?.setOrigin(.5); }
-    const ox=v.x-PAD,oy=v.y-PAD,B=this._fogBrush; rt.setPosition?.(ox,oy); rt.clear(); rt.fill(0x1b2410,Math.min(.95,alpha)); if(!B)return;   /* v8.2.80 เจ้าของ: ลบวงขาวลอย (RT วาดแปรงไม่รับสี → ขาว) */
+    const ox=v.x-PAD,oy=v.y-PAD,B=this._fogBrush; rt.setPosition?.(ox,oy); rt.clear(); rt.fill(c?.v3?FOG_COL:0x1b2410,Math.min(.95,alpha)); if(!B)return;   /* v8.2.80 เจ้าของ: ลบวงขาวลอย (RT วาดแปรงไม่รับสี → ขาว) */
     const t=(this.time?.now||0)/1000;
+    if(c?.v3){ for(const q of c.puffs||[]){ const px=((q.x+t*q.v)%1)*VW,py=(q.y+.04*Math.sin(t*.4+q.ph))*VH,s=Math.max(VW,VH)*.55*q.s; B.setPosition(px,py).setScale(s/128); rt.draw?.(B,px,py,Math.min(1,alpha*1.3)); } return; }   /* v8.3.93 หมอกขาวลอยช้า ๆ (แปรง RT วาดเป็นสีขาว) */
     if(this.realTex?.('fg94_fog_tile')&&this.make?.tileSprite){ let T=this._fogTile; if(!T||T.width!==VW+80||T.height!==VH+80){ T?.destroy?.(); T=this._fogTile=this.make.tileSprite({x:0,y:0,width:VW+80,height:VH+80,key:'fg94_fog_tile',add:false}).setOrigin(0); } T.tilePositionX=ox+t*14; T.tilePositionY=oy+t*6; rt.draw?.(T,0,0,Math.min(.95,alpha)); }   /* v8.2.86 ใบ 94 หมอกพิษจริง (เลื่อนช้า ๆ) */
     const EDGE=this.realTex?.('fg94_lantern_edge')?(this._fogEdge||(this._fogEdge=this.make?.image?.({key:'fg94_lantern_edge',add:false})?.setOrigin(.5))):null;
     for(const h of holes){ if(!(h.r>1))continue; const sx=h.x-ox,sy=h.y-oy; if(sx<-h.r||sy<-h.r||sx>VW+h.r||sy>VH+h.r)continue;
@@ -1385,7 +1404,7 @@
   cleanAirPreview(c,o){ let g=this._cleanAirPath; if(!g||!g.scene||g.active===false)g=this._cleanAirPath=this.camWorld(this.add.graphics().setDepth(2)); g.clear(); const pts=[[c.x,c.y],[c.tx,c.ty],[c.nx,c.ny]],a=.35+.25*Math.sin((c.t||0)*5);
     for(let k=0;k<2;k++){ const [x0,y0]=pts[k],[x1,y1]=pts[k+1],d=Math.hypot(x1-x0,y1-y0); if(d<20)continue; const n=Math.floor(d/26); for(let i=0;i<n;i+=2){ const t0=i/n,t1=Math.min(1,(i+1)/n); g.lineStyle(5,o.color,a*(k?0.55:1)).lineBetween(x0+(x1-x0)*t0,y0+(y1-y0)*t0,x0+(x1-x0)*t1,y0+(y1-y0)*t1); } }
     g.lineStyle(3,o.color,a*.8).strokeEllipse(c.tx,c.ty,c.r*1.6,c.r*1.1); g.lineStyle(2,o.color,a*.45).strokeEllipse(c.nx,c.ny,c.r*1.2,c.r*.8); }
-  tickCleanAir(dt){ if(this._cleanAir?.v2)return this.cleanAirV2Tick?.(dt,this.waveObjective);
+  tickCleanAir(dt){ if(this._cleanAir?.v3)return this.fogWxTick?.(dt,this.waveObjective); if(this._cleanAir?.v2)return this.cleanAirV2Tick?.(dt,this.waveObjective);
     const o=this.waveObjective,c=this._cleanAir;if(!o||o.type!=='cleanAir'||!c)return;c.t+=dt;c.moveIn-=dt;
     if(!c.nx){const q=this.objectivePosition(0,1,210,420);c.nx=q.x;c.ny=q.y;}
     if(c.moveIn<=0){c.tx=c.nx;c.ty=c.ny;const q=this.objectivePosition(0,1,210,420);c.nx=q.x;c.ny=q.y;c.moveIn=3.5;}

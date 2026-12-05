@@ -22,7 +22,7 @@ for(const q of c.wisps.slice(1)){ s.player.x=q.x; s.player.y=q.y; for(let i=0;i<
 for(let i=0;i<12;i++)s.cleanAirV2Tick(.1,o); assert.equal(done,1,'mission completes after the end flash');
 s.cleanAirV2Clear(); assert.equal(c.objs.length,0);
 assert(src.includes("const CLEANAIR_V2=true;")&&src.includes("!(o.type==='cleanAir'&&typeof CLEANAIR_V2!=='undefined'&&CLEANAIR_V2)"),'no start button for V2');
-assert(src.includes("value=o._v2?Math.floor(o.progress)+' / '+o.target"),'HUD n / N');
+assert(src.includes("o._v2?Math.floor(o.progress)+' / '+o.target"),'HUD n / N');
 assert(src.includes("this.cleanAirV2Clear?.();"),'cleanup hooked');
 // Taro
 const T=vm.runInNewContext('class T{'+['taroZapReact','taroChainStop','taroZapAt'].map(grab).join('\n')+'}; T',{Math}); const t=new T(); let tw=0,stops=0; const e={active:true,x:5,y:5,angle:0,displayWidth:40};

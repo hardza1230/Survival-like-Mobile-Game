@@ -7,7 +7,7 @@ const WAVE_OBJECTIVES = {
   defendNectar:{emoji:'🌺',name:'Defend Nectar',desc:'Protect one nectar flower. Losing it costs 1/3 max HP; a fresh flower blooms elsewhere'},
   seasonCycle:{emoji:'🌦️',name:'Seasonal Harvest',desc:'Pick up petals from defeated monsters · step on a shrine to call its season · fill all four'},
   breakRoots:{emoji:'🐛',name:'Lure the Crown Root',desc:'A crown root burrows after you — stand by an anchor stone, then dodge so its strike smashes the stone'},
-  cleanAir:{emoji:'🫧',name:'Clear the Fog',desc:'Grab the fresh-air bubble, then free the friends trapped in the poison fog'},
+  cleanAir:{emoji:'🫧',name:'Clear the Fog',desc:'Survive the fog — stronger monsters · slay Fog Wraiths for bonus loot'},
   /* v8.1.78 เจ้าของ: ภารกิจประจำด่าน Chapter 3 (แรงบันดาลใจ Breach / Strongbox / Expedition / Ritual / Delirium) */
   seedRift:{emoji:'🌀',name:'Seal the Seed Rift',desc:'The rift pulls you in — catch the seed carriers (quick, armored or splitting) before they feed it'},
   shakeTrees:{emoji:'🌳',name:'Shake the Hollow Trees',desc:'Stand under each tree to shake it — fruit, a beehive, a golden tree or a tree mimic'},
