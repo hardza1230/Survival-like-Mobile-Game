@@ -42,6 +42,7 @@
 - Boss Rush ซ่อน (v7.8.89) · Midnight Kitchen Endless เลิก (v6.80)
 
 ## รอเจ้าของตัดสินใจ
+- **ขนาดแอป (5 ธ.ค.):** เจ้าของเลือกคงเพดาน 190 MB จนส่ง Closed test · หลัง 13 ธ.ค. พิจารณาย้ายไฟล์เกมไป install-time asset pack (Play Asset Delivery) · ขอเลข "ขนาดดาวน์โหลด" จากหน้า App size ใน Play Console เพื่อตั้งเพดานใหม่ · เหลือที่ 0.7 MB (v8.3.87)
 - Mochi Garden: รออาร์ตใบ 97 · ตัวเลขรางวัลจูนหลัง Closed test (`docs/PLANS_GEAR_GARDEN.html`)
 - Seal the Seed Rift ให้สั้นลง (ดูหัวข้อด้านล่าง)
 - ECRS ข้อ E ถัดไป (`docs/ECRS.md`)

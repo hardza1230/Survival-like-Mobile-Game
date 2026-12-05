@@ -54,3 +54,5 @@
 - เจ้าของ: "เอา Concept เดิม" → แผนที่ยังเป็นห้องมีขอบ (`WORLD=4000`) · อย่าเริ่มทำเองถ้าเจ้าของไม่ขอใหม่
 - เหตุผล: ภารกิจหลายอย่างอิงขอบห้อง (วางของใน `objectivePosition` lim · Clear the Fog / Hunger’s Domain ใช้ทั้งถ้ำ · Escort/Crack/Trees/Mirror/Last Light กระจายทั่วห้อง · props ตายตัวต่อด่าน · ท่าบอสบางตัว)
 - ถ้าจะทำในอนาคต: เริ่ม C1 (ภารกิจหลักเป็นสถานการณ์รอบตัวแล้ว) → ศัตรูเกิด/ย้ายรอบผู้เล่น · props เป็นบล็อกรอบตัว · วัตถุภารกิจรอง + ลูกศรขอบจอ · บอส C1 อิงตำแหน่งผู้เล่น
+
+- **(5 ธ.ค.) Play Asset Delivery หลัง Closed test:** ย้าย `www/assets` ส่วนใหญ่ไป install-time asset pack ใน `release-aab.yml` ให้ base module เล็กลง และเลิกเพดาน 190 MB · ต้องทดสอบว่า Capacitor อ่านไฟล์จาก pack ได้ (AssetManager)
