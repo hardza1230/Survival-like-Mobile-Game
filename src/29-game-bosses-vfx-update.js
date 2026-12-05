@@ -1290,7 +1290,7 @@
 
     if(this.dashTime>0){ this.dashTime-=dt; if(this.dashTime<=0){ this._sqX=0.8; this._sqY=1.22; this._sqVX=0; this._sqVY=0; if(this.actorDashLand)this.actorDashLand();else this.poseFlash(CF.squash,150); } }
     else {
-      const spd=this.player.baseSpeed*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this.pathHasteT>0?1.18:1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
+      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this.pathHasteT>0?1.18:1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
@@ -1318,7 +1318,7 @@
     this.drawDashRing();
     if(this.player.forgeMods)forgeTick(this,dt);this.updatePickupReadability(); this.tickLootMagnet(dt); this.tickProximityObjects(dt); this.animateProgressBar(dt);
     if(this.isSesRune?.())this.sesRuneCooldownTick(dt);else if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-dt);
-    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
+    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.wheelBuffTick?.(); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
     this.tickAura(dt); this.tickDropShadows?.();
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);

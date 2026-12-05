@@ -1,4 +1,4 @@
-  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.();   /* v8.3.86 👾 Invasion */
+  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
     if(e?.active&&this._v83Run)this.chapterCombatKill?.(e); if(e?.active)this.enemyAudio?.(e,'death'); const victory=!!(e.active&&e.isBoss&&!e.isDummy&&this.storyVoice?.()),victoryPose=victory?{key:e.texture.key,frame:e.frame?.name??0,sx:e.scaleX,sy:e.scaleY,ox:e.originX,oy:e.originY,flip:e.flipX}:null; if(e.active&&(e.isBoss||e.isMini)&&!e.isDummy&&!victory)this.killSlowmo?.(e.isBoss?1:.6); if(e.active)this.mxKill?.(e); if(e.active&&!victory&&e._bossInk&&(e.isBoss||e.isMini))this.bossInkGhost?.(e);if(e.active&&!victory&&!e._bossInk&&/^c3_(mini|boss)[1-5]$/.test(e.texture.key)){
       const fall=this.camWorld(this.add.sprite(e.x,e.y,e.texture.key,7).setDepth(e.depth||e.y).setScale(e.scaleX,e.scaleY));
       this.tweens.add({targets:fall,alpha:0,y:fall.y+12,duration:700,onComplete:()=>fall.destroy()});
@@ -328,9 +328,24 @@
     return b;
   }
   // v5.14 วงล้อจับรางวัล: ของรางวัล 8 ช่องเรียงเป็นวง · ไฟวิ่งกระพริบช่องนั้นทีช่องนี้ทีเร็ว ๆ แล้วช้าลงจนหยุดที่ของที่ได้ → ของที่ได้โตขึ้นกลางจอ
+  /* v8.3.91 บัพ/โทษจากวงล้อ: apply() คืนฟังก์ชันถอด · ทับของเดิมชนิดเดียวกัน = ต่อเวลา */
+  wheelBuff(k,sec,apply){ const W=this._wheelFx||(this._wheelFx={}),now=this.elapsed||0; if(W[k]){ W[k].until=now+sec; return; } let undo=null; try{ undo=apply(); }catch(e){} W[k]={until:now+sec,undo}; }
+  wheelBuffTick(){ const W=this._wheelFx; if(!W)return; const now=this.elapsed||0; for(const k in W){ if(now>=W[k].until){ try{ W[k].undo?.(); }catch(e){} delete W[k]; } } }
+  wheelAmbush(){ const P=this.player,L=[]; const sf=this._sigForce; this._sigForce=true; try{ for(let i=0;i<WHEEL_AMBUSH;i++){ const e=this.spawnElite?.(true); if(e){ e._wheelAmbush=true; L.push(e); } } }finally{ this._sigForce=sf; } this._wheelAmb={left:L.length}; this.showBanner?.('⚠️ Ambush!','Defeat '+L.length+' elites for a Gear box',1600); if(!L.length)this._wheelAmb=null; }
+  wheelAmbushKill(e){ const A=this._wheelAmb; if(!A||!e._wheelAmbush)return; e._wheelAmbush=false; if(--A.left>0)return; this._wheelAmb=null; const P=this.player; if(this.spawnLoot){ this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,2); if(g)this.lootHold?.(g,1800); }catch(err){} this._lootMinRare=false; } this.showBanner?.('🎁 Ambush cleared!','Gear box dropped',1400); }
   miniPrizePool(tier){
-    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr);
+    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr*WHEEL_SUGAR_MUL);
+    const P=this.player,buff=(k,undoApply)=>this.wheelBuff(k,WHEEL_BUFF_SEC,undoApply);
     return [
+      /* v8.3.91 เจ้าของ: บัพ 30 วิ */
+      {id:'wRush',artKey:'prize_levelup',emoji:'⚔️',name:'Sugar Rush · +25% DMG 30s',w:WHEEL_BUFF_W,color:0xff6fa8,give:()=>buff('rush',()=>{ P.dmgMul=(P.dmgMul||1)+WHEEL_RUSH_DMG; return ()=>{ P.dmgMul-=WHEEL_RUSH_DMG; }; })},
+      {id:'wSwift',artKey:'prize_levelup',emoji:'👟',name:'Swift Feet · +20% speed 30s',w:WHEEL_BUFF_W,color:0x8bd3a0,give:()=>buff('swift',()=>{ this._wheelSpd=(this._wheelSpd||1)*(1+WHEEL_SWIFT); return ()=>{ this._wheelSpd/=(1+WHEEL_SWIFT); }; })},
+      {id:'wMagnet',artKey:'prize_levelup',emoji:'🧲',name:'Magnet · pull all EXP',w:WHEEL_BUFF_W,color:0xff9dcc,give:()=>{ this.orbs?.children?.iterate?.(o=>{ if(o&&o.active)o._vac=true; }); try{ Sfx.magnet?.(); }catch(e){} }},
+      {id:'wShell',artKey:'prize_levelup',emoji:'🫧',name:'Candy Shield · block 3 hits',w:WHEEL_BUFF_W,color:0x9fe8ff,give:()=>{ this._shield=Math.max(this._shield||0,WHEEL_SHELL); this.floatText?.(P.x,P.y-44,'🫧 Candy Shield ×'+WHEEL_SHELL,0x9fe8ff); }},
+      /* v8.3.91 เจ้าของ: ช่องโทษที่มีของชดเชย */
+      {id:'wSticky',artKey:'prize_sugar',emoji:'🍯',name:'Sticky Feet · −20% speed 15s · Sugar +'+S(60),w:WHEEL_BAD_W,color:0x9a7b4f,bad:true,give:()=>{ this.wheelBuff('sticky',WHEEL_STICKY_SEC,()=>{ this._wheelSpd=(this._wheelSpd||1)*(1-WHEEL_STICKY); return ()=>{ this._wheelSpd/=(1-WHEEL_STICKY); }; }); this.addRunSugar(S(60)); }},
+      {id:'wAmbush',artKey:'prize_currency',emoji:'⚠️',name:'Ambush! · beat 3 elites for a Gear box',w:WHEEL_BAD_W,color:0xb04a5a,bad:true,give:()=>this.wheelAmbush?.()},
+      {id:'wSour',artKey:'prize_sugar_bag',emoji:'🍋',name:'Sour Candy · −15% HP · Sugar +'+S(120),w:WHEEL_BAD_W,color:0xd6e04a,bad:true,give:()=>{ const h=Math.round(P.maxhp*WHEEL_SOUR_HP); P.hp=Math.max(1,P.hp-h); this.popDmg?.(h,P.x,P.y-30,false); this.addRunSugar(S(120)); }},
       {id:'sugarS',artKey:'prize_sugar',emoji:'🍬',name:'Sugar +'+S(25),w:tier==='gold'?4:10,color:0xff9dc4,give:()=>this.addRunSugar(S(25))},
       {id:'sugarM',artKey:'prize_sugar',emoji:'🍭',name:'Sugar +'+S(60),w:7,color:0xff7fb0,give:()=>this.addRunSugar(S(60))},
       {id:'sugarL',artKey:'prize_sugar_bag',emoji:'🎂',name:'Sugar +'+S(130),w:tier==='bronze'?2:4,color:0xffb347,give:()=>this.addRunSugar(S(130))},
@@ -367,7 +382,7 @@
     if(this.state==='rolling'){done&&done();return;}
     // v5.15: ลุ้นอัปเกรดระดับกลางวงล้อ (ตัดสินตั้งแต่ต้น โชว์ตอนหมุนไปได้ ~55%) bronze→silver 25% · silver→gold 15%
     const order=['bronze','silver','gold'],ri=Math.max(0,order.indexOf(tier)),upChance=opts.prizes?0:[0.25,0.15,0][ri]+(this._runTrait?.lucky&&ri<2?0.25:0),upTier=Math.random()<upChance?order[ri+1]:null;
-    const T0=MINI_CHEST_TIERS[tier]||MINI_CHEST_TIERS.bronze,T=MINI_CHEST_TIERS[upTier||tier],rewards=opts.prizes?opts.prizes.slice():this.miniPrizePool(upTier||tier);
+    const T0=MINI_CHEST_TIERS[tier]||MINI_CHEST_TIERS.bronze,T=MINI_CHEST_TIERS[upTier||tier],rewards=opts.prizes?opts.prizes.slice():this.miniPrizePool(upTier||tier).filter(p=>!(p.bad&&(this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5)&&!this.recipeMode&&!this.riftMode));   /* v8.3.91 Chapter 1 ไม่มีช่องโทษ (ห้ามเพิ่มภาระช่วงต้น · เหมือน Mimic) */
     let mim=null; if(opts.onMimic&&!((this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5)&&!this.recipeMode&&!this.riftMode)){   /* v8.2.54 ECRS2 S4: Ch1 ไม่มี Mimic */ let base=0; rewards.forEach(p=>base+=p.w); mim={id:'mimic',artKey:this.textures.exists('mimic_chest_animated')?'mimic_chest_animated':'prize_chest',emoji:'🦷',name:'MIMIC!',w:base*MIMIC_WHEEL_CHANCE/(1-MIMIC_WHEEL_CHANCE),color:0xd23a5a,mimic:true,give:()=>{}}; rewards.push(mim); }   // v6.89.1 Mimic เป็นช่องหนึ่งในวงล้อเสมอ
     let rel=null; if(opts.relic){ let base=0; rewards.forEach(p=>base+=p.w); rel={id:'relic',artKey:this.textures.exists('relic_crown')?'relic_crown':'prize_jackpot',emoji:'🔮',name:'🔮 Relic!',w:base*WHEEL_RELIC_CHANCE/(1-WHEEL_RELIC_CHANCE),color:0xc07bff,give:()=>{}}; rewards.push(rel); }   // v7.8.97 เจ้าของ: Relic เป็นช่องในวงล้อ 30% (เดิมได้ทุกครั้งเป็นหน้าแยก)
     let tw=0;rewards.forEach(p=>tw+=p.w);let r=Math.random()*tw,winner=rewards[rewards.length-1];for(const prize of rewards){r-=prize.w;if(r<=0){winner=prize;break;}}

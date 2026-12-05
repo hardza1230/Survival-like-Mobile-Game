@@ -6,7 +6,7 @@ const methods=['openCrossroads','chooseCrossroad','resumeAfterCrossroads','clear
 function extract(name){const at=source.indexOf('  '+name+'(');assert(at>=0);const tail=source.slice(at+1);const next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);return source.slice(at,next?at+1+next.index:source.length);}
 const roads=source.match(/const CROSSROADS=\[[\s\S]*?\];/)[0];
 const Save={data:{threads:10,scrolls:2},threads(){return this.data.threads;},scrolls(){return this.data.scrolls;},addShovels(n){this.shovels=(this.shovels||0)+n;},save(){this.saved=(this.saved||0)+1;}};
-const ctx={Save,Math:Object.create(Math),TAU:Math.PI*2,Sfx:new Proxy({},{get:()=>()=>{}}),Phaser:{Utils:{Array:{Shuffle:x=>x}},BlendModes:{ADD:1}},MINI_CHEST_TIERS:{gold:{name:'Gold',color:0xffd166,artKey:'gold'}}};
+const ctx={Save,Math:Object.create(Math),TAU:Math.PI*2,Sfx:new Proxy({},{get:()=>()=>{}}),Phaser:{Utils:{Array:{Shuffle:x=>x}},BlendModes:{ADD:1}},WHEEL_SUGAR_MUL:1.5,WHEEL_BUFF_SEC:30,WHEEL_BUFF_W:5,WHEEL_BAD_W:3,WHEEL_STICKY_SEC:15,WHEEL_STICKY:.2,WHEEL_SWIFT:.2,WHEEL_RUSH_DMG:.25,WHEEL_SHELL:3,WHEEL_SOUR_HP:.15,WHEEL_AMBUSH:3,CH1_CALM_UNTIL:0,MINI_CHEST_TIERS:{gold:{name:'Gold',color:0xffd166,artKey:'gold'}}};
 vm.createContext(ctx);const layout=source.slice(source.indexOf('function prizeWheelLayout('),source.indexOf('const WORLD ='));const Reward=vm.runInContext(layout+roads+'\nclass Reward{'+methods.map(extract).join('\n')+'\n}\nReward',ctx);
 function scene(){
  const s=new Reward(),queue=[],objects=[],highlights=[];let now=0,id=0;
@@ -39,7 +39,7 @@ console.log('Reward UI: two choices, no expiry, one-shot selection, HP caps, dam
 
 // Reward persistence and run effects for all new prize kinds, including low HP and full HP.
 for(const tier of ['bronze','silver','gold']){
- const s=scene(),pool=s.miniPrizePool(tier);assert.equal(pool.length,10);assert.equal(new Set(pool.map(p=>p.id)).size,10);assert(!pool.some(p=>p.id==='scroll'));assert(!pool.some(p=>p.id==='shovel'),'v8.3.19 no Shovel slot on the mini-boss wheel');
+ const s=scene(),pool=s.miniPrizePool(tier);assert.equal(pool.length,17,"v8.3.91: 10 + 4 buffs + 3 penalties");assert.equal(new Set(pool.map(p=>p.id)).size,17);assert(!pool.some(p=>p.id==='scroll'));assert(!pool.some(p=>p.id==='shovel'),'v8.3.19 no Shovel slot on the mini-boss wheel');
  const before=Save.threads();pool.find(p=>p.id==='thread').give();assert.equal(Save.threads()-before,tier==='gold'?5:3);
  
  s.uniqueCd=10;s.player.hp=190;pool.find(p=>p.id==='recharge').give();assert.equal(s.uniqueCd,0);assert.equal(s.player.hp,200);

@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.90';
+const GAME_VERSION = '8.3.91';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -245,7 +245,9 @@ const SUPPORT_EXP_SHARE=.25;
 /* v8.3.88 เจ้าของ: กดเรียกตัวช่วยเองอย่างเดียว (ไม่มี Auto) · เกจเต็มใน SUPPORT_CD วิ + ฆ่าศัตรู 1 ตัว = เร็วขึ้น SUPPORT_KILL_SEC วิ (เร็วสุด 2 เท่า) · ปุ่มอยู่ซ้ายปุ่ม Dash */
 const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;
 /* v8.3.90 เจ้าของ: ตัวช่วยเลิกปล่อย Unique → ลงมาบัพ 8 วิแล้วกลับ (ตัวเลขเจ้าของอนุมัติ 5 ธ.ค.) */
-const BOSS_ZOOM_IN=1.10;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
+const BOSS_ZOOM_IN=1.10;
+/* v8.3.91 เจ้าของ: วงล้อเพิ่มบัพ 30 วิ + ช่องโทษที่มีของชดเชย (แบบ Dokapon) · Sugar ทุกช่อง ×1.5 */
+const WHEEL_SUGAR_MUL=1.5, WHEEL_BUFF_SEC=30, WHEEL_BUFF_W=5, WHEEL_BAD_W=3, WHEEL_STICKY_SEC=15, WHEEL_STICKY=.20, WHEEL_SWIFT=.20, WHEEL_RUSH_DMG=.25, WHEEL_SHELL=3, WHEEL_SOUR_HP=.15, WHEEL_AMBUSH=3;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
 const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
 const SUPPORT_BUFF={
   momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},
@@ -274,6 +276,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.91',date:'2026-12-05',title:'Wheel buffs & gambles',items:['Wheel Sugar x1.5','4 timed buff slots','3 penalty slots with compensation (none in Chapter 1)']},
   {v:'8.3.90',date:'2026-12-05',title:'Support Buffs',items:['Your Support hero now jumps in to buff you for 8 seconds, with a different boost for each hero','Boss fights zoom in a little closer','Overflow Cream no longer turns regeneration into a shield','Taro’s Sentry Ball Lightning fires less often']},
   {v:'8.3.89',date:'2026-12-05',title:'Bug Fixes: Support, Art and Heroes',items:['Your Support hero now finishes its move even if you level up mid-cast','Fixed hero effects turning into placeholder art after playing for a while','You can change your Main Hero again: tap a hero in Heroes and pick Set as Main','The bottom skill icon bar no longer reappears after cutscenes']},
   {v:'8.3.88',date:'2026-12-05',title:'Tap to Call Support',items:['Your Support hero now waits for you: tap the round button left of Dash to call them in','The ring fills in 25 seconds, and every KO speeds it up (up to twice as fast)','If no enemy is in range the charge is kept, so you can save it for a boss']},
@@ -16415,7 +16418,7 @@ class Game extends Phaser.Scene {
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
     if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
-    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
+    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._wheelFx=null; this._wheelSpd=1; this._wheelAmb=null; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)
@@ -25975,7 +25978,7 @@ class Game extends Phaser.Scene {
     this.vfxHitRing(x,y,crit?0xffd166:0xff9ec4,crit);
     if(this._sgHit)this.popDmg(Math.round(amount),x+Phaser.Math.Between(-16,16),y+Phaser.Math.Between(-12,8),crit,true);   // v6.50.1 เจ้าของ: เม็ด shotgun แสดงดาเมจทุกเม็ด (ไม่ติด throttle)
     else this.popDmg(Math.round(amount),x,y,crit); if(e.hp<=0&&(!taroDirect||(e.active&&e._taroSpawnId===taroDirect.token.id))) this.killEnemy(e); }
-  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.();   /* v8.3.86 👾 Invasion */
+  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
     if(e?.active&&this._v83Run)this.chapterCombatKill?.(e); if(e?.active)this.enemyAudio?.(e,'death'); const victory=!!(e.active&&e.isBoss&&!e.isDummy&&this.storyVoice?.()),victoryPose=victory?{key:e.texture.key,frame:e.frame?.name??0,sx:e.scaleX,sy:e.scaleY,ox:e.originX,oy:e.originY,flip:e.flipX}:null; if(e.active&&(e.isBoss||e.isMini)&&!e.isDummy&&!victory)this.killSlowmo?.(e.isBoss?1:.6); if(e.active)this.mxKill?.(e); if(e.active&&!victory&&e._bossInk&&(e.isBoss||e.isMini))this.bossInkGhost?.(e);if(e.active&&!victory&&!e._bossInk&&/^c3_(mini|boss)[1-5]$/.test(e.texture.key)){
       const fall=this.camWorld(this.add.sprite(e.x,e.y,e.texture.key,7).setDepth(e.depth||e.y).setScale(e.scaleX,e.scaleY));
       this.tweens.add({targets:fall,alpha:0,y:fall.y+12,duration:700,onComplete:()=>fall.destroy()});
@@ -26305,9 +26308,24 @@ class Game extends Phaser.Scene {
     return b;
   }
   // v5.14 วงล้อจับรางวัล: ของรางวัล 8 ช่องเรียงเป็นวง · ไฟวิ่งกระพริบช่องนั้นทีช่องนี้ทีเร็ว ๆ แล้วช้าลงจนหยุดที่ของที่ได้ → ของที่ได้โตขึ้นกลางจอ
+  /* v8.3.91 บัพ/โทษจากวงล้อ: apply() คืนฟังก์ชันถอด · ทับของเดิมชนิดเดียวกัน = ต่อเวลา */
+  wheelBuff(k,sec,apply){ const W=this._wheelFx||(this._wheelFx={}),now=this.elapsed||0; if(W[k]){ W[k].until=now+sec; return; } let undo=null; try{ undo=apply(); }catch(e){} W[k]={until:now+sec,undo}; }
+  wheelBuffTick(){ const W=this._wheelFx; if(!W)return; const now=this.elapsed||0; for(const k in W){ if(now>=W[k].until){ try{ W[k].undo?.(); }catch(e){} delete W[k]; } } }
+  wheelAmbush(){ const P=this.player,L=[]; const sf=this._sigForce; this._sigForce=true; try{ for(let i=0;i<WHEEL_AMBUSH;i++){ const e=this.spawnElite?.(true); if(e){ e._wheelAmbush=true; L.push(e); } } }finally{ this._sigForce=sf; } this._wheelAmb={left:L.length}; this.showBanner?.('⚠️ Ambush!','Defeat '+L.length+' elites for a Gear box',1600); if(!L.length)this._wheelAmb=null; }
+  wheelAmbushKill(e){ const A=this._wheelAmb; if(!A||!e._wheelAmbush)return; e._wheelAmbush=false; if(--A.left>0)return; this._wheelAmb=null; const P=this.player; if(this.spawnLoot){ this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,2); if(g)this.lootHold?.(g,1800); }catch(err){} this._lootMinRare=false; } this.showBanner?.('🎁 Ambush cleared!','Gear box dropped',1400); }
   miniPrizePool(tier){
-    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr);
+    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr*WHEEL_SUGAR_MUL);
+    const P=this.player,buff=(k,undoApply)=>this.wheelBuff(k,WHEEL_BUFF_SEC,undoApply);
     return [
+      /* v8.3.91 เจ้าของ: บัพ 30 วิ */
+      {id:'wRush',artKey:'prize_levelup',emoji:'⚔️',name:'Sugar Rush · +25% DMG 30s',w:WHEEL_BUFF_W,color:0xff6fa8,give:()=>buff('rush',()=>{ P.dmgMul=(P.dmgMul||1)+WHEEL_RUSH_DMG; return ()=>{ P.dmgMul-=WHEEL_RUSH_DMG; }; })},
+      {id:'wSwift',artKey:'prize_levelup',emoji:'👟',name:'Swift Feet · +20% speed 30s',w:WHEEL_BUFF_W,color:0x8bd3a0,give:()=>buff('swift',()=>{ this._wheelSpd=(this._wheelSpd||1)*(1+WHEEL_SWIFT); return ()=>{ this._wheelSpd/=(1+WHEEL_SWIFT); }; })},
+      {id:'wMagnet',artKey:'prize_levelup',emoji:'🧲',name:'Magnet · pull all EXP',w:WHEEL_BUFF_W,color:0xff9dcc,give:()=>{ this.orbs?.children?.iterate?.(o=>{ if(o&&o.active)o._vac=true; }); try{ Sfx.magnet?.(); }catch(e){} }},
+      {id:'wShell',artKey:'prize_levelup',emoji:'🫧',name:'Candy Shield · block 3 hits',w:WHEEL_BUFF_W,color:0x9fe8ff,give:()=>{ this._shield=Math.max(this._shield||0,WHEEL_SHELL); this.floatText?.(P.x,P.y-44,'🫧 Candy Shield ×'+WHEEL_SHELL,0x9fe8ff); }},
+      /* v8.3.91 เจ้าของ: ช่องโทษที่มีของชดเชย */
+      {id:'wSticky',artKey:'prize_sugar',emoji:'🍯',name:'Sticky Feet · −20% speed 15s · Sugar +'+S(60),w:WHEEL_BAD_W,color:0x9a7b4f,bad:true,give:()=>{ this.wheelBuff('sticky',WHEEL_STICKY_SEC,()=>{ this._wheelSpd=(this._wheelSpd||1)*(1-WHEEL_STICKY); return ()=>{ this._wheelSpd/=(1-WHEEL_STICKY); }; }); this.addRunSugar(S(60)); }},
+      {id:'wAmbush',artKey:'prize_currency',emoji:'⚠️',name:'Ambush! · beat 3 elites for a Gear box',w:WHEEL_BAD_W,color:0xb04a5a,bad:true,give:()=>this.wheelAmbush?.()},
+      {id:'wSour',artKey:'prize_sugar_bag',emoji:'🍋',name:'Sour Candy · −15% HP · Sugar +'+S(120),w:WHEEL_BAD_W,color:0xd6e04a,bad:true,give:()=>{ const h=Math.round(P.maxhp*WHEEL_SOUR_HP); P.hp=Math.max(1,P.hp-h); this.popDmg?.(h,P.x,P.y-30,false); this.addRunSugar(S(120)); }},
       {id:'sugarS',artKey:'prize_sugar',emoji:'🍬',name:'Sugar +'+S(25),w:tier==='gold'?4:10,color:0xff9dc4,give:()=>this.addRunSugar(S(25))},
       {id:'sugarM',artKey:'prize_sugar',emoji:'🍭',name:'Sugar +'+S(60),w:7,color:0xff7fb0,give:()=>this.addRunSugar(S(60))},
       {id:'sugarL',artKey:'prize_sugar_bag',emoji:'🎂',name:'Sugar +'+S(130),w:tier==='bronze'?2:4,color:0xffb347,give:()=>this.addRunSugar(S(130))},
@@ -26344,7 +26362,7 @@ class Game extends Phaser.Scene {
     if(this.state==='rolling'){done&&done();return;}
     // v5.15: ลุ้นอัปเกรดระดับกลางวงล้อ (ตัดสินตั้งแต่ต้น โชว์ตอนหมุนไปได้ ~55%) bronze→silver 25% · silver→gold 15%
     const order=['bronze','silver','gold'],ri=Math.max(0,order.indexOf(tier)),upChance=opts.prizes?0:[0.25,0.15,0][ri]+(this._runTrait?.lucky&&ri<2?0.25:0),upTier=Math.random()<upChance?order[ri+1]:null;
-    const T0=MINI_CHEST_TIERS[tier]||MINI_CHEST_TIERS.bronze,T=MINI_CHEST_TIERS[upTier||tier],rewards=opts.prizes?opts.prizes.slice():this.miniPrizePool(upTier||tier);
+    const T0=MINI_CHEST_TIERS[tier]||MINI_CHEST_TIERS.bronze,T=MINI_CHEST_TIERS[upTier||tier],rewards=opts.prizes?opts.prizes.slice():this.miniPrizePool(upTier||tier).filter(p=>!(p.bad&&(this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5)&&!this.recipeMode&&!this.riftMode));   /* v8.3.91 Chapter 1 ไม่มีช่องโทษ (ห้ามเพิ่มภาระช่วงต้น · เหมือน Mimic) */
     let mim=null; if(opts.onMimic&&!((this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5)&&!this.recipeMode&&!this.riftMode)){   /* v8.2.54 ECRS2 S4: Ch1 ไม่มี Mimic */ let base=0; rewards.forEach(p=>base+=p.w); mim={id:'mimic',artKey:this.textures.exists('mimic_chest_animated')?'mimic_chest_animated':'prize_chest',emoji:'🦷',name:'MIMIC!',w:base*MIMIC_WHEEL_CHANCE/(1-MIMIC_WHEEL_CHANCE),color:0xd23a5a,mimic:true,give:()=>{}}; rewards.push(mim); }   // v6.89.1 Mimic เป็นช่องหนึ่งในวงล้อเสมอ
     let rel=null; if(opts.relic){ let base=0; rewards.forEach(p=>base+=p.w); rel={id:'relic',artKey:this.textures.exists('relic_crown')?'relic_crown':'prize_jackpot',emoji:'🔮',name:'🔮 Relic!',w:base*WHEEL_RELIC_CHANCE/(1-WHEEL_RELIC_CHANCE),color:0xc07bff,give:()=>{}}; rewards.push(rel); }   // v7.8.97 เจ้าของ: Relic เป็นช่องในวงล้อ 30% (เดิมได้ทุกครั้งเป็นหน้าแยก)
     let tw=0;rewards.forEach(p=>tw+=p.w);let r=Math.random()*tw,winner=rewards[rewards.length-1];for(const prize of rewards){r-=prize.w;if(r<=0){winner=prize;break;}}
@@ -28523,7 +28541,7 @@ class Game extends Phaser.Scene {
 
     if(this.dashTime>0){ this.dashTime-=dt; if(this.dashTime<=0){ this._sqX=0.8; this._sqY=1.22; this._sqVX=0; this._sqVY=0; if(this.actorDashLand)this.actorDashLand();else this.poseFlash(CF.squash,150); } }
     else {
-      const spd=this.player.baseSpeed*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this.pathHasteT>0?1.18:1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
+      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this.pathHasteT>0?1.18:1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
@@ -28551,7 +28569,7 @@ class Game extends Phaser.Scene {
     this.drawDashRing();
     if(this.player.forgeMods)forgeTick(this,dt);this.updatePickupReadability(); this.tickLootMagnet(dt); this.tickProximityObjects(dt); this.animateProgressBar(dt);
     if(this.isSesRune?.())this.sesRuneCooldownTick(dt);else if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-dt);
-    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
+    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.wheelBuffTick?.(); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
     this.tickAura(dt); this.tickDropShadows?.();
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);
