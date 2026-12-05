@@ -22,6 +22,8 @@ const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่�
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const PERF={lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
+// v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
+function speedBtnOn(){ return typeof GM!=='undefined'&&!!GM.on?.(); }
 let FPS_CAP_SET=60;
 function fpsCapNow(){ return FPS_CAP_SET===30?30:60; }
 function perfQuality(){ const st=Save.data&&Save.data.settings; const q=st&&st.quality; return q===0||q===1||q===2?q:0; }
@@ -55,7 +57,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.97';
+const GAME_VERSION = '8.3.98';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -284,6 +286,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.98',date:'2026-12-05',title:'Speed button is GM-only',items:['The in-battle speed button was a test tool and is now hidden.']},
   {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},
   {v:'8.3.96',date:'2026-12-05',title:'Gentler first 15 minutes',items:['New features now open a little at a time through Chapter 1 instead of all at once after the first stage','New players who end up in the Lobby are taken straight to the tutorial']},
   {v:'8.3.95',date:'2026-12-05',title:'Smoother on 90/120 Hz phones',items:['Game now runs at a steady 60 FPS on 90/120 Hz screens (less heat, less stutter)','Lighter shadows under orbs and loot','Effects are reused instead of rebuilt (fewer hitches in big fights)','Bug report button removed']},
@@ -12354,7 +12357,7 @@ class Game extends Phaser.Scene {
     const showP=!!pb?.visible&&this.state!=='paused'; if(pb)H.pi.setPosition(pb.x,pb.y).setDisplaySize(17,17).setVisible(showP); this.pauseTxt?.setAlpha(showP?0:1);
     if(mb)H.mi.setFrame('cell'+(Sfx.muted?1:0)).setDisplaySize(18,18).setPosition(mb.x,mb.y).setVisible(!!mb.visible); this.muteTxt?.setAlpha(0);
   }
-  hudVisible(v){ this._hudLayoutKey=null;this.hudList.forEach(o=>o.setVisible(v));this.sesRuneRefreshUI?.(v); this.traitTxt?.setVisible(!!(v&&this._runTrait)); if(v){this.refreshFlickerUI();this.renderWaveObjectiveHUD();if(this.replayProgressFrame)this.replayProgressFrame.setVisible(!!this._replayMeter&&this.mode==='wave');if(this.replayProgressFill)this.replayProgressFill.setVisible(!!this._replayMeter&&this.mode==='wave'&&this._replayMeter.kills>0);} if(this.skillBar)this.skillBar.setVisible(false); /* v8.3.89 เจ้าของ: แถบไอคอนสกิลล่างจอต้องซ่อนเสมอ (เดิม hudVisible(true) ทำให้กลับมา) */ if(!v){for(const o of [...(this._hst62?.icons||[]),...(this._hst62?.nums||[])])o.setVisible(false);this.hudLiqG?.setVisible(false);this.hudBossLiqG?.setVisible(false);this._bossPipImg?.setVisible(false);} if(!v&&this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} }
+  hudVisible(v){ this._hudLayoutKey=null;this.hudList.forEach(o=>o.setVisible(v));if(typeof speedBtnOn==='function'&&!speedBtnOn()){this.speedBtn?.setVisible(false);this.speedTxt?.setVisible(false);} /* v8.3.98 เจ้าของ: ปุ่ม ×ความเร็วมีไว้ทดสอบ = เห็นเฉพาะ GM */this.sesRuneRefreshUI?.(v); this.traitTxt?.setVisible(!!(v&&this._runTrait)); if(v){this.refreshFlickerUI();this.renderWaveObjectiveHUD();if(this.replayProgressFrame)this.replayProgressFrame.setVisible(!!this._replayMeter&&this.mode==='wave');if(this.replayProgressFill)this.replayProgressFill.setVisible(!!this._replayMeter&&this.mode==='wave'&&this._replayMeter.kills>0);} if(this.skillBar)this.skillBar.setVisible(false); /* v8.3.89 เจ้าของ: แถบไอคอนสกิลล่างจอต้องซ่อนเสมอ (เดิม hudVisible(true) ทำให้กลับมา) */ if(!v){for(const o of [...(this._hst62?.icons||[]),...(this._hst62?.nums||[])])o.setVisible(false);this.hudLiqG?.setVisible(false);this.hudBossLiqG?.setVisible(false);this._bossPipImg?.setVisible(false);} if(!v&&this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} }
   drawBars(){
     const pad=this._pad, g=this.barG; if(!g)return; g.clear();
     this.drawCombatHUDPanels?.(g);

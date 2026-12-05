@@ -5431,3 +5431,10 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - C pools: `spawnFxAnim` one-shot sprites reuse via `fxAnimGet`/`fxAnimFree` (trackers released through the 'destroy' event, outline sprites still destroyed); 8 vfx_ring/glow/line one-shots via `fxImg`/`fxFree`. `FX_POOL_MAX=24` per key.
 - Owner: bug reporting removed for players (`QA_PLAYER_ON=false`: no 🐞 button, no auto error/screenshot upload). GM and nightly QA bots still report. Play stats + events (`run_stats`) kept until the end of Closed test, then opt-in (Settings → Share Play Stats).
 - Test: tests/perf-8395.test.cjs; qa-report updated.
+
+# Delivery: v8.3.96 — User Journey: gentler first 15 minutes
+- Analysis: 22 real app installs in Supabase (rest = QA bots / web). After the first C1-1 clear the Lobby fired ~8 interruptions in a row (5 feature reveals + login calendar + Gear lesson + star lesson). Testers pressed Quit 4–15 s into C1-1/C1-2 with no data on why.
+- ① `FEATURE_OPEN` spread: C1-1 Bazaar + Equipment (what the Gear lesson needs) · C1-2 Forge/Merge + Rewards (login calendar follows) · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Garden + Events (unchanged). Max 2 reveals per clear.
+- ② `quitContext`: Quit rows now carry what was on screen (seconds in, first-move time, live banner, Ruby talking, deal panel, mission, wave, HP %, foes, FPS, speed). Query 7 in `docs/telemetry/funnel.sql`.
+- ③ `newPlayerAutoTutorial`: a new player who lands in the Lobby before finishing the tutorial is taken into it (once per app open). Title tap → s00 → tutorial already existed since v7.9.66.
+- Test: tests/journey-8396.test.cjs; rewards-hub updated.

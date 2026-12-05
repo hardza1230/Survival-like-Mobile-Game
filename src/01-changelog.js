@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.98',date:'2026-12-05',title:'Speed button is GM-only',items:['The in-battle speed button was a test tool and is now hidden.']},
   {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},
   {v:'8.3.96',date:'2026-12-05',title:'Gentler first 15 minutes',items:['New features now open a little at a time through Chapter 1 instead of all at once after the first stage','New players who end up in the Lobby are taken straight to the tutorial']},
   {v:'8.3.95',date:'2026-12-05',title:'Smoother on 90/120 Hz phones',items:['Game now runs at a steady 60 FPS on 90/120 Hz screens (less heat, less stutter)','Lighter shadows under orbs and loot','Effects are reused instead of rebuilt (fewer hitches in big fights)','Bug report button removed']},
