@@ -605,7 +605,7 @@ function forgeKill(s,e){const p=s.player,r=forgeState(s),now=s.elapsed||0;r.kill
 function forgeXp(s,n){const r=forgeState(s);r.xp+=Math.max(0,n);if(r.xp>=20){r.xp%=20;r.xpCharge=true;}r.pickupUntil=(s.elapsed||0)+2;}
 function forgeTick(s,dt){const p=s.player;if(!p||!p.forgeMods)return;const r=forgeState(s),now=s.elapsed||0;if(r.barrierUntil<now)r.barrier=0;
   const moving=p.body&&p.body.velocity&&Math.hypot(p.body.velocity.x,p.body.velocity.y)>25;if(moving&&forgeValue(p,68)&&now>=(r.moveBarrierAt||0)){r.moveBarrierAt=now+4;forgeBarrier(s,p.maxhp*forgeValue(p,68)/100);}
-  if(now-r.lastHurt>=4&&forgeValue(p,19))forgeHeal(s,forgeValue(p,19)/10*dt*(p.healEffect||1));if(r.storedHeal>0&&p.hp<p.maxhp){const n=Math.min(r.storedHeal,p.maxhp*.05*dt);r.storedHeal-=n;forgeHeal(s,n,false);}}
+  if(now-r.lastHurt>=4&&forgeValue(p,19))forgeHeal(s,forgeValue(p,19)/10*dt*(p.healEffect||1),false);if(r.storedHeal>0&&p.hp<p.maxhp){const n=Math.min(r.storedHeal,p.maxhp*.05*dt);r.storedHeal-=n;forgeHeal(s,n,false);}}
 function forgeCurrency(tier,mods){const pool=CURRENCY_DROP_POOLS[tier]||CURRENCY_DROP_POOLS.common,boost={transmute:130,alt:131,chaos:132};let total=0;const weighted=Object.entries(pool).map(([k,w])=>{const n=w*(1+Math.min(1,(mods&&mods[boost[k]]||0)/100));total+=n;return[k,n];});let r=Math.random()*total;for(const[k,w]of weighted){r-=w;if(r<0)return k;}return weighted[0][0];}
 function forgeLootValue(s,n){return Math.min(.3,Math.max(0,(s._forgeLoot&&s._forgeLoot[n]||0)/100));}
 

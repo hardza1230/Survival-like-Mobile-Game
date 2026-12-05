@@ -2124,9 +2124,9 @@
     if(rd){ const p=.55+.45*Math.sin((this.time?.now||0)/160); g.lineStyle(3.5,0x9dffcf,.55+.4*p).strokeCircle(b.x,b.y,b.radius+3); }
     else if(f>0){ g.lineStyle(3.5,0x6fdc9e,.95).beginPath().arc(b.x,b.y,b.radius+3,-Math.PI/2,-Math.PI/2+Math.PI*2*f).strokePath(); } }
   supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return false;
-    let near=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e.hp>0&&Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y)<=kit.r)near++; }); if(!near&&!kit.heal){ if(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL){ Sfx.error?.(); this.popDmg?.('No enemies nearby',P.x,P.y-60,false); } else this._supT=SUPPORT_CD-3; return false; }
-    if(this._supBusy)return false; this._supBusy=true; const uq=Save.supportUq?.(id)||{name:kit.name,em:'✦',style:'rain'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
-    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; if(fail===true&&_midRun()&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
+    /* v8.3.90 เจ้าของ: บัพใช้ได้ทุกเมื่อ ไม่ต้องมีศัตรูในระยะ */
+    if(this._supBusy)return false; this._supBusy=true; const uq=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||{name:kit.name,em:'✦'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
+    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
     const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
     if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); } const base=sp.scaleY; sp.setDepth(gy+2);
     try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}
@@ -2143,7 +2143,7 @@
       s28('cast',.32); this.tweens.add({targets:sp,y:gy-8,duration:260,yoyo:true,repeat:Math.max(0,Math.round(SUPPORT_CAST_MS/520)-1),ease:'Sine.inOut'});   // ร่าย: ลอยขึ้นลง + วงชาร์จก่อนปล่อย
       const chg=this.camWorld(this.add.circle(gx,gy-(sp.displayHeight||70)*.5,14,col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(gy+4)); objs.push(chg);
       this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},delay:Math.max(0,SUPPORT_CUTIN_SLOW_MS-120),duration:Math.max(240,SUPPORT_CAST_MS-SUPPORT_CUTIN_SLOW_MS+120),ease:'Quad.in'});
-      this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportRelease(id,kit,uq,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
+      this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
         this.time.delayedCall(620,()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(gx,gy,gx+side*300,gy-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); }); }); }); }
   supportCutin(id,uq,col){ const S=(typeof Save!=='undefined'&&Save.data?.settings)||{}; if(S.cutin===false||!this.add)return; try{ Sfx.playFile?.('sfx_a28_sup_cutin',.38,1); }catch(e){} const W=this.W,H=this.H,objs=[],ui=o=>{ this.camUI?.(o); o.setScrollFactor?.(0); objs.push(o); return o; };
     const bh=Math.min(48,H*.06),by=118,sl=bh*.22,band=ui(this.add.graphics().setDepth(99991)),T={a:0,b:0};
@@ -2155,22 +2155,28 @@
     this.tweens.add({targets:T,b:1,duration:200,ease:'Quad.out',onUpdate:draw}); this.tweens.add({targets:items,alpha:1,x:'+=40',duration:220,delay:80,ease:'Back.out'});
     this.time.delayedCall(SUPPORT_CUTIN_SLOW_MS,()=>{ unslow(); this.tweens.add({targets:T,a:1,duration:240,ease:'Quad.in',onUpdate:draw,onComplete:()=>objs.forEach(o=>o.active&&o.destroy())}); this.tweens.add({targets:items,alpha:0,x:'+=60',duration:200}); });
     this.events.once('shutdown',()=>{ unslow(); objs.forEach(o=>o.active&&o.destroy()); }); }
-  supportRelease(id,kit,uq,ax,ay){ const P=this.player; if(!P?.active)return; const lv=(Save.cp?.(id)?.lvl)||1,mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),col=kit.col,st=uq.style||'rain';
-    const maxR=Math.max(kit.r*2.2,560),list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=maxR)list.push([d,e]); });
-    list.sort((a,b)=>(st==='beam'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0)):0)||a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),dmg=kit.dmg*mul;
-    try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){} const F=k=>!!this.realTex?.(k),wk='sup100_wave_'+id,bm='sup100_beam_'+id,hk='sup100_hit_'+id,g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g);
-    this.vfxHitRing?.(ax,ay,col,true); this.cameras.main?.shake?.(110,.003);
-    if(st==='ring'){ if(F(wk))this.spawnFxAnim?.(wk,P.x,P.y,{force:true,normal:true,depth:P.depth-1,scale:kit.r*2/384}); const c=this.camWorld(this.add.circle(P.x,P.y,16,col,.22).setStrokeStyle(5,col,.95).setDepth(P.depth-1)),c2=this.camWorld(this.add.circle(P.x,P.y,12,0xffffff,0).setStrokeStyle(3,0xffffff,.85).setDepth(P.depth)); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:560,ease:'Quad.out',onComplete:()=>c.destroy()}); this.tweens.add({targets:c2,radius:kit.r*.85,alpha:0,duration:440,ease:'Quad.out',onComplete:()=>c2.destroy()}); this.cameras.main?.shake?.(150,.0045); }
-    tg.forEach((e,k)=>{ const hit=()=>{ if(!e.active||!['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state))return; if(F(hk))this.spawnFxAnim?.(hk,e.x,e.y,{force:true,normal:true,depth:(e.depth||e.y)+5,scale:({momo:88/144,mint:68/112,taro:72/112,yuzu:68/112,sesame:92/160})[id]||.6}); this.vfxHitRing?.(e.x,e.y,col,false); this.damage(e,dmg*(e.isBoss||e.isMini?.8:1),e.x,e.y); if(id==='mint'&&e.body)e._supSlowUntil=(this.time.now||0)+1500; };
-      if(st==='beam'){ if(F(bm)){ const dd=Math.hypot(e.x-ax,e.y-ay); this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/512,scaleY:.85}); } g.lineStyle(12,col,.45); g.lineBetween(ax,ay,e.x,e.y); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,e.x,e.y); hit(); }
-      else if(st==='rain'){ const tr=this.camWorld(this.add.rectangle(e.x,e.y-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(e.x,e.y-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:e.y,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); hit(); }}); }
-      else hit(); });
-    if(!tg.length){
-      if(st==='beam'){ const baseA=P.flipX?Math.PI:0; for(let k=-1;k<=1;k++){ const a=baseA+k*.26,tx=ax+Math.cos(a)*320,ty=ay+Math.sin(a)*320; if(F(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:a,scaleX:320/512,scaleY:.85}); g.lineStyle(12,col,.45); g.lineBetween(ax,ay,tx,ty); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,tx,ty); this.vfxHitRing?.(tx,ty,col,false); } }
-      else if(st==='rain'){ for(let k=0;k<6;k++){ const a=k*Math.PI/3,tx=P.x+Math.cos(a)*120,ty=P.y+Math.sin(a)*95,tr=this.camWorld(this.add.rectangle(tx,ty-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(tx,ty-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:ty,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); this.vfxHitRing?.(tx,ty,col,false); }}); } }
-    }
-    if(kit.heal){ if(F('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',P.x,P.y-10,{force:true,normal:true,depth:P.depth+2,scale:150/256}); const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
-    this.tweens.add({targets:g,alpha:0,duration:380,onComplete:()=>g.destroy()}); }
+  /* v8.3.90 เจ้าของ: ตัวช่วยลงมาบัพตามนิสัย 8 วิ (SUPPORT_BUFF) แทนปล่อย Unique · ค่าทุกตัวถอดคืนตอนหมด */
+  supportBuff(id,kit,ax,ay){ const P=this.player,B=typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id]; if(!P?.active||!B)return; this.supportBuffEnd?.();
+    const p=P,undo=[],col=kit.col; try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){}
+    if(B.atkSpd){ const m=1/(1+B.atkSpd); p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
+    if(B.crit){ p.critChance=(p.critChance||0)+B.crit; undo.push(()=>{ p.critChance-=B.crit; }); }
+    if(B.shield){ this._supShield=p.maxhp*B.shield; undo.push(()=>{ this._supShield=0; }); }
+    if(B.slow){ this._supMint=true; undo.push(()=>{ this._supMint=false; }); }
+    if(B.taken){ const m=1-B.taken; p.dmgTakenMul=(p.dmgTakenMul||1)*m; undo.push(()=>{ p.dmgTakenMul/=m; }); }
+    if(B.knock){ this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||e.hp<=0||e.isBoss||e.isMini)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d>B.knock)return; const a=Math.atan2(e.y-P.y,e.x-P.x); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); e.knock=.25; }); this.cameras.main?.shake?.(150,.0045); }
+    if(B.area){ const m=1+B.area; p.weaponAreaMul=(p.weaponAreaMul||1)*m; undo.push(()=>{ p.weaponAreaMul/=m; }); }
+    if(B.dmg){ p.dmgMul=(p.dmgMul||1)+B.dmg; undo.push(()=>{ p.dmgMul-=B.dmg; }); }
+    if(B.heal){ const h=Math.round(p.maxhp*B.heal); p.hp=Math.min(p.maxhp,p.hp+h); this.popHeal?.(p.x,p.y,h); if(this.realTex?.('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',p.x,p.y-10,{force:true,normal:true,depth:p.depth+2,scale:150/256}); }
+    if(B.uqCut){ this.uniqueCd=(this.uniqueCd||0)*(1-B.uqCut); }
+    if(B.cd){ const m=1-B.cd; p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
+    this._supBuff={id,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,regen:B.regen||0,undo};
+    const au=this.camWorld(this.add.ellipse(p.x,p.y+14,92,34,col,.18).setStrokeStyle(3,col,.85).setDepth((p.depth||p.y)-1)); this._supAura=au; this.tweens.add({targets:au,scaleX:1.12,scaleY:1.12,yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'});
+    this.vfxHitRing?.(p.x,p.y,col,true); this.popDmg?.(B.em+' '+B.name,p.x,p.y-70,false); this.refreshCombatStats?.(); }
+  supportBuffEnd(){ const b=this._supBuff; if(!b)return; this._supBuff=null; for(const f of b.undo||[]){ try{ f(); }catch(e){} } const au=this._supAura; this._supAura=null; if(au){ this.tweens.killTweensOf(au); au.destroy(); } this.refreshCombatStats?.(); }
+  supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
+    if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
+    const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
+  supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
     if((e.isBoss||e.isMini)&&(e._phaseGateLocked||(e._phaseInvuln||0)>0)){

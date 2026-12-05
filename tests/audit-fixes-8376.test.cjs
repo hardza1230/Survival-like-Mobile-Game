@@ -42,8 +42,8 @@ assert.ok(
 
 // 4. Support Hero selected build recorded in heroWins for 3-Build Award
 assert.ok(
-  /const suq=Save\.supportUq\?\.\(g\._supId\);\s*if\(suq&&suq\.id\)sr\.builds\[suq\.id\]=1;/.test(save),
-  'Stage win must record Support Hero selected build in Save.data.heroWins'
+  /sr\.wins=\(sr\.wins\|\|0\)\+1; \}   \/\* v8\.3\.90/.test(save),
+  'v8.3.90: Support win counted, no Support build (buffs have no build)'
 );
 
 // 5. Roster talent badge dot only on Main Hero when locked

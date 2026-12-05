@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.89';
+const GAME_VERSION = '8.3.90';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -244,6 +244,16 @@ const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, 
 const SUPPORT_EXP_SHARE=.25;
 /* v8.3.88 เจ้าของ: กดเรียกตัวช่วยเองอย่างเดียว (ไม่มี Auto) · เกจเต็มใน SUPPORT_CD วิ + ฆ่าศัตรู 1 ตัว = เร็วขึ้น SUPPORT_KILL_SEC วิ (เร็วสุด 2 เท่า) · ปุ่มอยู่ซ้ายปุ่ม Dash */
 const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;
+/* v8.3.90 เจ้าของ: ตัวช่วยเลิกปล่อย Unique → ลงมาบัพ 8 วิแล้วกลับ (ตัวเลขเจ้าของอนุมัติ 5 ธ.ค.) */
+const BOSS_ZOOM_IN=1.10;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
+const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
+const SUPPORT_BUFF={
+  momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},
+  mint:{name:'Frost Guard',em:'❄️',desc:'Shield 20% max HP, nearby foes 30% slower',shield:.20,slow:.30},
+  cocoa:{name:'Bear Hug',em:'🐻',desc:'Take 35% less damage, knock foes back',taken:.35,knock:150},
+  taro:{name:'Static Field',em:'⚡',desc:'+30% attack area, +15% damage',area:.30,dmg:.15},
+  yuzu:{name:'Citrus Cheer',em:'🍋',desc:'Heal 15% now, then 2% per second',heal:.15,regen:.02},
+  sesame:{name:'Rune Focus',em:'🔮',desc:'Unique cooldown halved, skills cool 30% faster',uqCut:.5,cd:.30}};
 const GARDEN_MAX_LV=5, GARDEN_LV_COST=[0,300,750,1500,3000], GARDEN_LV_BONUS=.15, GARDEN_LUCKY_P=.20;
 const DELVE_MILESTONES=[{d:5,sugar:400,thr:15,glaze:1,icing:0},{d:10,sugar:800,thr:30,glaze:2,icing:1},{d:20,sugar:1500,thr:60,glaze:3,icing:2},{d:35,sugar:2500,thr:100,glaze:5,icing:3},{d:50,sugar:4000,thr:160,glaze:8,icing:5}];
 /* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */
@@ -264,6 +274,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.90',date:'2026-12-05',title:'Support Buffs',items:['Your Support hero now jumps in to buff you for 8 seconds, with a different boost for each hero','Boss fights zoom in a little closer','Overflow Cream no longer turns regeneration into a shield','Taro’s Sentry Ball Lightning fires less often']},
   {v:'8.3.89',date:'2026-12-05',title:'Bug Fixes: Support, Art and Heroes',items:['Your Support hero now finishes its move even if you level up mid-cast','Fixed hero effects turning into placeholder art after playing for a while','You can change your Main Hero again: tap a hero in Heroes and pick Set as Main','The bottom skill icon bar no longer reappears after cutscenes']},
   {v:'8.3.88',date:'2026-12-05',title:'Tap to Call Support',items:['Your Support hero now waits for you: tap the round button left of Dash to call them in','The ring fills in 25 seconds, and every KO speeds it up (up to twice as fast)','If no enemy is in range the charge is kept, so you can save it for a boss']},
   {v:'8.3.87',date:'2026-12-04',title:'Art 106 + 107: crownless boss falls, sprout scenes, event icons',items:['New post-boss Fall scenes with no crowns, and a sprout scene for each chapter','Event button, event pictures and Cookie icons','Winter Festival snow and garland in the Lobby']},
@@ -8086,7 +8097,7 @@ function forgeKill(s,e){const p=s.player,r=forgeState(s),now=s.elapsed||0;r.kill
 function forgeXp(s,n){const r=forgeState(s);r.xp+=Math.max(0,n);if(r.xp>=20){r.xp%=20;r.xpCharge=true;}r.pickupUntil=(s.elapsed||0)+2;}
 function forgeTick(s,dt){const p=s.player;if(!p||!p.forgeMods)return;const r=forgeState(s),now=s.elapsed||0;if(r.barrierUntil<now)r.barrier=0;
   const moving=p.body&&p.body.velocity&&Math.hypot(p.body.velocity.x,p.body.velocity.y)>25;if(moving&&forgeValue(p,68)&&now>=(r.moveBarrierAt||0)){r.moveBarrierAt=now+4;forgeBarrier(s,p.maxhp*forgeValue(p,68)/100);}
-  if(now-r.lastHurt>=4&&forgeValue(p,19))forgeHeal(s,forgeValue(p,19)/10*dt*(p.healEffect||1));if(r.storedHeal>0&&p.hp<p.maxhp){const n=Math.min(r.storedHeal,p.maxhp*.05*dt);r.storedHeal-=n;forgeHeal(s,n,false);}}
+  if(now-r.lastHurt>=4&&forgeValue(p,19))forgeHeal(s,forgeValue(p,19)/10*dt*(p.healEffect||1),false);if(r.storedHeal>0&&p.hp<p.maxhp){const n=Math.min(r.storedHeal,p.maxhp*.05*dt);r.storedHeal-=n;forgeHeal(s,n,false);}}
 function forgeCurrency(tier,mods){const pool=CURRENCY_DROP_POOLS[tier]||CURRENCY_DROP_POOLS.common,boost={transmute:130,alt:131,chaos:132};let total=0;const weighted=Object.entries(pool).map(([k,w])=>{const n=w*(1+Math.min(1,(mods&&mods[boost[k]]||0)/100));total+=n;return[k,n];});let r=Math.random()*total;for(const[k,w]of weighted){r-=w;if(r<0)return k;}return weighted[0][0];}
 function forgeLootValue(s,n){return Math.min(.3,Math.max(0,(s._forgeLoot&&s._forgeLoot[n]||0)/100));}
 
@@ -9020,7 +9031,7 @@ const Stats={
     return k; },
   card(title,kind){ const c=this._cur; if(!c||!title)return; if(typeof DailyQ!=='undefined')DailyQ.tick('cards'); if(c.cards.length<40)c.cards.push((kind&&kind!=='Basic Attack'?kind+': ':'')+title); },
   end(g,result){ const c=this._cur; if(!c)return; this._cur=null; if(result==='win'&&typeof DailyQ!=='undefined'){ DailyQ.tick('clear'); if(g&&g.character)DailyQ.tick('win_'+g.character); if(g&&g._supId&&g._supId!==g.character)DailyQ.tick('win_'+g._supId); }
-    if(result==='win'&&g&&g.character&&!g._inTutorial&&typeof Save!=='undefined'&&Save.data){ const hw=Save.data.heroWins||(Save.data.heroWins={}),r=hw[g.character]||(hw[g.character]={wins:0,builds:{}}); r.wins=(r.wins||0)+1; const pth=g.basicAttack&&g.basicAttack.path; if(pth)r.builds[pth]=1; if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; const suq=Save.supportUq?.(g._supId); if(suq&&suq.id)sr.builds[suq.id]=1; } const sc=Save.data.secrets||(Save.data.secrets={}); if((g.gameSpeed||1)>=4)sc.x4=1; const pl=g.player; if(pl&&pl.maxhp>0&&pl.hp>0&&pl.hp/pl.maxhp<=.05)sc.close=1; }   // v8.0.23 Awards: ชนะด้วยฮีโร่/Build
+    if(result==='win'&&g&&g.character&&!g._inTutorial&&typeof Save!=='undefined'&&Save.data){ const hw=Save.data.heroWins||(Save.data.heroWins={}),r=hw[g.character]||(hw[g.character]={wins:0,builds:{}}); r.wins=(r.wins||0)+1; const pth=g.basicAttack&&g.basicAttack.path; if(pth)r.builds[pth]=1; if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; }   /* v8.3.90 ตัวช่วยไม่มี Build แล้ว (บัพ) → นับแค่ชนะ */ const sc=Save.data.secrets||(Save.data.secrets={}); if((g.gameSpeed||1)>=4)sc.x4=1; const pl=g.player; if(pl&&pl.maxhp>0&&pl.hp>0&&pl.hp/pl.maxhp<=.05)sc.close=1; }   // v8.0.23 Awards: ชนะด้วยฮีโร่/Build
     try{ const by=g._dmgBy||{},top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0]||null;
       c.result=result; if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d; c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
       c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top;
@@ -10899,8 +10910,9 @@ function taroSwarmProfile(b,p,base){const r=b?.ranks||{},rank=id=>Math.max(0,r[i
   const radius=Math.min(140,105*(1+Math.min(.4,Math.max(0,count-1)*.08))),range=base.rootRange;   /* v7.8.63 เจ้าของ: วงช็อตเริ่มใหญ่ขึ้น 85→105 · ลูกบอลเร็วขึ้น 110→145 */   // v7.8.24 Ball Lightning แบบ PoE: ลูกเล็กลอยช้า ช็อตทุกตัวในรัศมีนี้ทุก 0.15 วิ
   // v8.0.88 เจ้าของ: Sentry เริ่ม 2 ต้น · การ์ด +1 (surge) เพิ่มต้น (สูงสุด 3) · Reserve Cell (arc) = ยิงถี่ขึ้น 10%/ขั้น (สูงสุด +60%) แทนอายุยาวขึ้น
   const sentries=Math.min(TARO_SENTRY_MAX,2+rank('surge')+(b.mutation==='stormcaller'?1:0)+(b.evolved?1:0)),fire=1+.10*Math.min(6,Math.max(0,base.arc||0));
-  return {interval:Math.max(.55,base.unitC),damage:base.unitD*.30,pulse:Math.max(.65,base.unitC*1.15/fire),   /* v8.1.53 เจ้าของ: ป้อมยิงถี่เกิน ยืนนิ่งก็ผ่าน → ช้าลง ~35% (.84→1.15, พื้น .4→.65) */nodeLife:5,sentries,fire,radius,range,orbLife:Math.min(6,(range+radius)/TARO_BL_SPEED),overload:1.5*Math.min(2,rank('p_sentry_overload')),link:.8*Math.min(2,rank('p_sentry_link'))};
+  return {interval:Math.max(.55,base.unitC),damage:base.unitD*.30,pulse:Math.max(.65*TARO_SENTRY_SLOW,base.unitC*1.15*TARO_SENTRY_SLOW/fire),   /* v8.3.90 เจ้าของ: Ball Lightning ถี่เกินตั้งแต่ต้น → ช้าลง 40% ทุกเลเวล (พื้น .65→.91) */   /* v8.1.53 เจ้าของ: ป้อมยิงถี่เกิน ยืนนิ่งก็ผ่าน → ช้าลง ~35% (.84→1.15, พื้น .4→.65) */nodeLife:5,sentries,fire,radius,range,orbLife:Math.min(6,(range+radius)/TARO_BL_SPEED),overload:1.5*Math.min(2,rank('p_sentry_overload')),link:.8*Math.min(2,rank('p_sentry_link'))};
 }
+const TARO_SENTRY_SLOW=1.4;   /* v8.3.90 เจ้าของ: Ball Lightning ช้าลง 40% */
 const TARO_ARC_BOSS_HITS=4;   // v8.1.163 เจ้าของ A: Arc ตีบอส/มินิ ต่อสาย = เต็ม 1 + เด้งกลับ 3 (เดิม 1+2 v8.0.82) · Spark ตีบอสซ้ำทุก 0.2 วิ (เดิม .3)
 const TARO_ARC_JUMP=180,TARO_ARC_STARTER=.75,TARO_ARC_LOOP=.6,TARO_ARC_LOOP_MAX=2,TARO_SHOCK_MAX=5,TARO_SHOCK_PER=.05,TARO_SHOCK_LIFE=3,TARO_OVER_R=150,TARO_OVER_TIME=3,TARO_NEEDLE_SPEED=950,TARO_NEEDLE_POWER=1.35,TARO_BL_TICK=.15,TARO_BL_SPEED=145,TARO_BL_MAX_ZAPS=6,TARO_ORB_HIT_GAP=.13,TARO_SENTRY_LEASH=350,TARO_ORB_CAP=36,TARO_SENTRY_MAX=3,TARO_OVERCHARGE=1.5,TARO_LINK_RANGE=420,TARO_BEACON_STRIKE_R=200;   // v7.8.19 Sentry fixes
 // v7.8.60 เจ้าของ: ดาวรายด่าน 3 ดวง (ภารกิจ) · บันทึก Save.data.stageStars[idx] = bitmask สูงสุดที่เคยได้ · ดาวใหม่ = Sugar โบนัส × รางวัลความยาก (กฎเหล็ก)
@@ -12507,7 +12519,7 @@ class Game extends Phaser.Scene {
   // ซูมออกระหว่างบอสด้วย lerp ต่อเฟรม เพื่อให้เห็นสนามกว้างและทำงานสม่ำเสมอทุกอุปกรณ์
   applyMainZoom(){ if(this.cameras&&this.cameras.main)this.cameras.main.setZoom((this.viewZoom||1)*RENDER_DPR*(this._bossZoom||1)); }
   tickBossZoom(){
-    const want=(this.mode==='boss'?0.58*1.2/1.08:(this.mode==='mini'?0.68*1.2/1.08:1))   /* v8.3.13 บอส/มินิบอส ถอยเพิ่มแค่ 8% จากเดิม */*(this.boss?._big?.stage==='charge'?1.14:1)*(this._snipe&&(this._snipe.kind!=='yuzu'||performance.now()-this._snipe.t0>250)?0.72:1);   // v8.0.65 Yuzu tap = no zoom pulse   // v6.0.66 ชาร์จสไนเปอร์ = ซูมออก
+    const want=(this.mode==='boss'?0.58*1.2/1.08*BOSS_ZOOM_IN:(this.mode==='mini'?0.68*1.2/1.08*BOSS_ZOOM_IN:1))   /* v8.3.13 บอส/มินิบอส ถอยเพิ่มแค่ 8% จากเดิม · v8.3.90 เจ้าของ: ซูมเข้า 10% (0.64→0.71 · 0.76→0.83) */*(this.boss?._big?.stage==='charge'?1.14:1)*(this._snipe&&(this._snipe.kind!=='yuzu'||performance.now()-this._snipe.t0>250)?0.72:1);   // v8.0.65 Yuzu tap = no zoom pulse   // v6.0.66 ชาร์จสไนเปอร์ = ซูมออก
     if(this._bossZoom==null)this._bossZoom=1;
     if(Math.abs(this._bossZoom-want)>0.003){this._bossZoom+=(want-this._bossZoom)*0.10;this.applyMainZoom();}
     else if(this._bossZoom!==want){this._bossZoom=want;this.applyMainZoom();}
@@ -14539,7 +14551,7 @@ class Game extends Phaser.Scene {
       cg.fillStyle(0x000000,.35).fillRoundedRect(w/2-cbw/2+1,cy0-8,cbw,17,8).fillStyle(0xffe08a,1).fillRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8).lineStyle(1.5,0x8a5a12,1).strokeRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8);this.menu.add(cg);this.menu.add(ct);
       this._zone(px,panY,panW,panH+8,()=>{ this.selectedChapter=chN; this.menuScreen='chapter'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='chapter'; }
     if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&Save.supportOpen?.()){
-      const supId=Save.supportHero?.(d.character),supCh=supId&&CHARACTERS[supId],suq=supId&&Save.supportUq?.(supId);
+      const supId=Save.supportHero?.(d.character),supCh=supId&&CHARACTERS[supId],suq=supId&&typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[supId];
       const slbl=supCh?('🤝 '+supCh.name+(suq?' · '+suq.em:'')):'🤝 Pick Support';
       const st2=this.add.text(0,panY-1,slbl,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#eafff4'}).setOrigin(.5);
       const sbw=Math.min(panW*.52,st2.width+16),sx0=px+10+sbw/2;
@@ -14549,13 +14561,7 @@ class Game extends Phaser.Scene {
       this.menu.add([sg,st2]);
       this._zone(sx0-sbw/2-4,panY-22,sbw+8,44,()=>{
         if(!supId){ Sfx.select?.(); this.menuScreen='char'; this.buildMenuScreen(); return; }
-        const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[supId])||[];
-        if(L.length>1){
-          const cur=Save.supportUq?.(supId),idx=Math.max(0,L.findIndex(u=>cur&&u.id===cur.id)),nxt=L[(idx+1)%L.length];
-          (Save.data.supportUq||(Save.data.supportUq={}))[supId]=nxt.id; Save.save(); Sfx.select?.();
-          this.menuToast?.('🤝 '+supCh.name+': '+nxt.em+' '+nxt.name,'#9dffcf');
-          this.buildMenuScreen();
-        } else { Sfx.select?.(); this.menuScreen='char'; this.buildMenuScreen(); }
+        Sfx.select?.(); this.menuScreen='char'; this.buildMenuScreen();   /* v8.3.90 ตัวช่วยเป็นบัพ ไม่มีแบบ Unique ให้สลับ */
       });
       this.tapZones[this.tapZones.length-1].tag='lobby_support';
     }
@@ -14887,13 +14893,12 @@ class Game extends Phaser.Scene {
     { const sy=fy+buttonH/2+28,sw=Math.min(bw,320),sh=34,F='NunitoUI, sans-serif',SO=typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON;
       if(!SO)this.menu.add(this.add.text(w/2,fy+buttonH/2+13,'Tap a hero to preview',{fontFamily:F,fontSize:Math.max(10,24*p)+'px',color:'#cbb6d1'}).setOrigin(.5));
       else if(!Save.supportOpen())this.menu.add(this.add.text(w/2,sy,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#b7abc9'}).setOrigin(.5));
-      else if(chosen||!SUPPORT_KIT[id]||!owned){ const su=Save.supportHero(Save.data.character),kt=su&&SUPPORT_KIT[su]; this.menu.add(this.add.text(w/2,sy,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+(Save.supportUq?.(su)?.name||kt.name)+' · tap to call ('+SUPPORT_CD+'s charge) · '+kt.bonus:'🤝 Tap another hero to pick a Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5)); }
+      else if(chosen||!SUPPORT_KIT[id]||!owned){ const su=Save.supportHero(Save.data.character),kt=su&&SUPPORT_KIT[su]; this.menu.add(this.add.text(w/2,sy,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+((typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[su]?.name)||kt.name)+' · tap to call ('+SUPPORT_CD+'s charge) · '+kt.bonus:'🤝 Tap another hero to pick a Support',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5)); }
       else { const on=Save.data.support===id,kt=SUPPORT_KIT[id],g=this.add.graphics(); g.fillStyle(on?0x2f6b4c:0x1d3a2c,.96).fillRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); g.lineStyle(2,0x6fdc9e,on?1:.75).strokeRoundedRect(w/2-sw/2,sy-sh/2,sw,sh,sh/2); this.menu.add(g);
         const t=this.add.text(w/2,sy,on?'✓ Support: '+c.name+' (tap to remove)':'🤝 Set '+c.name+' as Support',{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:'#eafff4'}).setOrigin(.5); if(t.width>sw-16)t.setScale((sw-16)/t.width); this.menu.add(t);
-        { const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[id])||[],cur=Save.supportUq?.(id);   /* v8.3.63 เจ้าของ: เลือกแบบ Unique ที่ตัวช่วยจะปล่อย */
-          if(L.length>1){ const cy2=sy+sh/2+20,cw2=Math.min(110,(sw-(L.length-1)*6)/L.length),x02=w/2-(cw2*L.length+6*(L.length-1))/2; L.forEach((u,k)=>{ const x=x02+k*(cw2+6),sel=cur&&cur.id===u.id,gg=this.add.graphics(); gg.fillStyle(sel?0x2f6b4c:0x241a2e,1).fillRoundedRect(x,cy2-12,cw2,24,12); gg.lineStyle(1.5,sel?0x9dffcf:0x5b4f6b,1).strokeRoundedRect(x,cy2-12,cw2,24,12); this.menu.add(gg); const t2=this.add.text(x+cw2/2,cy2,u.em+' '+u.name,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:sel?'#eafff4':'#cbb6d1'}).setOrigin(.5); if(t2.width>cw2-8)t2.setScale((cw2-8)/t2.width); this.menu.add(t2); this._zone(x,cy2-12,cw2,24,()=>{ (Save.data.supportUq||(Save.data.supportUq={}))[id]=u.id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z2=this.tapZones[this.tapZones.length-1]; if(z2)z2.tag='hero_support_uq_'+u.id; });
-            this.menu.add(this.add.text(w/2,cy2+22,'Tap to call · charges in '+SUPPORT_CD+'s (faster with KOs) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
-          else this.menu.add(this.add.text(w/2,sy+sh/2+11,(cur?cur.em+' '+cur.name:kt.name)+' · tap to call ('+SUPPORT_CD+'s charge) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
+        { const bf=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||null;   /* v8.3.90 เจ้าของ: ตัวช่วยลงมาบัพ (เลิกเลือกแบบ Unique) */
+          const t1=this.add.text(w/2,sy+sh/2+12,bf?bf.em+' '+bf.name+' · '+SUPPORT_BUFF_SEC+'s: '+bf.desc:kt.name,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:'#eafff4',align:'center'}).setOrigin(.5); if(t1.width>sw)t1.setScale(sw/t1.width); this.menu.add(t1);
+          this.menu.add(this.add.text(w/2,sy+sh/2+27,'Tap to call · charges in '+SUPPORT_CD+'s (faster with KOs) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
         this._zone(w/2-sw/2,sy-sh/2,sw,sh,()=>{ Save.data.support=on?null:id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='hero_support'; } }
     this.menu.setVisible(true);
   }
@@ -14985,7 +14990,7 @@ class Game extends Phaser.Scene {
     /* v8.3.54 ช่องตัวช่วย (Support) · แถวที่ 2 ของแถบ · ล็อกจนชนะ C1-2 · แตะหน้า = เลือก/ยกเลิก */
     let extra=0; if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON){ const y2=y+bh+4,F='sans-serif';
       if(!Save.supportOpen()){ const lt=this.add.text(W/2,y2+9,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#b7abc9'}).setOrigin(.5); this.menu.add(lt); extra=22; }
-      else { const su=Save.supportHero(cur),kt=su&&SUPPORT_KIT[su],lt=this.add.text(W/2,y2+9,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+(Save.supportUq?.(su)?.name||kt.name)+' · change in Heroes':'🤝 Pick a Support hero in Heroes',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5); if(lt.width>bw-12)lt.setScale((bw-12)/lt.width); this.menu.add(lt); extra=22; } }   /* v8.3.58 เจ้าของ: ย้ายที่เลือกตัวช่วยไปหน้า Heroes · ที่นี่แสดงอย่างเดียว */
+      else { const su=Save.supportHero(cur),kt=su&&SUPPORT_KIT[su],lt=this.add.text(W/2,y2+9,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+((typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[su]?.name)||kt.name)+' · change in Heroes':'🤝 Pick a Support hero in Heroes',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5); if(lt.width>bw-12)lt.setScale((bw-12)/lt.width); this.menu.add(lt); extra=22; } }   /* v8.3.58 เจ้าของ: ย้ายที่เลือกตัวช่วยไปหน้า Heroes · ที่นี่แสดงอย่างเดียว */
     return bh+(portrait?8:6)+extra;
   }
   // เลือกระดับความยาก 1-5 ก่อนเข้าStage — กฎเหล็ก: ยิ่งยาก ศัตรูยิ่งถึก/แรง แต่better rewards
@@ -16410,7 +16415,7 @@ class Game extends Phaser.Scene {
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
     if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
-    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
+    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)
@@ -25859,9 +25864,9 @@ class Game extends Phaser.Scene {
     if(rd){ const p=.55+.45*Math.sin((this.time?.now||0)/160); g.lineStyle(3.5,0x9dffcf,.55+.4*p).strokeCircle(b.x,b.y,b.radius+3); }
     else if(f>0){ g.lineStyle(3.5,0x6fdc9e,.95).beginPath().arc(b.x,b.y,b.radius+3,-Math.PI/2,-Math.PI/2+Math.PI*2*f).strokePath(); } }
   supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return false;
-    let near=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e.hp>0&&Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y)<=kit.r)near++; }); if(!near&&!kit.heal){ if(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL){ Sfx.error?.(); this.popDmg?.('No enemies nearby',P.x,P.y-60,false); } else this._supT=SUPPORT_CD-3; return false; }
-    if(this._supBusy)return false; this._supBusy=true; const uq=Save.supportUq?.(id)||{name:kit.name,em:'✦',style:'rain'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
-    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; if(fail===true&&_midRun()&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
+    /* v8.3.90 เจ้าของ: บัพใช้ได้ทุกเมื่อ ไม่ต้องมีศัตรูในระยะ */
+    if(this._supBusy)return false; this._supBusy=true; const uq=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||{name:kit.name,em:'✦'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
+    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
     const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
     if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); } const base=sp.scaleY; sp.setDepth(gy+2);
     try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}
@@ -25878,7 +25883,7 @@ class Game extends Phaser.Scene {
       s28('cast',.32); this.tweens.add({targets:sp,y:gy-8,duration:260,yoyo:true,repeat:Math.max(0,Math.round(SUPPORT_CAST_MS/520)-1),ease:'Sine.inOut'});   // ร่าย: ลอยขึ้นลง + วงชาร์จก่อนปล่อย
       const chg=this.camWorld(this.add.circle(gx,gy-(sp.displayHeight||70)*.5,14,col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(gy+4)); objs.push(chg);
       this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},delay:Math.max(0,SUPPORT_CUTIN_SLOW_MS-120),duration:Math.max(240,SUPPORT_CAST_MS-SUPPORT_CUTIN_SLOW_MS+120),ease:'Quad.in'});
-      this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportRelease(id,kit,uq,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
+      this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
         this.time.delayedCall(620,()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(gx,gy,gx+side*300,gy-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); }); }); }); }
   supportCutin(id,uq,col){ const S=(typeof Save!=='undefined'&&Save.data?.settings)||{}; if(S.cutin===false||!this.add)return; try{ Sfx.playFile?.('sfx_a28_sup_cutin',.38,1); }catch(e){} const W=this.W,H=this.H,objs=[],ui=o=>{ this.camUI?.(o); o.setScrollFactor?.(0); objs.push(o); return o; };
     const bh=Math.min(48,H*.06),by=118,sl=bh*.22,band=ui(this.add.graphics().setDepth(99991)),T={a:0,b:0};
@@ -25890,22 +25895,28 @@ class Game extends Phaser.Scene {
     this.tweens.add({targets:T,b:1,duration:200,ease:'Quad.out',onUpdate:draw}); this.tweens.add({targets:items,alpha:1,x:'+=40',duration:220,delay:80,ease:'Back.out'});
     this.time.delayedCall(SUPPORT_CUTIN_SLOW_MS,()=>{ unslow(); this.tweens.add({targets:T,a:1,duration:240,ease:'Quad.in',onUpdate:draw,onComplete:()=>objs.forEach(o=>o.active&&o.destroy())}); this.tweens.add({targets:items,alpha:0,x:'+=60',duration:200}); });
     this.events.once('shutdown',()=>{ unslow(); objs.forEach(o=>o.active&&o.destroy()); }); }
-  supportRelease(id,kit,uq,ax,ay){ const P=this.player; if(!P?.active)return; const lv=(Save.cp?.(id)?.lvl)||1,mul=SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),col=kit.col,st=uq.style||'rain';
-    const maxR=Math.max(kit.r*2.2,560),list=[]; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.hp<=0)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d<=maxR)list.push([d,e]); });
-    list.sort((a,b)=>(st==='beam'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0)):0)||a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),dmg=kit.dmg*mul;
-    try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){} const F=k=>!!this.realTex?.(k),wk='sup100_wave_'+id,bm='sup100_beam_'+id,hk='sup100_hit_'+id,g=this.add.graphics().setDepth(P.depth+20); this.camWorld?.(g);
-    this.vfxHitRing?.(ax,ay,col,true); this.cameras.main?.shake?.(110,.003);
-    if(st==='ring'){ if(F(wk))this.spawnFxAnim?.(wk,P.x,P.y,{force:true,normal:true,depth:P.depth-1,scale:kit.r*2/384}); const c=this.camWorld(this.add.circle(P.x,P.y,16,col,.22).setStrokeStyle(5,col,.95).setDepth(P.depth-1)),c2=this.camWorld(this.add.circle(P.x,P.y,12,0xffffff,0).setStrokeStyle(3,0xffffff,.85).setDepth(P.depth)); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:560,ease:'Quad.out',onComplete:()=>c.destroy()}); this.tweens.add({targets:c2,radius:kit.r*.85,alpha:0,duration:440,ease:'Quad.out',onComplete:()=>c2.destroy()}); this.cameras.main?.shake?.(150,.0045); }
-    tg.forEach((e,k)=>{ const hit=()=>{ if(!e.active||!['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state))return; if(F(hk))this.spawnFxAnim?.(hk,e.x,e.y,{force:true,normal:true,depth:(e.depth||e.y)+5,scale:({momo:88/144,mint:68/112,taro:72/112,yuzu:68/112,sesame:92/160})[id]||.6}); this.vfxHitRing?.(e.x,e.y,col,false); this.damage(e,dmg*(e.isBoss||e.isMini?.8:1),e.x,e.y); if(id==='mint'&&e.body)e._supSlowUntil=(this.time.now||0)+1500; };
-      if(st==='beam'){ if(F(bm)){ const dd=Math.hypot(e.x-ax,e.y-ay); this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/512,scaleY:.85}); } g.lineStyle(12,col,.45); g.lineBetween(ax,ay,e.x,e.y); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,e.x,e.y); hit(); }
-      else if(st==='rain'){ const tr=this.camWorld(this.add.rectangle(e.x,e.y-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(e.x,e.y-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:e.y,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); hit(); }}); }
-      else hit(); });
-    if(!tg.length){
-      if(st==='beam'){ const baseA=P.flipX?Math.PI:0; for(let k=-1;k<=1;k++){ const a=baseA+k*.26,tx=ax+Math.cos(a)*320,ty=ay+Math.sin(a)*320; if(F(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:P.depth+20,rotation:a,scaleX:320/512,scaleY:.85}); g.lineStyle(12,col,.45); g.lineBetween(ax,ay,tx,ty); g.lineStyle(4,0xffffff,.95); g.lineBetween(ax,ay,tx,ty); this.vfxHitRing?.(tx,ty,col,false); } }
-      else if(st==='rain'){ for(let k=0;k<6;k++){ const a=k*Math.PI/3,tx=P.x+Math.cos(a)*120,ty=P.y+Math.sin(a)*95,tr=this.camWorld(this.add.rectangle(tx,ty-220,7,46,col,.75).setDepth(98999)),d=this.camWorld(this.add.circle(tx,ty-200,12,col,1).setStrokeStyle(3,0xffffff,1).setDepth(99000)); this.tweens.add({targets:[d,tr],y:ty,duration:280,delay:k*65,ease:'Quad.in',onComplete:()=>{ d.destroy(); tr.destroy(); this.vfxHitRing?.(tx,ty,col,false); }}); } }
-    }
-    if(kit.heal){ if(F('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',P.x,P.y-10,{force:true,normal:true,depth:P.depth+2,scale:150/256}); const h=Math.round(P.maxhp*kit.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popDmg?.('+'+h,P.x,P.y-40,false); }
-    this.tweens.add({targets:g,alpha:0,duration:380,onComplete:()=>g.destroy()}); }
+  /* v8.3.90 เจ้าของ: ตัวช่วยลงมาบัพตามนิสัย 8 วิ (SUPPORT_BUFF) แทนปล่อย Unique · ค่าทุกตัวถอดคืนตอนหมด */
+  supportBuff(id,kit,ax,ay){ const P=this.player,B=typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id]; if(!P?.active||!B)return; this.supportBuffEnd?.();
+    const p=P,undo=[],col=kit.col; try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){}
+    if(B.atkSpd){ const m=1/(1+B.atkSpd); p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
+    if(B.crit){ p.critChance=(p.critChance||0)+B.crit; undo.push(()=>{ p.critChance-=B.crit; }); }
+    if(B.shield){ this._supShield=p.maxhp*B.shield; undo.push(()=>{ this._supShield=0; }); }
+    if(B.slow){ this._supMint=true; undo.push(()=>{ this._supMint=false; }); }
+    if(B.taken){ const m=1-B.taken; p.dmgTakenMul=(p.dmgTakenMul||1)*m; undo.push(()=>{ p.dmgTakenMul/=m; }); }
+    if(B.knock){ this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||e.hp<=0||e.isBoss||e.isMini)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d>B.knock)return; const a=Math.atan2(e.y-P.y,e.x-P.x); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); e.knock=.25; }); this.cameras.main?.shake?.(150,.0045); }
+    if(B.area){ const m=1+B.area; p.weaponAreaMul=(p.weaponAreaMul||1)*m; undo.push(()=>{ p.weaponAreaMul/=m; }); }
+    if(B.dmg){ p.dmgMul=(p.dmgMul||1)+B.dmg; undo.push(()=>{ p.dmgMul-=B.dmg; }); }
+    if(B.heal){ const h=Math.round(p.maxhp*B.heal); p.hp=Math.min(p.maxhp,p.hp+h); this.popHeal?.(p.x,p.y,h); if(this.realTex?.('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',p.x,p.y-10,{force:true,normal:true,depth:p.depth+2,scale:150/256}); }
+    if(B.uqCut){ this.uniqueCd=(this.uniqueCd||0)*(1-B.uqCut); }
+    if(B.cd){ const m=1-B.cd; p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
+    this._supBuff={id,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,regen:B.regen||0,undo};
+    const au=this.camWorld(this.add.ellipse(p.x,p.y+14,92,34,col,.18).setStrokeStyle(3,col,.85).setDepth((p.depth||p.y)-1)); this._supAura=au; this.tweens.add({targets:au,scaleX:1.12,scaleY:1.12,yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'});
+    this.vfxHitRing?.(p.x,p.y,col,true); this.popDmg?.(B.em+' '+B.name,p.x,p.y-70,false); this.refreshCombatStats?.(); }
+  supportBuffEnd(){ const b=this._supBuff; if(!b)return; this._supBuff=null; for(const f of b.undo||[]){ try{ f(); }catch(e){} } const au=this._supAura; this._supAura=null; if(au){ this.tweens.killTweensOf(au); au.destroy(); } this.refreshCombatStats?.(); }
+  supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
+    if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
+    const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
+  supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
     if((e.isBoss||e.isMini)&&(e._phaseGateLocked||(e._phaseInvuln||0)>0)){
@@ -26790,6 +26801,7 @@ class Game extends Phaser.Scene {
     if(this.character==='yuzu'){dmg=this.yuzuAbsorb(dmg*this.yuzuGuard());if(dmg<=0)return;}   // guard NaN
     const _raw=dmg; dmg*=armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*this.cocoaGuard()*this.condTakenMul()*(this.player.wardGuardT>0?0.70:1)*(this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1);   // เกราะ + เขตคำสัตย์ + emergency guard
     if(this.player.forgeMods){const p=this.player;if(p.body&&p.body.velocity&&Math.hypot(p.body.velocity.x,p.body.velocity.y)<25)dmg*=(100+Math.max(0,p.armor||0))/(100+Math.max(0,p.armor||0)+forgeValue(p,67));} if(typeof DMG_TAKEN_FLOOR==='number')dmg=Math.max(dmg,_raw*DMG_TAKEN_FLOOR);   /* v8.3.38 🐞 เกราะ/ทาเลนต์/เกียร์รวมกันลดดาเมจได้ไม่เกิน 70% (ก่อน Forge DR และโล่) */ if(this.player.forgeMods){dmg=forgeHurt(this,dmg);}
+    if(this._supShield>0&&this._supBuff){ const a=Math.min(dmg,this._supShield); this._supShield-=a; dmg-=a; if(dmg<=0){ this.player.iframe=(ix||.5)*HURT_IFRAME_MUL; return; } }   /* v8.3.90 โล่ Mint */
     if(this.isSesRune?.()){dmg=this.sesRuneAbsorb(dmg);if(dmg<=0){this.player.iframe=(ix||.5)*HURT_IFRAME_MUL;return;}}
     this._noteHit(this.mode==='boss'?'boss':this.mode==='mini'?'mini':'shot',dmg);
     this.player.iframe=(ix||0.5)*HURT_IFRAME_MUL; this.player.hp-=dmg; this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(150,0.009);
@@ -28523,7 +28535,7 @@ class Game extends Phaser.Scene {
     if(!Number.isFinite(this.player.maxhp)||this.player.maxhp<=0)this.player.maxhp=90;
     if(!Number.isFinite(this.player.hp))this.player.hp=this.player.maxhp;if(!this._voiceLowHp&&this.player.hp>0&&this.player.hp/this.player.maxhp<.25){if(this.voiceBark?.('lowhp'))this._voiceLowHp=true;if(!this._rubyLowHp){this._rubyLowHp=true;this.rubyVoiceReact?.('lowhp',4000);}}   // safety net: กัน HP ค้าง NaN
     const regenPerSec=(this.recipeHas('noheal')||this.player._uqNoRegen?0:1)*this.pactHealMul()*Math.min(this.player.maxhp*0.03,(this.player.regen||0)+(this.player.regenFlat||0)+this.player.maxhp*((this.player.regenPct||0)+(this.isSesRune?.()?this.sesRuneStats().regen:0)));
-    if(regenPerSec>0){if(this.player.forgeMods&&forgeValue(this.player,24))forgeHeal(this,regenPerSec*dt);else if(this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+regenPerSec*dt);}
+    if(regenPerSec>0){if(this.player.forgeMods&&forgeValue(this.player,24))forgeHeal(this,regenPerSec*dt,false);   /* v8.3.90 เจ้าของ: Overflow Cream ไม่นับฟื้นเลือดต่อวิ */else if(this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+regenPerSec*dt);}
     if(this._cocoaRegenT>0){ this._cocoaRegenT-=dt; if(!this.recipeHas('noheal')&&this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+this.player.maxhp*(this._cocoaRegenPct||0)*this.pactHealMul()*dt); }   // v7.6.7 Cocoa Unique regen (นอกเพดาน 3%)
     this.tickStatusArt?.();this.tickTitanRage(dt);this.tickImpaleMarks?.();
     this.tickNearDeath(dt);
@@ -28539,7 +28551,7 @@ class Game extends Phaser.Scene {
     this.drawDashRing();
     if(this.player.forgeMods)forgeTick(this,dt);this.updatePickupReadability(); this.tickLootMagnet(dt); this.tickProximityObjects(dt); this.animateProgressBar(dt);
     if(this.isSesRune?.())this.sesRuneCooldownTick(dt);else if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-dt);
-    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
+    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
     this.tickAura(dt); this.tickDropShadows?.();
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);
@@ -28572,7 +28584,7 @@ class Game extends Phaser.Scene {
       let tx=e._decoyT>0?e._decoyX:this.player.x,ty=e._decoyT>0?e._decoyY:this.player.y;if(e._fleeing||e._huntFlee){tx=e.x*2-this.player.x;ty=e.y*2-this.player.y;}if(e._wispRaider&&this._wisp&&this._wisp.active){tx=this._wisp.x;ty=this._wisp.y;}if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}
       if(this.stageIndex===7&&this.waveObjective&&this.waveObjective.type==='defendNectar'&&['drone','honeyBomb','dartwing'].includes(e.nectarRole)&&this._nectarFlowers){let target=null,bd=Infinity;for(const f of this._nectarFlowers){if(!f.alive)continue;const d=this.dist(e.x,e.y,f.x,f.y);if(d<bd){bd=d;target=f;}}if(target){tx=target.x;ty=target.y;}}
       if(this.character==='yuzu'){const friend=this.yuzuTaunt(e);if(friend){tx=friend.x;ty=friend.y;}}
-      const spd=e.spd*(this.character==='yuzu'?this.yuzuSlow(e):1);
+      const spd=e.spd*(this.character==='yuzu'?this.yuzuSlow(e):1)*(this._supMint?this.supMintSlow(e):1);
       const dx=tx-e.x, dy=ty-e.y, ang=Math.atan2(dy,dx), dd=Math.hypot(dx,dy);
       // หันหน้าเข้าหาผู้เล่นเสมอ
       const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key];e.setFlipX(e._bossInk?.pose&&['wind','strike','attack'].includes(e._bossInk.pose.kind)?e._bossInk.pose.flipX:sheet&&sheet.facingLeft?dx>0:dx<0);

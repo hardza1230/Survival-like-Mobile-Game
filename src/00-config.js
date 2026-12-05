@@ -51,7 +51,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.89';
+const GAME_VERSION = '8.3.90';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -244,6 +244,16 @@ const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, 
 const SUPPORT_EXP_SHARE=.25;
 /* v8.3.88 เจ้าของ: กดเรียกตัวช่วยเองอย่างเดียว (ไม่มี Auto) · เกจเต็มใน SUPPORT_CD วิ + ฆ่าศัตรู 1 ตัว = เร็วขึ้น SUPPORT_KILL_SEC วิ (เร็วสุด 2 เท่า) · ปุ่มอยู่ซ้ายปุ่ม Dash */
 const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;
+/* v8.3.90 เจ้าของ: ตัวช่วยเลิกปล่อย Unique → ลงมาบัพ 8 วิแล้วกลับ (ตัวเลขเจ้าของอนุมัติ 5 ธ.ค.) */
+const BOSS_ZOOM_IN=1.10;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
+const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
+const SUPPORT_BUFF={
+  momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},
+  mint:{name:'Frost Guard',em:'❄️',desc:'Shield 20% max HP, nearby foes 30% slower',shield:.20,slow:.30},
+  cocoa:{name:'Bear Hug',em:'🐻',desc:'Take 35% less damage, knock foes back',taken:.35,knock:150},
+  taro:{name:'Static Field',em:'⚡',desc:'+30% attack area, +15% damage',area:.30,dmg:.15},
+  yuzu:{name:'Citrus Cheer',em:'🍋',desc:'Heal 15% now, then 2% per second',heal:.15,regen:.02},
+  sesame:{name:'Rune Focus',em:'🔮',desc:'Unique cooldown halved, skills cool 30% faster',uqCut:.5,cd:.30}};
 const GARDEN_MAX_LV=5, GARDEN_LV_COST=[0,300,750,1500,3000], GARDEN_LV_BONUS=.15, GARDEN_LUCKY_P=.20;
 const DELVE_MILESTONES=[{d:5,sugar:400,thr:15,glaze:1,icing:0},{d:10,sugar:800,thr:30,glaze:2,icing:1},{d:20,sugar:1500,thr:60,glaze:3,icing:2},{d:35,sugar:2500,thr:100,glaze:5,icing:3},{d:50,sugar:4000,thr:160,glaze:8,icing:5}];
 /* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */

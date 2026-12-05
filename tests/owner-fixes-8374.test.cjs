@@ -32,8 +32,7 @@ for (const hero of ['momo', 'mint', 'cocoa', 'taro', 'yuzu', 'sesame']) {
 
 // 2) Longer cut-in & cast windup + visible release
 assert(src.includes('SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;'), 'Support cut-in/cast timings lengthened');
-assert(src.includes('this.vfxHitRing?.(ax,ay,col,true);'), 'Support release shows launch ring');
-assert(src.includes('this.add.rectangle(e.x,e.y-220,7,46,col,.75)'), 'Support rain shows visible glowing streak');
+assert(src.includes('this.vfxHitRing?.(p.x,p.y,col,true); this.popDmg?.(B.em+'), 'v8.3.90 Support buff shows ring + buff name');
 
 // 3) Sugar double-deposit guard + gardenMigrate cap
 assert(src.includes('Math.min(5000,Math.floor(e.crumbs))'), 'gardenMigrate caps legacy crumbs conversion');
