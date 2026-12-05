@@ -691,11 +691,12 @@
     if(w>=500&&/^vfx_b(?:05_eclipse|10_memory_eclipse|06_full_bloom|07_heartstorm|11_harvest_moon|12_empty_heart|15_first_bloom|pin_eclipse|pin_maw)$/.test(key))return Math.min(alpha,.58);return alpha;
   }
   /* v8.1.155 วงเตือนด้วยโค้ด: ขนาดตรงพื้นที่โดนจริง · ไส้สีค่อย ๆ ขยายจากกลาง = เวลาที่เหลือ · ขอบกะพริบถี่ขึ้นช่วงท้าย · ขาววาบก่อนตก · สีตามท่า/บอส */
+  teleMs(ms){ const story=!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._pinnacleRun; return ms+(story&&typeof STORY_TELE_ADD_MS==='number'?STORY_TELE_ADD_MS:0); }   // v8.3.99 Story เตือนนานขึ้น
   codeTelegraph(x,y,r,ms,color){ if(!this.add?.graphics||!this.tweens)return null; const fill=this.camWorld(this.add.graphics().setDepth(2)),rim=this.camWorld(this.add.graphics().setDepth(89001)),clock={p:0};
     const draw=()=>{ if(!fill.active||!rim.active)return; const p=clock.p,e=1-(1-p)*(1-p);
-      fill.clear().fillStyle(color,.10).fillCircle(x,y,r).fillStyle(color,.16+.12*p).fillCircle(x,y,Math.max(2,r*e));
+      fill.clear().fillStyle(color,.16).fillCircle(x,y,r).fillStyle(color,.22+.14*p).fillCircle(x,y,Math.max(2,r*e));   /* v8.3.99 เข้มขึ้น อ่านง่าย */
       const blink=p<.55?.85:.55+.45*Math.abs(Math.sin(p*p*42));
-      rim.clear().lineStyle(6,0x1a0f24,.5).strokeCircle(x,y,r).lineStyle(3,color,blink).strokeCircle(x,y,r);
+      rim.clear().lineStyle(7,0x1a0f24,.55).strokeCircle(x,y,r).lineStyle(4,color,blink).strokeCircle(x,y,r);
       if(p>.82)rim.lineStyle(2.5,0xffffff,Math.min(1,(p-.82)/.15)).strokeCircle(x,y,r-1); };
     draw(); this.tweens.add({targets:clock,p:1,duration:ms,ease:'Linear',onUpdate:draw,onComplete:draw}); return {fill,rim,clock,draw}; }
   makeHazardReadability(x,y,r,ms){if(!this.add?.graphics)return null;const g=this.add.graphics().setDepth(89001);this.camWorld?.(g);this.trackArtVfx?.(g);

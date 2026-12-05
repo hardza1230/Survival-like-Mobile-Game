@@ -5438,3 +5438,8 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - ② `quitContext`: Quit rows now carry what was on screen (seconds in, first-move time, live banner, Ruby talking, deal panel, mission, wave, HP %, foes, FPS, speed). Query 7 in `docs/telemetry/funnel.sql`.
 - ③ `newPlayerAutoTutorial`: a new player who lands in the Lobby before finishing the tutorial is taken into it (once per app open). Title tap → s00 → tutorial already existed since v7.9.66.
 - Test: tests/journey-8396.test.cjs; rewards-hub updated.
+
+# Delivery: v8.3.97 — 30 FPS option in Settings
+- Owner: Settings → 🔋 Frame Rate toggles 60 / 30 FPS (default 60). Saved in `settings.fps`, read at boot (`FPS_CAP_SET`), and the limiter reads `fpsCapNow()` every frame so the change applies at once.
+- Auto effect reducer (`tickPerf`) now judges FPS against the cap (low < 70 %, high > 92 %), so 30 FPS is not treated as a slow phone (no effect/monster cuts). Lobby hero idle gate and the GM perf "<30 fps" counter are cap-relative too.
+- Test: tests/perf-8395.test.cjs (30 cap at 60/90/120 Hz, live cap, saved choice, row, thresholds).

@@ -11,7 +11,7 @@ const circles=g=>g.calls.filter(c=>c[0]==='fillCircle'||c[0]==='strokeCircle').m
 assert.deepEqual(circles(t.rim),[90,90],'rim exactly r'); assert(circles(t.fill)[1]<5,'inner starts small');
 tw.targets.p=.5; tw.onUpdate(); assert(circles(t.fill)[1]>60&&circles(t.fill)[1]<90,'fill grows');
 tw.targets.p=1; tw.onUpdate(); assert.equal(circles(t.fill)[1],90); assert(t.rim.calls.some(c=>c[0]==='lineStyle'&&c[2]===0xffffff),'white flash at the end');
-assert(src.includes("const CODE_TELEGRAPH=true;")&&src.includes("CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,760,color))"),'switch + hook');
+assert(src.includes("const CODE_TELEGRAPH=true;")&&src.includes("CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,tms,color))"),'switch + hook');
 assert(src.includes("const readable=codeTg?null:this.makeHazardReadability"),'no double ring');
 assert(src.includes("if(occ&&!e._occ&&e.alpha>=.95){ e._occ=true; e._occA=1; e.setAlpha(.5); } else if(!occ&&e._occ){ e._occ=false; if(e.alpha<=.55)e.setAlpha(1); }"),'occlusion restores to opaque');
 console.log('Code telegraph + occlusion fade fix passed');

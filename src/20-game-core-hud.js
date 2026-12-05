@@ -553,7 +553,7 @@ class Game extends Phaser.Scene {
   sentryWardMul(){ const b=this.basicAttack,w=b?.path==='tempest'?(b.lv?.p_sentry_ward||0):0; if(!w||this.character!=='taro')return 1; const p=this.player; return (this._taro?.nodes||[]).some(n=>!n.beacon&&this.dist(n.x,n.y,p.x,p.y)<160)?1-.05*w:1; }   // v7.9.23 Sentry Ward
   uqGuardMul(){return ((this.elapsed||0)<(this._uqGuardT||0)?(this._uqGuardM||1):1)*(this.isSesRune?.()?this.sesRuneGuardMul():1);}
   // v7.9.22 ⭐ Unique cards: นับการใช้ (เปิดการ์ดหลัง 3 ครั้ง) · Echo · Mutation ตอนกด
-  uniqueCastFx(){ const p=this.player; if(!p)return;if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
+  uniqueCastFx(){ const p=this.player; if(!p)return;this.uniquePunch?.();if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
     if(this.uqLv('uq_echo')){ this.artDelay?.(400,()=>{ if(this.state!=='play')return; this.vfxHitRing?.(p.x,p.y,0xffd166,true); this.explodeAt(p.x,p.y,150,this.relicDmg(4)*um); }); }
     if(!mut||!b)return; const path=b.path;
     if(mut==='reb_shield'&&(this._shield||0)<2){this._shield=(this._shield||0)+1;this.floatText?.(p.x,p.y-44,'🫧 Sugar Shell',0x9fe8ff);}
@@ -1280,10 +1280,18 @@ class Game extends Phaser.Scene {
     this.tweens.killTweensOf([b,t]); b.setScale(.8); t?.setScale(k*.8);
     this.tweens.add({targets:b,scale:1,duration:240,ease:'Back.easeOut'}); if(t)this.tweens.add({targets:t,scale:k,duration:240,ease:'Back.easeOut'}); }
   // v8.0.17 Unique พร้อมใช้ = ขอบเรืองเต้น + ประกายวิ่งรอบปุ่ม + วงแสงแวบตอนเพิ่งพร้อม
+  uniqueNudge(b,col,still){ this._uqNudgeAt=this.time?.now||0; Sfx.orderCue?.('quest_focus',.25,.4);
+    if(still)return; this.tweens?.add?.({targets:b,scale:{from:1.28,to:1},duration:420,ease:'Back.out'});
+    const ring=this.add?.circle?.(b.x,b.y,b.radius+6)?.setStrokeStyle?.(4,col,1)?.setScrollFactor?.(1)?.setDepth?.(54); if(ring){this.camUI?.(ring);this.tweens.add({targets:ring,scale:1.9,alpha:0,duration:650,ease:'Quad.out',onComplete:()=>ring.destroy()});} }
+  uniquePunch(){ const now=this.time?.now||0; if(now-(this._uqPunchAt??-Infinity)<UQ_PUNCH_GAP_MS||this._inTutorial)return; this._uqPunchAt=now;
+    this.hitStop?.(60); this.screenShake?.(140,.006);
+    const still=this.hubMotionAllowed?.()===false||(typeof Save!=='undefined'&&Save.data.settings?.vfx===0); if(still||!this.tweens)return;
+    const z={v:1}; this.tweens.add({targets:z,v:UQ_PUNCH_ZOOM,duration:110,ease:'Quad.out',yoyo:true,hold:120,onUpdate:()=>{this._uqZoom=z.v;this.applyMainZoom();},onComplete:()=>{this._uqZoom=1;this.applyMainZoom();}}); }
   uniqueReadyGlow(g,b,col){ const now=this.time?.now||0,t=now/1000,p=.5+.5*Math.sin(t*6),r=b.radius;
     const still=this.hubMotionAllowed?.()===false||(typeof Save!=='undefined'&&Save.data.settings?.vfx===0);
     if(this._uqReadyAt==null)this._uqReadyAt=now; const fresh=Math.max(0,1-(now-this._uqReadyAt)/600);
-    g.lineStyle(2,col,still?.7:.55+.25*p).strokeCircle(b.x,b.y,r+5+(still?0:p));
+    g.lineStyle(3,col,still?.85:.7+.3*p).strokeCircle(b.x,b.y,r+5+(still?0:1.5*p));   /* v8.3.99 เดิม 2px .55–.8 */
+    if(now-this._uqReadyAt>UQ_NUDGE_IDLE_MS&&now-(this._uqNudgeAt??-Infinity)>UQ_NUDGE_GAP_MS&&this.state==='play'&&!this._inTutorial)this.uniqueNudge?.(b,col,still);
     if(!still){const a=t*1.8;g.fillStyle(0xfff2dc,.85).fillCircle(b.x+Math.cos(a)*(r+5),b.y+Math.sin(a)*(r+5),1.5);}
     if(!still&&fresh>0)g.lineStyle(1.5,0xfff2dc,.5*fresh).strokeCircle(b.x,b.y,r+7+3*(1-fresh)); }
   // v8.0.17 ฆ่าบอส/มินิ = ภาพค้าง ~0.1 วิ แล้วสโลว์โมชันสั้น ๆ (เวลาจริง ไม่ขึ้นกับ x1–x4)
@@ -1564,7 +1572,7 @@ class Game extends Phaser.Scene {
   // zoom กล้องให้ "visible field width" คงที่ทุกเครื่อง (อ้างอิงมือถือ ~430px) — แท็บเล็ตจอกว้าง = zoom เข้ามากขึ้น ตัวละครไม่เล็กจิ๋ว
   computeViewZoom(){ const REF_W=430, BASE=0.74/1.2;   /* v8.3.13 เจ้าของ: เห็นแผนที่กว้างขึ้น 20% */   /* v8.1.161 เจ้าของ: ใกล้ไป → 0.74 (ถอยกล้อง ~5%) */   /* v6.95.1 wider view (was .76) · v8.1.118 เจ้าของ: ไกลไป → 0.78 (ใกล้ขึ้น ~11%) */ this.viewZoom=BASE*Phaser.Math.Clamp((this.W||REF_W)/REF_W,1,2.4); }
   // ซูมออกระหว่างบอสด้วย lerp ต่อเฟรม เพื่อให้เห็นสนามกว้างและทำงานสม่ำเสมอทุกอุปกรณ์
-  applyMainZoom(){ if(this.cameras&&this.cameras.main)this.cameras.main.setZoom((this.viewZoom||1)*RENDER_DPR*(this._bossZoom||1)); }
+  applyMainZoom(){ if(this.cameras&&this.cameras.main)this.cameras.main.setZoom((this.viewZoom||1)*RENDER_DPR*(this._bossZoom||1)*(this._uqZoom||1)); }
   tickBossZoom(){
     const want=(this.mode==='boss'?0.58*1.2/1.08*BOSS_ZOOM_IN:(this.mode==='mini'?0.68*1.2/1.08*BOSS_ZOOM_IN:1))   /* v8.3.13 บอส/มินิบอส ถอยเพิ่มแค่ 8% จากเดิม · v8.3.90 เจ้าของ: ซูมเข้า 10% (0.64→0.71 · 0.76→0.83) */*(this.boss?._big?.stage==='charge'?1.14:1)*(this._snipe&&(this._snipe.kind!=='yuzu'||performance.now()-this._snipe.t0>250)?0.72:1);   // v8.0.65 Yuzu tap = no zoom pulse   // v6.0.66 ชาร์จสไนเปอร์ = ซูมออก
     if(this._bossZoom==null)this._bossZoom=1;

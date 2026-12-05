@@ -22,6 +22,10 @@ const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่�
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const PERF={lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
+// v8.3.99 เจ้าของ 5 ธ.ค. (ความรู้สึกตอนเล่น): Story = วงเตือนท่าบอส/ลำแสงพุ่งชาร์จนานขึ้น 0.2 วิ (Delve/endgame เท่าเดิม · ไม่แตะเลือดบอส)
+const STORY_TELE_ADD_MS=200;
+// สกิล Unique: พร้อมแล้วปล่อยไว้ 10 วิ = ปุ่มเด้ง+เสียงเตือน (ไม่เกิน 1 ครั้ง/20 วิ) · กดแล้ว = หยุดภาพ 60ms + จอสั่น + ซูม 0.5 วิ (ไม่เกิน 1 ครั้ง/3 วิ)
+const UQ_NUDGE_IDLE_MS=10000,UQ_NUDGE_GAP_MS=20000,UQ_PUNCH_GAP_MS=3000,UQ_PUNCH_ZOOM=1.06;
 // v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
 function speedBtnOn(){ return typeof GM!=='undefined'&&!!GM.on?.(); }
 let FPS_CAP_SET=60;
@@ -57,7 +61,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.98';
+const GAME_VERSION = '8.3.99';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)

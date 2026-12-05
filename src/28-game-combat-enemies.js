@@ -706,11 +706,11 @@
   }
   // กล่องสุ่ม (Miniboss): หมุนสล็อตแล้วลงที่รางวัลเดียว — ตื่นเต้นกว่าเลือกเอง
   // v4.25: ชาร์จแล้วพุ่ง — ลำแสงเล็งหนา สว่าง+หนาขึ้นเรื่อย ๆ ตอนชาร์จ แล้วพุ่งตามทิศที่ตรึงไว้ (หลบด้านข้างได้)
-  chargeTelegraph(b,windMs,dashSpeed,thick){
+  chargeTelegraph(b,windMs,dashSpeed,thick){ windMs=this.teleMs?.(windMs)??windMs;
     this.c3BossPose(b,2,windMs,'wind');
     const tx=this.player.x,ty=this.player.y,ang=Math.atan2(ty-b.y,tx-b.x);
     const reach=Math.max(this.dist(b.x,b.y,tx,ty)+200,540);
-    const beam=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,0.5).setDepth(b.y+1).setRotation(ang).setTint(0xff3a4a).setAlpha(0.22));
+    const beam=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,0.5).setDepth(b.y+1).setRotation(ang).setTint(0xff3a4a).setAlpha(0.38));   /* v8.3.99 เดิม .22 */
     beam.setDisplaySize(reach,Math.max(6,thick*0.42));this.kitLane(beam,this.stageIndex===10&&ASSET_FX.vfx_b11_stampede_trail&&this.bpAnim?.('vfx_b11_stampede_trail')?{h:thick*1.35,key:'vfx_b11_stampede_trail'}:{h:thick*1.35});   /* v7.9.29 C3-1 = รอยฝุ่นฟาง */   // v7.8.57 ใบ 22 lane
     this.tweens.add({targets:beam,alpha:0.92,duration:windMs*0.9,ease:'Sine.in'});
     this.tweens.add({targets:beam,scaleY:beam.scaleY*2.6,duration:windMs*0.9,ease:'Quad.in'});
@@ -900,8 +900,8 @@
     } }
   // hazard บอส: วงเตือน vector โปร่งใสจริง → ระเบิดหลัง 760ms
   spawnHazard(x,y,r,dmg,tint,inkOwner=null,inkGuard=null){
-    const color=tint||0xff5a4d,wk=this.bossKit('warn'),ik=this.bossKit('impact');let warn,inner,codeTg=null;
-    if(typeof CODE_TELEGRAPH!=='undefined'&&CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,760,color))){ warn=codeTg.rim; inner=codeTg.fill; }   /* v8.1.155 เจ้าของ: วงเตือนวาดด้วยโค้ด (CODE_VS_ART รอบ 2 ข้อ 1) · ปิด = CODE_TELEGRAPH=false กลับเป็นภาพเดิม */
+    const color=tint||0xff5a4d,wk=this.bossKit('warn'),ik=this.bossKit('impact'),tms=this.teleMs?.(760)??760;let warn,inner,codeTg=null;
+    if(typeof CODE_TELEGRAPH!=='undefined'&&CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,tms,color))){ warn=codeTg.rim; inner=codeTg.fill; }   /* v8.1.155 เจ้าของ: วงเตือนวาดด้วยโค้ด (CODE_VS_ART รอบ 2 ข้อ 1) · ปิด = CODE_TELEGRAPH=false กลับเป็นภาพเดิม */
     else if(wk){const [w,h]=this.kitSize(wk,r);warn=this.camWorld(this.add.sprite(x,y,wk,0).setDepth(2).setDisplaySize(w,h).setAlpha(0.5));warn.play(wk);inner=this.camWorld(this.add.image(x,y,'vfx_glow').setDepth(2).setScale((r*0.5)/256).setTint(color).setAlpha(0.08));
       this.tweens.add({targets:warn,alpha:1,duration:700,ease:'Quad.in'});this.tweens.add({targets:inner,scale:(r*1.6)/256,alpha:0.28,duration:700,ease:'Linear'});}   // v7.8.57 ใบ 22: วงเตือนตามธีมด่าน · ค่อย ๆ ชัดขึ้น = จังหวะระเบิด (ระยะ/เวลาเดิม)
     else{
@@ -909,8 +909,8 @@
     inner=this.camWorld(this.add.image(x,y,'vfx_glow').setDepth(2).setScale((r*0.65)/256).setTint(color).setAlpha(0.18));
     this.tweens.add({targets:warn,alpha:{from:0.4,to:0.92},scale:{from:(r*2)/256*0.92,to:(r*2)/256*1.03},duration:190,yoyo:true,repeat:1});
     this.tweens.add({targets:inner,scale:(r*1.75)/256,alpha:{from:0.12,to:0.48},duration:700,ease:'Linear'});}
-    const readable=codeTg?null:this.makeHazardReadability?.(x,y,r,760);if(readable){this.tweens.killTweensOf(warn);this.tweens.killTweensOf(inner);warn.setAlpha(.18);inner.setAlpha(0);}
-    this.time.delayedCall(760,()=>{ readable?.kill();if(this.state!=='play'&&this.state!=='levelup'){ warn.destroy();inner.destroy();return; }
+    const readable=codeTg?null:this.makeHazardReadability?.(x,y,r,tms);if(readable){this.tweens.killTweensOf(warn);this.tweens.killTweensOf(inner);warn.setAlpha(.18);inner.setAlpha(0);}
+    this.time.delayedCall(tms,()=>{ readable?.kill();if(this.state!=='play'&&this.state!=='levelup'){ warn.destroy();inner.destroy();return; }
       this.bossInkRelease?.(inkOwner,inkGuard);
       const cwi=this.bossCodeWaveCol?.(); if(cwi)this.codeShock?.(x,y,r,cwi,{depth:4,flat:.85,crack:true,dust:14,rings:2,w:14,dur:460,crackCol:0x3a2230});
       else if(ik)this.heroFx(ik,x,y,r*2/.88,{must:true,depth:4});

@@ -22,6 +22,10 @@ const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่�
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const PERF={lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
+// v8.3.99 เจ้าของ 5 ธ.ค. (ความรู้สึกตอนเล่น): Story = วงเตือนท่าบอส/ลำแสงพุ่งชาร์จนานขึ้น 0.2 วิ (Delve/endgame เท่าเดิม · ไม่แตะเลือดบอส)
+const STORY_TELE_ADD_MS=200;
+// สกิล Unique: พร้อมแล้วปล่อยไว้ 10 วิ = ปุ่มเด้ง+เสียงเตือน (ไม่เกิน 1 ครั้ง/20 วิ) · กดแล้ว = หยุดภาพ 60ms + จอสั่น + ซูม 0.5 วิ (ไม่เกิน 1 ครั้ง/3 วิ)
+const UQ_NUDGE_IDLE_MS=10000,UQ_NUDGE_GAP_MS=20000,UQ_PUNCH_GAP_MS=3000,UQ_PUNCH_ZOOM=1.06;
 // v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
 function speedBtnOn(){ return typeof GM!=='undefined'&&!!GM.on?.(); }
 let FPS_CAP_SET=60;
@@ -57,7 +61,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.98';
+const GAME_VERSION = '8.3.99';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -286,6 +290,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.99',date:'2026-12-05',title:'Game feel: Unique nudge and punch, clearer boss warnings',items:['Your Unique now pulses when it has been ready for a while and hits with a stronger impact.','Story boss warning circles and charge lanes are clearer and give you a little more time to dodge.']},
   {v:'8.3.98',date:'2026-12-05',title:'Speed button is GM-only',items:['The in-battle speed button was a test tool and is now hidden.']},
   {v:'8.3.97',date:'2026-12-05',title:'30 FPS battery saver',items:['Settings: new Frame Rate option (60 or 30 FPS) to save battery and keep the phone cooler']},
   {v:'8.3.96',date:'2026-12-05',title:'Gentler first 15 minutes',items:['New features now open a little at a time through Chapter 1 instead of all at once after the first stage','New players who end up in the Lobby are taken straight to the tutorial']},
@@ -11534,7 +11539,7 @@ class Game extends Phaser.Scene {
   sentryWardMul(){ const b=this.basicAttack,w=b?.path==='tempest'?(b.lv?.p_sentry_ward||0):0; if(!w||this.character!=='taro')return 1; const p=this.player; return (this._taro?.nodes||[]).some(n=>!n.beacon&&this.dist(n.x,n.y,p.x,p.y)<160)?1-.05*w:1; }   // v7.9.23 Sentry Ward
   uqGuardMul(){return ((this.elapsed||0)<(this._uqGuardT||0)?(this._uqGuardM||1):1)*(this.isSesRune?.()?this.sesRuneGuardMul():1);}
   // v7.9.22 ⭐ Unique cards: นับการใช้ (เปิดการ์ดหลัง 3 ครั้ง) · Echo · Mutation ตอนกด
-  uniqueCastFx(){ const p=this.player; if(!p)return;if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
+  uniqueCastFx(){ const p=this.player; if(!p)return;this.uniquePunch?.();if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
     if(this.uqLv('uq_echo')){ this.artDelay?.(400,()=>{ if(this.state!=='play')return; this.vfxHitRing?.(p.x,p.y,0xffd166,true); this.explodeAt(p.x,p.y,150,this.relicDmg(4)*um); }); }
     if(!mut||!b)return; const path=b.path;
     if(mut==='reb_shield'&&(this._shield||0)<2){this._shield=(this._shield||0)+1;this.floatText?.(p.x,p.y-44,'🫧 Sugar Shell',0x9fe8ff);}
@@ -12261,10 +12266,18 @@ class Game extends Phaser.Scene {
     this.tweens.killTweensOf([b,t]); b.setScale(.8); t?.setScale(k*.8);
     this.tweens.add({targets:b,scale:1,duration:240,ease:'Back.easeOut'}); if(t)this.tweens.add({targets:t,scale:k,duration:240,ease:'Back.easeOut'}); }
   // v8.0.17 Unique พร้อมใช้ = ขอบเรืองเต้น + ประกายวิ่งรอบปุ่ม + วงแสงแวบตอนเพิ่งพร้อม
+  uniqueNudge(b,col,still){ this._uqNudgeAt=this.time?.now||0; Sfx.orderCue?.('quest_focus',.25,.4);
+    if(still)return; this.tweens?.add?.({targets:b,scale:{from:1.28,to:1},duration:420,ease:'Back.out'});
+    const ring=this.add?.circle?.(b.x,b.y,b.radius+6)?.setStrokeStyle?.(4,col,1)?.setScrollFactor?.(1)?.setDepth?.(54); if(ring){this.camUI?.(ring);this.tweens.add({targets:ring,scale:1.9,alpha:0,duration:650,ease:'Quad.out',onComplete:()=>ring.destroy()});} }
+  uniquePunch(){ const now=this.time?.now||0; if(now-(this._uqPunchAt??-Infinity)<UQ_PUNCH_GAP_MS||this._inTutorial)return; this._uqPunchAt=now;
+    this.hitStop?.(60); this.screenShake?.(140,.006);
+    const still=this.hubMotionAllowed?.()===false||(typeof Save!=='undefined'&&Save.data.settings?.vfx===0); if(still||!this.tweens)return;
+    const z={v:1}; this.tweens.add({targets:z,v:UQ_PUNCH_ZOOM,duration:110,ease:'Quad.out',yoyo:true,hold:120,onUpdate:()=>{this._uqZoom=z.v;this.applyMainZoom();},onComplete:()=>{this._uqZoom=1;this.applyMainZoom();}}); }
   uniqueReadyGlow(g,b,col){ const now=this.time?.now||0,t=now/1000,p=.5+.5*Math.sin(t*6),r=b.radius;
     const still=this.hubMotionAllowed?.()===false||(typeof Save!=='undefined'&&Save.data.settings?.vfx===0);
     if(this._uqReadyAt==null)this._uqReadyAt=now; const fresh=Math.max(0,1-(now-this._uqReadyAt)/600);
-    g.lineStyle(2,col,still?.7:.55+.25*p).strokeCircle(b.x,b.y,r+5+(still?0:p));
+    g.lineStyle(3,col,still?.85:.7+.3*p).strokeCircle(b.x,b.y,r+5+(still?0:1.5*p));   /* v8.3.99 เดิม 2px .55–.8 */
+    if(now-this._uqReadyAt>UQ_NUDGE_IDLE_MS&&now-(this._uqNudgeAt??-Infinity)>UQ_NUDGE_GAP_MS&&this.state==='play'&&!this._inTutorial)this.uniqueNudge?.(b,col,still);
     if(!still){const a=t*1.8;g.fillStyle(0xfff2dc,.85).fillCircle(b.x+Math.cos(a)*(r+5),b.y+Math.sin(a)*(r+5),1.5);}
     if(!still&&fresh>0)g.lineStyle(1.5,0xfff2dc,.5*fresh).strokeCircle(b.x,b.y,r+7+3*(1-fresh)); }
   // v8.0.17 ฆ่าบอส/มินิ = ภาพค้าง ~0.1 วิ แล้วสโลว์โมชันสั้น ๆ (เวลาจริง ไม่ขึ้นกับ x1–x4)
@@ -12545,7 +12558,7 @@ class Game extends Phaser.Scene {
   // zoom กล้องให้ "visible field width" คงที่ทุกเครื่อง (อ้างอิงมือถือ ~430px) — แท็บเล็ตจอกว้าง = zoom เข้ามากขึ้น ตัวละครไม่เล็กจิ๋ว
   computeViewZoom(){ const REF_W=430, BASE=0.74/1.2;   /* v8.3.13 เจ้าของ: เห็นแผนที่กว้างขึ้น 20% */   /* v8.1.161 เจ้าของ: ใกล้ไป → 0.74 (ถอยกล้อง ~5%) */   /* v6.95.1 wider view (was .76) · v8.1.118 เจ้าของ: ไกลไป → 0.78 (ใกล้ขึ้น ~11%) */ this.viewZoom=BASE*Phaser.Math.Clamp((this.W||REF_W)/REF_W,1,2.4); }
   // ซูมออกระหว่างบอสด้วย lerp ต่อเฟรม เพื่อให้เห็นสนามกว้างและทำงานสม่ำเสมอทุกอุปกรณ์
-  applyMainZoom(){ if(this.cameras&&this.cameras.main)this.cameras.main.setZoom((this.viewZoom||1)*RENDER_DPR*(this._bossZoom||1)); }
+  applyMainZoom(){ if(this.cameras&&this.cameras.main)this.cameras.main.setZoom((this.viewZoom||1)*RENDER_DPR*(this._bossZoom||1)*(this._uqZoom||1)); }
   tickBossZoom(){
     const want=(this.mode==='boss'?0.58*1.2/1.08*BOSS_ZOOM_IN:(this.mode==='mini'?0.68*1.2/1.08*BOSS_ZOOM_IN:1))   /* v8.3.13 บอส/มินิบอส ถอยเพิ่มแค่ 8% จากเดิม · v8.3.90 เจ้าของ: ซูมเข้า 10% (0.64→0.71 · 0.76→0.83) */*(this.boss?._big?.stage==='charge'?1.14:1)*(this._snipe&&(this._snipe.kind!=='yuzu'||performance.now()-this._snipe.t0>250)?0.72:1);   // v8.0.65 Yuzu tap = no zoom pulse   // v6.0.66 ชาร์จสไนเปอร์ = ซูมออก
     if(this._bossZoom==null)this._bossZoom=1;
@@ -16916,7 +16929,7 @@ class Game extends Phaser.Scene {
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
     this._runBoxes=[]; this._runCurrency={};   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
-    this._bossZoom=1;this.applyMainZoom();
+    this._bossZoom=1;this._uqZoom=1;this._uqNudgeAt=null;this._uqPunchAt=null;this.applyMainZoom();
     this.bossUI.forEach(o=>o.setVisible(false));
     // 🎓 Training Ground — พื้นที่เปล่าสำหรับสอนเล่น (ไม่มี props / ไม่มีเวฟ / พื้นหลังโล่ง) coach คุมการสปอนเอง
     if(this._inTutorial){ this.clearStageProps(); this.gridBg.fillColor=0x2e2740;
@@ -26796,11 +26809,11 @@ class Game extends Phaser.Scene {
   }
   // กล่องสุ่ม (Miniboss): หมุนสล็อตแล้วลงที่รางวัลเดียว — ตื่นเต้นกว่าเลือกเอง
   // v4.25: ชาร์จแล้วพุ่ง — ลำแสงเล็งหนา สว่าง+หนาขึ้นเรื่อย ๆ ตอนชาร์จ แล้วพุ่งตามทิศที่ตรึงไว้ (หลบด้านข้างได้)
-  chargeTelegraph(b,windMs,dashSpeed,thick){
+  chargeTelegraph(b,windMs,dashSpeed,thick){ windMs=this.teleMs?.(windMs)??windMs;
     this.c3BossPose(b,2,windMs,'wind');
     const tx=this.player.x,ty=this.player.y,ang=Math.atan2(ty-b.y,tx-b.x);
     const reach=Math.max(this.dist(b.x,b.y,tx,ty)+200,540);
-    const beam=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,0.5).setDepth(b.y+1).setRotation(ang).setTint(0xff3a4a).setAlpha(0.22));
+    const beam=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,0.5).setDepth(b.y+1).setRotation(ang).setTint(0xff3a4a).setAlpha(0.38));   /* v8.3.99 เดิม .22 */
     beam.setDisplaySize(reach,Math.max(6,thick*0.42));this.kitLane(beam,this.stageIndex===10&&ASSET_FX.vfx_b11_stampede_trail&&this.bpAnim?.('vfx_b11_stampede_trail')?{h:thick*1.35,key:'vfx_b11_stampede_trail'}:{h:thick*1.35});   /* v7.9.29 C3-1 = รอยฝุ่นฟาง */   // v7.8.57 ใบ 22 lane
     this.tweens.add({targets:beam,alpha:0.92,duration:windMs*0.9,ease:'Sine.in'});
     this.tweens.add({targets:beam,scaleY:beam.scaleY*2.6,duration:windMs*0.9,ease:'Quad.in'});
@@ -26990,8 +27003,8 @@ class Game extends Phaser.Scene {
     } }
   // hazard บอส: วงเตือน vector โปร่งใสจริง → ระเบิดหลัง 760ms
   spawnHazard(x,y,r,dmg,tint,inkOwner=null,inkGuard=null){
-    const color=tint||0xff5a4d,wk=this.bossKit('warn'),ik=this.bossKit('impact');let warn,inner,codeTg=null;
-    if(typeof CODE_TELEGRAPH!=='undefined'&&CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,760,color))){ warn=codeTg.rim; inner=codeTg.fill; }   /* v8.1.155 เจ้าของ: วงเตือนวาดด้วยโค้ด (CODE_VS_ART รอบ 2 ข้อ 1) · ปิด = CODE_TELEGRAPH=false กลับเป็นภาพเดิม */
+    const color=tint||0xff5a4d,wk=this.bossKit('warn'),ik=this.bossKit('impact'),tms=this.teleMs?.(760)??760;let warn,inner,codeTg=null;
+    if(typeof CODE_TELEGRAPH!=='undefined'&&CODE_TELEGRAPH&&(codeTg=this.codeTelegraph?.(x,y,r,tms,color))){ warn=codeTg.rim; inner=codeTg.fill; }   /* v8.1.155 เจ้าของ: วงเตือนวาดด้วยโค้ด (CODE_VS_ART รอบ 2 ข้อ 1) · ปิด = CODE_TELEGRAPH=false กลับเป็นภาพเดิม */
     else if(wk){const [w,h]=this.kitSize(wk,r);warn=this.camWorld(this.add.sprite(x,y,wk,0).setDepth(2).setDisplaySize(w,h).setAlpha(0.5));warn.play(wk);inner=this.camWorld(this.add.image(x,y,'vfx_glow').setDepth(2).setScale((r*0.5)/256).setTint(color).setAlpha(0.08));
       this.tweens.add({targets:warn,alpha:1,duration:700,ease:'Quad.in'});this.tweens.add({targets:inner,scale:(r*1.6)/256,alpha:0.28,duration:700,ease:'Linear'});}   // v7.8.57 ใบ 22: วงเตือนตามธีมด่าน · ค่อย ๆ ชัดขึ้น = จังหวะระเบิด (ระยะ/เวลาเดิม)
     else{
@@ -26999,8 +27012,8 @@ class Game extends Phaser.Scene {
     inner=this.camWorld(this.add.image(x,y,'vfx_glow').setDepth(2).setScale((r*0.65)/256).setTint(color).setAlpha(0.18));
     this.tweens.add({targets:warn,alpha:{from:0.4,to:0.92},scale:{from:(r*2)/256*0.92,to:(r*2)/256*1.03},duration:190,yoyo:true,repeat:1});
     this.tweens.add({targets:inner,scale:(r*1.75)/256,alpha:{from:0.12,to:0.48},duration:700,ease:'Linear'});}
-    const readable=codeTg?null:this.makeHazardReadability?.(x,y,r,760);if(readable){this.tweens.killTweensOf(warn);this.tweens.killTweensOf(inner);warn.setAlpha(.18);inner.setAlpha(0);}
-    this.time.delayedCall(760,()=>{ readable?.kill();if(this.state!=='play'&&this.state!=='levelup'){ warn.destroy();inner.destroy();return; }
+    const readable=codeTg?null:this.makeHazardReadability?.(x,y,r,tms);if(readable){this.tweens.killTweensOf(warn);this.tweens.killTweensOf(inner);warn.setAlpha(.18);inner.setAlpha(0);}
+    this.time.delayedCall(tms,()=>{ readable?.kill();if(this.state!=='play'&&this.state!=='levelup'){ warn.destroy();inner.destroy();return; }
       this.bossInkRelease?.(inkOwner,inkGuard);
       const cwi=this.bossCodeWaveCol?.(); if(cwi)this.codeShock?.(x,y,r,cwi,{depth:4,flat:.85,crack:true,dust:14,rings:2,w:14,dur:460,crackCol:0x3a2230});
       else if(ik)this.heroFx(ik,x,y,r*2/.88,{must:true,depth:4});
@@ -28052,11 +28065,12 @@ class Game extends Phaser.Scene {
     if(w>=500&&/^vfx_b(?:05_eclipse|10_memory_eclipse|06_full_bloom|07_heartstorm|11_harvest_moon|12_empty_heart|15_first_bloom|pin_eclipse|pin_maw)$/.test(key))return Math.min(alpha,.58);return alpha;
   }
   /* v8.1.155 วงเตือนด้วยโค้ด: ขนาดตรงพื้นที่โดนจริง · ไส้สีค่อย ๆ ขยายจากกลาง = เวลาที่เหลือ · ขอบกะพริบถี่ขึ้นช่วงท้าย · ขาววาบก่อนตก · สีตามท่า/บอส */
+  teleMs(ms){ const story=!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._pinnacleRun; return ms+(story&&typeof STORY_TELE_ADD_MS==='number'?STORY_TELE_ADD_MS:0); }   // v8.3.99 Story เตือนนานขึ้น
   codeTelegraph(x,y,r,ms,color){ if(!this.add?.graphics||!this.tweens)return null; const fill=this.camWorld(this.add.graphics().setDepth(2)),rim=this.camWorld(this.add.graphics().setDepth(89001)),clock={p:0};
     const draw=()=>{ if(!fill.active||!rim.active)return; const p=clock.p,e=1-(1-p)*(1-p);
-      fill.clear().fillStyle(color,.10).fillCircle(x,y,r).fillStyle(color,.16+.12*p).fillCircle(x,y,Math.max(2,r*e));
+      fill.clear().fillStyle(color,.16).fillCircle(x,y,r).fillStyle(color,.22+.14*p).fillCircle(x,y,Math.max(2,r*e));   /* v8.3.99 เข้มขึ้น อ่านง่าย */
       const blink=p<.55?.85:.55+.45*Math.abs(Math.sin(p*p*42));
-      rim.clear().lineStyle(6,0x1a0f24,.5).strokeCircle(x,y,r).lineStyle(3,color,blink).strokeCircle(x,y,r);
+      rim.clear().lineStyle(7,0x1a0f24,.55).strokeCircle(x,y,r).lineStyle(4,color,blink).strokeCircle(x,y,r);
       if(p>.82)rim.lineStyle(2.5,0xffffff,Math.min(1,(p-.82)/.15)).strokeCircle(x,y,r-1); };
     draw(); this.tweens.add({targets:clock,p:1,duration:ms,ease:'Linear',onUpdate:draw,onComplete:draw}); return {fill,rim,clock,draw}; }
   makeHazardReadability(x,y,r,ms){if(!this.add?.graphics)return null;const g=this.add.graphics().setDepth(89001);this.camWorld?.(g);this.trackArtVfx?.(g);
