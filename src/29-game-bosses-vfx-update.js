@@ -248,7 +248,7 @@
   trueRootMetamorph(b,phase){
     const colors=[0,0,0x56e5bd,0xd95cff,0xffd166],color=colors[phase]||0xffd166;this.trueRootPose(b,phase===4?7:6,phase===4?2450:1900);const n=phase===4?24:phase===3?18:14;
     for(let i=0;i<n;i++){const a=i*TAU/n,ray=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,.5).setRotation(a).setTint(i%3===0?0xffd166:color).setScale(.07,.5).setAlpha(.94).setDepth(b.y+4));this.tweens.add({targets:ray,scaleX:phase===4?2.8:2.1,alpha:0,duration:980+i*30,onComplete:()=>ray.destroy()});}
-    for(let i=0;i<4;i++){const ring=this.camWorld(this.add.image(b.x,b.y,'vfx_ring').setTint(i%2?color:0xffd166).setScale(.16).setAlpha(.9).setDepth(b.y+2));this.tweens.add({targets:ring,scale:phase===4?3.4+i*.5:2.5+i*.4,rotation:(i%2?1:-1)*TAU,alpha:0,duration:1350+i*180,onComplete:()=>ring.destroy()});}
+    for(let i=0;i<4;i++){const ring=this.camWorld(this.fxImg(b.x,b.y,'vfx_ring').setTint(i%2?color:0xffd166).setScale(.16).setAlpha(.9).setDepth(b.y+2));this.tweens.add({targets:ring,scale:phase===4?3.4+i*.5:2.5+i*.4,rotation:(i%2?1:-1)*TAU,alpha:0,duration:1350+i*180,onComplete:()=>this.fxFree(ring)});}
     this.screenFlash(phase===4?0x08000e:color,phase===4?.86:.58,phase===4?1100:760);this.screenShake(phase===4?1100:760,phase===4?.032:.023);Sfx.bossWarn();
   }
   trueRootmotherAttack(b){const inkCast=this.bossInkBegin?.(b);
@@ -265,7 +265,7 @@
   chapter2DeathGhost(e){
     if(!e||!['boss6_rootmother','mb6_sporewarden','mb7_fungal_juggernaut','boss7_mycelium_behemoth','mb8_royal_stinger','boss8_hornet_queen','mb9_season_keeper','boss9_chronobloom_orchid','mb10_ancient_root_knight','boss10_true_rootmother'].includes(e.texture.key))return;const boss=e.isBoss,deathFrame=e.texture.key==='mb10_ancient_root_knight'?15:(e.texture.key==='mb8_royal_stinger'||e.texture.key==='mb9_season_keeper')?3:7;
     const ghost=this.camWorld(this.add.image(e.x,e.y,e.texture.key,deathFrame).setScale(e.baseScale||e.scaleX||1).setFlipX(e.flipX).setDepth(e.y+9).setAlpha(1));
-    for(let i=0;i<(boss?10:6);i++){const seed=this.camWorld(this.add.image(e.x,e.y,'vfx_glow').setTint(i%3?0x56e5bd:0xffd166).setScale(.08).setDepth(e.y+10).setAlpha(.8));this.tweens.add({targets:seed,x:e.x+Phaser.Math.Between(-150,150),y:e.y-Phaser.Math.Between(50,190),scale:.32,alpha:0,duration:700+i*70,onComplete:()=>seed.destroy()});}
+    for(let i=0;i<(boss?10:6);i++){const seed=this.camWorld(this.fxImg(e.x,e.y,'vfx_glow').setTint(i%3?0x56e5bd:0xffd166).setScale(.08).setDepth(e.y+10).setAlpha(.8));this.tweens.add({targets:seed,x:e.x+Phaser.Math.Between(-150,150),y:e.y-Phaser.Math.Between(50,190),scale:.32,alpha:0,duration:700+i*70,onComplete:()=>this.fxFree(seed)});}
     this.tweens.add({targets:ghost,y:ghost.y+24,scaleX:ghost.scaleX*1.08,scaleY:ghost.scaleY*.78,alpha:0,duration:boss?1500:880,ease:'Cubic.in',onComplete:()=>ghost.destroy()});
   }
 

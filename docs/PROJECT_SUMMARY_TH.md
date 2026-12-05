@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **5 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.94** · `game.js` ~28.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.95** · `game.js` ~28.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -26,7 +26,7 @@
 | ความก้าวหน้า | **Gear แบบ Archero 2** (`GEAR_SIMPLE=true`: มีแถว Mod ตามระดับ อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards · **🌸 Mochi Garden** (`GARDEN_ON=true` ส่งฮีโร่ 1–3 ตัว + โมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary) |
 | ปิด/ซ่อน | หน้า Affix Forge เดิม (`GEAR_SIMPLE=true` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · ฉากช่วยฮีโร่แบบเก่า (`HERO_RESCUE_SCENES_ON=false` v8.3.42) · Kitchen (`KITCHEN_ON=false` v8.2.52) · Reward Inbox / Miners (`v8.2.54`) · Dig/Patrol · Overcharge · Midnight Kitchen Endless |
 | รายได้ | โฆษณา rewarded (AdMob + UMP · `ADS_TEST=true` ช่วงทดสอบ) · ห้ามขายพลัง · เงินจริงอนาคตซื้อ **🍭 Lollipops** ใช้ได้เฉพาะของแต่งตัวและ Pass · **🧶 Threads** ได้จากการเล่นเท่านั้น |
-| QA & ความลื่น | ปุ่ม 🐞 + ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
+| QA & ความลื่น | ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
 | Cloud | Cloud Save (Google sign-in · ตรวจเซฟชนกันข้ามเครื่อง) · Ranking ซ่อนไว้รอเซิร์ฟเวอร์ตรวจคะแนน |
 
 สถานะในโค้ดไม่ได้ยืนยันว่าผ่านบาลานซ์/FPS บนมือถือทุกระบบ — เจ้าของทดสอบบนมือถือเอง รายการรอตรวจอยู่ที่ `docs/QA_PENDING.md`

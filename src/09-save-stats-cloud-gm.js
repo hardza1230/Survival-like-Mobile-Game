@@ -447,8 +447,10 @@ const CLOUD_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
 /* v8.1.139 เจ้าของ: ปุ่ม 🐞 แจ้งบั๊ก + รายงานอัตโนมัติ → Supabase (ตาราง qa_reports · ภาพที่ bucket qa-shots · เพิ่มได้อย่างเดียว อ่านไม่ได้) · ไม่มีข้อมูลระบุตัวตน มีแค่รหัสสุ่มเครื่อง
    BETA_BUILD=true ช่วงทดสอบ (ปุ่มขึ้นทุกคน + ส่ง error อัตโนมัติ + สถิติจบด่าน) · ปล่อยจริงตั้ง false → ปุ่มขึ้นเฉพาะ GM · ตัวเดียวกันใช้กับบอท (scripts/qa-autoplay.cjs) */
 const BETA_BUILD=true;
+/* v8.3.95 เจ้าของ: เอาระบบส่งบั๊กออกจากผู้เล่น (ปุ่ม 🐞 + ส่ง error/ภาพหน้าจออัตโนมัติ) · เหลือเฉพาะ GM (เว็บ dev) และบอท QA ทุกคืน · สถิติจบด่าน/เหตุการณ์ (Tele) ยังเก็บถึงจบ Closed test */
+const QA_PLAYER_ON=false;
 const QA={ Q:'mochi_qa_q', errs:[], sentKeys:{}, autoN:0, AUTO_MAX:5,
-  on(){ return BETA_BUILD||(typeof GM!=='undefined'&&GM.on()); },
+  on(){ return QA_PLAYER_ON||(typeof GM!=='undefined'&&GM.on()); },
   init(){ if(this._init)return; this._init=true; const push=(m,src)=>{ try{ m=String(m||'').slice(0,400); if(!m)return; this.errs.push({t:Math.round(performance.now()/1000),m,src}); if(this.errs.length>20)this.errs.shift(); this.auto(m); }catch(e){} };
     try{ window.addEventListener('error',e=>push((e.message||'error')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno+':'+e.colno:'')+(e.error&&e.error.stack?' | '+String(e.error.stack).split('\n').slice(1,4).join(' ').slice(0,300):''),'error'));
       window.addEventListener('unhandledrejection',e=>push('promise: '+((e.reason&&(e.reason.stack||e.reason.message))||(e.reason&&typeof e.reason==='object'?(()=>{ try{ return JSON.stringify(e.reason).slice(0,300); }catch(_){ return String(e.reason); } })():e.reason)),'promise'));
@@ -466,7 +468,7 @@ const QA={ Q:'mochi_qa_q', errs:[], sentKeys:{}, autoN:0, AUTO_MAX:5,
   report(kind,note,source,cb){ if(!this.on()&&source!=='bot')return; const snap=this.snapshot(),row={install_id:Tele.id(),v:GAME_VERSION,source:source||'player',kind:kind||'bug',note:note?String(note).slice(0,2000):null,stage:snap.stage,hero:snap.hero,path:snap.path,state:snap.state,data:snap.data,shot:null};
     this.shot(bl=>{ if(!bl||typeof fetch!=='function'){ this.enqueue(row); this.flush(); cb&&cb(true); return; } const path=new Date().toISOString().slice(0,10)+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))+'.jpg';
       fetch(CLOUD_URL+'/storage/v1/object/qa-shots/'+path,{method:'POST',headers:{'apikey':CLOUD_KEY,'Authorization':'Bearer '+CLOUD_KEY,'Content-Type':'image/jpeg'},body:bl}).then(r=>{ if(r.ok)row.shot=path; }).catch(()=>{}).finally(()=>{ this.enqueue(row); this.flush(); cb&&cb(true); }); }); },
-  auto(m){ if(!BETA_BUILD||this.autoN>=this.AUTO_MAX)return; const k=m.slice(0,120); if(this.sentKeys[k])return; this.sentKeys[k]=1; this.autoN++; setTimeout(()=>{ try{ this.report('error',m,window.__qaBot?'bot':'auto'); }catch(e){} },50); },
+  auto(m){ if(!(QA_PLAYER_ON||(typeof window!=='undefined'&&window.__qaBot))||this.autoN>=this.AUTO_MAX)return; const k=m.slice(0,120); if(this.sentKeys[k])return; this.sentKeys[k]=1; this.autoN++; setTimeout(()=>{ try{ this.report('error',m,window.__qaBot?'bot':'auto'); }catch(e){} },50); },
   load(){ try{ const a=JSON.parse(localStorage.getItem(this.Q)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } },
   enqueue(row){ try{ const a=this.load(); a.push(row); localStorage.setItem(this.Q,JSON.stringify(a.slice(-15))); }catch(e){} },
   flush(){ if(this._busy||typeof fetch!=='function')return; const a=this.load(); if(!a.length)return; this._busy=true; const batch=a.slice(0,5);

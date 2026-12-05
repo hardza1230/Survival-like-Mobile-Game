@@ -322,7 +322,7 @@
     const P=this._embers; if(P&&P.length){ for(let i=P.length-1;i>=0;i--){ const f=P[i]; f.life-=dt; f.img.setAlpha(Math.min(0.75,f.life*0.5)); if(f.life<=0){ f.img.destroy(); P.splice(i,1); continue; } if(this.dist(p.x,p.y,f.x,f.y)<f.r+14&&(this._emberHitAt||0)<this.elapsed-0.6){ this._emberHitAt=this.elapsed; this.hurtPlayer(f.dmg,0.3); } } } }
   ventErupt(v,dmg){ const p=this.player; v.g.setScale(v.r*1.6/256).setAlpha(0.35);
     if(this.anims.exists('fx_chilinova'))this.spawnFxAnim('fx_chilinova',v.x,v.y,{scale:(v.r*2.2)/ASSET_FX.fx_chilinova.fw,depth:4,anchor:'center'});
-    else { const b=this.camWorld(this.add.image(v.x,v.y,'vfx_ring').setDepth(4).setTint(0xff5a1e).setScale(v.r*2/256)); this.tweens.add({targets:b,alpha:0,scale:b.scale*1.3,duration:320,onComplete:()=>b.destroy()}); }
+    else { const b=this.camWorld(this.fxImg(v.x,v.y,'vfx_ring').setDepth(4).setTint(0xff5a1e).setScale(v.r*2/256)); this.tweens.add({targets:b,alpha:0,scale:b.scale*1.3,duration:320,onComplete:()=>this.fxFree(b)}); }
     let n=0; this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,v.x,v.y)<v.r+16){ this.damage(e,e.isBoss?Math.round(e.maxhp*0.012):e.isMini?Math.round(e.maxhp*0.04):Math.max(25,Math.round(e.maxhp*0.6))); n++; } });
     if(n>=3)this.floatText(v.x,v.y-60,'🔥 Roasted ×'+n,0xff8a3d);
     if(this.dist(p.x,p.y,v.x,v.y)<v.r+8)this.hurtPlayer(dmg,0.5);

@@ -38,6 +38,16 @@ Phaser.GameObjects.GameObjectFactory.prototype.text=function(x,y,value,style){
 // v8.0.1 เจ้าของ: แท็บล่างต้องอยู่ทุกหน้า → builder ระดับหน้าทุกตัวผ่าน navWrapBuild (เรียกซ้อนใน buildMenuScreen = ทำงานตามเดิม)
 const NAV_WRAP=['buildAchievements','buildBazaar','buildBestiary','buildChapterSelect','buildCraftBench','buildMerge','buildDaily','buildDig','buildGear','buildGearInbox','buildHub','buildHubGroup','buildKitchen','buildNews','buildPlayStats','buildRankPerks','buildSettings','buildSkillArchive','buildStageSelect','buildTradeIn','buildUpgrade','buildChars','buildTalents','buildStats','buildLobby','buildWardrobe','buildPatrol','buildRanking','buildGm','buildHeroes','buildStoryBook'];   // v8.1.71 หน้าใหม่ (Wardrobe/Patrol/Ranks/GM) ลืมใส่ → กดปุ่มในหน้าแล้วแท็บล่างหาย
 for(const n of NAV_WRAP){ const f=Game.prototype[n]; if(typeof f==='function')Game.prototype[n]=function(...a){ return this.navWrapBuild(f,a); }; }
+/* v8.3.95 เจ้าของ: ล็อก 60 FPS — จอ 90/120Hz เคยวาดเกม 90–120 ครั้ง/วิ (ร้อน → ลดความเร็วตัวเอง → กระตุก)
+   ตัวจำกัดของ Phaser ข้ามเฟรมผิดบนจอ 90Hz (เหลือ 45) และจอ 60Hz ที่ rAF แกว่ง (เหลือ 30) → ใช้เวลาเป้าหมายสะสม + ผ่อน 1 ms
+   actualFps นับเฉพาะเฟรมที่วาดจริง (ระบบลดเอฟเฟกต์อัตโนมัติ tickPerf อ่านค่านี้) */
+const FPS_CAP=60;
+function fpsCapStep(t,rate){ this.now=t; const e=Math.max(0,t-this.lastTime); this.rawDelta=e; this.time+=e; this.lastTime=t; this.frame++;
+  if(t>=this.nextFpsUpdate)this.updateFPS(t);
+  if(this._capNext==null||this._capNext<t-rate)this._capNext=t;
+  if(t<this._capNext-1)return false;
+  this._capNext+=rate; let d=t-(this._capLast??(t-rate)); this._capLast=t; if(this.smoothStep)d=this.smoothDelta(d); this.delta=d; this.framesThisSecond++; this.callback(t,d); return true; }
+if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/FPS_CAP); };
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
   backgroundColor: '#3a3355',
@@ -47,6 +57,7 @@ window.__g = new Phaser.Game({
     width: RENDER_W,
     height: RENDER_H,
   },
+  fps: FPS_CAP>0?{ limit:FPS_CAP }:undefined,
   physics: { default:'arcade', arcade:{ gravity:{y:0}, debug:false } },
   render: { antialias:true, antialiasGL:(!LOW_MEMORY_DEVICE&&QUALITY_SETTING!==1&&(QUALITY_SETTING===2||!_isAndroid)), roundPixels:false, powerPreference:'high-performance' },
   loader: { timeout: 120000 },   // v6.49.6: ไฟล์ที่ค้าง (เน็ตหลุด) error แทนค้างตลอด → loader ยิง 'complete' ได้

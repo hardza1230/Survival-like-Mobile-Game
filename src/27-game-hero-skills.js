@@ -1536,7 +1536,7 @@
   castCoreDecoy(lvl,aw,dm){
     const dir=this.moveDir&&this.moveDir.lengthSq()>0.04?this.moveDir:new Phaser.Math.Vector2(1,0),x=this.player.x+dir.x*105,y=this.player.y+dir.y*105,dur=2.2+lvl*0.25+(aw?1.2:0),r=(95+lvl*11)*(aw?1.25:1),dmg=(12+lvl*3.2)*dm*(aw?1.3:1);
     const core=this.camWorld(this.add.image(x,y,'ic_decoy').setDepth(90000).setScale(0.42).setAlpha(0.95));this.tweens.add({targets:core,scale:{from:0.34,to:0.48},rotation:{from:-0.08,to:0.08},yoyo:true,repeat:-1,duration:300});
-    const lure=this.time.addEvent({delay:460,loop:true,callback:()=>{if(!core.active)return;const wave=this.camWorld(this.add.image(x,y,'vfx_ring').setTint(0x8fe8d0).setDepth(4).setScale(0.10).setAlpha(0.34));this.tweens.add({targets:wave,scale:(r*1.55)/256,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>wave.destroy()});}});
+    const lure=this.time.addEvent({delay:460,loop:true,callback:()=>{if(!core.active)return;const wave=this.camWorld(this.fxImg(x,y,'vfx_ring').setTint(0x8fe8d0).setDepth(4).setScale(0.10).setAlpha(0.34));this.tweens.add({targets:wave,scale:(r*1.55)/256,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>this.fxFree(wave)});}});
     this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,x,y)<r*3){e._decoyT=dur;e._decoyX=x;e._decoyY=y;}});
     this.time.delayedCall(dur*1000,()=>{lure.remove(false);this.tweens.killTweensOf(core);core.destroy();this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,x,y)<r)this.damage(e,dmg,e.x,e.y);});this.burst(x,y,0x8fe8d0);if(aw)this.time.delayedCall(220,()=>{this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,x,y)<r*1.25)this.damage(e,dmg*0.7,e.x,e.y);});});if(aw)this.player.hp=Math.min(this.player.maxhp,this.player.hp+this.player.maxhp*0.04);Sfx.boom();});
   }
@@ -1581,15 +1581,29 @@
     if(!this.textures.exists(key))return null;
     if(!this.anims.exists(key)){ const fd=ASSET_FX[key]||CODE_FX[key]; if(!fd)return null; this.anims.create({key,frames:this.anims.generateFrameNumbers(key,{start:0,end:fd.frames-1}),frameRate:fd.rate,repeat:fd.loop?-1:0}); }   // v6.45 FX มาหลังเริ่มด่าน: สร้าง anim ตอนใช้ครั้งแรก
     if(!o.force&&!this.fxOk())return null;
-    const fx=ASSET_FX[key]||CODE_FX[key]||{}; const s=this.camWorld(this.add.sprite(x,y,key,0));
+    const fx=ASSET_FX[key]||CODE_FX[key]||{}; const s=this.fxAnimGet?.(key,x,y)||this.camWorld(this.add.sprite(x,y,key,0));
     s.setDepth(o.depth!=null?o.depth:7); s.setBlendMode(o.normal?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD);   // ชีต VFX ใช้พื้นดำ: ADD เป็นค่าเริ่มต้นเพื่อไม่ให้เกิดกล่องดำบน WebGL/Android
     const ax=o.anchor||fx.anchor||'center'; s.setOrigin(ax==='left'?0:0.5, ax==='bottom'?1:0.5);
     if(o.rotation!=null)s.setRotation(o.rotation);
     s.setScale(o.scaleX!=null?o.scaleX:(o.scale!=null?o.scale:1), o.scaleY!=null?o.scaleY:(o.scale!=null?o.scale:1));
     if(o.alpha!=null)s.setAlpha(o.alpha);if(this.combatFxAlpha)s.setAlpha(this.combatFxAlpha(key,s.displayWidth,s.alpha));
     if(o.tint!=null)s.setTint(o.tint);
-    s.play(key); s.once('animationcomplete',()=>s.destroy()); return s;
+    s.play(key); s.once('animationcomplete',()=>this.fxAnimFree?this.fxAnimFree(s,key):s.destroy()); return s;
   }
+  /* v8.3.95 เจ้าของ (perf C): pool ของเอฟเฟกต์ที่ใช้บ่อย — ใช้ซ้ำแทนสร้าง/ลบทุกครั้ง (ลด GC สะดุดตอนสู้หนัก)
+     fxAnimGet/fxAnimFree = sprite จาก spawnFxAnim (เล่นจบครั้งเดียว) · fxImg/fxFree = วง vfx_ring/glow/line ที่ tween แล้วลบ
+     คืนเข้า pool: ยิง 'destroy' ให้ตัวติดตาม (trackArtVfx ฯลฯ) ลบออกก่อน แล้วล้างสถานะทั้งหมด · ตัวที่มี outline พิเศษ = ลบตามเดิม */
+  fxAnimGet(key,x,y){ const P=(this._fxAnimPool||(this._fxAnimPool={}))[key]; while(P&&P.length){ const s=P.pop(); if(!s.scene)continue;
+      s.setTexture(key,0).setPosition(x,y).setActive(true).setVisible(true).setAlpha(1).setRotation(0).setFlip(false,false).setScrollFactor(1); s.clearTint(); if(s.anims)s.anims.timeScale=1; return s; } return null; }
+  fxAnimFree(s,key){ if(!s||!s.scene)return; if(s._battleOutline810||!s.active){ if(s.active)s.destroy(); return; }
+    try{ s.emit('destroy',s); }catch(e){} s.removeAllListeners('destroy'); s.removeAllListeners('animationcomplete'); s.removeAllListeners('animationupdate'); s.removeAllListeners('animationrepeat');
+    this.tweens?.killTweensOf?.(s); this._battlePaintFx?.delete?.(s); s.anims?.stop?.(); s.setVisible(false).setActive(false);
+    const pool=this._fxAnimPool||(this._fxAnimPool={}),P=pool[key]||(pool[key]=[]); if(P.length<FX_POOL_MAX)P.push(s); else s.destroy(); }
+  fxImg(x,y,key){ const P=(this._fxImgPool||(this._fxImgPool={}))[key]; while(P&&P.length){ const s=P.pop(); if(!s.scene)continue;
+      return s.setPosition(x,y).setActive(true).setVisible(true).setAlpha(1).setScale(1).setRotation(0).setOrigin(.5).setDepth(0).setBlendMode(0).setFlip(false,false).setScrollFactor(1).clearTint(); }
+    return this.add.image(x,y,key); }
+  fxFree(s){ if(!s||!s.scene)return; if(!s.active){ s.destroy(); return; } this.tweens?.killTweensOf?.(s); s.removeAllListeners('destroy'); s.setVisible(false).setActive(false);
+    const pool=this._fxImgPool||(this._fxImgPool={}),k=s.texture?.key,P=pool[k]||(pool[k]=[]); if(P.length<FX_POOL_MAX)P.push(s); else s.destroy(); }
   // ออร่าถาวร: สร้าง sprite วนลูปติดตัว (ครั้งเดียว)
   ensureAuraFx(){
     const lvl=this.skills&&this.skills.aura||1,aw=lvl>=SKILL_AWAKEN_LV,want=aw?12:7;
@@ -1801,9 +1815,14 @@
   // ท่าใหญ่ของบอส (วงระเบิด/คลื่น) ทำกระจกแตก · ศัตรูธรรมดาไม่ทำ (เจ้าของ 21 ต.ค. ตามแนะนำ)
   sesMirrorBreak(test){ const M=this._sesMirrors; if(this.character!=='sesame'||!M||!M.length)return; for(let i=M.length-1;i>=0;i--)if(test(M[i].x,M[i].y)){ this.sesMirrorGone(M[i],true); M.splice(i,1); } }
   /* v8.1.144 owner 🐞: EXP/items looked pasted on the floor → one soft ground shadow under every pickup (single Graphics, ≤ 260 drops, off on low performance) */
-  tickDropShadows(){ if(typeof PERF!=='undefined'&&PERF.lvl>=2){ this._dropSh?.clear?.(); return; } let g=this._dropSh; if(!g||!g.scene){ if(!this.add?.graphics)return; g=this._dropSh=this.camWorld(this.add.graphics().setDepth(-97000)); } g.clear(); let n=0;
-    const one=(o,w)=>{ if(!o||!o.active||!o.visible||n>=260)return; n++; const ww=Math.max(10,(o.displayWidth||w)*.7); g.fillStyle(0x1a0f1e,.22).fillEllipse(o.x,o.y+(o.displayHeight||w)*.42,ww,ww*.32); g.fillStyle(0x1a0f1e,.14).fillEllipse(o.x,o.y+(o.displayHeight||w)*.42,ww*1.4,ww*.45); };
-    for(const grp of [this.loots,this.heals,this.vacs,this.gimmicks,this.chests,this.orbs])grp?.children?.iterate?.(o=>one(o,24)); }
+  /* v8.3.95 เจ้าของ (perf B): เงาใต้ออร์บ/ของดรอป = ภาพสำเร็จรูป 1 ใบ + pool (เดิมวาด ellipse ใหม่ 2 วงต่อชิ้นทุกเฟรม สูงสุด 260 ชิ้น) · ขนาด/ตำแหน่ง/ความเข้มเท่าเดิม */
+  dropShadowTex(){ const k='mm_drop_shadow'; if(this.textures?.exists?.(k))return k; const t=this.textures?.createCanvas?.(k,128,46); if(!t)return null; const c=t.getContext(),el=(w,h,a)=>{ c.fillStyle='rgba(26,15,30,'+a+')'; c.beginPath(); c.ellipse(64,23,w/2,h/2,0,0,Math.PI*2); c.fill(); };
+    el(128,41.1,.14); el(91.4,29.3,.22); t.refresh?.(); return k; }
+  tickDropShadows(){ const P=this._dropShP||(this._dropShP=[]); let n=0; const hideFrom=i=>{ for(;i<P.length;i++)if(P[i].visible)P[i].setVisible(false); };
+    if(typeof PERF!=='undefined'&&PERF.lvl>=2){ hideFrom(0); return; } const key=this.dropShadowTex?.(); if(!key||!this.add?.image)return;
+    const one=(o,w)=>{ if(!o||!o.active||!o.visible||n>=260)return; let im=P[n]; if(!im||!im.scene){ im=P[n]=this.camWorld(this.add.image(0,0,key).setDepth(-97000)); } n++; const ww=Math.max(10,(o.displayWidth||w)*.7);
+      im.setPosition(o.x,o.y+(o.displayHeight||w)*.42).setDisplaySize(ww*1.4,ww*.45); if(!im.visible)im.setVisible(true); };
+    for(const grp of [this.loots,this.heals,this.vacs,this.gimmicks,this.chests,this.orbs])grp?.children?.iterate?.(o=>one(o,24)); hideFrom(n); }
   tickAura(dt){
     const lvl=this.skills&&this.skills.aura;if(!lvl){this.clearAuraFx();return;}
     const aw=lvl>=SKILL_AWAKEN_LV,r=(72+lvl*13)*(aw?1.35:1);this.ensureAuraFx();this._auraAngle=(this._auraAngle||0)+dt*(aw?1.45:1.05);this._sakuraHealCd=Math.max(0,(this._sakuraHealCd||0)-dt);
