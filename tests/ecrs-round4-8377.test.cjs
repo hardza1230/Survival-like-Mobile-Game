@@ -32,7 +32,7 @@ assert.ok(hub.includes("this.drawCodexTabs?.('bestiary')") && hub.includes("this
 assert.ok(hub.includes("['📖','Codex','skills','ic_side_codex']"), 'Lobby Codex shortcut opens skills directly');
 
 // R1 + R2: Heroes Main vs Support clarity + Lobby quick Support switcher
-assert.ok(menu.includes("Support Partner · Lv "), 'Heroes footer clearly labels Support Partner with level');
+assert.ok(menu.includes("★ Set as Main · Lv "), 'v8.3.89 Heroes footer offers Set as Main with level');
 assert.ok(menu.includes("Main: '+c.name+' · Talents ›"), 'Main Hero footer opens Talents directly');
 assert.ok(hub.includes("tag='lobby_support'"), 'Lobby has quick Support Build switcher pill');
 

@@ -5360,3 +5360,12 @@ Owner 28 Nov: heroes should not be tied to stages (more heroes are coming) — u
 - ❄️ Winter Mochi Festival 15 Dec–5 Jan replaces the week: Cookies ×2, Gold Wave 10%, title “Snow Mochi” for all 3 steps.
 - Lobby: Event button under Codex/Mail with a red dot when a step is claimable; Event screen `buildEvent`. Art order 107 (icons + festival snow) written.
 - Fixed a flaky check in the v8.3.85 notification test. Test: `scripts/check-weekly-events-8386.mjs`. Headless: Event screen for all 7 events, claims, shop, Boss Rush Week screen, Boss of the Week full run, thief caught + escaped — 0 errors.
+
+# Delivery: v8.3.87 — Art 106 + 107: crownless boss falls, sprout scenes, event icons
+
+- Order 106 (delivered `asset-delivery/art106-107`, 19 files, sha256 verified): 14 crownless Fall scenes + 3 chapter Sprout scenes packed by `scripts/pack-boss-aftermath-106.py` → `assets/art/story/boss106/` (540×960 WebP, 1.54 MB, story-lazy, dropped after playing with the `cs106_` prefix).
+- `bossCutscene61`: Fall uses `cs106_bNN_fall` (no stopgap tint) and the last shot uses `cs106_chN_sprout`; missing files fall back to the order-61 images with the tint. C3-5 still uses `cs61_b15_fall` (ending comic follows).
+- App size: the 17 superseded order-61 images (`cs61_b01–b14_fall`, `cs61_chN_onward`, 1.7 MB) are no longer registered, so they stop shipping (app was 190.9 MB, limit 190). Files stay in the repo; if a cs106 image fails to load the scene falls back to the older 2-shot version.
+- Sad Ruby app-icon layers (1024²) verified but not shipped — native alternate icon stays planned for after the Closed test.
+- Order 107 (11 files): `scripts/pack-events-107.py` → `assets/art/events107/` (81 KB, menu-lazy via `loadEventArt`): Event button `ic_side_event`, event header `ev_<id>`, Cookie icon on shop prices, festival snow (12 frames 180×320, 3×3 dilated so the tiny flakes survive the 50% resize) + top garland in the Lobby only during the Winter Festival (`lobbyFestival`). Emoji stay as fallback.
+- Test: `tests/art106-107.test.cjs`; `tests/boss-cutscene61-art.test.cjs` now expects the cs106 keys. Headless: 11/11 event art loaded, cs106 scene textures load, no 404s, 0 errors.

@@ -1454,7 +1454,7 @@
     const lab=i=>{const st=STAGES[i];return st&&st.chapterStage?('C'+(st.chapter+1)+'-'+st.chapterStage):('C'+(Math.floor(i/5)+1)+'-'+(i%5+1));};
     const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
     // v7.4 หน่วยความจำกราฟิกที่ใช้อยู่ (ภาพที่ถอดรหัสเข้า GPU) — ไว้เทียบเวลาเจอจอขาว/กราฟิกดับ
-    { const mem='Graphics memory: '+Math.round(this.texMB())+' MB / budget '+TEX_BUDGET_MB+' MB · render ×'+(Math.round(RENDER_DPR*100)/100)+(LOW_MEMORY_DEVICE?' · low-memory':''); Stats._mem=mem; T(x0,y,mem,11,'#8fd3ff','bold'); y+=18; }
+    { const mem='Graphics memory: '+Math.round(this.texMB())+' MB / budget '+TEX_BUDGET_MB+' MB · render ×'+(Math.round(RENDER_DPR*100)/100)+(LOW_MEMORY_DEVICE?' · low-memory':'')+' · freed '+(this._texEvicted||0)+' · relief '+(this._memRelief||0)+'/'+(this._memReliefFiles||0); Stats._mem=mem; T(x0,y,mem,11,'#8fd3ff','bold'); y+=18; }
     if(!runs.length){ T(w/2,y+40,'No runs recorded yet.\nPlay a stage and come back here.',14,'#bfb5ca','bold',0.5); this.menu.setVisible(true); return; }
     const wins=runs.filter(r=>r.result==='win').length;
     T(x0,y,'Saved on this device only · last '+runs.length+' runs · '+wins+' wins ('+Math.round(100*wins/runs.length)+'%)',11,'#9dff9d','bold'); y+=22;

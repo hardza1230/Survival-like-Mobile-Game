@@ -10,8 +10,8 @@ const src = fs.readFileSync(path.join(root, 'game.js'), 'utf8');
 // 1. Main Hero is locked after initial pick / tutorial; other heroes stay available as Support.
 assert(src.includes('function heroMainLocked()'), 'heroMainLocked helper must exist');
 assert(src.includes('d.heroPicked=1; d.mainHeroLocked=1;'), 'heroPickIntro must set mainHeroLocked on confirm');
-assert(src.includes("if(mainLocked){") && src.includes("this.menuToast?.('Main Hero is locked"), 'buildChars must block main hero switching when locked');
-assert(src.includes("if(typeof heroMainLocked==='function'&&heroMainLocked()){ Sfx.error?.(); this.menuToast?.('Main Hero is locked"), 'stageHeroBar must block main hero switching when locked');
+assert(src.includes("if(mainLocked){ const old=Save.data.character; Save.data.character=id;"), 'v8.3.89 owner: Main Hero can be changed in Heroes');
+assert(!src.includes("this.menuToast?.('Main Hero is locked"), 'v8.3.89 owner: stage hero bar no longer blocks switching');
 
 // 2. Per-hero distinct base attack range + scaling via Passive card, Gear affix, Weave Rank, Hero Level, and Support.
 const rangeBlockStart = src.indexOf('const HERO_BASE_RANGE=');
