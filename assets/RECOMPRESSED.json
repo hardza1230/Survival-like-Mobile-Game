@@ -18092,8 +18092,8 @@
 },
 "assets/audio/bgm/clockmakers_tea_break.mp3": {
 "bytes": 2095823,
-"packed_bytes": 735592,
-"packed_sha256": "99b2a0df51690d9dff2ff9db82b2bfe08a772d6ed52875cc448132e0ea7fc7e6",
+"packed_bytes": 1073544,
+"packed_sha256": "1b619b92e29f4374cf4ffe078bee760ec49fb288c6b9ce82d2c957c07d65f504",
 "sha256": "5163b3b15e365826d3fdb214a442e151abd33ab03701038c087250f0257f43a6"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_b01.mp3": {
