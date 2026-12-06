@@ -1,0 +1,121 @@
+[
+ {
+  "key": "sfx_a23_monster_insect_death_1",
+  "file": "sfx_a23_monster_insect_death_1.mp3",
+  "dest": "assets/audio/a23/sfx_a23_monster_insect_death_1.mp3",
+  "dur": 1.1,
+  "prompt": "tiny candy insect defeated, dry soft chitin clicks and padded feet, then a soft magical dispersal pop with sparkles, no pain, no gore, cute candy fantasy, no voice"
+ },
+ {
+  "key": "sfx_a23_pattern_last_stand_release_1",
+  "file": "sfx_a23_pattern_last_stand_release_1.mp3",
+  "dest": "assets/audio/a23/sfx_a23_pattern_last_stand_release_1.mp3",
+  "dur": 1.2,
+  "prompt": "restrained low drum roll and padded feet passing by, then a brief resolving release accent, candy fantasy battle cue, no voice, no music melody"
+ },
+ {
+  "key": "sfx_a23_pattern_last_stand_arrival_1",
+  "file": "sfx_a23_pattern_last_stand_arrival_1.mp3",
+  "dest": "assets/audio/a23/sfx_a23_pattern_last_stand_arrival_1.mp3",
+  "dur": 1.4,
+  "prompt": "rising restrained low drum roll and many padded feet approaching, ending in a short decisive arrival accent, candy fantasy battle cue, no voice, no music melody"
+ },
+ {
+  "key": "sfx_dig_ancient_locked",
+  "file": "sfx_dig_ancient_locked.mp3",
+  "dest": "assets/audio/new_features/sfx_dig_ancient_locked.mp3",
+  "dur": 0.8,
+  "prompt": "small locked treasure chest rattling, chain and padlock jiggle, short dull clunk, not opening, cute and comic, no voice"
+ },
+ {
+  "key": "sfx_taro_extra_sentry",
+  "file": "sfx_taro_extra_sentry.mp3",
+  "dest": "assets/audio/new_features/sfx_taro_extra_sentry.mp3",
+  "dur": 1.0,
+  "prompt": "second magical turret popping into place beside another, quick double thunk and a rising electric chime, upgrade added, cute, no voice"
+ },
+ {
+  "key": "sfx_relic_synergy",
+  "file": "sfx_relic_synergy.mp3",
+  "dest": "assets/audio/new_features/sfx_relic_synergy.mp3",
+  "dur": 1.4,
+  "prompt": "two magical charms clicking together then a resonant linked chime and a swirling sparkle burst, combo unlocked, satisfying, candy fantasy, no voice"
+ },
+ {
+  "key": "sfx_st_barrier_break",
+  "file": "sfx_st_barrier_break.mp3",
+  "dest": "assets/audio/new_features/sfx_st_barrier_break.mp3",
+  "dur": 0.8,
+  "prompt": "candy glass bubble shield cracking and shattering into small sugary shards, crisp but soft, no voice"
+ },
+ {
+  "key": "sfx_taro_deploy",
+  "file": "sfx_taro_deploy.mp3",
+  "dest": "assets/audio/new_features/sfx_taro_deploy.mp3",
+  "dur": 0.9,
+  "prompt": "small magical turret landing on ground with a soft thunk, then electric hum powering on and a tiny spark ping, cute candy gadget, no voice"
+ },
+ {
+  "key": "sfx_st_burn",
+  "file": "sfx_st_burn.mp3",
+  "dest": "assets/audio/new_features/sfx_st_burn.mp3",
+  "dur": 0.6,
+  "prompt": "tiny soft fire ignite whoosh, small candle flame puff, short and cute, no voice"
+ },
+ {
+  "key": "sfx_st_mark",
+  "file": "sfx_st_mark.mp3",
+  "dest": "assets/audio/new_features/sfx_st_mark.mp3",
+  "dur": 0.6,
+  "prompt": "small target lock-on ping, soft high bell ding with a tiny whoosh, clear, no voice"
+ },
+ {
+  "key": "sfx_forge_remove_paid",
+  "file": "sfx_forge_remove_paid.mp3",
+  "dest": "assets/audio/new_features/sfx_forge_remove_paid.mp3",
+  "dur": 0.9,
+  "prompt": "small spoon scoop pulling something out, soft bubbly pop, then two tiny coins clinking away, gentle and tidy, candy kitchen, no voice"
+ },
+ {
+  "key": "sfx_st_chill",
+  "file": "sfx_st_chill.mp3",
+  "dest": "assets/audio/new_features/sfx_st_chill.mp3",
+  "dur": 0.6,
+  "prompt": "tiny frosty sparkle tinkle, light icy breath, gentle, no voice"
+ },
+ {
+  "key": "sfx_yz_aftershock",
+  "file": "sfx_yz_aftershock.mp3",
+  "dest": "assets/audio/new_features/sfx_yz_aftershock.mp3",
+  "dur": 1.0,
+  "prompt": "soft heavy ground rumble aftershock, thick fruit thump into the ground with rolling low tremor and pebbles, punchy but cute, no voice"
+ },
+ {
+  "key": "sfx_st_stun",
+  "file": "sfx_st_stun.mp3",
+  "dest": "assets/audio/new_features/sfx_st_stun.mp3",
+  "dur": 0.7,
+  "prompt": "cartoon dizzy stun, a clear solid bonk then bright circling little star twinkles and tiny bird tweets, comic and cute, full and present, no voice"
+ },
+ {
+  "key": "sfx_yz_storm_final",
+  "file": "sfx_yz_storm_final.mp3",
+  "dest": "assets/audio/new_features/sfx_yz_storm_final.mp3",
+  "dur": 1.5,
+  "prompt": "big magical juice explosion, swirling sigil charge then a bursting splash boom with fizzy sparkles raining down, grand finale, cute candy fantasy, no voice"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "file": "sfx_a32_warden_shield.mp3",
+  "dest": "assets/audio/sfx/a32/sfx_a32_warden_shield.mp3",
+  "dur": 1.0,
+  "prompt": "magical jelly glass shield wrapping around a creature, soft shimmering ring wing sound, candy fantasy, no voice"
+ },
+ {
+  "key": "sfx_a18_atlas_remove",
+  "file": "sfx_a18_atlas_remove.mp3",
+  "dest": "assets/audio/sfx/a18/sfx_a18_atlas_remove.mp3",
+  "dur": 0.7,
+  "prompt": "paper map piece folding back with a soft quick fwip, light and tidy, no voice"
+ }
+]

@@ -1,0 +1,240 @@
+[
+ {
+  "key": "sfx_a23_monster_insect_death_1",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "tiny candy insect defeated, dry soft chitin clicks and padded feet, then a soft magical dispersal pop with sparkles, no pain, no gore, cute candy fantasy, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.1,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "6",
+  "file": "originals/sfx_a23_monster_insect_death_1.mp3",
+  "bytes": 18433,
+  "sha256": "1bf4faeb574357e4f0dc40feeab402f44951b72951e29608ca53650de03f43da"
+ },
+ {
+  "key": "sfx_a23_pattern_last_stand_release_1",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "restrained low drum roll and padded feet passing by, then a brief resolving release accent, candy fantasy battle cue, no voice, no music melody, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "7",
+  "file": "originals/sfx_a23_pattern_last_stand_release_1.mp3",
+  "bytes": 20105,
+  "sha256": "e7897089ef80e070fc2d911543c980946f83e88425d888e5cca6d5393d84ddaf"
+ },
+ {
+  "key": "sfx_a23_pattern_last_stand_arrival_1",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "rising restrained low drum roll and many padded feet approaching, ending in a short decisive arrival accent, candy fantasy battle cue, no voice, no music melody, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "8",
+  "file": "originals/sfx_a23_pattern_last_stand_arrival_1.mp3",
+  "bytes": 23030,
+  "sha256": "bb7cfae1d03f4617d3ccf868ff80ced1d19dd2f93f4678d7303cfc1abf9602ae"
+ },
+ {
+  "key": "sfx_dig_ancient_locked",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "small locked treasure chest rattling, chain and padlock jiggle, short dull clunk, not opening, cute and comic, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "4",
+  "file": "originals/sfx_dig_ancient_locked.mp3",
+  "bytes": 13835,
+  "sha256": "7a323ae11f57b963ea972a8ae6f8008d90a6f5f6a583aed18768bf50bc60dd3c"
+ },
+ {
+  "key": "sfx_taro_extra_sentry",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "second magical turret popping into place beside another, quick double thunk and a rising electric chime, upgrade added, cute, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "5",
+  "file": "originals/sfx_taro_extra_sentry.mp3",
+  "bytes": 17179,
+  "sha256": "356fe55941e80530947140e8c8402ec4f38d44a04795c40c012c615dccb5dbcf"
+ },
+ {
+  "key": "sfx_relic_synergy",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "two magical charms clicking together then a resonant linked chime and a swirling sparkle burst, combo unlocked, satisfying, candy fantasy, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "8",
+  "file": "originals/sfx_relic_synergy.mp3",
+  "bytes": 23030,
+  "sha256": "ee1b13c3b288f68a0d6aa6b110293db8c6c84e1bbfadc8411896cb009988f0cd"
+ },
+ {
+  "key": "sfx_st_barrier_break",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "candy glass bubble shield cracking and shattering into small sugary shards, crisp but soft, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "4",
+  "file": "originals/sfx_st_barrier_break.mp3",
+  "bytes": 13835,
+  "sha256": "c75cd8b789027212a652631faaaff1151c48f3c1cfe1409dbffea22afe06aded"
+ },
+ {
+  "key": "sfx_taro_deploy",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "small magical turret landing on ground with a soft thunk, then electric hum powering on and a tiny spark ping, cute candy gadget, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "5",
+  "file": "originals/sfx_taro_deploy.mp3",
+  "bytes": 15089,
+  "sha256": "00e50000145fa5992bdeb9089d4bfb5aa87ca9c22a8a3906a51e7e0a04c39efd"
+ },
+ {
+  "key": "sfx_st_burn",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "tiny soft fire ignite whoosh, small candle flame puff, short and cute, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "3",
+  "file": "originals/sfx_st_burn.mp3",
+  "bytes": 10492,
+  "sha256": "d1f8a021ed0a535b2b7e9787bf616d9f0bde4b773942400d2280e7fcea35a313"
+ },
+ {
+  "key": "sfx_st_mark",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "small target lock-on ping, soft high bell ding with a tiny whoosh, clear, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "3",
+  "file": "originals/sfx_st_mark.mp3",
+  "bytes": 10492,
+  "sha256": "980a982e36b01ef29ddbd3000d8115d8aef9eab1341baf1ce77e3ea00ea7c3ab"
+ },
+ {
+  "key": "sfx_forge_remove_paid",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "small spoon scoop pulling something out, soft bubbly pop, then two tiny coins clinking away, gentle and tidy, candy kitchen, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "5",
+  "file": "originals/sfx_forge_remove_paid.mp3",
+  "bytes": 15089,
+  "sha256": "b7c08b0705074bb81c06c569f8a72d6b608a3072485ec0966274bc0382f2490f"
+ },
+ {
+  "key": "sfx_st_chill",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "tiny frosty sparkle tinkle, light icy breath, gentle, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "3",
+  "file": "originals/sfx_st_chill.mp3",
+  "bytes": 10492,
+  "sha256": "ca2f30675cb0bb56a84f547b93e2a07777222b71ffd5231e29bae1bdd7bad8e3"
+ },
+ {
+  "key": "sfx_yz_aftershock",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "soft heavy ground rumble aftershock, thick fruit thump into the ground with rolling low tremor and pebbles, punchy but cute, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "5",
+  "file": "originals/sfx_yz_aftershock.mp3",
+  "bytes": 17179,
+  "sha256": "eb036ea35fd483d21546a596a0bae8e1de17e915ddc76c477034a8e45eace06f"
+ },
+ {
+  "key": "sfx_yz_storm_final",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "big magical juice explosion, swirling sigil charge then a bursting splash boom with fizzy sparkles raining down, grand finale, cute candy fantasy, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "8",
+  "file": "originals/sfx_yz_storm_final.mp3",
+  "bytes": 24702,
+  "sha256": "b08b9e3904bab280a3ebcdd9f192af5bdcbb900ff0187ce02f7f0ed35b24f34a"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "magical jelly glass shield wrapping around a creature, soft shimmering ring wing sound, candy fantasy, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "5",
+  "file": "originals/sfx_a32_warden_shield.mp3",
+  "bytes": 17179,
+  "sha256": "f4cc846b145fd696e7ac5796d6704eaaad96d4ce2a7493b384049d6c3a6404e7"
+ },
+ {
+  "key": "sfx_a18_atlas_remove",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "paper map piece folding back with a soft quick fwip, light and tidy, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "4",
+  "file": "originals/sfx_a18_atlas_remove.mp3",
+  "bytes": 12163,
+  "sha256": "e1c36b8e74a7f7243afd654b5272d5f900e58f9f79a05be2bcb22c5a92ac4b33"
+ },
+ {
+  "key": "sfx_st_stun",
+  "provider": "ElevenLabs",
+  "parameters": {
+   "text": "cartoon dizzy stun, a clear solid bonk then bright circling little star twinkles and tiny bird tweets, comic and cute, full and present, no voice, with a natural soft decaying tail that fades smoothly to silence at the end, no abrupt cutoff. Original candy fantasy game audio.",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "cost": "4",
+  "file": "originals/sfx_st_stun.mp3",
+  "bytes": 12163,
+  "sha256": "259a4ccdc47474c82241f16776afc2eae31f334ab283658bc5f27024ff3232ec"
+ }
+]

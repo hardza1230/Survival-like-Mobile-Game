@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.108';
+const GAME_VERSION = '8.3.109';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -314,6 +314,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.109',date:'2026-12-06',title:'Sounds that ended too abruptly now have proper tails',items:['27 sound effects no longer cut off abruptly.','Stage stars, daily quests, speed change, Taro turrets, Yuzu and status sounds fade out naturally.']},
   {v:'8.3.108',date:'2026-12-06',title:'New field items and Grandma dishes, gear opens on pickup',items:['New field items from Chapter 2: Dango Bomb, Jelly Freeze, Sugar Tornado, Cocoa Decoy.','Six new dishes at Grandma’s Table.','Gear opens the moment you pick it up.','Golem parts show clearly when collected.']},
   {v:'8.3.107',date:'2026-12-06',title:'Ritual Reroll, Legend Box, Grandma’s leftovers, side missions pause the wave timer',items:['Ritual ring is wider and fixed; you can’t walk out.','Grandma’s Table: Reroll dishes and a rare Legend Box.','Final course brings back elites and minibosses you beat.','Wave timer pauses during side missions.']},
   {v:'8.3.106',date:'2026-12-06',title:'Longer Story waves, side missions start by themselves, Ritual popup',items:['Story waves last 60 seconds, so each stage runs about 5 minutes.','Side missions now start around you by themselves, no walking to far markers.','Grandma’s Pot: the ring follows you, courses are shorter and Grandma’s Table is a tap popup.','Strawberry’s early shots use the new shot sounds.']},
