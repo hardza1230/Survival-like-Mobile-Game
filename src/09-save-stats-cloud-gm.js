@@ -284,7 +284,7 @@ const Save = {
   perkResetCost(){ return 6+3*(this.data.rank||0); },
   kitchenResetCost(){ return 5+2*(this.data.rank||0); },
   threads(){ return this.data.threads||0; },
-  addThreads(n){ if(n>0&&this._threadMul>1)n=Math.round(n*this._threadMul); this.data.threads=this.threads()+n; this.save(); },   // v8.3.81 Glass Cannon ใน Delve +35%
+  addThreads(n){ const g=typeof window!=='undefined'&&window.__g; if(n>0&&this._threadMul>1&&(!g||(g.recipeMode&&g.state!=='menu')))n=Math.round(n*this._threadMul); this.data.threads=this.threads()+n; this.save(); },   // v8.3.81 Glass Cannon ใน Delve +35%
   /* v8.2.55 🍭 Lollipops = สกุลเงินจริง · ได้จาก IAP/Pass เท่านั้น · ใช้ได้แค่ของแต่งตัว (Cos.buy/buySkin) · ห้ามแปลงเป็นอย่างอื่น */
   lollipops(){ return Math.max(0,this.data.lollipops||0); },
   addLollipops(n){ this.data.lollipops=this.lollipops()+Math.max(0,n|0); this.save(); },
@@ -832,7 +832,7 @@ const Events={
   delveStep(){ return this.id()==='delve'?EVENT_DELVE_STEP:DELVE_STREAK_STEP; },
   delveSave(){ if(this.id()!=='delve')return false; const d=Save.data,t=localDayKey(); if(d.delveSaveDay===t)return false; d.delveSaveDay=t; return true; },
   botwBoss(){ const m=Save.data.stageMastery||{},L=[]; for(let i=0;i<STAGES.length;i++)if(m[i]&&isStageReady(i))L.push(i); return L.length?L[this.weekIndex()%L.length]:0; },
-  botwRecord(t){ const e=this.data(),k=(EVENT_BOTW_TIERS.find(q=>t<=q[0])||[0,0])[1],gain=Math.max(0,k-(e.botw|0)); if(k>(e.botw|0))e.botw=k;
+  botwRecord(t){ if(!(t>0))return {ck:0,tier:0}; const e=this.data(),k=(EVENT_BOTW_TIERS.find(q=>t<=q[0])||[0,0])[1],gain=Math.max(0,k-(e.botw|0)); if(k>(e.botw|0))e.botw=k;
     if(t>0&&(!e.botwT||t<e.botwT))e.botwT=t; const ck=gain?this.addCookies(gain):0; Save.save(); return {ck,tier:k}; },
   daysLeft(now){ const d=now?new Date(now):new Date(); return 7-((d.getDay()+6)%7); }
 };

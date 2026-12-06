@@ -2188,13 +2188,13 @@
   supportBuff(id,kit,ax,ay){ const P=this.player,B=typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id]; if(!P?.active||!B)return; this.supportBuffEnd?.();
     const p=P,undo=[],col=kit.col; try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){}
     if(B.atkSpd){ const m=1/(1+B.atkSpd); p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
-    if(B.crit){ p.critChance=(p.critChance||0)+B.crit; undo.push(()=>{ p.critChance-=B.crit; }); }
+    if(B.crit){ p.critChance=(p.critChance||0)+B.crit; p._tmpCrit=(p._tmpCrit||0)+B.crit; undo.push(()=>{ p.critChance-=B.crit; p._tmpCrit=(p._tmpCrit||0)-B.crit; }); }
     if(B.shield){ this._supShield=p.maxhp*B.shield; undo.push(()=>{ this._supShield=0; }); }
     if(B.slow){ this._supMint=true; undo.push(()=>{ this._supMint=false; }); }
     if(B.taken){ const m=1-B.taken; p.dmgTakenMul=(p.dmgTakenMul||1)*m; undo.push(()=>{ p.dmgTakenMul/=m; }); }
     if(B.knock){ this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||e.hp<=0||e.isBoss||e.isMini)return; const d=Phaser.Math.Distance.Between(P.x,P.y,e.x,e.y); if(d>B.knock)return; const a=Math.atan2(e.y-P.y,e.x-P.x); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); e.knock=.25; }); this.cameras.main?.shake?.(150,.0045); }
     if(B.area){ const m=1+B.area; p.weaponAreaMul=(p.weaponAreaMul||1)*m; undo.push(()=>{ p.weaponAreaMul/=m; }); }
-    if(B.dmg){ p.dmgMul=(p.dmgMul||1)+B.dmg; undo.push(()=>{ p.dmgMul-=B.dmg; }); }
+    if(B.dmg){ p.dmgMul=(p.dmgMul||1)+B.dmg; p._tmpDmg=(p._tmpDmg||0)+B.dmg; undo.push(()=>{ p.dmgMul-=B.dmg; p._tmpDmg=(p._tmpDmg||0)-B.dmg; }); }
     if(B.heal){ const h=Math.round(p.maxhp*B.heal); p.hp=Math.min(p.maxhp,p.hp+h); this.popHeal?.(p.x,p.y,h); if(this.realTex?.('sup100_heal_yuzu'))this.spawnFxAnim?.('sup100_heal_yuzu',p.x,p.y-10,{force:true,normal:true,depth:p.depth+2,scale:150/256}); }
     if(B.uqCut){ this.uniqueCd=(this.uniqueCd||0)*(1-B.uqCut); }
     if(B.cd){ const m=1-B.cd; p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
@@ -2206,7 +2206,7 @@
     if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
     const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
   /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ข้างตัวหลักตลอดบัพ 8 วิ · แรง SUPPORT_FIGHT_POW (40%) ของดาเมจต่อวินาทีจริงของตัวหลัก (เฉลี่ย ~8 วิล่าสุด) */
-  dpsNote(a){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
+  dpsNote(a){ if(this._rawPctHit)return; if(this._dpsCap!=null){ a=Math.min(a,this._dpsCap); this._dpsCap=null; } if(!(a>0))return; const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
   mainDps(){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; return (this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)/T; }
   supportFightTick(dt){ const F=this._supFight; if(!F)return; const sp=F.sp,P=this.player;
     if(!sp?.active||!F.alive()){ this._supFight=null; F.out(); return; }
@@ -2265,7 +2265,7 @@
       tg.forEach((e,k)=>this.time.delayedCall(k*90,()=>{ if(!e.active)return; const bm=X.uqBeam,dd=Math.hypot(e.x-ax,e.y-ay); if(has(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:99000,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/ASSET_FX[bm].fw,scaleY:.85}); else { const g=this.camWorld(this.add.graphics().setDepth(99000)); g.lineStyle(6,F.col,.8); g.lineBetween(ax,ay,e.x,e.y); this.tweens.add({targets:g,alpha:0,duration:300,onComplete:()=>g.destroy()}); } hit(e); })); }
     else tg.forEach((e,k)=>this.time.delayedCall(k*70,()=>{ if(!e.active)return; if(has(X.uq))this.spawnFxAnim?.(X.uq,e.x,e.y-10,{force:true,normal:true,depth:99000,scale:(X.us||110)/ASSET_FX[X.uq].fw}); this.time.delayedCall(140,()=>hit(e)); })); }
   supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
-  damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
+  damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;const _rawAmt=this._rawPctHit?amount:null;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
     if((e.isBoss||e.isMini)&&(e._phaseGateLocked||(e._phaseInvuln||0)>0)){
       const now=this.elapsed||0;if(now>=(e._phaseImmunePopAt||0)){e._phaseImmunePopAt=now+0.38;this.popDmg('Invincible',x,y,false);}return;
@@ -2294,8 +2294,8 @@
     const CP=this._cpas; if(CP&&CP.id==='sesame'&&this._sesMirrors&&this._sesMirrors.length)amount*=1+0.06*Math.min(3,this._sesMirrors.length)*CP.s;   // v7.9.40 Oath Focus = +6%/กระจก
     if(!this._infTick&&!e.isDummy){ const P=this.player; if(P.gearStillDmg&&P.body&&P.body.velocity.length()<25)amount*=1+P.gearStillDmg; if(P.gearOpener&&e.hp>=e.maxhp)amount*=1+P.gearOpener; }   // 🪞 Oath Focus
     if(!e.isDummy&&this.player.forgeMods)amount=forgeDamage(this,e,amount);
-    let crit=false; if(this._supHitAmt!=null)amount=this._supHitAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1);   /* v8.3.115 ตัวรองตี: ดาเมจคิดไว้แล้ว ไม่คูณซ้ำ ไม่คริ */ else if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
-    if(this.character==='yuzu'&&this._yzForceCrit===e&&!crit){amount*=(this.player.critMul||1.55);crit=true;Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
+    let crit=false; if(this._supHitAmt!=null)amount=this._supHitAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1);   /* v8.3.115 ตัวรองตี: ดาเมจคิดไว้แล้ว ไม่คูณซ้ำ ไม่คริ */ else if(_rawAmt!=null)amount=_rawAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1); else if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
+    if(this._supHitAmt==null&&_rawAmt==null&&this.character==='yuzu'&&this._yzForceCrit===e&&!crit){amount*=(this.player.critMul||1.55);crit=true;Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(crit&&CP&&CP.id==='momo'&&(this.elapsed||0)>=(CP.cd||0)){ CP.cd=(this.elapsed||0)+0.35; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+Math.max(1,p.maxhp*0.006*CP.s)); }   // 🍓 Lucky Seeds
     if(crit&&RL&&(RL.splinter||RL.leech))this.relicOnCrit(e,amount,x,y);
     if(crit&&!this.taroIsSecondary?.()&&this.player.gearCritArc&&!this._gmTick&&!this._infTick&&!e.isDummy)this.gearCritArc(e,amount);
@@ -2310,7 +2310,7 @@
     }else if(e.isMini&&!e.phase2)gate=0.50;
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
-    if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount);   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
+    this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
     this.mxDeal?.(e,amount,crit);e.hp-=amount;if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
     if(e.hp>0&&Math.random()<0.24)this.c3BossPose(e,5,240);
     if(RL&&RL.chill&&e.hp>0&&(this.elapsed||0)>=(this._coldSnapAt||0)){ this._coldSnapAt=(this.elapsed||0)+6; this.relicColdSnap(e); }
