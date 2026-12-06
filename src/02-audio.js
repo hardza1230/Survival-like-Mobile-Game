@@ -23,7 +23,7 @@ const Sfx = {
   },
   _ok(key,gap){ const t=(this.ctx?this.ctx.currentTime:0); if((this._last[key]||-9)+gap>t)return false; this._last[key]=t; return true; },
   /* v8.2.85 A21: สุ่มเสียงแบบต่าง ๆ ของ family เดียวกัน ไม่ซ้ำติดกัน · เฉพาะไฟล์ที่โหลดแล้ว (ไม่มี = ใช้เสียงเดิม) */
-  a21Pick(fam){ const n=typeof A21_FAMS!=='undefined'&&A21_FAMS[fam];if(!n)return null;const c=window.__g?.cache?.audio;if(!c)return null;const L=this._a21Last||(this._a21Last={}),ok=[];for(let i=1;i<=n;i++){const k='sfx_a21_'+fam+'_'+i;if(c.exists(k)&&(k!==L[fam]||n===1))ok.push(k);}if(!ok.length)return null;const k=ok[Math.floor(Math.random()*ok.length)];L[fam]=k;return k; },
+  a21Pick(fam){ const n=typeof A21_FAMS!=='undefined'&&A21_FAMS[fam];if(!n)return null;const c=window.__g?.cache?.audio;if(!c)return null;const L=this._a21Last||(this._a21Last={}),ok=[];const pre=(typeof A21_PRE!=='undefined'&&A21_PRE[fam])||'sfx_a21_';for(let i=1;i<=n;i++){const k=pre+fam+'_'+i;if(c.exists(k)&&(k!==L[fam]||n===1))ok.push(k);}if(!ok.length)return null;const k=ok[Math.floor(Math.random()*ok.length)];L[fam]=k;return k; },
   a21(fam,vol=.3,gap=.08){ if(this.muted||this.sv<=0)return true;const k=this.a21Pick(fam);if(!k)return false;if(!this._ok('a21_'+fam.replace(/_\w+$/,''),gap))return true;return this.playFile(k,vol,1); },
   a23(family,vol=.25,gap=.4){
     if(this.muted||this.sv<=0)return true;
@@ -35,7 +35,7 @@ const Sfx = {
   NO_PITCH_RE:/(levelup|legend|victory|defeat|clear|unlock|reveal|ready|_win|fanfare|chime|bell|stinger|jingle|chest|reward|_end$|cine_|pick_|garden_|sup_call|side_ping|side_found|card_start|card_danger|ui_|menu|^vo_)/,
   noPitch(key){ return this.NO_PITCH_RE.test(key||''); },
   playFile(key, vol=0.5, rate){
-    if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_ricochet':null)):null; if(fam){ const v=this.a21Pick(fam); if(v){ key=v; rate=1; } } }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
+    if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_shot':null)):null; if(fam){ const v=this.a21Pick(fam)||(fam==='momo_shot'?this.a21Pick('momo_ricochet'):null); if(v){ key=v; rate=1; } }   /* v8.3.102 Strawberry ยิง = A31 (ยังไม่โหลด = A21 เดิม) */ }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
     try{const g=window.__g; if(g&&g.cache&&g.cache.audio&&g.cache.audio.exists(key)){
       const now=performance.now(); this._live=this._live.filter(x=>x.end>now);
       const uq=key.startsWith('sfx_uq_')||key.startsWith('sfx_punch')||key.startsWith('sfx_cocoa_');   /* v7.6.3 หมัด Cocoa ถี่สุด เคยโดนเพดานรวมตัดเงียบตอนชุลมุน */ if((!uq&&this._live.length>=10)||this._live.filter(x=>x.k===key).length>=3)return true;   // v6.82.1 Unique ไม่โดนตัดจากเพดานเสียงรวม   // จำกัดเสียงซ้อน กันเสียงแตกตอนมอนตายเป็นฝูง (true = ไม่ fallback ไป synth)
@@ -117,7 +117,7 @@ const Sfx = {
   zap(){if(this._ok('zap',0.18)){if(!this.playFile('sfx_donut',0.28))this.tone(1250,0.07,'triangle',0.055,540);}},
   boom(){if(this._ok('boom',0.24)){if(!this.playFile('sfx_ult_bomb',0.32))this.tone(150,0.18,'sine',0.08,65);}},
   frost(){if(this._ok('frost',0.24)){if(!this.playFile('sfx_frost',0.34))this.seq([1050,1450],'sine',0.055,0.06);}},
-  levelup(){if(!this._ok('levelup',1.2))return;this.duckBgm(650,0.45);if(!this.playFile('sfx_levelup',0.46,1))this.seq([523,659,784,1047],'triangle',0.12,0.1);},
+  levelup(){if(!this._ok('levelup',1.2))return;this.duckBgm(650,0.45);this._lvAlt=!this._lvAlt;if(!this.playFile(this._lvAlt?'sfx_a31_levelup':'sfx_a31_levelup_alt',0.46,1)&&!this.playFile('sfx_levelup',0.46,1))this.seq([523,659,784,1047],'triangle',0.12,0.1);},
   chest(){if(!this._ok('chest',0.7))return;this.duckBgm(700,0.42);if(!this.playFile('sfx_chest',0.48))this.seq([587,740,880,1175],'triangle',0.12,0.09);},
   // A tap chooses one semantic cue; callback clicks cannot duplicate it.
   uiAction(kind,fn){

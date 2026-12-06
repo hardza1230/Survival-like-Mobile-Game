@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.101';
+const GAME_VERSION = '8.3.102';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -304,6 +304,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.102',date:'2026-12-06',title:'New Strawberry shot, bounce and cute level-up sounds',items:['Strawberry has new softer shot and bounce sounds.','Level-up now plays a cute music-box chime with two variations.']},
   {v:'8.3.101',date:'2026-12-05',title:'Elite affixes: 8 kinds of special elites',items:['Elites from Chapter 3 and in Delve can carry special traits: Swift, Armored, Volatile, Vampiric, Splitter, Frost, Warden or Toxic.','Elites with traits show their name above the head and give more EXP and loot.']},
   {v:'8.3.100',date:'2026-12-05',title:'Fresh-play fixes: stuck Next, story skip, hero reveal, boss music',items:['Fixed the Next button not working when Ruby asks about notifications while an update notice is open.','Story pages no longer skip all at once when you tap quickly.','Your first hero now appears with real art after you pick them.','Daily Quests and Achievements now open right after stage C1-1.','Boss music sounds clearer.']},
   {v:'8.3.99',date:'2026-12-05',title:'Game feel: Unique nudge and punch, clearer boss warnings',items:['Your Unique now pulses when it has been ready for a while and hits with a stronger impact.','Story boss warning circles and charge lanes are clearer and give you a little more time to dodge.']},
@@ -2007,7 +2008,7 @@ const Sfx = {
   },
   _ok(key,gap){ const t=(this.ctx?this.ctx.currentTime:0); if((this._last[key]||-9)+gap>t)return false; this._last[key]=t; return true; },
   /* v8.2.85 A21: สุ่มเสียงแบบต่าง ๆ ของ family เดียวกัน ไม่ซ้ำติดกัน · เฉพาะไฟล์ที่โหลดแล้ว (ไม่มี = ใช้เสียงเดิม) */
-  a21Pick(fam){ const n=typeof A21_FAMS!=='undefined'&&A21_FAMS[fam];if(!n)return null;const c=window.__g?.cache?.audio;if(!c)return null;const L=this._a21Last||(this._a21Last={}),ok=[];for(let i=1;i<=n;i++){const k='sfx_a21_'+fam+'_'+i;if(c.exists(k)&&(k!==L[fam]||n===1))ok.push(k);}if(!ok.length)return null;const k=ok[Math.floor(Math.random()*ok.length)];L[fam]=k;return k; },
+  a21Pick(fam){ const n=typeof A21_FAMS!=='undefined'&&A21_FAMS[fam];if(!n)return null;const c=window.__g?.cache?.audio;if(!c)return null;const L=this._a21Last||(this._a21Last={}),ok=[];const pre=(typeof A21_PRE!=='undefined'&&A21_PRE[fam])||'sfx_a21_';for(let i=1;i<=n;i++){const k=pre+fam+'_'+i;if(c.exists(k)&&(k!==L[fam]||n===1))ok.push(k);}if(!ok.length)return null;const k=ok[Math.floor(Math.random()*ok.length)];L[fam]=k;return k; },
   a21(fam,vol=.3,gap=.08){ if(this.muted||this.sv<=0)return true;const k=this.a21Pick(fam);if(!k)return false;if(!this._ok('a21_'+fam.replace(/_\w+$/,''),gap))return true;return this.playFile(k,vol,1); },
   a23(family,vol=.25,gap=.4){
     if(this.muted||this.sv<=0)return true;
@@ -2019,7 +2020,7 @@ const Sfx = {
   NO_PITCH_RE:/(levelup|legend|victory|defeat|clear|unlock|reveal|ready|_win|fanfare|chime|bell|stinger|jingle|chest|reward|_end$|cine_|pick_|garden_|sup_call|side_ping|side_found|card_start|card_danger|ui_|menu|^vo_)/,
   noPitch(key){ return this.NO_PITCH_RE.test(key||''); },
   playFile(key, vol=0.5, rate){
-    if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_ricochet':null)):null; if(fam){ const v=this.a21Pick(fam); if(v){ key=v; rate=1; } } }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
+    if(this.muted||this.sv<=0)return false; { const fam=typeof A21_REF!=='undefined'?(A21_REF[key]||(key==='sfx_shoot'&&this.hero==='momo'?'momo_shot':null)):null; if(fam){ const v=this.a21Pick(fam)||(fam==='momo_shot'?this.a21Pick('momo_ricochet'):null); if(v){ key=v; rate=1; } }   /* v8.3.102 Strawberry ยิง = A31 (ยังไม่โหลด = A21 เดิม) */ }if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying)vol*=.7;
     try{const g=window.__g; if(g&&g.cache&&g.cache.audio&&g.cache.audio.exists(key)){
       const now=performance.now(); this._live=this._live.filter(x=>x.end>now);
       const uq=key.startsWith('sfx_uq_')||key.startsWith('sfx_punch')||key.startsWith('sfx_cocoa_');   /* v7.6.3 หมัด Cocoa ถี่สุด เคยโดนเพดานรวมตัดเงียบตอนชุลมุน */ if((!uq&&this._live.length>=10)||this._live.filter(x=>x.k===key).length>=3)return true;   // v6.82.1 Unique ไม่โดนตัดจากเพดานเสียงรวม   // จำกัดเสียงซ้อน กันเสียงแตกตอนมอนตายเป็นฝูง (true = ไม่ fallback ไป synth)
@@ -2101,7 +2102,7 @@ const Sfx = {
   zap(){if(this._ok('zap',0.18)){if(!this.playFile('sfx_donut',0.28))this.tone(1250,0.07,'triangle',0.055,540);}},
   boom(){if(this._ok('boom',0.24)){if(!this.playFile('sfx_ult_bomb',0.32))this.tone(150,0.18,'sine',0.08,65);}},
   frost(){if(this._ok('frost',0.24)){if(!this.playFile('sfx_frost',0.34))this.seq([1050,1450],'sine',0.055,0.06);}},
-  levelup(){if(!this._ok('levelup',1.2))return;this.duckBgm(650,0.45);if(!this.playFile('sfx_levelup',0.46,1))this.seq([523,659,784,1047],'triangle',0.12,0.1);},
+  levelup(){if(!this._ok('levelup',1.2))return;this.duckBgm(650,0.45);this._lvAlt=!this._lvAlt;if(!this.playFile(this._lvAlt?'sfx_a31_levelup':'sfx_a31_levelup_alt',0.46,1)&&!this.playFile('sfx_levelup',0.46,1))this.seq([523,659,784,1047],'triangle',0.12,0.1);},
   chest(){if(!this._ok('chest',0.7))return;this.duckBgm(700,0.42);if(!this.playFile('sfx_chest',0.48))this.seq([587,740,880,1175],'triangle',0.12,0.09);},
   // A tap chooses one semantic cue; callback clicks cannot duplicate it.
   uiAction(kind,fn){
@@ -5158,6 +5159,14 @@ const ASSET_AUDIO = {
   sfx_a21_momo_ricochet_1: 'assets/audio/sfx/a21/sfx_a21_momo_ricochet_1.mp3',
   sfx_a21_momo_ricochet_2: 'assets/audio/sfx/a21/sfx_a21_momo_ricochet_2.mp3',
   sfx_a21_momo_ricochet_3: 'assets/audio/sfx/a21/sfx_a21_momo_ricochet_3.mp3',
+  // v8.3.102 เสียง A31 (ElevenLabs ผ่าน API · เจ้าของเลือก take 6 ธ.ค.): Strawberry ยิง 3 + เด้ง 2 · เลเวลอัปน่ารัก 2 · โหลดตอนเข้าด่าน
+  sfx_a31_momo_shot_1: 'assets/audio/sfx/a31/sfx_a31_momo_shot_1.mp3',
+  sfx_a31_momo_shot_2: 'assets/audio/sfx/a31/sfx_a31_momo_shot_2.mp3',
+  sfx_a31_momo_shot_3: 'assets/audio/sfx/a31/sfx_a31_momo_shot_3.mp3',
+  sfx_a31_momo_hit_1: 'assets/audio/sfx/a31/sfx_a31_momo_hit_1.mp3',
+  sfx_a31_momo_hit_2: 'assets/audio/sfx/a31/sfx_a31_momo_hit_2.mp3',
+  sfx_a31_levelup: 'assets/audio/sfx/a31/sfx_a31_levelup.mp3',
+  sfx_a31_levelup_alt: 'assets/audio/sfx/a31/sfx_a31_levelup_alt.mp3',
   sfx_a21_momo_sniper_1: 'assets/audio/sfx/a21/sfx_a21_momo_sniper_1.mp3',
   sfx_a21_momo_sniper_2: 'assets/audio/sfx/a21/sfx_a21_momo_sniper_2.mp3',
   sfx_a21_momo_sniper_3: 'assets/audio/sfx/a21/sfx_a21_momo_sniper_3.mp3',
@@ -10587,9 +10596,10 @@ function missionSeenMap(){ const d=(typeof Save!=='undefined'&&Save.data)||{},o=
 const MISSION_REWARDS={fill:['transmute',1],survive:['transmute',1],hunt:['gear',1],purge:['transmute',1],capture:['transmute',2],cleanAir:['transmute',1],defendNectar:['transmute',2],seasonCycle:['starsugar',1],breakRoots:['recipeink',1],seedRift:['transmute',3],shakeTrees:['transmute',2],mirrorPath:['recipeink',1],vaultAltar:['gear',1],lastLight:['transmute',2],ultimatum:['starsugar',1],frozenPantry:['transmute',3],hungersMouth:['starsugar',1],creepingRoots:['transmute',2],hungerHerald:['recipeink',1],grandmasPot:['recipeink',2],grandmasGolem:['gear',1],hungerSiege:['starsugar',1],hungerDomain:['starsugar',2]};
 /* v8.2.27 ความยากของภารกิจไว้เรียงเวฟ ง่าย→ยาก (1 ทั่วไป · 2 ภารกิจประจำด่าน · 3 ภารกิจใหญ่) */
 /* v8.2.28 SCAMPER รอบ 2 */
-const A21_FAMS={"momo_ricochet":3,"momo_sniper":3,"momo_shotgun":3,"mint_needle":3,"mint_shard":3,"cocoa_firefist":3,"cocoa_finisher":3,"cocoa_rocket":3,"cocoa_titan":3,"taro_arc":3,"taro_spark":3,"sesame_flare":3,"lime_arrow":3,"pomelo_punch":3,"bloodorange_spell":3,"hit_mochi":4,"hit_armor":4,"hit_ice":4,"hit_plant":4,"hit_crystal":4,"critical":4};   /* v8.2.85 เสียงโจมตี/ตีโดนแบบสุ่ม (A21) */
+const A21_FAMS={"momo_shot":3,"momo_hit":2,"momo_ricochet":3,"momo_sniper":3,"momo_shotgun":3,"mint_needle":3,"mint_shard":3,"cocoa_firefist":3,"cocoa_finisher":3,"cocoa_rocket":3,"cocoa_titan":3,"taro_arc":3,"taro_spark":3,"sesame_flare":3,"lime_arrow":3,"pomelo_punch":3,"bloodorange_spell":3,"hit_mochi":4,"hit_armor":4,"hit_ice":4,"hit_plant":4,"hit_crystal":4,"critical":4};   /* v8.2.85 เสียงโจมตี/ตีโดนแบบสุ่ม (A21) */
 const A21_REF={sfx_strawberry_sniper_shot:'momo_sniper',sfx_shotgun:'momo_shotgun',sfx_mint_lance_launch:'mint_needle',sfx_mint_barrage_volley:'mint_shard',sfx_cocoa_fire_fist:'cocoa_firefist',sfx_cocoa_fire_finisher:'cocoa_finisher',sfx_cocoa_rocket_launch:'cocoa_rocket',sfx_cocoa_titan_slam:'cocoa_titan',sfx_taro_chain:'taro_arc',sfx_yz_arrow:'lime_arrow',sfx_yz_bite:'pomelo_punch',sfx_yz_orb:'bloodorange_spell'};
-const A21_HERO={momo:['momo_ricochet','momo_sniper','momo_shotgun'],mint:['mint_needle','mint_shard'],cocoa:['cocoa_firefist','cocoa_finisher','cocoa_rocket','cocoa_titan'],taro:['taro_arc','taro_spark'],sesame:['sesame_flare'],yuzu:['lime_arrow','pomelo_punch','bloodorange_spell']};
+const A21_PRE={momo_shot:'sfx_a31_',momo_hit:'sfx_a31_'};   /* v8.3.102 A31 ใช้ระบบสุ่มเดียวกับ A21 แต่คีย์ขึ้นต้น sfx_a31_ */
+const A21_HERO={momo:['momo_shot','momo_hit','momo_ricochet','momo_sniper','momo_shotgun'],mint:['mint_needle','mint_shard'],cocoa:['cocoa_firefist','cocoa_finisher','cocoa_rocket','cocoa_titan'],taro:['taro_arc','taro_spark'],sesame:['sesame_flare'],yuzu:['lime_arrow','pomelo_punch','bloodorange_spell']};
 const SR_EVENT_WARN=1.5,SR_EVENT_ON=true,SR_EVENT_FROM=5,SR_EVENT_HOME=10,SR_EVENT_CHANCE=[.15,.35],SR_EVENT_AT=[8,20],SR_EVENT_DUR=20,SR_EVENT_PULL=35,SR_EVENT_GAP=1.6,SR_EVENT_SPILL=2;   /* v8.2.83 Seed Rift = เหตุการณ์สุ่ม */
 const BOSS_TWIST_ON=true,BOSS_TWIST_AT=[.6,.3],BOSS_TWIST_DUR=15,BOSS_TWIST_RATE={roots:1.4,seeds:1.5,fruit:1.3},BOSS_SEED_HATCH=3,BOSS_DARK_SPD=1.3,BOSS_SHADOWS=3,BOSS_TWIST_SUGAR=[4,.8],BOSS_TWIST_BOX=true;   /* v8.2.83 ลูกเล่นบอส (แทนภารกิจบอส) */
 const BOSS_TWIST={5:['roots','fruit'],6:['seeds','dark'],7:['fruit','roots'],8:['dark','seeds'],9:['roots','shadows'],10:['seeds','fruit'],11:['dark','roots'],12:['shadows','seeds'],13:['fruit','dark'],14:['roots','shadows']};
@@ -16696,7 +16706,7 @@ class Game extends Phaser.Scene {
     if((this.character||Save.data.character)==='taro')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a26_')));   /* v8.3.59 A26 */
     keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a20_')||k.startsWith('sfx_a25_card_')||(idx<5&&k.startsWith('sfx_a25_side_'))));   /* v8.3.58 เสียงการ์ด A25 โหลดก่อนเข้าด่าน (เดิมรอ loader เบื้องหลัง = ด่านแรกได้เสียงเก่า) */ { const su=Save.supportHero?.(this.character||Save.data.character); if(su)keys.push('sfx_a25_sup_call','sfx_a25_sup_'+su,'vo_a25_sup_'+su,...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a28_sup_'))); } keys.push('sfx_a28_wheel_tick','sfx_a28_wheel_roll','sfx_a28_wheel_win','sfx_a28_escort_strike');   /* v8.3.65 A28 */
     if(idx>=5)keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a22_')));
-    { const hc=this.character||Save.data.character||'momo',fs=[...((typeof A21_HERO!=='undefined'&&A21_HERO[hc])||[]),'hit_mochi','hit_armor','hit_ice','hit_plant','hit_crystal','critical']; keys.push(...Object.keys(ASSET_AUDIO).filter(k=>fs.some(f=>k.startsWith('sfx_a21_'+f+'_')))); if(typeof Sfx!=='undefined')Sfx.hero=hc; }   /* v8.2.85 A21 เฉพาะฮีโร่ที่เล่น + เสียงตีโดน (~150 KB) */   /* v8.2.84 A20 ม่านเข้าด่าน (~70 KB) */   // v6.92 คืนแรมเพลงด่านอื่น   // เข้าเกมทันทีเมื่อเพลงด่านพร้อม
+    { const hc=this.character||Save.data.character||'momo',fs=[...((typeof A21_HERO!=='undefined'&&A21_HERO[hc])||[]),'hit_mochi','hit_armor','hit_ice','hit_plant','hit_crystal','critical']; keys.push(...Object.keys(ASSET_AUDIO).filter(k=>fs.some(f=>k.startsWith(((typeof A21_PRE!=='undefined'&&A21_PRE[f])||'sfx_a21_')+f+'_'))),'sfx_a31_levelup','sfx_a31_levelup_alt'); if(typeof Sfx!=='undefined')Sfx.hero=hc; }   /* v8.2.85 A21 เฉพาะฮีโร่ที่เล่น + เสียงตีโดน (~150 KB) */   /* v8.2.84 A20 ม่านเข้าด่าน (~70 KB) */   // v6.92 คืนแรมเพลงด่านอื่น   // เข้าเกมทันทีเมื่อเพลงด่านพร้อม
     if(typeof a23StageKeys==='function'){
       const selected=a23StageKeys(idx),keep=new Set(selected);Sfx.eventLoopStop?.();
       for(const k of Object.keys(ASSET_AUDIO))if(k.startsWith('sfx_a23_')&&!keep.has(k))this.cache.audio.remove(k);
@@ -25078,7 +25088,7 @@ class Game extends Phaser.Scene {
     if(b.seedPop>0)this.berrySplash(x,y,b.dmg*(.25+.12*b.seedPop),46+14*b.seedPop,e,m);
     if(m.path==='sniper'){if(m.visited.size>=m.pierces)this.killBullet(b);return;}
     let t=null,bd=(360*(b.seekMul||1))**2;this.enemies.children.iterate(o=>{if(!o?.active||m.visited.get(o)===(o._glacierLifeToken||0)||o._phaseGateLocked||(o._phaseInvuln||0)>0)return;const dd=(o.x-b.x)**2+(o.y-b.y)**2;if(dd<bd){bd=dd;t=o;}});
-    if(b.bounce>0&&t){this.bpFx?.('bpx_momo_bounce',x,y,80);this.ricochetLink?.(x,y,t.x,t.y);b.bounce--;b._bounced=true;m.legs++;Sfx.bp?.('strawberry_ricochet_bounce',.36,.07,0.95+Math.min(.3,.04*m.legs));b.dmg=m.base*Math.min(2.2,1+(b.bounceGain||0)*m.legs);this.ptOnBounce(b,e);b.life=Math.max(b.life,.35);const a=Math.atan2(t.y-b.y,t.x-b.x);this.physics.velocityFromRotation(a,980,b.body.velocity);return;}
+    if(b.bounce>0&&t){this.bpFx?.('bpx_momo_bounce',x,y,80);this.ricochetLink?.(x,y,t.x,t.y);b.bounce--;b._bounced=true;m.legs++;(Sfx.a21?.('momo_hit',.3,.06)||Sfx.bp?.('strawberry_ricochet_bounce',.36,.07,0.95+Math.min(.3,.04*m.legs)));   /* v8.3.102 A31 เสียงเด้ง */b.dmg=m.base*Math.min(2.2,1+(b.bounceGain||0)*m.legs);this.ptOnBounce(b,e);b.life=Math.max(b.life,.35);const a=Math.atan2(t.y-b.y,t.x-b.x);this.physics.velocityFromRotation(a,980,b.body.velocity);return;}
     if(!t&&m.legs===0&&m.visited.size===1&&!b._split&&m.path==='ricochet'&&(e.isBoss||e.isMini)&&e.active&&!e._phaseGateLocked&&!(e._phaseInvuln>0))this.damage(e,m.base*Math.min(.8,.25+.04*(b.bounce||0)+.1*(m.basic.lv.s_return||0)),x,y);
     if(m.path==='ricochet'&&m.evolved){this.bpFx?.('bpx_momo_pinball',x,y,170);Sfx.bp?.('strawberry_pinball_final',.55,.12);this.berrySplash(x,y,b.dmg*.25,72,e,m);}
     // Returning seed keeps its combat value, but cannot hit a visited lifetime again.
@@ -25844,7 +25854,7 @@ class Game extends Phaser.Scene {
     if(bullet.seedPop>0){ const pr=bullet.seedPop,r=46+pr*14,pd=bullet.dmg*(0.25+pr*0.12); this.burst(bullet.x,bullet.y,0xff6b8a); this.enemies.children.iterate(o=>{ if(o&&o.active&&o!==enemy&&this.dist(o.x,o.y,bullet.x,bullet.y)<r)this.damage(o,pd,o.x,o.y); }); }   // Juicy Burst: เมล็ดแตกกระเซ็นโดนรอบข้าง
     if(bullet.firePool)this.cocoaPool(bullet.x,bullet.y,bullet.firePool,bullet.dmg*(bullet.firePoolT>1.5?.35:.2)*(1+.3*(this.basicAttack?.lv?.p_ember||0)+this.ptv('ffBurn')),bullet.firePoolT||1.2);
     if(bullet.explode){ if(bullet._bpBoom)this.bpFx?.(bullet._bpBoom,bullet.x,bullet.y,bullet.explode*2.4); if(bullet._uqRocket&&(this.time.now-(this._heatFxAt||0)>1500)){this._heatFxAt=this.time.now;this.fxHeatScreen?.();} if(bullet._uqRocket)Sfx.bp?.('uq_rocket_detonation',.6,.6)||Sfx.bp?.('cocoa_fire_explosion',.55,.09); else if(bullet._bpBoom==='bpx_cocoa_explode')Sfx.bp?.('cocoa_fire_explosion',.55,.09); this.explodeAt(bullet.x,bullet.y,bullet.explode,bullet.dmg*0.8);if(bullet.sticky)this.enemies.children.iterate(e=>{if(e&&e.active&&!e.isBoss&&!e.isMini&&this.dist(e.x,e.y,bullet.x,bullet.y)<bullet.explode)e.frozen=Math.max(e.frozen||0,0.45);});this.killBullet(bullet); return; }   // จรวดระเบิด AoE
-    if(bullet.bounce>0){ bullet.bounce--; bullet._bounced=true; if(bullet.bounceGain)bullet.dmg*=1+bullet.bounceGain; this.ptOnBounce(bullet,enemy);
+    if(bullet.bounce>0){ bullet.bounce--; bullet._bounced=true; if(this.character==='momo')Sfx.a21?.('momo_hit',.3,.06);   /* v8.3.102 A31 เสียงเด้ง (เว้น ≥60ms) */ if(bullet.bounceGain)bullet.dmg*=1+bullet.bounceGain; this.ptOnBounce(bullet,enemy);
       let nb=null,nd=(360*(bullet.seekMul||1))**2;
       this.enemies.children.iterate(o=>{ if(o&&o.active&&o!==enemy){ const d=(o.x-bullet.x)**2+(o.y-bullet.y)**2; if(d<nd){nd=d;nb=o;} } });
       if(nb&&bullet.body){ const sp=bullet.body.velocity.length()||460, ang=Math.atan2(nb.y-bullet.y,nb.x-bullet.x);

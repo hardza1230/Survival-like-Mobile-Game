@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **6 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.101** · `game.js` ~29.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.102** · `game.js` ~29.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -28,6 +28,7 @@
 | ปิด/ซ่อน | หน้า Affix Forge เดิม (`GEAR_SIMPLE=true` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · ฉากช่วยฮีโร่แบบเก่า (`HERO_RESCUE_SCENES_ON=false` v8.3.42) · Kitchen (`KITCHEN_ON=false` v8.2.52) · Reward Inbox / Miners (`v8.2.54`) · Dig/Patrol · Overcharge · Midnight Kitchen Endless |
 | รายได้ | โฆษณา rewarded (AdMob + UMP · `ADS_TEST=true` ช่วงทดสอบ) · ห้ามขายพลัง · เงินจริงอนาคตซื้อ **🍭 Lollipops** ใช้ได้เฉพาะของแต่งตัวและ Pass · **🧶 Threads** ได้จากการเล่นเท่านั้น |
 | ความรู้สึกตอนเล่น | สกิล Unique พร้อมแล้ววงเรืองแสงชัดขึ้น · ปล่อยไว้ 10 วิ = ปุ่มเด้ง + เสียงเตือน (ไม่เกิน 1 ครั้ง/20 วิ) · กด Unique = หยุดภาพ 60ms + จอสั่นเบา + ซูมเข้า 6% ครึ่งวิ (ไม่เกิน 1 ครั้ง/3 วิ · ตั้งค่าลดเอฟเฟกต์ = ไม่ซูม) (`uniqueNudge` / `uniquePunch` · v8.3.99) |
+| เสียง Strawberry + เลเวลอัป (v8.3.102) | ใบ A31 สร้างผ่าน ElevenLabs API (key เก็บใน environment Default) · ยิง `momo_shot` 3 แบบแทน `momo_ricochet` (A21 เหลือเป็นสำรอง) · เด้ง `momo_hit` 2 แบบ (เว้น ≥ 60 ms) · เลเวลอัป `sfx_a31_levelup`/`_alt` สลับกัน (`Sfx.levelup`) · จบด่านใช้ `sfx_levelup` เดิม · คีย์ขึ้นต้น `sfx_a31_` ผ่าน `A21_PRE` · โหลดตอนเข้าด่าน · ไฟล์ SFX 64k mono `assets/audio/sfx/a31/` |
 | QA & ความลื่น | ปุ่มเร่งความเร็ว x1–x4 ในด่าน = เครื่องมือทดสอบ เห็นเฉพาะ GM (`speedBtnOn` · v8.3.98) · ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · Settings → 🔋 Frame Rate เลือก 30 FPS ประหยัดแบตได้ มีผลทันที (`FPS_CAP_SET` v8.3.97 · เกณฑ์ลดเอฟเฟกต์เทียบเพดาน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
 | เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 (แตะข้ามหน้าได้หลังค้าง 1.2 วิ `CINE_TAP_MIN_MS`) → เลือกฮีโร่แรก (หน้าเผยฮีโร่ใช้อาร์ตการ์ด) → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) + Rewards (Daily Quests · Achievements · ปฏิทินล็อกอิน · v8.3.100 เจ้าของ) · C1-2 Forge/Merge · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
 | Cloud | Cloud Save (Google sign-in · ตรวจเซฟชนกันข้ามเครื่อง) · Ranking ซ่อนไว้รอเซิร์ฟเวอร์ตรวจคะแนน |
