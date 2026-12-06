@@ -1,6 +1,16 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.100 — Fresh-play fixes: stuck Next, story skip, hero reveal, boss music
+# Latest delivery: v8.3.101 — Elite affixes: 8 kinds of special elites
+
+Owner chose "Elite มีคุณสมบัติ" with all 8 kinds (5 Dec, item #6 of the fresh-play batch).
+- **8 affixes** (`ELITE_AFFIXES`, numbers in `ELITE_AFX`, src/00): ⚡ Swift +40% speed · 🛡️ Armored takes −30% damage · 💥 Volatile explodes 0.8 s after death behind a warning ring (15% of the player's max HP) · 🩸 Vampiric heals 15% when it hits you · 🫧 Splitter splits into 2 small foes · 🧊 Frost aura (120 px) slows you 25% · 🔰 Warden gives nearby mobs a 20% shield every 6 s · ☠️ Toxic leaves poison pools.
+- **Where:** Story C3 25%, C4+ 40%, Delve 50% (depth 15+ gets 2 affixes). C1–C2 never (no extra load for new players). Only regular wave elites roll; special elites (Rare, Feast, Thief, objectives) stay as they were.
+- **Readable:** name tag above the head and a coloured ring under the body, drawn by code (no art needed). Tags clear when the elite dies, at run start and on returning to the menu.
+- **Harder = better reward:** +50% XP per affix and elite drop chance ×(1 + affixes).
+- Code: `eliteAffixRoll/Apply/Tick/Absorb/OnHit/Death` (src/28), hooks in `damage`, `touchEnemy`, `killEnemy`, `spawnElite`/`spawnEnemy` pool reset, player speed (`_afxSlowT`), `_delveRun.depth`.
+- Test: `tests/elite-affix-83101.test.cjs`.
+
+# Previous delivery: v8.3.100 — Fresh-play fixes: stuck Next, story skip, hero reveal, boss music
 
 Owner restarted the game (5 Dec) and reported 9 items. This release fixes 5, writes 1 audio order, answers 1; 2 wait for the owner.
 - **#8 Stuck "Next" after C1-2:** the "new app version" popup opened at the same time as Ruby's notification question. It took the tap zones but was hidden under Ruby, so Next did nothing. Now only one shows at a time: the APK popup waits while Ruby or the Login calendar is open (`showApkUpdate` busy check, `storeShowLoop`), Ruby waits while the APK popup is open (`rubyGuide`), the Login calendar waits too (`loginPopup`), and the notification question is not marked as asked while it waits (`lobbyNotifyAsk`).
@@ -12,11 +22,3 @@ Owner restarted the game (5 Dec) and reported 9 items. This release fixes 5, wri
 - **#4** Changing the Main hero already exists (Heroes → tap a hero → ★ Set as Main, v8.3.89).
 - Waiting for the owner: #5 (which moving circle) and #6 (which kind of extra monster mods).
 - Test: `tests/batch-83100.test.cjs`; `journey-8396` and `rewards-hub` updated for Rewards at C1-1.
-
-# Previous delivery: v8.3.99 — Game feel: Unique nudge and punch, clearer boss warnings
-
-Owner picked 3 game-feel items from the in-stage review (5 Dec). Real Story data: the Unique sat ready but unused ~108 s per cleared stage; bosses cause most deaths (C1-1 boss hits take up to ~45% HP).
-- **Unique ready:** brighter ready ring (3 px). After 10 s ready and unused, the button bounces, a ring bursts out and a soft cue plays; at most once per 20 s (`UQ_NUDGE_*`, `uniqueNudge`). Not in the tutorial or while paused.
-- **Unique cast punch:** every cast gets a 60 ms hit-stop, a light shake and a 6% zoom-in for ~0.35 s (`uniquePunch`, `_uqZoom` in `applyMainZoom`). At most once per 3 s; low VFX / reduced motion skips the zoom; the shake follows the Shake setting.
-- **Boss warnings (Story only):** AoE circles (`spawnHazard`) and charge lanes (`chargeTelegraph`) wait 0.2 s longer (`STORY_TELE_ADD_MS`, `teleMs`); Delve / Rift / Boss Rush / Pinnacle are unchanged. Circles are darker with a thicker rim; charge lanes start brighter. Boss HP and damage are unchanged.
-- Test: `tests/feel-8399.test.cjs`.

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **5 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.100** · `game.js` ~28.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **6 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.101** · `game.js` ~29.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -19,6 +19,7 @@
 | Endgame | Mochi Delve (Recipe Maps · ความดุบอสไต่ตามความลึก `DELVE_AGGRO_STEP`) · Rift · Pinnacle · ห้อง Trial/Siege/Domain · Boss Rush ซ่อน |
 | Delve สนุกเท่า Story (v8.3.81) | Situation ตามหลอด Hunger (`DELVE_SIT_AT` 20/45/70% · Floor 10+ Mythic ×2) · Boss Twist (ชั้นตื้นยืมชุด Ch2) · Gold Wave 5%/node · Streak `delveStreak` +15%/ขั้น สูงสุด 5 (Sugar · โอกาส Glaze/Icing · เลื่อนเกรด Gear · ตาย/ออกกลางทาง = 0) · Risk `DELVE_RISKS` (Frenzy มอน +25% เร็ว → Sugar/Glaze +30% · Twin Elites → Epic/Legend +40% · Glass Cannon HP −25% ดาเมจ +20% → Thread/EXP +35%) · Shrine `DELVE_SHRINE` เลือก 1 ใน 3 ต่อ node (ตัวช่วย CD −40% · ศัตรูตายระเบิด · ระยะ +45% วิ่ง +20%) · node พิเศษ Glaze Vein (มอน HP +30% · 💎×2 👑×1) / Boss Gauntlet (ไม่มีฝูง · แชมป์ 3 ตัว · Rare+Epic) / Deep Delirium (ภารกิจหมอกวนทั้ง node) / Golden Vault (หายาก · Piñata/Caravan · Sugar 150+20×ชั้น + Gear 3) · Pinnacle Guardian ทุก 5 ชั้น (อาร์ต Pinnacle · HP ×1.8 · 👑×1 + Epic/Legend · เหรียญ 🏅 ครั้งแรก) |
 | เล่นซ้ำ Story (v8.3.82) | ด่าน C1–C3 ที่เคลียร์แล้วเล่นเหมือนครั้งแรก (`storyReplayContinuous` · `_storyReplay`) · ภารกิจรองฉบับเต็ม · อีเวนต์สุ่ม Treasure/Shrine/Rare Elite/Merchant ทุก 60–90 วิ · Run Trait คงเดิม · รางวัลตามเวฟเท่าครั้งแรก · หลอด `REPLAY_GOAL`/Bounty เลิกใช้ใน Story |
+| Elite มีคุณสมบัติ (v8.3.101) | Elite สุ่มได้ 1 จาก 8 แบบ (`ELITE_AFFIXES` src/00): ⚡Swift เร็ว +40% · 🛡️Armored รับดาเมจ −30% · 💥Volatile ตายแล้วระเบิดหลังวงเตือน 0.8 วิ (15% เลือดผู้เล่น) · 🩸Vampiric ตีโดนแล้วฮีล 15% · 🫧Splitter ตายแตก 2 ตัว · 🧊Frost ออร่า 120 px ทำผู้เล่นช้า 25% · 🔰Warden โล่ 20% ให้มอนรอบตัวทุก 6 วิ · ☠️Toxic ทิ้งแอ่งพิษ · โอกาส Story C3 25% · C4+ 40% · Delve 50% (ชั้น 15+ ได้ 2 แบบ) · C1–C2 ไม่มี · ป้ายชื่อบนหัว + วงสีใต้ตัววาดด้วยโค้ด · รางวัล XP +50%/คุณสมบัติ และโอกาสดรอป ×(1+จำนวน) · ค่าใน `ELITE_AFX` |
 | Combat Situations กองเดียว (v8.3.83) | 46 ใบใน `SIT_POOL` · เทียร์ Common/Rare/Epic/Legend/Mythic น้ำหนัก `SIT_RARITY_WEIGHT` 60/25/10/4/1 · Sugar โบนัส 0/12/22/40/60 · XP ×1/1.25/1.5/2/2.5 · C1 Epic+ ×`SIT_C1_HIGH_MUL` 0.5 · ท่าประจำด่าน `SIT_STAGE_THEME` ×2 · แจ็กพอต: Epic = ของ Rare เดิม, Legend/Mythic = ของ Mythic เดิม · กรอบการ์ดพรีวิวใช้สีเทียร์ (วาดด้วยโค้ด) |
 | ฉากหลังชนะบอส (v8.3.84 · อาร์ต v8.3.87) | `bossCutscene61`: Fall `cs106_bNN_fall` ใบ 106 ไม่มีมงกุฎ (ไม่มีไฟล์ → `cs61_bNN_fall` + `BOSS_FALL_TINT`) · ช็อตสุดท้าย `cs106_chN_sprout` → `cs_boss_NN_memory` อดีต → release (`cs61_bNN_freed` · บอส `BOSS_HUNGER_ROOT` [4,5,9] ไม่มีรูปจริง + `BOSS_ROOT_LINE`) → onward + `BOSS_SPROUT_LINE` · บอส 15 = 2 ช็อต → s16 · อาร์ต 106 ส่งครบ 19 ไฟล์ · รอผูก |
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |

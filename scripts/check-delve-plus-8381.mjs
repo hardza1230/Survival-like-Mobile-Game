@@ -29,7 +29,7 @@ assert(s23.includes("goldWaveRoll(w){ if(this.recipeMode&&this._amapNode&&!this.
 assert(s23.includes("(this.recipeMode&&(!this._amapNode||this._pinnacleRun))"),'boss twists on in Delve');
 assert(s24.includes('if(d.delve){ this.delveSitSchedule(d); return; }'),'situations on Hunger thresholds');
 assert(s24.includes('if(this._v83Run||this._c1Combat?.delve)this.tickChapterCombat(dt);'),'tick in Delve');
-assert(s24.includes("if(this._delveRun?.twin)this.spawnElite();"),'twin elites');
+assert(s24.includes("if(this._delveRun?.twin)this.eliteAffixRoll?.(this.spawnElite());"),'twin elites (v8.3.101 affix roll)');
 assert(s24.includes('if(this.delveGuardianBoss?.(b))return;')&&s29.includes('delveGuardianBoss(b){')&&s29.includes("b.setTexture('boss_pinnacle',0)"),'guardian uses Pinnacle art');
 assert(s29.includes("SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)"),'overdrive -40%');
 assert(s29.includes('if(this.recipeMode)this.delveRunFail?.();'),'death resets streak');

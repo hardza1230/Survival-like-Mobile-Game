@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **5 ธันวาคม 2026 · โค้ดเกม v8.3.100** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **6 ธันวาคม 2026 · โค้ดเกม v8.3.101** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -16,6 +16,7 @@
 - **Endgame:** Mochi Delve (Recipe Maps · บอสดุขึ้นตามความลึก) · Rift · Pinnacle Boss · ยิ่งลึกยิ่งยาก ยิ่งได้ของดี (Boss Rush ซ่อนไว้)
   - **Delve v8.3.81:** Combat Situation ตามหลอด Hunger 20/45/70% (Floor 10+ Mythic ×2) · Boss Twist · Gold Wave 5%/node · 🔥 Streak เคลียร์ติดกัน +15%/ขั้น สูงสุด 5 (ตาย/ออก = 0) · Risk 💨 Frenzy / 👥 Twin Elites / 💔 Glass Cannon · ⛩️ Shrine เลือก 1 ใน 3 ทุก node · node พิเศษ 🔷 Glaze Vein / ⚔️ Boss Gauntlet / 🌫️ Deep Delirium / 🎰 Golden Vault · ✦ Pinnacle Guardian ทุก 5 ชั้น + เหรียญ 🏅
   - **เล่นซ้ำ Story v8.3.82:** ด่านที่เคลียร์แล้ว (C1–C3) เล่นแบบเดียวกับครั้งแรก (Combat Director + Situations + ภารกิจรอง + บอส · รางวัลตามเวฟเท่าครั้งแรก) · ภารกิจรองเป็นฉบับเต็ม (ไม่หาร 2) · อีเวนต์สุ่มทุก 60–90 วิ (`REPLAY_EV_MIN/MAX`) · ข้ามฉากเล่าเรื่องก่อนบอส · เลิกหลอด Stage progress + Bounty (เหลือเฉพาะ `?combat83=0`)
+  - **Elite มีคุณสมบัติ v8.3.101:** 8 แบบ (Swift · Armored · Volatile · Vampiric · Splitter · Frost · Warden · Toxic) · Story C3 25% / C4+ 40% / Delve 50% (ชั้น 15+ ได้ 2) · C1–C2 ไม่มี · ป้ายชื่อ + วงสีวาดด้วยโค้ด · XP +50% ต่อคุณสมบัติ + ดรอปมากขึ้น
   - **Combat Situations v8.3.83:** ยุบกองประจำด่าน 60 อันเป็นการ์ดละท่า 16 ใบ รวม `SIT_POOL` 46 ใบ (Common 24 · Rare 12 · Epic 5 · Legend 3 · Mythic 2) · ทุกใบสุ่มได้ทุกด่าน (เลิก `minStage` · Root Lure เฉพาะด่านที่มีหิน) · C1 เทียร์ Epic ขึ้นไป ×0.5 · ท่าประจำด่าน (`SIT_STAGE_THEME`) ×2 · C1-1 เวฟแรกล็อก Ambush · Delve Floor 10+ Legend/Mythic ×2
   - **ฉากหลังชนะบอส v8.3.84 (อาร์ตใบ 106 v8.3.87: Fall ไม่มีมงกุฎ + ภาพหน่องอก):** เรียงใหม่ตาม STORY_CANON: Fall 1 ช็อต (หรี่สีชั่วคราว) → อดีต → คำสุดท้าย (บอสสายราก Hunger C1-5/C2-1/C2-5 = "รากเหี่ยว รสไหลกลับ" ไม่ใช่ปลดปล่อย) → 🌱 รสคืนเมล็ดหัวใจ แตกหน่อ · C3-5 เหลือ 2 ช็อตแล้วต่อคอมิกตอนจบ · ใบ 106 ส่งอาร์ตครบ 19 ไฟล์ · รอผูก
   - **แจ้งเตือน + Daily Streak v8.3.85 (แนว Duolingo):** `@capacitor/local-notifications` 8.3.1 · `Notify` เตือนสวนเสร็จ (ตรงเวลา) · ภารกิจรายวัน 19:00 พรุ่งนี้ · หายไป 48 ชม. / 7 วัน (Ruby พูดกวนขึ้นเรื่อย ๆ `NOTIFY_LINES`) · ขอสิทธิ์หลังชนะ C1-2 โดย Ruby อธิบายก่อน · Settings ⏰ Reminders · `Streak` 🔥 วันที่เคลียร์ด่าน/Delve node ติดกัน · Freeze 1/สัปดาห์ · รางวัล 7/30/100 วัน · Ruby ทักตอนกลับมาหลังหายไป ≥2 วัน
