@@ -112,7 +112,7 @@ class Game extends Phaser.Scene {
     if(this._allLoaded){done&&done();return;} if(this._allLoading){ if(done){ this._allWait.push(done); if(this._preloadQuiet){ this._preloadQuiet=false; const G=window.GameLoader; if(G){G.show('Preparing game data…',0);LoadMeter.show();} } } return;}
     this._preloadQuiet=!!quiet;
     this._allLoading=true;this._allWait=done?[done]:[];
-    const L=window.GameLoader,real=k=>{ if(!this.textures.exists(k))return false; return !(this.textures.get(k).getSourceImage() instanceof HTMLCanvasElement); };
+    const L=window.GameLoader,real=k=>{ if(!this.textures.exists(k))return false; const t=this.textures.get(k); return !!t._codeTex||!(t.getSourceImage() instanceof HTMLCanvasElement); };   /* v8.3.104 เจ้าของ: กล่องดำขอบเขียว · ภาพโค้ด (vfx_glow/ring/line) ไม่ใช่ placeholder ห้ามลบ */
     const drop=k=>this.texSafeRemove(k);
     let n=0;
     const skip=u=>only&&!only.test(u); let skipped=0;
@@ -129,7 +129,7 @@ class Game extends Phaser.Scene {
     const finalize=()=>{ if(this._allComplete)return; this._allComplete=true; this.load.off('load',mk);this.load.off('loaderror',mk);this.load.off('fileprogress',tick); this.buildDeferredAnims();
       this._deferDone=true;
       const D=this._dT||(this._dT={1:{q:[]},2:{q:[]}}); [1,2].forEach(t=>{D[t].done=true;D[t].started=true;const q=D[t].q;D[t].q=[];q.forEach(cb=>setTimeout(cb,0));});
-      const real=k=>this.textures.exists(k)&&!(this.textures.get(k).getSourceImage() instanceof HTMLCanvasElement);
+      const real=k=>this.textures.exists(k)&&(!!this.textures.get(k)._codeTex||!(this.textures.get(k).getSourceImage() instanceof HTMLCanvasElement));
       this._stageArtReady=new Set(STAGES.map((_,i)=>i).filter(i=>this.stageArtKeys(i).every(real)));
       try{localStorage.setItem('mochi_full_cached','1');}catch(e){}
        };
@@ -269,7 +269,7 @@ class Game extends Phaser.Scene {
   prioritizeLoad(keys){ try{ const L=this.load.list; if(!L||!L.entries||!L.entries.length)return; const ks=new Set(keys),arr=L.entries; const front=arr.filter(f=>ks.has(f.key)); if(!front.length)return; const rest=arr.filter(f=>!ks.has(f.key)); arr.length=0; front.concat(rest).forEach(f=>arr.push(f)); }catch(e){} }
   ensureGroup(re,done,opts={}){
     const need=[],hit=typeof re==='function'?re:((k,u)=>re.test(u||''));
-    const real=k=>this.textures.exists(k)&&!(this.textures.get(k).getSourceImage() instanceof HTMLCanvasElement);
+    const real=k=>this.textures.exists(k)&&(!!this.textures.get(k)._codeTex||!(this.textures.get(k).getSourceImage() instanceof HTMLCanvasElement));
     const entries=S=>S?(S.entries||(S.values?[...S.values()]:[])):[],queued=k=>[this.load.list,this.load.inflight,this.load.queue].some(S=>entries(S).some(f=>f.key===k));
     const add=(k,fn)=>{if(real(k))return;need.push(k);if(queued(k))return;this.texSafeRemove(k);fn();};
     for(const k in ASSET_IMAGES){const u=ASSET_IMAGES[k];if((opts.all||(!k.startsWith('screen_')&&!deferredImage(k)))&&hit(k,u))add(k,()=>this.load.image(k,verUrl(u)));}
@@ -308,7 +308,7 @@ class Game extends Phaser.Scene {
     if(tier===2&&!D[1].done){ this.ensureDeferred(()=>this.ensureDeferred(null,2),1); return; }
     if(T.started)return; T.started=true;
     const menuOnly=u=>MENU_ONLY_RE.test(u||''),want=u=>tier===2?menuOnly(u):!menuOnly(u);
-    let n=0; const add=(k,fn)=>{ if(this.textures.exists(k)){ const src=this.textures.get(k).getSourceImage(); if(!(src instanceof HTMLCanvasElement))return; this.texSafeRemove(k); } fn(); n++; }; // ลบ placeholder ที่ Boot วาดแทนไว้
+    let n=0; const add=(k,fn)=>{ if(this.textures.exists(k)){ const src=this.textures.get(k).getSourceImage(); if(!(src instanceof HTMLCanvasElement)||this.textures.get(k)._codeTex)return; this.texSafeRemove(k); } fn(); n++; }; // ลบ placeholder ที่ Boot วาดแทนไว้
     for(const k in ASSET_IMAGES){ const u=ASSET_IMAGES[k]; if(!k.startsWith('screen_')&&!deferredImage(k)&&want(u))add(k,()=>this.load.image(k,verUrl(u))); }
     for(const k in ASSET_SHEETS){ const sh=ASSET_SHEETS[k]; if(!STAGE_SHEET_KEYS.has(k)&&want(sh.url))add(k,()=>this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame})); }
     if(tier===1){ for(const k in ASSET_FX){ const fx=ASSET_FX[k]; add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh})); }

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.104',date:'2026-12-06',title:'Fix black boxes with a green border',items:['Fixed black boxes with a green border that could appear on glows, chests and skills.']},
   {v:'8.3.103',date:'2026-12-06',title:'Elite affix, Fog Wraith and gold thief sounds + Ruby fog voice',items:['Elite affixes now have sounds: spawn, Volatile warning and blast, Warden shield, Toxic pool, Splitter.','Fog Wraiths make a cold whoosh when they appear.','Catching the Golden Thief plays a coin burst.','Ruby speaks the new Clear the Fog lines again.']},
   {v:'8.3.102',date:'2026-12-06',title:'New Strawberry shot, bounce and cute level-up sounds',items:['Strawberry has new softer shot and bounce sounds.','Level-up now plays a cute music-box chime with two variations.']},
   {v:'8.3.101',date:'2026-12-05',title:'Elite affixes: 8 kinds of special elites',items:['Elites from Chapter 3 and in Delve can carry special traits: Swift, Armored, Volatile, Vampiric, Splitter, Frost, Warden or Toxic.','Elites with traits show their name above the head and give more EXP and loot.']},
