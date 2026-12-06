@@ -37,3 +37,11 @@
 - ใช้คีย์และพาธเดิมทั้งหมด → ไม่ต้องแก้โค้ด
 - เครดิต: 17 คีย์ ≈ 87 + stun ใหม่ 4 = **~91 เครดิต**
 - Ledger: `assets/RECOMPRESSED.json` maps the 17 re-takes to the old delivered hashes (`replaced_by`) and the 10 re-packs to their new packed hash, so delivery tests still pass.
+
+## ภาค 2 — เสียงพากย์ (v8.3.110)
+ตรวจเสียงพากย์ทั้ง 576 ไฟล์ใน `assets/audio/acting/` ทั้งระดับเสียงท้ายไฟล์และความยาวช่วงพูด เทียบกับไฟล์ต้นฉบับที่ส่งมาทุกชุด
+- เสียงสตอรี่ บอส และฮีโร่ทุกไฟล์ปกติ ที่ดูสั้นกว่าต้นฉบับใน `audio_voice_acting` เพราะชุด `audio_voice_fix` (ส่ง 22 พ.ย.) อัดใหม่แทน ไม่ได้ถูกตัด · เสียงท่า Unique (a08) แค่ตัดความเงียบหรือลมหายใจท้าย
+- **ถูกตัดจริง 1 ไฟล์:** `vo_ruby_react_golden` "A golden wave! Everything’s worth double!" ชุด A18 บีบให้ยาวไม่เกิน 2.2 วิ คำว่า "double" จึงขาด (STT: ยาว 0.34 วิ จบที่ −21 dB)
+  - สร้างใหม่ 1 ครั้งด้วย ElevenLabs TTS เสียง Ruby `GVG9R2Ywg9D3iQVsW8Z6` · `eleven_multilingual_v2` · seed 881802 · stability .45 / similarity .8 / style .32 / speed 1.15 · ไม่บีบ tempo
+  - ตรวจด้วย STT (scribe_v1) ว่าครบทุกคำ · แพ็ก 32k โมโน 24 kHz · ความดังเท่าไฟล์เดิม · fade-out 80 ms · ยาว 3.50 วิ (catalog `duration` 2170 → 3498)
+  - ต้นฉบับ: `assets/incoming/audio_a33/originals/vo_ruby_react_golden.mp3` · เครดิต ≈ 45
