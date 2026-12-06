@@ -1,3 +1,7 @@
+# Current checkpoint — Art order 110 source delivery (2026-12-06)
+
+Base 6f2d73641 (v8.3.116), branch asset-delivery/art110. Delivered 7 PNG32 sheets / 42 frames in assets/incoming/support110 with exact prompts, manifest and QA. Verified 3×2 grids, black frame borders and the Cocoa terminal frame. Next: pack WebP and wire supportFightTick() with stage-lazy loading per order 110, then review on phone. Source-only branch, no deployment.
+
 # Current checkpoint — Art orders 106 and 107 source delivery (2026-12-04)
 
 Delivered 19 PNG32 assets for order 106 (14 falls, 3 sprouts, 2 adaptive icon layers with owner-approved Ruby) and 11 PNG32 assets for order 107 (9 event icons, 12-frame snow and a clear-center garland). Each batch includes a manifest, actual prompts and QA. Based on v8.3.86. Source-only branch asset-delivery/art106-107; wire cinematic and weekly events per order, and keep adaptive icon integration after Closed test as planned.
