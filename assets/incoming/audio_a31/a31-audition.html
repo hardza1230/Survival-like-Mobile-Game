@@ -1,0 +1,87 @@
+<title>A31 Sound Audition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but working
+   IDEA a candy-shop jukebox: each sound is a jar label with three play buttons
+   PICTURE the strawberry-pink header band with a drawn berry, then the take board itself
+   COLOUR strawberry #e8364f ground band, cream-white cards, leaf green #2f9e5b for chosen, ink #2a1218
+   TYPE Prompt 800 + Prompt
+   LAYOUT title band, then cards in 2 columns at 720px+, 1 column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f4,#1a0d10);--ink:light-dark(#2a1218,#fbeef0);--soft:light-dark(#7a5a60,#c9aab0);--card:light-dark(#ffffff,#2a1519);--edge:light-dark(#f1d3d8,#4a2a30);--berry:#e8364f;--leaf:#2f9e5b;--btn:light-dark(#fde3e7,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Prompt,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--berry);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.top h1{font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;max-width:60ch;font-size:16px}
+.top svg{width:clamp(80px,16vw,130px);height:auto}
+.wrap{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:14px 16px 16px}
+.card h2{font-size:18px;font-weight:600;margin:0}
+.card .k{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.card .d{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.takes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.take{display:flex;flex-direction:column;gap:6px}
+.play{min-height:48px;border-radius:12px;border:2px solid transparent;background:var(--btn);color:var(--ink);font:600 15px Prompt,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.play:hover{border-color:var(--berry)}
+.play:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.play.on{background:var(--berry);color:#fff}
+.pick{min-height:36px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--soft);font:14px Prompt,sans-serif;cursor:pointer}
+.pick.sel{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+.meta{font-size:13px;color:var(--soft);text-align:center;white-space:nowrap}
+.sum{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;margin-top:16px}
+.sum h2{font-size:18px;margin:0 0 6px}
+.sum code{font-size:14px;overflow-wrap:anywhere;display:block;background:var(--btn);border-radius:10px;padding:10px}
+@media(prefers-reduced-motion:no-preference){.play.on svg{animation:b .5s ease-in-out infinite alternate}}
+@keyframes b{to{transform:scale(1.2)}}
+</style>
+
+<header class="band top">
+  <div>
+    <h1>ฟังเสียง A31</h1>
+    <p>เสียงยิงและเด้งของ Strawberry + เลเวลอัปแบบน่ารัก · สร้างด้วย ElevenLabs · เสียงละ 3 take · กด ▶ ฟัง แล้วกด “เลือก” take ที่ชอบ (ค่าเริ่มต้นคือ take 2)</p>
+  </div>
+  <svg viewBox="0 0 120 130" aria-hidden="true">
+    <path d="M60 30c-30 0-48 18-46 42 2 28 26 52 46 54 20-2 44-26 46-54 2-24-16-42-46-42z" fill="#ff6b7f"/>
+    <path d="M60 30c-30 0-48 18-46 42 1 12 6 24 14 34 2-30 14-58 32-76z" fill="#c81e3a" opacity=".45"/>
+    <g fill="#ffe7a8"><ellipse cx="42" cy="60" rx="3" ry="4.5"/><ellipse cx="64" cy="56" rx="3" ry="4.5"/><ellipse cx="82" cy="70" rx="3" ry="4.5"/><ellipse cx="50" cy="84" rx="3" ry="4.5"/><ellipse cx="72" cy="90" rx="3" ry="4.5"/><ellipse cx="60" cy="108" rx="3" ry="4.5"/><ellipse cx="36" cy="96" rx="3" ry="4.5"/><ellipse cx="88" cy="94" rx="3" ry="4.5"/></g>
+    <path d="M60 32c-10-12-26-14-34-8 10 2 18 6 22 12-12-2-22 2-26 8 12-2 24 0 32 0 8 0 20-2 32 0-4-6-14-10-26-8 4-6 12-10 22-12-8-6-24-4-34 8z" fill="#2f9e5b"/>
+    <rect x="57" y="6" width="6" height="22" rx="3" fill="#2f9e5b"/>
+  </svg>
+</header>
+
+<main class="band"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="sum"><h2>ที่เลือกไว้</h2><p class="d">ส่งบรรทัดนี้ให้ Claude ได้เลย (หรือพิมพ์ว่า “ใช้ take 2 ทั้งหมด”)</p><code id="out"></code></div>
+</div></main>
+
+<script>
+{
+const S=[
+ {k:'sfx_a31_momo_shot_1',n:'เสียงยิง 1',d:'ลูกสตรอว์เบอร์รีพุ่งจากปืนขนม · เล่นถี่มาก',t:[549,549,549]},
+ {k:'sfx_a31_momo_shot_2',n:'เสียงยิง 2',d:'ระดับเสียงต่ำลงนิด · สุ่มสลับกับแบบ 1 และ 3',t:[287,549,418]},
+ {k:'sfx_a31_momo_shot_3',n:'เสียงยิง 3',d:'ระดับเสียงสูงขึ้นนิด',t:[549,313,549]},
+ {k:'sfx_a31_momo_hit_1',n:'เสียงเด้ง 1',d:'ลูกเด้งไปเป้าถัดไป · เบากว่าเสียงยิง',t:[496,549,549]},
+ {k:'sfx_a31_momo_hit_2',n:'เสียงเด้ง 2',d:'แบบที่ 2 ของเสียงเด้ง',t:[287,313,549]},
+ {k:'sfx_a31_levelup',n:'เลเวลอัป',d:'กล่องดนตรี + ระฆังแก้วไล่ขึ้น ปิดด้วยป๊อปนุ่ม ๆ',t:[1280,1280,1280]},
+ {k:'sfx_a31_levelup_alt',n:'เลเวลอัป แบบ 2',d:'ใช้สลับกับแบบแรก · ไล่ขึ้นแล้วเด้งลงนิดตอนจบ',t:[1280,1280,1280]}
+];
+let pick={};try{pick=JSON.parse(localStorage.getItem('a31pick')||'{}')}catch(e){pick={}}
+S.forEach(s=>{if(![1,2,3].includes(pick[s.k]))pick[s.k]=2});
+const grid=document.getElementById('grid'),out=document.getElementById('out');
+const tri='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+grid.innerHTML=S.map(s=>`<section class="card"><h2>${s.n}</h2><div class="k">${s.k}</div><p class="d">${s.d}</p><div class="takes">${[1,2,3].map(i=>`<div class="take"><button class="play" data-k="${s.k}" data-t="${i}" aria-label="เล่น ${s.n} take ${i}">${tri} Take ${i}</button><div class="meta">${(s.t[i-1]/1000).toFixed(2)} วิ</div><button class="pick" data-k="${s.k}" data-t="${i}">เลือก</button></div>`).join('')}</div></section>`).join('');
+const audio=new Audio();let cur=null;
+const paint=()=>{document.querySelectorAll('.pick').forEach(b=>{const on=pick[b.dataset.k]===+b.dataset.t;b.classList.toggle('sel',on);b.textContent=on?'✓ เลือกแล้ว':'เลือก'});out.textContent=S.map(s=>s.k.replace('sfx_a31_','')+'=T'+pick[s.k]).join(' · ');try{localStorage.setItem('a31pick',JSON.stringify(pick))}catch(e){}};
+audio.addEventListener('ended',()=>{cur?.classList.remove('on');cur=null});
+grid.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k,t=+b.dataset.t;
+ if(b.classList.contains('pick')){pick[k]=t;paint();return}
+ cur?.classList.remove('on');audio.pause();audio.src=`takes/${k}__t${t}.mp3`;audio.currentTime=0;cur=b;b.classList.add('on');audio.play().catch(()=>{b.classList.remove('on')});});
+paint();
+}
+</script>
