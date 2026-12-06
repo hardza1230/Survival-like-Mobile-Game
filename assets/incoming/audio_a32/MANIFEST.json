@@ -1,0 +1,282 @@
+[
+ {
+  "key": "sfx_a32_affix_spawn",
+  "file": "sfx_a32_affix_spawn.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 888,
+  "bytes": 14672,
+  "sha256": "edd6382750f5411d087c6d765520e6dd505a27391b9360cd2efe1ed2b9a142d1",
+  "loop": false,
+  "peakDbtp": -3.61,
+  "lufs": -16.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_affix_spawn__t1.mp3",
+    "durationMs": 888,
+    "lufs": -17.7,
+    "truePeakDbtp": -1.94
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_affix_spawn__t2.mp3",
+    "durationMs": 888,
+    "lufs": -16.4,
+    "truePeakDbtp": -3.61
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_affix_spawn__t3.mp3",
+    "durationMs": 888,
+    "lufs": -16.4,
+    "truePeakDbtp": -3.74
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "file": "sfx_a32_splitter_pop.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 549,
+  "bytes": 9239,
+  "sha256": "3ff2f65f410cf43378c18164144a4620dbf9601fefc976d729a34b991f3c3d3a",
+  "loop": false,
+  "peakDbtp": -1.42,
+  "lufs": -22.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_splitter_pop__t1.mp3",
+    "durationMs": 366,
+    "lufs": null,
+    "truePeakDbtp": -2.44
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_splitter_pop__t2.mp3",
+    "durationMs": 549,
+    "lufs": -22.4,
+    "truePeakDbtp": -1.42
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_splitter_pop__t3.mp3",
+    "durationMs": 313,
+    "lufs": null,
+    "truePeakDbtp": -2.45
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "file": "sfx_a32_thief_caught.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 888,
+  "bytes": 14672,
+  "sha256": "d5b904cbb1afb4299905631626156fee1086603fc5014bb8f795e0ca1cc0e60c",
+  "loop": false,
+  "peakDbtp": -1.72,
+  "lufs": -18.8,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_thief_caught__t1.mp3",
+    "durationMs": 888,
+    "lufs": -17.9,
+    "truePeakDbtp": -1.73
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_thief_caught__t2.mp3",
+    "durationMs": 888,
+    "lufs": -18.8,
+    "truePeakDbtp": -1.72
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_thief_caught__t3.mp3",
+    "durationMs": 888,
+    "lufs": -20.0,
+    "truePeakDbtp": -1.42
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "file": "sfx_a32_toxic_pool.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 313,
+  "bytes": 5477,
+  "sha256": "dd21df35c466ab5def394a3513469e39b096d9d443e8817434675845bbd68ddb",
+  "loop": false,
+  "peakDbtp": -2.47,
+  "lufs": null,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_toxic_pool__t1.mp3",
+    "durationMs": 496,
+    "lufs": -20.9,
+    "truePeakDbtp": -1.45
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_toxic_pool__t2.mp3",
+    "durationMs": 313,
+    "lufs": null,
+    "truePeakDbtp": -2.47
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_toxic_pool__t3.mp3",
+    "durationMs": 549,
+    "lufs": -23.0,
+    "truePeakDbtp": -1.46
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "file": "sfx_a32_volatile_boom.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 444,
+  "bytes": 7567,
+  "sha256": "592edee71727f3977193b9db5cf08b8e791f60a8475e703012455769158cca88",
+  "loop": false,
+  "peakDbtp": -1.52,
+  "lufs": -28.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_volatile_boom__t1.mp3",
+    "durationMs": 549,
+    "lufs": -17.4,
+    "truePeakDbtp": -1.43
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_volatile_boom__t2.mp3",
+    "durationMs": 444,
+    "lufs": -28.4,
+    "truePeakDbtp": -1.52
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_volatile_boom__t3.mp3",
+    "durationMs": 313,
+    "lufs": null,
+    "truePeakDbtp": -2.42
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "file": "sfx_a32_volatile_warn.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 888,
+  "bytes": 14672,
+  "sha256": "1ee93ba9c0bf8ff614e29774577c16db37bad6efdce3aadb4444b33a2b755f5c",
+  "loop": false,
+  "peakDbtp": -2.56,
+  "lufs": -16.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_volatile_warn__t1.mp3",
+    "durationMs": 888,
+    "lufs": -16.5,
+    "truePeakDbtp": -3.63
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_volatile_warn__t2.mp3",
+    "durationMs": 888,
+    "lufs": -16.4,
+    "truePeakDbtp": -2.56
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_volatile_warn__t3.mp3",
+    "durationMs": 888,
+    "lufs": -16.4,
+    "truePeakDbtp": -5.07
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "file": "sfx_a32_warden_shield.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 679,
+  "bytes": 11328,
+  "sha256": "1cfd5f4b20412e2ee7cecd483be1eb8e38fcb6eba2e4c800cbee57171690ea32",
+  "loop": false,
+  "peakDbtp": -9.2,
+  "lufs": -16.5,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_warden_shield__t1.mp3",
+    "durationMs": 679,
+    "lufs": -18.2,
+    "truePeakDbtp": -1.38
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_warden_shield__t2.mp3",
+    "durationMs": 679,
+    "lufs": -16.5,
+    "truePeakDbtp": -9.2
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_warden_shield__t3.mp3",
+    "durationMs": 679,
+    "lufs": -16.5,
+    "truePeakDbtp": -2.76
+   }
+  ]
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "file": "sfx_a32_wraith_appear.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1071,
+  "bytes": 17598,
+  "sha256": "32925173c382f9b87dd0b09231e3352f43aef5ff4d58c6d535bcd9b2b302dbca",
+  "loop": false,
+  "peakDbtp": -10.41,
+  "lufs": -16.5,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a32_wraith_appear__t1.mp3",
+    "durationMs": 1071,
+    "lufs": -16.5,
+    "truePeakDbtp": -10.51
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a32_wraith_appear__t2.mp3",
+    "durationMs": 1071,
+    "lufs": -16.5,
+    "truePeakDbtp": -10.41
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a32_wraith_appear__t3.mp3",
+    "durationMs": 1071,
+    "lufs": -16.4,
+    "truePeakDbtp": -10.4
+   }
+  ]
+ }
+]

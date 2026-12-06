@@ -1,0 +1,386 @@
+[
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A special elite monster appears: low magical chime with a soft rumbling hum, warning that this one is special, cute fantasy not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A special elite monster appears: low magical chime with a soft rumbling hum, warning that this one is special, cute fantasy not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A special elite monster appears: low magical chime with a soft rumbling hum, warning that this one is special, cute fantasy not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Warning fizz of a puffed candy about to burst: hissing sugar fizz with quick ticking that speeds up. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Warning fizz of a puffed candy about to burst: hissing sugar fizz with quick ticking that speeds up. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Warning fizz of a puffed candy about to burst: hissing sugar fizz with quick ticking that speeds up. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Big soft candy burst: a round puffy pop with scattering sugar sprinkles, cute and punchy, not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Big soft candy burst: a round puffy pop with scattering sugar sprinkles, cute and punchy, not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Big soft candy burst: a round puffy pop with scattering sugar sprinkles, cute and punchy, not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Magic jelly shield wraps around allies: glassy shimmering whoosh forming a ring, soft bright ting. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Magic jelly shield wraps around allies: glassy shimmering whoosh forming a ring, soft bright ting. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Magic jelly shield wraps around allies: glassy shimmering whoosh forming a ring, soft bright ting. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Sticky green goo drips onto the ground: small gooey plop with tiny bubbling, quiet and soft. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Sticky green goo drips onto the ground: small gooey plop with tiny bubbling, quiet and soft. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Sticky green goo drips onto the ground: small gooey plop with tiny bubbling, quiet and soft. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Squishy jelly creature splits in two: two quick soft rubbery pops, cute and light. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Squishy jelly creature splits in two: two quick soft rubbery pops, cute and light. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Squishy jelly creature splits in two: two quick soft rubbery pops, cute and light. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "3"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A fog spirit emerges from mist: cold airy whistle and a wordless ghostly breath, eerie but cute fantasy. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "5"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A fog spirit emerges from mist: cold airy whistle and a wordless ghostly breath, eerie but cute fantasy. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "5"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "A fog spirit emerges from mist: cold airy whistle and a wordless ghostly breath, eerie but cute fantasy. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "5"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Caught the golden thief: a burst of jingling gold coins scattering with a happy sparkly pop. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Caught the golden thief: a burst of jingling gold coins scattering with a happy sparkly pop. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Caught the golden thief: a burst of jingling gold coins scattering with a happy sparkly pop. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "4"
+ }
+]

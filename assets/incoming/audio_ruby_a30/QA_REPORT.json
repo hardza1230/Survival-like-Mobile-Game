@@ -1,0 +1,62 @@
+[
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 1802,
+  "durationMs": 1646,
+  "lufs": -20.4,
+  "truePeakDbtp": -10.09,
+  "rule": "-20 LUFS, TP<=-3"
+ },
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 1802,
+  "durationMs": 1593,
+  "lufs": -20.4,
+  "truePeakDbtp": -9.41,
+  "rule": "-20 LUFS, TP<=-3"
+ },
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 1881,
+  "durationMs": 1881,
+  "lufs": -20.4,
+  "truePeakDbtp": -9.28,
+  "rule": "-20 LUFS, TP<=-3"
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 6034,
+  "durationMs": 5904,
+  "lufs": -20.4,
+  "truePeakDbtp": -4.96,
+  "rule": "-20 LUFS, TP<=-3"
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 6113,
+  "durationMs": 5904,
+  "lufs": -20.4,
+  "truePeakDbtp": -5.74,
+  "rule": "-20 LUFS, TP<=-3"
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 6034,
+  "durationMs": 5825,
+  "lufs": -20.4,
+  "truePeakDbtp": -5.28,
+  "rule": "-20 LUFS, TP<=-3"
+ }
+]

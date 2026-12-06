@@ -1,0 +1,98 @@
+[
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "The fog makes monsters tougher! Hold on, and hunt the Fog Wraiths for more loot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "The fog makes monsters tougher! Hold on, and hunt the Fog Wraiths for more loot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "The fog makes monsters tougher! Hold on, and hunt the Fog Wraiths for more loot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.6
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ },
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Survive the fog!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ },
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Survive the fog!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ },
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/GVG9R2Ywg9D3iQVsW8Z6",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Survive the fog!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.6
+   }
+  },
+  "savedVoiceSource": "assets/incoming/audio_voice_acting/VOICES.json"
+ }
+]

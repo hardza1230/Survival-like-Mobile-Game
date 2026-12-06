@@ -1,0 +1,72 @@
+[
+ {
+  "key": "vo_ruby_short_cleanAir",
+  "file": "vo_ruby_short_cleanAir.mp3",
+  "role": "voice",
+  "selectedTake": 2,
+  "durationMs": 1593,
+  "bytes": 25957,
+  "sha256": "c48e0a9aa402978e1a5bbd91a7611bc3ae9274060b3a3e37e047aaba12ca1bdb",
+  "loop": false,
+  "peakDbtp": -9.41,
+  "lufs": -20.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/vo_ruby_short_cleanAir__t1.mp3",
+    "durationMs": 1646,
+    "lufs": -20.4,
+    "truePeakDbtp": -10.09
+   },
+   {
+    "take": 2,
+    "file": "takes/vo_ruby_short_cleanAir__t2.mp3",
+    "durationMs": 1593,
+    "lufs": -20.4,
+    "truePeakDbtp": -9.41
+   },
+   {
+    "take": 3,
+    "file": "takes/vo_ruby_short_cleanAir__t3.mp3",
+    "durationMs": 1881,
+    "lufs": -20.4,
+    "truePeakDbtp": -9.28
+   }
+  ]
+ },
+ {
+  "key": "vo_ruby_tip_cleanAir",
+  "file": "vo_ruby_tip_cleanAir.mp3",
+  "role": "voice",
+  "selectedTake": 2,
+  "durationMs": 5904,
+  "bytes": 94920,
+  "sha256": "b46b691af224157652b9f033fb98e3484ac5bcadd777f65d31c87228f8c2d6ff",
+  "loop": false,
+  "peakDbtp": -5.74,
+  "lufs": -20.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/vo_ruby_tip_cleanAir__t1.mp3",
+    "durationMs": 5904,
+    "lufs": -20.4,
+    "truePeakDbtp": -4.96
+   },
+   {
+    "take": 2,
+    "file": "takes/vo_ruby_tip_cleanAir__t2.mp3",
+    "durationMs": 5904,
+    "lufs": -20.4,
+    "truePeakDbtp": -5.74
+   },
+   {
+    "take": 3,
+    "file": "takes/vo_ruby_tip_cleanAir__t3.mp3",
+    "durationMs": 5825,
+    "lufs": -20.4,
+    "truePeakDbtp": -5.28
+   }
+  ]
+ }
+]

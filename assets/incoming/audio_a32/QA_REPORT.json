@@ -1,0 +1,242 @@
+[
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -17.7,
+  "truePeakDbtp": -1.94,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -16.4,
+  "truePeakDbtp": -3.61,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_affix_spawn",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -16.4,
+  "truePeakDbtp": -3.74,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 366,
+  "lufs": null,
+  "truePeakDbtp": -2.44,
+  "rule": "peak -2 dBTP (<0.4 s, LUFS not measurable)"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 549,
+  "lufs": -22.4,
+  "truePeakDbtp": -1.42,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_splitter_pop",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 313,
+  "lufs": null,
+  "truePeakDbtp": -2.45,
+  "rule": "peak -2 dBTP (<0.4 s, LUFS not measurable)"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -17.9,
+  "truePeakDbtp": -1.73,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -18.8,
+  "truePeakDbtp": -1.72,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_thief_caught",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -20.0,
+  "truePeakDbtp": -1.42,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 496,
+  "lufs": -20.9,
+  "truePeakDbtp": -1.45,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 313,
+  "lufs": null,
+  "truePeakDbtp": -2.47,
+  "rule": "peak -2 dBTP (<0.4 s, LUFS not measurable)"
+ },
+ {
+  "key": "sfx_a32_toxic_pool",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 522,
+  "durationMs": 549,
+  "lufs": -23.0,
+  "truePeakDbtp": -1.46,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 549,
+  "lufs": -17.4,
+  "truePeakDbtp": -1.43,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 444,
+  "lufs": -28.4,
+  "truePeakDbtp": -1.52,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_volatile_boom",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 313,
+  "lufs": null,
+  "truePeakDbtp": -2.42,
+  "rule": "peak -2 dBTP (<0.4 s, LUFS not measurable)"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -16.5,
+  "truePeakDbtp": -3.63,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -16.4,
+  "truePeakDbtp": -2.56,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_volatile_warn",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 836,
+  "durationMs": 888,
+  "lufs": -16.4,
+  "truePeakDbtp": -5.07,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 627,
+  "durationMs": 679,
+  "lufs": -18.2,
+  "truePeakDbtp": -1.38,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 627,
+  "durationMs": 679,
+  "lufs": -16.5,
+  "truePeakDbtp": -9.2,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_warden_shield",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 627,
+  "durationMs": 679,
+  "lufs": -16.5,
+  "truePeakDbtp": -2.76,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 1,
+  "passed": true,
+  "generatedMs": 1045,
+  "durationMs": 1071,
+  "lufs": -16.5,
+  "truePeakDbtp": -10.51,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 2,
+  "passed": true,
+  "generatedMs": 1045,
+  "durationMs": 1071,
+  "lufs": -16.5,
+  "truePeakDbtp": -10.41,
+  "rule": "-16 LUFS, TP<=-1"
+ },
+ {
+  "key": "sfx_a32_wraith_appear",
+  "take": 3,
+  "passed": true,
+  "generatedMs": 1045,
+  "durationMs": 1071,
+  "lufs": -16.4,
+  "truePeakDbtp": -10.4,
+  "rule": "-16 LUFS, TP<=-1"
+ }
+]
