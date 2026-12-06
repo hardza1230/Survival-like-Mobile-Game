@@ -1,0 +1,115 @@
+{
+  "order": 108,
+  "assets": [
+    {
+      "key": "ic_fi_dango",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_fi_jelly",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_fi_tornado",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_fi_decoy",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_tea",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_onigiri",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_stew",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_spool",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_curry",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "ic_gp_cake",
+      "size": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "passed": true
+    },
+    {
+      "key": "vfx_fi_tornado",
+      "size": [
+        1536,
+        192
+      ],
+      "frames": 8,
+      "passed": true
+    },
+    {
+      "key": "fi_decoy_doll",
+      "size": [
+        160,
+        160
+      ],
+      "frames": 1,
+      "passed": true
+    }
+  ],
+  "allChecksPassed": true,
+  "review": "Ten icons previewed on neutral backgrounds. Decoy icon and actor share a painted design. Eight distinct black-background tornado frames in a wide loop. Feet at y=150."
+}

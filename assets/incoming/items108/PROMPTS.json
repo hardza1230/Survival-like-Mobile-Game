@@ -1,0 +1,22 @@
+{
+  "generator": "ImageGen",
+  "editedSources": "Decoy icon uses the same generated artwork as the waving doll. Donor grids cropped, reframed and sized to the order. VFX donor compacted from 4×2 to 8×1.",
+  "jobs": [
+    {
+      "source": "field",
+      "prompt": "Production asset for original Mochi Mayhem confectionery fantasy mobile RPG. 2 columns × 2 rows, four icons in reading order: pink white green dango on skewer with tiny whimsical spark; icy blue cube jelly with snow flakes; gold cream tiny sugar tornado with candy bits; chocolate brown chibi mochi training doll with mischievous smile. True transparent RGBA with no floor, paper, or checkerboard. Cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, readable bold silhouette, center placement and generous clear margin in every cell, no shadows beyond tiny attached shading. Sheet aspect 2:2, aligned centered cells with ample clear border per slot. No text, logo, watermark, labels, numerals, lettering, or panels."
+    },
+    {
+      "source": "dishes",
+      "prompt": "Production asset for original Mochi Mayhem confectionery fantasy mobile RPG. 3 columns × 2 rows, six icons in reading order: floral porcelain cup of green tea and steam; triangular onigiri with dark seaweed and tiny golden star; rustic bowl of hearty stew carrots herbs; wooden spool with pale pink yarn; red-orange curry plate plus tiny chili pepper; strawberry cake slice with tiny gold star. True transparent RGBA with no floor, paper, or checkerboard. Cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, readable bold silhouette, center placement and generous clear margin in every cell, no shadows beyond tiny attached shading. Sheet aspect 3:2, aligned centered cells with ample clear border per slot. No text, logo, watermark, labels, numerals, lettering, or panels."
+    },
+    {
+      "source": "doll",
+      "prompt": "Production asset for original Mochi Mayhem confectionery fantasy mobile RPG. One full-body standing chocolate mochi decoy doll, chibi rounded chocolate brown toy, tiny waving stub hand, mischievous smiling face, two stub feet, facing 3/4 front, original candy-fantasy character prop, no hero likeness or weapon. Centered single sprite. True transparent RGBA with no floor, paper, or checkerboard. Cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, readable bold silhouette, center placement and generous clear margin in every cell, no shadows beyond tiny attached shading. Sheet aspect 1:1, aligned centered cells with ample clear border per slot. No text, logo, watermark, labels, numerals, lettering, or panels."
+    },
+    {
+      "source": "tornado",
+      "prompt": "Production asset for original Mochi Mayhem confectionery fantasy mobile RPG. Eight connected animation poses in a uniform 4 columns × 2 rows landscape donor sheet. Each of exactly eight cells shows the SAME round warm cream-gold sugar wind vortex in a 3/4 top down elliptical ring floating around an empty black center large enough for the player, with very sparse candy-colored sugar flecks orbiting from frame to frame. Same size and anchor for all eight poses, wispy trails create smooth continuous phase-shifted rotation, frame 8 transitions seamlessly to 1. Keep a dark, truly empty center. Each ring fits safely inside its cell with large black gaps. Absolutely solid pure black RGB #000 everywhere outside the wind, and dark center, no grid or separators. The wind is painterly hand-rendered soft golden light with enough restraint to overlay combat, no arena or character. Sheet aspect 2:1, aligned centered cells with ample clear border per slot. No text, logo, watermark, labels, numerals, lettering, or panels."
+    }
+  ]
+}
