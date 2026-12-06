@@ -1,0 +1,29 @@
+[
+ {
+  "key": "vo_ruby_guide_support_1",
+  "file": "originals/vo_ruby_guide_support_1.mp3",
+  "bytes": 49362,
+  "sha256": "341006cb49714571cb1c2958231923ea0b5a0760ec0f9d71617ab8438f045f39",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Now you can bring a friend! Tap another hero to see them.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_guide_support_2",
+  "file": "originals/vo_ruby_guide_support_2.mp3",
+  "bytes": 69424,
+  "sha256": "a322eb7112a7197e003839001c7fc9f6ccdee4e9ae0d912948f8aff87ece34a1",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Tap here to make them your Support. They give you a small bonus every run.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_guide_support_3",
+  "file": "originals/vo_ruby_guide_support_3.mp3",
+  "bytes": 105786,
+  "sha256": "f7955a9ebd8eb6d45668b686e7ae03cec8526118a470f69a708f617c805efbea",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "In a stage, tap the Support button next to Dash. Your friend jumps in, buffs you, and fights by your side!",
+  "stt_verified": true
+ }
+]

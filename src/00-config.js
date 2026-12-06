@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.115';
+const GAME_VERSION = '8.3.116';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -289,6 +289,8 @@ const MSN_BOX_OPEN_MS=650, MSN_SLOW_MS=600, MSN_SLOW=.35;
 const PICKUP_LOG_ON=true, PICKUP_LOG_MS=2600, PICKUP_LOG_MAX=5, PICKUP_LOG_Y=.42;
 const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
 /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ตลอดบัพ 8 วิ แรง 40% ของดาเมจต่อวินาทีของตัวหลัก · ยิงทุก 0.5 วิ ใส่ศัตรูใกล้สุดในระยะ 420 */
+/* v8.3.116 เจ้าของ: Ruby สอนตั้งตัวรอง 3 ขั้น (ข้อความต้องตรงกับเสียง A35 vo_ruby_guide_support_1–3) */
+const SUPPORT_TEACH_LINES=['Now you can bring a friend! Tap another hero to see them.','Tap here to make them your Support. They give you a small bonus every run.','In a stage, tap the Support button next to Dash. Your friend jumps in, buffs you, and fights by your side!'];
 const SUPPORT_FIGHT=true, SUPPORT_FIGHT_POW=.4, SUPPORT_FIGHT_EVERY=.5, SUPPORT_FIGHT_R=420, SUPPORT_DPS_TAU=8;
 const SUPPORT_BUFF={
   momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},

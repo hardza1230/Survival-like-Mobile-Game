@@ -63,8 +63,17 @@
           const t1=this.add.text(w/2,sy+sh/2+12,bf?bf.em+' '+bf.name+' · '+SUPPORT_BUFF_SEC+'s: '+bf.desc:kt.name,{fontFamily:F,fontStyle:'bold',fontSize:'10px',color:'#eafff4',align:'center'}).setOrigin(.5); if(t1.width>sw)t1.setScale(sw/t1.width); this.menu.add(t1);
           this.menu.add(this.add.text(w/2,sy+sh/2+27,'Tap to call · charges in '+SUPPORT_CD+'s (faster with KOs) · '+kt.bonus,{fontFamily:F,fontSize:'10px',color:'#cbb6d1'}).setOrigin(.5)); }
         this._zone(w/2-sw/2,sy-sh/2,sw,sh,()=>{ Save.data.support=on?null:id; Save.save(); Sfx.select?.(); this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='hero_support'; } }
-    this.menu.setVisible(true);
+    this.menu.setVisible(true); this.time?.delayedCall?.(450,()=>this.supportTeach?.());   /* v8.3.116 */
   }
+  /* v8.3.116 เจ้าของ: Ruby สอนตั้งตัวรอง 3 ขั้น (ครั้งแรกที่เข้า Heroes หลังปลดตัวช่วย) · 1 ชี้การ์ดฮีโร่อื่น → 2 ชี้ปุ่ม Set as Support (ตั้งให้) → 3 อธิบายปุ่มเรียกในด่าน · เสียง A35 */
+  supportTeach(){ const d=Save.data; if(!d||d.supTaught||d.settings?.noRuby||this.state!=='menu'||this.menuScreen!=='char'||(this._heroesTab&&this._heroesTab!=='roster')||!Save.supportOpen?.()||this._rubyTalk||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour)return;
+    const main=d.character,st=this._supTeach||1,Z=t=>this.tapZones.some(z=>z.tag===t),fin=()=>{ d.supTaught=1; this._supTeach=0; Save.save(); };
+    if(st===1){ if(Save.supportHero(main)){ fin(); return; }
+      const z=this.tapZones.find(q=>typeof q.tag==='string'&&q.tag.startsWith('char_')&&q.tag!=='char_'+main&&SUPPORT_KIT[q.tag.slice(5)]&&(typeof heroRevealed!=='function'||heroRevealed(q.tag.slice(5)))&&(FIGHTER_PLAYTEST_ALL||d.chars.includes(q.tag.slice(5)))); if(!z)return; const key=z.tag.slice(5);
+      this.rubyGuide([SUPPORT_TEACH_LINES[0]],()=>{ this._supTeach=2; this._supTeachKey=key; this._heroPreview=key; if(this.state==='menu'&&this.menuScreen==='char')this.buildMenuScreen(); },{target:z.tag}); return; }
+    if(st===2){ if(!Z('hero_support'))return;
+      this.rubyGuide([SUPPORT_TEACH_LINES[1]],()=>{ const k=this._supTeachKey||this._heroPreview; if(k&&k!==d.character&&SUPPORT_KIT[k]){ d.support=k; Save.save(); Sfx.select?.(); } this._supTeach=3; if(this.state==='menu'&&this.menuScreen==='char')this.buildMenuScreen(); },{target:'hero_support'}); return; }
+    this.rubyGuide([SUPPORT_TEACH_LINES[2]],fin,{target:Z('hero_support')?'hero_support':undefined}); }
   showCharacterInfo(id){const returnScroll=this._mScroll||0;this.cancelMenuMotion();this.setMenuScroll(0);const c=CHARACTERS[id],w=this.W,h=this.H,bw=Math.min(w-32,430),bh=Math.min(h-60,410),x=(w-bw)/2,y=(h-bh)/2;
     const shade=this.add.rectangle(0,0,w,h,0x0c0815,0.88).setOrigin(0),panel=this.add.graphics();panel.fillStyle(0x281e34,1);panel.fillRoundedRect(x,y,bw,bh,18);panel.lineStyle(2,c.color,1);panel.strokeRoundedRect(x,y,bw,bh,18);
     const gate=CORE_UNLOCK_STAGE[id],owned=Save.data.chars.includes(id),unlock=HEROES_WIP.includes(id)&&id!=='sesame'?'🚧 In development — cards and balance will change':(typeof HEROES_ALL_OPEN!=='undefined'&&HEROES_ALL_OPEN)?'Available ✓':FIGHTER_PLAYTEST_ALL?'Available for playtest ✓':owned?'Unlocked ✓':gate!=null?'Unlock: Clear Stage '+(gate+1):'In development · unlock plan reserved';

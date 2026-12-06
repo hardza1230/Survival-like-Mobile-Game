@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.116',date:'2026-12-06',title:'Ruby teaches Main and Support',items:['The first time you open Heroes after the Support unlocks, Ruby shows you how to pick a Support in 3 steps.','New Ruby voice lines for the Support tutorial.']},
   {v:'8.3.115',date:'2026-12-06',title:'Support hero fights beside you',items:['Your Support hero now stays beside you and fights for the whole 8-second buff.','Support shots deal 40% of your hero’s damage per second.']},
   {v:'8.3.114',date:'2026-12-06',title:'Grandma’s Table fix, Rank Rewards to 10, power score update',items:['Grandma’s Table no longer freezes (destroyed label guard) and dish names show on cards.','Rank Rewards go to Rank 10 with 3 choices from Rank 5.','Power score counts Unique, Support, dash, speed, healing and revive.','Player power no longer changes enemy HP or damage.']},
   {v:'8.3.113',date:'2026-12-06',title:'Home speech and thought bubbles: no name header, text stays inside',items:['Home bubbles drop the name header and keep long lines inside the cloud.']},

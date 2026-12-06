@@ -1,0 +1,29 @@
+[
+ {
+  "key": "vo_ruby_guide_support_1",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Now you can bring a friend! Tap another hero to see them.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_guide_support_2",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Tap here to make them your Support. They give you a small bonus every run.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_guide_support_3",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "In a stage, tap the Support button next to Dash. Your friend jumps in, buffs you, and fights by your side!",
+   "model_id": "eleven_multilingual_v2"
+  }
+ }
+]
