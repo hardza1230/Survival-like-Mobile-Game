@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.112';
+const GAME_VERSION = '8.3.113';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -314,6 +314,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.113',date:'2026-12-06',title:'Home speech and thought bubbles: no name header, text stays inside',items:['Home bubbles drop the name header and keep long lines inside the cloud.']},
   {v:'8.3.112',date:'2026-12-06',title:'Boss farewell lines speak again in post-boss scenes',items:['Bosses speak their last line again in the scene after the fight, including replays.']},
   {v:'8.3.111',date:'2026-12-06',title:'The First Planter sounds like an old king, and Ruby voices the post-boss onward shot',items:['The First Planter now speaks with an old man’s voice.','After each boss, Ruby now speaks the last scene that leads to the next stage.']},
   {v:'8.3.110',date:'2026-12-06',title:'Story voice audit: the one cut-off Ruby line is fixed',items:['Audited all 576 voice lines against their sources.','Ruby’s golden wave line was cut short; it is re-recorded and now says every word.']},
@@ -14699,7 +14700,7 @@ class Game extends Phaser.Scene {
   /* v7.9.61 ฮีโร่ใน Lobby ขยับจากภาพนิ่ง: ตัดภาพเป็นแถบแนวนอน 28 แถบ (setCrop) แล้วเลื่อนแต่ละแถบตามคลื่น — ส่วนบน (ผม/หัว) โยกมากกว่าเท้า
      หายใจ = ยืด/หดแนวตั้งรอบเท้า · แตะ = ยุบแล้วเด้ง · แตะรัว 5 ครั้งใน 3 วิ = กระโดดหมุนตัว · ใช้ได้ทั้ง canvas/WebGL */
   startLobbyVoice(hero,x,y,width,minY,left,right){
-    const root=this.add.container(x,y),g=this.add.graphics(),label=this.add.text(0,0,'',{fontFamily:'NunitoUI, sans-serif',fontSize:'11px',fontStyle:'bold',color:'#583849'}).setOrigin(.5,0),text=this.add.text(0,17,'',{fontFamily:'NunitoUI, sans-serif',fontSize:'13px',fontStyle:'bold',color:'#302938',align:'center',wordWrap:{width:width-16,useAdvancedWrap:true}}).setOrigin(.5,0);
+    const root=this.add.container(x,y),g=this.add.graphics(),label=this.add.text(0,0,'',{fontFamily:'NunitoUI, sans-serif',fontSize:'11px',fontStyle:'bold',color:'#583849'}).setOrigin(.5,0).setVisible(false),text=this.add.text(0,0,'',{fontFamily:'NunitoUI, sans-serif',fontSize:'13px',fontStyle:'bold',color:'#302938',align:'center',wordWrap:{width:width-16,useAdvancedWrap:true}}).setOrigin(.5,0);
     root.add([g,label,text]);root.setVisible(false);this.menu.add(root);
     this._lobbyVoice={hero,root,g,label,text,width,t:1.5,showing:false,hx:x,hy:y,minY:minY??y-120,left:left??-1e9,right:right??1e9};
   }
@@ -14713,17 +14714,17 @@ class Game extends Phaser.Scene {
     v.t-=Math.min(.1,Math.max(0,dt));if(v.t>0)return;
     if(v.showing){this.voiceStop?.(v);v.root.setVisible(false);v.showing=false;v.t=5;return;}
     const lines=LOBBY_LINES[v.hero]||LOBBY_LINES.momo,cursors=this._lobbyLineCursor||(this._lobbyLineCursor={}),i=cursors[v.hero]||0,[kind,line]=lines[i%lines.length];cursors[v.hero]=i+1;
-    v.label.setText((CHARACTERS[v.hero]?.name||'Hero')+(kind==='thinks'?' · thinking':' says'));
-    v.text.setText(line);const H=21+v.text.height+10,PH=H+32,pw=v.width+16;
+    /* v8.3.113 เจ้าของ: เอาหัว 'Strawberry · thinking/says' ออก (กรอบคิด/พูดต่างกันอยู่แล้ว) · กรอบเมฆมีขอบหยักหนา → ข้อความแคบลงและจัดกลางส่วนบนของกรอบ ไม่ล้น */
+    v.label.setText('');const think=kind==='thinks';v.text.setWordWrapWidth?.(v.width-(think?44:20),true);v.text.setText(line);const th=v.text.height,PH=th+(think?72:42),T=Math.round(PH*(think?.4:.45)-th/2),H=PH-T-8,pw=v.width+16;
     v.g.clear();if(v.panel?.active)v.panel.destroy();v.panel=null;
     /* v7.9.94 หางของภาพอยู่มุมขวาบน → พลิกแนวตั้งให้หางชี้ลงที่หัว · เลื่อนกล่องไปซ้ายให้หางใกล้หัวที่สุดโดยไม่ทับปุ่มข้างจอ */
     const d=Math.min(PH*.28,pw/2),tailX=pw/2-d*.77,cx=Math.max(v.left+pw/2,Math.min(v.right-pw/2,(v.hx??0)-tailX));
-    if(Number.isFinite(v.hy)){v.root.x=cx;v.root.y=Math.max(v.minY+24,v.hy-(H+8));}
+    if(Number.isFinite(v.hy)){v.root.x=cx;v.root.y=Math.max(v.minY+T,v.hy-(H+8));}
     const key=kind==='thinks'?'lb_dialog_thought':'lb_dialog_speech';
-    if(this.realTex?.(key)&&this.menuRasterPanel){v.panel=this.menuRasterPanel(key,-pw/2,-24,pw,PH,64);if(v.panel){if(v.panel.setScale){v.panel.setScale(1,-1);v.panel.y=-24+PH;}v.root.add(v.panel);v.root.sendToBack(v.panel);}}
-    if(!v.panel){v.g.fillStyle(kind==='thinks'?0xebf3ff:0xfff6e7,.96).fillRoundedRect(-v.width/2,-4,v.width,H,12).lineStyle(1.5,kind==='thinks'?0xabc9eb:0xe3b976,1).strokeRoundedRect(-v.width/2,-4,v.width,H,12);
-      if(kind==='thinks'){v.g.fillStyle(0xebf3ff,.96).fillCircle(tailX-6,H+3,4).fillCircle(tailX,H+10,2);}
-      else{v.g.fillStyle(0xfff6e7,.96).fillTriangle(tailX-14,H-4,tailX,H-4,tailX+2,H+8);}}
+    if(this.realTex?.(key)&&this.menuRasterPanel){v.panel=this.menuRasterPanel(key,-pw/2,-T,pw,PH,64);if(v.panel){if(v.panel.setScale){v.panel.setScale(1,-1);v.panel.y=-T+PH;}v.root.add(v.panel);v.root.sendToBack(v.panel);}}
+    if(!v.panel){v.g.fillStyle(kind==='thinks'?0xebf3ff:0xfff6e7,.96).fillRoundedRect(-v.width/2,-10,v.width,th+20,12).lineStyle(1.5,kind==='thinks'?0xabc9eb:0xe3b976,1).strokeRoundedRect(-v.width/2,-10,v.width,th+20,12);
+      if(kind==='thinks'){v.g.fillStyle(0xebf3ff,.96).fillCircle(tailX-6,th+16,4).fillCircle(tailX,th+23,2);}
+      else{v.g.fillStyle(0xfff6e7,.96).fillTriangle(tailX-14,th+8,tailX,th+8,tailX+2,th+20);}}
     v.root.setVisible(true);v.showing=true;v.t=5.5;if(kind==='says'){const role=v.hero==='momo'?'strawberry':v.hero;this.voiceLine?.(role,line,()=>v.root.active&&v.showing&&this.menuScreen==='hub'&&v.text.text===line,v);}
     if(this.tweens&&v.root.setScale){v.root.setScale(.8);this.tweens.add({targets:v.root,scale:1,duration:220,ease:'Back.easeOut'});}
   }

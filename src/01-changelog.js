@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.113',date:'2026-12-06',title:'Home speech and thought bubbles: no name header, text stays inside',items:['Home bubbles drop the name header and keep long lines inside the cloud.']},
   {v:'8.3.112',date:'2026-12-06',title:'Boss farewell lines speak again in post-boss scenes',items:['Bosses speak their last line again in the scene after the fight, including replays.']},
   {v:'8.3.111',date:'2026-12-06',title:'The First Planter sounds like an old king, and Ruby voices the post-boss onward shot',items:['The First Planter now speaks with an old man’s voice.','After each boss, Ruby now speaks the last scene that leads to the next stage.']},
   {v:'8.3.110',date:'2026-12-06',title:'Story voice audit: the one cut-off Ruby line is fixed',items:['Audited all 576 voice lines against their sources.','Ruby’s golden wave line was cut short; it is re-recorded and now says every word.']},
