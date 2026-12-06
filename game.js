@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.111';
+const GAME_VERSION = '8.3.112';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -314,6 +314,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.112',date:'2026-12-06',title:'Boss farewell lines speak again in post-boss scenes',items:['Bosses speak their last line again in the scene after the fight, including replays.']},
   {v:'8.3.111',date:'2026-12-06',title:'The First Planter sounds like an old king, and Ruby voices the post-boss onward shot',items:['The First Planter now speaks with an old man’s voice.','After each boss, Ruby now speaks the last scene that leads to the next stage.']},
   {v:'8.3.110',date:'2026-12-06',title:'Story voice audit: the one cut-off Ruby line is fixed',items:['Audited all 576 voice lines against their sources.','Ruby’s golden wave line was cut short; it is re-recorded and now says every word.']},
   {v:'8.3.109',date:'2026-12-06',title:'Sounds that ended too abruptly now have proper tails',items:['27 sound effects no longer cut off abruptly.','Stage stars, daily quests, speed change, Taro turrets, Yuzu and status sounds fade out naturally.']},
@@ -17762,7 +17763,7 @@ class Game extends Phaser.Scene {
     const cap=add(this.add.text(panelX+22,bodyY,sh.cap||'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:fs+'px',color:'#ffffff',align:'left',lineSpacing:5,wordWrap:{width:panelW-44},stroke:'#120a18',strokeThickness:3}).setOrigin(0,0));
     if(sc.boss){let fit=fs;while(cap.height>H-bodyY-44&&fit>11)cap.setFontSize(--fit);}
     if(book&&bookTxt){ kick.setPosition(bookTxt.kx,bookTxt.ky).setColor('#9a6a3a').setFontSize(10); cap.setStyle({fontFamily:'Georgia, "Times New Roman", serif',fontStyle:'normal',fontSize:bookTxt.fs+'px',color:'#4a2e1c',stroke:'#4a2e1c',strokeThickness:0,align:'left',lineSpacing:6,wordWrap:{width:bookTxt.w}}).setPosition(bookTxt.x,bookTxt.y); }
-    let shotVoiceMs=0;{ const speech=sh.cap||'',bossRole='boss'+((this.stageIndex||0)+1),storyKey='vo_story_'+mc.id+'_'+(i+1),specific=A07_CATALOG[storyKey],vk=sh.voiceKey||(specific&&specific.text===speech?storyKey:null)||this.voiceCaption?.('ruby',speech)||this.voiceCaption?.(bossRole,speech);if(vk&&VoiceActing.busy?.())this.voiceStop?.();   /* v8.1.66 เจ้าของ: แผ่นถัดไปต้องพูด แม้เสียงแผ่นก่อนยังไม่จบ (เดิมถูกข้าม เช่น 1-1 แผ่นสุดท้าย) */
+    let shotVoiceMs=0;{ const speech=sh.cap||'',bossRole='boss'+((/^b\d\d$/.test(mc.id)?+mc.id.slice(1):(this.stageIndex||0))+1),storyKey='vo_story_'+mc.id+'_'+(i+1),specific=A07_CATALOG[storyKey],vk=sh.voiceKey||(specific&&specific.text===speech?storyKey:null)||this.voiceCaption?.('ruby',speech)||this.voiceCaption?.(bossRole,speech);if(vk&&VoiceActing.busy?.())this.voiceStop?.();   /* v8.3.112 เจ้าของ: ฉากบอส (b00–b14) ใช้บอสจาก id ฉาก ไม่ใช่ stageIndex (ดูซ้ำจากสมุดมอน/ด่านอื่น = เสียงบอสหาย) */ /* v8.1.66 เจ้าของ: แผ่นถัดไปต้องพูด แม้เสียงแผ่นก่อนยังไม่จบ (เดิมถูกข้าม เช่น 1-1 แผ่นสุดท้าย) */
     if(vk&&this.voicePlay?.(vk,()=>this._mc===mc&&!mc.done&&mc.i===i,mc))shotVoiceMs=A07_CATALOG[vk]?.duration||0;const full=book&&bookTxt?bookTxt.rest:(sh.cap||''),wrapped=full?cap.getWrappedText(full).join('\n'):''; cap.setText(wrapped); if(!(book&&bookTxt))cap.x=Math.round(panelX+(panelW-cap.width)/2);   // v8.0.3 พิมพ์คำบรรยายทีละตัว (ตัดบรรทัดก่อน ข้อความไม่กระโดด)
       if(!red&&wrapped){ let n=0; const step=Math.max(1,Math.round(wrapped.length/95)); cap.setText(''); const ev=this.time.addEvent({delay:24,loop:true,callback:()=>{ n=Math.min(wrapped.length,n+step); if(cap.active){cap.setText(wrapped.slice(0,n));if(n%2===0){Sfx.voiceBlip?.('ruby')||Sfx.orderCue?.('type_tick',.06,.08);}} if(n>=wrapped.length){ ev.remove(false); mc.typing=null; } }}); mc.ev.push(ev); mc.typing=()=>{ ev.remove(false); if(cap.active)cap.setText(wrapped); mc.typing=null; }; } }
     const hint=add(this.add.text(W-18,H-16,i+1<n?'Tap ▶':'Tap to continue ▶',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe08a'}).setOrigin(1,1).setAlpha(.8));

@@ -13,4 +13,7 @@ for(let i=0;i<14;i++){const n=String(i+1).padStart(2,'0'),k='vo_ruby_onward_'+n,
 assert(!sc.api.bossMotionScene(14).shots.some(sh=>sh.voiceKey),'C3-5 goes straight to the ending comic');
 const pr=JSON.parse(fs.readFileSync('assets/incoming/audio_a34/PROMPTS.json','utf8'));
 for(const k of ['intro','fight_1','fight_2','fight_3','release','slip_1','slip_2']){const r=pr.find(x=>x.key==='vo_b15_'+k);assert(r&&r.voice_id==='pqHfZKP75CvOlQylNhV4','Planter recast (old male voice) '+k);assert(fs.existsSync('assets/incoming/audio_a34/originals/vo_b15_'+k+'.mp3'));assert.equal(cat['vo_b15_'+k].role,'boss15');}
+// v8.3.112: boss-scene voice role comes from the scene id (b00–b14), not the current stageIndex (bestiary replay lost the boss release line)
+assert(src.includes("bossRole='boss'+((/^b\\d\\d$/.test(mc.id)?+mc.id.slice(1):(this.stageIndex||0))+1)"),'boss role from scene id');
+for(let i=0;i<14;i++){const sh=sc.api.bossMotionScene(i).shots[2],k='vo_b'+String(i+1).padStart(2,'0')+'_release';assert.equal(cat[k].role,'boss'+(i+1));assert(sh.cap.includes(cat[k].text),k);}
 console.log('onward-voice-83111 ok');
