@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.117';
+const GAME_VERSION = '8.3.118';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -299,6 +299,17 @@ const SUPPORT_BUFF={
   taro:{name:'Static Field',em:'⚡',desc:'+30% attack area, +15% damage',area:.30,dmg:.15},
   yuzu:{name:'Citrus Cheer',em:'🍋',desc:'Heal 15% now, then 2% per second',heal:.15,regen:.02},
   sesame:{name:'Rune Focus',em:'🔮',desc:'Unique cooldown halved, skills cool 30% faster',uqCut:.5,cd:.30}};
+/* v8.3.118 เจ้าของ 6 ธ.ค.: ตัวรองเป็นบอท เดินไล่ตีศัตรูในรัศมี 250 px รอบตัวหลักเอง 10 วิ (แรง 40% ของดาเมจต่อวิของตัวหลัก) แล้วร่าย Unique จริง 1 ครั้งก่อนหายไป
+   ใช้ภาพจริงของฮีโร่ตัวนั้น (ท่าวิ่ง char_<id>_run · ลูกยิง/แสงโดน/Unique จากชุด VFX ของฮีโร่) · ไม่มีภาพ = ลูกยิงใบ 110 → ลูกกลมสี
+   Unique ต่อเป้า = มากกว่าระหว่าง (SUPPORT_KIT.dmg × SUPPORT_POWER × เลเวล) กับ (ดาเมจต่อวิตัวหลัก × SUPPORT_BOT_UQ_POW × SUPPORT_BOT_UQ_SEC) · บอส/มินิบอส ×0.8 */
+const SUPPORT_BOT=true, SUPPORT_BOT_SEC=10, SUPPORT_BOT_LEASH=250, SUPPORT_BOT_SPD=230, SUPPORT_BOT_CAST_MS=900, SUPPORT_BOT_UQ_POW=.4, SUPPORT_BOT_UQ_SEC=2;
+const SUPPORT_BOT_FX={
+  momo:{name:'Strawberry Rebound',em:'🍓',style:'rain',range:170,shot:'bpx_momo810_seed',ss:44,hit:'bpx_momo810_pellethit',hs:70,uq:'bpx_momo810_pinball',us:120},
+  mint:{name:'Mint Gale',em:'🌬️',style:'ring',range:170,shot:'bpx_mint819_shard',ss:40,hit:'bpx_mint819_hit',hs:64,uq:'vfx_glacier_bloom'},
+  cocoa:{name:'Colossus Fist',em:'👊',style:'ring',range:55,melee:true,hit:'bpx_cocoa810_punch',hs:90,uq:'bpx_cocoa810_crater'},
+  taro:{name:'Plasma Field',em:'🌀',style:'ring',range:180,shot:'bpx_taro_spark',ss:40,hit:'bpx_taro_spark_hit',hs:64,uq:'bpx_taro_plasma_cast',uqHit:'bpx_taro_plasma_hit'},
+  yuzu:{name:'Meteor Peel',em:'☄️',style:'rain',range:190,shot:'bpx_yuzu810_arrow',ss:48,hit:'sup100_hit_yuzu',hs:56,uq:'bpx_yuzu810_comet',us:120},
+  sesame:{name:'Prism Barrage',em:'🔮',style:'beam',range:190,shot:'ses_orb_p',ss:30,hit:'sup100_hit_sesame',hs:70,uq:'ses_cast_ppp',uqBeam:'sup100_beam_sesame'}};
 const GARDEN_MAX_LV=5, GARDEN_LV_COST=[0,300,750,1500,3000], GARDEN_LV_BONUS=.15, GARDEN_LUCKY_P=.20;
 const DELVE_MILESTONES=[{d:5,sugar:400,thr:15,glaze:1,icing:0},{d:10,sugar:800,thr:30,glaze:2,icing:1},{d:20,sugar:1500,thr:60,glaze:3,icing:2},{d:35,sugar:2500,thr:100,glaze:5,icing:3},{d:50,sugar:4000,thr:160,glaze:8,icing:5}];
 /* ท่าช่วย (ฐานประมาณจากท่า Unique ของแต่ละตัว ก่อนคูณ 40%): n = จำนวนเป้า · dmg = ดาเมจต่อเป้า · r = รัศมี · heal = ฟื้น %HP · bonus = โบนัสติดตัว */

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.118',date:'2026-12-06',title:'Your Support hero is a bot that fights on its own, then casts its Unique',items:['Your Support hero now runs around and fights on its own for 10 seconds with its real attacks.','Before leaving, it casts its own Unique once, then vanishes.']},
   {v:'8.3.117',date:'2026-12-06',title:'Art 109 and 110 wired: opening panel 3 redraw and Support shots',items:['Opening panel 3 townspeople redrawn whole.','Support shots use each hero’s own projectile art and hit glow.']},
   {v:'8.3.116',date:'2026-12-06',title:'Ruby teaches Main and Support',items:['The first time you open Heroes after the Support unlocks, Ruby shows you how to pick a Support in 3 steps.','New Ruby voice lines for the Support tutorial.']},
   {v:'8.3.115',date:'2026-12-06',title:'Support hero fights beside you',items:['Your Support hero now stays beside you and fights for the whole 8-second buff.','Support shots deal 40% of your hero’s damage per second.']},

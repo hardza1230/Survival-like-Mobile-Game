@@ -2160,6 +2160,9 @@
     arc(sp.x,sp.y,gx,gy,SUPPORT_JUMP_MS,90,()=>{ if(!alive()){ done(true); return; }
       s28('land',.4); for(let k=0;k<7;k++){ const a=Math.PI*(k/6),d=this.camWorld(this.add.circle(gx,gy-4,5+Math.random()*4,0xe9d8c4,.75).setDepth(gy+1)); objs.push(d); this.tweens.add({targets:d,x:gx+Math.cos(a)*(26+Math.random()*16)*(k%2?1:-1),y:gy-6-Math.sin(a)*10,scale:2.1,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>d.destroy()}); }   // ฝุ่นที่เท้าตอนลง
       if(key){ sp.scaleY=base*.78; this.tweens.add({targets:sp,scaleY:base,duration:220,ease:'Back.out'}); } this.cameras.main?.shake?.(80,.002);
+      if(typeof SUPPORT_BOT!=='undefined'&&SUPPORT_BOT){ this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55);   /* v8.3.118 เจ้าของ: ลงมาแล้วบัพทันที → เดินตีเอง → ร่าย Unique → หายไป */
+        const bye=()=>{ if(!sp.active){ done(); return; } s28('jump_out'); this.vfxHitRing?.(sp.x,sp.y-30,col,true); this.tweens.killTweensOf(sp); this.tweens.add({targets:sp,alpha:0,scaleX:sp.scaleX*1.3,scaleY:sp.scaleY*1.3,duration:280,ease:'Quad.in',onComplete:()=>done()}); };
+        this._supFight={sp,id,col,side,kit,base,bot:true,until:(this.elapsed||0)+SUPPORT_BOT_SEC,cd:.25,out:bye,alive}; return; }
       this.supportCutin(id,uq,col);
       let ring=null; if(this.realTex?.('sup100_call')&&this.bpAnim?.('sup100_call')){ ring=this.camWorld(this.add.sprite(gx,gy-6,'sup100_call',0).setDisplaySize(120,60).setTint(col).setDepth(gy-1)); objs.push(ring); ring.play({key:'sup100_call',repeat:-1}); }
       else { ring=this.camWorld(this.add.ellipse(gx,gy-4,96,40,col,.25).setStrokeStyle(3,col,.9).setDepth(gy-1)); objs.push(ring); this.tweens.add({targets:ring,scale:1.15,yoyo:true,repeat:-1,duration:300}); }
@@ -2207,6 +2210,7 @@
   mainDps(){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; return (this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)/T; }
   supportFightTick(dt){ const F=this._supFight; if(!F)return; const sp=F.sp,P=this.player;
     if(!sp?.active||!F.alive()){ this._supFight=null; F.out(); return; }
+    if(F.bot)return this.supportBotTick(F,dt);
     if((this.elapsed||0)>=F.until||!this._supBuff){ this._supFight=null; F.out(); return; }
     if(this.state!=='play')return;
     const tx=P.x+F.side*70,ty=P.y,k=Math.min(1,dt*6); sp.x+=(tx-sp.x)*k; sp.y+=(ty-sp.y)*k; sp.setDepth?.(sp.y+2);
@@ -2215,6 +2219,51 @@
     const sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55,sk='sup110_shot_'+F.id,art=this.realTex?.(sk)&&this.bpAnim?.(sk),b=this.camWorld(art?this.add.sprite(sx,sy,sk,0).setDisplaySize(28,28).setBlendMode(Phaser.BlendModes.ADD).setRotation(Math.atan2(e.y-10-sy,e.x-sx)).setDepth(99000):this.add.circle(sx,sy,7,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000)); if(art)b.play?.({key:sk,repeat:-1});   /* v8.3.117 ใบ 110 ลูกยิงประจำตัว · ไม่มีภาพ = ลูกกลมสีเดิม */
     if(sp.type==='Sprite'){ const s0=sp.scaleY; this.tweens.add({targets:sp,scaleY:s0*.9,duration:70,yoyo:true}); }
     this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); if(!e.active||e.hp<=0||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } const hk=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id; if(this.realTex?.(hk)&&ASSET_FX[hk])this.spawnFxAnim?.(hk,e.x,e.y-10,{force:true,depth:99001,scale:56/ASSET_FX[hk].fw}); else this.vfxHitRing?.(e.x,e.y,F.col,false); }}); }   /* v8.3.117 แสงโดนประจำตัว · ไม่มีภาพ = วงแหวนเดิม */
+  /* v8.3.118 เจ้าของ: บอทตัวรอง — ไล่ศัตรูที่อยู่ในรัศมี SUPPORT_BOT_LEASH รอบตัวหลัก เข้าระยะแล้วตีทุก 0.5 วิ ด้วยภาพจริงของฮีโร่ · ครบเวลา → supportBotUnique */
+  supportBotTick(F,dt){ const sp=F.sp,P=this.player,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{range:170};
+    if(F.casting)return;
+    if((this.elapsed||0)>=F.until){ F.casting=true; this.supportBotUnique(F); return; }
+    if(this.state!=='play')return;
+    F.rt=(F.rt||0)-dt; if(F.rt<=0||!F.tg?.active||!(F.tg.hp>0)){ F.rt=.2; F.tg=this.supportBotTarget(sp,P); }
+    const e=F.tg,tx=e?e.x:P.x+F.side*70,ty=e?e.y:P.y,stop=e?(X.range||170):12,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy)||1,mv=d>stop;
+    if(mv){ const st=Math.min(d-stop,SUPPORT_BOT_SPD*dt); sp.x+=dx/d*st; sp.y+=dy/d*st; }
+    { const lx=sp.x-P.x,ly=sp.y-P.y,ld=Math.hypot(lx,ly),L=SUPPORT_BOT_LEASH+60; if(ld>L){ sp.x=P.x+lx/ld*L; sp.y=P.y+ly/ld*L; } }
+    sp.setDepth?.(sp.y+2); if(Math.abs(dx)>4)sp.setFlipX?.(dx>0); this.supportBotAnim(F,mv);
+    F.cd-=dt; if(F.cd>0||!e||d>stop+24)return; F.cd=SUPPORT_FIGHT_EVERY;
+    this.supportBotHit(F,e,Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_FIGHT_EVERY),X); }
+  supportBotTarget(sp,P){ let best=null,bd=Infinity; const L2=SUPPORT_BOT_LEASH*SUPPORT_BOT_LEASH;
+    this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const px=e.x-P.x,py=e.y-P.y; if(px*px+py*py>L2)return; const q=(e.x-sp.x)**2+(e.y-sp.y)**2; if(q<bd){ bd=q; best=e; } }); return best; }
+  supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; const rk='char_'+F.id+'_run',ak='supbot_run_'+F.id;
+    if(F.runOk===undefined){ F.runOk=false; F.h=sp.displayHeight; if(this.realTex?.(rk)&&this.anims){ if(!this.anims.exists(ak)){ const n=Math.max(1,(this.textures.get(rk).frameTotal||2)-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(rk,{start:0,end:n-1}),frameRate:12,repeat:-1}); } F.runOk=this.anims.exists(ak); } }
+    const fit=k=>{ const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height); };
+    if(mv&&!F.moving){ F.moving=true; if(F.runOk){ sp.play(ak); fit(rk); } }
+    else if(!mv&&F.moving){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture('char_'+F.id,0); fit('char_'+F.id); } }
+    if(!F.runOk){ F.bob=(F.bob||0)+(mv?.3:0); sp.scaleY=(F.base||sp.scaleX)*(1+(mv?Math.sin(F.bob)*.06:0)); } }
+  supportBotFx(F,k,x,y,size){ const alt=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id,key=[k,alt].find(q=>q&&this.realTex?.(q)&&ASSET_FX[q]);
+    if(key)this.spawnFxAnim?.(key,x,y,{force:true,normal:!/^sup1/.test(key),depth:99001,scale:size/ASSET_FX[key].fw}); else this.vfxHitRing?.(x,y,F.col,false); }
+  supportBotHit(F,e,dmg,X){ const sp=F.sp,sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55;
+    const land=()=>{ if(!e.active||!(e.hp>0)||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.hit,e.x,e.y-10,X.hs||56); };
+    if(X.melee){ const ox=sp.x; this.tweens.add({targets:sp,x:ox+(e.x>ox?14:-14),duration:80,yoyo:true}); land(); return; }
+    const k=[X.shot,'sup110_shot_'+F.id].find(q=>q&&this.realTex?.(q)&&this.bpAnim?.(q)),own=k&&k===X.shot,sz=own?(X.ss||36):28;
+    const b=this.camWorld(k?this.add.sprite(sx,sy,k,0).setDisplaySize(sz,sz).setBlendMode(own?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD).setRotation(Math.atan2(e.y-10-sy,e.x-sx)).setDepth(99000):this.add.circle(sx,sy,7,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000)); if(k)b.play?.({key:k,repeat:-1});
+    this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); land(); }}); }
+  supportBotUnique(F){ const sp=F.sp,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{},fin=()=>{ this._supFight=null; F.out(); };
+    if(!sp?.active||!F.alive()){ fin(); return; } this.supportBotAnim(F,false);
+    try{ Sfx.playFile?.('sfx_a28_sup_cast',.32,1); }catch(e){} this.supportCutin?.(F.id,{em:X.em||'✦',name:X.name||F.kit?.name||'Unique'},F.col);
+    const cy=sp.y-(sp.displayHeight||70)*.5,chg=this.camWorld(this.add.circle(sp.x,cy,14,F.col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(sp.y+4));
+    this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},duration:SUPPORT_BOT_CAST_MS,ease:'Quad.in'}); this.tweens.add({targets:sp,y:sp.y-8,duration:220,yoyo:true,repeat:1,ease:'Sine.inOut'});
+    this.time.delayedCall(SUPPORT_BOT_CAST_MS,()=>{ chg.destroy(); if(!sp.active||!F.alive()){ fin(); return; } this.supportBotRelease(F,sp.x,sp.y-(sp.displayHeight||70)*.55); this.time.delayedCall(450,fin); }); }
+  supportBotRelease(F,ax,ay){ const id=F.id,kit=F.kit||{n:6,dmg:30,r:220},X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[id])||{},st=X.style||'rain',lv=(typeof Save!=='undefined'&&Save.cp?.(id)?.lvl)||1;
+    const per=Math.max(kit.dmg*SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),this.mainDps()*SUPPORT_BOT_UQ_POW*SUPPORT_BOT_UQ_SEC),R=st==='ring'?kit.r:Math.max(kit.r,360),list=[];
+    this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const d=Math.hypot(e.x-ax,e.y-ay); if(d<=R)list.push([d,e]); });
+    list.sort((a,b)=>(st==='beam'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0)):0)||a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),has=k=>!!(k&&this.realTex?.(k)&&ASSET_FX[k]);
+    try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){} this.cameras.main?.shake?.(120,.0035); this.vfxHitRing?.(ax,ay,F.col,true);
+    const hit=e=>{ if(!e.active||!(e.hp>0)||!['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state))return; const a=per*(e.isBoss||e.isMini?.8:1); this._supHitAmt=a; try{ this.damage(e,a,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.uqHit||X.hit,e.x,e.y-10,(X.hs||56)*1.2); };
+    if(st==='ring'){ if(has(X.uq))this.spawnFxAnim?.(X.uq,ax,ay+20,{force:true,normal:true,depth:99000,scale:kit.r*2/ASSET_FX[X.uq].fw}); else { const c=this.camWorld(this.add.circle(ax,ay,16,F.col,.22).setStrokeStyle(5,F.col,.95).setDepth(99000)); this.tweens.add({targets:c,radius:kit.r,alpha:0,duration:560,ease:'Quad.out',onComplete:()=>c.destroy()}); }
+      tg.forEach((e,k)=>this.time.delayedCall(60+k*30,()=>hit(e))); }
+    else if(st==='beam'){ if(has(X.uq))this.spawnFxAnim?.(X.uq,ax,ay,{force:true,normal:true,depth:99000,scale:140/ASSET_FX[X.uq].fw});
+      tg.forEach((e,k)=>this.time.delayedCall(k*90,()=>{ if(!e.active)return; const bm=X.uqBeam,dd=Math.hypot(e.x-ax,e.y-ay); if(has(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:99000,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/ASSET_FX[bm].fw,scaleY:.85}); else { const g=this.camWorld(this.add.graphics().setDepth(99000)); g.lineStyle(6,F.col,.8); g.lineBetween(ax,ay,e.x,e.y); this.tweens.add({targets:g,alpha:0,duration:300,onComplete:()=>g.destroy()}); } hit(e); })); }
+    else tg.forEach((e,k)=>this.time.delayedCall(k*70,()=>{ if(!e.active)return; if(has(X.uq))this.spawnFxAnim?.(X.uq,e.x,e.y-10,{force:true,normal:true,depth:99000,scale:(X.us||110)/ASSET_FX[X.uq].fw}); this.time.delayedCall(140,()=>hit(e)); })); }
   supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
