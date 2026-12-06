@@ -1,3 +1,7 @@
+# Current checkpoint — Art order 109 source repair (2026-12-06)
+
+Base 6f2d73641 (v8.3.116), branch asset-delivery/art109. Delivered both 720×960 PNG32 layers for Panel 3 under assets/incoming/scrollstory109, with verified SHA-256, matched height and anchors for the seven characters, two on-scene previews and a green proof. Minimum spacing is 18px. Next: pack the two existing WebP paths, update the corresponding SS99_BOX rows and manifest reference per order 109, then review the transformation on a phone. Source-only branch, no deployment.
+
 # Current checkpoint — Art orders 106 and 107 source delivery (2026-12-04)
 
 Delivered 19 PNG32 assets for order 106 (14 falls, 3 sprouts, 2 adaptive icon layers with owner-approved Ruby) and 11 PNG32 assets for order 107 (9 event icons, 12-frame snow and a clear-center garland). Each batch includes a manifest, actual prompts and QA. Based on v8.3.86. Source-only branch asset-delivery/art106-107; wire cinematic and weekly events per order, and keep adaptive icon integration after Closed test as planned.

@@ -1,6 +1,6 @@
 # 109 — บทเปิดช่อง 3: ชาวเมือง (คน → โมจิ) ตัวละครไม่แหว่ง · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 6 ธ.ค. 2026 · แก้ไฟล์จากใบ 99 (`99_SCROLL_STORY_LAYERS.md`) · โค้ดไม่ต้องแก้ (คีย์เดิม)
+สถานะ: 📦 ส่งแล้ว รอผูก · เขียน 6 ธ.ค. 2026 · แก้ไฟล์จากใบ 99 (`99_SCROLL_STORY_LAYERS.md`) · โค้ดไม่ต้องแก้ (คีย์เดิม)
 ส่งไฟล์ที่ `assets/incoming/scrollstory109/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 สไตล์เดียวกับใบ 98/99 (ใช้ STYLE LOCK ของใบ 98 ข้อ 1 ขึ้นต้นทุก prompt · แนบ `assets/incoming/storybook98/sb_p01.png` เป็น style reference) · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ · ห้ามมีฮีโร่ที่เล่นได้**
 
@@ -50,4 +50,4 @@
 ทุกแถว: `key`, `file`, `bytes`, `sha256`, `width`, `height`, `frameWidth`, `frameHeight`, `frameCount` (1), `columns` (1), `loop` (false), `anchor` (`canvas`), `background` (`transparent`), `pairOf` (mochi → people)
 
 ## ส่งมอบ
-(ฝั่งอาร์ตเติมเมื่อส่ง)
+6 ธ.ค. 2026 · ส่งครบ 2 PNG32 (720×960) ที่ `assets/incoming/scrollstory109/` พร้อม MANIFEST, PROMPTS, QA และภาพตรวจบนฉากเดิมกับพื้นเขียว · ทั้งสองภาพมี 7 ตัวครบ จุดยืนกับความสูงตรงกันรายตัว เว้นช่องอย่างน้อย 18 px · รอแพ็ก WebP คีย์เดิมและตรวจบนมือถือ

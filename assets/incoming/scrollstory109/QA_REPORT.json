@@ -1,0 +1,215 @@
+{
+  "order": 109,
+  "allChecksPassed": true,
+  "png32Canvas": [
+    720,
+    960
+  ],
+  "characterCount": {
+    "people": 7,
+    "mochi": 7
+  },
+  "minTransparentGapPx": {
+    "people": 37,
+    "mochi": 18
+  },
+  "pairedAnchorDeltaPx": 0,
+  "pairedHeightDeltaPx": 0,
+  "characters": [
+    {
+      "resident": "elder",
+      "anchor": [
+        207,
+        499
+      ],
+      "height": 145,
+      "people": {
+        "box": [
+          161,
+          354,
+          253,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": []
+      },
+      "mochi": {
+        "box": [
+          140,
+          354,
+          275,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "blue_hat",
+      "anchor": [
+        360,
+        499
+      ],
+      "height": 151,
+      "people": {
+        "box": [
+          315,
+          348,
+          406,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": [
+          29
+        ]
+      },
+      "mochi": {
+        "box": [
+          293,
+          348,
+          428,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "purple_hat",
+      "anchor": [
+        513,
+        499
+      ],
+      "height": 137,
+      "people": {
+        "box": [
+          473,
+          362,
+          553,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": []
+      },
+      "mochi": {
+        "box": [
+          446,
+          362,
+          581,
+          499
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "baker",
+      "anchor": [
+        120,
+        689
+      ],
+      "height": 153,
+      "people": {
+        "box": [
+          78,
+          536,
+          162,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      },
+      "mochi": {
+        "box": [
+          52,
+          536,
+          188,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "green_dress",
+      "anchor": [
+        279,
+        689
+      ],
+      "height": 140,
+      "people": {
+        "box": [
+          237,
+          549,
+          321,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": [
+          26,
+          3
+        ]
+      },
+      "mochi": {
+        "box": [
+          212,
+          549,
+          347,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "pink_dress",
+      "anchor": [
+        439,
+        689
+      ],
+      "height": 130,
+      "people": {
+        "box": [
+          396,
+          559,
+          482,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": [
+          6
+        ]
+      },
+      "mochi": {
+        "box": [
+          371,
+          559,
+          507,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    },
+    {
+      "resident": "yellow_dress",
+      "anchor": [
+        599,
+        689
+      ],
+      "height": 139,
+      "people": {
+        "box": [
+          553,
+          550,
+          646,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      },
+      "mochi": {
+        "box": [
+          532,
+          550,
+          667,
+          689
+        ],
+        "interiorLowAlphaHoleAreas": []
+      }
+    }
+  ],
+  "visualReview": {
+    "background": "Unchanged ss_p03_bg.png from order 99",
+    "backgroundCheck": "All fourteen figures have complete heads and bodies. No old purple pavement scraps on either layer.",
+    "greenCheck": "Remaining small areas of transparency in the human poses are natural openings: under the raised glove, between bouquet/braid and sleeves, and inside the basket handle. No tears or missing anatomy.",
+    "scope": "Source composition review, before runtime packing and phone QA."
+  }
+}

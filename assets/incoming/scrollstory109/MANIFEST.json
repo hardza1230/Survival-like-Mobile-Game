@@ -1,0 +1,33 @@
+[
+  {
+    "key": "ss_p03_people",
+    "file": "ss_p03_people.png",
+    "bytes": 186625,
+    "sha256": "8e45b62d3d38892b0b16ab3daa30cdab507b470ab9b6ccacd6da41ca58206db7",
+    "width": 720,
+    "height": 960,
+    "frameWidth": 720,
+    "frameHeight": 960,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "canvas",
+    "background": "transparent"
+  },
+  {
+    "key": "ss_p03_mochi",
+    "file": "ss_p03_mochi.png",
+    "bytes": 281420,
+    "sha256": "f72bacec83594815c7976c6710adb7d54e97d373d7295b75bd54b1df1502cc02",
+    "width": 720,
+    "height": 960,
+    "frameWidth": 720,
+    "frameHeight": 960,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "canvas",
+    "background": "transparent",
+    "pairOf": "ss_p03_people"
+  }
+]
