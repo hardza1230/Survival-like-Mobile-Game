@@ -1,0 +1,338 @@
+[
+ {
+  "key": "sfx_a31_momo_shot_1",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'poop' pop of a tiny jelly strawberry seed fired from a squishy candy toy blaster, bubbly springy pop with a faint thin sparkle twinkle at the end, mid-high pitch, gentle not harsh. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_1",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'poop' pop of a tiny jelly strawberry seed fired from a squishy candy toy blaster, bubbly springy pop with a faint thin sparkle twinkle at the end, mid-high pitch, gentle not harsh. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_1",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'poop' pop of a tiny jelly strawberry seed fired from a squishy candy toy blaster, bubbly springy pop with a faint thin sparkle twinkle at the end, mid-high pitch, gentle not harsh. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_2",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'pop' of a small gummy strawberry seed puffed out of a candy tube, round bouncy bubble pop with a light glittery sparkle tail, slightly lower pitch, gentle and pleasant to hear hundreds of times. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_2",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'pop' of a small gummy strawberry seed puffed out of a candy tube, round bouncy bubble pop with a light glittery sparkle tail, slightly lower pitch, gentle and pleasant to hear hundreds of times. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_2",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft cute 'pop' of a small gummy strawberry seed puffed out of a candy tube, round bouncy bubble pop with a light glittery sparkle tail, slightly lower pitch, gentle and pleasant to hear hundreds of times. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_3",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Tiny cute 'pip' pop of a jelly strawberry pellet launched from a toy sweet blaster, light springy bubble pop with a delicate twinkly sparkle afterglow, slightly higher pitch, soft and clean. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_3",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Tiny cute 'pip' pop of a jelly strawberry pellet launched from a toy sweet blaster, light springy bubble pop with a delicate twinkly sparkle afterglow, slightly higher pitch, soft and clean. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_shot_3",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Tiny cute 'pip' pop of a jelly strawberry pellet launched from a toy sweet blaster, light springy bubble pop with a delicate twinkly sparkle afterglow, slightly higher pitch, soft and clean. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_1",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft squishy 'pluk-ting' of a small jelly strawberry bouncing off a mochi creature, gentle jelly squish followed by a tiny glassy ting, quiet and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_1",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft squishy 'pluk-ting' of a small jelly strawberry bouncing off a mochi creature, gentle jelly squish followed by a tiny glassy ting, quiet and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_1",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft squishy 'pluk-ting' of a small jelly strawberry bouncing off a mochi creature, gentle jelly squish followed by a tiny glassy ting, quiet and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_2",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft rubbery 'boing-tik' of a gummy strawberry ricocheting off a soft target, short jelly bounce and a tiny bright tick, quiet, cute and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_2",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft rubbery 'boing-tik' of a gummy strawberry ricocheting off a soft target, short jelly bounce and a tiny bright tick, quiet, cute and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_momo_hit_2",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Soft rubbery 'boing-tik' of a gummy strawberry ricocheting off a soft target, short jelly bounce and a tiny bright tick, quiet, cute and light. Original Mochi Mayhem confectionery fantasy game sound; cute candy toy, instant clean onset, close dry recording, no speech, no voice, no music, no real gun, no metal, no laser, no resemblance to existing games.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": null
+ },
+ {
+  "key": "sfx_a31_levelup",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up chime: a bright music box and glass bell arpeggio rising three to four notes, with twinkling sparkles, ending in a soft fluffy bubble pop like a sweet popping out of an oven. Cheerful 'yay, I got stronger', light and charming, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ },
+ {
+  "key": "sfx_a31_levelup",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up chime: a bright music box and glass bell arpeggio rising three to four notes, with twinkling sparkles, ending in a soft fluffy bubble pop like a sweet popping out of an oven. Cheerful 'yay, I got stronger', light and charming, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ },
+ {
+  "key": "sfx_a31_levelup",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up chime: a bright music box and glass bell arpeggio rising three to four notes, with twinkling sparkles, ending in a soft fluffy bubble pop like a sweet popping out of an oven. Cheerful 'yay, I got stronger', light and charming, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ },
+ {
+  "key": "sfx_a31_levelup_alt",
+  "take": 1,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up jingle: sparkly music box and tiny glass bells rising up then a little bounce back down at the end, twinkle sparkles and a soft candy bubble pop finish. Cheerful, sweet and light, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ },
+ {
+  "key": "sfx_a31_levelup_alt",
+  "take": 2,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up jingle: sparkly music box and tiny glass bells rising up then a little bounce back down at the end, twinkle sparkles and a soft candy bubble pop finish. Cheerful, sweet and light, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ },
+ {
+  "key": "sfx_a31_levelup_alt",
+  "take": 3,
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "output_format": "mp3_44100_128",
+  "body": {
+   "text": "Cute happy level up jingle: sparkly music box and tiny glass bells rising up then a little bounce back down at the end, twinkle sparkles and a soft candy bubble pop finish. Cheerful, sweet and light, not a big fanfare. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "requestId": null,
+  "credits": "7"
+ }
+]
