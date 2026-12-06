@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **6 ธันวาคม 2026 · โค้ดเกม v8.3.116** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **6 ธันวาคม 2026 · โค้ดเกม v8.3.117** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -30,6 +30,7 @@
   - **v8.3.114:** แก้เกมค้างที่โต๊ะคุณยาย (error 'cut' เพราะป้ายวงถูกลบไปแล้ว + ชื่อ/ราคาจานถูกพื้นการ์ดบัง) · Rank Rewards ถึง Rank 10 (Rank 5+ มี 3 ตัวเลือก · ใหม่: 🎯 Treasure Sense, Ironskin/Big Heart/Rally, Sharp/Reach/Quick, Deep Cut/Helping/Learner, Overdrive/Phantom/Bulwark, Crownbreak/Titan/Rush) · ดาวประกายวิ่งรอบการ์ดที่เลือก · แต้มพลังนับระบบใหม่ (คูลดาวน์ Unique, Support, ดาเมจบอส, Dash, ความเร็ว, ฮีล, ชุบชีวิต) · **พลังผู้เล่นไม่มีผลกับความยากแล้ว** (`POWER_SCALES_ENEMY=false`: เลิกผ่อนมอน C1-1/C1-2 และมอนถึกเมื่อพลังเกิน · รางวัลยังขึ้นตามเดิม)
   - **v8.3.115:** ตัวรอง (Support) ไม่กระโดดออกทันทีแล้ว — อยู่ข้างตัวหลักยิงช่วยสู้ตลอดบัพ 8 วิ แรง 40% ของดาเมจต่อวินาทีของตัวหลัก (`SUPPORT_FIGHT`) · อาร์ตลูกยิงและแสงโดน [ใบ 110](docs/art_orders/110_SUPPORT_FIGHT_SHOTS.md) ส่งต้นฉบับแล้ว รอผูกเข้าเกม
   - **v8.3.116:** Ruby สอนตั้งตัวหลัก/ตัวรอง 3 ขั้นครั้งแรกที่เข้า Heroes หลังปลดตัวช่วย (ชี้ฮีโร่อื่น → ปุ่ม Set as Support → ปุ่มเรียกในด่าน) พร้อมเสียงพากย์ A35
+  - **v8.3.117:** ผูกอาร์ตใบ 109 (บทเปิดช่อง 3 ชาวเมือง/โมจิวาดใหม่ไม่แหว่ง · คีย์เดิม + ตำแหน่งครอปใหม่) และใบ 110 (ลูกยิงประจำตัวของตัวรอง 6 ฮีโร่ + แสงโดน Cocoa · stage-lazy เฉพาะตัวรองที่เลือก · ตอนโดนใช้แสง `sup100_hit_*` ของใบ 100) · ไม่มีภาพ = ลูกกลม/วงแหวนเดิม
   - ต้นฉบับแก้ภาพชาวเมืองบทเปิดช่อง 3 [ใบ 109](docs/art_orders/109_SCROLL_STORY_P03_FIX.md) ส่งครบ 2 ภาพ รอแพ็กเข้าเกม
   - **Combat Situations v8.3.83:** ยุบกองประจำด่าน 60 อันเป็นการ์ดละท่า 16 ใบ รวม `SIT_POOL` 46 ใบ (Common 24 · Rare 12 · Epic 5 · Legend 3 · Mythic 2) · ทุกใบสุ่มได้ทุกด่าน (เลิก `minStage` · Root Lure เฉพาะด่านที่มีหิน) · C1 เทียร์ Epic ขึ้นไป ×0.5 · ท่าประจำด่าน (`SIT_STAGE_THEME`) ×2 · C1-1 เวฟแรกล็อก Ambush · Delve Floor 10+ Legend/Mythic ×2
   - **ฉากหลังชนะบอส v8.3.84 (อาร์ตใบ 106 v8.3.87: Fall ไม่มีมงกุฎ + ภาพหน่องอก):** เรียงใหม่ตาม STORY_CANON: Fall 1 ช็อต (หรี่สีชั่วคราว) → อดีต → คำสุดท้าย (บอสสายราก Hunger C1-5/C2-1/C2-5 = "รากเหี่ยว รสไหลกลับ" ไม่ใช่ปลดปล่อย) → 🌱 รสคืนเมล็ดหัวใจ แตกหน่อ · C3-5 เหลือ 2 ช็อตแล้วต่อคอมิกตอนจบ · ใบ 106 ส่งอาร์ตครบ 19 ไฟล์ · รอผูก

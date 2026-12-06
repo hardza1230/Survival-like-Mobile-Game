@@ -5579,3 +5579,10 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - **Power score:** `powerExtras()` counts Unique cooldown, Support, boss damage, XP, dash, speed, low-HP guard, healing and revive (a base hero with a Support scores the same as before).
 - **Power no longer changes difficulty (owner):** `POWER_SCALES_ENEMY=false` — no C1-1/C1-2 assist when underpowered and no tougher enemies when overpowered. Rewards still follow the gap.
 - Tests: `grandma-card-83114`, `power-extras-83114`, updated `rank-rewards` and `c1-situations-8312`.
+
+# Delivery: v8.3.115 — Your Support hero stays and fights for the whole buff
+
+- **Owner 6 Dec (idea 1, 40%):** after the call, the Support no longer jumps straight out. It stays beside the main hero for the 8 s buff, shoots the nearest foe within 420 px every 0.5 s in its own colour, then jumps out when the buff ends.
+- **Damage = 40% of the main hero's real damage per second** (`SUPPORT_FIGHT_POW=.4`), measured over roughly the last 8 s (`dpsNote`/`mainDps`). Support hits go through `damage()` as a fixed amount (`_supHitAmt`): no second round of buffs, no crits, and they do not count toward the main hero's DPS.
+- Config: `SUPPORT_FIGHT=true, SUPPORT_FIGHT_POW=.4, SUPPORT_FIGHT_EVERY=.5, SUPPORT_FIGHT_R=420, SUPPORT_DPS_TAU=8`. The rest of the ideas (fight all stage, role behaviour, tag swap) are in `docs/IDEAS.md`.
+- Test: `support-fight-83115`.

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **6 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.116** · `game.js` ~29.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.117** · `game.js` ~29.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -40,6 +40,7 @@
 | v8.3.114 | แก้โต๊ะคุณยายค้าง (`gpCard` ข้ามป้ายที่ถูกลบ · พื้นการ์ดอยู่ใต้ชื่อ/ราคา) · `RANK_REWARDS` Rank 1–10 (Rank 5+ 3 ตัวเลือก · 26 รางวัล · `supportCdMul` ใหม่) · `powerExtras()` นับ Unique/Support/บอส/Dash/ความเร็ว/ฮีล/ชุบ · `POWER_SCALES_ENEMY=false` (`getPowerGuide` enemyHp/enemyDmg = 1) |
 | v8.3.115 | ตัวรองอยู่ช่วยสู้ 8 วิ (`SUPPORT_FIGHT=true, SUPPORT_FIGHT_POW=.4, SUPPORT_FIGHT_EVERY=.5, SUPPORT_FIGHT_R=420, SUPPORT_DPS_TAU=8` · `dpsNote`/`mainDps` วัดดาเมจตัวหลัก · `supportFightTick` เดินตามข้างตัว + ยิงลูกสีตามตัวช่วย · ดาเมจผ่าน `damage()` แบบค่าคงที่ `_supHitAmt`) · ต้นฉบับ VFX ใบ 110 ครบ 7 ชีตที่ `assets/incoming/support110/` รอผูกเข้าเกม |
 | v8.3.116 | Ruby สอนตั้งตัวรอง 3 ขั้น (`supportTeach` ใน src/22 · `SUPPORT_TEACH_LINES` · `d.supTaught`): ชี้การ์ดฮีโร่อื่น → ชี้ปุ่ม Set as Support แล้วตั้งให้ → อธิบายปุ่มเรียกในด่าน · ข้ามถ้ามีตัวรองอยู่แล้ว/ปิด Ruby · เสียง A35 `vo_ruby_guide_support_1–3` |
+| v8.3.117 | ผูกอาร์ต 109 (`ss_p03_people`/`ss_p03_mochi` แพ็กทับพาธเดิม · `SS99_BOX` ใหม่ · `scripts/pack-scrollstory109.py`) + 110 (`sup110_shot_<id>` 6 ตัว + `sup110_hit_cocoa` ใน ASSET_FX · stage-lazy ผ่าน `Save.supportHero` · `supportFightTick` ใช้ sprite หมุนตามทิศ + แสงโดนประจำตัว · fallback วงกลม/`vfxHitRing` · `scripts/pack-support110.py`) |
 | QA & ความลื่น | ปุ่มเร่งความเร็ว x1–x4 ในด่าน = เครื่องมือทดสอบ เห็นเฉพาะ GM (`speedBtnOn` · v8.3.98) · ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · Settings → 🔋 Frame Rate เลือก 30 FPS ประหยัดแบตได้ มีผลทันที (`FPS_CAP_SET` v8.3.97 · เกณฑ์ลดเอฟเฟกต์เทียบเพดาน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
 | เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 (แตะข้ามหน้าได้หลังค้าง 1.2 วิ `CINE_TAP_MIN_MS`) → เลือกฮีโร่แรก (หน้าเผยฮีโร่ใช้อาร์ตการ์ด) → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) + Rewards (Daily Quests · Achievements · ปฏิทินล็อกอิน · v8.3.100 เจ้าของ) · C1-2 Forge/Merge · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
 | Cloud | Cloud Save (Google sign-in · ตรวจเซฟชนกันข้ามเครื่อง) · Ranking ซ่อนไว้รอเซิร์ฟเวอร์ตรวจคะแนน |

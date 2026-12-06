@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.116**. Next release:8.3.117. Fetch the deploy branch before new work.
+Current release: **8.3.117**. Next release:8.3.118. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.116 — Ruby teaches Main and Support in 3 steps** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.117 — Art 109 and 110 wired: opening panel 3 redraw and Support shots** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
