@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.106';
+const GAME_VERSION = '8.3.107';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -122,7 +122,9 @@ const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ�
 /* v8.3.106 เจ้าของ: ภารกิจรองไม่ต้องเดินไปเหยียบ → เริ่มเองรอบตัวผู้เล่น (ว่าง 4 วิ · เวฟเหลือ ≥ 25 วิ) · เตาโกเลมยังเดินไปเปิดเหมือนเดิม */
 const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25;
 /* v8.3.106 เจ้าของ: Ritual (Grandma’s Pot) วงตามผู้เล่น · คอร์สละไม่เกิน 20 วิ · โต๊ะคุณยายเป็น popup แตะซื้อ (หยุดเกม) */
-const GP_FOLLOW=true,GP_COURSE_MAX=20,GP_POPUP=true;
+const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;
+/* v8.3.107 เจ้าของ: วง Ritual กว้าง 300 อยู่กับที่ ออกนอกวงไม่ได้ · Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) · คอร์สสุดท้าย "ของเหลือคุณยาย" ปลุก Elite/Miniboss ที่ฆ่าในด่านนี้ สูงสุด 3 ตัว (6/10 🍲) · เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ */
+const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},SIDE_PAUSE_TIMER=true;
 // v8.3.10 เจ้าของ: ภารกิจแทรกโผล่เฉพาะที่เคยเจอ · home = ด่านที่ภารกิจเต็มอยู่ (C1-2 Hunger’s Mouth · C1-3 Grandma’s Pot · C1-4 Frozen Pantry)
 const C1_SIDE_EVENTS=[
   {name:'Hunger Herald',home:0,mission:'hungerHerald',half:true,key:'hh_gate',icon:'📯',color:0xff8fb1,types:['fast','basic','basic','dasher'],reward:22},
@@ -308,6 +310,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.107',date:'2026-12-06',title:'Ritual Reroll, Legend Box, Grandma’s leftovers, side missions pause the wave timer',items:['Ritual ring is wider and fixed; you can’t walk out.','Grandma’s Table: Reroll dishes and a rare Legend Box.','Final course brings back elites and minibosses you beat.','Wave timer pauses during side missions.']},
   {v:'8.3.106',date:'2026-12-06',title:'Longer Story waves, side missions start by themselves, Ritual popup',items:['Story waves last 60 seconds, so each stage runs about 5 minutes.','Side missions now start around you by themselves, no walking to far markers.','Grandma’s Pot: the ring follows you, courses are shorter and Grandma’s Table is a tap popup.','Strawberry’s early shots use the new shot sounds.']},
   {v:'8.3.105',date:'2026-12-06',title:'Music at 80k + lobby corner sparkle fix',items:['Music sounds clearer: stage, menu and story tracks raised from 48k to 80k.','Fixed square light boxes at the corners of the stage panel in the lobby.']},
   {v:'8.3.104',date:'2026-12-06',title:'Fix black boxes with a green border',items:['Fixed black boxes with a green border that could appear on glows, chests and skills.']},
@@ -16976,7 +16979,7 @@ class Game extends Phaser.Scene {
     this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
-    this._runBoxes=[]; this._runCurrency={};   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
+    this._runBoxes=[]; this._runCurrency={}; this._gpKilled=[];   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
     this.eliteAffixClear?.();this._bossZoom=1;this._uqZoom=1;this._uqNudgeAt=null;this._uqPunchAt=null;this.applyMainZoom();
     this.bossUI.forEach(o=>o.setVisible(false));
     // 🎓 Training Ground — พื้นที่เปล่าสำหรับสอนเล่น (ไม่มี props / ไม่มีเวฟ / พื้นหลังโล่ง) coach คุมการสปอนเอง
@@ -18063,7 +18066,7 @@ class Game extends Phaser.Scene {
     const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),storyHp=[1,1.29,1.664,2.147,2.769,3.572,4.608,5.945,7.669,9.893,12.761,16.462,23.047,32.266,45.172],stageCurve=this.recipeMode?stageCurveValue(this.stageIndex,[1,1.32,1.72,2.18,2.72,3.35],1.17):(storyHp[this.stageIndex]??storyHp[14]*Math.pow(1.4,this.stageIndex-14)),waveCurve=this.recipeMode?([1,1.06,1.13,1.21,1.30][this.waveIndex]||1.30):([1,1.08,1.17,1.27,1.38][this.waveIndex]||1.38),s=stageCurve*waveCurve*pg.enemyHp*this.killPowerMul()*this.diffMul().hp/0.9*(this.recipeMode?1.15*70/120:1);   /* v7.8.65 เจ้าของ: Elite = 1.5× Tank (120 vs 80) ใช้สเกลเดียวกับมอน · Recipe คงเดิม */   // v6.55.26: HP ×1/0.9 ชดเชยดาเมจฐาน 100%   // elite ถึกขึ้นเล็กน้อย + สเกลตามมอนที่ตาย + ระดับความยาก
     e.hp=120*s*(this.recipeMode||typeof STORY_HP_MUL!=="number"?1:STORY_HP_MUL); e.maxhp=e.hp; e.spd=48; e.dmg=Math.round(18*1.3/*v6.55.66 mob dmg*/*(this.recipeMode?stageCurveValue(this.stageIndex,[1,1.05,1.12,1.20,1.30,1.42],1.09):([1,1.082,1.171,1.267,1.371,1.483,1.605,1.736,1.879,2.033,2.199,2.38,2.689,3.038,3.433][this.stageIndex]??3))*pg.enemyDmg*this.diffMul().dmg); e.xp=8;
     if(this.stageIndex===0)e.setCircle(28,20,20);else if(this.stageIndex===4)e.setCircle(54,74,74);else if(this.stageIndex===5||this.stageIndex===8)e.setCircle(48,80,80);else e.setCircle(26,5,5); e._rootKnightPoseToken=(e._rootKnightPoseToken||0)+1;e._rootKnightPoseUntil=0;
-      e.isBoss=false; e.isMini=false; e.isElite=true; e._afx=null; e._afxDr=0; e._afxShield=0; e.frozen=0; e._glacierLifeToken=(e._glacierLifeToken||0)+1;e._frostBurnStacks=0;e._trem=0;e._shock=0;e._frostBurnUntil=0;e._frostBurnPower=0;e._frostBurnTick=0; e._glacierFrost=0; e._glacierFrostAt=0; e._glacierBrittleUntil=0;e._mintImpale=0;e._mintImpaleAt=-Infinity;e._mintRuptureAt=-Infinity; e._glacierBurstAt=-Infinity; e._chill=0; e._chillAt=null; e.knock=0;   // v4.50: stage8 (C2-4) elite ใช้ atlas 256px → hitbox เหมือน stage5
+      e.isBoss=false; e.isMini=false; e.isElite=true; e._afx=null; e._gpLeft=null; e._gpNoRec=false; e._afxDr=0; e._afxShield=0; e.frozen=0; e._glacierLifeToken=(e._glacierLifeToken||0)+1;e._frostBurnStacks=0;e._trem=0;e._shock=0;e._frostBurnUntil=0;e._frostBurnPower=0;e._frostBurnTick=0; e._glacierFrost=0; e._glacierFrostAt=0; e._glacierBrittleUntil=0;e._mintImpale=0;e._mintImpaleAt=-Infinity;e._mintRuptureAt=-Infinity; e._glacierBurstAt=-Infinity; e._chill=0; e._chillAt=null; e.knock=0;   // v4.50: stage8 (C2-4) elite ใช้ atlas 256px → hitbox เหมือน stage5
     e.shooter=false; e.bomber=false; e.acid=false; e.dasher=false; e.siege=false; e.dashState=null; e.tintColor=this.stageIndex===1?0x72e5d0:null;e.frostbite=this.stageIndex===3;e.bloomStacks=0;e.bloomUntil=0;
     e.baseScale=this.stageIndex===0?0.95:(this.stageIndex===1?0.84:this.stageIndex===2?0.92:this.stageIndex===3?0.94:this.stageIndex===4?0.56:(this.stageIndex===5||this.stageIndex===8)?0.42:1.55);if(this.stageIndex===4)e.roleName='Crown Oven Guard';if(this.stageIndex===5)e.roleName='Crown Sapling';if(this.stageIndex===8)e.roleName='Equinox Colossus';   /* v4.50: stage8 (C2-4) elite ใช้ ch2_seasons atlas 256px → scale 0.42 (เดิม 1.55 = ตัวยักษ์+hitbox ผิด = ตีไม่โดน) */ e._sqX=1; e._sqY=1; e.setScale(e.baseScale).clearTint();if(e.tintColor)e.setTint(e.tintColor);e._rareElite=false;e._feast=false;e._duelElite=false;e._mimic=null;this.resetEnemyPresentation(e,eliteFrame);if(this.stageIndex===5&&this.textures.exists('c21_crown_sapling_animated'))this.applySpecialEnemyArt(e,'c21_crown_sapling_animated');else if(this.stageIndex===8&&this.textures.exists('c24_equinox_animated'))this.applySpecialEnemyArt(e,'c24_equinox_animated');else if({6:1,7:1,9:1}[this.stageIndex]){const k={6:'c22_bulwark_animated',7:'c23_wax_guard_animated',9:'c25_bark_guard_animated'}[this.stageIndex];if(this.textures.exists(k))this.applySpecialEnemyArt?.(e,k);}   /* v7.8.63 เจ้าของ: Elite ม่วง (e_tank) ไม่เข้าธีม C2-2/C2-3/C2-5 → ใช้ตัวโล่ของด่านนั้น */else if(this.stageIndex>=10&&this.textures.exists('c3_elite_animated'))this.applySpecialEnemyArt(e,'c3_elite_animated');this.camWorld(e);this.storySpawned?.(objective);return e;
   }
@@ -19497,23 +19500,34 @@ class Game extends Phaser.Scene {
   /* v8.1.106 เจ้าของ: Grandma's Pot เดิม (เก็บผลไม้ส่งหม้อ) จืด → ทำแบบ Ritual ของ PoE ต่างแค่การดรอปรางวัล
      เดินเข้าวงหม้อ = เริ่มพิธี · นอกวงมืด (สปอตไลต์) · มอนหิวไหลเข้ามาเป็นคอร์ส (เบา 2 · เต็ม 3 + Elite คอร์สสุดท้าย) · ภัยพริกตกเป็นจุดเตือน
      ฆ่าในวง = รส 🍲 เข้าหม้อ (นอกวงไม่นับ) · ครบทุกคอร์ส = หม้อระเบิดของ ยิ่งรสเต็มยิ่งได้มาก (≥80% = กล่องอุปกรณ์) */
-  gpSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,160,260),R=210; { const d=(typeof Save!=='undefined'&&Save.data)||{}; if(!d.potStory){ d.potStory=1; (typeof Save!=='undefined'&&Save.save?.()); this.rubySay?.('That’s Grandma’s pot! She’s still frozen in the Sugar Prison, but her pot remembers her recipes. Feed it flavor!',5200,{face:'happy'}); } }
+  gpSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,160,260),R=typeof GP_R!=='undefined'?GP_R:210; { const d=(typeof Save!=='undefined'&&Save.data)||{}; if(!d.potStory){ d.potStory=1; (typeof Save!=='undefined'&&Save.save?.()); this.rubySay?.('That’s Grandma’s pot! She’s still frozen in the Sugar Prison, but her pot remembers her recipes. Feed it flavor!',5200,{face:'happy'}); } }
     Object.assign(S,{x:q.x,y:q.y,R,full,half:!!this._sigForceFull,phase:'wait',round:0,rounds:full?3:2,foes:[],flavor:0,maxFlavor:0,spice:2,spices:[],rt:0}); o.target=S.rounds; o.progress=0;
     o.desc='Step into Grandma’s ring · beat the hungry mochi inside the light for '+S.rounds+' courses · then spend the flavor at Grandma’s table';
     S.pot=this.sigArt('gp_pot',0,q.x,q.y+40,110,'🍲',50,q.y-8); S.ring=this.sigAdd(this.add.circle(q.x,q.y,R,0xffb347,.08).setStrokeStyle(5,0xffd166,.85).setDepth(q.y-3));
     S.dark=this.sigAdd(this.add.circle(q.x,q.y,R+700,0x000000,0).setStrokeStyle(1400,0x0b0612,1).setAlpha(0).setDepth(90030));
     S.card=this.sigAdd(this.add.text(q.x,q.y-92,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:4,align:'center'}).setOrigin(.5).setDepth(q.y+6)); this.gpCard(S); }
-  gpCard(S){ S.card?.setText(S.phase==='wait'?'🍲 Step in to begin':S.phase==='rest'?'✨ Next course…':S.phase==='table'?'🍽️ '+(S.tribute|0)+' 🍲 to spend':'Course '+S.round+'/'+S.rounds+'  ·  🍲 '+S.flavor); }
+  gpCard(S){ S.card?.setText(S.phase==='wait'?'🍲 Step in to begin':S.phase==='rest'?'✨ Next course…':S.phase==='table'?'🍽️ '+(S.tribute|0)+' 🍲 to spend':S.phase==='left'?'👵 Grandma’s leftovers  ·  🍲 '+S.flavor:'Course '+S.round+'/'+S.rounds+'  ·  🍲 '+S.flavor); }
   gpDark(S,on){ if(!S.dark)return; this.tweens?.killTweensOf?.(S.dark); if(this.tweens?.add)this.tweens.add({targets:S.dark,alpha:on?.55:0,duration:on?500:400}); else S.dark.setAlpha?.(on?.55:0); }
   gpRound(o,S){ if(S.round===0)this.missionMusic?.('bgm_m_ritual'); S.round++; S.phase='ritual'; S.rt=0; S.foes=[]; const n=(S.full?7:5)+S.round*2,elite=S.full&&S.round===S.rounds;
-    for(let i=0;i<n;i++){ const a=i/n*TAU+Math.random()*.3,e=this.sigSpawnAt(S.x+Math.cos(a)*(S.R+70),S.y+Math.sin(a)*(S.R+70),elite&&i===0); if(e){ e._gpFoe=true; e.setTint?.(0xffc078); e.tintColor=0xffc078; S.foes.push(e); } }
+    for(let i=0;i<n;i++){ const a=i/n*TAU+Math.random()*.3,e=this.sigSpawnAt(S.x+Math.cos(a)*(S.R+70),S.y+Math.sin(a)*(S.R+70),elite&&i===0); if(e){ e._gpFoe=true; e._gpNoRec=true; e.setTint?.(0xffc078); e.tintColor=0xffc078; S.foes.push(e); } }
     S.maxFlavor+=n+(elite?3:0); this.gpDark(S,true); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.floatText?.(S.x,S.y-120,'🍲 Course '+S.round+'! Feed the pot',0xffe08a); if(typeof Sfx!=='undefined')(this.a12?.('lg_pot_ritual',.5,.5)||Sfx.bossWarn?.()); this.gpCard(S); }
-  gpOnKill(e,o,S){ if(!e||!e._gpFoe||!S)return; e._gpFoe=false; if(this.sigNear(S.x,S.y,S.R+40)){ const v=e.isElite?4:1; S.flavor+=v; this.a12?.('lg_pot_flavor',.26,.12); this.floatText?.(e.x,e.y-40,'+'+v+' 🍲',0xffd166); } else this.floatText?.(e.x,e.y-40,'Too far from the pot!',0xffb0c8); this.gpCard(S); }
+  /* v8.3.107 วงอยู่กับที่ · ผู้เล่นออกนอกวงไม่ได้ (ดันกลับขอบใน) */
+  gpClamp(p,S){ const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy),m=S.R-18; if(d<=m||d<1)return; const k=m/d; p.x=S.x+dx*k; p.y=S.y+dy*k; p.body?.reset?.(p.x,p.y); }
+  /* v8.3.107 คอร์สสุดท้าย "ของเหลือคุณยาย": ปลุก Elite/Miniboss ที่ฆ่าไปแล้วในด่านนี้ (สูงสุด 3) · Elite 6 🍲 · Miniboss 10 🍲 · ไม่มีที่ฆ่าไว้ = ข้าม */
+  gpLeftovers(o,S){ S.leftDone=true; const max=typeof GP_LEFTOVER_MAX!=='undefined'?GP_LEFTOVER_MAX:3,list=(this._gpKilled||[]).slice(-max); if(!list.length)return false;
+    this._gpKilled=[]; S.phase='left'; S.rt=0; S.foes=[];
+    list.forEach((k,i)=>{ const a=i/list.length*TAU+Math.random()*.4,e=this.sigSpawnAt(S.x+Math.cos(a)*(S.R+60),S.y+Math.sin(a)*(S.R+60),true); if(!e)return; e._gpFoe=true; e._gpNoRec=true; e._gpLeft=k==='mini'?'mini':'elite'; if(k==='mini'){ e.hp*=3; e.maxhp=e.hp; e.baseScale=(e.baseScale||1)*1.25; e.setScale?.(e.baseScale); } e.setTint?.(0xd9a0ff); e.tintColor=0xd9a0ff; S.foes.push(e); });
+    if(!S.foes.length){ return false; }
+    const LP=typeof GP_LEFTOVER_PTS!=='undefined'?GP_LEFTOVER_PTS:{elite:6,mini:10}; S.maxFlavor+=S.foes.reduce((t,e)=>t+(LP[e._gpLeft]|0),0);
+    this.gpDark(S,true); this.vfxHitRing?.(S.x,S.y,0xd9a0ff,true); this.floatText?.(S.x,S.y-120,'👵 Grandma’s leftovers! They’re back for seconds',0xe8c8ff); if(typeof Sfx!=='undefined')(this.a12?.('lg_pot_ritual',.5,.5)||Sfx.bossWarn?.()); this.gpCard(S); return true; }
+  gpOnKill(e,o,S){ if(!e||!e._gpFoe||!S)return; e._gpFoe=false; if(this.sigNear(S.x,S.y,S.R+40)){ const LP=typeof GP_LEFTOVER_PTS!=='undefined'?GP_LEFTOVER_PTS:{elite:6,mini:10},v=e._gpLeft?(LP[e._gpLeft]|0):e.isElite?4:1; S.flavor+=v; this.a12?.('lg_pot_flavor',.26,.12); this.floatText?.(e.x,e.y-40,'+'+v+' 🍲',0xffd166); } else this.floatText?.(e.x,e.y-40,'Too far from the pot!',0xffb0c8); this.gpCard(S); }
   gpTick(dt,o,S){ const p=this.player; if(!p||o.done)return;
     if(S.popup)return;
     if(typeof GP_FOLLOW!=='undefined'&&GP_FOLLOW&&S.phase!=='table'){ const k=Math.min(1,dt*4); S.x+=(p.x-S.x)*k; S.y+=(p.y-S.y)*k; S.ring?.setPosition?.(S.x,S.y); S.dark?.setPosition?.(S.x,S.y); S.card?.setPosition?.(S.x,S.y-92); }   /* v8.3.106 วงตามผู้เล่น */
+    if(S.phase==='ritual'||S.phase==='rest'||S.phase==='left')this.gpClamp?.(p,S);
     if(S.phase==='wait'){ if(this.sigNear(S.x,S.y,S.R))this.gpRound(o,S); return; }
     if(S.phase==='rest'){ S.rt-=dt; if(S.rt<=0)this.gpRound(o,S); return; }
+    if(S.phase==='left'){ S.rt+=dt; S.foes=S.foes.filter(e=>e&&e.active&&e._gpFoe); if(!S.foes.length||S.rt>(typeof GP_COURSE_MAX!=='undefined'?GP_COURSE_MAX:30)){ for(const e of S.foes)e._gpFoe=false; S.foes=[]; this.gpDark(S,false); this.gpTable(o,S); return; } this.gpCard(S); return; }
     if(S.phase==='table'){ S.tt-=dt; let any=false; for(const P of S.plates||[]){ if(P.taken)continue; if(!P.done&&P.cost<=S.tribute)any=true; P.pad?.setStrokeStyle?.(4,P.done||P.cost<=S.tribute?0xffd166:0x6a5a70,.9); if(this.sigNear(P.x,P.y,44)){ P.pc+=dt; if(P.pc>=.5){ P.pc=0; if(P.done){ this.gpFinish(o,S); return; } this.gpBuy(S,P); } } else { P.pc=0; P.warn=0; } }
       if(S.tt<=0||!any)this.gpFinish(o,S); return; }
     S.rt+=dt;
@@ -19522,18 +19536,20 @@ class Game extends Phaser.Scene {
     S.spices=S.spices.filter(q=>!q.done);
     S.foes=S.foes.filter(e=>e&&e.active&&e._gpFoe);
     if(!S.foes.length||S.rt>(typeof GP_COURSE_MAX!=='undefined'?GP_COURSE_MAX:30)){ for(const e of S.foes)e._gpFoe=false; S.foes=[]; o.progress=S.round; this.gpDark(S,false);
-      if(S.round>=S.rounds){ this.gpTable(o,S); return; } S.phase='rest'; S.rt=2.5; this.floatText?.(S.x,S.y-120,'✨ Course cleared!',0xffe08a); }
+      if(S.round>=S.rounds){ if(!S.leftDone&&this.gpLeftovers?.(o,S))return; this.gpTable(o,S); return; } S.phase='rest'; S.rt=2.5; this.floatText?.(S.x,S.y-120,'✨ Course cleared!',0xffe08a); }
     this.gpCard(S); }
   /* v8.1.115 เจ้าของ: Pot แบบ Ritual ของ PoE ตัวจริง (ไม่ใช่ Ultimatum ซ้ำกับ Trial) → จบคอร์สแล้วเป็น "โต๊ะอาหารของคุณยาย"
      จาน 4 ใบรอบหม้อ ราคาเป็นรส 🍲 ที่สะสมจากการฆ่าในวง · เดินไปยืนบนจาน = ซื้อ · ✔ Done = จบ · รสที่เหลือเก็บไว้ครึ่งหนึ่ง (สูงสุด 30) และจานแพงที่ซื้อไม่ไหว "ฝากคุณยาย" ไว้โผล่ครั้งหน้า (Defer)
      เนื้อเรื่อง: คุณยายแช่แข็งอยู่ในคุกน้ำตาล (C1-4) แต่หม้อยังจำสูตรของเธอได้ → ปลดหลังเจอคุณยาย (ผ่าน C1-4) */
-  gpMenu(S){ const si=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{},full=!!S.full,M={
+  gpMenu(S,reroll,n0){ const si=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{},full=!!S.full,M={
       sugar_s:{em:'🍬',name:'Sugar Bowl',cost:4,sugar:Math.round(8+si*1.5)},sugar_l:{em:'🍰',name:'Sugar Feast',cost:10,sugar:Math.round(25+si*4)},
       jam:{em:'🟢',name:'Twist Cream ×2',cost:9,cur:'transmute',n:2},ink:{em:'🖋️',name:'Recipe Ink',cost:12,cur:'recipeink',n:1},
-      box_r:{em:'🎁',name:'Gear Box',cost:13,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:22,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:30,stone:1}};
-    const pick=[]; if(d.potDeferred&&M[d.potDeferred])pick.push(d.potDeferred); if(!pick.includes('sugar_s'))pick.push('sugar_s');
-    const pool=['sugar_l','jam','ink','box_r',...(full?['box_e']:[]),...(Math.random()<.2?['stone']:[])].filter(k=>!pick.includes(k));
-    while(pick.length<4&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); d.potDeferred=null; const scale=S.half?.65:1; return pick.map(id=>{ const it=Object.assign({id},M[id]); if(scale<1)it.cost=Math.max(2,Math.round(it.cost*scale)); return it; }); }
+      box_r:{em:'🎁',name:'Gear Box',cost:13,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:22,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:30,stone:1},legend:{em:'🌟',name:'Legend Box',cost:typeof GP_LEGEND!=='undefined'?GP_LEGEND.cost:35,box:'legend',rare:true}};
+    const pick=[],want=n0||4; if(!reroll){ if(d.potDeferred&&M[d.potDeferred])pick.push(d.potDeferred); if(!pick.includes('sugar_s'))pick.push('sugar_s'); }
+    const pool=[...(reroll?['sugar_s']:[]),'sugar_l','jam','ink','box_r',...(full?['box_e']:[]),...(Math.random()<.2?['stone']:[])].filter(k=>!pick.includes(k)),fixed=pick.length,lp=typeof GP_LEGEND!=='undefined'?GP_LEGEND.p:.08;
+    while(pick.length<want&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    for(let i=fixed;i<pick.length;i++)if(!pick.includes('legend')&&Math.random()<lp)pick[i]='legend';   /* v8.3.107 🌟 จานหายาก 8%/ช่อง */
+    if(!reroll)d.potDeferred=null; const scale=S.half?.65:1; return pick.map(id=>{ const it=Object.assign({id},M[id]); if(scale<1)it.cost=Math.max(2,Math.round(it.cost*scale)); return it; }); }
   gpTable(o,S){ const d=(typeof Save!=='undefined'&&Save.data)||{}; S.phase='table'; S.tribute=S.flavor+(d.potFlavor|0); d.potFlavor=0; S.tt=25; this.gpDark(S,false);
     this.screenFlash?.(0xffd166,.18,220); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.a12?.('lg_dish_served',.5,.5); this.artFx?.('vfx78_dish_served',S.x,S.y,220);
     const menu=this.gpMenu(S),n=menu.length; S.plates=[];
@@ -19548,15 +19564,20 @@ class Game extends Phaser.Scene {
     L.add(this.add.rectangle(0,0,W,H,0x120a06,.78).setOrigin(0)); const pw=Math.min(W-24,380),ph=Math.min(H-120,430),px=(W-pw)/2,py=(H-ph)/2,bg=this.add.graphics(); bg.fillStyle(0x2a1a12,.98).fillRoundedRect(px,py,pw,ph,16).lineStyle(3,0xffd166,1).strokeRoundedRect(px,py,pw,ph,16); L.add(bg);
     const T=(x,y,s,sz,col)=>{ const t=this.add.text(x,y,s,{fontFamily:F,fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',wordWrap:{width:pw-24}}).setOrigin(.5); L.add(t); return t; };
     T(W/2,py+26,'🍽️ Grandma’s Table',19,'#ffe08a'); const left=T(W/2,py+54,'',13,'#ffd9a8'); T(W/2,py+76,'Tap a dish to take it · leftovers are saved for next time',11,'#e8d8c8');
-    const cw=(pw-36)/2,chh=96,cards=S.plates.map((P,i)=>{ const x=px+18+cw*(i%2)+cw/2,y=py+150+Math.floor(i/2)*(chh+12),g=this.add.graphics(),em=this.add.text(x,y-22,P.em,{fontSize:'30px'}).setOrigin(.5),nm=T(x,y+10,P.name,12,'#fff4dc'),pr=T(x,y+32,'🍲 '+P.cost,13,'#ffe08a'); L.add([g,em]); return {P,x,y,w:cw-8,h:chh,g,em,nm,pr}; });
-    const done={x:W/2,y:py+ph-34,w:150,h:40},dg=this.add.graphics(); dg.fillStyle(0x4b6e3c,1).fillRoundedRect(done.x-done.w/2,done.y-20,done.w,40,12); L.add(dg); T(done.x,done.y,'✔ Done',15,'#ffffff');
-    const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(2,c.P.taken?0x4a3a30:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?'✔ Taken':'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
+    const cw=(pw-36)/2,chh=96,cards=S.plates.map((P,i)=>{ const x=px+18+cw*(i%2)+cw/2,y=py+150+Math.floor(i/2)*(chh+12),g=this.add.graphics(),em=this.add.text(x,y-22,P.em,{fontSize:'30px'}).setOrigin(.5),nm=T(x,y+10,P.name,12,'#fff4dc'),pr=T(x,y+32,'🍲 '+P.cost,13,'#ffe08a'); L.add([g,em]); return {i,get P(){ return S.plates[this.i]; },x,y,w:cw-8,h:chh,g,em,nm,pr}; });
+    const done={x:W/2+76,y:py+ph-34,w:140,h:40},dg=this.add.graphics(); dg.fillStyle(0x4b6e3c,1).fillRoundedRect(done.x-done.w/2,done.y-20,done.w,40,12); L.add(dg); T(done.x,done.y,'✔ Done',15,'#ffffff');
+    const rr={x:W/2-76,y:py+ph-34,w:140,h:40},rg=this.add.graphics(); L.add(rg); const rt=T(rr.x,rr.y,'',14,'#ffffff'),rrCost=()=>{ const R=typeof GP_REROLL!=='undefined'?GP_REROLL:[3,3]; return R[0]+R[1]*(S.rr|0); };   /* v8.3.107 Reroll 3 แล้ว +3 */
+    const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); const rc=rrCost(),rok=rc<=S.tribute&&S.plates.some(P=>!P.taken); rg.clear(); rg.fillStyle(rok?0x6a4a8c:0x3a3040,1).fillRoundedRect(rr.x-rr.w/2,rr.y-20,rr.w,40,12); rt.setText('🎲 Reroll  🍲 '+rc).setColor(rok?'#ffffff':'#9a8a90'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:c.P.rare?0x4a3410:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(c.P.rare&&!c.P.taken?3:2,c.P.taken?0x4a3a30:c.P.rare?0xfff1a0:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?'✔ Taken':'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
     const close=()=>{ this.input?.off?.('pointerdown',onTap); L.destroy(); this._gpPopupDone=null; if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); S.popup=false; this.gpFinish(o,S); }; this._gpPopupDone=close;   /* บอท QA กด Done ได้ */
     const inside=(b,x,y)=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2,t0=this.time?.now||0;
     const onTap=p0=>{ if(!p0||(this.time?.now||0)-t0<300)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p0.x/k,y=p0.y/k;
       if(inside(done,x,y)){ Sfx.select?.(); close(); return; }
-      for(const c of cards)if(inside(c,x,y)){ if(c.P.taken)return; if(S.tribute<c.P.cost){ Sfx.error?.(); return; } const pl=this.player; if(pl){ c.P.x=pl.x; c.P.y=pl.y; } this.gpBuy(S,c.P); redraw(); if(!S.plates.some(P=>!P.taken&&P.cost<=S.tribute))this.time?.delayedCall?.(450,()=>{ if(S.popup)close(); }); return; } };
+      if(inside(rr,x,y)){ if(this.gpReroll(S)){ for(const c of cards){ c.em.setText(c.P.em); c.nm.setText(c.P.name); } Sfx.select?.(); redraw(); } else Sfx.error?.(); return; }
+      for(const c of cards)if(inside(c,x,y)){ if(c.P.taken)return; if(S.tribute<c.P.cost){ Sfx.error?.(); return; } const pl=this.player; if(pl){ c.P.x=pl.x; c.P.y=pl.y; } this.gpBuy(S,c.P); redraw(); if(!S.plates.some(P=>!P.taken&&P.cost<=S.tribute)&&(rrCost()>S.tribute||!S.plates.some(P=>!P.taken)))this.time?.delayedCall?.(450,()=>{ if(S.popup)close(); }); return; } };
     redraw(); this.input?.on?.('pointerdown',onTap); }
+  /* v8.3.107 สุ่มจานที่ยังไม่ได้ซื้อใหม่ · ราคา 3 แล้ว +3 ทุกครั้ง (หักจาก 🍲) */
+  gpReroll(S){ const R=typeof GP_REROLL!=='undefined'?GP_REROLL:[3,3],cost=R[0]+R[1]*(S.rr|0),idx=(S.plates||[]).map((P,i)=>P.taken?-1:i).filter(i=>i>=0); if(!idx.length||S.tribute<cost)return false;
+    S.tribute-=cost; S.rr=(S.rr|0)+1; const fresh=this.gpMenu(S,true,idx.length); idx.forEach((i,k)=>{ const old=S.plates[i],m=fresh[k]; if(m)S.plates[i]=Object.assign({x:old.x,y:old.y,pc:0,taken:false},m); }); this.gpCard(S); return true; }
   gpPlate(S,x,y,m){ const pad=this.sigAdd(this.add.circle(x,y,44,0x2a1a30,.85).setStrokeStyle(4,0xffd166,.9).setDepth(y-3)),
       em=this.sigAdd(this.add.text(x,y-6,m.em,{fontSize:'30px'}).setOrigin(.5).setDepth(y+2)),
       nm=this.sigAdd(this.add.text(x,y+30,m.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5,0).setDepth(y+3)),
@@ -20810,13 +20831,14 @@ class Game extends Phaser.Scene {
     const type={hm_hand:'breach',fp_jar:'frozen_pantry',gp_pot:'ritual'}[def?.key];
     return type&&this.a23Cue?.('event_'+type+'_'+action,action==='progress'?.2:.32,.4);
   }
+  sideMissionPaused(){ if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
   tickStage(dt){
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)
     if((this.mode==='miniWarning'||this.mode==='mini')&&(this._cleanAir?.v2||this._cleanAir?.v3)&&this.waveObjective?.type==='cleanAir'&&!this.waveObjective.done){ this.tickCleanAir(dt); }
     if(this.mode==='wave'){
       if(!this._v83Run&&this.tickJackpotEvent(dt))return;
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
-      if(_timed)this.waveTimer-=dt;
+      if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */
       if(this._waveTimed&&!this._hurrySaid&&this.waveTimer>0&&this.waveTimer<=10&&this.waveObjective&&!this.waveObjective.done){ this._hurrySaid=true; this.rubyVoiceReact?.('hurry'); }   // v8.2.24 A16
       if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);
       if(this.mode!=='wave')return;
@@ -26204,7 +26226,7 @@ class Game extends Phaser.Scene {
     if(e._afx.includes('volatile')){ const R=ELITE_AFX.volatileR,g=this.camWorld(this.add.graphics()); g.fillStyle?.(0xff6a3d,.22); g.fillCircle?.(x,y,R); g.lineStyle?.(4,0xff6a3d,.9); g.strokeCircle?.(x,y,R); g.setDepth?.(Math.round(y)+1); this.tweens?.add?.({targets:g,alpha:{from:.5,to:1},duration:160,yoyo:true,repeat:-1}); Sfx.a32?.('volatile_warn',.42,.2);
       this.time?.delayedCall?.(ELITE_AFX.volatileMs,()=>{ g.destroy?.(); if(this.state!=='play')return; this.codeShock?.(x,y,R,0xff6a3d,{depth:Math.round(y)+2,dust:10,rings:2,dur:420}); Sfx.a32?.('volatile_boom',.5,.15); this.screenShake?.(120,.005); const pl=this.player; if(pl&&this.dist(pl.x,pl.y,x,y)<R)this.hurtPlayer(Math.max(1,Math.round((pl.maxhp||100)*ELITE_AFX.volatileHp)),.6); }); }
     if(e._afx.includes('splitter'))this.time?.delayedCall?.(0,()=>{ if(this.state!=='play')return; Sfx.a32?.('splitter_pop',.36,.3); for(let k=0;k<ELITE_AFX.splitN;k++){ const m=this.spawnEnemy?.('fast',k*Math.PI,60); if(m){ m.setPosition?.(x+(k?24:-24),y); m.xp=Math.max(1,(m.xp||1)>>1); } } }); }
-  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e._afx)this.eliteAffixDeath?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
+  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&!e.isDummy&&!e.isBoss&&(e.isElite||e.isMini)&&!e._gpNoRec&&!e._gpLeft){ const K=this._gpKilled||(this._gpKilled=[]); K.push(e.isMini?'mini':'elite'); if(K.length>8)K.shift(); }   /* v8.3.107 จำ Elite/Miniboss ที่ฆ่าในด่านนี้ → คอร์ส "ของเหลือคุณยาย" */ if(e&&e.active&&e._afx)this.eliteAffixDeath?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
     if(e?.active&&this._v83Run)this.chapterCombatKill?.(e); if(e?.active)this.enemyAudio?.(e,'death'); const victory=!!(e.active&&e.isBoss&&!e.isDummy&&this.storyVoice?.()),victoryPose=victory?{key:e.texture.key,frame:e.frame?.name??0,sx:e.scaleX,sy:e.scaleY,ox:e.originX,oy:e.originY,flip:e.flipX}:null; if(e.active&&(e.isBoss||e.isMini)&&!e.isDummy&&!victory)this.killSlowmo?.(e.isBoss?1:.6); if(e.active)this.mxKill?.(e); if(e.active&&!victory&&e._bossInk&&(e.isBoss||e.isMini))this.bossInkGhost?.(e);if(e.active&&!victory&&!e._bossInk&&/^c3_(mini|boss)[1-5]$/.test(e.texture.key)){
       const fall=this.camWorld(this.add.sprite(e.x,e.y,e.texture.key,7).setDepth(e.depth||e.y).setScale(e.scaleX,e.scaleY));
       this.tweens.add({targets:fall,alpha:0,y:fall.y+12,duration:700,onComplete:()=>fall.destroy()});
