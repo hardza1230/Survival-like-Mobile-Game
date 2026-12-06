@@ -1,0 +1,249 @@
+[
+ {
+  "key": "vo_ruby_onward_sprout",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The flavor flows home to the Heart Seed. A new sprout wakes — someone remembers their name.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_01",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Follow the poisoned current downstream to find its source.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_02",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Descend to the Chili Engine before it finishes stoking.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_03",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Climb to the Sugar Frost Prison and free the captured flavors.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_04",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Ascend to the Crown Oven and cut the root.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_05",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Chapter 1 is complete. Follow the root into the Fermented Canopy.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_06",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Follow the moving pocket of clean air into the marsh and find the body feeding the colony.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_07",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Carry the clean memories into the Nectar Hive before the royal ferment consumes them.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_08",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Enter the Four-Season Conservatory and repair the broken calendar.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_09",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Descend to the Root Throne and face the True Rootmother.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_10",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Chapter 2 is complete. The freed memories point somewhere older — to the fields where the First Tree grows.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_11",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Walk into the Hollow Orchard and find where the stolen taste went.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_12",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Follow the sap into the Glass Greenhouse Ruins.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_13",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Open the Seed Vault before another crown can be planted.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_ruby_onward_why_14",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Climb the root to the Throne of the First Seed and meet the Planter.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ },
+ {
+  "key": "vo_b15_intro",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "I wanted no one to go hungry. Tell me that was not wrong.",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_fight_1",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "I did it to feed the world! Why did their faces disappear?",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_fight_2",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "If I take it off, who will keep them safe from hunger?",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_release",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "Every flavor… every person. I remember why I planted it now.",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_slip_1",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "I wanted everyone to have enough.",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_slip_2",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "When did my wish become this?",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ {
+  "key": "vo_b15_fight_3",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "parameters": {
+   "text": "Why do you fight me?",
+   "model_id": "eleven_multilingual_v2",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.92,
+    "use_speaker_boost": true
+   }
+  }
+ }
+]

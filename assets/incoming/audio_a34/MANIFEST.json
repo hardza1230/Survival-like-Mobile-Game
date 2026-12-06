@@ -1,0 +1,200 @@
+[
+ {
+  "key": "vo_ruby_onward_sprout",
+  "file": "originals/vo_ruby_onward_sprout.mp3",
+  "bytes": 101189,
+  "sha256": "7cbaf2d43f2fb6ad9dfbc6715184fdad58881afff9aa6734fe0ec97369d03844",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "The flavor flows home to the Heart Seed. A new sprout wakes — someone remembers their name.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_01",
+  "file": "originals/vo_ruby_onward_why_01.mp3",
+  "bytes": 50198,
+  "sha256": "b080f343878487fe5aec2a395e987f6cbb9c37f737ac1275f3c068587aa7e66f",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Follow the poisoned current downstream to find its source.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_02",
+  "file": "originals/vo_ruby_onward_why_02.mp3",
+  "bytes": 51034,
+  "sha256": "ca45bc03be511e952e54dab5fc44944f9f1bdac31a6bb1735b1b8bf27a4849bd",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Descend to the Chili Engine before it finishes stoking.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_03",
+  "file": "originals/vo_ruby_onward_why_03.mp3",
+  "bytes": 51452,
+  "sha256": "a55028f6dcae341f5f7c8fa75bad0c141da5196b2f2cdcde42d1aa79cd4b1633",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Climb to the Sugar Frost Prison and free the captured flavors.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_04",
+  "file": "originals/vo_ruby_onward_why_04.mp3",
+  "bytes": 30136,
+  "sha256": "46bde9759fad313c476f0b8dc4603a92fb8635a2400ce04a3100034c685c8876",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Ascend to the Crown Oven and cut the root.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_05",
+  "file": "originals/vo_ruby_onward_why_05.mp3",
+  "bytes": 80709,
+  "sha256": "b6f27698d73c929583c5df979f7616eedc4d53a9a6b6f79f31589c49ae131467",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Chapter 1 is complete. Follow the root into the Fermented Canopy.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_06",
+  "file": "originals/vo_ruby_onward_why_06.mp3",
+  "bytes": 107458,
+  "sha256": "eac295fe7a68e849a5968befebc4a5341d33d134d6f176851d2a89dc0e35341f",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Follow the moving pocket of clean air into the marsh and find the body feeding the colony.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_07",
+  "file": "originals/vo_ruby_onward_why_07.mp3",
+  "bytes": 71096,
+  "sha256": "6298577d6dceec3065ba94dbf6df007023fe79c56563de7c97593de17f7cb9fb",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Carry the clean memories into the Nectar Hive before the royal ferment consumes them.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_08",
+  "file": "originals/vo_ruby_onward_why_08.mp3",
+  "bytes": 53123,
+  "sha256": "0f762988d6eba591b431c2b9014d82139abc45b05959375f0f00b036daf80910",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Enter the Four-Season Conservatory and repair the broken calendar.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_09",
+  "file": "originals/vo_ruby_onward_why_09.mp3",
+  "bytes": 61065,
+  "sha256": "8729dfe8c750333db77372132ee73b911418c950210745f96c945503326680a1",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Descend to the Root Throne and face the True Rootmother.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_10",
+  "file": "originals/vo_ruby_onward_why_10.mp3",
+  "bytes": 104950,
+  "sha256": "13864475d0c5ace57f968b1ab7be07e439df29f5a2a1733e1df9e8843bd861c9",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Chapter 2 is complete. The freed memories point somewhere older — to the fields where the First Tree grows.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_11",
+  "file": "originals/vo_ruby_onward_why_11.mp3",
+  "bytes": 56049,
+  "sha256": "6a408d179cbaf0287df4000002ca0e4577554781a3a674d2b13ed064646b7604",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Walk into the Hollow Orchard and find where the stolen taste went.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_12",
+  "file": "originals/vo_ruby_onward_why_12.mp3",
+  "bytes": 42674,
+  "sha256": "0c1d099b21dc9ec4d76b7c657d6ff8ba0d6960fc8babb18ae2202f2527dd7ed0",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Follow the sap into the Glass Greenhouse Ruins.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_13",
+  "file": "originals/vo_ruby_onward_why_13.mp3",
+  "bytes": 51452,
+  "sha256": "f0defd69acfd0da3c486201f79318cf792c2dc52cb3804ad286f4aa3d077a8be",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Open the Seed Vault before another crown can be planted.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_ruby_onward_why_14",
+  "file": "originals/vo_ruby_onward_why_14.mp3",
+  "bytes": 80709,
+  "sha256": "85d2691b28f1440de4583231221a9573a24f59a2dfc63b8cfc8035b882a5a2a7",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "text": "Climb the root to the Throne of the First Seed and meet the Planter.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_intro",
+  "file": "originals/vo_b15_intro.mp3",
+  "bytes": 62736,
+  "sha256": "038fbb96d14f34e4f4628d5f96976fac4dffab5119d32b53065def8c3bed8936",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "I wanted no one to go hungry. Tell me that was not wrong.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_fight_1",
+  "file": "originals/vo_b15_fight_1.mp3",
+  "bytes": 71096,
+  "sha256": "514635e1495c49862bd93cc90a4abdc84b64e741f657ae8ed5032a7530a37bc5",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "I did it to feed the world! Why did their faces disappear?",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_fight_2",
+  "file": "originals/vo_b15_fight_2.mp3",
+  "bytes": 58139,
+  "sha256": "7ef159a1e232f89ad30b2afd9202c159a418b586a5a0934a7b74db845b94aae0",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "If I take it off, who will keep them safe from hunger?",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_release",
+  "file": "originals/vo_b15_release.mp3",
+  "bytes": 81963,
+  "sha256": "338bac90dc98546d90d59cc912022c7fe296e06333e0959642f26dc5ed9d009d",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "Every flavor… every person. I remember why I planted it now.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_slip_1",
+  "file": "originals/vo_b15_slip_1.mp3",
+  "bytes": 35151,
+  "sha256": "35b88a810fd90cb28f5c734d38c2f31f810c3a40e5cd5a419e6e2127ce098c8e",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "I wanted everyone to have enough.",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_slip_2",
+  "file": "originals/vo_b15_slip_2.mp3",
+  "bytes": 28464,
+  "sha256": "0d3f2772e4721ca701c358b41e5694e2e13f3c05c5df464fa901f5b177c418ee",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "When did my wish become this?",
+  "stt_verified": true
+ },
+ {
+  "key": "vo_b15_fight_3",
+  "file": "originals/vo_b15_fight_3.mp3",
+  "bytes": 27210,
+  "sha256": "9c0ee3279f7dbc76a1fbc6b98176654e8076c79c276fbc9e636cadc25a8591bc",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "text": "Why do you fight me?",
+  "stt_verified": true
+ }
+]

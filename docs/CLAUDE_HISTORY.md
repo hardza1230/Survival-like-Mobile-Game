@@ -5540,3 +5540,10 @@ Owner (6 Dec): item pool felt small (ground drops and Grandma's dishes); gear bo
 - **Golem parts:** pickup shows in the pickup log and the float text shows bag count n/12.
 - Art order `docs/art_orders/108_FIELD_ITEMS_DISHES.md` (12 files). Cut ideas went to `docs/IDEAS.md`.
 - Test: `tests/items-open-now-83108.test.cjs`. QA bots (C2/C3 missions, mortal, Ritual): 0 errors.
+
+# Delivery: v8.3.109 — Sounds that ended too abruptly now have proper tails
+
+Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 audio files (last 30 ms level vs peak), ignoring loops, ticks and voice blips.
+- **Packed too short (10 files):** `sfx_yz_bite`, `sfx_forge_no_points`, `sfx_forge_pick`, `sfx_stage_star_1/2`, `sfx_merge_select`, `sfx_dq_done`, `sfx_speed_change_x2/x4`, `sfx_kill_freeze` were cut to 0.07–0.25 s when packed; re-packed from their originals (0.27–0.48 s, 64k mono). Arena loops (`fog`, `sweep`, `pod_shield`) kept as they were.
+- **Source ended abruptly (17 files, order A33):** regenerated once each with ElevenLabs (owner: no 3 takes), longer with a fading tail, loudness matched to the old file (loudest 100 ms), same keys and paths, no code change. `sfx_st_stun` needed a second take (first was too quiet). ~91 credits.
+- Docs: `docs/audio_orders/A33_ABRUPT_TAILS.md`; originals in `assets/incoming/audio_a33/`.

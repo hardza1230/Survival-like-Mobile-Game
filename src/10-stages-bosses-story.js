@@ -981,7 +981,7 @@ function bossCutscene61(idx,story,beats){
     fallSh,pastSh,
     root?{bg:[mem],zoom:[1.06,1],ms:2900,cap:'“'+story.release+'”\n'+BOSS_ROOT_LINE,L:[]}
         :{bg:[mem],zoom:[1.06,1],ms:2900,cap:'“'+story.release+'”',L:[[freed,180,330,250,333,{at:300,fade:700,to:[180,300],ms:2400,bob:3}]]},
-    {bg:[on],fit:'portrait',zoom:[1.04,1],ms:2900,cap:onCap,L:[]}
+    {bg:[on],fit:'portrait',zoom:[1.04,1],ms:2900,cap:onCap,voiceKey:'vo_ruby_onward_'+n,L:[]}   // v8.3.111 A34: Ruby พากย์ช็อตนี้จริง (เดิมเสียงพิมพ์ชั่วคราว)
   ]};
 }
 const BOSS_MOTION_TEX=['boss1','boss2','boss3','boss4','boss5_sovereign','boss6_rootmother','boss7_mycelium_behemoth','boss8_hornet_queen','boss9_chronobloom_orchid','boss10_true_rootmother','c3_boss1','c3_boss2','c3_boss3','c3_boss4','c3_boss5'];

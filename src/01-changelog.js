@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.111',date:'2026-12-06',title:'The First Planter sounds like an old king, and Ruby voices the post-boss onward shot',items:['The First Planter now speaks with an old man’s voice.','After each boss, Ruby now speaks the last scene that leads to the next stage.']},
   {v:'8.3.110',date:'2026-12-06',title:'Story voice audit: the one cut-off Ruby line is fixed',items:['Audited all 576 voice lines against their sources.','Ruby’s golden wave line was cut short; it is re-recorded and now says every word.']},
   {v:'8.3.109',date:'2026-12-06',title:'Sounds that ended too abruptly now have proper tails',items:['27 sound effects no longer cut off abruptly.','Stage stars, daily quests, speed change, Taro turrets, Yuzu and status sounds fade out naturally.']},
   {v:'8.3.108',date:'2026-12-06',title:'New field items and Grandma dishes, gear opens on pickup',items:['New field items from Chapter 2: Dango Bomb, Jelly Freeze, Sugar Tornado, Cocoa Decoy.','Six new dishes at Grandma’s Table.','Gear opens the moment you pick it up.','Golem parts show clearly when collected.']},
