@@ -56,7 +56,7 @@ The pack step decides the shipped size, so every pack script follows these numbe
 | Still / sheet / UI WebP | lossy `quality=80` (`75` if the output is still > 150 KB), `alpha_quality=85`, `method=6`; output still ≥ 60 KB → `quality=65`, `alpha_quality=80` (v8.3.94 ECRS). Lossless only for tiny pixel-exact UI (< 20 KB). |
 | Resolution | at most **2× the real on-screen size** from the order's "แสดงจริง" column at 360×780 (e.g. shown 110 px → 220 px wide). Frame sheets: per frame. |
 | Black-bg VFX | luminance alpha as before, then the same WebP quality rule. |
-| Music / story music | MP3 48 kbps (v8.3.94 ECRS; channels kept). |
+| Music / story music | MP3 80 kbps (v8.3.105 owner; was 48k in v8.3.94; channels kept; boss themes original). |
 | Voice / acting | MP3 32 kbps **mono** 24 kHz (v8.3.94 ECRS). |
 | SFX | MP3 64 kbps **mono**. |
 | New PNG/JPG in the game | avoid — pack to WebP. |

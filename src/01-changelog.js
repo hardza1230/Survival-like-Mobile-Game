@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.105',date:'2026-12-06',title:'Music at 80k + lobby corner sparkle fix',items:['Music sounds clearer: stage, menu and story tracks raised from 48k to 80k.','Fixed square light boxes at the corners of the stage panel in the lobby.']},
   {v:'8.3.104',date:'2026-12-06',title:'Fix black boxes with a green border',items:['Fixed black boxes with a green border that could appear on glows, chests and skills.']},
   {v:'8.3.103',date:'2026-12-06',title:'Elite affix, Fog Wraith and gold thief sounds + Ruby fog voice',items:['Elite affixes now have sounds: spawn, Volatile warning and blast, Warden shield, Toxic pool, Splitter.','Fog Wraiths make a cold whoosh when they appear.','Catching the Golden Thief plays a coin burst.','Ruby speaks the new Clear the Fog lines again.']},
   {v:'8.3.102',date:'2026-12-06',title:'New Strawberry shot, bounce and cute level-up sounds',items:['Strawberry has new softer shot and bounce sounds.','Level-up now plays a cute music-box chime with two variations.']},

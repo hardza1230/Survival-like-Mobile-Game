@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.104';
+const GAME_VERSION = '8.3.105';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -304,6 +304,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.105',date:'2026-12-06',title:'Music at 80k + lobby corner sparkle fix',items:['Music sounds clearer: stage, menu and story tracks raised from 48k to 80k.','Fixed square light boxes at the corners of the stage panel in the lobby.']},
   {v:'8.3.104',date:'2026-12-06',title:'Fix black boxes with a green border',items:['Fixed black boxes with a green border that could appear on glows, chests and skills.']},
   {v:'8.3.103',date:'2026-12-06',title:'Elite affix, Fog Wraith and gold thief sounds + Ruby fog voice',items:['Elite affixes now have sounds: spawn, Volatile warning and blast, Warden shield, Toxic pool, Splitter.','Fog Wraiths make a cold whoosh when they appear.','Catching the Golden Thief plays a coin burst.','Ruby speaks the new Clear the Fog lines again.']},
   {v:'8.3.102',date:'2026-12-06',title:'New Strawberry shot, bounce and cute level-up sounds',items:['Strawberry has new softer shot and bounce sounds.','Level-up now plays a cute music-box chime with two variations.']},
@@ -24878,11 +24879,12 @@ class Game extends Phaser.Scene {
     const star=(x,cx,cy,r,a,warm)=>{ if(r<.5||a<=0)return; x.save(); x.globalAlpha=a; const g=x.createRadialGradient(cx,cy,0,cx,cy,r*1.4); g.addColorStop(0,warm?'rgba(255,240,190,.9)':'rgba(255,255,255,.9)'); g.addColorStop(1,'rgba(255,220,140,0)'); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r*1.4,0,Math.PI*2); x.fill();
       x.fillStyle='#fffdf2'; x.beginPath(); for(let i=0;i<8;i++){ const ang=i*Math.PI/4-Math.PI/2,rr=i%2?r*.22:r; x.lineTo(cx+Math.cos(ang)*rr,cy+Math.sin(ang)*rr); } x.closePath(); x.fill(); x.restore(); };
     const redo=(k,paint)=>{ if(!this.textures.exists(k))return; const t=this.textures.get(k); if(!t||t._codeTex)return; if(this._texInUseFn?.(k))return; const src=t.getSourceImage?.(); const W=src?.width,H=src?.height; if(!W||!H)return;
+      if(typeof TEMPLE_UI!=='undefined'&&TEMPLE_UI[k]&&!t._tuDone)this.tuFrames?.(k);   /* v8.3.105 เจ้าของ: กล่องสี่เหลี่ยมแสงที่มุมกล่องด่าน · ชีต TEMPLE_UI ยังไม่ตัดเฟรม → วาดดาวดวงใหญ่ทั้งแผ่นแล้วตัดทีหลัง = เห็นขอบเหลี่ยม · ตัดเฟรมก่อนวาด */
       const names=t.getFrameNames().filter(f=>f!=='__BASE'),fr=names.map(f=>{ const q=t.get(f); return {f,x:q.cutX,y:q.cutY,w:q.cutWidth,h:q.cutHeight}; });
       const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); if(!x)return; const cells=fr.length?fr:[{f:null,x:0,y:0,w:W,h:H}];
       cells.forEach((q,i)=>{ x.save(); x.beginPath(); x.rect(q.x,q.y,q.w,q.h); x.clip(); paint(x,q,i,cells.length); x.restore(); });
       for(const a of this.anims?.anims?.getArray?.()||[])if((a.frames||[]).some(f=>f.textureKey===k))this.anims.remove(a.key);
-      this.textures.remove(k); const nt=this.textures.addCanvas(k,c); if(!nt)return; nt._codeTex=true; for(const q of fr)nt.add(q.f,0,q.x,q.y,q.w,q.h); n++; };
+      this.textures.remove(k); const nt=this.textures.addCanvas(k,c); if(!nt)return; nt._codeTex=true; if(t._tuDone)nt._tuDone=true; for(const q of fr)nt.add(q.f,0,q.x,q.y,q.w,q.h); n++; };
     for(const k in SP)redo(k,(x,q,i,N)=>{ const ph=(i+.5)/Math.max(1,N),m=Math.min(q.w,q.h),cx=q.x+q.w/2,cy=q.y+q.h/2; star(x,cx,cy,m*.36*Math.sin(Math.PI*ph),1,true); star(x,cx-m*.26,cy+m*.2,m*.14*Math.sin(Math.PI*((ph+.4)%1)),.9,false); star(x,cx+m*.24,cy-m*.24,m*.11*Math.sin(Math.PI*((ph+.7)%1)),.9,false); });
     for(const k in TR)redo(k,(x,q,i,N)=>{ const [r,g,b]=TR[k],cy=q.y+q.h/2,L=q.w,hh=q.h*.32; const gr=x.createLinearGradient(q.x,0,q.x+L,0); gr.addColorStop(0,`rgba(${r},${g},${b},0)`); gr.addColorStop(.7,`rgba(${r},${g},${b},.55)`); gr.addColorStop(1,`rgba(255,255,255,.9)`); x.fillStyle=gr;
       x.beginPath(); x.moveTo(q.x,cy); for(let s2=0;s2<=20;s2++){ const u=s2/20; x.lineTo(q.x+u*L,cy-hh*u*(1+.15*Math.sin(u*12+i*1.7))); } for(let s2=20;s2>=0;s2--){ const u=s2/20; x.lineTo(q.x+u*L,cy+hh*u*(1+.15*Math.sin(u*10+i*2.3))); } x.closePath(); x.fill();

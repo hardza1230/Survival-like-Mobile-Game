@@ -18080,8 +18080,8 @@
 },
 "assets/audio/bgm/bgm_endgame.mp3": {
 "bytes": 434103,
-"packed_bytes": 186454,
-"packed_sha256": "78865f055cf2f2edfe393f05ed97eaddc1b1230bb4a15efa3a1383ae4a6099c2",
+"packed_bytes": 310641,
+"packed_sha256": "1df27b38bd7603c9e7478d1e4d6f3ceea7b1c8eed86d74e66a82d97c992a658f",
 "sha256": "e31d67ed5ecd6d4108d7159a60d2a34353f108bf2a4e8a0ca62b5c93af92eb17"
 },
 "assets/audio/bgm/bgm_endgame_boss.mp3": {
@@ -18098,8 +18098,8 @@
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_b01.mp3": {
 "bytes": 1499948,
-"packed_bytes": 375005,
-"packed_sha256": "e574d7527a978705c7f701b333faad3bea20573971b884f7ffa38fd1f666323f",
+"packed_bytes": 625005,
+"packed_sha256": "0f8b61dad9d5fafb70b32ec3a0444a2e775c8c3134da0c1e211fe200725a2b3b",
 "sha256": "b775cd4d7aa18d0af30af6c0c37d8a2ce62891a2a7009d24690307d0f4d7b91f"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_b02.mp3": {
@@ -18128,62 +18128,62 @@
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_m01.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "5a5f079408c3942bbc21f303fe80aed6d667e0701f3d5b9bc3616c0337c1d8c5",
+"packed_bytes": 463725,
+"packed_sha256": "2429ec777c425eaaeb8ebfb23d4e9434664bb677bbefdb446e61a16584944676",
 "sha256": "fed7eb7c1573218c6573e33a3922467ef010744258b7b68d5898557a8d4c28e6"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_m02.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "4f204d84d3d51a7e5b8418a06038f41b8567f9c7c0cda370fdb4ab152fb7435a",
+"packed_bytes": 463725,
+"packed_sha256": "060b828deed90b2a7b25d56ffa2049cb79693a1a1c2b488d041f94af76ab4378",
 "sha256": "3573fc8d4359a6b4ee902eb2c77c2d25c095756f28ca4f15b53963a00a2f755b"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_m03.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "c54de41ed3efbf46cd99182663db44751f0bc66596392d91f66e3b46ec2358a5",
+"packed_bytes": 463725,
+"packed_sha256": "428de18d70ba93d697e7dfadd20ead458d538a7cbdd9187aa8196b603e44b528",
 "sha256": "b456254f8eb310e6c035724fb681047d2cf8a91983f4762a3f230643ae4a61bf"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_m04.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "2bbf291c62472f0e49c0c656f32ec2a26b0f9982b77841bc4eb13a966aa498c3",
+"packed_bytes": 463725,
+"packed_sha256": "1a9f67586b0aa8b5166464e9f693c75bf7700afca4aae5feace9eecd1193dfa8",
 "sha256": "dde48c44b22a07f6a1051334ed6e4e8d2e89ac8345e6a5566d0a2fc4ddfadc18"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_m05.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "c2e10fb1bdf7e0d2d277d2b832ce5770942b0bea10993565d4e7cca7ec00baee",
+"packed_bytes": 463725,
+"packed_sha256": "e089f98a9be8f566a1b2369e9517f5e8235504d200bf079dafc1d5f088730cc7",
 "sha256": "7a220b21ce8e91d23b7f23f7db65c1cbff16ce5a31131714e73a2ee9007a6d6b"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_s01.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "880e573bac59b9a54843c9fe9507b7e01181814ae6e0861fd4f2095294294701",
+"packed_bytes": 620925,
+"packed_sha256": "1a4f52d71f144fff5b9b758cb7275ec6dd9a14b95ca543a3f8d5a9f3e12ed18b",
 "sha256": "effff79e708a5c2218119c5f13b471bb5b1b9053e630511e25ab75af96c43987"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_s02.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "526f677add8b73ed950e56fd5459816e1b85b6a3d4e9af059074b5d09fc350e7",
+"packed_bytes": 620925,
+"packed_sha256": "cfcd6238261c2f952717a6e2fe58aead6ecd79337f418833ff3dfdd904d93ffc",
 "sha256": "3fd2dd5676444f9a7256e39e33e56880105ade62ecf834dd2daba7a580256c87"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_s03.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "93128beac92852be6dafafa457f8c3b6bc61b2015bce1b6d080a4cf43d2c4c3c",
+"packed_bytes": 620925,
+"packed_sha256": "9d89244db22a0159c52fbfb1469c592c573100a759e7e07346e866d74e9ec73b",
 "sha256": "830b1e53d25f19e839a925b886da8a0d06503396f05eae672976595ca3651ee9"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_s04.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "c5ba088c0128bbf0b41473fa410983870313ba3f023224fb10622ad4f2e6404d",
+"packed_bytes": 620925,
+"packed_sha256": "c7b37ab6897c46abfab837f9e50d0a9b866f0ec005a3e86e7bf242967a13c32e",
 "sha256": "78443b139d4e1f1440b3e5728d81c5bb0a9234d80b30fd0e8dee8fbd1aad5fc9"
 },
 "assets/audio/bgm/elevenlabs_campaign/c1/bgm_s05.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "f76f8a618f9ef4f099a396fb8b95cdb2b1aa03eb9cbff1920757ae293eb7bc6a",
+"packed_bytes": 620925,
+"packed_sha256": "7cafbf41538ae18d56142384679f8a314d8bb395a89484b8745bf865606a6feb",
 "sha256": "bb795870d84900e4948242d268c80d0b52622bc64d1c4fe081108967bc8bd3ff"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_b06.mp3": {
@@ -18218,62 +18218,62 @@
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_m06.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "b44b3f3a02cf77e986cd3f3eb1bc061273943012baab0c073c8094e5974b115a",
+"packed_bytes": 463725,
+"packed_sha256": "2492f09c1db0e6b7d0e9d8fc362885b102aea358533c6d71969f81cfee19d4c8",
 "sha256": "bdb7754aeed9b9d93c83bee6c1363a3620ed560047bd7f5d35f9b349d741cee1"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_m07.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "9c06670bd947b3f167d40839043bae244c47a90ee283abd64f62c5f259b7d5d5",
+"packed_bytes": 463725,
+"packed_sha256": "d8f9a9bf0b39b3a0f7330c446314f503096614ca5296df322c3f40b05de6f06b",
 "sha256": "5c31d3f0c7accb6f458c5ca6ef38c637e06404981e9ac8485e437bb296bf918e"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_m08.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "e3a6cd201305b94037e4865008e136b7ad912d05503ae98dbb458b2f984e1289",
+"packed_bytes": 463725,
+"packed_sha256": "fc3207df1d005b60059a4d4cf07a3ec6eb028253646b1ed8f943f2d8959cdff6",
 "sha256": "19744a434a8fb8d766ac6b712851f0d566785effa67c4a982dd6f1953fb72e6c"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_m09.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "017a87ba03403c74b0c4cdef536988b2bba8eb839bd7894f98dc0c31ca65cf08",
+"packed_bytes": 463725,
+"packed_sha256": "9e81afe48cbe5f47627004c50eb8c7d0a5a65327445e807ceba675e924fc5639",
 "sha256": "2eddc244479217f25dd1abecb06612a21ece80c83fcba6ec9cf7c1dce26dfa4f"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_m10.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "07e5c3da9f6edb48ee0468301e41075537df6dbf93bfb8e313e0b0076246c241",
+"packed_bytes": 463725,
+"packed_sha256": "4635aa7c046568c959787564b090f3586261db993a003baf0319586ea3674d15",
 "sha256": "01ebf3525a93acbc14bebc78d12aa0e6b91cffb7fd5a63bbd25d6b2ca60741bb"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_s06.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "4d9752aa8cb6abddf71616192fb05247f515d76d313276d54989fb0e4b512168",
+"packed_bytes": 620925,
+"packed_sha256": "bfcb3aa7d3896544d8b3004ddb1f8cd30ab681846300cf9827a0bb08cdf8e2a7",
 "sha256": "3142e803d8b228f7fe2c306c94abfeb171953ef1dfb29f205b432f281739de37"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_s07.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "45c4ed59eca5584648dc169964e087e69594c5b78397a6302342cc4395d84459",
+"packed_bytes": 620925,
+"packed_sha256": "7e14c52a96133d9c9ff807bf075283c40facd841f714f9e6b3584f39f8431df5",
 "sha256": "207de079787ac0136c21532f688d21baf3496874c5d0d9367f1f52241dbfcb4b"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_s08.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "d93741d3309fadf4d4a1e3a34a92207fc76faee6094703b5a63d825d1fe926ca",
+"packed_bytes": 620925,
+"packed_sha256": "6678aa17ae2c3278a4ba86f4d48ee270e3344a23f4eb27cb10af6f1cce97056b",
 "sha256": "8749676f4ea866cb04c80a6f01095fd1d7f3d340a381d225ec48ffdd7e3c3e31"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_s09.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "cdf261d41fd001db9856e498fa6cf040bdf56506582449b939d2c2b3023f6c5a",
+"packed_bytes": 620925,
+"packed_sha256": "33944c5f9f3293b61ec31ccd92845acdf16b30cd500b06e65c2bdb81281403c6",
 "sha256": "688465d89701f323c7570bc1cf83ebf1efcafc93af0b3f56cfcbe22fbb9d6c3a"
 },
 "assets/audio/bgm/elevenlabs_campaign/c2/bgm_s10.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "8390ef6be13fd2431b99b7448d92106a0372241627a88fe02bce05db6dfee4f6",
+"packed_bytes": 620925,
+"packed_sha256": "751a527ce68ab93922e9f2937b894e6835bc70959dccfdb2be7b2f9ef0109b30",
 "sha256": "dd71facbdd9d8ad8a06636ba0db15ce7f7ca65c4ed715c728adef3f9525c4700"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_b11.mp3": {
@@ -18308,62 +18308,62 @@
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_m11.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "96a3a5ffed7e3f38cbfa9d918aeb11c3c4d39fb0857040cad86b351273e7cc0d",
+"packed_bytes": 463725,
+"packed_sha256": "d120e555ec9ec7363795f3537f78ea726cb568337a9b2939864031973cfd911e",
 "sha256": "071a1395c64b307bb474365e8490c678837d06486c6eaf793a23cc7227e43e2b"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_m12.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "4c72043b1839fde1fac4439c34de4562d876d48a14a4c8e9e282acb976b3fb98",
+"packed_bytes": 463725,
+"packed_sha256": "3e2d1afd6b6b083d6ab2539f259ccbfb1bf0b12ce76ae776caa8e4e827396f6f",
 "sha256": "cad82f8a756ffb6faa49fd6e4b3e8acf08f4f882582832527419ab6f8f33837d"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_m13.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "97f6999310c4a43381fa1ee9693ff3951481f041a0e2971ba8f83e57957535cd",
+"packed_bytes": 463725,
+"packed_sha256": "83853d7afbbcdd3364268c4b344bb20e9d438476364c4b875959b737ede8cf68",
 "sha256": "28a5748f4bc5fb4f32175cdad421719e703fa8c6811a55d4b7f1eacba5979f69"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_m14.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "3147bab173c377e000fd5500723d1b11aff1c80e89d688e37e58af353346c5fb",
+"packed_bytes": 463725,
+"packed_sha256": "59b21a1332febe6ce2ab393612f89730e105ee0a5d5bae94f7b5826c867feb47",
 "sha256": "bf5c7fa96a61fd9d18c496a910e6234811c47d21bc586f5b313e17972734350a"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_m15.mp3": {
 "bytes": 1112876,
-"packed_bytes": 278300,
-"packed_sha256": "c16de9efa716fee57da91d34b941d93e5dab73cc4e1e2a6f7752c33dc21604b4",
+"packed_bytes": 463725,
+"packed_sha256": "06ed86c4b4a357fa11155852e088042a9bfd4705361383105f0e96afa36244b1",
 "sha256": "93aef3c9b59c724343b0a475ec7c3f18da44803a7aa96be4faa5ab9168e95f93"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_s11.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "344c913c6e193c316ea0f07376eedb77ff2201405779a666a3515857a6ee8e15",
+"packed_bytes": 620925,
+"packed_sha256": "68a81d2ed22ae074a2ae489ee3abb8a1b611ef8f747ab0399f6b57e1be535876",
 "sha256": "32e862de87ad38d350ba0423385ba7726e7bbe58e4c8620662646f005d5b1e88"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_s12.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "51a045c0006e3216632a03d59dda4ee5e61d1013edc54a53acd81b436c5163e0",
+"packed_bytes": 620925,
+"packed_sha256": "70ee4650f1c7ddd66be7f0f6a8bf689ac1d7ade188ba4309abbe69487c513222",
 "sha256": "a2be8bc7ba443c757272e27973cbebc8a993041f90055c04e004fc7fec35feb5"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_s13.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "9cb431b61fb91632f5cffbd31e3f2684cb63f98b530a2dfca35ca6d9a942d46e",
+"packed_bytes": 620925,
+"packed_sha256": "7ff30ae9d7d68068594a0d57ee7c8296f6b4246b877d2d1dbe90000fa8d2e78b",
 "sha256": "b20e48aaa68075be2939bc1806290a63d9e276d28eb2109e22c8166e0c161dfc"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_s14.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "1c4f63eff948565415dbf5a1954e31ba61d35f7c9cdd3b21cff4d59526d53a27",
+"packed_bytes": 620925,
+"packed_sha256": "8e9ac393272f8729e434e5e1afb4b9bfede44b4e64e930f85eddd322b0f890d8",
 "sha256": "46244d20920f81681ac3153f1778c9714a79f5656ece766723f8ed39bc835570"
 },
 "assets/audio/bgm/elevenlabs_campaign/c3/bgm_s15.mp3": {
 "bytes": 1490156,
-"packed_bytes": 372654,
-"packed_sha256": "b438b42e3c32b9fbceafed75e828e50671947677c00ff949f1f1bb450a7ecff1",
+"packed_bytes": 620925,
+"packed_sha256": "d40d805c41790285b80fdf6e7359d45e050900e99aa51545150fb8314e36dbfc",
 "sha256": "a934e58fdf461a51e9d4e5dd7775ebc6e22bb9f50af61f6eb046306f3b480a52"
 },
 "assets/audio/bgm/expedition_a19/bgm_ex_boss.mp3": {
@@ -18374,8 +18374,8 @@
 },
 "assets/audio/bgm/expedition_a19/bgm_ex_expedition.mp3": {
 "bytes": 600600,
-"packed_bytes": 360429,
-"packed_sha256": "a526a6c48daca718c79903588bf0a4637e3a1361ed272940b6e634f8e73dd4ea",
+"packed_bytes": 600600,
+"packed_sha256": "1f7d0ee84b37d274fbe48799ee717de46dbc391298cd9b63b03c2085413ba437",
 "sha256": "1f7d0ee84b37d274fbe48799ee717de46dbc391298cd9b63b03c2085413ba437"
 },
 "assets/audio/bgm/gates_of_the_calamity.mp3": {
@@ -18386,20 +18386,20 @@
 },
 "assets/audio/bgm/menu/bgm_menu_depths.mp3": {
 "bytes": 501552,
-"packed_bytes": 251342,
-"packed_sha256": "d4b8ec2b222e2d238f6a7b34161e2bea8b45d3fb0569fadcd6258279f0d991ce",
+"packed_bytes": 418725,
+"packed_sha256": "384ce1588c531de9e89d8f55d9e4813e03463c8a0cbe5a3f585790d12f60698b",
 "sha256": "a16dd971a413d7ee66f55b92b5f50f688d4411fc5f153307c7b50eef43f84f57"
 },
 "assets/audio/bgm/menu/bgm_menu_kitchen.mp3": {
 "bytes": 390960,
-"packed_bytes": 196014,
-"packed_sha256": "a35be04103f94e5b34ab1e6009a1efd386369d71bd9fd4636953e25c07f9e8a6",
+"packed_bytes": 326565,
+"packed_sha256": "5ce0286c762ba4073f36ff66837a0bb399272e04eb1eec419622e71a5b53d269",
 "sha256": "ac0b7d17d9af56bc7eed095fcf4f4f3a69dc7e32d5f71bb9db7eae6d461130ab"
 },
 "assets/audio/bgm/menu/bgm_menu_moonlit_rose_lite.mp3": {
 "bytes": 1776734,
-"packed_bytes": 1065892,
-"packed_sha256": "9ab7dedb65b2034e40306ca1caba2a691e5e880f54be118e0c0ccca6e3a5359e",
+"packed_bytes": 1776525,
+"packed_sha256": "26cc27dd76066d7ff89b98ddcb41fb4ed456b1f4038050eb3fe403298eb06f05",
 "sha256": "1285377cc420a9937b53075a525a8837a9272fcc784fd8c5b7bdefe68e2ecd77"
 },
 "assets/audio/bgm/menu/tea_for_two_temple.mp3": {
@@ -18410,50 +18410,50 @@
 },
 "assets/audio/bgm/missions_a17/bgm_m_breach.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "370bb43d595f51b84a86e0c24739b94de889177cf430f62a8e19321ee6d5ebef",
+"packed_bytes": 480698,
+"packed_sha256": "c20357768a666afb9367cc7ceddc838622fbd182de2c63177758505b81292ca0",
 "sha256": "c20357768a666afb9367cc7ceddc838622fbd182de2c63177758505b81292ca0"
 },
 "assets/audio/bgm/missions_a17/bgm_m_domain.mp3": {
 "bytes": 600600,
-"packed_bytes": 360429,
-"packed_sha256": "a91d92b92144f8542e9783de9726f0132a0965476c38427f0e91527683aed338",
+"packed_bytes": 600600,
+"packed_sha256": "c96e601d4cfa83c8a890c8d0213a59f379f2bf07f9450394cf97919c4124ec14",
 "sha256": "c96e601d4cfa83c8a890c8d0213a59f379f2bf07f9450394cf97919c4124ec14"
 },
 "assets/audio/bgm/missions_a17/bgm_m_frozen_fight.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "206336bbbf8a40883968df8198b7fb8181c22e042d2789c8117faf1429a7a088",
+"packed_bytes": 480698,
+"packed_sha256": "23783fd6cd88a07d9a6983776c543a1f9f51a72980f3b797353befce793245f3",
 "sha256": "23783fd6cd88a07d9a6983776c543a1f9f51a72980f3b797353befce793245f3"
 },
 "assets/audio/bgm/missions_a17/bgm_m_frozen_still.mp3": {
 "bytes": 180812,
-"packed_bytes": 108556,
-"packed_sha256": "c6d6b5bacc72705f86590c74db51035809b761e01cb9e8be49040b29771dcade",
+"packed_bytes": 180812,
+"packed_sha256": "b63601b4119b7682580e8404a0c857f6a5383984b2032b0f0d5759076fb33758",
 "sha256": "b63601b4119b7682580e8404a0c857f6a5383984b2032b0f0d5759076fb33758"
 },
 "assets/audio/bgm/missions_a17/bgm_m_herald.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "14a51916ccdb03fa79487657ec47060e0cf487498f88451d9d745b9d8e10362e",
+"packed_bytes": 480698,
+"packed_sha256": "463ddef2632bb24834a2972e23a99dc32cdb94d94a50ee18bd30de056acef9ad",
 "sha256": "463ddef2632bb24834a2972e23a99dc32cdb94d94a50ee18bd30de056acef9ad"
 },
 "assets/audio/bgm/missions_a17/bgm_m_ritual.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "0baf298767afa4fc62940bd652305661284603681eecf1d4d7ece079bd564302",
+"packed_bytes": 480698,
+"packed_sha256": "1313d9de3af93ddcca98c56e7a227475c77696fa9b5532dce70f5d230c1736e4",
 "sha256": "1313d9de3af93ddcca98c56e7a227475c77696fa9b5532dce70f5d230c1736e4"
 },
 "assets/audio/bgm/missions_a17/bgm_m_siege.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "246656639a9b97a4b08dd56eedc2efeffe6f2ab80be8b330e832e8ca14b99a52",
+"packed_bytes": 480698,
+"packed_sha256": "1adbfa9f7a6e65672418e01f8ba4739f43fde004f0a2127d7c5e29ec7eaf07d7",
 "sha256": "1adbfa9f7a6e65672418e01f8ba4739f43fde004f0a2127d7c5e29ec7eaf07d7"
 },
 "assets/audio/bgm/missions_a17/bgm_m_trial.mp3": {
 "bytes": 480698,
-"packed_bytes": 288488,
-"packed_sha256": "870a7ac859286d05d9e4205e1ad1b2c6925bab6d5b0d395a1f40cf6d9c266dea",
+"packed_bytes": 480698,
+"packed_sha256": "63c18ce96ac3560527d0e953f5df6105b235e6904818525a1b046a1576fa6e98",
 "sha256": "63c18ce96ac3560527d0e953f5df6105b235e6904818525a1b046a1576fa6e98"
 },
 "assets/audio/bgm/skyfall_sprint.mp3": {
@@ -21668,38 +21668,38 @@
 },
 "assets/audio/story_music/bgm_bazaar.mp3": {
 "bytes": 1153610,
-"packed_bytes": 288488,
-"packed_sha256": "ad9502191dec6779f126b6a88c18770f64c7af6a040b33d9c3bf22650422a369",
+"packed_bytes": 480698,
+"packed_sha256": "57a8e30fd29d238cfaded53dd0a8a8d34c904f1a04032ae16c0fa1d7ade79c5a",
 "sha256": "affaab441e2ddc944a7f2277da8d4b301620ee095b987fccbc07b69b8dfe2129"
 },
 "assets/audio/story_music/bgm_story_calm.mp3": {
 "bytes": 1441375,
-"packed_bytes": 360429,
-"packed_sha256": "a527fb4bfb051976bf06285dd997954f91ec6745047a5d92225a718b918a7092",
+"packed_bytes": 600600,
+"packed_sha256": "3ebf3ecababdaab006c1981ef4e392207ca47e315a26ee6cfba53291fc3ec9da",
 "sha256": "5f709432b0851fbf3ef87211a33b977c9ae2725aab767565eae82ccf6bab666d"
 },
 "assets/audio/story_music/bgm_story_finale.mp3": {
 "bytes": 1801865,
-"packed_bytes": 450552,
-"packed_sha256": "79334de798c8326603e67d2e72143f73aecec0533d5334d120344d411b035d23",
+"packed_bytes": 750804,
+"packed_sha256": "fc26738f729c0c8902f6960198d8d4b8a3e625dda4e993c21622aa95a6c04132",
 "sha256": "27ea2aadcc8affd70b64a4654350d362bb69f0175c302e10912c5e3b3855552d"
 },
 "assets/audio/story_music/bgm_story_hope.mp3": {
 "bytes": 1441375,
-"packed_bytes": 360429,
-"packed_sha256": "cabae7c97886f6e5509df5ebb92bad6ea1e50cf2bc1f216b71ffbcee1d28b8d8",
+"packed_bytes": 600600,
+"packed_sha256": "ca28ff975a5fa0e626f38338ca8d5bfff8e0c621a01d946aacf4e82c2f46e477",
 "sha256": "664a1995a6f714d48a449c7db211c2cd916076e527f06e8af012ef81cdf9e8fd"
 },
 "assets/audio/story_music/bgm_story_tension.mp3": {
 "bytes": 1153610,
-"packed_bytes": 288488,
-"packed_sha256": "df8748df921b15d19ed764fb5ed04b8c85e845e72d9d995648a9f9d9cd76d71f",
+"packed_bytes": 480698,
+"packed_sha256": "c131807210a9454d62bc0420e5397395fa051e628d401c327f9df02f04d7a4d5",
 "sha256": "f78c1a59c4dd9d68fdcb00ca68ec7ff2d325fba64ac899de18ac85c5290f7381"
 },
 "assets/audio/story_music/bgm_title.mp3": {
 "bytes": 1441375,
-"packed_bytes": 360429,
-"packed_sha256": "c51fb8bd6ed82aa84f0a878e9aa251f2b9e95fbfacdb9d78e6e1d5fde8b28a99",
+"packed_bytes": 600600,
+"packed_sha256": "2968f2b08fe4cc21bcb51b29c183e44667b02a4874df243668627a3cf9d8497c",
 "sha256": "0a4ad61b4d4d5715cd250de6224a7629cea7b4b3e354bcfba85734886e657017"
 },
 "assets/audio/story_music/sfx_book_open.mp3": {

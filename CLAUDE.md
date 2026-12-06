@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.104**. Next release:8.3.105. Fetch the deploy branch before new work.
+Current release: **8.3.105**. Next release:8.3.106. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.104 — Fix black boxes with a green border** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.105 — Music at 80k + lobby corner sparkle fix** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -41,7 +41,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
   - อาร์ตใหม่: `assets/incoming/<batch>/` → `scripts/pack-*.py` → `assets/art/<batch>/` (skill wire-art)
 - **โหลดอาร์ตใหม่แบบ lazy เสมอ (stage/menu/hero) ห้าม boot:** งบ GPU ตอนบูตเต็มแล้ว (~300 MB)
 - **ขนาดแอป < 190 MB (ไฟล์หลัก Play ≤ 200 MB):**
-  - มาตรฐานแพ็ก (wire-art §2b): WebP q80 (q75 ถ้า > 150 KB · ≥ 60 KB ใช้ q65) · ความละเอียด ≤ 2× ขนาดบนจอ · เพลง 48k (เพลงบอส 5 เพลงคงไฟล์ต้นฉบับ `KEEP_HQ` · v8.3.100) · เสียงพูด 32k โมโน 24 kHz · SFX 64k โมโน
+  - มาตรฐานแพ็ก (wire-art §2b): WebP q80 (q75 ถ้า > 150 KB · ≥ 60 KB ใช้ q65) · ความละเอียด ≤ 2× ขนาดบนจอ · เพลง 80k (v8.3.105 เจ้าของ · เพลงบอส 5 เพลงคงไฟล์ต้นฉบับ `KEEP_HQ` · v8.3.100) · เสียงพูด 32k โมโน 24 kHz · SFX 64k โมโน
   - ตรวจด้วย `python3 scripts/compress-assets.py --dry` · หน้า `*-review.*` ไม่ใส่ในแอป
 - **build และ deploy:**
   - `scripts/build-www.mjs` → `www/` (esbuild minify)
