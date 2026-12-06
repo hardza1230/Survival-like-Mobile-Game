@@ -1285,14 +1285,14 @@
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
     this.tickBossInk?.(delta/1000);this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
-    this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
+    this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
 
     if(this.joy.active&&(this.joy.dx||this.joy.dy)){ this.moveDir.set(this.joy.dx,this.joy.dy); if(this.moveDir.lengthSq()>0.04)this.moveDir.normalize(); }
 
     if(this.dashTime>0){ this.dashTime-=dt; if(this.dashTime<=0){ this._sqX=0.8; this._sqY=1.22; this._sqVX=0; this._sqVY=0; if(this.actorDashLand)this.actorDashLand();else this.poseFlash(CF.squash,150); } }
     else {
-      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
+      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this._gpTeaT>0?(typeof GP_DISH_FX!=='undefined'?GP_DISH_FX.teaSpd:1.2):1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._frHasteT>0?1.35:1);
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
@@ -1326,7 +1326,7 @@
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);
     if(this._coach)this.tickTutorialCoach(dt);
-    this.tickStage(dt);
+    this.tickStage(dt);this.fieldItemTick?.(dt);
     this.tickBossZoom();
     this.tickBossObjects(dt);
     this.eliteAffixTick?.(dt);   /* v8.3.101 Elite affixes */

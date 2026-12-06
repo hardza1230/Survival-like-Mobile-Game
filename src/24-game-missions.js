@@ -739,9 +739,10 @@
   gpMenu(S,reroll,n0){ const si=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{},full=!!S.full,M={
       sugar_s:{em:'🍬',name:'Sugar Bowl',cost:4,sugar:Math.round(8+si*1.5)},sugar_l:{em:'🍰',name:'Sugar Feast',cost:10,sugar:Math.round(25+si*4)},
       jam:{em:'🟢',name:'Twist Cream ×2',cost:9,cur:'transmute',n:2},ink:{em:'🖋️',name:'Recipe Ink',cost:12,cur:'recipeink',n:1},
-      box_r:{em:'🎁',name:'Gear Box',cost:13,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:22,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:30,stone:1},legend:{em:'🌟',name:'Legend Box',cost:typeof GP_LEGEND!=='undefined'?GP_LEGEND.cost:35,box:'legend',rare:true}};
+      box_r:{em:'🎁',name:'Gear Box',cost:13,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:22,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:30,stone:1},tea:{em:'🍵',name:'Grandma’s Tea',cost:6,fx:'tea',ch:2},onigiri:{em:'🍙',name:'Lucky Onigiri',cost:12,fx:'loot',ch:2},stew:{em:'🍜',name:'Hearty Stew',cost:14,fx:'stew',ch:2},spool:{em:'🧶',name:'Thread Spool',cost:15,fx:'thread',ch:2},curry:{em:'🌶️',name:'Spicy Curry',cost:16,fx:'curry',ch:3},cake:{em:'🎂',name:'Grandma’s Cake',cost:20,fx:'cake',ch:3},
+      legend:{em:'🌟',name:'Legend Box',cost:typeof GP_LEGEND!=='undefined'?GP_LEGEND.cost:35,box:'legend',rare:true}};
     const pick=[],want=n0||4; if(!reroll){ if(d.potDeferred&&M[d.potDeferred])pick.push(d.potDeferred); if(!pick.includes('sugar_s'))pick.push('sugar_s'); }
-    const pool=[...(reroll?['sugar_s']:[]),'sugar_l','jam','ink','box_r',...(full?['box_e']:[]),...(Math.random()<.2?['stone']:[])].filter(k=>!pick.includes(k)),fixed=pick.length,lp=typeof GP_LEGEND!=='undefined'?GP_LEGEND.p:.08;
+    const pool=[...(reroll?['sugar_s']:[]),'sugar_l','jam','ink','box_r',...(full?['box_e']:[]),...(Math.random()<.2?['stone']:[]),...['tea','onigiri','stew','spool','curry','cake'].filter(k=>Math.floor(si/5)+1>=M[k].ch)].filter(k=>!pick.includes(k)),fixed=pick.length,lp=typeof GP_LEGEND!=='undefined'?GP_LEGEND.p:.08;
     while(pick.length<want&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     for(let i=fixed;i<pick.length;i++)if(!pick.includes('legend')&&Math.random()<lp)pick[i]='legend';   /* v8.3.107 🌟 จานหายาก 8%/ช่อง */
     if(!reroll)d.potDeferred=null; const scale=S.half?.65:1; return pick.map(id=>{ const it=Object.assign({id},M[id]); if(scale<1)it.cost=Math.max(2,Math.round(it.cost*scale)); return it; }); }
@@ -762,8 +763,8 @@
     const cw=(pw-36)/2,chh=96,cards=S.plates.map((P,i)=>{ const x=px+18+cw*(i%2)+cw/2,y=py+150+Math.floor(i/2)*(chh+12),g=this.add.graphics(),em=this.add.text(x,y-22,P.em,{fontSize:'30px'}).setOrigin(.5),nm=T(x,y+10,P.name,12,'#fff4dc'),pr=T(x,y+32,'🍲 '+P.cost,13,'#ffe08a'); L.add([g,em]); return {i,get P(){ return S.plates[this.i]; },x,y,w:cw-8,h:chh,g,em,nm,pr}; });
     const done={x:W/2+76,y:py+ph-34,w:140,h:40},dg=this.add.graphics(); dg.fillStyle(0x4b6e3c,1).fillRoundedRect(done.x-done.w/2,done.y-20,done.w,40,12); L.add(dg); T(done.x,done.y,'✔ Done',15,'#ffffff');
     const rr={x:W/2-76,y:py+ph-34,w:140,h:40},rg=this.add.graphics(); L.add(rg); const rt=T(rr.x,rr.y,'',14,'#ffffff'),rrCost=()=>{ const R=typeof GP_REROLL!=='undefined'?GP_REROLL:[3,3]; return R[0]+R[1]*(S.rr|0); };   /* v8.3.107 Reroll 3 แล้ว +3 */
-    const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); const rc=rrCost(),rok=rc<=S.tribute&&S.plates.some(P=>!P.taken); rg.clear(); rg.fillStyle(rok?0x6a4a8c:0x3a3040,1).fillRoundedRect(rr.x-rr.w/2,rr.y-20,rr.w,40,12); rt.setText('🎲 Reroll  🍲 '+rc).setColor(rok?'#ffffff':'#9a8a90'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:c.P.rare?0x4a3410:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(c.P.rare&&!c.P.taken?3:2,c.P.taken?0x4a3a30:c.P.rare?0xfff1a0:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?'✔ Taken':'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
-    const close=()=>{ this.input?.off?.('pointerdown',onTap); L.destroy(); this._gpPopupDone=null; if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); S.popup=false; this.gpFinish(o,S); }; this._gpPopupDone=close;   /* บอท QA กด Done ได้ */
+    const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); const rc=rrCost(),rok=rc<=S.tribute&&S.plates.some(P=>!P.taken); rg.clear(); rg.fillStyle(rok?0x6a4a8c:0x3a3040,1).fillRoundedRect(rr.x-rr.w/2,rr.y-20,rr.w,40,12); rt.setText('🎲 Reroll  🍲 '+rc).setColor(rok?'#ffffff':'#9a8a90'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:c.P.rare?0x4a3410:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(c.P.rare&&!c.P.taken?3:2,c.P.taken?0x4a3a30:c.P.rare?0xfff1a0:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?(c.P.got||'✔ Taken'):'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
+    const close=()=>{ this.input?.off?.('pointerdown',onTap); L.destroy(); this._gpPopupDone=null; if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); S.popup=false; this.gpFinish(o,S); if(this.pendingLvl>0&&this.state==='play')(this.queueLevelUp?this.queueLevelUp():this.openLevelUp?.()); }; this._gpPopupDone=close;   /* บอท QA กด Done ได้ */
     const inside=(b,x,y)=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2,t0=this.time?.now||0;
     const onTap=p0=>{ if(!p0||(this.time?.now||0)-t0<300)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p0.x/k,y=p0.y/k;
       if(inside(done,x,y)){ Sfx.select?.(); close(); return; }
@@ -782,9 +783,18 @@
     S.tribute-=P.cost; P.taken=true; [P.pad,P.em,P.nm,P.pr].forEach(q=>q?.setVisible?.(false)); this.vfxHitRing?.(P.x,P.y,0xffd166,false); this.a12?.('lg_pot_flavor',.35,.1);
     if(P.sugar){ const L0=this._lootAt; this.sugarStage+=P.sugar; this.sugarRun+=P.sugar; this._lootAt={x:P.x,y:P.y}; try{ this.missionLootBurst?.({type:'tree',noCur:true,noHold:true},P.sugar); }finally{ this._lootAt=L0; } }
     if(P.cur){ if(typeof Save!=='undefined')Save.addCurrency?.(P.cur,P.n); const r=this._runCurrency||(this._runCurrency={}); r[P.cur]=(r[P.cur]||0)+P.n; }
-    if(P.box){ (this._runBoxes||(this._runBoxes=[])).push(P.box); }
+    if(P.box){ if(typeof GEAR_OPEN_NOW!=='undefined'&&GEAR_OPEN_NOW&&this.gearOpenNow){ const r=this.gearOpenNow(P.box,P.x,P.y); if(r)P.got=r.emoji+' '+r.name; } else (this._runBoxes||(this._runBoxes=[])).push(P.box); }
+    if(P.fx)this.gpDishFx(P.fx,P);
     if(P.stone&&typeof Save!=='undefined'){ Save.data.hungerStones=(Save.data.hungerStones|0)+1; (typeof Save!=='undefined'&&Save.save?.()); }
     this.floatText?.(P.x,P.y-70,P.em+' '+P.name,0xffe08a); this.gpCard(S); }
+  /* v8.3.108 จานคุณยายที่มีผลจนจบด่าน */
+  gpDishFx(k,P){ const p=this.player,F=typeof GP_DISH_FX!=='undefined'?GP_DISH_FX:{teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2}; if(!p)return;
+    if(k==='tea'){ const a=Math.max(0,(p.maxhp||0)-(p.hp||0)); p.hp=p.maxhp; if(a>0)this.popHeal?.(p.x,p.y,Math.round(a)); this._gpTeaT=F.teaT; }
+    else if(k==='loot')this._gpLootMul=F.lootMul;
+    else if(k==='stew'){ const b=p.maxhp||0; p.maxhp=b*(1+F.stewHp); p.hp=Math.min(p.maxhp,(p.hp||0)+(p.maxhp-b)); }
+    else if(k==='thread'){ if(typeof Save!=='undefined')Save.addThreads?.(F.threads); }
+    else if(k==='curry')p.dmgMul=(p.dmgMul||1)+F.curryDmg;
+    else if(k==='cake'){ const need=Math.max(0,(this.xpNext||0)-(this.xp||0)); this.gainXp?.(need/(p.xpMul||1)+.01); } }
   gpFinish(o,S){ if(o.done)return; const d=(typeof Save!=='undefined'&&Save.data)||{},left=S.tribute|0,want=(S.plates||[]).filter(P=>!P.taken&&!P.done&&P.cost>left).sort((a,b)=>b.cost-a.cost)[0];
     d.potFlavor=Math.min(30,Math.floor(left/2)); if(want)d.potDeferred=want.id; (typeof Save!=='undefined'&&Save.save?.());
     for(const P of S.plates||[])[P.pad,P.em,P.nm,P.pr].forEach(q=>q?.setVisible?.(false));
@@ -1815,7 +1825,7 @@
   g2Drop(x,y,k,t){ const G=this._g2; if(!G||G.picks.length>=10)return; const K=G2_KINDS.find(q=>q.k===k),ki=G2_KINDS.indexOf(K),col=t===3?0xffd166:t===2?0xc9a3ff:0xffffff,art=this.realTex?.('gp96_parts'),g=this.camWorld(this.add.circle(x,y,15,K.c,art?.12:.35).setStrokeStyle(t>1?3:2,col,art?.5:1).setDepth(y+2)),tx=this.camWorld(art?this.add.image(x,y,'gp96_parts',(t-1)*5+ki).setDisplaySize(32,32).setDepth(y+3):this.add.text(x,y,K.em,{fontSize:'16px'}).setOrigin(.5).setDepth(y+3));   /* v8.3.29 ใบ 96 */
     this.tweens.add({targets:[g,tx],y:'-=6',duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut'}); G.picks.push({x,y,k,t,g,tx,life:G2_PICK_LIFE}); }
   g2Tick(dt){ const G=this._g2,P=this.player; if(!G||!P)return;
-    for(const q of G.picks){ q.life-=dt; if(this.dist(P.x,P.y,q.x,q.y)<G2_PICK_R){ q.got=true; const inv=this.g2Inv(); if(inv.length<G2_MAX_INV){ inv.push({k:q.k,t:q.t}); Save.save?.(); const K=G2_KINDS.find(z=>z.k===q.k); this.floatText?.(P.x,P.y-60,K.em+' '+G2_TIERS[q.t]+' '+K.name,q.t===3?0xffd166:0xe8dcff); Sfx.orderCue?.('lg_golem_part',.35,.15); } else this.floatText?.(P.x,P.y-60,'Golem bag full ('+G2_MAX_INV+')',0xcfc6dc); }
+    for(const q of G.picks){ q.life-=dt; if(this.dist(P.x,P.y,q.x,q.y)<G2_PICK_R){ q.got=true; const inv=this.g2Inv(); if(inv.length<G2_MAX_INV){ inv.push({k:q.k,t:q.t}); Save.save?.(); const K=G2_KINDS.find(z=>z.k===q.k); this.floatText?.(P.x,P.y-60,K.em+' '+G2_TIERS[q.t]+' '+K.name+'  ('+inv.length+'/'+G2_MAX_INV+')',q.t===3?0xffd166:0xe8dcff); this.pickupLog?.('g2_'+q.k+'_'+q.t,1,G2_TIERS[q.t]+' '+K.name,null,K.em,q.t===3?0xffd166:q.t===2?0xc9a3ff:0xe8dcff); this.vfxCollectSparkle?.(q.x,q.y,K.c);   /* v8.3.108 เก็บแล้วเห็นชัด */ Sfx.orderCue?.('lg_golem_part',.35,.15); } else this.floatText?.(P.x,P.y-60,'Golem bag full ('+G2_MAX_INV+')',0xcfc6dc); }
       if(q.got||q.life<=0){ q.done=true; this.tweens.killTweensOf([q.g,q.tx]); q.g.destroy(); q.tx.destroy(); } }
     G.picks=G.picks.filter(q=>!q.done);
     const Q=G.golem; if(!Q)return; const e=Q.e; if(!e.active||e._g2Id!==Q.id){ G.golem=null; return; } const si=this.stageIndex||0,dm=Math.round(8+si*1.6);

@@ -27,7 +27,7 @@
     if(e._afx.includes('volatile')){ const R=ELITE_AFX.volatileR,g=this.camWorld(this.add.graphics()); g.fillStyle?.(0xff6a3d,.22); g.fillCircle?.(x,y,R); g.lineStyle?.(4,0xff6a3d,.9); g.strokeCircle?.(x,y,R); g.setDepth?.(Math.round(y)+1); this.tweens?.add?.({targets:g,alpha:{from:.5,to:1},duration:160,yoyo:true,repeat:-1}); Sfx.a32?.('volatile_warn',.42,.2);
       this.time?.delayedCall?.(ELITE_AFX.volatileMs,()=>{ g.destroy?.(); if(this.state!=='play')return; this.codeShock?.(x,y,R,0xff6a3d,{depth:Math.round(y)+2,dust:10,rings:2,dur:420}); Sfx.a32?.('volatile_boom',.5,.15); this.screenShake?.(120,.005); const pl=this.player; if(pl&&this.dist(pl.x,pl.y,x,y)<R)this.hurtPlayer(Math.max(1,Math.round((pl.maxhp||100)*ELITE_AFX.volatileHp)),.6); }); }
     if(e._afx.includes('splitter'))this.time?.delayedCall?.(0,()=>{ if(this.state!=='play')return; Sfx.a32?.('splitter_pop',.36,.3); for(let k=0;k<ELITE_AFX.splitN;k++){ const m=this.spawnEnemy?.('fast',k*Math.PI,60); if(m){ m.setPosition?.(x+(k?24:-24),y); m.xp=Math.max(1,(m.xp||1)>>1); } } }); }
-  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&!e.isDummy&&!e.isBoss&&(e.isElite||e.isMini)&&!e._gpNoRec&&!e._gpLeft){ const K=this._gpKilled||(this._gpKilled=[]); K.push(e.isMini?'mini':'elite'); if(K.length>8)K.shift(); }   /* v8.3.107 จำ Elite/Miniboss ที่ฆ่าในด่านนี้ → คอร์ส "ของเหลือคุณยาย" */ if(e&&e.active&&e._afx)this.eliteAffixDeath?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
+  killEnemy(e){ if(e&&e.active&&!e.isBoss&&!e.isMini&&!e.isDummy)this.enemyDeathPop?.(e); if(e&&e.active&&e.isElite&&!e.isDummy)this.fieldItemRoll?.(e.x,e.y,'elite'); if(e&&e.active&&!e.isDummy&&!e.isBoss&&(e.isElite||e.isMini)&&!e._gpNoRec&&!e._gpLeft){ const K=this._gpKilled||(this._gpKilled=[]); K.push(e.isMini?'mini':'elite'); if(K.length>8)K.shift(); }   /* v8.3.107 จำ Elite/Miniboss ที่ฆ่าในด่านนี้ → คอร์ส "ของเหลือคุณยาย" */ if(e&&e.active&&e._afx)this.eliteAffixDeath?.(e); if(e&&e.active&&e===this._thief)this.thiefCaught?.(e); if(e&&e.active&&!e.isDummy)this.supportKillCharge?.(); if(e&&e._wheelAmbush)this.wheelAmbushKill?.(e);   /* v8.3.86 👾 Invasion */
     if(e?.active&&this._v83Run)this.chapterCombatKill?.(e); if(e?.active)this.enemyAudio?.(e,'death'); const victory=!!(e.active&&e.isBoss&&!e.isDummy&&this.storyVoice?.()),victoryPose=victory?{key:e.texture.key,frame:e.frame?.name??0,sx:e.scaleX,sy:e.scaleY,ox:e.originX,oy:e.originY,flip:e.flipX}:null; if(e.active&&(e.isBoss||e.isMini)&&!e.isDummy&&!victory)this.killSlowmo?.(e.isBoss?1:.6); if(e.active)this.mxKill?.(e); if(e.active&&!victory&&e._bossInk&&(e.isBoss||e.isMini))this.bossInkGhost?.(e);if(e.active&&!victory&&!e._bossInk&&/^c3_(mini|boss)[1-5]$/.test(e.texture.key)){
       const fall=this.camWorld(this.add.sprite(e.x,e.y,e.texture.key,7).setDepth(e.depth||e.y).setScale(e.scaleX,e.scaleY));
       this.tweens.add({targets:fall,alpha:0,y:fall.y+12,duration:700,onComplete:()=>fall.destroy()});
@@ -247,6 +247,7 @@
     if(Math.random()<(this.usesStoryBudget?.()?0.20:0.28)) this.dropHeal(x+Phaser.Math.Between(-12,12),y+Phaser.Math.Between(-12,12));   // โอกาสดWaitปฟื้นฟู (ลดจากครึ่งนึง ให้หัวใจหายากขึ้น)
     if(Math.random()<0.08*this.earlyLootMul()) this.spawnLoot(x,y);   // v8.1.51 ลดจาก 10% ชดเชยของจากภารกิจ   // โอกาสเล็ก ๆ ได้ของสวมใส่ (low tier)
     if(Math.random()<0.04) this.spawnVac(x,y);    // โอกาสเล็ก ๆ ได้Magnet
+    this.fieldItemRoll?.(x,y,'crate');   // v8.3.108 ของตกพื้นใหม่
     if(Math.random()<0.25){ this.sugarStage+=3; this.sugarRun+=3; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun); }
   }
   // ---- ไอเทมกิมมิคประจำด่าน: ไม่ถูกดูดอัตโนมัติและค้างไว้ให้วางแผนเก็บ ----
@@ -267,6 +268,22 @@
     this.burst(x,y,def.color);this.vfxCollectSparkle(x,y,def.color);this.showBanner(def.emoji+' '+def.name,def.desc,1250);Sfx.clear();
   }
 
+  /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ (ปลดตาม Chapter) · บนพื้นครั้งละ 1 ชิ้น · ห่างกัน ≥ 40 วิ · เก็บแล้วใช้ทันที */
+  fieldItemPool(){ if(typeof FIELD_ITEMS==='undefined')return []; const ch=Math.floor((this.stageIndex||0)/5)+1; return FIELD_ITEMS.filter(q=>ch>=q.ch); }
+  fieldItemRoll(x,y,src){ if(this._inTutorial||!this.add?.circle||!this.player)return null; const pool=this.fieldItemPool(); if(!pool.length)return null; const D=FIELD_ITEM_DROP,now=this.elapsed||0;
+    if(this._fItem||(this._fItemAt!=null&&now-this._fItemAt<D.gap))return null; if(Math.random()>=(src==='elite'?D.elite:D.crate))return null; return this.fieldItemDrop(x,y,pool[Math.floor(Math.random()*pool.length)]); }
+  fieldItemDrop(x,y,def){ const g=this.camWorld(this.add.circle(x,y,20,def.c,.3).setStrokeStyle(3,0xffffff,.95).setDepth(Math.max(y+2,80000))),t=this.camWorld(this.add.text(x,y,def.em,{fontSize:'24px'}).setOrigin(.5).setDepth(Math.max(y+3,80001)));
+    this.tweens?.add?.({targets:[g,t],y:'-=8',duration:560,yoyo:true,repeat:-1,ease:'Sine.inOut'}); this._fItem={def,x,y,g,t}; this._fItemAt=this.elapsed||0; return this._fItem; }
+  fieldItemClear(){ const F=this._fItem; if(F){ this.tweens?.killTweensOf?.([F.g,F.t]); F.g?.destroy?.(); F.t?.destroy?.(); } this._fItem=null; this._fItemAt=null; this._fTornado?.o?.destroy?.(); this._fTornado=null; }
+  fieldItemTick(dt){ const F=this._fItem,P=this.player; if(!P)return;
+    if(F&&this.dist(P.x,P.y,F.x,F.y)<46){ this._fItem=null; this.tweens?.killTweensOf?.([F.g,F.t]); F.g?.destroy?.(); F.t?.destroy?.(); this.fieldItemUse(F.def,F.x,F.y); }
+    const T=this._fTornado; if(T){ T.t-=dt; T.o?.setPosition?.(P.x,P.y); if(T.o)T.o.rotation=(T.o.rotation||0)+dt*6; const R=FIELD_ITEM_FX.tornadoR; this.orbs?.children?.iterate?.(o=>{ if(o&&o.active&&this.dist(o.x,o.y,P.x,P.y)<R)o._vac=true; }); if(T.t<=0){ T.o?.destroy?.(); this._fTornado=null; } } }
+  fieldItemUse(def,x,y){ const P=this.player,FX=FIELD_ITEM_FX,R=Math.max(this.W||360,this.H||780)/(this.viewZoom||1)*.6,on=e=>e&&e.active&&!e.isDummy&&this.dist(e.x,e.y,P.x,P.y)<R;
+    this.pickupLog?.('fi_'+def.k,1,def.name,null,def.em,def.c); this.floatText?.(P.x,P.y-74,def.em+' '+def.name+'!',def.c); this.vfxCollectSparkle?.(x,y,def.c); (typeof Sfx!=='undefined')&&Sfx.clear?.();
+    if(def.k==='dango'){ this.screenFlash?.(0xffb0d0,.25,220); this.screenShake?.(220,.01); this.vfxHitRing?.(P.x,P.y,def.c,true); const L=[]; this.enemies?.children?.iterate?.(e=>{ if(on(e))L.push(e); }); for(const e of L){ if(!e.active)continue; this.damage?.(e,(e.maxhp||e.hp||1)*((e.isBoss||e.isMini)?FX.dangoBoss:FX.dangoPct),e.x,e.y); } }
+    else if(def.k==='jelly'){ this.screenFlash?.(0x9fe8ff,.22,260); this.enemies?.children?.iterate?.(e=>{ if(on(e))e.frozen=Math.max(e.frozen||0,(e.isBoss||e.isMini)?FX.freezeBoss:FX.freeze); }); }
+    else if(def.k==='tornado'){ this._fTornado?.o?.destroy?.(); const o=this.camWorld(this.add.text(P.x,P.y,'🌀',{fontSize:'64px'}).setOrigin(.5).setAlpha(.6).setDepth(80002)); this._fTornado={t:FX.tornadoT,o}; }
+    else if(def.k==='decoy'){ const o=this.camWorld(this.add.text(x,y,'🍫',{fontSize:'40px'}).setOrigin(.5).setDepth(Math.max(y+2,80000))); this.tweens?.add?.({targets:o,angle:{from:-8,to:8},yoyo:true,repeat:-1,duration:300}); this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&!e.isBoss&&!e.isDummy&&this.dist(e.x,e.y,x,y)<FX.decoyR){ e._decoyT=FX.decoyT; e._decoyX=x; e._decoyY=y; } }); this.time?.delayedCall?.(FX.decoyT*1000,()=>{ this.tweens?.killTweensOf?.(o); o.destroy(); }); } }
   // ---- ไอเทมMagnet (vacuum): เก็บแล้วดูดออร์บ EXP ทั้งจอเข้าตัวทันที ----
   spawnVac(x,y){
     const story=this.usesStoryBudget?.(),d=story?this.fieldDropState():null,now=this.elapsed||0;
@@ -282,7 +299,7 @@
     this.orbs.children.iterate(o=>{ if(o&&o.active){ o._vac=true; } });
   }
   // ---- ของสวมใส่ดWaitป: rarity ตามStage ความยาก และชนิดศัตรู ----
-  earlyLootMul(){ return !this.recipeMode&&(this.stageIndex||0)<5?.25:1; }   /* v8.0.19 เจ้าของ: .45 → .25 ให้ได้ของหลัก ๆ จาก Bazaar */   // v7.9.94 เจ้าของ: Chapter 1 ได้ของสวมใส่เยอะเกิน → ดรอปน้อยลง
+  earlyLootMul(){ return (!this.recipeMode&&(this.stageIndex||0)<5?.25:1)*(this._gpLootMul||1); }   /* v8.0.19 เจ้าของ: .45 → .25 ให้ได้ของหลัก ๆ จาก Bazaar */   // v7.9.94 เจ้าของ: Chapter 1 ได้ของสวมใส่เยอะเกิน → ดรอปน้อยลง
   spawnLoot(x,y,boost=0){ let g=this.loots.getFirstDead(false);
     const box='gift';   // ไอเทมปิดกล่องจนจบด่าน ใช้ภาพกล่องของขวัญจริง
     if(!g) g=this.loots.create(x,y,box); else { g.setActive(true).setVisible(true); g.body.enable=true; g.setPosition(x,y); } if(g){ g._mag=false; g._holdUntil=0; g._vac=false; }
@@ -306,13 +323,19 @@
       (Sfx.ev?.('pickup_currency',.5,.08)||Sfx.select());this.burst(g.x,g.y,0x9fe8ff); return; }
     // ไอเทม = เก็บเป็น "กล่อง" ไว้ก่อน เปิดลุ้นตอนจบด่าน (suspense)
     const tier=g.lootTier||'common',rarity=FIELD_DROP_TABLE[tier]||FIELD_DROP_TABLE.common;((tier!=='common'&&Sfx.orderCue?.('pickup_gear_rare',.5,.1))||Sfx.ev?.('pickup_gear',.5,.08)||Sfx.select());this.burst(g.x,g.y,rarity.color);
+    if(typeof GEAR_OPEN_NOW!=='undefined'&&GEAR_OPEN_NOW){ for(let i=0;i<(g.forgeExtra?2:1);i++)this.gearOpenNow(tier,g.x,g.y); return; }   /* v8.3.108 เจ้าของ: เปิดทันทีตอนเก็บ */
     if(!this._runBoxes)this._runBoxes=[]; this._runBoxes.push(tier);if(g.forgeExtra)this._runBoxes.push(tier); this.pickupLog?.('g_'+tier,g.forgeExtra?2:1,rarity.name.charAt(0)+rarity.name.slice(1).toLowerCase()+' Gear box','gift','🎁',rarity.color);
   }
   // เปิดกล่องไอเทมที่สะสมมาทั้งด่าน → แจกจริง คืน list สำหรับหน้าสรุป
-  openRunBoxes(){ const boxes=this._runBoxes||[]; const opened=[]; for(const tier of boxes){ const got=this.grantGear(tier);
-      if(got){ opened.push({emoji:GEAR_SLOTS.find(s=>s.slot===got.slot).emoji, name:got.name, tier, id:got.id, ilv:got.instance&&got.instance.itemLevel}); }
-      else { const refund=tier==='legend'?90:tier==='epic'?60:tier==='rare'?25:8, sh=tier==='legend'?12:tier==='epic'?6:tier==='rare'?3:1; this.sugarStage+=refund; Save.addThreads(sh); opened.push({emoji:'🍬', name:'+'+refund+' Sugar · +'+sh+' Thread', tier}); } }
-    this._runBoxes=[]; return opened; }
+  openOneBox(tier){ const got=this.grantGear(tier);
+      if(got){ return {emoji:GEAR_SLOTS.find(s=>s.slot===got.slot).emoji, name:got.name, tier, id:got.id, ilv:got.instance&&got.instance.itemLevel}; }
+      const refund=tier==='legend'?90:tier==='epic'?60:tier==='rare'?25:8, sh=tier==='legend'?12:tier==='epic'?6:tier==='rare'?3:1; this.sugarStage+=refund; Save.addThreads(sh); return {emoji:'🍬', name:'+'+refund+' Sugar · +'+sh+' Thread', tier}; }
+  openRunBoxes(){ const boxes=this._runBoxes||[]; const opened=(this._preOpened||[]).slice(); for(const tier of boxes)opened.push(this.openOneBox(tier));
+    this._runBoxes=[]; this._preOpened=[]; return opened; }
+  /* v8.3.108 เจ้าของ: ของสวมใส่เปิดทันทีตอนเก็บ → เด้งชื่อ+สีความหายาก (ยังไปสวมได้หลังจบด่านเหมือนเดิม · หน้าสรุปยังแสดงครบ) */
+  gearOpenNow(tier,x,y){ const r=this.openOneBox(tier); if(!r)return null; (this._preOpened||(this._preOpened=[])).push(r); const rar=(typeof FIELD_DROP_TABLE!=='undefined'&&FIELD_DROP_TABLE[tier])||{color:0xffffff,name:tier},P=this.player||{x,y},nm=String(rar.name||tier),RN=nm.charAt(0).toUpperCase()+nm.slice(1).toLowerCase();
+    this.pickupLog?.('go_'+tier+'_'+(this._preOpened.length),1,r.name,null,r.emoji,rar.color); this.floatText?.(P.x,P.y-84,r.emoji+' '+r.name,rar.color); this.vfxCollectSparkle?.(x,y,rar.color);
+    if(tier==='epic'||tier==='legend')this.showBanner?.(r.emoji+' '+RN+'!',r.name,1400); return r; }
   // สุ่ม currency ดWaitปตาม tier ของ loot (นรก/ของสูง = ได้ orb ระดับสูง)
   rollCurrencyDrop(tier){
     if(Math.random()>0.72)return null;

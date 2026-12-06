@@ -1629,7 +1629,7 @@
     const p=this.player,regen=Math.min(p.maxhp*0.03,(p.regen||0)+(p.regenFlat||0)+p.maxhp*(p.regenPct||0));
     const cs=this.add.text(w/2,80,'❤ '+Math.max(0,Math.round(p.hp))+'/'+Math.round(p.maxhp)+'   ♻ '+regen.toFixed(1)+'/s   ⚔ '+Math.round((p.dmgMul||1)*100)+'%   🛡 '+Math.round((1-(p.dmgTakenMul||1))*100)+'%   🎯 '+Math.round((p.critChance||0)*100)+'%',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#bfe8d6'}).setOrigin(0.5);
     this.pauseUI.add([bg,t,sub,cs]);
-    const portrait=w<=h,loot=this._runCurrency||{},lootKeys=Object.keys(loot).filter(k=>loot[k]>0),currencyCount=lootKeys.reduce((sum,k)=>sum+loot[k],0),boxCount=(this._runBoxes||[]).length;
+    const portrait=w<=h,loot=this._runCurrency||{},lootKeys=Object.keys(loot).filter(k=>loot[k]>0),currencyCount=lootKeys.reduce((sum,k)=>sum+loot[k],0),boxCount=(this._runBoxes||[]).length+(this._preOpened||[]).length;
     const lootTotals='🍬 '+(this.sugarRun||0)+' Sugar    🎁 '+boxCount+' Boxes    🧪 '+currencyCount+' Currency';
     if(portrait){const lx=20,ly=95,lw=w-40,lg=this.add.graphics();lg.fillStyle(0x31243d,0.94);lg.fillRoundedRect(lx,ly,lw,62,12);lg.lineStyle(1,0xffd18c,0.58);lg.strokeRoundedRect(lx,ly,lw,62,12);
       const label=this.add.text(lx+12,ly+7,'COLLECTED THIS RUN',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe0a3'}).setOrigin(0,0);
@@ -1691,7 +1691,7 @@
     // ปุ่มด้านล่าง (คำนวณก่อนเพื่อรู้พื้นที่เหลือ)
     const rbH=Math.max(52,Math.min(64,h*.072)),sbH2=Math.max(44,Math.min(52,h*.06)),gap=8,botY=h-Math.max(10,h*.015)-sbH2,resY=botY-gap-rbH;
     // Collected this run
-    const loot=this._runCurrency||{},lk=Object.keys(loot).filter(k=>loot[k]>0),cur=lk.reduce((s,k)=>s+loot[k],0),boxes=(this._runBoxes||[]).length,tiles=[[0,String(this.sugarRun||0),'Sugar'],[1,String(boxes),'Boxes'],[2,String(cur),'Currency']];
+    const loot=this._runCurrency||{},lk=Object.keys(loot).filter(k=>loot[k]>0),cur=lk.reduce((s,k)=>s+loot[k],0),boxes=(this._runBoxes||[]).length+(this._preOpened||[]).length,tiles=[[0,String(this.sugarRun||0),'Sugar'],[1,String(boxes),'Boxes'],[2,String(cur),'Currency']];
     const tH=Math.max(50,Math.min(64,h*.072)),dH=24,pH1=36+tH+8+dH+10;panel('pause_panel',0,side,y,cw,pH1);header(side,y,cw,12,'Collected this run');
     const tw=(cw-24-12)/3;tiles.forEach(([cell,num,lab],i)=>{const x=side+12+i*(tw+6),ty=y+36;panel('pause_tile',0,x,ty,tw,tH);if(this.tuHas('pause_loot_icon_sheet')){this.tuFrames('pause_loot_icon_sheet');U.add(this.add.image(x+tH*.45,ty+tH/2,'pause_loot_icon_sheet','cell'+cell).setDisplaySize(tH*.62,tH*.62));}const n=T(x+tH*.82,ty+tH*.36,num,18,'#ffffff',0);let fs=18;while(n.width>tw-tH*.9&&fs>10)n.setFontSize(--fs+'px');T(x+tH*.82,ty+tH*.72,lab,11,'#e8dcef',0,.5,false);});
     const dy=y+36+tH+8;panel('pause_detail_strip',0,side+12,dy,cw-24,dH);const det=lk.length?lk.slice(0,3).map(k=>currencyDef(k).name+' ×'+loot[k]).join('  •  ')+(lk.length>3?'  •  +'+(lk.length-3):''):(boxes?'Boxes open at stage end':'No crafting currency yet');const dt=T(w/2,dy+dH/2,det,10,'#efe4f6',.5,.5,false);let dfs=10;while(dt.width>cw-36&&dfs>7)dt.setFontSize(--dfs+'px');y+=pH1+8;
