@@ -708,6 +708,8 @@
     S.maxFlavor+=n+(elite?3:0); this.gpDark(S,true); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.floatText?.(S.x,S.y-120,'🍲 Course '+S.round+'! Feed the pot',0xffe08a); if(typeof Sfx!=='undefined')(this.a12?.('lg_pot_ritual',.5,.5)||Sfx.bossWarn?.()); this.gpCard(S); }
   gpOnKill(e,o,S){ if(!e||!e._gpFoe||!S)return; e._gpFoe=false; if(this.sigNear(S.x,S.y,S.R+40)){ const v=e.isElite?4:1; S.flavor+=v; this.a12?.('lg_pot_flavor',.26,.12); this.floatText?.(e.x,e.y-40,'+'+v+' 🍲',0xffd166); } else this.floatText?.(e.x,e.y-40,'Too far from the pot!',0xffb0c8); this.gpCard(S); }
   gpTick(dt,o,S){ const p=this.player; if(!p||o.done)return;
+    if(S.popup)return;
+    if(typeof GP_FOLLOW!=='undefined'&&GP_FOLLOW&&S.phase!=='table'){ const k=Math.min(1,dt*4); S.x+=(p.x-S.x)*k; S.y+=(p.y-S.y)*k; S.ring?.setPosition?.(S.x,S.y); S.dark?.setPosition?.(S.x,S.y); S.card?.setPosition?.(S.x,S.y-92); }   /* v8.3.106 วงตามผู้เล่น */
     if(S.phase==='wait'){ if(this.sigNear(S.x,S.y,S.R))this.gpRound(o,S); return; }
     if(S.phase==='rest'){ S.rt-=dt; if(S.rt<=0)this.gpRound(o,S); return; }
     if(S.phase==='table'){ S.tt-=dt; let any=false; for(const P of S.plates||[]){ if(P.taken)continue; if(!P.done&&P.cost<=S.tribute)any=true; P.pad?.setStrokeStyle?.(4,P.done||P.cost<=S.tribute?0xffd166:0x6a5a70,.9); if(this.sigNear(P.x,P.y,44)){ P.pc+=dt; if(P.pc>=.5){ P.pc=0; if(P.done){ this.gpFinish(o,S); return; } this.gpBuy(S,P); } } else { P.pc=0; P.warn=0; } }
@@ -717,7 +719,7 @@
     for(const q of S.spices){ q.t-=dt; if(q.t<=0&&!q.done){ q.done=true; q.w.setVisible?.(false); this.vfxHitRing?.(q.x,q.y,0xff7a4d,false); if(this.dist(p.x,p.y,q.x,q.y)<70)this.hurtPlayer?.(Math.round(6+(this.stageIndex||0)*2.5),.4); } }
     S.spices=S.spices.filter(q=>!q.done);
     S.foes=S.foes.filter(e=>e&&e.active&&e._gpFoe);
-    if(!S.foes.length||S.rt>30){ for(const e of S.foes)e._gpFoe=false; S.foes=[]; o.progress=S.round; this.gpDark(S,false);
+    if(!S.foes.length||S.rt>(typeof GP_COURSE_MAX!=='undefined'?GP_COURSE_MAX:30)){ for(const e of S.foes)e._gpFoe=false; S.foes=[]; o.progress=S.round; this.gpDark(S,false);
       if(S.round>=S.rounds){ this.gpTable(o,S); return; } S.phase='rest'; S.rt=2.5; this.floatText?.(S.x,S.y-120,'✨ Course cleared!',0xffe08a); }
     this.gpCard(S); }
   /* v8.1.115 เจ้าของ: Pot แบบ Ritual ของ PoE ตัวจริง (ไม่ใช่ Ultimatum ซ้ำกับ Trial) → จบคอร์สแล้วเป็น "โต๊ะอาหารของคุณยาย"
@@ -733,11 +735,26 @@
   gpTable(o,S){ const d=(typeof Save!=='undefined'&&Save.data)||{}; S.phase='table'; S.tribute=S.flavor+(d.potFlavor|0); d.potFlavor=0; S.tt=25; this.gpDark(S,false);
     this.screenFlash?.(0xffd166,.18,220); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.a12?.('lg_dish_served',.5,.5); this.artFx?.('vfx78_dish_served',S.x,S.y,220);
     const menu=this.gpMenu(S),n=menu.length; S.plates=[];
+    if(typeof GP_POPUP!=='undefined'&&GP_POPUP&&this.add?.container&&this.camUI){ const p=this.player||S; S.plates=menu.map(m=>Object.assign({x:p.x,y:p.y,pc:0,taken:false},m)); this.gpPopup(o,S); if(!d.potTableSeen){ d.potTableSeen=1; (typeof Save!=='undefined'&&Save.save?.()); } this.gpCard(S); return; }   /* v8.3.106 popup แทนการเดินไปยืนบนจาน */
     menu.forEach((m,i)=>{ const a=-Math.PI/2+(i-(n-1)/2)*.62,x=S.x+Math.cos(a)*175,y=S.y+Math.sin(a)*175+40; S.plates.push(this.gpPlate(S,x,y,m)); });
     S.plates.push(this.gpPlate(S,S.x,S.y+190,{id:'done',em:'✔',name:'Done',cost:0,done:true}));
     this.showBanner?.('🍽️ Grandma’s Table','Spend '+S.tribute+' 🍲 flavor — stand on a dish to take it',1800);
     if(!d.potTableSeen){ d.potTableSeen=1; (typeof Save!=='undefined'&&Save.save?.()); this.rubySay?.('Grandma’s recipes still live in her pot! Spend the flavor on a dish. Too pricey? She’ll save it for next time.',5200,{face:'happy'}); }
     this.gpCard(S); }
+  /* v8.3.106 เจ้าของ: โต๊ะคุณยายแบบ popup เหมือนเตาโกเลม · หยุดเกม · แตะจาน = ซื้อด้วย 🍲 · Done = จบ (ของที่เหลือฝากคุณยายตามเดิม) */
+  gpPopup(o,S){ if(S.popup)return; S.popup=true; const W=this.W,H=this.H,prev=this.state,F='NunitoUI, sans-serif',L=this.camUI(this.add.container(0,0).setDepth(130)); L.setScrollFactor?.(1); this.physics?.pause?.(); this.state='cinematic';
+    L.add(this.add.rectangle(0,0,W,H,0x120a06,.78).setOrigin(0)); const pw=Math.min(W-24,380),ph=Math.min(H-120,430),px=(W-pw)/2,py=(H-ph)/2,bg=this.add.graphics(); bg.fillStyle(0x2a1a12,.98).fillRoundedRect(px,py,pw,ph,16).lineStyle(3,0xffd166,1).strokeRoundedRect(px,py,pw,ph,16); L.add(bg);
+    const T=(x,y,s,sz,col)=>{ const t=this.add.text(x,y,s,{fontFamily:F,fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',wordWrap:{width:pw-24}}).setOrigin(.5); L.add(t); return t; };
+    T(W/2,py+26,'🍽️ Grandma’s Table',19,'#ffe08a'); const left=T(W/2,py+54,'',13,'#ffd9a8'); T(W/2,py+76,'Tap a dish to take it · leftovers are saved for next time',11,'#e8d8c8');
+    const cw=(pw-36)/2,chh=96,cards=S.plates.map((P,i)=>{ const x=px+18+cw*(i%2)+cw/2,y=py+150+Math.floor(i/2)*(chh+12),g=this.add.graphics(),em=this.add.text(x,y-22,P.em,{fontSize:'30px'}).setOrigin(.5),nm=T(x,y+10,P.name,12,'#fff4dc'),pr=T(x,y+32,'🍲 '+P.cost,13,'#ffe08a'); L.add([g,em]); return {P,x,y,w:cw-8,h:chh,g,em,nm,pr}; });
+    const done={x:W/2,y:py+ph-34,w:150,h:40},dg=this.add.graphics(); dg.fillStyle(0x4b6e3c,1).fillRoundedRect(done.x-done.w/2,done.y-20,done.w,40,12); L.add(dg); T(done.x,done.y,'✔ Done',15,'#ffffff');
+    const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(2,c.P.taken?0x4a3a30:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?'✔ Taken':'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
+    const close=()=>{ this.input?.off?.('pointerdown',onTap); L.destroy(); this._gpPopupDone=null; if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); S.popup=false; this.gpFinish(o,S); }; this._gpPopupDone=close;   /* บอท QA กด Done ได้ */
+    const inside=(b,x,y)=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2,t0=this.time?.now||0;
+    const onTap=p0=>{ if(!p0||(this.time?.now||0)-t0<300)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p0.x/k,y=p0.y/k;
+      if(inside(done,x,y)){ Sfx.select?.(); close(); return; }
+      for(const c of cards)if(inside(c,x,y)){ if(c.P.taken)return; if(S.tribute<c.P.cost){ Sfx.error?.(); return; } const pl=this.player; if(pl){ c.P.x=pl.x; c.P.y=pl.y; } this.gpBuy(S,c.P); redraw(); if(!S.plates.some(P=>!P.taken&&P.cost<=S.tribute))this.time?.delayedCall?.(450,()=>{ if(S.popup)close(); }); return; } };
+    redraw(); this.input?.on?.('pointerdown',onTap); }
   gpPlate(S,x,y,m){ const pad=this.sigAdd(this.add.circle(x,y,44,0x2a1a30,.85).setStrokeStyle(4,0xffd166,.9).setDepth(y-3)),
       em=this.sigAdd(this.add.text(x,y-6,m.em,{fontSize:'30px'}).setOrigin(.5).setDepth(y+2)),
       nm=this.sigAdd(this.add.text(x,y+30,m.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5,0).setDepth(y+3)),
@@ -1864,6 +1881,7 @@
   placeChapterSideObjects(d){
     d.objects=[];const list=d.deck||[];
     list.forEach((def,k)=>{const {x,y}=this.objectivePosition(k,list.length,300,520),visuals=[];
+      if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO&&!def.g2){ d.objects.push({def,x,y,visuals,done:false}); return; }   /* v8.3.106 เริ่มเอง: ไม่วางวัตถุ/เสาแสงไกล ๆ */
       const art=this.artSpr?.(def.key,x,y+22,72,0,{sig:false,depth:y+3});   /* v8.3.19 เจ้าของ: เอาวงกลมสีออก · ไม่ต้องแตะ เดินไปเหยียบวัตถุ = เริ่ม */
       visuals.push(art||this.camWorld(this.add.text(x,y-12,def.icon,{fontSize:'27px',stroke:'#171321',strokeThickness:3}).setOrigin(.5).setDepth(y+4)));
       if(this.realTex?.('so100_beacon')&&this.bpAnim?.('so100_beacon')){ const bc=this.camWorld(this.add.sprite(x,y+40,'so100_beacon',0).setOrigin(.5,.92).setDisplaySize(90,180).setTint(0x7fd8ff).setAlpha(.85).setDepth(y+2)); bc.play('so100_beacon'); visuals.push(bc); }   /* v8.3.57 ใบ 100 เสาแสงให้เห็นจากไกล */
@@ -1877,9 +1895,10 @@
   tickChapterSideObjects(d){
     if(!d.objects)this.placeChapterSideObjects(d);
     const P=this.player;if(!P)return;
-    { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in)this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
+    { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in&&(o.visuals.length||o.def.g2))this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
     for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); if(nParts>=3&&this.realTex?.('cs105_golem_ready')&&this.bpAnim?.('cs105_golem_ready')){ if(!o._g2Fx||!o._g2Fx.scene){ o._g2Fx=this.camWorld(this.add.sprite(o.x,o.y-22,'cs105_golem_ready',0).setDisplaySize(84,84).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(o.y+8)); o._g2Fx.play('cs105_golem_ready'); o.visuals.push(o._g2Fx); } o._g2Fx.setVisible(true); } else o._g2Fx?.setVisible?.(false); } else { o._g2Badge?.setVisible?.(false); o._g2Fx?.setVisible?.(false); } const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
-    if(this._stack||this._v83Mission)return;   /* v8.3.24 ทำได้ทีละอัน */
+    if(this._stack||this._v83Mission){ d._sideIdleAt=null; return; }   /* v8.3.24 ทำได้ทีละอัน */
+    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||(this.waveTimer||0)<SIDE_AUTO_MIN_LEFT){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; o.x=P.x; o.y=P.y; this.chapterSideObjectStart(d,o); return; }   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){this.chapterSideObjectStart(d,o);return;}}
   }
   clearChapterSideObjects(d){ this.g2Clear?.();for(const o of d?.objects||[])for(const v of o.visuals)v.destroy();if(d)d.objects=null;if(this._c1SideTap){this.input?.off?.('pointerdown',this._c1SideTap);this._c1SideTap=null;}}

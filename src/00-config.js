@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.105';
+const GAME_VERSION = '8.3.106';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -118,7 +118,11 @@ const C1_COMBAT_PATTERNS={
   swarm:['Last Stand','Pincer','Ambush','Shrinking Arena','Splitters']
 };
 // v8.3.10 เจ้าของ: เวฟ C1 สั้นลง (เดิม 30/45/–/105/60 วิ) · ช่วงพักต้นเวฟ 4 (เดิม 30 วิ)
-const C1_WAVE_SEC=[24,30,0,30,30,30,30],C1_RECOVERY_SEC=8;   // v8.3.13 เจ้าของ: ทุกเวฟไม่เกิน 30 วิ
+const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ้าของ: ทุกเวฟไม่เกิน 30 วิ · v8.3.106 เจ้าของ 6 ธ.ค.: ด่านจบเร็วไป → เวฟละ 60 วิ (เวฟแรก 48)
+/* v8.3.106 เจ้าของ: ภารกิจรองไม่ต้องเดินไปเหยียบ → เริ่มเองรอบตัวผู้เล่น (ว่าง 4 วิ · เวฟเหลือ ≥ 25 วิ) · เตาโกเลมยังเดินไปเปิดเหมือนเดิม */
+const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25;
+/* v8.3.106 เจ้าของ: Ritual (Grandma’s Pot) วงตามผู้เล่น · คอร์สละไม่เกิน 20 วิ · โต๊ะคุณยายเป็น popup แตะซื้อ (หยุดเกม) */
+const GP_FOLLOW=true,GP_COURSE_MAX=20,GP_POPUP=true;
 // v8.3.10 เจ้าของ: ภารกิจแทรกโผล่เฉพาะที่เคยเจอ · home = ด่านที่ภารกิจเต็มอยู่ (C1-2 Hunger’s Mouth · C1-3 Grandma’s Pot · C1-4 Frozen Pantry)
 const C1_SIDE_EVENTS=[
   {name:'Hunger Herald',home:0,mission:'hungerHerald',half:true,key:'hh_gate',icon:'📯',color:0xff8fb1,types:['fast','basic','basic','dasher'],reward:22},

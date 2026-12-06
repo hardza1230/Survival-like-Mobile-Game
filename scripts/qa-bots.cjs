@@ -46,6 +46,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
       s.completeWaveObjective=function(...a){const m=M[M.length-1];if(m&&!m.end)m.end='done@'+Math.round(this.elapsed||0);return co.apply(this,a);};
       s.clearWaveObjective=function(...a){const m=M[M.length-1];if(m&&!m.end&&this.waveObjective)m.end='cleared@'+Math.round(this.elapsed||0);return cl.apply(this,a);};}
     if(s.state!=='cinematic')s._qaCin=0;
+    if(s.state==='cinematic'&&s._gpPopupDone){s._gpPopupDone();act='gpTable';}   // v8.3.106 Grandma’s Table popup
     const cards=s.lvlCards||[];
     if(s.state==='levelup'&&s._pathTeach){s._pathTeach.next();act='teach';}
     else if(s.state==='levelup'&&cards.length&&(s.levelCardReadyAt||0)<=s.time.now){
@@ -127,7 +128,7 @@ async function runPool(browser,port,job){const ctx=await browser.newContext({vie
   for(let i=0;i<210;i++){await page.waitForTimeout(450);last=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');   // v8.2.23 Herald lasts a full 60 s → 95 s window
 
     if(s.state==='levelup'&&s.lvlCards?.[0]){const c=s.lvlCards[0];s.pickCardAt((c.left+c.right)/2,(c.top+c.bottom)/2);s.pickCardAt((c.left+c.right)/2,(c.top+c.bottom)/2);}if(s._pathTeach&&s.state==='levelup')s._pathTeach.next();
-    if(s.state==='cinematic'){s._finishDeal?.();s._finishStoryCutscene?.();}
+    if(s.state==='cinematic'){s._finishDeal?.();s._finishStoryCutscene?.();s._gpPopupDone?.();}   // v8.3.106 Grandma’s Table popup
     if(s.state==='rolling'&&s._rollBtns&&s._rollBtns.length)s._rollBtns[0].fn();   // v8.2.23 bonus roll (jackpot/mystery) pauses the run → tap through
     const o=s.waveObjective;if(!o)return {gone:true};if(o.type!=='survive')s.waveTimer=Math.max(s.waveTimer,60);const S=s._sig;let tg=null;
     if(o.type==='frozenPantry'&&S&&S.phase==='seek'&&s.dist(s.player.x,s.player.y,S.x,S.y)<120)s.fpOpen?.(o,S);   // press the jar button

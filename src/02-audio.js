@@ -74,7 +74,7 @@ const Sfx = {
   seq(notes,type='triangle',vol=0.26,step=0.1){ notes.forEach((f,i)=>this.tone(f,step*1.7,type,vol,0,i*step)); },
 
   // --- SFX mix: เสียงถี่เบา/ห่างขึ้น และเสียงสำคัญ duck เพลงชั่วคราว ---
-  strawberryShoot(){if(this._ok('strawberryShoot',0.12)){if(!this.playFile('sfx_strawberry_soft_shot',0.62))this.tone(340,0.065,'sine',0.05,180);}},   // v8.2.2 เจ้าของ: ไม่ได้ยินเสียงยิง Momo → ไฟล์ +12 dB (peak −14.5 → ~−2.5 dB) + เสียง .22→.34 · v8.2.20 ยังไม่ได้ยิน → ไฟล์ +7 dB (limiter) + เสียง .34→.62 (ชนเพดาน .42 ของ playFile)
+  strawberryShoot(){if(this._ok('strawberryShoot',0.12)){const k=this.a21Pick?.('momo_shot');if(!(k&&this.playFile(k,0.62,1))&&!this.playFile('sfx_strawberry_soft_shot',0.62))this.tone(340,0.065,'sine',0.05,180);}},   /* v8.3.106 เจ้าของ: เสียงยิงเลเวล 1–5 (ก่อนเลือกบิ้ว) ใช้ A31 ด้วย · ยังไม่โหลด = ไฟล์เดิม */   // v8.2.2 เจ้าของ: ไม่ได้ยินเสียงยิง Momo → ไฟล์ +12 dB (peak −14.5 → ~−2.5 dB) + เสียง .22→.34 · v8.2.20 ยังไม่ได้ยิน → ไฟล์ +7 dB (limiter) + เสียง .34→.62 (ชนเพดาน .42 ของ playFile)
   shoot(){if(this._ok('shoot',0.12)){if(!this.playFile('sfx_shoot',0.25))this.tone(920,0.045,'triangle',0.035,1280);}},
   pop(){if(this._ok('pop',0.11)){if(!this.playFile('sfx_hit',0.22))this.tone(430,0.055,'sine',0.045,240);}},
   streak(step){if(this.playFile('sfx_streak_real',0.32,1+Math.min(0.5,(step||0)*0.06)))return;const base=540+step*150;this.tone(base,0.10,'triangle',0.075,base+300);this.tone(base*1.5,0.11,'sine',0.05,base*1.5+240,0.05);},   // เสียงคอมโบ pitch สูงขึ้นตามสเต็ป

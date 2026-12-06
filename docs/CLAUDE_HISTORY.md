@@ -5498,3 +5498,10 @@ Owner asked for pending audio work (6 Dec) and picked takes from the A30 + A32 a
 - **Hooks:** new `Sfx.a32(name,vol,gap)` plays the file only (silent if not loaded, no synth). Elite affix spawn, Volatile warning + blast, Warden shield pulse, Toxic pool (quiet, 0.8 s gap), Splitter split, Fog Wraith appear, Golden Thief caught.
 - **Audio order A30** Ruby fog lines re-recorded with the ElevenLabs TTS API (Ruby voice, 66 credits, tip T2 + short T2). `A07_CATALOG` text/duration now match `RUBY_TIPS.cleanAir`, so Ruby speaks again in Clear the Fog. Normalized to -20 LUFS like the other Ruby lines; packed 32k mono 24 kHz.
 - Tests: `tests/audio-a32-83103.test.cjs`; cleanAir exceptions removed from `tests/ruby-a09-voice.test.cjs`.
+
+# Delivery: v8.3.104 — Fix black boxes with a green border
+
+Owner saw black boxes with a green border in the Store APK (6 Dec). This is Phaser's missing-texture image, not missing art in the APK.
+- **Cause:** the loaders (`preloadAll`, `ensureGroup` + retry, `ensureDeferred`) treated code-drawn VFX textures (`vfx_glow`/`vfx_ring`/`vfx_line`, marked `_codeTex` by `codeGenericTex`) as boot placeholders. They removed them and reloaded the file; `codeGenericTex` then swapped the file back to the code texture every second. Images made in that gap (chest glow, gacha glow, skill glows, ~85 places) got the `__MISSING` texture.
+- **Fix:** all loader checks now count `_codeTex` textures as real, the same rule as `realTex`. Found with a headless missing-texture tracer over the QA bots: after the fix `vfx_glow` is no longer removed and no visible missing textures appear.
+- Test: `tests/code-tex-keep-83104.test.cjs`.

@@ -18,7 +18,7 @@ const skills = read('src/27-game-hero-skills.js');
 assert.ok(skills.includes('const bh=Math.min(48,H*.06),by=118'), 'Support Cut-in positioned as slim top ribbon');
 
 // 2. C2 stages = 6 waves, C3 stages = 7 waves
-assert.ok(cfg.includes('C1_WAVE_SEC=[24,30,0,30,30,30,30]'), 'C1_WAVE_SEC supports 7 waves');
+assert.ok(cfg.includes('C1_WAVE_SEC=[48,60,0,60,60,60,60]'), 'C1_WAVE_SEC supports 7 waves');
 assert.ok((stages.match(/waves:6,/g) || []).length === 5, 'All 5 Chapter 2 stages have 6 waves');
 assert.ok((stages.match(/waves:7,/g) || []).length === 5, 'All 5 Chapter 3 stages have 7 waves');
 
