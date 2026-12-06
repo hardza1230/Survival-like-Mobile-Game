@@ -1513,7 +1513,7 @@
     const sf=this._sigForce; this._sigForce=true; let t=null; try{ t=this.spawnElite(true); }finally{ this._sigForce=sf; } if(!t){ this._thiefClock=EVENT_THIEF_AT-2; return; } this._thiefDone=true; /* งบมอน Story เต็ม → ลองใหม่ทุก 2 วิ */ t._thief=true; t._thiefLife=EVENT_THIEF_LIFE; t.spd=Math.round((t.spd||48)*1.35); t.tintColor=GOLD_TINT; t.setTint?.(GOLD_TINT); this._thief=t;
     this.showBanner('👾 A Golden Thief sneaks in!','Catch it within '+EVENT_THIEF_LIFE+' s',1600); }
   thiefCaught(e){ e._thief=false; e._huntFlee=false; this._thief=null; const si=this.stageIndex||0,sug=120+si*20; this.sugarStage+=sug; this.sugarRun=(this.sugarRun||0)+sug; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun);
-    const ck=typeof Events!=='undefined'?Events.addCookies(EVENT_THIEF_COOKIE):0; Save.save?.(); this.showBanner('👾 Golden Thief caught!','+🍬'+sug+' · 🍪 +'+ck,1800); }
+    const ck=typeof Events!=='undefined'?Events.addCookies(EVENT_THIEF_COOKIE):0; Save.save?.(); Sfx.a32?.('thief_caught',.48,.5); this.showBanner('👾 Golden Thief caught!','+🍬'+sug+' · 🍪 +'+ck,1800); }
   loadEventArt(){ if(this._evArt||typeof EVENT_ART_KEYS==='undefined')return; const miss=EVENT_ART_KEYS.filter(k=>!this.realTex(k)); if(!miss.length)return; this._evArt=true;   /* v8.3.87 ใบ 107 · menu-lazy */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._evArt=false; if(this.state==='menu'&&(this.menuScreen==='event'||this.menuScreen==='hub')&&!this._chestOpen&&!this._rubyTalk)this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._evArt=false; } }
   evIcon(k,x,y,s){ if(!this.realTex?.(k))return null; const im=this.add.image(x,y,k).setDisplaySize(s,s); this.menu.add(im); return im; }

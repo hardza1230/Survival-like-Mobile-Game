@@ -1,6 +1,6 @@
 # A30 — Ruby เสียงพากย์ Clear the Fog แบบสภาพอากาศ · ใบสั่งเสียง
 
-สถานะ: 🟡 รอเสียง · เขียน 5 ธ.ค. 2026 · โค้ดพร้อม v8.3.93 (ตอนนี้ Ruby **เงียบ** ในภารกิจนี้ มีแต่ตัวหนังสือ)
+สถานะ: ✅ ผูกแล้ว v8.3.103 (สร้างผ่าน ElevenLabs API 6 ธ.ค. · เจ้าของเลือก take) · รอฟังบนมือถือ
 ส่งที่ `assets/incoming/audio_ruby_a30/` พร้อม `MANIFEST.json` (key, file, text, bytes, sha256, durationMs, peakDbtp), `PROMPTS.json`, `QA_REPORT.json`
 เครื่องมือ: **ElevenLabs TTS (Eleven v4)** ใช้ **เสียง Ruby เดิมของ A07** (voice ID ใน `assets/incoming/audio_voice_acting/VOICES.json` key `ruby`) · ห้ามสร้างเสียงใหม่ · ห้ามเสียงสร้างด้วยโค้ด · ตามกติการ่วมใน `A00_README.md` (−16 LUFS ±1 · true peak ≤ −1 dBTP · ห้ามเร่งความเร็ว · 3 take)
 
@@ -24,3 +24,7 @@ v8.3.93 เปลี่ยน Clear the Fog จาก "หาแสง Wisp ใ�
 
 ## ส่งมอบ
 (ฝั่งเสียงกรอกตอนส่ง)
+- 6 ธ.ค. 2026 · Claude สร้างผ่าน ElevenLabs TTS API (เสียง Ruby เดิม · Eleven v4 · stability 0.5/0.4/0.6) · 3 take ต่อบท
+- เจ้าของเลือก: tip = T2 (5.9 วิ) · short = T2 (1.6 วิ)
+- ความดัง: ปรับเป็น **−20 LUFS** (ไม่ใช่ −16 ตามใบ) ให้เท่ากับเสียง Ruby เดิมในเกม (−20 ถึง −22) จะได้ไม่ดังกว่าบทอื่น · peak ≤ −3 dBTP
+- แพ็ก 32k mono 24 kHz ตามมาตรฐานเสียงพูดใน CLAUDE.md · เขียนทับ `assets/audio/acting/<key>.mp3` · ลบแถวเก่าใน `assets/RECOMPRESSED.json`

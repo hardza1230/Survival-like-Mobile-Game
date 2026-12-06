@@ -690,7 +690,7 @@ const RUBY_TIPS={
   defendNectar:{say:'Protect the [flower]! Stay close.',short:'Protect the [flower]!' },
   seasonCycle:{say:'Grab [petals] for all [4 seasons]!',short:'Gather [petals] for all [four seasons]!'},
   breakRoots:{say:'Lure the [root] into the [anchor stones]!',short:'Make the [root] hit the [stones]!'},
-  cleanAir:{say:'The [fog] makes monsters tougher! Hold on, and hunt the [Fog Wraiths] for more loot!',short:'Survive the [fog]!'},   /* v8.1.162 ข้อความใหม่ (เสียงเดิมพูดเรื่องวง จึงไม่เล่น · ต้องสั่งเสียงใหม่) */
+  cleanAir:{say:'The [fog] makes monsters tougher! Hold on, and hunt the [Fog Wraiths] for more loot!',short:'Survive the [fog]!'},   /* v8.1.162 ข้อความใหม่ · v8.3.103 อัดเสียงใหม่แล้ว (A30) */
   counter:{say:'[Dash into] the glowing item to kick it at the boss!',short:'[Dash] into the glowing item!'},
   mini:{say:'A [Miniboss]! Beat it to spin the [reward wheel]!',short:'Beat the [Miniboss]!'},
   boss:{say:'The [Boss]! Dash away from [red warnings], then hit back!',short:'Defeat the [Boss]!'},

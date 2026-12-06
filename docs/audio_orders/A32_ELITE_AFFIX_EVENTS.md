@@ -1,6 +1,6 @@
 # A32 — เสียง Elite มีคุณสมบัติ + เหตุการณ์ที่ยังเงียบ · ใบสั่งเสียง
 
-สถานะ: 📦 สร้างแล้ว 6 ธ.ค. (Claude ผ่าน ElevenLabs API) · รอเจ้าของฟังเลือก take แล้วผูก
+สถานะ: ✅ ผูกแล้ว v8.3.103 (สร้างผ่าน ElevenLabs API 6 ธ.ค. · เจ้าของเลือก take) · รอฟังบนมือถือ
 เครื่องมือ: **ElevenLabs Sound Effects เท่านั้น** (`eleven_text_to_sound_v2`) · ใช้ **กติการ่วม** ใน `A00_README.md` (−16 LUFS · 3 take · ไม่ตัดหางเสียง)
 ส่งที่ `assets/incoming/audio_a32/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 
@@ -35,3 +35,5 @@
 
 ## ส่งมอบ
 - 6 ธ.ค. 2026 · Claude สร้างผ่าน ElevenLabs Sound Effects API · 8 คีย์ × 3 take (prompt_influence 0.45/0.6/0.75)
+- เจ้าของเลือก: affix_spawn T2 · volatile_warn T1 · volatile_boom T1 · warden_shield T2 · toxic_pool T3 · splitter_pop T2 · wraith_appear T3 · thief_caught T2
+- โค้ด: `Sfx.a32(name,vol,gap)` (src/02) เล่นไฟล์อย่างเดียว · ระยะห่างกันเสียงซ้อน: spawn 0.6 วิ · โล่ 0.5 · แอ่งพิษ 0.8 (เสียง 0.22) · warn 0.2 · boom 0.15 · split 0.3 · Wraith 1 วิ · โจร 0.5

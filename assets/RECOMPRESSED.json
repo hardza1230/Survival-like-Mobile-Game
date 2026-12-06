@@ -16044,12 +16044,6 @@
 "packed_sha256": "c8638f19a666a90bbc48dcc097eef3fd44f06cec43f3b300bfe34d788739ca86",
 "sha256": "32ecb64fb0cb44f25d12f88addf3da427fb90412301be316d623ccc14e7575e2"
 },
-"assets/audio/acting/vo_ruby_short_cleanAir.mp3": {
-"bytes": 9918,
-"packed_bytes": 5805,
-"packed_sha256": "f1eac954667b83afc031d42cfc789260c58277563a1dcaeb101af23e0ccaabc1",
-"sha256": "92c17aec2daac59bb33e1e51bf86ac5b9ca5f5b014cb21d086b79556636a17ee"
-},
 "assets/audio/acting/vo_ruby_short_counter.mp3": {
 "bytes": 22194,
 "packed_bytes": 5709,
@@ -16313,12 +16307,6 @@
 "packed_bytes": 12813,
 "packed_sha256": "a705118778d5505158736274993f5b500a6328f9ec912cf943bdb624dd71a846",
 "sha256": "85f74c36064f091d681c7bf7b100188d0b46901be5501eb248c4a17a6888b6a8"
-},
-"assets/audio/acting/vo_ruby_tip_cleanAir.mp3": {
-"bytes": 17781,
-"packed_bytes": 10317,
-"packed_sha256": "bf2e0fbbeb61c4fce65305268e1198fed0f840733eceb3c263783056226333a7",
-"sha256": "33396f05ca2c8f56cdfcd57883ff5945fa2af56df7adaeffb148b5ad7e318237"
 },
 "assets/audio/acting/vo_ruby_tip_counter.mp3": {
 "bytes": 46018,

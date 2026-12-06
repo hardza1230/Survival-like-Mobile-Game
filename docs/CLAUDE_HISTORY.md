@@ -5470,3 +5470,13 @@ Owner restarted the game (5 Dec) and reported 9 items. This release fixes 5, wri
 - **#4** Changing the Main hero already exists (Heroes → tap a hero → ★ Set as Main, v8.3.89).
 - Waiting for the owner: #5 (which moving circle) and #6 (which kind of extra monster mods).
 - Test: `tests/batch-83100.test.cjs`; `journey-8396` and `rewards-hub` updated for Rewards at C1-1.
+
+# Delivery: v8.3.101 — Elite affixes: 8 kinds of special elites
+
+Owner chose "Elite มีคุณสมบัติ" with all 8 kinds (5 Dec, item #6 of the fresh-play batch).
+- **8 affixes** (`ELITE_AFFIXES`, numbers in `ELITE_AFX`, src/00): ⚡ Swift +40% speed · 🛡️ Armored takes −30% damage · 💥 Volatile explodes 0.8 s after death behind a warning ring (15% of the player's max HP) · 🩸 Vampiric heals 15% when it hits you · 🫧 Splitter splits into 2 small foes · 🧊 Frost aura (120 px) slows you 25% · 🔰 Warden gives nearby mobs a 20% shield every 6 s · ☠️ Toxic leaves poison pools.
+- **Where:** Story C3 25%, C4+ 40%, Delve 50% (depth 15+ gets 2 affixes). C1–C2 never (no extra load for new players). Only regular wave elites roll; special elites (Rare, Feast, Thief, objectives) stay as they were.
+- **Readable:** name tag above the head and a coloured ring under the body, drawn by code (no art needed). Tags clear when the elite dies, at run start and on returning to the menu.
+- **Harder = better reward:** +50% XP per affix and elite drop chance ×(1 + affixes).
+- Code: `eliteAffixRoll/Apply/Tick/Absorb/OnHit/Death` (src/28), hooks in `damage`, `touchEnemy`, `killEnemy`, `spawnElite`/`spawnEnemy` pool reset, player speed (`_afxSlowT`), `_delveRun.depth`.
+- Test: `tests/elite-affix-83101.test.cjs`.

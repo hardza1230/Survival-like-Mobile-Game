@@ -4,7 +4,7 @@ const src=fs.readFileSync('game.js','utf8');
 function method(name){const at=src.indexOf('\n  '+name+'(');assert(at>=0,name);const tail=src.slice(at+2);const next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);return tail.slice(0,next?next.index:undefined);}
 const consts=src.match(/const ELITE_AFX_CHANCE=[^\n]+\nconst ELITE_AFX=[^\n]+\nconst ELITE_AFFIXES=\[[\s\S]*?\n\];/)[0];
 const names=['eliteAffixChance','eliteAffixRoll','eliteAffixApply','eliteAffixHas','eliteAffixFxOff','eliteAffixClear','eliteAffixTick','eliteAffixAbsorb','eliteAffixOnHit','eliteAffixDeath'];
-const K=vm.runInNewContext(consts+';class K{'+names.map(method).join('\n')+'\n};[K,ELITE_AFFIXES,ELITE_AFX,ELITE_AFX_CHANCE]',{Math});
+const K=vm.runInNewContext(consts+';class K{'+names.map(method).join('\n')+'\n};[K,ELITE_AFFIXES,ELITE_AFX,ELITE_AFX_CHANCE]',{Math,Sfx:{a32:()=>true}});   /* v8.3.103 A32 sound hooks */
 const [Cls,AFF,AX,CH]=K;
 assert.equal(AFF.length,8,'8 affixes');assert.equal(AFF.map(a=>a.id).join(),'swift,armored,volatile,vampiric,splitter,frost,warden,toxic');
 const mk=()=>{const destroyed=[];const g=()=>{const o={clear(){},lineStyle(){},strokeEllipse(){},strokeCircle(){},fillStyle(){},fillEllipse(){},fillCircle(){},setDepth(){return o;},setAlpha(){},destroy(){destroyed.push(o);}};return o;};

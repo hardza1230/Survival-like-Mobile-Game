@@ -11,5 +11,5 @@ assert(src.includes("this.hero==='momo'?'momo_shot':null")&&src.includes("(fam==
 assert(src.includes("this.playFile(this._lvAlt?'sfx_a31_levelup':'sfx_a31_levelup_alt',0.46,1)&&!this.playFile('sfx_levelup',0.46,1)"),'level-up alternates, old file fallback');
 assert(/clear\(\)\{[^\n]*playFile\('sfx_levelup',0\.42\)/.test(src),'stage clear keeps old file');
 assert(src.includes("(Sfx.a21?.('momo_hit',.3,.06)||Sfx.bp?.('strawberry_ricochet_bounce'")&&src.includes("if(this.character==='momo')Sfx.a21?.('momo_hit',.3,.06);"),'bounce sound, 60 ms gap');
-assert(src.includes(",'sfx_a31_levelup','sfx_a31_levelup_alt');"),'level-up loaded with stage audio');
+assert(src.includes(",'sfx_a31_levelup','sfx_a31_levelup_alt',"),'level-up loaded with stage audio');
 console.log('Audio A31 8.3.102: 7 sounds, owner takes, shot/bounce/level-up hooks with fallbacks passed');
