@@ -2168,7 +2168,9 @@
       const chg=this.camWorld(this.add.circle(gx,gy-(sp.displayHeight||70)*.5,14,col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(gy+4)); objs.push(chg);
       this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},delay:Math.max(0,SUPPORT_CUTIN_SLOW_MS-120),duration:Math.max(240,SUPPORT_CAST_MS-SUPPORT_CUTIN_SLOW_MS+120),ease:'Quad.in'});
       this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
-        this.time.delayedCall(620,()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(gx,gy,gx+side*300,gy-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); }); }); }); }
+        const out=()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(sp.x,sp.y,sp.x+side*300,sp.y-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); };
+        if(typeof SUPPORT_FIGHT!=='undefined'&&SUPPORT_FIGHT){ this.tweens.killTweensOf(sp); sp.scaleY=base; this._supFight={sp,id,col,side,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,cd:.25,out,alive}; }   /* v8.3.115 เจ้าของ: อยู่สู้จนบัพหมด */
+        else this.time.delayedCall(620,out); }); }); }
   supportCutin(id,uq,col){ const S=(typeof Save!=='undefined'&&Save.data?.settings)||{}; if(S.cutin===false||!this.add)return; try{ Sfx.playFile?.('sfx_a28_sup_cutin',.38,1); }catch(e){} const W=this.W,H=this.H,objs=[],ui=o=>{ this.camUI?.(o); o.setScrollFactor?.(0); objs.push(o); return o; };
     const bh=Math.min(48,H*.06),by=118,sl=bh*.22,band=ui(this.add.graphics().setDepth(99991)),T={a:0,b:0};
     const draw=()=>{ band.clear(); if(T.b<=T.a)return; const x0=T.a*(W+sl*2)-sl,x1=T.b*(W+sl*2)-sl,y=x=>by-bh*.46-(x/W)*bh*.12; band.fillStyle(col,.82); band.beginPath(); band.moveTo(x0,y(x0)); band.lineTo(x1,y(x1)); band.lineTo(x1,y(x1)+bh); band.lineTo(x0,y(x0)+bh); band.closePath(); band.fillPath(); band.lineStyle(2,0xfff3c4,.9); band.strokePath(); };
@@ -2200,6 +2202,19 @@
   supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
     if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
     const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
+  /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ข้างตัวหลักตลอดบัพ 8 วิ · แรง SUPPORT_FIGHT_POW (40%) ของดาเมจต่อวินาทีจริงของตัวหลัก (เฉลี่ย ~8 วิล่าสุด) */
+  dpsNote(a){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
+  mainDps(){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; return (this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)/T; }
+  supportFightTick(dt){ const F=this._supFight; if(!F)return; const sp=F.sp,P=this.player;
+    if(!sp?.active||!F.alive()){ this._supFight=null; F.out(); return; }
+    if((this.elapsed||0)>=F.until||!this._supBuff){ this._supFight=null; F.out(); return; }
+    if(this.state!=='play')return;
+    const tx=P.x+F.side*70,ty=P.y,k=Math.min(1,dt*6); sp.x+=(tx-sp.x)*k; sp.y+=(ty-sp.y)*k; sp.setDepth?.(sp.y+2);
+    F.cd-=dt; if(F.cd>0)return; const ev=SUPPORT_FIGHT_EVERY,e=this.nearestEnemy?.(SUPPORT_FIGHT_R); if(!e){ F.cd=.15; return; } F.cd=ev;
+    const dmg=Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*ev); sp.setFlipX?.(e.x>sp.x);
+    const sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55,b=this.camWorld(this.add.circle(sx,sy,7,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000));
+    if(sp.type==='Sprite'){ const s0=sp.scaleY; this.tweens.add({targets:sp,scaleY:s0*.9,duration:70,yoyo:true}); }
+    this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); if(!e.active||e.hp<=0||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.vfxHitRing?.(e.x,e.y,F.col,false); }}); }
   supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
@@ -2230,7 +2245,7 @@
     const CP=this._cpas; if(CP&&CP.id==='sesame'&&this._sesMirrors&&this._sesMirrors.length)amount*=1+0.06*Math.min(3,this._sesMirrors.length)*CP.s;   // v7.9.40 Oath Focus = +6%/กระจก
     if(!this._infTick&&!e.isDummy){ const P=this.player; if(P.gearStillDmg&&P.body&&P.body.velocity.length()<25)amount*=1+P.gearStillDmg; if(P.gearOpener&&e.hp>=e.maxhp)amount*=1+P.gearOpener; }   // 🪞 Oath Focus
     if(!e.isDummy&&this.player.forgeMods)amount=forgeDamage(this,e,amount);
-    let crit=false; if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
+    let crit=false; if(this._supHitAmt!=null)amount=this._supHitAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1);   /* v8.3.115 ตัวรองตี: ดาเมจคิดไว้แล้ว ไม่คูณซ้ำ ไม่คริ */ else if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(this.character==='yuzu'&&this._yzForceCrit===e&&!crit){amount*=(this.player.critMul||1.55);crit=true;Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(crit&&CP&&CP.id==='momo'&&(this.elapsed||0)>=(CP.cd||0)){ CP.cd=(this.elapsed||0)+0.35; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+Math.max(1,p.maxhp*0.006*CP.s)); }   // 🍓 Lucky Seeds
     if(crit&&RL&&(RL.splinter||RL.leech))this.relicOnCrit(e,amount,x,y);
@@ -2246,6 +2261,7 @@
     }else if(e.isMini&&!e.phase2)gate=0.50;
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
+    if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount);   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
     this.mxDeal?.(e,amount,crit);e.hp-=amount;if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
     if(e.hp>0&&Math.random()<0.24)this.c3BossPose(e,5,240);
     if(RL&&RL.chill&&e.hp>0&&(this.elapsed||0)>=(this._coldSnapAt||0)){ this._coldSnapAt=(this.elapsed||0)+6; this.relicColdSnap(e); }

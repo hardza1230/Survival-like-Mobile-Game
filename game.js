@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.114';
+const GAME_VERSION = '8.3.115';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -288,6 +288,8 @@ const MSN_BOX={white:{c:0xffffff,em:'⬜',name:'White',sfx:'common',h:240},blue:
 const MSN_BOX_OPEN_MS=650, MSN_SLOW_MS=600, MSN_SLOW=.35;
 const PICKUP_LOG_ON=true, PICKUP_LOG_MS=2600, PICKUP_LOG_MAX=5, PICKUP_LOG_Y=.42;
 const SUPPORT_BUFF_SEC=8, SUPPORT_MINT_SLOW_R=170;
+/* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ตลอดบัพ 8 วิ แรง 40% ของดาเมจต่อวินาทีของตัวหลัก · ยิงทุก 0.5 วิ ใส่ศัตรูใกล้สุดในระยะ 420 */
+const SUPPORT_FIGHT=true, SUPPORT_FIGHT_POW=.4, SUPPORT_FIGHT_EVERY=.5, SUPPORT_FIGHT_R=420, SUPPORT_DPS_TAU=8;
 const SUPPORT_BUFF={
   momo:{name:'Berry Rush',em:'🍓',desc:'+25% attack speed, +15% crit',atkSpd:.25,crit:.15},
   mint:{name:'Frost Guard',em:'❄️',desc:'Shield 20% max HP, nearby foes 30% slower',shield:.20,slow:.30},
@@ -315,6 +317,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.115',date:'2026-12-06',title:'Support hero fights beside you',items:['Your Support hero now stays beside you and fights for the whole 8-second buff.','Support shots deal 40% of your hero’s damage per second.']},
   {v:'8.3.114',date:'2026-12-06',title:'Grandma’s Table fix, Rank Rewards to 10, power score update',items:['Grandma’s Table no longer freezes (destroyed label guard) and dish names show on cards.','Rank Rewards go to Rank 10 with 3 choices from Rank 5.','Power score counts Unique, Support, dash, speed, healing and revive.','Player power no longer changes enemy HP or damage.']},
   {v:'8.3.113',date:'2026-12-06',title:'Home speech and thought bubbles: no name header, text stays inside',items:['Home bubbles drop the name header and keep long lines inside the cloud.']},
   {v:'8.3.112',date:'2026-12-06',title:'Boss farewell lines speak again in post-boss scenes',items:['Bosses speak their last line again in the scene after the fight, including replays.']},
@@ -16543,7 +16546,7 @@ class Game extends Phaser.Scene {
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
     if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
-    { this._supBusy=false; const sp=Save.supportHero?.(this.character); if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._wheelFx=null; this._wheelSpd=1; this._wheelAmb=null; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
+    { this._supBusy=false; const sp=Save.supportHero?.(this.character); this._supFight=null; this._dpsW=0; this._dpsT=0; if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._wheelFx=null; this._wheelSpd=1; this._wheelAmb=null; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)
@@ -26150,7 +26153,9 @@ class Game extends Phaser.Scene {
       const chg=this.camWorld(this.add.circle(gx,gy-(sp.displayHeight||70)*.5,14,col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(gy+4)); objs.push(chg);
       this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},delay:Math.max(0,SUPPORT_CUTIN_SLOW_MS-120),duration:Math.max(240,SUPPORT_CAST_MS-SUPPORT_CUTIN_SLOW_MS+120),ease:'Quad.in'});
       this.time.delayedCall(SUPPORT_CAST_MS,()=>{ if(!alive()){ done(true); return; } chg?.destroy(); this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55); ring?.destroy(); lab?.destroy();
-        this.time.delayedCall(620,()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(gx,gy,gx+side*300,gy-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); }); }); }); }
+        const out=()=>{ if(!sp.active){ done(); return; } s28('jump_out'); arc(sp.x,sp.y,sp.x+side*300,sp.y-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:SUPPORT_JUMP_MS-150,duration:200}); };
+        if(typeof SUPPORT_FIGHT!=='undefined'&&SUPPORT_FIGHT){ this.tweens.killTweensOf(sp); sp.scaleY=base; this._supFight={sp,id,col,side,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,cd:.25,out,alive}; }   /* v8.3.115 เจ้าของ: อยู่สู้จนบัพหมด */
+        else this.time.delayedCall(620,out); }); }); }
   supportCutin(id,uq,col){ const S=(typeof Save!=='undefined'&&Save.data?.settings)||{}; if(S.cutin===false||!this.add)return; try{ Sfx.playFile?.('sfx_a28_sup_cutin',.38,1); }catch(e){} const W=this.W,H=this.H,objs=[],ui=o=>{ this.camUI?.(o); o.setScrollFactor?.(0); objs.push(o); return o; };
     const bh=Math.min(48,H*.06),by=118,sl=bh*.22,band=ui(this.add.graphics().setDepth(99991)),T={a:0,b:0};
     const draw=()=>{ band.clear(); if(T.b<=T.a)return; const x0=T.a*(W+sl*2)-sl,x1=T.b*(W+sl*2)-sl,y=x=>by-bh*.46-(x/W)*bh*.12; band.fillStyle(col,.82); band.beginPath(); band.moveTo(x0,y(x0)); band.lineTo(x1,y(x1)); band.lineTo(x1,y(x1)+bh); band.lineTo(x0,y(x0)+bh); band.closePath(); band.fillPath(); band.lineStyle(2,0xfff3c4,.9); band.strokePath(); };
@@ -26182,6 +26187,19 @@ class Game extends Phaser.Scene {
   supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
     if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
     const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
+  /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ข้างตัวหลักตลอดบัพ 8 วิ · แรง SUPPORT_FIGHT_POW (40%) ของดาเมจต่อวินาทีจริงของตัวหลัก (เฉลี่ย ~8 วิล่าสุด) */
+  dpsNote(a){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
+  mainDps(){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; return (this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)/T; }
+  supportFightTick(dt){ const F=this._supFight; if(!F)return; const sp=F.sp,P=this.player;
+    if(!sp?.active||!F.alive()){ this._supFight=null; F.out(); return; }
+    if((this.elapsed||0)>=F.until||!this._supBuff){ this._supFight=null; F.out(); return; }
+    if(this.state!=='play')return;
+    const tx=P.x+F.side*70,ty=P.y,k=Math.min(1,dt*6); sp.x+=(tx-sp.x)*k; sp.y+=(ty-sp.y)*k; sp.setDepth?.(sp.y+2);
+    F.cd-=dt; if(F.cd>0)return; const ev=SUPPORT_FIGHT_EVERY,e=this.nearestEnemy?.(SUPPORT_FIGHT_R); if(!e){ F.cd=.15; return; } F.cd=ev;
+    const dmg=Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*ev); sp.setFlipX?.(e.x>sp.x);
+    const sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55,b=this.camWorld(this.add.circle(sx,sy,7,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000));
+    if(sp.type==='Sprite'){ const s0=sp.scaleY; this.tweens.add({targets:sp,scaleY:s0*.9,duration:70,yoyo:true}); }
+    this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); if(!e.active||e.hp<=0||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.vfxHitRing?.(e.x,e.y,F.col,false); }}); }
   supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
   damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
@@ -26212,7 +26230,7 @@ class Game extends Phaser.Scene {
     const CP=this._cpas; if(CP&&CP.id==='sesame'&&this._sesMirrors&&this._sesMirrors.length)amount*=1+0.06*Math.min(3,this._sesMirrors.length)*CP.s;   // v7.9.40 Oath Focus = +6%/กระจก
     if(!this._infTick&&!e.isDummy){ const P=this.player; if(P.gearStillDmg&&P.body&&P.body.velocity.length()<25)amount*=1+P.gearStillDmg; if(P.gearOpener&&e.hp>=e.maxhp)amount*=1+P.gearOpener; }   // 🪞 Oath Focus
     if(!e.isDummy&&this.player.forgeMods)amount=forgeDamage(this,e,amount);
-    let crit=false; if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
+    let crit=false; if(this._supHitAmt!=null)amount=this._supHitAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1);   /* v8.3.115 ตัวรองตี: ดาเมจคิดไว้แล้ว ไม่คูณซ้ำ ไม่คริ */ else if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(this.character==='yuzu'&&this._yzForceCrit===e&&!crit){amount*=(this.player.critMul||1.55);crit=true;Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(crit&&CP&&CP.id==='momo'&&(this.elapsed||0)>=(CP.cd||0)){ CP.cd=(this.elapsed||0)+0.35; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+Math.max(1,p.maxhp*0.006*CP.s)); }   // 🍓 Lucky Seeds
     if(crit&&RL&&(RL.splinter||RL.leech))this.relicOnCrit(e,amount,x,y);
@@ -26228,6 +26246,7 @@ class Game extends Phaser.Scene {
     }else if(e.isMini&&!e.phase2)gate=0.50;
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
+    if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount);   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
     this.mxDeal?.(e,amount,crit);e.hp-=amount;if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
     if(e.hp>0&&Math.random()<0.24)this.c3BossPose(e,5,240);
     if(RL&&RL.chill&&e.hp>0&&(this.elapsed||0)>=(this._coldSnapAt||0)){ this._coldSnapAt=(this.elapsed||0)+6; this.relicColdSnap(e); }
@@ -28888,7 +28907,7 @@ class Game extends Phaser.Scene {
     if(this.player.forgeMods)forgeTick(this,dt);this.updatePickupReadability(); this.tickLootMagnet(dt); this.tickProximityObjects(dt); this.animateProgressBar(dt);
     if(this.isSesRune?.())this.sesRuneCooldownTick(dt);else if(this.uniqueCd>0)this.uniqueCd=Math.max(0,this.uniqueCd-dt);
     if(this._pkLog&&this._pkLog.length)this.pickupLogTick(); if(this._firstMoveAt==null&&this.state==='play'&&(this.moveDir?.lengthSq?.()||0)>.04)this._firstMoveAt=this.elapsed||0;   // v8.3.92 ประวัติเก็บของด้านซ้าย
-    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.wheelBuffTick?.(); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
+    if(this._supId&&!this._inTutorial){ if(SUPPORT_MANUAL)this.supportChargeTick?.(dt); else { this._supT=(this._supT||0)+dt; if(this._supT>=SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)){ this._supT=0; this.supportAssist?.(); } } } this.supportBuffTick?.(dt); this.supportFightTick?.(dt); this.wheelBuffTick?.(); this.supportHudTick?.(); /* v8.3.54 ตัวช่วยใช้ท่าทุก 25 วิ · v8.3.88 กดเรียกเอง */ this.tickLanceCharges?.(dt);if(this.uniqueBtn){const u=this.uniqueInfo();this.uniqueBtn.setFillStyle(u.color,this.uniqueCd>0?0.10:0.28);}this.drawUniqueRing();
     this.tickAura(dt); this.tickDropShadows?.();
     if(this._mintDashTween?.isPaused())this._mintDashTween.resume();if(this._mintDashFinish)this.finishFrostLance(this._mintDashFinish);this.tickGlacierSnow(dt);
     this.tickSnipe(); this.tickIceTrails(dt); this.tickCrossroads(dt); this.tickCharSignature(dt); this.tickCocoaCombo(dt); this.tickYuzuCrew(dt); this.tickFR(dt); this.drawShellBubble(); this.tickInfusion(dt); this.modTick(dt); this.tickPathTalents(dt);
