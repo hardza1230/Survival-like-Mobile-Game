@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.114',date:'2026-12-06',title:'Grandma’s Table fix, Rank Rewards to 10, power score update',items:['Grandma’s Table no longer freezes (destroyed label guard) and dish names show on cards.','Rank Rewards go to Rank 10 with 3 choices from Rank 5.','Power score counts Unique, Support, dash, speed, healing and revive.','Player power no longer changes enemy HP or damage.']},
   {v:'8.3.113',date:'2026-12-06',title:'Home speech and thought bubbles: no name header, text stays inside',items:['Home bubbles drop the name header and keep long lines inside the cloud.']},
   {v:'8.3.112',date:'2026-12-06',title:'Boss farewell lines speak again in post-boss scenes',items:['Bosses speak their last line again in the scene after the fight, including replays.']},
   {v:'8.3.111',date:'2026-12-06',title:'The First Planter sounds like an old king, and Ruby voices the post-boss onward shot',items:['The First Planter now speaks with an old man’s voice.','After each boss, Ruby now speaks the last scene that leads to the next stage.']},

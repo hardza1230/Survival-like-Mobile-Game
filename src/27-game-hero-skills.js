@@ -2127,7 +2127,7 @@
   /* v8.3.54 ท่าช่วยของตัวช่วย · โผล่เป็นวงหน้าฮีโร่ (emoji + ชื่อ) ข้างตัวนำ แล้วใช้ท่าฉบับย่อ 40% · แรงขึ้นตามเลเวลฮีโร่ตัวช่วย */
   /* v8.3.63 เจ้าของ: ตัวช่วยกระโดดเข้ามา (ฝุ่นที่เท้า) → แถบ cut-in เฉียงล่างจอ (สโลว์สั้น ๆ) → ร่าย ~1 วิ → ปล่อยหน้าตา Unique ที่เลือก (แรง 40% เท่าเดิม) → กระโดดออก */
   /* v8.3.88 เจ้าของ: กดเรียกตัวช่วยเอง · เกจ = เวลา + ฆ่าเร่ง (ธนาคารวินาทีจากการฆ่า ระบายได้ไม่เกิน dt ต่อเฟรม = เร็วสุด 2 เท่า) */
-  supportNeed(){ return SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1); }
+  supportNeed(){ return SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)*(this.player?.supportCdMul||1); }   // v8.3.114 ยศ 6 Rally Call
   supportReady(){ return !!this._supId&&!this._supBusy&&(this._supT||0)>=this.supportNeed(); }
   supportChargeTick(dt){ const need=this.supportNeed(),t=this._supT||0; if(t>=need){ this._supT=need; return; } const kb=Math.min(this._supKb||0,dt); this._supKb=(this._supKb||0)-kb; this._supT=Math.min(need,t+dt+kb); if(this._supT>=need)this.supportReadyCue?.(); }
   supportKillCharge(){ if(!this._supId||this._inTutorial||typeof SUPPORT_MANUAL==='undefined'||!SUPPORT_MANUAL)return; if((this._supT||0)>=this.supportNeed())return; this._supKb=Math.min(SUPPORT_CD,(this._supKb||0)+SUPPORT_KILL_SEC); }

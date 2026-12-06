@@ -88,18 +88,28 @@ function computeHeroStats(cid,basic){
 const POWER_BASE_HIT=12;
 // v6.55.30: เผื่อการ์ด/เลเวลระหว่างด่าน (เฉลี่ยทั้งด่าน) → Power บนจอ = พลังตอนสู้จริงโดยประมาณ · ค่าแนะนำคูณตัวเดียวกัน (อัตราส่วนไม่เปลี่ยน)
 const RUN_CARD_OFF=1.5, RUN_CARD_DEF=1.15, RUN_CARD_MUL=Math.sqrt(RUN_CARD_OFF*RUN_CARD_DEF);
+/* v8.3.114 เจ้าของ: Power นับระบบใหม่ด้วย (เดิมนับแค่สแตตพื้นฐาน v6.55) · ตัวคูณปรับให้ฮีโร่ฐาน (ไม่มีโบนัส) = 1 เท่าเดิม
+   ATK: Unique (ส่วนแบ่งดาเมจ ~25% ที่คูลดาวน์ฐาน · เร็วขึ้น = มากขึ้น) · ตัวรองเรียกมาช่วย (~12% · ชาร์จเร็วขึ้นมากขึ้น · ไม่มีตัวรอง = ต่ำกว่าฐาน) · ดาเมจบอส (บอสครึ่งหนึ่งของภัย) · EXP (เลเวลในด่าน)
+   DEF: Dash (หลบ) · ลดดาเมจตอนเลือดน้อย · ความเร็ววิ่ง · ฟื้นเลือดต่อการฆ่า/การฮีล · เทียนชุบชีวิต */
+const POWER_UQ_SHARE=.25,POWER_SUP_SHARE=.12;
+function powerExtras(p,cid){ let o=1,d=1; const uq=Math.max(.3,p.uniqueCdMul||1); o*=(1+POWER_UQ_SHARE/uq)/(1+POWER_UQ_SHARE);
+  const sp=typeof Save!=='undefined'&&Save.supportHero?.(cid||Save.data?.character); o*=(1+(sp?POWER_SUP_SHARE/Math.max(.3,p.supportCdMul||1):0))/(1+POWER_SUP_SHARE);
+  o*=1+(p.bossDmg||0)*.5; o*=1+((p.xpMul||1)-1)*.3;
+  const sp0=typeof BALANCE!=='undefined'&&BALANCE.moveSpeed||p.baseSpeed||1; d*=1+.1*(1/Math.max(.3,p.dashCdMul||1)-1); d*=1+(p.lowHpGuard||0)*.4; d*=1+.5*Math.max(-.5,(p.baseSpeed||sp0)/sp0-1);
+  d*=1+Math.min(.3,(p.lifeOnKill||0)*.03)+.15*((p.healEffect||1)-1); if(typeof Save!=='undefined'&&Save.rankHas?.('revive'))d*=1.3;
+  return {o,d}; }
 function heroOffense(p,cid){const crit=1+Math.min(1,p.critChance||0)*((p.critMul||1.55)-1),flat=((p.gearAttackMin||0)+(p.gearAttackMax||0))/2+(p.flatDmg||0);
-  return Math.max(0.05,p.dmgMul||1)*(p.powerMul||1)*crit*(1+flat*ATK_PCT)/Math.max(0.1,p.cdMul||1);}
-function heroDefense(p){const taken=Math.max(0.05,(p.dmgTakenMul||1)*armorDamageMultiplier(p)),hp=Math.max(1,p.maxhp||90),reg=(p.regen||0)+(p.regenFlat||0);
-  return hp/taken*(1+reg*8/hp);}
+  return Math.max(0.05,p.dmgMul||1)*(p.powerMul||1)*crit*(1+flat*ATK_PCT)/Math.max(0.1,p.cdMul||1)*powerExtras(p,cid).o;}
+function heroDefense(p,cid){const taken=Math.max(0.05,(p.dmgTakenMul||1)*armorDamageMultiplier(p)),hp=Math.max(1,p.maxhp||90),reg=(p.regen||0)+(p.regenFlat||0);
+  return hp/taken*(1+reg*8/hp)*powerExtras(p,cid).d;}
 // v7.6.8 เจ้าของ: แยก Power เป็น ⚔ ATK (ตีแรง) / 🛡 DEF (อึด) เพื่อดูว่าไอเทมไหนเสริมด้านไหน · ATK = 100×offense · DEF = HP ที่ปรับตามเกราะ/ลดดาเมจ/regen
-function heroAD(cid,basic){const p=computeHeroStats(cid,basic);return {a:Math.max(1,Math.round(100*heroOffense(p,cid))),d:Math.max(1,Math.round(heroDefense(p)))};}
+function heroAD(cid,basic){const p=computeHeroStats(cid,basic);return {a:Math.max(1,Math.round(100*heroOffense(p,cid))),d:Math.max(1,Math.round(heroDefense(p,cid)))};}
 // v7.8.84 เทียบกับชิ้นที่ใส่: a=ATK d=DEF m=ความคล่อง (รองเท้า: วิ่ง+Dash% ที่ ATK/DEF ไม่นับ) · mixed = ดีบางด้าน แย่บางด้าน
 function gearCompareScore(item,base){const dd=gearADDelta(item,base);let m=0;if(item&&item.slot==='boots'&&typeof Save!=='undefined'){const eqI=Save.equippedGearItem&&Save.equippedGearItem('boots');if(!eqI||eqI.uid!==item.uid){const n=gearBaseStats(item),o=eqI?gearBaseStats(eqI):{speed:0,dashCd:0};m=Math.round(((n.speed||0)+(n.dashCd||0)-(o.speed||0)-(o.dashCd||0))*10)/10;}}
   const parts=[dd.a,dd.d,m*10].filter(v=>v),pos=parts.some(v=>v>0),neg=parts.some(v=>v<0);return {a:dd.a,d:dd.d,m,sum:dd.a+dd.d+m*10,any:parts.length>0,mixed:pos&&neg,better:pos&&!neg,worse:neg&&!pos};}
 function gearADDelta(item,base){try{const d=Save.data,cid=d.character||'momo',slot=item&&item.slot;if(!slot)return {a:0,d:0};const eq=d.equippedGear||(d.equippedGear={}),prev=eq[slot];if(prev===item.uid)return {a:0,d:0};
   const b0=base||heroAD(cid,null),list=d.gearItems||(d.gearItems=[]),added=!list.includes(item);if(added)list.push(item);eq[slot]=item.uid;let n=b0;try{n=heroAD(cid,null);}finally{if(prev===undefined)delete eq[slot];else eq[slot]=prev;if(added)list.splice(list.indexOf(item),1);}return {a:n.a-b0.a,d:n.d-b0.d};}catch(e){return {a:0,d:0};}}
-function heroPower(cid,basic){const p=computeHeroStats(cid,basic);return Math.max(1,Math.round(100*Math.sqrt(heroOffense(p,cid)*RUN_CARD_OFF*heroDefense(p)*RUN_CARD_DEF/90)));}
+function heroPower(cid,basic){const p=computeHeroStats(cid,basic);return Math.max(1,Math.round(100*Math.sqrt(heroOffense(p,cid)*RUN_CARD_OFF*heroDefense(p,cid)*RUN_CARD_DEF/90)));}
 // Power แนะนำต่อด่าน = คิดจากตัวเลขศัตรูจริงของด่าน (HP/ดาเมจ มอน + บอส) เทียบด่าน 1 · ปรับสูตรศัตรู = ค่าแนะนำตามเอง
 function stageThreat(i){const st=STAGES[i]||STAGES[0];   // v7.8.75 เจ้าของ: Power แนะนำคิดจากเส้นมอน/บอสชุดใหม่ (v7.8.65–66) — เดิมยังใช้สูตรเก่าจน C2 แนะนำสูงไป/C3 ท้ายต่ำไป
   const H=[1,1.29,1.664,2.147,2.769,3.572,4.608,5.945,7.669,9.893,12.761,16.462,23.047,32.266,45.172],D=[1,1.082,1.171,1.267,1.371,1.483,1.605,1.736,1.879,2.033,2.199,2.38,2.689,3.038,3.433],B=[1,1.45,2.11,3.07,4.47,6.49,9.44,13.73,19.96,29.02,42.18,61.33,96.76,152.67,240.88];

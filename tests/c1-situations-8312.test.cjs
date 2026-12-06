@@ -37,7 +37,7 @@ assert.equal(pick(0,'escalation',20,[]).length>0,true);
 g.stageIndex=3;assert.equal(g.chapterCombatPatternScore('Hazard Shift','escalation',.5,false)>0,true);g.stageIndex=0;assert.equal(g.chapterCombatPatternScore('Hazard Shift','escalation',.5,false),0,'stage minimum still applies');
 // no HP/damage scaling from player power or level in C1 continuous combat
 g._v83Run=true;g.level=30;let pg=g.getPowerGuide(3);assert.equal(pg.enemyHp,1);assert.equal(pg.enemyDmg,1);g._powerGuide=pg;assert.equal(g.bossHpMul(),1);
-g._v83Run=false;g._powerGuide=null;pg=g.getPowerGuide(3);assert(pg.enemyHp>1,'other modes keep their old rule');
+g._v83Run=false;g._powerGuide=null;pg=g.getPowerGuide(3);assert.equal(pg.enemyHp,1,'v8.3.114 owner: player power never scales enemies');assert.equal(pg.enemyDmg,1);
 // wiring
 assert(s.includes('this.startChapterSituationWave?.(w);'));assert(s.includes('else if(!d.delve)this.tickChapterSideObjects(d);'));
 assert(!/d\.nextEvent=w===1\|\|w===3/.test(s),'side events no longer start on a timer');

@@ -5,7 +5,9 @@
     const st=STAGES[stageIndex]||STAGES[0],rating=Save.power(this.character),recommended=stageRecommendedPower(STAGES.indexOf(st)),ratio=rating/recommended;
     // v6.55.17: ช่วยเฉพาะด่าน 1-2 · ด่าน 3+ = ของจริง ไม่ผ่อน และพลังเกินแนะนำ → ศัตรูถึกขึ้น (มีเพดาน)
     const gap=stageIndex<2?Phaser.Math.Clamp(1-ratio,0,0.60):0,assist=gap*0.32,over=stageIndex>=2&&!this._v83Run?Math.max(0,ratio-1):0;   /* v8.3.12 เจ้าของ: C1 ต่อเนื่อง ไม่เพิ่มเลือด/ดาเมจศัตรูเพราะพลังผู้เล่นเกินแนะนำ */
-    return{rating,recommended,ratio,enemyHp:(1-assist)*(1+Math.min(0.35,over*0.25)),enemyDmg:(1-assist*0.78)*(1+Math.min(0.20,over*0.15)),reward:1+gap*0.50,label:ratio>=1.15?'Above recommended':ratio>=0.90?'Ready':ratio>=0.70?'Challenging':'Underpowered'};
+    /* v8.3.114 เจ้าของ: พลังผู้เล่นไม่มีผลกับความยากอีก (เลิกทั้งผ่อนมอน C1-1/C1-2 และมอนถึกเมื่อพลังเกิน) · POWER_SCALES_ENEMY=false */
+    const k=typeof POWER_SCALES_ENEMY!=='undefined'&&POWER_SCALES_ENEMY;
+    return{rating,recommended,ratio,enemyHp:k?(1-assist)*(1+Math.min(0.35,over*0.25)):1,enemyDmg:k?(1-assist*0.78)*(1+Math.min(0.20,over*0.15)):1,reward:1+gap*0.50,label:ratio>=1.15?'Above recommended':ratio>=0.90?'Ready':ratio>=0.70?'Challenging':'Underpowered'};
   }
   clearChapterDepth(){
     for(const o of this._chapterDepthObjs||[]){if(!o)continue;this.tweens.killTweensOf(o);if(o.active)o.destroy();}this._chapterDepthObjs=[];

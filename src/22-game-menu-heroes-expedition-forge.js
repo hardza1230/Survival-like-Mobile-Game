@@ -663,9 +663,9 @@
     const w=this.W,h=this.H,F='NunitoUI, sans-serif',add=o=>{ this.menu.add(o); return o; };
     const rank=Save.data.rank||0,rb=rankAutoBonus(rank),hs=this._hdrShift(),gap=7,cardW=(w-28-gap)/2,burst=this._rrBurst; this._rrBurst=null;
     const hd=add(this.add.text(w/2,56+hs,'Rank '+rank+'  ·  auto bonus +'+Math.round(rb.sugar*100)+'% Sugar · +'+Math.round(rb.cur*100)+'% crafting currency',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#ffd166',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5));
-    const sub=add(this.add.text(w/2,72+hs,'Each new Rank lets you pick 1 of 2 rewards · tap the other one any time to switch',{fontFamily:F,fontSize:'10.5px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:2}).setOrigin(0.5));
+    const sub=add(this.add.text(w/2,72+hs,'Each Rank lets you pick 1 reward (1 of 3 from Rank 5) · tap another any time to switch',{fontFamily:F,fontSize:'10.5px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:2}).setOrigin(0.5));
     if(hd.width>w-20)hd.setScale((w-20)/hd.width); if(sub.width>w-16)sub.setScale((w-16)/sub.width);
-    let y=88+hs; const rowH=Math.max(52,Math.min(72,(h-hs-88-24)/RANK_REWARDS.length-26));
+    let y=88+hs; const rowH=64,rowH3=86,cardW3=(w-28-gap*2)/3;   // v8.3.114 ยศ 1–10 · ล้นจอ = เลื่อนได้ (setupMenuScroll)
     // ป้าย RANK: ริบบิ้น + อัญมณีซ้าย + หัวลูกศร + เส้นยาวถึงขอบขวา
     const banner=(y,label,st)=>{ const col=st==='lock'?0x5a4372:st==='pick'?0xe0a23a:0xc8406f,lite=st==='lock'?0x9a86b8:st==='pick'?0xffe08a:0xff9ec4,x=14,bw=Math.min(w-90,label.length*6.3+46),g=add(this.add.graphics());
       g.fillStyle(0x000000,.35).fillRoundedRect(x+11,y+2,bw-10,16,3); g.fillStyle(col,1).fillRoundedRect(x+10,y,bw-10,16,3).fillTriangle(x+bw-1,y,x+bw+10,y+8,x+bw-1,y+16);
@@ -684,7 +684,8 @@
       const lbl=open?(pick?'RANK '+row.r:'RANK '+row.r+' · CHOOSE ONE'):'RANK '+row.r+' · 🔒 WEAVE UP TO RANK '+row.r;
       banner(y,lbl,!open?'lock':(pick?'on':'pick')); if(open&&!pick)this.drawBadgeDot(this.menu,w-20,y+6);
       y+=22;
-      row.opts.forEach((o,i)=>{ const x=14+i*(cardW+gap),on=pick===o.id,st=!open?'lock':on?'on':(!pick?'pick':'open'),cx=x+cardW/2,cy=y+rowH/2,cw=cardW,ch=rowH;
+      const three=row.opts.length>2,CW=three?cardW3:cardW,CH=three?rowH3:rowH;
+      row.opts.forEach((o,i)=>{ const x=14+i*(CW+gap),on=pick===o.id,st=!open?'lock':on?'on':(!pick?'pick':'open'),cx=x+CW/2,cy=y+CH/2,cw=CW,ch=CH;
         const bd=st==='on'?0xffd38a:st==='pick'?0xffe08a:st==='open'?0x8f7ab8:0x3d3150;
         if(st==='on'){ const gl=add(this.add.graphics()); gl.lineStyle(8,0x8bffb4,.22).strokeRoundedRect(x-2,y-2,cw+4,ch+4,13); gl.lineStyle(4,0xfff0b0,.4).strokeRoundedRect(x-1,y-1,cw+2,ch+2,12); TW({targets:gl,alpha:{from:1,to:.35},yoyo:true,repeat:-1,duration:1100,ease:'Sine.inOut'}); }
         const box=add(this.add.container(cx,cy)),g=this.add.graphics(); box.add(g);
@@ -693,19 +694,21 @@
         g.fillStyle(st==='on'?0x9a2f66:0x3a2e52,st==='on'?.55:.35).fillRoundedRect(-cw/2+3,-ch/2+3,cw-6,ch*.42,{tl:9,tr:9,bl:3,br:3});
         g.lineStyle(st==='on'?2.5:1.6,bd,st==='lock'?.8:1).strokeRoundedRect(-cw/2,-ch/2,cw,ch,11); g.lineStyle(1,0xffffff,st==='lock'?.05:.12).strokeRoundedRect(-cw/2+4,-ch/2+4,cw-8,ch-8,8);
         for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ const px=sx*(cw/2-7),py=sy*(ch/2-7); g.fillStyle(bd,st==='lock'?.6:1).fillPoints([{x:px,y:py-3.5},{x:px+3.5,y:py},{x:px,y:py+3.5},{x:px-3.5,y:py}],true); }
-        const mx=-cw/2+24; g.fillStyle(st==='on'?0x3a0f28:0x1a1426,1).fillCircle(mx,0,15); g.lineStyle(2,bd,st==='lock'?.6:1).strokeCircle(mx,0,15); g.lineStyle(1,0xffffff,.18).strokeCircle(mx,0,11.5);
-        const em=this.add.text(mx,0,o.emoji||'✦',{fontSize:'15px'}).setOrigin(0.5).setAlpha(open?1:.35); box.add(em);
-        const nm=this.add.text(-cw/2+46,-ch*.18,o.name+(on?'  ✓':''),{fontFamily:F,fontStyle:'bold',fontSize:'11.5px',color:on?'#a8ffc8':(open?'#ffffff':'#b9adc9'),stroke:'#1a0d18',strokeThickness:2}).setOrigin(0,0.5);
-        const ds=this.add.text(-cw/2+46,ch*.18,o.desc,{fontFamily:F,fontSize:'10.5px',color:open?'#e2d6ee':'#a99dba',wordWrap:{width:cw-54}}).setOrigin(0,0.5);
-        if(nm.width>cw-54)nm.setScale((cw-54)/nm.width); if(ds.height>ch*.55)ds.setScale(Math.max(.75,ch*.55/ds.height)); box.add([nm,ds]);
+        const mr=three?11:15,mx=three?-cw/2+17:-cw/2+24,my=three?-ch/2+19:0; g.fillStyle(st==='on'?0x3a0f28:0x1a1426,1).fillCircle(mx,my,mr); g.lineStyle(2,bd,st==='lock'?.6:1).strokeCircle(mx,my,mr); g.lineStyle(1,0xffffff,.18).strokeCircle(mx,my,mr*.77);
+        const em=this.add.text(mx,my,o.emoji||'✦',{fontSize:three?'12px':'15px'}).setOrigin(0.5).setAlpha(open?1:.35); box.add(em);
+        const tx=three?-cw/2+32:-cw/2+46,tw=three?cw-(open?38:54):cw-54;   /* 3 ใบ: ชื่อข้างเหรียญด้านบน · คำอธิบายเต็มความกว้างด้านล่าง */
+        const nm=this.add.text(tx,three?my:-ch*.18,o.name+(on?' ✓':''),{fontFamily:F,fontStyle:'bold',fontSize:'11.5px',color:on?'#a8ffc8':(open?'#ffffff':'#b9adc9'),stroke:'#1a0d18',strokeThickness:2}).setOrigin(0,0.5);
+        const ds=this.add.text(three?-cw/2+9:tx,three?ch*.16:ch*.18,o.desc,{fontFamily:F,fontSize:three?'10px':'10.5px',color:open?'#e2d6ee':'#a99dba',wordWrap:{width:three?cw-18:tw}}).setOrigin(0,0.5);
+        if(nm.width>tw)nm.setScale(tw/nm.width); if(ds.height>ch*.55)ds.setScale(Math.max(.75,ch*.55/ds.height)); box.add([nm,ds]);
         if(st==='on'){ // ประกายวิ่งรอบขอบ 2 ดวง
-          for(const off of [0,.5]){ const sp=add(star(0xfff3b0,4.5)),host={v:0}; const put=u=>{ const q=edge(x+2,y+2,cw-4,ch-4,u+off); sp.setPosition(q.x,q.y); }; put(0);
+          const y0=y;   /* v8.3.114 เจ้าของ: ดาว 2 ดวงวิ่งที่ว่างด้านล่าง — closure อ่าน y ตัวนอกที่เลื่อนไปท้ายรายการแล้ว → จำ y ของการ์ดไว้ */
+          for(const off of [0,.5]){ const sp=add(star(0xfff3b0,4.5)),host={v:0}; const put=u=>{ const q=edge(x+2,y0+2,cw-4,ch-4,u+off); sp.setPosition(q.x,q.y); }; put(0);
             TW({from:0,to:1,duration:2800,repeat:-1,onUpdate:tw=>{ put(tw.getValue?tw.getValue():0); sp.setAngle((sp.angle||0)+4); }},sp); TW({targets:sp,scale:{from:.7,to:1.25},yoyo:true,repeat:-1,duration:420}); } }
         else if(st==='pick'){ const gl=add(this.add.graphics()); gl.lineStyle(2.5,0xffe08a,.9).strokeRoundedRect(x+2,y+2,cw-4,ch-4,9); gl.lineStyle(6,0xffd166,.25).strokeRoundedRect(x,y,cw,ch,11); TW({targets:gl,alpha:{from:1,to:.15},yoyo:true,repeat:-1,duration:650,ease:'Sine.inOut'}); }
         else if(st==='lock'){ // หมอกม่วงลอย + โซ่ล่าง + กุญแจที่เหรียญ
           for(let k=0;k<3;k++){ const fg=add(this.add.graphics()); fg.fillStyle(0x8a5cc8,.11).fillEllipse(0,0,cw*.42,ch*.7); fg.fillStyle(0xb48cf0,.07).fillEllipse(0,0,cw*.26,ch*.42); fg.setPosition(x+cw*(.22+.28*k),y+ch*.5);
             TW({targets:fg,x:fg.x+cw*(k%2?-.12:.12),alpha:{from:.5,to:1},yoyo:true,repeat:-1,duration:2600+k*700,ease:'Sine.inOut'}); }
-          chain(x+8,x+cw-8,y+ch-6,.55); padlock(x+cw-16,y+15,1,.85); padlock(x+24+9,y+ch/2+8,.75,.95); }
+          chain(x+8,x+cw-8,y+ch-6,.55); padlock(x+cw-16,y+15,1,.85); if(!three)padlock(x+24+9,y+ch/2+8,.75,.95); }
         if(burst&&burst.r===row.r&&burst.id===o.id){ box.setScale(1.14,.86); TW({targets:box,scaleX:1,scaleY:1,duration:420,ease:'Back.easeOut'});
           const ring=add(this.add.graphics().setPosition(cx,cy)); ring.lineStyle(3,0xfff0b0,1).strokeRoundedRect(-cw/2,-ch/2,cw,ch,11); TW({targets:ring,scaleX:1.18,scaleY:1.45,alpha:0,duration:520,ease:'Cubic.easeOut',onComplete:()=>ring.destroy()});
           const cols=[0xffe08a,0x8bffb4,0xff9ec4,0xffffff];
@@ -714,7 +717,7 @@
         if(open&&!on)this._zone(x,y,cw,ch,()=>{ if(Save.setRankPick(row.r,o.id)){ Sfx.menuCue?.('rank_pick',.4)||Sfx.progress('perk'); this._rrBurst={r:row.r,id:o.id}; this.menuToast?.((pick?'🔄 Switched to ':'✨ ')+o.name,'#ffe08a'); } this.buildRankPerks(); });
         else if(!open)this._zone(x,y,cw,ch,()=>{ Sfx.select&&Sfx.select(); this.menuToast?.('🔒 Weave Up to Rank '+row.r+' to unlock','#ffb4c7'); });
       });
-      y+=rowH+8; });
+      y+=CH+8; });
     this.menu.setVisible(true);
   }
   /* v7.9.10 ใบ 27 ชุดสมุด (Equipment + Forge) · this._jrSkin ตั้งตอนสร้างหน้า · ยังโหลดไม่ครบ = ธีมม่วงเดิม */
@@ -1542,7 +1545,7 @@
     const p=this.player;
     p.forgeMods={};p._forgeHp=0;p._forgeArmor=0;p.cdMul=1;p.powerMul=1;p.armor=0;p.gearAttackMin=0;p.gearAttackMax=0; p.dmgTakenMul=1; p.flatDmg=0; p.atkRangeMul=1; p.gearRange=0;   // ตัวคูณ/ดาเมจตรง/ระยะโจมตี (รีเซ็ตก่อน)
     p.sugarFindMul=1; p.boxFindMul=1; p.currencyFindMul=1; p.uniqueCdMul=1; p.gearDashNova=0; p.gearCritArc=0; p.gearKillShell=0; p.gearStillDmg=0; p.gearOpener=0; p.gearThorns=0; p.gearCount=0; p.gearBounce=0; p.gearArea=0; p.critChance=0; p.critMul=1.55; p.regen=0; p.regenFlat=0; p.regenPct=0; p.lifeOnKill=0; p.healEffect=1; p.lifesteal=0; p.memoryAmp=0; p.lowHpDmg=0; p._uqGlass=0; p._uqNoRegen=false; p._uqCritBurst=0;
-    p.bossDmg=0; p.lowHpGuard=0; p.xpMul=1; p.dashCdMul=1; if(this._runTrait?.player)this._runTrait.player(p);   // v7.8.100 ลักษณะพิเศษของรอบ
+    p.bossDmg=0; p.lowHpGuard=0; p.xpMul=1; p.dashCdMul=1; p.supportCdMul=1; if(this._runTrait?.player)this._runTrait.player(p);   // v7.8.100 ลักษณะพิเศษของรอบ
     p.twinSprinkle=false; p.deepFreeze=false; p.donutImpact=false; p.echoPath=false; p.mirrorWard=false; p.pressurizedJam=false; p._gearRevive=0;
     p.weaponDmgMul=1;p.weaponCdMul=1;p.weaponShots=0;p.weaponAreaMul=1;p.weaponControlMul=1;p.weaponChains=0;p.weaponReflect=0;
     // เลือกตัวละคร
