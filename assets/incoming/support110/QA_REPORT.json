@@ -1,0 +1,411 @@
+{
+  "order": 110,
+  "allMechanicalChecksPass": true,
+  "pngSheets": 7,
+  "frameCount": 42,
+  "estimatedPackedDecodedBytes": 540672,
+  "assets": [
+    {
+      "key": "sup110_shot_momo",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          12,
+          23,
+          52,
+          41
+        ],
+        [
+          13,
+          23,
+          51,
+          41
+        ],
+        [
+          13,
+          23,
+          52,
+          41
+        ],
+        [
+          12,
+          23,
+          52,
+          41
+        ],
+        [
+          13,
+          23,
+          51,
+          41
+        ],
+        [
+          13,
+          23,
+          51,
+          41
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        2.051,
+        2.091,
+        1.289,
+        2.091,
+        2.091,
+        1.602
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_shot_mint",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          12,
+          26,
+          51,
+          38
+        ],
+        [
+          14,
+          25,
+          51,
+          39
+        ],
+        [
+          13,
+          25,
+          51,
+          39
+        ],
+        [
+          13,
+          25,
+          50,
+          39
+        ],
+        [
+          14,
+          26,
+          51,
+          38
+        ],
+        [
+          12,
+          26,
+          51,
+          38
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        2.027,
+        1.9,
+        2.045,
+        2.465,
+        0.844,
+        0.455
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_shot_cocoa",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          14,
+          22,
+          52,
+          42
+        ],
+        [
+          13,
+          21,
+          52,
+          43
+        ],
+        [
+          13,
+          21,
+          51,
+          43
+        ],
+        [
+          12,
+          21,
+          52,
+          43
+        ],
+        [
+          13,
+          22,
+          51,
+          42
+        ],
+        [
+          14,
+          22,
+          51,
+          42
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        3.31,
+        1.703,
+        2.514,
+        3.174,
+        0.599,
+        0.725
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_shot_taro",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          14,
+          19,
+          52,
+          45
+        ],
+        [
+          16,
+          19,
+          51,
+          45
+        ],
+        [
+          12,
+          19,
+          51,
+          46
+        ],
+        [
+          15,
+          18,
+          51,
+          46
+        ],
+        [
+          13,
+          19,
+          51,
+          44
+        ],
+        [
+          13,
+          19,
+          51,
+          45
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        4.286,
+        4.754,
+        4.91,
+        5.431,
+        2.602,
+        3.262
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_shot_yuzu",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          13,
+          23,
+          51,
+          41
+        ],
+        [
+          15,
+          22,
+          51,
+          42
+        ],
+        [
+          12,
+          22,
+          52,
+          42
+        ],
+        [
+          13,
+          22,
+          52,
+          42
+        ],
+        [
+          15,
+          23,
+          52,
+          41
+        ],
+        [
+          13,
+          23,
+          51,
+          41
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        2.892,
+        3.269,
+        2.399,
+        3.613,
+        2.196,
+        1.789
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_shot_sesame",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 6,
+      "frameBoundsRgbAtLeast15": [
+        [
+          13,
+          20,
+          51,
+          45
+        ],
+        [
+          13,
+          19,
+          52,
+          45
+        ],
+        [
+          13,
+          19,
+          52,
+          45
+        ],
+        [
+          13,
+          19,
+          51,
+          45
+        ],
+        [
+          14,
+          20,
+          51,
+          44
+        ],
+        [
+          13,
+          19,
+          51,
+          45
+        ]
+      ],
+      "frameSizeAtReview": 28,
+      "adjacentRgbMeanDelta": [
+        4.791,
+        2.655,
+        2.152,
+        1.606,
+        3.242,
+        2.322
+      ],
+      "lastFrameFullyBlack": false,
+      "packedDecodedBytesEstimate": 24576
+    },
+    {
+      "key": "sup110_hit_cocoa",
+      "pass": true,
+      "opaqueRgba": true,
+      "blackBorderPx": 2,
+      "distinctFrames": 6,
+      "visibleFrames": 5,
+      "frameBoundsRgbAtLeast15": [
+        [
+          45,
+          46,
+          83,
+          81
+        ],
+        [
+          33,
+          42,
+          86,
+          87
+        ],
+        [
+          23,
+          28,
+          99,
+          100
+        ],
+        [
+          19,
+          21,
+          109,
+          99
+        ],
+        [
+          35,
+          32,
+          90,
+          86
+        ],
+        null
+      ],
+      "frameSizeAtReview": 56,
+      "adjacentRgbMeanDelta": [
+        2.481,
+        4.712,
+        4.98,
+        4.762,
+        0.437
+      ],
+      "lastFrameFullyBlack": true,
+      "packedDecodedBytesEstimate": 393216
+    }
+  ],
+  "visualReview": {
+    "checks": [
+      "Distinct colors and silhouettes at 28px",
+      "Right-facing shot with trailing particles",
+      "Loop seam reviewed across frames 6 and 1",
+      "Cocoa impact expands and fades at 56px"
+    ],
+    "scope": "Source-frame review on black. Phone gameplay and blend seen in-game are pending integration."
+  }
+}

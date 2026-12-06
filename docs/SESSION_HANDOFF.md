@@ -1,3 +1,7 @@
+# Current checkpoint — Art order 110 source delivery (2026-12-06)
+
+Base 6f2d73641 (v8.3.116), branch asset-delivery/art110. Delivered 7 PNG32 sheets / 42 frames in assets/incoming/support110 with exact prompts, manifest and QA. Verified 3×2 grids, black frame borders and the Cocoa terminal frame. Next: pack WebP and wire supportFightTick() with stage-lazy loading per order 110, then review on phone. Source-only branch, no deployment.
+
 # Current checkpoint — Art order 109 source repair (2026-12-06)
 
 Base 6f2d73641 (v8.3.116), branch asset-delivery/art109. Delivered both 720×960 PNG32 layers for Panel 3 under assets/incoming/scrollstory109, with verified SHA-256, matched height and anchors for the seven characters, two on-scene previews and a green proof. Minimum spacing is 18px. Next: pack the two existing WebP paths, update the corresponding SS99_BOX rows and manifest reference per order 109, then review the transformation on a phone. Source-only branch, no deployment.
