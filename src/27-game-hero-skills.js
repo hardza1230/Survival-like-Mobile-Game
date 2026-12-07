@@ -2228,7 +2228,7 @@
     const e=F.tg,tx=e?e.x:P.x+F.side*70,ty=e?e.y:P.y,stop=e?(X.range||170):12,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy)||1,mv=d>stop;
     if(mv){ const st=Math.min(d-stop,SUPPORT_BOT_SPD*dt); sp.x+=dx/d*st; sp.y+=dy/d*st; }
     { const lx=sp.x-P.x,ly=sp.y-P.y,ld=Math.hypot(lx,ly),L=SUPPORT_BOT_LEASH+60; if(ld>L){ sp.x=P.x+lx/ld*L; sp.y=P.y+ly/ld*L; } }
-    sp.setDepth?.(sp.y+2); if(Math.abs(dx)>4)sp.setFlipX?.(dx>0); this.supportBotAnim(F,mv);
+    sp.setDepth?.(sp.y+2); { const mx=sp.x-(F.lx??sp.x),my=sp.y-(F.ly??sp.y),spd=Math.hypot(mx,my)/Math.max(.001,dt); F.lx=sp.x; F.ly=sp.y; if(spd>25){ F.walkT=.18; if(Math.abs(mx)>.5)sp.setFlipX?.(mx>0); } else { F.walkT=Math.max(0,(F.walkT||0)-dt); if(e&&Math.abs(dx)>4)sp.setFlipX?.(dx>0); } this.supportBotAnim(F,F.walkT>0); }   /* v8.3.120 บั๊กเจ้าของ: ท่าวิ่งเล่นตามการขยับจริง (เดินตามตัวหลัก/ถูกดึงกลับก็วิ่ง) ไม่ใช่แค่ตอนห่างเป้า */
     F.cd-=dt; if(F.cd>0||!e||d>stop+24)return; F.cd=SUPPORT_FIGHT_EVERY;
     this.supportBotHit(F,e,Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_FIGHT_EVERY),X); }
   supportBotTarget(sp,P){ let best=null,bd=Infinity; const L2=SUPPORT_BOT_LEASH*SUPPORT_BOT_LEASH;

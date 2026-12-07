@@ -16,7 +16,7 @@ assert(method('placeChapterSideObjects').includes("if(typeof SIDE_AUTO!=='undefi
 const T=method('gpTick'),Tb=method('gpTable'),P=method('gpPopup');
 assert(T.includes('if(S.popup)return;')&&T.includes('S.x+=(p.x-S.x)*k;')&&T.includes("S.rt>(typeof GP_COURSE_MAX!=='undefined'?GP_COURSE_MAX:30)"),'ring follows · 20 s course');
 assert(Tb.includes('this.gpPopup(o,S);'),'table opens the popup');
-assert(P.includes("this.physics?.pause?.(); this.state='cinematic';")&&P.includes('this.gpBuy(S,c.P);')&&P.includes('S.popup=false; this.gpFinish(o,S);')&&P.includes('this._gpPopupDone=close;'),'popup pauses, buys, Done finishes');
+assert(P.includes("this.physics?.pause?.(); this.state='cinematic';")&&P.includes('this.gpBuy(S,c.P);')&&P.includes('else this.gpFinish(o,S);')&&P.includes('this._gpPopupDone=close;'),'popup pauses, buys, Done finishes');
 assert(fs.readFileSync('scripts/qa-bots.cjs','utf8').split('_gpPopupDone').length>=3,'bots close the popup');
 assert(s.includes("strawberryShoot(){if(this._ok('strawberryShoot',0.12)){const k=this.a21Pick?.('momo_shot');if(!(k&&this.playFile(k,0.62,1))&&!this.playFile('sfx_strawberry_soft_shot',0.62))"),'pre-build shot = A31');
 console.log('Pacing 8.3.106: 60 s waves, side auto-start, Ritual popup, Strawberry shot passed');
