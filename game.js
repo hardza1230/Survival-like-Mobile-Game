@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.120';
+const GAME_VERSION = '8.3.121';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -330,6 +330,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.121',date:'2026-12-07',title:'Stall audit: Grandma’s Table no longer freezes the screen',items:['Fixed a rare freeze after Grandma’s Table where nothing could be tapped.']},
   {v:'8.3.120',date:'2026-12-07',title:'Ritual side-mission soft-lock fixed, Support walk animation, current loading tips',items:['Fixed the game getting stuck after Grandma’s Table when the Ritual was a side mission.','Your Support hero now plays its run animation while walking.','Loading tips now match the current game.']},
   {v:'8.3.119',date:'2026-12-06',title:'Security, Balance & State Fixes',items:['Fixed Delve Glass Cannon +35% Thread bonus leaking into menu claims, salvage and awards after finishing a run','Fixed Dango field bomb multiplying %HP damage by player ATK/crit and inflating Support Hero DPS tracking, and capped DPS tracking against overkill hits','Fixed temporary Support and Wheel buffs permanently reducing capped stats when picking a card mid-buff','Replaced retired Recipe Ink dish on Grandma\'s Table with usable Crystal Glaze and hardened popup cleanup on restart','Prevented Boss of the Week / Pinnacle difficulty from sticking on return to Hub, guarded invalid 0s Boss of the Week times, and prevented Support shots from triggering Yuzu forced crits']},
   {v:'8.3.118',date:'2026-12-06',title:'Your Support hero is a bot that fights on its own, then casts its Unique',items:['Your Support hero now runs around and fights on its own for 10 seconds with its real attacks.','Before leaving, it casts its own Unique once, then vanishes.']},
@@ -19603,7 +19604,7 @@ class Game extends Phaser.Scene {
     if(S.phase==='wait'){ if(this.sigNear(S.x,S.y,S.R))this.gpRound(o,S); return; }
     if(S.phase==='rest'){ S.rt-=dt; if(S.rt<=0)this.gpRound(o,S); return; }
     if(S.phase==='left'){ S.rt+=dt; S.foes=S.foes.filter(e=>e&&e.active&&e._gpFoe); if(!S.foes.length||S.rt>(typeof GP_COURSE_MAX!=='undefined'?GP_COURSE_MAX:30)){ for(const e of S.foes)e._gpFoe=false; S.foes=[]; this.gpDark(S,false); this.gpTable(o,S); return; } this.gpCard(S); return; }
-    if(S.phase==='table'&&S.plates?.length&&!S.plates.some(P=>P.pad)){ this.gpFinish(o,S); return; }   /* v8.3.120 โต๊ะแบบ popup ปิดแล้วแต่ภารกิจยังไม่จบ → จบทันที (กันค้างเฟสโต๊ะ 25 วิ) */
+    if(S.phase==='table'&&!S.popup&&S.plates?.length&&!S.plates.some(P=>P.pad)){ this.gpFinish(o,S); return; }   /* v8.3.120 โต๊ะแบบ popup ปิดแล้วแต่ภารกิจยังไม่จบ → จบทันที (กันค้างเฟสโต๊ะ 25 วิ) */
     if(S.phase==='table'){ S.tt-=dt; let any=false; for(const P of S.plates||[]){ if(P.taken)continue; if(!P.done&&P.cost<=S.tribute)any=true; P.pad?.setStrokeStyle?.(4,P.done||P.cost<=S.tribute?0xffd166:0x6a5a70,.9); if(this.sigNear(P.x,P.y,44)){ P.pc+=dt; if(P.pc>=.5){ P.pc=0; if(P.done){ this.gpFinish(o,S); return; } this.gpBuy(S,P); } } else { P.pc=0; P.warn=0; } }
       if(S.tt<=0||!any)this.gpFinish(o,S); return; }
     S.rt+=dt;
@@ -19645,7 +19646,7 @@ class Game extends Phaser.Scene {
     const done={x:W/2+76,y:py+ph-34,w:140,h:40},dg=this.add.graphics(); dg.fillStyle(0x4b6e3c,1).fillRoundedRect(done.x-done.w/2,done.y-20,done.w,40,12); L.add(dg); T(done.x,done.y,'✔ Done',15,'#ffffff');
     const rr={x:W/2-76,y:py+ph-34,w:140,h:40},rg=this.add.graphics(); L.add(rg); const rt=T(rr.x,rr.y,'',14,'#ffffff'),rrCost=()=>{ const R=typeof GP_REROLL!=='undefined'?GP_REROLL:[3,3]; return R[0]+R[1]*(S.rr|0); };   /* v8.3.107 Reroll 3 แล้ว +3 */
     const redraw=()=>{ left.setText('🍲 '+(S.tribute|0)+' flavor to spend'); const rc=rrCost(),rok=rc<=S.tribute&&S.plates.some(P=>!P.taken); rg.clear(); rg.fillStyle(rok?0x6a4a8c:0x3a3040,1).fillRoundedRect(rr.x-rr.w/2,rr.y-20,rr.w,40,12); rt.setText('🎲 Reroll  🍲 '+rc).setColor(rok?'#ffffff':'#9a8a90'); for(const c of cards){ const ok=!c.P.taken&&c.P.cost<=S.tribute; c.g.clear(); c.g.fillStyle(c.P.taken?0x1d140e:c.P.rare?0x4a3410:0x3a2618,1).fillRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12).lineStyle(c.P.rare&&!c.P.taken?3:2,c.P.taken?0x4a3a30:c.P.rare?0xfff1a0:ok?0xffd166:0x6a5a70,1).strokeRoundedRect(c.x-c.w/2,c.y-c.h/2,c.w,c.h,12); c.em.setAlpha(c.P.taken?.35:1); c.nm.setAlpha(c.P.taken?.35:1); c.pr.setText(c.P.taken?(c.P.got||'✔ Taken'):'🍲 '+c.P.cost).setColor(c.P.taken?'#9fd88a':ok?'#ffe08a':'#9a8a90'); } };
-    let cleaned=false; const cleanup=()=>{ if(cleaned)return; cleaned=true; this.input?.off?.('pointerdown',onTap); if(L?.active)L.destroy(); this._gpPopupDone=null; if(S.popup){ S.popup=false; this.physics?.resume?.(); } }; S.objs?.push?.({active:true,destroy:cleanup}); this.events?.once?.('shutdown',cleanup);
+    let cleaned=false; const cleanup=()=>{ if(cleaned)return; cleaned=true; this.input?.off?.('pointerdown',onTap); if(L?.active)L.destroy(); this._gpPopupDone=null; if(S.popup){ S.popup=false; this.physics?.resume?.(); if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; } };   /* v8.3.121 ป๊อปอัปถูกเก็บกวาดจากที่อื่น → คืนสถานะเกมด้วย (กันค้าง cinematic) */ S.objs?.push?.({active:true,destroy:cleanup}); this.events?.once?.('shutdown',cleanup);
     const close=()=>{ cleanup(); if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; S.popup=false; if(inStack&&this._stack?.o===o)this.stackRun(()=>this.gpFinish(o,S)); else this.gpFinish(o,S);   /* v8.3.120 บั๊ก: Ritual เป็นภารกิจรอง → ปิดโต๊ะนอก stackRun ทำให้ภารกิจรองไม่จบ เวลาเวฟค้าง */ if(this.pendingLvl>0&&this.state==='play')(this.queueLevelUp?this.queueLevelUp():this.openLevelUp?.()); }; this._gpPopupDone=close;   /* บอท QA กด Done ได้ */
     const inside=(b,x,y)=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2,t0=this.time?.now||0;
     const onTap=p0=>{ if(!p0||(this.time?.now||0)-t0<300)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p0.x/k,y=p0.y/k;
@@ -20695,7 +20696,7 @@ class Game extends Phaser.Scene {
   /* v8.3.28 เริ่มภารกิจพื้นฐาน (ไม่ใช่ sig) เป็นภารกิจหลักของเวฟในโหมดต่อเนื่อง · หมดเวลา = หนีไป · บอสมา = จบ */
   v83MissionStart(type){ if(!this._v83Run||this.waveObjective||this._v83Mission)return null; const dur=(MISSION_WAVE_DUR[type]||MISSION_WAVE_DUR._); this.setupWaveObjective(Math.max(1,this.waveIndex||1),{dur,forceType:type}); const o=this.waveObjective; if(!o)return null;
     const VM=this._v83Mission={o,type,until:(this.elapsed||0)+dur,won:false}; this.renderWaveObjectiveHUD?.(); this.showBanner?.('➕ '+(WAVE_OBJECTIVES[type]?.emoji||'')+' '+(WAVE_OBJECTIVES[type]?.name||type),Math.round(dur)+'s · '+(WAVE_OBJECTIVES[type]?.desc||'')+(this.missionRewardLine?.(o)?'\n'+this.missionRewardLine(o):''),2600); Sfx.orderCue?.('wave_start',.35,.6); return VM; }
-  tickV83Mission(){ const VM=this._v83Mission; if(!VM)return; if(this.waveObjective!==VM.o||VM.o.done){ if(this.waveObjective!==VM.o)this._v83Mission=null; return; }
+  tickV83Mission(){ const VM=this._v83Mission; if(!VM||this.state!=='play')return;   /* v8.3.121 ป๊อปอัปเปิดกลางเฟรม (cinematic) → ไม่ให้ภารกิจหมดเวลาใต้ป๊อปอัป */ if(this.waveObjective!==VM.o||VM.o.done){ if(this.waveObjective!==VM.o)this._v83Mission=null; return; }
     if(['boss','bossWarning','reward'].includes(this.mode)||(this.elapsed||0)>=VM.until){ const gone=(this.elapsed||0)>=VM.until; this.clearWaveObjective(true); if(gone)this.floatText?.(this.player?.x||0,(this.player?.y||0)-80,'⌛ '+(WAVE_OBJECTIVES[VM.type]?.name||'Mission')+' slipped away',0xcfc6dc); } }
   /* v8.3.27 Monster เงาในหมอก: ทุก 5 วิ เงา 2 ตัวโผล่จากหมอก (สูงสุด 6) · เร็วขึ้น 30% · สีมืดโปร่ง */
   fogShadeTick(dt){ const P=this.player; if(!P)return; this._fogShadeT=(this._fogShadeT??3)-dt; if(this._fogShadeT>0)return; this._fogShadeT=5; let n=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e._fogShade)n++; });
@@ -20736,7 +20737,7 @@ class Game extends Phaser.Scene {
         g.fillStyle(0x3a2618,1).fillRoundedRect(x-cw/2+4,y-26,cw-8,52,10).lineStyle(2,t===3?0xffd166:t===2?0xc9a3ff:0x8a6a50,1).strokeRoundedRect(x-cw/2+4,y-26,cw-8,52,10); const tx=pArt?this.add.image(x,y-6,'gp96_parts',(t-1)*5+G2_KINDS.indexOf(K)).setDisplaySize(30,30):this.add.text(x,y-6,K.em,{fontSize:'20px'}).setOrigin(.5),cn=this.add.text(x,y+15,G2_TIERS[t]+' ×'+m[id],{fontFamily:F,fontSize:'9.5px',color:'#ffe8d0'}).setOrigin(.5); L.add([g,tx,cn]); chipObjs.push(g,tx,cn); chips.push({x,y,w:cw-8,h:52,k,t}); }); };
     const btn=(x,y,w,label,col)=>{ const g=this.add.graphics(); g.fillStyle(col,1).fillRoundedRect(x-w/2,y-20,w,40,12); L.add(g); T(x,y,label,14,'#ffffff'); return {x,y,w,h:40}; };
     const auto=btn(W/2,py+ph-82,164,'⚡ Auto-Fill Best',0x4b6e3c),bake=btn(W/2+70,py+ph-36,120,'🔥 Bake',0xc25a2a),later=btn(W/2-70,py+ph-36,110,'Later',0x5a4b75); redraw();
-    const close=()=>{ this.input?.off?.('pointerdown',onTap); L.destroy(); if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); G.popup=false; };
+    const close=()=>{ this._ovenLater=null; this.input?.off?.('pointerdown',onTap); L.destroy(); if(this.state==='cinematic')this.state=prev==='cinematic'?'play':prev; this.physics?.resume?.(); G.popup=false; }; this._ovenLater=close;   /* บอท QA กด Later ได้ */
     const inside=(b,x,y)=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=(b.h||40)/2; const t0=this.time?.now||0;
     const onTap=p0=>{ if(!p0||(this.time?.now||0)-t0<300)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p0.x/k,y=p0.y/k;
       if(inside(later,x,y)){ close(); return; }

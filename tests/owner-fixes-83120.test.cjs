@@ -4,7 +4,7 @@ function method(name){const at=s.indexOf('  '+name+'('),tail=s.slice(at+1),next=
 // 1. table popup closed inside a stacked side mission finishes through stackRun (so stackComplete fires, not the main objective)
 const P=method('gpPopup'); assert(P.includes("const inStack=!!this._stackSwap&&this._stack?.o===o,"),'remember stack context');
 assert(P.includes("if(inStack&&this._stack?.o===o)this.stackRun(()=>this.gpFinish(o,S)); else this.gpFinish(o,S);"),'finish in stack context');
-assert(method('gpTick').includes("if(S.phase==='table'&&S.plates?.length&&!S.plates.some(P=>P.pad)){ this.gpFinish(o,S); return; }"),'no lingering popup table phase');
+assert(method('gpTick').includes("if(S.phase==='table'&&!S.popup&&S.plates?.length&&!S.plates.some(P=>P.pad)){ this.gpFinish(o,S); return; }"),'no lingering popup table phase');
 // 2. walk anim follows real movement (following the hero / leash pull too)
 const cfg=s.match(/const SUPPORT_BOT=true,[^\n]*\n/)[0]+s.match(/const SUPPORT_BOT_FX=\{[\s\S]*?\}\};\n/)[0];
 const K=vm.runInNewContext('const SUPPORT_FIGHT_POW=.4,SUPPORT_FIGHT_EVERY=.5;'+cfg+'class K{'+['supportBotTick','supportBotTarget','supportBotAnim','mainDps'].map(method).join('\n')+'};K',{Math,Infinity});
