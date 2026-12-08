@@ -28,7 +28,7 @@ for (const key of [
 
 // 2) C2_SIDE_MISSIONS includes mirrorPath (home 12) & lastLight (home 14) + drain skill is slowing splash
 assert(src.includes("{mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff}"), 'mirrorPath in C2_SIDE_MISSIONS');
-assert(src.includes("{mission:'lastLight',home:14,key:'cs105_lantern_obj',icon:'🏮',color:0xffb347}"), 'lastLight in C2_SIDE_MISSIONS');
+assert(src.includes("{mission:'defendNectar',home:14,key:'objective_nectar_flower',icon:'🌸',color:0xff8fb0}")&&!src.includes("{mission:'lastLight',home:14"), 'v8.3.130 C3-5 side mission: Defend Nectar replaces Last Light');
 assert(src.includes("skill:'slowing splash'"), 'G2 drain skill updated to slowing splash');
 assert(!src.includes('Q.pull=1.4'), 'G2 drain pull removed');
 

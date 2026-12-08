@@ -40,7 +40,8 @@ assert.match(hunt,/setRotation\(k\*Math\.PI\*3\)/);
 const load=game.slice(game.indexOf('\n  missionArtKeys('),game.indexOf('\n  artSpr('));
 const missionArtKeys=vm.runInContext('({'+load+'}).missionArtKeys',ctx);
 for (const [home,keys] of [[0,['hh85_beam']],[1,['hm_splinter']],[2,['gp_pot']],[4,['gg_oven']],
-  [12,['msn71_crystal']],[13,['ult_altar','ult_seed']],[14,['msn71_lantern']]]) {
+  [12,['msn71_crystal']],[13,['ult_altar','ult_seed']]]) {
   for (const key of keys) assert(missionArtKeys.call({},home).includes(key),key);
 }
+assert(!missionArtKeys.call({},14).includes('msn71_lantern'),'v8.3.130 Last Light merged: no lantern art at C3-5');
 console.log('Mission motion 2C: ten eight-frame atlases, original period, confirmed lazy hooks, dynamic Hunt bottle loop');

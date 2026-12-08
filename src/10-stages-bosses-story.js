@@ -177,7 +177,7 @@ const STAGES = [
     waves:7, recommendedPower:19800, miniAt:3, mini:'Vault Keeper', boss:'The Seedwarden', bossHp:24000, bossDmg:138 },
   { name:'Throne of the First Seed', en:'Throne of the First Seed', emoji:'👑', grid:0x160f1f, tint:0xb98cff, chapter:2, chapterStage:5, ready:true,
     lore:'At the First Tree sits the one who wears the Crown — take it off and break the curse',
-    objectives:['hunt','lastLight','capture'],lead:'lastLight',
+    objectives:['hunt','defendNectar','capture'],lead:'defendNectar',   /* v8.3.130 Fun Audit (เจ้าของ): ยุบ Last Light รวมกับ Defend Nectar */
     waves:7, recommendedPower:24500, miniAt:3, mini:'Crown Thorn Knight', boss:'The First Planter', bossHp:30000, bossDmg:150 },
 ];
 /* v7.8.101 บทพูดบอสต่อด่าน (Story เท่านั้น) · v7.9.9 เจ้าของ: สั้น ภาษาง่าย พิมพ์ทีละตัว + พูดวนระหว่างสู้

@@ -2,8 +2,8 @@
 // · final "Grandma's leftovers" course revives up to 3 elites/minibosses killed this stage (6/10 🍲) · wave timer pauses in side missions
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync('game.js','utf8');
 function method(name){const at=s.indexOf('  '+name+'('),tail=s.slice(at+1),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at,at+1+next.index);}
-const CFG='const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},SIDE_PAUSE_TIMER=true;';
-assert(s.includes(CFG)&&s.includes('const GP_FOLLOW=false,'),'config');
+const CFG='const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},SIDE_PAUSE_TIMER=true;';   // v8.3.130 config line gained GP_LEFT_FREE / GP_LEFT_LEAK (see audit-picks-83130 test)
+assert(s.includes('const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},')&&s.includes('const GP_FOLLOW=false,'),'config');
 const K=vm.runInNewContext(CFG+'const TAU=Math.PI*2;class K{'+['gpClamp','gpLeftovers','gpReroll','gpMenu','gpOnKill','sideMissionPaused','killEnemy'].map(method).join('\n')+'};K',{Math,Save:{data:{}}});
 // clamp: player pushed back inside the ring
 { const k=new K(),p={x:1000,y:0,body:{reset(x,y){p.rx=x;}}},S={x:0,y:0,R:300}; k.gpClamp(p,S); assert.equal(Math.round(p.x),282,'kept inside'); assert.equal(Math.round(p.rx),282,'body reset');

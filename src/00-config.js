@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.129';
+const GAME_VERSION = '8.3.130';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -125,7 +125,7 @@ const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;
 /* v8.3.106 เจ้าของ: Ritual (Grandma’s Pot) วงตามผู้เล่น · คอร์สละไม่เกิน 20 วิ · โต๊ะคุณยายเป็น popup แตะซื้อ (หยุดเกม) */
 const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;
 /* v8.3.107 เจ้าของ: วง Ritual กว้าง 300 อยู่กับที่ ออกนอกวงไม่ได้ · Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) · คอร์สสุดท้าย "ของเหลือคุณยาย" ปลุก Elite/Miniboss ที่ฆ่าในด่านนี้ สูงสุด 3 ตัว (6/10 🍲) · เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ */
-const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},SIDE_PAUSE_TIMER=true;
+const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},GP_LEFT_FREE=true,GP_LEFT_LEAK=1,ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=true;   /* v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ 4 ชิ้น (C2+ · ตุ๊กตาโกโก้ C3+) · จานคุณยายใหม่ 6 จาน (มีผลจนจบด่าน) · ของสวมใส่เปิดทันทีตอนเก็บ */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];
 const FIELD_ITEM_DROP={crate:.06,elite:.2,gap:40},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
@@ -177,7 +177,7 @@ const C2_SIDE_MISSIONS=[
   {mission:'creepingRoots',home:7,key:'mo96_roots_flower',icon:'🌱',color:0x8fd06a},
   {mission:'shakeTrees',home:11,key:'msn71_tree',icon:'🌳',color:0xc9e07a},
   {mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff},
-  {mission:'lastLight',home:14,key:'cs105_lantern_obj',icon:'🏮',color:0xffb347}
+  {mission:'defendNectar',home:14,key:'objective_nectar_flower',icon:'🌸',color:0xff8fb0}   /* v8.3.130 แทน Last Light (ยุบรวม) */
 ];
 /* v8.3.12 เจ้าของ: ภารกิจหลัก C1 = สถานการณ์การต่อสู้ทุกเวฟ (เวฟ 1,2,4,5 · เวฟ 3 = มินิบอส) · pattern = รูปแบบศัตรู · goal = เป้าโบนัส EXP
    goal 'leader' = ล้มหัวหน้า · 'pack' = ล้มทั้งกลุ่มภายใน C1_SIT_SEC · 'dodge' = ไม่โดนพื้นอันตรายจนจบ */

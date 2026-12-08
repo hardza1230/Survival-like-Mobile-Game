@@ -69,6 +69,12 @@
 - C ไม่คุ้ม: ไฟล์ซ้ำมีแค่ 0.05 MB · R (Play Asset Delivery) ทำหลัง Closed test → `docs/IDEAS.md`
 - มาตรฐานแพ็กใหม่อยู่ใน `scripts/compress-assets.py` และ wire-art §2b
 
+## รอบ 6 Fun Audit ภารกิจรอง (เจ้าของอนุมัติ 8 ธ.ค. · v8.3.130) — ที่มา `SIDE_MECHANIC_FUN_AUDIT.md`
+| ตัว | อะไร | ผล |
+|---|---|---|
+| E | Last Light (C3-5) กติกาเดียวกับ Defend Nectar (ของเสีย HP ตามมอนใกล้ · ยืนใกล้ = ฟื้น · เสียหมด = ถอยความคืบหน้า) → ยุบ ใช้ Defend Nectar แทน | ภารกิจที่ใช้ 23 → 22 · `MISSION_CUT=['lastLight']` · ไม่แจก/ไม่ roam/ไม่อยู่ Atlas (คืนแต้ม) · โค้ดเก็บไว้ |
+| S | Ultimatum กับ Vault Altar ระบบเดียวกันแต่ UI คนละแบบ → ใช้ popup หยุดเวลาเดียวกัน (`ULT_POPUP`) | ไม่เหยียบแท่นคำสาปผิดตอนหลบมอน |
+
 ## E ที่ยังเหลือ (รอเลือก)
 | # | ระบบ | ข้อเสนอ |
 |---|---|---|
