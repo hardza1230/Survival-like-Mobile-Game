@@ -29,9 +29,9 @@ const WAVE_OBJECTIVES = {
 };
 // Wave 2 is the miniboss. Fixed early missions give new players a reliable learning path on repeat runs.
 const CH1_EARLY_WAVE_PLAN={
-  0:{0:{type:'fill',tip:'Defeat enemies to fill the meter.'},1:{type:'survive',tip:'Keep moving and stay alive until the timer ends.'},3:{type:'hungerHerald',tip:'Hunt the Herald to slam its gates shut.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked enemies.'}},
+  0:{0:{type:'fill',tip:'Defeat enemies to fill the meter.'},1:{type:'survive',tip:'Keep moving and stay alive until the timer ends.'},3:{type:'hungerHerald',tip:'The Herald can’t be hurt — beat the glowing monsters it powers up.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked enemies.'}},
   1:{1:{type:'survive',tip:'Keep moving and watch for pressure attacks.'},3:{type:'hunt',tip:'Follow 🎯 to the marked enemies and defeat them.'},4:{type:'purge',tip:'Stay near the Wisp and keep raiders away from it.'}},
-  2:{1:{type:'capture',tip:'Stand inside the glowing ring to charge the furnace seal.'},3:{type:'purge',tip:'Protect the Wisp as it reaches each cursed core.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
+  2:{1:{type:'capture',tip:'Stay close to the crack — it only crawls while you follow it.'},3:{type:'purge',tip:'Protect the Wisp as it reaches each cursed core.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
 };
 function earlyWaveMission(stage,wave){return CH1_EARLY_WAVE_PLAN[stage]?.[wave]||null;}
 const ULT_CURSES=[{id:'swarm',em:'🐜',name:'Double Swarm',v:.3},{id:'elite',em:'💀',name:'Elite Pack',v:.4},{id:'noheal',em:'🚫',name:'No Hearts',v:.45},{id:'bombs',em:'💣',name:'Ground Bombs',v:.35},{id:'shots',em:'🌀',name:'Bullet Rings',v:.4},{id:'drain',em:'🩸',name:'Sugar Drain',v:.3},{id:'ghosts',em:'👻',name:'Hungry Ghosts',v:.35},{id:'quake',em:'🌋',name:'Quake Lines',v:.4}],ULT_GOALS=['survive','slay','defend','collect'];

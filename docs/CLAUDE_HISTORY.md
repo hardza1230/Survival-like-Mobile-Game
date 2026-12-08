@@ -5662,3 +5662,10 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - **Monster reset (audit 2.2):** reused monsters forget their old side-quest paths and states, so they no longer walk to an old target or flee for no reason. Red dash warning lines no longer stay on screen after a wave is cleared.
 - **Stage loading (audit 1.9):** when two art loads overlap, the loader now returns to its normal speed correctly afterward.
 - Test: `tests/audit-fixes-83126.test.cjs`.
+
+# Delivery: v8.3.127 — Audit picks: release guard, rapid-tap lock, notch-safe screen
+
+- **Release guard (owner pick A · audit 5.1):** the "Release Signed AAB" build now asks for a track: `testing` (Closed test, test ads allowed) or `production`. Every track stops if the app would still load the game from the website (`server.url`), checked both before and after the Android project is built. `production` also stops if test ads are still on (`ADS_TEST=true`) and warns about `BETA_BUILD` and `HEROES_ALL_OPEN`. The store-like APK is checked too.
+- **No double spending from fast taps (owner pick B · audit 4.3):** tapping the same spot again within 0.4 s is ignored, so a fast double tap can no longer buy, upgrade or use an item twice, even when the screen redraws under your finger. Other buttons still respond at once.
+- **Notch-safe screen (owner pick C · audit 4.4):** the game now fits inside the phone’s safe area (camera hole, notch, system bars on Android 15 full-screen), so the top HUD and pause button are not hidden. Phones without a notch look the same as before. Phones with one may show a thin background-coloured strip at the top.
+- Test: `tests/release-polish-83127.test.cjs`.

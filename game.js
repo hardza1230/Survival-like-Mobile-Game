@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.128';
+const GAME_VERSION = '8.3.129';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -331,6 +331,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.129',date:'2026-12-08',title:'Fun Audit fix: honest first-stage mission tips',items:['C1-1 Herald tip now says it can’t be hurt — beat the glowing monsters it powers up','C1-3 Capture tip now describes the Hunger Crack (follow it to make it crawl)']},
   {v:'8.3.128',date:'2026-12-08',title:'Audit picks: smoother stage 3–5 waves, honest C2 notes, less stutter',items:['Stages 3–5: monster HP now climbs every wave instead of peaking at wave 2 (same total).','Less stutter when the screen is full of monsters.']},
   {v:'8.3.127',date:'2026-12-08',title:'Audit picks: release guard, rapid-tap lock, notch-safe screen',items:['Release build stops if it still loads from the web or keeps test ads in Production.','Fast double taps on the same button no longer spend twice.','The game fits inside the phone’s safe area (notch / camera hole).']},
   {v:'8.3.126',date:'2026-12-08',title:'Audit fixes: memory, save backup, auto-pause, enemy reset, loader',items:['Unused music freed from memory on long sessions.','Save backup: a damaged save loads the backup instead of resetting.','Switching apps during a run opens the pause menu.','Reused monsters reset old paths; dash warning lines no longer linger.','Overlapping art loads restore normal loading speed.']},
@@ -10669,9 +10670,9 @@ const WAVE_OBJECTIVES = {
 };
 // Wave 2 is the miniboss. Fixed early missions give new players a reliable learning path on repeat runs.
 const CH1_EARLY_WAVE_PLAN={
-  0:{0:{type:'fill',tip:'Defeat enemies to fill the meter.'},1:{type:'survive',tip:'Keep moving and stay alive until the timer ends.'},3:{type:'hungerHerald',tip:'Hunt the Herald to slam its gates shut.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked enemies.'}},
+  0:{0:{type:'fill',tip:'Defeat enemies to fill the meter.'},1:{type:'survive',tip:'Keep moving and stay alive until the timer ends.'},3:{type:'hungerHerald',tip:'The Herald can’t be hurt — beat the glowing monsters it powers up.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked enemies.'}},
   1:{1:{type:'survive',tip:'Keep moving and watch for pressure attacks.'},3:{type:'hunt',tip:'Follow 🎯 to the marked enemies and defeat them.'},4:{type:'purge',tip:'Stay near the Wisp and keep raiders away from it.'}},
-  2:{1:{type:'capture',tip:'Stand inside the glowing ring to charge the furnace seal.'},3:{type:'purge',tip:'Protect the Wisp as it reaches each cursed core.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
+  2:{1:{type:'capture',tip:'Stay close to the crack — it only crawls while you follow it.'},3:{type:'purge',tip:'Protect the Wisp as it reaches each cursed core.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
 };
 function earlyWaveMission(stage,wave){return CH1_EARLY_WAVE_PLAN[stage]?.[wave]||null;}
 const ULT_CURSES=[{id:'swarm',em:'🐜',name:'Double Swarm',v:.3},{id:'elite',em:'💀',name:'Elite Pack',v:.4},{id:'noheal',em:'🚫',name:'No Hearts',v:.45},{id:'bombs',em:'💣',name:'Ground Bombs',v:.35},{id:'shots',em:'🌀',name:'Bullet Rings',v:.4},{id:'drain',em:'🩸',name:'Sugar Drain',v:.3},{id:'ghosts',em:'👻',name:'Hungry Ghosts',v:.35},{id:'quake',em:'🌋',name:'Quake Lines',v:.4}],ULT_GOALS=['survive','slay','defend','collect'];
