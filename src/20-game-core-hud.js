@@ -4,6 +4,7 @@ class Game extends Phaser.Scene {
   create(){
     this.loopGuard?.();
     this._sesRuneButtons=null;
+    this.bindAutoPause?.();   /* v8.3.126 audit 4.1 */
     try{ makeCodeFx(this); }catch(e){} try{ if(typeof QA!=='undefined'){ QA.button(); QA.flush(); } }catch(e){} try{ if(typeof AdManager!=='undefined')AdManager.init(); }catch(e){} try{ if(!window.__teleSession){ window.__teleSession=1; Tele.ev('session',{native:!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),mem:navigator.deviceMemory||null}); } }catch(e){} try{ if(!window.__swPruned&&ASSET_FILE_VERSIONS&&navigator.serviceWorker?.controller){ window.__swPruned=1; setTimeout(()=>{ try{ navigator.serviceWorker?.controller?.postMessage?.({type:'prune-assets',versions:ASSET_FILE_VERSIONS}); }catch(_){} },6000); } }catch(e){}   /* v8.3.66 ล้างไฟล์ asset hash รุ่นเก่าที่ค้างใน SW cache หลังเปิดเกมนิ่งแล้ว */   /* v8.1.139 ปุ่ม 🐞 + ส่งรายงานที่ค้าง */this._sesRuneUI=null;this._sesRuneLabel=null;this._bossInkActors=null;this._supBusy=false;this._cleanAirPath=null;if(typeof Save!=='undefined')Save._threadMul=1;   // v8.1.23 scene.restart (Back to Hub) เก็บ instance เดิม: ล้างอ้างอิงปุ่ม/บอสของรอบก่อนที่ถูกทำลายแล้ว
     this.renderDPR=RENDER_DPR;
     this.W=this.scale.width/RENDER_DPR; this.H=this.scale.height/RENDER_DPR; // layout เป็น CSS px; canvas เป็น physical px
@@ -97,6 +98,7 @@ class Game extends Phaser.Scene {
     this.buildHUD(); this.buildMenus(); this.showMenu();
     this.time.delayedCall(2500,()=>this.checkApkUpdate?.());   // v6.88 แจ้ง APK เก่า
     this.time.delayedCall(1600,()=>{ try{ if(localStorage.getItem('mochi_lowmem_note')!=='1'||this.state!=='menu')return; localStorage.removeItem('mochi_lowmem_note'); this.menuToast&&this.menuToast('Low-memory mode is on after a graphics crash · change it in Settings › Performance','#ffd166'); }catch(e){} });   // v7.4
+    this.time.delayedCall(2200,()=>{ if(Save._restoredBak&&this.state==='menu'){ Save._restoredBak=false; this.menuToast?.('Your save was damaged — restored the latest backup.','#ffd166'); } });   /* v8.3.126 audit 1.2 */
     this.setupCameras();
     this.setupParticles();
     this.setupInput();
@@ -276,9 +278,9 @@ class Game extends Phaser.Scene {
     for(const k in ASSET_SHEETS){const sh=ASSET_SHEETS[k];if((opts.all||!STAGE_SHEET_KEYS.has(k))&&hit(k,sh.url))add(k,()=>this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame}));}
     if(opts.fx)for(const k in ASSET_FX){const fx=ASSET_FX[k];if(hit(k,fx.url))add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh}));}
     if(!need.length){done();return;}
-    const priorParallel=this.load.maxParallelDownloads;if(opts.strict)this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12;   /* v8.3.125 เจ้าของ: 4 → 12 ไฟล์พร้อมกัน (เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) */
+    if(opts.strict){ if(!this._strictLoads)this._baseParallel=this.load.maxParallelDownloads; this._strictLoads=(this._strictLoads||0)+1; this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12; }   /* v8.3.126 audit 1.6: overlapping strict loads restore the real base value, not each other’s 12 */   /* v8.3.125 เจ้าของ: 4 → 12 ไฟล์พร้อมกัน (เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) */
     let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={};
-    const clean=()=>{ended=true;if(opts.strict)this.load.maxParallelDownloads=priorParallel;this.load.off?.('loaderror',onError);this.load.off?.('fileprogress',onProgress);};
+    let released=false;const clean=()=>{ended=true;if(opts.strict&&!released){released=true;this._strictLoads=Math.max(0,(this._strictLoads||1)-1);if(!this._strictLoads)this.load.maxParallelDownloads=this._baseParallel??32;}this.load.off?.('loaderror',onError);this.load.off?.('fileprogress',onProgress);};
     const fail=reason=>{if(ended)return;const missing=need.filter(k=>!real(k));clean();opts.onError?.(missing,reason);};
     const onError=file=>{if(!opts.strict||!need.includes(file?.key))return;errors[file.key]=(errors[file.key]||0)+1;if(errors[file.key]>=3)fail('request_failed');};
     const onProgress=(file,value)=>{if(opts.strict&&need.includes(file?.key)&&value>0){lastProgress=Date.now();this._stageArtProgressAt=lastProgress;}};

@@ -31,8 +31,11 @@
     if(circle)e.setCircle(circle[0]*ratio,circle[1]*ratio,circle[2]*ratio);
     e.tintColor=null;e.clearTint();this.resetEnemyPresentation(e);return true;
   }
+  /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
+  resetEnemyRuntime(e){ if(!e)return; e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false; }
   stopEnemyPresentation(e){
     this.stopBossInk?.(e);
+    if(e._dashTel){ this.tweens?.killTweensOf?.(e._dashTel); if(e._dashTel.active)e._dashTel.destroy(); e._dashTel=null; }   /* v8.3.126 audit 1.5: wave clear / boss clear left the red dash line in the world */
     if(e._artOv){ if(e._artOv.active)e._artOv.destroy(); e._artOv=null; e.setAlpha?.(1); }
     e._brSp=null; e._missionDeathArt=false;
     e._enemyWeight=null;
@@ -167,6 +170,7 @@
     else { e.setTexture(key,atlasFrame); e.setActive(true).setVisible(true); if(e.body)e.body.enable=true; e.setPosition(x,y); }
     if(!e)return;   // pool Full (600) → ข้ามการเกิด (เวฟคุมด้วยเวลา ไม่นับจำนวน) กัน null crash
     e._mxBorn=this.elapsed||0;e._bestiaryType=this.stageIndex>=10?'c3_'+(({dasher:'fast',siege:'tank'})[type]||(['basic','fast','shooter','bomber','tank'].includes(type)?type:'basic')):null;
+    this.resetEnemyRuntime?.(e);   /* v8.3.126 audit 1.4: pooled sprite must not keep last life’s mission AI */
     this.tagTaroEnemy?.(e);this.clearObjectiveTargetFx(e);e._waveObjectiveTarget=false;
     // สเกลตามด่าน+Wave (ยิ่งลึกยิ่งอึด/ดาเมจสูง)
     const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),storyHp=[1,1.29,1.664,2.147,2.769,3.572,4.608,5.945,7.669,9.893,12.761,16.462,23.047,32.266,45.172],stageCurve=this.recipeMode?stageCurveValue(this.stageIndex,[1,1.42,1.88,2.42,3.05,3.72],1.18):(storyHp[this.stageIndex]??storyHp[14]*Math.pow(1.4,this.stageIndex-14)),waveCurve=([1,1.08,1.17,1.27,1.38][this.waveIndex]||1.38)*(this.stageIndex>=2&&this.stageIndex<=4&&this.waveIndex<=1&&!this.recipeMode?1.35:1),c2Mul=!this.recipeMode?1:this.stageIndex===6?BALANCE.c2Mycelium.hp:this.stageIndex===7?BALANCE.c2Nectar.hp:this.stageIndex===8?BALANCE.c2Seasons.hp:this.stageIndex===9?BALANCE.c2Root.hp:1,s=stageCurve*waveCurve*c2Mul*pg.enemyHp*this.killPowerMul()*this.diffMul().hp*this.newbieEase()/0.9;   // v6.55.26: HP ×1/0.9 ชดเชยดาเมจฐาน 100%   // ฐานแฟร์ (diff 1) + สเกลตามมอนที่ตาย + ระดับความยาก + ผ่อนให้ผู้เล่นใหม่

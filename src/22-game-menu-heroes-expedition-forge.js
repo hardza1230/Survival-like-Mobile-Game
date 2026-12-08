@@ -1605,7 +1605,7 @@
     if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
-  showMenu(){ try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
+  showMenu(){ try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
     this.menuScreen=_title?'title':(window.__pendingMenu||'hub'); window.__pendingMenu=null; if(this.pauseUI)this.pauseUI.setVisible(false); this.buildMenuScreen(); this.hudVisible(false);
     const rp=window.__pendingRun; window.__pendingRun=null; if(rp!=null){ this.time.delayedCall(60,()=>{ if(this.state==='menu')this.startRun(rp); }); return; }   // v7.9.45 Replay ตอนแพ้ = รีสตาร์ทฉากแล้วเริ่มด่านเดิมใหม่ (เดิมเรียก startRun ตรง ๆ ศัตรู/บอสเดิมค้างในสนาม)
     if(this._isStoreApp)this.time?.delayedCall?.(800,()=>this.storeUpdateTick?.());   /* v8.3.14 กลับ Hub = เช็กอัปเดตแอป Store อีกครั้ง */
@@ -1621,12 +1621,22 @@
     if(this.time) this.time.timeScale=s;
     if(this.speedTxt) this.speedTxt.setText('x'+s); }
   togglePause(){ Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.();
-    if(this.state==='play'){ this.state='paused'; this.physics.pause(); this.time.paused=true;   // หยุดนาฬิกาด้วย ไม่งั้น delayedCall (เช่นนับถอยหลังเวฟถัดไป) เดินต่อตอนพัก → เวฟถัดไปหาย
+    if(this.state==='play'){ this.state='paused'; this.physics.pause(); this.time.paused=true; this.pauseWorldTweens();   /* v8.3.126 audit 4.2 */   // หยุดนาฬิกาด้วย ไม่งั้น delayedCall (เช่นนับถอยหลังเวฟถัดไป) เดินต่อตอนพัก → เวฟถัดไปหาย
       if(this.joy){ this.joy.active=false; this.joy.dx=0; this.joy.dy=0; this.joyBase.setVisible(false); this.joyKnob.setVisible(false); }
       this.buildPause(); this.pauseTxt.setText('▶'); this.hudBtnArtSync?.(); Sfx.select();
-    } else if(this.state==='paused'){ this.state='play'; this.physics.resume(); this.time.paused=false;
+    } else if(this.state==='paused'){ this.state='play'; this.physics.resume(); this.time.paused=false; this.resumeWorldTweens();
       if(this.pauseUI)this.pauseUI.setVisible(false); this.pauseTxt.setText('⏸'); this.hudBtnArtSync?.(); Sfx.select(); }
   }
+  /* v8.3.126 audit 4.2: pause only tweens that move physics objects (boss warp, knockback) — the pause menu's own UI tweens keep running */
+  pauseWorldTweens(){ try{ const list=this.tweens?.getTweens?.()||[]; this._pausedTw=list.filter(t=>t&&t.isPlaying?.()&&(t.targets||[]).some(o=>o&&o.body)); this._pausedTw.forEach(t=>t.pause()); }catch(e){ this._pausedTw=null; } }
+  resumeWorldTweens(){ const l=this._pausedTw; this._pausedTw=null; if(l)for(const t of l){ try{ t.resume(); }catch(e){} } }
+  /* v8.3.126 audit 4.1: app hidden / switched away mid-run → open the pause menu so the player is not thrown back into the swarm */
+  autoPauseHidden(){ try{ if(this.state==='play')this.togglePause(); }catch(e){} }
+  bindAutoPause(){ window.__autoPauseScene=this; if(window.__autoPauseHook)return; window.__autoPauseHook=1;
+    const f=()=>{ try{ window.__autoPauseScene?.autoPauseHidden?.(); }catch(e){} };
+    try{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')f(); }); }catch(e){}
+    try{ window.Capacitor?.Plugins?.App?.addListener?.('appStateChange',st=>{ if(st&&!st.isActive)f(); }); }catch(e){}
+    try{ this.game?.events?.on?.('blur',f); this.game?.events?.on?.('hidden',f); }catch(e){} }
   buildPause(){
     const w=this.W,h=this.H;
     if(!this.pauseUI){ this.pauseUI=this.add.container(0,0).setScrollFactor(1).setDepth(90); this.camUI(this.pauseUI); }
@@ -1760,7 +1770,7 @@
   // กด Quit = สรุปด่านทันที (เปิดกล่อง + โชว์ currency) แล้วรีเซ็ตด่านให้สะอาด (แก้บั๊กด่านไม่ reset ตอนออกกลางคัน)
   quitStage(){
     Stats.end(this,this.bossRush?'dead':'quit');
-    this.physics.resume(); this.time.paused=false;
+    this.physics.resume(); this.time.paused=false; this.resumeWorldTweens?.();
     if(this.pauseUI)this.pauseUI.setVisible(false); if(this.pauseTxt)this.pauseTxt.setText('⏸');
     this._bossZoom=1; this.applyMainZoom();
     this.boss=null; this.mode='clear'; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
@@ -1774,7 +1784,7 @@
   }
   exitStage(){this._lootTok=(this._lootTok||0)+1;if(this.recipeMode)this.delveRunFail?.();this._delveRun=null;this._delveShrine=null;if(typeof Save!=='undefined')Save._threadMul=1;   /* v8.3.81 ออกกลางทาง = Streak 0 */
     this.stageMood?.(null);this.clearBossStory?.(); this._rubyEntry?.destroy();this._heroScreen?.kill();if(this._uniqueNotice?.active)this._uniqueNotice.destroy(); Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.(); this.clearDelveMods&&this.clearDelveMods(); this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;  this.cancelBeat(); this.clearBiome&&this.clearBiome(); this.clearDelveBoss&&this.clearDelveBoss(); this.cancelSnipe&&this.cancelSnipe(); this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearSugarCoins(); if(this._speech){this._speech.ev.remove();this._speech.box.destroy();this._speech=null;}
-    this.physics.resume(); this.time.paused=false; this.clearCharSignature(); this.clearBossObjects();   // ปลดหยุดฟิสิกส์+นาฬิกา + ล้าง boss objects ก่อนออก (ไม่งั้นด่านหน้าค้าง)
+    this.physics.resume(); this.time.paused=false; this.resumeWorldTweens?.(); this.clearCharSignature(); this.clearBossObjects();   // ปลดหยุดฟิสิกส์+นาฬิกา + ล้าง boss objects ก่อนออก (ไม่งั้นด่านหน้าค้าง)
     if(this._coachUI){this._coachUI.destroy();this._coachUI=null;} if(this._coachSpot){this._coachSpot.destroy();this._coachSpot=null;} this._coach=null; this._inTutorial=false;
     this._bossZoom=1;this.applyMainZoom();
     if(this.pauseUI)this.pauseUI.setVisible(false); this.pauseTxt.setText('⏸');
@@ -1802,7 +1812,7 @@
     this.load.audio(key,verUrl(ASSET_AUDIO[key])); this.load.once('filecomplete-audio-'+key,()=>{ if(this.state==='menu'&&({patrol:1,kitchen:1,dig:1})[this.menuScreen])this.menuMusic(this.menuScreen); }); this.load.start(); }
   // v6.92 เพลงที่ถอดรหัสแล้วกินแรม ~20MB/เพลง → ลบเพลงด่าน/บอสของด่านอื่นออกจาก cache (ไฟล์ยังอยู่ในเครื่อง โหลดกลับเร็ว)
   evictOtherBgm(keep){ try{ const ks=new Set((keep||[]).filter(Boolean)),cur=Sfx._currentBgmKey,ca=this.cache.audio; const all=ca.entries&&ca.entries.keys?ca.entries.keys():[];
-      for(const k of all){ if(!/^bgm_(?:[smb]\d|stage|boss|ch\d)/.test(k)||ks.has(k)||k===cur)continue; try{ this.sound.removeByKey?.(k); }catch(e){} ca.remove(k); } }catch(e){} }
+      for(const k of [...all]){ if(!k.startsWith('bgm_')||ks.has(k)||k===cur||bootKeepAudio(k))continue; let busy=false; try{ busy=!!this.sound.getAll?.(k)?.some(o=>o.isPlaying); }catch(e){} if(busy)continue; try{ this.sound.removeByKey?.(k); }catch(e){} ca.remove(k); } }catch(e){} }   /* v8.3.126 audit 1.1: whitelist — keep only current + wanted + bgm_main (boss HQ / story / menu tracks used to stay decoded all session) */
   ensureStageAudio(idx,done){
     const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
     this.evictOtherBgm?.([...keys,bgmKeyFor('mini',stage),bgmKeyFor('boss',stage)]);

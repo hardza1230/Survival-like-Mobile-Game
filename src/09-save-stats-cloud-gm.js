@@ -1,7 +1,8 @@
 const Save = {
   _saveDirty:false, _saveTimer:null, _saveBound:false,
   data:{ sugar:0, unlockedStage:0, upgrades:{}, gear:{}, gearLv:{}, ownedGear:[], gearItems:[], equippedGear:{}, gearInventoryCap:100, gearInbox:[], gearAutoDismantle:'off', gearSchemaVersion:0, gearUidSeq:0, character:'momo', chars:[], charProg:{}, rank:0, ascension:0, endlessBest:0, endlessBoard:[], noAds:false, settings:Object.assign({},DEFAULT_SETTINGS) },
-  load(){ this.cancelSave?.(); let gearMigrated=false; try{ const s=localStorage.getItem('mochi_save'); if(s)this.data=Object.assign(this.data,JSON.parse(s)); }catch(e){}
+  load(){ this.cancelSave?.(); let gearMigrated=false; this._restoredBak=false; { let s=null; try{ s=localStorage.getItem('mochi_save'); }catch(e){} let ok=false; if(s){ try{ this.data=Object.assign(this.data,JSON.parse(s)); ok=true; }catch(e){ /* v8.3.126 audit 1.2: corrupt save → keep the raw text and fall back to the rolling backup instead of silently starting over */ try{ if(!localStorage.getItem('mochi_save_corrupt'))localStorage.setItem('mochi_save_corrupt',s); }catch(_){} try{ Tele.ev?.('save_corrupt',{len:s.length}); }catch(_){} } }
+    if(s&&!ok){ try{ const b=localStorage.getItem('mochi_save_bak'); if(b){ this.data=Object.assign(this.data,JSON.parse(b)); this._restoredBak=true; } }catch(e){} } }
     this.data.sugar=clampSugar(this.data.sugar);
     if(!this.data.upgrades)this.data.upgrades={};
     if(!this.data.gear)this.data.gear={};
@@ -69,7 +70,10 @@ const Save = {
   flushSave(){ if(!this._saveDirty&&this._saveTimer==null)return false; this.save(true); return true; },
   save(force){ this.data.sugar=clampSugar(this.data.sugar); this._bindSaveLifecycle?.();
     if(!force&&typeof setTimeout==='function'&&this._inLivePlay?.()){ this._saveDirty=true; if(this._saveTimer==null)this._saveTimer=setTimeout(()=>{ this._saveTimer=null; if(this._saveDirty)this.save(true); },2000); return; }
-    this.cancelSave?.(); this.data.rev=(this.data.rev||0)+1; this.data.savedAt=Date.now(); try{ this.data.lastDev=Tele.id(); }catch(e){} try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} if(typeof Cloud!=='undefined')Cloud.queuePush(this.data); },
+    this.cancelSave?.(); this.data.rev=(this.data.rev||0)+1; this.data.savedAt=Date.now(); try{ this.data.lastDev=Tele.id(); }catch(e){} if(typeof this.writeLocal==='function')this.writeLocal(); else { try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} } if(typeof Cloud!=='undefined')Cloud.queuePush(this.data); },
+  /* v8.3.126 audit 1.2: rolling backup (≤ once a minute) + tell the player once when the phone refuses to store the save */
+  writeLocal(){ let str; try{ str=JSON.stringify(this.data); localStorage.setItem('mochi_save',str); this._writeFail=false; }catch(e){ if(!this._writeFail){ this._writeFail=true; try{ Tele.ev?.('save_write_failed',{len:str?str.length:0,msg:String(e&&e.name||e).slice(0,40)}); }catch(_){} try{ window.__g?.scene?.getScene?.('Game')?.menuToast?.('Could not save progress — free up phone storage.'); }catch(_){} } return false; }
+    const now=Date.now(); if(now-(this._bakAt||0)>=60000){ try{ localStorage.setItem('mochi_save_bak',str); this._bakAt=now; }catch(e){} } return true; },
   unlockCoreCharacters(notify=true){let changed=false;if(!Array.isArray(this.data.chars))this.data.chars=['momo'];
     if(typeof HEROES_ALL_OPEN!=='undefined'&&HEROES_ALL_OPEN){ for(const id of Object.keys(CORE_UNLOCK_STAGE))if(!this.data.chars.includes(id)){ this.data.chars.push(id); changed=true; } return changed; }   /* v8.3.39 เจ้าของ: ปลดทุกตัวตั้งแต่เริ่ม */
     for(const [id,stage] of Object.entries(CORE_UNLOCK_STAGE)){if(((this.data.stageMastery&&this.data.stageMastery[stage])||(this.data.unlockedStage||0)>stage)&&!this.data.chars.includes(id))   /* v8.2.15 เจ้าของ: ถึง C2-1 แล้วยังไม่ได้ Yuzu — เซฟเก่า/เซฟคลาวด์มี unlockedStage แต่ไม่มี stageMastery ของด่านนั้น → ผ่านด่านไปแล้ว (unlockedStage > ด่าน) ก็ปลดฮีโร่ (เดิมมีแค่ Sesame) */{this.data.chars.push(id);changed=true;if(notify)(this.data.charUnlockNew||(this.data.charUnlockNew={}))[id]=true;}}
@@ -341,7 +345,7 @@ const Save = {
   zoneModsUnlocked(){ return false; },   // v6.80 E2: Zone Modifiers removed
   zoneMods(){ return Array.isArray(this.data.zoneMods)?this.data.zoneMods:[]; },
   power(id){ return heroPower(id||this.data.character||'momo',null); },   // v6.55.29: จากสแตตจริง (เดิมแต้มนับเลเวล/ยศ/ไอเทม)
-  reset(){ this.cancelSave?.(); try{ localStorage.removeItem('mochi_save'); }catch(e){}
+  reset(){ this.cancelSave?.(); try{ localStorage.removeItem('mochi_save'); localStorage.removeItem('mochi_save_bak'); }catch(e){}
     this.data={ sugar:0, unlockedStage:0, upgrades:{}, gear:{}, gearLv:{}, ownedGear:[], gearItems:[], equippedGear:{}, gearInventoryCap:100, gearInbox:[], gearAutoDismantle:'off', gearSchemaVersion:0, gearUidSeq:0, character:'momo', chars:[], charProg:{}, rank:0, ascension:0, endlessBest:0, endlessBoard:[], bestiary:{}, stageMastery:{}, achievements:{}, daily:{claimDay:'',streak:0,challengeDay:'',challengeDone:false}, tutorialDone:false, settings:Object.assign({},DEFAULT_SETTINGS) }; this.load(); },
   // ---- Bestiary (Monster Card) ----
   kills(type){ return (this.data.bestiary&&this.data.bestiary[type])||0; },
