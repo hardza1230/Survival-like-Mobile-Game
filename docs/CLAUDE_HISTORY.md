@@ -5623,3 +5623,10 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - `tickV83Mission` runs only in `play`, so a main-style side mission cannot expire in the same frame a popup opens.
 - QA bots: close Grandma’s Oven with Later (`_ovenLater` hook) and tap a curse card in Vault Altar/Trial. These were false "stuck" reports.
 - Test: `popup-state-83121`.
+
+# Delivery: v8.3.122 — Perf audit: endless animations no longer pile up
+
+- **Perf audit (owner asked):** CPU profile plus memory and tween counts across 3 back-to-back C2-5 runs.
+- **Leak fixed:** looping tweens (`repeat:-1`, 194 in the code) kept running after their object was destroyed. The login-calendar reward icon alone left about 16 per menu visit (49 after 3 runs), all ticking every frame. New `tweenSweep` removes, every 2 s, tweens whose targets are all destroyed game objects. Re-test: the tween count stays flat (~17) instead of growing.
+- JS game logic is a small share of the frame in the profile; most time is rendering.
+- Test: `tween-sweep-83122`.

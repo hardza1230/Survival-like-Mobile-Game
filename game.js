@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.123';
+const GAME_VERSION = '8.3.124';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -330,6 +330,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.124',date:'2026-12-08',title:'Audit fixes: post-boss music, entry sounds on slow loads',items:['Post-boss scenes return to the stage music, not the boss track.','Opening, stage-entry and login sounds load early so their first play is not silent.']},
   {v:'8.3.123',date:'2026-12-08',title:'First 30 minutes: calmer banners, later first side mission',items:['Codex Rank and Daily Quest banners wait until those systems open.','Boss and miniboss move names show once per stage; red warnings stay.','First side mission starts around 20 s instead of 5 s.']},
   {v:'8.3.122',date:'2026-12-08',title:'Perf audit: endless animations no longer pile up',items:['Fixed hidden animations piling up over long sessions.']},
   {v:'8.3.121',date:'2026-12-07',title:'Stall audit: Grandma’s Table no longer freezes the screen',items:['Fixed a rare freeze after Grandma’s Table where nothing could be tapped.']},
@@ -14823,7 +14824,7 @@ class Game extends Phaser.Scene {
     const live=bgKey==='hub_ui_background'&&this.buildHubScene?.(bg);
     if(bg.type==='Image'&&!live)this.hubTween({targets:bg,scaleX:bg.scaleX*1.012,scaleY:bg.scaleY*1.012,duration:9000,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     const shade=this.add.graphics();for(let i=0;i<24;i++){const y=h*.52+i*h*.48/24;shade.fillStyle(0x140a1e,.03+i*.03).fillRect(0,y,w,h*.48/24+1);}this.menu.add(shade);
-    const logoW=Math.min(w*.86,460),logoH=logoW*310/1200,logoY=h*.62;this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.();
+    const logoW=Math.min(w*.86,460),logoH=logoW*310/1200,logoY=h*.62;this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.(); this.time?.delayedCall?.(600,()=>this.warmEntryAudio?.());
     if(this.textures.exists('hub_ui_logo')){ const logo=this.hubArt('logo',w/2,logoY,logoW,logoH);this.hubTween({targets:logo,y:logoY+3,duration:2600,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.hubEvery?.(5000,1500,()=>this.hubFlash('vfx_hub_logo_shine',w/2,logoY,logoW,logoH)); }
     else this.menu.add(this.add.text(w/2,logoY,'MOCHI MAYHEM',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(40,w*.1))+'px',color:'#fff0df',stroke:'#5a2440',strokeThickness:6}).setOrigin(.5));
     const ty=Math.min(h*.82,logoY+logoH/2+h*.12);
@@ -17502,7 +17503,8 @@ class Game extends Phaser.Scene {
     let keys=this.mcKeys(sc);const drop=()=>keys.filter(k=>/^(cs_|cs61_|cs106_|vfx_cs61_|sb_|ss_|ssfx_|cf_|cfx_)/.test(k)&&this.textures.exists(k)).forEach(k=>{ if(this.anims.exists(k))this.anims.remove(k); this.textures.remove(k); });
     let to=null; const finish=seen=>{ if(mc.done)return;const owned=!owner||this.bossComicValid(owner);if(!owned)seen=false; mc.done=true; to&&to.remove(false); this.mcClearShot(mc); this._finishStoryCutscene=null; layer.removeAll(true); layer.setVisible(false); if(menuHid&&this.menu)this.menu.setVisible(true);
       const d=Save.data; if(seen){ (d.mcSeen||(d.mcSeen={}))[id]=1; if(id==='s00'||id==='s01'){ d.storyIntroSeen=true; (d.rubyStorybook||(d.rubyStorybook={}))[0]=3; (d.rubyStory||(d.rubyStory={}))[0]=1; } Save.save(); } else (this._mcFail||(this._mcFail={}))[id]=1;
-      this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){if(!prevMusic||!Sfx._playTrack(prevMusic,prevMusic.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
+      this.voiceStop?.(mc);this.storyMusicStop?.();if((Sfx._currentBgmKey||'').startsWith('bgm_a04_bgm_story_')){let pm=prevMusic;if(pm&&this.mode==='reward'&&!this.boss&&typeof bgmKeyFor==='function'&&/_boss|^bgm_boss|^bgm_[mb]\d/.test(pm)){pm=bgmKeyFor('stage',(this.stageIndex||0)+1)||pm;Sfx._bgmIntense=false;}   /* v8.3.124 ออดิทเสียง: จบฉากหลังบอส ไม่กลับไปเล่นเพลงสู้บอส → เพลงด่าน */
+      if(!pm||!Sfx._playTrack(pm,pm.startsWith('bgm_boss')?.34:.28))Sfx.playMainBgm();}drop(); if(this._mc===mc)this._mc=null; if(owned){if(this.state==='cinematic')this.state=prev;if(wasPlay)this.physics.resume();done&&done(!!seen);} };
     mc.finish=finish; this._finishStoryCutscene=p=>this.mcTap(mc,p);
     to=this.time.delayedCall(12000,()=>{ if(!mc.ready)finish(false); });
     const go=()=>this.ensureGroup(k=>keys.includes(k),()=>{ if(mc.done){ drop(); return; } if(keys.some(k=>!this.realTex(k))){ if(mc.sc.scrollLayers&&!mc._noLayers){ mc._noLayers=true; drop(); keys=this.mcKeys(mc.sc,{noLayers:true}); go(); return; } if(mc.sc.v61){ const lg=bossMotionScene(Number(String(id).slice(1)),true); if(lg){ drop(); (this._mc61Off||(this._mc61Off={}))[id]=1; mc.sc=lg; keys=this.mcKeys(lg); go(); return; } } finish(false); return; } to.remove(false); mc.ready=true;this.storyMusicPlay?.('bgm_a04_bgm_story_'+mood,()=>this._mc===mc&&!mc.done,.22); if(mc.sc.cineFull&&!mc.red&&this.scrollLayersReady?.(mc.sc))this.cineStory(mc); else if(mc.sc.scroll&&!mc.sc.cineFull&&!mc.red&&(this.scrollLayersReady?.(mc.sc)||this.scrollStoryReady?.(mc.sc)))this.scrollStory(mc); else this.mcTitle(mc); },{all:true,quiet:true,fx:true});   // v8.0.84 ใบ 61 โหลดไม่ได้ → ฉาก 2 ช็อตเดิม
@@ -17711,6 +17713,8 @@ class Game extends Phaser.Scene {
   /* v8.3.61 🐞 เจ้าของ: ไปช่องถัดไปเมื่อเสียงพูดของช่องนี้จบแล้วเท่านั้น (รอสูงสุด 12 วิ) · แตะเองยังข้ามได้ */
   cineNextQuiet(mc,i,t0){ const cs=mc.cineS; if(!cs||cs.done||cs.i!==i)return; const V=typeof VoiceActing!=='undefined'?VoiceActing:null,busy=!!(V&&((V.pending&&V.pending.owner===mc)||(V.active&&V.active.owner===mc&&V.active.sound?.isPlaying))),now=Date.now(); t0=t0||now;
     if(busy&&now-t0<12000){ const e=this.time.delayedCall(200,()=>this.cineNextQuiet(mc,i,t0)); cs.ev.push(e); mc.ev.push(e); return; } if(t0!==now&&!busy){ const e=this.time.delayedCall(450,()=>{ if(cs.i===i)this.cineNext(mc); }); cs.ev.push(e); mc.ev.push(e); return; } this.cineNext(mc); }
+  /* v8.3.124 ออดิทเสียง: เสียงฉากเปิด/ม่านเข้าด่าน/ปฏิทินล็อกอิน (19 ไฟล์ ~200 KB) โหลดล่วงหน้าตอนหน้า title · เดิมโหลดตอนเล่นจริง → เครื่องช้าเงียบ 3–4 วิแรก */
+  warmEntryAudio(){ if(this._entryAudioWarm)return; try{ const ks=Object.keys(ASSET_AUDIO).filter(k=>(/^sfx_a20_|^sfx_a27_cine_/.test(k)||k==='sfx_story_title'||k==='sfx_stage_title'||k==='sfx_login_open')&&!this.cache.audio.exists(k)); this._entryAudioWarm=true; if(!ks.length||!this.load?.audio)return; ks.forEach(k=>this.load.audio(k,verUrl(ASSET_AUDIO[k]))); if(!this.load.isLoading())this.load.start(); }catch(e){} }
   a27Ensure(pre){ try{ const ks=Object.keys(ASSET_AUDIO).filter(k=>k.startsWith(pre)&&!this.cache.audio.exists(k)); if(!ks.length||!this.load?.audio)return; ks.forEach(k=>this.load.audio(k,verUrl(ASSET_AUDIO[k]))); if(!this.load.isLoading())this.load.start(); }catch(e){} }
   cineHoldSnd(cs,on){ try{ if(on){ if(!cs.holdSnd&&this.cache.audio.exists('sfx_a27_cine_hold_loop')){ cs.holdSnd=this.sound.add('sfx_a27_cine_hold_loop',{loop:true,volume:.4*(Sfx.sv??1)}); if(!Sfx.muted)cs.holdSnd.play(); } cs.holdSnd?.setRate?.(.9+.45*(cs.holdK||0)); } else if(cs.holdSnd){ cs.holdSnd.stop(); cs.holdSnd.destroy(); cs.holdSnd=null; } }catch(e){} }
   cineNext(mc){ const cs=mc.cineS; if(!cs||cs.done)return; cs.shownAt=Date.now(); cs.ev.forEach(e=>e.remove(false)); cs.ev=[]; const list=mc.sc.scroll,i=++cs.i; if(i>=list.length){ this.cineEnd(mc,true); return; }
