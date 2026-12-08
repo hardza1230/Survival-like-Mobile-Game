@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **8 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.127** · `game.js` ~29.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.128** · `game.js` ~29.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -50,6 +50,7 @@
 | v8.3.125 | ชนตัวบอส/มินิบอส: `BIG_TOUCH_IFRAME=1.0`, `BIG_TOUCH_PUSH=780` (× dashTime 0.12 ≈ 94 px) ใน `touchEnemy` · `STRICT_LOAD_PARALLEL=12` ใน `ensureGroup` (strict) · ใบ A36 `vo_story_s10_4` |
 | v8.3.126 | Audit top 5: `evictOtherBgm` whitelist + เรียกหลังกลับ hub 1.5 วิ · `Save.writeLocal` (backup `mochi_save_bak` ทุก ≥60 วิ · toast เมื่อ quota เต็ม) + load fallback `mochi_save_corrupt`/backup · `bindAutoPause` (visibilitychange/appStateChange/game hidden+blur → `togglePause`) + `pauseWorldTweens` · `resetEnemyRuntime` ใน `spawnEnemy` + `_dashTel` ใน `stopEnemyPresentation` · ตัวนับ `_strictLoads`/`_baseParallel` ใน `ensureGroup` |
 | v8.3.127 | Audit A+B+C: `check-release-flags.mjs` (release-aab input `track` · server.url ล้มทุก track · production ล้มเมื่อ `ADS_TEST=true`) + store APK guard · `_tapLocked`/`_markTap` ใน `handleTap` (`TAP_LOCK_MS=400`) · `safeInsets()`/`SAFE_INSETS` ใน src/30 + CSS canvas `--sa-*` |
+| v8.3.128 | Audit D1/D2/E: `C1_LATE_WAVE_HP=1.1234` (stage idx 2–4 Story ทุกเวฟ) · คอมเมนต์ BALANCE c2 · Set `BOSS_POSE_FLIP`/`NECTAR_SEEK_ROLES` ใน enemy loop (src/29) |
 | QA & ความลื่น | ปุ่มเร่งความเร็ว x1–x4 ในด่าน = เครื่องมือทดสอบ เห็นเฉพาะ GM (`speedBtnOn` · v8.3.98) · ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · Settings → 🔋 Frame Rate เลือก 30 FPS ประหยัดแบตได้ มีผลทันที (`FPS_CAP_SET` v8.3.97 · เกณฑ์ลดเอฟเฟกต์เทียบเพดาน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
 | เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 (แตะข้ามหน้าได้หลังค้าง 1.2 วิ `CINE_TAP_MIN_MS`) → เลือกฮีโร่แรก (หน้าเผยฮีโร่ใช้อาร์ตการ์ด) → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) + Rewards (Daily Quests · Achievements · ปฏิทินล็อกอิน · v8.3.100 เจ้าของ) · C1-2 Forge/Merge · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
 | Cloud | Cloud Save (Google sign-in · ตรวจเซฟชนกันข้ามเครื่อง) · Ranking ซ่อนไว้รอเซิร์ฟเวอร์ตรวจคะแนน |

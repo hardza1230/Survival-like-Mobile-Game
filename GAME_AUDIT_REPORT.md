@@ -420,4 +420,5 @@
 ## สถานะการแก้ (อัปเดต v8.3.126)
 - ✅ Top 5 แก้แล้วใน v8.3.126: 1.1 (BGM whitelist) · 1.4 (save backup/corrupt fallback/quota toast) · 4.1 (auto-pause + pause tween ฟิสิกส์) · 2.2 (`resetEnemyRuntime` + `_dashTel`) · 1.9 (ตัวนับ strict load)
 - ✅ v8.3.127 (เจ้าของเลือก A+B+C): 5.1 (release guard `check-release-flags.mjs`) · 4.3 (ล็อกกดรัวกลาง 0.4 วิ) · 4.4 (safe-area insets)
+- ✅ v8.3.128 (เจ้าของเลือก): 3.1 ทาง ก (เกลี่ย ×1.1234 ทุกเวฟ) · 3.2 แก้คอมเมนต์ · 2.1 (Set แทน array ทุกเฟรม) · 3.3 รอดูสถิติดาเมจจริงก่อน · 2.4 เลื่อนไปหลัง Closed test
 - ข้อที่เหลือรอเจ้าของเลือก (ดู Top 5 ถัดไปในคำตอบ/`docs/STATUS.md`)

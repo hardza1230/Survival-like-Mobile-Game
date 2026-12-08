@@ -54,7 +54,8 @@ const COLORS = {
 /* ---- BALANCE 2.2: ค่ากลางเดียว ปรับง่ายและกัน power creep ---- */
 const BALANCE = {
   moveSpeed: 166,
-  // C2-2 benchmark เทียบ C2-1: HP ≈×1.35, damage ≈×1.30, speed +8%; cap ฝูงคุมมือถือ
+  // v8.3.128 (audit 3.2 เจ้าของ): c2*.hp/dmg/speed มีผลเฉพาะ recipe/endgame (`recipeMode`) · Story Chapter 2 ใช้ตาราง storyHp/storyDmg ใน src/27 แทน
+  // ส่วน maxLive (เพดานมอนบนจอ คุมมือถือ) มีผลทั้ง Story และ endgame (src/23)
   c2Mycelium:{ hp:1.145, dmg:1.19, speed:1.08, maxLive:104 },
   c2Nectar:{ hp:1.12, dmg:1.08, speed:1.06, maxLive:96 },
   c2Seasons:{ hp:1.14, dmg:1.10, speed:1.07, maxLive:92 },
@@ -75,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.127';
+const GAME_VERSION = '8.3.128';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -330,6 +331,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.128',date:'2026-12-08',title:'Audit picks: smoother stage 3–5 waves, honest C2 notes, less stutter',items:['Stages 3–5: monster HP now climbs every wave instead of peaking at wave 2 (same total).','Less stutter when the screen is full of monsters.']},
   {v:'8.3.127',date:'2026-12-08',title:'Audit picks: release guard, rapid-tap lock, notch-safe screen',items:['Release build stops if it still loads from the web or keeps test ads in Production.','Fast double taps on the same button no longer spend twice.','The game fits inside the phone’s safe area (notch / camera hole).']},
   {v:'8.3.126',date:'2026-12-08',title:'Audit fixes: memory, save backup, auto-pause, enemy reset, loader',items:['Unused music freed from memory on long sessions.','Save backup: a damaged save loads the backup instead of resetting.','Switching apps during a run opens the pause menu.','Reused monsters reset old paths; dash warning lines no longer linger.','Overlapping art loads restore normal loading speed.']},
   {v:'8.3.125',date:'2026-12-08',title:'Owner audit picks: softer boss contact, faster first stage load, Sesame line voiced',items:['Touching a boss or miniboss gives 1 s of safety and pushes you farther away.','Stage artwork loads faster the first time you enter a chapter.','Ruby now voices the last shot of Sesame’s story scene.']},
@@ -8540,6 +8542,8 @@ const HH_MUT={shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'�
 const HH_MUT_CH1=['shell','bloat','split'],HH_MUT_ALL=['shell','frenzy','bloat','split','orbs','leech'],HH_SHELL=3,HH_FRENZY_CD=3,HH_ORB_CD=3.5,HH_BLOAT_R=95,HH_BLOAT_T=800,HH_LEECH_R=170,HH_LEECH_HEAL=.08,HH_MUT_ICONS=12;
 const STRICT_LOAD_PARALLEL=12;   // v8.3.125 เจ้าของ: โหลดอาร์ตด่านแบบ strict พร้อมกันสูงสุด 12 ไฟล์ (เดิม 4)
 const TAP_LOCK_MS=400;   // v8.3.127 เจ้าของ (audit 4.3): แตะซ้ำจุดเดิมภายใน 0.4 วิ = ไม่ทำงานซ้ำ (กันซื้อ/อัปเกรด/ใช้ของ 2 ครั้งจากการกดรัวหรือหน้าเปลี่ยนใต้นิ้ว)
+const C1_LATE_WAVE_HP=1.1234;   // v8.3.128 เจ้าของ (audit 3.1 ทาง ก): ด่าน 3–5 Story เดิมดัน HP มอนเฉพาะเวฟ 1–2 ×1.35 (v6.55.19) → เวฟ 2 หนักสุด เวฟ 3 ตก 20% · เกลี่ยเป็น ×1.1234 ทุกเวฟ = HP รวมทั้งด่านเท่าเดิม (6.63) ไต่ 1.12→1.21→1.31→1.43→1.55
+const BOSS_POSE_FLIP=new Set(['wind','strike','attack']), NECTAR_SEEK_ROLES=new Set(['drone','honeyBomb','dartwing']);   // v8.3.128 (audit 2.1): ลูปมอนทุกเฟรมเคยสร้าง array ใหม่ต่อตัว → ใช้ Set เดียว
 const BIG_TOUCH_IFRAME=1.0,BIG_TOUCH_PUSH=780;   // v8.3.125 เจ้าของ: ชนตัวบอส/มินิบอส อมตะ 1.0 วิ (เดิม 0.48) + ผลักออก ~94 px (เดิม ~31 px) กันติดบอสแล้วตายใน 1.5 วิ
 const RUN_WAIT_MAX=45000;   // v8.2.39 เข้าด่าน: ค้างโดยไม่มีความคืบหน้า 45 วิ → ลองใหม่/กลับเมนู (ไม่บังคับเริ่มด้วยภาพสำรอง)
 const FLAT_EFF={momo:1.0,mint:0.4,cocoa:0.6,taro:1.0,sesame:1.5,yuzu:0.5,berry:1.0}, FLAT_EFF_PATH={sniper:2.5,shotgun:0.6,ricochet:0.8};
@@ -24233,7 +24237,7 @@ class Game extends Phaser.Scene {
     this.resetEnemyRuntime?.(e);   /* v8.3.126 audit 1.4: pooled sprite must not keep last life’s mission AI */
     this.tagTaroEnemy?.(e);this.clearObjectiveTargetFx(e);e._waveObjectiveTarget=false;
     // สเกลตามด่าน+Wave (ยิ่งลึกยิ่งอึด/ดาเมจสูง)
-    const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),storyHp=[1,1.29,1.664,2.147,2.769,3.572,4.608,5.945,7.669,9.893,12.761,16.462,23.047,32.266,45.172],stageCurve=this.recipeMode?stageCurveValue(this.stageIndex,[1,1.42,1.88,2.42,3.05,3.72],1.18):(storyHp[this.stageIndex]??storyHp[14]*Math.pow(1.4,this.stageIndex-14)),waveCurve=([1,1.08,1.17,1.27,1.38][this.waveIndex]||1.38)*(this.stageIndex>=2&&this.stageIndex<=4&&this.waveIndex<=1&&!this.recipeMode?1.35:1),c2Mul=!this.recipeMode?1:this.stageIndex===6?BALANCE.c2Mycelium.hp:this.stageIndex===7?BALANCE.c2Nectar.hp:this.stageIndex===8?BALANCE.c2Seasons.hp:this.stageIndex===9?BALANCE.c2Root.hp:1,s=stageCurve*waveCurve*c2Mul*pg.enemyHp*this.killPowerMul()*this.diffMul().hp*this.newbieEase()/0.9;   // v6.55.26: HP ×1/0.9 ชดเชยดาเมจฐาน 100%   // ฐานแฟร์ (diff 1) + สเกลตามมอนที่ตาย + ระดับความยาก + ผ่อนให้ผู้เล่นใหม่
+    const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),storyHp=[1,1.29,1.664,2.147,2.769,3.572,4.608,5.945,7.669,9.893,12.761,16.462,23.047,32.266,45.172],stageCurve=this.recipeMode?stageCurveValue(this.stageIndex,[1,1.42,1.88,2.42,3.05,3.72],1.18):(storyHp[this.stageIndex]??storyHp[14]*Math.pow(1.4,this.stageIndex-14)),waveCurve=([1,1.08,1.17,1.27,1.38][this.waveIndex]||1.38)*(this.stageIndex>=2&&this.stageIndex<=4&&!this.recipeMode?(typeof C1_LATE_WAVE_HP==='number'?C1_LATE_WAVE_HP:1.1234):1),c2Mul=!this.recipeMode?1:this.stageIndex===6?BALANCE.c2Mycelium.hp:this.stageIndex===7?BALANCE.c2Nectar.hp:this.stageIndex===8?BALANCE.c2Seasons.hp:this.stageIndex===9?BALANCE.c2Root.hp:1,s=stageCurve*waveCurve*c2Mul*pg.enemyHp*this.killPowerMul()*this.diffMul().hp*this.newbieEase()/0.9;   // v6.55.26: HP ×1/0.9 ชดเชยดาเมจฐาน 100%   // ฐานแฟร์ (diff 1) + สเกลตามมอนที่ตาย + ระดับความยาก + ผ่อนให้ผู้เล่นใหม่
     e._timeStop=false; e.shooter=false; e.bomber=false; e.acid=false; e.shootCd=0; e.dasher=false; e.siege=false; e.dashState=null; e.tintColor=null;e.mycoRole=null;e.nectarRole=null;e.seasonRole=null;e.rootRole=null;
     e.bloomStacks=0;e.bloomUntil=0;e.frostbite=this.stageIndex===3;
     let scale=1;
@@ -29073,12 +29077,12 @@ class Game extends Phaser.Scene {
       }
       if(e._decoyT>0)e._decoyT-=dt;
       let tx=e._decoyT>0?e._decoyX:this.player.x,ty=e._decoyT>0?e._decoyY:this.player.y;if(e._fleeing||e._huntFlee){tx=e.x*2-this.player.x;ty=e.y*2-this.player.y;}if(e._wispRaider&&this._wisp&&this._wisp.active){tx=this._wisp.x;ty=this._wisp.y;}if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}
-      if(this.stageIndex===7&&this.waveObjective&&this.waveObjective.type==='defendNectar'&&['drone','honeyBomb','dartwing'].includes(e.nectarRole)&&this._nectarFlowers){let target=null,bd=Infinity;for(const f of this._nectarFlowers){if(!f.alive)continue;const d=this.dist(e.x,e.y,f.x,f.y);if(d<bd){bd=d;target=f;}}if(target){tx=target.x;ty=target.y;}}
+      if(this.stageIndex===7&&this.waveObjective&&this.waveObjective.type==='defendNectar'&&NECTAR_SEEK_ROLES.has(e.nectarRole)&&this._nectarFlowers){let target=null,bd=Infinity;for(const f of this._nectarFlowers){if(!f.alive)continue;const d=this.dist(e.x,e.y,f.x,f.y);if(d<bd){bd=d;target=f;}}if(target){tx=target.x;ty=target.y;}}
       if(this.character==='yuzu'){const friend=this.yuzuTaunt(e);if(friend){tx=friend.x;ty=friend.y;}}
       const spd=e.spd*(this.character==='yuzu'?this.yuzuSlow(e):1)*(this._supMint?this.supMintSlow(e):1);
       const dx=tx-e.x, dy=ty-e.y, ang=Math.atan2(dy,dx), dd=Math.hypot(dx,dy);
       // หันหน้าเข้าหาผู้เล่นเสมอ
-      const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key];e.setFlipX(e._bossInk?.pose&&['wind','strike','attack'].includes(e._bossInk.pose.kind)?e._bossInk.pose.flipX:sheet&&sheet.facingLeft?dx>0:dx<0);
+      const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key];e.setFlipX(e._bossInk?.pose&&BOSS_POSE_FLIP.has(e._bossInk.pose.kind)?e._bossInk.pose.flipX:sheet&&sheet.facingLeft?dx>0:dx<0);
 
       if(e.acid){ e.shootCd-=dt;
         if(dd<430){this.antSpitWindup(e); e.setVelocity(Math.cos(ang)*(dd<210?-spd*0.7:spd*0.18),Math.sin(ang)*(dd<210?-spd*0.7:spd*0.18));

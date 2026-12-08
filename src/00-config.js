@@ -54,7 +54,8 @@ const COLORS = {
 /* ---- BALANCE 2.2: ค่ากลางเดียว ปรับง่ายและกัน power creep ---- */
 const BALANCE = {
   moveSpeed: 166,
-  // C2-2 benchmark เทียบ C2-1: HP ≈×1.35, damage ≈×1.30, speed +8%; cap ฝูงคุมมือถือ
+  // v8.3.128 (audit 3.2 เจ้าของ): c2*.hp/dmg/speed มีผลเฉพาะ recipe/endgame (`recipeMode`) · Story Chapter 2 ใช้ตาราง storyHp/storyDmg ใน src/27 แทน
+  // ส่วน maxLive (เพดานมอนบนจอ คุมมือถือ) มีผลทั้ง Story และ endgame (src/23)
   c2Mycelium:{ hp:1.145, dmg:1.19, speed:1.08, maxLive:104 },
   c2Nectar:{ hp:1.12, dmg:1.08, speed:1.06, maxLive:96 },
   c2Seasons:{ hp:1.14, dmg:1.10, speed:1.07, maxLive:92 },
@@ -75,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.127';
+const GAME_VERSION = '8.3.128';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)

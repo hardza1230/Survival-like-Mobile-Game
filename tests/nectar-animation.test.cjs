@@ -50,4 +50,4 @@ for(const id of ids){const stem='c23_'+id,key=stem+'_animated';assert(stages[7].
  assert.deepEqual(Array.from(clips.get(key+'_death').frames,f=>f.frame),[14,15]);
 }
 console.log('Nectar: eight roles, seven sheets, original combat/colliders/shield aura, both shooters, dash, fallback/freeze/pool reuse and authored defeat passed');
-assert(source.includes("['drone','honeyBomb','dartwing'].includes(e.nectarRole)"));assert(source.includes("e.nectarRole==='choirMoth'"));assert(source.includes("this.stageIndex===7?.74"));
+assert(source.includes("NECTAR_SEEK_ROLES.has(e.nectarRole)")&&source.includes("NECTAR_SEEK_ROLES=new Set(['drone','honeyBomb','dartwing'])"));assert(source.includes("e.nectarRole==='choirMoth'"));assert(source.includes("this.stageIndex===7?.74"));
