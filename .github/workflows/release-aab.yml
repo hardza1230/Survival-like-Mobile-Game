@@ -6,6 +6,12 @@ name: Release Signed AAB
 #   KEYSTORE_BASE64 · KEYSTORE_PASSWORD · KEY_ALIAS · KEY_PASSWORD
 on:
   workflow_dispatch:
+    inputs:
+      track:
+        description: "Play track: testing (Closed test · test ads OK) or production (real ads required)"
+        type: choice
+        options: [testing, production]
+        default: testing
   push:
     tags: [ "v*" ]
 
@@ -42,6 +48,10 @@ jobs:
       - name: Bundle game files in the app (no live server)
         run: node scripts/strip-live-server.mjs
 
+      # v8.3.127 (audit 5.1): stop here if the store build would still load from the web, or a Production build keeps test ads
+      - name: Check release flags
+        run: node scripts/check-release-flags.mjs --track=${{ inputs.track || 'testing' }}
+
       - name: Assemble web assets (www/)
         run: npm run build:www
 
@@ -66,6 +76,9 @@ jobs:
 
       - name: Sync Capacitor
         run: npx cap sync android
+
+      - name: Check packed app config (no server.url inside the app)
+        run: node scripts/check-release-flags.mjs --track=${{ inputs.track || 'testing' }}
 
       - name: Decode release keystore
         env:

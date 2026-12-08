@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **8 ธันวาคม 2026 · โค้ดเกม v8.3.126** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **8 ธันวาคม 2026 · โค้ดเกม v8.3.127** · กำลังเตรียม Closed test บน Google Play (เป้า 13 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -39,6 +39,7 @@
   - **v8.3.122:** ออดิทประสิทธิภาพ: tween วนไม่รู้จบ (194 จุด) ไม่หยุดเมื่อวัตถุถูกลบ → สะสมทำงานทุกเฟรม (เจอไอคอนปฏิทินล็อกอินสะสม ~16 ตัวต่อรอบเมนู) · เพิ่มตัวกวาด `tweenSweep` ทุก 2 วิ เอา tween ที่เป้าหมายถูกลบแล้วออก
   - **v8.3.125:** ตามที่เจ้าของเลือกหลัง audit: ชนตัวบอส/มินิบอสแล้วอมตะ 1.0 วิ (เดิม 0.48) + ผลักออก ~94 px (เดิม ~31 px · มอนธรรมดาเท่าเดิม) · โหลดอาร์ตด่านแบบ strict พร้อมกัน 12 ไฟล์ (เดิม 4 · เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) · เสียง Ruby ช็อต 4 คอมิก Sesame (ใบ A36)
   - **v8.3.126:** แก้บั๊ก 5 ข้อแรกจาก `GAME_AUDIT_REPORT.md`: ล้างเพลงจาก RAM แบบ whitelist (เก็บแค่เพลงปัจจุบัน/ที่ต้องใช้/`bgm_main`) · เซฟสำรอง `mochi_save_bak` (≤1 ครั้ง/นาที) + เซฟเสียใช้ตัวสำรองแทนรีเซ็ต (เก็บตัวเสียไว้ `mochi_save_corrupt`) + เตือนเมื่อเขียนเซฟไม่ได้ · สลับแอป/พับจอระหว่างเล่น = เปิดหน้าพักเอง + หยุด tween ที่ขยับวัตถุฟิสิกส์ตอนพัก · มอนจาก pool ล้างค่าภารกิจเก่า (`resetEnemyRuntime`) + เส้นเตือนพุ่งไม่ค้างหลังล้างเวฟ · โหลดอาร์ตซ้อนกันคืนค่าโหลดพร้อมกันเดิม (32) ถูกต้อง
+  - **v8.3.127:** เจ้าของเลือกจาก Audit (A+B+C): `scripts/check-release-flags.mjs` กันปล่อยผิดค่า — workflow Release AAB มีตัวเลือก track `testing`/`production` · ทุก track ล้มถ้ายังมี `server.url` (ทั้งไฟล์หลักและในแอปหลัง `cap sync`) · production ล้มถ้า `ADS_TEST=true` และเตือน `BETA_BUILD`/`HEROES_ALL_OPEN` · ตัว store APK ก็ตรวจ · ล็อกกดรัวกลางใน `handleTap` (แตะซ้ำจุดเดิมภายใน `TAP_LOCK_MS=400` ms = ไม่ทำงาน · ปุ่มอื่นกดได้ทันที · `z.rapid` ยกเว้น) · ขอบปลอดภัยจอ: `safeInsets()` อ่าน `env(safe-area-inset-*)`/`--safe-area-inset-*` (จำกัด ≤12%) แล้วย่อ canvas เข้าในกรอบ (`--sa-*`) ตรวจซ้ำที่ 0.4/1.2/3 วิ
   - ต้นฉบับแก้ภาพชาวเมืองบทเปิดช่อง 3 [ใบ 109](docs/art_orders/109_SCROLL_STORY_P03_FIX.md) ส่งครบ 2 ภาพ รอแพ็กเข้าเกม
   - **Combat Situations v8.3.83:** ยุบกองประจำด่าน 60 อันเป็นการ์ดละท่า 16 ใบ รวม `SIT_POOL` 46 ใบ (Common 24 · Rare 12 · Epic 5 · Legend 3 · Mythic 2) · ทุกใบสุ่มได้ทุกด่าน (เลิก `minStage` · Root Lure เฉพาะด่านที่มีหิน) · C1 เทียร์ Epic ขึ้นไป ×0.5 · ท่าประจำด่าน (`SIT_STAGE_THEME`) ×2 · C1-1 เวฟแรกล็อก Ambush · Delve Floor 10+ Legend/Mythic ×2
   - **ฉากหลังชนะบอส v8.3.84 (อาร์ตใบ 106 v8.3.87: Fall ไม่มีมงกุฎ + ภาพหน่องอก):** เรียงใหม่ตาม STORY_CANON: Fall 1 ช็อต (หรี่สีชั่วคราว) → อดีต → คำสุดท้าย (บอสสายราก Hunger C1-5/C2-1/C2-5 = "รากเหี่ยว รสไหลกลับ" ไม่ใช่ปลดปล่อย) → 🌱 รสคืนเมล็ดหัวใจ แตกหน่อ · C3-5 เหลือ 2 ช็อตแล้วต่อคอมิกตอนจบ · ใบ 106 ส่งอาร์ตครบ 19 ไฟล์ · รอผูก

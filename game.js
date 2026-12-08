@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.126';
+const GAME_VERSION = '8.3.127';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -330,6 +330,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.127',date:'2026-12-08',title:'Audit picks: release guard, rapid-tap lock, notch-safe screen',items:['Release build stops if it still loads from the web or keeps test ads in Production.','Fast double taps on the same button no longer spend twice.','The game fits inside the phone’s safe area (notch / camera hole).']},
   {v:'8.3.126',date:'2026-12-08',title:'Audit fixes: memory, save backup, auto-pause, enemy reset, loader',items:['Unused music freed from memory on long sessions.','Save backup: a damaged save loads the backup instead of resetting.','Switching apps during a run opens the pause menu.','Reused monsters reset old paths; dash warning lines no longer linger.','Overlapping art loads restore normal loading speed.']},
   {v:'8.3.125',date:'2026-12-08',title:'Owner audit picks: softer boss contact, faster first stage load, Sesame line voiced',items:['Touching a boss or miniboss gives 1 s of safety and pushes you farther away.','Stage artwork loads faster the first time you enter a chapter.','Ruby now voices the last shot of Sesame’s story scene.']},
   {v:'8.3.124',date:'2026-12-08',title:'Audit fixes: post-boss music, entry sounds on slow loads',items:['Post-boss scenes return to the stage music, not the boss track.','Opening, stage-entry and login sounds load early so their first play is not silent.']},
@@ -8538,6 +8539,7 @@ function bannerLine(sub){ const t=String(sub||'').replace(/\s*\([^)]*\)/g,'').re
 const HH_MUT={shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'💨',name:'Frenzy',c:0xff8a5c},bloat:{em:'💥',name:'Bloat',c:0xff5a5a},split:{em:'👯',name:'Split',c:0xffd166},orbs:{em:'🔮',name:'Hex Orbs',c:0xc28bff},leech:{em:'🔗',name:'Leech',c:0x6dffb4}};
 const HH_MUT_CH1=['shell','bloat','split'],HH_MUT_ALL=['shell','frenzy','bloat','split','orbs','leech'],HH_SHELL=3,HH_FRENZY_CD=3,HH_ORB_CD=3.5,HH_BLOAT_R=95,HH_BLOAT_T=800,HH_LEECH_R=170,HH_LEECH_HEAL=.08,HH_MUT_ICONS=12;
 const STRICT_LOAD_PARALLEL=12;   // v8.3.125 เจ้าของ: โหลดอาร์ตด่านแบบ strict พร้อมกันสูงสุด 12 ไฟล์ (เดิม 4)
+const TAP_LOCK_MS=400;   // v8.3.127 เจ้าของ (audit 4.3): แตะซ้ำจุดเดิมภายใน 0.4 วิ = ไม่ทำงานซ้ำ (กันซื้อ/อัปเกรด/ใช้ของ 2 ครั้งจากการกดรัวหรือหน้าเปลี่ยนใต้นิ้ว)
 const BIG_TOUCH_IFRAME=1.0,BIG_TOUCH_PUSH=780;   // v8.3.125 เจ้าของ: ชนตัวบอส/มินิบอส อมตะ 1.0 วิ (เดิม 0.48) + ผลักออก ~94 px (เดิม ~31 px) กันติดบอสแล้วตายใน 1.5 วิ
 const RUN_WAIT_MAX=45000;   // v8.2.39 เข้าด่าน: ค้างโดยไม่มีความคืบหน้า 45 วิ → ลองใหม่/กลับเมนู (ไม่บังคับเริ่มด้วยภาพสำรอง)
 const FLAT_EFF={momo:1.0,mint:0.4,cocoa:0.6,taro:1.0,sesame:1.5,yuzu:0.5,berry:1.0}, FLAT_EFF_PATH={sniper:2.5,shotgun:0.6,ricochet:0.8};
@@ -12843,12 +12845,16 @@ class Game extends Phaser.Scene {
     if(st==='play'||st==='paused'){ this.togglePause(); return true; }
     return true; }
   handleTap(px,py){ if(this._bookSkip&&this.state==='menu'){this._bookSkip();return;} const zs=this.tapZones;let hit=null; const _sc=(this.state==='menu'&&this._mScrollMax>0)?(this._mScroll||0):0; py+=_sc;const feedback=(z,x,y)=>this._tapFeedback({...z,y:z.y-_sc},x,y-_sc);
-    { const bz=zs.find(z=>z.back); if(bz&&px>=bz.x&&px<=bz.x+bz.w&&py>=bz.y&&py<=bz.y+bz.h){ feedback(bz,px,py); (this._pressBounce?this._pressBounce(bz,()=>bz.fn(),'back'):Sfx.uiAction('back',()=>bz.fn())); return; } }   // v6.50.8 Back ชนะเสมอในกรอบขยาย
+    { const bz=zs.find(z=>z.back); if(bz&&px>=bz.x&&px<=bz.x+bz.w&&py>=bz.y&&py<=bz.y+bz.h){ if(this._tapLocked?.(px,py-_sc))return; this._markTap?.(bz,_sc); feedback(bz,px,py); (this._pressBounce?this._pressBounce(bz,()=>bz.fn(),'back'):Sfx.uiAction('back',()=>bz.fn())); return; } }   // v6.50.8 Back ชนะเสมอในกรอบขยาย
     for(let i=zs.length-1;i>=0;i--){ const z=zs[i]; if(px>=z.x&&px<=z.x+z.w&&py>=z.y&&py<=z.y+z.h){hit=z;break;} }
     if(!hit){ let best=1e9; const MIN=44,SLOP=6;
       for(let i=zs.length-1;i>=0;i--){ const z=zs[i]; const ew=Math.max(0,(MIN-z.w)/2)+SLOP,eh=Math.max(0,(MIN-z.h)/2)+SLOP;
         if(px>=z.x-ew&&px<=z.x+z.w+ew&&py>=z.y-eh&&py<=z.y+z.h+eh){ const d=Math.hypot(px-(z.x+z.w/2),py-(z.y+z.h/2)); if(d<best){best=d;hit=z;} } } }
-    if(!hit)return; this._lastTapZ={x:hit.x,y:hit.y,w:hit.w,h:hit.h,screen:this.menuScreen}; feedback(hit,px,py); (this._pressBounce?this._pressBounce(hit,()=>hit.fn(),hit.sound||'click'):Sfx.uiAction(hit.sound||'click',()=>hit.fn())); }
+    if(!hit)return; if(this._tapLocked?.(px,py-_sc))return; this._markTap?.(hit,_sc); this._lastTapZ={x:hit.x,y:hit.y,w:hit.w,h:hit.h,screen:this.menuScreen}; feedback(hit,px,py); (this._pressBounce?this._pressBounce(hit,()=>hit.fn(),hit.sound||'click'):Sfx.uiAction(hit.sound||'click',()=>hit.fn())); }
+  /* v8.3.127 เจ้าของ (audit 4.3): ล็อกกลางกันแตะซ้ำ · จำกรอบปุ่มล่าสุดเป็นพิกัดจอ (หักเลื่อนแล้ว) · แตะใหม่ในกรอบเดิมภายใน TAP_LOCK_MS = ทิ้ง
+     ใช้พิกัด ไม่ใช้ตัวปุ่ม → กันได้ทั้งกดรัวปุ่มเดิม และหน้าวาดใหม่แล้วมีปุ่มอื่น (เช่นยืนยัน/ซื้ออีก) โผล่ใต้นิ้ว · ปุ่มอื่นที่อยู่คนละที่กดได้ทันที · z.rapid = ยกเว้น */
+  _tapLocked(px,py){ const L=this._tapLock; if(!L)return false; const now=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now(); if(now-L.at>=(typeof TAP_LOCK_MS!=='undefined'?TAP_LOCK_MS:400)){ this._tapLock=null; return false; } return px>=L.x-4&&px<=L.x+L.w+4&&py>=L.y-4&&py<=L.y+L.h+4; }
+  _markTap(z,sc=0){ if(!z||z.rapid){ this._tapLock=null; return; } this._tapLock={x:z.x,y:z.y-sc,w:z.w,h:z.h,at:(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now()}; }
   // v7.9.53 เจ้าของ: กดแล้วเด้ง ๆ ให้รู้สึกสนุก · ชิ้นส่วนของปุ่ม (ภาพ/ตัวหนังสือ/กรอบที่อยู่ในกรอบแตะ) ยุบ 0.86 → เด้ง 1.08 แล้วค่อยทำงาน (~130ms) · ไม่มีชิ้นให้เด้ง = ทำทันทีเหมือนเดิม
   /* v8.1.131 เจ้าของ (UI polish): สิ่งที่เพิ่งเปลี่ยนเด้งเรือง · ใช้กรอบปุ่มที่เพิ่งแตะ (handleTap เก็บไว้) วาดหลังหน้าวาดใหม่ */
   menuChanged(col=0xffe08a){ const z=this._lastTapZ; if(!z||!this.time)return; const scr=this.menuScreen; this.time.delayedCall(0,()=>{ if(this.state==='menu'&&this.menuScreen===scr)this.menuPulse(z.x,z.y,z.w,z.h,col); }); }
@@ -29176,8 +29182,20 @@ const DESKTOP_FIT=(()=>{ try{ return !window.Capacitor?.isNativePlatform?.()&&!(
 /* v8.2.1: Google's store crawler opens the web build at 1024×10000 → WebGL framebuffer 'Incomplete Attachment' crash. Cap the backing canvas at 4096 px a side (real phones/tablets are far below this) */
 const MAX_CANVAS_PX=4096;
 function capView(v){ const k=RENDER_BASE_DPR; if(v.h*k>MAX_CANVAS_PX)v.h=Math.floor(MAX_CANVAS_PX/k); if(v.w*k>MAX_CANVAS_PX)v.w=Math.floor(MAX_CANVAS_PX/k); return v; }
+/* v8.3.127 เจ้าของ (audit 4.4): ขอบปลอดภัยของจอ (รอยบาก/กล้องเจาะจอ/แถบระบบบน Android 15 edge-to-edge)
+   อ่าน env(safe-area-inset-*) และตัวแปร --safe-area-inset-* ที่ Capacitor ฉีดให้ ผ่าน div วัด · จำกัดไม่เกิน 12% ของจอ (กันค่าเพี้ยน)
+   canvas ทั้งเกมย่อเข้ามาอยู่ในกรอบปลอดภัย (CSS --sa-*) → HUD/เมนู/ฉากเรื่องไม่โดนบังโดยไม่ต้องแก้ layout ทีละหน้า */
+let _saProbe=null;
+function safeInsets(){ const z={t:0,r:0,b:0,l:0}; try{ const B=document.body; if(!B||!window.getComputedStyle)return z;
+    if(!_saProbe||!_saProbe.isConnected){ const d=document.createElement('div'); d.setAttribute('aria-hidden','true');
+      d.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;'+['top','right','bottom','left'].map(k=>'padding-'+k+':max(env(safe-area-inset-'+k+',0px),var(--safe-area-inset-'+k+',0px))').join(';');
+      B.appendChild(d); _saProbe=d; }
+    const cs=getComputedStyle(_saProbe),W=Math.max(1,window.innerWidth),H=Math.max(2,window.innerHeight),px=(v,lim)=>{ const n=parseFloat(v)||0; return n>0?Math.round(Math.min(n,lim)):0; };
+    return {t:px(cs.paddingTop,H*.12),r:px(cs.paddingRight,W*.12),b:px(cs.paddingBottom,H*.12),l:px(cs.paddingLeft,W*.12)}; }catch(e){ return z; } }
+let SAFE_INSETS={t:0,r:0,b:0,l:0};
 function viewSize(){
-  const width=Math.max(1,window.innerWidth),height=Math.max(2,window.innerHeight);
+  const I=SAFE_INSETS=safeInsets();
+  const width=Math.max(1,window.innerWidth-I.l-I.r),height=Math.max(2,window.innerHeight-I.t-I.b);
   // Wide windows always host a portrait game, including touch and native viewports.
   const fit=width>=height||(DESKTOP_FIT&&width>height*.62);
   const view=capView({w:fit?Math.max(1,Math.round(height*9/16)):width,h:height,fit});
@@ -29189,6 +29207,7 @@ function uiScaleFor(w,h,fit){ if(fit||DESKTOP_FIT)return 1; const s=Math.min(w,h
 function applyCanvasFit(){
   const view=viewSize(),root=document.documentElement;
   root.classList.toggle('portrait-fit',view.fit);
+  try{ const I=SAFE_INSETS,st=root.style; st.setProperty('--sa-t',I.t+'px'); st.setProperty('--sa-r',I.r+'px'); st.setProperty('--sa-b',I.b+'px'); st.setProperty('--sa-l',I.l+'px'); }catch(e){}
   return view;
 }
 const _vs0=applyCanvasFit();
@@ -29245,6 +29264,8 @@ function _scheduleResize(){ clearTimeout(_rzT); _rzT=setTimeout(_applyResize,160
 window.addEventListener('resize', _scheduleResize);
 window.addEventListener('orientationchange', ()=>{ setTimeout(_applyResize,60); setTimeout(_applyResize,300); setTimeout(_applyResize,600); });
 if(window.visualViewport)window.visualViewport.addEventListener('resize',_scheduleResize);
+/* v8.3.127: Capacitor ฉีดค่าขอบปลอดภัยหลังหน้าโหลด และ immersive mode ซ่อนแถบช้ากว่าเปิดแอปเล็กน้อย → ตรวจซ้ำ ถ้าค่าเปลี่ยนค่อยปรับขนาด */
+for(const ms of [400,1200,3000]){ setTimeout(()=>{ const a=SAFE_INSETS,b=safeInsets(); if(a.t!==b.t||a.b!==b.b||a.l!==b.l||a.r!==b.r)_applyResize(); },ms); }
 // v7.9.47 ปุ่มย้อนกลับของมือถือ: APK (Capacitor App plugin) ใช้ backButton · เบราว์เซอร์ใช้ history.pushState + popstate
 (function(){ const scn=()=>{ try{ return window.__g&&window.__g.scene.getScene('Game'); }catch(e){ return null; } };
   const exitApp=()=>{ try{ const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App; if(A&&A.exitApp){A.exitApp();return true;} }catch(e){} return false; };

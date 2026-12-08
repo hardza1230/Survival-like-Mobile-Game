@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.126**. Next release:8.3.127. Fetch the deploy branch before new work.
+Current release: **8.3.127**. Next release:8.3.128. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.126 — Audit fixes: memory, save backup, auto-pause, enemy reset, loader** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.127 — Audit picks: release guard, rapid-tap lock, notch-safe screen** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -63,7 +63,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - **Closed test (เจ้าของเลือก 17 พ.ย.):** 8.2.0 คือแอปแรกที่ส่ง Closed test
   - ใช้ `ADS_TEST=true` + `BETA_BUILD=true` (= ส่งสถิติจบด่าน/เหตุการณ์ · ปุ่ม 🐞 เอาออกแล้ว v8.3.95 `QA_PLAYER_ON=false`) · ขึ้น Production: สถิติเป็นแบบผู้เล่นเปิดเอง
   - ตอนขึ้น Production ให้ตั้ง `ADS_TEST=false`, พิจารณา `BETA_BUILD`, ตั้งข้อความ GDPR ใน AdMob
-- **release AAB ต้องไม่มี `server.url`:** สคริปต์ลบให้เองแล้ว แต่ต้องตรวจว่า release ไม่ชี้ github.io
+- **release AAB ต้องไม่มี `server.url`:** สคริปต์ลบให้เองแล้ว และ `scripts/check-release-flags.mjs` ทำให้ CI ล้มถ้ายังมี (v8.3.127) · ขึ้น Production ให้ Run "Release Signed AAB" เลือก track `production` (ล้มถ้า `ADS_TEST=true`)
 - **GM (รหัส 1234):** เปิดเฉพาะ *.github.io / localhost:port
 - **ภาพ/เสียงสำรอง (fallback):** มีไว้กันพังตอน dev ผ่านเว็บ · แอป Play Store แพ็กไฟล์ในเครื่อง
 - **ยังต้องมี:** เซิร์ฟเวอร์ตรวจใบเสร็จและคะแนน

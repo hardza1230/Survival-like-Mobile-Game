@@ -156,6 +156,9 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Check packed app config (store APK must not load from the web)
+        run: node scripts/check-release-flags.mjs --track=testing
+
       - name: Build store-like APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon

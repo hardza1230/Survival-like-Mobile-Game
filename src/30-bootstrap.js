@@ -10,8 +10,20 @@ const DESKTOP_FIT=(()=>{ try{ return !window.Capacitor?.isNativePlatform?.()&&!(
 /* v8.2.1: Google's store crawler opens the web build at 1024×10000 → WebGL framebuffer 'Incomplete Attachment' crash. Cap the backing canvas at 4096 px a side (real phones/tablets are far below this) */
 const MAX_CANVAS_PX=4096;
 function capView(v){ const k=RENDER_BASE_DPR; if(v.h*k>MAX_CANVAS_PX)v.h=Math.floor(MAX_CANVAS_PX/k); if(v.w*k>MAX_CANVAS_PX)v.w=Math.floor(MAX_CANVAS_PX/k); return v; }
+/* v8.3.127 เจ้าของ (audit 4.4): ขอบปลอดภัยของจอ (รอยบาก/กล้องเจาะจอ/แถบระบบบน Android 15 edge-to-edge)
+   อ่าน env(safe-area-inset-*) และตัวแปร --safe-area-inset-* ที่ Capacitor ฉีดให้ ผ่าน div วัด · จำกัดไม่เกิน 12% ของจอ (กันค่าเพี้ยน)
+   canvas ทั้งเกมย่อเข้ามาอยู่ในกรอบปลอดภัย (CSS --sa-*) → HUD/เมนู/ฉากเรื่องไม่โดนบังโดยไม่ต้องแก้ layout ทีละหน้า */
+let _saProbe=null;
+function safeInsets(){ const z={t:0,r:0,b:0,l:0}; try{ const B=document.body; if(!B||!window.getComputedStyle)return z;
+    if(!_saProbe||!_saProbe.isConnected){ const d=document.createElement('div'); d.setAttribute('aria-hidden','true');
+      d.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;'+['top','right','bottom','left'].map(k=>'padding-'+k+':max(env(safe-area-inset-'+k+',0px),var(--safe-area-inset-'+k+',0px))').join(';');
+      B.appendChild(d); _saProbe=d; }
+    const cs=getComputedStyle(_saProbe),W=Math.max(1,window.innerWidth),H=Math.max(2,window.innerHeight),px=(v,lim)=>{ const n=parseFloat(v)||0; return n>0?Math.round(Math.min(n,lim)):0; };
+    return {t:px(cs.paddingTop,H*.12),r:px(cs.paddingRight,W*.12),b:px(cs.paddingBottom,H*.12),l:px(cs.paddingLeft,W*.12)}; }catch(e){ return z; } }
+let SAFE_INSETS={t:0,r:0,b:0,l:0};
 function viewSize(){
-  const width=Math.max(1,window.innerWidth),height=Math.max(2,window.innerHeight);
+  const I=SAFE_INSETS=safeInsets();
+  const width=Math.max(1,window.innerWidth-I.l-I.r),height=Math.max(2,window.innerHeight-I.t-I.b);
   // Wide windows always host a portrait game, including touch and native viewports.
   const fit=width>=height||(DESKTOP_FIT&&width>height*.62);
   const view=capView({w:fit?Math.max(1,Math.round(height*9/16)):width,h:height,fit});
@@ -23,6 +35,7 @@ function uiScaleFor(w,h,fit){ if(fit||DESKTOP_FIT)return 1; const s=Math.min(w,h
 function applyCanvasFit(){
   const view=viewSize(),root=document.documentElement;
   root.classList.toggle('portrait-fit',view.fit);
+  try{ const I=SAFE_INSETS,st=root.style; st.setProperty('--sa-t',I.t+'px'); st.setProperty('--sa-r',I.r+'px'); st.setProperty('--sa-b',I.b+'px'); st.setProperty('--sa-l',I.l+'px'); }catch(e){}
   return view;
 }
 const _vs0=applyCanvasFit();
@@ -79,6 +92,8 @@ function _scheduleResize(){ clearTimeout(_rzT); _rzT=setTimeout(_applyResize,160
 window.addEventListener('resize', _scheduleResize);
 window.addEventListener('orientationchange', ()=>{ setTimeout(_applyResize,60); setTimeout(_applyResize,300); setTimeout(_applyResize,600); });
 if(window.visualViewport)window.visualViewport.addEventListener('resize',_scheduleResize);
+/* v8.3.127: Capacitor ฉีดค่าขอบปลอดภัยหลังหน้าโหลด และ immersive mode ซ่อนแถบช้ากว่าเปิดแอปเล็กน้อย → ตรวจซ้ำ ถ้าค่าเปลี่ยนค่อยปรับขนาด */
+for(const ms of [400,1200,3000]){ setTimeout(()=>{ const a=SAFE_INSETS,b=safeInsets(); if(a.t!==b.t||a.b!==b.b||a.l!==b.l||a.r!==b.r)_applyResize(); },ms); }
 // v7.9.47 ปุ่มย้อนกลับของมือถือ: APK (Capacitor App plugin) ใช้ backButton · เบราว์เซอร์ใช้ history.pushState + popstate
 (function(){ const scn=()=>{ try{ return window.__g&&window.__g.scene.getScene('Game'); }catch(e){ return null; } };
   const exitApp=()=>{ try{ const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App; if(A&&A.exitApp){A.exitApp();return true;} }catch(e){} return false; };

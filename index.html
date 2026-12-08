@@ -27,12 +27,15 @@
   @font-face{font-family:NunitoUI;src:url('assets/fonts/NunitoUI-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
   html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#241d2e;
     touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none;}
-  canvas{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+  /* v8.3.127 (audit 4.4): --sa-* = safe-area insets measured in src/30 (notch / punch-hole / system bars) · the game canvas sits inside them */
+  canvas{position:fixed!important;top:var(--sa-t,0px)!important;left:var(--sa-l,0px)!important;right:auto!important;bottom:auto!important;
+    width:calc(100% - var(--sa-l,0px) - var(--sa-r,0px))!important;height:calc(100% - var(--sa-t,0px) - var(--sa-b,0px))!important;
     display:block!important;margin:0!important;padding:0!important;touch-action:none;background:#241d2e;
     image-rendering:auto;}
   *{-webkit-tap-highlight-color:transparent;}
   /* The canvas and loader share one portrait frame on wide displays. */
-  .portrait-fit canvas,.portrait-fit #game-loader{left:calc(50% - 28.125vh)!important;right:auto!important;width:56.25vh!important;}
+  .portrait-fit canvas{left:calc(50% - (100vh - var(--sa-t,0px) - var(--sa-b,0px))*.28125)!important;width:calc((100vh - var(--sa-t,0px) - var(--sa-b,0px))*.5625)!important;}
+  .portrait-fit #game-loader{left:calc(50% - 28.125vh)!important;right:auto!important;width:56.25vh!important;}
   .portrait-fit #game-loader .k-stage{width:56.25vh!important;}
   @media (min-aspect-ratio:1/1), (hover:hover) and (pointer:fine) and (min-aspect-ratio:62/100){
     #game-loader{left:calc(50% - 28.125vh)!important;right:auto!important;width:56.25vh!important;}

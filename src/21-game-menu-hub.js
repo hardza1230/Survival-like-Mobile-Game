@@ -39,12 +39,16 @@
     if(st==='play'||st==='paused'){ this.togglePause(); return true; }
     return true; }
   handleTap(px,py){ if(this._bookSkip&&this.state==='menu'){this._bookSkip();return;} const zs=this.tapZones;let hit=null; const _sc=(this.state==='menu'&&this._mScrollMax>0)?(this._mScroll||0):0; py+=_sc;const feedback=(z,x,y)=>this._tapFeedback({...z,y:z.y-_sc},x,y-_sc);
-    { const bz=zs.find(z=>z.back); if(bz&&px>=bz.x&&px<=bz.x+bz.w&&py>=bz.y&&py<=bz.y+bz.h){ feedback(bz,px,py); (this._pressBounce?this._pressBounce(bz,()=>bz.fn(),'back'):Sfx.uiAction('back',()=>bz.fn())); return; } }   // v6.50.8 Back ชนะเสมอในกรอบขยาย
+    { const bz=zs.find(z=>z.back); if(bz&&px>=bz.x&&px<=bz.x+bz.w&&py>=bz.y&&py<=bz.y+bz.h){ if(this._tapLocked?.(px,py-_sc))return; this._markTap?.(bz,_sc); feedback(bz,px,py); (this._pressBounce?this._pressBounce(bz,()=>bz.fn(),'back'):Sfx.uiAction('back',()=>bz.fn())); return; } }   // v6.50.8 Back ชนะเสมอในกรอบขยาย
     for(let i=zs.length-1;i>=0;i--){ const z=zs[i]; if(px>=z.x&&px<=z.x+z.w&&py>=z.y&&py<=z.y+z.h){hit=z;break;} }
     if(!hit){ let best=1e9; const MIN=44,SLOP=6;
       for(let i=zs.length-1;i>=0;i--){ const z=zs[i]; const ew=Math.max(0,(MIN-z.w)/2)+SLOP,eh=Math.max(0,(MIN-z.h)/2)+SLOP;
         if(px>=z.x-ew&&px<=z.x+z.w+ew&&py>=z.y-eh&&py<=z.y+z.h+eh){ const d=Math.hypot(px-(z.x+z.w/2),py-(z.y+z.h/2)); if(d<best){best=d;hit=z;} } } }
-    if(!hit)return; this._lastTapZ={x:hit.x,y:hit.y,w:hit.w,h:hit.h,screen:this.menuScreen}; feedback(hit,px,py); (this._pressBounce?this._pressBounce(hit,()=>hit.fn(),hit.sound||'click'):Sfx.uiAction(hit.sound||'click',()=>hit.fn())); }
+    if(!hit)return; if(this._tapLocked?.(px,py-_sc))return; this._markTap?.(hit,_sc); this._lastTapZ={x:hit.x,y:hit.y,w:hit.w,h:hit.h,screen:this.menuScreen}; feedback(hit,px,py); (this._pressBounce?this._pressBounce(hit,()=>hit.fn(),hit.sound||'click'):Sfx.uiAction(hit.sound||'click',()=>hit.fn())); }
+  /* v8.3.127 เจ้าของ (audit 4.3): ล็อกกลางกันแตะซ้ำ · จำกรอบปุ่มล่าสุดเป็นพิกัดจอ (หักเลื่อนแล้ว) · แตะใหม่ในกรอบเดิมภายใน TAP_LOCK_MS = ทิ้ง
+     ใช้พิกัด ไม่ใช้ตัวปุ่ม → กันได้ทั้งกดรัวปุ่มเดิม และหน้าวาดใหม่แล้วมีปุ่มอื่น (เช่นยืนยัน/ซื้ออีก) โผล่ใต้นิ้ว · ปุ่มอื่นที่อยู่คนละที่กดได้ทันที · z.rapid = ยกเว้น */
+  _tapLocked(px,py){ const L=this._tapLock; if(!L)return false; const now=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now(); if(now-L.at>=(typeof TAP_LOCK_MS!=='undefined'?TAP_LOCK_MS:400)){ this._tapLock=null; return false; } return px>=L.x-4&&px<=L.x+L.w+4&&py>=L.y-4&&py<=L.y+L.h+4; }
+  _markTap(z,sc=0){ if(!z||z.rapid){ this._tapLock=null; return; } this._tapLock={x:z.x,y:z.y-sc,w:z.w,h:z.h,at:(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now()}; }
   // v7.9.53 เจ้าของ: กดแล้วเด้ง ๆ ให้รู้สึกสนุก · ชิ้นส่วนของปุ่ม (ภาพ/ตัวหนังสือ/กรอบที่อยู่ในกรอบแตะ) ยุบ 0.86 → เด้ง 1.08 แล้วค่อยทำงาน (~130ms) · ไม่มีชิ้นให้เด้ง = ทำทันทีเหมือนเดิม
   /* v8.1.131 เจ้าของ (UI polish): สิ่งที่เพิ่งเปลี่ยนเด้งเรือง · ใช้กรอบปุ่มที่เพิ่งแตะ (handleTap เก็บไว้) วาดหลังหน้าวาดใหม่ */
   menuChanged(col=0xffe08a){ const z=this._lastTapZ; if(!z||!this.time)return; const scr=this.menuScreen; this.time.delayedCall(0,()=>{ if(this.state==='menu'&&this.menuScreen===scr)this.menuPulse(z.x,z.y,z.w,z.h,col); }); }

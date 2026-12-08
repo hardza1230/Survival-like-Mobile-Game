@@ -51,6 +51,7 @@ Repository → Settings → Secrets and variables → Actions:
 ## 3. เรียก workflow
 
 - ทดสอบแบบกดเอง: Actions → **Release Signed AAB** → Run workflow → เลือกสาขา `claude/vampire-survival-mobile-game-yo9e8w`
+- **เลือก track (v8.3.127):** `testing` = Closed test (โฆษณาทดสอบได้) · `production` = ขึ้นจริง — CI จะล้มถ้ายัง `ADS_TEST=true` และขึ้นคำเตือนถ้า `BETA_BUILD`/`HEROES_ALL_OPEN` ยังเปิด · ทุก track ล้มถ้าแอปยังมี `server.url` (`scripts/check-release-flags.mjs`)
 - เมื่อต้องการออก release จริง: tag `v*` จาก commit ที่ตรวจแล้ว (tag ควรตรงกับ GAME_VERSION และไม่ซ้ำ tag เดิม)
 - ตรวจ steps จนครบและ workflow สำเร็จ แล้วดาวน์โหลด artifact/ไฟล์แนบ Release ของรันนั้น ไม่ใช้ debug APK แทน AAB
 
