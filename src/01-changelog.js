@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.123',date:'2026-12-08',title:'First 30 minutes: calmer banners, later first side mission',items:['Codex Rank and Daily Quest banners wait until those systems open.','Boss and miniboss move names show once per stage; red warnings stay.','First side mission starts around 20 s instead of 5 s.']},
   {v:'8.3.122',date:'2026-12-08',title:'Perf audit: endless animations no longer pile up',items:['Fixed hidden animations piling up over long sessions.']},
   {v:'8.3.121',date:'2026-12-07',title:'Stall audit: Grandma’s Table no longer freezes the screen',items:['Fixed a rare freeze after Grandma’s Table where nothing could be tapped.']},
   {v:'8.3.120',date:'2026-12-07',title:'Ritual side-mission soft-lock fixed, Support walk animation, current loading tips',items:['Fixed the game getting stuck after Grandma’s Table when the Ritual was a side mission.','Your Support hero now plays its run animation while walking.','Loading tips now match the current game.']},

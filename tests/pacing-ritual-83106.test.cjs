@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync('game.js','utf8');
 function method(name){const at=s.indexOf('  '+name+'('),tail=s.slice(at+1),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at,at+1+next.index);}
 assert(s.includes('const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;'),'60 s waves');
-assert(s.includes('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25;')&&s.includes('const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;'),'config (ring fixed since v8.3.107)');
+assert(s.includes('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;')&&s.includes('const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;'),'config (ring fixed since v8.3.107)');
 // side auto-start: waits SIDE_AUTO_DELAY idle seconds in a wave, moves the object to the player, then starts it
 { const K=vm.runInNewContext('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25;class K{'+method('tickChapterSideObjects')+'};K',{});
   const started=[],d={objects:[{def:{mission:'hunt'},x:900,y:900,visuals:[],done:false},{def:{g2:true},x:0,y:0,visuals:[],done:false}]};

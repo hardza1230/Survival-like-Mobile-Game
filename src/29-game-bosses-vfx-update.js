@@ -523,7 +523,7 @@
       const ring=this.camWorld(this.add.circle(b.x,b.y,R,col,.1).setStrokeStyle(5,col,.9).setDepth(2)),fill=this.camWorld(this.add.circle(b.x,b.y,R,col,.22).setDepth(2).setScale(.05));
       this.tweens.add({targets:fill,scale:1,duration:1400,ease:'Sine.in'}); this.tweens.add({targets:ring,alpha:{from:.5,to:1},duration:180,yoyo:true,repeat:3});
       b._big={t:1.4,stage:'charge',objs:[ring,fill],boss:this._bossEpoch}; b._bigHold=true; b.setVelocity?.(0,0); this.time.delayedCall(3200,()=>{ for(const o of [ring,fill])if(o.active)o.destroy(); });
-      const nm=(STAGES[this.stageIndex]||{}).boss||'The boss'; this.showBanner?.('⚠️ '+nm+' gathers power!','Get out of the red circle!',1300); if(typeof Sfx!=='undefined')Sfx.bossWarn?.(); this.screenShake?.(240,.004); return true; }
+      const nm=(STAGES[this.stageIndex]||{}).boss||'The boss'; this._bnMoveT=this.time?.now??-1; this.showBanner?.('⚠️ '+nm+' gathers power!','Get out of the red circle!',1300); if(typeof Sfx!=='undefined')Sfx.bossWarn?.(); this.screenShake?.(240,.004); return true; }
     B.t-=dt; if(B.objs)for(const o of B.objs)if(o.active)o.setPosition(b.x,b.y);
     if(B.stage==='charge'){ if(B.t>0)return true; const p=this.player,bd=Math.max(12,Math.round((b.dmg||20)*.45));
       for(const o of B.objs||[])if(o.active)o.destroy(); B.objs=null;
@@ -601,6 +601,7 @@
       if(this.stageIndex===0){this.bossPose(b,6,1300);this.spawnBossObject('mound',b.x-230,b.y,16);this.spawnBossObject('mound',b.x+230,b.y,16);} }
     if((b._phaseInvuln||0)>0)return;
     if(b.atkCd>0)return;
+    this._bnMoveT=this.time?.now??-1;   // v8.3.123 FTUE: แบนเนอร์ท่าบอส/มินิที่เรียกในเฟรมนี้ = แบนเนอร์ท่า → ขึ้นครั้งแรกต่อด่านเท่านั้น (showBanner)
     if(b.isMini&&this.stageIndex===9){this.rootKnightAttack(b);return;}
     if(b.isMini&&this.stageIndex===8){this.seasonKeeperAttack(b);return;}
     if(b.isMini&&this.stageIndex===7){this.royalStingerAttack(b);return;}

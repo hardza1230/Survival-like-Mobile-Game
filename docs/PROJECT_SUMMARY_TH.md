@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **8 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.122** · `game.js` ~29.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.123** · `game.js` ~29.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -45,6 +45,7 @@
 | v8.3.119 | ชุดแก้บั๊ก/กันโกง: `Save._threadMul` รีเซ็ตตอนจบรัน (Glass Cannon) · Dango ดาเมจ %HP แบบดิบ (`_rawPctHit`) + `dpsNote` cap ที่เลือดศัตรู · บัพชั่วคราวเก็บ `_tmpCrit`/`_tmpDmg` กันค่าเพดานหาย · จาน `ink` → Crystal Glaze (`glaze`) · popup โต๊ะคุณยายเก็บกวาดตอนรีสตาร์ท |
 | v8.3.120 | `gpPopup` จำว่าเปิดใน stack (`inStack`) → ปิดแล้ว `gpFinish` ผ่าน `stackRun` (ภารกิจรอง Ritual จบ + `stackComplete`) · `gpTick` เฟสโต๊ะแบบ popup ที่ค้าง = จบทันที · `supportBotTick` ตัดสินท่าวิ่งจากระยะที่ขยับจริงต่อเฟรม (>25 px/วิ ค้าง 0.18 วิ) · `LOAD_TIPS` (src/05) = `GameLoader.TIPS` (index.html) |
 | v8.3.121 | ออดิทบั๊กค้าง: `gpTick` กันจบโต๊ะเฉพาะตอน `!S.popup` · `cleanup` ของ `gpPopup` คืน `state` เมื่อป๊อปอัปถูกเก็บจาก `sigClear` · `tickV83Mission` ทำงานเฉพาะ `state==='play'` · `_ovenLater` (hook บอท) · `qa-bots.cjs` กดเตา/การ์ดคำสาป |
+| v8.3.123 | ออดิท FTUE: แบนเนอร์ Codex Rank (src/28 `killEnemy`) และ Daily Quest (src/08 DailyQ) gate ด้วย `featureOpen('bestiary'/'daily')` · `_bnMoveT` ตั้งในเฟรมที่บอส/มินิสั่งท่า (src/29) → `showBanner` (src/25) ข้ามชื่อท่าที่เคยขึ้นแล้วในด่าน (`_bnSeen` รีเซ็ตใน `startStage`) · `SIDE_AUTO_FIRST=20` (src/00) ภารกิจรองเริ่มเองไม่ก่อนวินาทีที่ 20 · ครั้งแรกของด่าน `_v83Run` ข้ามเงื่อนไข `SIDE_AUTO_MIN_LEFT` (`d._autoN`) · เทส `ftue-calm-83123` |
 | v8.3.122 | ออดิทประสิทธิภาพ: `tweenSweep(ms)` (src/29) เรียกทุกเฟรมก่อน early-return ของเมนู · ทุก 2 วิ ลบ tween ที่ target ทุกตัวเป็น GameObject ที่ destroy แล้ว (`scene` ว่าง) · object ธรรมดา/counter ไม่แตะ |
 | QA & ความลื่น | ปุ่มเร่งความเร็ว x1–x4 ในด่าน = เครื่องมือทดสอบ เห็นเฉพาะ GM (`speedBtnOn` · v8.3.98) · ล็อก 60 FPS (`FPS_CAP` ตัวจำกัดเอง กันจอ 90/120Hz ร้อน) · Settings → 🔋 Frame Rate เลือก 30 FPS ประหยัดแบตได้ มีผลทันที (`FPS_CAP_SET` v8.3.97 · เกณฑ์ลดเอฟเฟกต์เทียบเพดาน) · ลดเอฟเฟกต์อัตโนมัติเมื่อ FPS ต่ำ (`PERF`) · เงาของดรอปและเอฟเฟกต์ใช้ pool (v8.3.95) · ปุ่ม 🐞/ส่ง error อัตโนมัติ **เอาออกจากผู้เล่นแล้ว v8.3.95** (`QA_PLAYER_ON=false` เหลือ GM + บอท) · สถิติจบด่าน/เหตุการณ์ (`BETA_BUILD=true` → `run_stats`) เก็บถึงจบ Closed test · บอท QA รันทุกคืน (GitHub Actions) · `bash scripts/ci-checks.sh` · SW ล้างไฟล์ asset hash เก่าอัตโนมัติ · หน่วงการเขียน `Save.save()` เฉพาะขณะต่อสู้แล้วบังคับเขียนทันทีเมื่อพัก/จบด่าน/พับแอป |
 | เส้นทางผู้เล่นใหม่ (v8.3.96) | แตะ title → ฉากเปิด s00 (แตะข้ามหน้าได้หลังค้าง 1.2 วิ `CINE_TAP_MIN_MS`) → เลือกฮีโร่แรก (หน้าเผยฮีโร่ใช้อาร์ตการ์ด) → บทสอน Ruby (หลุดมา Lobby ก่อนจบสอน = พาเข้าบทสอนเอง `newPlayerAutoTutorial`) · ปลดระบบทีละนิด (`FEATURE_OPEN`): C1-1 Bazaar + Equipment (บทสอน Gear) + Rewards (Daily Quests · Achievements · ปฏิทินล็อกอิน · v8.3.100 เจ้าของ) · C1-2 Forge/Merge · C1-3 Activities + News · C1-4 Recipe Book/Skills/Bestiary · C2 Mochi Garden + อีเวนต์ · กด Quit ส่งบริบทหน้าจอไปกับสถิติ (`quitContext`) |
