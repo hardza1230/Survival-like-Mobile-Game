@@ -36,6 +36,7 @@
 | `A30_RUBY_FOG_WEATHER.md` | Ruby พากย์ Clear the Fog แบบสภาพอากาศ (tip + short) | 2 | ✅ ผูกแล้ว v8.3.103 (สร้างผ่าน API) · รอฟังบนมือถือ |
 | `A31_MOMO_SHOT_LEVELUP.md` | Strawberry ยิง 3 + เด้ง 2 · เลเวลอัปแบบน่ารัก 2 (เจ้าของ 5 ธ.ค.) | 7 | ✅ ผูกแล้ว v8.3.102 (สร้างผ่าน API) · รอฟังบนมือถือ |
 | `A32_ELITE_AFFIX_EVENTS.md` | Elite มีคุณสมบัติ 6 (เกิด/Volatile เตือน+ระเบิด/Warden โล่/แอ่งพิษ/Splitter) + Fog Wraith โผล่ + จับโจรทอง | 8 | ✅ ผูกแล้ว v8.3.103 (สร้างผ่าน API) · รอฟังบนมือถือ |
+| `A36_SESAME_COMIC_LINE.md` | Ruby พากย์ช็อต 4 คอมิก Sesame (s10) จาก audit 8 ธ.ค. | 1 | ✅ ผูกแล้ว v8.3.125 (สร้างผ่าน API) · รอ QA มือถือ |
 
 | `A21_COMBAT_ATTACK_IMPACTS.md` | เสียงโจมตีประจำฮีโร่ 45 + เสียงกระทบวัสดุ/คริติคอล 24 · variations | 69 | ✅ ผูกแล้ว v8.2.85 · รอฟังบนมือถือ |
 

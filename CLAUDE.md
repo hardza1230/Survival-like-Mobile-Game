@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.124**. Next release:8.3.125. Fetch the deploy branch before new work.
+Current release: **8.3.125**. Next release:8.3.126. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.124 — Audit fixes: post-boss music, entry sounds on slow loads** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.125 — Owner audit picks: softer boss contact, faster first stage load, Sesame line voiced** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด

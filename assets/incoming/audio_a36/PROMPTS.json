@@ -1,0 +1,11 @@
+[
+ {
+  "key": "vo_story_s10_4",
+  "provider": "ElevenLabs TTS",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Sesame steps free of the glass, ready to weave the elements into spells.",
+   "model_id": "eleven_multilingual_v2"
+  }
+ }
+]

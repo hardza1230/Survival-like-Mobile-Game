@@ -276,7 +276,7 @@ class Game extends Phaser.Scene {
     for(const k in ASSET_SHEETS){const sh=ASSET_SHEETS[k];if((opts.all||!STAGE_SHEET_KEYS.has(k))&&hit(k,sh.url))add(k,()=>this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame}));}
     if(opts.fx)for(const k in ASSET_FX){const fx=ASSET_FX[k];if(hit(k,fx.url))add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh}));}
     if(!need.length){done();return;}
-    const priorParallel=this.load.maxParallelDownloads;if(opts.strict)this.load.maxParallelDownloads=Math.min(priorParallel||4,4);
+    const priorParallel=this.load.maxParallelDownloads;if(opts.strict)this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12;   /* v8.3.125 เจ้าของ: 4 → 12 ไฟล์พร้อมกัน (เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) */
     let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={};
     const clean=()=>{ended=true;if(opts.strict)this.load.maxParallelDownloads=priorParallel;this.load.off?.('loaderror',onError);this.load.off?.('fileprogress',onProgress);};
     const fail=reason=>{if(ended)return;const missing=need.filter(k=>!real(k));clean();opts.onError?.(missing,reason);};
