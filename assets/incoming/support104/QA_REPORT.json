@@ -1,0 +1,964 @@
+{
+  "order": 104,
+  "status": "asset_checks_passed",
+  "file_count": 13,
+  "checks": [
+    {
+      "key": "sup104_cutin_momo",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 75748,
+          "bbox": [
+            8,
+            99,
+            451,
+            377
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_cutin_mint",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 77689,
+          "bbox": [
+            8,
+            59,
+            451,
+            377
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_cutin_cocoa",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 81425,
+          "bbox": [
+            8,
+            86,
+            451,
+            378
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_cutin_taro",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 110007,
+          "bbox": [
+            8,
+            57,
+            451,
+            376
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_cutin_yuzu",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 102852,
+          "bbox": [
+            8,
+            88,
+            450,
+            375
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_cutin_sesame",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 85469,
+          "bbox": [
+            8,
+            97,
+            451,
+            377
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_momo",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 9822,
+          "bbox": [
+            34,
+            27,
+            152,
+            163
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 9151,
+          "bbox": [
+            28,
+            36,
+            151,
+            155
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 9962,
+          "bbox": [
+            29,
+            30,
+            149,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 9945,
+          "bbox": [
+            33,
+            55,
+            155,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 10046,
+          "bbox": [
+            34,
+            41,
+            153,
+            177
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 10042,
+          "bbox": [
+            31,
+            41,
+            154,
+            177
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 10631,
+          "bbox": [
+            28,
+            33,
+            157,
+            176
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 11012,
+          "bbox": [
+            27,
+            33,
+            160,
+            177
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 10170,
+          "bbox": [
+            29,
+            38,
+            156,
+            177
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 9949,
+          "bbox": [
+            29,
+            40,
+            153,
+            177
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 10193,
+          "bbox": [
+            24,
+            41,
+            165,
+            177
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 10039,
+          "bbox": [
+            29,
+            42,
+            156,
+            176
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_mint",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 11730,
+          "bbox": [
+            31,
+            29,
+            162,
+            164
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 10970,
+          "bbox": [
+            30,
+            27,
+            160,
+            155
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 11273,
+          "bbox": [
+            28,
+            29,
+            158,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 11149,
+          "bbox": [
+            32,
+            51,
+            160,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 11619,
+          "bbox": [
+            32,
+            41,
+            162,
+            176
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 11596,
+          "bbox": [
+            32,
+            40,
+            161,
+            176
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 12371,
+          "bbox": [
+            30,
+            35,
+            165,
+            177
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 12809,
+          "bbox": [
+            25,
+            33,
+            168,
+            177
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 12119,
+          "bbox": [
+            31,
+            36,
+            160,
+            177
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 11827,
+          "bbox": [
+            30,
+            38,
+            161,
+            177
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 11618,
+          "bbox": [
+            27,
+            41,
+            169,
+            177
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 11440,
+          "bbox": [
+            27,
+            43,
+            166,
+            177
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_cocoa",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 11382,
+          "bbox": [
+            27,
+            32,
+            160,
+            164
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 11211,
+          "bbox": [
+            29,
+            23,
+            158,
+            155
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 11186,
+          "bbox": [
+            27,
+            26,
+            157,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 10919,
+          "bbox": [
+            29,
+            52,
+            159,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 11495,
+          "bbox": [
+            32,
+            35,
+            157,
+            177
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 11415,
+          "bbox": [
+            31,
+            35,
+            159,
+            177
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 11822,
+          "bbox": [
+            28,
+            33,
+            162,
+            177
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 12038,
+          "bbox": [
+            27,
+            33,
+            164,
+            177
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 11731,
+          "bbox": [
+            28,
+            35,
+            162,
+            177
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 11603,
+          "bbox": [
+            29,
+            35,
+            160,
+            177
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 11770,
+          "bbox": [
+            24,
+            36,
+            168,
+            177
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 11547,
+          "bbox": [
+            29,
+            37,
+            155,
+            177
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_taro",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 9072,
+          "bbox": [
+            39,
+            39,
+            157,
+            164
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 8823,
+          "bbox": [
+            41,
+            34,
+            156,
+            156
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 8841,
+          "bbox": [
+            36,
+            38,
+            155,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 8754,
+          "bbox": [
+            39,
+            62,
+            159,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 9296,
+          "bbox": [
+            45,
+            44,
+            156,
+            177
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 9529,
+          "bbox": [
+            45,
+            41,
+            154,
+            177
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 10149,
+          "bbox": [
+            44,
+            34,
+            159,
+            176
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 10285,
+          "bbox": [
+            42,
+            33,
+            160,
+            176
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 10022,
+          "bbox": [
+            44,
+            36,
+            158,
+            176
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 9509,
+          "bbox": [
+            46,
+            39,
+            153,
+            176
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 9611,
+          "bbox": [
+            37,
+            40,
+            169,
+            176
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 9272,
+          "bbox": [
+            40,
+            40,
+            163,
+            176
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_yuzu",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 9814,
+          "bbox": [
+            37,
+            31,
+            154,
+            164
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 9264,
+          "bbox": [
+            39,
+            28,
+            150,
+            155
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 8981,
+          "bbox": [
+            36,
+            45,
+            151,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 9342,
+          "bbox": [
+            37,
+            48,
+            152,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 9336,
+          "bbox": [
+            37,
+            55,
+            157,
+            177
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 9967,
+          "bbox": [
+            31,
+            43,
+            164,
+            177
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 11235,
+          "bbox": [
+            29,
+            42,
+            168,
+            177
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 12388,
+          "bbox": [
+            28,
+            38,
+            170,
+            177
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 10762,
+          "bbox": [
+            31,
+            39,
+            166,
+            177
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 9508,
+          "bbox": [
+            35,
+            41,
+            161,
+            177
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 10763,
+          "bbox": [
+            27,
+            42,
+            174,
+            176
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 9728,
+          "bbox": [
+            28,
+            44,
+            172,
+            177
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_act_sesame",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 11013,
+          "bbox": [
+            35,
+            39,
+            157,
+            164
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 9958,
+          "bbox": [
+            34,
+            34,
+            156,
+            155
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 10597,
+          "bbox": [
+            30,
+            36,
+            154,
+            168
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 10062,
+          "bbox": [
+            34,
+            68,
+            156,
+            177
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 10563,
+          "bbox": [
+            36,
+            49,
+            155,
+            177
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 10941,
+          "bbox": [
+            35,
+            46,
+            157,
+            177
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 11644,
+          "bbox": [
+            30,
+            44,
+            161,
+            177
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 11851,
+          "bbox": [
+            27,
+            43,
+            162,
+            177
+          ]
+        },
+        {
+          "frame": 8,
+          "visible_pixels": 11464,
+          "bbox": [
+            33,
+            44,
+            159,
+            177
+          ]
+        },
+        {
+          "frame": 9,
+          "visible_pixels": 10991,
+          "bbox": [
+            34,
+            45,
+            156,
+            177
+          ]
+        },
+        {
+          "frame": 10,
+          "visible_pixels": 10986,
+          "bbox": [
+            27,
+            46,
+            172,
+            177
+          ]
+        },
+        {
+          "frame": 11,
+          "visible_pixels": 10742,
+          "bbox": [
+            34,
+            45,
+            158,
+            177
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "key": "sup104_dust",
+      "png32": true,
+      "frameChecks": [
+        {
+          "frame": 0,
+          "visible_pixels": 1526,
+          "bbox": [
+            92,
+            65,
+            160,
+            92
+          ]
+        },
+        {
+          "frame": 1,
+          "visible_pixels": 3366,
+          "bbox": [
+            63,
+            59,
+            185,
+            96
+          ]
+        },
+        {
+          "frame": 2,
+          "visible_pixels": 4928,
+          "bbox": [
+            43,
+            55,
+            203,
+            97
+          ]
+        },
+        {
+          "frame": 3,
+          "visible_pixels": 6169,
+          "bbox": [
+            30,
+            51,
+            216,
+            99
+          ]
+        },
+        {
+          "frame": 4,
+          "visible_pixels": 7067,
+          "bbox": [
+            21,
+            50,
+            225,
+            101
+          ]
+        },
+        {
+          "frame": 5,
+          "visible_pixels": 7504,
+          "bbox": [
+            16,
+            51,
+            231,
+            102
+          ]
+        },
+        {
+          "frame": 6,
+          "visible_pixels": 7195,
+          "bbox": [
+            14,
+            52,
+            235,
+            104
+          ]
+        },
+        {
+          "frame": 7,
+          "visible_pixels": 2175,
+          "bbox": [
+            22,
+            60,
+            222,
+            101
+          ]
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "notes": [
+    "Action sheets contain 12 distinct populated frames. Only the casting segment f4–f9 is intended to loop in the game.",
+    "Production export still requires the project pack step, game integration and mobile QA.",
+    "All 72 action frames visually inspected: right-facing, no floor shadow, separators, labels, or adjacent frame bleed; jump/landing, casting and release are distinguishable.",
+    "Cut-in portraits visually compared to roster references and checked at reduced scale; only the left 45% contains nonzero alpha."
+  ]
+}
