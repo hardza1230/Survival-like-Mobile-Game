@@ -75,7 +75,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.121';
+const GAME_VERSION = '8.3.122';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -330,6 +330,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.122',date:'2026-12-08',title:'Perf audit: endless animations no longer pile up',items:['Fixed hidden animations piling up over long sessions.']},
   {v:'8.3.121',date:'2026-12-07',title:'Stall audit: Grandma’s Table no longer freezes the screen',items:['Fixed a rare freeze after Grandma’s Table where nothing could be tapped.']},
   {v:'8.3.120',date:'2026-12-07',title:'Ritual side-mission soft-lock fixed, Support walk animation, current loading tips',items:['Fixed the game getting stuck after Grandma’s Table when the Ritual was a side mission.','Your Support hero now plays its run animation while walking.','Loading tips now match the current game.']},
   {v:'8.3.119',date:'2026-12-06',title:'Security, Balance & State Fixes',items:['Fixed Delve Glass Cannon +35% Thread bonus leaking into menu claims, salvage and awards after finishing a run','Fixed Dango field bomb multiplying %HP damage by player ATK/crit and inflating Support Hero DPS tracking, and capped DPS tracking against overkill hits','Fixed temporary Support and Wheel buffs permanently reducing capped stats when picking a card mid-buff','Replaced retired Recipe Ink dish on Grandma\'s Table with usable Crystal Glaze and hardened popup cleanup on restart','Prevented Boss of the Week / Pinnacle difficulty from sticking on return to Hub, guarded invalid 0s Boss of the Week times, and prevented Support shots from triggering Yuzu forced crits']},
@@ -28956,11 +28957,16 @@ class Game extends Phaser.Scene {
       this._lowHpOn=false; v.setAlpha(0).setVisible(false);
     }
   }
+  /* v8.3.122 ออดิทประสิทธิภาพ: tween วนไม่รู้จบ (repeat:-1 · 194 จุด) ไม่หยุดเองเมื่อวัตถุถูกลบ → ค้างใน TweenManager ทำงานทุกเฟรมและถือหน่วยความจำ
+     (เจอ l30_reward ของปฏิทินล็อกอิน สะสม ~16 ตัวต่อรอบเมนู) · ทุก 2 วิ เอา tween ที่เป้าหมายทั้งหมดเป็น GameObject ที่ถูก destroy แล้วออก (object ธรรมดา/counter ไม่แตะ) */
+  tweenSweep(ms){ this._twSw=(this._twSw||0)+(ms||0); if(this._twSw<2000)return; this._twSw=0; const T=this.tweens,list=T?.getTweens?.(); if(!list||!list.length)return; let n=0;
+    for(const t of list.slice()){ const tg=t?.targets; if(!tg||!tg.length)continue; let dead=true; for(const o of tg){ if(!o||typeof o!=='object'||!('scene' in o)||o.scene){ dead=false; break; } } if(!dead)continue; try{ if(typeof t.remove==='function')t.remove(); else T.remove?.(t); n++; }catch(e){} }
+    this._twSwept=(this._twSwept||0)+n; }
   update(time,delta){
     if(time>(this._genTexAt||0)){ this._genTexAt=time+1000; this.codeGenericTex?.(); }   /* v8.1.156 */
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
-    this.tickBossInk?.(delta/1000);this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
+    this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
 
