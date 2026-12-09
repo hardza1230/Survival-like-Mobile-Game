@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.135';
+const GAME_VERSION = '8.3.136';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -331,6 +331,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.136',date:'2026-12-09',title:'Cinder Maw furnace king art',items:['Cinder Maw fills more of the battlefield with a heavier furnace silhouette and a sharper animation atlas.']},
   {v:'8.3.135',date:'2026-12-09',title:'Cinder Maw animated sprite sheet',items:['Cinder Maw now moves, winds up, fires, flinches and collapses with its own painted frames.']},
   {v:'8.3.134',date:'2026-12-09',title:'Hunger’s Mouth: Ember Chambers',items:['Story Hunger’s Mouth drops red fragments that fuse into an Event stone.','Face Cinder Maw and cross the middle tunnel when the room vents warn.']},
   {v:'8.3.133',date:'2026-12-09',title:'Hunger Herald Curse Rush pilot',items:['Hunger Herald shows its empowered kill count and timer in a compact side tag.','Watch the arrow, step sideways, and strike after a cursed basic ant rushes past.']},
@@ -3997,7 +3998,7 @@ const BOSS_OUTLINE814_MAP={"vfx_b06_impact":"vfx814_b06_impact","vfx_b06_wave":"
 const BOSS_OUTLINE815_MAP={"vfx_b11_impact":"vfx815_b11_impact","vfx_b11_wave":"vfx815_b11_wave","vfx_b11_lane":"vfx815_b11_lane","vfx_b11_scythe_cut":"vfx815_b11_scythe_cut","vfx_b12_impact":"vfx815_b12_impact","vfx_b12_wave":"vfx815_b12_wave","vfx_b12_lane":"vfx815_b12_lane","vfx_b12_wither_pull":"vfx815_b12_wither_pull","vfx_b13_impact":"vfx815_b13_impact","vfx_b13_wave":"vfx815_b13_wave","vfx_b13_lane":"vfx815_b13_lane","vfx_b13_prism_beam":"vfx815_b13_prism_beam","vfx_b14_impact":"vfx815_b14_impact","vfx_b14_wave":"vfx815_b14_wave","vfx_b14_lane":"vfx815_b14_lane","vfx_b14_vault_ring":"vfx815_b14_vault_ring","vfx_b15_impact":"vfx815_b15_impact","vfx_b15_wave":"vfx815_b15_wave","vfx_b15_lane":"vfx815_b15_lane","vfx_b15_root_cage":"vfx815_b15_root_cage","vfx_bpin_impact":"vfx815_bpin_impact","vfx_bpin_wave":"vfx815_bpin_wave","vfx_bpin_lane":"vfx815_bpin_lane","vfx_bpin_maw":"vfx815_bpin_maw","vfx_b11_harvest_moon":"vfx815_b11_harvest_moon","vfx_b11_stampede_trail":"vfx815_b11_stampede_trail","vfx_b12_nectar_drip":"vfx815_b12_nectar_drip","vfx_b12_empty_heart":"vfx815_b12_empty_heart","vfx_b13_dome_shard":"vfx815_b13_dome_shard","vfx_b14_last_seed":"vfx815_b14_last_seed","vfx_b15_seed_tile":"vfx815_b15_seed_tile","vfx_b15_crown_sweep":"vfx815_b15_crown_sweep","vfx_b15_first_bloom":"vfx815_b15_first_bloom","vfx_bpin_jaw_ring":"vfx815_bpin_jaw_ring","vfx_bpin_tongue":"vfx815_bpin_tongue","vfx_bpin_eclipse":"vfx815_bpin_eclipse"};
 const BOSS_SHOT817_MAP={"bshot_01":"bshot_anim817_01","bshot_02":"bshot_anim817_02","bshot_03":"bshot_anim817_03","bshot_04":"bshot_anim817_04","bshot_05":"bshot_anim817_05","bshot_06":"bshot_anim817_06","bshot_07":"bshot_anim817_07","bshot_08":"bshot_anim817_08","bshot_09":"bshot_anim817_09","bshot_10":"bshot_anim817_10","bshot_11":"bshot_anim817_11","bshot_12":"bshot_anim817_12","bshot_13":"bshot_anim817_13","bshot_14":"bshot_anim817_14","bshot_15":"bshot_anim817_15","bshot_pin":"bshot_anim817_pin"};
 const ASSET_FX = {
-  mouth_red_boss_anim:{url:'assets/art/mouth_red/mouth_red_boss_anim.webp',fw:192,fh:192,frames:16,rate:8,anchor:'center'},
+  mouth_red_boss_anim:{url:'assets/art/mouth_red/mouth_red_boss_anim.webp',fw:256,fh:256,frames:16,rate:8,anchor:'center'},
   /* v8.3.59 ใบ 101/102 VFX ฉากเรื่อง */
   cfx_ember_sparks:{url:'assets/art/cinestory101/cfx_ember_sparks.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_ice_glint:{url:'assets/art/cinestory101/cfx_ice_glint.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_jar_pop:{url:'assets/art/cinestory101/cfx_jar_pop.webp',fw:128,fh:128,frames:8,rate:14,anchor:'center'},cfx_memory_lights:{url:'assets/art/cinestory102/cfx_memory_lights.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_seed_beam:{url:'assets/art/cinestory102/cfx_seed_beam.webp',fw:256,fh:64,frames:10,rate:14,anchor:'center',loop:true},cfx_mirror_shimmer:{url:'assets/art/cinestory102/cfx_mirror_shimmer.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_crown_shatter:{url:'assets/art/cinestory102/cfx_crown_shatter.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center'},
   /* v8.3.50 ใบ 99 VFX สีน้ำบทเปิด (menu-lazy) */ ssfx_curse_mist:{url:'assets/art/scrollstory99/ssfx_curse_mist.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_flavor_stream:{url:'assets/art/scrollstory99/ssfx_flavor_stream.webp',fw:256,fh:128,frames:12,rate:14,anchor:'center',loop:true},ssfx_hunger_smoke:{url:'assets/art/scrollstory99/ssfx_hunger_smoke.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center',loop:true},ssfx_root_creep:{url:'assets/art/scrollstory99/ssfx_root_creep.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},ssfx_seed_bloom:{url:'assets/art/scrollstory99/ssfx_seed_bloom.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_sprout_trail:{url:'assets/art/scrollstory99/ssfx_sprout_trail.webp',fw:128,fh:256,frames:12,rate:14,anchor:'center'},ssfx_bless_glow:{url:'assets/art/scrollstory99/ssfx_bless_glow.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},
@@ -14364,7 +14365,7 @@ class Game extends Phaser.Scene {
     const text=(yy,s,sz,col)=>{const o=this.add.text(x,yy,s,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',wordWrap:{width:cw-26}}).setOrigin(.5,0);this.menu.add(o);return o;};
     this.menu.add(this.add.graphics().fillStyle(0x39212f,1).fillRoundedRect(x-cw/2,y,cw,264,14).lineStyle(2,0xde865f,1).strokeRoundedRect(x-cw/2,y,cw,264,14));
     text(y+14,'RED · EMBER CHAMBERS',17,'#ffdcaa');text(y+43,'Boss: Cinder Maw',15,'#fff0e8');
-    if(!this.evIcon('mouth_red_boss',x,y+103,76))text(y+80,'🔥',28,'#ffd180');
+    if(!this.evIcon('mouth_red_boss',x,y+103,88))text(y+80,'🔥',28,'#ffd180');
     text(y+146,'🔺 '+d.fragments+'/100 red fragments   ·   🪨 '+d.stones+' red stones',12,'#ffcfaf');
     text(y+172,'Alternating vents · cross through the middle',12,'#ffffff');
     text(y+193,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');
@@ -19548,8 +19549,8 @@ class Game extends Phaser.Scene {
     this.hmRedFloor(r);
     r.hasAnim=!!this.realTex?.('mouth_red_boss_anim');
     r.animT=0;r.animFire=0;r.hurtAt=-10;
-    r.visual=this.artSpr?.(r.hasAnim?'mouth_red_boss_anim':'mouth_red_boss',e.x,e.y,156,0,{sig:false,anim:false});
-    if(r.visual){r.visual.setOrigin(.5,.63);e._hideOk=true;e.setAlpha?.(.01);}
+    r.visual=this.artSpr?.(r.hasAnim?'mouth_red_boss_anim':'mouth_red_boss',e.x,e.y,204,0,{sig:false,anim:false});
+    if(r.visual){r.visual.setOrigin(.5,.70);e._hideOk=true;e.setAlpha?.(.01);}
     else {e.setTint?.(0xdb5554);e.tintColor=0xdb5554;e.setScale?.((e.scaleX||1)*1.35);}
     if(entry==='retry')w.retry=0;else if(entry==='stone')w.stones--;
     if(entry!=='practice')Save.save(true);

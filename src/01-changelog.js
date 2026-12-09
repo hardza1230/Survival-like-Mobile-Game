@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.136',date:'2026-12-09',title:'Cinder Maw furnace king art',items:['Cinder Maw fills more of the battlefield with a heavier furnace silhouette and a sharper animation atlas.']},
   {v:'8.3.135',date:'2026-12-09',title:'Cinder Maw animated sprite sheet',items:['Cinder Maw now moves, winds up, fires, flinches and collapses with its own painted frames.']},
   {v:'8.3.134',date:'2026-12-09',title:'Hunger’s Mouth: Ember Chambers',items:['Story Hunger’s Mouth drops red fragments that fuse into an Event stone.','Face Cinder Maw and cross the middle tunnel when the room vents warn.']},
   {v:'8.3.133',date:'2026-12-09',title:'Hunger Herald Curse Rush pilot',items:['Hunger Herald shows its empowered kill count and timer in a compact side tag.','Watch the arrow, step sideways, and strike after a cursed basic ant rushes past.']},

@@ -3,12 +3,13 @@ const root=__dirname+'/../',src=fs.readFileSync(root+'game.js','utf8');
 const names=['hmRedAnimFrame','hmRedAnimTick','hmRedHit','hmRedFinish'];
 const methods=names.map(n=>n+'('+src.split('\n  '+n+'(')[1].split(/\n  (?:[A-Za-z_$][\w$]*\(|\/\*)/)[0]);
 const K=vm.runInNewContext('class K{'+methods.join('\n')+'};K',{Sfx:{clear(){},dead(){}},Save:{save(){}},Stats:{end(){}}});
-test('one 768x768 transparent-grid WebP is configured for 16 192px frames',()=>{
+test('one 1024x1024 transparent-grid WebP is configured for 16 256px frames',()=>{
   const b=fs.readFileSync(root+'assets/art/mouth_red/mouth_red_boss_anim.webp');
   assert.equal(b.subarray(8,16).toString(),'WEBPVP8X');
-  assert.ok(b[20]&0x10,'alpha');assert.equal(b.readUIntLE(24,3)+1,768);assert.equal(b.readUIntLE(27,3)+1,768);
-  assert.ok(b.length<220000);
-  assert.match(src,/mouth_red_boss_anim:\{url:'[^']+',fw:192,fh:192,frames:16/);
+  assert.ok(b[20]&0x10,'alpha');assert.equal(b.readUIntLE(24,3)+1,1024);assert.equal(b.readUIntLE(27,3)+1,1024);
+  assert.ok(b.length<380000);
+  assert.match(src,/mouth_red_boss_anim:\{url:'[^']+',fw:256,fh:256,frames:16/);
+  assert.match(src,/'mouth_red_boss',e\.x,e\.y,204,0/);
   assert.match(src,/if\(this\._mouthRedRequest\)for\(const k of \['mouth_red_boss','mouth_red_vent','mouth_red_boss_anim'\]\)/);
 });
 test('idle, walk, wind up, fire and hit select the right frame ranges',()=>{

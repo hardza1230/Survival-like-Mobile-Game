@@ -1,3 +1,7 @@
+# Current checkpoint — Cinder Maw v8.3.136 furnace king candidate (2026-12-09)
+
+Base 6042971c84646a5e6f5581796ad725c7d70c936e. Art-only revision, same 16 pose slots, larger 256px cells, 204 world presentation width and matched card portrait. Physics, combat and economy unchanged. Mobile QA still pending; no live or Closed Test change.
+
 # Current checkpoint — Cinder Maw v8.3.135 candidate (2026-12-09)
 
 Base 6d588260808e8956c41b82af0d21ea4c4b4409d8. Asset 16 frames at 192px, only in Ember Chambers. Hit and KO are wired; fight timing, rewards, and SFX unchanged. No live release or Closed Test change. Native phone QA still unverified.

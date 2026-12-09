@@ -1535,7 +1535,7 @@
     const text=(yy,s,sz,col)=>{const o=this.add.text(x,yy,s,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',wordWrap:{width:cw-26}}).setOrigin(.5,0);this.menu.add(o);return o;};
     this.menu.add(this.add.graphics().fillStyle(0x39212f,1).fillRoundedRect(x-cw/2,y,cw,264,14).lineStyle(2,0xde865f,1).strokeRoundedRect(x-cw/2,y,cw,264,14));
     text(y+14,'RED · EMBER CHAMBERS',17,'#ffdcaa');text(y+43,'Boss: Cinder Maw',15,'#fff0e8');
-    if(!this.evIcon('mouth_red_boss',x,y+103,76))text(y+80,'🔥',28,'#ffd180');
+    if(!this.evIcon('mouth_red_boss',x,y+103,88))text(y+80,'🔥',28,'#ffd180');
     text(y+146,'🔺 '+d.fragments+'/100 red fragments   ·   🪨 '+d.stones+' red stones',12,'#ffcfaf');
     text(y+172,'Alternating vents · cross through the middle',12,'#ffffff');
     text(y+193,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');

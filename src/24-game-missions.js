@@ -557,8 +557,8 @@
     this.hmRedFloor(r);
     r.hasAnim=!!this.realTex?.('mouth_red_boss_anim');
     r.animT=0;r.animFire=0;r.hurtAt=-10;
-    r.visual=this.artSpr?.(r.hasAnim?'mouth_red_boss_anim':'mouth_red_boss',e.x,e.y,156,0,{sig:false,anim:false});
-    if(r.visual){r.visual.setOrigin(.5,.63);e._hideOk=true;e.setAlpha?.(.01);}
+    r.visual=this.artSpr?.(r.hasAnim?'mouth_red_boss_anim':'mouth_red_boss',e.x,e.y,204,0,{sig:false,anim:false});
+    if(r.visual){r.visual.setOrigin(.5,.70);e._hideOk=true;e.setAlpha?.(.01);}
     else {e.setTint?.(0xdb5554);e.tintColor=0xdb5554;e.setScale?.((e.scaleX||1)*1.35);}
     if(entry==='retry')w.retry=0;else if(entry==='stone')w.stones--;
     if(entry!=='practice')Save.save(true);
