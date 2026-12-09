@@ -5722,3 +5722,26 @@ Owner asked on 9 Dec for the art and audio orders, with the audio made through E
   - All 5 lines checked by STT.
 - **Pipeline:** `scripts/generate-audio-a37.py` (the network proxy injects the key; it is never stored) and `scripts/pack-audio-a37.py`, which only trims, sets gain, fades and makes the loop. All takes are kept in `assets/incoming/audio_a37/takes/`. About 838 KB ships.
 - Test: `tests/hunger-rift-audio-83133.test.cjs`.
+
+# Delivery: v8.3.134 — Hunger Rift art: 4 unique bosses, floors, hazard VFX and stone icons
+
+All 14 files of art order 111 (branch `asset-delivery/art111`) are wired into the Hunger Rift.
+- **Pack:** `scripts/pack-hunger-rift111.py` writes `assets/art/hunger_rift111/`, 14 WebP files, 548 KB. Every file is already ≤ 2× its on-screen size, so nothing was resized. The black-background VFX get luminance alpha.
+- **Loading:**
+  - Boss, floor and hazard VFX are stage-lazy: `gateArtLoad` loads only the chosen colour when the Rift starts and pins those textures so they are still there for the boss.
+  - Icons and the Rift header are menu-lazy: `loadGateArt` runs on the Event and Rift screens.
+- **Boss:** `gateBossSetup` swaps to the `boss_hr_<k>` sheet at ×0.72, with the Delve-style hitbox and no ink system.
+  - `gateArtTick` drives the frames: idle 0/1, enraged 6, a hurt flash on 5 (throttled), defeat 7 on `onBossDown`.
+  - `bossPose` goes through `gateArtPose`: wind-up 2, strike 3, then recover 4.
+  - AI, HP and damage are unchanged.
+- **Run visuals:**
+  - `gateFloor` swaps the floor art in (tile scale 0.8) instead of the tint.
+  - The honey pool is now an image.
+  - Lava, ice shard and root flipbooks play when the warning circle detonates, at 2× the hazard radius.
+- **Menu:**
+  - The Event card shows 4 stone icons with their counts.
+  - Each Rift card has a stone badge.
+  - The Rift header shows on screens 720 px or taller.
+  - The in-run fragment tag stays emoji (it is a text label).
+- **Fallbacks:** without the art, every spot keeps the old visual: tinted boss and floor, circle, warnings, emoji.
+- Test: `tests/hunger-rift111-art.test.cjs`.

@@ -1,0 +1,170 @@
+{
+ "assets/audio/acting/vo_strawberry_unique_shotgun_2.mp3": {
+  "key": "vo_strawberry_unique_shotgun_2",
+  "packed_sha256": "c9bd0d1c8d338297a954ba58054e8b2692e99945a9c88c9176139085333303e9",
+  "replaces_sha256": "ad2b3fba431064cd310c2d40bff73b460c3cdafecb9897fe3b459d5f7149a729",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_strawberry_unique_shotgun_2.mp3"
+ },
+ "assets/audio/acting/vo_strawberry_unique_ricochet_1.mp3": {
+  "key": "vo_strawberry_unique_ricochet_1",
+  "packed_sha256": "66513f0383fdd4c00b80d67509c201ede64bac7f0867715413b06deb210fab4c",
+  "replaces_sha256": "6fc1580672bbabc38309c48d62d0e41512a50af0970fa9be4b52c2193d24b092",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_strawberry_unique_ricochet_1.mp3"
+ },
+ "assets/audio/acting/vo_mint_unique_glacier_1.mp3": {
+  "key": "vo_mint_unique_glacier_1",
+  "packed_sha256": "ebfa0025ba2fa98dd29710eb02c3a3e4029afe97101f5e71474a2a6a5e2a9d30",
+  "replaces_sha256": "3d1c46a8d2e57182ed87408f6ddafbd0c266ad054317b941ecd198e7026c682d",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_mint_unique_glacier_1.mp3"
+ },
+ "assets/audio/acting/vo_mint_unique_pierce_3.mp3": {
+  "key": "vo_mint_unique_pierce_3",
+  "packed_sha256": "9030a26e84aad38dbb3e5d9eee4372920139009389d9514068159e3abab16ef4",
+  "replaces_sha256": "cee6204f8cc0478e961f686018ea591be5fd6b3d810c63e720dc4c307980a861",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_mint_unique_pierce_3.mp3"
+ },
+ "assets/audio/acting/vo_cocoa_unique_brawler_3.mp3": {
+  "key": "vo_cocoa_unique_brawler_3",
+  "packed_sha256": "d9f98fd2cdbd5f9323881529205008aa07564efb6c36433b9eced89ac70a41ef",
+  "replaces_sha256": "f9bbcc169720d3a2d43e9cd31b9f88ca9a9bf12f965ebdcdd262ba759a803d3e",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_cocoa_unique_brawler_3.mp3"
+ },
+ "assets/audio/acting/vo_taro_unique_tempest_1.mp3": {
+  "key": "vo_taro_unique_tempest_1",
+  "packed_sha256": "03a0ce17b20a04aede229f55c0300e263f5ebff8ab4a08257e8a3083b579535c",
+  "replaces_sha256": "fc1da8993e1b35bf2fe85cb263ca48e122b8427ccaeb1140418ec9b9f1a61c00",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_taro_unique_tempest_1.mp3"
+ },
+ "assets/audio/acting/vo_taro_unique_tempest_3.mp3": {
+  "key": "vo_taro_unique_tempest_3",
+  "packed_sha256": "42e372a12d7efda7374a1834dcb6c3b4185c60b2b27f71f1b1caa13a68441462",
+  "replaces_sha256": "c0cad2756552f5bd73acafaf5547590ea926f3150a8a31426cc6a9aea9fc18d3",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_taro_unique_tempest_3.mp3"
+ },
+ "assets/audio/acting/vo_taro_unique_smite_2.mp3": {
+  "key": "vo_taro_unique_smite_2",
+  "packed_sha256": "e3acf10a74de0394bc80cdb38dea10f3f580f889a35db3cb048e07b4be5be89c",
+  "replaces_sha256": "9f603ce77d2ec7c376f470b7823216b944ee1992f3e98873398493e971e920f0",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_taro_unique_smite_2.mp3"
+ },
+ "assets/audio/acting/vo_yuzu_unique_citrusGuardian_2.mp3": {
+  "key": "vo_yuzu_unique_citrusGuardian_2",
+  "packed_sha256": "6c5e052776c968f38117c444ec5a00ceacc55ed283880b413e21af4085f4383f",
+  "replaces_sha256": "1e6c5438012cf9f8929221e79acdb9b9b6793789e577de19ec43124980b0d63f",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_yuzu_unique_citrusGuardian_2.mp3"
+ },
+ "assets/audio/acting/vo_yuzu_unique_citrusGuardian_3.mp3": {
+  "key": "vo_yuzu_unique_citrusGuardian_3",
+  "packed_sha256": "26299b7a3a51b9e959ff927dfcd2373baef5f02267256f5075b9330f5b0f3724",
+  "replaces_sha256": "0a3acfae14f0ab5fc09c2917adace49641e3e9c23af35a4b1cc7c839c8903c64",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_yuzu_unique_citrusGuardian_3.mp3"
+ },
+ "assets/audio/acting/vo_yuzu_unique_zestSwarm_1.mp3": {
+  "key": "vo_yuzu_unique_zestSwarm_1",
+  "packed_sha256": "2ff0827ec12ac842e972accefd98d133c47ae06382e0da93e74d98189b666749",
+  "replaces_sha256": "2a54d26d07f2e1aabbbeb7a0103b16b8eada6e80bcb7e5d2bf7b9a30f8226d07",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_yuzu_unique_zestSwarm_1.mp3"
+ },
+ "assets/audio/acting/vo_pomelo_duo_2.mp3": {
+  "key": "vo_pomelo_duo_2",
+  "packed_sha256": "3bfb845064ab52e847b68a612cfc203e10fa811278c160b306da612aeee4a425",
+  "replaces_sha256": "17eb0c569a41dbb8672f4ffe643ca2200177a56a0f680ad8ff762603c6bc44fb",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_pomelo_duo_2.mp3"
+ },
+ "assets/audio/acting/vo_bloodorange_duo_1.mp3": {
+  "key": "vo_bloodorange_duo_1",
+  "packed_sha256": "a8a9440790df787f4c0549d291792b8aa6e214b3615d94cedf68f6cf1bc0011a",
+  "replaces_sha256": "9ad2d5a4ee48b9df61aaf45d43a6e4b892011669a29d808ac8aca75784a794c9",
+  "replaces_file": "assets/incoming/audio_unique_a08/vo_bloodorange_duo_1.mp3"
+ },
+ "assets/audio/acting/vo_ruby_guide_stars_1.mp3": {
+  "key": "vo_ruby_guide_stars_1",
+  "packed_sha256": "b9190cf928c281fab6d6e75b825268b4571a70a6f1b8c9084b1d6605a44f44ad",
+  "replaces_sha256": "25344fa33aa8dd733436564006c5b1c673d9d82fce64d7a3db2e57a87b040155",
+  "replaces_file": "assets/incoming/audio_a11/voice/vo_ruby_guide_stars_1.mp3"
+ },
+ "assets/audio/acting/vo_ruby_tut_welcome.mp3": {
+  "key": "vo_ruby_tut_welcome",
+  "packed_sha256": "029ffbb152d280bfc3d70de0998d79e42df82a7e403bcf648bd3a28e1efec160",
+  "replaces_sha256": "f4180642aaebe6c92f5e4a1e315cee5c93c07ae58d2eb461b0d77dea738ece5e",
+  "replaces_file": "assets/incoming/audio_a11/voice/vo_ruby_tut_welcome.mp3"
+ },
+ "assets/audio/acting/vo_ruby_react_golden.mp3": {
+  "key": "vo_ruby_react_golden",
+  "packed_sha256": "efeb4629c29dcc84075d97efbef43350da38e7e7f7acee1777d28e590a1be752",
+  "replaces_sha256": "55f646641bbb27ae5ab8ead523dbeceb38fbbcc482cf227a5efa508d1fea30c2",
+  "replaces_file": "assets/incoming/audio_a18/vo_ruby_react_golden.mp3"
+ },
+ "assets/audio/acting/vo_ruby_go_11.mp3": {
+  "key": "vo_ruby_go_11",
+  "packed_sha256": "81a9cfe6fd489273cf390185174383966bbb47ac7d710912fbe92d6db9c9c5d9",
+  "replaces_sha256": "25ee48b84b9438123daf19da9ab69c8e6d7981d1271b29ed5b365c663335b9ff",
+  "replaces_file": "assets/incoming/audio_a20/vo_ruby_go_11.mp3"
+ },
+ "assets/audio/acting/vo_ruby_go_15.mp3": {
+  "key": "vo_ruby_go_15",
+  "packed_sha256": "415d0f29e65810f73899d1e1b2220848b6fb66952d45ea5efbcb9b11e757bd47",
+  "replaces_sha256": "1750ebe93d467c8e5471396eea6860449c5ef42aba3449bfab949cba7f86bbbf",
+  "replaces_file": "assets/incoming/audio_a20/vo_ruby_go_15.mp3"
+ },
+ "assets/audio/acting/vo_ruby_go_again_4.mp3": {
+  "key": "vo_ruby_go_again_4",
+  "packed_sha256": "d9c86abb27a2d0ffad76d65c22981a69d13be9b5f6663aefd1161f428dd3e264",
+  "replaces_sha256": "e69d43a0e48000cdbc2c0ffa69a8ef499c9047e7026aab193d6c5e8671a5ad2c",
+  "replaces_file": "assets/incoming/audio_a20/vo_ruby_go_again_4.mp3"
+ },
+ "assets/audio/acting/vo_ruby_twist_roots.mp3": {
+  "key": "vo_ruby_twist_roots",
+  "packed_sha256": "09dd979ad57942215ade0622e201e2803d00ac030d0f18236f6dbd1701a3617c",
+  "replaces_sha256": "418bcdb5876a381b08fa252868fdff1a909e40e6b06d63f7054adb6634521e02",
+  "replaces_file": "assets/incoming/audio_a22/vo_ruby_twist_roots.mp3"
+ },
+ "assets/audio/acting/vo_ruby_twist_dark.mp3": {
+  "key": "vo_ruby_twist_dark",
+  "packed_sha256": "0904a05787153ec86f6b53169538fb3a51d69b157433c698b407f1fb8c250cc3",
+  "replaces_sha256": "e48e9f087c1399a220f1e2603577139f362a643a9b55aa0798207522bd27d252",
+  "replaces_file": "assets/incoming/audio_a22/vo_ruby_twist_dark.mp3"
+ },
+ "assets/audio/acting/vo_ruby_twist_shadows.mp3": {
+  "key": "vo_ruby_twist_shadows",
+  "packed_sha256": "5570ad2ecd2729412d8cfb20b3e5cd47649c7908f888598fd6af9f728f3a6e3a",
+  "replaces_sha256": "c8ac3484545f5b4d65205d77fb5a01664249f31a26f90cd13c40e4223eef4050",
+  "replaces_file": "assets/incoming/audio_a22/vo_ruby_twist_shadows.mp3"
+ },
+ "assets/audio/acting/vo_ruby_rift_event.mp3": {
+  "key": "vo_ruby_rift_event",
+  "packed_sha256": "d6f2da1b08f8bec6190d3fbeffbf5a55617e481971cc48e0beebc4827cb757fb",
+  "replaces_sha256": "2d63f78bf5796a33f50cdbeca66c09b97147517b7a96e895475e24bb7c88cc06",
+  "replaces_file": "assets/incoming/audio_a22/vo_ruby_rift_event.mp3"
+ },
+ "assets/audio/acting/vo_ruby_perfect.mp3": {
+  "key": "vo_ruby_perfect",
+  "packed_sha256": "46e5ec2dacd2722d69da04a733659973a438679b75cc85cc912bcb62d43e3681",
+  "replaces_sha256": "2453b65fe4b25de1c53858c07629fe81b5fb3f1853dbfe07baba1cb50d79e295",
+  "replaces_file": "assets/incoming/audio_a22/vo_ruby_perfect.mp3"
+ },
+ "assets/audio/sfx/a25/vo_a25_sup_cocoa.mp3": {
+  "key": "vo_a25_sup_cocoa",
+  "packed_sha256": "4e1abf89072bf8899d93d62fe6af4489da517dd194805572514c92f1d6410912",
+  "replaces_sha256": "c91c52b39bb7c027457bff3b29f04bd10cb741a05eb5c1bd015e94af148c3f59",
+  "replaces_file": "assets/incoming/audio_a25/vo_a25_sup_cocoa.mp3"
+ },
+ "assets/audio/sfx/a25/vo_a25_sup_sesame.mp3": {
+  "key": "vo_a25_sup_sesame",
+  "packed_sha256": "e9fbf5e3e4700970ef01ba8bc0a593a7b7a4ab6971867e4e9f3fb276f7ca154d",
+  "replaces_sha256": "d88b105173234a0a2aec90522bad750605e34b2551b990dd6012a05157ae9c56",
+  "replaces_file": "assets/incoming/audio_a25/vo_a25_sup_sesame.mp3"
+ },
+ "assets/audio/acting/vo_a27_pick_momo.mp3": {
+  "key": "vo_a27_pick_momo",
+  "packed_sha256": "ff920f7936b918e8f3ff16dd4ff75cf119d1abb9ec5249cfb7bf54332368dfb4",
+  "replaces_sha256": "b06b0d733848c4cffe98e180d298f10eafd66c2990b578e74f4676ff98f82f14",
+  "replaces_file": "assets/incoming/audio_a27/vo_a27_pick_momo.mp3"
+ },
+ "assets/audio/acting/vo_a27_pick_sesame.mp3": {
+  "key": "vo_a27_pick_sesame",
+  "packed_sha256": "0e5033b96d42c41c8adb67c6ee7217264c93fbf3f997a24d9161e6e3d34a9738",
+  "replaces_sha256": "c7efc0ae7e0096a157c397418a1afa5e1297b9772bb687bc0f58ba22d661e163",
+  "replaces_file": "assets/incoming/audio_a27/vo_a27_pick_sesame.mp3"
+ }
+}

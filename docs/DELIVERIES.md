@@ -1,6 +1,14 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.135 — Support action art and new field item / Grandma dish icons
+# Latest delivery: v8.3.136 — Legacy voice lines re-recorded at natural speed (Eleven v4)
+
+The audio delivery branch `asset-delivery/legacy-voice-v4` (2 Dec) is wired: 28 voice lines from orders A08/A11/A18/A20/A22/A25/A27 that had been sped up or had pauses trimmed to fit old length caps, re-recorded with Eleven v4 using the same text and voice IDs at natural tempo.
+- **Pack:** `scripts/pack-audio-legacy-v4.py` writes each master over the runtime file it replaces (same keys and paths), matched to the old file's loudness, true peak ≤ −1 dB, 32k mono 24 kHz. Total 321 KB.
+- **Catalog:** 25 `A07_CATALOG` durations updated (subtitles and the duo-voice lock follow them). Three lines without a catalog row (`vo_ruby_react_golden`, `vo_a25_sup_cocoa/sesame`) play by file length.
+- **Effect:** Unique shouts go from ~1.25 s to 1.4–2.4 s; Ruby's tutorial welcome and star guide run ~8 s.
+- **Tests:** `assets/incoming/audio_legacy_v4/PACKED.json` maps each new file to the delivery it supersedes, so older order tests keep passing through `tests/_packed.cjs`. The duo-voice test waits for the longer line. New `tests/legacy-voice-v4.test.cjs`.
+
+# Previous delivery: v8.3.135 — Support action art and new field item / Grandma dish icons
 
 Art orders 104 (13 files) and 108 (12 files) from branch `art/support104-items108` are wired into the game.
 - **Pack:** `scripts/pack-support104-items108.py` writes `assets/art/support104/` (13 WebP, 478 KB) and `assets/art/items108/` (12 WebP, 99 KB). Cut-ins are 512×192, action cells 160, dust 128×64 and tornado 160, all ≤ 2× on screen. Dust and tornado get luminance alpha.
@@ -16,26 +24,3 @@ Art orders 104 (13 files) and 108 (12 files) from branch `art/support104-items10
   - Grandma's dish plates (46 px) and popup cards (44 px, refreshed on reroll) use `ic_gp_<id>`.
 - **Fallbacks:** without the art, every spot keeps the old visual (code-animated sprite, dust circles, badge, emoji).
 - No numbers, timings or hitboxes changed. Test: `tests/support104-items108-art.test.cjs`.
-
-# Previous delivery: v8.3.134 — Hunger Rift art: 4 unique bosses, floors, hazard VFX and stone icons
-
-All 14 files of art order 111 (branch `asset-delivery/art111`) are wired into the Hunger Rift.
-- **Pack:** `scripts/pack-hunger-rift111.py` writes `assets/art/hunger_rift111/`, 14 WebP files, 548 KB. Every file is already ≤ 2× its on-screen size, so nothing was resized. The black-background VFX get luminance alpha.
-- **Loading:**
-  - Boss, floor and hazard VFX are stage-lazy: `gateArtLoad` loads only the chosen colour when the Rift starts and pins those textures so they are still there for the boss.
-  - Icons and the Rift header are menu-lazy: `loadGateArt` runs on the Event and Rift screens.
-- **Boss:** `gateBossSetup` swaps to the `boss_hr_<k>` sheet at ×0.72, with the Delve-style hitbox and no ink system.
-  - `gateArtTick` drives the frames: idle 0/1, enraged 6, a hurt flash on 5 (throttled), defeat 7 on `onBossDown`.
-  - `bossPose` goes through `gateArtPose`: wind-up 2, strike 3, then recover 4.
-  - AI, HP and damage are unchanged.
-- **Run visuals:**
-  - `gateFloor` swaps the floor art in (tile scale 0.8) instead of the tint.
-  - The honey pool is now an image.
-  - Lava, ice shard and root flipbooks play when the warning circle detonates, at 2× the hazard radius.
-- **Menu:**
-  - The Event card shows 4 stone icons with their counts.
-  - Each Rift card has a stone badge.
-  - The Rift header shows on screens 720 px or taller.
-  - The in-run fragment tag stays emoji (it is a text label).
-- **Fallbacks:** without the art, every spot keeps the old visual: tinted boss and floor, circle, warnings, emoji.
-- Test: `tests/hunger-rift111-art.test.cjs`.

@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **10 ธันวาคม 2026 · โค้ดเกม v8.3.135** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **10 ธันวาคม 2026 · โค้ดเกม v8.3.136** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -131,7 +131,7 @@ python3 -m http.server 8080 --directory www
 ## งานถัดไป
 
 1. เจ้าของเล่นเทสบนมือถือเพื่อตรวจสมดุลช่วงต้น–กลางเกมและเคลียร์รายการใน `docs/QA_PENDING.md`
-2. QA มือถืออาร์ตที่ผูกแล้ว: ใบ 111 Hunger Rift (v8.3.134) · ใบ 104 ตัวช่วย + ใบ 108 ของตก/จานคุณยาย (v8.3.135) (`docs/STATUS.md`)
+2. QA มือถืออาร์ตที่ผูกแล้ว: ใบ 111 Hunger Rift (v8.3.134) · ใบ 104 ตัวช่วย + ใบ 108 ของตก/จานคุณยาย (v8.3.135) · เสียงพากย์เดิม 28 บท Eleven v4 (v8.3.136) (`docs/STATUS.md`)
 3. รอตัดสินใจเพิ่มเติม: Seal the Seed Rift สั้นลง · ล็อกอิน Google แบบ native (ตั้ง Android OAuth client SHA-1)
 4. Closed test 25 ธ.ค. → ดูตัวเลขผู้เล่นจาก Supabase (D1/D7/screen funnel) → ทำ ECRS ขั้น C/R → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
 
