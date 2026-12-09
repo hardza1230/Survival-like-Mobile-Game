@@ -9,7 +9,7 @@ create table if not exists public.run_stats (
   mode text check (char_length(mode) <= 16),
   stage text check (char_length(stage) <= 16),
   diff int,
-  result text check (char_length(result) <= 8),
+  result text check (char_length(result) <= 40),
   sec int,
   data jsonb,
   constraint run_stats_data_size check (octet_length(data::text) <= 40000)

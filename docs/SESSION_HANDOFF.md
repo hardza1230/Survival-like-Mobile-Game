@@ -1,3 +1,11 @@
+# Current checkpoint — First-time player journey (v8.3.131 candidate)
+
+Base: v8.3.130 (d85c03a03). Branch: fix/ftue-support-83131. No deploy or live DB writes.
+
+- Preserve the first training draft and tap state across resize; ignore unusable transient sizes.
+- Lead from equipping the first item to C1-2, reuse Ruby’s Support setup guide, and nudge the first cast at readiness without stopping play.
+- Session-linked funnel separates the Training Ground, excludes bots and counts first Support calls across the first seven days. Before deploying, inspect the live result constraint and apply the documented SQL migration if still capped at 8 characters. Mobile checklist: B3c/B3d.
+
 # Current checkpoint — Art order 110 source delivery (2026-12-06)
 
 Base 6f2d73641 (v8.3.116), branch asset-delivery/art110. Delivered 7 PNG32 sheets / 42 frames in assets/incoming/support110 with exact prompts, manifest and QA. Verified 3×2 grids, black frame borders and the Cocoa terminal frame. Next: pack WebP and wire supportFightTick() with stage-lazy loading per order 110, then review on phone. Source-only branch, no deployment.

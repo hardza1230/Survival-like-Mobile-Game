@@ -5,13 +5,15 @@ class Game extends Phaser.Scene {
     this.loopGuard?.();
     this._sesRuneButtons=null;
     this.bindAutoPause?.();   /* v8.3.126 audit 4.1 */
-    try{ makeCodeFx(this); }catch(e){} try{ if(typeof QA!=='undefined'){ QA.button(); QA.flush(); } }catch(e){} try{ if(typeof AdManager!=='undefined')AdManager.init(); }catch(e){} try{ if(!window.__teleSession){ window.__teleSession=1; Tele.ev('session',{native:!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),mem:navigator.deviceMemory||null}); } }catch(e){} try{ if(!window.__swPruned&&ASSET_FILE_VERSIONS&&navigator.serviceWorker?.controller){ window.__swPruned=1; setTimeout(()=>{ try{ navigator.serviceWorker?.controller?.postMessage?.({type:'prune-assets',versions:ASSET_FILE_VERSIONS}); }catch(_){} },6000); } }catch(e){}   /* v8.3.66 ล้างไฟล์ asset hash รุ่นเก่าที่ค้างใน SW cache หลังเปิดเกมนิ่งแล้ว */   /* v8.1.139 ปุ่ม 🐞 + ส่งรายงานที่ค้าง */this._sesRuneUI=null;this._sesRuneLabel=null;this._bossInkActors=null;this._supBusy=false;this._cleanAirPath=null;if(typeof Save!=='undefined')Save._threadMul=1;   // v8.1.23 scene.restart (Back to Hub) เก็บ instance เดิม: ล้างอ้างอิงปุ่ม/บอสของรอบก่อนที่ถูกทำลายแล้ว
+    try{ makeCodeFx(this); }catch(e){} try{ if(typeof QA!=='undefined'){ QA.button(); QA.flush(); } }catch(e){} try{ if(typeof AdManager!=='undefined')AdManager.init(); }catch(e){} try{ if(!window.__swPruned&&ASSET_FILE_VERSIONS&&navigator.serviceWorker?.controller){ window.__swPruned=1; setTimeout(()=>{ try{ navigator.serviceWorker?.controller?.postMessage?.({type:'prune-assets',versions:ASSET_FILE_VERSIONS}); }catch(_){} },6000); } }catch(e){}   /* v8.3.66 ล้างไฟล์ asset hash รุ่นเก่าที่ค้างใน SW cache หลังเปิดเกมนิ่งแล้ว */   /* v8.1.139 ปุ่ม 🐞 + ส่งรายงานที่ค้าง */this._sesRuneUI=null;this._sesRuneLabel=null;this._bossInkActors=null;this._supBusy=false;this._cleanAirPath=null;if(typeof Save!=='undefined')Save._threadMul=1;   // v8.1.23 scene.restart (Back to Hub) เก็บ instance เดิม: ล้างอ้างอิงปุ่ม/บอสของรอบก่อนที่ถูกทำลายแล้ว
     this.renderDPR=RENDER_DPR;
     this.W=this.scale.width/RENDER_DPR; this.H=this.scale.height/RENDER_DPR; // layout เป็น CSS px; canvas เป็น physical px
     this.computeViewZoom();                                // zoom ปรับตามความกว้างจอ → มือถือ/แท็บเล็ตเห็นสนามพอ ๆ กัน
     this.state='menu'; this.elapsed=0; this.kills=0; this.stageKills=0;
     this.level=1; this.xp=0; this.xpNext=12;
-    Save.load(); this.comboFlags={}; this.combosOwned={}; this.sugarStage=0; this.sugarRun=0;
+    Save.load();
+    try{ if(!window.__teleSession){ window.__teleSession=1; Tele.ev('session',{native:!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),mem:navigator.deviceMemory||null}); } }catch(e){}   // Read the guest save before marking this as a new-player session.
+    this.comboFlags={}; this.combosOwned={}; this.sugarStage=0; this.sugarRun=0;
     if(!Save._cloudReady&&Save.syncCloud){ Save.syncCloud().then(()=>{ if(Save._cloudConflict&&this.state==='menu'){ this.buildMenuScreen(); return; } if(Save._cloudAdopted&&this.state==='menu'){ this.buildMenuScreen&&this.buildMenuScreen(); if(this.showBanner)this.showBanner('☁️ Cloud sync','Loaded your latest progress from the cloud',1600); } }); }   // ซิงค์เซฟกับ Supabase (กันเซฟหาย)
     // ในแอป: หลังLockedอิน Google เด้งกลับผ่าน deep link → ซิงค์ + Updatesหน้าSettings + แจ้งผล
     if(typeof Cloud!=='undefined'){ Cloud._onLogin=()=>{ Save._cloudReady=false; if(Save.syncCloud)Save.syncCloud().then(()=>{ if((Save._cloudConflict||Save._cloudAdopted)&&this.state==='menu')this.buildMenuScreen(); }); this._acctChecked=false; if(this.menuToast)this.menuToast('✅ Signed in with Google','#8bd3a0'); if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); if(this.state==='menu'&&this.menuScreen==='title'&&!this._titleGo)this.buildTitle(); }; if(Cloud.bindDeepLink)Cloud.ensureClient&&Cloud.ensureClient(); }
@@ -1587,7 +1589,7 @@ class Game extends Phaser.Scene {
     b.atkCd=Math.max(b.atkCd||0,1.2);this.screenFlash(st&&st.tint?st.tint:0xff4d8f,0.14,300);this.screenShake(200,0.008);
   }
   onResize(gs){
-    if(!gs)return; this.W=gs.width/RENDER_DPR; this.H=gs.height/RENDER_DPR; this.computeViewZoom(); const pad=this._pad; this._barW=this.W-2*pad;
+    if(!gs)return; const viewChanged=this.W!==gs.width/RENDER_DPR||this.H!==gs.height/RENDER_DPR; this.W=gs.width/RENDER_DPR; this.H=gs.height/RENDER_DPR; this.computeViewZoom(); const pad=this._pad; this._barW=this.W-2*pad;
     if(this.cameras&&this.cameras.main){ this.cameras.main.setSize(gs.width,gs.height); this.applyMainZoom(); }
     if(this.uiCam){ this.uiCam.setSize(gs.width,gs.height); this.uiCam.setZoom(RENDER_DPR); this.uiCam.centerOn(this.W/2,this.H/2); }
     if(this.vig)this.vig.setPosition(this.W/2,this.H/2).setDisplaySize(this.W,this.H); if(this.moodVig?.active)this.moodVig.setPosition(this.W/2,this.H/2).setDisplaySize(this.W,this.H);
@@ -1619,6 +1621,7 @@ class Game extends Phaser.Scene {
     if(this.state==='menu') this.buildStartMenu();
     if(this.state==='startskill')this.openStartingSkillChoice();
     if(this.state==='dead') this.buildOver();
+    if(viewChanged&&this.state==='levelup'&&this._inTutorial)this.relayoutTutorialCards?.();
   }
 
   /* ---------- MENUS ---------- */

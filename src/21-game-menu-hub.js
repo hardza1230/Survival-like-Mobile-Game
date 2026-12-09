@@ -317,7 +317,14 @@
     try{ this.texTouch(this.texInUse()); this.texBudget(); if(this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='stage',MENU_TEX_CAP_MB,true); if(this.texMB()>MENU_TEX_SOFT_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_SOFT_MB); if(_isAndroid&&this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_CAP_MB); }catch(e){} }   /* v8.3.68 หน้าเมนู: คืนอาร์ตด่านที่จบแล้วก่อน แล้วค่อยคืนอาร์ตเมนูเมื่อเกิน MENU_TEX_CAP_MB */
   // v6.52.0: สอนใส่ไอเทม/สุ่ม/คราฟ หลังล้มบอสด่าน 1 ครั้งแรก — สปอตไลต์บังคับกดทีละขั้น
   /* v8.3.65 A27 ส่วน D: ชนะ C1-2 ครั้งแรก = ตัวช่วยเปิด → เสียงปลดล็อก + Ruby บอกให้ไปหน้า Heroes (ครั้งเดียวต่อเซฟ) */
-  supportUnlockCue(){ const d=Save.data; d.supUnlockSeen=1; try{ Save.save(); }catch(e){} this.a27Ensure?.('sfx_a27_support_'); this.menuToast?.('🤝 Support heroes unlocked! Pick one in Heroes','#ffd166');
+  supportJourneyGoal(){
+    const d=Save.data;
+    if(!d?.tutorialDone||d.settings?.noRuby||this._weaveTour||this._stage1Coach||typeof SUPPORT_ON==='undefined'||!SUPPORT_ON)return null;
+    if(Save.supportOpen?.())return !d.supTaught&&!Save.supportHero?.(d.character)?'setup':null;
+    if(!d.stageMastery?.[0]||d.stageMastery[1]||(d.unlockedStage|0)<1||!isStageReady(1))return null;
+    return GEAR_SLOTS.some(({slot})=>{ const item=Save.equippedGearItem?.(slot); return !!item&&item.grade!=='start'; })?'battle':null;
+  }
+  supportUnlockCue(){ const d=Save.data; d.supUnlockSeen=1; try{ Save.save(); }catch(e){} this.a27Ensure?.('sfx_a27_support_'); if(this.supportJourneyGoal()!=='setup')this.menuToast?.('🤝 Support heroes unlocked! Pick one in Heroes','#ffd166');
     { const k='sfx_a27_support_unlock',go=()=>{ try{ Sfx.playFile?.(k,.5,1); }catch(e){} }; if(this.cache?.audio?.exists?.(k))this.time?.delayedCall?.(250,go); else this.load?.once?.('filecomplete-audio-'+k,go); } if(typeof VoiceActing!=='undefined'&&A07_CATALOG.vo_a27_support_unlock&&!d.settings?.noRuby)this.time?.delayedCall?.(1300,()=>{ if(this.state==='menu')VoiceActing.play?.(this,'vo_a27_support_unlock',()=>this.state==='menu'); }); }
   applyGearTut(){ if(this._featBusy||(this._featQ&&this._featQ.length))return; const d=Save.data; if(this.state!=='menu')return; if((this.menuScreen||'hub')==='hub'&&!d.supUnlockSeen&&Save.supportOpen?.())this.supportUnlockCue?.(); if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&(d.gearTut===2||d.gearTut===3)){ d.gearTut=4; Save.save(); }   /* v8.3.33 ไม่มีบทสอน Forge แล้ว */
     if(this._weaveTour){ const T=this._weaveTour,s=this.menuScreen,find=f=>this.tapZones.find(f);   // v7.9.45 ทัวร์หลังบทสอน: Hub → Gear & Power → Weave & Rank → อัปแก่น → Back → Back → Play → ด่าน 1
@@ -1918,7 +1925,18 @@
     { const cy0=panY+panH-1,ct=this.add.text(w/2,cy0,'📜 All stages ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#3a2208'}).setOrigin(.5),cbw=ct.width+18,cg=this.add.graphics();   // v7.9.68 เจ้าของ: แตะกล่องด่าน = เลือกด่าน (แทนแท็บ Stages)
       cg.fillStyle(0x000000,.35).fillRoundedRect(w/2-cbw/2+1,cy0-8,cbw,17,8).fillStyle(0xffe08a,1).fillRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8).lineStyle(1.5,0x8a5a12,1).strokeRoundedRect(w/2-cbw/2,cy0-9,cbw,17,8);this.menu.add(cg);this.menu.add(ct);
       this._zone(px,panY,panW,panH+8,()=>{ this.selectedChapter=chN; this.menuScreen='chapter'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='chapter'; }
-    if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&Save.supportOpen?.()){
+    const supGoal=this.supportJourneyGoal();
+    if(supGoal&&panW>=156&&panY>=100){
+      const setup=supGoal==='setup',w0=Math.min(panW,272),x0=w/2-w0/2,y0=panY-49,ht=28;
+      const g=this.add.graphics(); g.fillStyle(setup?0x204d3c:0x342135,.96).fillRoundedRect(x0,y0,w0,ht,12).lineStyle(1.5,setup?0x98ebbe:0xffd07b,.95).strokeRoundedRect(x0,y0,w0,ht,12); this.menu.add(g);
+      const ct=this.hubText(w/2,y0+ht/2,setup?'Set up Support ›':(si===1?'Win C1-2 to unlock Support':'Win C1-2 to unlock Support ›'),12,setup?'#eafff4':'#ffe4a6',.5); fit(ct,w0-16,9);
+      if(setup||si!==1){ this._zone(x0,y0-6,w0,ht+12,()=>{
+        if(setup){ Sfx.select?.(); this.openSupportRosterGuide(); return; }
+        if(this.supportJourneyGoal()!=='battle')return;
+        this._lobbyStage=1; Sfx.select?.(); this.buildMenuScreen();
+      }); this.tapZones[this.tapZones.length-1].tag=setup?'lobby_support_guide':'lobby_support_goal'; }
+    }
+    if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&Save.supportOpen?.()&&(supGoal!=='setup'||panW<156||panY<100)){
       const supId=Save.supportHero?.(d.character),supCh=supId&&CHARACTERS[supId],suq=supId&&typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[supId];
       const slbl=supCh?('🤝 '+supCh.name+(suq?' · '+suq.em:'')):'🤝 Pick Support';
       const st2=this.add.text(0,panY-1,slbl,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#eafff4'}).setOrigin(.5);

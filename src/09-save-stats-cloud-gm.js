@@ -432,10 +432,15 @@ function quitContext(g){ try{ const P=g.player,o=g.waveObjective,b=g._lastBanner
 const Tele={ Q:'mochi_tele_q', MAX:120,
   on(){ try{ return (typeof BETA_BUILD!=='undefined'&&BETA_BUILD)||!!(Save.data.settings&&Save.data.settings.share); }catch(e){ return false; } },   /* v8.1.139 ช่วงทดสอบส่งสถิติจบด่านทุกคน (ไม่ระบุตัวตน) */
   id(){ try{ let v=localStorage.getItem('mochi_install_id'); if(!v){ v=(crypto.randomUUID?crypto.randomUUID():'i'+Date.now().toString(36)+Math.random().toString(36).slice(2)); localStorage.setItem('mochi_install_id',v); } return v; }catch(e){ return 'unknown'; } },
+  ftueContext(){
+    const start=this._t0||(this._t0=Date.now());
+    const id=this._ftueSession||(this._ftueSession=globalThis.crypto?.randomUUID?.()||('s'+start.toString(36)+Math.random().toString(36).slice(2)));
+    return {ftue_session:id,ftue_sec:Math.max(0,Math.floor((Date.now()-start)/1000)),qa_bot:typeof window!=='undefined'&&!!window.__qaBot};
+  },
   load(){ try{ const a=JSON.parse(localStorage.getItem(this.Q)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } },
   save(a){ try{ localStorage.setItem(this.Q,JSON.stringify(a.slice(-this.MAX))); }catch(e){} },
   enqueue(c,stageLab){ if(!this.on()||!c)return; const row={install_id:this.id(),v:typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?',hero:c.hero||null,path:c.path||null,mode:c.mode||null,stage:stageLab||null,diff:c.diff|0,result:c.result||null,sec:c.sec|0,
-      data:{ui:c.ui||undefined,level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
+      data:{ui:c.ui||undefined,...this.ftueContext(),level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
     try{ if(JSON.stringify(row).length>30000){ row.data.cards=(row.data.cards||[]).slice(0,20); if(row.data.mx)row.data.mx.picks=(row.data.mx.picks||[]).slice(0,20); } }catch(e){}
     const a=this.load(); a.push(row); this.save(a); this.flush(); },
   flush(){ if(this._busy||!this.on()||typeof fetch!=='function')return; const a=this.load(); if(!a.length)return; this._busy=true; const batch=a.slice(0,10);
@@ -446,8 +451,8 @@ const Tele={ Q:'mochi_tele_q', MAX:120,
      → funnel of the first 10 minutes and where players stop · sec = seconds since this app session began · max 150 per session */
   ev(name,data,stage){ if(!this.on())return; try{ this._evN=(this._evN||0)+1; if(this._evN>150)return; const t0=this._t0||(this._t0=Date.now()),d=(typeof Save!=='undefined'&&Save.data)||{};
       const row={install_id:this.id(),v:typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?',hero:d.character||null,path:null,mode:'event',stage:stage||null,diff:0,result:String(name).slice(0,40),sec:Math.round((Date.now()-t0)/1000),
-        data:Object.assign({unlocked:d.unlockedStage|0,tut:!!d.tutorialDone,sugar:d.sugar|0},data||{})};
-      const a=this.load(); a.push(row); this.save(a); if(name==='session'||name==='ad')this.flush(); }catch(e){} },
+        data:Object.assign({unlocked:d.unlockedStage|0,tut:!!d.tutorialDone,sugar:d.sugar|0},data||{},this.ftueContext())};
+      const a=this.load(); a.push(row); this.save(a); if(name==='session'||name==='ad'||name==='tutorial_done'||name==='support_first_call')this.flush(); }catch(e){} },
   status(){ const n=this.load().length; return !this.on()?'Off':(n?n+' waiting'+(this.err?' ('+this.err+')':''):'On'+(this.sent?' · '+this.sent+' sent':'')); }
 };
 const CLOUD_URL='https://tohsnflngkfoutqcfrwi.supabase.co';
