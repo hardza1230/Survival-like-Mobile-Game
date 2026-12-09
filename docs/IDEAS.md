@@ -71,3 +71,11 @@
 - จานที่ตัดออก: 🥟 เติมอีกจาน (+10 🍲 ครั้งหน้า) · 🍱 Bento สุ่ม currency · 🥧 Recipe Ink ×3 · 🔮 Epic คู่ 40 🍲
 - ของสวมใส่ให้พลังชั่วคราวในด่านทันทีที่เก็บ (เจ้าของเลือกแบบเปิดทันทีอย่างเดียวก่อน)
 - แท็บ/ไอคอนกระเป๋าชิ้นส่วนโกเลมบน HUD
+
+## ภารกิจรอง endgame แบบ Rift (โน้ตเจ้าของ 9 ธ.ค. · แผนเต็ม `docs/SIDE_MISSION_REWORK_PLAN.md` · ทำหลัง Closed test)
+- โครงกลาง Rift Gate: ของดรอปจากภารกิจรอง → ช่องในหน้า Event → ด่านพิเศษผังเฉพาะ + บอสยูนีค + ระเบิดรางวัล
+- Hunger Fragments 4 สี (เหลือง/แดง/น้ำเงิน/เขียว) → 4 แผนที่ + 4 บอส · Frozen Pantry: Frost Shard + Freezer King
+- Escort the Wisp: อัญมณี 10 แบบ → ผังศิลา 4×4 → ชำระ Heart Seed → มิติสมบัติ + Seed Warden
+- Hunt: นักล่า 7 สีแบบ Syndicate → เครื่องหมายสี (ชื่อห้ามชน 🧶 Thread) → enchant อุปกรณ์ / อัญเชิญหัวหน้าแก๊ง 4 ระดับ
+- Hunger Crack: วิญญาณเปิดประตูบอสยูนีค + Jewel ชั่วคราวเสริม Seedbearer (ช่อง 1–3)
+- รวม Grandma's Pot เข้า Golem เป็น Grandma's Kitchen (ชิ้นส่วน + รส Amplified)
