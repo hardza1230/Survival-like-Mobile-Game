@@ -1,0 +1,43 @@
+// v8.3.132 Hunger Rift (Rift Gate phase 1, owner 9 Dec): 4-colour Hunger fragments by chapter → coloured stones
+// → Event page → long 3-layer run with a colour hazard and a unique (tinted) boss · old splinters split 4 ways · Domain takes any stone
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(__dirname+'/../game.js','utf8');
+function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at+1,at+2+next.index);}
+function fn(name){const at=s.indexOf('function '+name+'(');assert(at>=0,name);let i=s.indexOf('{',at),dep=0;for(;i<s.length;i++){if(s[i]==='{')dep++;else if(s[i]==='}'&&--dep===0)break;}return s.slice(at,i+1);}
+const cfg=s.slice(s.indexOf('const GATE_ON=true'),s.indexOf(';',s.indexOf("GATE_RULE={"))+1);assert(cfg.includes('HFRAG_PER_STONE=100,GATE_LEN=3'),'config');
+const ctx={Math,Save:{data:{splinters:203,hungerStones:1},save(){}},delveBestDepth:()=>12};const ctx2={Math,Save:{data:{splinters:450},save(){}}};
+vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+['hrData','hrColorOf','hrDef','hrStonesAll','hrSeen','gateDepth','domainStones','domainSpendStone'].map(fn).join('\n'),ctx);
+// migration: 203 splinters → 50 each, remainder 3 to yellow; old stone untouched
+const h=ctx.hrData();assert.equal(JSON.stringify(h.frag),JSON.stringify({y:53,r:50,b:50,g:50}));assert.equal(ctx.Save.data.splinters,0);assert.equal(ctx.Save.data.hungerStones,1);
+vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+fn('hrData'),ctx2);const h2=ctx2.hrData();assert.equal(JSON.stringify([h2.frag,h2.stone]),JSON.stringify([{y:14,r:12,b:12,g:12},{y:1,r:1,b:1,g:1}]),'old 450 splinters → 1 stone + 12 of each colour');
+assert.deepEqual(['hrColorOf(0)','hrColorOf(4)','hrColorOf(5)','hrColorOf(9)','hrColorOf(10)','hrColorOf(14)','hrColorOf(3,true)'].map(e=>vm.runInContext(e,ctx)),['y','y','r','r','b','b','g'],'colour by chapter, Delve green');
+assert.equal(ctx.gateDepth(),12);ctx.delveBestDepth=()=>2;assert.equal(ctx.gateDepth(),5,'min depth 5');
+// Domain: plain stone first, then the colour with the most
+h.stone.r=2;h.stone.b=1;assert.equal(ctx.domainStones(),4);assert.equal(ctx.domainSpendStone(),true);assert.equal(ctx.Save.data.hungerStones,0);
+assert.equal(ctx.domainSpendStone(),true);assert.equal(h.stone.r,1);assert.equal(ctx.domainSpendStone(),true);ctx.domainSpendStone();assert.equal(ctx.domainStones(),0);assert.equal(ctx.domainSpendStone(),false);
+// Mouth fragments: colour of the chapter, 100 → stone
+const K=vm.runInContext('(class K{'+method('hmSplinters')+'\n'+method('hmFragTag')+'})',ctx);const k=new K(),ban=[];k.showBanner=t=>ban.push(t);k.stageIndex=6;k.recipeMode=false;
+h.frag.r=90;k.hmSplinters(25);assert.equal(h.frag.r,15);assert.equal(h.stone.r,1);assert(ban[0].includes('Chili Hunger Stone'),'stone banner');
+assert.equal(k.hmFragTag(),'🔴🔮 15/100 → 🔴🪨');k.recipeMode=true;k.hmSplinters(5);assert.equal(h.frag.g,55,'Delve = green');
+// gate run: spends the stone, synthetic depth node, 3-layer meter, hazards scale with layer
+const G=vm.runInContext('(class G{'+['gateBegin','gateSetupRun','gateTick','gateBossSetup','gatePayout','gateTele'].map(method).join('\n')+'})',Object.assign(ctx,{delveMul:()=>({dmg:1}),delveLoot:()=>({tier:'legend'})}));
+const g=new G();g.player={x:0,y:0};g.state='play';const hz=[];g.spawnHazard=(x,y,r,d,c)=>hz.push(r);g.showBanner=()=>{};g.time={delayedCall:()=>{}};
+assert.equal(g.gateBegin(),null,'no request');g._gateRequested='b';h.stone.b=0;assert.equal(g.gateBegin(),null,'no stone');
+h.stone.b=2;g._gateRequested='b';const R=g.gateBegin();assert.equal(h.stone.b,1,'stone spent on entry');assert.equal(R.k,'b');assert.equal(g._gateRequested,null);
+g.gateSetupRun();assert.equal(JSON.stringify([g._amapNode.id,g._amapNode.type,g._amapNode.d]),JSON.stringify(['gate','gate',5]));
+g.gateTick(3.1,.1);assert.equal(hz.length,4,'layer 1 shards = 4');assert.equal(R.layer,1);g.gateTick(.01,.4);assert.equal(R.layer,2);g.gateTick(9,.4);assert.equal(hz.length,9,'layer 2 = 5 more');
+// boss: tinted, renamed, HP ×1.5
+const b={hp:1000,setTint(c){this.t=c;}};g.bossName={setText(t){this.t=t;}};assert.equal(g.gateBossSetup(b),true);assert.equal(b.maxhp,1500);assert.equal(b.t,0x8fd0ff);assert(g.bossName.t.includes('The Frozen Jelly Snail'));
+// payout once: sugar ×2, currency, gear, telemetry
+const ev=[];ctx.Tele={ev:(n,d)=>ev.push([n,d])};g.sugarStage=100;g.sugarRun=100;let cur=0,gear=[];g.grantCurrencyReward=(n,t)=>cur+=n;g.grantGear=t=>gear.push(t);
+g.gatePayout();g.gatePayout();assert.equal(g.sugarStage,200);assert.equal(cur,3);assert.equal(gear.join(),'legend');assert.equal(ctx.Save.data.gateClears,1);assert.equal(ev.length,1);assert.equal(ev[0][0],'gate_end');assert.equal(ev[0][1].ok,true);
+// wiring
+assert(method('recipeHungerGoal').includes('*(this._gateRun?(typeof GATE_LEN'),'meter ×3');
+assert(method('tickRecipeHunger').includes('this.gateTick?.(dt,this._hunger/goal);'),'tick');
+assert(method('finishRecipeBoss').includes('this.gatePayout?.();'),'payout');
+assert(method('startRecipeRun').includes('domainSpendStone()')&&method('startRecipeRun').includes('this.gateBegin?.();')&&method('startRecipeRun').includes('this.gateSetupRun?.();'),'run start');
+assert(s.indexOf("if(this._gateRun&&this.recipeMode&&this.gateBossSetup?.(b))return;")>0&&s.indexOf("if(this._gateRun&&this.recipeMode&&this.gateBossSetup?.(b))return;")<s.indexOf('if(this.delveGuardianBoss?.(b))return;'),'boss hook before the Delve guardian');
+assert(s.includes("b._gateBoss&&typeof hrDef==='function'?hrDef(b._gateBoss).boss:b._delveGuard?"),'boss bar keeps the Rift name');
+assert(s.includes('*(this._frHasteT>0?1.35:1)*(this._gateSpd||1);'),'honey slow');
+assert(method('buildEvent').includes("this.menuScreen='gate'")&&method('buildGate').includes('this.startGate(C.k)'),'event entry + gate screen');
+assert(method('startGate').includes("uid:'gate',node:null,theme:C.theme"),'start gate');
+console.log('hunger-rift-83132 ok');

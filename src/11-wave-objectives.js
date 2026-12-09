@@ -214,6 +214,20 @@ function atlasPinnacleOpen(){ return (delveSave().best||0)>=30; }
 const DELVE_BOSS_FLOOR=0.3;   // v6.98.1 owner: Delve boss floor = 30% of C3-5 Normal boss
 const HUNGER_PER_KILL=0.19, FEAST_SHARE=0.12, FEAST_EVERY=16, FEAST_FIRST=6, FEAST_LIFE=22, MISSION_HUNGER=0.16;   // v6.42 Feast Targets
 /* v7.8.86 เจ้าของ: "ความยาก" ของ endgame = ความลึก Delve — ยิ่งลึก สกุลเงิน Forge ดีขึ้น (ระดับ+จำนวน) · Story เล่นระดับเดียว */
+/* v8.3.132 เจ้าของ: Hunger Rift — เศษ/หิน 4 สี · เซฟเก่า: เศษเดิมแบ่งเท่า ๆ กัน 4 สี (เศษเศษที่หารไม่ลงตัวไปสีเหลือง) · 🪨 เดิมไม่แตะ */
+function hrData(){ const d=(typeof Save!=='undefined'&&Save.data)||null; if(!d)return {frag:{y:0,r:0,b:0,g:0},stone:{y:0,r:0,b:0,g:0}};
+  if(!d.hfrag||typeof d.hfrag!=='object'){ const s=Math.max(0,d.splinters|0),q=Math.floor(s/4); d.hfrag={y:q+(s-q*4),r:q,b:q,g:q}; d.splinters=0; }
+  if(!d.hstone||typeof d.hstone!=='object')d.hstone={y:0,r:0,b:0,g:0};
+  { const per=typeof HFRAG_PER_STONE==='number'?HFRAG_PER_STONE:100; for(const k of ['y','r','b','g'])while((d.hfrag[k]|0)>=per){ d.hfrag[k]-=per; d.hstone[k]=(d.hstone[k]|0)+1; } }   /* เศษเกิน 100 (จากเซฟเก่า) กลายเป็นหินทันที */
+  for(const k of ['y','r','b','g']){ d.hfrag[k]=Math.max(0,d.hfrag[k]|0); d.hstone[k]=Math.max(0,d.hstone[k]|0); } return {frag:d.hfrag,stone:d.hstone}; }
+function hrColorOf(si,delve){ return delve?'g':si>=10?'b':si>=5?'r':'y'; }
+function hrDef(k){ return (typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
+function hrStonesAll(){ const h=hrData(); return h.stone.y+h.stone.r+h.stone.b+h.stone.g; }
+function hrSeen(){ const h=hrData(); return hrStonesAll()>0||h.frag.y+h.frag.r+h.frag.b+h.frag.g>0||((typeof Save!=='undefined'&&Save.data&&Save.data.gateClears)|0)>0; }
+function gateDepth(){ return Math.max(typeof GATE_MIN_DEPTH==='number'?GATE_MIN_DEPTH:5,typeof delveBestDepth==='function'?delveBestDepth():0); }
+/* Domain รับหินได้ทุกแบบ: ใช้ 🪨 เดิมก่อน แล้วค่อยใช้หินสีที่มีมากที่สุด · คืน true เมื่อใช้ได้ */
+function domainStones(){ return ((typeof Save!=='undefined'&&Save.data&&Save.data.hungerStones)|0)+hrStonesAll(); }
+function domainSpendStone(){ const d=Save.data; if((d.hungerStones|0)>0){ d.hungerStones--; return true; } const h=hrData(); let k=null; for(const c of ['y','r','b','g'])if(h.stone[c]>0&&(!k||h.stone[c]>h.stone[k]))k=c; if(!k)return false; h.stone[k]--; return true; }
 function delveLoot(d){d=Math.max(1,d||1);return {tier:d>=10?'legend':'epic',mul:Math.min(3,1+0.05*d)};}
 function delveMul(d){ const a=Math.min(d,20),b=Math.max(0,d-20); return {hp:Math.pow(1.08,a)*Math.pow(1.05,b),dmg:Math.pow(1.06,a)*Math.pow(1.04,b),reward:1+0.05*d}; }
 /* v8.3.81 เจ้าของ 3 ธ.ค.: Delve สนุกเท่า Story — Streak · Risk · Shrine · Situation · Guardian ทุก 5 ชั้น */

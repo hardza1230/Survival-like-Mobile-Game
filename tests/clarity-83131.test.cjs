@@ -14,7 +14,7 @@ k.sideTag(o,'💜 2/12');assert.equal(T.text,'💜 2/12');assert.equal(tw.length
 k.sideTag(null);assert.equal(T.visible,false);assert.equal(T._o,null);
 // callers
 assert(method('hhTick').includes("this.sideTag?.(o,'💜 '+S.powKills+'/'+hhGear")&&!method('hhTick').includes("'s · 💜 '+S.powKills"),'Herald count moved to the tag');
-assert(method('hmTick').includes("this.sideTag?.(o,'🔮 '"),'Mouth splinters tag');
+assert(method('hmTick').includes("this.sideTag?.(o,this.hmFragTag?.()||'🔮'"),'Mouth splinters tag (v8.3.132: coloured fragments)');
 assert(method('ultTick').includes("this.sideTag?.(o,'⚖️ '"),'Vault tag');
 const hud=method('renderWaveObjectiveHUD');assert(hud.includes("o._overtime&&!o.done&&!this.usesStoryBudget?.())this.sideTag(o,'⏰ EXP ✕")&&hud.includes('if(!o||o.done){ this.sideTag(null);'),'overtime tag + hide');
 // labels
