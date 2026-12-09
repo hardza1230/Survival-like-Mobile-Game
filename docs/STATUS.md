@@ -92,7 +92,7 @@
 - **ข้อเสนอจาก Fun Audit ที่ยังเหลือ (8 ธ.ค.):** ย้าย Herald ออกจาก C1-1 / EXP ชดเชย (เจ้าของยังไม่ตอบ) · Seasonal Harvest / Seed Rift แบบภารกิจ · ดูสถิติ `mission_end` หลัง Closed test (`SIDE_MECHANIC_FUN_AUDIT.md` §6) · ทำแล้ว v8.3.130: Pot / ป้ายรางวัล / Ultimatum popup / การ์ดแจก / สถิติ / ยุบ Last Light
 - **ประโยคเสริม "The root withers…" ใน b04/b05/b09 ยังไม่มีเสียง (audit 8 ธ.ค.):** เล็กน้อย · สั่งเพิ่มได้ถ้าเจ้าของต้องการ
 - **วงกลมขยับไปมาระหว่างเล่น (5 ธ.ค. ข้อ 5):** ยังระบุไม่ได้ว่าเป็นอะไร · รอเจ้าของแคปภาพ/คลิป
-- **ขนาดแอป (5 ธ.ค.):** เจ้าของเลือกคงเพดาน 190 MB จนส่ง Closed test · หลัง 13 ธ.ค. พิจารณาย้ายไฟล์เกมไป install-time asset pack (Play Asset Delivery) · ขอเลข "ขนาดดาวน์โหลด" จากหน้า App size ใน Play Console เพื่อตั้งเพดานใหม่ · v8.3.94 ECRS ลดเหลือ 159.7 MB (เหลือที่ 30 MB) · ตรวจภาพ/เสียงบนมือถือว่าไม่แตก
+- **ขนาดแอป (5 ธ.ค.):** เจ้าของเลือกคงเพดาน 190 MB จนส่ง Closed test · หลัง 25 ธ.ค. พิจารณาย้ายไฟล์เกมไป install-time asset pack (Play Asset Delivery) · ขอเลข "ขนาดดาวน์โหลด" จากหน้า App size ใน Play Console เพื่อตั้งเพดานใหม่ · v8.3.94 ECRS ลดเหลือ 159.7 MB (เหลือที่ 30 MB) · ตรวจภาพ/เสียงบนมือถือว่าไม่แตก
 - Mochi Garden: รออาร์ตใบ 97 · ตัวเลขรางวัลจูนหลัง Closed test (`docs/PLANS_GEAR_GARDEN.html`)
 - Seal the Seed Rift ให้สั้นลง (ดูหัวข้อด้านล่าง)
 - ECRS ข้อ E ถัดไป (`docs/ECRS.md`)

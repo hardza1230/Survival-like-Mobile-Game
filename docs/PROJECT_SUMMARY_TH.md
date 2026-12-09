@@ -2,7 +2,7 @@
 
 ตรวจล่าสุด: **9 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
 ฐานโค้ด: **v8.3.130** · `game.js` ~29.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
-สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 13 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
+สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
 
@@ -63,7 +63,7 @@
 1. เจ้าของ QA มือถือเพื่อเช็กสมดุลช่วงต้น–กลางเกมหลังเพิ่มระบบ v8.3 และเคลียร์รายการใน `docs/QA_PENDING.md`
 2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ (`docs/STATUS.md` · `docs/PENDING_ART_AUDIO_ORDERS.md`)
 3. รอตัดสินใจ: ปรับ Seal the Seed Rift ให้สั้นลง · ตั้งค่า Android OAuth client SHA-1 สำหรับล็อกอิน Google แบบ native
-4. Closed test 13 ธ.ค. → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
+4. Closed test 25 ธ.ค. → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
 
 ## Build / deployment
 

@@ -392,7 +392,7 @@
 
 ---
 
-## Action Plan — Top 5 Priority (ก่อน Closed test 13 ธ.ค.)
+## Action Plan — Top 5 Priority (ก่อน Closed test 25 ธ.ค.)
 
 | ลำดับ | เรื่อง | ทำไมต้องก่อน | ขนาดงาน |
 |---|---|---|---|
