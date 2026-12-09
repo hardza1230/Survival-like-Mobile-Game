@@ -331,6 +331,8 @@ class Game extends Phaser.Scene {
   }
   stageRequiredKeys(idx){
     const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),keys=new Set([...this.stageArtKeys(idx),...this.runArtKeys()]);
+    if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent'])if(ASSET_IMAGES[k])keys.add(k);
+    if(idx===1&&ASSET_IMAGES.mouth_red_fragment)keys.add('mouth_red_fragment');
     const common=(k,u)=>!bootKeep(k)&&!MENU_ONLY_RE.test(u||'')&&artClass(k,u)===null&&stageCritical(k,u,ch,eg)&&(!Save.data.tutorialDone||!/training_floor/.test(u||''));
     for(const k in ASSET_IMAGES)if(!k.startsWith('screen_')&&!deferredImage(k)&&common(k,ASSET_IMAGES[k]))keys.add(k);
     for(const k in ASSET_SHEETS)if(!STAGE_SHEET_KEYS.has(k)&&common(k,ASSET_SHEETS[k].url))keys.add(k);
@@ -342,7 +344,7 @@ class Game extends Phaser.Scene {
     this._enteringStageArt=false;this._runWatchN=(this._runWatchN||0)+1;this._stageLoadTicket=(this._stageLoadTicket||0)+1;this._stageArtReady?.delete(idx);this._stageArtWait?.delete(idx);
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
     const again=()=>{if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const back=()=>{this._mouthRedRequest=null;this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
     const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{L?.hide?.();this.menuToast?.('Artwork is still loading — please try again.');if(this.state==='menu')this.buildMenuScreen();}
   }
   ensureStageArt(idx,done){
@@ -1619,6 +1621,7 @@ class Game extends Phaser.Scene {
     if(this.state==='menu') this.buildStartMenu();
     if(this.state==='startskill')this.openStartingSkillChoice();
     if(this.state==='dead') this.buildOver();
+    if(this.state==='rushDone'&&this._mouthRed?.result)this.hmRedDrawResult(this._mouthRed);
   }
 
   /* ---------- MENUS ---------- */

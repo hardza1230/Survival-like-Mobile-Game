@@ -1605,7 +1605,7 @@
     if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
-  showMenu(){ try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
+  showMenu(){ this._mouthRed=null;this._mouthRedRequest=null;try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
     this.menuScreen=_title?'title':(window.__pendingMenu||'hub'); window.__pendingMenu=null; if(this.pauseUI)this.pauseUI.setVisible(false); this.buildMenuScreen(); this.hudVisible(false);
     const rp=window.__pendingRun; window.__pendingRun=null; if(rp!=null){ this.time.delayedCall(60,()=>{ if(this.state==='menu')this.startRun(rp); }); return; }   // v7.9.45 Replay ตอนแพ้ = รีสตาร์ทฉากแล้วเริ่มด่านเดิมใหม่ (เดิมเรียก startRun ตรง ๆ ศัตรู/บอสเดิมค้างในสนาม)
     if(this._isStoreApp)this.time?.delayedCall?.(800,()=>this.storeUpdateTick?.());   /* v8.3.14 กลับ Hub = เช็กอัปเดตแอป Store อีกครั้ง */
@@ -1769,6 +1769,7 @@
   }
   // กด Quit = สรุปด่านทันที (เปิดกล่อง + โชว์ currency) แล้วรีเซ็ตด่านให้สะอาด (แก้บั๊กด่านไม่ reset ตอนออกกลางคัน)
   quitStage(){
+    if(this._mouthRed&&!this._mouthRed.finished){this.hmRedFinish(false,'quit');return;}
     this.missionEndRun?.();
     Stats.end(this,this.bossRush?'dead':'quit');
     this.physics.resume(); this.time.paused=false; this.resumeWorldTweens?.();
@@ -1881,7 +1882,7 @@
     if(endgameRequested&&!this._farmFocusRequested){this.openEndgamePreparation(idx);return;}
     this.clearYuzuCrew();
     idx=Math.max(0,Math.floor(Number(idx)||0));
-    if(!isStageReady(idx)){ this.showBanner('🛠️ Stage in production','This stage unlocks only after its monsters, miniboss and boss pass QA',1500); return; }
+    if(!isStageReady(idx)){ this._mouthRedRequest=null;this.showBanner('🛠️ Stage in production','This stage unlocks only after its monsters, miniboss and boss pass QA',1500); return; }
     if(!this._allLoaded){if(this._enteringStageArt)return;this._enteringStageArt=true;this.runWatch(idx);const token=this._runWatchN;this.preloadAll(()=>{if(token!==this._runWatchN||this.state!=='menu')return;this._enteringStageArt=false;this.startRun(idx);});return;}
     if(!this.battleArtReady(idx)){
       if(this._enteringStageArt)return;this._enteringStageArt=true;this.runWatch(idx);const token=this._runWatchN;
@@ -1916,7 +1917,7 @@
         this.elapsed=0; this.kills=0; this.stageKills=0; this.sugarStage=0; this.sugarRun=0; this._sugarDeposited=false; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 0');
         if(this.killTxt)this.killTxt.setText('KOs 0');
         this.stageIndex=idx; this._skinTagFor=null; this._missionDeal=null; this._finishDeal=null; this.boss=null; this.mode='wave'; this.waveIndex=0; this.waveAlive=0;this._finalStoryShown=false;this.bossRush=!!this._bossRushRequested;this._botwRun=this.bossRush&&!!this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._thief=null;this._thiefDone=false;this._thiefClock=0;this._pinnacleRun=!!this._pinnacleRequested;this._pinnacleRequested=false;if(this._pinnacleRun){this.bossRush=true;}this.riftMode=!!this._riftRequested;this._riftTier=this.riftMode?this._riftRequested.tier:0;this._riftMods=this.riftMode?this._riftRequested.mods:[];this._riftRequested=null;this.recipeMode=!!this._recipeRequested;this._recipe=this._recipeRequested||null;if(this.recipeMode){this.riftMode=true;this._riftTier=this._recipe.tier;this._riftMods=(this._recipe.mods||[]).slice();}this._pact={};this._pactHeat=0;if(this.recipeMode){(this._recipe.mods||[]).forEach(id=>{const d=recipeModDef(id);if(d&&d.pact)Object.keys(d.pact).forEach(k=>{this._pact[k]=(this._pact[k]||0)+d.pact[k];});});}this._recipeRequested=null;if(this.bossRush){this._rushList=(this._pinnacleRun||this._botwRun)?[idx]:this.bossRushList();this._rushPos=0;this._rushDown=0;this._rushT0=0;}
-        Stats.start(this); try{ Tele.ev('stage_start',{mode:this.mode||null,diff:this.difficulty|0,tutorial:!!this._inTutorial},Stats.stageLab?Stats.stageLab(this.stageIndex):String(this.stageIndex)); }catch(e){}   /* v6.99.1 direct (delayedCall could stall while time paused) */
+        if(this._mouthRedRequest)Stats._cur=null;else {Stats.start(this); try{ Tele.ev('stage_start',{mode:this.mode||null,diff:this.difficulty|0,tutorial:!!this._inTutorial},Stats.stageLab?Stats.stageLab(this.stageIndex):String(this.stageIndex)); }catch(e){} }   /* custom Event room logs its own start after setup */
         this.character=CHARACTERS[Save.data.character]?Save.data.character:'momo';
         this._sesRuneMode=this.character==='sesame';   /* v8.3.55 tutorial uses the real rune kit (every hero is pickable now) */
         this.skills={}; this.basicAttack=null; this.passives={}; this.resetRelics(); this._clearT=0; this._clearFled=false; this.uniqueCd=0; this.uniqueLevel=typeof uniqueTalentLevel==='function'?uniqueTalentLevel(this.character||Save.data.character):1;this._cocoaRegenT=0; this.wardGuardT=0; this.pathHasteT=0; this.windRushT=0; this.swarmAcc=null;this._triSeals=[];this._echoTrail=[];this._echoTrailAcc=0;

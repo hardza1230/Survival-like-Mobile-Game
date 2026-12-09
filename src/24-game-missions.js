@@ -204,7 +204,7 @@
   /* ===== v8.1.78 ภารกิจประจำด่าน Chapter 3 (ภาพชั่วคราว: วงกราฟิก + อีโมจิ · ใบสั่งอาร์ตรอบ 4) ===== */
   sigAdd(o){ if(o){ this.camWorld(o); (this._sig.objs||(this._sig.objs=[])).push(o); } return o; }
   sigText(x,y,t,fs=26){ return this.sigAdd(this.add.text(x,y,t,{fontSize:fs+'px',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(.5).setDepth(y+5)); }
-  sigClear(){ const S=this._sig; this._sig=null; this._holdFire=false; if(!S)return; if(S.h)this.hhPresentationClear?.(S); this.ultDecisionClose?.(S); for(const e of S.carriers||[])if(e&&e._seedCarrier===S.tag){ e._seedCarrier=null; e._goTo=null; e.tintColor=null; e.clearTint?.(); } for(const e of S.foes||[])if(e)e._gpFoe=false; for(const e of S.stopped||[])if(e){ e._timeStop=false; if(e.active){ if(e.tintColor)e.setTint?.(e.tintColor); else e.clearTint?.(); } } if(S.lanes||S.herald||S.guards||S.minions||S.carriers||S.chests||S.domain||S.shades||S.moths||S.saps)this.enemies?.children?.iterate?.(e=>{ if(e&&(e._lanePath||e._herald||e._hhGuard||e._hhMin||e._mpShade||e._llMoth||e._hsSapper||e._ggPart||e._golem||e._breach||e._hdLord)){ e._lanePath=null; e._herald=false; e._hhGuard=false; e._hhMin=null; e._hhTo=null; e._mpShade=false; e._llMoth=null; e._hsSapper=false; e._goTo=null; e._ggPart=null; e._golem=false; e._breach=false; e._hmLord=false; e._hdLord=false; e._brSp=null; } }); for(const q of S.objs||[]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } }
+  sigClear(){ const S=this._sig; this._sig=null; this._holdFire=false; if(!S)return; if(S.h)this.hhPresentationClear?.(S);else if(S.red)S.tagHud?.destroy?.(); this.ultDecisionClose?.(S); for(const e of S.carriers||[])if(e&&e._seedCarrier===S.tag){ e._seedCarrier=null; e._goTo=null; e.tintColor=null; e.clearTint?.(); } for(const e of S.foes||[])if(e)e._gpFoe=false; for(const e of S.stopped||[])if(e){ e._timeStop=false; if(e.active){ if(e.tintColor)e.setTint?.(e.tintColor); else e.clearTint?.(); } } if(S.lanes||S.herald||S.guards||S.minions||S.carriers||S.chests||S.domain||S.shades||S.moths||S.saps)this.enemies?.children?.iterate?.(e=>{ if(e&&(e._lanePath||e._herald||e._hhGuard||e._hhMin||e._mpShade||e._llMoth||e._hsSapper||e._ggPart||e._golem||e._breach||e._hdLord)){ e._lanePath=null; e._herald=false; e._hhGuard=false; e._hhMin=null; e._hhTo=null; e._mpShade=false; e._llMoth=null; e._hsSapper=false; e._goTo=null; e._ggPart=null; e._golem=false; e._breach=false; e._hmLord=false; e._hdLord=false; e._brSp=null; } }); for(const q of S.objs||[]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } }
   sigSpawnAt(x,y,elite,type){ const S0=this._sig; this._sigForce=!!(S0&&(typeof LEAGUE_MISSIONS!=='undefined'&&LEAGUE_MISSIONS.includes(S0.type))); let e; try{ e=elite?this.spawnElite?.(false,true):this.spawnEnemy?.(type||'basic'); }finally{ this._sigForce=false; } if(e){ const lim=WORLD/2-120; e.setPosition(Phaser.Math.Clamp(x,-lim,lim),Phaser.Math.Clamp(y,-lim,lim)); if(this.emergeFoe)this.emergeFoe(e,this._emergeKind||'ground'); else this.vfxSpawnPoof?.(e.x,e.y); } return e; }
   llExtrasTick(dt,o,S){ const full=this.fpFull?.(),p=this.player,live=S.lamps.filter(L=>L.alive); S.moths=(S.moths||[]).filter(e=>e&&e.active&&e._llMoth);
     S.mothCd-=dt; if(S.mothCd<=0&&live.length&&S.moths.length<6){ S.mothCd=LL_MOTH_CD[full?1:0]/(this.rpMul?.('shade')||1); const L=live[Math.floor(Math.random()*live.length)]; for(let k=0;k<(full?3:2);k++){ const a=Math.random()*TAU,e=this.sigSpawnAt(L.x+Math.cos(a)*420,L.y+Math.sin(a)*420,false,'fast'); if(e){ e._llMoth=L; e._goTo={x:L.x,y:L.y}; e.setTint?.(0xd9c8ff); e.tintColor=0xd9c8ff; this.artFollow?.(e,'ll85_moth',56); S.moths.push(e); } } this.floatText?.(L.x,L.y-90,'🦋 Moths fly at a lantern!',0xd9c8ff); }
@@ -515,8 +515,142 @@
      ตัวจับเวลาเดินลง · ฆ่ามอนในวง = เวลาเพิ่ม · หมดเวลา = วงหดกลับเข้ามือ มอนรอยแยกที่เหลือถูกดูดหายไป
      มอนรอยแยกดรอป 🔮 Hunger Splinter (เดินเก็บ) · ครบ 100 = Hunger Stone · หีบมือประสาน 🤲 เกิดในวง เดินไปเปิดได้ตอนวงยังเปิด
      แบบเต็ม: วงใหญ่กว่า เวลาน้อยกว่า มอนถี่กว่า + Hand of the Hunger (บอสรอยแยก) เมื่อฆ่าครบ 40 ===== */
-  hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
+  /* Hunger Mouth red Event pilot: isolated from Story, Delve progression and the weekly Event. */
+  hmRedWallet(d=Save.data){
+    const w=d.hungerMouthRed&&typeof d.hungerMouthRed==='object'&&!Array.isArray(d.hungerMouthRed)?d.hungerMouthRed:(d.hungerMouthRed={});
+    for(const k of ['fragments','stones','retry','wins','seen'])w[k]=Number.isFinite(Number(w[k]))?Math.max(0,Math.floor(Number(w[k]))):0;
+    return w;
+  }
+  hmRedAward(n){
+    if(!Number.isInteger(n)||n<1)return;
+    const w=this.hmRedWallet(),first=!w.seen;
+    const tot=w.fragments+n,made=Math.floor(tot/100);w.fragments=tot%100;w.stones+=made;w.seen=1;
+    Save.save();
+    if(made)this.showBanner?.('Red Hunger Stone!', 'Open Cinder Maw from Events · +'+made+' stone',1600);
+    else if(first)this.showBanner?.('Red Hunger Fragment','Collect 100 to open Cinder Maw in Events',1500);
+    if(first)this.a22Voice?.('vo_ruby_hm_red_fragment',()=>this.state==='play',null,'mouth_red_fragment');
+  }
+  hmRedAdmission(w,kind){
+    if(kind==='delve')return 'practice';
+    if(kind!=='event')return null;
+    return w.retry>0?'retry':w.stones>0?'stone':null;
+  }
+  hmRedEnter(kind){
+    if(this.state!=='menu'||this._mouthRedRequest||!Save.data.tutorialDone)return false;
+    if(kind==='delve'&&!Save.endgameUnlocked?.())return false;
+    if(!this.hmRedAdmission(this.hmRedWallet(),kind)){this.menuToast?.('Collect Red Hunger Fragments from Hunger’s Mouth first','#ffb8a1');return false;}
+    this._mouthRedRequest=kind;this.stageDiff=1;this.startRun(1);return true;
+  }
+  hmRedStart(){
+    const kind=this._mouthRedRequest;this._mouthRedRequest=null;
+    const w=this.hmRedWallet(),entry=this.hmRedAdmission(w,kind),p=this.player;
+    if(!entry||!p){this.hmRedSetupFailed(kind);return;}
+    this.clearStageProps?.();this._powerGuide=this.getPowerGuide(this.stageIndex);this._finalStoryShown=true;
+    this.gridBg.fillColor=0x20131e;this.bgTile?.setVisible?.(false);
+    p.setPosition(-180,0).setVelocity(0,0);p.body?.reset?.(-180,0);
+    const e=this.spawnEnemy('tank',0,360);
+    if(!e){this.hmRedSetupFailed(kind);return;}
+    e.body?.reset?.(180,0);e.setPosition(180,0);
+    e.maxhp=e.hp=Math.max(240,Math.round(e.hp*4));e.spd=Math.max(e.spd,74);
+    const r={kind,entry,boss:e,left:180,next:3.2,phase:'quiet',side:-1,volley:2.8,finished:false};
+    this._mouthRed=r;r.floor=this.camWorld(this.add.graphics().setDepth(-99000));r.fx=this.camWorld(this.add.graphics().setDepth(8));
+    this.hmRedFloor(r);this.artFollow?.(e,'mouth_red_boss',156);
+    if(!e._artOv){e.setTint?.(0xdb5554);e.tintColor=0xdb5554;e.setScale?.((e.scaleX||1)*1.35);}
+    if(entry==='retry')w.retry=0;else if(entry==='stone')w.stones--;
+    if(entry!=='practice')Save.save(true);
+    try{Tele.ev('mouth_red_start',{entry},'ember_chambers');}catch(_){} // Commit only after a real arena and target exist.
+    this.mode='mouthRed';this.stageTxt.setText('Cinder Maw · Ember Chambers');this.pipG?.setVisible(false);
+    this.a12?.('lg_domain_open',.45,.5);Sfx.playStageBgm(3);this.missionMusic?.('bgm_m_domain',false);
+    this.showBanner?.('Cinder Maw','Move through the middle when the vents warn',1800);
+    this.a22Voice?.('vo_ruby_hm_vent_warning',()=>this.state==='play'&&this._mouthRed===r&&!r.finished,r,'mouth_red_vents');
+    this.hmRedHud(r);
+  }
+  hmRedSetupFailed(kind){
+    window.__pendingMenu=kind==='delve'?'atlas':'mouthEvent';window.GameLoader?.hide?.();
+    this.scene.restart();
+  }
+  hmRedFloor(r){
+    const g=r.floor;g.fillStyle(0x321f2b,1).fillRoundedRect(-408,-306,384,612,28).fillRoundedRect(24,-306,384,612,28);
+    g.fillStyle(0x63454b,1).fillRect(-46,-102,92,204);
+    g.lineStyle(5,0xba6953,1).strokeRoundedRect(-408,-306,384,612,28).strokeRoundedRect(24,-306,384,612,28);
+    g.fillStyle(0x1f1620,1).fillRect(-34,-305,68,198).fillRect(-34,107,68,198);
+    g.lineStyle(2,0x9e5c58,.7);for(const side of [-1,1])for(const y of [-195,195]){
+      if(this.realTex?.('mouth_red_vent'))this.artSpr?.('mouth_red_vent',side*205,y,92,0,{depth:-98999});
+      else for(let i=-2;i<=2;i++)g.lineBetween(side*205-37,y+i*6,side*205+37,y+i*6);
+    }
+  }
+  hmRedBound(x,y,previousX){
+    x=Math.max(-376,Math.min(376,x));y=Math.max(-274,Math.min(274,y));
+    if(Math.abs(y)>90){ if(previousX<0)x=Math.min(-48,x);else x=Math.max(48,x); }
+    return [x,y];
+  }
+  hmRedHud(r){
+    const cue=r.phase==='warn'?(r.side<0?'Left vents warming! →':'← Right vents warming!'):(r.phase==='hot'?'Vents active':'Cinder Maw');
+    const p=Math.max(0,Math.ceil((r.boss.hp/r.boss.maxhp)*100));
+    const label=cue+' · '+p+'% · '+Math.ceil(r.left)+'s';if(this.timeTxt&&this.timeTxt.text!==label)this.timeTxt.setText(label);
+  }
+  hmRedTick(dt){
+    const r=this._mouthRed,p=this.player;if(!r||r.finished||!p)return;
+    const [px,py]=this.hmRedBound(p.x,p.y,r.px??-180);r.px=px;
+    if(px!==p.x||py!==p.y){p.body?.reset?.(px,py);p.setPosition(px,py);}
+    const e=r.boss,[bx,by]=this.hmRedBound(e.x,e.y,r.bx??180);r.bx=bx;
+    if(bx!==e.x||by!==e.y){e.body?.reset?.(bx,by);e.setPosition(bx,by);}
+    r.left=Math.max(0,r.left-dt);if(r.left<=0){this.hmRedFinish(false,'timeout');return;}
+    r.next-=dt;
+    if(r.next<=0){
+      if(r.phase==='quiet'){r.phase='warn';r.next=1.65;this.a12?.('lg_breach_open',.32,.35);}
+      else if(r.phase==='warn'){r.phase='hot';r.next=1.35;r.hit=false;this.a12?.('lg_breach_collapse',.32,.35);}
+      else{r.phase='quiet';r.side*=-1;r.next=e.hp>e.maxhp/2?3.1:2.3;}
+    }
+    if(r.phase==='hot'&&!r.hit&&(p.x<0?-1:1)===r.side){r.hit=true;this.hurtPlayer?.(Math.max(1,Math.round(p.maxhp*.15)),.5);}
+    const g=r.fx;g.clear();
+    if(r.phase!=='quiet'){
+      const x=r.side<0?-408:0,col=r.phase==='hot'?0xff6a4b:0xffdd8d;
+      g.fillStyle(col,r.phase==='hot'?.25:.12).fillRect(x,-306,408,612);
+      g.lineStyle(4,col,.92).strokeRect(x+2,-304,404,608);
+      for(let yy=-260;yy<=260;yy+=46){g.lineBetween(x+16,yy,x+42,yy-14);g.lineBetween(x+366,yy,x+392,yy-14);}
+    }
+    r.volley-=dt;
+    if(r.volley<=0&&r.phase==='quiet'&&e?.active){
+      r.volley=e.hp>e.maxhp/2?3.4:2.6;const a=Math.atan2(p.y-e.y,p.x-e.x);
+      for(const off of [-.32,0,.32])this.foeShot?.(e.x,e.y,a+off,165,Math.max(1,Math.round(e.dmg*.7)),0xff9058,1);
+    }
+    this.hmRedHud(r);
+  }
+  hmRedFinish(win,why='defeat'){
+    const r=this._mouthRed;if(!r||r.finished)return;
+    r.finished=true;if(typeof VoiceActing!=='undefined')VoiceActing.stop(r);const w=this.hmRedWallet(),practice=r.entry==='practice';
+    let reward=null;
+    if(win&&!practice){w.wins++;reward=this.grantGear?.('rare');Save.save(true);}
+    else if(!win&&r.entry==='stone'&&why!=='quit'){w.retry=1;Save.save(true);}
+    Stats.end(this,win?'clear':why==='quit'?'quit':'dead');
+    try{Tele.ev('mouth_red_end',{entry:r.entry,outcome:win?'win':why},'ember_chambers');}catch(_){}
+    this.state='rushDone';this.mode='mouthResult';this.time.paused=false;this.physics.pause();
+    this.player.setVelocity(0,0);this.hudVisible(false);this.pauseUI?.setVisible(false);
+    r.fx?.clear();this.missionMusicEnd?.(win);if(win)Sfx.clear();else Sfx.dead();
+    const sub=win?(practice?'Practice complete · no Event loot':reward?'Reward: Rare gear':'Event clear recorded'):(w.retry&&!practice?'A free retry is ready in Events':why==='timeout'?'The chamber closed before the boss fell':'You left the chamber');
+    r.result={win,sub};this.endLock?.(700);this.hmRedDrawResult(r);
+  }
+  hmRedDrawResult(r){
+    const w=this.W,h=this.H,out=this.over;
+    out.removeAll(true);this._overBtns=[];
+    const {win,sub}=r.result,items=[this.add.rectangle(w/2,h/2,w,h,0x180f1f,.94)];
+    items.push(this.add.text(w/2,h/2-87,win?'Cinder Maw defeated':'Cinder Maw', {fontFamily:'sans-serif',fontStyle:'bold',fontSize:'25px',color:'#ffd99a',align:'center',wordWrap:{width:w-36}}).setOrigin(.5));
+    items.push(this.add.text(w/2,h/2-25,sub,{fontFamily:'sans-serif',fontSize:'15px',color:'#fff0e5',align:'center',wordWrap:{width:w-40}}).setOrigin(.5));
+    const z=this._endBtn(items,w/2,h/2+64,Math.min(290,w-40),48,0x834758,r.kind==='delve'?'Back to Delve':'Back to Hunger’s Mouth',{primary:true});
+    this._overBtns.push({...z,fn:()=>{window.__pendingMenu=r.kind==='delve'?'atlas':'mouthEvent';this.scene.restart();}});
+    out.add(items).setVisible(true);
+  }
+  hmUpdateRedTag(S){
+    if(!S.red||this.barG?.visible===false||!this.add?.text||!this.camUI||this.W<170){S.tagHud?.setVisible?.(false);return;}
+    if(!S.tagHud?.active){S.tagHud=this.camUI(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff0d4',backgroundColor:'#492735',padding:{left:7,right:7,top:3,bottom:3}}).setOrigin(1,0).setDepth(56).setScrollFactor(1));}
+    const w=this.hmRedWallet(),t=S.tagHud,v='🔺 '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'');
+    if(t.text!==v)t.setText(v);
+    t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
+  }
+  hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
+    if(S.red)o.desc='Open the breach and collect Red Hunger Fragments · 100 makes an Event Stone';
     S.hand=this.sigArt('hm_hand',0,q.x,q.y+40,100,'✋',48,q.y-10); S.handS=S.hand.scaleX||1; S.ring=this.sigAdd(this.add.circle(q.x,q.y,1,0x2a0a3d,.18).setStrokeStyle(8,0xb36bff,.95).setDepth(q.y-60)); S.ring.setVisible(false);
     S.cue=this.sigAdd(this.add.circle(q.x,q.y,80,0xb36bff,.12).setStrokeStyle(3,0xd9a6ff,.8).setDepth(q.y-3)); this.tweens.add({targets:S.cue,scale:{from:.9,to:1.1},duration:650,yoyo:true,repeat:-1}); }
   hmOpen(o,S){ this.missionMusic?.('bgm_m_breach'); this.a12?.('lg_breach_open',.5,.5); S.phase='open'; S.openLeft=S.lifeMax; S.R=60; S.ring.setRadius(S.R).setVisible(true); S.cue.setVisible(false);
@@ -524,7 +658,7 @@
     this.hmRiftFx?.(S); this.artFx?.('vfx78_breach_open',S.x,S.y,135);
     const n=S.full?3:2,a0=Math.random()*TAU; for(let i=0;i<n;i++){ const a=a0+i*TAU/n,r=S.Rmax*(.35+.4*Math.random()),lim=WORLD/2-140; S.chests.push({x:Phaser.Math.Clamp(S.x+Math.cos(a)*r,-lim,lim),y:Phaser.Math.Clamp(S.y+Math.sin(a)*r,-lim,lim),t:null,open:false}); }
     S.hud=this.sigAdd(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#f1dcff',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(.5).setDepth(99990));
-    this.showBanner?.('🖐️ The breach opens!','Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
+    this.showBanner?.('🖐️ The breach opens!',S.red?'Defeat foes inside · grab red fragments · open chests':'Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
   hmRiftFx(S){
     if(!S.riftG){
       const graphics=this.add.graphics();
@@ -560,7 +694,7 @@
       if(i%8===0)g.lineBetween(c.x*(1-inward/r),c.y*(1-inward/r),c.x*(1-inward*1.8/r),c.y*(1-inward*1.8/r));
     }
   }
-  hmTick(dt,o,S){ const p=this.player,g=this.objNodeG; if(!p)return; S.t=(S.t||0)+dt;
+  hmTick(dt,o,S){ const p=this.player,g=this.objNodeG; if(!p)return; this.hmUpdateRedTag?.(S); S.t=(S.t||0)+dt;
     if(S.phase==='seek'){ if(this.sigNear(S.x,S.y,85))this.hmOpen(o,S); return; }
     if(S.phase==='open'){
       S.openLeft=Math.max(0,(S.openLeft??S.lifeMax)-dt);
@@ -576,20 +710,20 @@
     if(S.phase==='close'){ S.R=Math.max(0,S.R-S.Rmax*dt/.85); S.ring.setRadius(Math.max(1,S.R)); this.hmRiftFx?.(S); this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&e._breach&&this.dist(e.x,e.y,S.x,S.y)>S.R){ e._breach=false; e._hmLord=false; e._brSp=null; if(e._aura){ e._aura.destroy(); e._aura=null; } this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; this.vfxSpawnPoof?.(e.x,e.y); } });
       for(const c of S.chests)if(c.t&&!c.open&&this.dist(c.x,c.y,S.x,S.y)>S.R){ c.open=true; c.t.setVisible?.(false); }
       if(S.R<=0){ S.phase='sealed'; S.ring.setVisible(false); this.hmBurst(o,S); return; } }
-    for(const sh of S.shards){ if(sh.got)continue; sh.life-=dt; const d=this.dist(p.x,p.y,sh.x,sh.y); if(d<90){ sh.got=true; sh.t.setVisible?.(false); S.gotSp+=sh.n; this.a12?.('lg_splinter_pick',.26,.12); this.artFx?.('vfx78_splinter_pick',p.x,p.y,60); this.hmSplinters(sh.n); } else if(sh.life<=0){ sh.got=true; sh.t.setVisible?.(false); } }
+    for(const sh of S.shards){ if(sh.got)continue; sh.life-=dt; const d=this.dist(p.x,p.y,sh.x,sh.y); if(d<90){ sh.got=true; sh.t.setVisible?.(false); S.gotSp+=sh.n; this.a12?.('lg_splinter_pick',.26,.12); this.artFx?.('vfx78_splinter_pick',p.x,p.y,60); if(S.red)this.hmRedAward(sh.n);else this.hmSplinters(sh.n); } else if(sh.life<=0){ sh.got=true; sh.t.setVisible?.(false); } }
     S.shards=S.shards.filter(x=>!x.got); o.progress=Math.min(o.target,S.kills); if(S.hand?.setScale&&S.handS){ const f=1+HM_HAND_GROW*Math.min(1,S.kills/(o.target||30)); if(Math.abs((S.hand._gf||1)-f)>.02){ S.hand._gf=f; S.hand.setScale(S.handS*f); } }   // มือโตขึ้นตามที่ฆ่า
-    S.hud?.setText(S.phase==='open'?'⏳ '+Math.ceil(S.life)+'s   🔮 '+((typeof Save!=='undefined'&&Save.data?.splinters)||0)+'/100 → Hunger Stone':'').setPosition(p.x,p.y-84);
+    S.hud?.setText(S.phase==='open'?'⏳ '+Math.ceil(S.life)+'s'+(S.red?'':'   🔮 '+((typeof Save!=='undefined'&&Save.data?.splinters)||0)+'/100 → Hunger Stone'):'').setPosition(p.x,p.y-84);
     g?.clear(); if(S.phase==='open'){ const f=Math.max(0,Math.min(1,S.life/S.lifeMax)); g?.fillStyle(0x190b24,.8).fillRoundedRect(p.x-40,p.y-70,80,7,3).fillStyle(0xb36bff,.95).fillRoundedRect(p.x-39,p.y-69,78*f,5,2); } }
   hmOnKill(e,o,S){ if(!e||e.isBoss||S.phase!=='open')return; const lord=e._hmLord; e._hmLord=false; const inside=e._breach||this.dist(e.x,e.y,S.x,S.y)<S.R; e._breach=false; if(!inside)return;
     S.kills++; if(lord)this.hmLordHoard(S,e); const before=S.life; S.life=Math.min(S.openLeft??S.lifeMax,S.life+(lord?5:e.isElite||e.isMini?1.5:.35)); const added=S.life-before,now=this.elapsed||0;if(added>=.1&&now>=(S._timeCueAt||0)){S._timeCueAt=now+.8;this.floatText?.(e.x,e.y-46,'+'+added.toFixed(1)+'s',0xd8bcff);} const n=lord?10:e.isElite||e.isMini?3:Math.random()<.3?1:0;
-    if(n){ const t=this.sigArt('hm_splinter',0,e.x,e.y,lord?40:28,'🔮',lord?32:22); S.shards.push({x:e.x,y:e.y,n,t,life:20}); } }
+    if(n){ const t=this.sigArt(S.red?'mouth_red_fragment':'hm_splinter',0,e.x,e.y,lord?40:28,S.red?'🔺':'🔮',lord?32:22); S.shards.push({x:e.x,y:e.y,n,t,life:20}); } }
   hmLordHoard(S,e){ const si=this.stageIndex||0,su=Math.round((14+si*2)*(S.full?1.3:1)),L0=this._lootAt; this.sugarStage+=su; this.sugarRun+=su; this._lootAt={x:e.x,y:e.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; }   // v8.2.17 Hand of the Hunger ล้ม = กองสมบัติ (+ กล่อง Gear แบบเต็ม)
     if(S.full){ this._lootMinRare=true; try{ const g=this.spawnLoot?.(e.x+40,e.y-20,(si>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1900); }finally{ this._lootMinRare=false; } } this.floatText?.(e.x,e.y-70,'🖐️ The Hand falls!',0xe3c4ff); this.screenShake?.(260,.01); }
   hmChest(S,c){ const si=this.stageIndex||0,su=Math.round((8+si*1.6)*(S.full?1.3:1)),L0=this._lootAt; this.sugarStage+=su; this.sugarRun+=su; this.vfxHitRing?.(c.x,c.y,0xd9a6ff,true); this.a12?.('lg_breach_chest',.45,.2); this.artFx?.('vfx78_breach_chest',c.x,c.y,160); this.floatText?.(c.x,c.y-60,'🤲 Breach chest!',0xe3c4ff);
-    this._lootAt={x:c.x,y:c.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; } const n=S.full?6:3; S.gotSp+=n; this.hmSplinters(n); }
+    this._lootAt={x:c.x,y:c.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; } const n=S.full?6:3; S.gotSp+=n; if(S.red)this.hmRedAward(n);else this.hmSplinters(n); }
   hmSplinters(n){ const d=Save.data; if(!d||!n)return; d.splinters=(d.splinters|0)+n; let made=0; while(d.splinters>=100){ d.splinters-=100; d.hungerStones=(d.hungerStones|0)+1; made++; } if(made){ this.showBanner?.('🪨 Hunger Stone!','100 splinters fused into a stone',1500); const p=this.player; if(p)this.a12?.('lg_hunger_stone',.5,.5); this.artFx?.('vfx78_stone_fuse',p.x,p.y,150); } }
   hmBurst(o,S){ if(o.done)return; const si=this.stageIndex||0,su=Math.max(6,Math.round(S.kills*(.5+si*.15)*(S.full?1.3:1))); this.screenFlash?.(0xb36bff,.25,240); this.vfxHitRing?.(S.x,S.y,0xb36bff,true);
-    this.floatText?.(S.x,S.y-60,'🖐️ The breach seals · '+S.kills+' slain · 🔮 '+S.gotSp,0xe3c4ff); this.sugarStage+=su; this.sugarRun+=su; const L0=this._lootAt; this._lootAt={x:S.x,y:S.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; } S.hud?.setText(''); this.completeWaveObjective(); }
+    this.floatText?.(S.x,S.y-60,'🖐️ The breach seals · '+S.kills+' slain · '+(S.red?'🔺 ':'🔮 ')+S.gotSp,0xe3c4ff); this.sugarStage+=su; this.sugarRun+=su; const L0=this._lootAt; this._lootAt={x:S.x,y:S.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; } S.hud?.setText(''); this.completeWaveObjective(); }
   /* ===== v8.1.82 Creeping Roots (League → Blight · รากของ The Hunger เลื้อยมาดูดดอกความทรงจำ C2-3 · แทน Defend Nectar)
      รากเป็นเส้นทาง (เห็นล่วงหน้า) · มอนเดินตามเส้นเข้าหาดอก (ไม่ไล่ผู้เล่น) · ไม่มีป้อม · ยืนบนรากแม่ปลายเส้น 2.2s = ปิดเส้น · ดอกล้ม = เวลา −20% ไม่เสียเลือดผู้เล่น
      แบบเบา: 2 เส้น · แบบเต็ม: 3 เส้น + แตกกิ่งเส้นที่ 4 ที่ 18s · ปิดครบทุกเส้น = จบก่อนเวลา + รางวัลพิเศษ ===== */
@@ -2228,6 +2362,7 @@
   }
   sideMissionPaused(){ if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
   tickStage(dt){
+    if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)
     if((this.mode==='miniWarning'||this.mode==='mini')&&(this._cleanAir?.v2||this._cleanAir?.v3)&&this.waveObjective?.type==='cleanAir'&&!this.waveObjective.done){ this.tickCleanAir(dt); }
     if(this.mode==='wave'){

@@ -1,3 +1,7 @@
+# Current checkpoint — Hunger’s Mouth v8.3.134 candidate (2026-12-09)
+
+Base: Hunger Herald candidate 274705334bc572dacc2d6e7ae02857cc5c74b1c1. Adds the red Ember Chambers loop and three locally shipped art assets and two Eleven v4 Ruby lines; no deploy or Play action. Delve’s existing Stone/Domain stays independent. Mobile verification pending; see docs/HUNGER_MOUTH_RED_PILOT.md.
+
 # Current checkpoint — Hunger Herald v8.3.133 candidate (2026-12-09)
 
 Based on side-mission candidate 32074d6cfc6e2da1fe4860cc0dba47c38848425a (v8.3.132). Herald now uses a compact right HUD and has the C1-1 basic-ant Curse Rush pilot. No other mission mechanic was added. Do not merge to deploy or change Closed Test settings on the strength of this work. Smartphone QA remains: see docs/HUNGER_HERALD_PILOT.md.
