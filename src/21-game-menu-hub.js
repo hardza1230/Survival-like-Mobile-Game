@@ -1555,7 +1555,8 @@
       T(y,'Best this week: '+(e.botwT?this._fmtTime(e.botwT):'—')+' · ≤1:30 = 🍪30 · ≤2:30 = 🍪20 · win = 🍪10',10,'#ffe08a','bold'); y+=20; }
     this.uiPillBtn(this.menu,w/2,y+24,Math.min(cw,300),46,COLORS.pink,'',lab,fn); y+=60;
     if(typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&hrSeen()){ const H=hrData(),g=this.add.graphics(),hh=46; g.fillStyle(0x221430,.95).fillRoundedRect(cx,y,cw,hh,12).lineStyle(2,hrStonesAll()>0?0xb88cff:0x4a4059,1).strokeRoundedRect(cx,y,cw,hh,12); this.menu.add(g);   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      T(y+7,'🖐️ Hunger Rift',13,'#e6d0ff','bold'); T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0)this.drawBadgeDot(this.menu,cx+cw-6,y+6);
+      T(y+7,'🖐️ Hunger Rift',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
+      else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0)this.drawBadgeDot(this.menu,cx+cw-6,y+6);
       this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
     // ร้านคุกกี้
     T(y,'🍪 Cookie Shop · limits reset Monday',12,'#ffd9b0','bold'); y+=22; const rh=34;
@@ -1568,11 +1569,13 @@
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
   buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg('Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>{ const o=this.add.text(x,yy,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:ww||cw-24}}).setOrigin(.5,0); this.menu.add(o); return o; };
+    this.loadGateArt?.(); const icon=this.realTex?.('hr_icons'); if(this.realTex?.('hr_gate_header')&&h>=720){ const hw=Math.min(cw,360),hh2=hw/3; this.menu.add(this.add.image(w/2,y+hh2/2,'hr_gate_header').setDisplaySize(hw,hh2)); y+=hh2-6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     const g0=this.add.graphics(); g0.fillStyle(0x221430,.92).fillRoundedRect(cx,y,cw,78,12).lineStyle(1.5,0xb88cff,1).strokeRoundedRect(cx,y,cw,78,12); this.menu.add(g0);
     T(w/2,y+8,'🖐️ The Hunger’s Mouth leads deeper',14,'#e6d0ff','bold'); T(w/2,y+30,HFRAG_PER_STONE+' fragments of one colour from Hunger’s Mouth make a stone. Spend it to enter that Rift: 3 layers, its own hazard and a unique boss · ⛏ Depth '+d,10,'#cfc1dc');
     y+=88; const gw=(cw-10)/2,gh=158,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+10),yy=y+Math.floor(i/2)*(gh+10),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},g=this.add.graphics(),mx=x+gw/2;
       g.fillStyle(0x1a1222,.96).fillRoundedRect(x,yy,gw,gh,12).lineStyle(2,n>0?C.tint:0x4a4059,1).strokeRoundedRect(x,yy,gw,gh,12); this.menu.add(g);
+      if(icon){ this.menu.add(this.add.image(x+gw-4,yy+4,'hr_icons',4+i).setDisplaySize(30,30).setAlpha(n>0?1:.45)); }   /* v8.3.134 หินสีมุมการ์ด */
       T(mx,yy+8,C.em+' '+C.map,12,'#ffffff','bold',gw-12); T(mx,yy+42,'👹 '+C.boss,10,'#ffd0d0','bold',gw-12); T(mx,yy+70,R.txt||'',9,'#bfb5ca','normal',gw-14);
       T(mx,yy+100,'🔮 '+f+'/'+HFRAG_PER_STONE+' · '+C.src,9,'#d9c2ff','bold',gw-12);
       const bx=x+8,by=yy+gh-34,bw=gw-16,b=this.add.graphics(); b.fillStyle(n>0?0x5a3d7a:0x241a30,1).fillRoundedRect(bx,by,bw,26,9).lineStyle(1.5,n>0?C.tint:0x4a4059,1).strokeRoundedRect(bx,by,bw,26,9); this.menu.add(b);
@@ -1580,6 +1583,8 @@
       this._zone(x,yy,gw,gh,()=>{ if(!(hrData().stone[C.k]>0)){ this.menuToast('Need a '+C.em+' stone · '+HFRAG_PER_STONE+' '+C.name+' fragments from Hunger’s Mouth in '+C.src,'#ff9bb5'); return; } this.startGate(C.k); }); });
     y+=2*(gh+10); T(w/2,y,'Uses 1 stone · spent even if you fall · about 8–10 minutes · '+(lt.tier==='legend'?'Legend':'Epic')+' loot',10,'#d9c2ff','bold');
     this.menu.setVisible(true); }
+  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
+    try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
   startGate(k){ const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}

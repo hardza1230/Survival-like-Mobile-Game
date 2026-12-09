@@ -5700,3 +5700,10 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - Frozen Pantry statues show 🛡️/🏹 role icons; fading mirrors flash and shake; hive trees have bees circling
 - Golem part carriers get edge-of-screen markers; the mission card lists your active Atlas nodes
 - Plan doc for the Rift side-mission rework from the owner's notes: docs/SIDE_MISSION_REWORK_PLAN.md
+
+# Delivery: v8.3.132 — Hunger Rift: 4-colour fragments open a long run with a unique boss
+- Hunger's Mouth now drops fragments in the chapter's colour (C1 🟡 · C2 🔴 · C3 🔵 · Delve 🟢); 100 of one colour fuse into a stone
+- Old splinters are split evenly across the 4 colours (anything over 100 becomes a stone right away); old 🪨 stones still open the Delve Domain, which now takes coloured stones too
+- New Hunger Rift card on the Event page → pick a colour → 3-layer run (~8–10 min) at your deepest Delve depth (min 5) with its own hazard: honey pools, lava bursts, ice shards or grabbing roots
+- Each colour ends with a unique boss (HP ×1.5; temporary look = an existing boss recoloured, new art ordered in 111)
+- Win: Sugar ×2, 💠 ×3 currency and 1 gear box; the stone is spent even if you fall · gate_end telemetry

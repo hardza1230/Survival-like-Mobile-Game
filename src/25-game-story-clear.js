@@ -320,7 +320,7 @@
     this._xr=null;
   }
   // บอสตาย → เปิดกล่องรางวัลจบStage (Sugar/อุปกรณ์) แล้วกลับหน้าเลือกด่าน
-  onBossDown(x,y){this.voiceBark?.('win');if(this._gateRun)this.rubyVoiceReact?.('hr_clear',1800); else this.rubyVoiceReact?.('bossdown',1800);
+  onBossDown(x,y){if(this.boss?._gateArt){this.boss._gPoseT=9;this.boss.setFrame?.(7);}this.voiceBark?.('win');if(this._gateRun)this.rubyVoiceReact?.('hr_clear',1800); else this.rubyVoiceReact?.('bossdown',1800);
     { let left=0; this.orbs.children.iterate(q=>{if(!q||!q.active)return;left+=q.value||1;if(q._storyBudget)q._storyBudget.paid+=q.value||1;q._vac=false;q.setActive(false).setVisible(false);if(q.body)q.body.enable=false;}); if(left>0)this.gainXp(left); }   // v7.9.8 เม็ดที่ยังเหลือก่อนหน้ารางวัล = นับให้ครบ
     this._rewardRage=this.bossRageInfo();{ const bx=this.player?.x||0,by=this.player?.y||0; if(this._twist)this.bossTwistEnd?.(false); if(BOSS_TWIST_ON&&BOSS_TWIST_BOX&&BOSS_TWIST[this.stageIndex||0]&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!this._replayMeter){ this._lootMinRare=true; try{ const g=this.spawnLoot?.(bx+40,by-40,(this.stageIndex>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1900); }catch(e){}finally{ this._lootMinRare=false; } } }   /* v8.2.83 กล่อง Gear จากภารกิจบอส → รางวัลชนะบอส Ch2–3 */
     this.boss=null;this.mode='reward';if(this._stack?.boss)this.stackEnd?.(true);this.bossUI.forEach(o=>o.setVisible(false));Sfx.bossClear();this.time.delayedCall(3000,()=>{if(!this.boss&&this.state!=='menu')Sfx.playStageBgm(this.stageIndex+1);});this.clearFoes();this.clearEnemies();this.clearBossObjects();

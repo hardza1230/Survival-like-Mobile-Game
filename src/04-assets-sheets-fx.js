@@ -124,6 +124,11 @@ const ASSET_SHEETS = {
   c3_e_bomber:{url:'assets/art/ch3_enemies/c3_e_bomber_walk.webp',frame:128,anim:{frames:4,rate:7}},
   c3_e_tank:{url:'assets/art/ch3_enemies/c3_e_tank_walk.webp',frame:128,anim:{frames:4,rate:7}},
   boss_pinnacle:{url:'assets/art/pinnacle/boss_pinnacle_sheet.webp',frame:256},
+  boss_hr_y:{url:'assets/art/hunger_rift111/boss_hr_y.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  boss_hr_r:{url:'assets/art/hunger_rift111/boss_hr_r.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  boss_hr_g:{url:'assets/art/hunger_rift111/boss_hr_g.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  hr_icons:{url:'assets/art/hunger_rift111/hr_icons.webp',frame:96},   // 0–3 fragment y r b g · 4–7 stone
   boss_delve10:{url:'assets/art/delve_bosses/boss_delve10_sheet.webp',frame:320},   // Jelly Warden 0 idle 1 breath 2 crouch 3 air 4 slam 5 hurt 6 enrage 7 defeat
   boss_delve20:{url:'assets/art/delve_bosses/boss_delve20_sheet.webp',frame:320},   // Candlewick 0 idle 1 sway 2 ladle 3 splash 4 light 5 hurt 6 blow out 7 melt   // 0 idle 1 breath 2 wind-up 3 bite 4 summon 5 hurt 6 enrage 7 defeat
   c3_mini1:{url:'assets/art/ch3_bosses/c3_mini1_sheet.webp',frame:256},
@@ -501,6 +506,9 @@ const ASSET_FX = {
   vfx78_breach_open:{url:'assets/art/vfx78/vfx78_breach_open.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
   vfx78_splinter_pick:{url:'assets/art/vfx78/vfx78_splinter_pick.webp',fw:128,fh:128,frames:6,rate:16,anchor:'center'},
   vfx78_breach_chest:{url:'assets/art/vfx78/vfx78_breach_chest.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
+  vfx_hr_lava:{url:'assets/art/hunger_rift111/vfx_hr_lava.webp',fw:192,fh:192,frames:12,rate:16,anchor:'center'},   /* v8.3.134 ใบ 111 */
+  vfx_hr_shard:{url:'assets/art/hunger_rift111/vfx_hr_shard.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},
+  vfx_hr_roots:{url:'assets/art/hunger_rift111/vfx_hr_roots.webp',fw:192,fh:192,frames:8,rate:11,anchor:'center'},
   vfx78_stone_fuse:{url:'assets/art/vfx78/vfx78_stone_fuse.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
   vfx78_statue_paint:{url:'assets/art/vfx78/vfx78_statue_paint.webp',fw:192,fh:192,frames:6,rate:10,anchor:'center',loop:true},
   vfx78_gates_shut:{url:'assets/art/vfx78/vfx78_gates_shut.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},

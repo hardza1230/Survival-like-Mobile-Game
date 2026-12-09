@@ -350,6 +350,13 @@ const ASSET_IMAGES = {
   delve20_candle_out:'assets/art/delve_bosses/delve20_candle_out.webp',
   delve20_wax_pool:'assets/art/delve_bosses/delve20_wax_pool.webp',
   delve20_flame_ring:'assets/art/delve_bosses/delve20_flame_ring.webp',
+  /* v8.3.134 ใบ 111 Hunger Rift (stage/menu lazy · artClass) */
+  hr_floor_y:'assets/art/hunger_rift111/hr_floor_y.webp',
+  hr_floor_r:'assets/art/hunger_rift111/hr_floor_r.webp',
+  hr_floor_b:'assets/art/hunger_rift111/hr_floor_b.webp',
+  hr_floor_g:'assets/art/hunger_rift111/hr_floor_g.webp',
+  vfx_hr_honey_pool:'assets/art/hunger_rift111/vfx_hr_honey_pool.webp',
+  hr_gate_header:'assets/art/hunger_rift111/hr_gate_header.webp',
   prize_levelup:'assets/art/rewards/prize_levelup.webp',
   prize_thread:'assets/art/rewards/prize_thread.webp',
   prize_shovel:'assets/art/rewards/prize_shovel.webp',

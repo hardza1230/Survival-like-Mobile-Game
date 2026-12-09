@@ -526,7 +526,7 @@
     else if(rect){body.setSize?.(rect[0]*ratio,rect[1]*ratio,false);body.setOffset?.(rect[2]*ratio,rect[3]*ratio);}
   }
   applyBossInk(e){
-    if(!e?.active||e.delveBoss||e.isDummy)return false;const current=e._bossInk;
+    if(!e?.active||e.delveBoss||e._gateArt||e.isDummy)return false;const current=e._bossInk;
     if(current){if(e.texture?.key!==current.key){e.anims?.stop();e.setTexture(current.key,current.frame<0?0:current.frame);}return true;}
     const base=this.bossInkBase(e),fd=BOSS_BODY816_MAP[base];if(!fd||!(e.isBoss||e.isMini||e.isElite&&/^(?:c3_mini[1-5]|mb[1-9](?:_|$))/.test(base))||!this.realTex?.(fd.key))return false;
     this.bossInkRetarget(e,fd.key,fd.oldFrame,256);
@@ -1082,6 +1082,7 @@
     else{this.spawnHazard(px,py,105,20,0xff6d4a,b,inkCast);b.atkCd=2.2;}
   }
   bossPose(b,frame,ms=520,kind){
+    if(b?._gateArt){ this.gateArtPose?.(b,frame,ms); return; }   /* v8.3.134 ใบ 111 */
     if(this.bossInkPose?.(b,frame,ms,kind))return;
     if(!b||!b.active||b.texture.key!=='boss1')return;
     b._poseToken=(b._poseToken||0)+1;const token=b._poseToken;

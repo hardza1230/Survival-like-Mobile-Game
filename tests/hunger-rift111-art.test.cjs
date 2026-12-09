@@ -1,0 +1,34 @@
+// v8.3.134 art order 111 Hunger Rift: 4 unique boss sheets, stone icons, 4 floors, hazard VFX, Rift header.
+// Packed WebP present · keys registered with literal URLs · lazy (stage/menu, never boot) · art used when loaded, old visuals kept as fallback
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm');const root=__dirname+'/..',s=fs.readFileSync(root+'/game.js','utf8');
+function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at+1,at+2+next.index);}
+function fn(name){const at=s.indexOf('function '+name+'(');assert(at>=0,name);let i=s.indexOf('{',at),dep=0;for(;i<s.length;i++){if(s[i]==='{')dep++;else if(s[i]==='}'&&--dep===0)break;}return s.slice(at,i+1);}
+const man=JSON.parse(fs.readFileSync(root+'/assets/incoming/hunger_rift111/MANIFEST.json','utf8'));assert.equal(man.length,14);
+for(const m of man){const src=fs.readFileSync(root+'/assets/incoming/hunger_rift111/'+m.file);assert.equal(crypto.createHash('sha256').update(src).digest('hex'),m.sha256,m.key);
+  const u='assets/art/hunger_rift111/'+m.key+'.webp',b=fs.readFileSync(root+'/'+u);assert.equal(b.slice(0,4).toString(),'RIFF',m.key);assert.equal(b.slice(8,12).toString(),'WEBP');assert(s.includes("'"+u+"'"),'literal url '+m.key);}
+for(const c of 'yrbg'){assert(s.includes("boss_hr_"+c+":{url:'assets/art/hunger_rift111/boss_hr_"+c+".webp',frame:320}"));assert(s.includes("hr_floor_"+c+":'assets/art/hunger_rift111/hr_floor_"+c+".webp'"));}
+assert(s.includes("vfx_hr_lava:{url:'assets/art/hunger_rift111/vfx_hr_lava.webp',fw:192,fh:192,frames:12"));assert(s.includes("vfx_hr_shard:{url:'assets/art/hunger_rift111/vfx_hr_shard.webp',fw:192,fh:192,frames:8"));assert(s.includes("vfx_hr_roots:{url:'assets/art/hunger_rift111/vfx_hr_roots.webp',fw:192,fh:192,frames:8"));
+// lazy: stage for run art, menu for icons/header (never boot)
+const ac=vm.runInNewContext(fn('artClass').replace(/^function artClass\(k,u\)\{ if\(bootKeep\(k\)\)return null; u=u\|\|artUrl\(k\); if\(!u\)return null; /,'(function(k,u){ ').replace(/if\(k==='hr_icons'\|\|k==='hr_gate_header'\)return 'menu';.*$/s,"if(k==='hr_icons'||k==='hr_gate_header')return 'menu'; return null; })"),{});
+for(const k of ['boss_hr_y','hr_floor_g','vfx_hr_lava','vfx_hr_honey_pool'])assert.equal(ac(k,'x'),'stage',k);for(const k of ['hr_icons','hr_gate_header'])assert.equal(ac(k,'x'),'menu',k);
+// run: load only the chosen colour; floor art replaces the tint; pins after load
+const ctx={Math,GATE_RULE:{honey:{r:80},lava:{r:80},shards:{r:56},roots:{r:66}},hrDef:k=>({k,rule:{y:'honey',r:'lava',b:'shards',g:'roots'}[k]})};
+const G=vm.runInNewContext('(class G{'+['gateArtKeys','gateArtLoad','gateFloor','gateArtPose','gateArtTick','gateBossSetup'].map(method).join('\n')+'})',ctx);
+const g=new G();assert.deepEqual([...g.gateArtKeys('b')],['boss_hr_b','hr_floor_b','vfx_hr_shard']);assert.deepEqual([...g.gateArtKeys('y')],['boss_hr_y','hr_floor_y','vfx_hr_honey_pool']);
+const have=new Set();g.realTex=k=>have.has(k);let loaded=null;g.ensureGroup=(f,done,o)=>{loaded=['boss_hr_g','hr_floor_g','vfx_hr_roots','boss_hr_y'].filter(f);assert(o.all&&o.fx);loaded.forEach(k=>have.add(k));done();};
+const tile={tileScaleX:1.12,clearTint(){this.t=0},setTexture(k){this.k=k}};g.bgTile=tile;g._stagePinned=new Set();const run={k:'g'};g._gateRun=run;
+assert.equal(g.gateFloor(run),false,'no art yet → caller keeps the tint');g.gateArtLoad(run);assert.deepEqual(loaded,['boss_hr_g','hr_floor_g','vfx_hr_roots'],'only the chosen colour');assert.equal(tile.k,'hr_floor_g');assert.equal(tile.tileScaleX,.8);assert(g._stagePinned.has('boss_hr_g'),'pinned for the boss later');
+// boss: art sheet, scale .72, no ink · without art: old tinted boss + ink
+const mk=()=>({hp:1000,active:true,frame:{name:0},setTexture(k,f){this.tex=k;this.texture={key:k};this.f=f},setFrame(f){this.f=f;this.frame={name:f}},setTint(c){this.tint=c},clearTint(){this.tint=null},setScale(v){this.sc=v},setCircle(){},anims:{stop(){}}});
+Object.assign(ctx,{hrDef:()=>({em:'🟢',boss:'The Hungry Tree',tint:0x9be36a,rule:'roots'}),GATE_BOSS_HP:1.5});let ink=0;g.applyBossInk=()=>ink++;g.bossIntro=()=>{};g.rubyVoiceReact=()=>{};
+const b=mk();g.gateBossSetup(b);assert.equal(b.tex,'boss_hr_g');assert.equal(b._gateArt,'boss_hr_g');assert.equal(b.sc,.72);assert.equal(b.tint,null);assert.equal(ink,0);assert.equal(b.maxhp,1500);
+run.k='r';const b2=mk();g.gateBossSetup(b2);assert.equal(b2.tex,undefined);assert.equal(b2.tint,0x9be36a,'fallback tint');assert.equal(ink,1);
+// pose driver: attack → 3 then recover 4 → idle 0/1; enraged → 6; texture kept even if something swaps it
+g.boss=b;g.state='play';b.maxhp=1500;b.hp=1500;g.gateArtPose(b,3,300);assert.equal(b.f,3);g.gateArtTick(.31);assert.equal(b.f,4);g.gateArtTick(.2);g.gateArtTick(.01);assert([0,1].includes(b.f));
+b._enraged=true;g.gateArtTick(.4);assert.equal(b.f,6);b.texture={key:'boss3'};g.gateArtTick(.1);assert.equal(b.tex,'boss_hr_g','sheet restored');b.hp=1400;g.gateArtTick(.1);assert.equal(b.f,5,'hurt flash');
+// hooks route to the art and keep fallbacks
+assert(method('bossPose').includes('if(b?._gateArt){ this.gateArtPose?.(b,frame,ms); return; }'));assert(method('applyBossInk').includes('e._gateArt'));assert(s.includes('this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);'));
+const t=method('gateTick');assert(t.includes("this.realTex?.('vfx_hr_honey_pool')?")&&t.includes('this.add.circle(x,y,R.r,C.tint,.28)'),'honey art + circle fallback');assert(t.includes("this.artFx?.(fk,x,y,(R.r||70)*2)"));
+assert(method('gateSetupRun').includes('if(!this.gateFloor?.(G))try{ this.bgTile?.setTint?.(C.tint); }catch(e){} this.gateArtLoad?.(G);'));
+const bg=method('buildGate');assert(bg.includes("this.loadGateArt?.()")&&bg.includes("'hr_gate_header'")&&bg.includes("'hr_icons',4+i"));assert(s.includes("else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k])"),'event card emoji fallback');
+console.log('hunger-rift111-art ok');
