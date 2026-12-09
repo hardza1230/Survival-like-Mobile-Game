@@ -1346,6 +1346,7 @@
       if(this.iso){ const ed=Math.round(e.y); if(e.depth!==ed)e.setDepth(ed); }
       if(e.bloomUntil>0){e.bloomUntil-=dt;if(e.bloomUntil<=0)e.bloomStacks=0;}if(e._aura&&e._aura.active){ const ad=Math.round(e.y)-1; e._aura.setPosition(e.x,e.y); if(e._aura.depth!==ad)e._aura.setDepth(ad); }
       this.tickFrostBurn(e,dt);if(!e.active)return;this.tickEnemyPresentation(e,dt);
+      if(e._hhCharge&&e._hhCharge.phase!=='ready'&&(e.frozen>0||e._timeStop||e.knock>0))this.hhChargeRelease(e);
       if(e.frozen>0){ e.frozen-=dt; e.setVelocity(0,0); if(e.frozen<=0){ if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); } return; }
       if(e._timeStop){ e.setVelocity(0,0); return; }
       if(e._emergeUntil){ if((this.time?.now||0)<e._emergeUntil){ e.setVelocity(0,0); return; } e._emergeUntil=0; }   /* v8.2.44 กำลังเกิด */
@@ -1353,6 +1354,7 @@
       if(e._bigHold&&e._big&&e.isBoss&&this.boss===e){ e.setVelocity(0,0); return; }   /* v8.1.124 บอสยืนชาร์จท่าใหญ่/พัก */   // v8.1.113 หยุดเวลา (Frozen Pantry) แยกจากแช่แข็ง: ไม่เดิน ไม่ยิง ไม่ทำดาเมจสัมผัส · โดนตีได้ปกติ ไม่นับเป็น frozen (ไม่ไปเพิ่มดาเมจ Mint)
       if(this.holdArenaFogBoss(e))return;
       if(e.knock>0){ e.knock-=dt; return; }
+      if(e._hhCharge&&this.hhChargeMove(e,dt))return;
       { // v5.50: มอนที่หลุดไกล → ย้ายมาเกิดใกล้ผู้เล่นใหม่ · มอนไกลคิดทิศทุก 4 เฟรม
         const fx=e.x-this.player.x,fy=e.y-this.player.y,fd2=fx*fx+fy*fy,view=Math.max(this.W,this.H)/(this.viewZoom||1);
         if(fd2>view*view*1.9&&!e.isBoss&&!e.isMini&&!e.isElite&&!e._objectiveMark&&!e._fleeing&&!e._huntFlee&&!e._wispRaider&&!e._goTo){

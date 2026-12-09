@@ -53,6 +53,6 @@ assert.equal(flower.x,215);assert.equal(flower.y,415);assert.equal(flower._reloc
 assert.match(banner[0],/progress −20% of goal/);
 assert.equal(k._nearestWaveObjective(),flower,'pointer targets flower at new location');
 assert.match(sources[0],/The fog rolls in again · hunt marked Fog Wraiths/);
-assert.match(sources[0],/o.type==='hungerHerald'\?this.heraldHud\(K.S,K.T\)/);
-assert.match(sources[1],/this.heraldHud\(this._sig,o.target-o.progress\)/);
+assert.match(sources[0],/o.type==='hungerHerald'\?'Defeat the marked foes'/);
+assert.match(sources[1],/this.hhUpdateTag\?\.\(S,o.target-o.progress\)/);
 console.log('Mission clarity: Herald HP-independent marker and count, crack finale/bonus/arrow, Nectar relocation and progress, Delirium copy passed.');

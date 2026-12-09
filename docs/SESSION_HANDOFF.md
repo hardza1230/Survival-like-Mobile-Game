@@ -1,3 +1,7 @@
+# Current checkpoint — Hunger Herald v8.3.133 candidate (2026-12-09)
+
+Based on side-mission candidate 32074d6cfc6e2da1fe4860cc0dba47c38848425a (v8.3.132). Herald now uses a compact right HUD and has the C1-1 basic-ant Curse Rush pilot. No other mission mechanic was added. Do not merge to deploy or change Closed Test settings on the strength of this work. Smartphone QA remains: see docs/HUNGER_HERALD_PILOT.md.
+
 # Current checkpoint — Art order 110 source delivery (2026-12-06)
 
 Base 6f2d73641 (v8.3.116), branch asset-delivery/art110. Delivered 7 PNG32 sheets / 42 frames in assets/incoming/support110 with exact prompts, manifest and QA. Verified 3×2 grids, black frame borders and the Cocoa terminal frame. Next: pack WebP and wire supportFightTick() with stage-lazy loading per order 110, then review on phone. Source-only branch, no deployment.
