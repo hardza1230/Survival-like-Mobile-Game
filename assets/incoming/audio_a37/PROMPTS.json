@@ -1,0 +1,651 @@
+[
+ {
+  "key": "vo_ruby_react_hr_open_1",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "A Hunger Rift! Three layers down, and something huge waits at the bottom.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "xxcYcfuFQwxkVGxSbMfm",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_ruby_react_hr_open_1__t1.mp3",
+  "bytes": 91994,
+  "sha256": "49949ec43fcfe896478a2855a78cb00886bed8d5c5f32a2fcb4724ad47f03583"
+ },
+ {
+  "key": "vo_ruby_react_hr_layer_1",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "We’re going deeper. The Rift is getting hungrier!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "2YcG7ABeGsWnuiBhEn7O",
+   "character-cost": "11"
+  },
+  "file": "originals/vo_ruby_react_hr_layer_1__t1.mp3",
+  "bytes": 62318,
+  "sha256": "263034373373f36176b40fbd1c4aabb087f841a48c40219db6c260cb5507fce3"
+ },
+ {
+  "key": "vo_ruby_react_hr_boss_1",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "That’s the Rift’s heart! Knock it out!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "VKIiGKv8xZzYpHZgi9fM",
+   "character-cost": "8"
+  },
+  "file": "originals/vo_ruby_react_hr_boss_1__t1.mp3",
+  "bytes": 48526,
+  "sha256": "322b47b7e577679c1bcb4fa10f7749d0a0aa74f681b89246a0cf85a568010f35"
+ },
+ {
+  "key": "vo_ruby_react_hr_clear_1",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Rift is closed! Look at all that loot!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "DXFDmt6OXBhwMP44qOQP",
+   "character-cost": "9"
+  },
+  "file": "originals/vo_ruby_react_hr_clear_1__t1.mp3",
+  "bytes": 57303,
+  "sha256": "4e1ddbff4177aeed2948478653f3f6404a0166e1c02d15adc698fda079ec1bec"
+ },
+ {
+  "key": "vo_ruby_react_hr_stone_1",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "A full Rift Stone! Open a Hunger Rift from the Events screen.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "kiV4wn7SbSVWJSogaK4r",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_react_hr_stone_1__t1.mp3",
+  "bytes": 75275,
+  "sha256": "4ab4251420bb3da0c446e516f47052d2a44e9e7dea0a07cf8ceb32aa6ad81a2d"
+ },
+ {
+  "key": "sfx_a37_gate_open",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift tears open in the air: deep soft whoosh sucking inward, low hungry stomach-growl rumble, sparkly candy shards swirling around, cute but ominous portal opening. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a37_gate_open__t1.mp3",
+  "bytes": 26792,
+  "sha256": "6e7fe019fbb3e17a4f81821d8892a413f3dc606d0fcfe3bd62f47f9b1ca892d5"
+ },
+ {
+  "key": "sfx_a37_gate_open",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift tears open in the air: deep soft whoosh sucking inward, low hungry stomach-growl rumble, sparkly candy shards swirling around, cute but ominous portal opening. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a37_gate_open__t2.mp3",
+  "bytes": 26792,
+  "sha256": "310266f9479ca99891c66e8175413ba585d9a0ff3cf479d816b9014e4e1052bb"
+ },
+ {
+  "key": "sfx_a37_gate_open",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift tears open in the air: deep soft whoosh sucking inward, low hungry stomach-growl rumble, sparkly candy shards swirling around, cute but ominous portal opening. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a37_gate_open__t3.mp3",
+  "bytes": 26792,
+  "sha256": "965d5051f6689b73a4bfbe61e36acbf5517b8986851d5daa4d1db3aea4a18578"
+ },
+ {
+  "key": "sfx_a37_layer_up",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Going one layer deeper into a hungry candy rift: deep soft boom, rising sugary magical shimmer, low hungry growl underneath, tension rising. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a37_layer_up__t1.mp3",
+  "bytes": 20105,
+  "sha256": "b781404d0922d472fccfd967021f01d6ca6ca430cc1c09b9b70dfcdac84bf061"
+ },
+ {
+  "key": "sfx_a37_layer_up",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Going one layer deeper into a hungry candy rift: deep soft boom, rising sugary magical shimmer, low hungry growl underneath, tension rising. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a37_layer_up__t2.mp3",
+  "bytes": 20105,
+  "sha256": "a44a2d6393d4713552b5605e6d41ab4ac8794b0316cbc4cddb838f66265e3334"
+ },
+ {
+  "key": "sfx_a37_layer_up",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Going one layer deeper into a hungry candy rift: deep soft boom, rising sugary magical shimmer, low hungry growl underneath, tension rising. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a37_layer_up__t3.mp3",
+  "bytes": 20105,
+  "sha256": "ad0c522ec1e6f97f0bd2c42a6015c95869b92071261a54babf763fb2c954dd3b"
+ },
+ {
+  "key": "sfx_a37_honey_pool",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Thick sticky honey blob splats onto the ground: soft wet gooey squelch with a slow syrupy stretch, gentle and quiet, cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_honey_pool__t1.mp3",
+  "bytes": 12163,
+  "sha256": "65fd5516e17fa1a5db6ebce6ece4d1668cdc21686f17a24c35cbceddd710b678"
+ },
+ {
+  "key": "sfx_a37_honey_pool",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Thick sticky honey blob splats onto the ground: soft wet gooey squelch with a slow syrupy stretch, gentle and quiet, cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_honey_pool__t2.mp3",
+  "bytes": 12163,
+  "sha256": "b64a62fa0593334adc23413b85bcba656006288d3c7bb8997bdfc602122362aa"
+ },
+ {
+  "key": "sfx_a37_honey_pool",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Thick sticky honey blob splats onto the ground: soft wet gooey squelch with a slow syrupy stretch, gentle and quiet, cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_honey_pool__t3.mp3",
+  "bytes": 12163,
+  "sha256": "af22291a374b09f982e880289492c35df64e7405b78c2c9b7e91c3899fc55b57"
+ },
+ {
+  "key": "sfx_a37_lava_burst",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Hot chili candy lava bubble bursts from the ground: thick bubbling blorp then a soft fiery whoosh with tiny crackling embers, cartoon not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_lava_burst__t1.mp3",
+  "bytes": 13835,
+  "sha256": "d40d7fa1200bcefc635683b6a04e56c83c219771d11808aafa9187b66b04d835"
+ },
+ {
+  "key": "sfx_a37_lava_burst",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Hot chili candy lava bubble bursts from the ground: thick bubbling blorp then a soft fiery whoosh with tiny crackling embers, cartoon not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_lava_burst__t2.mp3",
+  "bytes": 13835,
+  "sha256": "f72eec90ec36dfae9e2707dfd7767e60a62a86ae60f83eccf8011348f998b113"
+ },
+ {
+  "key": "sfx_a37_lava_burst",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Hot chili candy lava bubble bursts from the ground: thick bubbling blorp then a soft fiery whoosh with tiny crackling embers, cartoon not a real explosion. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_lava_burst__t3.mp3",
+  "bytes": 13835,
+  "sha256": "84891a087dc1ff5bdc1dbd1c3034ee0349db4589fc8f0d96182836e85c79ed50"
+ },
+ {
+  "key": "sfx_a37_ice_shard",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Sugar ice crystal falls from the ceiling and shatters on the ground: short high whistle then a bright glassy candy-ice crack with a light tinkle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a37_ice_shard__t1.mp3",
+  "bytes": 10492,
+  "sha256": "d8d0120aeab81e0e257a1bee4067b35ed48e9385d29852e04ef594a82df7bd23"
+ },
+ {
+  "key": "sfx_a37_ice_shard",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Sugar ice crystal falls from the ceiling and shatters on the ground: short high whistle then a bright glassy candy-ice crack with a light tinkle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a37_ice_shard__t2.mp3",
+  "bytes": 10492,
+  "sha256": "37e706fc3cd9d57733c6312de8a2c3da831abef557e6fee13495946e2d4a0353"
+ },
+ {
+  "key": "sfx_a37_ice_shard",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Sugar ice crystal falls from the ceiling and shatters on the ground: short high whistle then a bright glassy candy-ice crack with a light tinkle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a37_ice_shard__t3.mp3",
+  "bytes": 10492,
+  "sha256": "66134a15c1100990d6fb72c6fac0e470c95b1c102e0e1f68fde25892d5e3b07d"
+ },
+ {
+  "key": "sfx_a37_root_grab",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Magic roots burst up from soft soil and wrap tight around feet: crunchy earthy rip, woody creak, quick tightening squeeze. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_root_grab__t1.mp3",
+  "bytes": 13835,
+  "sha256": "383e67ce6c703c03fde6b2a7e224f3efa51006bb5fb1066a9e60ec8dc01a40d0"
+ },
+ {
+  "key": "sfx_a37_root_grab",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Magic roots burst up from soft soil and wrap tight around feet: crunchy earthy rip, woody creak, quick tightening squeeze. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_root_grab__t2.mp3",
+  "bytes": 13835,
+  "sha256": "4c2727443320a97f144680a1415ad37f3b19aeab081cf31216fa43ed94e2a8cf"
+ },
+ {
+  "key": "sfx_a37_root_grab",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Magic roots burst up from soft soil and wrap tight around feet: crunchy earthy rip, woody creak, quick tightening squeeze. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a37_root_grab__t3.mp3",
+  "bytes": 13835,
+  "sha256": "4b92342c05f3861c73dcb9291a787720ff0cb8b3aa15d137c186952deed80ebf"
+ },
+ {
+  "key": "sfx_a37_boss_rise",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A giant hungry candy boss rises out of a magical rift: deep rumbling ground shake and a huge hungry roar made of wind and stomach rumble, not a real animal, heavy magical swell, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a37_boss_rise__t1.mp3",
+  "bytes": 36405,
+  "sha256": "aa14f9c9b39db23201601957d5f02e852325c44bd40b1a10612f7e334f9dc89b"
+ },
+ {
+  "key": "sfx_a37_boss_rise",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A giant hungry candy boss rises out of a magical rift: deep rumbling ground shake and a huge hungry roar made of wind and stomach rumble, not a real animal, heavy magical swell, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a37_boss_rise__t2.mp3",
+  "bytes": 36405,
+  "sha256": "6e282a0f6e6bf887b4b7d8765654dc65d6c1984d7620b223241b2d287312df1b"
+ },
+ {
+  "key": "sfx_a37_boss_rise",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A giant hungry candy boss rises out of a magical rift: deep rumbling ground shake and a huge hungry roar made of wind and stomach rumble, not a real animal, heavy magical swell, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a37_boss_rise__t3.mp3",
+  "bytes": 36405,
+  "sha256": "c617d35b7a98b7d3c9acfb902f227570ec1623dd475b2a60066beed93f23be61"
+ },
+ {
+  "key": "sfx_a37_rift_clear",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift collapses and closes, then treasure bursts out: implosion whoosh followed by a bright sparkly candy chime cascade with coins and gems scattering, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a37_rift_clear__t1.mp3",
+  "bytes": 29300,
+  "sha256": "a8343ea8c6ca8aac6917357e755a69ece6c6d57219862107a22433e384956a5d"
+ },
+ {
+  "key": "sfx_a37_rift_clear",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift collapses and closes, then treasure bursts out: implosion whoosh followed by a bright sparkly candy chime cascade with coins and gems scattering, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a37_rift_clear__t2.mp3",
+  "bytes": 29300,
+  "sha256": "b69fc142e1680423f9c4e85e2a8dc4f23d9d5c61398c7e7ea22d1d13ec350840"
+ },
+ {
+  "key": "sfx_a37_rift_clear",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "A hungry magical rift collapses and closes, then treasure bursts out: implosion whoosh followed by a bright sparkly candy chime cascade with coins and gems scattering, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a37_rift_clear__t3.mp3",
+  "bytes": 29300,
+  "sha256": "fcbe1db7ab425d1dfc72dc5326a832b046278d7f9c06fbe06ed071be031d1305"
+ },
+ {
+  "key": "sfx_a37_stone_form",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Coloured candy crystal fragments fuse into one glowing magic stone: quick crystalline gathering shimmer then a satisfying solid magical clink, rewarding. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a37_stone_form__t1.mp3",
+  "bytes": 17179,
+  "sha256": "03f6474f2573a44df62b65763ecdb7fa6748ce82cf630b1322bfe8a970ec3ba3"
+ },
+ {
+  "key": "sfx_a37_stone_form",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Coloured candy crystal fragments fuse into one glowing magic stone: quick crystalline gathering shimmer then a satisfying solid magical clink, rewarding. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a37_stone_form__t2.mp3",
+  "bytes": 17179,
+  "sha256": "d87e504c56befc4edb2e6f30cbd8a898d634f18a2ea854210621b0ca58525864"
+ },
+ {
+  "key": "sfx_a37_stone_form",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "voice_id": null,
+  "parameters": {
+   "text": "Coloured candy crystal fragments fuse into one glowing magic stone: quick crystalline gathering shimmer then a satisfying solid magical clink, rewarding. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a37_stone_form__t3.mp3",
+  "bytes": 17179,
+  "sha256": "085d1a1e22d5328e5c09cb2a7df4b7a7d55f65c81eb9e72d108309dcc9a685b7"
+ },
+ {
+  "key": "bgm_hr_rift",
+  "take": 1,
+  "provider": "ElevenLabs Music",
+  "endpoint": "/v1/music",
+  "voice_id": null,
+  "parameters": {
+   "prompt": "Inside a hungry magical rift beneath a candy kingdom. Darker and more driving than normal stages but still cute: heavy low taiko-like drums pulsing like a rumbling hungry stomach, warm round synth bass, agile pizzicato strings, a slightly detuned music-box motif, wordless soft choir \"ooh\" pads, sparkling sugar-crystal accents. Tense determined adventure, not horror, not a victory fanfare. Strict steady 112 BPM in 4/4. Seamless repeating gameplay loop, already fully active on the first downbeat, stable texture and tempo throughout, no introductory build, no final cadence, fade-out or silence; carry the same repeating motif through the end. Entirely original music for Mochi Mayhem, a cute confectionery fantasy survival adventure. Premium playful orchestral game music with rounded warm sound, clear midrange on mobile speakers, gentle treble, no harsh shrill transients, no existing melodies, no artist or game imitation. No lyrics, speech or intelligible words.",
+   "music_length_ms": 90000,
+   "model_id": "music_v1",
+   "force_instrumental": true
+  },
+  "response": {
+   "song-id": "pNX6sdD25RtRIYvxNw1L"
+  },
+  "file": "originals/bgm_hr_rift__t1.mp3",
+  "bytes": 1442003,
+  "sha256": "463642882b64cfbb5f12a78cf91d2211fef82f960fe70749c0064b3d7813f379"
+ }
+]

@@ -24,6 +24,7 @@ const Sfx = {
   _ok(key,gap){ const t=(this.ctx?this.ctx.currentTime:0); if((this._last[key]||-9)+gap>t)return false; this._last[key]=t; return true; },
   /* v8.2.85 A21: สุ่มเสียงแบบต่าง ๆ ของ family เดียวกัน ไม่ซ้ำติดกัน · เฉพาะไฟล์ที่โหลดแล้ว (ไม่มี = ใช้เสียงเดิม) */
   a21Pick(fam){ const n=typeof A21_FAMS!=='undefined'&&A21_FAMS[fam];if(!n)return null;const c=window.__g?.cache?.audio;if(!c)return null;const L=this._a21Last||(this._a21Last={}),ok=[];const pre=(typeof A21_PRE!=='undefined'&&A21_PRE[fam])||'sfx_a21_';for(let i=1;i<=n;i++){const k=pre+fam+'_'+i;if(c.exists(k)&&(k!==L[fam]||n===1))ok.push(k);}if(!ok.length)return null;const k=ok[Math.floor(Math.random()*ok.length)];L[fam]=k;return k; },
+  a37(name,vol=.4,gap=.25){ if(this.muted||this.sv<=0)return true;if(!this._ok('a37_'+name,gap))return true;return this.playFile('sfx_a37_'+name,vol,1); },   /* v8.3.133 A37 Hunger Rift · ไฟล์ยังไม่โหลด = เงียบ */
   a32(name,vol=.4,gap=.25){ if(this.muted||this.sv<=0)return true;if(!this._ok('a32_'+name,gap))return true;return this.playFile('sfx_a32_'+name,vol,1); },   /* v8.3.103 A32 เสียง Elite/Fog Wraith/โจรทอง · ไฟล์ยังไม่โหลด = เงียบ */
   a21(fam,vol=.3,gap=.08){ if(this.muted||this.sv<=0)return true;const k=this.a21Pick(fam);if(!k)return false;if(!this._ok('a21_'+fam.replace(/_\w+$/,''),gap))return true;return this.playFile(k,vol,1); },
   a23(family,vol=.25,gap=.4){

@@ -5693,3 +5693,10 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - **Last Light merged into Defend Nectar (owner pick):** both missions had the same rules. C3-5 now uses Defend Nectar as its stage mission and side mission. Last Light is no longer dealt, roamed or shown in the Mission Atlas, and any Atlas points spent on it are refunded. The Storm Lantern relic now boosts Mirror Path and Defend Nectar.
 - **Mission stats:** each mission now sends one `mission_end` event (mission, success or not, how it ended, seconds, wave, story/side/bounty/delve, Sugar, reward, gold wave, QA bot flag). This lets the Closed test show which missions are too hard or too slow.
 - Test: `tests/audit-picks-83130.test.cjs`.
+
+# Delivery: v8.3.131 — Side mission clarity: right-side counters and clearer tells
+- Small counter tag on the right under the mission bar: Herald 💜 x/12, Hunger's Mouth 🔮 x/100, Vault/Trial round + pot, overtime "⏰ EXP ✕"
+- Hunger Crack shows "Final wave k/4"; the Domain button warns the stone is spent even if you fall; Trial says no choice in 8 s = Take
+- Frozen Pantry statues show 🛡️/🏹 role icons; fading mirrors flash and shake; hive trees have bees circling
+- Golem part carriers get edge-of-screen markers; the mission card lists your active Atlas nodes
+- Plan doc for the Rift side-mission rework from the owner's notes: docs/SIDE_MISSION_REWORK_PLAN.md

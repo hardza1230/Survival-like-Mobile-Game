@@ -1,0 +1,67 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; only trim, constant gain, fades and a bar-aligned loop crossfade. Loudness/true peak measured on the encoded MP3 with ffmpeg ebur128.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "vo_ruby_react_hr_open_1",
+   "passed": true
+  },
+  {
+   "key": "vo_ruby_react_hr_layer_1",
+   "passed": true
+  },
+  {
+   "key": "vo_ruby_react_hr_boss_1",
+   "passed": true
+  },
+  {
+   "key": "vo_ruby_react_hr_clear_1",
+   "passed": true
+  },
+  {
+   "key": "vo_ruby_react_hr_stone_1",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_gate_open",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_layer_up",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_honey_pool",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_lava_burst",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_ice_shard",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_root_grab",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_boss_rise",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_rift_clear",
+   "passed": true
+  },
+  {
+   "key": "sfx_a37_stone_form",
+   "passed": true
+  },
+  {
+   "key": "bgm_hr_rift",
+   "passed": true
+  }
+ ]
+}

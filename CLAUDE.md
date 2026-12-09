@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.132**. Next release:8.3.133. Fetch the deploy branch before new work.
+Current release: **8.3.133**. Next release:8.3.134. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.132 — Hunger Rift: 4-colour fragments open a long run with a unique boss** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.133 — Hunger Rift sound: Rift music, 9 SFX and Ruby lines (ElevenLabs)** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
