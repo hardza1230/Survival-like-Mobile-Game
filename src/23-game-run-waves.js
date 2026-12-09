@@ -1028,6 +1028,7 @@
   /* v8.2.28 เจ้าของ (SCAMPER รอบ 2): เวฟทอง 5% · มอนสีทอง · รางวัลภารกิจ ×2 · เฉพาะ Story หลังผ่าน C1-1 (ไม่ใช่บทสอน/เล่นซ้ำ/Delve) */
   /* v8.2.30 Mission Atlas ในด่าน */
   maActive(){ return typeof maUnlocked==='function'&&maUnlocked()&&!this._inTutorial; }
+  maBadge(type){ if(!this.maActive()||typeof maData!=='function'||typeof MA_TREE==='undefined')return ''; const a=(maData().nodes||{})[type]||[]; let s=''; for(let i=0;i<3;i++){ const n=a[i]&&MA_TREE[i]&&MA_TREE[i][a[i]-1]; if(n)s+=n.em; } return s; }   /* v8.3.131 Fun Audit: ไอคอนโหนด Atlas บนการ์ดภารกิจ */
   maSetup(o){ if(!o||!this.maActive())return; const f=maFx(o.type); o._maFx=f; if(f.hard>1){ if(!o._timedGoal&&(o.target||0)>=3)o.target=Math.ceil(o.target*f.hard); else o._maTime=1/f.hard; } if(f.time!==1)o._maTime=(o._maTime||1)*f.time; }
   maPay(o){ if(!o||o._maPaid||!this.maActive())return 1; o._maPaid=true; const f=o._maFx||maFx(o.type),jack=f.jackpot>0&&Math.random()<f.jackpot; o._maRw=f.rw*(jack?3:1); o._maCur=f.cur|0;
     if(jack)this.time?.delayedCall?.(700,()=>{ if(this.state!=='menu'){ this.showBanner?.('🎰 ATLAS JACKPOT!','Mission rewards ×3',1800); this.screenFlash?.(0xffd166,.25,260); this.a12?.('a18_jackpot',.5,.5); this.rubyVoiceReact?.('jackpot',200); } });
@@ -1790,7 +1791,8 @@
     this.tickHungerCrack(0,o); this.floatText?.(start.x,start.y-50,'🕳️ Stay near the crack!',0xc58bff); }
   hungerCrackAt0(P,C,d){ for(let i=1;i<P.length;i++)if(d<=C[i]){ const t=(d-C[i-1])/Math.max(1,C[i]-C[i-1]); return {x:P[i-1].x+(P[i].x-P[i-1].x)*t,y:P[i-1].y+(P[i].y-P[i-1].y)*t}; } return {...P[P.length-1]}; }
   hungerCrackAt(d){ const c=this._crack; return this.hungerCrackAt0(c.pts,c.cum,Phaser.Math.Clamp(d,0,c.L)); }
-  hungerCrackGlyph(f){ const c=this._crack,n=c?c.holes.length:HC_HOLES.length,k=c?c.holes.filter(h=>h.open).length:Math.round(Phaser.Math.Clamp(f,0,1)*n); return '▰'.repeat(k)+'▱'.repeat(Math.max(0,n-k)); }
+  hungerCrackGlyph(f){ const c=this._crack; if(c&&c.st==='final'){ const N=typeof HC_FINAL_WAVES==='number'?HC_FINAL_WAVES:4,k=c.fwN|0; if(c.fw>0||k<N)return 'Final wave '+Math.max(1,k)+'/'+N; const left=this.waveObjective?._hcLeft; return 'Last ones'+(left>0?' · '+left+' left':''); }   /* v8.3.131 Fun Audit: แถบค้าง 95% → บอกระลอกสุดท้ายเป็นตัวเลข */
+    const n=c?c.holes.length:HC_HOLES.length,k=c?c.holes.filter(h=>h.open).length:Math.round(Phaser.Math.Clamp(f,0,1)*n); return '▰'.repeat(k)+'▱'.repeat(Math.max(0,n-k)); }
   /* v8.2.7 สถานะ: wait (รอแตะปลาย) → run (วิ่งเอง HC_SPEED px/วิ) → ถึงหลุม: แตก (มอน + ของ) → wait … หลุมสุดท้าย: final (มอนกลุ่มใหญ่ + Elite · ฆ่าหมดหรือ 35 วิ = จบ) */
   tickHungerCrack(dt,o){ const c=this._crack;if(!c)return; const P=this.player,play=this.state==='play'&&!o.done,ch=(this.stageIndex||0)<5?0:1,near=!!P&&this.dist(P.x,P.y,c.tip.x,c.tip.y)<=HC_FOLLOW;
     if(play&&c.st!=='final'){ if(near){ if(c.st==='wait'){ c.st='run'; if(!c.started){ c.started=true; Sfx.orderCue?.('wave_start',.3,1.3); this.screenShake?.(120,.004); } } } else if(c.st==='run'){ c.st='wait'; const now=this.time?.now||0; if(now-(c.callAt||0)>6000){ c.callAt=now; this.floatText?.(c.tip.x,c.tip.y-50,'🕳️ Stay near the crack!',0xc58bff); } } }
