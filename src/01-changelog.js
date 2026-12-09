@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.138',date:'2026-12-09',title:'Frozen Pantry jar input fix',items:['Open the Jar now responds when Frozen Pantry starts alongside a combat wave.']},
   {v:'8.3.137',date:'2026-12-09',title:'Talent lesson no longer blocks the menu',items:['The first Talent lesson brings the Upgrade button into view and finishes when you spend a point.']},
   {v:'8.3.136',date:'2026-12-09',title:'Cinder Maw furnace king art',items:['Cinder Maw fills more of the battlefield with a heavier furnace silhouette and a sharper animation atlas.']},
   {v:'8.3.135',date:'2026-12-09',title:'Cinder Maw animated sprite sheet',items:['Cinder Maw now moves, winds up, fires, flinches and collapses with its own painted frames.']},

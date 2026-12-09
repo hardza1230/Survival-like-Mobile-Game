@@ -1,3 +1,7 @@
+# Current checkpoint — Frozen Pantry jar touch v8.3.138 candidate (2026-12-09)
+
+Base 3c69e8730be1617736bc1f41c528c10cb5143544, includes Talent fix. For stacked Pantry, the button resolver read _stack.sig rather than _stack.S; taps now enter via stackRun and the HUD target tracks resize. Verified primary/stacked/hidden/expired input and regression tests, device QA pending. No Support changes or deployment.
+
 # Current checkpoint — Talent lesson v8.3.137 candidate (2026-12-09)
 
 Base f1cf969281681bc415ac9ae789bfe905e30fc762. The C1-3 lesson now uses explicit affordance, applies starter TP before building the Upgrade closure, focuses the real button and never blocks navigation. Tested the production menu touch handlers at simulated short portrait size, previously invested and skipped saves. Real handset QA still needed; no public deploy or Closed Test change.

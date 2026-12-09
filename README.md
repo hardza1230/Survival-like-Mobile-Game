@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **9 ธันวาคม 2026 · โค้ดเกม v8.3.137** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **9 ธันวาคม 2026 · โค้ดเกม v8.3.138** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
@@ -20,6 +20,7 @@
   - **เสียง Strawberry + เลเวลอัป v8.3.102:** ใบ A31 สร้างผ่าน ElevenLabs API · ยิง 3 แบบ · เด้ง 2 แบบ · เลเวลอัปน่ารักสลับ 2 แบบ (จบด่านใช้เสียงเดิม)
   - **เสียง Elite + Ruby หมอก v8.3.103:** ใบ A32 (ElevenLabs API) · Elite มีคุณสมบัติมีเสียงตอนเกิด, Volatile เตือน/ระเบิด, Warden ให้โล่, แอ่งพิษ, Splitter แตกตัว · Fog Wraith โผล่ · จับโจรทอง · ใบ A30 Ruby พูดบทหมอกใหม่ (เดิมเงียบ) · โหลดตอนเข้าด่าน
   - **จังหวะด่าน v8.3.106:** เวฟ Story ละ 60 วิ (เดิม 30) · ภารกิจรองเริ่มเองรอบตัวผู้เล่น ไม่ต้องเดินไปหา · Ritual (Grandma’s Pot) วงตามตัว คอร์สสั้นลง โต๊ะคุณยายเป็น popup แตะเลือกของ
+  - **Frozen Pantry v8.3.138 (บิลด์ทดลอง):** กด Open the Jar ได้แม้ภารกิจซ้อนกับเวฟหลัก ไม่เปลี่ยนเวลาและรางวัล
   - **Talent tutorial v8.3.137 (บิลด์ทดลอง):** หลัง C1-3 เลื่อนเห็นปุ่ม Upgrade และอัปจริงได้ ไม่ล็อกเมนูหรือบังคับ Skip
   - **Hunger’s Mouth v8.3.136 (บิลด์ทดลอง):** เศษแดง 100 ชิ้นรวมเป็นหินเปิด Ember Chambers ในหน้า Event · Delve มีทางฝึกไม่เสียหิน · Cinder Maw ใช้สไปรต์ชีต 16 เฟรม ดู [สเปกและ QA](docs/HUNGER_MOUTH_RED_PILOT.md)
   - **Hunger Herald v8.3.133 (บิลด์ทดลอง):** ป้ายขวานับมอนต้องสาปและเวลา · มดพื้นฐาน C1-1 ที่ถูกบัฟมีท่าพุ่งแบบล็อกทิศ ดู [วิธีทดสอบ](docs/HUNGER_HERALD_PILOT.md)

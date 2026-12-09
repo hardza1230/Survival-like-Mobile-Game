@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.137';
+const GAME_VERSION = '8.3.138';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -331,6 +331,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.138',date:'2026-12-09',title:'Frozen Pantry jar input fix',items:['Open the Jar now responds when Frozen Pantry starts alongside a combat wave.']},
   {v:'8.3.137',date:'2026-12-09',title:'Talent lesson no longer blocks the menu',items:['The first Talent lesson brings the Upgrade button into view and finishes when you spend a point.']},
   {v:'8.3.136',date:'2026-12-09',title:'Cinder Maw furnace king art',items:['Cinder Maw fills more of the battlefield with a heavier furnace silhouette and a sharper animation atlas.']},
   {v:'8.3.135',date:'2026-12-09',title:'Cinder Maw animated sprite sheet',items:['Cinder Maw now moves, winds up, fires, flinches and collapses with its own painted frames.']},
@@ -19437,9 +19438,24 @@ class Game extends Phaser.Scene {
     S.paint=this.sigAdd(this.add.graphics().setDepth(-98000));   /* เหนือพื้น ใต้ทุกอย่างที่เรียงตาม y */ S.fx=this.sigAdd(this.add.graphics().setDepth(90010));
     if(this.add.container&&this.camUI){ const W=this.W||390,H=this.H||844,bw=210,bh=54,c=this.add.container(W/2,H-232).setDepth(9500); const g=this.add.graphics(); g.fillStyle(0x0d2a3a,.92).fillRoundedRect(-bw/2,-bh/2,bw,bh,bh/2); g.lineStyle(3,0x9fe0ff,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,bh/2);
       const t=this.add.text(0,0,'🧊 Open the Jar',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'19px',color:'#e8faff',stroke:'#0d2a3a',strokeThickness:4}).setOrigin(.5); c.add([g,t]); this.camUI(c); c.setScrollFactor?.(1); c.setVisible(false); S.btn=c; S.btnR={w:bw,h:bh}; S.objs.push(c); this.tweens.add({targets:c,scale:{from:1,to:1.06},duration:520,yoyo:true,repeat:-1}); } }
-  fpActive(){ if(this._sig&&this._sig.type==='frozenPantry')return {o:this.waveObjective,S:this._sig,stack:false}; if(this._stack?.sig&&this._stack.sig.type==='frozenPantry')return {o:this._stack.o,S:this._stack.sig,stack:true}; return null; }
-  fpBtnOver(p){ const a=this.fpActive(),S=a&&a.S; if(!S||S.phase!=='seek'||!S.btn?.visible)return false; const b=S.btn,r=S.btnR; return Math.abs(p.x-b.x)<=r.w/2+16&&Math.abs(p.y-b.y)<=r.h/2+16; }
-  fpBtnHit(p){ if(!this.fpBtnOver(p))return false; const a=this.fpActive(); if(!a)return false; if(a.stack){ const o0=this.waveObjective,s0=this._sig; this.waveObjective=a.o; this._sig=a.S; try{ this.fpOpen(a.o,a.S); }finally{ this.waveObjective=o0; this._sig=s0; } } else this.fpOpen(a.o,a.S); return true; }
+  fpActive(){
+    const main=this.waveObjective,S=this._sig,K=this._stack;
+    if(main&&!main.done&&S?.type==='frozenPantry')return {o:main,S,stack:false};
+    if(K?.o&&!K.o.done&&K.S?.type==='frozenPantry')return {o:K.o,S:K.S,stack:true};
+    return null;
+  }
+  fpBtnOver(p,a=this.fpActive()){
+    const S=a?.S,b=S?.btn,r=S?.btnR;
+    if(!p||!S||S.phase!=='seek'||!b?.visible||b.active===false||!r)return false;
+    return Math.abs(p.x-b.x)<=r.w*(b.scaleX||1)/2+16&&Math.abs(p.y-b.y)<=r.h*(b.scaleY||1)/2+16;
+  }
+  fpBtnHit(p){
+    const a=this.fpActive();
+    if(this.state!=='play'||!a||!this.fpBtnOver(p,a))return false;
+    if(a.stack)this.stackRun(()=>this.fpOpen(a.o,a.S));else this.fpOpen(a.o,a.S);
+    if(p.id!=null)(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
+    return true;
+  }
   fpStatueArt(role,x,y,px){
     const key='fp_new_'+role;
     if(!this.realTex?.(key))return null;
@@ -19516,7 +19532,7 @@ class Game extends Phaser.Scene {
   fpVanish(q){ const e=q.e; if(e&&e.active&&e._fpTok===q.tok){ this.a12?.('lg_statue_refreeze',.35,.25); if(e._aura){ e._aura.destroy(); e._aura=null; } this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; this.vfxSpawnPoof?.(e.x,e.y); }
     if(e)e._fpTok=0; this.artFx?.('fp_shatter',q.x,q.y,110); this.fpResolve(q,'lost'); }
   fpTick(dt,o,S){ const p=this.player; if(!p)return;
-    if(S.phase==='seek'){ const near=this.sigNear(S.x,S.y,120); S.btn?.setVisible(near); if(!S.btn&&near)this.fpOpen(o,S); return; }
+    if(S.phase==='seek'){ const near=this.sigNear(S.x,S.y,120); S.btn?.setPosition?.((this.W||390)/2,(this.H||844)-232); S.btn?.setVisible(near); if(!S.btn&&near)this.fpOpen(o,S); return; }
     if(S.phase==='paint'){ S.T-=dt; if(S.lx==null||Math.hypot(p.x-S.lx,p.y-S.ly)>16){ S.lx=p.x; S.ly=p.y; this.fpBlob(S,p.x,p.y); }
       if(S.pud&&(S.wob=((S.wob||0)+1)%2)===0){ const t=(this.time?.now||0)/1000; for(const q of S.pud)if(q._ready&&q.active)q.setScale(q.bx*(1+.06*Math.sin(t*1.7+q.ph)),q.by*(1+.06*Math.cos(t*1.3+q.ph))); }   /* แอ่งสีกระเพื่อมเบา ๆ */
       if(S.stopOn&&((S.stopT=(S.stopT||0)-dt)<=0)){ S.stopT=.3; this.fpTimeStop(S,true); }
