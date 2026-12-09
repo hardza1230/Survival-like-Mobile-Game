@@ -1,0 +1,262 @@
+[
+  {
+    "key": "boss_hr_y",
+    "file": "boss_hr_y_sheet.png",
+    "bytes": 641496,
+    "sha256": "47586d20ff657deaa7e150ba86988952980e876dc80c78a4a20ee7d78e417629",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.906
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "boss_hr_r",
+    "file": "boss_hr_r_sheet.png",
+    "bytes": 616697,
+    "sha256": "8c79e10dea093600de65a31e3df1db6a6a23038604c006a0a829d25f7871b0c7",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.906
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "boss_hr_b",
+    "file": "boss_hr_b_sheet.png",
+    "bytes": 609840,
+    "sha256": "cedfcc5ee5ad38c54cb3eec2d212cc2190805fe73d02f1dabe9c7c4d3bea441b",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.906
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "boss_hr_g",
+    "file": "boss_hr_g_sheet.png",
+    "bytes": 696886,
+    "sha256": "c4c4d6f49fe7c6864aa3ecd1d59826bae87e4567f71d1d2721aee748235ce8bc",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.906
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "hr_icons",
+    "file": "hr_icons_sheet.png",
+    "bytes": 78027,
+    "sha256": "d1f4a7322a3c9707a31a4a1909e26d47faf4939d864c9f94fae73e32e589583b",
+    "width": 384,
+    "height": 192,
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "hr_floor_y",
+    "file": "hr_floor_y.png",
+    "bytes": 207023,
+    "sha256": "fcdf45d46cfcb8088a9d9ee91bdd5d2512759cf95c0ce3e2d9f303186d2fd35f",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque",
+    "tileX": true,
+    "tileY": true
+  },
+  {
+    "key": "hr_floor_r",
+    "file": "hr_floor_r.png",
+    "bytes": 190724,
+    "sha256": "39dc685cca6537e5efc391d054d33dccb59ea2cabf52ffeeaf896f147466a3d3",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque",
+    "tileX": true,
+    "tileY": true
+  },
+  {
+    "key": "hr_floor_b",
+    "file": "hr_floor_b.png",
+    "bytes": 223110,
+    "sha256": "6f0bbe427e38816cf94e5f21a37c0080e3846c347b1f8403ae55f2ad5ea8a5a5",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque",
+    "tileX": true,
+    "tileY": true
+  },
+  {
+    "key": "hr_floor_g",
+    "file": "hr_floor_g.png",
+    "bytes": 187191,
+    "sha256": "66ab04b0c192923658e042f2cf14fc70c986fdcdc52ab3511d730702d9d4e8d8",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque",
+    "tileX": true,
+    "tileY": true
+  },
+  {
+    "key": "vfx_hr_honey_pool",
+    "file": "vfx_hr_honey_pool.png",
+    "bytes": 23178,
+    "sha256": "2e2b857d561fc52ae8da52878adc6a6d6c27b7f7f31b91db3d8e474216fbbfac",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "vfx_hr_lava",
+    "file": "vfx_hr_lava.png",
+    "bytes": 125847,
+    "sha256": "9f01cd14fe27831254eac9be6d3deb5e393cfa5a250ff9d677d526a5fd816c9f",
+    "width": 768,
+    "height": 576,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black"
+  },
+  {
+    "key": "vfx_hr_shard",
+    "file": "vfx_hr_shard.png",
+    "bytes": 48747,
+    "sha256": "c01708ee667b008d39caf33900c1463534529a78a8da3bca4fc51b482a641f63",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black"
+  },
+  {
+    "key": "vfx_hr_roots",
+    "file": "vfx_hr_roots.png",
+    "bytes": 138909,
+    "sha256": "c5844273d6b53f47170547c11ac3b683b5fcbaaa884ccada8da8c3e12a7e4338",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black"
+  },
+  {
+    "key": "hr_gate_header",
+    "file": "hr_gate_header.png",
+    "bytes": 227713,
+    "sha256": "1079f4b2a24423bbc402c9fd297598e2baa19eadeaeafad81f2c0aedad9b51bc",
+    "width": 720,
+    "height": 240,
+    "frameWidth": 720,
+    "frameHeight": 240,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  }
+]

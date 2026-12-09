@@ -1,3 +1,7 @@
+# Current checkpoint — Art order 111 source delivery (2026-12-09)
+
+Base cdcad1b (v8.3.133), branch asset-delivery/art111. Delivered 14 PNGs under assets/incoming/hunger_rift111, with manifest, prompts and QA. Verified sprite grids, true alpha and black backgrounds, boss baselines, and four-way floor tiling. Next: pack WebP and wire Rift menu art on open, then load the selected color's boss, floor and VFX on entry. Test on a phone after integration. Source-only branch, no deployment.
+
 # Current checkpoint — Art order 110 source delivery (2026-12-06)
 
 Base 6f2d73641 (v8.3.116), branch asset-delivery/art110. Delivered 7 PNG32 sheets / 42 frames in assets/incoming/support110 with exact prompts, manifest and QA. Verified 3×2 grids, black frame borders and the Cocoa terminal frame. Next: pack WebP and wire supportFightTick() with stage-lazy loading per order 110, then review on phone. Source-only branch, no deployment.

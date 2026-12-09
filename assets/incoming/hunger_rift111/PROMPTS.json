@@ -1,0 +1,104 @@
+[
+  {
+    "key": "boss_hr_y",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "Create a professional mobile game asset atlas of precisely FOUR different cute-scary original kawaii confectionery fantasy boss character sprites, arranged as an EXACT 2 by 2 grid with divisors at exactly the midpoint of width and height. Square canvas. Each quadrant has ONE complete separate character centered BOTH horizontally and vertically WITHIN its quadrant, with at least 14% empty margin on all four sides of each quadrant, no overlap, no background, alpha, no shadows cast below, no islands or props or lettering or UI or dividers. The entire silhouette and every limb must be visible. Front-facing three-quarter top-down mobile game sprite, polished 2.5D stylized candy rendering, rich soft warm top-left highlights, thick colored dark contour, clean strongly readable detailed forms. TOP LEFT: The Starving Honey Queen, an obese chibi bee with torn short pale purple wings, NOT gold crown: a small russet wax honeycomb coronet with visible violet crack, dark amber stripe midsection and two little feet, angry glowering eyes, mouth dripping golden honey. TOP RIGHT: The Chili Furnace Giant, broad-shouldered red-orange chili pepper golem with curved pepper head and stem, two massive mitten-like blackened iron gauntlet fists, short feet planted, hot steam tufts at head, black cast-iron furnace belly with glowing orange and violet grate. BOTTOM LEFT: The Frozen Jelly Snail, wide translucent pale blue jelly snail, facing FRONT and slightly left, angry small face with two eye stalks, with a large frozen ice cream scoop shell, white frosted ridges, chunky ice spikes and luminous purple heart within the blue shell. BOTTOM RIGHT: The Hungry Tree, compact chunky rotting tree stump with branch arms and split root legs, muted spring-green leaves, two small dangling rotten fruit, huge violet glowing hungry mouth in its trunk and angry glowing eyes, twisted dark cocoa bark. These are ORIGINAL cute candy game bosses. No gore, no other characters. Each quarter of the canvas should be a high-quality individual sprite.",
+    "source": "exec-de3ee39a-0ae2-417b-b81d-4b21f48659a2.png",
+    "source_sha256": "87def697fc61af9682254d456cd8f6618be7fa44fda11b8c1affbbc81c182f51",
+    "postprocess": "Atlas cell 0 (row-major). Clean generated alpha and fit to the shared floor line. Animate the same design with local deformation controls and pose-specific accents for eight aligned frames."
+  },
+  {
+    "key": "boss_hr_r",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "Create a professional mobile game asset atlas of precisely FOUR different cute-scary original kawaii confectionery fantasy boss character sprites, arranged as an EXACT 2 by 2 grid with divisors at exactly the midpoint of width and height. Square canvas. Each quadrant has ONE complete separate character centered BOTH horizontally and vertically WITHIN its quadrant, with at least 14% empty margin on all four sides of each quadrant, no overlap, no background, alpha, no shadows cast below, no islands or props or lettering or UI or dividers. The entire silhouette and every limb must be visible. Front-facing three-quarter top-down mobile game sprite, polished 2.5D stylized candy rendering, rich soft warm top-left highlights, thick colored dark contour, clean strongly readable detailed forms. TOP LEFT: The Starving Honey Queen, an obese chibi bee with torn short pale purple wings, NOT gold crown: a small russet wax honeycomb coronet with visible violet crack, dark amber stripe midsection and two little feet, angry glowering eyes, mouth dripping golden honey. TOP RIGHT: The Chili Furnace Giant, broad-shouldered red-orange chili pepper golem with curved pepper head and stem, two massive mitten-like blackened iron gauntlet fists, short feet planted, hot steam tufts at head, black cast-iron furnace belly with glowing orange and violet grate. BOTTOM LEFT: The Frozen Jelly Snail, wide translucent pale blue jelly snail, facing FRONT and slightly left, angry small face with two eye stalks, with a large frozen ice cream scoop shell, white frosted ridges, chunky ice spikes and luminous purple heart within the blue shell. BOTTOM RIGHT: The Hungry Tree, compact chunky rotting tree stump with branch arms and split root legs, muted spring-green leaves, two small dangling rotten fruit, huge violet glowing hungry mouth in its trunk and angry glowing eyes, twisted dark cocoa bark. These are ORIGINAL cute candy game bosses. No gore, no other characters. Each quarter of the canvas should be a high-quality individual sprite.",
+    "source": "exec-de3ee39a-0ae2-417b-b81d-4b21f48659a2.png",
+    "source_sha256": "87def697fc61af9682254d456cd8f6618be7fa44fda11b8c1affbbc81c182f51",
+    "postprocess": "Atlas cell 1 (row-major). Clean generated alpha and fit to the shared floor line. Animate the same design with local deformation controls and pose-specific accents for eight aligned frames."
+  },
+  {
+    "key": "boss_hr_b",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "Create a professional mobile game asset atlas of precisely FOUR different cute-scary original kawaii confectionery fantasy boss character sprites, arranged as an EXACT 2 by 2 grid with divisors at exactly the midpoint of width and height. Square canvas. Each quadrant has ONE complete separate character centered BOTH horizontally and vertically WITHIN its quadrant, with at least 14% empty margin on all four sides of each quadrant, no overlap, no background, alpha, no shadows cast below, no islands or props or lettering or UI or dividers. The entire silhouette and every limb must be visible. Front-facing three-quarter top-down mobile game sprite, polished 2.5D stylized candy rendering, rich soft warm top-left highlights, thick colored dark contour, clean strongly readable detailed forms. TOP LEFT: The Starving Honey Queen, an obese chibi bee with torn short pale purple wings, NOT gold crown: a small russet wax honeycomb coronet with visible violet crack, dark amber stripe midsection and two little feet, angry glowering eyes, mouth dripping golden honey. TOP RIGHT: The Chili Furnace Giant, broad-shouldered red-orange chili pepper golem with curved pepper head and stem, two massive mitten-like blackened iron gauntlet fists, short feet planted, hot steam tufts at head, black cast-iron furnace belly with glowing orange and violet grate. BOTTOM LEFT: The Frozen Jelly Snail, wide translucent pale blue jelly snail, facing FRONT and slightly left, angry small face with two eye stalks, with a large frozen ice cream scoop shell, white frosted ridges, chunky ice spikes and luminous purple heart within the blue shell. BOTTOM RIGHT: The Hungry Tree, compact chunky rotting tree stump with branch arms and split root legs, muted spring-green leaves, two small dangling rotten fruit, huge violet glowing hungry mouth in its trunk and angry glowing eyes, twisted dark cocoa bark. These are ORIGINAL cute candy game bosses. No gore, no other characters. Each quarter of the canvas should be a high-quality individual sprite.",
+    "source": "exec-de3ee39a-0ae2-417b-b81d-4b21f48659a2.png",
+    "source_sha256": "87def697fc61af9682254d456cd8f6618be7fa44fda11b8c1affbbc81c182f51",
+    "postprocess": "Atlas cell 2 (row-major). Clean generated alpha and fit to the shared floor line. Animate the same design with local deformation controls and pose-specific accents for eight aligned frames."
+  },
+  {
+    "key": "boss_hr_g",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "Create a professional mobile game asset atlas of precisely FOUR different cute-scary original kawaii confectionery fantasy boss character sprites, arranged as an EXACT 2 by 2 grid with divisors at exactly the midpoint of width and height. Square canvas. Each quadrant has ONE complete separate character centered BOTH horizontally and vertically WITHIN its quadrant, with at least 14% empty margin on all four sides of each quadrant, no overlap, no background, alpha, no shadows cast below, no islands or props or lettering or UI or dividers. The entire silhouette and every limb must be visible. Front-facing three-quarter top-down mobile game sprite, polished 2.5D stylized candy rendering, rich soft warm top-left highlights, thick colored dark contour, clean strongly readable detailed forms. TOP LEFT: The Starving Honey Queen, an obese chibi bee with torn short pale purple wings, NOT gold crown: a small russet wax honeycomb coronet with visible violet crack, dark amber stripe midsection and two little feet, angry glowering eyes, mouth dripping golden honey. TOP RIGHT: The Chili Furnace Giant, broad-shouldered red-orange chili pepper golem with curved pepper head and stem, two massive mitten-like blackened iron gauntlet fists, short feet planted, hot steam tufts at head, black cast-iron furnace belly with glowing orange and violet grate. BOTTOM LEFT: The Frozen Jelly Snail, wide translucent pale blue jelly snail, facing FRONT and slightly left, angry small face with two eye stalks, with a large frozen ice cream scoop shell, white frosted ridges, chunky ice spikes and luminous purple heart within the blue shell. BOTTOM RIGHT: The Hungry Tree, compact chunky rotting tree stump with branch arms and split root legs, muted spring-green leaves, two small dangling rotten fruit, huge violet glowing hungry mouth in its trunk and angry glowing eyes, twisted dark cocoa bark. These are ORIGINAL cute candy game bosses. No gore, no other characters. Each quarter of the canvas should be a high-quality individual sprite.",
+    "source": "exec-de3ee39a-0ae2-417b-b81d-4b21f48659a2.png",
+    "source_sha256": "87def697fc61af9682254d456cd8f6618be7fa44fda11b8c1affbbc81c182f51",
+    "postprocess": "Atlas cell 3 (row-major). Clean generated alpha and fit to the shared floor line. Animate the same design with local deformation controls and pose-specific accents for eight aligned frames."
+  },
+  {
+    "key": "hr_icons",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "Mobile candy fantasy game inventory item sprite atlas. Exactly 4 equal columns by 2 equal rows of square cells, overall wide 2:1 ratio. Visually align each item to center of its own cell and leave a very large empty margin around each item. Precisely eight discrete sprites, all genuinely transparent surroundings, absolutely no shadows beyond item silhouettes. Each row colors from left to right: sunflower golden yellow, warm scarlet red, bright glacial blue, fresh lime green. TOP ROW: a single broken angular crystal shard in each cell with small attached sliver and purple glowing heart visible at its center. BOTTOM ROW: one rounded polished large candy gem stone in each cell, with subtly embossed stylized hungry maw as a little arc with two blunt teeth inside, faint dark purple accent. Bold silhouette, enough contrast at 20 pixels, dark candy-color outlines and soft strong top-left specular highlights, 3/4 top-down, cohesive adorable polished mobile game asset art. No text, letters, numbers, backdrop, UI, dividers or graphic symbols outside the gemstones.",
+    "source": "exec-7467b6f7-0631-46ef-adfb-f3f808f4c1ad.png",
+    "source_sha256": "554a546f7837b38523b9e2fa5ca1895fd1aa3694b19d5f2a127961ba82afbb70",
+    "postprocess": "Trim each transparent cell, normalize margins, and repack as 96-pixel cells, fragments above stones, Y/R/B/G from left to right."
+  },
+  {
+    "key": "hr_floor_y",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Periodic multi-scale field with honey-crust cracks, amber lips, and sparse muted violet fracture interiors. Seed 111."
+  },
+  {
+    "key": "hr_floor_r",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Periodic rusted iron plates with jagged seams and occasional dried ember lines. Seed 211."
+  },
+  {
+    "key": "hr_floor_b",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Periodic blue sugar-ice crust with fine fracture edges and scattered diamond-shaped flecks. Seed 311."
+  },
+  {
+    "key": "hr_floor_g",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Periodic compact forest soil with thin winding root branches and small pointed leaf fragments. Seed 411."
+  },
+  {
+    "key": "vfx_hr_honey_pool",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Top-view glossy amber pool, scalloped outline, rim highlights, small separated droplets and reflective bubbles."
+  },
+  {
+    "key": "vfx_hr_lava",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Twelve frames of amber vents opening, overlapping bright lava streams rising, sparks scattering, and fire receding to a cooling ring."
+  },
+  {
+    "key": "vfx_hr_shard",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Eight frames showing a faceted ice crystal descending with trails, impact, blue ring and shattering pieces."
+  },
+  {
+    "key": "vfx_hr_roots",
+    "provider": "procedural raster illustration",
+    "prompt": null,
+    "design": "Eight frames using tapered curved roots that emerge, arc inward and stay wound into a tight ring in the last frame."
+  },
+  {
+    "key": "hr_gate_header",
+    "provider": "built-in ImageGen",
+    "transparent_background": true,
+    "prompt": "A single very wide 3:1 mobile fantasy game header ornament asset, isolated on genuine transparent background. Centered horizontal action composition, the primary graphic occupies nearly full width but stays inside edges of canvas. Two HUGE knobbly deep violet shadow monster hands, one on each side with curled claws grabbing the left and right lip of a horizontal jagged crack in space and peeling it open. In the oval opening between the hands a single magical vortex with four readable ribbons circling the center: honey gold, chili coral red, icy blue and spring green. Deep dark purple edge with subtle violet cracks and scattered purple mote beads close to edges. Expressive soft dark outline, polished painterly 2.5D candy fantasy mobile video game illustration, vibrant glossy highlights and approachable cute scary aesthetic, no gore, no hero, no scenery, no background border, no wording, no logo, no lettering. Fit the entire silhouette inside a wide low horizontal ribbon in the middle of the canvas, at least 6% horizontal breathing space, sharp clean outline.",
+    "source": "exec-cd7888b5-5b0e-4f02-ba06-10ed92b5a41e.png",
+    "source_sha256": "bd8580806c50670e914b58a0b73cf851bcfd59caba77eedfd4d1186f270b9402",
+    "postprocess": "Clean the generated alpha, center the full silhouette in the 720×240 target, and preserve transparent margins."
+  }
+]
