@@ -13,6 +13,9 @@ Base 6f2d73641 (v8.3.116), branch asset-delivery/art109. Delivered both 720×960
 # Current checkpoint — Art orders 106 and 107 source delivery (2026-12-04)
 
 Delivered 19 PNG32 assets for order 106 (14 falls, 3 sprouts, 2 adaptive icon layers with owner-approved Ruby) and 11 PNG32 assets for order 107 (9 event icons, 12-frame snow and a clear-center garland). Each batch includes a manifest, actual prompts and QA. Based on v8.3.86. Source-only branch asset-delivery/art106-107; wire cinematic and weekly events per order, and keep adaptive icon integration after Closed test as planned.
+# Current checkpoint — Legacy voice pacing refresh (2026-12-02)
+
+Audited saved generation and QA records against the v8.3.67 voice catalog. No recorded eleven_v3 TTS generations. Re-recorded 28 currently catalogued lines across A08/A11/A18/A20/A22/A25/A27 with documented previous post-tempo fitting or internal pause removal. Original scripts, voice IDs and runtime keys preserved. All 84 Eleven v4 takes use natural tempo and pass source QA. Master and alternatives are in assets/incoming/audio_legacy_v4. Handoff: repack incoming masters to the manifest's existing runtime destinations and update catalog durations. Check subtitle and cue timing for combat and menu callsites. A28's natural-speed lines are already live and excluded. Audio-only delivery branch; no runtime or deployment changes.
 
 # Current checkpoint — v8.3.67 urgent bugpack (2026-12-02)
 
