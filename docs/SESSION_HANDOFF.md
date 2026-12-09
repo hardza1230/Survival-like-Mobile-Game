@@ -1,3 +1,7 @@
+# Current checkpoint — Talent lesson v8.3.137 candidate (2026-12-09)
+
+Base f1cf969281681bc415ac9ae789bfe905e30fc762. The C1-3 lesson now uses explicit affordance, applies starter TP before building the Upgrade closure, focuses the real button and never blocks navigation. Tested the production menu touch handlers at simulated short portrait size, previously invested and skipped saves. Real handset QA still needed; no public deploy or Closed Test change.
+
 # Current checkpoint — Cinder Maw v8.3.136 furnace king candidate (2026-12-09)
 
 Base 6042971c84646a5e6f5581796ad725c7d70c936e. Art-only revision, same 16 pose slots, larger 256px cells, 204 world presentation width and matched card portrait. Physics, combat and economy unchanged. Mobile QA still pending; no live or Closed Test change.

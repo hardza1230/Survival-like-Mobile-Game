@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.137',date:'2026-12-09',title:'Talent lesson no longer blocks the menu',items:['The first Talent lesson brings the Upgrade button into view and finishes when you spend a point.']},
   {v:'8.3.136',date:'2026-12-09',title:'Cinder Maw furnace king art',items:['Cinder Maw fills more of the battlefield with a heavier furnace silhouette and a sharper animation atlas.']},
   {v:'8.3.135',date:'2026-12-09',title:'Cinder Maw animated sprite sheet',items:['Cinder Maw now moves, winds up, fires, flinches and collapses with its own painted frames.']},
   {v:'8.3.134',date:'2026-12-09',title:'Hunger’s Mouth: Ember Chambers',items:['Story Hunger’s Mouth drops red fragments that fuse into an Event stone.','Face Cinder Maw and cross the middle tunnel when the room vents warn.']},
