@@ -313,7 +313,7 @@ class Game extends Phaser.Scene {
     let n=0; const add=(k,fn)=>{ if(this.textures.exists(k)){ const src=this.textures.get(k).getSourceImage(); if(!(src instanceof HTMLCanvasElement)||this.textures.get(k)._codeTex)return; this.texSafeRemove(k); } fn(); n++; }; // ลบ placeholder ที่ Boot วาดแทนไว้
     for(const k in ASSET_IMAGES){ const u=ASSET_IMAGES[k]; if(!k.startsWith('screen_')&&!deferredImage(k)&&want(u))add(k,()=>this.load.image(k,verUrl(u))); }
     for(const k in ASSET_SHEETS){ const sh=ASSET_SHEETS[k]; if(!STAGE_SHEET_KEYS.has(k)&&want(sh.url))add(k,()=>this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame})); }
-    if(tier===1){ for(const k in ASSET_FX){ const fx=ASSET_FX[k]; add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh})); }
+    if(tier===1){ for(const k in ASSET_FX){ if(k==='mouth_red_boss_anim')continue;const fx=ASSET_FX[k]; add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh})); }
       for(const k in ASSET_AUDIO){ if(k.startsWith('sfx_a22_'))continue;if(k.startsWith('sfx_a23_'))continue; if(k.startsWith('sfx_yz_')&&(this.character||Save.data.character||'momo')!=='yuzu')continue; if(bootKeepAudio(k)||k.startsWith('bgm_a04_')||k.startsWith('bgm_stage')||k.startsWith('bgm_boss')||k.startsWith('bgm_ch')||k.startsWith('bgm_endgame')||/^bgm_[smb]\d/.test(k)||k.startsWith('bgm_menu_'))continue; if(this.cache.audio.exists(k))continue; this.load.audio(k,verUrl(ASSET_AUDIO[k])); n++; } }
     const fin=()=>{ this.buildDeferredAnims();
       T.done=true; if(tier===1)this._deferDone=true; const cbs=T.q; T.q=[]; setTimeout(()=>{ cbs.forEach(cb=>cb()); if(tier===1&&!D[2].started)this.ensureDeferred(null,2); },0); }; // เรียกหลัง loader จบรอบ
@@ -331,7 +331,7 @@ class Game extends Phaser.Scene {
   }
   stageRequiredKeys(idx){
     const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),keys=new Set([...this.stageArtKeys(idx),...this.runArtKeys()]);
-    if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent'])if(ASSET_IMAGES[k])keys.add(k);
+    if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent','mouth_red_boss_anim'])if(ASSET_IMAGES[k]||ASSET_FX[k])keys.add(k);
     if(idx===1&&ASSET_IMAGES.mouth_red_fragment)keys.add('mouth_red_fragment');
     const common=(k,u)=>!bootKeep(k)&&!MENU_ONLY_RE.test(u||'')&&artClass(k,u)===null&&stageCritical(k,u,ch,eg)&&(!Save.data.tutorialDone||!/training_floor/.test(u||''));
     for(const k in ASSET_IMAGES)if(!k.startsWith('screen_')&&!deferredImage(k)&&common(k,ASSET_IMAGES[k]))keys.add(k);
@@ -1621,7 +1621,7 @@ class Game extends Phaser.Scene {
     if(this.state==='menu') this.buildStartMenu();
     if(this.state==='startskill')this.openStartingSkillChoice();
     if(this.state==='dead') this.buildOver();
-    if(this.state==='rushDone'&&this._mouthRed?.result)this.hmRedDrawResult(this._mouthRed);
+    if(this.state==='rushDone'&&this._mouthRed?.resultReady)this.hmRedDrawResult(this._mouthRed);
   }
 
   /* ---------- MENUS ---------- */

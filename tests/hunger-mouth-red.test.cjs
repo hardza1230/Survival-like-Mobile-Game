@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const root=__dirname+'/../',src=fs.readFileSync(root+'game.js','utf8');
-const names=['hmRedWallet','hmRedAward','hmRedAdmission','hmRedEnter','hmRedStart','hmRedBound','hmRedTick','hmRedHud','hmRedFinish'];
+const names=['hmRedWallet','hmRedAward','hmRedAdmission','hmRedEnter','hmRedStart','hmRedBound','hmRedTick','hmRedAnimTick','hmRedHud','hmRedFinish'];
 const method=n=>{const t=src.split('\n  '+n+'(')[1];assert.ok(t,n);return n+'('+t.split(/\n  (?:[A-Za-z_$][\w$]*\(|\/\*)/)[0];};
 function sandbox(){
   const Save={data:{tutorialDone:true,splinters:55,hungerStones:3},writes:[],save(x){this.writes.push(x);},endgameUnlocked:()=>true};
@@ -61,5 +61,5 @@ test('public entry points, distinct boss and legacy currency use candidate sourc
   assert.match(src,/this\._mouthRed\?\.boss===e[\s\S]{0,300}this\.hmRedFinish\(true\)/);
   assert.match(src,/if\(S\.red\)this\.hmRedAward\(sh\.n\);else this\.hmSplinters\(sh\.n\)/);
   for(const cue of ['vo_ruby_hm_red_fragment','vo_ruby_hm_vent_warning']){assert.ok(src.includes("a22Voice?.('"+cue));assert.ok(fs.statSync(root+'assets/audio/acting/'+cue+'.mp3').size>1000);}
-  for(const name of ['boss','fragment','vent'])assert.ok(fs.statSync(root+'assets/art/mouth_red/mouth_red_'+name+'.webp').size>1000);
+  for(const name of ['boss','boss_anim','fragment','vent'])assert.ok(fs.statSync(root+'assets/art/mouth_red/mouth_red_'+name+'.webp').size>1000);
 });

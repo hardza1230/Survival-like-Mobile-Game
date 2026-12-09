@@ -1,3 +1,7 @@
+# Current checkpoint — Cinder Maw v8.3.135 candidate (2026-12-09)
+
+Base 6d588260808e8956c41b82af0d21ea4c4b4409d8. Asset 16 frames at 192px, only in Ember Chambers. Hit and KO are wired; fight timing, rewards, and SFX unchanged. No live release or Closed Test change. Native phone QA still unverified.
+
 # Current checkpoint — Hunger’s Mouth v8.3.134 candidate (2026-12-09)
 
 Base: Hunger Herald candidate 274705334bc572dacc2d6e7ae02857cc5c74b1c1. Adds the red Ember Chambers loop and three locally shipped art assets and two Eleven v4 Ruby lines; no deploy or Play action. Delve’s existing Stone/Domain stays independent. Mobile verification pending; see docs/HUNGER_MOUTH_RED_PILOT.md.

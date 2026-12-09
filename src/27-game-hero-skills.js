@@ -2316,7 +2316,7 @@
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
-    this.mxDeal?.(e,amount,crit);e.hp-=amount;if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
+    this.mxDeal?.(e,amount,crit);e.hp-=amount;if(amount>0&&e.hp>0&&e===this._mouthRed?.boss)this.hmRedHit?.(e);if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
     if(e.hp>0&&Math.random()<0.24)this.c3BossPose(e,5,240);
     if(RL&&RL.chill&&e.hp>0&&(this.elapsed||0)>=(this._coldSnapAt||0)){ this._coldSnapAt=(this.elapsed||0)+6; this.relicColdSnap(e); }
     if(!e.isBoss&&!e.isMini&&e.hp>0)this.enemyAction(e,'hurt',120);

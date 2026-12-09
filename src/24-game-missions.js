@@ -554,8 +554,12 @@
     e.maxhp=e.hp=Math.max(240,Math.round(e.hp*4));e.spd=Math.max(e.spd,74);
     const r={kind,entry,boss:e,left:180,next:3.2,phase:'quiet',side:-1,volley:2.8,finished:false};
     this._mouthRed=r;r.floor=this.camWorld(this.add.graphics().setDepth(-99000));r.fx=this.camWorld(this.add.graphics().setDepth(8));
-    this.hmRedFloor(r);this.artFollow?.(e,'mouth_red_boss',156);
-    if(!e._artOv){e.setTint?.(0xdb5554);e.tintColor=0xdb5554;e.setScale?.((e.scaleX||1)*1.35);}
+    this.hmRedFloor(r);
+    r.hasAnim=!!this.realTex?.('mouth_red_boss_anim');
+    r.animT=0;r.animFire=0;r.hurtAt=-10;
+    r.visual=this.artSpr?.(r.hasAnim?'mouth_red_boss_anim':'mouth_red_boss',e.x,e.y,156,0,{sig:false,anim:false});
+    if(r.visual){r.visual.setOrigin(.5,.63);e._hideOk=true;e.setAlpha?.(.01);}
+    else {e.setTint?.(0xdb5554);e.tintColor=0xdb5554;e.setScale?.((e.scaleX||1)*1.35);}
     if(entry==='retry')w.retry=0;else if(entry==='stone')w.stones--;
     if(entry!=='practice')Save.save(true);
     try{Tele.ev('mouth_red_start',{entry},'ember_chambers');}catch(_){} // Commit only after a real arena and target exist.
@@ -589,6 +593,30 @@
     const p=Math.max(0,Math.ceil((r.boss.hp/r.boss.maxhp)*100));
     const label=cue+' · '+p+'% · '+Math.ceil(r.left)+'s';if(this.timeTxt&&this.timeTxt.text!==label)this.timeTxt.setText(label);
   }
+  hmRedAnimFrame(a){
+    const t=a.t||0;
+    if(a.fire>0)return a.fire>.13?10:11;
+    if(a.wind)return a.wind>.12?8:9;
+    if(a.hurt>=0&&a.hurt<.20)return a.hurt<.10?12:13;
+    if(a.moving)return 4+(Math.floor(t*9)%4);
+    return Math.floor(t*5)%4;
+  }
+  hmRedAnimTick(r,dt){
+    const s=r.visual,e=r.boss;if(!e?.active)return;
+    if(!s?.active){if(e._hideOk){e._hideOk=false;e.setAlpha?.(1);}return;}
+    r.animT=(r.animT||0)+dt;r.animFire=Math.max(0,(r.animFire||0)-dt);
+    const {x:vx=0,y:vy=0}=e.body?.velocity||{};
+    s.setPosition(e.x,e.y).setDepth((e.depth||e.y)+1);if(e.alpha>.02)e.setAlpha(.01);
+    if(Math.abs(vx)>7)s.setFlipX(vx>0);
+    if(!r.hasAnim)return;
+    const moving=Math.hypot(vx,vy)>9,wind=r.phase==='quiet'&&r.volley>0&&r.volley<=.26?r.volley:0;
+    const frame=this.hmRedAnimFrame({t:r.animT,fire:r.animFire,wind,hurt:r.animT-r.hurtAt,moving});
+    if(frame!==r.lastFrame){s.setFrame(frame);r.lastFrame=frame;}
+  }
+  hmRedHit(e){
+    const r=this._mouthRed;if(!r||r.boss!==e||r.finished||!r.hasAnim)return;
+    const now=r.animT||0;if(now-r.hurtAt>=.32)r.hurtAt=now;
+  }
   hmRedTick(dt){
     const r=this._mouthRed,p=this.player;if(!r||r.finished||!p)return;
     const [px,py]=this.hmRedBound(p.x,p.y,r.px??-180);r.px=px;
@@ -612,10 +640,10 @@
     }
     r.volley-=dt;
     if(r.volley<=0&&r.phase==='quiet'&&e?.active){
-      r.volley=e.hp>e.maxhp/2?3.4:2.6;const a=Math.atan2(p.y-e.y,p.x-e.x);
+      r.volley=e.hp>e.maxhp/2?3.4:2.6;r.animFire=.27;const a=Math.atan2(p.y-e.y,p.x-e.x);
       for(const off of [-.32,0,.32])this.foeShot?.(e.x,e.y,a+off,165,Math.max(1,Math.round(e.dmg*.7)),0xff9058,1);
     }
-    this.hmRedHud(r);
+    this.hmRedAnimTick(r,dt);this.hmRedHud(r);
   }
   hmRedFinish(win,why='defeat'){
     const r=this._mouthRed;if(!r||r.finished)return;
@@ -629,7 +657,13 @@
     this.player.setVelocity(0,0);this.hudVisible(false);this.pauseUI?.setVisible(false);
     r.fx?.clear();this.missionMusicEnd?.(win);if(win)Sfx.clear();else Sfx.dead();
     const sub=win?(practice?'Practice complete · no Event loot':reward?'Reward: Rare gear':'Event clear recorded'):(w.retry&&!practice?'A free retry is ready in Events':why==='timeout'?'The chamber closed before the boss fell':'You left the chamber');
-    r.result={win,sub};this.endLock?.(700);this.hmRedDrawResult(r);
+    r.result={win,sub};
+    const show=()=>{if(this._mouthRed!==r||r.resultReady)return;r.resultReady=true;this.endLock?.(700);this.hmRedDrawResult(r);};
+    if(win&&r.hasAnim&&r.visual?.active&&this.time?.delayedCall){
+      r.visual.setFrame(14);
+      this.time.delayedCall(150,()=>{if(this._mouthRed===r&&r.visual.active)r.visual.setFrame(15);});
+      this.time.delayedCall(470,show);
+    }else show();
   }
   hmRedDrawResult(r){
     const w=this.W,h=this.H,out=this.over;

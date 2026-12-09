@@ -5700,3 +5700,8 @@ Owner asked (6 Dec): "are there sounds that are too short?" Audited all 1,745 au
 - **Phase 2 (readability):** mark empowered Herald foes; show Crack's final waves and Nectar's real penalty; show Fog Wraith rewards. Mouth shows the stone recipe, Pot communicates the leftovers tradeoff, and the Oven previews rewards.
 - **Phase 3 (pilot):** C1-4 Frozen Pantry labels statue roles and rewards before committing, and shows paint/army progress. It does not change timers or payout thresholds.
 - **Candidate only:** not deployed; the FTUE v8.3.131 candidate remains separate. See docs/SIDE_MISSION_PHASES.md for phone checks.
+
+# Delivery: v8.3.133 — Hunger Herald Curse Rush pilot
+- Hunger Herald uses a compact right-side empowered-count and timer tag in the main and stacked mission paths. Each valid empowered defeat counts once; the gear marker remains at 8 and the gates can close early at 12.
+- Curse Rush is scoped to Herald-empowered basic ants in C1-1 outside the tutorial and Delve. Read the stationary arrow, sidestep, then attack in recovery. Only one ant can prepare, rush or recover at once. Other mutation pools and rewards stay unchanged.
+- Candidate only; test first clear and replay on a phone before expanding. See docs/HUNGER_HERALD_PILOT.md.
