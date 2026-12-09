@@ -1,0 +1,224 @@
+{
+  "order": 108,
+  "status": "asset_QA_passed",
+  "fileCount": 12,
+  "diagnostics": [
+    {
+      "key": "ic_fi_dango",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "2eafc9e89b7a96b6243921451a45cf7bc971cb90558ab13992ce5f7f8c640a5c",
+      "contentBounds": [
+        19,
+        11,
+        108,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 11603,
+      "groundY": null
+    },
+    {
+      "key": "ic_fi_jelly",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "20cf3c16e8ea44003d3ff9f87fd66389c6a8c99ffd999508c074a8ebaa112ede",
+      "contentBounds": [
+        12,
+        11,
+        116,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 8210,
+      "groundY": null
+    },
+    {
+      "key": "ic_fi_tornado",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "125c12ab34f1e148cef547201cdb48763954b4a44a860e72b8d9159ff36f3944",
+      "contentBounds": [
+        13,
+        11,
+        115,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 9874,
+      "groundY": null
+    },
+    {
+      "key": "ic_fi_decoy",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "1649b5f156ebf7e12fefe8bb3f543ddcec6493c8c082c9e3d9ae4b60f5628f5e",
+      "contentBounds": [
+        20,
+        11,
+        108,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 10294,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_tea",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "c696f723dcc5e514b7f3d81b6519ee9dedd92da9829d91d829bd69882b5af9ed",
+      "contentBounds": [
+        15,
+        11,
+        113,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 9801,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_onigiri",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "805b39e8a7e6fd3fdcc84c9bf23351c688260432b51c24abf2a72dfe038901cc",
+      "contentBounds": [
+        13,
+        11,
+        114,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 9019,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_stew",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "6ecbcfc63f8c71ba311899c7d62c2322542d2d460364d6632f56c48f7efba63a",
+      "contentBounds": [
+        12,
+        11,
+        115,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 8785,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_spool",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "80138f858b2413d38f1f19a64d25d801fa7d6d77a2d106fe64b291c36f23af63",
+      "contentBounds": [
+        11,
+        15,
+        117,
+        112
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 9944,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_curry",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "d2bb0904503096fa410a1b6100bd9b43d1ba53facf9293eb82fcb576209e28e9",
+      "contentBounds": [
+        11,
+        11,
+        116,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 8612,
+      "groundY": null
+    },
+    {
+      "key": "ic_gp_cake",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "sha256": "697e80fff8069a5e47c17aa0c447f555c3ca463a4cebd87b3f259174f28a6f1d",
+      "contentBounds": [
+        23,
+        11,
+        105,
+        117
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 10315,
+      "groundY": null
+    },
+    {
+      "key": "fi_decoy_doll",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "sha256": "0be3ebdcf19dd7f8e6b761e2ec8c1866798f0056b1281fc6f18d5fdfc47e046b",
+      "contentBounds": [
+        21,
+        10,
+        138,
+        151
+      ],
+      "emptyBorder": true,
+      "transparentPixels": 14938,
+      "groundY": 150
+    },
+    {
+      "key": "vfx_fi_tornado",
+      "size": [
+        1536,
+        192
+      ],
+      "mode": "RGBA",
+      "sha256": "02542259fcfc92e327370ea3bf21789e0c1bab815670ef4fd51ffa9ddf404f80",
+      "frameCount": 8,
+      "uniqueFrames": 8,
+      "blackOutside": true,
+      "clearCenter": true,
+      "wrap": "cyclic elliptical rotation"
+    }
+  ],
+  "notes": [
+    "Device and runtime integration are outside this handoff.",
+    "Reviewed 18 px floor and 44 px menu icon scales on a dark-purple stage mock background.",
+    "Source art is ImageGen; contact-sheet slicing and cycle assembly were deterministic."
+  ]
+}
