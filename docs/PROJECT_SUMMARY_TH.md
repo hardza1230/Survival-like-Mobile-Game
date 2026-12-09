@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **10 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.134** · `game.js` ~29.4k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.135** · `game.js` ~29.5k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 ## ขอบเขตปัจจุบัน
@@ -36,6 +36,7 @@
 | Fun Audit picks (v8.3.130) | `ULT_POPUP` Ultimatum ใช้ `ultCursePopup` แบบ Vault Altar · `missionStamp` แถวรางวัล 19 px ขึ้นก่อน Sugar 11 px · `DEAL_NAME_PX=11` ชื่อการ์ดแจก (เดิม 7–8) + NEW 9 px · `missionTele` ส่ง `mission_end` {type, ok, how: done/end/death, sec, wave, src: story/side/bounty/delve, sugar, rw, gold, bot} จาก `clearWaveObjective` และ `die()` ครั้งเดียวต่อภารกิจ · C3-5 lead + side mission = Defend Nectar · relic Storm Lantern เพิ่มสกุลให้ Mirror Path + Defend Nectar |
 | ความชัดภารกิจรอง (v8.3.131) | `SIDE_TAG` ป้ายขวา `sideTag(o,txt,col)` ใต้ `waveObjBar` หายเมื่อภารกิจจบ/เปลี่ยน: Herald `💜 x/12` · Mouth `🔮 x/100 → 🪨` · Vault/Trial `⚖️ r/n 🍬 pot` · overtime `⏰ EXP ✕` (ไม่ใช่ story budget) · `missionEdgeMarks` ป้ายขอบจอ ≤ 4 ชี้ตัวถือชิ้น Golem · `FP_ROLE_ICON` 🛡️/🏹 · กระจกอ่อนพลังกระพริบ · ผึ้ง 🐝 บินวนรังผึ้ง · `maBadge` ไอคอน Atlas บนการ์ดภารกิจ · Crack "Final wave k/4" · Domain เตือนใช้หิน · Trial ป้าย auto Take |
 | Hunger Rift (v8.3.132) | `GATE_ON` · `HR_COLORS` 4 สี (theme 6/2/3/5 = AI บอสเดิม · อาร์ต [ใบ 111](art_orders/111_HUNGER_RIFT.md) ผูกแล้ว v8.3.134: `gateArtLoad` โหลดเฉพาะสีที่เลือก (stage lazy) · `gateBossSetup` ชีต `boss_hr_<k>` ×0.72 + `gateArtTick`/`gateArtPose` 8 ท่า · `gateFloor` · honey/lava/shard/roots · `loadGateArt` ไอคอน+หัวหน้า (menu lazy) · ไม่มีภาพ = บอสเดิมย้อมสี/emoji ส่งครบ 14 ไฟล์และรอผูก) · `hrData()` เซฟ `hfrag`/`hstone` (ย้ายจาก `splinters` แบ่ง 4) · `hmSplinters` สีตาม `hrColorOf(stage, delve)` · `domainStones/domainSpendStone` (🪨 เดิมก่อน แล้วหินสีที่มีมากสุด) · `buildEvent` การ์ด → `buildGate` → `startGate(k)` (recipe `uid:gate`) · `gateBegin` ใช้หิน · `gateSetupRun` node สังเคราะห์ `{id:gate,d:gateDepth()}` · `recipeHungerGoal ×GATE_LEN=3` · `gateTick` กติกาสี `GATE_RULE` + ชั้น 1–3 · `gateBossSetup` (ก่อน Delve guardian) HP ×`GATE_BOSS_HP=1.5` · `gatePayout` `GATE_REWARD={cur:3,box:1,sugar:2}` · `_gateSpd` ช้าในน้ำผึ้ง · `gate_end` · เสียง A37 (v8.3.133): `Sfx.a37(name)` + `bgm_hr_rift` (lazy · `missionMusicEnd` กลับเพลง Rift) + Ruby `vo_ruby_react_hr_*` (`onBossDown` ใน Rift ใช้ `hr_clear`) |
+| อาร์ตตัวช่วย + ของตก (v8.3.135) | ใบ 104: `supportAct` สลับตัวช่วยเป็นชีต `sup104_act_<id>` (กระโดด/ลง/ร่ายวน/ปล่อย แล้วกลับ `char_<id>`) · ฝุ่น `sup104_dust` · แถบ cut-in `sup104_cutin_<id>` · ใบ 108: ไอคอน `ic_fi_*` / `ic_gp_*` · ลมหมุน `vfx_fi_tornado` · ตุ๊กตา `fi_decoy_doll` · stage-lazy (ตัวช่วยที่เลือก / บทที่ 2+) · ไม่มีภาพ = ของเดิม |
 | เสียงจบห้วน (v8.3.109) | ใบ A33: แพ็กใหม่จากต้นฉบับ 10 ไฟล์ที่ถูกตัดหาง (ดาว/ภารกิจวัน/ความเร็ว/Forge/Yuzu กัด/ฆ่าแช่แข็ง) + ElevenLabs สร้างใหม่ 17 ไฟล์ที่ต้นฉบับจบกึก (สถานะ st_*, ป้อม Taro, Yuzu, Relic synergy, Warden shield, Atlas, a23 แมลง/Last Stand) · คีย์/พาธเดิม · ความดังเทียบช่วงดังสุด 100 ms กับไฟล์เดิม |
 | เสียงพากย์ถูกตัด (v8.3.110) | ตรวจเสียงพากย์ 576 ไฟล์เทียบต้นฉบับทุกชุด · เสียงสตอรี่/บอสที่สั้นกว่า `audio_voice_acting` มาจากชุดอัดใหม่ `audio_voice_fix` (ไม่ได้ถูกตัด) · ถูกตัดจริง 1 ไฟล์ `vo_ruby_react_golden` (ชุด A18 บีบไว้ 2.2 วิ) → ElevenLabs TTS สร้างใหม่ 3.5 วิ ความดังเท่าเดิม |
 | เสียงพากย์ A34 (v8.3.111) | First Planter เสียงใหม่ = ชายแก่ (Bill · 7 บรรทัด `vo_b15_*` คีย์เดิม) · ฉากหลังล้มบอสช็อตที่ 4 (แตกหน่อ + ไปไหนต่อ) มี `voiceKey` → Ruby พากย์ `vo_ruby_onward_NN` (ประโยคแตกหน่อร่วม + `STAGE_EPILOGUE.why` ของด่าน) แทนเสียงพิมพ์ |
@@ -63,7 +64,7 @@
 ## งานถัดไป
 
 1. เจ้าของ QA มือถือเพื่อเช็กสมดุลช่วงต้น–กลางเกมหลังเพิ่มระบบ v8.3 และเคลียร์รายการใน `docs/QA_PENDING.md`
-2. ตรวจและผูกอาร์ตใบ 104 เมื่อผลิตเสร็จ (`docs/STATUS.md` · `docs/PENDING_ART_AUDIO_ORDERS.md`)
+2. QA มือถืออาร์ตที่ผูกแล้ว: ใบ 111 Hunger Rift (v8.3.134) · ใบ 104 ตัวช่วย + ใบ 108 ของตก/จานคุณยาย (v8.3.135) (`docs/STATUS.md`)
 3. รอตัดสินใจ: ปรับ Seal the Seed Rift ให้สั้นลง · ตั้งค่า Android OAuth client SHA-1 สำหรับล็อกอิน Google แบบ native
 4. Closed test 25 ธ.ค. → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
 

@@ -8,6 +8,6 @@ const K=vm.runInNewContext('class K{'+method('gpCard')+'};K',{});
   assert.doesNotThrow(()=>k.gpCard({phase:'table',tribute:12}),'no label');
   const live={scene:{},setText(t){ n++; this.t=t; }}; k.gpCard({phase:'table',tribute:12,card:live}); assert.equal(n,1); assert(live.t.includes('12')); }
 // popup: card background + emoji join the layer before the name/cost texts, so the texts sit on top
-{ const p=method('gpPopup'),i=p.indexOf('_l=L.add([g,em])'),j=p.indexOf('nm=T(x,y+10');
+{ const p=method('gpPopup'),i=p.indexOf('_l=L.add([g,em,ic].filter(Boolean))'),j=p.indexOf('nm=T(x,y+10');
   assert(i>0&&j>i,'card bg added before name'); assert(!p.includes("13,'#ffe08a'); L.add([g,em])"),'no late add'); }
 console.log('grandma-card-83114 ok');

@@ -1,6 +1,23 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.134 — Hunger Rift art: 4 unique bosses, floors, hazard VFX and stone icons
+# Latest delivery: v8.3.135 — Support action art and new field item / Grandma dish icons
+
+Art orders 104 (13 files) and 108 (12 files) from branch `art/support104-items108` are wired into the game.
+- **Pack:** `scripts/pack-support104-items108.py` writes `assets/art/support104/` (13 WebP, 478 KB) and `assets/art/items108/` (12 WebP, 99 KB). Cut-ins are 512×192, action cells 160, dust 128×64 and tornado 160, all ≤ 2× on screen. Dust and tornado get luminance alpha.
+- **Loading:** stage-lazy only. The chosen support hero's cut-in, action sheet and dust load with the stage. Item and dish art loads from chapter 2.
+- **Support (order 104):**
+  - `supportAct` swaps the helper to `sup104_act_<id>` (feet at 0.93, 1.27× the old height so the body matches) and back to `char_<id>` for walking and hitting.
+  - Frames 0–2 follow the jump arc, frame 3 holds on landing for 220 ms, 4–9 loop while casting, 10–11 play on release (bot Unique and the old buff path).
+  - Landing dust is the `sup104_dust` flipbook (~110 px) instead of 7 code circles.
+  - The cut-in band shows `sup104_cutin_<id>` instead of the small badge.
+- **Field items and dishes (order 108):**
+  - Dropped items show `ic_fi_<k>` (40 px) on the old glow circle; the pickup log uses the same icon.
+  - Sugar Tornado is the looping `vfx_fi_tornado` (130 px) following the player; Cocoa Decoy is the `fi_decoy_doll` (72 px) standing at the drop point with the old sway.
+  - Grandma's dish plates (46 px) and popup cards (44 px, refreshed on reroll) use `ic_gp_<id>`.
+- **Fallbacks:** without the art, every spot keeps the old visual (code-animated sprite, dust circles, badge, emoji).
+- No numbers, timings or hitboxes changed. Test: `tests/support104-items108-art.test.cjs`.
+
+# Previous delivery: v8.3.134 — Hunger Rift art: 4 unique bosses, floors, hazard VFX and stone icons
 
 All 14 files of art order 111 (branch `asset-delivery/art111`) are wired into the Hunger Rift.
 - **Pack:** `scripts/pack-hunger-rift111.py` writes `assets/art/hunger_rift111/`, 14 WebP files, 548 KB. Every file is already ≤ 2× its on-screen size, so nothing was resized. The black-background VFX get luminance alpha.
@@ -22,18 +39,3 @@ All 14 files of art order 111 (branch `asset-delivery/art111`) are wired into th
   - The in-run fragment tag stays emoji (it is a text label).
 - **Fallbacks:** without the art, every spot keeps the old visual: tinted boss and floor, circle, warnings, emoji.
 - Test: `tests/hunger-rift111-art.test.cjs`.
-
-# Previous delivery: v8.3.133 — Hunger Rift sound: Rift music, 9 SFX and Ruby lines (ElevenLabs)
-
-Owner asked on 9 Dec for the art and audio orders, with the audio made through ElevenLabs v4. Art order 111 already exists; audio order A37 was written and generated through the ElevenLabs API: Ruby on `eleven_v4`, SFX on `eleven_text_to_sound_v2`, music on `music_v1`.
-- **Music:** `bgm_hr_rift`, 112 BPM, a 32-bar loop (68.6 s) with a one-bar crossfade, at the same loudness as the A17 mission tracks. It loads when used (`_lateTrack`) and starts in `gateSetupRun`. When a side mission ends inside a Rift, `missionMusicEnd` goes back to the Rift track instead of the stage track.
-- **SFX:** 9 sounds × 3 takes (`Sfx.a37`, file only, silent until loaded):
-  - Run events: gate open, layer up, boss rise, rift clear (payout).
-  - Hazards: honey pool, lava burst, ice shard, root grab. Only the first hazard of each batch plays, quietly; lava and ice play when the hazard lands.
-  - Stone form, which replaces the old `lg_hunger_stone` cue (the old cue stays as the fallback).
-- **Ruby:** 5 lines (`vo_ruby_react_hr_*`):
-  - When each plays: Rift open, new layer, boss, Rift closed, and a stone made outside a Rift.
-  - Inside a Rift, `onBossDown` uses `hr_clear` instead of `bossdown`.
-  - All 5 lines checked by STT.
-- **Pipeline:** `scripts/generate-audio-a37.py` (the network proxy injects the key; it is never stored) and `scripts/pack-audio-a37.py`, which only trims, sets gain, fades and makes the loop. All takes are kept in `assets/incoming/audio_a37/takes/`. About 838 KB ships.
-- Test: `tests/hunger-rift-audio-83133.test.cjs`.

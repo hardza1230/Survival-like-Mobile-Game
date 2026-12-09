@@ -6,7 +6,7 @@ for(const [dir,n] of [['assets/incoming/support100',21],['assets/incoming/audio_
     assert(s.includes("'"+out+"'"),'literal url '+out); } }
 assert(s.includes("if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';"),'stage-lazy, not boot');
 assert(s.includes("'cb100_danger_frame','cb100_danger_flip'")&&s.includes("if(idx<5)keys.push('so100_beacon','so100_ping');")&&s.includes("keys.push('sup100_badge_'+su,'sup100_call'"),'stage art keys (support only for the chosen hero)');
-assert(s.includes("const bk='sup100_badge_'+id,img=this.textures.exists(bk)?ui(this.add.image(W*.22,by,bk)"),'v8.3.63 badge in the support cut-in (char sprite fallback)');
+assert(s.includes("bk='sup100_badge_'+id,img=cut?ui(this.add.image(0,by,ck).setOrigin(0,.5).setDisplaySize(bh*1.9*512/192,bh*1.9).setDepth(99992)):this.textures.exists(bk)?ui(this.add.image(W*.22,by,bk)"),'v8.3.63 badge in the support cut-in (char sprite fallback)');
 assert(s.includes("Sfx.playFile?.('vo_a25_sup_'+id,.55,1)")&&s.includes("VoiceActing.busy?.()"),'voice every assist, not over Ruby');
 assert(s.includes("if(this.realTex?.('cb100_danger_frame')&&this.bpAnim?.('cb100_danger_frame'))"),'danger frame art with graphics fallback');
 assert(s.includes("snd(danger(i)?'sfx_a25_card_danger':'sfx_a25_card_flip_'+(i%3+1))"),'card sounds');

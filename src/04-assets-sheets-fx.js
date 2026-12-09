@@ -124,6 +124,12 @@ const ASSET_SHEETS = {
   c3_e_bomber:{url:'assets/art/ch3_enemies/c3_e_bomber_walk.webp',frame:128,anim:{frames:4,rate:7}},
   c3_e_tank:{url:'assets/art/ch3_enemies/c3_e_tank_walk.webp',frame:128,anim:{frames:4,rate:7}},
   boss_pinnacle:{url:'assets/art/pinnacle/boss_pinnacle_sheet.webp',frame:256},
+  sup104_act_momo:{url:'assets/art/support104/sup104_act_momo.webp',frame:160},
+  sup104_act_mint:{url:'assets/art/support104/sup104_act_mint.webp',frame:160},
+  sup104_act_taro:{url:'assets/art/support104/sup104_act_taro.webp',frame:160},
+  sup104_act_yuzu:{url:'assets/art/support104/sup104_act_yuzu.webp',frame:160},
+  sup104_act_cocoa:{url:'assets/art/support104/sup104_act_cocoa.webp',frame:160},
+  sup104_act_sesame:{url:'assets/art/support104/sup104_act_sesame.webp',frame:160},   // v8.3.135 ใบ 104 · 0-2 jump 3 land 4-9 cast loop 10-11 release
   boss_hr_y:{url:'assets/art/hunger_rift111/boss_hr_y.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_r:{url:'assets/art/hunger_rift111/boss_hr_r.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
@@ -509,6 +515,8 @@ const ASSET_FX = {
   vfx_hr_lava:{url:'assets/art/hunger_rift111/vfx_hr_lava.webp',fw:192,fh:192,frames:12,rate:16,anchor:'center'},   /* v8.3.134 ใบ 111 */
   vfx_hr_shard:{url:'assets/art/hunger_rift111/vfx_hr_shard.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},
   vfx_hr_roots:{url:'assets/art/hunger_rift111/vfx_hr_roots.webp',fw:192,fh:192,frames:8,rate:11,anchor:'center'},
+  sup104_dust:{url:'assets/art/support104/sup104_dust.webp',fw:128,fh:64,frames:8,rate:18,anchor:'center'},   // v8.3.135 ใบ 104 ฝุ่นตอนตัวช่วยลงพื้น
+  vfx_fi_tornado:{url:'assets/art/items108/vfx_fi_tornado.webp',fw:160,fh:160,frames:8,rate:14,anchor:'center',loop:true},   // v8.3.135 ใบ 108 Sugar Tornado
   vfx78_stone_fuse:{url:'assets/art/vfx78/vfx78_stone_fuse.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
   vfx78_statue_paint:{url:'assets/art/vfx78/vfx78_statue_paint.webp',fw:192,fh:192,frames:6,rate:10,anchor:'center',loop:true},
   vfx78_gates_shut:{url:'assets/art/vfx78/vfx78_gates_shut.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
