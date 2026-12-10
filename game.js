@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.137';
+const GAME_VERSION = '8.3.139';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -341,6 +341,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.139',date:'2026-12-10',title:'Training, Support journey and Talent lesson fixes',items:['First training cards stay readable after the screen size changes','First item points to C1-2 and the first Support hero','Talent lesson scrolls Upgrade into view and never blocks the menu','Frozen Pantry jar opens when it runs alongside a combat wave']},
   {v:'8.3.137',date:'2026-12-10',title:'Side mission outcomes and Trial choice',items:['Timeouts and lost Trials no longer count as mission clears','Trial rounds end with a Take or Risk choice that pauses the fight','Domain asks for a second tap and Crack shows its final waves','Frozen Pantry pilot in C1-4 shows roles and routes before waking']},
   {v:'8.3.136',date:'2026-12-09',title:'Legacy voice lines re-recorded at natural speed',items:['Unique shouts play at natural speed with full sentences','Ruby tutorial, stars, Golden and Delve twist lines re-recorded','Support call lines for Cocoa and Sesame re-recorded','Catalog durations updated so subtitles and voice locks match']},
   {v:'8.3.135',date:'2026-12-09',title:'Support action art and new field item / Grandma dish icons',items:['Support helper jumps, lands with dust, casts and releases using its own sheet','Support cut-in band shows the full hero cut-in art','Field items, Sugar Tornado and Cocoa Decoy doll use real art','Grandma dish plates and popup cards use the new dish icons']},
@@ -12990,7 +12991,7 @@ class Game extends Phaser.Scene {
     if(this._mScrollFill){if(m.list.includes(this._mScrollFill))m.remove(this._mScrollFill,true);this._mScrollFill=null;}
     let bottom=0;for(const o of m.list){if(!o||!o.visible||o._menuBackdrop||o===this._gearPinned)continue;try{const bounds=o.getBounds();if(bounds&&Number.isFinite(bounds.bottom))bottom=Math.max(bottom,bounds.bottom);}catch(e){}}
     for(const z of this.tapZones||[])if(z.fixedY==null&&Number.isFinite(z.y+z.h))bottom=Math.max(bottom,z.y+z.h);
-    const vh=this.H-(this._navOn?NAV_H:0); this._mScrollMax=bottom>vh+2?Math.ceil(bottom-vh+24):0;this.setMenuScroll(this._mScroll||0);}   // v7.8.99 เลื่อนเฉพาะเมื่อของล้นจอจริง (เดิมขอบล่าง 24px ทำให้หลายหน้าเลื่อนได้นิดเดียว)
+    const vh=this.H-(this._navOn?NAV_H:0); this._mScrollMax=bottom>vh+2?Math.ceil(bottom-vh+24):0;this.setMenuScroll(this._mScroll||0);this.focusTalentLesson?.(s,vh);}   // v7.8.99 เลื่อนเฉพาะเมื่อของล้นจอจริง (เดิมขอบล่าง 24px ทำให้หลายหน้าเลื่อนได้นิดเดียว)
   // v7.8.60 สลับหน้าเมนู: ม่านม่วงเข้มปิดทั้งจอแล้ว "ปาด" ออก (หน้าใหม่ = ปาดไปซ้าย · ย้อนกลับ = ปาดไปขวา) + แถบแสงขอบ · ไม่ใช้ alpha ของเมนู (เคยเห็นพื้นโลกวาบ)
   /* v7.9.10 ใบ 28 หนังสือ: โหลดหลังเมนูแรกขึ้น (lazy · ไม่อยู่ในงบบูต) · ครบทุกชิ้นถึงใช้ */
   bookReady(){ return BOOK_KEYS.every(k=>this.realTex(k)); }
@@ -13231,7 +13232,46 @@ class Game extends Phaser.Scene {
   }
   supportUnlockCue(){ const d=Save.data; d.supUnlockSeen=1; try{ Save.save(); }catch(e){} this.a27Ensure?.('sfx_a27_support_'); if(this.supportJourneyGoal()!=='setup')this.menuToast?.('🤝 Support heroes unlocked! Pick one in Heroes','#ffd166');
     { const k='sfx_a27_support_unlock',go=()=>{ try{ Sfx.playFile?.(k,.5,1); }catch(e){} }; if(this.cache?.audio?.exists?.(k))this.time?.delayedCall?.(250,go); else this.load?.once?.('filecomplete-audio-'+k,go); } if(typeof VoiceActing!=='undefined'&&A07_CATALOG.vo_a27_support_unlock&&!d.settings?.noRuby)this.time?.delayedCall?.(1300,()=>{ if(this.state==='menu')VoiceActing.play?.(this,'vo_a27_support_unlock',()=>this.state==='menu'); }); }
-  applyGearTut(){ if(this._featBusy||(this._featQ&&this._featQ.length))return; const d=Save.data; if(this.state!=='menu')return; if((this.menuScreen||'hub')==='hub'&&!d.supUnlockSeen&&Save.supportOpen?.())this.supportUnlockCue?.(); if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&(d.gearTut===2||d.gearTut===3)){ d.gearTut=4; Save.save(); }   /* v8.3.33 ไม่มีบทสอน Forge แล้ว */
+  talentLessonActive(d=Save.data){
+    return !!(d&&d.gearTut===4&&d.stageMastery?.[2]);
+  }
+  prepareTalentLesson(cp){
+    const d=Save.data;if(!this.talentLessonActive(d))return false;
+    const spent=p=>Object.values(p?.tal||{}).some(rank=>Number(rank)>0);
+    if(spent(cp)||Object.values(d.charProg||{}).some(spent)){
+      d.gearTut=-1;Save.save();return false;
+    }
+    // The real button must be built with the gift already applied, not an old zero-TP closure.
+    if(cp&&!(cp.tp>0)&&!d._talTutGift){cp.tp=1;d._talTutGift=true;Save.save();}
+    return true;
+  }
+  talentLessonPurchased(){
+    if(!this.talentLessonActive())return false;
+    Save.data.gearTut=-1;this._talLessonTarget=null;return true;
+  }
+  applyTalentLesson(){
+    if(!this.prepareTalentLesson()||!this.menu||this._rubyTalk)return;
+    const s=this.menuScreen,inside=s==='char'&&this._heroesTab==='talents',zones=this.tapZones||[];
+    const z=inside?zones.find(q=>q.tag==='talent_upgrade'&&q.talentCan):
+      s==='char'?zones.find(q=>q.tag==='tab_talents'):
+        zones.find(q=>q.tag==='talents'||q.tag==='char');
+    if(!z)return; // Missing/disabled button must never block Back, scrolling, or any other input.
+    const label=inside?'Tap Upgrade to spend a Talent Point':s==='char'?'Open Talents':'Open Heroes to learn Talents';
+    const y=z.y-13,line=this.add.graphics();
+    line.lineStyle(2,0xffd166,.95).strokeRoundedRect(z.x-3,z.y-3,z.w+6,z.h+6,9);
+    const t=this.add.text(Math.max(90,Math.min(this.W-90,z.x+z.w/2)),y,label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a1024',strokeThickness:4}).setOrigin(.5,1);
+    if(z.fixedY!=null)for(const o of [line,t]){o._menuBackdrop=true;o._menuFixedY=o.y;}
+    this.menu.add([line,t]);if(inside)this._talLessonTarget=z;
+  }
+  focusTalentLesson(screen,vh){
+    const z=this._talLessonTarget;
+    if(!z||!['char','talents'].includes(screen)||!(this.tapZones||[]).includes(z))return;
+    const scr=this._mScroll||0,top=z.y-scr,bottom=top+z.h;
+    if(bottom>vh-12||top<26){
+      this._mVelocity=0;this.setMenuScroll(z.y+z.h-Math.max(z.h+24,vh-56));
+    }
+  }
+  applyGearTut(){ this._talLessonTarget=null;if(this._featBusy||(this._featQ&&this._featQ.length))return; const d=Save.data; if(this.state!=='menu')return; if((this.menuScreen||'hub')==='hub'&&!d.supUnlockSeen&&Save.supportOpen?.())this.supportUnlockCue?.(); if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&(d.gearTut===2||d.gearTut===3)){ d.gearTut=4; Save.save(); }   /* v8.3.33 ไม่มีบทสอน Forge แล้ว */
     if(this._weaveTour){ const T=this._weaveTour,s=this.menuScreen,find=f=>this.tapZones.find(f);   // v7.9.45 ทัวร์หลังบทสอน: Hub → Gear & Power → Weave & Rank → อัปแก่น → Back → Back → Play → ด่าน 1
       const spot=(z,label,fn)=>{ if(!z)return false; const f0=z.fn; z.fn=fn||(()=>f0()); this.tapZones=[z]; const c=this.add.container(0,0); this.menu.add(c); this.drawSpotlight(c,z.x,z.y,z.w,z.h,label); return true; };
       if(T==='hub'&&s==='hub'&&!this._coreLoreDone&&!this._rubyTalk&&find(q=>q.tag==='gLoadout')&&!Save.data?.settings?.noRuby){ this._coreLoreDone=true; this.rubyGuide(CORE_LORE_LINES,()=>{ Save.data.coreLoreTaught=true; Save.save(); this.applyGearTut(); },{target:'gLoadout',art:'core79_heart_seed'}); return; }   // v8.1.103 เจ้าของ: Flavor Core ไม่มีที่มา → Ruby เล่าว่าแก่นคือเส้นใยในเมล็ดหัวใจ · Sugar = รสที่ชิงคืนมา
@@ -13261,9 +13301,9 @@ class Game extends Phaser.Scene {
       if(this.craftSelectedUid!==chosen.uid||this.gearSelectedUid!==chosen.uid){this.gearSlot=chosen.slot;this.craftSelectedUid=chosen.uid;this.gearSelectedUid=chosen.uid;this.gearFilter=null;this.craftLineIndex=0;this.forgePick=null;
         if(this.menuScreen==='gear'||this.menuScreen==='craft'){this.buildMenuScreen();return;}}
     }
- if(st===4){const cp=Save.cp(d.character||'momo');if((cp.tp||0)<1&&!d._talTutGift){cp.tp=(cp.tp||0)+1;d._talTutGift=true;Save.save();}}
+    if(st===4){this.applyTalentLesson();return;}
     if(st===2&&this.menuScreen==='craft'){d.gearTut=3;Save.save();return this.applyGearTut();}
-    const STEPS=[{m:/openChest\(/,t:'Open a Silver Chest for a new item!'},{m:/equipGearInstance/,t:'Equip your new item!'},{m:/menuScreen='craft'/,t:'Now craft it — add a stat!'},{m:/forgeAdd\(/,t:'Add a random mod! It costs 🟢 Twist Cream'},{m:/\.tal\[\w+\.id\]=\w+\+1/,t:'Spend a Talent Point — talents are permanent!'}];
+    const STEPS=[{m:/openChest\(/,t:'Open a Silver Chest for a new item!'},{m:/equipGearInstance/,t:'Equip your new item!'},{m:/menuScreen='craft'/,t:'Now craft it — add a stat!'},{m:/forgeAdd\(/,t:'Add a random mod! It costs 🟢 Twist Cream'}];
     if(st===0&&this.menuScreen==='bazaar'&&this._bazTab!=='chests'){ this._bazTab='chests'; this.buildMenuScreen(); return; }   // v8.0.19 เจ้าของ: บทสอนพาไปหน้าหีบเงิน/ทอง
     // v8.0.70 เจ้าของ: บทสอนสวมของต้องชี้ปุ่ม Equip จริง (ไม่ใช่ช่องในกระเป๋า) แล้วสอนปุ่ม ⚡ Quick Equip ต่อ
     if(st===1&&this.menuScreen==='gear'){ const sk={x:this.W-96,y:this.H-40,w:86,h:30,fn:()=>{ d.gearTut=-1; delete d._gearTutQE; Save.save(); this.buildMenuScreen(); }};
@@ -13275,14 +13315,13 @@ class Game extends Phaser.Scene {
       const f=e.fn; e.fn=()=>{ d._gearTutQE=1; Save.save(); f(); }; show(e,'Tap ⚔ Equip to wear your new item!'); return; }
     const cur=STEPS[st],src=z=>{try{return String(z.fn).replace(/"/g,"'")}catch(e){return ''}};   // v7.9.35 เวอร์ชัน live ย่อโค้ด (esbuild) → เครื่องหมายคำพูดเป็น " · ชื่อตัวแปรเปลี่ยน
     let z=(st===0&&this.tapZones.find(q=>q.tag==='chest_silver'))||(st===1&&this.tapZones.find(q=>q.tag==='gear_equip'))||(st===2&&this.tapZones.find(q=>q.tag==='craft'||q.tag==='gear_craft'))||(st===3&&this.tapZones.find(q=>q.tag?.startsWith('add_')))||this.tapZones.find(q=>cur.m.test(src(q))),label=cur.t,adv=true;
-        if(!z&&st===4){ adv=false; z=this.tapZones.find(q=>q.tag==='tab_talents'); label='Open Talents'; if(!z){ z=this.tapZones.find(q=>/menuScreen='char'/.test(src(q))&&!/_heroesTab/.test(src(q))); label='Open Heroes'; } if(!z){ z=this.tapZones.find(q=>q.tag==='talents'||q.tag==='char'); label='Open Talents'; } if(!z){ z=this.tapZones.find(q=>q.back); label='Go back'; } }
     if(!z&&st<4){ adv=false; const want=st===0?'bazaar':st===2||st===3?'craft':'gear'; z=this.tapZones.find(q=>q.tag===want); label='Open '+(st===0?'Bazaar':st===2||st===3?'Forge':'Equipment');   // v7.9.35 กาชาย้ายไป Bazaar แล้ว (v7.8.95)
       if(!z&&this.menuScreen!=='gLoadout'&&this.menuScreen!=='craft'){ z=this.tapZones.find(q=>q.tag==='gLoadout'||/menuScreen='gLoadout'/.test(src(q))); label='Open Upgrade'; }
       if(!z&&this.menuScreen!=='hub'&&!(st===1&&this.menuScreen==='gear')){ z=this.tapZones.find(q=>q.back)||this.tapZones.find(q=>/Sfx\.back\(\)/.test(src(q))); label='Go back'; } }
     if(!z){ if(st===1&&this.menuScreen==='gear'){ const items=d.gearItems||[],it=items[items.length-1],b=it&&GEAR_ALL.find(g=>g.id===it.baseId);
         if(it&&b&&!Save.isGearEquipped(it.uid)&&this.gearSelectedUid!==it.uid){ this.gearSlot=b.slot; this.gearSelectedUid=it.uid; this.buildMenuScreen(); return; }
         d.gearTut=2; Save.save(); this.buildMenuScreen(); } return; }
-    const fn=z.fn; z.fn=()=>{ if(adv&&st===3){const {item}=this._craftContext(),line=/^add_(\d)$/.test(z.tag||'')?Number(z.tag.slice(4)):(this.craftLineIndex??0);if(!item||item.locked||!forgeLineOpen(item,line)||forgeLines(item)[line]||(Save.currency?.('transmute')||0)<forgePrice(item)){fn();return;}} if(adv){ d.gearTut=st===4?-1:st+1; Save.save(); if(st===1)this.time.delayedCall(1800,()=>this.menuToast((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?'🌟 Tip: ⬆ Upgrade gear with Sugar and Twist Cream':'🌟 Next: the Forge opens after Stage 2','#ffd166')); if(st===3)this.time.delayedCall(1800,()=>this.menuToast('🌟 Next: Talents after Stage 3','#ffd166')); if(st===4)this.time.delayedCall(800,()=>this.menuToast('✨ Tutorial done! Gear, crafting and talents make you stronger','#8dffb0')); } fn(); };
+    const fn=z.fn; z.fn=()=>{ if(adv&&st===3){const {item}=this._craftContext(),line=/^add_(\d)$/.test(z.tag||'')?Number(z.tag.slice(4)):(this.craftLineIndex??0);if(!item||item.locked||!forgeLineOpen(item,line)||forgeLines(item)[line]||(Save.currency?.('transmute')||0)<forgePrice(item)){fn();return;}} if(adv){ d.gearTut=st+1; Save.save(); if(st===1)this.time.delayedCall(1800,()=>this.menuToast((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?'🌟 Tip: ⬆ Upgrade gear with Sugar and Twist Cream':'🌟 Next: the Forge opens after Stage 2','#ffd166')); if(st===3)this.time.delayedCall(1800,()=>this.menuToast('🌟 Next: Talents after Stage 3','#ffd166')); } fn(); };
     const skip={x:this.W-96,y:this.H-40,w:86,h:30,fn:()=>{ d.gearTut=-1; Save.save(); this.buildMenuScreen(); }};
     this._gearTutLabel=label; this.tapZones=[z,skip]; const c=this.add.container(0,0); this.menu.add(c); this.drawSpotlight(c,z.x,z.y,z.w,z.h,label);
     c.add(this.add.text(this.W-14,this.H-25,'Skip ›',{fontFamily:'sans-serif',fontSize:'12px',color:'#aaa0b8'}).setOrigin(1,0.5)); }
@@ -19540,9 +19579,24 @@ class Game extends Phaser.Scene {
     S.paint=this.sigAdd(this.add.graphics().setDepth(-98000));   /* เหนือพื้น ใต้ทุกอย่างที่เรียงตาม y */ S.fx=this.sigAdd(this.add.graphics().setDepth(90010));
     if(this.add.container&&this.camUI){ const W=this.W||390,H=this.H||844,bw=210,bh=54,c=this.add.container(W/2,H-232).setDepth(9500); const g=this.add.graphics(); g.fillStyle(0x0d2a3a,.92).fillRoundedRect(-bw/2,-bh/2,bw,bh,bh/2); g.lineStyle(3,0x9fe0ff,1).strokeRoundedRect(-bw/2,-bh/2,bw,bh,bh/2);
       const t=this.add.text(0,0,'🧊 Open the Jar',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'19px',color:'#e8faff',stroke:'#0d2a3a',strokeThickness:4}).setOrigin(.5); c.add([g,t]); this.camUI(c); c.setScrollFactor?.(1); c.setVisible(false); S.btn=c; S.btnR={w:bw,h:bh}; S.objs.push(c); this.tweens.add({targets:c,scale:{from:1,to:1.06},duration:520,yoyo:true,repeat:-1}); } }
-  fpActive(){ if(this._sig&&this._sig.type==='frozenPantry')return {o:this.waveObjective,S:this._sig,stack:false}; if(this._stack?.sig&&this._stack.sig.type==='frozenPantry')return {o:this._stack.o,S:this._stack.sig,stack:true}; return null; }
-  fpBtnOver(p){ const a=this.fpActive(),S=a&&a.S; if(!S||S.phase!=='seek'||!S.btn?.visible)return false; const b=S.btn,r=S.btnR; return Math.abs(p.x-b.x)<=r.w/2+16&&Math.abs(p.y-b.y)<=r.h/2+16; }
-  fpBtnHit(p){ if(!this.fpBtnOver(p))return false; const a=this.fpActive(); if(!a)return false; if(a.stack){ const o0=this.waveObjective,s0=this._sig; this.waveObjective=a.o; this._sig=a.S; try{ this.fpOpen(a.o,a.S); }finally{ this.waveObjective=o0; this._sig=s0; } } else this.fpOpen(a.o,a.S); return true; }
+  fpActive(){
+    const main=this.waveObjective,S=this._sig,K=this._stack;
+    if(main&&!main.done&&S?.type==='frozenPantry')return {o:main,S,stack:false};
+    if(K?.o&&!K.o.done&&K.S?.type==='frozenPantry')return {o:K.o,S:K.S,stack:true};
+    return null;
+  }
+  fpBtnOver(p,a=this.fpActive()){
+    const S=a?.S,b=S?.btn,r=S?.btnR;
+    if(!p||!S||S.phase!=='seek'||!b?.visible||b.active===false||!r)return false;
+    return Math.abs(p.x-b.x)<=r.w*(b.scaleX||1)/2+16&&Math.abs(p.y-b.y)<=r.h*(b.scaleY||1)/2+16;
+  }
+  fpBtnHit(p){
+    const a=this.fpActive();
+    if(this.state!=='play'||!a||!this.fpBtnOver(p,a))return false;
+    if(a.stack)this.stackRun(()=>this.fpOpen(a.o,a.S));else this.fpOpen(a.o,a.S);
+    if(p.id!=null)(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
+    return true;
+  }
   fpStatueArt(role,x,y,px){
     const key='fp_new_'+role;
     if(!this.realTex?.(key))return null;
@@ -19619,7 +19673,7 @@ class Game extends Phaser.Scene {
   fpVanish(q){ const e=q.e; if(e&&e.active&&e._fpTok===q.tok){ this.a12?.('lg_statue_refreeze',.35,.25); if(e._aura){ e._aura.destroy(); e._aura=null; } this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; this.vfxSpawnPoof?.(e.x,e.y); }
     if(e)e._fpTok=0; this.artFx?.('fp_shatter',q.x,q.y,110); this.fpResolve(q,'lost'); }
   fpTick(dt,o,S){ const p=this.player; if(!p)return;
-    if(S.phase==='seek'){ const near=this.sigNear(S.x,S.y,120); S.btn?.setVisible(near); if(!S.btn&&near)this.fpOpen(o,S); return; }
+    if(S.phase==='seek'){ const near=this.sigNear(S.x,S.y,120); S.btn?.setPosition?.((this.W||390)/2,(this.H||844)-232); S.btn?.setVisible(near); if(!S.btn&&near)this.fpOpen(o,S); return; }
     if(S.phase==='paint'){ S.T-=dt; if(S.lx==null||Math.hypot(p.x-S.lx,p.y-S.ly)>16){ S.lx=p.x; S.ly=p.y; this.fpBlob(S,p.x,p.y); }
       if(S.pud&&(S.wob=((S.wob||0)+1)%2)===0){ const t=(this.time?.now||0)/1000; for(const q of S.pud)if(q._ready&&q.active)q.setScale(q.bx*(1+.06*Math.sin(t*1.7+q.ph)),q.by*(1+.06*Math.cos(t*1.3+q.ph))); }   /* แอ่งสีกระเพื่อมเบา ๆ */
       if(S.stopOn&&((S.stopT=(S.stopT||0)-dt)<=0)){ S.stopT=.3; this.fpTimeStop(S,true); }
@@ -28475,6 +28529,8 @@ class Game extends Phaser.Scene {
   buildTalents(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Heroes · Talents','screen_heroes');this.drawHeroesTabs();
     const id=Save.data.character||'momo',ch=CHARACTERS[id]||{},cp=Save.cp(id),defs=charTalents(id),ps=CHAR_PASSIVES[id],sc=charPassiveScale(cp.lvl);
+    const lesson=this.prepareTalentLesson?.(cp);
+    if(lesson&&this._talLessonHero!==id){this._talLessonHero=id;this._talTab='core';this._talSel=null;}
     const W=this.W,top=this.heroesContentTop()+18,bw=Math.min(W-32,400),bx=W/2-bw/2;
     const need=charExpNeed(cp.lvl),g=this.add.graphics();
     // v5.41 ‹ › เปลี่ยนตัวละคร (เฉพาะที่มีแล้ว) — เปลี่ยนตัวที่ใช้เล่นด้วย
@@ -28525,8 +28581,9 @@ class Game extends Phaser.Scene {
       const pbw=118,pbh=58,pbx=bx+bw-pbw-10,pby=dy+30,pg=this.add.graphics(); this.rosterChrome(can?'tab_on':'tab_off',pbx,pby,pbw,pbh).setAlpha(can?1:.55);
       const pc=this.add.text(pbx+pbw/2,pby+15,mx?'':ok?cost+' Talent Point'+(cost>1?'s':''):'Locked',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe0bc'}).setOrigin(0.5),pt2=this.add.text(pbx+pbw/2,pby+38,mx?'MAX':ok?'Upgrade':'🔒',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'17px',color:'#ffffff',stroke:'#3a2400',strokeThickness:3}).setOrigin(0.5);
       this.menu.add([t1,t1b,t2,t3,pg,pc,pt2]);
-      this._zone(pbx,pby,pbw,pbh,()=>{ if(!can){Sfx.select&&Sfx.select();this.menuToast(mx?'Already maxed':!ok?(n.soon?'Coming in a later update':n.cap&&N.some(o=>o.cap&&o!==n&&(tal[o.id]||0)>0)?'Only 1 Capstone per path — reset to change':'Upgrade the node above first'):'Need '+cost+' Talent Points — level up this hero','#ff9bb5');return;}
-        cp.tal=cp.tal||{};cp.tal[n.id]=r+1;cp.tp-=cost;Save.save();Sfx.progress('talent');this.menuToast('🌟 '+n.name+' Lv '+(r+1),'#8ff0b0');this.menuChanged?.(0x8ff0b0);this.buildMenuScreen(); }); }
+      this._zone(pbx,pby,pbw,pbh,()=>{ if(!can||(cp.tp||0)<cost||(cp.tal?.[n.id]||0)!==r){Sfx.select&&Sfx.select();this.menuToast(mx?'Already maxed':!ok?(n.soon?'Coming in a later update':n.cap&&N.some(o=>o.cap&&o!==n&&(tal[o.id]||0)>0)?'Only 1 Capstone per path — reset to change':'Upgrade the node above first'):'Need '+cost+' Talent Points — level up this hero','#ff9bb5');return;}
+        cp.tal=cp.tal||{};cp.tal[n.id]=r+1;cp.tp-=cost;const taught=this.talentLessonPurchased?.();Save.save();Sfx.progress('talent');this.menuToast('🌟 '+n.name+' Lv '+(r+1)+(taught?' · Talent lesson complete!':''),'#8ff0b0');this.menuChanged?.(0x8ff0b0);this.buildMenuScreen(); });
+      { const zq=this.tapZones?.[this.tapZones.length-1]; if(zq)Object.assign(zq,{tag:'talent_upgrade',talentCan:can}); } }
     const defsN=0,listTop=aTop+rows*rh2+12+detH-8+2,rh=0;
     if(Save.data.talRefundNote){Save.data.talRefundNote=0;Save.save();this.menuToast('Path talents reworked — points refunded','#8ff0b0');}
     // v4.88.2: รีเซ็ต Talent คืน TP ทั้งหมด (จ่าย Sugar · แตะ 2 ครั้งยืนยัน)

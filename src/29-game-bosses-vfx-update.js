@@ -353,6 +353,8 @@
   buildTalents(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Heroes · Talents','screen_heroes');this.drawHeroesTabs();
     const id=Save.data.character||'momo',ch=CHARACTERS[id]||{},cp=Save.cp(id),defs=charTalents(id),ps=CHAR_PASSIVES[id],sc=charPassiveScale(cp.lvl);
+    const lesson=this.prepareTalentLesson?.(cp);
+    if(lesson&&this._talLessonHero!==id){this._talLessonHero=id;this._talTab='core';this._talSel=null;}
     const W=this.W,top=this.heroesContentTop()+18,bw=Math.min(W-32,400),bx=W/2-bw/2;
     const need=charExpNeed(cp.lvl),g=this.add.graphics();
     // v5.41 ‹ › เปลี่ยนตัวละคร (เฉพาะที่มีแล้ว) — เปลี่ยนตัวที่ใช้เล่นด้วย
@@ -403,8 +405,9 @@
       const pbw=118,pbh=58,pbx=bx+bw-pbw-10,pby=dy+30,pg=this.add.graphics(); this.rosterChrome(can?'tab_on':'tab_off',pbx,pby,pbw,pbh).setAlpha(can?1:.55);
       const pc=this.add.text(pbx+pbw/2,pby+15,mx?'':ok?cost+' Talent Point'+(cost>1?'s':''):'Locked',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe0bc'}).setOrigin(0.5),pt2=this.add.text(pbx+pbw/2,pby+38,mx?'MAX':ok?'Upgrade':'🔒',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'17px',color:'#ffffff',stroke:'#3a2400',strokeThickness:3}).setOrigin(0.5);
       this.menu.add([t1,t1b,t2,t3,pg,pc,pt2]);
-      this._zone(pbx,pby,pbw,pbh,()=>{ if(!can){Sfx.select&&Sfx.select();this.menuToast(mx?'Already maxed':!ok?(n.soon?'Coming in a later update':n.cap&&N.some(o=>o.cap&&o!==n&&(tal[o.id]||0)>0)?'Only 1 Capstone per path — reset to change':'Upgrade the node above first'):'Need '+cost+' Talent Points — level up this hero','#ff9bb5');return;}
-        cp.tal=cp.tal||{};cp.tal[n.id]=r+1;cp.tp-=cost;Save.save();Sfx.progress('talent');this.menuToast('🌟 '+n.name+' Lv '+(r+1),'#8ff0b0');this.menuChanged?.(0x8ff0b0);this.buildMenuScreen(); }); }
+      this._zone(pbx,pby,pbw,pbh,()=>{ if(!can||(cp.tp||0)<cost||(cp.tal?.[n.id]||0)!==r){Sfx.select&&Sfx.select();this.menuToast(mx?'Already maxed':!ok?(n.soon?'Coming in a later update':n.cap&&N.some(o=>o.cap&&o!==n&&(tal[o.id]||0)>0)?'Only 1 Capstone per path — reset to change':'Upgrade the node above first'):'Need '+cost+' Talent Points — level up this hero','#ff9bb5');return;}
+        cp.tal=cp.tal||{};cp.tal[n.id]=r+1;cp.tp-=cost;const taught=this.talentLessonPurchased?.();Save.save();Sfx.progress('talent');this.menuToast('🌟 '+n.name+' Lv '+(r+1)+(taught?' · Talent lesson complete!':''),'#8ff0b0');this.menuChanged?.(0x8ff0b0);this.buildMenuScreen(); });
+      { const zq=this.tapZones?.[this.tapZones.length-1]; if(zq)Object.assign(zq,{tag:'talent_upgrade',talentCan:can}); } }
     const defsN=0,listTop=aTop+rows*rh2+12+detH-8+2,rh=0;
     if(Save.data.talRefundNote){Save.data.talRefundNote=0;Save.save();this.menuToast('Path talents reworked — points refunded','#8ff0b0');}
     // v4.88.2: รีเซ็ต Talent คืน TP ทั้งหมด (จ่าย Sugar · แตะ 2 ครั้งยืนยัน)
