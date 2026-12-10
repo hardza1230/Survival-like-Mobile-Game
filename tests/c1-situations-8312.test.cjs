@@ -41,7 +41,7 @@ g._v83Run=false;g._powerGuide=null;pg=g.getPowerGuide(3);assert.equal(pg.enemyHp
 // wiring
 assert(s.includes('this.startChapterSituationWave?.(w);'));assert(s.includes('else if(!d.delve)this.tickChapterSideObjects(d);'));
 assert(!/d\.nextEvent=w===1\|\|w===3/.test(s),'side events no longer start on a timer');
-assert(s.includes("this.clearChapterCombatWave?.(true);")&&/die\(\)\{[^\n]{0,120}this\.clearChapterCombatWave\?\.\(true\);/.test(s),'objects cleaned on death');
+assert(s.includes("this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);")&&s.indexOf("this.missionEndRun?.('death');")>s.indexOf('Revive Candle!'),'objects cleaned on final death, not a passive revive');
 console.log('C1 situations: 5×4 combat situations, side objects (own + met), director identity/field/time pick, no power HP scaling passed');
 // v8.3.25 Vault Altar popup + bigger Pot ring
 { const src=require('fs').readFileSync('game.js','utf8');
@@ -67,5 +67,5 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
   for(const [n,m] of [['Hunger Herald','hungerHerald'],['Hunger’s Mouth','hungersMouth'],['Grandma’s Pot','grandmasPot'],['Frozen Pantry','frozenPantry']]){ const e=C1_SIDE_EVENTS.find(x=>x.name===n); A.equal(e.mission,m); A.equal(e.half,true); }
   A.equal(C1_SIDE_EVENTS.find(x=>x.g2).mission,undefined,'golem keeps the oven popup');
   A.ok(src.includes("T=half?Math.round(T0*C1_SIDE_HALF):T0;")&&src.includes("this._sigForceFull=half;")&&src.includes("o.target=Math.max(1,Math.ceil((o.target||1)*C1_SIDE_HALF)); if(S&&S.rounds)S.rounds=o.target;")&&src.includes("fpFull(){ if(this._sigForceFull)return true;"),'full version, half time and half target');
-  A.ok(src.includes("clearWaveObjective(force){const VM=this._v83Mission;if(!force&&VM&&this._v83Run&&this.waveObjective===VM.o&&!VM.o.done)return;"),'wave change keeps the running mission');
+  A.ok(src.includes("clearWaveObjective(force,outcome='end'){const VM=this._v83Mission;if(!force&&VM&&this._v83Run&&this.waveObjective===VM.o&&!VM.o.done)return;"),'wave change keeps the running mission');
   A.ok(src.includes('  tickV83Mission(){'),'mission expiry / boss end'); }

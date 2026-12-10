@@ -37,7 +37,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   vm.runInContext(src.match(/const FP_ARMY=[^\n]*?;(?=   \/\/)/)[0].replace(/^const /,'var '),ctx);
   const obj=()=>{const o={x:0,y:0,active:true,visible:true,scaleX:1,scaleY:1,setTint(){return o},setAlpha(){return o},setScale(){return o},setVisible(v){o.visible=v;return o},setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setPosition(x,y){o.x=x;o.y=y;return o},clearTint(){return o}};return o;};
-  vm.runInContext('class S{'+['fpFull','fpSetup','fpBtnOver','fpBtnHit','fpOpen','fpCrate','fpCrateGone','fpCrateOpen','fpArmyBonus','fpBlob','fpTimeStop','fpThaw','fpWake','fpResolve','fpVanish','fpTick','fpOnKill','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
+  vm.runInContext('class S{'+['fpFull','fpSetup','fpBtnOver','fpBtnHit','fpOpen','fpCrate','fpCrateGone','fpCrateOpen','fpArmyBonus','fpRewardTier','fpBlob','fpTimeStop','fpThaw','fpWake','fpResolve','fpVanish','fpTick','fpOnKill','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
   const mk=(full)=>{const sc=new ctx.K();const spawned=[],blobs=[];Object.assign(sc,{stageIndex:3,player:{x:0,y:0},sugarStage:0,sugarRun:0,fpFull:()=>full,tweens:{add(){},killTweensOf(){}},time:{delayedCall(ms,f){f();}},
     add:{circle:()=>obj(),rectangle:()=>obj(),graphics:()=>{const g=obj();g.fillCircle=(x,y,r)=>blobs.push([x,y,r]);g.clear=()=>g;g.fillStyle=()=>g;g.fillRoundedRect=()=>g;return g;}},
     objectivePosition:()=>({x:300,y:0}),sigText:()=>obj(),sigAdd:o=>o,sigNear(x,y,R){return Math.hypot(this.player.x-x,this.player.y-y)<R;},
@@ -98,12 +98,13 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   console.log('League phase 2: Hunger’s Mouth PoE breach (hand, expand, kill-extend, splinters, chests, collapse) + Creeping Roots (lanes, waypoints, cut, early end) passed'); }
 
 { // v8.1.83 League phase 3: Hunger Herald + Grandma's Pot
-  for(const n of ['hhSetup','hhEmpower','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe'])m(n);
+  for(const n of ['hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe'])m(n);
   assert.ok(src.includes("objectives:['hungerHerald','hunt','capture','purge'],lead:'hungerHerald',")&&src.includes("objectives:['grandmasPot','hunt','capture','purge'],lead:'grandmasPot',"),'C1-1 Herald, C1-3 Pot');
   assert.ok(/if\(stL&&!this\._bountyLead&&pool\.includes\(stL\)\)/.test(m('replayBountyTick'))&&/LEAGUE_MISSIONS\.includes\(type\)\)\?70:45/.test(m('replayBountyTick')),'league bounty first + 70s');
-  const vm=require('vm');const SD={};const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))},Utils:{Array:{Shuffle:a=>a}}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console,Save:{data:SD,save(){},addCurrency(k,n){SD['c_'+k]=(SD['c_'+k]||0)+n;}}};vm.createContext(ctx);vm.runInContext(K8217,ctx);
+  const vm=require('vm');const SD={};const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))},Utils:{Array:{Shuffle:a=>a}}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console,Save:{data:SD,save(){},addCurrency(k,n){SD['c_'+k]=(SD['c_'+k]||0)+n;}}};vm.createContext(ctx);ctx.HH_EMPOWER_GOAL=12;ctx.HH_GEAR_AT=8;
+  vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,visible:true,setRadius(){return o},setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setScale(){return o},setText(t){o.text=t;return o},setVisible(v){o.visible=v;return o},setOrigin(){return o},setAlpha(){return o},setTint(){return o},setRotation(){return o},setPosition(x,y){o.x=x;o.y=y;return o}};return o;};
-  vm.runInContext('class S{'+['fpFull','hhSetup','hhEmpower','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
+  vm.runInContext('class S{'+['fpFull','hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
   const mk=()=>{for(const k in SD)delete SD[k];const sc=new ctx.K();const en=[];Object.assign(sc,{SD,stageIndex:2,player:{x:0,y:0},sugarStage:0,sugarRun:0,tweens:{add(){}},add:{circle:()=>obj(),rectangle:()=>obj(),text:()=>obj()},
     objectivePosition:(i)=>({x:300+i*50,y:0}),sigText:()=>obj(),sigAdd:o=>o,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),sigNear(x,y,R){return Math.hypot(this.player.x-x,this.player.y-y)<R;},enemies:{countActive:()=>en.filter(e=>e.active).length},
     sigSpawnAt:(x,y,el,type)=>{const e={x,y,type,active:true,isElite:!!el,maxhp:50,hp:50,spd:60,dmg:10,scaleX:1,setTint(){},setScale(){},setAlpha(){},setActive(v){e.active=v;},setVisible(){}};en.push(e);return e;},completeWaveObjective(){this.done=true;}});return [sc,en];};
@@ -160,7 +161,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   for(const n of ['hdSetup','hdTick','hdLord','hdDown'])m(n);
   assert.ok(/this\._domainRun=!!this\._domainRequested;/.test(src)&&/Save\.data\.hungerStones--/.test(src),'stone is spent when the domain starts');
   assert.ok(src.includes("const ms=this._domainRun?'hungerDomain':nd&&nd.mission;"),'domain replaces the room mission');
-  assert.ok(/'Domain ×'\+stones/.test(src),'Delve panel shows the Domain button');
+  assert.ok(src.includes("'Domain ×'+stones")&&src.includes('Uses 1 Hunger Stone, no refund if you fall.')&&src.includes('now-domainReview<350'),'Delve panel confirms the stone cost before entering');
   const vm=require('vm');const ctx={Math,TAU:Math.PI*2,console,Save:{data:{}}};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setText(){return o},setVisible(){return o},setOrigin(){return o},setPosition(){return o}};return o;};
   vm.runInContext('class S{'+['hdSetup','hdTick','hdLord','hdDown','hmSplinters','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);

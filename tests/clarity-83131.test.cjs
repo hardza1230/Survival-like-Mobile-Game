@@ -18,9 +18,9 @@ assert(method('hmTick').includes("this.sideTag?.(o,this.hmFragTag?.()||'🔮'"),
 assert(method('ultTick').includes("this.sideTag?.(o,'⚖️ '"),'Vault tag');
 const hud=method('renderWaveObjectiveHUD');assert(hud.includes("o._overtime&&!o.done&&!this.usesStoryBudget?.())this.sideTag(o,'⏰ EXP ✕")&&hud.includes('if(!o||o.done){ this.sideTag(null);'),'overtime tag + hide');
 // labels
-assert(method('hungerCrackGlyph').includes("'Final wave '+Math.max(1,k)+'/'+N"),'Crack final waves');
+assert(method('hungerCrackHud').includes("'Final wave '+Math.max(1,c.fwN||0)+'/'+HC_FINAL_WAVES"),'Crack final waves');
 assert(s.includes("'Uses 1 🪨 · spent even if you fall'"),'Domain warning');
-assert(method('ultTick').includes("'Take & leave\\nauto in '"),'Ultimatum auto Take');
+assert(method('ultTick').includes('S.dt-=dt;if(S.dt<=0)this.ultFinish(o,S,\'take\')'),'Ultimatum auto Take');
 assert(s.includes("FP_ROLE_ICON[role])||null,mk=!cap&&k%5===2"),'Pantry role icons');
 assert(s.includes("m.t?.setAngle?.(blk?Math.sin(S.t*38)*4:0)"),'Mirror fade shake');
 assert(s.includes("kind==='hive'?[0,1].map(()=>this.sigText(q.x,q.y-40,'🐝',18))"),'hive bees');

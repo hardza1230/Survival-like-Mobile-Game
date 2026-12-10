@@ -16,9 +16,9 @@ const T=vm.runInNewContext('class K{'+method('missionTele')+'};K',{Math,Tele:{ev
 const t=new T();t.elapsed=50;t.stageIndex=4;const o={type:'grandmasPot',_teleT:20,_teleW:3,_teleSugar:27,_rw:{k:'transmute'}};
 assert.equal(t.missionTele(o,'done'),true);assert.equal(t.missionTele(o,'end'),false,'only once');
 assert.equal(ev.length,1);const [n,d,sg]=ev[0];assert.equal(n,'mission_end');assert.equal(sg,4);
-assert.deepEqual([d.type,d.ok,d.how,d.sec,d.wave,d.src,d.sugar,d.rw,d.bot],['grandmasPot',true,'done',30,3,'story',27,'transmute',false]);
+assert.deepEqual([d.type,d.ok,d.how,d.outcome,d.sec,d.wave,d.src,d.sugar,d.rw,d.bot],['grandmasPot',true,'done','done',30,3,'story',27,'transmute',false]);
 t._inTutorial=true;assert.equal(t.missionTele({type:'hunt'},'end'),false,'no telemetry in the tutorial');
-assert(method('clearWaveObjective').includes("this.missionTele?.(this.waveObjective,this.waveObjective?.done?'done':'end');")&&/die\(\)\{if\(this\.state!=='dead'\)this\.missionTele\?\.\(this\.waveObjective,'death'\);/.test(s)&&s.includes('_teleT:this.elapsed||0,_teleW:w}'),'hooks');
+assert(method('clearWaveObjective').includes('this.missionTele?.(this.waveObjective,outcome)')&&method('die').includes("this.missionEndRun?.('death')")&&s.includes('_teleT:this.elapsed||0,_teleW:w,_teleStage:this.stageIndex'),'hooks');
 // 4 Ultimatum uses the Vault Altar freeze popup for curses
 assert(s.includes('ULT_POPUP=true,')&&method('ultNextPick').includes("o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)")&&method('ultCursePopup').includes("(o.type==='ultimatum'?'Trial':'Vault Altar')+' · Round '"),'ultimatum popup');
 // 5 Deal cards: names 11 px (were 7–8 px)

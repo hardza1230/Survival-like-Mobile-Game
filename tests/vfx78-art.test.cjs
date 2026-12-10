@@ -17,7 +17,7 @@ const methods = {
   breach_open:['hmOpen','hdSetup'],splinter_pick:['hmTick'],breach_chest:['hmChest'],
   stone_fuse:['hmSplinters'],statue_paint:['fpTick'],gates_shut:['hhFinish'],
   dish_served:['gpServe'],golem_bake:['ggBake'],root_cut:['crTick'],siege_break:['hsBurst'],
-  trial_curse:['ultStartFight'],trial_take:['ultTick'],trial_risk:['ultTick'],
+  trial_curse:['ultStartFight'],trial_take:['ultDecisionOpen'],trial_risk:['ultDecisionOpen'],
   ink_move:['forgeMove'],codex_up:['codexUpgrade']
 };
 function method(name) {

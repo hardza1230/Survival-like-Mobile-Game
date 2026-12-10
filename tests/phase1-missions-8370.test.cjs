@@ -137,7 +137,7 @@ assert(src.includes("🗿 '+nParts+' ready"), 'Oven shows ready badge');
 
 // 6) Structural checks for Shake Trees, Hunger Herald, Frozen Pantry, Mirror Path, Clear the Fog, Escort
 assert(src.includes('t.waitFoes=[]'), 'Shake Trees tracks hive/mimic foes before incrementing progress');
-assert(src.includes('const hhGoal=12'), 'Hunger Herald early-clear at 12 empowered kills');
+assert(src.includes('HH_EMPOWER_GOAL=12')&&src.includes('S.powKills>=HH_EMPOWER_GOAL'), 'Hunger Herald early-clear at 12 empowered kills');
 assert(src.includes('👑 Speed burst!'), 'Frozen Pantry Captain paint grants speed burst');
 assert(src.includes('const dm=Math.round(12+si*2.5)'), 'Mirror Path lit-beam burn buffed');
 assert(src.includes('e._fogShade&&this.dist(e.x,e.y,w.x,w.y)<360'), 'Clear the Fog Wisp stuns fogShades');
