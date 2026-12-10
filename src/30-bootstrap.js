@@ -32,8 +32,8 @@ function viewSize(){
 }
 /* v8.1.164 เจ้าของ (Honor Pad 9): UI เล็กไปบนแท็บเล็ต → ขยาย layout ทั้งเกมตามด้านสั้นของจอ (มือถือ ≤430 = ×1 · 600 = ×1.22 · 800 = ×1.45 สูงสุด) · canvas/GPU เท่าเดิม แค่พิกัด layout เล็กลงแล้วกล้อง zoom ขึ้น · โลกในเกมขนาดเท่าเดิม */
 function uiScaleFor(w,h,fit){ if(fit||DESKTOP_FIT)return 1; const s=Math.min(w,h); return Math.max(1,Math.min(1.45,Math.pow(s/430,.6))); }
-function applyCanvasFit(){
-  const view=viewSize(),root=document.documentElement;
+function applyCanvasFit(view=viewSize()){
+  const root=document.documentElement;
   root.classList.toggle('portrait-fit',view.fit);
   try{ const I=SAFE_INSETS,st=root.style; st.setProperty('--sa-t',I.t+'px'); st.setProperty('--sa-r',I.r+'px'); st.setProperty('--sa-b',I.b+'px'); st.setProperty('--sa-l',I.l+'px'); }catch(e){}
   return view;
@@ -85,9 +85,11 @@ window.__g = new Phaser.Game({
   hook(); })();
 // ปรับขนาดตอนหมุนจอ/เปลี่ยนขนาด — debounce กันค่าเพี้ยนช่วงหมุน + อ่านค่าจริงหลังหมุนเสร็จ
 let _rzT=null;
+// A browser/changing orientation can report a momentary sliver instead of the playable viewport.
+function resizeViewUsable(v){ return v.w>=200&&v.h>=320; }
 function _applyResize(){ const g=window.__g; if(!g||!g.scale)return;
-  const v=applyCanvasFit(), w=v.w, h=v.h;
-  g.scale.resize(Math.round(w*RENDER_BASE_DPR),Math.round(h*RENDER_BASE_DPR)); g.scale.refresh(); }
+  const oldInsets=SAFE_INSETS,v=viewSize(); if(!resizeViewUsable(v)){SAFE_INSETS=oldInsets;return;}
+  applyCanvasFit(v); g.scale.resize(Math.round(v.w*RENDER_BASE_DPR),Math.round(v.h*RENDER_BASE_DPR)); g.scale.refresh(); }
 function _scheduleResize(){ clearTimeout(_rzT); _rzT=setTimeout(_applyResize,160); _applyResize(); }
 window.addEventListener('resize', _scheduleResize);
 window.addEventListener('orientationchange', ()=>{ setTimeout(_applyResize,60); setTimeout(_applyResize,300); setTimeout(_applyResize,600); });

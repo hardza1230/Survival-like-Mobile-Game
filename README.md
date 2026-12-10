@@ -8,6 +8,8 @@
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
+**เส้นทางผู้เล่นใหม่:** Ruby สอนต่อสู้และอัปแกน จากนั้นสวม Gear ชิ้นแรก → มีเป้าหมายเคลียร์ C1-2 เพื่อปลด Support → ตั้งตัวช่วยผ่านไกด์เดิม → เห็นคำใบ้ตรงปุ่มเมื่อเกจพร้อมครั้งแรก
+
 ## สิ่งที่มีในเกมปัจจุบัน
 
 - **Story 3 Chapter รวม 15 ด่าน** (Rise from Below → The Ferment Garden → Throne of the First Seed) · บทเปิดและฉากเนื้อเรื่องแบบ Full-screen Painted Cinematic พร้อมเสียงพากย์ Ruby · ระบบต่อสู้ต่อเนื่อง (`_v83Run`): ทุกเวฟสุ่ม **Combat Situations** จากกองเดียว 46 ใบ (`SIT_POOL` · 5 เทียร์แบบไอเทม Common/Rare/Epic/Legend/Mythic 60/25/10/4/1 · ท่าประจำด่าน ×2 · v8.3.83) + การ์ดพรีวิวก่อนเริ่ม + วัตถุ **Side Mission** ในแมพให้เดินชนเพื่อเปิดภารกิจเสริม (รวมเตาประกอบ **Grandma’s Golem** แบบ Metamorph · v8.3.92: เริ่มภารกิจบอกรางวัลก่อน 🍬 Sugar โดยประมาณ + ของรางวัล + สีกล่อง · จบภารกิจกล่องตกพร้อมลำแสงสีตามระดับ ขาว/ฟ้า/ม่วง/ทอง + slow-mo สั้น ๆ แล้วเปิดออก · เก็บของทุกชิ้นขึ้นประวัติลอยด้านซ้ายแล้วจางหาย) · มินิบอส (Crossroads · วงล้อรางวัลมีบัพ 30 วิ Sugar Rush/Swift Feet/Magnet/Candy Shield และช่องโทษที่มีของชดเชย Sticky Feet/Ambush/Sour Candy · Sugar ×1.5 · Chapter 1 ไม่มีช่องโทษ · v8.3.91) · บอส 3 เฟสพร้อมกลไกเตะของสวนกลับและ Boss Twist (Ch2–3)

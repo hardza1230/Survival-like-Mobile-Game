@@ -66,6 +66,13 @@
     this.menu.setVisible(true); this.time?.delayedCall?.(450,()=>this.supportTeach?.());   /* v8.3.116 */
   }
   /* v8.3.116 เจ้าของ: Ruby สอนตั้งตัวรอง 3 ขั้น (ครั้งแรกที่เข้า Heroes หลังปลดตัวช่วย) · 1 ชี้การ์ดฮีโร่อื่น → 2 ชี้ปุ่ม Set as Support (ตั้งให้) → 3 อธิบายปุ่มเรียกในด่าน · เสียง A35 */
+  openSupportRosterGuide(){
+    if(this.state!=='menu'||!Save.supportOpen?.())return false;
+    this._heroesTab='roster';
+    this.menuScreen='char';
+    this.buildMenuScreen();
+    return true;
+  }
   supportTeach(){ const d=Save.data; if(!d||d.supTaught||d.settings?.noRuby||this.state!=='menu'||this.menuScreen!=='char'||(this._heroesTab&&this._heroesTab!=='roster')||!Save.supportOpen?.()||this._rubyTalk||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour)return;
     const main=d.character,st=this._supTeach||1,Z=t=>this.tapZones.some(z=>z.tag===t),fin=()=>{ d.supTaught=1; this._supTeach=0; Save.save(); };
     if(st===1){ if(Save.supportHero(main)){ fin(); return; }
@@ -1916,7 +1923,7 @@
         this.elapsed=0; this.kills=0; this.stageKills=0; this.sugarStage=0; this.sugarRun=0; this._sugarDeposited=false; if(this.runSugarTxt)this.runSugarTxt.setText('🍬 0');
         if(this.killTxt)this.killTxt.setText('KOs 0');
         this.stageIndex=idx; this._skinTagFor=null; this._missionDeal=null; this._finishDeal=null; this.boss=null; this.mode='wave'; this.waveIndex=0; this.waveAlive=0;this._finalStoryShown=false;this.bossRush=!!this._bossRushRequested;this._botwRun=this.bossRush&&!!this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._thief=null;this._thiefDone=false;this._thiefClock=0;this._pinnacleRun=!!this._pinnacleRequested;this._pinnacleRequested=false;if(this._pinnacleRun){this.bossRush=true;}this.riftMode=!!this._riftRequested;this._riftTier=this.riftMode?this._riftRequested.tier:0;this._riftMods=this.riftMode?this._riftRequested.mods:[];this._riftRequested=null;this.recipeMode=!!this._recipeRequested;this._recipe=this._recipeRequested||null;if(this.recipeMode){this.riftMode=true;this._riftTier=this._recipe.tier;this._riftMods=(this._recipe.mods||[]).slice();}this._pact={};this._pactHeat=0;if(this.recipeMode){(this._recipe.mods||[]).forEach(id=>{const d=recipeModDef(id);if(d&&d.pact)Object.keys(d.pact).forEach(k=>{this._pact[k]=(this._pact[k]||0)+d.pact[k];});});}this._recipeRequested=null;if(this.bossRush){this._rushList=(this._pinnacleRun||this._botwRun)?[idx]:this.bossRushList();this._rushPos=0;this._rushDown=0;this._rushT0=0;}
-        Stats.start(this); try{ Tele.ev('stage_start',{mode:this.mode||null,diff:this.difficulty|0,tutorial:!!this._inTutorial},Stats.stageLab?Stats.stageLab(this.stageIndex):String(this.stageIndex)); }catch(e){}   /* v6.99.1 direct (delayedCall could stall while time paused) */
+        Stats.start(this); try{ const training=!!(this._inTutorial||this._forceCoachTutorial||!Save.data.tutorialDone); Tele.ev('stage_start',{mode:this.mode||null,run_mode:Stats.modeOf(this),diff:this.difficulty|0,tutorial:training},training?'training':Stats.stageLab(this.stageIndex)); }catch(e){}   /* v6.99.1 direct (delayedCall could stall while time paused) */
         this.character=CHARACTERS[Save.data.character]?Save.data.character:'momo';
         this._sesRuneMode=this.character==='sesame';   /* v8.3.55 tutorial uses the real rune kit (every hero is pickable now) */
         this.skills={}; this.basicAttack=null; this.passives={}; this.resetRelics(); this._clearT=0; this._clearFled=false; this.uniqueCd=0; this.uniqueLevel=typeof uniqueTalentLevel==='function'?uniqueTalentLevel(this.character||Save.data.character):1;this._cocoaRegenT=0; this.wardGuardT=0; this.pathHasteT=0; this.windRushT=0; this.swarmAcc=null;this._triSeals=[];this._echoTrail=[];this._echoTrailAcc=0;

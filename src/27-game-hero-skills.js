@@ -2138,12 +2138,37 @@
   supportReadyCue(){ const b=this.supBtn; if(!b||!b.visible||!this.tweens)return; const k=this.ctrlScale?.()||1; this.tweens.add({targets:[b,this.supIcon].filter(Boolean),scale:{from:1.18,to:1},duration:320,ease:'Back.out'}); }
   supportCallTap(){ if(this.state!=='play'||!this._supId||this._inTutorial)return; if(!this.supportReady()){ Sfx.error?.(); return; }
     const ok=this.supportAssist(); if(ok===false)return; this._supT=0; this._supKb=0; const b=this.supBtn; if(b&&this.tweens)this.tweens.add({targets:[b,this.supIcon].filter(Boolean),scale:{from:.86,to:1},duration:180,ease:'Quad.out'}); }
+  supportFirstHintTick(ready,b){
+    const d=Save.data;
+    const visible=ready&&this.state==='play'&&this.player?.active&&!!this.enemies&&!this._inTutorial&&!!d&&!d.settings?.noRuby&&!d.supFirstCalled&&!d.supFirstHintDone;
+    if(!visible){ this._supFirstHint?.setVisible(false); this._supFirstHintLast=null; return; }
+    const now=this.time?.now??0;
+    if(this._supFirstHintLast!=null)this._supFirstHintMs=(this._supFirstHintMs||0)+Math.max(0,Math.min(now-this._supFirstHintLast,100));
+    this._supFirstHintLast=now;
+    if(this._supFirstHintMs>=7000){ this._supFirstHint?.setVisible(false); d.supFirstHintDone=true; Save.save?.(); return; }
+    let label=this._supFirstHint;
+    if(!label?.active){
+      label=this.add.text(0,0,'Call Support ↓',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#eafff4',backgroundColor:'#214739',padding:{x:7,y:4}}).setOrigin(.5).setScrollFactor(0).setDepth(54);
+      this._supFirstHint=label; this.camUI?.(label);
+    }
+    const hw=label.width/2;
+    label.setPosition(Math.max(hw+5,Math.min(this.W-hw-5,b.x)),b.y-(b.radius||30)-18).setVisible(true);
+  }
+  recordFirstSupportCall(id){
+    const d=Save.data;
+    if(!d||d.supFirstCalled||this._inTutorial||(typeof window!=='undefined'&&window.__qaBot))return;
+    d.supFirstCalled=true; d.supFirstHintDone=true;
+    this._supFirstHint?.setVisible(false);
+    try{ Save.save?.(); }catch(_){}
+    try{ Tele.ev('support_first_call',{support:id},Stats.stageLab(this.stageIndex)); }catch(_){}
+  }
   supportHudTick(){ const b=this.supBtn; if(!b)return; const hud=!!(this.dashBtn&&this.dashBtn.visible),on=!!(SUPPORT_MANUAL&&this._supId&&!this._inTutorial&&hud);
     if(on&&this._supIconId!==this._supId){ this._supIconId=this._supId; this.supIcon?.destroy(); const id=this._supId,bk='sup100_badge_'+id,r=b.radius||30;
       this.supIcon=this.textures.exists(bk)?this.add.image(b.x,b.y,bk).setDisplaySize(r*1.5,r*1.5):this.add.text(b.x,b.y,(CHARACTERS[id]&&CHARACTERS[id].emoji)||'🤝',{fontSize:Math.round(r*.8)+'px'}).setOrigin(.5);
       this.supIcon.setScrollFactor(1).setDepth(51); this.camUI?.(this.supIcon); this.supIcon.setPosition(b.x,b.y); this._supIconSize=r; }
     const rd=on&&this.supportReady(),need=this.supportNeed(),f=on?Phaser.Math.Clamp((this._supT||0)/need,0,1):0;
     if(b.visible!==on){ b.setVisible(on); this.supRing?.setVisible(on); } this.supIcon?.setVisible(on); this.supHint?.setVisible(rd);
+    this.supportFirstHintTick(rd,b);
     if(!on){ this.supRing?.clear(); if(this.supRing)this.supRing._sk=NaN; return; }
     if(this.supIcon&&(this.supIcon.x!==b.x||this.supIcon.y!==b.y)){ this.supIcon.setPosition(b.x,b.y); if(this.supIcon.type==='Image')this.supIcon.setDisplaySize(b.radius*1.5,b.radius*1.5); }
     this.supIcon?.setAlpha(rd?1:.45); this.supHint?.setPosition(b.x,b.y+b.radius*.62);
@@ -2162,6 +2187,7 @@
     if(!Save.data.supFirstSaid&&typeof VoiceActing!=='undefined'&&A07_CATALOG.vo_a27_support_first&&!Save.data?.settings?.noRuby){ Save.data.supFirstSaid=1; try{ Save.save(); }catch(e){} this.time.delayedCall(1500,()=>{ if(this.state==='play')VoiceActing.play?.(this,'vo_a27_support_first',()=>this.state==='play'); }); }   /* v8.3.65 A27 D ตัวช่วยโผล่ครั้งแรกของเซฟ */
     const arc=(x0,y0,x1,y1,ms,hgt,cb)=>{ const o={t:0}; this.tweens.add({targets:o,t:1,duration:ms,ease:'Sine.inOut',onUpdate:()=>{ if(!sp.active)return; sp.x=x0+(x1-x0)*o.t; sp.y=y0+(y1-y0)*o.t-Math.sin(Math.PI*o.t)*hgt; sp.setDepth(sp.y+2); if(sp._act)sp.setFrame?.(Math.min(2,Math.floor(o.t*3))); },onComplete:cb}); };
     arc(sp.x,sp.y,gx,gy,SUPPORT_JUMP_MS,90,()=>{ if(!alive()){ done(true); return; }
+      if(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this.recordFirstSupportCall(id);
       s28('land',.4); if(sp._act){ sp.setFrame?.(3); this.time.delayedCall(220,()=>{ if(sp.active&&sp._act&&!sp._casting)this.supportAct?.(sp,id,-1); }); } if(this.realTex?.('sup104_dust')&&this.spawnFxAnim?.('sup104_dust',gx,gy-4,{force:true,normal:true,scale:110/128,depth:gy+1})){} else for(let k=0;k<7;k++){ const a=Math.PI*(k/6),d=this.camWorld(this.add.circle(gx,gy-4,5+Math.random()*4,0xe9d8c4,.75).setDepth(gy+1)); objs.push(d); this.tweens.add({targets:d,x:gx+Math.cos(a)*(26+Math.random()*16)*(k%2?1:-1),y:gy-6-Math.sin(a)*10,scale:2.1,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>d.destroy()}); }   // ฝุ่นที่เท้าตอนลง
       if(key&&!sp._act){ sp.scaleY=base*.78; this.tweens.add({targets:sp,scaleY:base,duration:220,ease:'Back.out'}); } this.cameras.main?.shake?.(80,.002);
       if(typeof SUPPORT_BOT!=='undefined'&&SUPPORT_BOT){ this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55);   /* v8.3.118 เจ้าของ: ลงมาแล้วบัพทันที → เดินตีเอง → ร่าย Unique → หายไป */

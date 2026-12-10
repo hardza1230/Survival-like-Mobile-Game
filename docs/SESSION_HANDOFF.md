@@ -1,6 +1,13 @@
 # Current checkpoint — Art order 111 source delivery (2026-12-09)
 
 Base cdcad1b (v8.3.133), branch asset-delivery/art111. Delivered 14 PNGs under assets/incoming/hunger_rift111, with manifest, prompts and QA. Verified sprite grids, true alpha and black backgrounds, boss baselines, and four-way floor tiling. Next: pack WebP and wire Rift menu art on open, then load the selected color's boss, floor and VFX on entry. Test on a phone after integration. Source-only branch, no deployment.
+# Current checkpoint — First-time player journey (v8.3.131 candidate)
+
+Base: v8.3.130 (d85c03a03). Branch: fix/ftue-support-83131. No deploy or live DB writes.
+
+- Preserve the first training draft and tap state across resize; ignore unusable transient sizes.
+- Lead from equipping the first item to C1-2, reuse Ruby’s Support setup guide, and nudge the first cast at readiness without stopping play.
+- Session-linked funnel separates the Training Ground, excludes bots and counts first Support calls across the first seven days. Before deploying, inspect the live result constraint and apply the documented SQL migration if still capped at 8 characters. Mobile checklist: B3c/B3d.
 
 # Current checkpoint — Art order 110 source delivery (2026-12-06)
 
