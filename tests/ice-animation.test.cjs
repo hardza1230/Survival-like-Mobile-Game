@@ -21,7 +21,7 @@ for(const [type,id,hp,dmg,speed,scale] of [['basic','wisp',19,10,58,.62],['fast'
 {textures.delete('e_ice_caster_animated');assert.equal(s.iceArtKey('shooter'),'e_ice_caster');}
 console.log('Ice art: seven ordinary roles and elite, original stage-scaled stats/colliders, caster freeze, dash priority, pressure warning and fallback passed');
 
-const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey'));
+const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key]'));
 for(const id of ['wisp','shard','caster','bomber','guardian']){
  const key='e_ice_'+id+'_animated';assert.equal(defs[key].facingLeft,false);
  for(const dx of [-20,20]){const e={_enemyArtKey:key,texture:{key},setFlipX(v){this.flip=v;}};vm.runInNewContext(facingLine,{e,dx,ASSET_SHEETS:defs});assert.equal(e.flip,false?dx>0:dx<0);}

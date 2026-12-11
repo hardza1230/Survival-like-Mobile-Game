@@ -10,7 +10,7 @@ const T=vm.runInNewContext('class T{'+['enemyDeathPop','lootPopIn'].map(grab).jo
   tw[0].onComplete(); assert.equal(t._deathGhosts,13,'ghost count released'); }
 { const t=new T(),tw=[]; Object.assign(t,{tweens:{add:o=>tw.push(o),killTweensOf(){}}}); const g={scaleX:.5,scaleY:.5,y:0,active:true,setScale(x,y){this.scaleX=x;this.scaleY=y;}};
   t.lootPopIn(g,100); assert.equal(g.y,66,'starts above'); assert.equal(tw.length,2); assert.equal(tw[1].ease,'Bounce.out'); tw[1].onComplete(); assert.equal(tw[2].repeat,-1,'then the usual bob'); }
-assert(/killEnemy\(e\)\{ if\(e&&e\.active&&!e\.isBoss&&!e\.isMini&&!e\.isDummy\)this\.enemyDeathPop\?\.\(e\);/.test(src));
+assert(/killEnemy\(e\)\{ if\(e&&e\.active&&this\._mouthRed\?\.boss===e\)\{[^}]+this\.hmRedFinish\(true\);return;\} if\(e&&e\.active&&!e\.isBoss&&!e\.isMini&&!e\.isDummy\)this\.enemyDeathPop\?\.\(e\);/.test(src));
 assert(/nowT-\(e\._critFlashAt\|\|0\)>220\)\{ e\._critFlashAt=nowT; e\.setTintFill\(0xffffff\);/.test(src),'crit flash throttled');
 assert(src.includes("bob=!hasWalk&&state==='walk'?Math.abs(Math.sin(e.stepT))*.07:0"),'step bob');
 assert.equal((src.match(/this\.lootPopIn\?\.\(g,y\); return g; \}/g)||[]).length,2,'gear + currency drops pop in');

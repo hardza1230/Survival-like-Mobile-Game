@@ -102,7 +102,7 @@ function fixture(full){
 }
 for(const full of [false,true]){
   const {s,drawn,sealed}=fixture(full),o={},S={};
-  s.hmSetup(o,S);
+  s.hmSetup(o,S); S.red=false; // Exercise the original Rift art path.
   s.hmOpen(o,S);
   assert.equal(S.openLeft,20);
   assert(S.riftG&&!S.ring.visible);

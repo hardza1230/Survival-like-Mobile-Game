@@ -1,3 +1,6 @@
+# v8.3.140 — 2026-12-11
+Merged Herald, Mouth and Cinder Maw (f1cf969) into 977f853. Both wallets progress in Story. All 356 checks passed in batches with source assets checked out per test, 12 Chromium UI checks passed, build 176.6 MB. Next verify Event routes, retry and combat on device.
+
 # Current checkpoint — Art order 111 source delivery (2026-12-09)
 # Current checkpoint — Frozen Pantry jar touch v8.3.138 candidate (2026-12-09)
 

@@ -9,7 +9,8 @@ for(const [inc,out,n] of [['support104','support104',13],['items108','items108',
 for(const id of ['momo','mint','taro','yuzu','cocoa','sesame']){assert(s.includes("sup104_act_"+id+":{url:'assets/art/support104/sup104_act_"+id+".webp',frame:160}"));assert(s.includes("sup104_cutin_"+id+":'assets/art/support104/sup104_cutin_"+id+".webp'"));}
 assert(s.includes("sup104_dust:{url:'assets/art/support104/sup104_dust.webp',fw:128,fh:64,frames:8"));assert(s.includes("vfx_fi_tornado:{url:'assets/art/items108/vfx_fi_tornado.webp',fw:160,fh:160,frames:8,rate:14,anchor:'center',loop:true}"));
 // lazy: stage only, never boot · loaded with the chosen support / from chapter 2
-const ac=vm.runInNewContext(fn('artClass').replace(/^function artClass\(k,u\)\{ if\(bootKeep\(k\)\)return null; u=u\|\|artUrl\(k\); if\(!u\)return null; /,'(function(k,u){ ').replace(/if\(k==='hr_icons'.*$/s,"return null; })"),{});
+const ac=vm.runInNewContext('('+fn('artClass').replace(/if\(k==='hr_icons'.*$/s,"return null; })"),{bootKeep:()=>false});
+assert.equal(ac('mouth_red_boss','x'),'stage');
 for(const k of ['sup104_act_momo','sup104_cutin_yuzu','sup104_dust','ic_fi_dango','ic_gp_tea','fi_decoy_doll','vfx_fi_tornado'])assert.equal(ac(k,'x'),'stage',k);
 assert(s.includes("'sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust'"));assert(s.includes("if(idx>=5)keys.push('ic_fi_dango'"));
 // supportAct: switches to the act sheet (feet at .93, 1.27× height) and back to char_<id>; no art = untouched

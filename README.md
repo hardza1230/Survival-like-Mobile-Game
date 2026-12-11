@@ -4,7 +4,9 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **10 ธันวาคม 2026 · โค้ดเกม v8.3.139** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.140** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+
+**v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 

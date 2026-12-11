@@ -913,7 +913,8 @@ function bannerLine(sub){ const t=String(sub||'').replace(/\s*\([^)]*\)/g,'').re
   const parts=t.split(/\s*[;:]\s+|\s+(?:—|·)\s+/); let out=parts[0];
   for(let i=1;i<parts.length&&(out+' · '+parts[i]).length<=BANNER_LINE_MAX;i++)out+=' · '+parts[i]; if(out.length>BANNER_LINE_MAX){ const cm=out.slice(0,BANNER_LINE_MAX).lastIndexOf(', '); if(cm>=18)return out.slice(0,cm); const sp=out.slice(0,BANNER_LINE_MAX-1).lastIndexOf(' '); out=out.slice(0,sp>30?sp:BANNER_LINE_MAX-1)+'…'; } return out; }
 /* v8.2.43 เจ้าของ: มอนที่ Herald บัฟธรรมดาไป → สุ่ม Hunger Mutation 1 อย่าง (ไอคอนเหนือหัว) · Ch1 = 3 แบบอ่านง่าย · Ch2+ ครบ 6 · ฆ่าตัวที่มี mutation = Sugar เพิ่ม */
-const HH_MUT={shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'💨',name:'Frenzy',c:0xff8a5c},bloat:{em:'💥',name:'Bloat',c:0xff5a5a},split:{em:'👯',name:'Split',c:0xffd166},orbs:{em:'🔮',name:'Hex Orbs',c:0xc28bff},leech:{em:'🔗',name:'Leech',c:0x6dffb4}};
+const HH_MUT={charge:{em:'↠',name:'Curse Rush',c:0xffdb92},shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'💨',name:'Frenzy',c:0xff8a5c},bloat:{em:'💥',name:'Bloat',c:0xff5a5a},split:{em:'👯',name:'Split',c:0xffd166},orbs:{em:'🔮',name:'Hex Orbs',c:0xc28bff},leech:{em:'🔗',name:'Leech',c:0x6dffb4}};
+const HH_CHARGE={wind:.68,dash:.42,recover:.48,initial:.65,cooldown:3,gap:.45,min:90,max:212,speed:600};
 const HH_MUT_CH1=['shell','bloat','split'],HH_MUT_ALL=['shell','frenzy','bloat','split','orbs','leech'],HH_SHELL=3,HH_FRENZY_CD=3,HH_ORB_CD=3.5,HH_BLOAT_R=95,HH_BLOAT_T=800,HH_LEECH_R=170,HH_LEECH_HEAL=.08,HH_MUT_ICONS=12;
 const STRICT_LOAD_PARALLEL=12;   // v8.3.125 เจ้าของ: โหลดอาร์ตด่านแบบ strict พร้อมกันสูงสุด 12 ไฟล์ (เดิม 4)
 const TAP_LOCK_MS=400;   // v8.3.127 เจ้าของ (audit 4.3): แตะซ้ำจุดเดิมภายใน 0.4 วิ = ไม่ทำงานซ้ำ (กันซื้อ/อัปเกรด/ใช้ของ 2 ครั้งจากการกดรัวหรือหน้าเปลี่ยนใต้นิ้ว)

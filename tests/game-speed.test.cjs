@@ -9,5 +9,5 @@ s._isHitStop=true;s.physics.world.timeScale=12;s.setGameSpeed(4);assert.equal(s.
 for(const [n,want] of [[NaN,1],[Infinity,1],[0,1],[-1,1],[9,4],[2.6,3]]){s.setGameSpeed(n);assert.equal(s.gameSpeed,want);assert(Number.isFinite(s.physics.world.timeScale));}
 s.setGameSpeed(1);assert.equal(s.speedTxt.text,'x1');assert(src.includes('dt*=(this.gameSpeed||1)'),'combat clocks use chosen speed');assert(src.includes('this.setGameSpeed(1);'),'run start restores x1');
 {const cfg=fs.readFileSync('src/00-config.js','utf8');const f=vm.runInNewContext(/function speedBtnOn\(\)\{[^\n]+\}/.exec(cfg)[0]+';speedBtnOn',{GM:{on:()=>false}});assert.equal(f(),false,'players do not see the test speed button');assert.equal(vm.runInNewContext(/function speedBtnOn\(\)\{[^\n]+\}/.exec(cfg)[0]+';speedBtnOn',{GM:{on:()=>true}})(),true,'GM keeps it');
-const hv=/hudVisible\(v\)\{[^\n]{0,200}/.exec(src)[0];assert(hv.includes('&&!speedBtnOn()){this.speedBtn?.setVisible(false);this.speedTxt?.setVisible(false);}'),'HUD hides the speed button for players');}
+const hv=/hudVisible\(v\)\{[^\n]+/.exec(src)[0];assert(hv.includes('&&!speedBtnOn()){this.speedBtn?.setVisible(false);this.speedTxt?.setVisible(false);}'),'HUD hides the speed button for players');}
 console.log('Game speed: real tap cycle x1/x2/x3/x4, physics inverse, timers/tweens, pause, hit-stop, invalid input and reset passed');

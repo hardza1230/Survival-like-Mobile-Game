@@ -9,7 +9,7 @@ for(const m of man){const src=fs.readFileSync(root+'/assets/incoming/hunger_rift
 for(const c of 'yrbg'){assert(s.includes("boss_hr_"+c+":{url:'assets/art/hunger_rift111/boss_hr_"+c+".webp',frame:320}"));assert(s.includes("hr_floor_"+c+":'assets/art/hunger_rift111/hr_floor_"+c+".webp'"));}
 assert(s.includes("vfx_hr_lava:{url:'assets/art/hunger_rift111/vfx_hr_lava.webp',fw:192,fh:192,frames:12"));assert(s.includes("vfx_hr_shard:{url:'assets/art/hunger_rift111/vfx_hr_shard.webp',fw:192,fh:192,frames:8"));assert(s.includes("vfx_hr_roots:{url:'assets/art/hunger_rift111/vfx_hr_roots.webp',fw:192,fh:192,frames:8"));
 // lazy: stage for run art, menu for icons/header (never boot)
-const ac=vm.runInNewContext(fn('artClass').replace(/^function artClass\(k,u\)\{ if\(bootKeep\(k\)\)return null; u=u\|\|artUrl\(k\); if\(!u\)return null; /,'(function(k,u){ ').replace(/if\(k==='hr_icons'\|\|k==='hr_gate_header'\)return 'menu';.*$/s,"if(k==='hr_icons'||k==='hr_gate_header')return 'menu'; return null; })"),{});
+const ac=vm.runInNewContext('('+fn('artClass').replace(/if\(k==='hr_icons'\|\|k==='hr_gate_header'\)return 'menu';.*$/s,"if(k==='hr_icons'||k==='hr_gate_header')return 'menu'; return null; })"),{bootKeep:()=>false});
 for(const k of ['boss_hr_y','hr_floor_g','vfx_hr_lava','vfx_hr_honey_pool'])assert.equal(ac(k,'x'),'stage',k);for(const k of ['hr_icons','hr_gate_header'])assert.equal(ac(k,'x'),'menu',k);
 // run: load only the chosen colour; floor art replaces the tint; pins after load
 const ctx={Math,GATE_RULE:{honey:{r:80},lava:{r:80},shards:{r:56},roots:{r:66}},hrDef:k=>({k,rule:{y:'honey',r:'lava',b:'shards',g:'roots'}[k]})};

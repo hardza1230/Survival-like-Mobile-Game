@@ -1,8 +1,10 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **10 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.139** · `game.js` ~29.7k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **12 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.140** · `game.js` ~30.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
+
+**v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
 
 ## ขอบเขตปัจจุบัน
 

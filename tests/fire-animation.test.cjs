@@ -21,7 +21,7 @@ for(const [type,id,hp,dmg,speed,scale] of [['basic','ember',19,10,58,.62],['fast
 {textures.delete('e_fire_grinder_animated');assert.equal(s.fireArtKey('shooter'),'e_fire_grinder');}
 console.log('Fire art: seven ordinary roles and elite, original stage-scaled stats/colliders, grinder freeze, dash priority, pressure warning and fallback passed');
 
-const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey'));
+const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key]'));
 for(const id of ['ember','chili','grinder','bomber','golem']){
  const key='e_fire_'+id+'_animated';assert.equal(defs[key].facingLeft,['chili','bomber'].includes(id));
  for(const dx of [-20,20]){const e={_enemyArtKey:key,texture:{key},setFlipX(v){this.flip=v;}};vm.runInNewContext(facingLine,{e,dx,ASSET_SHEETS:defs});assert.equal(e.flip,['chili','bomber'].includes(id)?dx>0:dx<0);}

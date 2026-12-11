@@ -20,7 +20,7 @@ for(const [type,id,hp,dmg,speed,scale] of [['basic','slime',19,10,58,.64],['fast
 {textures.delete('e_drain_caster_animated');assert.equal(s.drainArtKey('shooter'),'e_drain_caster');}
 console.log('Drain art: seven ordinary roles and elite, original stage-scaled stats/colliders, caster freeze, dash priority, pressure warning and fallback passed');
 
-const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey'));
+const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key]'));
 for(const id of ['slime','dasher','caster','bomber','tank']){
  const key='e_drain_'+id+'_animated';assert.equal(defs[key].facingLeft,false);
  for(const dx of [-20,20]){const e={_enemyArtKey:key,texture:{key},setFlipX(v){this.flip=v;}};vm.runInNewContext(facingLine,{e,dx,ASSET_SHEETS:defs});assert.equal(e.flip,dx<0);}

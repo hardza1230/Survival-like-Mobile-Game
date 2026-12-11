@@ -19,7 +19,7 @@ assert.equal(s.antArtKey('elite'),'e_ant_drone_animated');
 {textures.delete('e_ant_worker_animated');textures.add('e_ant_worker_readable');assert.equal(s.antArtKey('basic'),'e_ant_worker_readable');textures.delete('e_ant_worker_readable');assert.equal(s.antArtKey('basic'),'e_ant_worker');}
 for(const key of ['e_ant_worker_animated','e_ant_scout_animated','e_ant_spitter_animated','e_ant_soldier_animated','e_ant_drone_animated','e_acid_animated']){assert.equal(clips.get(key+'_hurt').frames.length,2);assert.deepEqual(Array.from(clips.get(key+'_death').frames,f=>f.frame),[14,15]);}
 console.log('Ant art: all eight spawn roles, six clips, unchanged HP/damage/colliders, spit windup, bomber warning/reuse and fallback passed');
-const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey'));
+const facingLine=source.split('\n').find(l=>l.includes('const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key]'));
 assert(facingLine);
 for(const [key,authoredLeft] of [['e_ant_worker_animated',true],['e_ant_scout_animated',true],['e_ant_spitter_animated',true],['e_ant_soldier_animated',false],['e_ant_drone_animated',true],['e_acid_animated',false]])for(const dx of [-20,20]){const e={_enemyArtKey:key,texture:{key},setFlipX(v){this.flip=v;}};vm.runInNewContext(facingLine,{e,dx,ASSET_SHEETS:defs});assert.equal(e.flip,authoredLeft?dx>0:dx<0,'Authored facing must track target');}
 for(const id of ['worker','scout','spitter','soldier','drone','acid']){const b=fs.readFileSync('assets/incoming/ch1_ant_animations/'+id+'_sheet.png');assert.equal(b.readUInt32BE(16),1024);assert.equal(b.readUInt32BE(20),1024);assert.equal(b[25],6,'RGBA source sheets');assert(fs.existsSync('assets/art/ch1_ants/'+id+'_sheet.webp'));}
