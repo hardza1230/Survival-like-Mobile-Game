@@ -1,3 +1,6 @@
+# v8.3.145 — Side Mission Rework Phase 3
+Base d1d3f776. See SIDE_MISSION_REWORK_PLAN.md for tuning and STATUS.md for phone QA. Source in 10–11 and 21–25, 28–29. Regression coverage in hunger-rift-83132.test.cjs. 356 checks and 12 browser suites passed. Android www 173.506 MiB. Synthetic Phaser checks at 320×568, 360×640, 390×844 and 430×932 for board, enchant and jewel choice. Verify Android device saves and Play delivery after deployment.
+
 # v8.3.144 — Side Mission Rework Phase 2
 Base 1132cea3. Check SIDE_MISSION_REWORK_PLAN.md for scope, save and tuning. Shared gates and wallet, Hunt variants, Crack, Kitchen including persistent oven parts. 356 contracts and 12 browser suites passed. Android www 173.495 MiB. Phaser gate and oven smoke checks passed at 320×568, 360×640, 390×844 and 430×932. Check balance, touch, save reload and lower-end device performance. No Phase 3 systems.
 

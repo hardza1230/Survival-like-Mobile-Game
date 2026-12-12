@@ -407,7 +407,15 @@
     this.player.maxhp=90;this.player.baseSpeed=BALANCE.moveSpeed;this.player.pickup=105;this.player.dmgMul=1;this.applyMeta();this.equipSignatureWeapon();this.player.hp=this.player.maxhp;
     this.player.setPosition(0,0).setVelocity(0,0);this.buildSkillBar();this.lvlTxt.setText('Lv 1');
   }
-  onStageClear(){ try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
+  openRawStones(){
+    if(!this._rawStones)return;
+    const w=sideWallet(),got=this._seedLoot={};
+    for(let i=0;i<this._rawStones;i++){
+      const n=rollSeedGem();w.gems[n]++;got[n]=(got[n]||0)+1;
+    }
+    this._rawStones=0;Save.save();
+  }
+  onStageClear(){ this.openRawStones?.();this.clearJewels?.(); try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
     // v5.32 ⛏️ พลั่วจากการผ่านด่าน: ปกติ 1 / ยาก 2 / นรก 3 (กฎเหล็ก) · ไม่ให้ใน tutorial
     this._clearShovels=0;   /* v8.3.20 เจ้าของ: ไม่แจก Shovels ตอนจบด่านแล้ว */
     this.boss=null; this.mode='clear'; this.bossUI.forEach(o=>o.setVisible(false));
@@ -648,7 +656,7 @@
     const tabs=['run','loot','stars'],cw=(pw-40)/3;tabs.forEach((id,i)=>this.summaryButton(box,{x:x+20+i*cw,y:y+50,w:cw-6,h:44},id===tab?'• '+id.toUpperCase():id.toUpperCase(),()=>this.openSummaryDetails(id),false,'tab_'+id));
     let rows=[];const cp=Save.cp(this.character),sr=this._quitSummary?null:this._starRes;
     if(tab==='stars')rows=STAGE_STARS.map((v,i)=>({label:(sr?.mask&(1<<i)?'★ ':'☆ ')+v.name,value:sr?(sr.mask&(1<<i)?'Earned':'Not earned'):'Not evaluated'}));
-    else if(tab==='loot'){rows=stageSummaryLoot(this._openedBoxes).map(v=>({label:v.name||'Box reward',value:(v.tier||'common').toUpperCase()+(v.ilv?' · iLv '+v.ilv:''),key:v.id?'gear_'+v.id:null}));for(const [k,n]of Object.entries(this._runCurrency||{}))if(n>0){const d=currencyDef(k);rows.push({label:d?.name||k,value:'×'+n,key:d?.asset});}}
+    else if(tab==='loot'){rows=stageSummaryLoot(this._openedBoxes).map(v=>({label:v.name||'Box reward',value:(v.tier||'common').toUpperCase()+(v.ilv?' · iLv '+v.ilv:''),key:v.id?'gear_'+v.id:null}));for(const [name,n]of Object.entries(this._seedLoot||{}))rows.push({label:name,value:'×'+n});for(const [k,n]of Object.entries(this._runCurrency||{}))if(n>0){const d=currencyDef(k);rows.push({label:d?.name||k,value:'×'+n,key:d?.asset});}}
     else{rows=[{label:'Time',value:Math.floor((this.elapsed||0)/60)+':'+Math.floor((this.elapsed||0)%60).toString().padStart(2,'0')},{label:'Enemies defeated',value:String(this.stageKills||0)},{label:'Sugar earned',value:'+'+(this.sugarStage||0)},{label:'Boxes opened',value:String((this._openedBoxes||[]).length)},{label:'Character level',value:'Lv '+cp.lvl},{label:'Power',value:(this._powerBefore??Save.power(this.character))+' → '+(this._powerAfter??Save.power(this.character))}];
       if(sr?.bonus)rows.push({label:'Included: star Sugar',value:'+'+sr.bonus});if(this._dailyBonus)rows.push({label:'Included: daily Sugar',value:'+'+this._dailyBonus});if((this._newSpecies||[]).length)rows.push({label:'New monsters discovered',value:String(this._newSpecies.length),action:true});}
     const per=Math.max(1,Math.floor((ph-216)/54)),pages=Math.max(1,Math.ceil(rows.length/per)),pg=Math.max(0,Math.min(pages-1,page)),slice=rows.slice(pg*per,pg*per+per);

@@ -155,3 +155,39 @@ console.log('hunger-rift-83132 ok');
   }
   console.log('Both Kitchen routes: gather, season, bake, defeat and serve passed');
 }
+
+// Heart Seed, Grudge and temporary Crack slots share a save but spend independently.
+{
+  const item={uid:'test',slot:'ring'},Save={data:{sideGates:{seedBoard:['bogus'],gems:{Ruby:-1}}},save(){},
+    gearItem:()=>item,equippedGearItem:()=>item};
+  const env={Save,GATE_ON:true,GATE_BOSS_HP:1,GATE_REWARD:{cur:3,box:1,sugar:2},Math:Object.create(Math)};
+  const methods=['openRawStones','startGate','cancelMissionEntry','gateBegin','seedStart','seedExplore','gateBossSetup','sideBossTick','gatePayout','gateTele','recipeHas','crackDrop','crackCleared','setJewel','clearJewels'];
+  const src=s.slice(s.indexOf('const RIFT_HUNTERS='),s.indexOf('function delveLoot('));
+  const {Scene,sideWallet,seedSocket,seedLayout,weaveMark,jewelSlots,CRACK_JEWELS}=vm.runInNewContext(src+'\n'+fn('hrData')+'\nclass Scene{'+methods.map(method).join('\n')+'\n};({Scene,sideWallet,seedSocket,seedLayout,weaveMark,jewelSlots,CRACK_JEWELS})',env);
+  const x=Object.assign(new Scene(),{state:'menu',startRun(){},player:{x:0,y:0,hp:40,maxhp:100,dmgMul:1,armor:0},_rawStones:8});
+  const w=sideWallet();assert.equal(w.seedBoard.length,16);assert.equal(w.seedBoard[0],null);
+  env.Math.random=()=>0;x.openRawStones();x.openRawStones();assert.equal(w.gems.Ruby,8);
+  for(let i=0;i<4;i++)assert(seedSocket(i,'Ruby'));
+  for(const [j,name]of ['Diamond','Moonstone','Emerald','Onyx'].entries()){w.gems[name]=1;assert(seedSocket(j+4,name));}
+  assert.equal(seedLayout(w.seedBoard).same,1);assert.equal(seedLayout(w.seedBoard).lines,2);
+  assert(seedSocket(0,'Ruby'));assert.equal(w.gems.Ruby,5);assert(!x.startGate('seed'));assert(seedSocket(0,'Ruby'));
+  assert(x.startGate('seed'));x.cancelMissionEntry();assert.equal(w.seedBoard.filter(Boolean).length,8);
+  assert(x.startGate('seed'));const G=x.gateBegin();assert(!w.seedBoard.some(Boolean));assert.equal(G.seed.chests,4);
+  x.recipeMode=true;assert(x.recipeHas('noheal'));let drops=0,shots=0;
+  Object.assign(x,{time:{delayedCall(){}},add:{text:()=>({setOrigin(){return this},setDepth(){return this},destroy(){}})},camWorld:q=>q,
+    spawnLoot:()=>drops++,sugarStage:0,sugarRun:0,foeShot:()=>shots++,stageIndex:5,state:'play'});
+  x.seedStart(G);assert.equal(G.treasures.length,4);x.seedExplore(G,G.treasures[0]);x.seedExplore(G,G.treasures[0]);assert.equal(drops,1);
+  x.boss={hp:100,active:true};x.gateBossSetup(x.boss);assert.equal(x.boss._hhShell,3);x.sideBossTick(4);assert.equal(shots,10);
+  const awards=[];x.grantGear=t=>awards.push(t);x.gatePayout();x.gatePayout();assert.deepEqual(awards,['epic','legend','epic']);
+  const reserve={seed:{count:{Pearl:1},chests:0}};x._gateRun=reserve;x.player.hp=100;x.seedStart(reserve);
+  x.player.hp=95;x.seedExplore(reserve,x.player);assert.equal(x.player.hp,100);assert.equal(reserve.healReserve,10);
+  x.player.hp=80;x.seedExplore(reserve,x.player);assert.equal(x.player.hp,90);assert.equal(reserve.healReserve,0);
+  w.marks.r=w.marks.g=1;assert(weaveMark(item.uid,'r'));assert(!weaveMark(item.uid,'g'));assert.equal(w.marks.g,1);
+  assert(weaveMark(item.uid,'g','r'));assert.equal(item.grudge,'g');assert.equal(w.marks.g,0);
+  const c={brute:{_soulBoss:true}};x.crackDrop(c,c.brute);assert.equal(jewelSlots(w),0);
+  x.crackCleared();assert.equal(jewelSlots(w),1);c.brute={};x.crackDrop(c,c.brute);assert.equal(jewelSlots(w),3);
+  x.setJewel(0,CRACK_JEWELS[0]);assert.equal(x.player.dmgMul,1.04);
+  x.setJewel(0,CRACK_JEWELS[4]);assert.equal(x.player.dmgMul,1);assert.equal(x.player.armor,1);
+  x.clearJewels();assert.equal(x.player.armor,0);assert.equal(x._jewelQueue.length,0);assert.equal(jewelSlots(sideWallet()),3);
+  console.log('Heart Seed, Grudge and Crack slots passed');
+}

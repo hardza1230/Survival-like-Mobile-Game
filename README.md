@@ -4,7 +4,9 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.144** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.145** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+
+**v8.3.145 · Phase 3** เข้า Event → Rifts · Pantry · Hunt · Seed & Gear → Seed · Gear เพื่อฝังอัญมณีอย่างน้อย 8 ช่อง เปิด Heart Seed หรือกด Enchant เพื่อลง Grudge Mark บนอุปกรณ์ที่ใส่อยู่ Jewel จาก Hunger Crack มีผลเฉพาะรันนั้น
 
 **v8.3.144 · Phase 2** เข้า Event → Rifts · Pantry · Hunt → Frozen Pantry & Hunt เพื่อใช้ Frozen Key หรือ Grudge Marks จากนักล่า 7 สี ลอง Grandma’s Kitchen และเก็บวิญญาณใน Hunger Crack [วิธีเล่นและค่าทดลอง](docs/SIDE_MISSION_REWORK_PLAN.md)
 

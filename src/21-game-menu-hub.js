@@ -1618,9 +1618,9 @@
       T(y,'Best this week: '+(e.botwT?this._fmtTime(e.botwT):'—')+' · ≤1:30 = 🍪30 · ≤2:30 = 🍪20 · win = 🍪10',10,'#ffe08a','bold'); y+=20; }
     this.uiPillBtn(this.menu,w/2,y+24,Math.min(cw,300),46,COLORS.pink,'',lab,fn); y+=60;
     if(typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined')){ const H=hrData(),g=this.add.graphics(),hh=46; g.fillStyle(0x221430,.95).fillRoundedRect(cx,y,cw,hh,12).lineStyle(2,hrStonesAll()>0?0xb88cff:0x4a4059,1).strokeRoundedRect(cx,y,cw,hh,12); this.menu.add(g);   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      T(y+7,'Rifts · Pantry · Hunt',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
+      T(y+7,'Rifts · Pantry · Hunt · Seed & Gear',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
       else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0)this.drawBadgeDot(this.menu,cx+cw-6,y+6);
-      this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
+      this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
     this.uiPillBtn(this.menu,w/2,y+20,Math.min(cw,300),36,0x8f4b42,'🔺','Hunger’s Mouth',()=>{this.menuScreen='mouthEvent';this.buildMenuScreen();}); y+=48;
     // ร้านคุกกี้
     T(y,'🍪 Cookie Shop · limits reset Monday',12,'#ffd9b0','bold'); y+=22; const rh=34;
@@ -1631,12 +1631,14 @@
       this._zone(cx,yy,cw,rh,()=>{ if(!can){ this.menuToast(left?'Need 🍪 '+it.cost+' Cookies — clear stages to earn them':'Sold out this week','#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._sideGatePage?'Special Gates':'Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>{ const o=this.add.text(x,yy,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:ww||cw-24}}).setOrigin(.5,0); this.menu.add(o); return o; };
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
+    if(this._seedPage){this.buildSeedPage(T,y,cw);return;}
     if(this._sideGatePage){this.buildSideGates(T,y,cw);return;} if(this.realTex?.('hr_gate_header')&&h>=760){ const hw=Math.min(cw,360),hh2=hw/3; this.menu.add(this.add.image(w/2,y+hh2/2,'hr_gate_header').setDisplaySize(hw,hh2)); y+=hh2-6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     const g0=this.add.graphics(); g0.fillStyle(0x221430,.92).fillRoundedRect(cx,y,cw,78,12).lineStyle(1.5,0xb88cff,1).strokeRoundedRect(cx,y,cw,78,12); this.menu.add(g0);
-    T(w/2,y+8,'100 Mouth fragments → 1 Rift stone',14,'#e6d0ff','bold'); this.uiPillBtn(this.menu,w/2,y+53,cw-16,40,0x574785,'❄','Frozen Pantry & Hunt  ›',()=>{this._sideGatePage=true;this.buildGate();});
+    T(w/2,y+8,'100 Mouth fragments → 1 Rift stone',14,'#e6d0ff','bold'); this.uiPillBtn(this.menu,w/2-cw/4,y+53,cw/2-4,40,0x574785,'❄','Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();});
+    this.uiPillBtn(this.menu,w/2+cw/4,y+53,cw/2-4,40,0x386859,'◆','Seed · Gear',()=>{this._seedPage='seed';this.buildGate();});
     y+=88; const gw=(cw-10)/2,gh=158,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+10),yy=y+Math.floor(i/2)*(gh+10),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},g=this.add.graphics(),mx=x+gw/2;
       g.fillStyle(0x1a1222,.96).fillRoundedRect(x,yy,gw,gh,12).lineStyle(2,n>0?C.tint:0x4a4059,1).strokeRoundedRect(x,yy,gw,gh,12); this.menu.add(g);
@@ -1648,6 +1650,55 @@
       this._zone(x,yy,gw,gh,()=>{ if(!(hrData().stone[C.k]>0)){ this.menuToast('Need a '+C.em+' stone · '+HFRAG_PER_STONE+' '+C.name+' fragments from Hunger’s Mouth in '+C.src,'#ff9bb5'); return; } this.startGate(C.k); }); });
     y+=2*(gh+10); T(w/2,y,'Uses 1 stone · spent even if you fall · about 8–10 minutes · '+(lt.tier==='legend'?'Legend':'Epic')+' loot',10,'#d9c2ff','bold');
     this.menu.setVisible(true); }
+  buildSeedPage(T,y,w){
+    const wallet=sideWallet(),x=this.W/2,gear=this._seedPage==='gear';
+    const page=k=>{this._seedPage=k;this.buildGate();};
+    const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99)=>{
+      const g=this.add.graphics(),l=cx-width/2,t=cy-height/2;
+      g.fillStyle(on?0x51385e:0x261c37,.98).fillRoundedRect(l+2,t+2,width-4,height-4,8);
+      g.lineStyle(on?2:1,tint,on?1:.46).strokeRoundedRect(l+2,t+2,width-4,height-4,8);
+      this.menu.add(g);
+      const label=T(cx,cy,title,12,'#'+tint.toString(16).padStart(6,'0'),'bold',500).setOrigin(.5);
+      if(label.width>width-10)label.setScale((width-10)/label.width);
+      this._zone(l,t,width,height,fn);
+    };
+    cell(x-w/4,y+16,w/2,39,'‹ Rifts',false,()=>page(null));
+    cell(x+w/4,y+16,w/2,39,gear?'Heart Seed ›':'Enchant ›',false,()=>page(gear?'seed':'gear'));
+    if(gear){
+      T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
+      const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
+      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint));
+      T(x,y+122,h.name+' · '+grudgeMod(h.k)[0],15,'#ffe6a0','bold');
+      let item;
+      GEAR_SLOTS.forEach(({slot,label},i)=>{
+        const it=Save.equippedGearItem(slot),selected=it&&it.uid===this._weaveUid;
+        if(selected)item=it;
+        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff);
+      });
+      const old=item?.grudge,ready=item&&old!==h.k&&wallet.marks[h.k]>0;
+      T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
+      T(x,y+337,old?'Replace '+grudgeMod(old)?.[0]+' permanently':'One permanent enchant per item',12,'#ffc3ad');
+      cell(x,y+383,w,48,ready?'Spend 1 '+h.name+' · '+grudgeMod(h.k)[0]:!item?'Choose gear':old===h.k?'Already applied':'Need a '+h.name+' mark',ready,()=>{
+        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
+      });
+      return;
+    }
+    const gem=SEED_GEMS.find(g=>g.name===this._gem)||SEED_GEMS.find(g=>wallet.gems[g.name])||SEED_GEMS[0];
+    T(x,y+40,'Heart Seed · stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w);
+    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,g.name+'\n×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color));
+    T(x,y+141,gem.name+' · '+gem.hint,12,'#fff1ce','bold',w);
+    T(x,y+161,'Tap to set or return · full line +10% · matching +20%',11,'#dec9ed','normal',w);
+    wallet.seedBoard.forEach((n,i)=>{
+      const g=SEED_GEMS.find(a=>a.name===n);
+      cell(x+(i%4-1.5)*w/4,y+196+Math.floor(i/4)*40,w/4,40,n||'+',!!n,()=>{
+        if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');
+      },g?.color||0xbcaad7);
+    });
+    const L=seedLayout(wallet.seedBoard);
+    T(x,y+340,L.filled+'/16 · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'% before Opal',12,'#b3f4d1','bold',w);
+    cell(x,y+380,w,42,L.filled>=8?'Purify Heart Seed · spend '+L.filled+' gems':'Place at least 8 gems',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
+    T(x,y+404,'All placed gems are spent at entry, even on defeat.',11,'#ffd4be','normal',w);
+  }
   buildSideGates(T,y,w){
     const W=this.W,x=W/2,wallet=sideWallet(),button=(yy,title,ready,fn)=>{
       this.uiPillBtn(this.menu,x,yy,w-10,40,ready?0x386859:0x433452,yy===y+17?'‹':yy===y+109?'❄':'✦',title,fn);
@@ -1659,12 +1710,12 @@
       if(!sideGateCost(C)){this.menuToast(C.hunt?'Need '+C.cost+' of each mark':'Need 50 Frost Shards');return;}
       this.startGate(C.k);
     };
-    button(y+109,'Freezer King · 1 key',wallet.keys>0,()=>enter(SIDE_GATES[0]));
+    button(y+109,'Freezer King · 1 key',wallet.keys>0,()=>enter(hrDef('pantry')));
     T(x,y+144,'Hunt the Threat · Grudge Marks',14,'#ffd3eb','bold');
     const dx=(w-12)/7;
     RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+168,h.em+'\n'+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
     T(x,y+209,'The Ringleader · spend all seven colors',11,'#e8d7ef');
-    for(const C of SIDE_GATES.slice(1)){
+    for(const C of SIDE_GATES.filter(g=>g.hunt)){
       button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+(GATE_REWARD.cur+C.cost-1)+' currency',sideGateCost(C),()=>enter(C));
     }
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');

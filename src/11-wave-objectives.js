@@ -236,7 +236,63 @@ const RIFT_HUNTERS=[
   ['y','Sol','🏹','Volley',0xffdc48],['g','Ivy','🧪','Venom',0x7ee865],
   ['b','Glace','❄','Frost',0x61caff],['p','Hex','✦','Nova',0xc486ff],['k','Veil','☾','Blink',0xff8bc6]
 ].map(([k,name,em,skill,tint])=>({k,name,em,skill,tint}));
+const SEED_GEMS=[
+  ['Ruby',18,0xff787f,'Warden skill +10% · loot +15%'],
+  ['Sapphire',16,0x80bcff,'Slower foes · XP +10%'],
+  ['Emerald',13,0x71ebb7,'One extra chest · max 6'],
+  ['Diamond',6,0xa7faff,'Shield +3 hits · extra Epic gear'],
+  ['Topaz',16,0xffbf56,'Sugar +25%'],
+  ['Amethyst',12,0xce99ff,'Extra guardian · 5 green fragments'],
+  ['Opal',5,0xffaddf,'Copy a random non-Opal gem'],
+  ['Pearl',8,0xfff3df,'Store 15% HP for healing'],
+  ['Onyx',4,0xada1c9,'No healing · loot +50%'],
+  ['Moonstone',2,0xe6ed89,'Spiral attack · extra Legend gear']
+].map(([name,weight,color,hint])=>({name,weight,color,hint}));
+const GRUDGE_MODS=[
+  ['Damage +4%','dmgMul',.04],['Boss damage +6%','bossDmg',.06],
+  ['XP +5%','xpMul',.05],['Pickup +12','pickup',12],
+  ['Armor +1','armor',1],['Crit chance +2%','critChance',.02],['Speed +6','baseSpeed',6]
+];
+const CRACK_JEWELS=[...GRUDGE_MODS,['Crit damage +20%','critMul',.2],['Range +10%','atkRangeMul',.1],['Heal 1 on kill','lifeOnKill',1]];
+function grudgeMod(k){return GRUDGE_MODS[RIFT_HUNTERS.findIndex(h=>h.k===k)];}
+function sideMod(p,mod,sign=1){
+  if(mod)p[mod[1]]=(p[mod[1]]??0)+sign*mod[2];
+}
+function weaveMark(uid,k,old){
+  const item=Save.gearItem(uid),w=sideWallet();
+  if(!item||Save.equippedGearItem(item.slot)!==item||item.grudge!==old||old===k||!grudgeMod(k)||!w.marks[k])return false;
+  item.grudge=k;w.marks[k]--;Save.save();return true;
+}
+function rollSeedGem(){
+  let roll=Math.random()*100;
+  return SEED_GEMS.find(g=>(roll-=g.weight)<0).name;
+}
+function seedSocket(i,name){
+  const w=sideWallet(),b=w.seedBoard;
+  if(!Number.isInteger(i)||i<0||i>=16)return false;
+  if(b[i]){w.gems[b[i]]++;b[i]=null;}
+  else if(SEED_GEMS.some(g=>g.name===name)&&w.gems[name]>0){w.gems[name]--;b[i]=name;}
+  else return false;
+  Save.save();return true;
+}
+function seedLayout(b,activate=false){
+  const filled=b.filter(Boolean),pool=filled.filter(n=>n!=='Opal'),count={};
+  for(let n of filled){
+    if(activate&&n==='Opal'&&pool.length)n=pool[Math.floor(Math.random()*pool.length)];
+    count[n]=(count[n]||0)+1;
+  }
+  let lines=0,same=0;
+  for(let i=0;i<4;i++)for(const row of [b.slice(i*4,i*4+4),[0,4,8,12].map(j=>b[j+i])]){
+    if(row.every(Boolean)){lines++;if(new Set(row).size===1)same++;}
+  }
+  return {count,filled:filled.length,lines,same,chests:Math.min(6,3+(count.Emerald||0)),
+    bonus:.1*lines+.2*same+.15*(count.Ruby||0)+.5*(count.Onyx||0)};
+}
+function jewelSlots(w){
+  return w.crackClear===true?1+(w.bruteKill===true?1+(w.keeperKill===true?1:0):0):0;
+}
 const SIDE_GATES=[
+  {k:'seed',em:'◆',name:'Seed',map:'Heart Seed',boss:'Seed Warden',theme:5,tint:0xffb7cd,rule:'roots',art:'g',cost:1},
   {k:'pantry',em:'❄',name:'Frost',map:'Cold Storage',boss:'Freezer King',theme:3,tint:0x7cfff5,rule:'shards',art:'b',cost:1},
   ...[1,2,3,4].map(t=>({k:'hunt'+t,em:'🌈',name:'Grudge',map:'Prism Court '+t,boss:'The Ringleader '+t,theme:6,tint:0xff9edd,rule:'lava',art:'r',cost:t,hunt:true}))
 ];
@@ -246,12 +302,19 @@ function sideWallet(){
   const w=d.sideGates;
   if(!w.marks||typeof w.marks!=='object'||Array.isArray(w.marks))w.marks={};
   for(const h of RIFT_HUNTERS)w.marks[h.k]=clean(w.marks[h.k]);
+  if(!w.gems||typeof w.gems!=='object'||Array.isArray(w.gems))w.gems={};
+  for(const g of SEED_GEMS)w.gems[g.name]=clean(w.gems[g.name]);
+  const board=Array.isArray(w.seedBoard)?w.seedBoard:[];
+  w.seedBoard=Array.from({length:16},(_,i)=>SEED_GEMS.some(g=>g.name===board[i])?board[i]:null);
   const f=clean(w.shards);w.keys=clean(w.keys)+Math.floor(f/50);w.shards=f%50;
   return w;
 }
 function sideGateCost(C,spend=false){
   const w=sideWallet();
-  if(C.hunt){
+  if(C.k==='seed'){
+    if(w.seedBoard.filter(Boolean).length<8)return false;
+    if(spend)w.seedBoard.fill(null);
+  }else if(C.hunt){
     if(!RIFT_HUNTERS.every(h=>w.marks[h.k]>=C.cost))return false;
     if(spend)for(const h of RIFT_HUNTERS)w.marks[h.k]-=C.cost;
   }else{
