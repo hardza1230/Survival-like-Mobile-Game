@@ -1,3 +1,6 @@
+# v8.3.142 — Pre-Phase 1 asset audit
+Base 0f6d159b. Android www 173.48 MiB excluding reviews. Keep the Pages build without --android. See ECRS.md and asset-review-8.3.142.csv for usage and scaling candidates. Verify both login button states, animations and News on device. Play download size is pending. Phase 1 has not started.
+
 # v8.3.141 — Side mission follow-up
 Base b2df34f2. Fixed failed-load cancellation and duplicate retry taps for Rift and Ember, showed both Story counters. No balance changes. npm run check passed all 356 commands. All 12 Chromium UI suites passed. Minified web payload 175.6 MB. Device QA pending for Back, Retry, and HUD on short screens.
 

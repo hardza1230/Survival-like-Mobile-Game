@@ -1,0 +1,281 @@
+Path,Bytes,Saved bytes,Usage,Group,Keys,Width,Height,Frame width,Frame height,Cells,Declared minimum,Resolution review
+assets/art/atlas89/ma89_star.webp,3350,0,review,ASSET_FX,ma89_star,96,48,48,48,2,2,
+assets/art/biomes/biome_fermented_floor.webp,126274,0,prefix,ASSET_IMAGES,biome_fermented_floor,1024,1024,,,,,review scale
+assets/art/biomes/biome_frosty_floor.webp,59084,0,prefix,ASSET_IMAGES,biome_frosty_floor,1024,1024,,,,,review scale
+assets/art/biomes/biome_sour_floor.webp,56982,0,prefix,ASSET_IMAGES,biome_sour_floor,1024,1024,,,,,review scale
+assets/art/biomes/biome_spicy_floor.webp,58504,0,literal,ASSET_IMAGES,biome_spicy_floor,1024,1024,,,,,review scale
+assets/art/biomes/biome_sweet_floor.webp,49206,0,prefix,ASSET_IMAGES,biome_sweet_floor,1024,1024,,,,,review scale
+assets/art/book/bk_cover_clean_plate.webp,58712,0,literal,ASSET_IMAGES,bk_cover_clean_plate,432,768,432,768,1,1,review scale
+assets/art/book/bk_cover_closed.webp,224794,0,literal,ASSET_IMAGES,bk_cover_closed,864,1536,864,1536,1,1,review scale
+assets/art/book/bk_cover_glow.webp,50730,0,literal,ASSET_IMAGES,bk_cover_glow,410,410,410,410,1,1,review scale
+assets/art/book/bk_cover_open.webp,99436,0,literal,ASSET_IMAGES,bk_cover_open,2160,768,432,768,5,5,review scale
+assets/art/book/bk_open_long.webp,296758,19432,literal,ASSET_IMAGES,bk_open_long,1728,2304,432,768,12,4,review scale
+assets/art/book/bk_page_riffle.webp,193018,44,literal,ASSET_IMAGES,bk_page_riffle,1728,1536,432,768,8,4,review scale
+assets/art/book/bk_page_shadow.webp,42110,90,literal,ASSET_IMAGES,bk_page_shadow,648,768,216,384,6,3,review scale
+assets/art/book/bk_page_turn.webp,119154,0,literal,ASSET_IMAGES,bk_page_turn,1296,1536,432,768,6,3,review scale
+assets/art/book/bk_spine.webp,32646,0,literal,ASSET_IMAGES,bk_spine,51,1536,51,1536,1,1,review scale
+assets/art/book/vfx_bk_burst.webp,55852,0,literal,ASSET_IMAGES,vfx_bk_burst,3072,512,512,512,6,6,review scale
+assets/art/boss-motion-phase5a/vfx813_b03_fire_cross.webp,72124,420,literal,ASSET_FX,vfx813_b03_fire_cross,2048,192,512,96,8,8,review scale
+assets/art/boss-motion-phase5b/vfx_c24_autumn_lane.webp,57450,0,literal,ASSET_FX,vfx_c24_autumn_lane,4096,192,1024,96,8,8,review scale
+assets/art/boss-motion-phase5b/vfx_c24_autumn_slash.webp,55608,196,literal,ASSET_FX,vfx_c24_autumn_slash,4096,384,1024,128,12,12,review scale
+assets/art/boss-motion-phase5b/vfx_c24_vine_fan.webp,171202,17766,literal,ASSET_FX,vfx_c24_vine_fan,2048,512,512,256,8,8,review scale
+assets/art/boss-motion-phase5b/vfx_c24_vine_slash.webp,198652,23756,literal,ASSET_FX,vfx_c24_vine_slash,2048,768,512,256,12,12,review scale
+assets/art/boss-motion-phase5c/vfx815_b13_prism_beam.webp,58434,0,literal,ASSET_FX,vfx815_b13_prism_beam,2048,128,512,64,8,8,review scale
+assets/art/boss-motion-phase5c/vfx815_b15_crown_sweep.webp,70994,644,literal,ASSET_FX,vfx815_b15_crown_sweep,2048,288,512,96,12,12,review scale
+assets/art/boss-motion-phase5c/vfx815_bpin_tongue.webp,69870,0,literal,ASSET_FX,vfx815_bpin_tongue,2048,384,512,128,12,12,review scale
+assets/art/boss_outline813/vfx813_b01_lane.webp,72552,1336,literal,ASSET_FX,vfx813_b01_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline813/vfx813_b02_lane.webp,66320,724,literal,ASSET_FX,vfx813_b02_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline813/vfx813_b03_lane.webp,60474,778,literal,ASSET_FX,vfx813_b03_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline813/vfx813_b04_lane.webp,52126,682,literal,ASSET_FX,vfx813_b04_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline813/vfx813_b05_crown_blade.webp,213158,0,literal,ASSET_FX,vfx813_b05_crown_blade,3072,256,512,256,6,6,review scale
+assets/art/boss_outline813/vfx813_b05_lane.webp,58294,0,literal,ASSET_FX,vfx813_b05_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline813/vfx813_body_sweep.webp,153668,0,literal,ASSET_FX,vfx813_body_sweep,2304,256,384,256,6,6,review scale
+assets/art/boss_outline814/vfx814_b06_lane.webp,56230,990,literal,ASSET_FX,vfx814_b06_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline814/vfx814_b07_lane.webp,59372,498,literal,ASSET_FX,vfx814_b07_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline814/vfx814_b08_dive_trail.webp,63580,1634,literal,ASSET_FX,vfx814_b08_dive_trail,3072,64,512,64,6,6,review scale
+assets/art/boss_outline814/vfx814_b08_lane.webp,68268,618,literal,ASSET_FX,vfx814_b08_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline814/vfx814_b09_lane.webp,64724,552,literal,ASSET_FX,vfx814_b09_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline814/vfx814_b10_lane.webp,52280,666,literal,ASSET_FX,vfx814_b10_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b11_lane.webp,53692,814,literal,ASSET_FX,vfx815_b11_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b11_scythe_cut.webp,276436,706,literal,ASSET_FX,vfx815_b11_scythe_cut,3072,256,512,256,6,6,review scale
+assets/art/boss_outline815/vfx815_b11_stampede_trail.webp,65032,1884,literal,ASSET_FX,vfx815_b11_stampede_trail,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b12_lane.webp,46606,0,literal,ASSET_FX,vfx815_b12_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b13_lane.webp,57576,0,literal,ASSET_FX,vfx815_b13_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b14_lane.webp,49440,700,literal,ASSET_FX,vfx815_b14_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_b15_lane.webp,50884,784,literal,ASSET_FX,vfx815_b15_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_outline815/vfx815_bpin_lane.webp,53846,0,literal,ASSET_FX,vfx815_bpin_lane,3072,64,512,64,6,6,review scale
+assets/art/boss_vfx/vfx_b01_lane.webp,92664,0,literal,ASSET_FX,vfx_b01_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b02_lane.webp,61432,374,literal,ASSET_FX,vfx_b02_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b03_fire_cross.webp,64324,0,literal,ASSET_FX,vfx_b03_fire_cross,512,384,512,96,4,4,review scale
+assets/art/boss_vfx/vfx_b03_lane.webp,66466,0,literal,ASSET_FX,vfx_b03_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b04_lane.webp,74504,0,literal,ASSET_FX,vfx_b04_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b05_crown_blade.webp,144346,12788,literal,ASSET_FX,vfx_b05_crown_blade,1536,512,512,256,6,6,review scale
+assets/art/boss_vfx/vfx_b05_lane.webp,57028,0,literal,ASSET_FX,vfx_b05_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b06_lane.webp,70112,0,literal,ASSET_FX,vfx_b06_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b07_lane.webp,63952,0,literal,ASSET_FX,vfx_b07_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b08_dive_trail.webp,66868,86,literal,ASSET_FX,vfx_b08_dive_trail,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b08_lane.webp,59534,182,literal,ASSET_FX,vfx_b08_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b09_lane.webp,69822,0,literal,ASSET_FX,vfx_b09_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b10_lane.webp,62554,0,literal,ASSET_FX,vfx_b10_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b11_lane.webp,58388,0,literal,ASSET_FX,vfx_b11_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b11_scythe_cut.webp,95474,19264,literal,ASSET_FX,vfx_b11_scythe_cut,1536,512,512,256,6,6,review scale
+assets/art/boss_vfx/vfx_b11_stampede_trail.webp,70636,0,literal,ASSET_FX,vfx_b11_stampede_trail,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b12_lane.webp,63282,0,literal,ASSET_FX,vfx_b12_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b13_lane.webp,42312,0,literal,ASSET_FX,vfx_b13_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b13_prism_beam.webp,39700,230,literal,ASSET_FX,vfx_b13_prism_beam,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b14_lane.webp,55502,0,literal,ASSET_FX,vfx_b14_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_b15_crown_sweep.webp,75228,0,literal,ASSET_FX,vfx_b15_crown_sweep,512,384,512,96,4,4,review scale
+assets/art/boss_vfx/vfx_b15_lane.webp,62390,0,literal,ASSET_FX,vfx_b15_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_body_sweep.webp,54396,0,literal,ASSET_FX,vfx_body_sweep,2304,256,384,256,6,6,review scale
+assets/art/boss_vfx/vfx_bpin_lane.webp,54232,0,literal,ASSET_FX,vfx_bpin_lane,512,256,512,64,4,4,review scale
+assets/art/boss_vfx/vfx_bpin_tongue.webp,54082,412,literal,ASSET_FX,vfx_bpin_tongue,512,512,512,128,4,4,review scale
+assets/art/bp_fx/vfx_impaler_charge.webp,113848,1018,review,ASSET_FX,bpx_mint_impcharge,1024,512,256,256,8,8,
+assets/art/c24_seasons/vfx_c24_metamorph.webp,276908,14684,literal,ASSET_FX,vfx_c24_metamorph,1536,768,384,384,8,8,review scale
+assets/art/c24_seasons/vfx_c24_time_break.webp,306332,1742,literal,ASSET_FX,vfx_c24_time_break,1536,768,384,384,8,8,review scale
+assets/art/chest/bz_chest_card.webp,8118,0,literal,ASSET_IMAGES,bz_chest_card,390,200,390,200,1,1,review scale
+assets/art/cosmetics/skin_banner69.webp,95804,0,literal,ASSET_IMAGES,skin_banner69,1024,512,,,,,review scale
+assets/art/delve_bosses/delve10_cage.webp,17478,0,review,ASSET_IMAGES,delve10_cage,256,256,,,,,
+assets/art/delve_bosses/delve10_keyring.webp,17840,0,review,ASSET_IMAGES,delve10_keyring,256,256,,,,,
+assets/art/dig/dig_shovel.webp,4160,0,review,ASSET_IMAGES,dig_shovel,128,128,,,,,
+assets/art/entry/city.webp,207302,0,indirect,direct,,941,1672,,,,,review scale
+assets/art/entry/foreground.webp,153316,0,indirect,direct,,941,1672,,,,,review scale
+assets/art/entry/kitchen_night.webp,78078,0,indirect,direct,,941,1672,,,,,review scale
+assets/art/entry/transition836.webp,76236,0,indirect,direct,,1448,1086,,,,,review scale
+assets/art/floors/floor_c21.webp,187276,0,literal,ASSET_IMAGES,floor_c21,1024,1024,,,,,review scale
+assets/art/floors/floor_c22.webp,136806,0,literal,ASSET_IMAGES,floor_c22,1024,1024,,,,,review scale
+assets/art/floors/floor_c23.webp,91286,0,literal,ASSET_IMAGES,floor_c23,1024,1024,,,,,review scale
+assets/art/floors/floor_c24.webp,102060,0,literal,ASSET_IMAGES,floor_c24,1024,1024,,,,,review scale
+assets/art/floors/floor_c25.webp,71678,0,literal,ASSET_IMAGES,floor_c25,1024,1024,,,,,review scale
+assets/art/floors/floor_c31.webp,78212,0,literal,ASSET_IMAGES,floor_c31,1024,1024,,,,,review scale
+assets/art/floors/floor_c32.webp,89402,0,literal,ASSET_IMAGES,floor_c32,1024,1024,,,,,review scale
+assets/art/floors/floor_c33.webp,102960,0,literal,ASSET_IMAGES,floor_c33,1024,1024,,,,,review scale
+assets/art/floors/floor_c34.webp,59650,0,literal,ASSET_IMAGES,floor_c34,1024,1024,,,,,review scale
+assets/art/floors/floor_c35.webp,92164,0,literal,ASSET_IMAGES,floor_c35,1024,1024,,,,,review scale
+assets/art/forge_ui/atlas.webp,77348,0,literal,ASSET_IMAGES,fg_ui_atlas,1448,1086,,,,,review scale
+assets/art/garden97/gd97_cards.webp,227768,0,literal,ASSET_IMAGES,gd97_cards,1536,768,384,256,12,4,review scale
+assets/art/hero-motion-phase3/bpx_mint_aim_line.webp,28154,0,literal,ASSET_FX,bpx_mint_aim_line,2048,64,512,32,8,8,review scale
+assets/art/hero-motion-phase3/bpx_momo_aim_cone.webp,74948,362,literal,ASSET_FX,bpx_momo_aim_cone,2048,512,512,256,8,8,review scale
+assets/art/hero-motion-phase3/bpx_momo_aim_line.webp,32880,0,literal,ASSET_FX,bpx_momo_aim_line,2048,64,512,32,8,8,review scale
+assets/art/hub_motion/hub_bg_far.webp,138870,0,literal,ASSET_IMAGES,hub_ui_background,941,1673,,,,,review scale
+assets/art/hud_ink820/hud_boss_plate.webp,8568,0,literal,ASSET_IMAGES,hud_boss_plate,737,59,737,59,1,1,review scale
+assets/art/hud_ink820/hud_mission_card.webp,8114,0,literal,ASSET_IMAGES,hud_mission_card,738,68,738,68,1,1,review scale
+assets/art/hud_ink820/hud_top_panel.webp,8602,0,literal,ASSET_IMAGES,hud_top_panel,739,56,739,56,1,1,review scale
+assets/art/icons/perk_ancientGuard.webp,7074,0,review,ASSET_IMAGES,perk_ancientGuard,128,128,,,,,
+assets/art/icons/perk_banish.webp,8836,0,review,ASSET_IMAGES,perk_banish,128,128,,,,,
+assets/art/icons/perk_boxLuck.webp,7968,0,review,ASSET_IMAGES,perk_boxLuck,128,128,,,,,
+assets/art/icons/perk_deepRoots.webp,9822,0,review,ASSET_IMAGES,perk_deepRoots,128,128,,,,,
+assets/art/icons/perk_echoDash.webp,8896,0,review,ASSET_IMAGES,perk_echoDash,128,128,,,,,
+assets/art/icons/perk_fortune.webp,7346,0,review,ASSET_IMAGES,perk_fortune,128,128,,,,,
+assets/art/icons/perk_greed.webp,8448,0,review,ASSET_IMAGES,perk_greed,128,128,,,,,
+assets/art/icons/perk_ironWill.webp,7438,0,review,ASSET_IMAGES,perk_ironWill,128,128,,,,,
+assets/art/icons/perk_might.webp,8738,0,review,ASSET_IMAGES,perk_might,128,128,,,,,
+assets/art/icons/perk_reroll.webp,7924,0,review,ASSET_IMAGES,perk_reroll,128,128,,,,,
+assets/art/icons/perk_revive.webp,8146,0,review,ASSET_IMAGES,perk_revive,128,128,,,,,
+assets/art/icons/perk_secondWeave.webp,6876,0,review,ASSET_IMAGES,perk_secondWeave,128,128,,,,,
+assets/art/icons/perk_sugarVein.webp,7826,0,review,ASSET_IMAGES,perk_sugarVein,128,128,,,,,
+assets/art/icons/perk_treasureSense.webp,8804,0,review,ASSET_IMAGES,perk_treasureSense,128,128,,,,,
+assets/art/icons/perk_vigor.webp,6932,0,review,ASSET_IMAGES,perk_vigor,128,128,,,,,
+assets/art/journal/jr_btn_primary.webp,51964,0,literal,ASSET_IMAGES,jr_btn_primary,750,300,750,100,3,1,review scale
+assets/art/journal/jr_forge_footer.webp,23534,0,literal,ASSET_IMAGES,jr_forge_footer,750,150,750,150,1,1,review scale
+assets/art/journal/jr_forge_summary.webp,11240,0,literal,ASSET_IMAGES,jr_forge_summary,750,150,750,150,1,1,review scale
+assets/art/journal/jr_header_plaque.webp,19226,0,literal,ASSET_IMAGES,jr_header_plaque,450,75,450,75,1,1,review scale
+assets/art/journal/jr_page_bg.webp,49804,0,literal,ASSET_IMAGES,jr_page_bg,540,960,540,960,1,1,review scale
+assets/art/journal/jr_panel.webp,8462,0,literal,ASSET_IMAGES,jr_panel,400,200,400,200,1,1,review scale
+assets/art/journal/jr_row.webp,27924,46,literal,ASSET_IMAGES,jr_row,750,180,750,60,3,1,review scale
+assets/art/journal/jr_warning_ribbon.webp,7160,0,literal,ASSET_IMAGES,jr_warning_ribbon,500,40,500,40,1,1,review scale
+assets/art/league72/gp_ingredients.webp,17408,0,review,ASSET_FX,gp_ingredients,384,96,96,96,4,4,
+assets/art/league72/gp_recipe_card.webp,8532,0,review,ASSET_FX,gp_recipe_card,384,112,384,112,1,1,review scale
+assets/art/league72/hm_hand_lord.webp,74966,0,literal,ASSET_FX,hm_hand_lord,2304,384,384,384,6,6,review scale
+assets/art/league72/hm_rim.webp,73884,0,literal,ASSET_FX,hm_rim,1024,1024,1024,1024,1,1,review scale
+assets/art/league73/gg_golem.webp,105400,0,literal,ASSET_FX,gg_golem,2304,384,384,384,6,6,review scale
+assets/art/league73/hs_warlord.webp,105842,0,literal,ASSET_FX,hs_warlord,2304,384,384,384,6,6,review scale
+assets/art/levelup/lvl_card_accent.webp,2702,0,literal,ASSET_IMAGES,lvl_card_accent,384,150,384,150,1,1,review scale
+assets/art/levelup/lvl_card_base.webp,3194,0,literal,ASSET_IMAGES,lvl_card_base,384,150,384,150,1,1,review scale
+assets/art/levelup/lvl_card_glow.webp,3702,0,literal,ASSET_IMAGES,lvl_card_glow,416,182,416,182,1,1,review scale
+assets/art/levelup/lvl_card_select.webp,5106,0,literal,ASSET_IMAGES,lvl_card_select,400,166,400,166,1,1,review scale
+assets/art/levelup/lvl_held_bar.webp,1338,0,literal,ASSET_IMAGES,lvl_held_bar,800,44,800,44,1,1,review scale
+assets/art/levelup/lvl_title_banner_sheet.webp,14442,0,literal,ASSET_IMAGES,lvl_title_banner_sheet,500,240,500,48,5,1,review scale
+assets/art/levelup/lvl_tpl_fx_mutation.webp,31340,0,literal,ASSET_IMAGES,lvl_tpl_fx_mutation,2304,150,384,150,6,6,review scale
+assets/art/levelup/lvl_tpl_fx_relic.webp,35700,0,literal,ASSET_IMAGES,lvl_tpl_fx_relic,2304,150,384,150,6,6,review scale
+assets/art/levelup/lvl_tpl_fx_unique.webp,27082,46,literal,ASSET_IMAGES,lvl_tpl_fx_unique,2304,150,384,150,6,6,review scale
+assets/art/levelup/lvl_tpl_mutation.webp,15728,0,literal,ASSET_IMAGES,lvl_tpl_mutation,384,150,384,150,1,1,review scale
+assets/art/levelup/lvl_tpl_normal.webp,7976,0,literal,ASSET_IMAGES,lvl_tpl_normal,384,150,384,150,1,1,review scale
+assets/art/levelup/lvl_tpl_relic.webp,10394,0,literal,ASSET_IMAGES,lvl_tpl_relic,384,150,384,150,1,1,review scale
+assets/art/levelup/lvl_tpl_unique.webp,5618,0,literal,ASSET_IMAGES,lvl_tpl_unique,384,150,384,150,1,1,review scale
+assets/art/levelup/vfx_lvl_confirm.webp,249360,2038,literal,ASSET_FX,vfx_lvl_confirm,1536,512,512,256,6,6,review scale
+assets/art/levelup/vfx_lvl_open.webp,361824,1926,literal,ASSET_FX,vfx_lvl_open,1536,768,384,384,8,8,review scale
+assets/art/levelup/vfx_lvl_special_confirm.webp,229904,2064,literal,ASSET_FX,vfx_lvl_special_confirm,2048,512,512,256,8,8,review scale
+assets/art/lobby/lb_nav_bg.webp,1766,0,literal,ASSET_IMAGES,lb_nav_bg,540,75,540,75,1,1,review scale
+assets/art/login30/l30_button.webp,7606,0,literal,ASSET_IMAGES,l30_button,480,184,480,92,2,2,review scale
+assets/art/login30/l30_header.webp,16584,0,literal,ASSET_IMAGES,l30_header,600,150,600,150,1,1,review scale
+assets/art/login30/l30_panel.webp,16588,0,literal,ASSET_IMAGES,l30_panel,672,848,672,848,1,1,review scale
+assets/art/menu-motion-phase6/vfx_lvl_card_in.webp,75170,0,literal,ASSET_FX,vfx_lvl_card_in,2048,400,512,200,8,8,review scale
+assets/art/menu74/currency_honey_drop.webp,8948,0,review,ASSET_IMAGES,currency_honey_drop,256,256,,,,,
+assets/art/menu74/ic_hunger_splinter.webp,8038,0,review,ASSET_IMAGES,ic_hunger_splinter,256,256,,,,,
+assets/art/menu74/ic_hunger_stone.webp,12844,0,review,ASSET_IMAGES,ic_hunger_stone,256,256,,,,,
+assets/art/menu_buttons/hub_btn_more.webp,18276,0,review,ASSET_IMAGES,hub_btn_more,256,256,,,,,
+assets/art/menu_orders/rb_page.webp,9434,0,literal,ASSET_IMAGES,rb_page,360,640,360,640,1,1,review scale
+assets/art/menu_screens/screen_difficulty.webp,65518,0,review,ASSET_IMAGES,screen_difficulty,768,1366,,,,,
+assets/art/menu_screens/screen_endgame.webp,66770,0,review,ASSET_IMAGES,screen_endgame,768,1366,,,,,
+assets/art/menu_screens/screen_equipment.webp,66268,0,review,ASSET_IMAGES,screen_equipment,768,1366,,,,,
+assets/art/menu_screens/screen_recipes.webp,70222,0,review,ASSET_IMAGES,screen_recipes,768,1366,,,,,
+assets/art/menu_screens/screen_stats.webp,68550,0,review,ASSET_IMAGES,screen_stats,768,1366,,,,,
+assets/art/menu_screens/screen_talents.webp,69760,0,review,ASSET_IMAGES,screen_talents,768,1366,,,,,
+assets/art/menu_screens/screen_zonemods.webp,71680,0,review,ASSET_IMAGES,screen_zonemods,768,1366,,,,,
+assets/art/mission-motion2c/hh85_beam.webp,19838,212,literal,ASSET_FX,hh85_beam,1024,256,512,64,8,8,review scale
+assets/art/missions71/msn71_overcharge_pad.webp,29130,0,review,ASSET_FX,msn71_overcharge_pad,1152,192,192,192,6,6,
+assets/art/mobile_ui_789/gear_card_gear.webp,22190,0,review,ASSET_IMAGES,mui_gear_card_gear,384,267,,,,,
+assets/art/mobile_ui_789/pw_hero_equipment.webp,14142,0,review,ASSET_IMAGES,pw_hero_equipment,384,192,,,,,
+assets/art/motion77/gg_golem_attack.webp,141830,0,prefix,ASSET_FX,gg_golem_attack,2304,384,384,384,6,6,review scale
+assets/art/motion77/gg_golem_death.webp,158896,0,prefix,ASSET_FX,gg_golem_death,3072,384,384,384,8,8,review scale
+assets/art/motion77/hm_hand_lord_attack.webp,105558,0,prefix,ASSET_FX,hm_hand_lord_attack,2304,384,384,384,6,6,review scale
+assets/art/motion77/hm_hand_lord_death.webp,129842,0,prefix,ASSET_FX,hm_hand_lord_death,3072,384,384,384,8,8,review scale
+assets/art/motion77/hs_warlord_attack.webp,133782,0,prefix,ASSET_FX,hs_warlord_attack,2304,384,384,384,6,6,review scale
+assets/art/motion77/hs_warlord_death.webp,187360,816,prefix,ASSET_FX,hs_warlord_death,3072,384,384,384,8,8,review scale
+assets/art/objectives/objective_autumn.webp,1478,0,review,ASSET_IMAGES,objective_autumn,64,64,,,,,
+assets/art/objectives/objective_spring.webp,1354,0,review,ASSET_IMAGES,objective_spring,64,64,,,,,
+assets/art/objectives/objective_summer.webp,1894,0,review,ASSET_IMAGES,objective_summer,64,64,,,,,
+assets/art/objectives/objective_winter.webp,2080,0,review,ASSET_IMAGES,objective_winter,64,64,,,,,
+assets/art/pause/pause_btn_quit.webp,13418,0,literal,ASSET_IMAGES,pause_btn_quit,410,200,410,100,2,1,review scale
+assets/art/pause/pause_btn_resume.webp,27924,94,literal,ASSET_IMAGES,pause_btn_resume,850,260,850,130,2,1,review scale
+assets/art/pause/pause_btn_settings.webp,12870,0,literal,ASSET_IMAGES,pause_btn_settings,410,200,410,100,2,1,review scale
+assets/art/pause/pause_crest.webp,24030,46,literal,ASSET_IMAGES,pause_crest,500,180,500,180,1,1,review scale
+assets/art/pause/pause_detail_strip.webp,3262,0,literal,ASSET_IMAGES,pause_detail_strip,800,32,800,32,1,1,review scale
+assets/art/pause/pause_panel.webp,7502,0,literal,ASSET_IMAGES,pause_panel,440,150,440,150,1,1,review scale
+assets/art/pause/pause_relic_row.webp,5674,0,literal,ASSET_IMAGES,pause_relic_row,800,110,800,110,1,1,review scale
+assets/art/pause/pause_stat_bar.webp,5768,0,literal,ASSET_IMAGES,pause_stat_bar,850,64,850,64,1,1,review scale
+assets/art/pause/pause_title_divider.webp,1990,0,literal,ASSET_IMAGES,pause_title_divider,400,20,400,20,1,1,review scale
+assets/art/results79/sc79_header_plate.webp,10824,0,literal,ASSET_IMAGES,sc79_header_plate,512,192,512,192,1,1,review scale
+assets/art/rewards/prize_scroll.webp,17312,0,review,ASSET_IMAGES,prize_scroll,256,256,,,,,
+assets/art/rewards/prize_shovel.webp,11676,0,review,ASSET_IMAGES,prize_shovel,256,256,,,,,
+assets/art/rewards/prize_wheel_bg_v2.webp,52592,0,literal,ASSET_IMAGES,prize_wheel_bg,940,1672,,,,,review scale
+assets/art/stage_clear/sc44_background.webp,77802,0,literal,ASSET_IMAGES,sc44_background,1024,1536,,,,,review scale
+assets/art/stage_clear/sc44_frame.webp,26624,154,literal,ASSET_IMAGES,sc44_frame,1008,441,,,,,review scale
+assets/art/story/boss61/vfx_cs61_flavor_return.webp,148332,0,literal,ASSET_FX,vfx_cs61_flavor_return,2048,512,256,512,8,8,review scale
+assets/art/story/cs_fx_crack.webp,57730,0,literal,ASSET_FX,cs_fx_crack,2700,300,540,300,5,5,review scale
+assets/art/story/cs_fx_curse_smoke.webp,147256,18,literal,ASSET_FX,cs_fx_curse_smoke,2304,384,384,384,6,6,review scale
+assets/art/story/cs_fx_flavor_ribbon.webp,20866,0,literal,ASSET_FX,cs_fx_flavor_ribbon,3072,128,512,128,6,6,review scale
+assets/art/story/cs_fx_frost_shatter.webp,138356,552,literal,ASSET_FX,cs_fx_frost_shatter,2304,384,384,384,6,6,review scale
+assets/art/story/cs_fx_transform.webp,68222,0,literal,ASSET_FX,cs_fx_transform,3072,384,384,384,8,8,review scale
+assets/art/story/cs_pup_grandma_human.webp,27924,0,review,ASSET_IMAGES,cs_pup_grandma_human,252,445,,,,,
+assets/art/story/cs_pup_grandma_mochi.webp,20236,0,review,ASSET_IMAGES,cs_pup_grandma_mochi,277,325,,,,,
+assets/art/story/cs_pup_ruby_cry_happy.webp,29330,0,review,ASSET_IMAGES,cs_pup_ruby_cry_happy,445,390,,,,,
+assets/art/story/cs_s01_far_shaft.webp,52942,0,literal,ASSET_IMAGES,cs_s01_far_shaft,621,1920,,,,,review scale
+assets/art/story/cs_s06_far_entrance.webp,43408,0,review,ASSET_IMAGES,cs_s06_far_entrance,621,960,,,,,
+assets/art/story/cs_s07_far_canopy.webp,63950,0,review,ASSET_IMAGES,cs_s07_far_canopy,621,960,,,,,
+assets/art/story/cs_s08_far_hive.webp,44862,0,review,ASSET_IMAGES,cs_s08_far_hive,621,960,,,,,
+assets/art/story/cs_s09_far_ash.webp,46340,0,review,ASSET_IMAGES,cs_s09_far_ash,621,960,,,,,
+assets/art/story/cs_s17_chr_team_back.webp,109046,0,literal,ASSET_IMAGES,cs_s17_chr_team_back,863,417,,,,,review scale
+assets/art/support100/so100_beacon.webp,130840,30134,literal,ASSET_FX,so100_beacon,960,768,192,384,10,10,review scale
+assets/art/support100/sup100_beam_sesame.webp,78694,0,literal,ASSET_FX,sup100_beam_sesame,512,512,512,64,8,8,review scale
+assets/art/support100/sup100_beam_taro.webp,69750,366,review,ASSET_FX,sup100_beam_taro,512,512,512,64,8,8,review scale
+assets/art/support100/sup100_wave_cocoa.webp,94182,13798,review,ASSET_FX,sup100_wave_cocoa,1536,768,384,384,8,8,review scale
+assets/art/support100/sup100_wave_mint.webp,192362,30870,review,ASSET_FX,sup100_wave_mint,1536,768,384,384,8,8,review scale
+assets/art/taro_sentry/vfx_taro_ball_lightning.webp,117494,1386,review,ASSET_FX,bpx_taro_ball,768,512,256,256,6,6,
+assets/art/taro_sentry/vfx_taro_tesla_link.webp,54230,300,literal,ASSET_FX,bpx_taro_tesla,512,256,512,64,4,4,review scale
+assets/art/taro_unique/vfx_taro_arc_bolt.webp,49066,0,literal,ASSET_FX,bpx_taro_arc_bolt,512,256,512,64,4,4,review scale
+assets/art/taro_unique/vfx_taro_arc_loop.webp,84420,0,literal,ASSET_FX,bpx_taro_arc_loop,512,384,512,96,4,4,review scale
+assets/art/taro_unique/vfx_taro_plasma_ring.webp,141466,19816,literal,ASSET_FX,bpx_taro_plasma_ring,768,768,384,384,4,4,review scale
+assets/art/temple/special_cores_sheet.webp,53164,0,literal,ASSET_IMAGES,temple_special_cores,870,290,,,,,review scale
+assets/art/temple/ui/perk_ancient_banner.webp,4358,0,literal,ASSET_IMAGES,perk_ancient_banner,550,40,550,40,1,1,review scale
+assets/art/temple/ui/perk_reset_btn.webp,9248,0,literal,ASSET_IMAGES,perk_reset_btn,500,140,500,70,2,1,review scale
+assets/art/temple/ui/perk_special_banner.webp,10862,0,literal,ASSET_IMAGES,perk_special_banner,920,80,920,80,1,1,review scale
+assets/art/temple/ui/perk_tier_banner.webp,4140,0,literal,ASSET_IMAGES,perk_tier_banner,440,45,440,45,1,1,review scale
+assets/art/temple/ui/perk_tier_line.webp,2526,0,literal,ASSET_IMAGES,perk_tier_line,600,12,600,12,1,1,review scale
+assets/art/temple/ui/screen_temple_perks.webp,89868,0,literal,ASSET_IMAGES,screen_temple_perks,720,1280,720,1280,1,1,review scale
+assets/art/temple/ui/screen_temple_weave.webp,82138,0,literal,ASSET_IMAGES,screen_temple_weave,720,1280,720,1280,1,1,review scale
+assets/art/temple/ui/temple_altar_trio.webp,55944,268,literal,ASSET_IMAGES,temple_altar_trio,600,360,600,360,1,1,review scale
+assets/art/temple/ui/temple_core_card_max.webp,18354,0,literal,ASSET_IMAGES,temple_core_card_max,880,200,880,200,1,1,review scale
+assets/art/temple/ui/temple_core_card_sheet.webp,54402,0,literal,ASSET_IMAGES,temple_core_card_sheet,880,600,880,200,3,1,review scale
+assets/art/temple/ui/temple_power_bar.webp,5428,0,literal,ASSET_IMAGES,temple_power_bar,700,40,700,40,1,1,review scale
+assets/art/temple/ui/temple_power_fill.webp,3778,0,literal,ASSET_IMAGES,temple_power_fill,600,40,600,20,2,1,review scale
+assets/art/temple/ui/temple_rank_ribbon.webp,6416,0,literal,ASSET_IMAGES,temple_rank_ribbon,600,55,600,55,1,1,review scale
+assets/art/temple/ui/temple_title_frame.webp,20696,0,literal,ASSET_IMAGES,temple_title_frame,700,100,700,100,1,1,review scale
+assets/art/temple/ui/temple_weave_btn_sheet.webp,16114,0,literal,ASSET_IMAGES,temple_weave_btn_sheet,500,220,500,110,2,1,review scale
+assets/art/tutorial/tut_card_frame.webp,15786,0,literal,ASSET_IMAGES,tut_card_frame,390,300,390,300,1,1,review scale
+assets/art/ui/painted_nav_button.webp,18712,0,literal,ASSET_IMAGES,painted_nav_button,869,290,,,,,review scale
+assets/bg4.webp,62806,0,review,ASSET_IMAGES,bg4,768,768,,,,,
+assets/bg5.webp,42308,0,review,ASSET_IMAGES,bg5,768,768,,,,,
+assets/bg6.webp,147732,0,literal,ASSET_IMAGES,bg6,1024,1024,,,,,review scale
+assets/characters/cheese_sheet.webp,37380,0,review,ASSET_SHEETS,minion_cheese,512,256,128,128,8,4,
+assets/fx_donut.webp,5072,0,review,ASSET_IMAGES,fx_donut,96,96,,,,,
+assets/fx_donutimpact_sheet.webp,24032,0,review,ASSET_FX,fx_donutimpact,286,736,286,92,8,8,
+assets/fx_ult_vortex.webp,11472,0,review,ASSET_IMAGES,fx_ult_vortex,256,256,,,,,
+assets/generated/bg1_sour_ant_nest.webp,90372,0,literal,ASSET_IMAGES,bg1,1024,1024,,,,,review scale
+assets/generated/bg2_rotting_drain.jpg,302195,0,literal,ASSET_IMAGES,bg2,1024,1024,,,,,review scale
+assets/ic_aura.webp,3090,0,review,ASSET_IMAGES,ic_aura,128,128,,,,,
+assets/ic_echo_step.webp,5216,0,review,ASSET_IMAGES,ic_echo_step,128,128,,,,,
+assets/ic_flavor_core.webp,7070,0,review,ASSET_IMAGES,ic_flavor_core,128,128,,,,,
+assets/ic_fork.webp,2344,0,review,ASSET_IMAGES,ic_fork,128,128,,,,,
+assets/ic_memory_thread.webp,8822,0,review,ASSET_IMAGES,ic_memory_thread,128,128,,,,,
+assets/ic_meteor.webp,3454,0,review,ASSET_IMAGES,ic_meteor,128,128,,,,,
+assets/ic_regen.webp,3740,0,review,ASSET_IMAGES,ic_regen,128,128,,,,,
+assets/ic_returning_taste.webp,7412,0,review,ASSET_IMAGES,ic_returning_taste,128,128,,,,,
+assets/ic_wave.webp,5088,0,review,ASSET_IMAGES,ic_wave,128,128,,,,,
+assets/mb5.webp,5518,0,review,ASSET_IMAGES,mb5,140,140,,,,,
+assets/story/epilogues/epilogue_s1.webp,60836,0,review,ASSET_IMAGES,epilogue_s1,768,432,,,,,
+assets/story/epilogues/epilogue_s10.webp,50838,0,review,ASSET_IMAGES,epilogue_s10,768,432,,,,,
+assets/story/epilogues/epilogue_s11.webp,60884,0,review,ASSET_IMAGES,epilogue_s11,768,432,,,,,
+assets/story/epilogues/epilogue_s12.webp,67522,0,review,ASSET_IMAGES,epilogue_s12,768,432,,,,,
+assets/story/epilogues/epilogue_s13.webp,84152,0,review,ASSET_IMAGES,epilogue_s13,768,432,,,,,
+assets/story/epilogues/epilogue_s14.webp,54810,0,review,ASSET_IMAGES,epilogue_s14,768,432,,,,,
+assets/story/epilogues/epilogue_s15.webp,60476,0,review,ASSET_IMAGES,epilogue_s15,768,432,,,,,
+assets/story/epilogues/epilogue_s2.webp,49900,0,review,ASSET_IMAGES,epilogue_s2,768,432,,,,,
+assets/story/epilogues/epilogue_s3.webp,51600,0,review,ASSET_IMAGES,epilogue_s3,768,432,,,,,
+assets/story/epilogues/epilogue_s4.webp,53592,0,review,ASSET_IMAGES,epilogue_s4,768,432,,,,,
+assets/story/epilogues/epilogue_s5.webp,55870,0,review,ASSET_IMAGES,epilogue_s5,768,432,,,,,
+assets/story/epilogues/epilogue_s6.webp,52674,0,review,ASSET_IMAGES,epilogue_s6,768,432,,,,,
+assets/story/epilogues/epilogue_s7.webp,56028,0,review,ASSET_IMAGES,epilogue_s7,768,432,,,,,
+assets/story/epilogues/epilogue_s8.webp,64466,0,review,ASSET_IMAGES,epilogue_s8,768,432,,,,,
+assets/story/epilogues/epilogue_s9.webp,62732,0,review,ASSET_IMAGES,epilogue_s9,768,432,,,,,
+assets/story/final_hunger.webp,122186,0,literal,ASSET_IMAGES,story_final_hunger,1152,768,,,,,review scale
+assets/ui/chapter2_cover.webp,113486,0,literal,ASSET_IMAGES,chapter2_cover,1152,768,,,,,review scale
+assets/ui/craft_bench_bg.webp,64808,0,literal,ASSET_IMAGES,craft_bench_bg,900,1600,,,,,review scale
+assets/ui/menu_hub_v3.webp,203084,0,literal,ASSET_IMAGES,menu_hub_v3,1080,2400,,,,,review scale
+assets/ui/temple/special_core_card.webp,56224,0,review,ASSET_IMAGES,temple_core_card,1086,362,,,,,review scale
+assets/ui/ui_card_attack.webp,18978,0,review,ASSET_IMAGES,ui_card_attack,224,400,,,,,
+assets/ui/ui_card_awakened.webp,20048,0,review,ASSET_IMAGES,ui_card_awakened,224,400,,,,,
+assets/ui/ui_card_passive.webp,19546,0,review,ASSET_IMAGES,ui_card_passive,224,400,,,,,
+assets/ui/ui_card_power.webp,17984,0,review,ASSET_IMAGES,ui_card_power,224,400,,,,,
+assets/vfx/berry_blast_sheet.webp,117936,0,literal,ASSET_FX,vfx_berry_blast,3072,256,384,256,8,8,review scale
+assets/vfx/glacier_bloom_sheet.webp,243608,90,literal,ASSET_FX,vfx_glacier_bloom,3072,384,384,384,8,8,review scale

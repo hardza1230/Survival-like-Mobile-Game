@@ -50,10 +50,12 @@ jobs:
         run: npm install
 
       - name: Assemble web assets (www/)
-        run: npm run build:www
+        run: npm run build:www -- --android
 
       - name: Drop dev review pages from the app (~34 MB, CI checks only)
-        run: rm -f www/*-review.html www/*-review.js
+        run: |
+          rm -f www/*-review.html www/*-review.js
+          node scripts/check-app-size.mjs
 
       - name: Add Android platform
         run: npx cap add android
@@ -135,10 +137,12 @@ jobs:
         run: node scripts/set-store-test-app.mjs
 
       - name: Assemble web assets (www/)
-        run: npm run build:www
+        run: npm run build:www -- --android
 
       - name: Drop dev review pages from the app (~34 MB, CI checks only)
-        run: rm -f www/*-review.html www/*-review.js
+        run: |
+          rm -f www/*-review.html www/*-review.js
+          node scripts/check-app-size.mjs
 
       - name: Add Android platform
         run: npx cap add android

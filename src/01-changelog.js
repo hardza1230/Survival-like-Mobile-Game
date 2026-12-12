@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.142',date:'2026-12-12',title:'Smaller game download',items:['Updated the art packaging without changing sprite detail or animation timing.','The Android package now keeps a single copy of the in-game update history.']},
   {v:'8.3.141',date:'2026-12-11',title:'Hunger Rift and Ember Chambers',items:['Back out of a failed load without carrying your Rift into the next Delve.','Track Ember and Rift fragments separately during Story breaches.']},
   {v:'8.3.140',date:'2026-12-11',title:'Herald and Ember Chambers',items:['Watch the marked foes and charge warnings in Hunger Herald.','Collect red fragments in Story breaches and face Cinder Maw in Ember Chambers.','Practice the fight for free in Delve.']},
   {v:'8.3.139',date:'2026-12-10',title:'Training, Support journey and Talent lesson fixes',items:['First training cards stay readable after the screen size changes','First item points to C1-2 and the first Support hero','Talent lesson scrolls Upgrade into view and never blocks the menu','Frozen Pantry jar opens when it runs alongside a combat wave']},

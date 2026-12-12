@@ -11,6 +11,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const www = join(root, 'www');
 mkdirSync(www, { recursive: true });
 
+// The native app reads only version here. The web download page also needs the full history.
+const android = process.argv.includes('--android');
 const ver = Date.now();
 
 // phaser: คัดลอกตรง ๆ
@@ -29,12 +31,13 @@ try {
   const clM  = gjs.match(/const\s+CHANGELOG\s*=\s*(\[[\s\S]*?\]);/);
   const version = verM ? verM[1] : '0.0.0';
   const changelog = clM ? (new Function('return ' + clM[1]))() : [];
-  writeFileSync(join(www, 'version.json'), JSON.stringify({ version, changelog }, null, 1));
+  writeFileSync(join(www, 'version.json'), android ? JSON.stringify({ version }) : JSON.stringify({ version, changelog }, null, 1));
   console.log('version.json built: v' + version + ' (' + changelog.length + ' entries)');
 } catch (e) { console.warn('version.json skipped:', e.message); }
 
 // download.html: หน้าแลนดิ้งดาวน์โหลด (โหลด version.json ไปแสดง)
-if (existsSync(join(root, 'download.html'))) {
+if (android) rmSync(join(www,'download.html'), {force:true});
+else if (existsSync(join(root, 'download.html'))) {
   copyFileSync(join(root, 'download.html'), join(www, 'download.html'));
   console.log('copied download.html');
 }
@@ -76,8 +79,19 @@ const NOT_SHIPPED=[...(/const LH_USE_SHEETS\s*=\s*false/.test(gjs)?[/^assets\/ar
 const uniqueAssets = [...new Set([...assetRefs,...cssRefs,loaderCssPath])].filter(rel=>!NOT_SHIPPED.some(re=>re.test(rel))).sort();
 const assetHashes=Object.fromEntries(uniqueAssets.map(rel=>[rel,createHash('sha256').update(readFileSync(join(root,rel))).digest('hex').slice(0,12)]));
 const assetSizes=Object.fromEntries(uniqueAssets.map(rel=>[rel,statSync(join(root,rel)).size]));
-gjs=gjs.replace('let ASSET_FILE_SIZES = null;', 'let ASSET_FILE_SIZES = '+JSON.stringify(assetSizes)+';');
-gjs=gjs.replace('let ASSET_FILE_VERSIONS = null;', 'let ASSET_FILE_VERSIONS = '+JSON.stringify(assetHashes)+';');
+// Store each path once. Keep the two runtime maps for LoadMeter, verUrl and SW cache pruning.
+const rows = uniqueAssets.map(file => [file,assetHashes[file],assetSizes[file]]);
+const init = `let ASSET_FILE_VERSIONS = {}, ASSET_FILE_SIZES = {};
+{
+  for (const [file,hash,size] of ${JSON.stringify(rows)}) {
+    ASSET_FILE_VERSIONS[file] = hash;
+    ASSET_FILE_SIZES[file] = size;
+  }
+}`;
+const versionsMarker = 'let ASSET_FILE_VERSIONS = null;';
+const sizesMarker = 'let ASSET_FILE_SIZES = null;';
+if (!gjs.includes(versionsMarker) || !gjs.includes(sizesMarker)) throw Error('Missing runtime asset map declarations');
+gjs = gjs.replace(versionsMarker, () => init).replace(sizesMarker, '');
 // v7.9.14 เจ้าของ: บีบ game.js (esbuild minify, ชื่อ global คงเดิม) ให้โหลด/parse เร็วขึ้น · หาไม่เจอ = ส่งตัวเต็มตามเดิม
 {
   const ver = (gjs.match(/const GAME_VERSION = '([^']+)'/) || [])[1];

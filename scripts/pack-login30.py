@@ -12,6 +12,6 @@ for r in rows:
     if black:im=im.convert('RGB')
     dest=OUT/(r['key']+'.webp');im.save(dest,'WEBP',quality=88,method=6);n=dest.stat().st_size;total+=n
     ns=list(r['nineSlice']) if r.get('nineSlice') else None
-    art[r['key']]=[fw,fh,r['frameCount'],ns,r['columns'],bool(r.get('loop')),'ADD' if black else 'NORMAL']
+    art[r['key']]=[fw,fh,r['columns'],ns,r['frameCount'],bool(r.get('loop')),'ADD' if black else 'NORMAL']
     print(f"{r['key']:18} {im.width}x{im.height} {n:>7} B  decoded {im.width*im.height*4/1048576:.2f} MiB")
 print('total',total,'bytes');print(json.dumps(art,separators=(',',':')))

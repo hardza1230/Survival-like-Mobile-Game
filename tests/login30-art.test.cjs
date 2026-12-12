@@ -2,6 +2,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
 // v8.1.43 order 65: 30-day Daily Login art — sources verified, packed WebP present, keys menu-lazy, old order-51 art kept as fallback
 const src=fs.readFileSync('game.js','utf8'),M=JSON.parse(fs.readFileSync('assets/incoming/login30/MANIFEST.json','utf8')).assets;
 assert.equal(M.length,11);
+const rows=JSON.parse(src.match(/Object.assign\(MENU_ORDER_ART,(\{"l30_panel".*?\})\);/)[1]);
+for(const r of M){
+  const [width,height,cols,,count]=rows[r.key];
+  assert.deepEqual([width,height,cols,count],[r.frameWidth,r.frameHeight,r.columns,r.frameCount],r.key);
+  assert(cols*width<=r.width && Math.ceil(count/cols)*height<=r.height,r.key+' cell bounds');
+}
 for(const r of M){const b=fs.readFileSync('assets/incoming/login30/'+r.file);assert.equal(b.length,r.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),r.sha256);
   const w=fs.readFileSync('assets/art/login30/'+r.key+'.webp');assert.equal(w.toString('ascii',0,4),'RIFF');assert.equal(w.toString('ascii',8,12),'WEBP');
   assert(src.includes(`${r.key}:'assets/art/login30/${r.key}.webp'`),r.key+' url literal');assert(new RegExp('"'+r.key+'":\\[').test(src),r.key+' frame data');}
