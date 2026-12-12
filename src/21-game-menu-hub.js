@@ -1684,7 +1684,7 @@
       T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
       T(x,y+337,old?'Replace '+grudgeMod(old)?.[0]+' permanently':'One permanent enchant per item',12,'#ffc3ad');
       cell(x,y+383,w,48,ready?'Spend 1 '+h.name+' · '+grudgeMod(h.k)[0]:!item?'Choose gear':old===h.k?'Already applied':'Need a '+h.name+' mark',ready,()=>{
-        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
+        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.sideCFx?.('side_c_enchant',x,y+329,84,true);this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
       });
       return;
     }
@@ -1698,7 +1698,7 @@
     wallet.seedBoard.forEach((n,i)=>{
       const g=SEED_GEMS.find(a=>a.name===n);
       const X=x+(i%4-1.5)*w/4,Y=y+196+Math.floor(i/4)*40;
-      const tap=()=>{if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');};
+      const tap=()=>{if(seedSocket(i,gem.name)){this.buildGate();if(!n)this.sideCFx?.('side_c_socket',X,Y,42,true);}else this.menuToast('No '+gem.name+' left');};
       if(board){
         if(g)icon(SEED_GEMS.indexOf(g),X,Y,30);
         this._zone(X-w/8,Y-20,w/4,40,tap);
@@ -1739,7 +1739,7 @@
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
     this.menu.setVisible(true);
   }
-  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
+  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board','side_c_socket');if(this._seedPage==='gear')keys.push('side_c_enchant');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
   startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(C.cost?sideGateCost(C):hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }

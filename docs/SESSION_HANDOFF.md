@@ -1,3 +1,6 @@
+# v8.3.148 — Side Mission Art Pack C
+Base 9291b3fc. Source 03–05, 11, 21, 23–24. Rebuild with node scripts/pack-side-c.cjs and sharp 0.35.5. Preview in docs/art_orders/side_c_preview.webp. Tests in hunger-rift111-art and grandma-card. 356 checks and 12 browser suites passed. Android www 174.483 MiB. Phaser WebGL and Canvas checked 56 frames, plate popup, aisle boundaries and cleanup. Phone QA in STATUS.md remains open.
+
 # v8.3.147 — Side Mission Art Pack B
 Base 40bc679c. Regenerate assets/art/side_b with scripts/pack-side-b.cjs using sharp 0.35.5. Preview in docs/art_orders/side_b_preview.webp. Source 04–05, 11, 23–24. Regression coverage in hunger-rift111-art.test.cjs. 356 checks and 12 browser suites passed. Android www 174.2155 MiB. Phaser Canvas checked all 152 packed frames, overlay cleanup, gate poses and body geometry. Verify cold loads and FPS on Android. Pack C covers environments and VFX.
 

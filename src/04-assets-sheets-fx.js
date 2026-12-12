@@ -147,6 +147,12 @@ const ASSET_SHEETS = {
   boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_g:{url:'assets/art/hunger_rift111/boss_hr_g.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   // 0–9 gems, 10 raw, 11–12 frost, 13–19 marks, 20 enchant, 21–26 jewels, 27 socket, 28–33 flavors, 34–35 Herald/Vault
+  side_c_purify:{url:'assets/art/side_c/sc_purify.webp',frame:192,count:12,fps:15},
+  side_c_socket:{url:'assets/art/side_c/sc_socket.webp',frame:80,count:8,fps:20},
+  side_c_soul:{url:'assets/art/side_c/sc_soul.webp',frame:64,count:6,fps:13,loop:true},
+  side_c_portal:{url:'assets/art/side_c/sc_portal.webp',frame:192,count:12,fps:12,loop:true},
+  side_c_aura:{url:'assets/art/side_c/sc_aura.webp',frame:160,count:10,fps:10,loop:true},
+  side_c_enchant:{url:'assets/art/side_c/sc_enchant.webp',frame:128,count:8,fps:14},
   side_a_icons:{url:'assets/art/side_a/side_a_icons.webp',frame:40},
   hr_icons:{url:'assets/art/hunger_rift111/hr_icons.webp',frame:96},   // 0–3 fragment y r b g · 4–7 stone
   boss_delve10:{url:'assets/art/delve_bosses/boss_delve10_sheet.webp',frame:320},   // Jelly Warden 0 idle 1 breath 2 crouch 3 air 4 slam 5 hurt 6 enrage 7 defeat

@@ -91,3 +91,46 @@ console.log('hunger-rift111-art ok');
   actor._soulBoss=true;a._crack={soulCD:.5};a.sideActorFrame(sp,actor);assert.equal(sp.f,8);
   console.log('Pack B gate sheets, hunter motion, stale callbacks and Soul Keeper passed');
 }
+
+// Pack C. Validate packed grids, selected dimension and art-only effects.
+{
+  const grids={purify:[192,12],socket:[80,8],soul:[64,6],portal:[192,12],aura:[160,10],enchant:[128,8]};
+  let bytes=0;
+  for(const k of ['seed','pantry','hunt','plate',...Object.keys(grids)]){
+    const url='assets/art/side_c/sc_'+k+'.webp',b=fs.readFileSync(root+'/'+url);
+    bytes+=b.length;assert(s.includes("'"+url+"'"));assert.equal(b.toString('ascii',8,12),'WEBP');
+    assert.equal(ac('side_c_'+k,url),['socket','enchant'].includes(k)?'menu':'stage');
+    if(!grids[k])continue;
+    const [px,count]=grids[k],w=b.readUIntLE(24,3)+1,h=b.readUIntLE(27,3)+1;
+    assert.equal(w%px+h%px,0);assert.equal(w*h/px/px,count);
+    assert(s.includes("side_c_"+k+":{url:'"+url+"',frame:"+px+",count:"+count+","));
+  }
+  assert(bytes<=1500000);
+  for(const k of ['seed','pantry','hunt1','hunt4']){
+    const floor='side_c_'+k.replace(/\d/,'');
+    assert.equal(g.gateArtKeys(k)[1],floor);have.add(floor);assert(g.gateFloor({k}));assert.equal(tile.k,floor);
+  }
+  const stage={k:'seed',seed:{}};g._gateRun=stage;g.player={x:3,y:8};
+  let purify=0;g.sideCFx=k=>{assert.equal(k,'side_c_purify');purify++;};
+  g.gateArtKeys('seed').forEach(k=>have.add(k));g.gateArtLoad(stage);g.gateArtLoad(stage);assert.equal(purify,1);
+  const C=vm.runInNewContext('class C{'+['sideCAura','sideCPortal','sideCFx','sideCSoul'].map(method).join('\n')+'};C',{Save:{data:{settings:{vfx:0}}}});
+  const q=new C();q.realTex=()=>true;assert.equal(q.sideCFx('side_c_socket',0,0,40,true),null);
+  const colors=[],fx={active:true,setDisplaySize(){return this},setDepth(){return this},setAlpha(){return this},setPosition(){return this},setTint(c){colors.push(c)}};
+  let made=0;q.sideCFx=()=>{made++;return fx;};q.time={now:0};
+  const recipe={seasonings:['sweet','bitter']},actor={active:true,x:0,y:0};
+  q.sideCAura(actor,recipe);q.time.now=800;q.sideCAura(actor,recipe);assert.notEqual(colors[0],colors[1]);assert.equal(made,1);
+  const c={holes:[{x:3,y:9}]};q.sideCPortal(c);q.sideCPortal(c);assert.equal(made,2);
+  console.log('Pack C budget, floor routing, one-shot and loop guards passed');
+}
+
+// Cold Storage redraws on grid changes. The same strip coordinates drive the slowdown.
+{
+  const Cold=vm.runInNewContext('class Cold{'+method('coldAisles')+'};Cold',{});
+  let draws=0,rects=0;
+  const graphics={setDepth(){return this},clear(){draws++;rects=0},fillStyle(){return this},lineStyle(){return this},fillRoundedRect(){rects++},strokeRoundedRect(){},lineBetween(){}};
+  const scene=Object.assign(new Cold(),{W:360,H:640,add:{graphics:()=>graphics},camWorld:v=>v}),G={};
+  scene.coldAisles(G,{x:115,y:150});assert.equal(scene._gateSpd,1);assert.equal(draws,1);assert(rects<100);
+  scene.coldAisles(G,{x:200,y:150});assert.equal(scene._gateSpd,1);
+  scene.coldAisles(G,{x:201,y:150});assert.equal(scene._gateSpd,.7);assert.equal(draws,1);
+  scene.coldAisles(G,{x:-715,y:-150});assert.equal(scene._gateSpd,1);assert.equal(draws,2);
+}

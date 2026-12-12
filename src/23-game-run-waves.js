@@ -1158,10 +1158,17 @@
     if(this.realTex?.(art)){ this.stopBossInk?.(b,false); b._bossInk=null; b.anims?.stop?.(); b.setTexture(art,0); b._gateArt=art; b.tintColor=null; b.clearTint?.(); b.baseScale=b._baseScale=.72; b.setScale?.(.72); b.setCircle?.(92,68,110); b._gT=0; b._gPoseT=0; b._gHp=b.hp; }   /* v8.3.134 ใบ 111 บอสยูนีค · ไม่มีภาพ = บอสเดิมย้อมสี */
     else{ b.tintColor=C.tint; b.setTint?.(C.tint); }
     if(C.cost&&art!==C.sprite){b.tintColor=C.tint;b.setTint?.(C.tint);} if(this.bossName)this.bossName.setText('👹 '+C.boss+' · ⛏ '+G.d); if(!b._gateArt)this.applyBossInk?.(b); this.bossIntro?.(b,C.em+' '+C.boss); if(typeof Sfx!=='undefined')Sfx.a37?.('boss_rise',.55,2); this.rubyVoiceReact?.('hr_boss',2600); return true; }
-  gateArtKeys(k){ const R=(GATE_RULE[(hrDef(k)||{}).rule]||{}),fx=R===GATE_RULE.honey?'vfx_hr_honey_pool':R===GATE_RULE.lava?'vfx_hr_lava':R===GATE_RULE.shards?'vfx_hr_shard':'vfx_hr_roots'; const C=hrDef(k); k=C?.art||k; return [C?.sprite||'boss_hr_'+k,'hr_floor_'+k,fx]; }   /* v8.3.134 ใบ 111 โหลดเฉพาะสีที่เลือก */
-  gateArtLoad(G){ const keys=this.gateArtKeys(G.k),miss=keys.filter(k=>!this.realTex?.(k)); const pin=()=>{ if(this._stagePinned)keys.forEach(k=>this._stagePinned.add(k)); }; if(!miss.length){ pin(); return; } if(!this.ensureGroup)return;
-    try{ this.ensureGroup(k=>miss.includes(k),()=>{ if(this._gateRun!==G)return; pin(); this.gateFloor(G); },{all:true,fx:true,quiet:true}); }catch(e){} }
-  gateFloor(G){ const k='hr_floor_'+(hrDef(G.k)?.art||G.k); if(!this.bgTile||!this.realTex?.(k))return false; try{ this.bgTile.clearTint?.(); this.bgTile.setTexture(k); this.bgTile.tileScaleX=this.bgTile.tileScaleY=.8; }catch(e){ return false; } return true; }
+  gateArtKeys(k){ const R=(GATE_RULE[(hrDef(k)||{}).rule]||{}),fx=R===GATE_RULE.honey?'vfx_hr_honey_pool':R===GATE_RULE.lava?'vfx_hr_lava':R===GATE_RULE.shards?'vfx_hr_shard':'vfx_hr_roots'; const C=hrDef(k); k=C?.art||k; return [C?.sprite||'boss_hr_'+k,C?.floor||'hr_floor_'+k,fx,...(C?.k==='seed'?['side_c_purify']:[])]; }   /* v8.3.134 ใบ 111 โหลดเฉพาะสีที่เลือก */
+  gateArtLoad(G){ const keys=this.gateArtKeys(G.k),miss=keys.filter(k=>!this.realTex?.(k)); const pin=()=>{
+      if(G._tele||G.paid)return;
+      if(this._stagePinned)keys.forEach(k=>this._stagePinned.add(k));
+      if(G.seed&&!G.purified&&this.player){
+        G.purified=true;
+        this.sideCFx?.('side_c_purify',this.player.x,this.player.y,172);
+      }
+    }; if(!miss.length){ pin(); return; } if(!this.ensureGroup)return;
+    try{ this.ensureGroup(k=>miss.includes(k),()=>{ if(this._gateRun!==G||G._tele||G.paid)return; pin(); this.gateFloor(G); },{all:true,fx:true,quiet:true}); }catch(e){} }
+  gateFloor(G){ const C=hrDef(G.k),k=C?.floor&&this.realTex?.(C.floor)?C.floor:'hr_floor_'+(C?.art||G.k); if(!this.bgTile||!this.realTex?.(k))return false; try{ this.bgTile.clearTint?.(); this.bgTile.setTexture(k); this.bgTile.tileScaleX=this.bgTile.tileScaleY=.8; }catch(e){ return false; } return true; }
   gateArtPose(b,frame,ms){ if(!b?._gateArt)return false; if(frame<=1){ b._gPoseT=0; return true; } const f=Math.min(6,frame); b.setFrame?.(f); b._gPoseT=Math.max(.12,(ms||520)/1000); b._gPoseNext=f===3?4:null; return true; }
   sideBossTick(dt){
     const G=this._gateRun,b=this.boss,p=this.player;
@@ -1192,14 +1199,22 @@
   }
   coldAisles(G,p){
     // Staggered frost shelves leave a warm path. They slow the player without trapping them.
-    if(!G.aisles){
-      G.aisles=this.camWorld(this.add.graphics().setDepth(-1));
-      const g=G.aisles,lim=WORLD/2;
-      for(let j=-Math.ceil(lim/300);j<=Math.ceil(lim/300);j++){
+    // Rebuild only on crossing a grid boundary. Leave one extra band around the camera.
+    const view=this.cameras?.main?.worldView,cx=Math.round(p.x/600),cy=Math.round(p.y/300);
+    const rx=1+Math.ceil((view?.width||this.W||600)/1200),ry=1+Math.ceil((view?.height||this.H||900)/600);
+    if(!G.aisles||G.cx!==cx||G.cy!==cy||G.rx!==rx||G.ry!==ry){
+      if(!G.aisles)G.aisles=this.camWorld(this.add.graphics().setDepth(-1));
+      const g=G.aisles;g.clear();Object.assign(G,{cx,cy,rx,ry});
+      for(let j=cy-ry;j<=cy+ry;j++){
         const y=300*j+150,dx=(j%2===0?1:-1)*115;
-        for(let i=-Math.ceil(lim/600);i<=Math.ceil(lim/600);i++){
+        for(let i=cx-rx;i<=cx+rx;i++){
           const x=600*i+dx;
-          g.fillStyle(0xffac42,.26).fillRoundedRect(x-85,y-32,170,64,12);
+          g.fillStyle(0xffac42,.32).fillRoundedRect(x-85,y-32,170,64,12);
+          g.lineStyle(2,0xffda81,.84).strokeRoundedRect(x-85,y-32,170,64,12);
+          for(let n=-1;n<=1;n++){
+            const u=x+30*n;
+            g.lineBetween(u-3,y+12,u+3,y+4);g.lineBetween(u+3,y+4,u-3,y-4);g.lineBetween(u-3,y-4,u+3,y-12);
+          }
           g.fillStyle(0x94ebff,.48).fillRoundedRect(x+85,y-32,430,64,12);
           g.lineStyle(3,0xe6fbff,.8).strokeRoundedRect(x+85,y-32,430,64,12);
         }
@@ -2000,6 +2015,7 @@
     const jag=[]; for(let i=0;i<pts.length-1;i++){ const A=pts[i],B=pts[i+1],n=4,ang=Math.atan2(B.y-A.y,B.x-A.x); for(let k=0;k<n;k++){ const t=k/n,j=k?Phaser.Math.FloatBetween(-14,14):0; jag.push({x:A.x+(B.x-A.x)*t-Math.sin(ang)*j,y:A.y+(B.y-A.y)*t+Math.cos(ang)*j,d:cum[i]+(cum[i+1]-cum[i])*t}); } } jag.push({...pts[pts.length-1],d:cum[cum.length-1]});
     const end=pts[pts.length-1],L=cum[cum.length-1],holes=HC_HOLES.map(f=>{ const d=Math.min(L,Math.max(80,L*f)),   /* v8.2.79 หลุมต้องอยู่บนเส้นเสมอ (เส้นสั้น <80 เคยค้าง) */
       q=this.hungerCrackAt0(pts,cum,d); return {d,x:q.x,y:q.y,open:false}; });
+    this.sideCLoad?.(['side_c_soul','side_c_portal']);
     this._crack={souls:0,soulGoal:30,pts,cum,jag,L,head:0,tip:{x:start.x,y:start.y},holes,hi:0,st:'wait',tag:'hc'+Date.now()+Math.random(),pack:null,packT:0,g:this.camWorld(this.add.graphics().setDepth(4)),hole:this.camWorld(this.add.graphics().setDepth(3)),end};
     this._crack.holes.forEach((H,i)=>{ H.stream=0; H.sT=0; H.pack=[]; H.final=i===this._crack.holes.length-1; }); this._crack.trT=1; this._crack.fw=0; this._crack.fwT=0; this._crack.pack=[];
     this.tickHungerCrack(0,o); this.floatText?.(start.x,start.y-50,'🕳️ Stay near the crack!',0xc58bff); }
@@ -2016,9 +2032,10 @@
       return;
     }
     if(c.elite)return;
+    this.sideCSoul?.(c,e);
     c.souls=Math.min(c.soulGoal,c.souls+(e.isMini?20:e.isElite?5:1));
     if(c.souls>=c.soulGoal&&!c.portal){
-      c.portal=true;this.showBanner?.('Soul gate open','The Soul Keeper guards the final hole',1800);
+      c.portal=true;this.sideCPortal?.(c);this.showBanner?.('Soul gate open','The Soul Keeper guards the final hole',1800);
     }
   }
   hungerCrackHud(frac){
@@ -2040,6 +2057,7 @@
   }
   /* v8.2.7 สถานะ: wait (รอแตะปลาย) → run (วิ่งเอง HC_SPEED px/วิ) → ถึงหลุม: แตก (มอน + ของ) → wait … หลุมสุดท้าย: final (มอนกลุ่มใหญ่ + Elite · ฆ่าหมดหรือ 35 วิ = จบ) */
   tickHungerCrack(dt,o){ const c=this._crack;if(!c)return;
+    if(c.portal&&!c.portalArt&&this.realTex?.('side_c_portal'))this.sideCPortal?.(c);
     if(c.souls!=null)this.sideTag?.(o,c.portal?'✦ Soul Keeper':c.elite?'Abyss Brute':'✦ Souls '+c.souls+'/'+c.soulGoal,'#e4b9ff'); const P=this.player,play=this.state==='play'&&!o.done,ch=(this.stageIndex||0)<5?0:1,near=!!P&&this.dist(P.x,P.y,c.tip.x,c.tip.y)<=HC_FOLLOW;
     if(play&&c.st!=='final'){ if(near){ if(c.st==='wait'){ c.st='run'; if(!c.started){ c.started=true; Sfx.orderCue?.('wave_start',.3,1.3); this.screenShake?.(120,.004); } } } else if(c.st==='run'){ c.st='wait'; const now=this.time?.now||0; if(now-(c.callAt||0)>6000){ c.callAt=now; this.floatText?.(c.tip.x,c.tip.y-50,'🕳️ Stay near the crack!',0xc58bff); } } }
     if(play&&c.st==='run'&&dt>0){ c.head=Math.min(c.L,c.head+dt*HC_CRAWL[ch]); Sfx.eventLoopStart?.('event_capture_charge',.2,.9);
@@ -2132,7 +2150,7 @@
     try{ const si=this.stageIndex||0,v=Math.round((16+si*2.2)*(typeof HC_CHEST_MUL!=='undefined'?HC_CHEST_MUL:1)),L0=this._lootAt; this.sugarStage=(this.sugarStage||0)+v; this.sugarRun=(this.sugarRun||0)+v; this._lootAt={x:E.x,y:E.y}; try{ this.missionLootBurst?.({noHold:false},v); }finally{ this._lootAt=L0; }
       this._lootMinRare=true; try{ const g=this.spawnLoot?.(E.x+30,E.y-20,(si>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1600); }finally{ this._lootMinRare=false; } this.floatText?.(E.x,E.y-70,'🎁 Abyss chest!',0xffe08a); }catch(err){}   /* v8.2.44 หีบ Abyss */
     this.clearHungerCrack(true); }
-  clearHungerCrack(fade){ const c=this._crack; if(!c)return; this._crack=null; Sfx.eventLoopStop?.('event_capture_charge'); for(const o of [c.g,c.hole,...c.holes.map(h=>h._mouth)]){ if(!o?.active)continue; if(fade&&this.tweens){ this.tweens.add({targets:o,alpha:0,duration:700,onComplete:()=>o.destroy()}); } else o.destroy(); } }
+  clearHungerCrack(fade){ const c=this._crack; if(!c)return; this._crack=null; c.portalArt?.destroy();c.wisps?.forEach(s=>s.destroy()); Sfx.eventLoopStop?.('event_capture_charge'); for(const o of [c.g,c.hole,...c.holes.map(h=>h._mouth)]){ if(!o?.active)continue; if(fade&&this.tweens){ this.tweens.add({targets:o,alpha:0,duration:700,onComplete:()=>o.destroy()}); } else o.destroy(); } }
   captureKillBonus(e){ const o=this.waveObjective,z=this._captureZone; if(!o||o.done||o.type!=='capture'||!z||!e||e.isBoss)return; if(this.dist(e.x,e.y,z.x,z.y)>z.radiusGoal)return; const cap=o.target*.25,left=cap-(o._killB||0); if(left<=0)return; const add=Math.min(left,e.isElite||e.isMini?1.5:.15); o._killB=(o._killB||0)+add; o.progress=Math.min(o.target,o.progress+add);   /* v8.1.164 เจ้าของ: มอนกรูเข้าวงเยอะ หลอดเต็มเร็วไป → ฆ่าในวง +0.15 วิ (Elite/มินิ +1.5) · โบนัสรวมไม่เกิน 25% ของหลอด */ if(add>=1||Math.random()<.2)this.floatText?.(e.x,e.y-30,'+'+(Math.round(add*10)/10)+'s',0xffd166); }   /* v8.1.77 ฆ่าในวง = หลอดเร็วขึ้น */
   spawnCaptureZone(){
     const o=this.waveObjective;if(!o||o.type!=='capture')return;const pos=this.objectivePosition(0,1,250,370),r=140;   /* v8.1.77 เจ้าของ: วงใหญ่ขึ้น ขยายมากขึ้น · หลอดไม่ลดเลย */

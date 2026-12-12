@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
   {v:'8.3.147',date:'2026-12-12',title:'Side Mission Art Pack B',items:['Face the Seed Warden, Freezer King, Ringleader and Soul Keeper in their new animated forms.','Recognize all seven hunters by their silhouettes and watch for their windups.']},
   {v:'8.3.146',date:'2026-12-12',title:'Side Mission Art Pack A',items:['Place colorful gems into the new Heart Seed board and check enchanted gear at a glance.','Look for new Grudge Marks, Frost items, Kitchen flavors and Crack Jewels.']},
   {v:'8.3.145',date:'2026-12-12',title:'Side Mission Rework Phase 3',items:['Stop Wisp Raiders and clear the stage to earn gems for the Heart Seed board.','Place eight gems or more to hunt for treasure and challenge the Seed Warden.','Spend a Grudge Mark to enchant equipped gear or collect temporary Jewels in Hunger Crack.']},
