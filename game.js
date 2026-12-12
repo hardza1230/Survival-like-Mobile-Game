@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.140';
+const GAME_VERSION = '8.3.141';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -341,6 +341,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.141',date:'2026-12-11',title:'Hunger Rift and Ember Chambers',items:['Back out of a failed load without carrying your Rift into the next Delve.','Track Ember and Rift fragments separately during Story breaches.']},
   {v:'8.3.140',date:'2026-12-11',title:'Herald and Ember Chambers',items:['Watch the marked foes and charge warnings in Hunger Herald.','Collect red fragments in Story breaches and face Cinder Maw in Ember Chambers.','Practice the fight for free in Delve.']},
   {v:'8.3.139',date:'2026-12-10',title:'Training, Support journey and Talent lesson fixes',items:['First training cards stay readable after the screen size changes','First item points to C1-2 and the first Support hero','Talent lesson scrolls Upgrade into view and never blocks the menu','Frozen Pantry jar opens when it runs alongside a combat wave']},
   {v:'8.3.137',date:'2026-12-10',title:'Side mission outcomes and Trial choice',items:['Timeouts and lost Trials no longer count as mission clears','Trial rounds end with a Take or Risk choice that pauses the fight','Domain asks for a second tap and Crack shows its final waves','Frozen Pantry pilot in C1-4 shows roles and routes before waking']},
@@ -11558,12 +11559,21 @@ class Game extends Phaser.Scene {
     return [...keys];
   }
   battleArtReady(idx){return this.stageRequiredKeys(idx).every(k=>this.realTex(k));}
+  cancelMissionEntry(){
+    this._mouthRedRequest=null;
+    this._gateRequested=null;
+    if(this._recipeRequested?.uid==='gate'){
+      this._recipeRequested=null;
+      this._farmFocusRequested=null;
+    }
+  }
   stageLoadFailure(idx,missing=[],reason='stalled',retry){
     this._enteringStageArt=false;this._runWatchN=(this._runWatchN||0)+1;this._stageLoadTicket=(this._stageLoadTicket||0)+1;this._stageArtReady?.delete(idx);this._stageArtWait?.delete(idx);
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
-    const again=()=>{if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{this._mouthRedRequest=null;this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
-    const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{L?.hide?.();this.menuToast?.('Artwork is still loading — please try again.');if(this.state==='menu')this.buildMenuScreen();}
+    const ticket=this._stageLoadTicket;
+    const again=()=>{if(ticket!==this._stageLoadTicket)return;this._stageLoadTicket++;if(this.state==='menu')this.startRun(idx);else retry?.();};
+    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{back();this.menuToast?.('Artwork is still loading — please try again.');}
   }
   ensureStageArt(idx,done){
     const keys=this.stageRequiredKeys(idx),selected=new Set(keys),ticket=this._stageLoadTicket||0;
@@ -14505,7 +14515,7 @@ class Game extends Phaser.Scene {
     text(y+172,'Alternating vents · cross through the middle',12,'#ffffff');
     text(y+193,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');
     if(gate&&Save.data.tutorialDone)this.uiPillBtn(this.menu,x,y+236,Math.min(cw-20,296),38,0x8f4b42,'',gate==='retry'?'Try again free':'Enter · 1 Red Hunger Stone',()=>this.hmRedEnter('event'));
-    else text(y+226,'Collect fragments in the Story breach.',12,'#ffe08a');
+    else text(y+226,'Story breaches give Ember and Rift fragments.',12,'#ffe08a');
     const keys=['mouth_red_boss','mouth_red_fragment'];if(!this._mouthMenuLoad&&keys.some(k=>!this.realTex(k))){
       this._mouthMenuLoad=true;this.ensureGroup(k=>keys.includes(k),()=>{this._mouthMenuLoad=false;if(this.state==='menu'&&this.menuScreen==='mouthEvent'&&keys.every(k=>this.realTex(k)))this.buildMenuScreen();},{all:true,quiet:true});
     }
@@ -14568,7 +14578,7 @@ class Game extends Phaser.Scene {
     this.menu.setVisible(true); }
   loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
-  startGate(k){ const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
+  startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};const w=this.W,y=this.H-88; const g=this.add.graphics(); g.fillStyle(chrome.surface,0.94); g.fillRoundedRect(w/2-170,y-20,340,40,12); g.lineStyle(1.5,chrome.border,1); g.strokeRoundedRect(w/2-170,y-20,340,40,12);
@@ -16837,7 +16847,7 @@ class Game extends Phaser.Scene {
     if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
-  showMenu(){ this._mouthRed=null;this._mouthRedRequest=null;try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
+  showMenu(){ this._mouthRed=null;this.cancelMissionEntry();try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
     this.menuScreen=_title?'title':(window.__pendingMenu||'hub'); window.__pendingMenu=null; if(this.pauseUI)this.pauseUI.setVisible(false); this.buildMenuScreen(); this.hudVisible(false);
     const rp=window.__pendingRun; window.__pendingRun=null; if(rp!=null){ this.time.delayedCall(60,()=>{ if(this.state==='menu')this.startRun(rp); }); return; }   // v7.9.45 Replay ตอนแพ้ = รีสตาร์ทฉากแล้วเริ่มด่านเดิมใหม่ (เดิมเรียก startRun ตรง ๆ ศัตรู/บอสเดิมค้างในสนาม)
     if(this._isStoreApp)this.time?.delayedCall?.(800,()=>this.storeUpdateTick?.());   /* v8.3.14 กลับ Hub = เช็กอัปเดตแอป Store อีกครั้ง */
@@ -17114,7 +17124,7 @@ class Game extends Phaser.Scene {
     if(endgameRequested&&!this._farmFocusRequested){this.openEndgamePreparation(idx);return;}
     this.clearYuzuCrew();
     idx=Math.max(0,Math.floor(Number(idx)||0));
-    if(!isStageReady(idx)){ this._mouthRedRequest=null;this.showBanner('🛠️ Stage in production','This stage unlocks only after its monsters, miniboss and boss pass QA',1500); return; }
+    if(!isStageReady(idx)){ this.cancelMissionEntry();this.showBanner('🛠️ Stage in production','This stage unlocks only after its monsters, miniboss and boss pass QA',1500); return; }
     if(!this._allLoaded){if(this._enteringStageArt)return;this._enteringStageArt=true;this.runWatch(idx);const token=this._runWatchN;this.preloadAll(()=>{if(token!==this._runWatchN||this.state!=='menu')return;this._enteringStageArt=false;this.startRun(idx);});return;}
     if(!this.battleArtReady(idx)){
       if(this._enteringStageArt)return;this._enteringStageArt=true;this.runWatch(idx);const token=this._runWatchN;
@@ -19761,7 +19771,7 @@ class Game extends Phaser.Scene {
     return w.retry>0?'retry':w.stones>0?'stone':null;
   }
   hmRedEnter(kind){
-    if(this.state!=='menu'||this._mouthRedRequest||!Save.data.tutorialDone)return false;
+    if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._recipeRequested||this._mouthRedRequest||!Save.data.tutorialDone)return false;
     if(kind==='delve'&&!Save.endgameUnlocked?.())return false;
     if(!this.hmRedAdmission(this.hmRedWallet(),kind)){this.menuToast?.('Collect Red Hunger Fragments from Hunger’s Mouth first','#ffb8a1');return false;}
     this._mouthRedRequest=kind;this.stageDiff=1;this.startRun(1);return true;
@@ -19903,13 +19913,15 @@ class Game extends Phaser.Scene {
   hmUpdateRedTag(S){
     if(!S.red||this.barG?.visible===false||!this.add?.text||!this.camUI||this.W<170){S.tagHud?.setVisible?.(false);return;}
     if(!S.tagHud?.active){S.tagHud=this.camUI(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff0d4',backgroundColor:'#492735',padding:{left:7,right:7,top:3,bottom:3}}).setOrigin(1,0).setDepth(56).setScrollFactor(1));}
-    const w=this.hmRedWallet(),t=S.tagHud,v='🔺 '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'');
+    const w=this.hmRedWallet(),t=S.tagHud;
+    const rift=typeof GATE_ON!=='undefined'&&GATE_ON?this.hmFragTag?.():null;
+    const v='🔺 Ember '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'')+(rift?'\nRift '+rift:'');
     if(t.text!==v)t.setText(v);
     t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
   }
   hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
-    if(S.red)o.desc='Open the breach and collect Red Hunger Fragments · 100 makes an Event Stone';
+    if(S.red)o.desc='Open the breach · collect Ember and Rift fragments';
     S.hand=this.sigArt('hm_hand',0,q.x,q.y+40,100,'✋',48,q.y-10); S.handS=S.hand.scaleX||1; S.ring=this.sigAdd(this.add.circle(q.x,q.y,1,0x2a0a3d,.18).setStrokeStyle(8,0xb36bff,.95).setDepth(q.y-60)); S.ring.setVisible(false);
     S.cue=this.sigAdd(this.add.circle(q.x,q.y,80,0xb36bff,.12).setStrokeStyle(3,0xd9a6ff,.8).setDepth(q.y-3)); this.tweens.add({targets:S.cue,scale:{from:.9,to:1.1},duration:650,yoyo:true,repeat:-1}); }
   hmOpen(o,S){ this.missionMusic?.('bgm_m_breach'); this.a12?.('lg_breach_open',.5,.5); S.phase='open'; S.openLeft=S.lifeMax; S.R=60; S.ring.setRadius(S.R).setVisible(true); S.cue.setVisible(false);
@@ -19917,7 +19929,7 @@ class Game extends Phaser.Scene {
     this.hmRiftFx?.(S); this.artFx?.('vfx78_breach_open',S.x,S.y,135);
     const n=S.full?3:2,a0=Math.random()*TAU; for(let i=0;i<n;i++){ const a=a0+i*TAU/n,r=S.Rmax*(.35+.4*Math.random()),lim=WORLD/2-140; S.chests.push({x:Phaser.Math.Clamp(S.x+Math.cos(a)*r,-lim,lim),y:Phaser.Math.Clamp(S.y+Math.sin(a)*r,-lim,lim),t:null,open:false}); }
     S.hud=this.sigAdd(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#f1dcff',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(.5).setDepth(99990));
-    this.showBanner?.('🖐️ The breach opens!',S.red?'Defeat foes inside · grab red fragments · open chests':'Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
+    this.showBanner?.('🖐️ The breach opens!',S.red?'Defeat foes inside · collect both fragments · open chests':'Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
   hmRiftFx(S){
     if(!S.riftG){
       const graphics=this.add.graphics();

@@ -1586,7 +1586,7 @@
     text(y+172,'Alternating vents · cross through the middle',12,'#ffffff');
     text(y+193,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');
     if(gate&&Save.data.tutorialDone)this.uiPillBtn(this.menu,x,y+236,Math.min(cw-20,296),38,0x8f4b42,'',gate==='retry'?'Try again free':'Enter · 1 Red Hunger Stone',()=>this.hmRedEnter('event'));
-    else text(y+226,'Collect fragments in the Story breach.',12,'#ffe08a');
+    else text(y+226,'Story breaches give Ember and Rift fragments.',12,'#ffe08a');
     const keys=['mouth_red_boss','mouth_red_fragment'];if(!this._mouthMenuLoad&&keys.some(k=>!this.realTex(k))){
       this._mouthMenuLoad=true;this.ensureGroup(k=>keys.includes(k),()=>{this._mouthMenuLoad=false;if(this.state==='menu'&&this.menuScreen==='mouthEvent'&&keys.every(k=>this.realTex(k)))this.buildMenuScreen();},{all:true,quiet:true});
     }
@@ -1649,7 +1649,7 @@
     this.menu.setVisible(true); }
   loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
-  startGate(k){ const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
+  startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};const w=this.W,y=this.H-88; const g=this.add.graphics(); g.fillStyle(chrome.surface,0.94); g.fillRoundedRect(w/2-170,y-20,340,40,12); g.lineStyle(1.5,chrome.border,1); g.strokeRoundedRect(w/2-170,y-20,340,40,12);

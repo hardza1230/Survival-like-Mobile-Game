@@ -551,7 +551,7 @@
     return w.retry>0?'retry':w.stones>0?'stone':null;
   }
   hmRedEnter(kind){
-    if(this.state!=='menu'||this._mouthRedRequest||!Save.data.tutorialDone)return false;
+    if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._recipeRequested||this._mouthRedRequest||!Save.data.tutorialDone)return false;
     if(kind==='delve'&&!Save.endgameUnlocked?.())return false;
     if(!this.hmRedAdmission(this.hmRedWallet(),kind)){this.menuToast?.('Collect Red Hunger Fragments from Hunger’s Mouth first','#ffb8a1');return false;}
     this._mouthRedRequest=kind;this.stageDiff=1;this.startRun(1);return true;
@@ -693,13 +693,15 @@
   hmUpdateRedTag(S){
     if(!S.red||this.barG?.visible===false||!this.add?.text||!this.camUI||this.W<170){S.tagHud?.setVisible?.(false);return;}
     if(!S.tagHud?.active){S.tagHud=this.camUI(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff0d4',backgroundColor:'#492735',padding:{left:7,right:7,top:3,bottom:3}}).setOrigin(1,0).setDepth(56).setScrollFactor(1));}
-    const w=this.hmRedWallet(),t=S.tagHud,v='🔺 '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'');
+    const w=this.hmRedWallet(),t=S.tagHud;
+    const rift=typeof GATE_ON!=='undefined'&&GATE_ON?this.hmFragTag?.():null;
+    const v='🔺 Ember '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'')+(rift?'\nRift '+rift:'');
     if(t.text!==v)t.setText(v);
     t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
   }
   hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
-    if(S.red)o.desc='Open the breach and collect Red Hunger Fragments · 100 makes an Event Stone';
+    if(S.red)o.desc='Open the breach · collect Ember and Rift fragments';
     S.hand=this.sigArt('hm_hand',0,q.x,q.y+40,100,'✋',48,q.y-10); S.handS=S.hand.scaleX||1; S.ring=this.sigAdd(this.add.circle(q.x,q.y,1,0x2a0a3d,.18).setStrokeStyle(8,0xb36bff,.95).setDepth(q.y-60)); S.ring.setVisible(false);
     S.cue=this.sigAdd(this.add.circle(q.x,q.y,80,0xb36bff,.12).setStrokeStyle(3,0xd9a6ff,.8).setDepth(q.y-3)); this.tweens.add({targets:S.cue,scale:{from:.9,to:1.1},duration:650,yoyo:true,repeat:-1}); }
   hmOpen(o,S){ this.missionMusic?.('bgm_m_breach'); this.a12?.('lg_breach_open',.5,.5); S.phase='open'; S.openLeft=S.lifeMax; S.R=60; S.ring.setRadius(S.R).setVisible(true); S.cue.setVisible(false);
@@ -707,7 +709,7 @@
     this.hmRiftFx?.(S); this.artFx?.('vfx78_breach_open',S.x,S.y,135);
     const n=S.full?3:2,a0=Math.random()*TAU; for(let i=0;i<n;i++){ const a=a0+i*TAU/n,r=S.Rmax*(.35+.4*Math.random()),lim=WORLD/2-140; S.chests.push({x:Phaser.Math.Clamp(S.x+Math.cos(a)*r,-lim,lim),y:Phaser.Math.Clamp(S.y+Math.sin(a)*r,-lim,lim),t:null,open:false}); }
     S.hud=this.sigAdd(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'16px',color:'#f1dcff',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(.5).setDepth(99990));
-    this.showBanner?.('🖐️ The breach opens!',S.red?'Defeat foes inside · grab red fragments · open chests':'Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
+    this.showBanner?.('🖐️ The breach opens!',S.red?'Defeat foes inside · collect both fragments · open chests':'Kill inside to keep it open · grab 🔮 splinters · open 🤲 chests',1600); }
   hmRiftFx(S){
     if(!S.riftG){
       const graphics=this.add.graphics();

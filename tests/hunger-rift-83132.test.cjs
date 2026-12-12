@@ -41,3 +41,43 @@ assert(s.includes('*(this._frHasteT>0?1.35:1)*(this._gateSpd||1);'),'honey slow'
 assert(method('buildEvent').includes("this.menuScreen='gate'")&&method('buildGate').includes('this.startGate(C.k)'),'event entry + gate screen');
 assert(method('startGate').includes("uid:'gate',node:null,theme:C.theme"),'start gate');
 console.log('hunger-rift-83132 ok');
+
+// A failed Event load must never turn the next Delve into a paid Rift.
+{
+  const window={}, calls=[];
+  const Scene=vm.runInNewContext('(class Scene{'+['startGate','stageLoadFailure','cancelMissionEntry','gateBegin','hmUpdateRedTag'].map(method).join('\n')+'})',{window,Save:{save(){}},GATE_ON:true,hrData:()=>h,hrDef:()=>({theme:2}),gateDepth:()=>5});
+  const scene=Object.assign(new Scene(),{state:'menu',startRun:i=>calls.push(i),buildMenuScreen(){}});
+  let retry,back;
+  window.GameLoader={error(_msg,a,b){retry=a;back=b;}};
+  h.stone.b=2;
+  assert(scene.startGate('b'));
+  assert.equal(scene.startGate('b'),false);
+  scene.stageLoadFailure(2);
+  back();retry();
+  assert.equal(scene._recipeRequested,null);
+  assert.equal(scene._farmFocusRequested,null);
+  assert.equal(scene.gateBegin(),null);
+  assert.equal(h.stone.b,2);
+  assert.deepEqual(calls,[2]);
+  assert(scene.startGate('b'));
+  scene.stageLoadFailure(2);
+  retry();retry();back();
+  assert.deepEqual(calls,[2,2,2]);
+  assert.equal(scene.gateBegin().k,'b');
+  assert.equal(h.stone.b,1);
+  assert.equal(scene.gateBegin(),null);
+  window.GameLoader=null;
+  scene._recipeRequested={uid:'ordinary'};
+  scene.stageLoadFailure(2);
+  assert.equal(scene._recipeRequested.uid,'ordinary');
+  scene._recipeRequested=null;
+  scene._mouthRedRequest='event';
+  scene.stageLoadFailure(1);
+  assert.equal(scene._mouthRedRequest,null);
+  const tagHud={active:true,setText(v){this.text=v;},setPosition(){return this;},setVisible(v){this.visible=v;}};
+  Object.assign(scene,{W:320,add:{text(){}},camUI(){},hmRedWallet:()=>({fragments:7,stones:1}),hmFragTag:()=>'🟡🔮 29/100'});
+  scene.hmUpdateRedTag({red:true,tagHud});
+  assert.match(tagHud.text,/Ember 7\/100.*\nRift .*29\/100/);
+  scene.hmUpdateRedTag({red:false,tagHud});
+  assert.equal(tagHud.visible,false);
+}

@@ -1,3 +1,6 @@
+# v8.3.141 — Side mission follow-up
+Base b2df34f2. Fixed failed-load cancellation and duplicate retry taps for Rift and Ember, showed both Story counters. No balance changes. npm run check passed all 356 commands. All 12 Chromium UI suites passed. Minified web payload 175.6 MB. Device QA pending for Back, Retry, and HUD on short screens.
+
 # v8.3.140 — 2026-12-11
 Merged Herald, Mouth and Cinder Maw (f1cf969) into 977f853. Both wallets progress in Story. All 356 checks passed in batches with source assets checked out per test, 12 Chromium UI checks passed, build 176.6 MB. Next verify Event routes, retry and combat on device.
 

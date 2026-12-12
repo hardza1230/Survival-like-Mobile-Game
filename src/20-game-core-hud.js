@@ -342,12 +342,21 @@ class Game extends Phaser.Scene {
     return [...keys];
   }
   battleArtReady(idx){return this.stageRequiredKeys(idx).every(k=>this.realTex(k));}
+  cancelMissionEntry(){
+    this._mouthRedRequest=null;
+    this._gateRequested=null;
+    if(this._recipeRequested?.uid==='gate'){
+      this._recipeRequested=null;
+      this._farmFocusRequested=null;
+    }
+  }
   stageLoadFailure(idx,missing=[],reason='stalled',retry){
     this._enteringStageArt=false;this._runWatchN=(this._runWatchN||0)+1;this._stageLoadTicket=(this._stageLoadTicket||0)+1;this._stageArtReady?.delete(idx);this._stageArtWait?.delete(idx);
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
-    const again=()=>{if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{this._mouthRedRequest=null;this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
-    const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{L?.hide?.();this.menuToast?.('Artwork is still loading — please try again.');if(this.state==='menu')this.buildMenuScreen();}
+    const ticket=this._stageLoadTicket;
+    const again=()=>{if(ticket!==this._stageLoadTicket)return;this._stageLoadTicket++;if(this.state==='menu')this.startRun(idx);else retry?.();};
+    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{back();this.menuToast?.('Artwork is still loading — please try again.');}
   }
   ensureStageArt(idx,done){
     const keys=this.stageRequiredKeys(idx),selected=new Set(keys),ticket=this._stageLoadTicket||0;
