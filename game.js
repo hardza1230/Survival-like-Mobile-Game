@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.145';
+const GAME_VERSION = '8.3.146';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -341,6 +341,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.146',date:'2026-12-12',title:'Side Mission Art Pack A',items:['Place colorful gems into the new Heart Seed board and check enchanted gear at a glance.','Look for new Grudge Marks, Frost items, Kitchen flavors and Crack Jewels.']},
   {v:'8.3.145',date:'2026-12-12',title:'Side Mission Rework Phase 3',items:['Stop Wisp Raiders and clear the stage to earn gems for the Heart Seed board.','Place eight gems or more to hunt for treasure and challenge the Seed Warden.','Spend a Grudge Mark to enchant equipped gear or collect temporary Jewels in Hunger Crack.']},
   {v:'8.3.144',date:'2026-12-12',title:'Rift Gates and Grandma’s Kitchen',items:['Open Frozen Pantry jars for Frost Shards and hunt seven rivals for Grudge Marks. Spend them in Events.','Collect souls inside Hunger Crack to face the Soul Keeper.','Bake a golem with optional flavors for extra Sugar, then spend Flavor at Grandma’s Table.']},
   {v:'8.3.143',date:'2026-12-12',title:'Herald and Vault Altar',items:['Hex Orbs shows six paths before firing.','Vault and Trial show the next curse penalties before you risk the pot. Later rounds pay more.','Repeated taps cannot collect a pot twice.']},
@@ -2677,6 +2678,7 @@ const ASSET_IMAGES = {
   hr_floor_b:'assets/art/hunger_rift111/hr_floor_b.webp',
   hr_floor_g:'assets/art/hunger_rift111/hr_floor_g.webp',
   vfx_hr_honey_pool:'assets/art/hunger_rift111/vfx_hr_honey_pool.webp',
+  side_a_board:'assets/art/side_a/side_a_board.webp',
   hr_gate_header:'assets/art/hunger_rift111/hr_gate_header.webp',
   sup104_cutin_momo:'assets/art/support104/sup104_cutin_momo.webp',
   sup104_cutin_mint:'assets/art/support104/sup104_cutin_mint.webp',
@@ -3772,6 +3774,8 @@ const ASSET_SHEETS = {
   boss_hr_r:{url:'assets/art/hunger_rift111/boss_hr_r.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_g:{url:'assets/art/hunger_rift111/boss_hr_g.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  // 0–9 gems, 10 raw, 11–12 frost, 13–19 marks, 20 enchant, 21–26 jewels, 27 socket, 28–33 flavors, 34–35 Herald/Vault
+  side_a_icons:{url:'assets/art/side_a/side_a_icons.webp',frame:40},
   hr_icons:{url:'assets/art/hunger_rift111/hr_icons.webp',frame:96},   // 0–3 fragment y r b g · 4–7 stone
   boss_delve10:{url:'assets/art/delve_bosses/boss_delve10_sheet.webp',frame:320},   // Jelly Warden 0 idle 1 breath 2 crouch 3 air 4 slam 5 hurt 6 enrage 7 defeat
   boss_delve20:{url:'assets/art/delve_bosses/boss_delve20_sheet.webp',frame:320},   // Candlewick 0 idle 1 sway 2 ladle 3 splash 4 light 5 hurt 6 blow out 7 melt   // 0 idle 1 breath 2 wind-up 3 bite 4 summon 5 hurt 6 enrage 7 defeat
@@ -5984,7 +5988,7 @@ const ST62_LOOP={stun:'st_stun',shock:'st_shock',mark:'st_mark',sour:'st_sour',b
 /* v8.1.138 เจ้าของ: ภาพ Glacier Bloom กับ Barrage สลับกัน (ภาพพายุหิมะ = Glacier · ภาพหนามน้ำแข็งแตก = Barrage) */
 const PATHCARD_ART={glacier:'pathcard80_barrage',barrage:'pathcard80_glacier'};
 function pathCardKey(id){ return PATHCARD_ART[id]||'pathcard80_'+id; }
-function artClass(k,u){ if(bootKeep(k))return null; if(k.startsWith('mouth_red_'))return 'stage'; u=u||artUrl(k); if(!u)return null; if(/^(?:boss_hr_|hr_floor_|vfx_hr_|sup104_|ic_fi_|ic_gp_|fi_decoy_|vfx_fi_)/.test(k))return 'stage'; if(k==='hr_icons'||k==='hr_gate_header')return 'menu';   /* v8.3.134 ใบ 111 โหลดตอนเข้า Rift / เปิดหน้า Rift */ if(/^(?:mo96|e96|gp96|ui96|fx96)_/.test(k))return 'stage';   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';   /* v8.3.57 ใบ 100 */ if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
+function artClass(k,u){ if(bootKeep(k))return null; if(k==='side_a_board')return 'menu'; if(k==='side_a_icons'||k.startsWith('mouth_red_'))return 'stage'; u=u||artUrl(k); if(!u)return null; if(/^(?:boss_hr_|hr_floor_|vfx_hr_|sup104_|ic_fi_|ic_gp_|fi_decoy_|vfx_fi_)/.test(k))return 'stage'; if(k==='hr_icons'||k==='hr_gate_header')return 'menu';   /* v8.3.134 ใบ 111 โหลดตอนเข้า Rift / เปิดหน้า Rift */ if(/^(?:mo96|e96|gp96|ui96|fx96)_/.test(k))return 'stage';   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';   /* v8.3.57 ใบ 100 */ if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
   if(/^bg\d+$/.test(k))return k==='bg1'?null:'stage'; if(stageOnlyArtKeys().has(k)||deferredImage(k))return 'stage';
   if(ENDGAME_ART_RE.test(u))return 'endgame'; if(LAZY_MENU_KEYS.has(k)||LAZY_MENU_ART_RE.test(u))return 'menu'; return null; }
 function lazyArt(k,u,hero){ if(k.startsWith('sg92_')||k==='sg_new_primary')return true; if(/^(?:char|card|roster)_[a-z]+.*__[a-z]+$/.test(k))return true;   /* v8.1.90 สกิน (key__tag) ไม่โหลดตอนบูต · runArtKeys/skinLoad โหลดเฉพาะสกินที่ใส่ */ const c=artClass(k,u); return /\/(?:hero_poses83|hero_motion823|taro-motion3c|hero-motion-phase3|yuzu-motion3b|hero-hurt3a|yuzu_forms63|bloodorange_skill96|yuzu_hierarchy97|sesame_vfx817|mint_outline819|mint_needle821|cocoa_outline810|taro_outline810|yuzu_outline810|momo_outline810|sesame_invoker811)\//.test(u||artUrl(k))||!!c&&!(c==='hero'&&artHero(k)===hero); }
@@ -11565,7 +11569,7 @@ class Game extends Phaser.Scene {
     const chk=(k,u)=>{ if(re.test(u||'')&&(!['gear','craft'].includes(s)||this.equipmentAssetNeeded(k,u||''))&&lazyArt(k,u,ch)&&artClass(k,u)!=='hero'&&!k.startsWith('screen_')&&!this.realTex(k))out.push(k); };
     for(const k in ASSET_IMAGES)chk(k,ASSET_IMAGES[k]); for(const k in ASSET_SHEETS)chk(k,ASSET_SHEETS[k].url); return out; }
   stageArtKeys(idx){
-    const keys=['bg'+(idx+1),...(STAGE_SHEETS[idx]||[]),'result_victory','result_defeat','sc44_background','sc44_frame','bv46_key','sc79_header_plate','sc79_medallion','sc79_medallion_back','sc79_rays','sc79_star_socket',...RUBY_STAGE_KEYS];
+    const keys=['side_a_icons','bg'+(idx+1),...(STAGE_SHEETS[idx]||[]),'result_victory','result_defeat','sc44_background','sc44_frame','bv46_key','sc79_header_plate','sc79_medallion','sc79_medallion_back','sc79_rays','sc79_star_socket',...RUBY_STAGE_KEYS];
     if((this.character||Save.data.character)==='yuzu')keys.push(...Object.keys(ASSET_IMAGES).filter(k=>k.startsWith('yc59_')),...YUZU_SEEDLING_ART_KEYS);
     if((this.character||Save.data.character)==='mint')keys.push('fx_mint_dash_shard','fx_mint_snowstorm');
     keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('st_')),'st_icons');   // v8.0.85 ใบ 62 สถานะติดตัว ทุกด่านใช้ร่วม (≈3.8 MiB)
@@ -14686,14 +14690,19 @@ class Game extends Phaser.Scene {
     this.menu.setVisible(true); }
   buildSeedPage(T,y,w){
     const wallet=sideWallet(),x=this.W/2,gear=this._seedPage==='gear';
+    const icons=this.realTex?.('side_a_icons'),board=this.realTex?.('side_a_board')&&icons;
+    const icon=(i,X,Y,size)=>this.menu.add(this.add.image(X,Y,'side_a_icons',i).setDisplaySize(size,size));
     const page=k=>{this._seedPage=k;this.buildGate();};
-    const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99)=>{
+    const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99,frame=null)=>{
       const g=this.add.graphics(),l=cx-width/2,t=cy-height/2;
       g.fillStyle(on?0x51385e:0x261c37,.98).fillRoundedRect(l+2,t+2,width-4,height-4,8);
       g.lineStyle(on?2:1,tint,on?1:.46).strokeRoundedRect(l+2,t+2,width-4,height-4,8);
       this.menu.add(g);
-      const label=T(cx,cy,title,12,'#'+tint.toString(16).padStart(6,'0'),'bold',500).setOrigin(.5);
-      if(label.width>width-10)label.setScale((width-10)/label.width);
+      const art=icons&&frame!=null,stack=art&&height===52&&width<80;
+      if(art)icon(frame,stack?cx:cx-width/2+16,stack?cy-8:cy,stack?24:20);
+      const inset=art&&!stack?24:0;
+      const label=T(cx+inset/2,cy+(stack?13:0),stack?title.split('\n').pop():title,12,'#'+tint.toString(16).padStart(6,'0'),'bold',500).setOrigin(.5);
+      if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
     cell(x-w/4,y+16,w/2,39,'‹ Rifts',false,()=>page(null));
@@ -14701,13 +14710,13 @@ class Game extends Phaser.Scene {
     if(gear){
       T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
       const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
-      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint));
+      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+i));
       T(x,y+122,h.name+' · '+grudgeMod(h.k)[0],15,'#ffe6a0','bold');
       let item;
       GEAR_SLOTS.forEach(({slot,label},i)=>{
         const it=Save.equippedGearItem(slot),selected=it&&it.uid===this._weaveUid;
         if(selected)item=it;
-        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff);
+        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff,it?.grudge?20:null);
       });
       const old=item?.grudge,ready=item&&old!==h.k&&wallet.marks[h.k]>0;
       T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
@@ -14718,15 +14727,20 @@ class Game extends Phaser.Scene {
       return;
     }
     const gem=SEED_GEMS.find(g=>g.name===this._gem)||SEED_GEMS.find(g=>wallet.gems[g.name])||SEED_GEMS[0];
-    T(x,y+40,'Heart Seed · stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w);
-    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,g.name+'\n×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color));
+    if(icons)icon(10,x-w/2+13,y+46,20);
+    T(x+(icons?10:0),y+40,'Stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w-32);
+    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,i));
     T(x,y+141,gem.name+' · '+gem.hint,12,'#fff1ce','bold',w);
     T(x,y+161,'Tap to set or return · full line +10% · matching +20%',11,'#dec9ed','normal',w);
+    if(board)this.menu.add(this.add.image(x,y+256,'side_a_board').setDisplaySize(w,160));
     wallet.seedBoard.forEach((n,i)=>{
       const g=SEED_GEMS.find(a=>a.name===n);
-      cell(x+(i%4-1.5)*w/4,y+196+Math.floor(i/4)*40,w/4,40,n||'+',!!n,()=>{
-        if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');
-      },g?.color||0xbcaad7);
+      const X=x+(i%4-1.5)*w/4,Y=y+196+Math.floor(i/4)*40;
+      const tap=()=>{if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');};
+      if(board){
+        if(g)icon(SEED_GEMS.indexOf(g),X,Y,30);
+        this._zone(X-w/8,Y-20,w/4,40,tap);
+      }else cell(X,Y,w/4,40,n||'+',!!n,tap,g?.color||0xbcaad7);
     });
     const L=seedLayout(wallet.seedBoard);
     T(x,y+340,L.filled+'/16 · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'% before Opal',12,'#b3f4d1','bold',w);
@@ -14738,7 +14752,14 @@ class Game extends Phaser.Scene {
       this.uiPillBtn(this.menu,x,yy,w-10,40,ready?0x386859:0x433452,yy===y+17?'‹':yy===y+109?'❄':'✦',title,fn);
     };
     button(y+17,'Four Hunger Rifts',true,()=>{this._sideGatePage=false;this.buildGate();});
-    T(x,y+46,'Frozen Pantry · '+wallet.shards+'/50 shards · '+wallet.keys+' keys',14,'#a4f6ff','bold');
+    const icons=this.realTex?.('side_a_icons');
+    if(icons){
+      this.menu.add(this.add.image(x-31,y+54,'side_a_icons',11).setDisplaySize(20,20));
+      this.menu.add(this.add.image(x+58,y+54,'side_a_icons',12).setDisplaySize(20,20));
+      T(x-92,y+46,'Pantry',14,'#a4f6ff','bold');
+      T(x+10,y+46,wallet.shards+'/50',14,'#a4f6ff','bold');
+      T(x+96,y+46,'×'+wallet.keys,14,'#a4f6ff','bold');
+    }else T(x,y+46,'Frozen Pantry · '+wallet.shards+'/50 shards · '+wallet.keys+' keys',14,'#a4f6ff','bold');
     T(x,y+68,'5 shards per jar · cross the ice at warm gaps',11,'#d7efff');
     const enter=C=>{
       if(!sideGateCost(C)){this.menuToast(C.hunt?'Need '+C.cost+' of each mark':'Need 50 Frost Shards');return;}
@@ -14747,7 +14768,8 @@ class Game extends Phaser.Scene {
     button(y+109,'Freezer King · 1 key',wallet.keys>0,()=>enter(hrDef('pantry')));
     T(x,y+144,'Hunt the Threat · Grudge Marks',14,'#ffd3eb','bold');
     const dx=(w-12)/7;
-    RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+168,h.em+'\n'+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
+    if(icons)RIFT_HUNTERS.forEach((h,i)=>this.menu.add(this.add.image(x+(i-3)*dx,y+177,'side_a_icons',13+i).setDisplaySize(22,22)));
+    RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+(icons?189:168),(icons?'':h.em+'\n')+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
     T(x,y+209,'The Ringleader · spend all seven colors',11,'#e8d7ef');
     for(const C of SIDE_GATES.filter(g=>g.hunt)){
       button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+(GATE_REWARD.cur+C.cost-1)+' currency',sideGateCost(C),()=>enter(C));
@@ -14755,7 +14777,7 @@ class Game extends Phaser.Scene {
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
     this.menu.setVisible(true);
   }
-  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
+  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
   startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(C.cost?sideGateCost(C):hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }
@@ -18476,12 +18498,19 @@ class Game extends Phaser.Scene {
     const start=this.time.now,buttons=[],x=this.W/2,y=this.H/2,width=Math.min(300,this.W-24);
     const label=(dy,t,size,color)=>layer.add(this.add.text(x,y+dy,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:size+'px',color}).setOrigin(.5));
     layer.add(this.add.rectangle(x,y,this.W,this.H,0x0a0410,.88));
-    label(-124,'◆  '+mod[0],20,'#affff1');
+    const icons=this.realTex?.('side_a_icons');
+    const jewel=(m,X,Y,size)=>layer.add(this.add.image(X,Y,'side_a_icons',m?21+CRACK_JEWELS.indexOf(m)%6:27).setDisplaySize(size,size));
+    if(icons)jewel(mod,x,y-158,34);
+    label(-124,(icons?'':'◆  ')+mod[0],20,'#affff1');
     label(-94,'Choose a slot · lasts until stage end',13,'#ffddab');
     if(n<3)label(125,n===1?'Next slot · defeat Abyss Brute':'Next slot · defeat Soul Keeper',13,'#c3fdf2');
     for(let i=0;i<=n;i++){
       const dy=-48+50*i;
       layer.add(this.add.rectangle(x,y+dy,width,44,i===n?0x573955:0x265057));
+      if(icons&&i<n){
+        jewel(null,x-width/2+22,y+dy,32);
+        if(this._jewels?.[i])jewel(this._jewels[i],x-width/2+22,y+dy,22);
+      }
       label(dy,i===n?'Skip':'Slot '+(i+1)+' · '+(this._jewels?.[i]?.[0]||'Empty'),15,'#ffffff');
       buttons.push(y+dy);
     }
@@ -20326,6 +20355,7 @@ class Game extends Phaser.Scene {
     const v='🔺 Ember '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'')+(rift?'\nRift '+rift:'');
     if(t.text!==v)t.setText(v);
     t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
+    S.tagIcon?.setPosition(t.x-t.width-12,t.y+10).setVisible(t.x-t.width>23);
   }
   hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
@@ -20512,10 +20542,11 @@ class Game extends Phaser.Scene {
     }
   }
   hhUpdateTag(S,left){
-    if(!S||S.fin||this.barG?.visible===false||this.state!=='play'||(this.W||390)<170||!this.add?.text||!this.camUI){S?.tagHud?.setVisible(false);return;}
+    if(!S||S.fin||this.barG?.visible===false||this.state!=='play'||(this.W||390)<170||!this.add?.text||!this.camUI){S?.tagHud?.setVisible(false);S?.tagIcon?.setVisible(false);return;}
     if(!S.tagHud?.active){
       S.tagHud=this.camUI(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff0d4',backgroundColor:'#2c193c',padding:{left:7,right:7,top:3,bottom:3}}).setOrigin(1,0).setDepth(56).setScrollFactor(1));
     }
+    if(!S.tagIcon&&this.realTex?.('side_a_icons'))S.tagIcon=this.camUI(this.add.image(0,0,'side_a_icons',34).setDisplaySize(20,20).setDepth(56));
     const t=S.tagHud,v=this.heraldHud(S,left);
     if(t.text!==v)t.setText(v);
     t.setPosition((this.W||390)-Math.max(16,this._safeR||0),Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
@@ -20523,7 +20554,7 @@ class Game extends Phaser.Scene {
   hhPresentationClear(S){
     for(const e of S.chargeFoes||[]){const q=e._hhCharge;if(q?.S!==S)continue;if(e.active&&q.phase==='dash')e.setVelocity?.(0,0);this.hhChargeRelease(e,true);}
     this.enemies?.children?.iterate?.(e=>{if(e?._hhOwner===S){e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;}});
-    S.tagHud?.destroy?.();S.tagHud=null;
+    S.tagHud?.destroy?.();S.tagHud=null;S.tagIcon?.destroy();S.tagIcon=null;
   }
   /* ทุกเฟรม: ไอคอน + พฤติกรรมของแต่ละ mutation · วาดลงกราฟิก S.fx (เคลียร์ทุกเฟรมอยู่แล้ว) */
   hhMutTick(dt,S,g){ const p=this.player; if(!p)return; const si=this.stageIndex||0; S.mi=(S.mi||[]).filter(q=>{ if(q.e&&q.e.active&&q.e._hhPow&&q.e._hhMut&&q.e._hhMi===q.t){ q.t.setPosition?.(q.e.x,q.e.y-50*(q.e.scaleY||1)); q.t.setDepth?.(q.e.y+30); return true; } if(q.t?.active)q.t.destroy(); if(q.e?._hhMi===q.t)q.e._hhMi=null; return false; });
@@ -20762,8 +20793,9 @@ class Game extends Phaser.Scene {
     for(let i=0;i<pool.length;i++){
       const a=i*TAU/3-Math.PI/2,f=pool[i],lim=WORLD/2-65;
       const x=Phaser.Math.Clamp(S.x+Math.cos(a)*185,-lim,lim),y=Phaser.Math.Clamp(S.y+Math.sin(a)*185,-lim,lim);
-      const t=this.sigAdd(this.add.text(x,y,f.em+' '+f.label+'\n+'+f.bonus+'% Sugar',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#fff0ac',align:'center',stroke:'#281021',strokeThickness:4}).setOrigin(.5).setDepth(90018));
-      S.sides.push({x,y,t,f});
+      const icon=this.realTex?.('side_a_icons')?this.sigAdd(this.add.image(x,y-30,'side_a_icons',28+KITCHEN_FLAVORS.indexOf(f)).setDisplaySize(28,28).setDepth(90018)):null;
+      const t=this.sigAdd(this.add.text(x,y,(icon?'':f.em+' ')+f.label+'\n+'+f.bonus+'% Sugar',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#fff0ac',align:'center',stroke:'#281021',strokeThickness:4}).setOrigin(.5).setDepth(90018));
+      S.sides.push({x,y,t,f,icon});
     }
     this.showBanner?.('Grandma’s Kitchen','Gather parts · touch spices for risk and Sugar',2000);
   }
@@ -20773,7 +20805,7 @@ class Game extends Phaser.Scene {
     if(S.phase==='collect'){
       for(const q of S.sides){
         if(q.used||!this.sigNear(q.x,q.y,40))continue;
-        q.used=true;q.t.setVisible(false);S.seasonings.push(q.f.k);S.bonus+=q.f.bonus;
+        q.used=true;q.t.setVisible(false);q.icon?.setVisible(false);S.seasonings.push(q.f.k);S.bonus+=q.f.bonus;
         this.floatText?.(q.x,q.y-40,q.f.label+' · +'+S.bonus+'% Sugar',0xffde88);
       }
       this.sideTag?.(o,'Parts '+S.parts.length+'/'+S.min+' · +'+S.bonus+'% Sugar','#ffdc91');
@@ -20798,7 +20830,7 @@ class Game extends Phaser.Scene {
     if(has('spicy')&&e.dmg)e.dmg=Math.round(e.dmg*1.25);
     if(has('bitter')){e._hhShell=3;e._hhShT=null;}
     e._kitchenOwner=S;
-    for(const q of S.sides||[])q.t.setVisible(false);
+    for(const q of S.sides||[]){q.t.setVisible(false);q.icon?.setVisible(false);}
     S.list?.setVisible?.(false);
   }
   ggSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,160,240),n=full?5:3,pool=GOLEM_PARTS.slice(); if(!full){ for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; } }
@@ -21241,11 +21273,16 @@ class Game extends Phaser.Scene {
     this.renderWaveObjectiveHUD();
   }
   /* v8.3.131 เจ้าของ (โน้ต 9 ธ.ค.): ป้ายนับเล็กชิดขวาใต้แถบภารกิจ · Herald / Mouth / Vault / Hunt overtime ใช้ร่วมกัน · หายเองเมื่อภารกิจจบ */
-  sideTag(o,txt,col){ if(typeof SIDE_TAG!=='undefined'&&!SIDE_TAG)return; let T=this._sideTag; if(!o||!txt||o.done){ T?.setVisible?.(false); if(T)T._o=null; return; } if(!this.add?.text||!this.W)return;
+  sideTag(o,txt,col){ if(typeof SIDE_TAG!=='undefined'&&!SIDE_TAG)return; let T=this._sideTag; this._vaultBadge?.setVisible(false); if(!o||!txt||o.done){ T?.setVisible?.(false); if(T)T._o=null; return; } if(!this.add?.text||!this.W)return;
     if(!T||T.active===false){ T=this._sideTag=this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:3,backgroundColor:'rgba(23,19,32,0.78)',padding:{x:7,y:3}}); T.setOrigin?.(1,0); T.setScrollFactor?.(1); T.setDepth?.(54); this.camUI?.(T); }
     const b=this.waveObjBar,y=Math.round(b&&b.visible?b.y+10:(this._pad||8)+HUD_ROWS.objective+24);
     if(T.text!==txt){ const grow=T._o===o&&T.text; T.setText?.(txt); if(grow)this.tweens?.add?.({targets:T,scale:{from:1.14,to:1},duration:200,ease:'Back.out'}); }
-    T._o=o; T.setColor?.(col||'#fff4dc'); T.setPosition?.(this.W-10,y); T.setVisible?.(true); }
+    T._o=o; T.setColor?.(col||'#fff4dc'); T.setPosition?.(this.W-10,y); T.setVisible?.(true);
+    if(o.type==='vaultAltar'&&this.realTex?.('side_a_icons')&&T.x-T.width>26){
+      if(!this._vaultBadge?.active)this._vaultBadge=this.camUI(this.add.image(0,0,'side_a_icons',35).setDisplaySize(20,20).setDepth(54));
+      this._vaultBadge.setPosition(T.x-T.width-12,y+10).setVisible(true);
+    }
+  }
   /* v8.3.131 Fun Audit: ป้ายเล็กที่ขอบจอชี้ของนอกจอ (ตัวถือชิ้น Golem) · สูงสุด 4 ป้าย */
   missionEdgeMarks(pts){ const L=this._edgeMarks||(this._edgeMarks=[]),cam=this.cameras?.main,wv=cam?.worldView; let k=0;
     if(pts&&wv&&wv.width&&this.add?.text)for(const q of pts){ if(k>=4)break; if(!q||q.x==null)continue; const sx=(q.x-wv.x)/wv.width*this.W,sy=(q.y-wv.y)/wv.height*this.H; if(sx>8&&sx<this.W-8&&sy>8&&sy<this.H-8)continue;
@@ -21975,8 +22012,10 @@ class Game extends Phaser.Scene {
     const flavors=G.flavors??=Phaser.Utils.Array.Shuffle(KITCHEN_FLAVORS.slice()).slice(0,3);
     const spiceBtns=flavors.map((f,i)=>{
       const w=(pw-20)/3,x=W/2+(i-1)*w,y=py+54,g=this.add.graphics();L.add(g);
-      const label=T(x,y,f.em+' '+f.label+'\n+'+f.bonus+'% Sugar',10,'#fff1c8');
-      if(label.width>w-6)label.setScale((w-6)/label.width);
+      const icons=this.realTex?.('side_a_icons');
+      if(icons)L.add(this.add.image(x-w/2+14,y,'side_a_icons',28+KITCHEN_FLAVORS.indexOf(f)).setDisplaySize(20,20));
+      const label=T(x+(icons?11:0),y,(icons?'':f.em+' ')+f.label+'\n+'+f.bonus+'% Sugar',10,'#fff1c8');
+      const room=w-(icons?30:6);if(label.width>room)label.setScale(room/label.width);
       return {x,y,w:w-3,h:42,g,f,on:false};
     });
     const bonus=()=>spiceBtns.reduce((n,b)=>n+(b.on?b.f.bonus:0),0);

@@ -32,3 +32,23 @@ const t=method('gateTick');assert(t.includes("this.realTex?.('vfx_hr_honey_pool'
 assert(method('gateSetupRun').includes('if(!this.gateFloor?.(G))try{ this.bgTile?.setTint?.(C.tint); }catch(e){} this.gateArtLoad?.(G);'));
 const bg=method('buildGate');assert(bg.includes("this.loadGateArt?.()")&&bg.includes("'hr_gate_header'")&&bg.includes("'hr_icons',4+i"));assert(s.includes("else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k])"),'event card emoji fallback');
 console.log('hunger-rift111-art ok');
+
+// Side Mission Art Pack A. All 36 cells are 40 px, and the board loads on demand.
+{
+  let size=0;
+  for(const [k,w,h,type] of [['side_a_icons',240,240,'stage'],['side_a_board',600,320,'menu']]){
+    const u='assets/art/side_a/'+k+'.webp',b=fs.readFileSync(root+'/'+u);
+    assert(s.includes("'"+u+"'"));assert.equal(ac(k,u),type);
+    assert.equal(b.toString('ascii',8,16),'WEBPVP8X');
+    assert.equal(1+b.readUIntLE(24,3),w);assert.equal(1+b.readUIntLE(27,3),h);
+    size+=b.length;
+  }
+  assert(size<=500000);
+  assert(s.includes("side_a_icons:{url:'assets/art/side_a/side_a_icons.webp',frame:40}"));
+  const Menu=vm.runInNewContext('(class Menu{'+method('loadGateArt')+'})'),m=new Menu();
+  let loaded;
+  m.realTex=()=>false;m.ensureGroup=(accept,done)=>{loaded=['side_a_icons','side_a_board'].filter(accept);done();};
+  m.loadGateArt();assert.deepEqual(loaded,['side_a_icons']);
+  m._seedPage='seed';m.loadGateArt();assert.deepEqual(loaded,['side_a_icons','side_a_board']);
+  for(const name of ['buildSeedPage','buildSideGates','offerJewel','kitchenStart','g2OvenOpen','sideTag'])assert(method(name).includes('side_a_icons'),name);
+}

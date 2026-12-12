@@ -1652,14 +1652,19 @@
     this.menu.setVisible(true); }
   buildSeedPage(T,y,w){
     const wallet=sideWallet(),x=this.W/2,gear=this._seedPage==='gear';
+    const icons=this.realTex?.('side_a_icons'),board=this.realTex?.('side_a_board')&&icons;
+    const icon=(i,X,Y,size)=>this.menu.add(this.add.image(X,Y,'side_a_icons',i).setDisplaySize(size,size));
     const page=k=>{this._seedPage=k;this.buildGate();};
-    const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99)=>{
+    const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99,frame=null)=>{
       const g=this.add.graphics(),l=cx-width/2,t=cy-height/2;
       g.fillStyle(on?0x51385e:0x261c37,.98).fillRoundedRect(l+2,t+2,width-4,height-4,8);
       g.lineStyle(on?2:1,tint,on?1:.46).strokeRoundedRect(l+2,t+2,width-4,height-4,8);
       this.menu.add(g);
-      const label=T(cx,cy,title,12,'#'+tint.toString(16).padStart(6,'0'),'bold',500).setOrigin(.5);
-      if(label.width>width-10)label.setScale((width-10)/label.width);
+      const art=icons&&frame!=null,stack=art&&height===52&&width<80;
+      if(art)icon(frame,stack?cx:cx-width/2+16,stack?cy-8:cy,stack?24:20);
+      const inset=art&&!stack?24:0;
+      const label=T(cx+inset/2,cy+(stack?13:0),stack?title.split('\n').pop():title,12,'#'+tint.toString(16).padStart(6,'0'),'bold',500).setOrigin(.5);
+      if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
     cell(x-w/4,y+16,w/2,39,'‹ Rifts',false,()=>page(null));
@@ -1667,13 +1672,13 @@
     if(gear){
       T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
       const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
-      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint));
+      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+i));
       T(x,y+122,h.name+' · '+grudgeMod(h.k)[0],15,'#ffe6a0','bold');
       let item;
       GEAR_SLOTS.forEach(({slot,label},i)=>{
         const it=Save.equippedGearItem(slot),selected=it&&it.uid===this._weaveUid;
         if(selected)item=it;
-        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff);
+        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff,it?.grudge?20:null);
       });
       const old=item?.grudge,ready=item&&old!==h.k&&wallet.marks[h.k]>0;
       T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
@@ -1684,15 +1689,20 @@
       return;
     }
     const gem=SEED_GEMS.find(g=>g.name===this._gem)||SEED_GEMS.find(g=>wallet.gems[g.name])||SEED_GEMS[0];
-    T(x,y+40,'Heart Seed · stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w);
-    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,g.name+'\n×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color));
+    if(icons)icon(10,x-w/2+13,y+46,20);
+    T(x+(icons?10:0),y+40,'Stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w-32);
+    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,i));
     T(x,y+141,gem.name+' · '+gem.hint,12,'#fff1ce','bold',w);
     T(x,y+161,'Tap to set or return · full line +10% · matching +20%',11,'#dec9ed','normal',w);
+    if(board)this.menu.add(this.add.image(x,y+256,'side_a_board').setDisplaySize(w,160));
     wallet.seedBoard.forEach((n,i)=>{
       const g=SEED_GEMS.find(a=>a.name===n);
-      cell(x+(i%4-1.5)*w/4,y+196+Math.floor(i/4)*40,w/4,40,n||'+',!!n,()=>{
-        if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');
-      },g?.color||0xbcaad7);
+      const X=x+(i%4-1.5)*w/4,Y=y+196+Math.floor(i/4)*40;
+      const tap=()=>{if(seedSocket(i,gem.name))this.buildGate();else this.menuToast('No '+gem.name+' left');};
+      if(board){
+        if(g)icon(SEED_GEMS.indexOf(g),X,Y,30);
+        this._zone(X-w/8,Y-20,w/4,40,tap);
+      }else cell(X,Y,w/4,40,n||'+',!!n,tap,g?.color||0xbcaad7);
     });
     const L=seedLayout(wallet.seedBoard);
     T(x,y+340,L.filled+'/16 · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'% before Opal',12,'#b3f4d1','bold',w);
@@ -1704,7 +1714,14 @@
       this.uiPillBtn(this.menu,x,yy,w-10,40,ready?0x386859:0x433452,yy===y+17?'‹':yy===y+109?'❄':'✦',title,fn);
     };
     button(y+17,'Four Hunger Rifts',true,()=>{this._sideGatePage=false;this.buildGate();});
-    T(x,y+46,'Frozen Pantry · '+wallet.shards+'/50 shards · '+wallet.keys+' keys',14,'#a4f6ff','bold');
+    const icons=this.realTex?.('side_a_icons');
+    if(icons){
+      this.menu.add(this.add.image(x-31,y+54,'side_a_icons',11).setDisplaySize(20,20));
+      this.menu.add(this.add.image(x+58,y+54,'side_a_icons',12).setDisplaySize(20,20));
+      T(x-92,y+46,'Pantry',14,'#a4f6ff','bold');
+      T(x+10,y+46,wallet.shards+'/50',14,'#a4f6ff','bold');
+      T(x+96,y+46,'×'+wallet.keys,14,'#a4f6ff','bold');
+    }else T(x,y+46,'Frozen Pantry · '+wallet.shards+'/50 shards · '+wallet.keys+' keys',14,'#a4f6ff','bold');
     T(x,y+68,'5 shards per jar · cross the ice at warm gaps',11,'#d7efff');
     const enter=C=>{
       if(!sideGateCost(C)){this.menuToast(C.hunt?'Need '+C.cost+' of each mark':'Need 50 Frost Shards');return;}
@@ -1713,7 +1730,8 @@
     button(y+109,'Freezer King · 1 key',wallet.keys>0,()=>enter(hrDef('pantry')));
     T(x,y+144,'Hunt the Threat · Grudge Marks',14,'#ffd3eb','bold');
     const dx=(w-12)/7;
-    RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+168,h.em+'\n'+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
+    if(icons)RIFT_HUNTERS.forEach((h,i)=>this.menu.add(this.add.image(x+(i-3)*dx,y+177,'side_a_icons',13+i).setDisplaySize(22,22)));
+    RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+(icons?189:168),(icons?'':h.em+'\n')+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
     T(x,y+209,'The Ringleader · spend all seven colors',11,'#e8d7ef');
     for(const C of SIDE_GATES.filter(g=>g.hunt)){
       button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+(GATE_REWARD.cur+C.cost-1)+' currency',sideGateCost(C),()=>enter(C));
@@ -1721,7 +1739,7 @@
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
     this.menu.setVisible(true);
   }
-  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
+  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
   startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(C.cost?sideGateCost(C):hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }

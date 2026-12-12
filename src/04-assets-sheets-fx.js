@@ -134,6 +134,8 @@ const ASSET_SHEETS = {
   boss_hr_r:{url:'assets/art/hunger_rift111/boss_hr_r.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_g:{url:'assets/art/hunger_rift111/boss_hr_g.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
+  // 0–9 gems, 10 raw, 11–12 frost, 13–19 marks, 20 enchant, 21–26 jewels, 27 socket, 28–33 flavors, 34–35 Herald/Vault
+  side_a_icons:{url:'assets/art/side_a/side_a_icons.webp',frame:40},
   hr_icons:{url:'assets/art/hunger_rift111/hr_icons.webp',frame:96},   // 0–3 fragment y r b g · 4–7 stone
   boss_delve10:{url:'assets/art/delve_bosses/boss_delve10_sheet.webp',frame:320},   // Jelly Warden 0 idle 1 breath 2 crouch 3 air 4 slam 5 hurt 6 enrage 7 defeat
   boss_delve20:{url:'assets/art/delve_bosses/boss_delve20_sheet.webp',frame:320},   // Candlewick 0 idle 1 sway 2 ladle 3 splash 4 light 5 hurt 6 blow out 7 melt   // 0 idle 1 breath 2 wind-up 3 bite 4 summon 5 hurt 6 enrage 7 defeat

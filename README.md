@@ -4,7 +4,9 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.145** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.146** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+
+**v8.3.146 · Art Pack A** เพิ่มไอคอน 36 ช่องและผังศิลา 4×4 ในหน้า Event พร้อมไอคอนรสชาติ Jewel และป้าย Herald กับ Vault ในด่าน ใช้ WebP รวม 44,366 ไบต์
 
 **v8.3.145 · Phase 3** เข้า Event → Rifts · Pantry · Hunt · Seed & Gear → Seed · Gear เพื่อฝังอัญมณีอย่างน้อย 8 ช่อง เปิด Heart Seed หรือกด Enchant เพื่อลง Grudge Mark บนอุปกรณ์ที่ใส่อยู่ Jewel จาก Hunger Crack มีผลเฉพาะรันนั้น
 

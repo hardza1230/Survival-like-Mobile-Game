@@ -1098,12 +1098,19 @@
     const start=this.time.now,buttons=[],x=this.W/2,y=this.H/2,width=Math.min(300,this.W-24);
     const label=(dy,t,size,color)=>layer.add(this.add.text(x,y+dy,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:size+'px',color}).setOrigin(.5));
     layer.add(this.add.rectangle(x,y,this.W,this.H,0x0a0410,.88));
-    label(-124,'◆  '+mod[0],20,'#affff1');
+    const icons=this.realTex?.('side_a_icons');
+    const jewel=(m,X,Y,size)=>layer.add(this.add.image(X,Y,'side_a_icons',m?21+CRACK_JEWELS.indexOf(m)%6:27).setDisplaySize(size,size));
+    if(icons)jewel(mod,x,y-158,34);
+    label(-124,(icons?'':'◆  ')+mod[0],20,'#affff1');
     label(-94,'Choose a slot · lasts until stage end',13,'#ffddab');
     if(n<3)label(125,n===1?'Next slot · defeat Abyss Brute':'Next slot · defeat Soul Keeper',13,'#c3fdf2');
     for(let i=0;i<=n;i++){
       const dy=-48+50*i;
       layer.add(this.add.rectangle(x,y+dy,width,44,i===n?0x573955:0x265057));
+      if(icons&&i<n){
+        jewel(null,x-width/2+22,y+dy,32);
+        if(this._jewels?.[i])jewel(this._jewels[i],x-width/2+22,y+dy,22);
+      }
       label(dy,i===n?'Skip':'Slot '+(i+1)+' · '+(this._jewels?.[i]?.[0]||'Empty'),15,'#ffffff');
       buttons.push(y+dy);
     }

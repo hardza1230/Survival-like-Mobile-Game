@@ -359,6 +359,7 @@ const ASSET_IMAGES = {
   hr_floor_b:'assets/art/hunger_rift111/hr_floor_b.webp',
   hr_floor_g:'assets/art/hunger_rift111/hr_floor_g.webp',
   vfx_hr_honey_pool:'assets/art/hunger_rift111/vfx_hr_honey_pool.webp',
+  side_a_board:'assets/art/side_a/side_a_board.webp',
   hr_gate_header:'assets/art/hunger_rift111/hr_gate_header.webp',
   sup104_cutin_momo:'assets/art/support104/sup104_cutin_momo.webp',
   sup104_cutin_mint:'assets/art/support104/sup104_cutin_mint.webp',

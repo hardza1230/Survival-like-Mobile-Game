@@ -1,3 +1,6 @@
+# v8.3.146 — Side Mission Art Pack A
+Base 52b291b2. Original assets in scripts/pack-side-a.cjs and assets/art/side_a. Source 03–05, 20–21, 23–24 and tests/hunger-rift111-art.test.cjs. 356 checks and 12 browser suites passed. Android www 173.551 MiB. Phaser checks on four portrait viewports passed with icons and fallback. Verify mobile readability and resume after deployment. Boss variants and environments remain separate.
+
 # v8.3.145 — Side Mission Rework Phase 3
 Base d1d3f776. See SIDE_MISSION_REWORK_PLAN.md for tuning and STATUS.md for phone QA. Source in 10–11 and 21–25, 28–29. Regression coverage in hunger-rift-83132.test.cjs. 356 checks and 12 browser suites passed. Android www 173.506 MiB. Synthetic Phaser checks at 320×568, 360×640, 390×844 and 430×932 for board, enchant and jewel choice. Verify Android device saves and Play delivery after deployment.
 

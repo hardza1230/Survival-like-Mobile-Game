@@ -746,6 +746,7 @@
     const v='🔺 Ember '+w.fragments+'/100'+(w.stones?' · 🪨 '+w.stones:'')+(rift?'\nRift '+rift:'');
     if(t.text!==v)t.setText(v);
     t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
+    S.tagIcon?.setPosition(t.x-t.width-12,t.y+10).setVisible(t.x-t.width>23);
   }
   hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
@@ -932,10 +933,11 @@
     }
   }
   hhUpdateTag(S,left){
-    if(!S||S.fin||this.barG?.visible===false||this.state!=='play'||(this.W||390)<170||!this.add?.text||!this.camUI){S?.tagHud?.setVisible(false);return;}
+    if(!S||S.fin||this.barG?.visible===false||this.state!=='play'||(this.W||390)<170||!this.add?.text||!this.camUI){S?.tagHud?.setVisible(false);S?.tagIcon?.setVisible(false);return;}
     if(!S.tagHud?.active){
       S.tagHud=this.camUI(this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff0d4',backgroundColor:'#2c193c',padding:{left:7,right:7,top:3,bottom:3}}).setOrigin(1,0).setDepth(56).setScrollFactor(1));
     }
+    if(!S.tagIcon&&this.realTex?.('side_a_icons'))S.tagIcon=this.camUI(this.add.image(0,0,'side_a_icons',34).setDisplaySize(20,20).setDepth(56));
     const t=S.tagHud,v=this.heraldHud(S,left);
     if(t.text!==v)t.setText(v);
     t.setPosition((this.W||390)-Math.max(16,this._safeR||0),Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
@@ -943,7 +945,7 @@
   hhPresentationClear(S){
     for(const e of S.chargeFoes||[]){const q=e._hhCharge;if(q?.S!==S)continue;if(e.active&&q.phase==='dash')e.setVelocity?.(0,0);this.hhChargeRelease(e,true);}
     this.enemies?.children?.iterate?.(e=>{if(e?._hhOwner===S){e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;}});
-    S.tagHud?.destroy?.();S.tagHud=null;
+    S.tagHud?.destroy?.();S.tagHud=null;S.tagIcon?.destroy();S.tagIcon=null;
   }
   /* ทุกเฟรม: ไอคอน + พฤติกรรมของแต่ละ mutation · วาดลงกราฟิก S.fx (เคลียร์ทุกเฟรมอยู่แล้ว) */
   hhMutTick(dt,S,g){ const p=this.player; if(!p)return; const si=this.stageIndex||0; S.mi=(S.mi||[]).filter(q=>{ if(q.e&&q.e.active&&q.e._hhPow&&q.e._hhMut&&q.e._hhMi===q.t){ q.t.setPosition?.(q.e.x,q.e.y-50*(q.e.scaleY||1)); q.t.setDepth?.(q.e.y+30); return true; } if(q.t?.active)q.t.destroy(); if(q.e?._hhMi===q.t)q.e._hhMi=null; return false; });
@@ -1182,8 +1184,9 @@
     for(let i=0;i<pool.length;i++){
       const a=i*TAU/3-Math.PI/2,f=pool[i],lim=WORLD/2-65;
       const x=Phaser.Math.Clamp(S.x+Math.cos(a)*185,-lim,lim),y=Phaser.Math.Clamp(S.y+Math.sin(a)*185,-lim,lim);
-      const t=this.sigAdd(this.add.text(x,y,f.em+' '+f.label+'\n+'+f.bonus+'% Sugar',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#fff0ac',align:'center',stroke:'#281021',strokeThickness:4}).setOrigin(.5).setDepth(90018));
-      S.sides.push({x,y,t,f});
+      const icon=this.realTex?.('side_a_icons')?this.sigAdd(this.add.image(x,y-30,'side_a_icons',28+KITCHEN_FLAVORS.indexOf(f)).setDisplaySize(28,28).setDepth(90018)):null;
+      const t=this.sigAdd(this.add.text(x,y,(icon?'':f.em+' ')+f.label+'\n+'+f.bonus+'% Sugar',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#fff0ac',align:'center',stroke:'#281021',strokeThickness:4}).setOrigin(.5).setDepth(90018));
+      S.sides.push({x,y,t,f,icon});
     }
     this.showBanner?.('Grandma’s Kitchen','Gather parts · touch spices for risk and Sugar',2000);
   }
@@ -1193,7 +1196,7 @@
     if(S.phase==='collect'){
       for(const q of S.sides){
         if(q.used||!this.sigNear(q.x,q.y,40))continue;
-        q.used=true;q.t.setVisible(false);S.seasonings.push(q.f.k);S.bonus+=q.f.bonus;
+        q.used=true;q.t.setVisible(false);q.icon?.setVisible(false);S.seasonings.push(q.f.k);S.bonus+=q.f.bonus;
         this.floatText?.(q.x,q.y-40,q.f.label+' · +'+S.bonus+'% Sugar',0xffde88);
       }
       this.sideTag?.(o,'Parts '+S.parts.length+'/'+S.min+' · +'+S.bonus+'% Sugar','#ffdc91');
@@ -1218,7 +1221,7 @@
     if(has('spicy')&&e.dmg)e.dmg=Math.round(e.dmg*1.25);
     if(has('bitter')){e._hhShell=3;e._hhShT=null;}
     e._kitchenOwner=S;
-    for(const q of S.sides||[])q.t.setVisible(false);
+    for(const q of S.sides||[]){q.t.setVisible(false);q.icon?.setVisible(false);}
     S.list?.setVisible?.(false);
   }
   ggSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,160,240),n=full?5:3,pool=GOLEM_PARTS.slice(); if(!full){ for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; } }
@@ -1661,11 +1664,16 @@
     this.renderWaveObjectiveHUD();
   }
   /* v8.3.131 เจ้าของ (โน้ต 9 ธ.ค.): ป้ายนับเล็กชิดขวาใต้แถบภารกิจ · Herald / Mouth / Vault / Hunt overtime ใช้ร่วมกัน · หายเองเมื่อภารกิจจบ */
-  sideTag(o,txt,col){ if(typeof SIDE_TAG!=='undefined'&&!SIDE_TAG)return; let T=this._sideTag; if(!o||!txt||o.done){ T?.setVisible?.(false); if(T)T._o=null; return; } if(!this.add?.text||!this.W)return;
+  sideTag(o,txt,col){ if(typeof SIDE_TAG!=='undefined'&&!SIDE_TAG)return; let T=this._sideTag; this._vaultBadge?.setVisible(false); if(!o||!txt||o.done){ T?.setVisible?.(false); if(T)T._o=null; return; } if(!this.add?.text||!this.W)return;
     if(!T||T.active===false){ T=this._sideTag=this.add.text(0,0,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:3,backgroundColor:'rgba(23,19,32,0.78)',padding:{x:7,y:3}}); T.setOrigin?.(1,0); T.setScrollFactor?.(1); T.setDepth?.(54); this.camUI?.(T); }
     const b=this.waveObjBar,y=Math.round(b&&b.visible?b.y+10:(this._pad||8)+HUD_ROWS.objective+24);
     if(T.text!==txt){ const grow=T._o===o&&T.text; T.setText?.(txt); if(grow)this.tweens?.add?.({targets:T,scale:{from:1.14,to:1},duration:200,ease:'Back.out'}); }
-    T._o=o; T.setColor?.(col||'#fff4dc'); T.setPosition?.(this.W-10,y); T.setVisible?.(true); }
+    T._o=o; T.setColor?.(col||'#fff4dc'); T.setPosition?.(this.W-10,y); T.setVisible?.(true);
+    if(o.type==='vaultAltar'&&this.realTex?.('side_a_icons')&&T.x-T.width>26){
+      if(!this._vaultBadge?.active)this._vaultBadge=this.camUI(this.add.image(0,0,'side_a_icons',35).setDisplaySize(20,20).setDepth(54));
+      this._vaultBadge.setPosition(T.x-T.width-12,y+10).setVisible(true);
+    }
+  }
   /* v8.3.131 Fun Audit: ป้ายเล็กที่ขอบจอชี้ของนอกจอ (ตัวถือชิ้น Golem) · สูงสุด 4 ป้าย */
   missionEdgeMarks(pts){ const L=this._edgeMarks||(this._edgeMarks=[]),cam=this.cameras?.main,wv=cam?.worldView; let k=0;
     if(pts&&wv&&wv.width&&this.add?.text)for(const q of pts){ if(k>=4)break; if(!q||q.x==null)continue; const sx=(q.x-wv.x)/wv.width*this.W,sy=(q.y-wv.y)/wv.height*this.H; if(sx>8&&sx<this.W-8&&sy>8&&sy<this.H-8)continue;
@@ -2395,8 +2403,10 @@
     const flavors=G.flavors??=Phaser.Utils.Array.Shuffle(KITCHEN_FLAVORS.slice()).slice(0,3);
     const spiceBtns=flavors.map((f,i)=>{
       const w=(pw-20)/3,x=W/2+(i-1)*w,y=py+54,g=this.add.graphics();L.add(g);
-      const label=T(x,y,f.em+' '+f.label+'\n+'+f.bonus+'% Sugar',10,'#fff1c8');
-      if(label.width>w-6)label.setScale((w-6)/label.width);
+      const icons=this.realTex?.('side_a_icons');
+      if(icons)L.add(this.add.image(x-w/2+14,y,'side_a_icons',28+KITCHEN_FLAVORS.indexOf(f)).setDisplaySize(20,20));
+      const label=T(x+(icons?11:0),y,(icons?'':f.em+' ')+f.label+'\n+'+f.bonus+'% Sugar',10,'#fff1c8');
+      const room=w-(icons?30:6);if(label.width>room)label.setScale(room/label.width);
       return {x,y,w:w-3,h:42,g,f,on:false};
     });
     const bonus=()=>spiceBtns.reduce((n,b)=>n+(b.on?b.f.bonus:0),0);
