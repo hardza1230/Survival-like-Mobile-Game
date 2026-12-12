@@ -1,3 +1,6 @@
+# v8.3.144 — Side Mission Rework Phase 2
+Base 1132cea3. Check SIDE_MISSION_REWORK_PLAN.md for scope, save and tuning. Shared gates and wallet, Hunt variants, Crack, Kitchen including persistent oven parts. 356 contracts and 12 browser suites passed. Android www 173.495 MiB. Phaser gate and oven smoke checks passed at 320×568, 360×640, 390×844 and 430×932. Check balance, touch, save reload and lower-end device performance. No Phase 3 systems.
+
 # v8.3.143 — Side Mission Rework Phase 1
 Base c4161320. See SIDE_MISSION_REWORK_PLAN.md §11. Herald Hex Orbs and Vault/Trial stack penalties, preview, cleanup and payout guards. Browser popup smoke checks at 320×568, 390×844 and 430×932. 356 checks and 12 visual suites passed. Android www 173.4834 MiB. Device balance, touch and audio checks pending. No Phase 2 content.
 

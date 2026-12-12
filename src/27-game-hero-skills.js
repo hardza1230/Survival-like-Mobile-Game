@@ -32,7 +32,8 @@
     e.tintColor=null;e.clearTint();this.resetEnemyPresentation(e);return true;
   }
   /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
-  resetEnemyRuntime(e){ if(!e)return; this.hhChargeRelease?.(e,true); e._hhBasic=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;
+  resetEnemyRuntime(e){ if(!e)return; this.hhChargeRelease?.(e,true); e._hhBasic=false;
+    e._hunter=e._hunterOwner=e._hcTag=e._kitchenOwner=null;e._hcBrute=false;e._soulBoss=false;e._ggPart=null;e._golem=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;
     for(const k of ['_hhMi','_hhAu','_hhIc']){if(e[k]?.active)e[k].destroy();e[k]=null;}e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false; }
   stopEnemyPresentation(e){
     this.stopBossInk?.(e);

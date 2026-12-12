@@ -22,10 +22,10 @@ const WAVE_OBJECTIVES = {
   creepingRoots:{emoji:'🌱',name:'Creeping Roots',desc:'Quick, thick and splitting roots crawl toward the nectar flower — stand on each root mother to cut its path'},
   /* v8.1.83 League phase 3: Harbinger → Hunger Herald · Ritual (แนว ก.) → Grandma’s Pot */
   hungerHerald:{emoji:'📯',name:'Hunger Herald',desc:'An untouchable herald beams power into monsters while its gates stay open — beat the empowered ones and its healers, boosters and possessors until it retreats'},
-  grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'Step into the pot’s ring to start a ritual — beat the hungry mochi inside the light, course after course, then spend the flavor on dishes at Grandma’s table'},
+  grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'Grandma’s Kitchen — fill the pot, gather parts, season and beat the golem to spend Flavor at the table'},
   hungerDomain:{emoji:'🪨',name:'Hunger’s Domain',desc:'A Hunger Stone tears the whole cave into the breach — survive the flood, then face the Breachlord'},
   hungerSiege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Hold the circle while five gates pour monsters in — every kill inside fills the pot; stop the 💣 sappers and grab 📦 supplies'},
-  grandmasGolem:{emoji:'🗿',name:'Grandma’s Golem',desc:'Guarded flavor carriers drop golem parts (rare ✨ golden ones hit harder and pay more) — bake them, then beat the golem'}
+  grandmasGolem:{emoji:'🗿',name:'Grandma’s Golem',desc:'Grandma’s Kitchen — collect parts, add optional flavors for more Sugar and defeat your golem'}
 };
 // Wave 2 is the miniboss. Fixed early missions give new players a reliable learning path on repeat runs.
 const CH1_EARLY_WAVE_PLAN={
@@ -90,6 +90,14 @@ const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
 const MISSION_TIER={survive:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
 const LEAGUE_MISSIONS=['frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.85 League phase 6 (Metamorph → Grandma’s Golem): ชิ้นรสจาก Elite · แต่ละชิ้นให้สกิลโกเลม */
+const KITCHEN_FLAVORS=[
+  {k:'spicy',em:'🌶',label:'Damage +25%',bonus:20},
+  {k:'fizzy',em:'⚡',label:'Speed +20%',bonus:15},
+  {k:'salty',em:'🧂',label:'HP +30%',bonus:15},
+  {k:'sour',em:'🍋',label:'Acid trail',bonus:20},
+  {k:'sweet',em:'🍯',label:'Heals once',bonus:15},
+  {k:'bitter',em:'🫚',label:'3 shields',bonus:20}
+];
 const GOLEM_PARTS=[{k:'head',em:'🍰',name:'Cake Head',skill:'spits jam shots'},{k:'arms',em:'🥨',name:'Pretzel Arms',skill:'slams the ground'},{k:'legs',em:'🥖',name:'Baguette Legs',skill:'charges faster'},{k:'tail',em:'🍭',name:'Lollipop Tail',skill:'calls helpers'},{k:'heart',em:'💗',name:'Jelly Heart',skill:'heals itself'}];
 const CH1_OBJECTIVE_COLORS=[0x9dff45,0x72e8d1,0xff8a5a,0x9fe0ff,0xd59cff];
 
@@ -222,7 +230,37 @@ function hrData(){ const d=(typeof Save!=='undefined'&&Save.data)||null; if(!d)r
   { const per=typeof HFRAG_PER_STONE==='number'?HFRAG_PER_STONE:100; for(const k of ['y','r','b','g'])while((d.hfrag[k]|0)>=per){ d.hfrag[k]-=per; d.hstone[k]=(d.hstone[k]|0)+1; } }   /* เศษเกิน 100 (จากเซฟเก่า) กลายเป็นหินทันที */
   for(const k of ['y','r','b','g']){ d.hfrag[k]=Math.max(0,d.hfrag[k]|0); d.hstone[k]=Math.max(0,d.hstone[k]|0); } return {frag:d.hfrag,stone:d.hstone}; }
 function hrColorOf(si,delve){ return delve?'g':si>=10?'b':si>=5?'r':'y'; }
-function hrDef(k){ return (typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
+// Special gates share the existing run lifecycle, never the Domain stone balance.
+const RIFT_HUNTERS=[
+  ['r','Scarlet','⚔','Rush',0xff5656],['o','Cinder','💣','Bombs',0xff902d],
+  ['y','Sol','🏹','Volley',0xffdc48],['g','Ivy','🧪','Venom',0x7ee865],
+  ['b','Glace','❄','Frost',0x61caff],['p','Hex','✦','Nova',0xc486ff],['k','Veil','☾','Blink',0xff8bc6]
+].map(([k,name,em,skill,tint])=>({k,name,em,skill,tint}));
+const SIDE_GATES=[
+  {k:'pantry',em:'❄',name:'Frost',map:'Cold Storage',boss:'Freezer King',theme:3,tint:0x7cfff5,rule:'shards',art:'b',cost:1},
+  ...[1,2,3,4].map(t=>({k:'hunt'+t,em:'🌈',name:'Grudge',map:'Prism Court '+t,boss:'The Ringleader '+t,theme:6,tint:0xff9edd,rule:'lava',art:'r',cost:t,hunt:true}))
+];
+function sideWallet(){
+  const d=Save.data,clean=n=>Number.isSafeInteger(n)&&n>0?n:0;
+  if(!d.sideGates||typeof d.sideGates!=='object'||Array.isArray(d.sideGates))d.sideGates={};
+  const w=d.sideGates;
+  if(!w.marks||typeof w.marks!=='object'||Array.isArray(w.marks))w.marks={};
+  for(const h of RIFT_HUNTERS)w.marks[h.k]=clean(w.marks[h.k]);
+  const f=clean(w.shards);w.keys=clean(w.keys)+Math.floor(f/50);w.shards=f%50;
+  return w;
+}
+function sideGateCost(C,spend=false){
+  const w=sideWallet();
+  if(C.hunt){
+    if(!RIFT_HUNTERS.every(h=>w.marks[h.k]>=C.cost))return false;
+    if(spend)for(const h of RIFT_HUNTERS)w.marks[h.k]-=C.cost;
+  }else{
+    if(w.keys<1)return false;
+    if(spend)w.keys--;
+  }
+  return true;
+}
+function hrDef(k){ return (typeof SIDE_GATES!=='undefined'&&SIDE_GATES.find(g=>g.k===k))||(typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
 function hrStonesAll(){ const h=hrData(); return h.stone.y+h.stone.r+h.stone.b+h.stone.g; }
 function hrSeen(){ const h=hrData(); return hrStonesAll()>0||h.frag.y+h.frag.r+h.frag.b+h.frag.g>0||((typeof Save!=='undefined'&&Save.data&&Save.data.gateClears)|0)>0; }
 function gateDepth(){ return Math.max(typeof GATE_MIN_DEPTH==='number'?GATE_MIN_DEPTH:5,typeof delveBestDepth==='function'?delveBestDepth():0); }

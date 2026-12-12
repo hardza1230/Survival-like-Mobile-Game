@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.144',date:'2026-12-12',title:'Rift Gates and Grandma’s Kitchen',items:['Open Frozen Pantry jars for Frost Shards and hunt seven rivals for Grudge Marks. Spend them in Events.','Collect souls inside Hunger Crack to face the Soul Keeper.','Bake a golem with optional flavors for extra Sugar, then spend Flavor at Grandma’s Table.']},
   {v:'8.3.143',date:'2026-12-12',title:'Herald and Vault Altar',items:['Hex Orbs shows six paths before firing.','Vault and Trial show the next curse penalties before you risk the pot. Later rounds pay more.','Repeated taps cannot collect a pot twice.']},
   {v:'8.3.142',date:'2026-12-12',title:'Smaller game download',items:['Updated the art packaging without changing sprite detail or animation timing.','The Android package now keeps a single copy of the in-game update history.']},
   {v:'8.3.141',date:'2026-12-11',title:'Hunger Rift and Ember Chambers',items:['Back out of a failed load without carrying your Rift into the next Delve.','Track Ember and Rift fragments separately during Story breaches.']},

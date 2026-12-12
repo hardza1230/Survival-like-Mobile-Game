@@ -1617,10 +1617,10 @@
     else if(play==='botw'){ const bi=Events.botwBoss(),st=STAGES[bi]; lab='⚔️ Fight '+(st?.boss||st?.name||'Boss')+' (Hard)'; fn=()=>this.startBotw();
       T(y,'Best this week: '+(e.botwT?this._fmtTime(e.botwT):'—')+' · ≤1:30 = 🍪30 · ≤2:30 = 🍪20 · win = 🍪10',10,'#ffe08a','bold'); y+=20; }
     this.uiPillBtn(this.menu,w/2,y+24,Math.min(cw,300),46,COLORS.pink,'',lab,fn); y+=60;
-    if(typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&hrSeen()){ const H=hrData(),g=this.add.graphics(),hh=46; g.fillStyle(0x221430,.95).fillRoundedRect(cx,y,cw,hh,12).lineStyle(2,hrStonesAll()>0?0xb88cff:0x4a4059,1).strokeRoundedRect(cx,y,cw,hh,12); this.menu.add(g);   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      T(y+7,'🖐️ Hunger Rift',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
+    if(typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined')){ const H=hrData(),g=this.add.graphics(),hh=46; g.fillStyle(0x221430,.95).fillRoundedRect(cx,y,cw,hh,12).lineStyle(2,hrStonesAll()>0?0xb88cff:0x4a4059,1).strokeRoundedRect(cx,y,cw,hh,12); this.menu.add(g);   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
+      T(y+7,'Rifts · Pantry · Hunt',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
       else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0)this.drawBadgeDot(this.menu,cx+cw-6,y+6);
-      this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
+      this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
     this.uiPillBtn(this.menu,w/2,y+20,Math.min(cw,300),36,0x8f4b42,'🔺','Hunger’s Mouth',()=>{this.menuScreen='mouthEvent';this.buildMenuScreen();}); y+=48;
     // ร้านคุกกี้
     T(y,'🍪 Cookie Shop · limits reset Monday',12,'#ffd9b0','bold'); y+=22; const rh=34;
@@ -1631,11 +1631,12 @@
       this._zone(cx,yy,cw,rh,()=>{ if(!can){ this.menuToast(left?'Need 🍪 '+it.cost+' Cookies — clear stages to earn them':'Sold out this week','#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg('Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._sideGatePage?'Special Gates':'Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>{ const o=this.add.text(x,yy,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:ww||cw-24}}).setOrigin(.5,0); this.menu.add(o); return o; };
-    this.loadGateArt?.(); const icon=this.realTex?.('hr_icons'); if(this.realTex?.('hr_gate_header')&&h>=720){ const hw=Math.min(cw,360),hh2=hw/3; this.menu.add(this.add.image(w/2,y+hh2/2,'hr_gate_header').setDisplaySize(hw,hh2)); y+=hh2-6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
+    this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
+    if(this._sideGatePage){this.buildSideGates(T,y,cw);return;} if(this.realTex?.('hr_gate_header')&&h>=760){ const hw=Math.min(cw,360),hh2=hw/3; this.menu.add(this.add.image(w/2,y+hh2/2,'hr_gate_header').setDisplaySize(hw,hh2)); y+=hh2-6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     const g0=this.add.graphics(); g0.fillStyle(0x221430,.92).fillRoundedRect(cx,y,cw,78,12).lineStyle(1.5,0xb88cff,1).strokeRoundedRect(cx,y,cw,78,12); this.menu.add(g0);
-    T(w/2,y+8,'🖐️ The Hunger’s Mouth leads deeper',14,'#e6d0ff','bold'); T(w/2,y+30,HFRAG_PER_STONE+' fragments of one colour from Hunger’s Mouth make a stone. Spend it to enter that Rift: 3 layers, its own hazard and a unique boss · ⛏ Depth '+d,10,'#cfc1dc');
+    T(w/2,y+8,'100 Mouth fragments → 1 Rift stone',14,'#e6d0ff','bold'); this.uiPillBtn(this.menu,w/2,y+53,cw-16,40,0x574785,'❄','Frozen Pantry & Hunt  ›',()=>{this._sideGatePage=true;this.buildGate();});
     y+=88; const gw=(cw-10)/2,gh=158,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+10),yy=y+Math.floor(i/2)*(gh+10),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},g=this.add.graphics(),mx=x+gw/2;
       g.fillStyle(0x1a1222,.96).fillRoundedRect(x,yy,gw,gh,12).lineStyle(2,n>0?C.tint:0x4a4059,1).strokeRoundedRect(x,yy,gw,gh,12); this.menu.add(g);
@@ -1647,9 +1648,31 @@
       this._zone(x,yy,gw,gh,()=>{ if(!(hrData().stone[C.k]>0)){ this.menuToast('Need a '+C.em+' stone · '+HFRAG_PER_STONE+' '+C.name+' fragments from Hunger’s Mouth in '+C.src,'#ff9bb5'); return; } this.startGate(C.k); }); });
     y+=2*(gh+10); T(w/2,y,'Uses 1 stone · spent even if you fall · about 8–10 minutes · '+(lt.tier==='legend'?'Legend':'Epic')+' loot',10,'#d9c2ff','bold');
     this.menu.setVisible(true); }
+  buildSideGates(T,y,w){
+    const W=this.W,x=W/2,wallet=sideWallet(),button=(yy,title,ready,fn)=>{
+      this.uiPillBtn(this.menu,x,yy,w-10,40,ready?0x386859:0x433452,yy===y+17?'‹':yy===y+109?'❄':'✦',title,fn);
+    };
+    button(y+17,'Four Hunger Rifts',true,()=>{this._sideGatePage=false;this.buildGate();});
+    T(x,y+46,'Frozen Pantry · '+wallet.shards+'/50 shards · '+wallet.keys+' keys',14,'#a4f6ff','bold');
+    T(x,y+68,'5 shards per jar · cross the ice at warm gaps',11,'#d7efff');
+    const enter=C=>{
+      if(!sideGateCost(C)){this.menuToast(C.hunt?'Need '+C.cost+' of each mark':'Need 50 Frost Shards');return;}
+      this.startGate(C.k);
+    };
+    button(y+109,'Freezer King · 1 key',wallet.keys>0,()=>enter(SIDE_GATES[0]));
+    T(x,y+144,'Hunt the Threat · Grudge Marks',14,'#ffd3eb','bold');
+    const dx=(w-12)/7;
+    RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+168,h.em+'\n'+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
+    T(x,y+209,'The Ringleader · spend all seven colors',11,'#e8d7ef');
+    for(const C of SIDE_GATES.slice(1)){
+      button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+(GATE_REWARD.cur+C.cost-1)+' currency',sideGateCost(C),()=>enter(C));
+    }
+    T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
+    this.menu.setVisible(true);
+  }
   loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header'],miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
-  startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
+  startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(C.cost?sideGateCost(C):hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }
   menuToast(msg,color){ if(this._toast){this._toast.destroy();this._toast=null;} if(this._toastBg){this._toastBg.destroy();this._toastBg=null;}
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};const w=this.W,y=this.H-88; const g=this.add.graphics(); g.fillStyle(chrome.surface,0.94); g.fillRoundedRect(w/2-170,y-20,340,40,12); g.lineStyle(1.5,chrome.border,1); g.strokeRoundedRect(w/2-170,y-20,340,40,12);

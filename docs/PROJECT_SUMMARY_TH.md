@@ -1,8 +1,10 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **12 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.143** · `game.js` ~30.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.144** · `game.js` ~30.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
+
+**Phase 2 · v8.3.144** เปิด Cold Storage และ Prism Court ผ่าน Event ใช้ระบบ Rift เดิม เพิ่มนักล่า 7 สี เกจวิญญาณของ Crack และรสปรุง 6 แบบใน Kitchen เก็บยอดใหม่ใน Save.data.sideGates คงรหัสภารกิจและกระเป๋าเดิม ดู SIDE_MISSION_REWORK_PLAN.md
 
 **Phase 1 · v8.3.143** ใช้ภาพและเสียงเดิม แสดงแนว Hex Orbs 6 ทางล่วงหน้า 0.4 วินาที คำสาปซ้อนทำให้เสี่ยงขึ้นและเพิ่มส่วนรางวัลของคำสาปใหม่ ตรวจรายละเอียดใน SIDE_MISSION_REWORK_PLAN.md
 

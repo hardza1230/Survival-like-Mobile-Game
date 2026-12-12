@@ -71,7 +71,7 @@ for (const row of manifest) {
 const run=vm.runInContext('({'+['missionArtKeys','fpTick','sigClear'].map(method).join(',')+'})',context);
 const H=['gates_shut'],M=['breach_open','splinter_pick','breach_chest','stone_fuse'];   // v8.3.30 C1 stages also load earlier C1 homes (full side missions halved)
 const stageCases={0:H,1:[...H,...M],
-  2:[...H,...M,'dish_served'],3:[...H,...M,'dish_served','statue_paint'],4:[...H,...M,'dish_served','statue_paint','golem_bake'],7:['root_cut'],13:['trial_curse','trial_take','trial_risk']};
+  2:[...H,...M,'dish_served','golem_bake'],3:[...H,...M,'dish_served','statue_paint','golem_bake'],4:[...H,...M,'dish_served','statue_paint','golem_bake'],7:['root_cut'],13:['trial_curse','trial_take','trial_risk']};
 for (const [stage,names] of Object.entries(stageCases)) {
   const got=run.missionArtKeys.call({},+stage).filter(k=>k.startsWith('vfx78_'));
   assert.equal(JSON.stringify(got),JSON.stringify(names.map(n=>'vfx78_'+n)));

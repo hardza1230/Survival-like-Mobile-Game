@@ -81,3 +81,77 @@ console.log('hunger-rift-83132 ok');
   scene.hmUpdateRedTag({red:false,tagHud});
   assert.equal(tagHud.visible,false);
 }
+
+// Phase 2. Exercise the actual save, entry, combat and reward methods together.
+{
+  const state={Save:{data:{hungerStones:2,sideGates:{shards:47,marks:{r:-9}}},save(){}},
+    GATE_ON:true,GATE_BOSS_HP:1.5,GATE_REWARD:{cur:3,box:1,sugar:2},WORLD:4000,HUNT_THROW_CD:1,
+    Phaser:{Utils:{Array:{Shuffle:a=>a}}},GATE_RULE:{shards:{},lava:{}},Math};
+  const methods=['startGate','cancelMissionEntry','gateBegin','gateBossSetup','gatePayout','pantryShard',
+    'hunterAssign','hunterReward','hunterAttack','crackSoul','kitchenApply','ggDown','hhShellBlock','sideBossTick','frostRow'];
+  const src=s.slice(s.indexOf('const RIFT_HUNTERS='),s.indexOf('function delveLoot('));
+  const {Scene,sideWallet,RIFT_HUNTERS}=vm.runInNewContext(src+'\n'+fn('hrData')+'\nclass Scene{'+methods.map(method).join('\n')+'\n};({Scene,sideWallet,RIFT_HUNTERS})',state);
+  const x=Object.assign(new Scene(),{state:'menu',startRun(){},stageIndex:3,player:{x:20,y:30},sugarStage:0,sugarRun:0});
+  const w=sideWallet();assert.equal(w.marks.r,0);const jar={};x.pantryShard(jar);x.pantryShard(jar);
+  assert.deepEqual([w.keys,w.shards],[1,2]);assert(x.startGate('pantry'));assert.equal(w.keys,1);
+  x.cancelMissionEntry();assert.equal(x.gateBegin(),null);assert.equal(w.keys,1);
+  assert(x.startGate('pantry'));assert.equal(x.startGate('pantry'),false);
+  x.gateBegin();assert.equal(w.keys,0);assert.equal(state.Save.data.hungerStones,2);
+  const b={hp:100,active:true};x.gateBossSetup(b);x.boss=b;x.state='play';let ice=0;
+  x.spawnHazard=()=>ice++;x.sideBossTick(3);assert.equal(ice,8);x.state='menu';x.cancelMissionEntry();
+  const objective={},seen=new Set();
+  for(let i=0;i<7;i++){
+    const e={};x.hunterAssign(objective,e);seen.add(e._hunter.k);
+    x.hunterReward({},e);x.hunterReward(objective,e);x.hunterReward(objective,e);
+  }
+  assert.equal(seen.size,7);assert.deepEqual(Object.values(w.marks),Array(7).fill(1));
+  assert(!x.startGate('hunt2'));assert(x.startGate('hunt1'));w.marks.g=0;
+  assert.equal(x.gateBegin(),null);assert.equal(w.marks.r,1);x.cancelMissionEntry();
+  for(let tier=1;tier<=4;tier++){
+    for(const h of RIFT_HUNTERS)w.marks[h.k]=tier;
+    assert(x.startGate('hunt'+tier));x.gateBegin();assert.deepEqual(Object.values(w.marks),Array(7).fill(0));
+    let paid=0;x.grantCurrencyReward=n=>paid+=n;
+    x.gatePayout();x.gatePayout();assert.equal(paid,2+tier);x.cancelMissionEntry();
+  }
+  let dash=0,blast=0,lob=0,blink=0;const shots=[];
+  x.tweens={add:()=>dash++};x.spawnHazard=()=>blast++;x.huntLob=()=>lob++;
+  x.foeShot=()=>{const b={};shots.push(b);return b;};
+  const rival={x:10,y:15,setPosition:()=>blink++};
+  for(const h of RIFT_HUNTERS)x.hunterAttack(rival,h,10);
+  assert.deepEqual([dash,blast,lob,blink,shots.length,shots.filter(b=>b.frost).length],[1,3,1,1,12,2]);
+  const c=x._crack={tag:'cr',souls:0,soulGoal:30};
+  for(const e of [{_hcTag:'stale'},{isMini:true},{isElite:true},{isElite:true}]){
+    const q={active:true,_hcTag:'cr',...e};x.crackSoul(q);x.crackSoul(q);
+  }
+  assert(c.portal);assert.equal(c.souls,30);let loot=0;x.spawnLoot=()=>loot++;
+  const keeper={active:true,_soulBoss:true,_hcTag:'cr'};x.crackSoul(keeper);x.crackSoul(keeper);assert.equal(loot,1);
+  const e={hp:100,spd:100,dmg:20},S={kitchen:true,golem:e,phase:'fight',parts:['head','arms'],seasonings:['salty','spicy','bitter'],sides:[],bonus:55,flavor:4};
+  x.kitchenApply(e,S);assert.deepEqual([e.hp,e.dmg,e._hhShell],[130,25,3]);
+  for(let i=0;i<3;i++){x.elapsed=i;assert(x.hhShellBlock(e));}assert(!x.hhShellBlock(e));
+  x.ggGoldLoot=()=>{};x.ggDown(e,{},S);x.ggDown(e,{},S);
+  assert.equal(S.phase,'serve');assert.equal(S.flavor,18);assert.equal(x.sugarRun,Math.round(14*1.7*1.55));
+  console.log('Side gates, seven marks, soul gate and Kitchen: PASS');
+}
+
+{
+  const data=s.slice(s.indexOf('const KITCHEN_FLAVORS='),s.indexOf(';',s.indexOf('const GOLEM_PARTS='))+1);
+  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpDark','gpCard'];
+  const ctx={GG_GOLD:0,WORLD:4000,TAU:2*Math.PI,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(x,l,r)=>Math.max(l,Math.min(x,r))}},Save:{data:{}}};
+  const Scene=vm.runInNewContext(data+'\nclass Kitchen{'+methods.map(method).join('\n')+'\n};Kitchen',ctx);
+  const obj=()=>new Proxy({},{get:(t,k,r)=>()=>r});
+  for(const type of ['grandmasPot','grandmasGolem']){
+    const o={type},S={type,phase:'ritual',half:true,flavor:5,foes:[],round:1,rounds:1,rt:0,spices:[],spice:5};
+    const sc=Object.assign(new Scene(),{waveObjective:o,_sig:S,player:{x:0,y:0},stageIndex:4,sugarStage:0,sugarRun:0,
+      fpFull:()=>false,objectivePosition:()=>({x:0,y:0}),add:{text:obj,circle:obj},sigAdd:t=>t,sigArt:obj,
+      sigSpawnAt:()=>({x:0,y:0,active:true,hp:100,maxhp:100,dmg:20,spd:100}),sigNear:()=>true,
+      dist:()=>0,ggGoldLoot(){},gpTable(o,S){S.phase='table';},ggCarrier(){}});
+    if(type==='grandmasPot')sc.gpTick(.1,o,S);else sc.kitchenStart(o,S);
+    assert.equal(S.phase,'collect');assert.equal(S.sides.length,3);
+    S.parts=S.want.map(p=>p.k);sc.kitchenTick(1,o,S);sc.kitchenTick(1,o,S);
+    assert.equal(S.phase,'fight');assert.equal(S.bonus,50);
+    const e=S.golem;assert.equal(e.dmg,25);assert.equal(e.spd,120);
+    sc.sigOnKill(e);sc.sigOnKill(e);assert.equal(S.phase,'serve');assert.equal(S.flavor,23);
+    sc.kitchenTick(.1,o,S);assert.equal(S.phase,'table');
+  }
+  console.log('Both Kitchen routes: gather, season, bake, defeat and serve passed');
+}
