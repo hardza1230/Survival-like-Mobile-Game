@@ -9,7 +9,7 @@ function method(name){
 function fixture(options={}){
   const events=[],banners=[],timers=[],loot=[];
   const methods=['expireWaveObjective','clearWaveObjective','missionTele','missionEndRun','finishTrialFailure','ultFinish','completeWaveObjective','stackEnd','stackRun','stackComplete','g2GolemDown','g2Clear'];
-  const C=vm.runInNewContext('class C{'+methods.map(method).join('\n')+'};C',{
+  const C=vm.runInNewContext('class C{'+methods.map(method).join('\n')+'\n};C',{
     Sfx:new Proxy({},{get:()=>()=>{}}),Tele:{ev:(name,d,stage)=>events.push({name,d,stage})},window:{__qaBot:options.bot},
     TAU:Math.PI*2,MISSION_HALF_AT:.5,MISSION_HUNGER:.16,GOLD_WAVE_MUL:2,WAVE_WRAP:8,
   });
@@ -101,4 +101,42 @@ test('death in a stacked mission callback ends both objectives, then safely rest
 test('tutorial objective is never tracked, even after the tutorial flag clears during teardown',()=>{
   const {scene,events}=fixture(); const o=Object.assign(objective('hunt'),{_teleTutorial:true});
   assert.equal(scene.missionTele(o,'end'),false);assert.equal(events.length,0);
+});
+
+test('stale Trial callbacks cannot pay twice or change an already settled outcome',()=>{
+  for(const how of ['take','fail','clear']){
+    const {scene,events,loot}=fixture(),o=scene.waveObjective=objective('vaultAltar',2),S=trialRound();
+    scene.ultFinish(o,S,how);
+    const paid=scene.sugarRun,count=loot.length;
+    scene.ultFinish(o,S,'clear');scene.ultFinish(o,S,'fail');
+    assert.equal(scene.sugarRun,paid);assert.equal(loot.length,count);
+    assert.equal(events.length,1);assert.equal(o._ultResult,how);
+  }
+});
+
+test('Trial tiers only apply while fighting, also on a stacked side mission',()=>{
+  const C=vm.runInNewContext('class C{'+['ultActive','ultTier','ultScale','ultCurseTick','pactHealMul'].map(method).join('\n')+'\n};C');
+  const s=new C();s.player={hp:100,maxhp:100};
+  for(let n=1;n<=4;n++){
+    const S={phase:'fight',tier:s.ultTier(n),curses:['drain','shots','elite','swarm'].slice(0,n),cd:{}};
+    s._stack={S};assert.equal(s.ultActive(),S);
+    assert.equal(S.tier.speed,n>=2?.92:1);assert.equal(S.tier.damage,n>=3?1.15:1);
+    assert.equal(s.pactHealMul(),n===4?.5:1);assert.equal(s.ultScale(n),1+.15*(n-1));
+    s.ultCurseTick(.01,S);assert.equal(S.cd.drain,1/s.ultScale(n)-.01);
+    S.phase='decide';assert.equal(s.ultActive(),null);assert.equal(s.pactHealMul(),1);
+    s._stack=null;s._sig=S;S.phase='fight';assert.equal(s.ultActive(),S);
+    S.phase='done';assert.equal(s.ultActive(),null);
+  }
+});
+
+test('curse cards and actual pot use the same scaled reward without changing the catalog',()=>{
+  const catalog=[{id:'ghosts',v:.35},{id:'elite',v:.4}];
+  const C=vm.runInNewContext('class C{'+['ultNextPick','ultScale','ultTier','ultStartFight','ultRoundWon'].map(method).join('\n')+'\n};C',
+    {ULT_CURSES:catalog,ULT_GOALS:['survive'],Phaser:{Utils:{Array:{Shuffle:a=>a}}},Sfx:{}});
+  const s=Object.assign(new C(),{ultLadder(){},ultPadsClear(){},ultFinish(){}}),o={type:'vaultAltar'},S={r:1,rounds:2,curses:['swarm'],base:100,pot:50,mult:1.3,boxes:0};
+  s.ultNextPick(o,S);const card=S.offer[0];
+  assert.equal(card.v,.35*1.15);assert.equal(catalog[0].v,.35);
+  s.ultStartFight(o,S,card);s.ultStartFight(o,S,card);assert.equal(S.curses.length,2);
+  s.ultRoundWon(o,S);s.ultRoundWon(o,S);
+  assert.equal(S.pot,50+Math.round(200*(1.3+card.v)));assert.equal(S.boxes,1);
 });

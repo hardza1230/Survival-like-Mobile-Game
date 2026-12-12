@@ -4,7 +4,9 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.142** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **12 ธันวาคม 2026 · โค้ดเกม v8.3.143** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+
+**v8.3.143** · Phase 1 เพิ่มเส้นเตือน Hex Orbs แสดงผลคำสาปก่อนเสี่ยงต่อใน Vault Altar และ Sugar Crown Trial และป้องกันรับรางวัลซ้ำ [รายละเอียด](docs/SIDE_MISSION_REWORK_PLAN.md)
 
 **v8.3.142** ใช้ `npm run build:www -- --android` สำหรับแอป และ `npm run build:www` สำหรับเว็บที่มีหน้าดาวน์โหลดและประวัติอัปเดต ดูผลวัดใน [ECRS](docs/ECRS.md)
 

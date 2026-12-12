@@ -1,3 +1,6 @@
+# v8.3.143 — Side Mission Rework Phase 1
+Base c4161320. See SIDE_MISSION_REWORK_PLAN.md §11. Herald Hex Orbs and Vault/Trial stack penalties, preview, cleanup and payout guards. Browser popup smoke checks at 320×568, 390×844 and 430×932. 356 checks and 12 visual suites passed. Android www 173.4834 MiB. Device balance, touch and audio checks pending. No Phase 2 content.
+
 # v8.3.142 — Pre-Phase 1 asset audit
 Base 0f6d159b. Android www 173.48 MiB excluding reviews. Keep the Pages build without --android. See ECRS.md and asset-review-8.3.142.csv for usage and scaling candidates. Verify both login button states, animations and News on device. Play download size is pending. Phase 1 has not started.
 

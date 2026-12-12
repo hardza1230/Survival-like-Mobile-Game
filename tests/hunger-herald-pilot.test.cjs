@@ -56,3 +56,15 @@ test('interruption releases the lane and pooled enemies do not inherit the curse
   assert.match(src,/e\.frozen>0\|\|e\._timeStop\|\|e\.knock>0\)\)this\.hhChargeRelease/);
   assert.match(src,/if\(e\._hhCharge&&this\.hhChargeMove\(e,dt\)\)return;/);
 });
+
+test('Hex Orbs warns for 400ms, locks six directions and ignores other Herald owners',()=>{
+  const C=vm.runInNewContext('class C{'+meth('hhMutTick')+'};C',{HH_MUT:{orbs:{c:1}},HH_MUT_ICONS:12,HH_ORB_CD:3.5});
+  const S={},e={x:0,y:0,active:true,_hhOwner:S,_hhPow:true,_hhMut:'orbs',_hhPh:'idle',_hhMT:0};
+  const shots=[],lines=[],g={lineBetween:(...args)=>lines.push(args)};
+  const s=Object.assign(new C(),{player:{x:10,y:0},dist:()=>10,enemies:{children:{iterate:f=>f(e)}},foeShot:(x,y,a)=>shots.push(a)});
+  s.hhMutTick(.1,{},g);assert.equal(lines.length,0);
+  s.hhMutTick(.1,S,g);assert.equal(lines.length,6);
+  s.player={x:0,y:10};s.hhMutTick(.399,S,g);assert.equal(shots.length,0);
+  s.hhMutTick(.002,S,g);s.hhMutTick(.1,S,g);
+  assert.deepEqual(shots,Array.from({length:6},(_,i)=>i*Math.PI/3));
+});
