@@ -52,3 +52,42 @@ console.log('hunger-rift111-art ok');
   m._seedPage='seed';m.loadGateArt();assert.deepEqual(loaded,['side_a_icons','side_a_board']);
   for(const name of ['buildSeedPage','buildSideGates','offerJewel','kitchenStart','g2OvenOpen','sideTag'])assert(method(name).includes('side_a_icons'),name);
 }
+
+// Pack B. Gate body geometry is inherited. Each selected character loads independently.
+{
+  const keys=['seed','pantry','hunt','soul',...[...'roygbpk'].map(k=>'hunter_'+k)];
+  let bytes=0;
+  for(const [i,k] of keys.entries()){
+    const url='assets/art/side_b/sb_'+k+'.webp',frame=i<3?320:i===3?208:160;
+    const raw=fs.readFileSync(root+'/'+url);
+    bytes+=raw.length;
+    assert(s.includes("side_b_"+k+":{url:'"+url+"',frame:"+frame+"}"));
+    assert.equal(ac('side_b_'+k,url),'stage');
+    assert.equal(raw.toString('ascii',8,16),'WEBPVP8X');
+    assert.equal(raw.readUIntLE(24,3)+1,frame*4);
+    assert.equal(raw.readUIntLE(27,3)+1,frame*(i<3?2:4));
+  }
+  assert(bytes<=3000000);
+  const defs=s.slice(s.indexOf('const RIFT_HUNTERS='),s.indexOf('function sideWallet('));
+  ctx.hrDef=vm.runInNewContext(defs+';k=>SIDE_GATES.find(v=>v.k===k)');
+  for(const k of ['seed','pantry','hunt1','hunt2','hunt3','hunt4']){
+    const art='side_b_'+k.replace(/\d/,'');
+    assert.equal(g.gateArtKeys(k)[0],art);
+    have.add(art);g._gateRun={k,d:5};const actor=mk();g.gateBossSetup(actor);
+    assert.equal(actor.tex,art);assert.equal(actor.tint,null);assert.equal(actor.sc,.72);
+  }
+  const Scene=vm.runInNewContext('class Scene{'+['sideActorArt','sideActorFrame','sideActorStrike'].map(method).join('\n')+'};Scene',{HUNT_WIND:.55});
+  const a=new Scene(),actor={active:true},sp={setFrame(f){this.f=f}};
+  let ready,loaded=false,attached=0;
+  Object.assign(a,{state:'play',time:{now:100},realTex:()=>loaded,ensureGroup:(filter,cb)=>{assert(filter('side_b_hunter_r'));assert(!filter('side_b_hunter_b'));ready=cb;},
+    artFollow:e=>{attached++;return e._artOv=sp;}});
+  a.sideActorArt(actor,'side_b_hunter_r',96,()=>false);loaded=true;ready();assert.equal(attached,0);
+  a.sideActorArt(actor,'side_b_hunter_r',96,()=>true);assert.equal(attached,1);
+  a.sideActorFrame(sp,actor);assert.equal(sp.f,1);
+  actor._hnPh='wind';actor._hnT=.02;a.sideActorFrame(sp,actor);assert.equal(sp.f,11);
+  actor._hnPh='flee';a.sideActorStrike(actor);a.sideActorFrame(sp,actor);assert.equal(sp.f,12);
+  a.time.now+=300;a.sideActorFrame(sp,actor);assert.equal(sp.f,15);
+  a.time.now+=100;a.sideActorFrame(sp,actor);assert.equal(sp.f,5);
+  actor._soulBoss=true;a._crack={soulCD:.5};a.sideActorFrame(sp,actor);assert.equal(sp.f,8);
+  console.log('Pack B gate sheets, hunter motion, stale callbacks and Soul Keeper passed');
+}

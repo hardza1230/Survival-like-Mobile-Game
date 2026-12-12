@@ -130,6 +130,18 @@ const ASSET_SHEETS = {
   sup104_act_yuzu:{url:'assets/art/support104/sup104_act_yuzu.webp',frame:160},
   sup104_act_cocoa:{url:'assets/art/support104/sup104_act_cocoa.webp',frame:160},
   sup104_act_sesame:{url:'assets/art/support104/sup104_act_sesame.webp',frame:160},   // v8.3.135 ใบ 104 · 0-2 jump 3 land 4-9 cast loop 10-11 release
+  // Side Mission B · Rift poses 0–7 or walk 0–7, windup 8–11, action 12–15.
+  side_b_seed:{url:'assets/art/side_b/sb_seed.webp',frame:320},
+  side_b_pantry:{url:'assets/art/side_b/sb_pantry.webp',frame:320},
+  side_b_hunt:{url:'assets/art/side_b/sb_hunt.webp',frame:320},
+  side_b_soul:{url:'assets/art/side_b/sb_soul.webp',frame:208},
+  side_b_hunter_r:{url:'assets/art/side_b/sb_hunter_r.webp',frame:160},
+  side_b_hunter_o:{url:'assets/art/side_b/sb_hunter_o.webp',frame:160},
+  side_b_hunter_y:{url:'assets/art/side_b/sb_hunter_y.webp',frame:160},
+  side_b_hunter_g:{url:'assets/art/side_b/sb_hunter_g.webp',frame:160},
+  side_b_hunter_b:{url:'assets/art/side_b/sb_hunter_b.webp',frame:160},
+  side_b_hunter_p:{url:'assets/art/side_b/sb_hunter_p.webp',frame:160},
+  side_b_hunter_k:{url:'assets/art/side_b/sb_hunter_k.webp',frame:160},
   boss_hr_y:{url:'assets/art/hunger_rift111/boss_hr_y.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_r:{url:'assets/art/hunger_rift111/boss_hr_r.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat
   boss_hr_b:{url:'assets/art/hunger_rift111/boss_hr_b.webp',frame:320},   // v8.3.134 ใบ 111 · 0 idle 1 breath 2 wind 3 attack 4 recover 5 hurt 6 enrage 7 defeat

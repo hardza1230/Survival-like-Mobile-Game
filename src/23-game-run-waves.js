@@ -1149,7 +1149,7 @@
       if(G.rule==='honey'){ const o=this.realTex?.('vfx_hr_honey_pool')?this.camWorld?.(this.add.image(x,y,'vfx_hr_honey_pool').setDisplaySize(R.r*2/.9,R.r*2/.9).setDepth(2).setAngle(Math.random()*360)):this.add?.circle?(this.camWorld?.(this.add.circle(x,y,R.r,C.tint,.28).setStrokeStyle?.(3,C.tint,.7).setDepth?.(2))):null;   /* v8.3.134 ใบ 111 แอ่งน้ำผึ้ง · ไม่มีภาพ = วงเดิม */ if(o)this.tweens?.add?.({targets:o,alpha:{from:0,to:1},scale:{from:.4,to:1},duration:400}); G.pools.push({x,y,r:R.r,life:R.dur||7,o}); }
       else{ this.spawnHazard?.(x,y,R.r||70,dmg,C.tint); const fk=G.rule==='lava'?'vfx_hr_lava':G.rule==='shards'?'vfx_hr_shard':G.rule==='roots'?'vfx_hr_roots':null; if(fk&&this.realTex?.(fk))this.time?.delayedCall?.(this.teleMs?.(760)??760,()=>{ if(this._gateRun===G&&this.state==='play')this.artFx?.(fk,x,y,(R.r||70)*2); });   /* v8.3.134 ใบ 111 เล่นตอนวงเตือนระเบิด */
         if(G.rule==='roots')this.time?.delayedCall?.(this.teleMs?.(760)??760,()=>{ const q=this.player; if(this._gateRun===G&&q&&Math.hypot(q.x-x,q.y-y)<(R.r||66)){ this.moveSlowT=Math.max(this.moveSlowT||0,R.root||1.4); this.floatText?.(q.x,q.y-70,'🌱 Rooted!',0x9be36a); if(typeof Sfx!=='undefined')Sfx.a37?.('root_grab',.42,.6); } }); } } }
-  gateBossSetup(b){ const G=this._gateRun; if(!G||!b)return false; const C=hrDef(G.k); b.hp=Math.round(b.hp*(typeof GATE_BOSS_HP==='number'?GATE_BOSS_HP:1)); b.maxhp=b.hp; b._gateBoss=G.k; const art='boss_hr_'+(C.art||G.k);
+  gateBossSetup(b){ const G=this._gateRun; if(!G||!b)return false; const C=hrDef(G.k); b.hp=Math.round(b.hp*(typeof GATE_BOSS_HP==='number'?GATE_BOSS_HP:1)); b.maxhp=b.hp; b._gateBoss=G.k; const art=C.sprite&&this.realTex?.(C.sprite)?C.sprite:'boss_hr_'+(C.art||G.k);
     if(C.cost){this._gateSpd=1;b.maxhp=b.hp=Math.round(b.hp*(1+(C.cost-1)*.25));G.specialCD=2;G.turn=0;}
     if(G.seed){
       b.setPosition?.(0,0);b._hhShell=3*(G.seed.count.Diamond||0);
@@ -1157,8 +1157,8 @@
     }
     if(this.realTex?.(art)){ this.stopBossInk?.(b,false); b._bossInk=null; b.anims?.stop?.(); b.setTexture(art,0); b._gateArt=art; b.tintColor=null; b.clearTint?.(); b.baseScale=b._baseScale=.72; b.setScale?.(.72); b.setCircle?.(92,68,110); b._gT=0; b._gPoseT=0; b._gHp=b.hp; }   /* v8.3.134 ใบ 111 บอสยูนีค · ไม่มีภาพ = บอสเดิมย้อมสี */
     else{ b.tintColor=C.tint; b.setTint?.(C.tint); }
-    if(C.cost){b.tintColor=C.tint;b.setTint?.(C.tint);} if(this.bossName)this.bossName.setText('👹 '+C.boss+' · ⛏ '+G.d); if(!b._gateArt)this.applyBossInk?.(b); this.bossIntro?.(b,C.em+' '+C.boss); if(typeof Sfx!=='undefined')Sfx.a37?.('boss_rise',.55,2); this.rubyVoiceReact?.('hr_boss',2600); return true; }
-  gateArtKeys(k){ const R=(GATE_RULE[(hrDef(k)||{}).rule]||{}),fx=R===GATE_RULE.honey?'vfx_hr_honey_pool':R===GATE_RULE.lava?'vfx_hr_lava':R===GATE_RULE.shards?'vfx_hr_shard':'vfx_hr_roots'; k=hrDef(k)?.art||k; return ['boss_hr_'+k,'hr_floor_'+k,fx]; }   /* v8.3.134 ใบ 111 โหลดเฉพาะสีที่เลือก */
+    if(C.cost&&art!==C.sprite){b.tintColor=C.tint;b.setTint?.(C.tint);} if(this.bossName)this.bossName.setText('👹 '+C.boss+' · ⛏ '+G.d); if(!b._gateArt)this.applyBossInk?.(b); this.bossIntro?.(b,C.em+' '+C.boss); if(typeof Sfx!=='undefined')Sfx.a37?.('boss_rise',.55,2); this.rubyVoiceReact?.('hr_boss',2600); return true; }
+  gateArtKeys(k){ const R=(GATE_RULE[(hrDef(k)||{}).rule]||{}),fx=R===GATE_RULE.honey?'vfx_hr_honey_pool':R===GATE_RULE.lava?'vfx_hr_lava':R===GATE_RULE.shards?'vfx_hr_shard':'vfx_hr_roots'; const C=hrDef(k); k=C?.art||k; return [C?.sprite||'boss_hr_'+k,'hr_floor_'+k,fx]; }   /* v8.3.134 ใบ 111 โหลดเฉพาะสีที่เลือก */
   gateArtLoad(G){ const keys=this.gateArtKeys(G.k),miss=keys.filter(k=>!this.realTex?.(k)); const pin=()=>{ if(this._stagePinned)keys.forEach(k=>this._stagePinned.add(k)); }; if(!miss.length){ pin(); return; } if(!this.ensureGroup)return;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ if(this._gateRun!==G)return; pin(); this.gateFloor(G); },{all:true,fx:true,quiet:true}); }catch(e){} }
   gateFloor(G){ const k='hr_floor_'+(hrDef(G.k)?.art||G.k); if(!this.bgTile||!this.realTex?.(k))return false; try{ this.bgTile.clearTint?.(); this.bgTile.setTexture(k); this.bgTile.tileScaleX=this.bgTile.tileScaleY=.8; }catch(e){ return false; } return true; }
@@ -1167,7 +1167,13 @@
     const G=this._gateRun,b=this.boss,p=this.player;
     if(G?.seed&&!G.paid&&!G._tele&&this.state==='play'&&p)this.seedExplore(G,p);
     if(!G||G.paid||!b?.active||b._gateBoss!==G.k||this.state!=='play'||!p||G.specialCD==null)return;
-    G.specialCD-=dt;if(G.specialCD>0)return;
+    const before=G.specialCD;
+    G.specialCD-=dt;
+    if(b._gateArt?.startsWith('side_b_')){
+      if(G.specialCD<=0)this.gateArtPose?.(b,3,230);
+      else if(before>.38&&G.specialCD<=.38)this.gateArtPose?.(b,2,380);
+    }
+    if(G.specialCD>0)return;
     const C=hrDef(G.k);
     if(G.seed){
       const c=G.seed.count,dmg=Math.round((9+this.stageIndex)*(1+.1*(c.Ruby||0)));
@@ -1215,7 +1221,7 @@
   gateArtTick(dt){ const b=this.boss; if(!b?._gateArt||!b.active||this.state!=='play')return; if(b.texture?.key!==b._gateArt){ b.anims?.stop?.(); b.setTexture(b._gateArt,0); }
     b._gT=(b._gT||0)+dt; if(b._gPoseT>0){ b._gPoseT-=dt; if(b._gPoseT<=0&&b._gPoseNext){ b.setFrame?.(b._gPoseNext); b._gPoseNext=null; b._gPoseT=.16; } return; }
     if(b.hp<(b._gHp||b.hp)-b.maxhp*.004&&(b._gT-(b._gHurtAt||-9))>.9){ b._gHurtAt=b._gT; b._gHp=b.hp; b.setFrame?.(5); b._gPoseT=.12; return; } b._gHp=b.hp;
-    const f=b._enraged?6:(Math.floor(b._gT*2.5)%2); if(+b.frame?.name!==f)b.setFrame?.(f); }
+    const f=b._enraged?6:b._gateArt.startsWith('side_b_')?[0,1,7,1][Math.floor(b._gT*5)%4]:(Math.floor(b._gT*2.5)%2); if(+b.frame?.name!==f)b.setFrame?.(f); }
   gatePayout(){ const G=this._gateRun; if(!G||G.paid)return; G.paid=true; const C=hrDef(G.k),RW=typeof GATE_REWARD!=='undefined'?GATE_REWARD:{cur:3,box:1,sugar:2},lt=typeof delveLoot==='function'?delveLoot(G.d):{tier:'epic'},got=[];
     const gems=G.seed?.count,bonus=G.seed?.bonus||0;
     if(gems){
@@ -2049,14 +2055,16 @@
       if(c.fw<=0&&F.stream<=0&&!c.elite){ c.elite=true; try{ const e=this.spawnElite(true,true); if(e){ e.setPosition?.(F.x+20,F.y); e._hcTag=c.tag; F.pack.push(e); this.emergeFoe?.(e,'ground'); } }catch(err){} try{ const b=this.hungerCrackBrute?.(c,F); if(b){
           F.pack.push(b);
           if(c.portal){
-            b._soulBoss=true;b.hp=b.maxhp=Math.round(b.maxhp*1.5);c.soulCD=2;
+            b._soulBoss=true;
+            this.sideActorArt?.(b,'side_b_soul',110,()=>this._crack===c&&c.brute===b&&b._hcTag===c.tag&&b._soulBoss);
+            b.hp=b.maxhp=Math.round(b.maxhp*1.5);c.soulCD=2;
             b.setTint?.(0x88fbff);this.showBanner?.('Soul Keeper','Dodge the spiral · extra gear on defeat',1700);
           }
         } }catch(err){} }
       if(c.brute){ const b=c.brute; if(b.active){ c.bx=b.x; c.by=b.y; } else if(!c.bruteLoot){ c.bruteLoot=true; try{ const g=this.spawnLoot?.(c.bx??F.x,c.by??F.y,1); if(g)this.lootHold?.(g,1400); }catch(err){} this.floatText?.(c.bx??F.x,(c.by??F.y)-60,c.portal?'✦ Soul Keeper down!':'💜 Abyss Brute down!',0xe0b3ff); } }
       if(c.brute?.active&&c.brute._soulBoss&&c.brute._hcTag===c.tag&&play){
         c.soulCD-=dt;
-        if(c.soulCD<=0){ c.soulCD=3;for(let i=0;i<8;i++)this.foeShot?.(c.brute.x,c.brute.y,c.packT+i*Math.PI/4,165,8+this.stageIndex,0x88fbff,1); }
+        if(c.soulCD<=0){ this.sideActorStrike?.(c.brute);c.soulCD=3;for(let i=0;i<8;i++)this.foeShot?.(c.brute.x,c.brute.y,c.packT+i*Math.PI/4,165,8+this.stageIndex,0x88fbff,1); }
       }
       const left=F.pack.filter(e=>e&&e.active&&e._hcTag===c.tag).length; o._hcLeft=left; c.pack=F.pack;
       if(c.elite)for(const e of F.pack){

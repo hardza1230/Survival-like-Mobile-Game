@@ -137,6 +137,7 @@
     e._hnPh='approach';e._hnT=HUNT_THROW_CD;
     e.tintColor=h.tint;e.setTint?.(h.tint); e._objectiveAura?.setTint?.(h.tint);
     e.roleName=h.name;
+    this.sideActorArt?.(e,'side_b_hunter_'+h.k,e._huntCaptain?130:96,()=>e._waveObjectiveTarget&&e._hunter===h&&e._hunterOwner===o&&!o.done);
     this.sideTag?.(o,h.em+' '+h.name+' · '+h.skill,'#'+h.tint.toString(16).padStart(6,'0'));
   }
   hunterReward(o,e){
@@ -1339,6 +1340,30 @@
   sigArt(key,frame,x,y,px,emoji,fs,ey){ return this.artSpr(key,x,y,px,frame)||this.sigText(x,ey!=null?ey:y,emoji,fs); }
   artIsSpr(o){ return !!o&&o.type==='Sprite'; }
   artFx(key,x,y,px){ if(!this.textures?.exists?.(key))return null; const fd=ASSET_FX[key]||{}; const sprite=this.spawnFxAnim?.(key,x,y,{normal:true,scale:px/Math.max(fd.fw||256,fd.fh||256),depth:90020}); if(sprite&&(/^(?:vfx78|brm)_/.test(key)||fd.url?.includes('/motion77/')))this.trackArtVfx?.(sprite); return sprite; }
+  // Keep the base enemy and its Arcade body. A delayed request may finish after pool reuse.
+  sideActorArt(e,key,px,current){
+    const epoch=this._artEpoch;
+    const attach=()=>{
+      if(!e.active||epoch!==this._artEpoch||!current()||!this.realTex?.(key))return;
+      const sprite=this.artFollow(e,key,px);
+      if(sprite){sprite._sideMotion=true;this._stagePinned?.add(key);e.setAlpha?.(.01);}
+    };
+    if(this.realTex?.(key))attach();
+    else this.ensureGroup?.(k=>k===key,attach,{all:true,quiet:true});
+  }
+  sideActorStrike(e){
+    if(e?._artOv?._sideMotion)e._artOv._strikeAt=this.time.now;
+  }
+  sideActorFrame(s,e){
+    if(this.state!=='play'||e.frozen>0)return;
+    const now=this.time.now,age=now-(s._strikeAt??-1000);
+    const wind=e._soulBoss?this._crack?.soulCD:e._hnPh==='wind'?e._hnT:null;
+    const duration=e._soulBoss ? .5 : HUNT_WIND;
+    let frame=Math.floor(now/100)%8;
+    if(wind!=null&&wind<=duration)frame=8+Math.min(3,Math.floor(4*(1-wind/duration)));
+    else if(age>=0&&age<360)frame=12+Math.floor(age/90);
+    if(s.frame?.name!==frame)s.setFrame(frame);
+  }
   artFollow(e,key,px){
     if(!e||!this.textures?.exists?.(key))return null;
     if(e._artOv?.active)e._artOv.destroy();
@@ -1403,6 +1428,7 @@
       const vx=e.body?.velocity?.x||0;
       if(Math.abs(vx)>5)s.setFlipX(vx<0);
       const p=this.player;
+      if(s._sideMotion){this.sideActorFrame(s,e);return true;}
       if(p&&this.time?.now>=s._nearActAt&&this.dist(e.x,e.y,p.x,p.y)<180)this.artFollowAct?.(e);
       return true;
     });
@@ -1852,7 +1878,7 @@
   // v5.19.1 Hunt: ถ้าไม่ไล่ตามเป้า (ห่าง >460 นาน 2.5 วิ) โดนคำสาปเลือดลดเรื่อย ๆ จนกว่าจะเข้าใกล้
   huntThrowAI(e,dt){ const p=this.player; if(!p)return; e._hnPh=e._hnPh||'approach'; e._hnT=(e._hnT??HUNT_THROW_CD)-dt; const dd=this.dist(p.x,p.y,e.x,e.y);
     if(e._hnPh==='approach'){ if(e._hnT<=0&&dd<HUNT_THROW_R){ e._hnPh='wind'; e._hnT=HUNT_WIND; e.setVelocity?.(0,0); this.tweens?.add?.({targets:e,scaleX:(e.scaleX||1)*1.12,scaleY:(e.scaleY||1)*.9,duration:HUNT_WIND*500,yoyo:true}); this.floatText?.(e.x,e.y-60,e._hunter?.em||'🧪',e._hunter?.tint||0xb37bff); } }
-    else if(e._hnPh==='wind'){ e.setVelocity?.(0,0); if(e._hnT<=0){ const dmg=Math.round(6+(this.stageIndex||0)*1.2); if(e._hunter)this.hunterAttack(e,e._hunter,dmg); else if(this.huntLob)this.huntLob(e.x,e.y,p.x,p.y,dmg); else { const a=Math.atan2(p.y-e.y,p.x-e.x),b=this.foeShot?.(e.x,e.y,a,280,dmg,0x9b5bff,1.7); if(b)b._huntCurse=true; } e._hnPh='flee'; e._hnT=HUNT_FLEE; this.a12?.('a16_bottle_throw',.4,.3)||Sfx.zap?.(); }   /* v8.2.24 ใบ 87 ขวด + A16 เสียงปา */ }   // ปาขวดพิษ
+    else if(e._hnPh==='wind'){ e.setVelocity?.(0,0); if(e._hnT<=0){ const dmg=Math.round(6+(this.stageIndex||0)*1.2); if(e._hunter){this.sideActorStrike?.(e);this.hunterAttack(e,e._hunter,dmg);} else if(this.huntLob)this.huntLob(e.x,e.y,p.x,p.y,dmg); else { const a=Math.atan2(p.y-e.y,p.x-e.x),b=this.foeShot?.(e.x,e.y,a,280,dmg,0x9b5bff,1.7); if(b)b._huntCurse=true; } e._hnPh='flee'; e._hnT=HUNT_FLEE; this.a12?.('a16_bottle_throw',.4,.3)||Sfx.zap?.(); }   /* v8.2.24 ใบ 87 ขวด + A16 เสียงปา */ }   // ปาขวดพิษ
     else if(e._hnPh==='flee'&&e._hnT<=0){ e._hnPh='approach'; e._hnT=HUNT_THROW_CD; } }
   /* v8.2.45 เจ้าของอนุมัติใบ 92 ชุด B: ขวดพิษโยนโค้งลงจุดที่ฮีโร่ยืนตอนปา · เป้าบนพื้นหดเข้าหากลาง (บอกเวลา) · ลอย HUNT_LOB_T วิ · ยืนในวงตอนตก = พิษ 1 ชั้น + ดาเมจเท่าเดิม · เดินออกได้ = หลบได้ · ภาพวาดด้วยโค้ด (อาร์ตใบ 92 มาแล้วค่อยสลับ) */
   feedbackSprite(key,x,y,w,h,depth,loop=false){

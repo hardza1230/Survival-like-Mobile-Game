@@ -292,9 +292,9 @@ function jewelSlots(w){
   return w.crackClear===true?1+(w.bruteKill===true?1+(w.keeperKill===true?1:0):0):0;
 }
 const SIDE_GATES=[
-  {k:'seed',em:'◆',name:'Seed',map:'Heart Seed',boss:'Seed Warden',theme:5,tint:0xffb7cd,rule:'roots',art:'g',cost:1},
-  {k:'pantry',em:'❄',name:'Frost',map:'Cold Storage',boss:'Freezer King',theme:3,tint:0x7cfff5,rule:'shards',art:'b',cost:1},
-  ...[1,2,3,4].map(t=>({k:'hunt'+t,em:'🌈',name:'Grudge',map:'Prism Court '+t,boss:'The Ringleader '+t,theme:6,tint:0xff9edd,rule:'lava',art:'r',cost:t,hunt:true}))
+  {k:'seed',em:'◆',name:'Seed',map:'Heart Seed',boss:'Seed Warden',theme:5,tint:0xffb7cd,rule:'roots',art:'g',sprite:'side_b_seed',cost:1},
+  {k:'pantry',em:'❄',name:'Frost',map:'Cold Storage',boss:'Freezer King',theme:3,tint:0x7cfff5,rule:'shards',art:'b',sprite:'side_b_pantry',cost:1},
+  ...[1,2,3,4].map(t=>({k:'hunt'+t,em:'🌈',name:'Grudge',map:'Prism Court '+t,boss:'The Ringleader '+t,theme:6,tint:0xff9edd,rule:'lava',art:'r',sprite:'side_b_hunt',cost:t,hunt:true}))
 ];
 function sideWallet(){
   const d=Save.data,clean=n=>Number.isSafeInteger(n)&&n>0?n:0;
