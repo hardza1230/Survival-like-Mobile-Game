@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},
   {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
   {v:'8.3.147',date:'2026-12-12',title:'Side Mission Art Pack B',items:['Face the Seed Warden, Freezer King, Ringleader and Soul Keeper in their new animated forms.','Recognize all seven hunters by their silhouettes and watch for their windups.']},
   {v:'8.3.146',date:'2026-12-12',title:'Side Mission Art Pack A',items:['Place colorful gems into the new Heart Seed board and check enchanted gear at a glance.','Look for new Grudge Marks, Frost items, Kitchen flavors and Crack Jewels.']},

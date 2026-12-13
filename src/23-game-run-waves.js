@@ -1358,7 +1358,8 @@
     const sc=o?.type==='seasonCycle'&&!o.done?o.storm?.cur:null,seasonNeedsFoes=!!(sc&&((sc.idx===0&&!sc.partial&&!o.storm.passed[0]&&this.enemies.countActive(true)<Math.max(0,(this.stormRule?.(0,o)?.need??10)-sc.kills))||this.enemies.countActive(true)<(o.storm?.harvest?10:6)));   /* v7.8.53 พายุฤดู: Reserves หมดแล้วสนามว่างทั้งเวฟ → เติมเบา ๆ ให้มีมอนอย่างน้อย 6 ตัว */
     const rm=this._replayMeter,replayNeedsFoes=!!(rm&&!rm.done&&this.mode==='wave');   /* v7.8.48 replay ไม่มีตัดเวลา → เติมมอนจนหลอดเต็ม ไม่ให้ Reserves หมดแล้วค้าง */
     const timedNeedsFoes=!!(this.mode==='wave'&&this.waveTimer>0&&(this._waveTimed||!this.waveObjective)&&this.enemies.countActive(true)<8);   /* v8.2.20 เวฟจับเวลา: Reserves หมดแล้วยังเหลือเวลา → เติมเบา ๆ ไม่ให้สนามว่าง */
-    return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
+    const escortNeedsFoes=!!(this.mode==='wave'&&o?.type==='purge'&&!o.done&&this.enemies.countActive(true)<8);   /* v8.3.149 บั๊ก (เจ้าของ C2-1): Escort the Wisp · Reserves หมดแล้วสนามว่างทั้งภารกิจ และ Raider ก็เกิดไม่ได้ → เติมเบา ๆ ให้มีมอนอย่างน้อย 8 ตัว */
+    return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||escortNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
   }
   storySpawned(objective=false){if(this.usesStoryBudget?.()&&this._storyBudget&&!objective)this._storyBudget.spawned++;}
   storyEnemyXp(e){

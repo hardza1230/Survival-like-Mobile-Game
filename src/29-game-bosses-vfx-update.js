@@ -875,6 +875,7 @@
     // Android WebView บางรุ่น render ellipse จำนวนมากเป็นแท่งดำ จึงไม่วาดเงาศัตรูรวมใน Graphics นี้
     this.crates.children.iterate(c=>{ if(c&&c.active) g.fillEllipse(c.x, c.y+16, 30, 11); });
     this.heals.children.iterate(h=>{ if(h&&h.active) g.fillEllipse(h.x, h.y+11, 20, 8); });
+    { const s=this._supSp; if(s?.active&&s.visible!==false&&(s.alpha??1)>.05){ const k=1-.45*(s._air||0),w=(this._chapter25D?50:44)*k,gy=s._gy??s.y; g.fillStyle(this._chapter25D?0x041711:0x0a0510,(this._chapter25D?0.40:0.28)*(s.alpha??1)*(.55+.45*k)); g.fillEllipse(s.x,gy-3,w,w*.33); } }   /* v8.3.149 บั๊ก (เจ้าของ): เงาใต้เท้าตัวช่วย · ลอยกระโดด = เงาเล็กลงอยู่ที่พื้น */
     this.drawFoeShadows?.(); this.playerStepDust?.(1/60); this.tickStageAmbient?.();
   }
   /* v8.1.118 เจ้าของ: มอนกลืนไปกับฉาก → เงานุ่มใต้เท้าทุกตัว · ใช้รูปเดียว (canvas ไล่สี) เป็น image pool ไม่ใช่ ellipse ใน Graphics (เคยเป็นแท่งดำบน Android WebView) · ภาพเดียวกัน depth เดียวกัน = batch เดียว */

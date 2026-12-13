@@ -5818,3 +5818,7 @@ Wisp Raiders award stones on kills, resolved into ten weighted gem types on clea
 # Delivery: v8.3.146 — Side Mission Art Pack A
 
 Original vector icons for gems, marks, enchant, Frost, Kitchen, Jewels, Herald and Vault. A 4×4 stone board loads on the Heart Seed page. Two WebP files with text fallbacks. No changes to mission rules or tuning.
+
+# Delivery: v8.3.147 — Side Mission Art Pack B
+
+Three Rift bosses, Soul Keeper and seven hunters gain individual animated WebP sheets. Stage-only loading, original physics bodies and attack timers. Review the animation loop in docs/art_orders/side_b_preview.webp. Device QA pending.

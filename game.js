@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.148';
+const GAME_VERSION = '8.3.149';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -341,6 +341,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},
   {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
   {v:'8.3.147',date:'2026-12-12',title:'Side Mission Art Pack B',items:['Face the Seed Warden, Freezer King, Ringleader and Soul Keeper in their new animated forms.','Recognize all seven hunters by their silhouettes and watch for their windups.']},
   {v:'8.3.146',date:'2026-12-12',title:'Side Mission Art Pack A',items:['Place colorful gems into the new Heart Seed board and check enchanted gear at a glance.','Look for new Grudge Marks, Frost items, Kitchen flavors and Crack Jewels.']},
@@ -18782,7 +18783,8 @@ class Game extends Phaser.Scene {
     const sc=o?.type==='seasonCycle'&&!o.done?o.storm?.cur:null,seasonNeedsFoes=!!(sc&&((sc.idx===0&&!sc.partial&&!o.storm.passed[0]&&this.enemies.countActive(true)<Math.max(0,(this.stormRule?.(0,o)?.need??10)-sc.kills))||this.enemies.countActive(true)<(o.storm?.harvest?10:6)));   /* v7.8.53 พายุฤดู: Reserves หมดแล้วสนามว่างทั้งเวฟ → เติมเบา ๆ ให้มีมอนอย่างน้อย 6 ตัว */
     const rm=this._replayMeter,replayNeedsFoes=!!(rm&&!rm.done&&this.mode==='wave');   /* v7.8.48 replay ไม่มีตัดเวลา → เติมมอนจนหลอดเต็ม ไม่ให้ Reserves หมดแล้วค้าง */
     const timedNeedsFoes=!!(this.mode==='wave'&&this.waveTimer>0&&(this._waveTimed||!this.waveObjective)&&this.enemies.countActive(true)<8);   /* v8.2.20 เวฟจับเวลา: Reserves หมดแล้วยังเหลือเวลา → เติมเบา ๆ ไม่ให้สนามว่าง */
-    return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
+    const escortNeedsFoes=!!(this.mode==='wave'&&o?.type==='purge'&&!o.done&&this.enemies.countActive(true)<8);   /* v8.3.149 บั๊ก (เจ้าของ C2-1): Escort the Wisp · Reserves หมดแล้วสนามว่างทั้งภารกิจ และ Raider ก็เกิดไม่ได้ → เติมเบา ๆ ให้มีมอนอย่างน้อย 8 ตัว */
+    return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||escortNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
   }
   storySpawned(objective=false){if(this.usesStoryBudget?.()&&this._storyBudget&&!objective)this._storyBudget.spawned++;}
   storyEnemyXp(e){
@@ -27665,13 +27667,13 @@ class Game extends Phaser.Scene {
   supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return false;
     /* v8.3.90 เจ้าของ: บัพใช้ได้ทุกเมื่อ ไม่ต้องมีศัตรูในระยะ */
     if(this._supBusy)return false; this._supBusy=true; const uq=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||{name:kit.name,em:'✦'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
-    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
+    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; this._supSp=null; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
     const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
-    if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); sp._h0=h; this.supportAct?.(sp,id,0); } const base=sp.scaleY; sp.setDepth(gy+2);   /* v8.3.135 ใบ 104 ท่ากระโดด/ลง/ร่าย/ปล่อย · ไม่มีภาพ = char เดิม */
+    if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); sp._h0=h; this.supportAct?.(sp,id,0); } const base=sp.scaleY; sp.setDepth(gy+2); this._supSp=sp;   /* v8.3.149 บั๊ก (เจ้าของ): ตัวช่วยไม่มีเงาที่เท้า → drawShadows วาดให้ */   /* v8.3.135 ใบ 104 ท่ากระโดด/ลง/ร่าย/ปล่อย · ไม่มีภาพ = char เดิม */
     try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}
     const s28=(k,v)=>{ try{ Sfx.playFile?.('sfx_a28_sup_'+k,v||.36,1); }catch(e){} };   /* v8.3.65 A28 เสียงท่าตัวช่วย (ไม่มีไฟล์ = เงียบเหมือนเดิม) */ s28('jump_in');
     if(!Save.data.supFirstSaid&&typeof VoiceActing!=='undefined'&&A07_CATALOG.vo_a27_support_first&&!Save.data?.settings?.noRuby){ Save.data.supFirstSaid=1; try{ Save.save(); }catch(e){} this.time.delayedCall(1500,()=>{ if(this.state==='play')VoiceActing.play?.(this,'vo_a27_support_first',()=>this.state==='play'); }); }   /* v8.3.65 A27 D ตัวช่วยโผล่ครั้งแรกของเซฟ */
-    const arc=(x0,y0,x1,y1,ms,hgt,cb)=>{ const o={t:0}; this.tweens.add({targets:o,t:1,duration:ms,ease:'Sine.inOut',onUpdate:()=>{ if(!sp.active)return; sp.x=x0+(x1-x0)*o.t; sp.y=y0+(y1-y0)*o.t-Math.sin(Math.PI*o.t)*hgt; sp.setDepth(sp.y+2); if(sp._act)sp.setFrame?.(Math.min(2,Math.floor(o.t*3))); },onComplete:cb}); };
+    const arc=(x0,y0,x1,y1,ms,hgt,cb)=>{ const o={t:0}; this.tweens.add({targets:o,t:1,duration:ms,ease:'Sine.inOut',onUpdate:()=>{ if(!sp.active)return; sp.x=x0+(x1-x0)*o.t; sp._gy=y0+(y1-y0)*o.t; sp._air=Math.sin(Math.PI*o.t); sp.y=sp._gy-sp._air*hgt; sp.setDepth(sp.y+2); if(sp._act)sp.setFrame?.(Math.min(2,Math.floor(o.t*3))); },onComplete:()=>{ sp._gy=null; sp._air=0; cb(); }}); };
     arc(sp.x,sp.y,gx,gy,SUPPORT_JUMP_MS,90,()=>{ if(!alive()){ done(true); return; }
       if(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this.recordFirstSupportCall(id);
       s28('land',.4); if(sp._act){ sp.setFrame?.(3); this.time.delayedCall(220,()=>{ if(sp.active&&sp._act&&!sp._casting)this.supportAct?.(sp,id,-1); }); } if(this.realTex?.('sup104_dust')&&this.spawnFxAnim?.('sup104_dust',gx,gy-4,{force:true,normal:true,scale:110/128,depth:gy+1})){} else for(let k=0;k<7;k++){ const a=Math.PI*(k/6),d=this.camWorld(this.add.circle(gx,gy-4,5+Math.random()*4,0xe9d8c4,.75).setDepth(gy+1)); objs.push(d); this.tweens.add({targets:d,x:gx+Math.cos(a)*(26+Math.random()*16)*(k%2?1:-1),y:gy-6-Math.sin(a)*10,scale:2.1,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>d.destroy()}); }   // ฝุ่นที่เท้าตอนลง
@@ -30055,6 +30057,7 @@ class Game extends Phaser.Scene {
     // Android WebView บางรุ่น render ellipse จำนวนมากเป็นแท่งดำ จึงไม่วาดเงาศัตรูรวมใน Graphics นี้
     this.crates.children.iterate(c=>{ if(c&&c.active) g.fillEllipse(c.x, c.y+16, 30, 11); });
     this.heals.children.iterate(h=>{ if(h&&h.active) g.fillEllipse(h.x, h.y+11, 20, 8); });
+    { const s=this._supSp; if(s?.active&&s.visible!==false&&(s.alpha??1)>.05){ const k=1-.45*(s._air||0),w=(this._chapter25D?50:44)*k,gy=s._gy??s.y; g.fillStyle(this._chapter25D?0x041711:0x0a0510,(this._chapter25D?0.40:0.28)*(s.alpha??1)*(.55+.45*k)); g.fillEllipse(s.x,gy-3,w,w*.33); } }   /* v8.3.149 บั๊ก (เจ้าของ): เงาใต้เท้าตัวช่วย · ลอยกระโดด = เงาเล็กลงอยู่ที่พื้น */
     this.drawFoeShadows?.(); this.playerStepDust?.(1/60); this.tickStageAmbient?.();
   }
   /* v8.1.118 เจ้าของ: มอนกลืนไปกับฉาก → เงานุ่มใต้เท้าทุกตัว · ใช้รูปเดียว (canvas ไล่สี) เป็น image pool ไม่ใช่ ellipse ใน Graphics (เคยเป็นแท่งดำบน Android WebView) · ภาพเดียวกัน depth เดียวกัน = batch เดียว */
