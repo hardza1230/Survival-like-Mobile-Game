@@ -1001,17 +1001,49 @@
   {
     "file": "sc_seed.png",
     "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous dark olive brown chocolate crumb soil at night in mochi garden, a few hairline thin withered roots, tiny scattered faded fallen leaves and only two dim pink pinhead glowing seeds. Low contrast, very small details. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
-    "transparent_background": false
+    "transparent_background": false,
+    "round2": {
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. Square seamless tileable floor texture for top-down action gameplay. Flat orthographic straight down, full bleed edge to edge opaque, neutral even light, muted, low contrast and darker than the characters. No framing, no game grid lines, no paths, no lanes, no magic circles, no characters, no text. Mochi Garden night soil, finely crumbly chocolate cake dirt with muted olive moss green tint. Medium-dark value 65/255. Exactly FOUR separate thin, gently curving light-brown roots meandering through the soil, natural spindly tendrils, 1/4 canvas length each. Exactly FIVE individual fallen green leaves, each small (6% canvas width), and TWO separated small faintly glowing glossy pink bean seeds with a tiny pink aura. Staggered irregular organic scatter. Keep the roots, leaves and seeds within the central 85% with only fine soil in the outermost margins. No extra foliage, no pebbles bigger than crumbs.",
+      "transparent_background": false,
+      "packing": "384px, calibrated color values, matched opposite edges",
+      "checks": {
+        "meanLuminance": 63.38,
+        "repeat3x3": true,
+        "readability96px": true
+      }
+    }
   },
   {
     "file": "sc_pantry.png",
     "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous matte muted dusty slate blue kitchen cold room floor with icy pale blue-white ceramic flagstones under frosted haze, irregular edges barely visible, few small ice droplets, low contrast. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
-    "transparent_background": false
+    "transparent_background": false,
+    "round2": {
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. Square seamless tileable floor texture for top-down action gameplay. Flat orthographic straight down, full bleed edge to edge opaque, neutral even light, muted, low contrast and darker than the characters. No framing, no game grid lines, no paths, no lanes, no magic circles, no characters, no text. DEEP DARK slate blue-grey glazed ceramic kitchen freezer floor. EXACTLY FOUR huge square ceramic slabs, two across and two down. Natural narrow recessed dark grout cross in the middle and half width grout on outer edges. Subtle hand chipped irregular corners. Delicate thin white ice fringing the edges of the grout, faint wisps of frost in small irregular patches on tile surfaces. Subdued mid-dark value around RGB 60 78 96. No bright floor. Frost should be minimal. No icicles or objects.",
+      "transparent_background": false,
+      "packing": "384px, calibrated color values, matched opposite edges",
+      "checks": {
+        "meanLuminance": 75.52,
+        "repeat3x3": true,
+        "readability96px": true
+      }
+    }
   },
   {
     "file": "sc_hunt.png",
     "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous muted dusty multicolor stained sugar glass flat mosaic, organic irregular small pieces of dull mauve, plum, teal, honey and blue grey bonded with thin dark chocolate seams, low contrast, no dominant pattern. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
-    "transparent_background": false
+    "transparent_background": false,
+    "round2": {
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. Square seamless tileable floor texture for top-down action gameplay. Flat orthographic straight down, full bleed edge to edge opaque, neutral even light, muted, low contrast and darker than the characters. No framing, no game grid lines, no paths, no lanes, no magic circles, no characters, no text. The entire texture is made from HUGE chunky irregular angular panes of translucent stained sugar glass, approximately 10 to 13 total large panes. Only THREE or FOUR broad panes along each image edge. Dark muted dusty purple, muted dusky blue-teal and desaturated orchid pink glass only, similar darkness for every piece. Nearly black very thin dark chocolate grout. Seamless repeat across all sides. Rich delicately brushed soft sugary glossy texture within each pane, very subdued diffuse highlights, delicate bevel. NO small mosaic chips. Absolutely no brown, red, orange, warm, amber or gold hues. No coal or stones. Mean brightness 74/255.",
+      "transparent_background": false,
+      "editPrompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. Repair the obvious horizontal cut across the exact middle of this offset texture. Keep the original square canvas, same scale and layout, all four outer edges unchanged. Paint ONE thin dark gently slanting chocolate seam dividing the middle pink panel from the teal glass panel below it, joining the border vertices so every pane is naturally continuous and the horizontal cut is invisible. No straight horizontal lines. Big angular panes only. Preserve desaturated muted purple, teal and pink. No browns, oranges or reds, no new shapes, no text. This is a seamless repeating top-down floor for a candy game.",
+      "editInput": "Generated glass offset vertically by half a tile",
+      "packing": "384px, calibrated color values, matched opposite edges",
+      "checks": {
+        "meanLuminance": 71.33,
+        "repeat3x3": true,
+        "readability96px": true
+      }
+    }
   },
   {
     "file": "sc_plate.png",

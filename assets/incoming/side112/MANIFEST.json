@@ -236,8 +236,8 @@
   {
     "key": "sc_seed",
     "file": "sc_seed.png",
-    "bytes": 195347,
-    "sha256": "d4ae4bf4b18ee333883e961151b14b4edec54e27ea197d6dce406b65ef94c253",
+    "bytes": 234680,
+    "sha256": "adb90533b99d12e30dae9fda6a5ea95ab5de900e7dbad83499a16fae93ed7624",
     "width": 384,
     "height": 384,
     "frameWidth": 384,
@@ -254,8 +254,8 @@
   {
     "key": "sc_pantry",
     "file": "sc_pantry.png",
-    "bytes": 207376,
-    "sha256": "c1bf1bdea65cc54f0d5e8315f8e8fc2050f19e50520d033bf0985ba411dc5ef8",
+    "bytes": 157829,
+    "sha256": "271a5df6c11214a93769df30ec7e8bcc42313249325c9dbc5b08ae457e117c6d",
     "width": 384,
     "height": 384,
     "frameWidth": 384,
@@ -272,8 +272,8 @@
   {
     "key": "sc_hunt",
     "file": "sc_hunt.png",
-    "bytes": 340786,
-    "sha256": "13d66ae938977c02aa9a59bd0e78381d91a074df10e7e9040664cb041df37bcc",
+    "bytes": 230442,
+    "sha256": "33f33c4fe6d99fcae51ab38232d4a1cd9858a0187264cf8bed44812084d1f3f3",
     "width": 384,
     "height": 384,
     "frameWidth": 384,

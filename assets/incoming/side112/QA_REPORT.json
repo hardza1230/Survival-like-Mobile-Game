@@ -684,7 +684,41 @@
     },
     "holePosition": null,
     "bannedReview": "Muted garden soil, roots and tiny seeds. No paths, grid or mechanical markings.",
-    "productionNote": "Garden soil reads warmer brown than green. Seed lights are very faint."
+    "productionNote": "Garden soil reads warmer brown than green. Seed lights are very faint.",
+    "round2": {
+      "meanLuminance": 63.38,
+      "range": [
+        55,
+        75
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 62.81,
+      "standardDeviation": 7.83,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 1,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Red skewer and purple outline distinct from subdued green chocolate crumbs."
+      },
+      "review": "Four roots, five fallen leaves, two faint pink seeds."
+    }
   },
   "sc_pantry.png": {
     "sizeCheck": true,
@@ -702,7 +736,41 @@
       "inspection": "3x3 tiled, half-offset overlap stitched with minimum-error cuts"
     },
     "holePosition": null,
-    "bannedReview": "Soft blue ice glaze with subtle ceramic patches, no lanes, shelving or grid."
+    "bannedReview": "Soft blue ice glaze with subtle ceramic patches, no lanes, shelving or grid.",
+    "round2": {
+      "meanLuminance": 75.52,
+      "range": [
+        70,
+        85
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 74.2,
+      "standardDeviation": 8.1,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 2,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Warm biscuit silhouette remains readable over the frosted ceramic joint."
+      },
+      "review": "Four dark grey-blue ceramic slabs with fine frost on recessed edges."
+    }
   },
   "sc_hunt.png": {
     "sizeCheck": true,
@@ -720,7 +788,41 @@
       "inspection": "3x3 tiled, half-offset overlap stitched with minimum-error cuts"
     },
     "holePosition": null,
-    "bannedReview": "Dull stained sugar mosaic with chocolate seams, no growing crystals or spell circle."
+    "bannedReview": "Dull stained sugar mosaic with chocolate seams, no growing crystals or spell circle.",
+    "round2": {
+      "meanLuminance": 71.33,
+      "range": [
+        65,
+        85
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 74.02,
+      "standardDeviation": 12.34,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 3,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Red icing and warm cookie stand out against the cool glass at pane borders."
+      },
+      "review": "Three to four large panes across, subdued pink, purple and teal with thin dark seams."
+    }
   },
   "sc_plate.png": {
     "sizeCheck": true,
