@@ -1,6 +1,5 @@
 const WAVE_OBJECTIVES = {
   survive:{emoji:'⏳',name:'Survive the Swarm',desc:'Survive until time runs out'},
-  horde:{emoji:'🌊',name:'Horde Rush',desc:'A huge horde floods in — sweep them up and survive until time runs out'},   /* v8.3.153 เจ้าของ: การ์ดฝูงกรูเต็มจอ (เล่นเป็น survive) */
   fill:{emoji:'🍬',name:'Fill the Meter',desc:'Defeat enemies to fill the meter'},
   hunt:{emoji:'🎯',name:'Hunt the Threat',desc:'Defeat the marked Elite — it blinks away when you get close and leaves a trap'},
   purge:{emoji:'🕯️',name:'Escort the Wisp',desc:'Guide the wisp to each cursed core — red raiders hunt the wisp, intercept them'},
@@ -46,6 +45,9 @@ const C1_LATER_LEAGUE=['hungersMouth','grandmasPot','grandmasGolem'];
 /* v8.2.6 เจ้าของ: สำรับภารกิจ — ด่านละ 1 ใบประจำด่าน + ที่เหลือจั่วจากสำรับกลาง (ไม่ซ้ำจนกว่าจะครบรอบ) · C1-1 รอบแรกล็อกแผนสอน · แจกไพ่ก่อนเริ่มด่าน */
 const FILL_TARGET_MAX=35;
 /* v8.3.153 เจ้าของ: Horde Rush = การ์ดสุ่มในสำรับตั้งแต่ C1-3 · ฝูงตัวเบา ~100 ตัว (ตีทีเดียวตาย ชนเบา ไม่ยิง) ทะลักเข้ามา 10 วิหลังเริ่มเวฟ · EXP ¼ · ยกเพดานบนจอชั่วคราว (+HORDE_N) · FPS ตกลดจำนวน 25%/ระดับ */
+/* v8.3.154 เจ้าของ: การ์ด Combat Situation พิเศษ 4 ใบ (แทนการ์ดสถานการณ์ปกติของเวฟนั้น) · ใบละ SITU_RATE=10%/เวฟ (รวม 40%) · ตั้งแต่ C1-3 · ไม่ออกเวฟมินิบอส/บอส · อัปเรทใน Mission Atlas 3 ขั้น (⭐ 1/2/3) ขั้นละ +5% */
+const SITU_SPECIAL=[{id:'horde',name:'Horde Rush',emoji:'🌊',hint:'A huge horde floods in — sweep them up'},{id:'frenzy',name:'Frenzy',emoji:'⚡',hint:'Every monster this wave is faster but frailer'},{id:'shooterAmbush',name:'Shooter Ambush',emoji:'🎯',hint:'Shooters surround you — break out of the ring'},{id:'eliteSquad',name:'Elite Squad',emoji:'👑',hint:'An elite squad arrives together'}];
+const SITU_RATE=.10,SITU_RANK_ADD=.05,SITU_RANK_COST=[1,2,3],SITU_AT=10,FRENZY_SPD=1.5,FRENZY_HP=.8,AMBUSH_N=12,AMBUSH_R=260,SQUAD_N=4,SQUAD_R=280;
 const HORDE_FROM=2,HORDE_N=100,HORDE_XP=.25,HORDE_AT=10,HORDE_WARN=2,HORDE_BATCH=25,HORDE_STEP=1,HORDE_DMG=.5,HORDE_SCALE=.85;
 const MISSION_DECK=true,MISSION_DECK_BASE=['fill','survive','hunt','purge','capture'],MISSION_DECK_SKIP=['seasonCycle','seedRift'];
 /* v8.2.5 หน้า Missions: เรียงตามด่าน · ภารกิจทั่วไป · Delve */
@@ -58,7 +60,7 @@ function missionSeenMap(){ const d=(typeof Save!=='undefined'&&Save.data)||{},o=
   if(ss[0]>0){o.fill=1;o.survive=1;o.hunt=1;} if(ss[1]>0)o.purge=1; if(ss[2]>0)o.capture=1;   // ข้อมูลเก่าก่อน v8.2.5: แผนสอน C1-1..C1-3 รับประกันว่าเจอแล้ว
   return o; }   // v8.1.114 ไม่โผล่ใน Chapter 1 รอบแรก
 /* v8.1.116 เจ้าของ (รีวิวภารกิจ ข้อ 3): รางวัลประจำภารกิจ · แสดงในการ์ดเปิดภารกิจ/แท่นเริ่มก่อนเล่น · ได้เพิ่มตอนสำเร็จ (ช่วง 6+ / 11+ ได้เพิ่ม +1) */
-const MISSION_REWARDS={fill:['transmute',1],survive:['transmute',1],horde:['transmute',1],hunt:['gear',1],purge:['transmute',1],capture:['transmute',2],cleanAir:['transmute',1],defendNectar:['transmute',2],seasonCycle:['starsugar',1],breakRoots:['recipeink',1],seedRift:['transmute',3],shakeTrees:['transmute',2],mirrorPath:['recipeink',1],vaultAltar:['gear',1],lastLight:['transmute',2],ultimatum:['starsugar',1],frozenPantry:['transmute',3],hungersMouth:['starsugar',1],creepingRoots:['transmute',2],hungerHerald:['recipeink',1],grandmasPot:['recipeink',2],grandmasGolem:['gear',1],hungerSiege:['starsugar',1],hungerDomain:['starsugar',2]};
+const MISSION_REWARDS={fill:['transmute',1],survive:['transmute',1],hunt:['gear',1],purge:['transmute',1],capture:['transmute',2],cleanAir:['transmute',1],defendNectar:['transmute',2],seasonCycle:['starsugar',1],breakRoots:['recipeink',1],seedRift:['transmute',3],shakeTrees:['transmute',2],mirrorPath:['recipeink',1],vaultAltar:['gear',1],lastLight:['transmute',2],ultimatum:['starsugar',1],frozenPantry:['transmute',3],hungersMouth:['starsugar',1],creepingRoots:['transmute',2],hungerHerald:['recipeink',1],grandmasPot:['recipeink',2],grandmasGolem:['gear',1],hungerSiege:['starsugar',1],hungerDomain:['starsugar',2]};
 /* v8.2.27 ความยากของภารกิจไว้เรียงเวฟ ง่าย→ยาก (1 ทั่วไป · 2 ภารกิจประจำด่าน · 3 ภารกิจใหญ่) */
 /* v8.2.28 SCAMPER รอบ 2 */
 const A21_FAMS={"momo_shot":3,"momo_hit":2,"momo_ricochet":3,"momo_sniper":3,"momo_shotgun":3,"mint_needle":3,"mint_shard":3,"cocoa_firefist":3,"cocoa_finisher":3,"cocoa_rocket":3,"cocoa_titan":3,"taro_arc":3,"taro_spark":3,"sesame_flare":3,"lime_arrow":3,"pomelo_punch":3,"bloodorange_spell":3,"hit_mochi":4,"hit_armor":4,"hit_ice":4,"hit_plant":4,"hit_crystal":4,"critical":4};   /* v8.2.85 เสียงโจมตี/ตีโดนแบบสุ่ม (A21) */
@@ -79,7 +81,7 @@ function maTypes(){ return (typeof MC86_ORDER!=='undefined'?MC86_ORDER:[]).filte
 function maData(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; const m=d.matlas&&typeof d.matlas==='object'?d.matlas:(d.matlas={pts:0,nodes:{},focus:[]}); if(!m.nodes)m.nodes={}; if(!Array.isArray(m.focus))m.focus=[]; m.pts=m.pts|0; return m; }
 function maUnlocked(){ return typeof storyCleared==='function'&&storyCleared()>=10; }
 function maCap(){ if(!maUnlocked())return 0; let c=MA_CAP0+(storyCleared()>=15?MA_CAP_CH3:0); try{ const best=(Save.data.delve&&Save.data.delve.best)|0; c+=MA_CAP_DELVE*Math.floor(best/5); }catch(e){} return Math.min(MA_CAP_MAX,c); }
-function maSpent(){ const m=maData(); let n=0; for(const t in m.nodes){ if(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))continue;   /* v8.3.130 ภารกิจที่ยุบ = คืนแต้ม */ const a=m.nodes[t]||[]; for(let i=0;i<3;i++)if(a[i])n+=MA_COST[i]; } return n; }
+function maSpent(){ const m=maData(); let n=0; for(const t in m.nodes){ if(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))continue;   /* v8.3.130 ภารกิจที่ยุบ = คืนแต้ม */ const a=m.nodes[t]||[]; for(let i=0;i<3;i++)if(a[i])n+=MA_COST[i]; } const su=m.situ||{}; for(const k in su)n+=maSituCost(Math.max(0,Math.min(3,su[k]|0))); return n; }
 function maFree(){ const m=maData(); return Math.max(0,Math.min(m.pts,maCap())-maSpent()); }
 function maFocusSlots(){ const p=maData().pts; return MA_FOCUS_AT.filter(v=>p>=v).length; }
 function maFx(type){ const out={time:1,cur:0,hard:1,rw:1,box:0,jackpot:0,star:0}; if(!maUnlocked())return out; const a=(maData().nodes[type])||[];
@@ -87,10 +89,15 @@ function maFx(type){ const out={time:1,cur:0,hard:1,rw:1,box:0,jackpot:0,star:0}
 /* เลือกโหนด: ต้องเลือกขั้นก่อนหน้าแล้ว · แต้มพอ · เลือกซ้ำ = ถอด (ถอดขั้นที่สูงกว่าด้วย) · คืน true เมื่อเปลี่ยน */
 function maPick(type,tier,choice){ const m=maData(),a=(m.nodes[type]=(m.nodes[type]||[0,0,0]).slice(0,3)); while(a.length<3)a.push(0);
   if(a[tier]===choice){ for(let i=tier;i<3;i++)a[i]=0; return true; } if(tier>0&&!a[tier-1])return false; const need=a[tier]?0:MA_COST[tier]; if(need>maFree())return false; a[tier]=choice; return true; }
-function maReset(){ const m=maData(); m.nodes={}; }
+function maReset(){ const m=maData(); m.nodes={}; m.situ={}; }
+/* v8.3.154 อัปเรทการ์ด Situation พิเศษ: ขั้น 0–3 · ใช้แต้มเดียวกับ Atlas */
+function maSituRank(id){ if(typeof maUnlocked==='function'&&!maUnlocked())return 0; const s=maData().situ||{}; return Math.max(0,Math.min(3,s[id]|0)); }
+function maSituCost(r){ let n=0; for(let i=0;i<r;i++)n+=SITU_RANK_COST[i]; return n; }
+function maSituSet(id,r){ const m=maData(),s=m.situ||(m.situ={}),cur=s[id]|0; r=Math.max(0,Math.min(3,r)); if(r>cur&&maFree()<maSituCost(r)-maSituCost(cur))return false; s[id]=r; return true; }
+function situRate(id){ return SITU_RATE+SITU_RANK_ADD*maSituRank(id); }
 function maToggleFocus(type){ const m=maData(),i=m.focus.indexOf(type); if(i>=0){ m.focus.splice(i,1); return true; } if(m.focus.length>=maFocusSlots())return false; m.focus.push(type); return true; }
 const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
-const MISSION_TIER={survive:1,horde:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
+const MISSION_TIER={survive:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
 const LEAGUE_MISSIONS=['frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.85 League phase 6 (Metamorph → Grandma’s Golem): ชิ้นรสจาก Elite · แต่ละชิ้นให้สกิลโกเลม */
 const KITCHEN_FLAVORS=[

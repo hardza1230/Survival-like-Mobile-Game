@@ -117,7 +117,7 @@
   }
   startStage(i){this._rubyOnce=null;this._rubyEpoch=(this._rubyEpoch|0)+1;this.rubyHide?.(true);this._rubyQ=[];this._qfRun={};this.clearJewels?.();this._rawStones=0;this._seedLoot=null;this._gateSpd=1;if(this._gateRun?.seed)this.gateTele?.(false);this._gateRun?.aisles?.destroy?.();if(!this.recipeMode)this._gateRun=null;this._firstMoveAt=null;this._lastBanner=null;this._bnSeen=null;this._bnMoveT=-1;this._a23AudioAt=0;this._holdFire=false;this.time?.delayedCall?.(0,()=>this.stageMood?.(this.recipeMode||this.riftMode?null:i));this.voiceStop?.();this._popN=0;this._huntUsed=false;this.time?.delayedCall?.(0,()=>{this.skinSwap?.(true);this.cosSetup?.();this.gmApply?.();});if(typeof VoiceActing!=='undefined')VoiceActing.preloadUnique?.(this);this.storyMusicStop?.();this._voiceSlipSeen=false;this._voiceLowHp=false;this._rubyLowHp=false;this._voiceLevelPending=this._voiceEvolvePending=false;this.time?.delayedCall?.(1600,()=>{if(this.state==='play'&&this.stageIndex===i)this.voiceBark?.('start');});this.stopHubMotion?.(); this._pathTeach=null; this._newSpecies=[]; try{ this._bestW=new Set(BESTIARY.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).map(m=>m.id)); }catch(e){ this._bestW=null; } this.rubyStoryAt?.(i);this._bossSayObj?.destroy();this._bossSayObj=null;this._lvlQueued=false;this._minHpPct=1;this._starRes=null;
     this.clearChapterCombatWave(true);
-    this._c1Combat=null;
+    this._c1Combat=null;this._situ=null;
     this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
@@ -1418,13 +1418,19 @@
     for(let i=0;i<n;i++){ const ang=base+i*step+Phaser.Math.FloatBetween(-jitter,jitter);
       this.spawnEnemy(Phaser.Utils.Array.GetRandom(types),ang,rad*Phaser.Math.FloatBetween(0.94,1.06)); }
   }
-  tickHorde(dt){
-    const o=this.waveObjective; if(!o||!o.horde||o.done||this.mode!=='wave'||this.state!=='play')return;
-    const H=o._horde||(o._horde={t:0,left:0,warned:false,acc:0}); H.t+=dt;
-    if(!H.warned&&H.t>=HORDE_AT){ H.warned=true; H.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); H.acc=HORDE_WARN;
-      this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); }
-    if(H.left>0){ H.acc-=dt; if(H.acc<=0){ H.acc=HORDE_STEP; const n=Math.min(H.left,HORDE_BATCH); H.left-=n; this.spawnHordeBatch(n); } }
+  /* v8.3.154 การ์ด Situation พิเศษ (Horde Rush · Frenzy · Shooter Ambush · Elite Squad) · จบเมื่อเปลี่ยนเวฟ */
+  tickSitu(dt){
+    const S=this._situ; if(!S)return; if(this.mode!=='wave'||this.state!=='play')return; if(S.w!==this.waveIndex){ this._situ=null; return; } S.t+=dt;
+    if(S.id==='frenzy'){ S.acc-=dt; if(S.acc<=0){ S.acc=.25; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.isBoss||e.isMini||e._frenzy)return; e._frenzy=true; e.spd=(e.spd||50)*FRENZY_SPD; e.hp=Math.max(1,e.hp*FRENZY_HP); e.maxhp=Math.max(1,(e.maxhp||e.hp)*FRENZY_HP); }); } return; }
+    if(S.warned){ if(S.id==='horde'&&S.left>0){ S.acc-=dt; if(S.acc<=0){ S.acc=HORDE_STEP; const n=Math.min(S.left,HORDE_BATCH); S.left-=n; this.spawnHordeBatch(n); } } return; }
+    if(S.t<(S.id==='horde'?HORDE_AT:SITU_AT))return; S.warned=true;
+    if(S.id==='horde'){ S.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); S.acc=HORDE_WARN; this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); return; }
+    if(S.id==='shooterAmbush'){ this.situRing(AMBUSH_N,AMBUSH_R,()=>this.spawnEnemy('shooter')); this.showBanner?.('🎯 Ambush!','Shooters surround you — break out of the ring',1400); Sfx.bossWarn?.(); return; }
+    if(S.id==='eliteSquad'){ this.situRing(SQUAD_N,SQUAD_R,()=>{ const sf=this._sigForce; this._sigForce=true; try{ return this.spawnElite(true); }finally{ this._sigForce=sf; } }); this.showBanner?.('👑 Elite Squad!','An elite squad arrives together',1400); Sfx.bossWarn?.(); }
   }
+  situRing(n,r,make){ const p=this.player; if(!p)return; const base=Math.random()*Math.PI*2; this._hordeSpawn=true;
+    try{ for(let i=0;i<n;i++){ const e=make(); if(!e)continue; const a=base+i*Math.PI*2/n,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r; const q=typeof inMapPt==='function'?inMapPt(x,y):[x,y]; e.setPosition?.(q[0],q[1]); if(e.body)e.body.reset?.(q[0],q[1]); } }
+    finally{ this._hordeSpawn=false; } }
   spawnHordeBatch(n){
     const base=Math.random()*Math.PI*2; this._hordeSpawn=true;
     try{ for(let i=0;i<n;i++){ const e=this.spawnEnemy(Math.random()<.7?'basic':'fast',base+i*Math.PI*2/n+(Math.random()-.5)*.3); if(!e)continue;
@@ -1490,12 +1496,10 @@
     if(!(p&&p.forceType)&&!dealT&&!planned&&type==='hunt'&&this._huntUsed){ const st0=STAGES[this.stageIndex]||{},alt=(Array.isArray(st0.objectives)&&st0.objectives.length?st0.objectives:['survive','purge','capture']).filter(t=>t!=='hunt'); if(alt.length)type=alt[Math.floor(Math.random()*alt.length)]; }   /* v8.1.76 เจ้าของ: Hunt ไม่เกินด่านละครั้ง */
     if(type==='hunt'&&!(p&&p.forceType))this._huntUsed=true;
     const _first=!(p&&p.forceType)&&!planned&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._replayMeter&&type!=='survive'&&typeof Save!=='undefined'&&!!Save.data&&!(Save.data.missionLog||{})[type];   /* v8.2.28 เจอครั้งแรก */
-    const horde=type==='horde'; if(horde)type='survive';   /* v8.3.153 Horde Rush เล่นเป็นเวฟเอาชีวิตรอด + ฝูงกรู (tickHorde) */
-    this.logMission?.(horde?'horde':type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
+    this.logMission?.(type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
     const def=WAVE_OBJECTIVES[type]||WAVE_OBJECTIVES.survive,color=CH1_OBJECTIVE_COLORS[this.stageIndex]||STAGES[this.stageIndex].tint||0xffd166;
     const _pk=planned?Object.keys(CH1_EARLY_WAVE_PLAN[this.stageIndex]).map(Number):[],lesson=planned?((_pk.indexOf(w)+1)+'/'+_pk.length):null;
     Sfx.orderCue?.('wave_start',.35,.6);const o=this.waveObjective={type,emoji:def.emoji,name:def.name,desc:def.desc,lesson,color,progress:0,target:0,done:false,_first,_teleT:this.elapsed||0,_teleW:w,_teleStage:this.stageIndex,_teleTutorial:!!this._inTutorial,_teleType:type,_teleSrc:this.recipeMode?(this._amapNode?'delve':'recipe'):this.riftMode?'rift':'story'};
-    if(horde){ const hd=WAVE_OBJECTIVES.horde; Object.assign(o,{horde:true,emoji:hd.emoji,name:hd.name,desc:hd.desc,_teleType:'horde'}); }
     if(type==='survive')o.target=Math.max(1,p.dur||48);
     else if(type==='fill')o.target=Math.min(FILL_TARGET_MAX,this.usesStoryBudget?.()?this._storyBudget.quota:30+this.stageIndex*10);   /* v8.2.14 เจ้าของ: Fill ขั้นแรกไม่เกิน 35 ตัว (เดิมเท่าโควตาเวฟ 50–80) */
     else if(type==='hunt'){

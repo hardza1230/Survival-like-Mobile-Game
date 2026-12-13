@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **13 ธันวาคม 2026 · โค้ดเกม v8.3.153** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **13 ธันวาคม 2026 · โค้ดเกม v8.3.154** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 **v8.3.148 · Art Pack C** พื้นใหม่สำหรับ Heart Seed, Cold Storage และ Prism Court พร้อมจานอาหารที่โต๊ะคุณยายและเอฟเฟกต์ภารกิจ 6 แบบ [ดูภาพเคลื่อนไหว](docs/art_orders/side_c_preview.webp)
 
