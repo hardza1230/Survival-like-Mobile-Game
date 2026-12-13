@@ -1359,6 +1359,7 @@
     const rm=this._replayMeter,replayNeedsFoes=!!(rm&&!rm.done&&this.mode==='wave');   /* v7.8.48 replay ไม่มีตัดเวลา → เติมมอนจนหลอดเต็ม ไม่ให้ Reserves หมดแล้วค้าง */
     const timedNeedsFoes=!!(this.mode==='wave'&&this.waveTimer>0&&(this._waveTimed||!this.waveObjective)&&this.enemies.countActive(true)<8);   /* v8.2.20 เวฟจับเวลา: Reserves หมดแล้วยังเหลือเวลา → เติมเบา ๆ ไม่ให้สนามว่าง */
     const escortNeedsFoes=!!(this.mode==='wave'&&o?.type==='purge'&&!o.done&&this.enemies.countActive(true)<8);   /* v8.3.149 บั๊ก (เจ้าของ C2-1): Escort the Wisp · Reserves หมดแล้วสนามว่างทั้งภารกิจ และ Raider ก็เกิดไม่ได้ → เติมเบา ๆ ให้มีมอนอย่างน้อย 8 ตัว */
+    if(typeof STORY_WAVE_QUOTA_OFF!=='undefined'&&STORY_WAVE_QUOTA_OFF&&!this._storyBudget.bossAdds)return objective||!this._storyBudget.done;   /* v8.3.150 เจ้าของ: เอาโควตามอนต่อเวฟออก (50/56/64/72/80) → มอนเติมจนเต็มเพดานบนจอตลอดเวฟ · ยังคุมด้วยเพดานบนจอ + Overtime · ลูกน้องบอสยังใช้โควตาเดิม */
     return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||escortNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
   }
   storySpawned(objective=false){if(this.usesStoryBudget?.()&&this._storyBudget&&!objective)this._storyBudget.spawned++;}

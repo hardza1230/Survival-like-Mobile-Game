@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.149';
+const GAME_VERSION = '8.3.150';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -106,6 +106,7 @@ const RELEASES_URL = 'https://github.com/hardza1230/Survival-like-Mobile-Game/re
 // v6.55.26: ดาเมจฐานฮีโร่ 90% → 100% (เลิกงง) · HP ศัตรูทุกตัว ×1/0.9 ให้ความยากเท่าเดิม
 
 function realStageBossMul(i,endgame){return i===2||i===3?1.6:i===4?1.25:(i>=5&&!endgame)?2:1;}   // v6.68: C2–C3 story boss/mini HP ×2
+const STORY_WAVE_QUOTA_OFF=true;   // v8.3.150 เจ้าของ: ไม่จำกัดจำนวนมอนต่อเวฟ (quota ด้านล่างใช้แค่เป้า Fill + ลูกน้องบอส) · false = กลับไปแบบเดิม
 const STORY_WAVE_PLAN=[
   {quota:50,live:18,reward:20},{quota:56,live:22,reward:30},{quota:64,live:26,reward:40},
   {quota:72,live:30,reward:50},{quota:80,live:34,reward:60}
@@ -341,6 +342,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},
   {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},
   {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
   {v:'8.3.147',date:'2026-12-12',title:'Side Mission Art Pack B',items:['Face the Seed Warden, Freezer King, Ringleader and Soul Keeper in their new animated forms.','Recognize all seven hunters by their silhouettes and watch for their windups.']},
@@ -18784,6 +18786,7 @@ class Game extends Phaser.Scene {
     const rm=this._replayMeter,replayNeedsFoes=!!(rm&&!rm.done&&this.mode==='wave');   /* v7.8.48 replay ไม่มีตัดเวลา → เติมมอนจนหลอดเต็ม ไม่ให้ Reserves หมดแล้วค้าง */
     const timedNeedsFoes=!!(this.mode==='wave'&&this.waveTimer>0&&(this._waveTimed||!this.waveObjective)&&this.enemies.countActive(true)<8);   /* v8.2.20 เวฟจับเวลา: Reserves หมดแล้วยังเหลือเวลา → เติมเบา ๆ ไม่ให้สนามว่าง */
     const escortNeedsFoes=!!(this.mode==='wave'&&o?.type==='purge'&&!o.done&&this.enemies.countActive(true)<8);   /* v8.3.149 บั๊ก (เจ้าของ C2-1): Escort the Wisp · Reserves หมดแล้วสนามว่างทั้งภารกิจ และ Raider ก็เกิดไม่ได้ → เติมเบา ๆ ให้มีมอนอย่างน้อย 8 ตัว */
+    if(typeof STORY_WAVE_QUOTA_OFF!=='undefined'&&STORY_WAVE_QUOTA_OFF&&!this._storyBudget.bossAdds)return objective||!this._storyBudget.done;   /* v8.3.150 เจ้าของ: เอาโควตามอนต่อเวฟออก (50/56/64/72/80) → มอนเติมจนเต็มเพดานบนจอตลอดเวฟ · ยังคุมด้วยเพดานบนจอ + Overtime · ลูกน้องบอสยังใช้โควตาเดิม */
     return objective||(!this._storyBudget.done&&(this.storyTimedSwarm()||timedNeedsFoes||escortNeedsFoes||this._storyBudget.spawned<this._storyBudget.quota||gateNeedsFoes||seasonNeedsFoes||replayNeedsFoes));
   }
   storySpawned(objective=false){if(this.usesStoryBudget?.()&&this._storyBudget&&!objective)this._storyBudget.spawned++;}
@@ -22384,7 +22387,7 @@ class Game extends Phaser.Scene {
       if(st&&this._v83Run)this.timeTxt.setText(this.continuousCombatWaveText());
       else if(st){ if(_timed)this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves+' · '+Math.max(0,Math.ceil(this.waveTimer))+'s');
         else this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves);
-        if(this.usesStoryBudget?.()&&this._storyBudget&&!this.storyTimedSwarm())this.timeTxt.setText(this.timeTxt.text+' · Left '+Math.max(0,this._storyBudget.quota-this._storyBudget.spawned)); }
+        if(!(typeof STORY_WAVE_QUOTA_OFF!=='undefined'&&STORY_WAVE_QUOTA_OFF)&&this.usesStoryBudget?.()&&this._storyBudget&&!this.storyTimedSwarm())this.timeTxt.setText(this.timeTxt.text+' · Left '+Math.max(0,this._storyBudget.quota-this._storyBudget.spawned)); }
       if(_timed&&this.waveTimer<=0){
         const _o=this.waveObjective;
         if(_o&&!(this._v83Mission&&this._v83Mission.o===_o)&&(_o.type==='survive'||!this._waveTimed))this.completeWaveObjective();   /* v8.3.28 ภารกิจรองแบบหลักไม่จบตามเวลาเวฟ */   // survive ครบเวลา = สำเร็จ

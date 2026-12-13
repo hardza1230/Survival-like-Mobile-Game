@@ -5822,3 +5822,7 @@ Original vector icons for gems, marks, enchant, Frost, Kitchen, Jewels, Herald a
 # Delivery: v8.3.147 — Side Mission Art Pack B
 
 Three Rift bosses, Soul Keeper and seven hunters gain individual animated WebP sheets. Stage-only loading, original physics bodies and attack timers. Review the animation loop in docs/art_orders/side_b_preview.webp. Device QA pending.
+
+# Delivery: v8.3.148 — Side Mission Art Pack C
+
+Three dimension tiles, warm aisle markings, serving plates and six animated effects. Menu and stage assets load on demand. Existing damage, rewards, mission logic and timing are unchanged. Android device QA pending.

@@ -2723,7 +2723,7 @@
       if(st&&this._v83Run)this.timeTxt.setText(this.continuousCombatWaveText());
       else if(st){ if(_timed)this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves+' · '+Math.max(0,Math.ceil(this.waveTimer))+'s');
         else this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves);
-        if(this.usesStoryBudget?.()&&this._storyBudget&&!this.storyTimedSwarm())this.timeTxt.setText(this.timeTxt.text+' · Left '+Math.max(0,this._storyBudget.quota-this._storyBudget.spawned)); }
+        if(!(typeof STORY_WAVE_QUOTA_OFF!=='undefined'&&STORY_WAVE_QUOTA_OFF)&&this.usesStoryBudget?.()&&this._storyBudget&&!this.storyTimedSwarm())this.timeTxt.setText(this.timeTxt.text+' · Left '+Math.max(0,this._storyBudget.quota-this._storyBudget.spawned)); }
       if(_timed&&this.waveTimer<=0){
         const _o=this.waveObjective;
         if(_o&&!(this._v83Mission&&this._v83Mission.o===_o)&&(_o.type==='survive'||!this._waveTimed))this.completeWaveObjective();   /* v8.3.28 ภารกิจรองแบบหลักไม่จบตามเวลาเวฟ */   // survive ครบเวลา = สำเร็จ

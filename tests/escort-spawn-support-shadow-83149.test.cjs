@@ -22,3 +22,13 @@ assert.equal(shadowScene({active:false,x:0,y:0}).length,1);
 // hooks stay wired
 assert(/this\._supSp=sp;/.test(src)&&/done=\(fail\)=>\{ this\._supBusy=false; this\._supSp=null;/.test(src));
 console.log('escort-spawn-support-shadow-83149 ok');
+// v8.3.150 owner: wave quota removed — Story keeps refilling to the live cap until the wave settles; boss adds keep their quota
+{const Q=vm.runInNewContext('class C{'+['usesStoryBudget','storyTimedSwarm','storyLiveCap','storyCanSpawn'].map(method).join('\n')+'}C',{Math,STORY_WAVE_QUOTA_OFF:true,STORY_WAVE_PLAN:[{live:14},{live:16},{live:18},{live:20},{live:22}]});
+ const mk=(type,live,extra={})=>Object.assign(new Q(),{stageIndex:5,mode:'wave',waveIndex:1,maxLive:30,waveTimer:30,_storyBudget:{spawned:999,quota:50,done:false},waveObjective:{type,done:false},enemies:{countActive:()=>live,children:{iterate(){}}}},extra);
+ assert.equal(mk('capture',3).storyCanSpawn(false,'fast'),true);
+ assert.equal(mk('hunt',3).storyCanSpawn(false,'fast'),true);
+ assert.equal(mk('capture',40).storyCanSpawn(false,'fast'),false);   // live cap still applies
+ {const s=mk('capture',3);s._storyBudget.done=true;assert.equal(s.storyCanSpawn(false,'fast'),false);}   // settled wave stays quiet
+ {const s=mk('capture',3,{mode:'boss'});s._storyBudget.bossAdds=true;assert.equal(s.storyCanSpawn(false,'fast'),false);}   // boss adds keep their own quota
+ assert(/const STORY_WAVE_QUOTA_OFF=true;/.test(src));}
+console.log('wave-quota-off-83150 ok');
