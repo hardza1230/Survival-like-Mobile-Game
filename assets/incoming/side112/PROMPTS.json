@@ -1,0 +1,1031 @@
+[
+  {
+    "file": "sb_seed.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        640,
+        640
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. Seed Warden: broad squat cream and toasted brown mochi-dough tree stump monster with concentric cake rings on head, one small sprout with two green leaves, twisted withered root fists and stubby root feet, one glowing purple fissure in its chest. No hearts. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Seed Warden: broad squat cream and toasted brown mochi-dough tree stump monster with concentric cake rings on head, one small sprout with two green leaves, twisted withered root fists and stubby root feet, one glowing purple fissure in its chest. No hearts. Landscape canvas 2:1 ratio. EXACTLY FOUR COLUMNS by TWO ROWS of 8 edits. Top row: 0 original, 1 tiny inhale raise shoulders, 2 wind up both arms lifted, 3 strongest slam leaning forward, arms thrust forward. Bottom row: 4 recovering from slam halfway, 5 hurt recoiling back grimace squeezed eyes, 6 big angry puffed up with luminous RED eyes, 7 neutral EXHALE slightly relaxed just like original idle. All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      }
+    ]
+  },
+  {
+    "file": "sb_pantry.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        640,
+        640
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. Freezer King: enormous square scoop of icy vanilla blue ice cream dripping over a short flat bottom crunchy waffle cone cup body, stubby wafer feet, frosted blue popsicle arms on wooden sticks and tiny asymmetric ice flakes stuck in the frosting. Mouth a freezer-lid slot leaking little purple cold vapor. Bare frosting top. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Freezer King: enormous square scoop of icy vanilla blue ice cream dripping over a short flat bottom crunchy waffle cone cup body, stubby wafer feet, frosted blue popsicle arms on wooden sticks and tiny asymmetric ice flakes stuck in the frosting. Mouth a freezer-lid slot leaking little purple cold vapor. Bare frosting top. Landscape canvas 2:1 ratio. EXACTLY FOUR COLUMNS by TWO ROWS of 8 edits. Top row: 0 original, 1 tiny inhale raise shoulders, 2 wind up both arms lifted, 3 strongest slam leaning forward, arms thrust forward. Bottom row: 4 recovering from slam halfway, 5 hurt recoiling back grimace squeezed eyes, 6 big angry puffed up with luminous RED eyes, 7 neutral EXHALE slightly relaxed just like original idle. All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      }
+    ]
+  },
+  {
+    "file": "sb_hunt.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        640,
+        640
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. Ringleader: squat antique dull golden round cylindrical cookie tin monster with flat hinged lid, two small wafer feet, seven narrow muted rainbow ribbons around tin ending with scalloped biscuit seal medallions. One hand holds a short wooden dough stirring paddle. No hat, no animal features. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Ringleader: squat antique dull golden round cylindrical cookie tin monster with flat hinged lid, two small wafer feet, seven narrow muted rainbow ribbons around tin ending with scalloped biscuit seal medallions. One hand holds a short wooden dough stirring paddle. No hat, no animal features. Landscape canvas 2:1 ratio. EXACTLY FOUR COLUMNS by TWO ROWS of 8 edits. Top row: 0 original, 1 tiny inhale raise shoulders, 2 wind up both arms lifted, 3 strongest slam leaning forward, arms thrust forward. Bottom row: 4 recovering from slam halfway, 5 hurt recoiling back grimace squeezed eyes, 6 big angry puffed up with luminous RED eyes, 7 neutral EXHALE slightly relaxed just like original idle. All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      }
+    ]
+  },
+  {
+    "file": "sb_soul.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        416,
+        416
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. Soul Keeper: a floating old glass candy jar with a crooked ajar wood lid, holding a swirl of glowing pastel candy flavor dots trapped inside, purple smoke wisp from mouth, one curling smoky hand holds a tiny amber sugar lantern with handle. No legs, no cloak, no ghost. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Soul Keeper: a floating old glass candy jar with a crooked ajar wood lid, holding a swirl of glowing pastel candy flavor dots trapped inside, purple smoke wisp from mouth, one curling smoky hand holds a tiny amber sugar lantern with handle. No legs, no cloak, no ghost. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 hover cyclically in place: original, slightly up, highest, slightly up, neutral, slightly down, lowest, nearly neutral. Lid slightly ajar. 8 to 11 gradually open lid and brighten candy motes. 12 spray glowing pastel motes upward, 13 less, 14 close lid and return, 15 same as 0.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_r.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Scarlet #ff5656 red icing, gripping one long diagonal wooden fruit kebab skewer with three colorful cooked fruit chunks, point upward. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Scarlet #ff5656 red icing, gripping one long diagonal wooden fruit kebab skewer with three colorful cooked fruit chunks, point upward. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest lunge with fruit skewer, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_o.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Cinder #ff902d orange icing, brass kitchen goggles on forehead, big side satchel overflowing with bomb cherries with curly stems, holding a cherry in one hand. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Cinder #ff902d orange icing, brass kitchen goggles on forehead, big side satchel overflowing with bomb cherries with curly stems, holding a cherry in one hand. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest cherry toss, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_y.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Sol #ffdc48 yellow icing, upright large curved bow made of chocolate dipped biscuit sticks with sugar string in front. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Sol #ffdc48 yellow icing, upright large curved bow made of chocolate dipped biscuit sticks with sugar string in front. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest draw the biscuit bow forward and fire, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_g.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Ivy #7ee865 green icing, hugging one big round bottle of bubbling green lime syrup, small lime slice. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Ivy #7ee865 green icing, hugging one big round bottle of bubbling green lime syrup, small lime slice. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest syrup toss, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_b.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Glace #61caff icy blue icing, holding large ice cream scoop upright with ball of frosted vanilla ice cream. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Glace #61caff icy blue icing, holding large ice cream scoop upright with ball of frosted vanilla ice cream. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest icy scoop swing, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_p.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Hex #c486ff violet icing, pointed waffle cone hat and upright golden star candy wand. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Hex #c486ff violet icing, pointed waffle cone hat and upright golden star candy wand. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest thrust wand with glimmer, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "sb_hunter_k.png",
+    "master": {
+      "frame": 0,
+      "size": [
+        320,
+        320
+      ],
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. A small flat baked gingerbread cookie doll with biscuit scalloped edges and short gingerbread limbs, unhooded, dark baked brown body, defined little angular cookie head, furrowed icing brows and glowing violet eyes, thin violet crack on chest, ragged torn apron cape. Muted icing accent. No round mochi, no human. Veil #ff8bc6 pink icing, crinkled candy wrapper half-mask over one eye, long flowing torn pink candy wrapper ribbons around body trailing to one side. ONE SINGLE full body master pose at rest, arms lowered. Front facing, slightly seen from above, both feet planted, compact readable silhouette. Painted 2.5D confectionery RPG enemy, rich brush shading and soft lilac reflected light, soft dark plum contour, understated saturation, violet eyes brightest. Cute grumpy, no sharp teeth. No horns, no headwear except as specified, no gems, no weapons of metal, no cat, no clown. Square transparent PNG. Leave clear margins. No cast shadow, no platform, no loose particles or detached marks.",
+      "transparent_background": true
+    },
+    "edit": {
+      "reference": "master pose at 2x",
+      "mode": "One multi-pose image edit using the character master, sliced and registered by frame. The original master replaces cell zero.",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. possessed by dull purple Hunger smoke, glowing purple eyes, grumpy funny face, no crown, no skull, isolated on transparent background. EDIT the supplied master pose into a precise production animation sprite sheet. Duplicate this EXACT source character in every frame, only edit the pose in each cell as instructed. No changes to shape, expression except specified, costume details or palette. Veil #ff8bc6 pink icing, crinkled candy wrapper half-mask over one eye, long flowing torn pink candy wrapper ribbons around body trailing to one side. Square canvas 4 columns by 4 rows EXACTLY 16 figures in 16 equal square cells. Frames 0 to 7 (first two rows) marching in place full cycle alternating legs and swinging arms: 0 original, 1 left passing, 2 left forward, 3 left down, 4 neutral, 5 right passing, 6 right forward, 7 right down near 0. Frames 8 9 10 11 raise prop progressively to wind up. Frames 12 13 14 15 strike and recover: 12 strongest whirl ribbons, 13 recoil, 14 lower prop, 15 return to frame 0. Do not add external effects.All face camera. Invisible grid. Clockwise limb motion only where appropriate. Leave very clear transparent gutters. Each character centered in its square occupying 75% of square height. Same size, aligned foot baseline per row, equal space between all bodies. No shadow under feet, no floor, no outlines around cells, no sheet title. Transparent PNG.",
+      "transparent_background": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "promptRef": "master.prompt",
+        "sourceCell": 0
+      },
+      {
+        "index": 1,
+        "promptRef": "edit.prompt",
+        "sourceCell": 1
+      },
+      {
+        "index": 2,
+        "promptRef": "edit.prompt",
+        "sourceCell": 2
+      },
+      {
+        "index": 3,
+        "promptRef": "edit.prompt",
+        "sourceCell": 3
+      },
+      {
+        "index": 4,
+        "promptRef": "edit.prompt",
+        "sourceCell": 4
+      },
+      {
+        "index": 5,
+        "promptRef": "edit.prompt",
+        "sourceCell": 5
+      },
+      {
+        "index": 6,
+        "promptRef": "edit.prompt",
+        "sourceCell": 6
+      },
+      {
+        "index": 7,
+        "promptRef": "edit.prompt",
+        "sourceCell": 7
+      },
+      {
+        "index": 8,
+        "promptRef": "edit.prompt",
+        "sourceCell": 8
+      },
+      {
+        "index": 9,
+        "promptRef": "edit.prompt",
+        "sourceCell": 9
+      },
+      {
+        "index": 10,
+        "promptRef": "edit.prompt",
+        "sourceCell": 10
+      },
+      {
+        "index": 11,
+        "promptRef": "edit.prompt",
+        "sourceCell": 11
+      },
+      {
+        "index": 12,
+        "promptRef": "edit.prompt",
+        "sourceCell": 12
+      },
+      {
+        "index": 13,
+        "promptRef": "edit.prompt",
+        "sourceCell": 13
+      },
+      {
+        "index": 14,
+        "promptRef": "edit.prompt",
+        "sourceCell": 14
+      },
+      {
+        "index": 15,
+        "promptRef": "edit.prompt",
+        "sourceCell": 15
+      }
+    ]
+  },
+  {
+    "file": "side_a_icons.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. candy crystal, readable at 20px, isolated on transparent background. One square inventory icon atlas exactly six rows of six evenly spaced isolated icons, invisible 6 by 6 grid, no lines. Each object fills 70 percent of cell. All 36 positions separate, no overlaps, no writing. Specific order left to right. Row 1: heart pomegranate hard candy #ff787f, blue teardrop jelly #80bcff, mint leaf sugar candy #71ebb7, clear rough rock sugar cube #a7faff, hexagon caramel candy #ffbf56, sugar glazed purple grape bunch #ce99ff. Row 2: iridescent rainbow pink marshmallow twist #ffaddf, single white mochi pearl #fff3df, dark grey licorice spiral #ada1c9, pale yellow crescent candy #e6ed89, raw brown cane sugar chunk, blue shaved ice flake. Row 3: frozen popsicle key with snowflake, five scalloped round iced cookies in this order red skewer emblem, orange cherry emblem, yellow bow emblem, green lime bottle emblem, blue ice cream scoop emblem. Row 4: scalloped purple star cookie, scalloped pink ribbon cookie, spoon dripping rainbow syrup, red spiral lollipop, orange striped lollipop, yellow dotted lollipop. Row 5: green swirl lollipop, blue striped lollipop, violet star lollipop, placeholder plain brown cookie, red chili pepper, fizzing blue soda bubbles. Row 6: salt shaker, sliced lime half, honey jar, fresh ginger root, brass handbell with wisp of violet smoke, locked lidded candy jar with padlock. Candy only no cut gems. Every lollipop has wooden stick.",
+    "transparent_background": true,
+    "edit": {
+      "cells": [
+        15,
+        17
+      ],
+      "reference": "original icon sheet",
+      "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. candy crystal, readable at 20px, isolated on transparent background. Edit the yellow and blue stamped sugar cookies in the reference. Output ONLY TWO separate round scalloped shortbread cookies, left and right, separated on a wide 2:1 transparent canvas. Left yellow frosting cookie with bold simple golden curved archery bow AND drawn arrow in raised icing, NOT a ribbon bow. Right blue frosting cookie, blue emblem of an ice cream scooper with a round bowl and a straight long handle diagonally. No cone. Strong silhouette, centered and face on. No shadows, no extra icons. Preserve a transparent margin."
+    },
+    "emptyCell": 27
+  },
+  {
+    "file": "side_a_board.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. Horizontal 15:8 garden planting tray, straight overhead flat view, entire rounded rectangle visible, outside transparent. Warm pale beige cream mochi flour stone garden soil altar slab. Very thin twisting brown roots with miniature green leaves framing only very edges. Precisely 16 empty dark brown round soil depressions in 4 columns 4 rows equally spaced. All holes same circular shape, centers at 12.5%,37.5%,62.5%,87.5% along both axes, diameter 16% of height. No seeds, no stars, no symbols, no grid lines. No perspective.",
+    "transparent_background": true
+  },
+  {
+    "file": "sc_seed.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous dark olive brown chocolate crumb soil at night in mochi garden, a few hairline thin withered roots, tiny scattered faded fallen leaves and only two dim pink pinhead glowing seeds. Low contrast, very small details. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
+    "transparent_background": false
+  },
+  {
+    "file": "sc_pantry.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous matte muted dusty slate blue kitchen cold room floor with icy pale blue-white ceramic flagstones under frosted haze, irregular edges barely visible, few small ice droplets, low contrast. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
+    "transparent_background": false
+  },
+  {
+    "file": "sc_hunt.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. top-down seamless tileable ground texture, muted and darker than the characters, no grid lines. Square continuous muted dusty multicolor stained sugar glass flat mosaic, organic irregular small pieces of dull mauve, plum, teal, honey and blue grey bonded with thin dark chocolate seams, low contrast, no dominant pattern. No lanes, geometric borders, paths, furniture, crystals or magic circles. Texture touches all edges, flat even lighting.",
+    "transparent_background": false
+  },
+  {
+    "file": "sc_plate.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. One empty oval white porcelain serving plate, deep cobalt blue painted delicate Chinese vine and flower pattern on narrow rim with pale gold trim. Entirely empty undecorated ivory center. From slightly above. Horizontal 5:3. Isolated on transparent background, no food or shadow.",
+    "transparent_background": true
+  },
+  {
+    "file": "sc_purify.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. glowing effect on pure black background, no characters. 12 frame one-shot particle effect. Row one: dull plum violet smoke around bare earth ring blown apart radially, tiny sprout emerges. Row two: tiny fresh green sprout emerges from soil grows to two bright mint leaves. Pink green light beams rise upward. Row three: luminous blush and mint vertical rays, sprout dissolves into luminous pastel flavor motes then fades to almost nothing by final frame. EXACTLY 4 columns by 3 rows, landscape 4:3, twelve independent effects on BLACK, each in center of its own equal square cell with wide 15 percent black margins, no crossing into other cells. No panel borders or labels.",
+    "transparent_background": false
+  },
+  {
+    "file": "sc_portal.png",
+    "prompt": "cute pastel confectionery fantasy game asset, mobile game, 3/4 top-down view, soft dark outline, glossy candy highlights, clean silhouette, centered, painted (not flat vector), no text, no watermark. glowing effect on pure black background, no characters. Twelve sequential frames of looping escape portal. The same wide horizontal oval floor fissure seen from above, fissure rim is cracked purple mochi dough and twisted withered roots, dull violet vapor swirling slowly clockwise, luminous warm creamy gold core. Identical orientation every cell. Tiny pastel flavor motes orbit. No eyes, ghosts, magic circles, stars or sigils. Last loops into first. EXACTLY 4 columns by 3 rows, landscape 4:3, twelve independent effects on BLACK, each in center of its own equal square cell with wide 15 percent black margins, no crossing into other cells. No panel borders or labels.",
+    "transparent_background": false
+  }
+]
