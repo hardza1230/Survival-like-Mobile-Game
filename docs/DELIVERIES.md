@@ -1,6 +1,17 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.151 — Story monsters without extra caps
+# Latest delivery: v8.3.152 — Side mission art on theme (order 112)
+
+Art order 112 wired: the side-mission art that v8.3.146–148 drew in code (SVG) is replaced by painted art that matches the candy kitchen style. Keys and paths unchanged.
+
+- **Packed** `scripts/pack-side112.py` from `assets/incoming/side112/` (19 PNG, MANIFEST sha/bytes verified · round-2 floors luma 63/74/74): 1.27 MB WebP, decoded 29 MiB, loaded per mission (stage/menu class, never boot).
+  - `side_a_icons` 480 → 240 (40 px cells, `frame:40` kept) · cell 27 = dashed candy-wrapper empty slot drawn in the pack script.
+  - `side_a_board`, 3 gate bosses + Soul Keeper (`side_b_*`), 7 cookie hunters, 3 floors + plate (`side_c_*`) same sizes.
+  - `sc_purify` / `sc_portal` black background → luminance alpha (NORMAL blend in `sideCFx`).
+- **Group F (code-drawn SVG)** `scripts/pack-side-c.cjs`: soul mote has no eyes (pink/yellow/mint flavor drop), aura orbits sugar crystals, enchant orbits syrup drops; socket unchanged. The script no longer writes painted files. `pack-side-a.cjs` / `pack-side-b.cjs` retired.
+- Fallbacks unchanged. Test `tests/side112-art.test.cjs`.
+
+# Previous delivery: v8.3.151 — Story monsters without extra caps
 
 Owner (13 Dec): "let it be natural" — remove the extra Story monster limits; keep only the anti-lag ceiling.
 
@@ -9,7 +20,3 @@ Owner (13 Dec): "let it be natural" — remove the extra Story monster limits; k
 - **Swarm every Story wave:** the 14 s swarm surge was only in timed survive waves; now in every Story wave.
 - **EXP:** Overtime no longer stops EXP drops (all modes) and the `⏰ EXP ✕` tag is gone; the banner now says hunt targets stop fleeing. Herald gate spawns give full EXP (was ¼).
 - Flag `STORY_LIVE_CAP_OFF=true` in src/00 (false = old behaviour). Test `tests/story-live-cap-off-83151.test.cjs`.
-
-# Previous delivery: v8.3.150 — Story waves without a monster quota
-
-Owner decision: Story waves no longer stop spawning after 50/56/64/72/80 monsters. The field refills to the on-screen live cap for the whole wave. Live caps, Overtime (no EXP when an untimed objective drags on) and boss-add quotas are unchanged. The "Left N" wave counter is removed. Expect higher levels by the end of a stage, especially in slow runs and during side missions that pause the wave timer. Switch back with STORY_WAVE_QUOTA_OFF=false. Device QA pending.

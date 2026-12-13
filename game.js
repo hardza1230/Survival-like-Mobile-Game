@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.151';
+const GAME_VERSION = '8.3.152';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -343,6 +343,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.152',date:'2026-12-13',title:'Side mission art on theme',items:['Hunger Rift side missions and Grandma’s Kitchen use new painted art: icons, Heart Seed board, gate bosses, Soul Keeper, cookie hunters, floors, plate and effects','Flavor motes, auras and enchant effects redrawn to match the candy world']},
   {v:'8.3.151',date:'2026-12-13',title:'Story monsters without extra caps',items:['Story uses the normal on-screen monster limit — no separate Story, shooter, mini-boss or boss caps','Swarm surges in every Story wave','Overtime and Herald gates no longer cut EXP']},
   {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},
   {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},

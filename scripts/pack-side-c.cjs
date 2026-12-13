@@ -1,4 +1,5 @@
-// Side Mission C. From repo root run node scripts/pack-side-c.cjs with sharp 0.35.
+// Side Mission C (code-drawn SVG part · art order 112 group F). From repo root run node scripts/pack-side-c.cjs with sharp 0.35.
+// v8.3.152: floors, plate, purify and portal are painted art now (scripts/pack-side112.py) — this script only writes socket/aura/soul/enchant.
 const sharp=require('sharp'),fs=require('node:fs');
 const out='assets/art/side_c';
 fs.mkdirSync(out,{recursive:true});
@@ -60,16 +61,19 @@ const plate=oval(80,53,76,41,'#36182c')+oval(80,47,76,41,gradient(['#ffe179','#b
 function orbitPlate(){return repeat(16,i=>at(80+62*Math.cos(i*tau/16),45+30*Math.sin(i*tau/16),star(0,0,4,i%2?'#ab7953':'#38887e')))}
 const ivory='#fff1af';
 const heart=path('M0 31C-75 -14 -21 -53 0 -23C21 -53 75 -14 0 31Z',gradient([white,pink,'#c72979']),ivory,4)+star(-14,-15,11);
+// group F: sugar crystal (small faceted cube) and syrup drop replace the old 4-point stars / cut gems
+const sugar=r=>at(0,0,path('M0 -10L9 -5 9 5 0 10 -9 5 -9 -5Z',white,'#d9c7a8',2)+path('M0 -10L9 -5 0 0 -9 -5Z','#fffdf6')+path('M0 0L9 -5 9 5 0 10Z','#eadcc4'),0,r/10);
+const syrup=c=>path('M0 -17Q10 -3 10 5A10 10 0 0 1 -10 5Q-10 -3 0 -17Z',c,'#3b2230',2)+oval(-3,2,3,5,'#ffffffb0');
 const effects={
  purify:[12,192,(u,a,v)=>at(0,0,oval(0,0,87,87,jade)+ring(54+30*u,mint,3)+
   orbit(10,42+37*u,a*.3,()=>star(0,0,8,ivory))+orbit(6,33+20*u,-a*.15,()=>at(0,0,leaf,180,.64))+
   at(0,5-18*u,heart,0,.4+.7*v),0,1,Math.sqrt(v))],
  socket:[8,80,(u,a,v)=>at(0,0,ring(29+55*u,gold,7)+orbit(6,32+42*u,a*.15,()=>star(0,0,19)),0,1,Math.sqrt(v))],
- soul:[6,64,(u,a)=>at(0,0,oval(0,0,97,97,ice)+path('M-43 16Q-47 -18 0 -36Q22 -46 '+(12+Math.sin(a)*24)+' -83Q82 -19 42 35Q0 89 -43 16Z',gradient([mint,white,blue]),mint,4)+oval(-15,8,6,11,'#1e4067')+oval(14,8,6,11,'#1e4067')+star(46,41,13),Math.sin(a)*11)],
+ soul:[6,64,(u,a)=>{const c=[pink,'#ffe678',mint][Math.floor(u*3)%3];return at(0,0,oval(0,0,97,97,glow(c))+path('M-43 16Q-47 -18 0 -36Q22 -46 '+(12+Math.sin(a)*24)+' -83Q82 -19 42 35Q0 89 -43 16Z',gradient([c,white,c]),white,4)+oval(0,10,19,17,white)+oval(-6,4,7,6,'#ffffffcc')+star(46,41,13),Math.sin(a)*11)}],
  portal:[12,192,(u,a)=>oval(0,0,79,79,gradient(['#0b0d29','#301958','#6254ba'],true),mint,4)+ring(87,blue,2)+
    orbit(3,0,a,()=>path('M-6 -69Q72 -43 31 21Q47 -29 -6 -69Z','#9d72f9c9'))+orbit(6,83,-a,()=>at(0,0,gem(mint),0,.78))+at(0,0,star(0,0,22+6*Math.sin(a)),a*25)],
- aura:[10,160,(u,a)=>ring(76+4*Math.cos(a),white,4)+ring(67,'#ffffff85',2)+orbit(10,75,a,i=>star(0,0,i%2?14:8))+orbit(5,56,-a,()=>path('M-16 0L0 -10 16 0 0 -3Z',white))],
- enchant:[8,128,(u,a,v)=>at(0,0,oval(0,0,94,94,sun)+orbit(7,72,a*.45,i=>gem(rainbow[i]))+ring(58,white,3)+at(0,0,star(0,0,47),a*30),0,.55+.45*Math.sqrt(v),Math.sqrt(v))]
+ aura:[10,160,(u,a)=>ring(76+4*Math.cos(a),white,4)+ring(67,'#ffffff85',2)+orbit(10,75,a,i=>sugar(i%2?12:8))+orbit(5,56,-a,()=>sugar(6))],
+ enchant:[8,128,(u,a,v)=>at(0,0,oval(0,0,94,94,sun)+orbit(7,72,a*.45,i=>syrup(rainbow[i]))+ring(58,white,3)+at(0,0,star(0,0,47),a*30),0,.55+.45*Math.sqrt(v),Math.sqrt(v))]
 };
 async function pack(key,w,h,body){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" stroke-linecap="round" stroke-linejoin="round"><defs>${defs.join('')}</defs>${body}</svg>`;
@@ -85,9 +89,8 @@ async function pack(key,w,h,body){
 }
 (async()=>{
  let total=0;
- for(const k of ['seed','pantry','hunt'])total+=await pack(k,384,384,floor(k));
- total+=await pack('plate',160,96,plate);
  for(const [key,[n,px,draw]] of Object.entries(effects)){
+  if(key==='purify'||key==='portal')continue;   // painted art (order 112)
   const cols=n%4? n/2:4;
   const art=repeat(n,i=>{const u=(i+.5)/n;return at((i%cols+.5)*px,(Math.floor(i/cols)+.5)*px,draw(u,i*tau/n,Math.sin(Math.PI*u)),0,px/208)});
   total+=await pack(key,cols*px,n/cols*px,art);
