@@ -1052,7 +1052,7 @@
     if(S.powKills>=HH_GEAR_AT){ this._lootMinRare=true; try{ const g=this.spawnLoot?.((this.player?.x||0)+50,(this.player?.y||0)-30,(si>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1900); }finally{ this._lootMinRare=false; } }
     o.progress=o.target; if(!o.done)this.completeWaveObjective(); }
   hhPack(S,G,mul){ const f=S.full,list=G.kind==='brute'?(f?['tank','tank','basic']:['tank','basic']):G.kind==='archer'?(f?['shooter','shooter','shooter','shooter']:['shooter','shooter','shooter']):(f?['fast','fast','fast','fast','fast']:['fast','fast','fast','fast']);   // v8.2.17 ประตูแต่ละแบบปล่อยมอนต่างกัน
-    this._emergeKind='portal'; try{ for(let r=0;r<(mul||1);r++)for(const ty of list){ const m=this.sigSpawnAt(G.x+(Math.random()-.5)*70,G.y+(Math.random()-.5)*70,false,ty); if(m)m._xpMul=.25; } }finally{ this._emergeKind=null; } this.vfxHitRing?.(G.x,G.y,HH_GATE_LOOK[G.kind]?.c||0xb36bff,false); }
+    this._emergeKind='portal'; try{ for(let r=0;r<(mul||1);r++)for(const ty of list){ const m=this.sigSpawnAt(G.x+(Math.random()-.5)*70,G.y+(Math.random()-.5)*70,false,ty); if(m&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))m._xpMul=.25; } }finally{ this._emergeKind=null; } this.vfxHitRing?.(G.x,G.y,HH_GATE_LOOK[G.kind]?.c||0xb36bff,false); }
   /* ===== v8.1.83 Grandma’s Pot (League → Ritual แนว ก. · หม้อของคุณยาย + การ์ดสูตร · C1-3 ห้องเครื่องพริก)
      มอนดรอปวัตถุดิบ (🍓🍋🍫 · ⭐ ทองจาก Elite ในแบบเต็ม) · เดินเก็บ = ถือไว้ · เดินเข้าวงหม้อ = ใส่ที่สูตรต้องการ · วัตถุดิบเสียตามเวลา · ครบสูตร = จานรางวัล (สูตรมี ⭐ = ดีกว่า) ===== */
   /* v8.1.106 เจ้าของ: Grandma's Pot เดิม (เก็บผลไม้ส่งหม้อ) จืด → ทำแบบ Ritual ของ PoE ต่างแค่การดรอปรางวัล
@@ -1710,7 +1710,7 @@
     this.ensureHuntTarget?.();
     this.tickWaveEvent(dt);
     // v4.87.1: กันปั๊มเลเวล — ภารกิจไม่มี timer (hunt/purge/capture) ถ้าลากนานเกิน มอนธรรมดาหยุดให้ EXP + เป้า Hunt เลิกวาร์ปหนี
-    if(['hunt','purge','capture'].includes(o.type)&&!o._overtime){ o._objT=(o._objT||0)+dt; const lim=o.type==='hunt'?25*o.target+20:o.type==='purge'?30*o.target+20:Math.round(o.target*1.6+25); if(o._objT>=lim){ o._overtime=true; this.showBanner(this.usesStoryBudget?.()?'Find the objective':'⏰ Overtime!',this.usesStoryBudget?.()?'Follow the marker — progress and EXP are preserved':'Enemies no longer drop EXP — finish the objective!',1800); } }
+    if(['hunt','purge','capture'].includes(o.type)&&!o._overtime){ o._objT=(o._objT||0)+dt; const lim=o.type==='hunt'?25*o.target+20:o.type==='purge'?30*o.target+20:Math.round(o.target*1.6+25); if(o._objT>=lim){ o._overtime=true; this.showBanner(this.usesStoryBudget?.()?'Find the objective':'⏰ Overtime!',this.usesStoryBudget?.()?'Follow the marker — progress and EXP are preserved':((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)?'Hunt targets stop fleeing — finish the objective!':'Enemies no longer drop EXP — finish the objective!'),1800); } }
     let huntD=Infinity;
     this.enemies.children.iterate(e=>{if(e&&e.active&&e._waveObjectiveTarget){
       // 🎯 Hunt: เป้าหมายวาร์ปหนีเมื่อเข้าใกล้ + ทิ้งกับดักไว้ที่เดิม
@@ -1760,7 +1760,7 @@
       const m=34,top=(this._pad||8)+150; T.setText?.(q.em||'❗'); T.setPosition?.(Phaser.Math.Clamp(sx,m,this.W-m),Phaser.Math.Clamp(sy,top,this.H-150)); T.setVisible?.(true); k++; }
     for(;k<L.length;k++)L[k]?.setVisible?.(false); }
   renderWaveObjectiveHUD(){
-    const o=this.waveObjective; if(this._sideTag&&this._sideTag._o&&this._sideTag._o!==o)this.sideTag(null); if(o&&o._overtime&&!o.done&&!this.usesStoryBudget?.())this.sideTag(o,'⏰ EXP ✕ · finish it!','#ff9b9b');   /* v8.3.131 Fun Audit: บอกตรง ๆ ว่า overtime ไม่ได้ EXP */
+    const o=this.waveObjective; if(this._sideTag&&this._sideTag._o&&this._sideTag._o!==o)this.sideTag(null); if(o&&o._overtime&&!o.done&&!this.usesStoryBudget?.()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))this.sideTag(o,'⏰ EXP ✕ · finish it!','#ff9b9b');   /* v8.3.131 Fun Audit: บอกตรง ๆ ว่า overtime ไม่ได้ EXP */
     if(!o||o.done){ this.sideTag(null); this.missionEdgeMarks?.(null);for(const q of [this.waveObjTxt,this.waveObjBg,this.waveObjBar])if(q)q.setVisible(false);this.syncSeasonIcons?.(null);return;}
     const frac=Phaser.Math.Clamp(o.progress/Math.max(1,o.target),0,1),value=o.type==='hungerHerald'?'Defeat the marked foes':o._v3?Math.max(0,o.target-Math.floor(o.progress))+'s · 👻 '+(this._cleanAir?.kills||0)+' · +'+Math.round((this.fogWxPct?.(this._cleanAir)||0)*100)+'%':o._v2?Math.floor(o.progress)+' / '+o.target+' 🌟':(o.type==='capture'&&this._crack)?this.hungerCrackHud(frac):o.type==='survive'?Math.ceil(Math.max(0,this.waveTimer))+'s':(o.type==='capture'||o.type==='cleanAir'||o.type==='defendNectar'||o.type==='lastLight'||o._ultSec)?o.progress.toFixed(1)+' / '+o.target+'s':(o.type==='seasonCycle'?this.stormHudText(o,this.realTex?.('ui_c24_season_icons')):Math.floor(o.progress)+' / '+o.target);
     const step=o._huntPhase?'Step '+(o.progress*2+(o._huntPhase==='clear'?1:2))+'/'+(o.target*2)+' · '+(o._huntPhase==='clear'?'Clear '+o._huntKills+'/'+o._huntKillGoal:'Defeat marked Elite'):(o.type==='fill'&&this.usesStoryBudget?.()?'Step 1/2 · Defeat '+Math.floor(o.progress)+'/'+o.target:null);
@@ -2718,7 +2718,7 @@
         if(this.usesStoryBudget?.()){const cap=Math.min(this.maxLive,this.storyLiveCap())-(this._c1Combat?.event?4:0),pace=this.storySpawnPace();this.spawnAcc=pace.interval;if(live<Math.ceil(cap*pace.refill))this.spawnWaveRing(Math.min(pace.batch,cap-live));}
         else if(live<dynamicMax){const n=Math.min(dynamicBatch,dynamicMax-live);this.spawnWaveRing(n);} }
       if(this.waveAllowsElite){ this.eliteAcc-=dt*(this.rpMul?.('eliteRate')||1); if(this.eliteAcc<=0){ this.eliteAcc=this.eliteEvery; if(this.enemies.countActive(true)<this.maxLive){ this.eliteAffixRoll?.(this.spawnElite()); if(this._delveRun?.twin)this.eliteAffixRoll?.(this.spawnElite()); } } }
-      if(this.swarmAcc!=null&&(!this.usesStoryBudget?.()||this.storyTimedSwarm())){ this.swarmAcc-=dt; if(this.swarmAcc<=0){ this.swarmAcc=this.usesStoryBudget?.()?14:Phaser.Math.FloatBetween(14,22); this.spawnSwarm(); } }
+      if(this.swarmAcc!=null&&(!this.usesStoryBudget?.()||this.storyTimedSwarm()||(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))){ this.swarmAcc-=dt; if(this.swarmAcc<=0){ this.swarmAcc=this.usesStoryBudget?.()?14:Phaser.Math.FloatBetween(14,22); this.spawnSwarm(); } }
       const st=STAGES[this.stageIndex]; if(this.recipeMode||this._replayMeter)return;
       if(st&&this._v83Run)this.timeTxt.setText(this.continuousCombatWaveText());
       else if(st){ if(_timed)this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves+' · '+Math.max(0,Math.ceil(this.waveTimer))+'s');

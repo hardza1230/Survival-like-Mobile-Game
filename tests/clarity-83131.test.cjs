@@ -16,7 +16,7 @@ k.sideTag(null);assert.equal(T.visible,false);assert.equal(T._o,null);
 assert(method('hhTick').includes("this.hhUpdateTag?.(S,o.target-o.progress)")&&!method('hhTick').includes("this.sideTag?.(o,'💜"),'Herald uses one count and timer tag');
 assert(method('hmTick').includes("this.sideTag?.(o,this.hmFragTag?.()||'🔮'"),'Mouth splinters tag (v8.3.132: coloured fragments)');
 assert(method('ultTick').includes("this.sideTag?.(o,'⚖️ '"),'Vault tag');
-const hud=method('renderWaveObjectiveHUD');assert(hud.includes("o._overtime&&!o.done&&!this.usesStoryBudget?.())this.sideTag(o,'⏰ EXP ✕")&&hud.includes('if(!o||o.done){ this.sideTag(null);'),'overtime tag + hide');
+const hud=method('renderWaveObjectiveHUD');assert(hud.includes("o._overtime&&!o.done&&!this.usesStoryBudget?.()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))this.sideTag(o,'⏰ EXP ✕")&&hud.includes('if(!o||o.done){ this.sideTag(null);'),'overtime tag + hide');
 // labels
 assert(method('hungerCrackHud').includes("'Final wave '+Math.max(1,c.fwN||0)+'/'+HC_FINAL_WAVES"),'Crack final waves');
 assert(s.includes("'Uses 1 🪨 · spent even if you fall'"),'Domain warning');

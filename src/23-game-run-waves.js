@@ -1340,6 +1340,7 @@
     return {batch:late?4+late:4+(this.waveIndex>=3?1:0),interval:late?1.6-.2*late:1.6,refill:.8};
   }
   storyLiveCap(){
+    if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return this.maxLive||100;   /* v8.3.151 เจ้าของ: เพดานเดียว = maxLive กันกระตุก (88–115 × PERF) */
     const chapter=Math.min(2,Math.floor(this.stageIndex/5));
     if(this.mode==='boss'||this.mode==='bossWarning')return [4,6,8][chapter];
     if(this.mode==='mini'||this.mode==='miniWarning')return [8,10,12][chapter];
@@ -1349,6 +1350,7 @@
   storyCanSpawn(objective=false,type=null){
     if(!this.usesStoryBudget?.()||!this._storyBudget)return true;
     if(this._sigForce&&this.enemies.countActive(true)<(this.maxLive||100))return true;   /* v8.1.82 ภารกิจ League ต้องเกิดมอนได้ (ปาก/เส้นราก/รูปปั้น) */
+    if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){ if(this.enemies.countActive(true)>=(this.maxLive||100))return false; return objective||['mini','miniWarning','boss','bossWarning'].includes(this.mode)||!this._storyBudget.done; }   /* v8.3.151 เจ้าของ: ไม่จำกัดมอนยิง · ไม่ลดเพดานช่วงล่า · ช่วงมินิ/บอสเติมได้ไม่จำกัดโควตา */
     let cap=Math.min(this.maxLive||100,this.storyLiveCap());
     if(!objective&&this.waveObjective?.type==='hunt'&&!this.waveObjective.done&&this.waveObjective._huntPhase!=='clear'&&!this.huntTargetActive?.())cap=Math.max(0,cap-1);
     if(this.enemies.countActive(true)>=cap)return false;
@@ -1382,8 +1384,8 @@
     this.spawnInterval=Math.max(0.5,p.interval-si*0.03-(si>=2?0.14:0));this.spawnBatch=p.batch+Math.floor(si/2)+1+(si>=2?1:0);if(this._challengeRun.includes('crowd')){this.spawnInterval=Math.max(0.5,this.spawnInterval*0.85);this.spawnBatch+=1;}
     const liveCap=si===6?BALANCE.c2Mycelium.maxLive:si===7?BALANCE.c2Nectar.maxLive:si===8?BALANCE.c2Seasons.maxLive:si===9?BALANCE.c2Root.maxLive:115;this.maxLive=Math.round(Math.min(liveCap,p.max+si*(si>=2?7:4)+6+(si>=2?12:0))*PERF_LIVE_MUL);this._baseMaxLive=this.maxLive;this.applyPerfLive();this.eliteEvery=14+Math.max(0,3-w);this.eliteAcc=this.eliteEvery;   // เพดานฝูงบนจอมากขึ้น
     if(this.usesStoryBudget?.()){
-      this.beginStoryBudget(w);this.maxLive=STORY_WAVE_PLAN[Math.min(4,w)].live+6+Math.min(2,Math.floor(si/5))*4;
-      this._baseMaxLive=this.maxLive;this.applyPerfLive();this.spawnBatch=4+(w>=3?1:0);this.spawnInterval=1.6;
+      this.beginStoryBudget(w);if(!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){this.maxLive=STORY_WAVE_PLAN[Math.min(4,w)].live+6+Math.min(2,Math.floor(si/5))*4;
+      this._baseMaxLive=this.maxLive;this.applyPerfLive();}   /* v8.3.151 เจ้าของ: Story ใช้เพดานบนจอเดียวกับโหมดอื่น */this.spawnBatch=4+(w>=3?1:0);this.spawnInterval=1.6;
     }
     this.waveAllowsElite=w===3||w===4;this.swarmAcc=this.usesStoryBudget?.()?10:Phaser.Math.FloatBetween(24,32);
   }
@@ -1417,7 +1419,7 @@
   }
   spawnSwarm(){
     if(this.usesStoryBudget?.()){
-      if(!this.storyTimedSwarm())return;
+      if(!this.storyTimedSwarm()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return;   /* v8.3.151 เจ้าของ: Swarm ทุกเวฟ */
       const room=Math.min(this.maxLive,this.storyLiveCap())-this.enemies.countActive(true),n=Math.min(room,10+Math.min(4,this.waveIndex||0));
       if(n<3)return;this.spawnWaveRing(n);this.rubyVoiceReact?.('wave',400);this.showBanner('Swarm surge','Keep moving — another group is closing in',900);Sfx.bossWarn();return;
     }

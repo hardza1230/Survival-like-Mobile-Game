@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.150';
+const GAME_VERSION = '8.3.151';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -107,6 +107,7 @@ const RELEASES_URL = 'https://github.com/hardza1230/Survival-like-Mobile-Game/re
 
 function realStageBossMul(i,endgame){return i===2||i===3?1.6:i===4?1.25:(i>=5&&!endgame)?2:1;}   // v6.68: C2–C3 story boss/mini HP ×2
 const STORY_WAVE_QUOTA_OFF=true;   // v8.3.150 เจ้าของ: ไม่จำกัดจำนวนมอนต่อเวฟ (quota ด้านล่างใช้แค่เป้า Fill + ลูกน้องบอส) · false = กลับไปแบบเดิม
+const STORY_LIVE_CAP_OFF=true;   // v8.3.151 เจ้าของ: Story ไม่จำกัดเพดานบนจอแยก (ใช้เพดานกันกระตุกเดียวกับโหมดอื่น) · ไม่จำกัดมอนยิง/ช่วงมินิ-บอส · Swarm ทุกเวฟ · Overtime/ประตู Herald ไม่ตัด EXP · false = กลับไปแบบเดิม
 const STORY_WAVE_PLAN=[
   {quota:50,live:18,reward:20},{quota:56,live:22,reward:30},{quota:64,live:26,reward:40},
   {quota:72,live:30,reward:50},{quota:80,live:34,reward:60}
@@ -342,6 +343,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.151',date:'2026-12-13',title:'Story monsters without extra caps',items:['Story uses the normal on-screen monster limit — no separate Story, shooter, mini-boss or boss caps','Swarm surges in every Story wave','Overtime and Herald gates no longer cut EXP']},
   {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},
   {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},
   {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
@@ -18767,6 +18769,7 @@ class Game extends Phaser.Scene {
     return {batch:late?4+late:4+(this.waveIndex>=3?1:0),interval:late?1.6-.2*late:1.6,refill:.8};
   }
   storyLiveCap(){
+    if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return this.maxLive||100;   /* v8.3.151 เจ้าของ: เพดานเดียว = maxLive กันกระตุก (88–115 × PERF) */
     const chapter=Math.min(2,Math.floor(this.stageIndex/5));
     if(this.mode==='boss'||this.mode==='bossWarning')return [4,6,8][chapter];
     if(this.mode==='mini'||this.mode==='miniWarning')return [8,10,12][chapter];
@@ -18776,6 +18779,7 @@ class Game extends Phaser.Scene {
   storyCanSpawn(objective=false,type=null){
     if(!this.usesStoryBudget?.()||!this._storyBudget)return true;
     if(this._sigForce&&this.enemies.countActive(true)<(this.maxLive||100))return true;   /* v8.1.82 ภารกิจ League ต้องเกิดมอนได้ (ปาก/เส้นราก/รูปปั้น) */
+    if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){ if(this.enemies.countActive(true)>=(this.maxLive||100))return false; return objective||['mini','miniWarning','boss','bossWarning'].includes(this.mode)||!this._storyBudget.done; }   /* v8.3.151 เจ้าของ: ไม่จำกัดมอนยิง · ไม่ลดเพดานช่วงล่า · ช่วงมินิ/บอสเติมได้ไม่จำกัดโควตา */
     let cap=Math.min(this.maxLive||100,this.storyLiveCap());
     if(!objective&&this.waveObjective?.type==='hunt'&&!this.waveObjective.done&&this.waveObjective._huntPhase!=='clear'&&!this.huntTargetActive?.())cap=Math.max(0,cap-1);
     if(this.enemies.countActive(true)>=cap)return false;
@@ -18809,8 +18813,8 @@ class Game extends Phaser.Scene {
     this.spawnInterval=Math.max(0.5,p.interval-si*0.03-(si>=2?0.14:0));this.spawnBatch=p.batch+Math.floor(si/2)+1+(si>=2?1:0);if(this._challengeRun.includes('crowd')){this.spawnInterval=Math.max(0.5,this.spawnInterval*0.85);this.spawnBatch+=1;}
     const liveCap=si===6?BALANCE.c2Mycelium.maxLive:si===7?BALANCE.c2Nectar.maxLive:si===8?BALANCE.c2Seasons.maxLive:si===9?BALANCE.c2Root.maxLive:115;this.maxLive=Math.round(Math.min(liveCap,p.max+si*(si>=2?7:4)+6+(si>=2?12:0))*PERF_LIVE_MUL);this._baseMaxLive=this.maxLive;this.applyPerfLive();this.eliteEvery=14+Math.max(0,3-w);this.eliteAcc=this.eliteEvery;   // เพดานฝูงบนจอมากขึ้น
     if(this.usesStoryBudget?.()){
-      this.beginStoryBudget(w);this.maxLive=STORY_WAVE_PLAN[Math.min(4,w)].live+6+Math.min(2,Math.floor(si/5))*4;
-      this._baseMaxLive=this.maxLive;this.applyPerfLive();this.spawnBatch=4+(w>=3?1:0);this.spawnInterval=1.6;
+      this.beginStoryBudget(w);if(!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){this.maxLive=STORY_WAVE_PLAN[Math.min(4,w)].live+6+Math.min(2,Math.floor(si/5))*4;
+      this._baseMaxLive=this.maxLive;this.applyPerfLive();}   /* v8.3.151 เจ้าของ: Story ใช้เพดานบนจอเดียวกับโหมดอื่น */this.spawnBatch=4+(w>=3?1:0);this.spawnInterval=1.6;
     }
     this.waveAllowsElite=w===3||w===4;this.swarmAcc=this.usesStoryBudget?.()?10:Phaser.Math.FloatBetween(24,32);
   }
@@ -18844,7 +18848,7 @@ class Game extends Phaser.Scene {
   }
   spawnSwarm(){
     if(this.usesStoryBudget?.()){
-      if(!this.storyTimedSwarm())return;
+      if(!this.storyTimedSwarm()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return;   /* v8.3.151 เจ้าของ: Swarm ทุกเวฟ */
       const room=Math.min(this.maxLive,this.storyLiveCap())-this.enemies.countActive(true),n=Math.min(room,10+Math.min(4,this.waveIndex||0));
       if(n<3)return;this.spawnWaveRing(n);this.rubyVoiceReact?.('wave',400);this.showBanner('Swarm surge','Keep moving — another group is closing in',900);Sfx.bossWarn();return;
     }
@@ -20716,7 +20720,7 @@ class Game extends Phaser.Scene {
     if(S.powKills>=HH_GEAR_AT){ this._lootMinRare=true; try{ const g=this.spawnLoot?.((this.player?.x||0)+50,(this.player?.y||0)-30,(si>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1900); }finally{ this._lootMinRare=false; } }
     o.progress=o.target; if(!o.done)this.completeWaveObjective(); }
   hhPack(S,G,mul){ const f=S.full,list=G.kind==='brute'?(f?['tank','tank','basic']:['tank','basic']):G.kind==='archer'?(f?['shooter','shooter','shooter','shooter']:['shooter','shooter','shooter']):(f?['fast','fast','fast','fast','fast']:['fast','fast','fast','fast']);   // v8.2.17 ประตูแต่ละแบบปล่อยมอนต่างกัน
-    this._emergeKind='portal'; try{ for(let r=0;r<(mul||1);r++)for(const ty of list){ const m=this.sigSpawnAt(G.x+(Math.random()-.5)*70,G.y+(Math.random()-.5)*70,false,ty); if(m)m._xpMul=.25; } }finally{ this._emergeKind=null; } this.vfxHitRing?.(G.x,G.y,HH_GATE_LOOK[G.kind]?.c||0xb36bff,false); }
+    this._emergeKind='portal'; try{ for(let r=0;r<(mul||1);r++)for(const ty of list){ const m=this.sigSpawnAt(G.x+(Math.random()-.5)*70,G.y+(Math.random()-.5)*70,false,ty); if(m&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))m._xpMul=.25; } }finally{ this._emergeKind=null; } this.vfxHitRing?.(G.x,G.y,HH_GATE_LOOK[G.kind]?.c||0xb36bff,false); }
   /* ===== v8.1.83 Grandma’s Pot (League → Ritual แนว ก. · หม้อของคุณยาย + การ์ดสูตร · C1-3 ห้องเครื่องพริก)
      มอนดรอปวัตถุดิบ (🍓🍋🍫 · ⭐ ทองจาก Elite ในแบบเต็ม) · เดินเก็บ = ถือไว้ · เดินเข้าวงหม้อ = ใส่ที่สูตรต้องการ · วัตถุดิบเสียตามเวลา · ครบสูตร = จานรางวัล (สูตรมี ⭐ = ดีกว่า) ===== */
   /* v8.1.106 เจ้าของ: Grandma's Pot เดิม (เก็บผลไม้ส่งหม้อ) จืด → ทำแบบ Ritual ของ PoE ต่างแค่การดรอปรางวัล
@@ -21374,7 +21378,7 @@ class Game extends Phaser.Scene {
     this.ensureHuntTarget?.();
     this.tickWaveEvent(dt);
     // v4.87.1: กันปั๊มเลเวล — ภารกิจไม่มี timer (hunt/purge/capture) ถ้าลากนานเกิน มอนธรรมดาหยุดให้ EXP + เป้า Hunt เลิกวาร์ปหนี
-    if(['hunt','purge','capture'].includes(o.type)&&!o._overtime){ o._objT=(o._objT||0)+dt; const lim=o.type==='hunt'?25*o.target+20:o.type==='purge'?30*o.target+20:Math.round(o.target*1.6+25); if(o._objT>=lim){ o._overtime=true; this.showBanner(this.usesStoryBudget?.()?'Find the objective':'⏰ Overtime!',this.usesStoryBudget?.()?'Follow the marker — progress and EXP are preserved':'Enemies no longer drop EXP — finish the objective!',1800); } }
+    if(['hunt','purge','capture'].includes(o.type)&&!o._overtime){ o._objT=(o._objT||0)+dt; const lim=o.type==='hunt'?25*o.target+20:o.type==='purge'?30*o.target+20:Math.round(o.target*1.6+25); if(o._objT>=lim){ o._overtime=true; this.showBanner(this.usesStoryBudget?.()?'Find the objective':'⏰ Overtime!',this.usesStoryBudget?.()?'Follow the marker — progress and EXP are preserved':((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)?'Hunt targets stop fleeing — finish the objective!':'Enemies no longer drop EXP — finish the objective!'),1800); } }
     let huntD=Infinity;
     this.enemies.children.iterate(e=>{if(e&&e.active&&e._waveObjectiveTarget){
       // 🎯 Hunt: เป้าหมายวาร์ปหนีเมื่อเข้าใกล้ + ทิ้งกับดักไว้ที่เดิม
@@ -21424,7 +21428,7 @@ class Game extends Phaser.Scene {
       const m=34,top=(this._pad||8)+150; T.setText?.(q.em||'❗'); T.setPosition?.(Phaser.Math.Clamp(sx,m,this.W-m),Phaser.Math.Clamp(sy,top,this.H-150)); T.setVisible?.(true); k++; }
     for(;k<L.length;k++)L[k]?.setVisible?.(false); }
   renderWaveObjectiveHUD(){
-    const o=this.waveObjective; if(this._sideTag&&this._sideTag._o&&this._sideTag._o!==o)this.sideTag(null); if(o&&o._overtime&&!o.done&&!this.usesStoryBudget?.())this.sideTag(o,'⏰ EXP ✕ · finish it!','#ff9b9b');   /* v8.3.131 Fun Audit: บอกตรง ๆ ว่า overtime ไม่ได้ EXP */
+    const o=this.waveObjective; if(this._sideTag&&this._sideTag._o&&this._sideTag._o!==o)this.sideTag(null); if(o&&o._overtime&&!o.done&&!this.usesStoryBudget?.()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))this.sideTag(o,'⏰ EXP ✕ · finish it!','#ff9b9b');   /* v8.3.131 Fun Audit: บอกตรง ๆ ว่า overtime ไม่ได้ EXP */
     if(!o||o.done){ this.sideTag(null); this.missionEdgeMarks?.(null);for(const q of [this.waveObjTxt,this.waveObjBg,this.waveObjBar])if(q)q.setVisible(false);this.syncSeasonIcons?.(null);return;}
     const frac=Phaser.Math.Clamp(o.progress/Math.max(1,o.target),0,1),value=o.type==='hungerHerald'?'Defeat the marked foes':o._v3?Math.max(0,o.target-Math.floor(o.progress))+'s · 👻 '+(this._cleanAir?.kills||0)+' · +'+Math.round((this.fogWxPct?.(this._cleanAir)||0)*100)+'%':o._v2?Math.floor(o.progress)+' / '+o.target+' 🌟':(o.type==='capture'&&this._crack)?this.hungerCrackHud(frac):o.type==='survive'?Math.ceil(Math.max(0,this.waveTimer))+'s':(o.type==='capture'||o.type==='cleanAir'||o.type==='defendNectar'||o.type==='lastLight'||o._ultSec)?o.progress.toFixed(1)+' / '+o.target+'s':(o.type==='seasonCycle'?this.stormHudText(o,this.realTex?.('ui_c24_season_icons')):Math.floor(o.progress)+' / '+o.target);
     const step=o._huntPhase?'Step '+(o.progress*2+(o._huntPhase==='clear'?1:2))+'/'+(o.target*2)+' · '+(o._huntPhase==='clear'?'Clear '+o._huntKills+'/'+o._huntKillGoal:'Defeat marked Elite'):(o.type==='fill'&&this.usesStoryBudget?.()?'Step 1/2 · Defeat '+Math.floor(o.progress)+'/'+o.target:null);
@@ -22382,7 +22386,7 @@ class Game extends Phaser.Scene {
         if(this.usesStoryBudget?.()){const cap=Math.min(this.maxLive,this.storyLiveCap())-(this._c1Combat?.event?4:0),pace=this.storySpawnPace();this.spawnAcc=pace.interval;if(live<Math.ceil(cap*pace.refill))this.spawnWaveRing(Math.min(pace.batch,cap-live));}
         else if(live<dynamicMax){const n=Math.min(dynamicBatch,dynamicMax-live);this.spawnWaveRing(n);} }
       if(this.waveAllowsElite){ this.eliteAcc-=dt*(this.rpMul?.('eliteRate')||1); if(this.eliteAcc<=0){ this.eliteAcc=this.eliteEvery; if(this.enemies.countActive(true)<this.maxLive){ this.eliteAffixRoll?.(this.spawnElite()); if(this._delveRun?.twin)this.eliteAffixRoll?.(this.spawnElite()); } } }
-      if(this.swarmAcc!=null&&(!this.usesStoryBudget?.()||this.storyTimedSwarm())){ this.swarmAcc-=dt; if(this.swarmAcc<=0){ this.swarmAcc=this.usesStoryBudget?.()?14:Phaser.Math.FloatBetween(14,22); this.spawnSwarm(); } }
+      if(this.swarmAcc!=null&&(!this.usesStoryBudget?.()||this.storyTimedSwarm()||(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))){ this.swarmAcc-=dt; if(this.swarmAcc<=0){ this.swarmAcc=this.usesStoryBudget?.()?14:Phaser.Math.FloatBetween(14,22); this.spawnSwarm(); } }
       const st=STAGES[this.stageIndex]; if(this.recipeMode||this._replayMeter)return;
       if(st&&this._v83Run)this.timeTxt.setText(this.continuousCombatWaveText());
       else if(st){ if(_timed)this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves+' · '+Math.max(0,Math.ceil(this.waveTimer))+'s');
@@ -27931,7 +27935,7 @@ class Game extends Phaser.Scene {
     if(!victory&&!e._missionDeathArt){this.stage5DeathGhost(e);this.chapter2DeathGhost(e);}
     if(isBoss&&!victory) this.bossDefeat(e.x,e.y);   // ฉากบอสตายอลังการ
     if(isBoss&&!e.isDummy&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!e.delveBoss){ this.bigFoeLoot(e.x,e.y,'boss'); }   /* v8.1.75 บอสดรอปเยอะขึ้น */
-    { const wo=this.waveObjective,_fb=this.boss; if(isBoss||(!this.bossRush&&_fb&&_fb.active&&_fb.isBoss)){} else if(this.usesStoryBudget?.()||!(wo&&wo._overtime&&!wo.done&&!e.isMini&&!e.isElite)) { let xv=this.usesStoryBudget?.()&&this._storyBudget?this.storyEnemyXp(e):(e.xp||1); if(e._xpMul!=null)xv=Math.floor(xv*e._xpMul+Math.random()); if(e._afx)xv=Math.round(xv*(1+ELITE_AFX_XP*e._afx.length)); if(xv>0)this.dropOrb(e.x,e.y,xv); } }   /* v8.1.144 e._xpMul: Herald gate packs give ¼ EXP (owner: standing at the gates farmed EXP) */   // v6.54.8: บอสไม่ดรอป EXP/หัวใจ (ด่านจบแล้ว ไร้ค่า) → Sugar Bounty เข้ารางวัลตรง   // v4.87.1: ภารกิจเกินเวลา = มอนธรรมดาไม่ดรอป EXP (กันปั๊มเลเวล) · ออร์บเดียวต่อศัตรู · สีบอกค่า EXP (ไม่สแปมหลายเม็ด)
+    { const wo=this.waveObjective,_fb=this.boss; if(isBoss||(!this.bossRush&&_fb&&_fb.active&&_fb.isBoss)){} else if(this.usesStoryBudget?.()||(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)||!(wo&&wo._overtime&&!wo.done&&!e.isMini&&!e.isElite)) { let xv=this.usesStoryBudget?.()&&this._storyBudget?this.storyEnemyXp(e):(e.xp||1); if(e._xpMul!=null)xv=Math.floor(xv*e._xpMul+Math.random()); if(e._afx)xv=Math.round(xv*(1+ELITE_AFX_XP*e._afx.length)); if(xv>0)this.dropOrb(e.x,e.y,xv); } }   /* v8.1.144 e._xpMul: Herald gate packs give ¼ EXP (owner: standing at the gates farmed EXP) */   // v6.54.8: บอสไม่ดรอป EXP/หัวใจ (ด่านจบแล้ว ไร้ค่า) → Sugar Bounty เข้ารางวัลตรง   // v4.87.1: ภารกิจเกินเวลา = มอนธรรมดาไม่ดรอป EXP (กันปั๊มเลเวล) · ออร์บเดียวต่อศัตรู · สีบอกค่า EXP (ไม่สแปมหลายเม็ด)
     if(this.usesStoryBudget?.())this.storyFieldDrops(e);
     else if(isMini||(isElite&&Math.random()<0.18)) this.dropHeal(e.x+Phaser.Math.Between(-10,10),e.y+Phaser.Math.Between(-10,10));  // หัวใจเป็นรางวัลตัวอันตรายเท่านั้น · มอนสเตอร์ธรรมดาไม่ดWaitป
     // กล่องสูตรลับ (เลือกเอง 1 ใบ) — RNG จากการฆ่ามอนสเตอร์: elite 5% · ธรรมดา 0.6% (บอส/มินิมีกล่องของตัวเองแล้ว)

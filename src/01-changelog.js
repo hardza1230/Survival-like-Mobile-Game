@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.151',date:'2026-12-13',title:'Story monsters without extra caps',items:['Story uses the normal on-screen monster limit — no separate Story, shooter, mini-boss or boss caps','Swarm surges in every Story wave','Overtime and Herald gates no longer cut EXP']},
   {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},
   {v:'8.3.149',date:'2026-12-13',title:'Escort monsters and Support shadow',items:['Escort the Wisp keeps sending monsters and raiders after the wave reserves run out.','Support heroes now cast a shadow under their feet when they jump in.']},
   {v:'8.3.148',date:'2026-12-12',title:'Side Mission Art Pack C',items:['Explore new Heart Seed, Cold Storage and Prism Court floors with clearer warm paths.','Watch souls fly into your hero and the Soul Gate open in Hunger Crack.','See new gem, enchant and purification effects, glowing Golem flavors and Grandma’s serving plates.']},
