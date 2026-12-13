@@ -1,0 +1,344 @@
+[
+  {
+    "key": "side_a_icons",
+    "file": "side_a_icons.png",
+    "bytes": 378199,
+    "sha256": "7c27fcbcb5181953dc7a5b5285dd50c9d8e8a94a9e4721c9879a0ed8e0806bb3",
+    "width": 480,
+    "height": 480,
+    "frameWidth": 80,
+    "frameHeight": 80,
+    "frameCount": 36,
+    "columns": 6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "side_a_board",
+    "file": "side_a_board.png",
+    "bytes": 472995,
+    "sha256": "b30358cf7fcaacf9364a3c96e10489fd3b858dcd2df7ea1a084dd64a146f02e7",
+    "width": 600,
+    "height": 320,
+    "frameWidth": 600,
+    "frameHeight": 320,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_seed",
+    "file": "sb_seed.png",
+    "bytes": 1229487,
+    "sha256": "624afec49dcfd86720844af5dfb3685f7079f1a61f60bacf42db2e4d7ff4e6bc",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_pantry",
+    "file": "sb_pantry.png",
+    "bytes": 1350714,
+    "sha256": "c321056c1b6743f3d5566eb6a66c02db0474627329ac86e2cfb770e066151322",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunt",
+    "file": "sb_hunt.png",
+    "bytes": 1447211,
+    "sha256": "6e91eb786b2ef943f259b88c3a9775d014ed917e20a3ac26da00fa3ec8337e55",
+    "width": 1280,
+    "height": 640,
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_soul",
+    "file": "sb_soul.png",
+    "bytes": 984249,
+    "sha256": "31d1279f067e1bbfe6a69c54f65968f6a3c130601a00df4ac849762cd31d9804",
+    "width": 832,
+    "height": 832,
+    "frameWidth": 208,
+    "frameHeight": 208,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_r",
+    "file": "sb_hunter_r.png",
+    "bytes": 530394,
+    "sha256": "4cd0877f57be65ab55a5e70bcfbafc558fb3fa25e2c4651ace5a506ba69eb3bb",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_o",
+    "file": "sb_hunter_o.png",
+    "bytes": 579814,
+    "sha256": "6fbea8e07d0629829467f7636d15bc649ed75413cb566fd35614aa5018e96a53",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_y",
+    "file": "sb_hunter_y.png",
+    "bytes": 535899,
+    "sha256": "46299bbc132e6dde0bbb2dfffedcc4d373324ca2627403e026a2fe8ed4b35ec5",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_g",
+    "file": "sb_hunter_g.png",
+    "bytes": 532787,
+    "sha256": "323afedfedac67b21c59ac9bedc0e193d43fba228948e149387ea4448c04b808",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_b",
+    "file": "sb_hunter_b.png",
+    "bytes": 558813,
+    "sha256": "a29144086f06a5f469d295ebb60b1057450a37fdc3dc458d8854f1f50ef930c3",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_p",
+    "file": "sb_hunter_p.png",
+    "bytes": 384134,
+    "sha256": "411a4895b12a06194f46cb8a0d298b2b67f918cda749502f0060d5bcf6e7830c",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sb_hunter_k",
+    "file": "sb_hunter_k.png",
+    "bytes": 577710,
+    "sha256": "fa32d77f4da339beda4f6a36f3eab2d7ca203862267c6c4c826e3269b28c62db",
+    "width": 640,
+    "height": 640,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.92
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sc_seed",
+    "file": "sc_seed.png",
+    "bytes": 234680,
+    "sha256": "adb90533b99d12e30dae9fda6a5ea95ab5de900e7dbad83499a16fae93ed7624",
+    "width": 384,
+    "height": 384,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque"
+  },
+  {
+    "key": "sc_pantry",
+    "file": "sc_pantry.png",
+    "bytes": 157829,
+    "sha256": "271a5df6c11214a93769df30ec7e8bcc42313249325c9dbc5b08ae457e117c6d",
+    "width": 384,
+    "height": 384,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque"
+  },
+  {
+    "key": "sc_hunt",
+    "file": "sc_hunt.png",
+    "bytes": 230442,
+    "sha256": "33f33c4fe6d99fcae51ab38232d4a1cd9858a0187264cf8bed44812084d1f3f3",
+    "width": 384,
+    "height": 384,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque"
+  },
+  {
+    "key": "sc_plate",
+    "file": "sc_plate.png",
+    "bytes": 23248,
+    "sha256": "9b43ae5b2458a68679a0e0a497061eb96e1b1e45db8549a89dc731c8189b71e2",
+    "width": 160,
+    "height": 96,
+    "frameWidth": 160,
+    "frameHeight": 96,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "sc_purify",
+    "file": "sc_purify.png",
+    "bytes": 462026,
+    "sha256": "91837fcdeb34c59f77475c51ece42b1171741d1d44d47a9aa3884315b1a84b3b",
+    "width": 768,
+    "height": 576,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black"
+  },
+  {
+    "key": "sc_portal",
+    "file": "sc_portal.png",
+    "bytes": 524209,
+    "sha256": "9d599fbba7b20bf1d1c768c91a2515179c320287a72234f110c43201397054d1",
+    "width": 768,
+    "height": 576,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black"
+  }
+]

@@ -1,0 +1,901 @@
+{
+  "side_a_icons.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 36,
+    "emptyCells": [
+      27
+    ],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "All 35 edible silhouettes inspected at 20 px. Rough sugar and jelly rather than jewelry. Tiny icing patterns simplify at 20 px. Requested hex values are palette targets, painted tones vary.",
+    "productionNote": "Candy colors use the requested hex targets in the prompts. Shading varies and exact pixel equality is not guaranteed."
+  },
+  "side_a_board.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 1,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": {
+      "centers": [
+        [
+          75.05,
+          40.38
+        ],
+        [
+          225.12,
+          40.52
+        ],
+        [
+          375.27,
+          40.36
+        ],
+        [
+          524.42,
+          40.41
+        ],
+        [
+          75.16,
+          119.76
+        ],
+        [
+          225.3,
+          119.66
+        ],
+        [
+          375.4,
+          119.85
+        ],
+        [
+          524.74,
+          119.58
+        ],
+        [
+          75.2,
+          200.19
+        ],
+        [
+          225.35,
+          200.4
+        ],
+        [
+          375.3,
+          200.32
+        ],
+        [
+          524.7,
+          200.35
+        ],
+        [
+          75.22,
+          280.39
+        ],
+        [
+          225.17,
+          280.62
+        ],
+        [
+          375.27,
+          280.66
+        ],
+        [
+          524.61,
+          280.62
+        ]
+      ],
+      "maxDistancePx": 0.732,
+      "pass": true
+    },
+    "bannedReview": "Mochi stone, roots and empty soil wells only. No symbols or stars."
+  },
+  "sb_seed.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 8,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Dough tree stump, sprout and withered roots. No crown or repeated heart motif.",
+    "groundMarginsPx": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        7,
+        1,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        19.93,
+        22.92,
+        22.92,
+        19.93
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_pantry.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 8,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Frosted ice cream cup with popsicle arms and cold violet mouth, no crown or jewels.",
+    "groundMarginsPx": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        7,
+        1,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        23.81,
+        25.63,
+        25.63,
+        23.81
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunt.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 8,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Cookie tin with dough paddle and seals, no circus or animal features. Muted ribbon detail and seal shapes vary between poses.",
+    "groundMarginsPx": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        7,
+        1,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        26.72,
+        28.25,
+        28.25,
+        26.72
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px. Ribbon colors are subdued, not all seven are individually legible at gameplay scale."
+  },
+  "sb_soul.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Glass jar, glowing trapped flavors and lantern. No skull, cloak, horns or ghost face.",
+    "groundMarginsPx": [
+      17,
+      19,
+      20,
+      19,
+      17,
+      15,
+      14,
+      15,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        12.23,
+        10.19,
+        10.32,
+        11.31,
+        13.04,
+        11.89,
+        10.72,
+        16.16
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_r.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Scarlet fruit skewer. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        13.24,
+        5.29,
+        7.23,
+        8.31,
+        8.95,
+        6.72,
+        9.16,
+        12.5
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_o.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Cinder cherry bag and goggles. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        15.33,
+        12.39,
+        12.51,
+        9.71,
+        13.93,
+        13.69,
+        13.15,
+        19.84
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_y.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Sol curved biscuit bow with visible string. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        19.09,
+        10.55,
+        15.63,
+        10.79,
+        13.39,
+        10.47,
+        14.15,
+        20.08
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_g.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Ivy lime bottle. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        19.43,
+        16.54,
+        15.65,
+        14.31,
+        17.05,
+        17.53,
+        16.07,
+        18.33
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_b.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Glace ice cream scoop. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        13.87,
+        11.28,
+        12.79,
+        12,
+        13.98,
+        13.54,
+        14.46,
+        12.93
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_p.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Hex waffle cone cap and star candy wand. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        10.68,
+        9.75,
+        9.43,
+        7.2,
+        9.13,
+        7.46,
+        11.53,
+        9.6
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sb_hunter_k.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 16,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Veil candy wrapper half-mask and ribbons. Baked biscuit doll, muted apron and violet eyes. No hero, steel, crown or horror imagery.",
+    "groundMarginsPx": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        19.63,
+        10.83,
+        12.03,
+        9.93,
+        14.84,
+        12.06,
+        12.18,
+        19.4
+      ]
+    },
+    "productionNote": "Individual master at 2x. Subsequent poses were requested together in one image edit per character using the master. Minor differences in outlines, smoke and icing between poses remain. Grounded actors aligned to baseline. Soul Keeper bobs by up to 3 px."
+  },
+  "sc_seed.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 1,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": {
+      "maxOppositeEdgeDelta": 0,
+      "pass": true,
+      "inspection": "3x3 tiled, half-offset overlap stitched with minimum-error cuts"
+    },
+    "holePosition": null,
+    "bannedReview": "Muted garden soil, roots and tiny seeds. No paths, grid or mechanical markings.",
+    "productionNote": "Garden soil reads warmer brown than green. Seed lights are very faint.",
+    "round2": {
+      "meanLuminance": 63.38,
+      "range": [
+        55,
+        75
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 62.81,
+      "standardDeviation": 7.83,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 1,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Red skewer and purple outline distinct from subdued green chocolate crumbs."
+      },
+      "review": "Four roots, five fallen leaves, two faint pink seeds."
+    }
+  },
+  "sc_pantry.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 1,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": {
+      "maxOppositeEdgeDelta": 0,
+      "pass": true,
+      "inspection": "3x3 tiled, half-offset overlap stitched with minimum-error cuts"
+    },
+    "holePosition": null,
+    "bannedReview": "Soft blue ice glaze with subtle ceramic patches, no lanes, shelving or grid.",
+    "round2": {
+      "meanLuminance": 75.52,
+      "range": [
+        70,
+        85
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 74.2,
+      "standardDeviation": 8.1,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 2,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Warm biscuit silhouette remains readable over the frosted ceramic joint."
+      },
+      "review": "Four dark grey-blue ceramic slabs with fine frost on recessed edges."
+    }
+  },
+  "sc_hunt.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 1,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": {
+      "maxOppositeEdgeDelta": 0,
+      "pass": true,
+      "inspection": "3x3 tiled, half-offset overlap stitched with minimum-error cuts"
+    },
+    "holePosition": null,
+    "bannedReview": "Dull stained sugar mosaic with chocolate seams, no growing crystals or spell circle.",
+    "round2": {
+      "meanLuminance": 71.33,
+      "range": [
+        65,
+        85
+      ],
+      "scale": 255,
+      "formula": "0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB",
+      "meanRec601": 74.02,
+      "standardDeviation": 12.34,
+      "opaque": true,
+      "size": [
+        384,
+        384
+      ],
+      "seamCheck": {
+        "repeat": "3x3",
+        "maxLeftRightRGBAError": 0,
+        "maxTopBottomRGBAError": 0,
+        "visual": "pass"
+      },
+      "readability": {
+        "image": "docs/art_orders/side112_floors_check.png",
+        "panelFromLeft": 3,
+        "actor": "sb_hunter_r.png",
+        "frame": 0,
+        "sizePx": 96,
+        "repeat": "2x2",
+        "location": "center of four tiles",
+        "pass": true,
+        "review": "Red icing and warm cookie stand out against the cool glass at pane borders."
+      },
+      "review": "Three to four large panes across, subdued pink, purple and teal with thin dark seams."
+    }
+  },
+  "sc_plate.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 1,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Porcelain with blue floral rim and pale gold trim. Empty center, no lettering."
+  },
+  "sc_purify.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 12,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Pushed-out smoke, green sprout and mint-pink beams on black, fading to nearly black. No characters."
+  },
+  "sc_portal.png": {
+    "sizeCheck": true,
+    "gridCheck": true,
+    "distinctCells": 12,
+    "emptyCells": [],
+    "alphaCheck": true,
+    "rgba8": true,
+    "edgeViolations": [],
+    "nearBlackFringe": [],
+    "fringeTest": "Visible partial-alpha pixels with max RGB below 22",
+    "seamless": null,
+    "holePosition": null,
+    "bannedReview": "Twisted purple fissure with cream center and flavor lights. No eyes, ghost, stars or runes.",
+    "loop": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0
+      ],
+      "meanAbsoluteRGBDelta": [
+        6.28,
+        5.94,
+        8.68,
+        7.79,
+        5.97,
+        11.66,
+        9.61,
+        7.25,
+        13.53,
+        8.5,
+        6.63,
+        7.2
+      ]
+    },
+    "productionNote": "Loop closes on a comparable pose. Swirl and light accents vary locally, no guaranteed pixel-continuous particle trajectory."
+  }
+}
