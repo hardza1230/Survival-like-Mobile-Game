@@ -74,3 +74,34 @@ Icons add: "candy crystal, readable at 20px, isolated on transparent background"
 Floors add: "top-down seamless tileable ground texture, muted and darker than the characters, no grid lines"
 VFX add: "glowing effect on pure black background, no characters"
 ```
+
+## รอบ 2 — แก้พื้น 3 แผ่น (คัดลอกกล่องนี้)
+
+```text
+Art order 112, round 2. Your first delivery on branch asset-delivery/side112 was accepted EXCEPT the three floor tiles.
+Redo only sc_seed.png, sc_pantry.png and sc_hunt.png. Do not change any other file. Do not edit code.
+
+Read the section "แก้รอบ 2 — พื้น 3 แผ่น" at the end of docs/art_orders/112_SIDE_MISSIONS_THEME_REDO.md (on the deploy branch
+claude/vampire-survival-mobile-game-yo9e8w) and docs/art_orders/00_STYLE_GUIDE.md. Reference the brightness of
+assets/art/hunger_rift111/hr_floor_*.webp (mean luminance 49-83 out of 255).
+
+Rules for all three: 384x384, opaque, truly seamless on all 4 sides (check by tiling 3x3), painted glossy candy style
+(not flat vector), top-down, muted and darker than the characters, low contrast, no grid lines, no paths, no lanes,
+no magic circles, no text.
+
+sc_seed.png  - Mochi Garden soil at night: crumbly chocolate soil with a dull green tint, 3-5 thin light-brown roots
+               crawling across, 4-6 fallen green leaves, 2-3 faint glowing pink seeds. Mean luminance 55-75.
+sc_pantry.png- cold-storage floor under the kitchen: dark grey-blue tiles, large (2x2 tiles per image), dark grout lines
+               with frost on the grout edges, thin patchy white frost. Mean luminance 70-85. NOT pale or bright.
+sc_hunt.png  - arena of stained sugar glass: LARGE panes, only 3-4 panes across each edge, muted purple, muted teal,
+               muted pink. NO brown, orange or red (those are the hunters' colours). Thin dark chocolate grout.
+               Mean luminance 65-85, low contrast.
+
+Check before delivering and write the results into QA_REPORT.json: mean luminance of each tile, 3x3 seam check,
+and a readability check: place frame 0 of sb_hunter_r.png scaled to 96 px on each tile tiled 2x2; the hunter must stand
+out clearly. Save that test image as docs/art_orders/side112_floors_check.png.
+
+Delivery: overwrite the three files in assets/incoming/side112/ on the same branch asset-delivery/side112, update their
+MANIFEST.json rows (bytes, sha256), append the checks to QA_REPORT.json and PROMPTS.json, add one line to the "ส่งมอบ"
+section of 112_SIDE_MISSIONS_THEME_REDO.md on that branch, commit and push.
+```
