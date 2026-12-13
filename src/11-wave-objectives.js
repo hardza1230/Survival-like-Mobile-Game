@@ -47,7 +47,10 @@ const FILL_TARGET_MAX=35;
 /* v8.3.153 เจ้าของ: Horde Rush = การ์ดสุ่มในสำรับตั้งแต่ C1-3 · ฝูงตัวเบา ~100 ตัว (ตีทีเดียวตาย ชนเบา ไม่ยิง) ทะลักเข้ามา 10 วิหลังเริ่มเวฟ · EXP ¼ · ยกเพดานบนจอชั่วคราว (+HORDE_N) · FPS ตกลดจำนวน 25%/ระดับ */
 /* v8.3.154 เจ้าของ: การ์ด Combat Situation พิเศษ 4 ใบ (แทนการ์ดสถานการณ์ปกติของเวฟนั้น) · ใบละ SITU_RATE=10%/เวฟ (รวม 40%) · ตั้งแต่ C1-3 · ไม่ออกเวฟมินิบอส/บอส · อัปเรทใน Mission Atlas 3 ขั้น (⭐ 1/2/3) ขั้นละ +5% */
 const SITU_SPECIAL=[{id:'horde',name:'Horde Rush',emoji:'🌊',hint:'A huge horde floods in — sweep them up'},{id:'frenzy',name:'Frenzy',emoji:'⚡',hint:'Every monster this wave is faster but frailer'},{id:'shooterAmbush',name:'Shooter Ambush',emoji:'🎯',hint:'Shooters surround you — break out of the ring'},{id:'eliteSquad',name:'Elite Squad',emoji:'👑',hint:'An elite squad arrives together'}];
-const SITU_RATE=.10,SITU_RANK_ADD=.05,SITU_RANK_COST=[1,2,3],SITU_AT=10,FRENZY_SPD=1.5,FRENZY_HP=.8,AMBUSH_N=12,AMBUSH_R=260,SQUAD_N=4,SQUAD_R=280;
+const SITU_RATE=.10,SITU_RANK_COST=[1,2,3],SITU_AT=10,FRENZY_SPD=1.5,FRENZY_HP=.8,AMBUSH_N=12,AMBUSH_R=260,SQUAD_N=4,SQUAD_R=280;
+/* v8.3.155 เจ้าของ: การ์ดแบบกาชา = ทุกใบมีเรทของตัวเองในกองเดียว · Combat: การ์ดพิเศษใบละ 10% + การ์ดปกติตามเทียร์ (รวม 100%) · ตัวคูณเดิม: ธีมด่าน ×2 · C1 Epic+ ×0.5 · ไม่ซ้ำ 6 ใบล่าสุด
+   ภารกิจรอง: ทุกใบน้ำหนักเท่ากัน · ใบประจำด่าน ×2 · สุ่มทั้ง 2 ช่อง · อัปเรทรายใบใน Atlas 3 ขั้น (⭐ 1/2/3) = ×1.5/×2/×3 · โชว์ % เฉพาะหน้า Atlas */
+const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3];
 const HORDE_FROM=2,HORDE_N=100,HORDE_XP=.25,HORDE_AT=10,HORDE_WARN=2,HORDE_BATCH=25,HORDE_STEP=1,HORDE_DMG=.5,HORDE_SCALE=.85;
 const MISSION_DECK=true,MISSION_DECK_BASE=['fill','survive','hunt','purge','capture'],MISSION_DECK_SKIP=['seasonCycle','seedRift'];
 /* v8.2.5 หน้า Missions: เรียงตามด่าน · ภารกิจทั่วไป · Delve */
@@ -78,10 +81,10 @@ const MA_COST=[1,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,MA_F
     [{id:'a',em:'🔥',name:'Hard Mode',desc:'25% harder · rewards ×1.35',fx:{hard:1.25,rw:1.35}},{id:'b',em:'🎁',name:'Gear Hunt',desc:'35% chance of a Gear box',fx:{box:.35}}],
     [{id:'a',em:'🎰',name:'Jackpot',desc:'12% chance: rewards ×3',fx:{jackpot:.12}},{id:'b',em:'👑',name:'Champion',desc:'40% harder · rewards ×1.6 · +1 Star Sugar',fx:{hard:1.4,rw:1.6,star:1}}]];
 function maTypes(){ return (typeof MC86_ORDER!=='undefined'?MC86_ORDER:[]).filter(t=>t!=='miniboss'&&t!=='boss'&&!(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))&&typeof WAVE_OBJECTIVES!=='undefined'&&WAVE_OBJECTIVES[t]); }
-function maData(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; const m=d.matlas&&typeof d.matlas==='object'?d.matlas:(d.matlas={pts:0,nodes:{},focus:[]}); if(!m.nodes)m.nodes={}; if(!Array.isArray(m.focus))m.focus=[]; m.pts=m.pts|0; return m; }
+function maData(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; const m=d.matlas&&typeof d.matlas==='object'?d.matlas:(d.matlas={pts:0,nodes:{},focus:[]}); if(!m.nodes)m.nodes={}; if(!Array.isArray(m.focus))m.focus=[]; m.pts=m.pts|0; if(m.situ){ const c=m.card||(m.card={}); for(const k in m.situ)if(m.situ[k])c['sp:'+k]=m.situ[k]|0; delete m.situ; } return m; }   /* v8.3.155 ย้ายขั้น situ เดิม → card */
 function maUnlocked(){ return typeof storyCleared==='function'&&storyCleared()>=10; }
 function maCap(){ if(!maUnlocked())return 0; let c=MA_CAP0+(storyCleared()>=15?MA_CAP_CH3:0); try{ const best=(Save.data.delve&&Save.data.delve.best)|0; c+=MA_CAP_DELVE*Math.floor(best/5); }catch(e){} return Math.min(MA_CAP_MAX,c); }
-function maSpent(){ const m=maData(); let n=0; for(const t in m.nodes){ if(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))continue;   /* v8.3.130 ภารกิจที่ยุบ = คืนแต้ม */ const a=m.nodes[t]||[]; for(let i=0;i<3;i++)if(a[i])n+=MA_COST[i]; } const su=m.situ||{}; for(const k in su)n+=maSituCost(Math.max(0,Math.min(3,su[k]|0))); return n; }
+function maSpent(){ const m=maData(); let n=0; for(const t in m.nodes){ if(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))continue;   /* v8.3.130 ภารกิจที่ยุบ = คืนแต้ม */ const a=m.nodes[t]||[]; for(let i=0;i<3;i++)if(a[i])n+=MA_COST[i]; } const cd=m.card||{}; for(const k in cd)n+=maCardCost(Math.max(0,Math.min(3,cd[k]|0))); return n; }
 function maFree(){ const m=maData(); return Math.max(0,Math.min(m.pts,maCap())-maSpent()); }
 function maFocusSlots(){ const p=maData().pts; return MA_FOCUS_AT.filter(v=>p>=v).length; }
 function maFx(type){ const out={time:1,cur:0,hard:1,rw:1,box:0,jackpot:0,star:0}; if(!maUnlocked())return out; const a=(maData().nodes[type])||[];
@@ -89,12 +92,23 @@ function maFx(type){ const out={time:1,cur:0,hard:1,rw:1,box:0,jackpot:0,star:0}
 /* เลือกโหนด: ต้องเลือกขั้นก่อนหน้าแล้ว · แต้มพอ · เลือกซ้ำ = ถอด (ถอดขั้นที่สูงกว่าด้วย) · คืน true เมื่อเปลี่ยน */
 function maPick(type,tier,choice){ const m=maData(),a=(m.nodes[type]=(m.nodes[type]||[0,0,0]).slice(0,3)); while(a.length<3)a.push(0);
   if(a[tier]===choice){ for(let i=tier;i<3;i++)a[i]=0; return true; } if(tier>0&&!a[tier-1])return false; const need=a[tier]?0:MA_COST[tier]; if(need>maFree())return false; a[tier]=choice; return true; }
-function maReset(){ const m=maData(); m.nodes={}; m.situ={}; }
-/* v8.3.154 อัปเรทการ์ด Situation พิเศษ: ขั้น 0–3 · ใช้แต้มเดียวกับ Atlas */
-function maSituRank(id){ if(typeof maUnlocked==='function'&&!maUnlocked())return 0; const s=maData().situ||{}; return Math.max(0,Math.min(3,s[id]|0)); }
-function maSituCost(r){ let n=0; for(let i=0;i<r;i++)n+=SITU_RANK_COST[i]; return n; }
-function maSituSet(id,r){ const m=maData(),s=m.situ||(m.situ={}),cur=s[id]|0; r=Math.max(0,Math.min(3,r)); if(r>cur&&maFree()<maSituCost(r)-maSituCost(cur))return false; s[id]=r; return true; }
-function situRate(id){ return SITU_RATE+SITU_RANK_ADD*maSituRank(id); }
+function maReset(){ const m=maData(); m.nodes={}; m.card={}; }
+/* v8.3.155 อัปเรทรายใบ (Situation พิเศษ 'sp:' · Situation ปกติ 'sit:' · ภารกิจรอง 'side:') ขั้น 0–3 · ใช้แต้มเดียวกับ Atlas */
+function maCardRank(k){ if(typeof maUnlocked==='function'&&!maUnlocked())return 0; const c=maData().card||{}; return Math.max(0,Math.min(3,c[k]|0)); }
+function maCardCost(r){ let n=0; for(let i=0;i<r;i++)n+=SITU_RANK_COST[i]; return n; }
+function maCardSet(k,r){ const m=maData(),c=m.card||(m.card={}),cur=c[k]|0; r=Math.max(0,Math.min(3,r)); if(r>cur&&maFree()<maCardCost(r)-maCardCost(cur))return false; c[k]=r; return true; }
+function cardRankMul(k){ return CARD_RANK_MUL[maCardRank(k)]||1; }
+function situRate(id){ return SITU_SPECIAL_RATE*cardRankMul('sp:'+id)/100; }
+function sideKey(m){ return (m&&(m.mission||m.key))||''; }
+function cardPct(v){ return (v>=10?Math.round(v):Math.round(v*10)/10)+'%'; }
+function maCardKeys(){ const o=[]; if(typeof SITU_SPECIAL!=='undefined')for(const s of SITU_SPECIAL)o.push('sp:'+s.id);
+  if(typeof SIT_POOL!=='undefined')for(const r of ['mythic','legend','epic','rare','common'])for(const s of SIT_POOL)if((s.rarity||'common')===r)o.push('sit:'+s.id);
+  const seen=new Set(); for(const m of [...(typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS:[]),...(typeof C2_SIDE_MISSIONS!=='undefined'?C2_SIDE_MISSIONS:[])]){ const k='side:'+sideKey(m); if(!seen.has(k)){ seen.add(k); o.push(k); } } return o; }
+function maCardInfo(k){ const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
+  if(p==='sp'){ const s=(typeof SITU_SPECIAL!=='undefined'?SITU_SPECIAL:[]).find(q=>q.id===id); return s&&{emoji:s.emoji,name:s.name,hint:s.hint,kind:'Special situation',col:0xc9a3ff,rate:r=>cardPct(SITU_SPECIAL_RATE*CARD_RANK_MUL[r])+' per wave'}; }
+  if(p==='sit'){ const s=(typeof SIT_POOL!=='undefined'?SIT_POOL:[]).find(q=>q.id===id); if(!s)return null; const r=s.rarity||'common',M=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[r])||{}; return {emoji:(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[s.pattern])||'⚔️',name:s.name,hint:s.hint,kind:(M.label||'Common')+' situation',col:M.bar||0xffd166,rate:q=>cardPct((CARD_RATE[r]||1)*CARD_RANK_MUL[q])+' per wave'}; }
+  if(p==='side'){ const m=[...(typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS:[]),...(typeof C2_SIDE_MISSIONS!=='undefined'?C2_SIDE_MISSIONS:[])].find(q=>sideKey(q)===id); if(!m)return null; const o=(typeof WAVE_OBJECTIVES!=='undefined'&&WAVE_OBJECTIVES[m.mission])||{}; return {emoji:m.icon||o.emoji||'✨',name:m.name||o.name||id,hint:o.desc||'Side event in Story stages',kind:'Side event',col:0x8ee04b,rate:q=>'draw weight ×'+CARD_RANK_MUL[q]+' (home stage ×'+SIDE_HOME_MUL+')'}; }
+  return null; }
 function maToggleFocus(type){ const m=maData(),i=m.focus.indexOf(type); if(i>=0){ m.focus.splice(i,1); return true; } if(m.focus.length>=maFocusSlots())return false; m.focus.push(type); return true; }
 const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
 const MISSION_TIER={survive:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};

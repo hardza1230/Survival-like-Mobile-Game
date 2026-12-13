@@ -17,7 +17,7 @@ function method(name) {
 }
 
 const consts = src.slice(src.indexOf('const C1_COMBAT_PATTERNS='), src.indexOf('// v7.9.50 Card types unlock'));
-const ctx = {
+const ctx = { CARD_RATE: { common: 1.5, rare: 1.25, epic: 1.2, legend: .8, mythic: .3 },
   Math,
   TAU: Math.PI * 2,
   WORLD: 2400,

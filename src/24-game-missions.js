@@ -2023,15 +2023,18 @@
     return points;
   }
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
-  c1SideDeck(i){ if(i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'){ const mk=m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]}),own=C2_SIDE_MISSIONS.filter(m=>m.home===i&&!m.generic).map(mk),rest=Phaser.Utils.Array.Shuffle(C2_SIDE_MISSIONS.filter(m=>m.home<=i&&!m.only&&!(m.home===i&&!m.generic)).map(mk)); return own.concat(rest).slice(0,2); }   /* v8.3.24 C2–C3 */
+  /* v8.3.155 เจ้าของ: ภารกิจรองแบบกาชา · สุ่ม 2 ช่องจากใบที่ปลดล็อกแล้ว (home ≤ ด่านนี้ · ใบ only = เฉพาะด่านของมัน) · น้ำหนัก SIDE_RATE × ใบประจำด่าน SIDE_HOME_MUL × อัป Atlas · ไม่ซ้ำในด่านเดียวกัน */
+  c1SideDeck(i){ if(i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'){ const mk=m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]}); return this.sideRollDeck(C2_SIDE_MISSIONS.filter(m=>m.home<=i&&(!m.only||m.home===i)).map(mk),i,2); }   /* v8.3.24 C2–C3 */
     return this.c1SideDeckC1(i); }
-  c1SideDeckC1(i){const own=C1_SIDE_EVENTS.filter(e=>e.home===i),past=Phaser.Utils.Array.Shuffle(C1_SIDE_EVENTS.filter(e=>e.home<i));return own.concat(past).slice(0,2);}   /* v8.3.12 ของด่านนี้ 1 + ที่เคยเจอ 1 */
+  c1SideDeckC1(i){ return this.sideRollDeck(C1_SIDE_EVENTS.filter(e=>e.home<=i),i,2); }
+  sideRollDeck(pool,i,n){ const items=pool.slice(),out=[]; while(out.length<n&&items.length){ const wt=items.map(m=>SIDE_RATE*(m.home===i&&!m.generic?SIDE_HOME_MUL:1)*(typeof cardRankMul==='function'?cardRankMul('side:'+sideKey(m)):1));
+      let r=Math.random()*wt.reduce((x,y)=>x+y,0),k=0; for(;k<items.length-1;k++){ r-=wt[k]; if(r<=0)break; } out.push(items.splice(k,1)[0]); } return out; }
   /* v8.3.10 เจ้าของ: แจกไพ่ก่อนด่าน C1 แบบใหม่ = บอกเฉย ๆ ว่าแต่ละเวฟเจออะไร (ไม่มี Reroll) · ภารกิจแทรกโผล่ในเวฟ 2 และ 4 */
   /* v8.3.12 เจ้าของ: การ์ดก่อนด่าน = ชื่อสถานการณ์ของแต่ละเวฟ + ภารกิจรองที่มีในแมพ (ไม่มี Reroll) */
   c1PreviewDeal(i){const st=STAGES[i];if(!st)return null;const labels={},waves={},slots=[],d=this._c1Combat;
     if(d)d.waveSits={};
-    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const sp=d?this.situSpecialRoll?.(w):null;if(sp){(d.waveSpec||(d.waveSpec={}))[w]=sp;k++;labels[w]={name:sp.name,emoji:sp.emoji,rarity:'epic'};continue;}   /* v8.3.154 การ์ด Situation พิเศษแทนใบปกติ */
-    const sit=(d&&this.rollCombatSituation)?(d.waveSits[w]=this.rollCombatSituation(d,w)):null;k++;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
+    let k=0;for(let w=0;w<(st.waves||5);w++){if(w===st.miniAt)continue;slots.push(w);waves[w]='_c1';const got=(d&&this.rollCombatSituation)?this.rollCombatSituation(d,w,true):null,sp=got?.special;if(sp){(d.waveSpec||(d.waveSpec={}))[w]=sp;k++;labels[w]={name:sp.name,emoji:sp.emoji,rarity:'epic'};continue;}   /* v8.3.155 การ์ดพิเศษอยู่ในกองเดียวกับการ์ดปกติ */
+    const sit=got?(d.waveSits[w]=got):null;k++;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common'}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
     const side=(this._c1Combat?.deck||[]).map(e=>e.name);
     return {waves,slots,lead:null,plan:true,preview:true,labels,side};}
   chapterCombatPhase(){
@@ -2099,28 +2102,23 @@
   /* v8.3.12 เจ้าของ: ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ · เริ่มหลังต้นเวฟ 2 วิ (เวฟ 4 รอช่วงพักจบ) · ทำเป้าได้ = EXP burst */
   /* v8.3.83 เจ้าของ 3 ธ.ค.: ทุกเวฟสุ่มจากกองเดียว SIT_POOL · เลือกเทียร์ตามน้ำหนัก (C1 Epic+ ×SIT_C1_HIGH_MUL) แล้วสุ่มใบในเทียร์ (ท่าประจำด่าน ×SIT_STAGE_THEME_MUL) · C1-1 เวฟแรก = Ambush สอนเล่น */
   sitAvail(si,seen){ return SIT_POOL.filter(s=>!seen.includes(s.id)&&(!s.only||s.only.includes(si))); }
-  rollCombatSituation(d,w){
+  rollCombatSituation(d,w,withSp){   /* v8.3.155 เจ้าของ: กาชาเรทรายใบ · withSp = รวมการ์ดพิเศษ (ตั้งแต่ HORDE_FROM) → คืน {special} */
     const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;
     if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null;
     const si=this.stageIndex||0,seen=d?.sitSeen||[];
     let chosen=si===0&&w===0?SIT_POOL.find(s=>s.id===SIT_FIRST_ID):null;
     if(!chosen){
       let avail=this.sitAvail(si,seen);if(!avail.length)avail=this.sitAvail(si,[]);if(!avail.length)return null;
-      const buckets={};for(const s of avail){const r=s.rarity||'common';(buckets[r]||(buckets[r]=[])).push(s);}
-      const W=SIT_RARITY_WEIGHT,hi=si<5?SIT_C1_HIGH_MUL:1,tw=r=>(W[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1)*(typeof Events!=='undefined'?Events.luckyMul(r):1);   /* v8.3.86 🌟 Lucky week */
-      let tot=0;for(const r of Object.keys(buckets))tot+=tw(r);
-      let roll=Math.random()*tot,pickedR=Object.keys(buckets)[0];
-      for(const r of Object.keys(buckets)){roll-=tw(r);if(roll<=0){pickedR=r;break;}}
-      const list=buckets[pickedR],theme=SIT_STAGE_THEME[si]||[],cw=list.map(s=>theme.includes(s.pattern)?SIT_STAGE_THEME_MUL:1);
-      let r2=Math.random()*cw.reduce((a,b)=>a+b,0),k=0;for(;k<list.length-1;k++){r2-=cw[k];if(r2<=0)break;}
-      chosen=list[k];
+      const hi=si<5?SIT_C1_HIGH_MUL:1,theme=SIT_STAGE_THEME[si]||[],items=[],wt=[],mul=k=>typeof cardRankMul==='function'?cardRankMul(k):1;
+      for(const s of avail){ const r=s.rarity||'common'; items.push(s); wt.push((CARD_RATE[r]||1)*(r==='epic'||r==='legend'||r==='mythic'?hi:1)*(typeof Events!=='undefined'?Events.luckyMul(r):1)*(theme.includes(s.pattern)?SIT_STAGE_THEME_MUL:1)*mul('sit:'+s.id)); }   /* v8.3.86 🌟 Lucky week */
+      if(withSp&&typeof SITU_SPECIAL!=='undefined'&&si>=HORDE_FROM)for(const s of SITU_SPECIAL){ items.push({_sp:s}); wt.push(situRate(s.id)*100); }
+      let roll=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;for(;k<items.length-1;k++){roll-=wt[k];if(roll<=0)break;}
+      if(items[k]._sp)return {special:items[k]._sp};
+      chosen=items[k];
     }
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
-  /* v8.3.154 เจ้าของ: สุ่มการ์ด Situation พิเศษของเวฟ · ใบละ situRate (10% + อัป Atlas) รวมกันในการสุ่มครั้งเดียว · ตั้งแต่ HORDE_FROM (C1-3) · ไม่ออกเวฟมินิบอส */
-  situSpecialRoll(w){ const st=STAGES[this.stageIndex]; if(typeof SITU_SPECIAL==='undefined'||!st||w===st.miniAt||(this.stageIndex||0)<HORDE_FROM)return null;
-    let r=Math.random(),acc=0; for(const s of SITU_SPECIAL){ acc+=situRate(s.id); if(r<Math.min(1,acc))return s; } return null; }
   startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;this._situ=null;const sp=d.waveSpec?.[w];if(sp){d.sit=null;this._situ={id:sp.id,w,t:0,left:0,warned:false,acc:0};this.showBanner?.(sp.emoji+' '+sp.name,sp.hint,1500);return;}   /* v8.3.154 */
 const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
   tickChapterSituation(d,dt){

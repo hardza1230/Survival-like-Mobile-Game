@@ -850,14 +850,14 @@
   /* v8.2.30 Mission Atlas หน้าจอ: รายการ 23 ภารกิจ (หน้าละ 8) → แตะ = ต้นไม้ 3 ขั้น × 2 ทาง · ⭐ ว่าง/เพดาน · Focus · Reset */
   maArtLoad(){ if(this._maArt||!this.ensureGroup)return; const miss=Object.keys(ASSET_FX).filter(k=>k.startsWith('ma89_')&&!this.realTex(k)); if(!miss.length)return; this._maArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._maArt=false; if(this.state==='menu'&&this._skillArchiveTab==='missions')this.buildSkillArchive(); },{all:true,fx:true,quiet:true}); }catch(e){ this._maArt=false; } }
-  buildMissionAtlas(top){ this.maArtLoad?.(); const ART=!!(this.realTex?.('ma89_nodes')&&this.realTex?.('ma89_node_frame')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL); const w=this.W,h=this.H,m=maData(),types=maTypes().concat(typeof SITU_SPECIAL!=='undefined'?SITU_SPECIAL.map(s=>'situ:'+s.id):[]),cap=maCap(),used=maSpent(),free=maFree(),fs=maFocusSlots(),T=(x,y,t,sz,c,b,o)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:b?'bold':'normal',fontSize:sz+'px',color:c||'#ffffff',align:'center',wordWrap:{width:w-40}}).setOrigin(o??.5,0); this.menu.add(q); return q; },rebuild=()=>{ try{Save.save();}catch(e){} this.buildSkillArchive(); };
+  buildMissionAtlas(top){ this.maArtLoad?.(); const ART=!!(this.realTex?.('ma89_nodes')&&this.realTex?.('ma89_node_frame')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL); const w=this.W,h=this.H,m=maData(),types=(typeof maCardKeys==='function'?maCardKeys():[]).concat(maTypes()),cap=maCap(),used=maSpent(),free=maFree(),fs=maFocusSlots(),T=(x,y,t,sz,c,b,o)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:b?'bold':'normal',fontSize:sz+'px',color:c||'#ffffff',align:'center',wordWrap:{width:w-40}}).setOrigin(o??.5,0); this.menu.add(q); return q; },rebuild=()=>{ try{Save.save();}catch(e){} this.buildSkillArchive(); };
     T(w/2,top,'🗺️ Mission Atlas  ·  ⭐ '+free+' free  ·  used '+used+' / '+cap,12,'#ffe08a',true); if(this.realTex?.('ma89_emblem'))this.menu.add(this.add.image(26,top+14,'ma89_emblem').setDisplaySize(36,36)); T(w/2,top+18,'Earned '+m.pts+' · Focus '+m.focus.length+'/'+fs+(fs<3?' (next at '+MA_FOCUS_AT[fs]+')':''),10,'#c8bcd8');
     const back=this._maSel?'‹ Missions':'‹ Found list'; this.uiPillBtn(this.menu,70,top+48,120,28,0x4a3a60,'↩',back.replace('‹ ',''),()=>{ if(this._maSel)this._maSel=null; else this._missionAtlas=false; rebuild(); });
     if(!this._maSel){ this.uiPillBtn(this.menu,w-70,top+48,120,28,0x7a3a4a,'♻️','Reset',()=>{ maReset(); this.a12?.('a18_atlas_remove',.45,.1); rebuild(); });
       const per=8,pages=Math.ceil(types.length/per); this._maPage=Phaser.Math.Clamp(this._maPage||0,0,pages-1); const y0=top+72,rh=Math.max(34,Math.min(52,Math.floor((h-y0-70)/per)-4)),bw=Math.min(w-24,460),bx=(w-bw)/2;
-      types.slice(this._maPage*per,this._maPage*per+per).forEach((t,i)=>{ if(t.startsWith('situ:')){ const sd=SITU_SPECIAL.find(s=>'situ:'+s.id===t),rk=maSituRank(sd.id),y=y0+i*(rh+4),g=this.add.graphics();   /* v8.3.154 การ์ด Situation พิเศษ: อัปเรท 3 ขั้น */
-          g.fillStyle(0x2a1a2a,.96).fillRoundedRect(bx,y,bw,rh,10); g.lineStyle(1.6,rk?0xc9a3ff:0x51445f,1).strokeRoundedRect(bx,y,bw,rh,10); this.menu.add(g);
-          T(bx+rh/2+2,y+rh/2-10,sd.emoji,16); T(bx+rh+8,y+rh/2-15,sd.name,12,'#ffffff',true,0); T(bx+rh+8,y+rh/2+2,'Situation · '+Math.round(situRate(sd.id)*100)+'% per wave',9.5,'#c8bcd8',false,0);
+      types.slice(this._maPage*per,this._maPage*per+per).forEach((t,i)=>{ const ci=t.includes(':')&&typeof maCardInfo==='function'?maCardInfo(t):null; if(ci){ const rk=maCardRank(t),y=y0+i*(rh+4),g=this.add.graphics();   /* v8.3.155 การ์ดเรทรายใบ: อัปเรท 3 ขั้น */
+          g.fillStyle(0x2a1a2a,.96).fillRoundedRect(bx,y,bw,rh,10); g.lineStyle(1.6,rk?ci.col:0x51445f,1).strokeRoundedRect(bx,y,bw,rh,10); this.menu.add(g);
+          T(bx+rh/2+2,y+rh/2-10,ci.emoji,16); T(bx+rh+8,y+rh/2-15,ci.name,12,'#ffffff',true,0); T(bx+rh+8,y+rh/2+2,ci.kind+' · '+ci.rate(rk),9.5,'#c8bcd8',false,0);
           T(bx+bw-10,y+rh/2-7,[0,1,2].map(k=>k<rk?'🟣':'▫️').join(' '),12,'#ffffff',false,1); this._zone(bx,y,bw,rh,()=>{ this._maSel=t; rebuild(); }); return; }
         const o=WAVE_OBJECTIVES[t],a=m.nodes[t]||[],y=y0+i*(rh+4),g=this.add.graphics(),fo=m.focus.includes(t);
         g.fillStyle(0x241a30,.96).fillRoundedRect(bx,y,bw,rh,10); g.lineStyle(1.6,fo?0xffd166:a.some(Boolean)?0xc9a3ff:0x51445f,1).strokeRoundedRect(bx,y,bw,rh,10); this.menu.add(g);
@@ -866,12 +866,12 @@
         this._zone(bx,y,bw,rh,()=>{ this._maSel=t; rebuild(); }); });
       if(pages>1)this._codexNav(this._maPage,pages,()=>{this._maPage--;rebuild();},()=>{this._maPage++;rebuild();},'Atlas · '+(this._maPage+1)+' / '+pages); return; }
     const t=this._maSel;
-    if(t.startsWith('situ:')){ const sd=SITU_SPECIAL.find(s=>'situ:'+s.id===t)||SITU_SPECIAL[0],rk=maSituRank(sd.id),bw=Math.min(w-24,460),bx=(w-bw)/2,ch=64; let y=top+112;   /* v8.3.154 */
-      T(w/2,top+72,sd.emoji+' '+sd.name,15,'#ffffff',true); T(w/2,top+92,sd.hint+' · now '+Math.round(situRate(sd.id)*100)+'% per wave',9.5,'#b7abc9');
+    const ci=t.includes(':')&&typeof maCardInfo==='function'?maCardInfo(t):null; if(ci){ const rk=maCardRank(t),bw=Math.min(w-24,460),bx=(w-bw)/2,ch=64; let y=top+112;   /* v8.3.155 */
+      T(w/2,top+72,ci.emoji+' '+ci.name,15,'#ffffff',true); T(w/2,top+92,ci.hint+' · now '+ci.rate(rk),9.5,'#b7abc9');
       for(let k=0;k<3;k++){ const on=k<rk,lock=k>rk,g=this.add.graphics(); g.fillStyle(on?0x3b2f5a:0x221a2c,.97).fillRoundedRect(bx,y,bw,ch,10); g.lineStyle(on?3:1.6,on?0xffd166:lock?0x3a3048:0x7a6a95,1).strokeRoundedRect(bx,y,bw,ch,10); this.menu.add(g);
-        T(bx+14,y+12,'Rank '+(k+1)+' · ⭐ '+SITU_RANK_COST[k],12,lock?'#6f6680':'#ffe08a',true,0); T(bx+14,y+34,'+'+Math.round(SITU_RANK_ADD*100)+'% chance per wave ('+Math.round((SITU_RATE+SITU_RANK_ADD*(k+1))*100)+'%)',10,lock?'#5f5670':'#d8cde2',false,0);
+        T(bx+14,y+12,'Rank '+(k+1)+' · ⭐ '+SITU_RANK_COST[k],12,lock?'#6f6680':'#ffe08a',true,0); T(bx+14,y+34,'Rate ×'+CARD_RANK_MUL[k+1]+' → '+ci.rate(k+1),10,lock?'#5f5670':'#d8cde2',false,0);
         if(on)T(bx+bw-14,y+ch/2-7,'✓',14,'#8ff0b0',true,1);
-        this._zone(bx,y,bw,ch,()=>{ const want=k+1===rk?k:k+1; if(lock){ this.menuToast?.('Unlock rank '+k+' first','#ffb4b4'); return; } if(!maSituSet(sd.id,want))this.menuToast?.('Not enough ⭐ (free '+maFree()+')','#ffb4b4'); else this.a12?.(want<rk?'a18_atlas_remove':'a18_atlas_pick',.45,.1); rebuild(); }); y+=ch+10; }
+        this._zone(bx,y,bw,ch,()=>{ const want=k+1===rk?k:k+1; if(lock){ this.menuToast?.('Unlock rank '+k+' first','#ffb4b4'); return; } if(!maCardSet(t,want))this.menuToast?.('Not enough ⭐ (free '+maFree()+')','#ffb4b4'); else this.a12?.(want<rk?'a18_atlas_remove':'a18_atlas_pick',.45,.1); rebuild(); }); y+=ch+10; }
       return; }
     const o=WAVE_OBJECTIVES[t]||{},a=m.nodes[t]||[0,0,0],fo=m.focus.includes(t);
     this.uiPillBtn(this.menu,w-70,top+48,120,28,fo?0x8a6a1a:0x4a3a60,'⭐',fo?'Focused':'Focus',()=>{ if(!maToggleFocus(t))this.menuToast?.(fs?'All Focus slots are used':'Focus unlocks at '+MA_FOCUS_AT[0]+' earned','#ffb4b4'); rebuild(); });

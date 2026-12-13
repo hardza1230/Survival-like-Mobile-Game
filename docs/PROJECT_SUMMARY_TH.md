@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **13 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.154** · `game.js` ~30.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **14 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.155** · `game.js` ~30.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -63,6 +63,7 @@
 | เสียงพากย์ A34 (v8.3.111) | First Planter เสียงใหม่ = ชายแก่ (Bill · 7 บรรทัด `vo_b15_*` คีย์เดิม) · ฉากหลังล้มบอสช็อตที่ 4 (แตกหน่อ + ไปไหนต่อ) มี `voiceKey` → Ruby พากย์ `vo_ruby_onward_NN` (ประโยคแตกหน่อร่วม + `STAGE_EPILOGUE.why` ของด่าน) แทนเสียงพิมพ์ |
 | เสียงบอสฉากหลังล้มบอส (v8.3.112) | บั๊ก: เสียงคำพูดสุดท้ายของบอสหาเสียงจาก `stageIndex` ปัจจุบัน → ดูซ้ำจากสมุดมอน/ตอนอยู่ด่านอื่นหาไม่เจอ · แก้ให้ใช้บอสจาก id ฉาก (`b00–b14`) |
 | การ์ด Combat Situation พิเศษ (v8.3.154) | กองสถานการณ์ Story (`c1PreviewDeal`) ทุกเวฟปกติตั้งแต่ C1-3 (`HORDE_FROM=2` · ไม่ออกเวฟมินิบอส) สุ่มการ์ดพิเศษ 4 ใบ ใบละ `SITU_RATE`=10% (รวม 40%) แทนการ์ดสถานการณ์ปกติของเวฟนั้น (`situSpecialRoll` · `d.waveSpec`) · เริ่มเวฟ 10 วิแล้วทำงาน (`tickSitu` src/23): 🌊 Horde Rush ฝูงตัวเบา 100 ตัว (HP 1 · ชน ×0.5 · ไม่ยิง · EXP ¼ · ยกเพดาน maxLive+100 ตอนปล่อยฝูง · FPS ตกลด 25%/ระดับ) · ⚡ Frenzy มอนทั้งเวฟเร็ว ×1.5 เลือด ×0.8 · 🎯 Shooter Ambush มอนยิง 12 ตัวล้อมวงรัศมี 260 · 👑 Elite Squad Elite 4 ตัวล้อมวง · อัปเรทใน Mission Atlas (แถว Situation · 3 ขั้น ⭐ 1/2/3 ใช้แต้มร่วม Atlas · ขั้นละ +5% · `maSituSet`/`situRate` src/11) · v8.3.153 Horde เคยอยู่สำรับภารกิจเก่าที่ Story ไม่ใช้ (ย้ายแล้ว) |
+| การ์ดแบบกาชา เรทรายใบ (v8.3.155) | ทุกใบมีเรทของตัวเองในกองเดียว · **Combat** (`rollCombatSituation(d,w,true)`): การ์ดพิเศษ 4 ใบ `SITU_SPECIAL_RATE=10` (%) + การ์ดปกติ `CARD_RATE` common 1.5 / rare 1.25 / epic 1.2 / legend .8 / mythic .3 (รวม 60 → ทั้งกอง 100) · ตัวคูณเดิม: ธีมด่าน ×2 · C1 Epic+ ×0.5 · Lucky week · ไม่ซ้ำ 6 ใบล่าสุด · `situSpecialRoll` เลิกใช้ · **ภารกิจรอง** (`sideRollDeck`): สุ่มทั้ง 2 ช่องจากใบที่ปลดล็อก (home ≤ ด่าน · `only` = เฉพาะด่านของมัน) น้ำหนัก `SIDE_RATE=1` × ใบประจำด่าน `SIDE_HOME_MUL=2` · ไม่ซ้ำในด่าน · **Atlas**: อัปรายใบ `maCardSet('sp:'/'sit:'/'side:'+id)` 3 ขั้น ⭐1/2/3 = `CARD_RANK_MUL` ×1.5/×2/×3 · ขั้น situ เดิมย้ายเข้า `matlas.card` อัตโนมัติ · % โชว์เฉพาะหน้า Atlas (`maCardInfo`) · Delve ยังใช้ `delveSitPick` เดิม |
 | เส้นเลเวลในด่าน (v8.3.154) | `storyXpNext` = (12+6(L−1)) × (1 + `XP_LATE_GROW`=0.04 × max(0, L − `XP_LATE_FROM`=5)) · Lv5 36 · Lv10 79 · Lv20 202 · Lv30 372 (เดิม +2%/เลเวลหลัง Lv10) · เจ้าของ: อิงเลเวล ไม่อิงด่าน |
 | v8.3.114 | แก้โต๊ะคุณยายค้าง (`gpCard` ข้ามป้ายที่ถูกลบ · พื้นการ์ดอยู่ใต้ชื่อ/ราคา) · `RANK_REWARDS` Rank 1–10 (Rank 5+ 3 ตัวเลือก · 26 รางวัล · `supportCdMul` ใหม่) · `powerExtras()` นับ Unique/Support/บอส/Dash/ความเร็ว/ฮีล/ชุบ · `POWER_SCALES_ENEMY=false` (`getPowerGuide` enemyHp/enemyDmg = 1) |
 | v8.3.115 | ตัวรองอยู่ช่วยสู้ 8 วิ (`SUPPORT_FIGHT=true, SUPPORT_FIGHT_POW=.4, SUPPORT_FIGHT_EVERY=.5, SUPPORT_FIGHT_R=420, SUPPORT_DPS_TAU=8` · `dpsNote`/`mainDps` วัดดาเมจตัวหลัก · `supportFightTick` เดินตามข้างตัว + ยิงลูกสีตามตัวช่วย · ดาเมจผ่าน `damage()` แบบค่าคงที่ `_supHitAmt`) · ต้นฉบับ VFX ใบ 110 ครบ 7 ชีตที่ `assets/incoming/support110/` รอผูกเข้าเกม |
