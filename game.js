@@ -76,7 +76,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.152';
+const GAME_VERSION = '8.3.153';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -343,6 +343,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.153',date:'2026-12-13',title:'Horde Rush card',items:['New mission card Horde Rush: from C1-3 a huge horde of weak monsters floods the screen — sweep them up (¼ EXP each)','Fixed monsters sometimes giving reduced EXP after a Herald gate or beehive']},
   {v:'8.3.152',date:'2026-12-13',title:'Side mission art on theme',items:['Hunger Rift side missions and Grandma’s Kitchen use new painted art: icons, Heart Seed board, gate bosses, Soul Keeper, cookie hunters, floors, plate and effects','Flavor motes, auras and enchant effects redrawn to match the candy world']},
   {v:'8.3.151',date:'2026-12-13',title:'Story monsters without extra caps',items:['Story uses the normal on-screen monster limit — no separate Story, shooter, mini-boss or boss caps','Swarm surges in every Story wave','Overtime and Herald gates no longer cut EXP']},
   {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},
@@ -10767,6 +10768,7 @@ const STAGE_TAGLINES=['Every hero starts with a fall.','What the nest spills, th
   for(const sh of MOTION_COMICS.s01.shots.slice(2,3))sh.lines=[0,2300]; MOTION_COMICS.s11.shots[0].powAt=500; })();
 const WAVE_OBJECTIVES = {
   survive:{emoji:'⏳',name:'Survive the Swarm',desc:'Survive until time runs out'},
+  horde:{emoji:'🌊',name:'Horde Rush',desc:'A huge horde floods in — sweep them up and survive until time runs out'},   /* v8.3.153 เจ้าของ: การ์ดฝูงกรูเต็มจอ (เล่นเป็น survive) */
   fill:{emoji:'🍬',name:'Fill the Meter',desc:'Defeat enemies to fill the meter'},
   hunt:{emoji:'🎯',name:'Hunt the Threat',desc:'Defeat the marked Elite — it blinks away when you get close and leaves a trap'},
   purge:{emoji:'🕯️',name:'Escort the Wisp',desc:'Guide the wisp to each cursed core — red raiders hunt the wisp, intercept them'},
@@ -10811,6 +10813,8 @@ const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,g
 const C1_LATER_LEAGUE=['hungersMouth','grandmasPot','grandmasGolem'];
 /* v8.2.6 เจ้าของ: สำรับภารกิจ — ด่านละ 1 ใบประจำด่าน + ที่เหลือจั่วจากสำรับกลาง (ไม่ซ้ำจนกว่าจะครบรอบ) · C1-1 รอบแรกล็อกแผนสอน · แจกไพ่ก่อนเริ่มด่าน */
 const FILL_TARGET_MAX=35;
+/* v8.3.153 เจ้าของ: Horde Rush = การ์ดสุ่มในสำรับตั้งแต่ C1-3 · ฝูงตัวเบา ~100 ตัว (ตีทีเดียวตาย ชนเบา ไม่ยิง) ทะลักเข้ามา 10 วิหลังเริ่มเวฟ · EXP ¼ · ยกเพดานบนจอชั่วคราว (+HORDE_N) · FPS ตกลดจำนวน 25%/ระดับ */
+const HORDE_FROM=2,HORDE_N=100,HORDE_XP=.25,HORDE_AT=10,HORDE_WARN=2,HORDE_BATCH=25,HORDE_STEP=1,HORDE_DMG=.5,HORDE_SCALE=.85;
 const MISSION_DECK=true,MISSION_DECK_BASE=['fill','survive','hunt','purge','capture'],MISSION_DECK_SKIP=['seasonCycle','seedRift'];
 /* v8.2.5 หน้า Missions: เรียงตามด่าน · ภารกิจทั่วไป · Delve */
 function missionStageTag(i){ return 'C'+(Math.floor(i/5)+1)+'-'+(i%5+1); }
@@ -10822,7 +10826,7 @@ function missionSeenMap(){ const d=(typeof Save!=='undefined'&&Save.data)||{},o=
   if(ss[0]>0){o.fill=1;o.survive=1;o.hunt=1;} if(ss[1]>0)o.purge=1; if(ss[2]>0)o.capture=1;   // ข้อมูลเก่าก่อน v8.2.5: แผนสอน C1-1..C1-3 รับประกันว่าเจอแล้ว
   return o; }   // v8.1.114 ไม่โผล่ใน Chapter 1 รอบแรก
 /* v8.1.116 เจ้าของ (รีวิวภารกิจ ข้อ 3): รางวัลประจำภารกิจ · แสดงในการ์ดเปิดภารกิจ/แท่นเริ่มก่อนเล่น · ได้เพิ่มตอนสำเร็จ (ช่วง 6+ / 11+ ได้เพิ่ม +1) */
-const MISSION_REWARDS={fill:['transmute',1],survive:['transmute',1],hunt:['gear',1],purge:['transmute',1],capture:['transmute',2],cleanAir:['transmute',1],defendNectar:['transmute',2],seasonCycle:['starsugar',1],breakRoots:['recipeink',1],seedRift:['transmute',3],shakeTrees:['transmute',2],mirrorPath:['recipeink',1],vaultAltar:['gear',1],lastLight:['transmute',2],ultimatum:['starsugar',1],frozenPantry:['transmute',3],hungersMouth:['starsugar',1],creepingRoots:['transmute',2],hungerHerald:['recipeink',1],grandmasPot:['recipeink',2],grandmasGolem:['gear',1],hungerSiege:['starsugar',1],hungerDomain:['starsugar',2]};
+const MISSION_REWARDS={fill:['transmute',1],survive:['transmute',1],horde:['transmute',1],hunt:['gear',1],purge:['transmute',1],capture:['transmute',2],cleanAir:['transmute',1],defendNectar:['transmute',2],seasonCycle:['starsugar',1],breakRoots:['recipeink',1],seedRift:['transmute',3],shakeTrees:['transmute',2],mirrorPath:['recipeink',1],vaultAltar:['gear',1],lastLight:['transmute',2],ultimatum:['starsugar',1],frozenPantry:['transmute',3],hungersMouth:['starsugar',1],creepingRoots:['transmute',2],hungerHerald:['recipeink',1],grandmasPot:['recipeink',2],grandmasGolem:['gear',1],hungerSiege:['starsugar',1],hungerDomain:['starsugar',2]};
 /* v8.2.27 ความยากของภารกิจไว้เรียงเวฟ ง่าย→ยาก (1 ทั่วไป · 2 ภารกิจประจำด่าน · 3 ภารกิจใหญ่) */
 /* v8.2.28 SCAMPER รอบ 2 */
 const A21_FAMS={"momo_shot":3,"momo_hit":2,"momo_ricochet":3,"momo_sniper":3,"momo_shotgun":3,"mint_needle":3,"mint_shard":3,"cocoa_firefist":3,"cocoa_finisher":3,"cocoa_rocket":3,"cocoa_titan":3,"taro_arc":3,"taro_spark":3,"sesame_flare":3,"lime_arrow":3,"pomelo_punch":3,"bloodorange_spell":3,"hit_mochi":4,"hit_armor":4,"hit_ice":4,"hit_plant":4,"hit_crystal":4,"critical":4};   /* v8.2.85 เสียงโจมตี/ตีโดนแบบสุ่ม (A21) */
@@ -10854,7 +10858,7 @@ function maPick(type,tier,choice){ const m=maData(),a=(m.nodes[type]=(m.nodes[ty
 function maReset(){ const m=maData(); m.nodes={}; }
 function maToggleFocus(type){ const m=maData(),i=m.focus.indexOf(type); if(i>=0){ m.focus.splice(i,1); return true; } if(m.focus.length>=maFocusSlots())return false; m.focus.push(type); return true; }
 const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
-const MISSION_TIER={survive:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
+const MISSION_TIER={survive:1,horde:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
 const LEAGUE_MISSIONS=['frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.85 League phase 6 (Metamorph → Grandma’s Golem): ชิ้นรสจาก Elite · แต่ละชิ้นให้สกิลโกเลม */
 const KITCHEN_FLAVORS=[
@@ -18778,6 +18782,7 @@ class Game extends Phaser.Scene {
     return this.storyTimedSwarm()?base+6:Math.max(8,Math.floor(base*(this.waveObjective&&this.waveObjective.type!=='survive'?.8:1)));
   }
   storyCanSpawn(objective=false,type=null){
+    if(this._hordeSpawn)return this.enemies.countActive(true)<(this.maxLive||100)+HORDE_N;   /* v8.3.153 ฝูงกรูยกเพดานชั่วคราว */
     if(!this.usesStoryBudget?.()||!this._storyBudget)return true;
     if(this._sigForce&&this.enemies.countActive(true)<(this.maxLive||100))return true;   /* v8.1.82 ภารกิจ League ต้องเกิดมอนได้ (ปาก/เส้นราก/รูปปั้น) */
     if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){ if(this.enemies.countActive(true)>=(this.maxLive||100))return false; return objective||['mini','miniWarning','boss','bossWarning'].includes(this.mode)||!this._storyBudget.done; }   /* v8.3.151 เจ้าของ: ไม่จำกัดมอนยิง · ไม่ลดเพดานช่วงล่า · ช่วงมินิ/บอสเติมได้ไม่จำกัดโควตา */
@@ -18847,6 +18852,19 @@ class Game extends Phaser.Scene {
     for(let i=0;i<n;i++){ const ang=base+i*step+Phaser.Math.FloatBetween(-jitter,jitter);
       this.spawnEnemy(Phaser.Utils.Array.GetRandom(types),ang,rad*Phaser.Math.FloatBetween(0.94,1.06)); }
   }
+  tickHorde(dt){
+    const o=this.waveObjective; if(!o||!o.horde||o.done||this.mode!=='wave'||this.state!=='play')return;
+    const H=o._horde||(o._horde={t:0,left:0,warned:false,acc:0}); H.t+=dt;
+    if(!H.warned&&H.t>=HORDE_AT){ H.warned=true; H.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); H.acc=HORDE_WARN;
+      this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); }
+    if(H.left>0){ H.acc-=dt; if(H.acc<=0){ H.acc=HORDE_STEP; const n=Math.min(H.left,HORDE_BATCH); H.left-=n; this.spawnHordeBatch(n); } }
+  }
+  spawnHordeBatch(n){
+    const base=Math.random()*Math.PI*2; this._hordeSpawn=true;
+    try{ for(let i=0;i<n;i++){ const e=this.spawnEnemy(Math.random()<.7?'basic':'fast',base+i*Math.PI*2/n+(Math.random()-.5)*.3); if(!e)continue;
+      e._horde=true; e.hp=e.maxhp=1; e.dmg=Math.max(1,Math.round((e.dmg||5)*HORDE_DMG)); e.shooter=false; e._xpMul=HORDE_XP; e.baseScale=(e.baseScale||e.scaleX||1)*HORDE_SCALE; e.setScale?.(e.baseScale); } }
+    finally{ this._hordeSpawn=false; }
+  }
   spawnSwarm(){
     if(this.usesStoryBudget?.()){
       if(!this.storyTimedSwarm()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return;   /* v8.3.151 เจ้าของ: Swarm ทุกเวฟ */
@@ -18906,10 +18924,12 @@ class Game extends Phaser.Scene {
     if(!(p&&p.forceType)&&!dealT&&!planned&&type==='hunt'&&this._huntUsed){ const st0=STAGES[this.stageIndex]||{},alt=(Array.isArray(st0.objectives)&&st0.objectives.length?st0.objectives:['survive','purge','capture']).filter(t=>t!=='hunt'); if(alt.length)type=alt[Math.floor(Math.random()*alt.length)]; }   /* v8.1.76 เจ้าของ: Hunt ไม่เกินด่านละครั้ง */
     if(type==='hunt'&&!(p&&p.forceType))this._huntUsed=true;
     const _first=!(p&&p.forceType)&&!planned&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._replayMeter&&type!=='survive'&&typeof Save!=='undefined'&&!!Save.data&&!(Save.data.missionLog||{})[type];   /* v8.2.28 เจอครั้งแรก */
-    this.logMission?.(type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
+    const horde=type==='horde'; if(horde)type='survive';   /* v8.3.153 Horde Rush เล่นเป็นเวฟเอาชีวิตรอด + ฝูงกรู (tickHorde) */
+    this.logMission?.(horde?'horde':type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
     const def=WAVE_OBJECTIVES[type]||WAVE_OBJECTIVES.survive,color=CH1_OBJECTIVE_COLORS[this.stageIndex]||STAGES[this.stageIndex].tint||0xffd166;
     const _pk=planned?Object.keys(CH1_EARLY_WAVE_PLAN[this.stageIndex]).map(Number):[],lesson=planned?((_pk.indexOf(w)+1)+'/'+_pk.length):null;
     Sfx.orderCue?.('wave_start',.35,.6);const o=this.waveObjective={type,emoji:def.emoji,name:def.name,desc:def.desc,lesson,color,progress:0,target:0,done:false,_first,_teleT:this.elapsed||0,_teleW:w,_teleStage:this.stageIndex,_teleTutorial:!!this._inTutorial,_teleType:type,_teleSrc:this.recipeMode?(this._amapNode?'delve':'recipe'):this.riftMode?'rift':'story'};
+    if(horde){ const hd=WAVE_OBJECTIVES.horde; Object.assign(o,{horde:true,emoji:hd.emoji,name:hd.name,desc:hd.desc,_teleType:'horde'}); }
     if(type==='survive')o.target=Math.max(1,p.dur||48);
     else if(type==='fill')o.target=Math.min(FILL_TARGET_MAX,this.usesStoryBudget?.()?this._storyBudget.quota:30+this.stageIndex*10);   /* v8.2.14 เจ้าของ: Fill ขั้นแรกไม่เกิน 35 ตัว (เดิมเท่าโควตาเวฟ 50–80) */
     else if(type==='hunt'){
@@ -19986,7 +20006,7 @@ class Game extends Phaser.Scene {
   /* v8.2.6 สำรับภารกิจ: ใบที่จั่วได้ = ภารกิจทั่วไป 5 + ภารกิจประจำด่านอื่นที่ปลดแล้ว (เคยเจอ / ผ่านด่านบ้านแล้ว) · ไม่ซ้ำจนกว่าใช้ครบรอบ · ใบที่ยังไม่เคยเจอมาก่อน */
   missionDeckPool(){ const d=(typeof Save!=='undefined'&&Save.data)||{},sn=d.seenMissions||{},ss=d.stageStars||{},sm=d.stageMastery||{},idx=this.stageIndex||0,lead=(STAGES[idx]||{}).lead,ch1First=idx<=4&&!sm[idx]&&!(typeof storyCleared==='function'&&storyCleared()>=5);
     const sig=Object.keys(MISSION_HOME).filter(t=>WAVE_OBJECTIVES[t]&&!MISSION_DECK_SKIP.includes(t)&&MISSION_HOME[t]!==idx&&(sn[t]||ss[MISSION_HOME[t]]>0||sm[MISSION_HOME[t]])&&(t!=='grandmasPot'||sm[3])&&!(ch1First&&C1_LATER_LEAGUE.includes(t)));
-    return MISSION_DECK_BASE.concat(sig).filter(t=>t!==lead); }
+    return MISSION_DECK_BASE.concat(sig,typeof HORDE_FROM!=='undefined'&&idx>=HORDE_FROM?['horde']:[]).filter(t=>t!==lead); }
   missionDeckDraw(n,exclude){ const d=(typeof Save!=='undefined'&&Save.data)||{},D=d.missionDeck=d.missionDeck&&Array.isArray(d.missionDeck.used)?d.missionDeck:{used:[],recent:[]},log=Object.assign({},d.seenMissions||{},d.missionLog||{}),ex=new Set(exclude||[]),out=[],elig=this.missionDeckPool();
     for(let i=0;i<n;i++){ let cand=elig.filter(t=>!ex.has(t)&&!D.used.includes(t));
       if(!cand.length){ D.used=[]; cand=elig.filter(t=>!ex.has(t)); const fresh=cand.filter(t=>!(D.recent||[]).includes(t)); if(fresh.length)cand=fresh; }
@@ -22374,7 +22394,7 @@ class Game extends Phaser.Scene {
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
       if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */
       if(this._waveTimed&&!this._hurrySaid&&this.waveTimer>0&&this.waveTimer<=10&&this.waveObjective&&!this.waveObjective.done){ this._hurrySaid=true; this.rubyVoiceReact?.('hurry'); }   // v8.2.24 A16
-      if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);
+      if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.tickHorde?.(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);
       if(this.mode!=='wave')return;
       this.tickThief?.(dt);   /* v8.3.86 👾 Invasion */
       if(this.recipeMode)this.tickRecipeHunger(dt);else if(this.checkEndgameCurse(this.bossRush?(this._rushPos||0)/Math.max(1,this._rushList.length):this.waveIndex/Math.max(1,STAGES[this.stageIndex].waves)))return;if(this.state!=='play')return;if(this._replayMeter)this.tickReplayProgress(dt);else this.tickStoryReplayEvent?.(dt); if(this.mode!=='wave')return;
@@ -25528,7 +25548,7 @@ class Game extends Phaser.Scene {
   /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
   resetEnemyRuntime(e){ if(!e)return; this.hhChargeRelease?.(e,true); e._hhBasic=false;
     e._hunter=e._hunterOwner=e._hcTag=e._kitchenOwner=null;e._hcBrute=false;e._soulBoss=false;e._ggPart=null;e._golem=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;
-    for(const k of ['_hhMi','_hhAu','_hhIc']){if(e[k]?.active)e[k].destroy();e[k]=null;}e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false; }
+    for(const k of ['_hhMi','_hhAu','_hhIc']){if(e[k]?.active)e[k].destroy();e[k]=null;}e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false;e._xpMul=null;e._horde=false; }   /* v8.3.153 บั๊ก: _xpMul (Herald ¼ · รังผึ้ง ½) ค้างใน sprite ที่ pool นำกลับมาใช้ */
   stopEnemyPresentation(e){
     this.stopBossInk?.(e);
     if(e._dashTel){ this.tweens?.killTweensOf?.(e._dashTel); if(e._dashTel.active)e._dashTel.destroy(); e._dashTel=null; }   /* v8.3.126 audit 1.5: wave clear / boss clear left the red dash line in the world */
@@ -25644,7 +25664,7 @@ class Game extends Phaser.Scene {
     return best; }
   spawnEnemy(type,angOverride,radOverride,chapterArrival=false){
     if(this.storyCanSpawn?.(false,type)===false)return null;
-    if(this.enemies&&this.enemies.countActive(true)>=(this.maxLive||100)+24)return null;   // v4.60: เพดานรวมกันมอนล้น (Colony Call/Mold Sac ของ C2-2 เคยสะสมถึง 209 ตัว) · ผู้เรียกทุกจุด guard null แล้ว
+    if(this.enemies&&this.enemies.countActive(true)>=(this.maxLive||100)+(this._hordeSpawn?HORDE_N:24))return null;   // v4.60: เพดานรวมกันมอนล้น (Colony Call/Mold Sac ของ C2-2 เคยสะสมถึง 209 ตัว) · ผู้เรียกทุกจุด guard null แล้ว
     const ang=angOverride!=null?angOverride:Math.random()*Math.PI*2;
     const [x,y]=radOverride!=null?(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*radOverride,this.player.y+Math.sin(ang)*radOverride):this.edgeSpawnPt(ang);
     let e=this.enemies.getFirstDead(false);

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.153',date:'2026-12-13',title:'Horde Rush card',items:['New mission card Horde Rush: from C1-3 a huge horde of weak monsters floods the screen — sweep them up (¼ EXP each)','Fixed monsters sometimes giving reduced EXP after a Herald gate or beehive']},
   {v:'8.3.152',date:'2026-12-13',title:'Side mission art on theme',items:['Hunger Rift side missions and Grandma’s Kitchen use new painted art: icons, Heart Seed board, gate bosses, Soul Keeper, cookie hunters, floors, plate and effects','Flavor motes, auras and enchant effects redrawn to match the candy world']},
   {v:'8.3.151',date:'2026-12-13',title:'Story monsters without extra caps',items:['Story uses the normal on-screen monster limit — no separate Story, shooter, mini-boss or boss caps','Swarm surges in every Story wave','Overtime and Herald gates no longer cut EXP']},
   {v:'8.3.150',date:'2026-12-13',title:'Endless monsters in Story waves',items:['Monsters keep coming for the whole wave instead of running out.']},

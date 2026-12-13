@@ -1348,6 +1348,7 @@
     return this.storyTimedSwarm()?base+6:Math.max(8,Math.floor(base*(this.waveObjective&&this.waveObjective.type!=='survive'?.8:1)));
   }
   storyCanSpawn(objective=false,type=null){
+    if(this._hordeSpawn)return this.enemies.countActive(true)<(this.maxLive||100)+HORDE_N;   /* v8.3.153 ฝูงกรูยกเพดานชั่วคราว */
     if(!this.usesStoryBudget?.()||!this._storyBudget)return true;
     if(this._sigForce&&this.enemies.countActive(true)<(this.maxLive||100))return true;   /* v8.1.82 ภารกิจ League ต้องเกิดมอนได้ (ปาก/เส้นราก/รูปปั้น) */
     if((typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF)){ if(this.enemies.countActive(true)>=(this.maxLive||100))return false; return objective||['mini','miniWarning','boss','bossWarning'].includes(this.mode)||!this._storyBudget.done; }   /* v8.3.151 เจ้าของ: ไม่จำกัดมอนยิง · ไม่ลดเพดานช่วงล่า · ช่วงมินิ/บอสเติมได้ไม่จำกัดโควตา */
@@ -1417,6 +1418,19 @@
     for(let i=0;i<n;i++){ const ang=base+i*step+Phaser.Math.FloatBetween(-jitter,jitter);
       this.spawnEnemy(Phaser.Utils.Array.GetRandom(types),ang,rad*Phaser.Math.FloatBetween(0.94,1.06)); }
   }
+  tickHorde(dt){
+    const o=this.waveObjective; if(!o||!o.horde||o.done||this.mode!=='wave'||this.state!=='play')return;
+    const H=o._horde||(o._horde={t:0,left:0,warned:false,acc:0}); H.t+=dt;
+    if(!H.warned&&H.t>=HORDE_AT){ H.warned=true; H.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); H.acc=HORDE_WARN;
+      this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); }
+    if(H.left>0){ H.acc-=dt; if(H.acc<=0){ H.acc=HORDE_STEP; const n=Math.min(H.left,HORDE_BATCH); H.left-=n; this.spawnHordeBatch(n); } }
+  }
+  spawnHordeBatch(n){
+    const base=Math.random()*Math.PI*2; this._hordeSpawn=true;
+    try{ for(let i=0;i<n;i++){ const e=this.spawnEnemy(Math.random()<.7?'basic':'fast',base+i*Math.PI*2/n+(Math.random()-.5)*.3); if(!e)continue;
+      e._horde=true; e.hp=e.maxhp=1; e.dmg=Math.max(1,Math.round((e.dmg||5)*HORDE_DMG)); e.shooter=false; e._xpMul=HORDE_XP; e.baseScale=(e.baseScale||e.scaleX||1)*HORDE_SCALE; e.setScale?.(e.baseScale); } }
+    finally{ this._hordeSpawn=false; }
+  }
   spawnSwarm(){
     if(this.usesStoryBudget?.()){
       if(!this.storyTimedSwarm()&&!(typeof STORY_LIVE_CAP_OFF!=='undefined'&&STORY_LIVE_CAP_OFF))return;   /* v8.3.151 เจ้าของ: Swarm ทุกเวฟ */
@@ -1476,10 +1490,12 @@
     if(!(p&&p.forceType)&&!dealT&&!planned&&type==='hunt'&&this._huntUsed){ const st0=STAGES[this.stageIndex]||{},alt=(Array.isArray(st0.objectives)&&st0.objectives.length?st0.objectives:['survive','purge','capture']).filter(t=>t!=='hunt'); if(alt.length)type=alt[Math.floor(Math.random()*alt.length)]; }   /* v8.1.76 เจ้าของ: Hunt ไม่เกินด่านละครั้ง */
     if(type==='hunt'&&!(p&&p.forceType))this._huntUsed=true;
     const _first=!(p&&p.forceType)&&!planned&&!this._inTutorial&&!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._replayMeter&&type!=='survive'&&typeof Save!=='undefined'&&!!Save.data&&!(Save.data.missionLog||{})[type];   /* v8.2.28 เจอครั้งแรก */
-    this.logMission?.(type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
+    const horde=type==='horde'; if(horde)type='survive';   /* v8.3.153 Horde Rush เล่นเป็นเวฟเอาชีวิตรอด + ฝูงกรู (tickHorde) */
+    this.logMission?.(horde?'horde':type);   /* v8.2.5 เจ้าของ: หน้า Missions ใน Recipe Book — จำทุกภารกิจที่เคยเจอ (ทุกโหมด) */
     const def=WAVE_OBJECTIVES[type]||WAVE_OBJECTIVES.survive,color=CH1_OBJECTIVE_COLORS[this.stageIndex]||STAGES[this.stageIndex].tint||0xffd166;
     const _pk=planned?Object.keys(CH1_EARLY_WAVE_PLAN[this.stageIndex]).map(Number):[],lesson=planned?((_pk.indexOf(w)+1)+'/'+_pk.length):null;
     Sfx.orderCue?.('wave_start',.35,.6);const o=this.waveObjective={type,emoji:def.emoji,name:def.name,desc:def.desc,lesson,color,progress:0,target:0,done:false,_first,_teleT:this.elapsed||0,_teleW:w,_teleStage:this.stageIndex,_teleTutorial:!!this._inTutorial,_teleType:type,_teleSrc:this.recipeMode?(this._amapNode?'delve':'recipe'):this.riftMode?'rift':'story'};
+    if(horde){ const hd=WAVE_OBJECTIVES.horde; Object.assign(o,{horde:true,emoji:hd.emoji,name:hd.name,desc:hd.desc,_teleType:'horde'}); }
     if(type==='survive')o.target=Math.max(1,p.dur||48);
     else if(type==='fill')o.target=Math.min(FILL_TARGET_MAX,this.usesStoryBudget?.()?this._storyBudget.quota:30+this.stageIndex*10);   /* v8.2.14 เจ้าของ: Fill ขั้นแรกไม่เกิน 35 ตัว (เดิมเท่าโควตาเวฟ 50–80) */
     else if(type==='hunt'){
