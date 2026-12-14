@@ -1,3 +1,5 @@
+  storyLootRun(){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&!this._inTutorial&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&(this.stageIndex|0)<15; }   /* v8.3.160 Story ใช้สูตรเกรดเดิม */
+  storyLegendTake(){ const cap=typeof STORY_LEGEND_CAP!=='undefined'?STORY_LEGEND_CAP:1; if((this._legendN|0)>=cap)return false; this._legendN=(this._legendN|0)+1; return true; }   /* Legend ไม่เกิน 1 ชิ้นต่อด่าน */
   storyHard(){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&(this.stageDiff|0)>=3&&!this._inTutorial&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&(this.stageIndex|0)<15; }   /* v8.3.156 เจ้าของ: ระดับยาก */
   hardMobAffix(e){ if(!e||!e.active||e.isElite||e.isBoss||e.isMini||e.isDummy||e._afx||this._hordeSpawn||!this.storyHard()||!(Math.random()<HARD_MOB_AFX))return null; const L=this._afxList||[]; if(L.filter(it=>it.lite).length>=HARD_MOB_AFX_MAX)return null;
     const pool=ELITE_AFFIXES.filter(a=>!HARD_MOB_AFX_SKIP.includes(a.id)); this.eliteAffixApply(e,[pool[Math.floor(Math.random()*pool.length)].id],true); return e._afx; }   /* v8.3.156 มอนทั่วไป 15% ได้ม็อด 1 อย่าง · วงสีอย่างเดียว ไม่มีป้ายชื่อ/เสียง */
@@ -283,6 +285,7 @@
     if(this._fItem||(this._fItemAt!=null&&now-this._fItemAt<D.gap))return null; if(Math.random()>=(src==='elite'?D.elite:D.crate))return null; return this.fieldItemDrop(x,y,pool[Math.floor(Math.random()*pool.length)]); }
   fieldItemDrop(x,y,def){ const g=this.camWorld(this.add.circle(x,y,20,def.c,.3).setStrokeStyle(3,0xffffff,.95).setDepth(Math.max(y+2,80000))),ik='ic_fi_'+def.k,t=this.camWorld(this.realTex?.(ik)?this.add.image(x,y,ik).setDisplaySize(40,40).setDepth(Math.max(y+3,80001)):this.add.text(x,y,def.em,{fontSize:'24px'}).setOrigin(.5).setDepth(Math.max(y+3,80001)));   /* v8.3.135 ใบ 108 ไอคอนของตก · ไม่มีภาพ = emoji */
     this.tweens?.add?.({targets:[g,t],y:'-=8',duration:560,yoyo:true,repeat:-1,ease:'Sine.inOut'}); this._fItem={def,x,y,g,t}; this._fItemAt=this.elapsed||0; return this._fItem; }
+  fieldItemGift(x,y){ if(this._inTutorial||!this.add?.circle||!this.player||typeof FIELD_ITEMS==='undefined'||this._fItem)return null; const def=FIELD_ITEMS[Math.floor(Math.random()*FIELD_ITEMS.length)]; return this.fieldItemDrop?.(x+50,y+20,def); }   /* v8.3.160 ของรางวัล (วงล้อ/มินิบอส) ได้ไอเทมสนามทุก Chapter */
   fieldItemClear(){ const F=this._fItem; if(F){ this.tweens?.killTweensOf?.([F.g,F.t]); F.g?.destroy?.(); F.t?.destroy?.(); } this._fItem=null; this._fItemAt=null; this._fTornado?.o?.destroy?.(); this._fTornado=null; }
   fieldItemTick(dt){ const F=this._fItem,P=this.player; if(!P)return;
     if(F&&this.dist(P.x,P.y,F.x,F.y)<46){ this._fItem=null; this.tweens?.killTweensOf?.([F.g,F.t]); F.g?.destroy?.(); F.t?.destroy?.(); this.fieldItemUse(F.def,F.x,F.y); }
@@ -312,7 +315,7 @@
   spawnLoot(x,y,boost=0){ let g=this.loots.getFirstDead(false);
     const box='gift';   // ไอเทมปิดกล่องจนจบด่าน ใช้ภาพกล่องของขวัญจริง
     if(!g) g=this.loots.create(x,y,box); else { g.setActive(true).setVisible(true); g.body.enable=true; g.setPosition(x,y); } if(g){ g._mag=false; g._holdUntil=0; g._vac=false; }
-    if(!g)return;g.setTexture(box);g.dropType='gear';g.curKey=null;g.lootTier=rollFieldGearTier(this.stageIndex,this.stageDiff||1,boost+(this.endgameDropActive()?1:0)+(Math.random()<(this.rpAdd?.('lootUp')||0)?1:0));if(this._lootMinRare&&g.lootTier==='common')g.lootTier='rare';const rarity=FIELD_DROP_TABLE[g.lootTier]||FIELD_DROP_TABLE.common;
+    if(!g)return;g.setTexture(box);g.dropType='gear';g.curKey=null;{ const sr=this.storyLootRun?.(); g.lootTier=rollFieldGearTier(this.stageIndex,sr?1:(this.stageDiff||1),boost+(this.endgameDropActive()?1:0)+(Math.random()<(this.rpAdd?.('lootUp')||0)?1:0),sr&&this.storyHard?.()&&typeof STORY_HARD_LEGEND!=='undefined'?STORY_HARD_LEGEND:0); if(sr&&g.lootTier==='legend')g.lootTier=this.storyLegendTake?.()?'legend':'epic'; }if(this._lootMinRare&&g.lootTier==='common')g.lootTier='rare';const rarity=FIELD_DROP_TABLE[g.lootTier]||FIELD_DROP_TABLE.common;
     g.forgeExtra=Math.random()<forgeLootValue(this,119);g.body.setAllowGravity(false);g.clearTint();g.setAlpha(1);this.camWorld(g);this.showPickupCue(g,rarity.color,1.4);this.spawnDropBeam(g,rarity.color); if(this.iso)g.setDepth(Math.max(80000,g.y));
     this._msnCollect?.push(g); this.lootPopIn?.(g,y); return g; }
   // 🧪 Currency ดรอปเป็นชิ้นในสนาม (เก็บ = สะสมเข้า _runCurrency + Save · โชว์ในสรุปด่าน)
@@ -397,6 +400,7 @@
   miniPrizePool(tier){
     const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr*WHEEL_SUGAR_MUL);
     const P=this.player,buff=(k,undoApply)=>this.wheelBuff(k,WHEEL_BUFF_SEC,undoApply);
+    const NW=typeof WHEEL_NEW_W!=='undefined'?WHEEL_NEW_W:4,FN=typeof WHEEL_FRAG_N!=='undefined'?WHEEL_FRAG_N:5,XF=typeof WHEEL_EXP_FRAC!=='undefined'?WHEEL_EXP_FRAC:.5;
     return [
       /* v8.3.91 เจ้าของ: บัพ 30 วิ */
       {id:'wRush',artKey:'prize_levelup',emoji:'⚔️',name:'Sugar Rush · +25% DMG 30s',w:WHEEL_BUFF_W,color:0xff6fa8,give:()=>buff('rush',()=>{ P.dmgMul=(P.dmgMul||1)+WHEEL_RUSH_DMG; P._tmpDmg=(P._tmpDmg||0)+WHEEL_RUSH_DMG; return ()=>{ P.dmgMul-=WHEEL_RUSH_DMG; P._tmpDmg=(P._tmpDmg||0)-WHEEL_RUSH_DMG; }; })},
@@ -416,6 +420,11 @@
       {id:'card',artKey:'prize_levelup',emoji:'⭐',name:'Bonus Level-up',w:5,color:0x8ff0b0,give:()=>{this.pendingLvl=(this.pendingLvl||0)+1;this._prizeLevelUp=true;}},
       {id:'thread',artKey:'prize_thread',name:'Weave Thread +'+(tier==='gold'?5:3),w:5,color:0xcaa4ff,give:()=>{Save.data.threads=Save.threads()+(tier==='gold'?5:3);Save.save();this.showBanner('Weave Thread gained','Use it in Flavor Weave Temple',1400);}},
       {id:'recharge',artKey:'prize_recharge',name:'Unique ready + Heal 15%',w:4,color:0x8fe3df,give:()=>{this.uniqueCd=0;const p=this.player,a=Math.round(p.maxhp*0.15);p.hp=Math.min(p.maxhp,p.hp+a);this.popHeal(p.x,p.y,a);this.showBanner('Unique ready','Your Unique skill can be used again',1400);}},
+      /* v8.3.160 เจ้าของ: ช่องใหม่ Gear · ไอเทมสนาม · เศษ Hunger Rift · EXP ก้อนใหญ่ */
+      {id:'wGear',artKey:this.realTex?.('gift')?'gift':'prize_currency',emoji:'🎁',name:'Gear box',w:NW,color:0xffc85a,give:()=>{ this._lootMinRare=tier!=='bronze'; try{ const g=this.spawnLoot?.(P.x+42,P.y-20,tier==='gold'?2:1); if(g)this.lootHold?.(g,1800); }finally{ this._lootMinRare=false; } }},
+      {id:'wField',artKey:this.realTex?.('ic_fi_dango')?'ic_fi_dango':'prize_levelup',emoji:'🍡',name:'Field item',w:this._fItem?0:NW,color:0xff9ec4,give:()=>{ if(!this.fieldItemGift?.(P.x,P.y))this.addRunSugar(S(25)); }},
+      {id:'wFrag',artKey:this.realTex?.('hm_splinter')?'hm_splinter':'prize_currency',emoji:'🔮',name:'Rift fragments +'+FN,w:NW,color:0xb36bff,give:()=>{ this.hmSplinters?.(FN); this.floatText?.(P.x,P.y-50,'🔮 +'+FN+' Rift fragments',0xd9c2ff); }},
+      {id:'wExp',artKey:'prize_levelup',emoji:'✨',name:'Big EXP orb',w:NW,color:0x8ff0b0,give:()=>{ const x2=Math.max(6,Math.round((typeof storyXpNext==='function'?storyXpNext(this.level||1):30)*XF)); this.dropOrb?.(P.x+30,P.y-30,x2); }},
       {id:'jackpot',artKey:'prize_jackpot',emoji:'🌟',name:'JACKPOT!',w:tier==='gold'?3:tier==='silver'?1.5:0.7,color:0xffd166,jackpot:true,give:()=>{this.addRunSugar(S(150));this.grantCurrencyReward(3,this.currencyTierFor(),'JACKPOT');const p=this.player;p.hp=p.maxhp;}},
     ];
   }

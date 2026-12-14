@@ -10,8 +10,8 @@ const cfg=s.match(/const SUPPORT_BOT=true,[^\n]*\n/)[0]+s.match(/const SUPPORT_B
 const K=vm.runInNewContext('const SUPPORT_FIGHT_POW=.4,SUPPORT_FIGHT_EVERY=.5;'+cfg+'class K{'+['supportBotTick','supportBotTarget','supportBotAnim','mainDps'].map(method).join('\n')+'};K',{Math,Infinity});
 { const k=new K(),calls=[]; Object.assign(k,{elapsed:0,state:'play',player:{x:0,y:0},enemies:{children:{iterate(){}}},_dpsW:0,_dpsT:0}); k.supportBotAnim=(F,mv)=>calls.push(mv);
   const sp={x:-70,y:0,setDepth(){},setFlipX(){}},F={sp,id:'mint',side:-1,until:10,cd:1};
-  k.supportBotTick(F,.033); for(let i=1;i<=6;i++){ k.player.x=i*6; k.supportBotTick(F,.033); }   // hero walks slowly → bot catches up in small hops, anim keeps playing between hops
-  assert(calls.slice(1).some(Boolean),'walking while following the hero'); for(let i=0;i<10;i++)k.supportBotTick(F,.033); assert.equal(calls[calls.length-1],false,'idle when still'); }
+  k.supportBotTick(F,.033); for(let i=1;i<=12;i++){ k.player.x=i*12; k.supportBotTick(F,.033); }   // v8.3.160 bot ignores tiny moves (40px dead zone) · hero walks → bot catches up in small hops, anim keeps playing between hops
+  assert(calls.slice(1).some(Boolean),'walking while following the hero'); for(let i=0;i<60;i++)k.supportBotTick(F,.033); assert.equal(calls[calls.length-1],false,'idle when still'); }
 // 3. loading tips current and identical in index.html and game.js
 const T=JSON.parse(s.match(/const LOAD_TIPS=(\[[^\n]*\]);/)[1].replace(/'/g,'"')),H=JSON.parse(html.match(/TIPS:(\[[^\n]*?\]),/)[1].replace(/'/g,'"'));
 assert.deepEqual(H,T,'same tips'); assert(T.length>=12&&T.some(t=>/Support/.test(t))&&T.some(t=>/Delve/.test(t))&&!T.some(t=>/Temple|Higher difficulty/.test(t)),'current content');

@@ -5,7 +5,7 @@ const assert=require('assert'),fs=require('fs'),vm=require('vm');
 const src=fs.readFileSync(require('path').join(__dirname,'..','game.js'),'utf8');
 function method(n){const at=src.indexOf('  '+n+'('),tail=src.slice(at+1),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,n);return src.slice(at,at+1+next.index);}
 assert(src.includes("const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;"));
-assert(src.includes("const SIDE_ONE_PER_WAVE=true,SIDE_DEAL_N=3,SIDE_DEAL_N_FIRST=2,SIT_STORY_REPEAT=true;"));
+assert(src.includes("const FP_HUD_TAG=true,SIDE_ONE_PER_WAVE=true,SIDE_DEAL_N=3,SIDE_DEAL_N_FIRST=2,SIT_STORY_REPEAT=true;"));
 assert(/\{lv:2,name:'Hard',\s*emoji:'🟡',color:0xffd24d,hp:1\.75,dmg:1\.18, reward:1\.85\}/.test(src),'DIFFS values kept');
 // popup only for cleared stages
 let cleared=0;const A=vm.runInNewContext('(class{'+method('storyDiffAsk')+'\n})',{STORY_DIFF_ON:true,storyCleared:()=>cleared});const a=new A();a.state='menu';

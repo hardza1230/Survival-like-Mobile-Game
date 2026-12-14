@@ -546,7 +546,7 @@ class Game extends Phaser.Scene {
     this.dashTime=0.2; this._lastDashAt=this.elapsed||0;if(this.player.forgeMods){const r=forgeState(this);r.dashUntil=(this.elapsed||0)+1.5;r.dashPrimed=true;}
     if(this.character==='momo'){this._attackPoseTime=0;this._poseHold=0;this._momoDashT=0;}
     this.player.setVelocity(d.x*560,d.y*560);if(coc){this.cocoaStartTrail();this.cocoaDashLeap(d);this.cocoaEvoDash?.();}   /* v8.2.78 เจ้าของ: Dash ไม่ลดคูลดาวน์ Phantom Rush อีก (เดิม v8.2.63 ลดได้เฉพาะ Dash ปกติ) */
-    this.player.iframe=Math.max(this.player.iframe,0.28);
+    { const now=this.elapsed||0,gap=typeof COCOA_DASH_IFRAME_GAP!=='undefined'?COCOA_DASH_IFRAME_GAP:1; if(!coc||now-(this._cocoaIfAt??-99)>=gap){ this.player.iframe=Math.max(this.player.iframe,0.28); if(coc)this._cocoaIfAt=now; } }   /* v8.3.160 เจ้าของ: Cocoa อมตะจาก Dash ได้ครั้งเดียวต่อ 1 วิ (กดรัวไม่อมตะตลอด) */
     Sfx.dash();
     this.flashBtn(this.dashBtn);
     this.player.setTint(0xfff6bd);

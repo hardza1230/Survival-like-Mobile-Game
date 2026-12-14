@@ -31,6 +31,8 @@ const CINE_TAP_MIN_MS=1200;
 /* v8.3.156 เจ้าของ 13 ธ.ค.: Story มี 3 ระดับอีกครั้ง (ใช้ DIFFS เดิม: กลาง HP ×1.75 ดาเมจ ×1.18 รางวัล ×1.85 · ยาก ×2.8/×1.38/×3.0) · ครั้งแรก = ง่าย ไม่มี popup · ด่านที่ผ่านแล้ว popup เลือกระดับก่อนเข้า
    ดาว: ง่าย 1★ · กลาง 2★ · ยาก 3★ (ได้ดาวระดับล่างด้วย · ดาวเดิมคงไว้) · ยาก: มอนทั่วไป 15% ได้ม็อด 1 อย่าง (ไม่ใส่ฝูง Horde/ลูกแตก · ป้ายวงสีไม่มีชื่อ · สูงสุดพร้อมกัน HARD_MOB_AFX_MAX) + Elite ได้ทุกตัว · บอส/มินิไม่ได้ */
 const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
+const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
+const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
 const ELITE_AFX_CHANCE={c3:.25,c4:.40,delve:.50},ELITE_AFX_DOUBLE_DEPTH=15,ELITE_AFX_XP=.5;
 const ELITE_AFX={swiftSpd:1.4,armorDr:.7,volatileR:110,volatileMs:800,volatileHp:.15,vampHeal:.15,splitN:2,frostR:120,frostSlow:.75,wardenEvery:6,wardenR:170,wardenShield:.2,toxicEvery:1,toxicLife:3,toxicR:38,toxicDmg:.35};
 const ELITE_AFFIXES=[
@@ -79,7 +81,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.159';
+const GAME_VERSION = '8.3.160';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -287,8 +289,8 @@ const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละค�
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7};
 const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes was tucked in your Heart Seed! Pick 1 of 3 fighting styles for this stage. Your next cards follow that style.'],relic:['🔮','Relic','A strong passive bonus that lasts the whole stage. You can hold a few.'],unique:['⭐','Unique Upgrade','You used your Unique 3 times — now you can power it up.'],mod:['🧩','Modifier','Adds a new trick to your attack, like an explosion or chain hit.'],mutation:['⭐','Mutation','Change how your attack works. Pick 1, the other locks.'],evolution:['✨','Evolution','Your attack is maxed — evolve it into its final form!'],infusion:['🍯','Flavor Infusion','Give your attack a flavor: burn, freeze, poison or heal.'],trade:['⚖️','Trade-off','Big bonus with a cost. Read both sides before you take it.']};
 function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Path'?'path':k==='Relic'?'relic':(o.uniqueCard||k==='⭐ Unique'||k==='⭐ Unique Mutation')?'unique':k==='Modifier'?'mod':o.mutation?'mutation':o.evolution?'evolution':k==='Flavor Infusion'?'infusion':k==='Trade-off'?'trade':null; }
-function storyXpNext(level){const L=Math.max(1,level);return Math.round((12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-(typeof XP_LATE_FROM!=='undefined'?XP_LATE_FROM:10))));}   // v8.3.154 เจ้าของ: เลเวลสูงขึ้นยาก +4%/เลเวลหลัง Lv5 (Lv10 79 · Lv20 202 · Lv30 372)   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
-const XP_LATE_GROW=.04,XP_LATE_FROM=5;
+function storyXpNext(level,noMul){const L=Math.max(1,level);return Math.round((!noMul&&typeof XP_CARD_MUL!=='undefined'?XP_CARD_MUL:1)*(12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-(typeof XP_LATE_FROM!=='undefined'?XP_LATE_FROM:10))));}   // v8.3.154 เจ้าของ: เลเวลสูงขึ้นยาก +4%/เลเวลหลัง Lv5 (Lv10 79 · Lv20 202 · Lv30 372)   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
+const XP_LATE_GROW=.04,XP_LATE_FROM=5,XP_CARD_MUL=1.9;   /* v8.3.160 เจ้าของ: การ์ดเลเวลอัพน้อยลง ~30% (จบด่าน C1 ~10–15 ใบ แทน 14–21) */
 
 /* v8.3.54 เจ้าของ: ระบบตัวช่วย (Support) · ตัวนำ = ตัวที่เล่น + ตัวช่วย 1 ช่อง · เปิดหลังชนะ C1-2 · ท่าช่วยทุก 25 วิ แรง 40% ของ Unique · โบนัสติดตัว +5% ตามสไตล์ · เก่งขึ้นตามเลเวลฮีโร่ตัวช่วย */
 const SUPPORT_ON=true, SUPPORT_UNLOCK_STAGE=1, SUPPORT_CD=25, SUPPORT_POWER=.4, SUPPORT_PASSIVE=.05, SUPPORT_LV_STEP=.04;

@@ -110,7 +110,7 @@ for(const full of [false,true]){
   s.hmTick(.5,o,S);
   assert(S.R>initialRadius&&drawn.drawn&&drawn.tint[0]===0x381857&&drawn.points.length===64);
   for(let step=1;step<50;step++){
-    for(let i=0;i<4;i++)s.hmOnKill({x:0,y:0,isElite:true},o,S);
+    for(let i=0;i<4;i++)s.hmOnKill({x:0,y:0,isElite:true,_breach:true},o,S);   // v8.3.160 only breach foes count
     assert(S.life<=S.openLeft);
     s.hmTick(.5,o,S);
   }

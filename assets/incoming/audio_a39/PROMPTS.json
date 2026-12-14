@@ -1,0 +1,362 @@
+[
+ {
+  "key": "vo_yuzling_crew_hi",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Yuzling is here!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "IaFSpkm73Xs1VPMZMBlr",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_hi__t1.mp3",
+  "bytes": 25538,
+  "sha256": "d960b42ae8876e98561684dbcd8f0ec719976157252c886922c9e110418c74b4",
+  "stt": "Yusling is here.",
+  "sttWordMatch": 0.667
+ },
+ {
+  "key": "vo_yuzling_crew_hi",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Yuzling is here!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "UXS3eR87RSyQ0w2cLEBJ",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_hi__t2.mp3",
+  "bytes": 23030,
+  "sha256": "37473e98e65e56ff0f14f801cd0c33e4b27513980c56bcab45e406922d64baa0",
+  "stt": "Yusling is here.",
+  "sttWordMatch": 0.667
+ },
+ {
+  "key": "vo_yuzling_crew_hi",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Yuzling is here!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "BBh6UR9vU2Cyj9WLEnrA",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_hi__t3.mp3",
+  "bytes": 25538,
+  "sha256": "fdc38654fad63b07ac4f9668e0d221e9d9b3c8a3bd7d9ac7273d1540df43a9a8",
+  "stt": "Yuzling is here.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_yuzling_crew_cmd",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Chomp chomp chomp!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "h18NfHU8rucUooTqnBgz",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_cmd__t1.mp3",
+  "bytes": 25538,
+  "sha256": "c0d4fda79e8a3d0ad80d0b16820cb5b0e98130c4335abf7d515e07f81af50270",
+  "stt": "Chomp, chomp, chomp.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_yuzling_crew_sync",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Together with Yuzu!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "nKxEuDG17hOk9L73W3cD",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_sync__t1.mp3",
+  "bytes": 29300,
+  "sha256": "70b10344f12764dc5ca8a766956188f4fc26bc731250d9b8d337eabcf6a3cf55",
+  "stt": "Together with Yuzu.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_yuzling_crew_evo",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "parameters": {
+   "text": "Look, I got bigger!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "DP4ajWGnQpqVSgW57QuC",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_yuzling_crew_evo__t1.mp3",
+  "bytes": 30554,
+  "sha256": "d99db45bc328afb1e7374b6c6eeb2dea923bc8f29bab4a838426abb3e783c664",
+  "stt": "Look, I got bigger.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_pomelo_crew_hi",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "Xdp1qgIbW7GDkljieGvZ",
+  "parameters": {
+   "text": "Pomelo, on guard.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "aMqY1rFPTdGleroNEWaO",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_pomelo_crew_hi__t1.mp3",
+  "bytes": 30554,
+  "sha256": "2b0384dcd86250ef47f402c38bd741404b1b3c4b082d2e987d161def76e19b4a",
+  "stt": "Pomelo, on guard.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_pomelo_crew_cmd",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "Xdp1qgIbW7GDkljieGvZ",
+  "parameters": {
+   "text": "Pomelo smash!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "UZdYBWTy9pCvt5AGhFsg",
+   "character-cost": "3"
+  },
+  "file": "originals/vo_pomelo_crew_cmd__t1.mp3",
+  "bytes": 30554,
+  "sha256": "6302ca760035db76523cb2d8fd6edd768bc7ffa6eb827b39ae08de7d543a53bc",
+  "stt": "Pomelo smash.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_pomelo_crew_sync",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "Xdp1qgIbW7GDkljieGvZ",
+  "parameters": {
+   "text": "Shields up, little one.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "yMPo4p35CYVUx8aq8O0r",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_pomelo_crew_sync__t1.mp3",
+  "bytes": 31807,
+  "sha256": "6a7627c0ad3c296bc3623d5561b732b4a7a9747dff6fbc8c91d4793cf66e7c1e",
+  "stt": "Shields up, little one.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_pomelo_crew_evo",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "Xdp1qgIbW7GDkljieGvZ",
+  "parameters": {
+   "text": "Thicker peel. Stronger me.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "pHBlAqht9KQ4tkNijvuz",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_pomelo_crew_evo__t1.mp3",
+  "bytes": 48526,
+  "sha256": "175da41964b00048a7a5ae8307fb225b9c9e778e13e22f283a3965562c9c24cc",
+  "stt": "Thicker peel, stronger me.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_lime_crew_hi",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "spASFtgjKPOdUxaWIeY6",
+  "parameters": {
+   "text": "Lime, ready to shoot.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "3fHa5Y6SnhmkZoMBPNz2",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_lime_crew_hi__t1.mp3",
+  "bytes": 30554,
+  "sha256": "c723065da5ee838e846af72d8994b78b6fb52e6521bbc3baa0898cf3589380f3",
+  "stt": "Lime, ready to shoot.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_lime_crew_cmd",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "spASFtgjKPOdUxaWIeY6",
+  "parameters": {
+   "text": "Zest volley!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "j9gjVUJRNqQ404McxWLT",
+   "character-cost": "3"
+  },
+  "file": "originals/vo_lime_crew_cmd__t1.mp3",
+  "bytes": 21358,
+  "sha256": "f31deca19c9850d4f3e360540579b45dc36e3d2e6c716f2a43fcb19116d4a6b3",
+  "stt": "Zest volley.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_lime_crew_sync",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "spASFtgjKPOdUxaWIeY6",
+  "parameters": {
+   "text": "Aim... and fire!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "0eB20ww5NW65WF49U3Pf",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_lime_crew_sync__t1.mp3",
+  "bytes": 33061,
+  "sha256": "67016b06edacaecc808b31879d46264f8ca3b3f181be85aa75644d5867b6be2d",
+  "stt": "Aim and fire.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_lime_crew_evo",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "spASFtgjKPOdUxaWIeY6",
+  "parameters": {
+   "text": "Sharper eyes now.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "neMbIHmLtJGmS5pGTjVA",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_lime_crew_evo__t1.mp3",
+  "bytes": 25538,
+  "sha256": "0a2e32eebefbe9ada68e0b853c3463eb16530b553b2943daf142cd0af37861d3",
+  "stt": "Sharper eyes now.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_bloodorange_crew_hi",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "IuVtl3D6Kcte1EvSjvXq",
+  "parameters": {
+   "text": "Blood Orange is brewing.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "07g51GcPIi14DoeeeSJo",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_bloodorange_crew_hi__t1.mp3",
+  "bytes": 36823,
+  "sha256": "c977c946b97a99898d0b5892c5675f1b7e00cdb5e11886a66d94ef105d022a0e",
+  "stt": "Blood orange is brewing.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_bloodorange_crew_cmd",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "IuVtl3D6Kcte1EvSjvXq",
+  "parameters": {
+   "text": "Taste this spell!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "AlcBmTVxd1VOp9llI8Q3",
+   "character-cost": "4"
+  },
+  "file": "originals/vo_bloodorange_crew_cmd__t1.mp3",
+  "bytes": 28046,
+  "sha256": "4b0a31da239d68a6a57233f7f9e0f4f080aacf38308cc5cbbb8e23c36c69d452",
+  "stt": "Taste this spell.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_bloodorange_crew_sync",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "IuVtl3D6Kcte1EvSjvXq",
+  "parameters": {
+   "text": "Grand infusion!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "SzhBRYj8XVH0QSJro3um",
+   "character-cost": "3"
+  },
+  "file": "originals/vo_bloodorange_crew_sync__t1.mp3",
+  "bytes": 35569,
+  "sha256": "d80606f98f5cbf18bc188f989498c6b771207c701e09f844b8832f74baf6ae37",
+  "stt": "Grand infusion.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_bloodorange_crew_evo",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{voice}",
+  "voice_id": "IuVtl3D6Kcte1EvSjvXq",
+  "parameters": {
+   "text": "My magic grows.",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "vaDOISgpGV07N5GHIDIl",
+   "character-cost": "3"
+  },
+  "file": "originals/vo_bloodorange_crew_evo__t1.mp3",
+  "bytes": 35569,
+  "sha256": "6d8d0fa291728a4b161d10aa06bd6d36791261840084a669f840174dfc430473",
+  "stt": "My magic grows.",
+  "sttWordMatch": 1.0
+ }
+]

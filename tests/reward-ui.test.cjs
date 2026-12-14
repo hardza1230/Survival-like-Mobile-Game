@@ -39,7 +39,7 @@ console.log('Reward UI: two choices, no expiry, one-shot selection, HP caps, dam
 
 // Reward persistence and run effects for all new prize kinds, including low HP and full HP.
 for(const tier of ['bronze','silver','gold']){
- const s=scene(),pool=s.miniPrizePool(tier);assert.equal(pool.length,17,"v8.3.91: 10 + 4 buffs + 3 penalties");assert.equal(new Set(pool.map(p=>p.id)).size,17);assert(!pool.some(p=>p.id==='scroll'));assert(!pool.some(p=>p.id==='shovel'),'v8.3.19 no Shovel slot on the mini-boss wheel');
+ const s=scene(),pool=s.miniPrizePool(tier);assert.equal(pool.length,21,"v8.3.160: 10 + 4 buffs + 3 penalties + 4 new prizes");assert.equal(new Set(pool.map(p=>p.id)).size,21);assert(["wGear","wField","wFrag","wExp"].every(id=>pool.some(p=>p.id===id)),"v8.3.160 new wheel prizes");assert(!pool.some(p=>p.id==='scroll'));assert(!pool.some(p=>p.id==='shovel'),'v8.3.19 no Shovel slot on the mini-boss wheel');
  const before=Save.threads();pool.find(p=>p.id==='thread').give();assert.equal(Save.threads()-before,tier==='gold'?5:3);
  
  s.uniqueCd=10;s.player.hp=190;pool.find(p=>p.id==='recharge').give();assert.equal(s.uniqueCd,0);assert.equal(s.player.hp,200);

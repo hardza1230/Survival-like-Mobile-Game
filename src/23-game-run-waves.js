@@ -121,7 +121,7 @@
     this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
-    this._runBoxes=[]; this._runCurrency={}; this._gpKilled=[]; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
+    this._runBoxes=[]; this._legendN=0; this._runCurrency={}; this._gpKilled=[]; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
     if(typeof Save!=='undefined')Save._threadMul=1;this.eliteAffixClear?.();this._bossZoom=1;this._uqZoom=1;this._uqNudgeAt=null;this._uqPunchAt=null;this.applyMainZoom();
     this.bossUI.forEach(o=>o.setVisible(false));
     // 🎓 Training Ground — พื้นที่เปล่าสำหรับสอนเล่น (ไม่มี props / ไม่มีเวฟ / พื้นหลังโล่ง) coach คุมการสปอนเอง
@@ -2146,7 +2146,7 @@
     let sprite=H._mouth;
     if(!sprite?.active)H._mouth=sprite=this.feedbackSprite('hc_new_mouth',H.x,H.y,width,width,-99291);
     if(!sprite)return false;
-    sprite.setFrame(frame).setDisplaySize(width,width).setAlpha(H.looted?.34:H.open?.9+.09*Math.sin(t*4):next?.74:.27);
+    sprite.setFrame(frame).setDisplaySize(width,width).setAlpha(H.looted?.3:H.open?.8+.08*Math.sin(t*4):next?.62:.24);
     return true;
   }
   drawHungerCrack(c){ const g=c.g,h=c.hole; if(!g?.active)return; const t=(this.time?.now||0)/1000,J=c.jag,head=c.head,run=c.st==='run'; g.clear();
@@ -2165,7 +2165,7 @@
     if(c.st!=='final'){ const T=c.tip,pr=1+.22*Math.sin(t*(run?18:7)); g.fillStyle(0xbd7dff,run?.19:.13).fillCircle(T.x,T.y,(run?28:24)*pr);
       g.fillStyle(0xffd6ff,.91).fillCircle(T.x,T.y,(run?6:4)*pr);
       if(!run)g.lineStyle(1.5,0xcb8dff,.4).strokeCircle(T.x,T.y,17*pr); }
-    if(h?.active){ h.clear(); c.holes.forEach((H,i)=>{ const big=i===c.holes.length-1,s=big?1.4:1,nextOne=i===c.hi&&c.st!=='final'; if(this.hungerCrackMouth?.(H,nextOne,t))return; if(H.open){ h.fillStyle(0x07020c,.9).fillEllipse(H.x,H.y,84*s,42*s); h.lineStyle(4,0xb06bff,.7+.2*Math.sin(t*5+i)).strokeEllipse(H.x,H.y,92*s,48*s); h.fillStyle(0x7a2ad0,.35+.15*Math.sin(t*4+i)).fillEllipse(H.x,H.y,46*s,20*s); }
+    if(h?.active){ h.clear(); c.holes.forEach((H,i)=>{ const big=i===c.holes.length-1,s=big?1.4:1,nextOne=i===c.hi&&c.st!=='final'; if(typeof HC_SOFT_EDGE!=='undefined'&&HC_SOFT_EDGE){ const k=H.open?1:.6; for(let r=0;r<4;r++)h.fillStyle(0x12061c,(.07+.02*r)*k).fillEllipse(H.x,H.y+4,(120-r*16)*s,(60-r*8)*s); }   /* v8.3.160 เจ้าของ: หลุมกลืนกับพื้น = เงานุ่มไล่ระดับรอบปาก */ if(this.hungerCrackMouth?.(H,nextOne,t))return; if(H.open){ h.fillStyle(0x07020c,.9).fillEllipse(H.x,H.y,84*s,42*s); h.lineStyle(4,0xb06bff,.7+.2*Math.sin(t*5+i)).strokeEllipse(H.x,H.y,92*s,48*s); h.fillStyle(0x7a2ad0,.35+.15*Math.sin(t*4+i)).fillEllipse(H.x,H.y,46*s,20*s); }
       else { h.fillStyle(0x07020c,.25+(nextOne?.2:0)).fillEllipse(H.x,H.y,64*s,32*s); h.lineStyle(2,0xb06bff,(nextOne?.45:.2)+.1*Math.sin(t*5)).strokeEllipse(H.x,H.y,70*s,36*s); } }); } }
   hungerCrackDone(c){ this.crackCleared?.(); Sfx.eventLoopStop?.('event_capture_charge'); if(!this.a23Cue?.('event_hunger_crack_complete',.4,1))Sfx.rewardCue?.('sfx_event_capture_complete',.65); const E=c.holes[c.holes.length-1]||c.end;
     this.screenFlash?.(0xd9a8ff,.85,520); this.screenShake?.(460,.014); this.hitStop?.(70); this.captureFinishSweep?.(E.x,E.y,200);

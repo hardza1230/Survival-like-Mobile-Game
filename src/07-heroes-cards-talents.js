@@ -217,15 +217,16 @@ const SES_RUNE_RECIPES={
  mbb:{name:'Mistwalk Aegis',emoji:'◈',color:0x51baff,cd:18,frame:11,life:2.6,role:'Survival'},
  pmb:{name:'Prismatic Blast',emoji:'✺',color:0xffe5b0,cd:16,frame:14,life:.85,role:'Clear'}
 };
+const SES_RUNE_CD_MUL=1.4; for(const k in SES_RUNE_RECIPES)SES_RUNE_RECIPES[k].cd=Math.round(SES_RUNE_RECIPES[k].cd*SES_RUNE_CD_MUL*10)/10;   /* v8.3.160 เจ้าของ: คูลดาวน์คาถา Sesame +40% ทุกคาถา (วนใช้เร็วเกิน) */
 const SES_RUNE_CARDS=[
- {id:'ember',name:'Ember Crown',emoji:'🔴',max:4,desc:'Each red orb adds +2% damage per rank, on top of its base 10%. Red orbs also widen Rainbow Flare splashes. Red spells grow in number (more meteors, lances, serpents). Rank 4: Solar leaves burning ground.'},
- {id:'gale',name:'Gale Wings',emoji:'🟢',max:4,desc:'Each green orb adds +1.5% movement and +1% basic attack speed per rank, on top of its base 6% movement and 8% attack speed. Green spells grow in number (more chakrams). Rank 4: chakrams home in and loop twice.'},
- {id:'tide',name:'Living Tide',emoji:'🔵',max:4,desc:'Each blue orb adds +0.075% HP/s regen and +1% echo chance per rank, on top of base 0.25% HP/s and 12% echo chance. Echoes deal 60% damage and cannot repeat. Blue spells grow (bigger shield, longer mist). Rank 4: Tidal Armor reflects bullets.'},
- {id:'reach',name:'Orb Radiance',emoji:'◎',max:3,desc:'Your orbiting orbs widen spell areas and Rainbow Flare splashes by 10% per rank.'},
- {id:'resonance',name:'Threefold Resonance',emoji:'✦',max:3,desc:'Each distinct orb color grants 4% rune spell damage per rank.'},
- {id:'pulse',name:'Orb Reprise',emoji:'✺',max:3,desc:'Casting a spell makes the three orbs pulse around you for 18 spell power per rank in a 105px area.'},
- {id:'flow',name:'Wind Memory',emoji:'✥',max:3,desc:'Each green orb reduces the cooldown of newly cast spells by 2% per rank, up to 18%.'},
- {id:'ward',name:'Blue Mantle',emoji:'◈',max:3,desc:'Casting with blue orbs grants 5% damage reduction per blue orb per rank for 2s, up to 25%.'}
+ {id:'ember',name:'Ember Crown',emoji:'🔴',max:4,desc:'Red orbs hit harder: +2% damage per red orb for each rank. Red spells summon more meteors, lances and serpents. Rank 4: Solar Cataclysm leaves burning ground.'},
+ {id:'gale',name:'Gale Wings',emoji:'🟢',max:4,desc:'Green orbs make you quicker: more move speed and basic attack speed per green orb. Green spells throw more chakrams. Rank 4: chakrams chase enemies and loop twice.'},
+ {id:'tide',name:'Living Tide',emoji:'🔵',max:4,desc:'Blue orbs keep you alive: slow HP regen per blue orb, and a chance to cast the spell again for 60% damage. Blue spells get bigger shields and longer mist. Rank 4: Tidal Armor reflects bullets.'},
+ {id:'reach',name:'Orb Radiance',emoji:'◎',max:3,desc:'All spell areas get 10% bigger per rank.'},
+ {id:'resonance',name:'Threefold Resonance',emoji:'✦',max:3,desc:'Mix colors: +4% spell damage per rank for each different orb color you hold (up to 3).'},
+ {id:'pulse',name:'Orb Reprise',emoji:'✺',max:3,desc:'Every spell you cast also sends out a small orb blast around you. Bigger blast per rank.'},
+ {id:'flow',name:'Wind Memory',emoji:'✥',max:3,desc:'Green orbs speed up your spells: -2% spell cooldown per green orb for each rank (max -18%).'},
+ {id:'ward',name:'Blue Mantle',emoji:'◈',max:3,desc:'Blue orbs shield you: after casting, take 5% less damage per blue orb for each rank, for 2s (max -25%).'}
 ].map(c=>({...c,iconKey:'ic_ses811_'+c.id}));
 /* v8.2.64 เจ้าของ: Spell Mastery · คาถาเดียวกันร่ายครบ 3/7/12/18 ครั้งในรอบ = Lv2–5 · โตที่จำนวน (multitude) ไม่ใช่ดาเมจต่อลูก */
 const SES_MASTERY_AT=[3,7,12,18];

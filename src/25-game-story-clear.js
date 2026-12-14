@@ -339,13 +339,13 @@
   }
   // ภาพล้วน: Sugar/กล่องของบอสพุ่งออกจากจุดตาย ค้าง ~1.1 วิ แล้วบินเข้าผู้เล่น (รางวัลถูกบวกไปแล้วใน bigFoeLoot — ไม่แตะยอด)
   bossLootShow(x,y,bl){ if(!this.add||!this.tweens||this._inTutorial)return false; const P=this.player; if(!P)return false;
-    const n=8,boxes=Math.min(4,bl?.boxes||0),items=[]; const mk=(key,emo,sz)=>{ const o=this.textures?.exists?.(key)?this.add.image(x,y,key).setDisplaySize(sz,sz):this.add.text(x,y,emo,{fontSize:Math.round(sz*.8)+'px'}).setOrigin(.5); o.setDepth?.(90000); this.camWorld?.(o); return o; };
-    for(let i=0;i<n;i++)items.push(mk('ic_sugar','🍬',24)); for(let i=0;i<boxes;i++)items.push(mk('gift','🎁',40));
+    const n=Math.min(30,bl?.piles||8),boxes=Math.min(4,bl?.boxes||0),items=[]; const mk=(key,emo,sz)=>{ const o=this.textures?.exists?.(key)?this.add.image(x,y,key).setDisplaySize(sz,sz):this.add.text(x,y,emo,{fontSize:Math.round(sz*.8)+'px'}).setOrigin(.5); o.setDepth?.(90000); this.camWorld?.(o); return o; };
+    for(let i=0;i<n;i++)items.push(mk('ic_sugar','🍬',24)); for(let i=0;i<boxes;i++)items.push(mk('gift','🎁',40)); if(bl?.thread)for(let i=0;i<3;i++)items.push(mk('ic_thread','🧶',26));
     this.vfxHitRing?.(x,y,0xffd166,true); this.screenShake?.(160,.008); Sfx.orderCue?.('mission_loot_burst',.5,.3);
     items.forEach((o,i)=>{ const a=i/items.length*Math.PI*2+Math.random()*.4,d=(o.width>30?70:90)+Math.random()*60,tx=x+Math.cos(a)*d,ty=y+Math.sin(a)*d*.8;
       this.tweens.add({targets:o,x:tx,y:ty,duration:460,ease:'Quad.out',onComplete:()=>{ this.tweens.add({targets:o,y:ty-8,duration:300,yoyo:true,repeat:1,ease:'Sine.inOut'}); }});
-      this.time.delayedCall(1500+i*45,()=>{ if(!o.active)return; this.tweens.killTweensOf(o); this.tweens.add({targets:o,x:{getEnd:()=>this.player?.x??tx},y:{getEnd:()=>this.player?.y??ty},scale:o.scale*.5,duration:380,ease:'Quad.in',onComplete:()=>{ o.destroy(); if(i%3===0)Sfx.xp?.(); }}); }); });
-    if(bl)this.time.delayedCall(1900,()=>this.floatText?.(this.player?.x||x,(this.player?.y||y)-90,(bl.boxes?'🎁 +'+bl.boxes+' boss loot · ':'')+'🍬 +'+bl.sugar,0xffd166));
+      this.time.delayedCall(1500+i*Math.min(45,800/items.length),()=>{ if(!o.active)return; this.tweens.killTweensOf(o); this.tweens.add({targets:o,x:{getEnd:()=>this.player?.x??tx},y:{getEnd:()=>this.player?.y??ty},scale:o.scale*.5,duration:380,ease:'Quad.in',onComplete:()=>{ o.destroy(); if(i%3===0)Sfx.xp?.(); }}); }); });
+    if(bl)this.time.delayedCall(1900,()=>this.floatText?.(this.player?.x||x,(this.player?.y||y)-90,(bl.boxes?'🎁 +'+bl.boxes+' boss loot · ':'')+'🍬 +'+bl.sugar+(bl.thread?' · 🧶 +'+bl.thread:''),0xffd166));
     return true; }
   // v6.54.9: ล้มบอส = การ์ดสุ่ม 3 ใบ (ของหลายชนิด) เลือก 1 แบบ Jackpot Event
   openBossLootCards(done){ if(this._bossLootOpen)return; this._bossLootOpen=true; const _d0=done; done=()=>{this._bossLootOpen=false;_d0&&_d0();};   // v7.8.97 เจ้าของ (แบบ A): รางวัลบอส = วงล้อทอง + ปุ่ม Double or Nothing
@@ -1232,7 +1232,7 @@
   gainXp(n){
     if(this._mx)this._mx.xp+=(+n||0)*(this.player?.xpMul||1);
     if(this.player.forgeMods)forgeXp(this,n);this.xp+=n*(this.player.xpMul||1);   /* v6.99 Delve = Story XP */
-    while(this.xp+1e-8>=this.xpNext){ this.xp=Math.max(0,this.xp-this.xpNext); this.level++; this.xpNext=(this.usesStoryBudget?.()||this.recipeMode)?storyXpNext(this.level):Math.round((this.stageIndex>=2&&!this.recipeMode)?this.xpNext*1.32+9:this.xpNext*1.26+6); /* v6.55.17 ด่าน 3+ ช้าลง */ /* v5.25 ช้าลงเล็กน้อย (เดิม 10 · ×1.26+4) */ this.pendingLvl=(this.pendingLvl||0)+1; if(!this._swDone&&Save.ancientHas('secondWeave')){ this._swDone=true; this.pendingLvl++; } /* v7.6 Unique อัปที่ Talent เท่านั้น (เดิม checkUniqueAutoUpgrade) */ if(this.player.forgeMods){const r=forgeState(this);r.levelUntil=(this.elapsed||0)+4;if(forgeValue(this.player,100))this.uniqueCd=Math.max(0,(this.uniqueCd||0)*(1-Math.min(.3,forgeValue(this.player,100)/100)));}this.jelly(0,3.2); this.vfxLevelUp(); this.fireRecipes('levelup'); }
+    while(this.xp+1e-8>=this.xpNext){ this.xp=Math.max(0,this.xp-this.xpNext); this.level++; this.xpNext=(this.usesStoryBudget?.()||this.recipeMode)?storyXpNext(this.level,!!this.recipeMode):Math.round((this.stageIndex>=2&&!this.recipeMode)?this.xpNext*1.32+9:this.xpNext*1.26+6); /* v6.55.17 ด่าน 3+ ช้าลง */ /* v5.25 ช้าลงเล็กน้อย (เดิม 10 · ×1.26+4) */ this.pendingLvl=(this.pendingLvl||0)+1; if(!this._swDone&&Save.ancientHas('secondWeave')){ this._swDone=true; this.pendingLvl++; } /* v7.6 Unique อัปที่ Talent เท่านั้น (เดิม checkUniqueAutoUpgrade) */ if(this.player.forgeMods){const r=forgeState(this);r.levelUntil=(this.elapsed||0)+4;if(forgeValue(this.player,100))this.uniqueCd=Math.max(0,(this.uniqueCd||0)*(1-Math.min(.3,forgeValue(this.player,100)/100)));}this.jelly(0,3.2); this.vfxLevelUp(); this.fireRecipes('levelup'); }
     this.lvlTxt.setText('Lv '+this.level);
     if(this.pendingLvl>0 && this.state==='play' && this.mode!=='reward' && !this._bossLootOpen) (this.queueLevelUp?this.queueLevelUp():this.openLevelUp());
   }

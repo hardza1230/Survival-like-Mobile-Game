@@ -1106,8 +1106,8 @@ const FIELD_DROP_TABLE={
   common:{emoji:'●',name:'COMMON',color:0x8bd3a0},rare:{emoji:'◆',name:'RARE',color:0xffcf5a},epic:{emoji:'✦',name:'EPIC',color:0xc9a3ff},legend:{emoji:'🌟',name:'LEGEND',color:0xff8f3a}
 };
 // 🏆 กฎเหล็ก: ยิ่งยาก tier ยิ่งดี — legend ดWaitปเฉพาะความยากสูง (นรก)
-function rollFieldGearTier(stageIndex,difficulty,boost=0){
-  const legend=Phaser.Math.Clamp((difficulty-2)*0.04+(stageIndex-2)*0.006+boost*0.02,0,0.14);
+function rollFieldGearTier(stageIndex,difficulty,boost=0,legendAdd=0){
+  const legend=Phaser.Math.Clamp((difficulty-2)*0.04+(stageIndex-2)*0.006+boost*0.02,0,0.14)+legendAdd;
   const rare=Phaser.Math.Clamp(0.05+stageIndex*0.035+(difficulty-1)*0.025+boost*0.08,0.05,0.48),epic=Phaser.Math.Clamp((stageIndex-1)*0.012+(difficulty-1)*0.012+boost*0.035,0,0.20),r=Math.random();
   return r<legend?'legend':r<legend+epic?'epic':r<legend+epic+rare?'rare':'common';
 }
