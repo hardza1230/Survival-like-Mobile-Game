@@ -50,7 +50,8 @@ const SITU_SPECIAL=[{id:'horde',name:'Horde Rush',emoji:'🌊',hint:'A huge hord
 const SITU_RATE=.10,SITU_RANK_COST=[1,2,3],SITU_AT=10,FRENZY_SPD=1.5,FRENZY_HP=.8,AMBUSH_N=12,AMBUSH_R=260,SQUAD_N=4,SQUAD_R=280;
 /* v8.3.155 เจ้าของ: การ์ดแบบกาชา = ทุกใบมีเรทของตัวเองในกองเดียว · Combat: การ์ดพิเศษใบละ 10% + การ์ดปกติตามเทียร์ (รวม 100%) · ตัวคูณเดิม: ธีมด่าน ×2 · C1 Epic+ ×0.5 · ไม่ซ้ำ 6 ใบล่าสุด
    ภารกิจรอง: ทุกใบน้ำหนักเท่ากัน · ใบประจำด่าน ×2 · สุ่มทั้ง 2 ช่อง · อัปเรทรายใบใน Atlas 3 ขั้น (⭐ 1/2/3) = ×1.5/×2/×3 · โชว์ % เฉพาะหน้า Atlas */
-const SIDE_DEAL_N=3,SIT_STORY_REPEAT=true;   /* v8.3.156 เจ้าของ: ภารกิจรอง 3 ใบ/ด่าน · การ์ดทั้ง 2 กองออกซ้ำได้ */
+const SIDE_DEAL_N=3,SIDE_DEAL_N_FIRST=2,SIT_STORY_REPEAT=true;   /* v8.3.156 เจ้าของ: ภารกิจรอง 3 ใบ/ด่าน · การ์ดทั้ง 2 กองออกซ้ำได้ · v8.3.157 ด่าน 1 (C1-1) แจก 2 ใบ */
+function sideDealN(i){ return (i|0)===0?SIDE_DEAL_N_FIRST:SIDE_DEAL_N; }
 const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3];
 const HORDE_FROM=2,HORDE_N=100,HORDE_XP=.25,HORDE_AT=10,HORDE_WARN=2,HORDE_BATCH=25,HORDE_STEP=1,HORDE_DMG=.5,HORDE_SCALE=.85;
 const MISSION_DECK=true,MISSION_DECK_BASE=['fill','survive','hunt','purge','capture'],MISSION_DECK_SKIP=['seasonCycle','seedRift'];

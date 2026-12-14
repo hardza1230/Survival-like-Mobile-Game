@@ -1,0 +1,30 @@
+[
+ {
+  "key": "vo_ruby_guide_stars_1",
+  "file": "assets/audio/acting/vo_ruby_guide_stars_1.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Each floor has three stars: clear it on Easy, Medium and Hard.",
+  "durationMs": 5106,
+  "bytes": 20877,
+  "sha256": "0a64371e013df49d87e456d05b8dd166d6958c44bd1400f2cef2c6782d73ab4e",
+  "lufs": -21.6,
+  "peakDbtp": -3.4,
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_guide_stars_2",
+  "file": "assets/audio/acting/vo_ruby_guide_stars_2.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Replay a cleared floor to pick a harder level. New stars give bonus Sugar.",
+  "durationMs": 5189,
+  "bytes": 21261,
+  "sha256": "45638850cd211ecddd704815131afbc2d294eb86eccdebd848028168ef6dc0b8",
+  "lufs": -21.5,
+  "peakDbtp": -3.2,
+  "sttWordMatch": 1.0
+ }
+]

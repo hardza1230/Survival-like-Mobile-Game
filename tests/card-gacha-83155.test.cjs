@@ -9,7 +9,7 @@ function cst(name){const at=src.indexOf('const '+name+'=');assert(at>=0,name);le
 assert(src.includes('const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3];'));
 const ctx={Math,Save:{data:{matlas:{pts:10,nodes:{},focus:[],situ:{horde:1}}}},storyCleared:()=>10,MISSION_CUT:[],WAVE_OBJECTIVES:{}};
 vm.createContext(ctx);
-vm.runInContext(['CARD_RATE','SITU_SPECIAL','SIT_POOL','SIT_STAGE_THEME','SIT_RARITY_META','C1_SIT_EMOJI','C1_SIDE_EVENTS','C2_SIDE_MISSIONS'].map(cst).join('\n')+'\nvar SIDE_DEAL_N=3,SIT_STORY_REPEAT=true,MA_COST=[1,2,3],SITU_RANK_COST=[1,2,3],SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID="ambush",HORDE_FROM=2;\n'+
+vm.runInContext(['CARD_RATE','SITU_SPECIAL','SIT_POOL','SIT_STAGE_THEME','SIT_RARITY_META','C1_SIT_EMOJI','C1_SIDE_EVENTS','C2_SIDE_MISSIONS'].map(cst).join('\n')+'\nvar SIDE_DEAL_N=3,SIT_STORY_REPEAT=true,sideDealN=i=>(i|0)===0?2:3,MA_COST=[1,2,3],SITU_RANK_COST=[1,2,3],SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID="ambush",HORDE_FROM=2;\n'+
   ['maData','maUnlocked','maCap','maSpent','maFree','maReset','maCardRank','maCardCost','maCardSet','cardRankMul','situRate','sideKey','cardPct','maCardKeys','maCardInfo'].map(fn).join('\n'),ctx);
 // base pile sums to 60 so 4 specials x 10 = 40% of 100
 const base=ctx.SIT_POOL.reduce((a,s)=>a+ctx.CARD_RATE[s.rarity||'common'],0);   // full pile incl. stage-only Root Lure
