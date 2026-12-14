@@ -14,7 +14,7 @@ has("const inside=!!e._breach; e._breach=false;",'breach-only kills');
 has("o.progress=S.phase==='sealed'?o.target:Math.min(Math.max(0,o.target-1),S.kills);",'no early close');
 has("if(S.elite>0&&S.kills>=S.elite){ S.elite=-1;",'elite milestone');
 // side timer pauses for situation cards too
-has("this._c1Combat?.sit?.state==='active'); }",'situation pauses wave timer');
+assert(!s.includes("this._c1Combat?.sit?.state==='active'); }")&&/SIDE_PAUSE_TIMER=false;/.test(s),'v8.3.161 owner: side missions never pause the stage timer');
 // legend: story uses base difficulty, cap per stage
 has("g.lootTier=rollFieldGearTier(this.stageIndex,sr?1:(this.stageDiff||1),",'story gear tier uses base difficulty');
 has('this._runBoxes=[]; this._legendN=0;','legend count resets per run');

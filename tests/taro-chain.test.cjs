@@ -39,7 +39,7 @@ function scene(es=[]){const s=new Scene();Object.assign(s,{character:'taro',stat
 const baseline=JSON.parse(fs.readFileSync('tests/fixtures/taro-t2-baseline.json','utf8'));
 // Retired Tempest remains historical; Dash itself changes only by removing its old path hook.
 assert.equal(method('doDash').replace("    { const now=this.elapsed||0,gap=typeof COCOA_DASH_IFRAME_GAP!=='undefined'?COCOA_DASH_IFRAME_GAP:1; if(!coc||now-(this._cocoaIfAt??-99)>=gap){ this.player.iframe=Math.max(this.player.iframe,0.28); if(coc)this._cocoaIfAt=now; } }   /* v8.3.160 เจ้าของ: Cocoa อมตะจาก Dash ได้ครั้งเดียวต่อ 1 วิ (กดรัวไม่อมตะตลอด) */","    this.player.iframe=Math.max(this.player.iframe,0.28);"),JSON.parse(fs.readFileSync('tests/fixtures/taro-v7817-dash.json','utf8')).replace("    if(this.character==='taro'&&this.basicAttack?.path==='tempest')this.taroTempestDash(this.moveDir.clone().normalize());\n",''));
-assert.equal(crypto.createHash('sha256').update(method('taroTempestProfile')).digest('hex'),baseline.taroTempestProfile);
+assert.equal(crypto.createHash('sha256').update(method('taroTempestProfile').replace("*(typeof heroBasicMul==='function'?heroBasicMul('taro'):1)",''))   /* v8.3.161 HERO_BASIC_DMG */.digest('hex'),baseline.taroTempestProfile);
 
 const d=method('damage');assert(d.indexOf('this.taroAfterDirect?.(')<d.indexOf("this.fireRecipes('crit')"));assert(d.indexOf('this.taroAfterDirect?.(')<d.indexOf('this.killEnemy(e)'));
 console.log('Taro T3: bounded growing/distinct chains, range/count investment, snapshot pool ownership, central direct-lethal tickets, terminal shrapnel rewards/caps/pause, Unique formulas and retained shared profile/Dash isolation passed');

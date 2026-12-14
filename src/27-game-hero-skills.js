@@ -218,7 +218,7 @@
       e.roleName=role[0];scale=role[1];e.clearTint();e.setCircle(role[2],role[3],role[4]);
     }
     if(this._runTrait){ e.hp*=this._runTrait.hp||1; e.spd*=this._runTrait.spd||1; } { const dv=this.recipeMode&&this._delveRun; if(dv){ e.hp*=dv.hp||1; e.spd*=dv.spd||1; } }   /* v8.3.81 Glaze Vein HP · Frenzy speed */ { const _hm=this.rpMul?.('foeHp')||1,_sm=this.rpMul?.('foeSpd')||1; if(_hm!==1)e.hp*=_hm; if(_sm!==1)e.spd*=_sm; }   /* v8.2.29 Pact Relics */   // v7.8.100 ลักษณะพิเศษของรอบ
-    e.isBoss=false; e.isMini=false; e.isElite=false; e._afx=null; e._afxDr=0; e._afxShield=0; if(!this.recipeMode)e.hp*=(typeof STORY_HP_MUL==="number"?STORY_HP_MUL:1); e.maxhp=e.hp; e.frozen=0; e._glacierLifeToken=(e._glacierLifeToken||0)+1;e._frostBurnStacks=0;e._trem=0;e._shock=0;e._frostBurnUntil=0;e._frostBurnPower=0;e._frostBurnTick=0; e._glacierFrost=0; e._glacierFrostAt=0; e._glacierBrittleUntil=0;e._mintImpale=0;e._mintImpaleAt=-Infinity;e._mintRuptureAt=-Infinity; e._glacierBurstAt=-Infinity; e._chill=0; e._chillAt=null; e.knock=0; e.baseScale=scale; e._sqX=1; e._sqY=1; e.setScale(scale);
+    e.isBoss=false; e.isMini=false; e.isElite=false; e._afx=null; e._afxDr=0; e._afxShield=0; if(!this.recipeMode)e.hp*=(typeof STORY_HP_MUL==="number"?STORY_HP_MUL:1); if(this._greed)e.hp*=1+(this.greedSum?.('hp')||0); if(this._oath==='greedy')e.spd=(e.spd||50)*1.15; e.maxhp=e.hp; e.frozen=0; e._glacierLifeToken=(e._glacierLifeToken||0)+1;e._frostBurnStacks=0;e._trem=0;e._shock=0;e._frostBurnUntil=0;e._frostBurnPower=0;e._frostBurnTick=0; e._glacierFrost=0; e._glacierFrostAt=0; e._glacierBrittleUntil=0;e._mintImpale=0;e._mintImpaleAt=-Infinity;e._mintRuptureAt=-Infinity; e._glacierBurstAt=-Infinity; e._chill=0; e._chillAt=null; e.knock=0; e.baseScale=scale; e._sqX=1; e._sqY=1; e.setScale(scale);
     e.setFlipX(false);this.resetEnemyPresentation(e,atlasFrame);
     if(e.tintColor)e.setTint(e.tintColor); else e.clearTint();
     e._bloat=false; e._feast=false; if(this._biome==='fermented'&&!e.isBoss&&!e.isMini&&Math.random()<0.18){ e._bloat=true; e.tintColor=0xb07cff; e.setTint(0xb07cff); } e._ember=false; if(this._biome==='spicy'&&!e.isBoss&&!e.isMini&&Math.random()<0.15){ e._ember=true; e._emberT=Math.random(); e.tintColor=0xff7a3d; e.setTint(0xff7a3d); }
@@ -312,7 +312,7 @@
     if(key==='meteor'&&this.character==='cocoa'&&this.basicAttack&&(this._cc?.busy||this._cocoaFlicker||this.dashTime>0))return;
     const sw=this.signatureWeaponInfo(),weaponMul=sw.skill===key?(this.player.weaponDmgMul||1):1;
     const basic=this.basicAttackInfo()?.skill===key?this.basicAttack:null,basicDmg=basic?(1+(basic.ranks.power||0)*0.12+(basic.ranks.overdrive||0)*0.05)*(basic._pm?basic._pm.dmg:1)*(basic.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===basic.infusion)||{direct:1}).direct:1):1;
-    const dm=this.player.dmgMul*(BALANCE.skillPower[key]||1)*weaponMul*basicDmg, cf={}, aw=lvl>=SKILL_AWAKEN_LV; this.pulseSkill(key);   // cf ปิดแล้ว (เลิกระบบคอมโบ) — เหลือแต่ Awaken
+    const dm=this.player.dmgMul*(BALANCE.skillPower[key]||1)*weaponMul*basicDmg*(basic&&typeof heroBasicMul==='function'?heroBasicMul(this.character):1), cf={}, aw=lvl>=SKILL_AWAKEN_LV; this.pulseSkill(key);   // cf ปิดแล้ว (เลิกระบบคอมโบ) — เหลือแต่ Awaken
     if(aw&&Math.random()<0.5)this.awakenSpark(key);
     const _castColors={sprinkle:0xffb6e1,star:0xffe08a,thunder:0xfff2a8,whirl:0x8fd0ff,boomer:0xf0a92e,frost:0x7fc9ff,popcorn:0xffed8a,bubble:0x80e8d0,aura:0xff9ec4,fork:0xcccccc,mine:0xff8fb5,beam:0xfff2a8,meteor:0xffa54d,cloud:0xb6f0d6,rocket:0xff5a6e,wave:0xbfe8ff,mirror:0x9fe8ff,memory:0xd59cff,thread:0xffc6df,decoy:0x8fe8d0,triseal:0xffd166,echoStep:0xbca7ff};
     if(!(this.character==='cocoa'&&key==='meteor'))this.vfxCastGlow(_castColors[key]||0xffffff);   // v6.58.6 Chocolate เรียกทุกจังหวะหมัด (แม้ไม่มีศัตรู) → แสงวับรอบตัวตลอด
@@ -1400,7 +1400,7 @@
   glacierHitPower(){
     const b=this.basicAttack,p=this.player,lvl=this.skills.frost||1;
     const inf=b.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===b.infusion)||{direct:1}).direct:1;
-    return (16+lvl*4)*(p.dmgMul||1)*(p.weaponDmgMul||1)*(BALANCE.skillPower.frost||1)*(1+0.12*(b.ranks.power||0)+0.05*(b.ranks.overdrive||0))*(b._pm?.dmg||1)*inf;
+    return (16+lvl*4)*(p.dmgMul||1)*(p.weaponDmgMul||1)*(BALANCE.skillPower.frost||1)*(1+0.12*(b.ranks.power||0)+0.05*(b.ranks.overdrive||0))*(b._pm?.dmg||1)*inf*(typeof heroBasicMul==='function'?heroBasicMul('mint'):1);
   }
   glacierFrostHit(e){
     if(this._glacierBusy||!this.glacierPrimed(e)||e._phaseGateLocked||(e._phaseInvuln||0)>0)return;

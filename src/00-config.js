@@ -81,7 +81,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.160';
+const GAME_VERSION = '8.3.161';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -132,7 +132,7 @@ const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;
 /* v8.3.106 เจ้าของ: Ritual (Grandma’s Pot) วงตามผู้เล่น · คอร์สละไม่เกิน 20 วิ · โต๊ะคุณยายเป็น popup แตะซื้อ (หยุดเกม) */
 const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;
 /* v8.3.107 เจ้าของ: วง Ritual กว้าง 300 อยู่กับที่ ออกนอกวงไม่ได้ · Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) · คอร์สสุดท้าย "ของเหลือคุณยาย" ปลุก Elite/Miniboss ที่ฆ่าในด่านนี้ สูงสุด 3 ตัว (6/10 🍲) · เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ */
-const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},GP_LEFT_FREE=true,GP_LEFT_LEAK=1,ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=true;   /* v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
+const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},GP_LEFT_FREE=true,GP_LEFT_LEAK=1,ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
 /* v8.3.132 เจ้าของ 9 ธ.ค. (แผน docs/SIDE_MISSION_REWORK_PLAN.md §2): Hunger Rift = Rift Gate เฟสแรก
    เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 100 เศษสีเดียว = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค
@@ -144,6 +144,15 @@ const GATE_ON=true,HFRAG_PER_STONE=100,GATE_LEN=3,GATE_MIN_DEPTH=5,GATE_BOSS_HP=
     {k:'g',em:'🟢',name:'Rot',map:'Rotting Root Woods',boss:'The Hungry Tree',theme:5,tint:0x9be36a,src:'the Delve',rule:'roots'}],
   GATE_RULE={honey:{every:5,n:2,r:80,slow:.7,dur:7,txt:'Sticky honey pools slow you down'},lava:{every:6,n:3,r:80,txt:'Lava bursts erupt around you'},shards:{every:4.5,n:4,r:56,txt:'Ice shards rain from the ceiling'},roots:{every:7,n:2,r:66,root:1.4,txt:'Roots burst up and hold you in place'}};   // v8.3.131 เจ้าของ (โน้ต 9 ธ.ค.): ป้ายนับชิดขวา · ไอคอนบทบาทรูปปั้น Frozen Pantry
 /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ 4 ชิ้น (C2+ · ตุ๊กตาโกโก้ C3+) · จานคุณยายใหม่ 6 จาน (มีผลจนจบด่าน) · ของสวมใส่เปิดทันทีตอนเก็บ */
+/* v8.3.161 เจ้าของ: การ์ดโลภ (บัพมอนแลกรางวัล) ตั้งแต่ C1-3 · ~1/4 ช่องสุดท้ายของการ์ดเลเวลอัพ · ซ้อนได้ 3 ใบ/ด่าน */
+const GREED_ON=true,GREED_FROM=2,GREED_P=.25,GREED_MAX=3,GREED_CARDS=[{id:'juicy',em:'🩸',name:'Juicy Foes',hp:.15,sugar:.25,desc:'Foes have +15% HP. Boss kill: +25% of this stage’s Sugar.'},{id:'boss',em:'👑',name:'Hungry Boss',bossHp:.25,bossDmg:.10,gear:1,desc:'Boss has +25% HP and +10% damage. Boss kill: +1 Gear box.'},{id:'feast',em:'🔥',name:'Elite Feast',eliteRate:.3,eliteDrop:2,desc:'Elites come 30% more often. Elite Gear drop chance ×2.'}];
+/* v8.3.161 เจ้าของ: สัญญาต้องสาป ปลดหลังผ่าน Chapter 2 · ครั้งเดียวต่อด่าน ที่เลเวล 15 หรือฆ่ามินิบอสตัวแรก · เลือก 1 จาก 2 หรือข้าม */
+const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️',name:'Glass Oath',dmg:.4,hp:-.25,desc:'+40% damage. Max HP −25% for this stage.'},{id:'restless',em:'🌀',name:'Restless Oath',cd:-.25,desc:'Attacks and skills recharge 25% faster. You cannot heal this stage.'},{id:'greedy',em:'🧲',name:'Greedy Oath',pickup:1,sugar:.3,foeSpd:.15,desc:'+100% pickup range and +30% Sugar on boss kill. Foes move 15% faster.'}];
+/* v8.3.161 เจ้าของ: ดาเมจโจมตีพื้นฐานของฮีโร่อื่นเท่า Strawberry (วัด DPS เป้าเดียว Lv1: Strawberry 10 · Taro 16 · Sesame 21 · Mint 31 · Yuzu 50 · Cocoa 62)
+   ตัวคูณทั้งเส้น (ทุกเลเวล) · ตัวตีหมู่ยังได้เปรียบตอนเจอฝูง = เอกลักษณ์เดิม */
+const HERO_BASIC_DMG={momo:1,mint:.38,cocoa:.16,taro:.64,yuzu:.2,sesame:.47};
+function heroBasicMul(ch){ return (typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1; }
+const FIELD_ITEM_FROM=1;   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];
 const FIELD_ITEM_DROP={crate:.06,elite:.2,gap:40},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
 const POWER_SCALES_ENEMY=false;   // v8.3.114 เจ้าของ: พลังผู้เล่นไม่ปรับความยากมอน

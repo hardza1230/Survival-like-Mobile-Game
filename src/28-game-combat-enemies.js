@@ -88,7 +88,7 @@
     // กล่องสูตรลับ (เลือกเอง 1 ใบ) — RNG จากการฆ่ามอนสเตอร์: elite 5% · ธรรมดา 0.6% (บอส/มินิมีกล่องของตัวเองแล้ว)
     if(!isBoss&&!isMini&&this.chests&&this.chests.countActive(true)<3){ const rate=(isElite?0.05:0.006)*(this._boxLuckMul||1)*(this.player.boxFindMul||1); if(Math.random()<rate)this.spawnChest(e.x,e.y,'pick'); }
     if(!this.usesStoryBudget?.()&&(isMini||(isElite&&Math.random()<0.08)||(!big&&Math.random()<0.005))) this.spawnVac(e.x,e.y);   // ไอเทมMagnet (สุ่มน้อย · มินิแน่นอน)
-    if(isMini&&!this.bossRush)this.bigFoeLoot(e.x,e.y,'mini'); else if((isMini&&Math.random()<0.25*this.earlyLootMul()*(1+forgeLootValue(this,117)))||(isElite&&Math.random()<0.06*(1+(e._afx?e._afx.length:0))*this.earlyLootMul()*(1+forgeLootValue(this,117))*(this.rpMul?.('eliteDrop')||1))) this.spawnLoot(e.x,e.y,isMini?2:1); // ตัวใหญ่เพิ่มโอกาส Rare/Epic · v8.1.75 มินิ = น้ำพุของ
+    if(isMini&&!this.bossRush){ this.bigFoeLoot(e.x,e.y,'mini'); if(this.oathOk?.()){ this._oathWant=true; this.time?.delayedCall?.(1400,()=>{ if(this._oathWant&&this.state==='play')this.oathCheck?.('mini'); }); } }   /* v8.3.161 สัญญาต้องสาปหลังมินิบอส */ else if((isMini&&Math.random()<0.25*this.earlyLootMul()*(1+forgeLootValue(this,117)))||(isElite&&Math.random()<0.06*(1+(e._afx?e._afx.length:0))*this.earlyLootMul()*(1+forgeLootValue(this,117))*(this.rpMul?.('eliteDrop')||1))) this.spawnLoot(e.x,e.y,isMini?2:1); // ตัวใหญ่เพิ่มโอกาส Rare/Epic · v8.1.75 มินิ = น้ำพุของ
     if(this.stageIndex===6&&e.mycoRole==='drifter')this.spawnBossObject('acid',e.x,e.y,4.2);
     if(this.stageIndex===6&&e.mycoRole==='moldSac'){const sx=e.x,sy=e.y;for(let i=0;i<2;i++)this.time.delayedCall(80+i*90,()=>{if(!this._busy())return;const child=this.spawnEnemy('sporeling');if(child)child.setPosition(sx+Phaser.Math.Between(-34,34),sy+Phaser.Math.Between(-34,34));});}
     // bomber: ระเบิดตอนตาย (เตือนสั้น ๆ ด้วยวง แล้วโดนถ้าอยู่ใกล้)
@@ -280,7 +280,7 @@
   }
 
   /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ (ปลดตาม Chapter) · บนพื้นครั้งละ 1 ชิ้น · ห่างกัน ≥ 40 วิ · เก็บแล้วใช้ทันที */
-  fieldItemPool(){ if(typeof FIELD_ITEMS==='undefined')return []; const ch=Math.floor((this.stageIndex||0)/5)+1; return FIELD_ITEMS.filter(q=>ch>=q.ch); }
+  fieldItemPool(){ if(typeof FIELD_ITEMS==='undefined')return []; const from=typeof FIELD_ITEM_FROM!=='undefined'?FIELD_ITEM_FROM:null; if(from!=null)return (this.stageIndex||0)>=from?FIELD_ITEMS.slice():[]; const ch=Math.floor((this.stageIndex||0)/5)+1; return FIELD_ITEMS.filter(q=>ch>=q.ch); }   /* v8.3.161 เจ้าของ: ไอเทมสนามทั้ง 4 ตกตั้งแต่ C1-2 (FIELD_ITEM_FROM=ด่าน index 1) */
   fieldItemRoll(x,y,src){ if(this._inTutorial||!this.add?.circle||!this.player)return null; const pool=this.fieldItemPool(); if(!pool.length)return null; const D=FIELD_ITEM_DROP,now=this.elapsed||0;
     if(this._fItem||(this._fItemAt!=null&&now-this._fItemAt<D.gap))return null; if(Math.random()>=(src==='elite'?D.elite:D.crate))return null; return this.fieldItemDrop(x,y,pool[Math.floor(Math.random()*pool.length)]); }
   fieldItemDrop(x,y,def){ const g=this.camWorld(this.add.circle(x,y,20,def.c,.3).setStrokeStyle(3,0xffffff,.95).setDepth(Math.max(y+2,80000))),ik='ic_fi_'+def.k,t=this.camWorld(this.realTex?.(ik)?this.add.image(x,y,ik).setDisplaySize(40,40).setDepth(Math.max(y+3,80001)):this.add.text(x,y,def.em,{fontSize:'24px'}).setOrigin(.5).setDepth(Math.max(y+3,80001)));   /* v8.3.135 ใบ 108 ไอคอนของตก · ไม่มีภาพ = emoji */
