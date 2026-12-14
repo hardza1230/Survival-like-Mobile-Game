@@ -79,7 +79,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.157';
+const GAME_VERSION = '8.3.158';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -346,6 +346,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.158',date:'2026-12-14',title:'Stage stars become a resource',items:['Each stage star raises the Mission Atlas point cap by one','Star Keeper award gives rewards every 5 total stars across 9 tiers']},
   {v:'8.3.157',date:'2026-12-14',title:'Hard bosses get mods + new Ruby star voice',items:['Hard bosses and minibosses get one named mod (no Swift or Splitter)','Stage C1-1 deals 2 side mission cards, later stages deal 3','Ruby star tip re-recorded with ElevenLabs v4 so the tip speaks again']},
   {v:'8.3.156',date:'2026-12-14',title:'Story difficulty and three side missions',items:['Cleared Story stages let you pick Easy, Medium or Hard before you enter.','Stage stars now come from the difficulty you clear: Easy one, Medium two, Hard three.','Hard adds random mods to some monsters and to every Elite.','Each stage deals three side mission cards, and cards can repeat.']},
   {v:'8.3.155',date:'2026-12-13',title:'Gacha card piles',items:['Every Combat Situation and side event card now has its own draw rate in one pile.','Special situation cards share the same pile as normal situations.','Side events in Story are drawn by rate each run, with the stage’s own event twice as likely.','Mission Atlas can raise the rate of any single card in 3 ranks.']},
@@ -10860,7 +10861,7 @@ const MA_COST=[1,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,MA_F
 function maTypes(){ return (typeof MC86_ORDER!=='undefined'?MC86_ORDER:[]).filter(t=>t!=='miniboss'&&t!=='boss'&&!(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))&&typeof WAVE_OBJECTIVES!=='undefined'&&WAVE_OBJECTIVES[t]); }
 function maData(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; const m=d.matlas&&typeof d.matlas==='object'?d.matlas:(d.matlas={pts:0,nodes:{},focus:[]}); if(!m.nodes)m.nodes={}; if(!Array.isArray(m.focus))m.focus=[]; m.pts=m.pts|0; if(m.situ){ const c=m.card||(m.card={}); for(const k in m.situ)if(m.situ[k])c['sp:'+k]=m.situ[k]|0; delete m.situ; } return m; }   /* v8.3.155 ย้ายขั้น situ เดิม → card */
 function maUnlocked(){ return typeof storyCleared==='function'&&storyCleared()>=10; }
-function maCap(){ if(!maUnlocked())return 0; let c=MA_CAP0+(storyCleared()>=15?MA_CAP_CH3:0); try{ const best=(Save.data.delve&&Save.data.delve.best)|0; c+=MA_CAP_DELVE*Math.floor(best/5); }catch(e){} return Math.min(MA_CAP_MAX,c); }
+function maCap(){ if(!maUnlocked())return 0; let c=MA_CAP0+(storyCleared()>=15?MA_CAP_CH3:0)+(typeof maStarCap==='function'?maStarCap():0); try{ const best=(Save.data.delve&&Save.data.delve.best)|0; c+=MA_CAP_DELVE*Math.floor(best/5); }catch(e){} return Math.min(MA_CAP_MAX,c); }
 function maSpent(){ const m=maData(); let n=0; for(const t in m.nodes){ if(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t))continue;   /* v8.3.130 ภารกิจที่ยุบ = คืนแต้ม */ const a=m.nodes[t]||[]; for(let i=0;i<3;i++)if(a[i])n+=MA_COST[i]; } const cd=m.card||{}; for(const k in cd)n+=maCardCost(Math.max(0,Math.min(3,cd[k]|0))); return n; }
 function maFree(){ const m=maData(); return Math.max(0,Math.min(m.pts,maCap())-maSpent()); }
 function maFocusSlots(){ const p=maData().pts; return MA_FOCUS_AT.filter(v=>p>=v).length; }
@@ -11218,6 +11219,9 @@ const CHAPTERS = [
 
 // v8.0.23 เจ้าของ: Awards ใหม่ — 4 หมวด · แต่ละรายการมีขั้น ★ (ส่วนใหญ่ 5) · รางวัล Sugar → Thread → หีบทอง → ฉายา · ★ สุดท้ายของหมวดปลดกรอบโปรไฟล์สีหมวด
 const AW_CATS=[{id:'story',emoji:'📖',name:'Story',col:0xffd166},{id:'heroes',emoji:'🍡',name:'Heroes',col:0xff8fb8},{id:'combat',emoji:'⚔️',name:'Combat',col:0xff7a6a},{id:'collect',emoji:'💎',name:'Collection',col:0x7fe3d0}];
+const STAR_MILESTONES=[5,10,15,20,25,30,35,40,45],STAR_MILESTONE_REW=[{sugar:80},{thread:20},{chest:'gold'},{sugar:200},{thread:40},{chest:'gold'},{sugar:300},{thread:60},{chest:'gold'}],MA_CAP_PER_STAR=1;   /* v8.3.158 เจ้าของ: ดาวรวม 9 ขั้น ทุก 5 ดวง สลับ Sugar/Thread/หีบทอง · ขั้น 45 ได้ฉายา Star Keeper · ดาว 1 ดวง = เพดาน Atlas +1 */
+function starTotal(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; return awStars(d,0,14); }
+function maStarCap(){ return MA_CAP_PER_STAR*starTotal(); }
 const AW_REWARD=[{sugar:80},{thread:20},{sugar:200,thread:25},   /* v8.3.20 ไม่มี Shovels */{chest:'gold'},{thread:60,title:true}];
 function awSum(o,re){ let n=0; for(const k in o||{})if(!re||re.test(k))n+=Number(o[k])||0; return n; }
 function awCleared(d,a,b){ const m=d.stageMastery||{}; let n=0; for(let i=a;i<=b;i++)if(m[i])n++; return n; }
@@ -11226,6 +11230,7 @@ function awHeroList(){ const c=(typeof Save!=='undefined'&&Save.data&&Save.data.
 function awardList(){ const L=[],H=(typeof CHARACTERS!=='undefined'?CHARACTERS:{}),A=(cat,id,emoji,name,desc,tiers,val,title)=>L.push({cat,id,emoji,name,desc,tiers,val,title});
   ['🐜','🌿','🌑'].forEach((e,c)=>{ A('story','ch'+(c+1),e,'Chapter '+(c+1)+' Hero','Clear stages in Chapter '+(c+1),[1,2,3,4,5],d=>awCleared(d,c*5,c*5+4),['Nest Breaker','Garden Keeper','Seed Savior'][c]);
     A('story','stars'+(c+1),'⭐','Chapter '+(c+1)+' Stars','Earn stage stars in Chapter '+(c+1),[3,6,9,12,15],d=>awStars(d,c*5,c*5+4),['Star of the Nest','Star of the Garden','Star of the Throne'][c]); });
+  L.push({cat:'story',id:'starsAll',emoji:'🌟',name:'Star Keeper',desc:'Earn stars on any stage',tiers:STAR_MILESTONES,val:d=>awStars(d,0,14),title:'Star Keeper',rew:STAR_MILESTONE_REW});   /* v8.3.158 เจ้าของ 14 ธ.ค.: ดาวรวม = ทรัพยากร · รางวัลทุก 5 ดวง */
   A('story','rank','🎖','Weaver','Reach a higher Weave Rank',[1,2,3,4,5],d=>d.rank||0,'Master Weaver');
   A('story','pinnacle','🦷','Pinnacle Breaker','Defeat the Pinnacle boss',[1,3,5,10,20],d=>d.pinnacleKills||0,'Hunger Tamer');
   for(const h of awHeroList()){ const n=(H[h]&&H[h].name)||h,e=(H[h]&&H[h].emoji)||'🍡';
@@ -11254,7 +11259,7 @@ function awardList(){ const L=[],H=(typeof CHARACTERS!=='undefined'?CHARACTERS:{
 function awHidden(a,d){ return !!a.secret&&awReached(a,d)<1&&awClaimed(a,d)<1; }
 function awReached(a,d){ const v=a.val(d); let t=0; while(t<a.tiers.length&&v>=a.tiers[t])t++; return t; }
 function awClaimed(a,d){ return Math.min(a.tiers.length,((d.awards||{})[a.id])|0); }
-function awReward(a,t){ const r=Object.assign({},AW_REWARD[Math.min(t,AW_REWARD.length-1)]); if(t===a.tiers.length-1){ r.title=true; if(!r.thread)r.thread=60; } else if(r.title)delete r.title; return r; }
+function awReward(a,t){ const R=a.rew||AW_REWARD,r=Object.assign({},R[Math.min(t,R.length-1)]); if(t===a.tiers.length-1){ r.title=true; if(!r.thread)r.thread=60; } else if(r.title)delete r.title; return r; }
 function awReady(d){ return awardList().some(a=>awReached(a,d)>awClaimed(a,d)); }
 function awFrames(d){ return AW_CATS.filter(c=>awardList().some(a=>a.cat===c.id&&!a.secret&&awClaimed(a,d)>=a.tiers.length)).map(c=>c.id); }
 
@@ -13953,7 +13958,7 @@ class Game extends Phaser.Scene {
   maArtLoad(){ if(this._maArt||!this.ensureGroup)return; const miss=Object.keys(ASSET_FX).filter(k=>k.startsWith('ma89_')&&!this.realTex(k)); if(!miss.length)return; this._maArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._maArt=false; if(this.state==='menu'&&this._skillArchiveTab==='missions')this.buildSkillArchive(); },{all:true,fx:true,quiet:true}); }catch(e){ this._maArt=false; } }
   buildMissionAtlas(top){ this.maArtLoad?.(); const ART=!!(this.realTex?.('ma89_nodes')&&this.realTex?.('ma89_node_frame')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL); const w=this.W,h=this.H,m=maData(),types=(typeof maCardKeys==='function'?maCardKeys():[]).concat(maTypes()),cap=maCap(),used=maSpent(),free=maFree(),fs=maFocusSlots(),T=(x,y,t,sz,c,b,o)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:b?'bold':'normal',fontSize:sz+'px',color:c||'#ffffff',align:'center',wordWrap:{width:w-40}}).setOrigin(o??.5,0); this.menu.add(q); return q; },rebuild=()=>{ try{Save.save();}catch(e){} this.buildSkillArchive(); };
-    T(w/2,top,'🗺️ Mission Atlas  ·  ⭐ '+free+' free  ·  used '+used+' / '+cap,12,'#ffe08a',true); if(this.realTex?.('ma89_emblem'))this.menu.add(this.add.image(26,top+14,'ma89_emblem').setDisplaySize(36,36)); T(w/2,top+18,'Earned '+m.pts+' · Focus '+m.focus.length+'/'+fs+(fs<3?' (next at '+MA_FOCUS_AT[fs]+')':''),10,'#c8bcd8');
+    T(w/2,top,'🗺️ Mission Atlas  ·  ⭐ '+free+' free  ·  used '+used+' / '+cap,12,'#ffe08a',true); if(this.realTex?.('ma89_emblem'))this.menu.add(this.add.image(26,top+14,'ma89_emblem').setDisplaySize(36,36)); T(w/2,top+18,'Earned '+m.pts+(typeof maStarCap==='function'&&maStarCap()?' · Stars +'+maStarCap()+' cap':'')+' · Focus '+m.focus.length+'/'+fs+(fs<3?' (next at '+MA_FOCUS_AT[fs]+')':''),10,'#c8bcd8');
     const back=this._maSel?'‹ Missions':'‹ Found list'; this.uiPillBtn(this.menu,70,top+48,120,28,0x4a3a60,'↩',back.replace('‹ ',''),()=>{ if(this._maSel)this._maSel=null; else this._missionAtlas=false; rebuild(); });
     if(!this._maSel){ this.uiPillBtn(this.menu,w-70,top+48,120,28,0x7a3a4a,'♻️','Reset',()=>{ maReset(); this.a12?.('a18_atlas_remove',.45,.1); rebuild(); });
       const per=8,pages=Math.ceil(types.length/per); this._maPage=Phaser.Math.Clamp(this._maPage||0,0,pages-1); const y0=top+72,rh=Math.max(34,Math.min(52,Math.floor((h-y0-70)/per)-4)),bw=Math.min(w-24,460),bx=(w-bw)/2;
