@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.161**. Next release:8.3.162. Fetch the deploy branch before new work.
+Current release: **8.3.162**. Next release:8.3.163. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.161 — Owner batch: timer always runs, hero basic damage parity, Greed cards, Cursed Oath** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.162 — New loading music: Morning at the Mochi Gate** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด

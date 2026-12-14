@@ -85,3 +85,7 @@ A04 music and A07 current voice catalogue were wired into existing game flows. C
 ## Delivery A21 — 2026-11-24
 
 69/69 independently generated ElevenLabs Sound Effects source masters delivered in `assets/incoming/audio_combat_a21/`; all mechanical checks pass. Attack variations 45 + material/critical hits 24. No missing files. Branch `asset-delivery/combat-sfx-a21`. No runtime edits or release; wiring and owner phone listening remain separate.
+
+## Owner track — 2026-12-14 (v8.3.162)
+
+Owner-supplied music "Morning at the Mochi Gate" (178 s, 192k) replaces the loading/title theme `bgm_title` at the same path. Packed to 80k stereo, trimmed to 176.5 s (tail silence removed, 0.5 s fade), level-matched −8 dB to the old track. Source kept in `assets/incoming/audio_title_v2/`.

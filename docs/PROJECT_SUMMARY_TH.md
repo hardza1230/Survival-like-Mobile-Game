@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **14 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.161** · `game.js` ~30.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **15 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.162** · `game.js` ~30.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -67,6 +67,7 @@
 | รางวัลตามระดับ + Legendary (v8.3.160) | `BOSS_BOMB[diff]` ใน `bigFoeLoot('boss')` (กล่อง Gear = `_runBoxes` · ยาก `up` เลื่อนเกรดกล่องแรก · Thread) · `bossLootShow` แสดงกอง `piles` · มินิบอสกลาง/ยาก `fieldItemGift` · Story `spawnLoot` ใช้ความยาก 1 ในสูตร `rollFieldGearTier` + `STORY_HARD_LEGEND` · `storyLegendTake` ไม่เกิน `STORY_LEGEND_CAP`=1/ด่าน |
 | Hunger’s Mouth (v8.3.160) | นับเฉพาะ `e._breach` · `S.elite` 25/40 → Elite · `S.lord` 50/80 → มือบอส · `o.progress` ไม่ถึงเป้าจนกว่า sealed (จบเมื่อหมดเวลา) |
 | เสียงสหาย Yuzu (v8.3.160) | `A39_CREW` + `CrewVoice.play(scene,kind,'hi'/'cmd'/'sync'/'evo')` โหลดเมื่อใช้ เว้น 9 วิ/ตัว |
+| เพลงหน้าโหลด (v8.3.162) | `index.html` `LoaderMusic` เล่น `assets/audio/story_music/bgm_title.mp3` (คีย์ `bgm_a04_bgm_title` ต่อถึงหน้า title) = "Morning at the Mochi Gate" จากเจ้าของ 176 วิ วนซ้ำ · ต้นฉบับ `assets/incoming/audio_title_v2/` |
 | ดาเมจโจมตีพื้นฐาน (v8.3.161) | `HERO_BASIC_DMG` × `heroBasicMul(ch)` คูณใน `castSkill` (dm ของ basic) · `taroProfile` (skillPower) · `yuzuHit` (ทุกการตีของ Yuzu) · `glacierHitPower` · ค่า: Strawberry 1 · Mint .38 · Cocoa .16 · Taro .64 · Yuzu .2 · Sesame .47 (วัด DPS เป้าเดียว Lv1 ก่อนปรับ: 10/31/62/16/50/21) |
 | การ์ดโลภ 🍯 (v8.3.161) | `greedSlot` ใน `openLevelUp` แทนช่องสุดท้าย (ไม่แตะการ์ดพิเศษ) โอกาส `GREED_P`=25% ตั้งแต่ `GREED_FROM`=C1-3 · Story เท่านั้น · ≤ `GREED_MAX`=3/ด่าน · Juicy Foes มอน HP+15% → Sugar ด่าน +25% ตอนฆ่าบอส · Hungry Boss HP+25% dmg+10% → กล่อง Gear +1 · Elite Feast Elite ถี่ +30% (`rpMul('eliteRate')`) → ดรอปกล่อง ×2 (`eliteDrop`) · ป้าย `greedHud` |
 | สัญญาต้องสาป ☠️ (v8.3.161) | `oathOk` หลังผ่าน Ch2 (`unlockedStage`≥10) · `oathCheck` เปิดครั้งเดียวต่อด่านที่เลเวล `OATH_LV`=15 (หลังปิดการ์ด) หรือ 1.4 วิหลังฆ่ามินิบอส · 2 สัญญาสุ่ม + Refuse · Glass ดาเมจ +40% HP สูงสุด −25% · Restless คูลดาวน์ −25% ฟื้นไม่ได้ (`pactHealMul`=0) · Greedy เก็บของไกล ×2 Sugar ด่าน +30% มอนเร็ว +15% |

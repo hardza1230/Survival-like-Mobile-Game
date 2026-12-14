@@ -81,7 +81,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.161';
+const GAME_VERSION = '8.3.162';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -357,6 +357,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.162',date:'2026-12-14',title:'New loading music: Morning at the Mochi Gate',items:['New loading and title music: Morning at the Mochi Gate']},
   {v:'8.3.161',date:'2026-12-14',title:'Owner batch: timer always runs, hero basic damage parity, Greed cards, Cursed Oath',items:['Side missions no longer pause the stage timer','Field items drop from C1-2','Every hero’s basic attack deals about Strawberry’s single-target damage','Greed cards: make the stage harder for better loot (from C1-3)','Cursed Oath after Chapter 2: big power with a curse']},
   {v:'8.3.160',date:'2026-12-14',title:'Owner batch: fewer cards, Mouth milestones, boss loot bomb, legend cap, Yuzu crew voices',items:['Story level-up cards reduced about thirty percent','Hunger Mouth counts breach foes and spawns Elite then boss hand','Boss loot bomb scales with Easy Medium Hard difficulty','Legendary gear capped at one per Story stage','Mini-boss wheel adds Gear field item fragments and EXP','Sesame spell cooldowns raised forty percent with clearer cards','Tidal Serpent upright and extra serpents split targets','Horde Rush two hundred foes and Frozen Pantry side tag','Situation side cards pause the wave timer','Cocoa dash invulnerability once per second','Support bots move and turn smoothly','Yuzu companion voice lines from ElevenLabs v4']},
   {v:'8.3.159',date:'2026-12-14',title:'Support attack motion, one side mission per wave, boss HP from cards',items:['Support helper plays its attack animation and keeps moving while it fights','Side missions start one per wave instead of all in the first wave','Story bosses and minibosses gain 2% HP per level-up card taken','Hunger’s Mouth breach starts with more time']},
