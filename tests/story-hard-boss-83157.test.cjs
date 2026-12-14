@@ -1,8 +1,8 @@
 // v8.3.157 owner 14 Dec: Hard bosses/minibosses get 1 named mod (no Swift/Splitter) · C1-1 deals 2 side cards, later stages 3 · A38 star-tip voice
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(__dirname+'/../game.js','utf8');
 assert(s.includes("HARD_BOSS_AFX_SKIP=['swift','splitter']"));
-assert(s.includes('this.miniIntro(b);this.hardBossAffix?.(b);'),'miniboss hook');
-assert(s.includes("st.boss);this.hardBossAffix?.(b);"),'boss hook');
+assert(s.includes('this.miniIntro(b);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);'),'miniboss hook');
+assert(s.includes("st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);"),'boss hook');
 assert(s.includes('function sideDealN(i){ return (i|0)===0?SIDE_DEAL_N_FIRST:SIDE_DEAL_N; }')&&s.includes('SIDE_DEAL_N_FIRST=2'));
 assert.equal((s.match(/sideDealN\(i\)\)/g)||[]).length,2,'both side decks use sideDealN');
 const m=/  hardBossAffix\(b\)\{[^\n]*\n/.exec(s);assert(m);

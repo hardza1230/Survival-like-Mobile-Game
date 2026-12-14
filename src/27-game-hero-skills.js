@@ -2268,21 +2268,23 @@
     F.rt=(F.rt||0)-dt; if(F.rt<=0||!F.tg?.active||!(F.tg.hp>0)){ F.rt=.2; F.tg=this.supportBotTarget(sp,P); }
     const e=F.tg,tx=e?e.x:P.x+F.side*70,ty=e?e.y:P.y,stop=e?(X.range||170):12,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy)||1,mv=d>stop;
     if(mv){ const st=Math.min(d-stop,SUPPORT_BOT_SPD*dt); sp.x+=dx/d*st; sp.y+=dy/d*st; }
+    else if(e&&SUPPORT_BOT_STRAFE>0){ F.orbT=(F.orbT||0)-dt; if(F.orbT<=0){ F.orbT=1.2+Math.random()*1.3; F.orb=Math.random()<.5?-1:1; } const o=F.orb||1,st=SUPPORT_BOT_SPD*SUPPORT_BOT_STRAFE*dt,pull=(d-stop*.85)/d; sp.x+=(-dy/d*o)*st+dx*pull*Math.min(1,dt*3); sp.y+=(dx/d*o)*st+dy*pull*Math.min(1,dt*3); }   /* v8.3.159 เจ้าของ: ไม่ยืนนิ่งตอนโจมตี · วนรอบเป้าแล้วสลับทิศ */
     { const lx=sp.x-P.x,ly=sp.y-P.y,ld=Math.hypot(lx,ly),L=SUPPORT_BOT_LEASH+60; if(ld>L){ sp.x=P.x+lx/ld*L; sp.y=P.y+ly/ld*L; } }
-    sp.setDepth?.(sp.y+2); { const mx=sp.x-(F.lx??sp.x),my=sp.y-(F.ly??sp.y),spd=Math.hypot(mx,my)/Math.max(.001,dt); F.lx=sp.x; F.ly=sp.y; if(spd>25){ F.walkT=.18; if(Math.abs(mx)>.5)sp.setFlipX?.(mx>0); } else { F.walkT=Math.max(0,(F.walkT||0)-dt); if(e&&Math.abs(dx)>4)sp.setFlipX?.(dx>0); } this.supportBotAnim(F,F.walkT>0); }   /* v8.3.120 บั๊กเจ้าของ: ท่าวิ่งเล่นตามการขยับจริง (เดินตามตัวหลัก/ถูกดึงกลับก็วิ่ง) ไม่ใช่แค่ตอนห่างเป้า */
+    sp.setDepth?.(sp.y+2); { const mx=sp.x-(F.lx??sp.x),my=sp.y-(F.ly??sp.y),spd=Math.hypot(mx,my)/Math.max(.001,dt); F.lx=sp.x; F.ly=sp.y; if(spd>25){ F.walkT=.18; if(F.atkUntil>(this.elapsed||0)){ if(e&&Math.abs(dx)>4)sp.setFlipX?.(dx>0); } else if(Math.abs(mx)>.5)sp.setFlipX?.(mx>0); } else { F.walkT=Math.max(0,(F.walkT||0)-dt); if(e&&Math.abs(dx)>4)sp.setFlipX?.(dx>0); } this.supportBotAnim(F,F.walkT>0); }   /* v8.3.120 บั๊กเจ้าของ: ท่าวิ่งเล่นตามการขยับจริง (เดินตามตัวหลัก/ถูกดึงกลับก็วิ่ง) ไม่ใช่แค่ตอนห่างเป้า */
     F.cd-=dt; if(F.cd>0||!e||d>stop+24)return; F.cd=SUPPORT_FIGHT_EVERY;
     this.supportBotHit(F,e,Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_FIGHT_EVERY),X); }
   supportBotTarget(sp,P){ let best=null,bd=Infinity; const L2=SUPPORT_BOT_LEASH*SUPPORT_BOT_LEASH;
     this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const px=e.x-P.x,py=e.y-P.y; if(px*px+py*py>L2)return; const q=(e.x-sp.x)**2+(e.y-sp.y)**2; if(q<bd){ bd=q; best=e; } }); return best; }
-  supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; const rk='char_'+F.id+'_run',ak='supbot_run_'+F.id;
+  supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; if(F.atkUntil>(this.elapsed||0))return; if(F.atkUntil){ F.atkUntil=0; F.moving=undefined; } const rk='char_'+F.id+'_run',ak='supbot_run_'+F.id;
     if(F.runOk===undefined){ F.runOk=false; if(sp._act&&!sp._casting)this.supportAct?.(sp,F.id,-1); F.h=F.h0||sp.displayHeight; if(this.realTex?.(rk)&&this.anims){ if(!this.anims.exists(ak)){ const n=Math.max(1,(this.textures.get(rk).frameTotal||2)-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(rk,{start:0,end:n-1}),frameRate:12,repeat:-1}); } F.runOk=this.anims.exists(ak); } }
     const fit=k=>{ const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height); };
-    if(mv&&!F.moving){ F.moving=true; if(F.runOk){ sp.play(ak); fit(rk); } }
-    else if(!mv&&F.moving){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture('char_'+F.id,0); fit('char_'+F.id); } }
+    if(mv&&F.moving!==true){ F.moving=true; if(F.runOk){ sp.play(ak); fit(rk); } }
+    else if(!mv&&F.moving!==false){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture('char_'+F.id,0); fit('char_'+F.id); } }
     if(!F.runOk){ F.bob=(F.bob||0)+(mv?.3:0); sp.scaleY=(F.base||sp.scaleX)*(1+(mv?Math.sin(F.bob)*.06:0)); } }
   supportBotFx(F,k,x,y,size){ const alt=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id,key=[k,alt].find(q=>q&&this.realTex?.(q)&&ASSET_FX[q]);
     if(key)this.spawnFxAnim?.(key,x,y,{force:true,normal:!/^sup1/.test(key),depth:99001,scale:size/ASSET_FX[key].fw}); else this.vfxHitRing?.(x,y,F.col,false); }
-  supportBotHit(F,e,dmg,X){ const sp=F.sp,sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55;
+  supportBotAtkAnim(F){ const sp=F.sp,k='char_'+F.id+'_attack',ak='supbot_atk_'+F.id; if(sp?.type!=='Sprite'||!this.realTex?.(k)||!this.anims)return false; if(!this.anims.exists(ak)){ const n=Math.max(1,this.textures.get(k).frameTotal-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(k,{start:0,end:n-1}),frameRate:Math.max(10,Math.round(n/SUPPORT_BOT_ATK_SEC)),repeat:0}); } if(!this.anims.exists(ak))return false; F.h=F.h||F.h0||sp.displayHeight; sp.play(ak); const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height*(typeof BP_POSE_SCALE!=='undefined'&&BP_POSE_SCALE[k]||1)); F.atkUntil=(this.elapsed||0)+SUPPORT_BOT_ATK_SEC; F.moving=undefined; return true; }   /* v8.3.159 เจ้าของ: ซัพพอร์ตใช้ท่าโจมตีจาก sprite sheet ตัวเอง */
+  supportBotHit(F,e,dmg,X){ const sp=F.sp,sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55; if(e&&Math.abs(e.x-sp.x)>4)sp.setFlipX?.(e.x>sp.x); this.supportBotAtkAnim?.(F);
     const land=()=>{ if(!e.active||!(e.hp>0)||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.hit,e.x,e.y-10,X.hs||56); };
     if(X.melee){ const ox=sp.x; this.tweens.add({targets:sp,x:ox+(e.x>ox?14:-14),duration:80,yoyo:true}); land(); return; }
     const k=[X.shot,'sup110_shot_'+F.id].find(q=>q&&this.realTex?.(q)&&this.bpAnim?.(q)),own=k&&k===X.shot,sz=own?(X.ss||36):28;

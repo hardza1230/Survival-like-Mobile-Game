@@ -31,5 +31,5 @@ const mk=(enemies)=>{ const k=new K(),hits=[],out={n:0},delayed=[];
 // wiring
 assert(s.includes("if(F.bot)return this.supportBotTick(F,dt);"),'bot dispatch');
 assert(s.includes("this._supFight={sp,id,col,side,kit,base,h0:sp._h0,bot:true,until:(this.elapsed||0)+SUPPORT_BOT_SEC,cd:.25,out:bye,alive}; return; }"),'assist starts the bot after landing');
-assert(s.includes("['char_'+su+'_run',...Object.values((typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[su])||{}).filter(v=>typeof v==='string')]"),'stage-lazy hero art for the support');
+assert(s.includes("['char_'+su+'_run','char_'+su+'_attack',...Object.values((typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[su])||{}).filter(v=>typeof v==='string')]"),'stage-lazy hero art for the support');
 console.log('support-bot-83118 ok');

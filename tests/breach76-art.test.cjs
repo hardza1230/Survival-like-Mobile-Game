@@ -104,17 +104,17 @@ for(const full of [false,true]){
   const {s,drawn,sealed}=fixture(full),o={},S={};
   s.hmSetup(o,S); S.red=false; // Exercise the original Rift art path.
   s.hmOpen(o,S);
-  assert.equal(S.openLeft,20);
+  assert.equal(S.openLeft,25);   // v8.3.159 owner: hard cap 20 → 25 s
   assert(S.riftG&&!S.ring.visible);
   const initialRadius=S.R;
   s.hmTick(.5,o,S);
   assert(S.R>initialRadius&&drawn.drawn&&drawn.tint[0]===0x381857&&drawn.points.length===64);
-  for(let step=1;step<40;step++){
+  for(let step=1;step<50;step++){
     for(let i=0;i<4;i++)s.hmOnKill({x:0,y:0,isElite:true},o,S);
     assert(S.life<=S.openLeft);
     s.hmTick(.5,o,S);
   }
-  assert.equal(S.phase,'close','sustained kills must not exceed the hard 20-second cap');
+  assert.equal(S.phase,'close','sustained kills must not exceed the hard 25-second cap');
   const openRadius=S.R;
   s.hmTick(.3,o,S);
   assert(S.R<openRadius*.7,'edge retracts faster than it expanded');
@@ -125,4 +125,4 @@ for(const full of [false,true]){
   s.hmTick(.1,o,S);
   assert.equal(sealed(),1);
 }
-console.log('Order 76: eight staged sheets, walk/death fallback, procedural rift and 20-second cap under continuous kills passed');
+console.log('Order 76: eight staged sheets, walk/death fallback, procedural rift and 25-second cap under continuous kills passed');

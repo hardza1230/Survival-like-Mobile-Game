@@ -759,7 +759,7 @@
     t.setPosition(this.W-16,Math.max(114,(this._hudBottom||68)+41)).setVisible(true);
     S.tagIcon?.setPosition(t.x-t.width-12,t.y+10).setVisible(t.x-t.width>23);
   }
-  hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?9:11,lifeMax:20,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
+  hmSetup(o,S){ const full=this.fpFull(),q=this.objectivePosition(0,1,220,320); Object.assign(S,{x:q.x,y:q.y,full,phase:'seek',R:0,Rmax:full?1150:820,grow:full?150:115,life:full?HM_LIFE_FULL:HM_LIFE_LIGHT,lifeMax:HM_LIFE_MAX,kills:0,spawn:.6,chests:[],shards:[],gotSp:0,red:!this.recipeMode&&!this.riftMode&&!this._inTutorial,lord:full?40:HM_LORD_LIGHT,pk:0});   /* v8.2.17 Hand of the Hunger มาทั้งแบบเบาและเต็ม · มือโตตามจำนวนที่ฆ่า · มอนรอยแยกหลายแบบ */
     o.target=full?60:30; o.desc='Touch the Hunger’s hand to open the breach · kills inside keep it open · grab 🔮 splinters and open 🤲 chests before it closes';
     if(S.red)o.desc='Open the breach · collect Ember and Rift fragments';
     S.hand=this.sigArt('hm_hand',0,q.x,q.y+40,100,'✋',48,q.y-10); S.handS=S.hand.scaleX||1; S.ring=this.sigAdd(this.add.circle(q.x,q.y,1,0x2a0a3d,.18).setStrokeStyle(8,0xb36bff,.95).setDepth(q.y-60)); S.ring.setVisible(false);
@@ -2597,8 +2597,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     { const now=this.elapsed||0; if(!(d._pingT>now-2)&&!this._stack&&!this._v83Mission){ d._pingT=now; for(const o of d.objects)if(!o.done&&!o._in&&(o.visuals.length||o.def.g2))this.spawnFxAnim?.('so100_ping',o.x,o.y+38,{normal:true,depth:-990,scaleX:200/256,scaleY:110/256,tint:0x7fd8ff}); const t=this.c1SideObjTarget?.(),wv=this.cameras?.main?.worldView; if(t&&wv&&!wv.contains(t.x,t.y)&&!(d._pingSnd>now-4)){ d._pingSnd=now; try{ Sfx.playFile?.('sfx_a25_side_ping',.25,1); }catch(e){} } } }   /* v8.3.57 ใบ 100 + A25 คลื่นวงแหวนทุก 2 วิ · เสียง ping ทุก 4 วิ เมื่อวัตถุอยู่นอกจอ */
     for(const o of d.objects){ if(o.done||!o.def.g2)continue; const nParts=this.g2Inv?.().length||0; if(nParts>0&&this.add?.text&&this.camWorld){ if(!o._g2Badge||!o._g2Badge.scene){ o._g2Badge=this.camWorld(this.add.text(o.x,o.y-46,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(o.y+10)); o.visuals.push(o._g2Badge); } o._g2Badge.setText('🗿 '+nParts+' ready').setColor(nParts>=3?'#ffd166':'#e6d8c8').setVisible(true); if(nParts>=3&&this.realTex?.('cs105_golem_ready')&&this.bpAnim?.('cs105_golem_ready')){ if(!o._g2Fx||!o._g2Fx.scene){ o._g2Fx=this.camWorld(this.add.sprite(o.x,o.y-22,'cs105_golem_ready',0).setDisplaySize(84,84).setBlendMode?.(Phaser.BlendModes?.ADD).setDepth(o.y+8)); o._g2Fx.play('cs105_golem_ready'); o.visuals.push(o._g2Fx); } o._g2Fx.setVisible(true); } else o._g2Fx?.setVisible?.(false); } else { o._g2Badge?.setVisible?.(false); o._g2Fx?.setVisible?.(false); } const near=this.dist(P.x,P.y,o.x,o.y)<60; if(near&&!o._in){ o._in=true; this.chapterSideObjectStart(d,o); return; } if(!near)o._in=false; }
     if(this._stack||this._v83Mission){ d._sideIdleAt=null; return; }   /* v8.3.24 ทำได้ทีละอัน */
-    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; o.x=P.x; o.y=P.y; this.chapterSideObjectStart(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
-    for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){this.chapterSideObjectStart(d,o);return;}}
+    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex){ d._sideIdleAt=null; return; }   /* v8.3.159 เจ้าของ: ภารกิจรอง 1 อันต่อเวฟ (ไม่นับเวฟบอส/มินิบอส) */ if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; d._sideWave=this.waveIndex; o.x=P.x; o.y=P.y; this.chapterSideObjectStart(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
+    if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex)return;
+    for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){d._sideWave=this.waveIndex;this.chapterSideObjectStart(d,o);return;}}
   }
   clearChapterSideObjects(d){ this.g2Clear?.();for(const o of d?.objects||[])for(const v of o.visuals)v.destroy();if(d)d.objects=null;if(this._c1SideTap){this.input?.off?.('pointerdown',this._c1SideTap);this._c1SideTap=null;}}
   startChapterSideEvent(d,def,pos){
@@ -2818,7 +2819,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.boss=b;this._bossEpoch=(this._bossEpoch||0)+1;b._big=null;b._bigHold=false;b._bigT=0;b._said=false;b._sayAt=0;b._sayI=-1; this.camWorld(b);this.applyBossRage(b,false);this.bossUI.forEach(o=>o.setVisible(true));this.resetBossObjective();this._weakAcc=9;
     this.waveAlive=adds+1;
     this.mode='mini';this.updateWaveText();
-    this.applyBossInk?.(b);this.miniIntro(b);this.hardBossAffix?.(b);
+    this.applyBossInk?.(b);this.miniIntro(b);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);
   }
   // บอสเรียกลูกน้อง "Miniboss" ออกมาช่วยตอนปรากฏตัว (flag เป็น elite เพื่อไม่ให้ตายแล้วจบเวฟ)
   spawnBossEscorts(n){
@@ -2898,5 +2899,5 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._gateRun&&this.recipeMode&&this.gateBossSetup?.(b))return;   /* v8.3.132 Hunger Rift บอสยูนีค */
     if(this.delveGuardianBoss?.(b))return;   /* v8.3.81 Pinnacle Guardian ทุก 5 ชั้น */
     const _dvb=this.setupDelveBoss(b); if(_dvb){ if(this.bossName)this.bossName.setText('👹 '+(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick')+' · Floor '+this._amapNode.d); this.bossIntro(b,_dvb); return; }
-    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ PINNACLE · The Hunger Beneath':st.boss);this.hardBossAffix?.(b);
+    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ PINNACLE · The Hunger Beneath':st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);
   }
