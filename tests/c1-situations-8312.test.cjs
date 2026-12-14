@@ -5,7 +5,7 @@ const s=fs.readFileSync('game.js','utf8');
 function method(name){const at=s.indexOf('  '+name+'(');assert(at>=0,name);const tail=s.slice(at+1),next=/\n  (?:async )?[A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);return s.slice(at,at+1+next.index);}
 const consts=s.slice(s.indexOf('const C1_COMBAT_PATTERNS='),s.indexOf('// v7.9.50 Card types unlock'));
 const ctx={Math,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},STAGES:[{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2}],
-  Save:{power:()=>9999},stageRecommendedPower:()=>100,SIDE_RATE:1,SIDE_HOME_MUL:2,sideKey:m=>(m&&(m.mission||m.key))||''};
+  Save:{power:()=>9999},stageRecommendedPower:()=>100,SIDE_RATE:1,SIDE_HOME_MUL:2,SIDE_DEAL_N:3,sideKey:m=>(m&&(m.mission||m.key))||''};
 vm.createContext(ctx);
 vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','c1SideDeckC1','sideRollDeck','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
 const {SIT_POOL,SIT_STAGE_THEME,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
@@ -16,12 +16,12 @@ const old=SIT_POOL.filter(x=>SIT_STAGE_THEME.some(r=>r.includes(x.pattern)));ass
 for(const x of old){assert(['pack','leader','dodge','lure'].includes(x.goal),x.name);if(x.goal==='lure')continue;assert(x.hint.length>12&&!/[฀-๿]/.test(x.hint+x.name));
   assert(x.pattern==='Last Stand'||formation.includes("'"+x.pattern+"'"),x.pattern);if(x.goal==='leader')assert(['Commander','Shield Carrier'].includes(x.pattern),x.pattern);if(x.goal==='dodge')assert.equal(x.pattern,'Hazard Shift');}
 const g=new ctx.G();g.stageIndex=0;
-// v8.3.155 side events = gacha: 2 draws from unlocked events (home <= stage), home stage x2, no duplicates
-let deck=g.c1SideDeck(0);assert.equal(JSON.stringify(deck.map(e=>e.name)),'["Hunger Herald"]');
-for(let i=0;i<5;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert.equal(dk.length,Math.min(2,i+1));assert(dk.every(e=>e.home<=i),'only events met before');assert(new Set(dk.map(e=>e.name)).size===dk.length);}
-{let own=0;const N=20000;for(let n=0;n<N;n++)if(g.c1SideDeck(3).some(e=>e.home===3))own++;assert(Math.abs(own/N-.7)<.02,'home x2 -> 70% at C1-4: '+own/N);}
+// v8.3.156 side events = gacha: 3 draws WITH repeats from unlocked events (home <= stage), home stage x2, Golem at most once
+let deck=g.c1SideDeck(0);assert.equal(JSON.stringify(deck.map(e=>e.name)),'["Hunger Herald","Hunger Herald","Hunger Herald"]');
+for(let i=0;i<5;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert.equal(dk.length,3);assert(dk.every(e=>e.home<=i),'only events met before');assert(dk.filter(e=>e.g2).length<=1,'golem once');}
+{let own=0;const N=30000;for(let n=0;n<N;n++)own+=g.c1SideDeck(3).filter(e=>e.home===3).length;assert(Math.abs(own/N/3-.4)<.02,'home x2 -> 2/5 per slot at C1-4: '+own/N/3);}
 if(typeof ctx.C2_SIDE_MISSIONS!=='undefined'||/C2_SIDE_MISSIONS/.test(consts)){ ctx.WAVE_OBJECTIVES=ctx.WAVE_OBJECTIVES||{};
-  for(let n=0;n<200;n++){const d5=g.c1SideDeck(5);assert.equal(d5.length,2);assert(d5.every(m=>m.home===5));}
+  for(let n=0;n<200;n++){const d5=g.c1SideDeck(5);assert.equal(d5.length,3);assert(d5.every(m=>m.home===5));assert(d5.filter(m=>m.g2).length<=1);}
   for(let i=6;i<15;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert(dk.every(m=>(m.mission||m.g2)&&m.mission!=='purge'&&(!m.only||m.home===i)),'Escort only in C2-1');}
   let seen=new Set();for(let n=0;n<500;n++)for(const m of g.c1SideDeck(6))seen.add(m.mission||'golem');assert(seen.has('cleanAir')&&seen.has('hunt')&&seen.has('golem'),[...seen].join()); }
 // Director: identity weight wins on an even field; full field avoids heavy patterns; last 2 never repeat

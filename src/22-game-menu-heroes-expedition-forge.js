@@ -178,8 +178,27 @@
     // Mint is an optional ally; Stage 3 accepts the player's selected hero.   // v6.55.4 Mint เตือนก่อนเข้าด่าน 3
     if(typeof HERO_RESCUE_SCENES_ON==='undefined'||HERO_RESCUE_SCENES_ON){ const hi=typeof HERO_INTROS!=='undefined'?HERO_INTROS.find(x=>x.idx===idx):(idx===1?{idx:1,id:'mint',flag:'mintIntro'}:null),d=Save.data; if(hi&&!d[hi.flag]&&!(d.stageMastery||{})[idx]){ if(typeof MC_HERO_SCENE!=='undefined'&&this.mcGate?.(MC_HERO_SCENE[hi.id],()=>this.startStoryStage(idx)))return; d[hi.flag]=1; Save.save(); const owned=(typeof FIGHTER_PLAYTEST_ALL!=='undefined'&&FIGHTER_PLAYTEST_ALL)||(d.chars||[]).includes(hi.id)||hi.id==='mint'; if(owned&&(this.character||d.character)!==hi.id){ this._mintIntroIdx=idx; this.showMintWarning(hi); return; } } }   // v6.85 แนะนำ Mint · v7.6.3 + Cocoa (ข้ามถ้ายังไม่ปลดหรือใช้ตัวนั้นอยู่แล้ว)
     if(this.rubyStageStory(idx,()=>this.startStoryStage(idx)))return;
-    if(!this._rubyEntry&&isStageReady(idx))this.rubyEntryCurtain?.(idx);
-    this._dailyRun=false;this._challengeChoice=null;this._challengeRequested=null;this.stageDiff=1;this.startRun(idx);
+    const go=df=>{ if(!this._rubyEntry&&isStageReady(idx))this.rubyEntryCurtain?.(idx);
+      this._dailyRun=false;this._challengeChoice=null;this._challengeRequested=null;this.stageDiff=df||1;this.startRun(idx); };
+    if(this.storyDiffAsk?.(idx)){ this.storyDiffPopup(idx,go); return; } go(1);
+  }
+  /* v8.3.156 เจ้าของ: ด่าน Story ที่ผ่านแล้ว = popup เลือก Easy/Medium/Hard ก่อนเข้า (ครั้งแรก = Easy ไม่ถาม) */
+  storyDiffAsk(idx){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&idx>=0&&idx<15&&typeof storyCleared==='function'&&storyCleared()>idx&&this.state==='menu'; }
+  storyDiffPopup(idx,go){ if(this._diffC?.active)return; const W=this.W,H=this.H,sy=this._mScroll||0,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); this._diffC=c; Sfx.menuCue?.('login_open',.3);
+    const close=()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; this.buildMenuScreen(); };
+    c.add(this.add.rectangle(0,sy,W,H,0x07040c,.82).setOrigin(0));
+    const st=STAGES[idx]||{},mask=(Save.data.stageStars||{})[idx]|0,pw=Math.min(W-24,380),bh=76,gap=10,ph=110+3*(bh+gap)+46,px=(W-pw)/2,py=sy+Math.max(12,(H-ph)/2),g=this.add.graphics();
+    g.fillStyle(0x241a30,1).fillRoundedRect(px,py,pw,ph,18).lineStyle(2.5,0xffd166,1).strokeRoundedRect(px,py,pw,ph,18); c.add(g);
+    const T=(x,y,t,sz,col,b,ox=.5)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:b?'bold':'normal',fontSize:sz+'px',color:col||'#fff',align:'center'}).setOrigin(ox,.5); c.add(q); return q; };
+    T(W/2,py+26,'Choose difficulty',18,'#ffe08a',true); T(W/2,py+52,(st.name||('Stage '+(idx+1)))+'  ·  '+this.starText(mask),12,'#cfc2d5');
+    T(W/2,py+74,'Harder = tougher monsters, better rewards',10.5,'#b7abc9');
+    this.tapZones=[]; this._zone(0,sy,W,H,()=>{},'none');
+    DIFFS.slice(0,3).forEach((d,k)=>{ const y=py+96+k*(bh+gap),bx=px+14,bw=pw-28,got=(mask&STORY_DIFF_STARS[k])===STORY_DIFF_STARS[k],b=this.add.graphics();
+      b.fillStyle(0x3a2a4c,1).fillRoundedRect(bx,y,bw,bh,14).lineStyle(2,d.color,1).strokeRoundedRect(bx,y,bw,bh,14); c.add(b);
+      T(bx+16,y+22,d.emoji+' '+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
+      T(bx+16,y+52,k?('Monster HP ×'+d.hp+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · random monster mods':'')):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
+      this._zone(bx,y,bw,bh,()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; go(k+1); }); this.tapZones[this.tapZones.length-1].tag='diff_'+(k+1); });
+    const cy=py+ph-28; T(W/2,cy,'Cancel',13,'#ffb4b4',true); this._zone(W/2-70,cy-16,140,32,close); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='diff_cancel';
   }
   /* v8.3.43 เจ้าของ: หน้าเลือก Seedbearer ตัวแรก ก่อนบทสอน · การ์ดทุกตัวที่เล่นได้ (หน้า + ชื่อ + tag + ความยาก) · แตะการ์ด = เลือก · ปุ่ม Start training · ครั้งเดียว (heroPicked) */
   heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }

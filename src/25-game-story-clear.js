@@ -546,7 +546,7 @@
   }
   // ดาวของรอบนี้ (เรื่องหลักเท่านั้น) · เรียกก่อนฮีลรางวัลเคลียร์ด่าน
   evalStageStars(){ this._starRes=null; if(this._inTutorial||this.bossRush||this.riftMode||this.recipeMode||!this.player)return null; const p=this.player,hp=p.maxhp>0?Math.max(0,p.hp)/p.maxhp:0,min=Math.min(this._minHpPct??1,hp);
-    const mask=1|(hp>=.7?2:0)|(min>=.3?4:0),all=Save.data.stageStars||(Save.data.stageStars={}),prev=all[this.stageIndex]|0,fresh=mask&~prev,n=[0,1,2].filter(b=>fresh&(1<<b)).length;
+    const _sd=Math.max(1,Math.min(3,this.stageDiff||1)),mask=typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON?STORY_DIFF_STARS[_sd-1]:1|(hp>=.7?2:0)|(min>=.3?4:0),   /* v8.3.156 เจ้าของ: ดาว = ระดับที่ผ่าน (ง่าย 1 · กลาง 2 · ยาก 3) */ all=Save.data.stageStars||(Save.data.stageStars={}),prev=all[this.stageIndex]|0,fresh=mask&~prev,n=[0,1,2].filter(b=>fresh&(1<<b)).length;
     const d=DIFFS[Math.max(0,Math.min(DIFFS.length-1,(this.stageDiff||1)-1))],bonus=n?Math.round(n*(STAGE_STAR_SUGAR+this.stageIndex*10)*(d.reward||1)):0;
     if(mask===7)(typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('star3'); all[this.stageIndex]=prev|mask; if(bonus)this.sugarStage=(this.sugarStage||0)+bonus; Save.save?.();
     return this._starRes={mask,fresh,bonus,hp,min}; }

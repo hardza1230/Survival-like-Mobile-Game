@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.155**. Next release:8.3.156. Fetch the deploy branch before new work.
+Current release: **8.3.156**. Next release:8.3.157. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.155 — Gacha card piles (per-card rates)** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.156 — Story difficulty + 3 side missions** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -20,7 +20,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
   - อาร์ตเปลี่ยนหรือสั่งใหม่ได้ ถ้าดีกว่าและเข้าธีม
   - จะเปลี่ยนโครงหน้าหรือระบบ ต้องมีคำขอจากเจ้าของ
 - **ฟีเจอร์และเป้าหมาย:** เพิ่มฟีเจอร์ได้ (17 พ.ย.) แต่เสนอแผนให้เจ้าของอนุมัติทุกรอบ · เป้า Closed test **25 ธ.ค.** · ระบบใหม่เฉพาะที่จำเป็น ที่เหลือลง `docs/IDEAS.md`
-- **กฎเหล็ก: ยิ่งยาก รางวัลยิ่งดี:** Story มีระดับเดียว · endgame ยากตามความลึก Delve (`delveLoot`) · Boss Rush ซ่อน
+- **กฎเหล็ก: ยิ่งยาก รางวัลยิ่งดี:** Story มี 3 ระดับ ง่าย/กลาง/ยาก = 1/2/3 ดาว (เจ้าของ 13 ธ.ค. · v8.3.156 · ครั้งแรก = ง่าย · ด่านที่ผ่านแล้วมี popup เลือก) · endgame ยากตามความลึก Delve (`delveLoot`) · Boss Rush ซ่อน
 - **ผู้เล่นแบบผสม:** ต้นเกมง่ายน่ารัก · ระบบลึกค่อยเปิดหลัง Chapter 2–3 · **ห้ามเพิ่มภาระช่วงต้น**
 - **เสียงใช้ ElevenLabs ตามใบสั่งเท่านั้น:** ห้ามใช้เสียงสร้างด้วยโค้ดหรือ Runway · ใบสั่งอาร์ตใช้ skill art-order · ใบสั่งเสียงอยู่ `docs/audio_orders/`
 - **รายได้ (`docs/LAUNCH_RULES.md` กฎ 4):** **ห้ามขายพลัง**

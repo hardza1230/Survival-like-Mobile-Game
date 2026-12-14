@@ -1,13 +1,16 @@
-  eliteAffixChance(){ if(this._inTutorial||this.bossRush)return 0; if(this.recipeMode)return ELITE_AFX_CHANCE.delve; const si=this.stageIndex|0; return si>=15?ELITE_AFX_CHANCE.c4:si>=10?ELITE_AFX_CHANCE.c3:0; }   /* v8.3.101 เจ้าของ 5 ธ.ค.: Elite มีคุณสมบัติ 8 แบบ (ELITE_AFFIXES) · ป้ายชื่อบนหัว + วงสีใต้ตัว วาดด้วยโค้ด · ไม่เพิ่มภาระช่วงต้น (C1–C2 ไม่มี) */
+  storyHard(){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&(this.stageDiff|0)>=3&&!this._inTutorial&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&(this.stageIndex|0)<15; }   /* v8.3.156 เจ้าของ: ระดับยาก */
+  hardMobAffix(e){ if(!e||!e.active||e.isElite||e.isBoss||e.isMini||e.isDummy||e._afx||this._hordeSpawn||!this.storyHard()||!(Math.random()<HARD_MOB_AFX))return null; const L=this._afxList||[]; if(L.filter(it=>it.lite).length>=HARD_MOB_AFX_MAX)return null;
+    const pool=ELITE_AFFIXES.filter(a=>!HARD_MOB_AFX_SKIP.includes(a.id)); this.eliteAffixApply(e,[pool[Math.floor(Math.random()*pool.length)].id],true); return e._afx; }   /* v8.3.156 มอนทั่วไป 15% ได้ม็อด 1 อย่าง · วงสีอย่างเดียว ไม่มีป้ายชื่อ/เสียง */
+  eliteAffixChance(){ if(this._inTutorial||this.bossRush)return 0; if(this.storyHard?.())return 1; if(this.recipeMode)return ELITE_AFX_CHANCE.delve; const si=this.stageIndex|0; return si>=15?ELITE_AFX_CHANCE.c4:si>=10?ELITE_AFX_CHANCE.c3:0; }   /* v8.3.101 เจ้าของ 5 ธ.ค.: Elite มีคุณสมบัติ 8 แบบ (ELITE_AFFIXES) · ป้ายชื่อบนหัว + วงสีใต้ตัว วาดด้วยโค้ด · ไม่เพิ่มภาระช่วงต้น (C1–C2 ไม่มี) */
   eliteAffixRoll(e,force){ if(!e||!e.active||!e.isElite||e._afx)return null; if(!force&&!(Math.random()<this.eliteAffixChance()))return null;
     const n=force||(this.recipeMode&&((this._delveRun&&this._delveRun.depth)|0)>=ELITE_AFX_DOUBLE_DEPTH?2:1),pool=ELITE_AFFIXES.slice(),ids=[];
     while(ids.length<n&&pool.length)ids.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id);
     this.eliteAffixApply(e,ids); return e._afx; }
-  eliteAffixApply(e,ids){ e._afx=ids.slice(); e._afxId=(this._afxSeq=(this._afxSeq|0)+1); e._afxDr=0; e._afxWT=0; e._afxTT=0;
+  eliteAffixApply(e,ids,lite){ e._afx=ids.slice(); e._afxId=(this._afxSeq=(this._afxSeq|0)+1); e._afxDr=0; e._afxWT=0; e._afxTT=0;
     for(const id of ids){ if(id==='swift')e.spd=Math.round((e.spd||48)*ELITE_AFX.swiftSpd); if(id==='armored')e._afxDr=ELITE_AFX.armorDr; }
     const A=ids.map(id=>ELITE_AFFIXES.find(a=>a.id===id)).filter(Boolean);
-    const ring=this.camWorld(this.add.graphics()), tag=this.camWorld(this.add.text(e.x,e.y,A.map(a=>a.emoji+' '+a.name).join(' · '),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#'+(A[0]?.color||0xffffff).toString(16).padStart(6,'0'),stroke:'#000',strokeThickness:4}).setOrigin(.5,1).setDepth(94000));
-    e._afxFx={ring,tag,col:A[0]?.color||0xffffff}; Sfx.a32?.('affix_spawn',.42,.6); (this._afxList||(this._afxList=[])).push({e,id:e._afxId,fx:e._afxFx}); }
+    const ring=this.camWorld(this.add.graphics()), tag=lite?null:this.camWorld(this.add.text(e.x,e.y,A.map(a=>a.emoji+' '+a.name).join(' · '),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#'+(A[0]?.color||0xffffff).toString(16).padStart(6,'0'),stroke:'#000',strokeThickness:4}).setOrigin(.5,1).setDepth(94000));
+    e._afxFx={ring,tag,col:A[0]?.color||0xffffff}; if(!lite)Sfx.a32?.('affix_spawn',.42,.6); (this._afxList||(this._afxList=[])).push({e,id:e._afxId,fx:e._afxFx,lite:!!lite}); }
   eliteAffixHas(e,id){ return !!(e&&e._afx&&e._afx.includes(id)); }
   eliteAffixFxOff(fx){ if(!fx)return; fx.ring?.destroy?.(); fx.tag?.destroy?.(); }
   eliteAffixClear(){ for(const it of this._afxList||[])this.eliteAffixFxOff(it.fx); this._afxList=[]; for(const q of this._afxPools||[])q.g?.destroy?.(); this._afxPools=[]; this._afxSlowT=0; }
@@ -15,7 +18,7 @@
     const L=this._afxList||[]; for(let i=L.length-1;i>=0;i--){ const it=L[i],e=it.e; if(!e||!e.active||e._afxId!==it.id||!e._afx){ this.eliteAffixFxOff(it.fx); if(e&&e._afxId===it.id){ e._afxFx=null; } L.splice(i,1); continue; }
       const F=it.fx,r=Math.max(24,(e.displayWidth||60)*.4),dep=Math.round(e.y);
       F.ring.clear?.(); F.ring.lineStyle?.(3,F.col,.9); F.ring.strokeEllipse?.(e.x,e.y+r*.55,r*2.1,r*.9); F.ring.setDepth?.(dep-2);
-      F.tag.setPosition?.(e.x,e.y-(e.displayHeight||60)*.5-6);
+      F.tag?.setPosition?.(e.x,e.y-(e.displayHeight||60)*.5-6);
       if(e._afx.includes('frost')){ F.ring.lineStyle?.(2,0x9fe6ff,.3); F.ring.strokeCircle?.(e.x,e.y,ELITE_AFX.frostR); if(p&&this.dist(p.x,p.y,e.x,e.y)<ELITE_AFX.frostR)this._afxSlowT=.2; }
       if(e._afx.includes('warden')&&(e._afxWT+=dt)>=ELITE_AFX.wardenEvery){ e._afxWT=0; let n=0; (this.enemies?.getChildren?.()||[]).forEach(o=>{ if(!o||!o.active||o===e||o.isBoss||o.isMini||o.isElite||o.isDummy||this.dist(o.x,o.y,e.x,e.y)>ELITE_AFX.wardenR)return; o._afxShield=Math.max(o._afxShield||0,(o.maxhp||10)*ELITE_AFX.wardenShield); n++; }); this.codeShock?.(e.x,e.y,ELITE_AFX.wardenR,0x6fb6ff,{depth:dep+1,rings:1,dur:420}); Sfx.a32?.('warden_shield',.36,.5); if(n)this.floatText?.(e.x,e.y-50,'🔰 Shield ×'+n,0x6fb6ff); }
       if(e._afx.includes('toxic')&&(e._afxTT+=dt)>=ELITE_AFX.toxicEvery){ e._afxTT=0; const g=this.camWorld(this.add.graphics()); g.fillStyle?.(0x5ee04a,.32); g.fillEllipse?.(e.x,e.y+r*.4,ELITE_AFX.toxicR*2,ELITE_AFX.toxicR*1.1); g.lineStyle?.(2,0x7dff6a,.6); g.strokeEllipse?.(e.x,e.y+r*.4,ELITE_AFX.toxicR*2,ELITE_AFX.toxicR*1.1); g.setDepth?.(dep-3); Sfx.a32?.('toxic_pool',.22,.8); (this._afxPools||(this._afxPools=[])).push({g,x:e.x,y:e.y+r*.4,life:ELITE_AFX.toxicLife,dmg:Math.max(1,Math.round((e.dmg||10)*ELITE_AFX.toxicDmg))}); } }

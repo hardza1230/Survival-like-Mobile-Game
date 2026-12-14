@@ -224,7 +224,7 @@
     e._bloat=false; e._feast=false; if(this._biome==='fermented'&&!e.isBoss&&!e.isMini&&Math.random()<0.18){ e._bloat=true; e.tintColor=0xb07cff; e.setTint(0xb07cff); } e._ember=false; if(this._biome==='spicy'&&!e.isBoss&&!e.isMini&&Math.random()<0.15){ e._ember=true; e._emberT=Math.random(); e.tintColor=0xff7a3d; e.setTint(0xff7a3d); }
     e._gold=false; if(this._goldWave&&!e.tintColor&&!e.isElite&&!e.isMini){ e.tintColor=GOLD_TINT; e.setTint?.(GOLD_TINT); e._gold=true; if(this.realTex?.('ev90_gold_shimmer')&&(this._goldShimN=(this._goldShimN||0)+1)%2===0)this.goldShimAdd?.(e); }   /* v8.2.31 ใบ 90 ประกาย (ครึ่งหนึ่งของมอน กันหนัก) */   /* v8.2.28 เวฟทอง */
     this.camWorld(e);
-    this.vfxSpawnPoof(x,y);this.spawnRise?.(e,x,y,chapterArrival);this.storySpawned?.();this.enemyAudio?.(e,'spawn');return e;
+    this.vfxSpawnPoof(x,y);this.spawnRise?.(e,x,y,chapterArrival);this.storySpawned?.();this.enemyAudio?.(e,'spawn');this.hardMobAffix?.(e);return e;
   }
   /* v8.1.120 เจ้าของ: มอนที่เกิดในจอ (ขอบแผนที่) ไม่โผล่ทับตัวทันที → ค่อย ๆ ปรากฏ 0.3 วิ + วงฝุ่นที่พื้น + ชนไม่เจ็บ 0.42 วิ · เกิดนอกจอไม่ต้องทำอะไร */
   /* v8.2.44 มอนภารกิจค่อย ๆ เกิด: ground = พื้นแตก → ดันตัวขึ้น + ฝุ่น · portal = วงวนม่วง → ก้าวออก + แสงวาบ */
