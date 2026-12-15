@@ -87,7 +87,7 @@ const Save = {
          ฝั่งเดียวเปลี่ยน = ซิงก์เงียบ · เปลี่ยนทั้งสองฝั่ง / เซฟจากเครื่องอื่น = ให้ผู้เล่นเลือก (ระหว่างนั้นไม่ push ทับ) */
       const lr=this.data.rev||0, rr=remote.rev||0, base=Cloud.base();
       let act;
-      if(lr===rr)act='same';
+      if(lr===rr)act=(remote.lastDev&&this.data.lastDev&&remote.lastDev!==this.data.lastDev&&remote.savedAt!==this.data.savedAt)?(this.isFreshSave()?'adopt':'ask'):'same';   /* v8.3.163 QA (audit 1.3): rev เท่ากันแต่มาจากคนละเครื่อง = เล่นแยกกัน → ให้ผู้เล่นเลือก ไม่ทับเงียบ */
       else if(base!=null)act=rr===base?'push':lr===base?'adopt':'ask';
       else if(this.isFreshSave())act='adopt';
       else if(!remote.lastDev||remote.lastDev===Tele.id())act=rr>lr?'adopt':'push';
@@ -589,7 +589,7 @@ const Cloud = {
 };
 
 /* v8.1.57 เจ้าของ: โหมด GM สำหรับทดสอบ · Settings แตะมุมขวาล่าง 7 ครั้ง → รหัส · จำในเครื่อง (localStorage) · ต้องปิดก่อนขึ้น Play Store (GM_ENABLED=false) */
-const GM_ENABLED=(()=>{ try{ const h=location.hostname; return /\.github\.io$/.test(h)||(!!location.port&&/^(localhost|127\.)/.test(h)); }catch(e){ return true; } })(),GM_CODE='1234';   /* v8.1.67 เปิดเฉพาะเว็บทดสอบ (github.io / localhost:port) · แอปที่แพ็กไฟล์เอง (https://localhost) ปิดอัตโนมัติ */
+const GM_ENABLED=(()=>{ try{ const h=location.hostname; return /\.github\.io$/.test(h)||(!!location.port&&/^(localhost|127\.)/.test(h)); }catch(e){ return false; } })(),GM_CODE='1234';   /* v8.3.163 QA: เช็กโดเมนพัง = ปิด GM (เดิมเปิดให้) · v8.1.67 เปิดเฉพาะเว็บทดสอบ (github.io / localhost:port) · แอปที่แพ็กไฟล์เอง (https://localhost) ปิดอัตโนมัติ */
 const GM={
   ls(k,v){ try{ if(v===undefined)return localStorage.getItem(k); if(v===null)localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } },
   on(){ return GM_ENABLED&&this.ls('mochi_gm')==='1'; },
