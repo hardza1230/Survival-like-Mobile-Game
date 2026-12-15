@@ -1580,7 +1580,7 @@
   greedOk(){ return typeof GREED_ON!=='undefined'&&GREED_ON&&!this._inTutorial&&!this.recipeMode&&!this.bossRush&&!this._v83Tut&&(this.stageIndex||0)>=GREED_FROM&&(this._greed?.n||0)<GREED_MAX; }
   greedN(id){ return (this._greed&&this._greed[id])||0; }
   greedSum(k){ if(typeof GREED_CARDS==='undefined'||!this._greed)return 0; let s=0; for(const c of GREED_CARDS)s+=(c[k]||0)*this.greedN(c.id); return s; }
-  greedSlot(res){ if(!Array.isArray(res)||res.length<3||!this.greedOk())return res; if(res.some(c=>!c||c.special||c.mutation||c.evolution||c.kind==='Build Path'||c.kind==='Flavor Infusion'||c.kind==='Greed'))return res; if(Math.random()>=GREED_P)return res;
+  greedSlot(res){ if(!Array.isArray(res)||res.length<3||!this.greedOk())return res; if(res.some(c=>!c||c.special||c.mutation||c.evolution||c.kind==='Build Path'||c.kind==='Flavor Infusion'||c.kind==='Greed'))return res; const lv=this.level||1,must=typeof GREED_SURE_LV!=='undefined'&&lv>=GREED_SURE_LV&&!this._greedSeen; if(!must&&Math.random()>=Math.min(1,GREED_P+(typeof GREED_P_LV!=='undefined'?GREED_P_LV:0)*Math.max(0,lv-2)))return res; this._greedSeen=true;   /* v8.3.165 เจ้าของ: เลเวลสูงออกบ่อยขึ้น 25%+2%/เลเวล · Lv15+ การันตี 1 ครั้งต่อด่าน (ถ้ายังไม่เคยออก) */
     const d=GREED_CARDS[Math.floor(Math.random()*GREED_CARDS.length)],n=this.greedN(d.id);
     res[res.length-1]={type:'greed',key:'greed_'+d.id,lvl:n+1,max:GREED_MAX,kind:'Greed',color:0xff6f5e,emoji:d.em,title:d.name,headline:'🍯 Harder stage, better loot',desc:d.desc+((this._greed?.n||0)>0?'  ·  Greed '+((this._greed.n||0)+1)+'/'+GREED_MAX:''),apply:()=>this.greedTake(d)};
     return res; }

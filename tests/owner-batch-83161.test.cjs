@@ -45,7 +45,7 @@ const norm=()=>[{kind:'Basic Attack'},{kind:'Basic Attack'},{kind:'Basic Attack'
 { const K2=vm.runInNewContext(CF+'\nclass K{'+['oathOk'].map(method).join('\n')+'};K',{Math,Save:{data:{unlockedStage:9}}});assert.equal(new K2().oathOk(),false,'locked before Chapter 2 is cleared'); }
 has("pactHealMul(){ return (this._oath==='restless'?0:1)*",'restless: no healing');
 has("if(this._oath==='greedy')e.spd=(e.spd||50)*1.15;",'greedy: faster foes');
-has("this._greed=null; this._oath=null; this._oathDone=false; this._oathWant=false;",'reset per run');
+has("this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false;",'reset per run');
 has("(r=>this.greedSlot?.(r)||r)(this.rollUpgrades(",'greed slot in level-up');
 has("n=(T?T.gear:[end?1:0,end?2:1,end?3:2][ch])+(this.greedSum?.('gear')||0),",'Hungry Boss +gear');
 console.log('owner-batch-83161: ok');

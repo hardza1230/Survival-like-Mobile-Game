@@ -832,7 +832,7 @@
     const hdr=this.add.text(14,y,flt?((GEAR_SLOTS.find(g=>g.slot===flt)||{}).label||flt)+' ✕':'Inventory',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'18px',color:flt?'#ffb3cf':'#fff0e7'}); if(flt)this._zone(10,y-4,hdr.width+10,30,()=>{this.gearFilter=null;this.gearInvPage=0;this.buildMenuScreen();});
     /* v7.9.4 R2 Salvage weaker / Equip Best เป็นไอคอนเล็กบนหัวกระเป๋า · Inbox โชว์เฉพาะตอนมีของค้าง */
     const ib=34,ix2=w-14-ib,ix1=ix2-5-ib,ix0=ix1-5-ib,salArm=this._gearConfirm==='salw';
-    this.heroButton(ix0,y-3,ib,26,'🔄',()=>{this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();},{fontSize:13});{const tz=this.tapZones[this.tapZones.length-1];if(tz){tz.tag='gear_tradein';tz.label='🔄';}}
+    if(typeof GEAR_TRADE_IN_BAZAAR!=='undefined'&&!GEAR_TRADE_IN_BAZAAR){this.heroButton(ix0,y-3,ib,26,'🔄',()=>{this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();},{fontSize:13});{const tz=this.tapZones[this.tapZones.length-1];if(tz){tz.tag='gear_tradein';tz.label='🔄';}}}   /* v8.3.165 เจ้าของ: ย้าย Trade-in ไป Bazaar → ปุ่ม 🔄 ในกระเป๋าซ่อน */
     this.heroButton(ix1,y-3,ib,26,salArm?'⚠':(this.textures.exists('power57_icons')?'':'♻'),()=>{const worse=this.gearWorseItems();if(!worse.length){this._gearConfirm=null;this.showBanner('♻ Nothing to salvage','No weaker unlocked items in the bag',1300);return;}
       if(this._gearConfirm!=='salw'){const t=worse.reduce((o,it)=>({sh:o.sh+gearDismantleValue(it),su:o.su+gearSellSugar(it)}),{sh:0,su:0});this._gearConfirm='salw';Sfx.error();this.buildMenuScreen();this.showBanner('♻ Salvage '+worse.length+' weaker items?','🧶 +'+t.sh+'  🍬 +'+t.su+' · tap ⚠ again to confirm (locked kept)',2200);return;}
       this._gearConfirm=null;let sh=0,su=0;for(const it of worse){const r=Save.salvageGearInstance(it.uid);if(r){sh+=r.shards;su+=r.sugar;}}this.gearSelectedUid=null;this._adBase=null;Sfx.equipment('dismantle');this.buildMenuScreen();this.showBanner('♻ Salvaged '+worse.length+' items','🧶 +'+sh+'   🍬 +'+su,1600);},{fontSize:14});
@@ -1234,7 +1234,7 @@
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Mochi Bazaar','screen_bazaar','gLoadout');
     /* v8.3.77 ECRS E2+C2: Trade-in moved to Equipment; Bazaar streamlined to Chests & Wardrobe/Shop */
     const TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'chests',trade:'chests'},w=this.W,h=this.H,hs=this._hdrShift(),tab=this._bazTab=(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED&&this._bazTab==='thread')?'chests':(TAB[this._bazTab]||this._bazTab||'chests'),top=121+hs;
-    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
+    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];if(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)bTabs.splice(1,0,['tradein','Trade-in']);   /* v8.3.165 เจ้าของ: Gear Trade-in กลับไปอยู่ Bazaar */bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } if(id==='tradein'){ this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
     if(tab==='thread'){ this.buildThreadShop(top); this.menu.setVisible(true); return; }
     this.buildChestShop(top); this.menu.setVisible(true);
   }
@@ -1506,7 +1506,7 @@
   tradeInCandidates(){ return (Save.data.gearItems||[]).filter(x=>x&&!x.locked&&!x.favorite&&x.grade!=='start'&&!this.tradeWorn(x)).sort((a,b)=>(b.itemLevel||1)-(a.itemLevel||1)); }
   tradeInPreview(sel){ if(sel.length<3)return null; const avg=sel.reduce((t,x)=>t+(x.itemLevel||1),0)/sel.length; return {lo:Math.min(100,Math.round(avg)+2),hi:Math.min(100,Math.round(avg)+5)}; }
   buildTradeIn(){
-    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789','gear');
+    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789',(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)?'bazaar':'gear');
     const w=this.W,h=this.H,hs=this._hdrShift(),items=this.tradeInCandidates();this._tradeSel=(this._tradeSel||[]).filter(u=>items.some(x=>x.uid===u));
     const sel=items.filter(x=>this._tradeSel.includes(x.uid)),pv=this.tradeInPreview(sel);
     const T=(x,y,t,sz,c,o)=>{const tx=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:w-30}}).setOrigin(o??.5,.5);this.menu.add(tx);return tx;};

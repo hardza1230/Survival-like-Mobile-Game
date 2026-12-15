@@ -36,6 +36,7 @@ const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:
 const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY={wax:.4,prison:.9};   // v8.3.164 เจ้าของ: กรงบอสต้องขังจริง (ผนังตันกว้าง/สูง px · วินาทีก่อนผนังแข็ง · Honey Prison หนีทันถ้าออกก่อน 0.9 วิ)
 const SIDE_C1_IN_C2=true;   // v8.3.164 เจ้าของ: กองภารกิจรอง C2–C3 รวมภารกิจ C1 (Herald · Mouth · Pot · Pantry) ฉบับเต็ม น้ำหนักปกติ
 const SFX_CRIT_GAP=.2,SFX_RECIPE_GAP_MS=600;   // v8.3.164 เจ้าของ: เสียงติ้งตอนตีถี่เกิน (สูตร Grandma ยิงได้ 8 ครั้ง/วิ เดิมเว้น 140ms · คริเดิมเว้น .09 วิ)
+const GEAR_TRADE_IN_BAZAAR=true;   // v8.3.165 เจ้าของ: Gear Trade-in ย้ายกลับไปเป็นแท็บใน Bazaar (เดิม v8.3.77 อยู่ในกระเป๋า Equipment)
 const GEAR_AUTO_BTN=false;   // v8.3.164 เจ้าของ: เอาปุ่ม ⚡ Auto (รวมของอัตโนมัติ) ในหน้า Equipment ออก · Merge ทีละชิ้นยังใช้ได้
 const ELITE_AFX_CHANCE={c3:.25,c4:.40,delve:.50},ELITE_AFX_DOUBLE_DEPTH=15,ELITE_AFX_XP=.5;
 const ELITE_AFX={swiftSpd:1.4,armorDr:.7,volatileR:110,volatileMs:800,volatileHp:.15,vampHeal:.15,splitN:2,frostR:120,frostSlow:.75,wardenEvery:6,wardenR:170,wardenShield:.2,toxicEvery:1,toxicLife:3,toxicR:38,toxicDmg:.35};
@@ -85,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.164';
+const GAME_VERSION = '8.3.165';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -149,6 +150,7 @@ const GATE_ON=true,HFRAG_PER_STONE=100,GATE_LEN=3,GATE_MIN_DEPTH=5,GATE_BOSS_HP=
   GATE_RULE={honey:{every:5,n:2,r:80,slow:.7,dur:7,txt:'Sticky honey pools slow you down'},lava:{every:6,n:3,r:80,txt:'Lava bursts erupt around you'},shards:{every:4.5,n:4,r:56,txt:'Ice shards rain from the ceiling'},roots:{every:7,n:2,r:66,root:1.4,txt:'Roots burst up and hold you in place'}};   // v8.3.131 เจ้าของ (โน้ต 9 ธ.ค.): ป้ายนับชิดขวา · ไอคอนบทบาทรูปปั้น Frozen Pantry
 /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ 4 ชิ้น (C2+ · ตุ๊กตาโกโก้ C3+) · จานคุณยายใหม่ 6 จาน (มีผลจนจบด่าน) · ของสวมใส่เปิดทันทีตอนเก็บ */
 /* v8.3.161 เจ้าของ: การ์ดโลภ (บัพมอนแลกรางวัล) ตั้งแต่ C1-3 · ~1/4 ช่องสุดท้ายของการ์ดเลเวลอัพ · ซ้อนได้ 3 ใบ/ด่าน */
+const GREED_P_LV=.02,GREED_SURE_LV=15;   // v8.3.165 เจ้าของ: โอกาสการ์ดโลภ = 25% + 2% ต่อเลเวลหลัง Lv2 · Lv15+ การันตี 1 ใบ/ด่าน ถ้ายังไม่เคยออก
 const GREED_ON=true,GREED_FROM=2,GREED_P=.25,GREED_MAX=3,GREED_CARDS=[{id:'juicy',em:'🩸',name:'Juicy Foes',hp:.15,sugar:.25,desc:'Foes have +15% HP. Boss kill: +25% of this stage’s Sugar.'},{id:'boss',em:'👑',name:'Hungry Boss',bossHp:.25,bossDmg:.10,gear:1,desc:'Boss has +25% HP and +10% damage. Boss kill: +1 Gear box.'},{id:'feast',em:'🔥',name:'Elite Feast',eliteRate:.3,eliteDrop:2,desc:'Elites come 30% more often. Elite Gear drop chance ×2.'}];
 /* v8.3.161 เจ้าของ: สัญญาต้องสาป ปลดหลังผ่าน Chapter 2 · ครั้งเดียวต่อด่าน ที่เลเวล 15 หรือฆ่ามินิบอสตัวแรก · เลือก 1 จาก 2 หรือข้าม */
 const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️',name:'Glass Oath',dmg:.4,hp:-.25,desc:'+40% damage. Max HP −25% for this stage.'},{id:'restless',em:'🌀',name:'Restless Oath',cd:-.25,desc:'Attacks and skills recharge 25% faster. You cannot heal this stage.'},{id:'greedy',em:'🧲',name:'Greedy Oath',pickup:1,sugar:.3,foeSpd:.15,desc:'+100% pickup range and +30% Sugar on boss kill. Foes move 15% faster.'}];
@@ -156,9 +158,9 @@ const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️
    ตัวคูณทั้งเส้น (ทุกเลเวล) · ตัวตีหมู่ยังได้เปรียบตอนเจอฝูง = เอกลักษณ์เดิม */
 const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.47};   // v8.3.164 เจ้าของ: Mint เวฟแรกตีไม่ตาย → .38→.55
 function heroBasicMul(ch){ return (typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1; }
-const FIELD_ITEM_FROM=1;   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
+const FIELD_ITEM_FROM=1;   /* v8.3.165 เจ้าของ: ดรอปน้อยไป → ลัง 6→10% · Elite 20→30% · เว้น 40→25 วิ (FIELD_ITEM_DROP) */   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];
-const FIELD_ITEM_DROP={crate:.06,elite:.2,gap:40},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
+const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
 const POWER_SCALES_ENEMY=false;   // v8.3.114 เจ้าของ: พลังผู้เล่นไม่ปรับความยากมอน
 const GP_DISH_FX={teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2},GEAR_OPEN_NOW=true;
 // v8.3.10 เจ้าของ: ภารกิจแทรกโผล่เฉพาะที่เคยเจอ · home = ด่านที่ภารกิจเต็มอยู่ (C1-2 Hunger’s Mouth · C1-3 Grandma’s Pot · C1-4 Frozen Pantry)
@@ -361,6 +363,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.165',date:'2026-12-15',title:'Quick Equip counts every mod',items:['Quick Equip and Salvage now value every mod, so they keep your better gear.','Gear Trade-in is back in the Bazaar.','Greed cards show up more at higher levels, and once for sure from level 15.','Magnets and other field items drop more often.']},
   {v:'8.3.164',date:'2026-12-15',title:'Owner batch: Mint, boss cages, side deck',items:['Mint’s basic attack hits harder.','Boss cages now really trap you — find the gap to escape.','Chapter 1 side missions can now appear in Chapters 2 and 3.','The Auto button is gone from Equipment.','Quieter attacks: recipe and critical-hit chimes no longer spam.','Clear the Fog is now called Flavourless, and its tutorial no longer shows the fog’s edge.']},
   {v:'8.3.163',date:'2026-12-15',title:'Clear the Fog fix and closed-test QA fixes',items:['Clear the Fog no longer covers the whole screen in solid white; the fog is see-through again.','The loading and title music is a little louder.','Cloud saves from two phones at the same progress now ask which one to keep.','GM tools stay off if the game cannot check where it is running.']},
   {v:'8.3.162',date:'2026-12-14',title:'New loading music: Morning at the Mochi Gate',items:['New loading and title music: Morning at the Mochi Gate']},
@@ -9874,11 +9877,13 @@ const RUN_CARD_OFF=1.5, RUN_CARD_DEF=1.15, RUN_CARD_MUL=Math.sqrt(RUN_CARD_OFF*R
    ATK: Unique (ส่วนแบ่งดาเมจ ~25% ที่คูลดาวน์ฐาน · เร็วขึ้น = มากขึ้น) · ตัวรองเรียกมาช่วย (~12% · ชาร์จเร็วขึ้นมากขึ้น · ไม่มีตัวรอง = ต่ำกว่าฐาน) · ดาเมจบอส (บอสครึ่งหนึ่งของภัย) · EXP (เลเวลในด่าน)
    DEF: Dash (หลบ) · ลดดาเมจตอนเลือดน้อย · ความเร็ววิ่ง · ฟื้นเลือดต่อการฆ่า/การฮีล · เทียนชุบชีวิต */
 const POWER_UQ_SHARE=.25,POWER_SUP_SHARE=.12;
+const POWER_COND_MODS=[2,6,7,10,11,12,17,18,21,29,31,32,33,41,42,45,48,49,64,97,100,115,117,118,122,139],POWER_COND_W={o:.4,d:.4,u:.1,revive:.15};   // v8.3.165 เจ้าของ: mod แบบมีเงื่อนไขที่เดิมได้ 0 Power
 function powerExtras(p,cid){ let o=1,d=1; const uq=Math.max(.3,p.uniqueCdMul||1); o*=(1+POWER_UQ_SHARE/uq)/(1+POWER_UQ_SHARE);
   const sp=typeof Save!=='undefined'&&Save.supportHero?.(cid||Save.data?.character); o*=(1+(sp?POWER_SUP_SHARE/Math.max(.3,p.supportCdMul||1):0))/(1+POWER_SUP_SHARE);
   o*=1+(p.bossDmg||0)*.5; o*=1+((p.xpMul||1)-1)*.3;
   const sp0=typeof BALANCE!=='undefined'&&BALANCE.moveSpeed||p.baseSpeed||1; d*=1+.1*(1/Math.max(.3,p.dashCdMul||1)-1); d*=1+(p.lowHpGuard||0)*.4; d*=1+.5*Math.max(-.5,(p.baseSpeed||sp0)/sp0-1);
   d*=1+Math.min(.3,(p.lifeOnKill||0)*.03)+.15*((p.healEffect||1)-1); if(typeof Save!=='undefined'&&Save.rankHas?.('revive'))d*=1.3;
+  const fm=p.forgeMods; if(fm&&typeof POWER_COND_MODS!=='undefined'&&typeof FORGE_DEFS!=='undefined')for(const k in fm){ const n=+k,v=Math.max(0,+fm[k]||0); if(!v||!POWER_COND_MODS.includes(n))continue; if(n===115){ d*=1+POWER_COND_W.revive; continue; } const c=(FORGE_DEFS.find(x=>x.number===n)||{}).category,w=c==='defense'?POWER_COND_W.d:c==='utility'?POWER_COND_W.u:POWER_COND_W.o; if(c==='defense')d*=1+w*v/100; else o*=1+w*v/100; }   /* v8.3.165 เจ้าของ: Power นับ mod ทุกตัว — mod มีเงื่อนไข (เดิม = 0) นับ 40% ของค่า (utility 10%) · Quick Equip/Salvage ใช้ Power นี้ */
   return {o,d}; }
 function heroOffense(p,cid){const crit=1+Math.min(1,p.critChance||0)*((p.critMul||1.55)-1),flat=((p.gearAttackMin||0)+(p.gearAttackMax||0))/2+(p.flatDmg||0);
   return Math.max(0.05,p.dmgMul||1)*(p.powerMul||1)*crit*(1+flat*ATK_PCT)/Math.max(0.1,p.cdMul||1)*powerExtras(p,cid).o;}
@@ -16378,7 +16383,7 @@ class Game extends Phaser.Scene {
     const hdr=this.add.text(14,y,flt?((GEAR_SLOTS.find(g=>g.slot===flt)||{}).label||flt)+' ✕':'Inventory',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'18px',color:flt?'#ffb3cf':'#fff0e7'}); if(flt)this._zone(10,y-4,hdr.width+10,30,()=>{this.gearFilter=null;this.gearInvPage=0;this.buildMenuScreen();});
     /* v7.9.4 R2 Salvage weaker / Equip Best เป็นไอคอนเล็กบนหัวกระเป๋า · Inbox โชว์เฉพาะตอนมีของค้าง */
     const ib=34,ix2=w-14-ib,ix1=ix2-5-ib,ix0=ix1-5-ib,salArm=this._gearConfirm==='salw';
-    this.heroButton(ix0,y-3,ib,26,'🔄',()=>{this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();},{fontSize:13});{const tz=this.tapZones[this.tapZones.length-1];if(tz){tz.tag='gear_tradein';tz.label='🔄';}}
+    if(typeof GEAR_TRADE_IN_BAZAAR!=='undefined'&&!GEAR_TRADE_IN_BAZAAR){this.heroButton(ix0,y-3,ib,26,'🔄',()=>{this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn();},{fontSize:13});{const tz=this.tapZones[this.tapZones.length-1];if(tz){tz.tag='gear_tradein';tz.label='🔄';}}}   /* v8.3.165 เจ้าของ: ย้าย Trade-in ไป Bazaar → ปุ่ม 🔄 ในกระเป๋าซ่อน */
     this.heroButton(ix1,y-3,ib,26,salArm?'⚠':(this.textures.exists('power57_icons')?'':'♻'),()=>{const worse=this.gearWorseItems();if(!worse.length){this._gearConfirm=null;this.showBanner('♻ Nothing to salvage','No weaker unlocked items in the bag',1300);return;}
       if(this._gearConfirm!=='salw'){const t=worse.reduce((o,it)=>({sh:o.sh+gearDismantleValue(it),su:o.su+gearSellSugar(it)}),{sh:0,su:0});this._gearConfirm='salw';Sfx.error();this.buildMenuScreen();this.showBanner('♻ Salvage '+worse.length+' weaker items?','🧶 +'+t.sh+'  🍬 +'+t.su+' · tap ⚠ again to confirm (locked kept)',2200);return;}
       this._gearConfirm=null;let sh=0,su=0;for(const it of worse){const r=Save.salvageGearInstance(it.uid);if(r){sh+=r.shards;su+=r.sugar;}}this.gearSelectedUid=null;this._adBase=null;Sfx.equipment('dismantle');this.buildMenuScreen();this.showBanner('♻ Salvaged '+worse.length+' items','🧶 +'+sh+'   🍬 +'+su,1600);},{fontSize:14});
@@ -16780,7 +16785,7 @@ class Game extends Phaser.Scene {
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Mochi Bazaar','screen_bazaar','gLoadout');
     /* v8.3.77 ECRS E2+C2: Trade-in moved to Equipment; Bazaar streamlined to Chests & Wardrobe/Shop */
     const TAB={buy:'chests',orders:'chests',shop:'chests',gamble:'chests',sell:'chests',trade:'chests'},w=this.W,h=this.H,hs=this._hdrShift(),tab=this._bazTab=(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED&&this._bazTab==='thread')?'chests':(TAB[this._bazTab]||this._bazTab||'chests'),top=121+hs;
-    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
+    const noIap=typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED,bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']];if(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)bTabs.splice(1,0,['tradein','Trade-in']);   /* v8.3.165 เจ้าของ: Gear Trade-in กลับไปอยู่ Bazaar */bTabs.forEach(([id,label],i)=>{const tw=(w-28)/bTabs.length;this.paintedNavButton(this.menu,14+tw*(i+.5),89+hs,tw-6,38,label,id===tab,()=>{ if(id==='wardrobe'){ this.menuScreen='wardrobe'; this.buildMenuScreen(); return; } if(id==='tradein'){ this._gearConfirm=null;this._tradeSel=[];this._tradePage=0;this.menuScreen='tradein';this.buildTradeIn(); return; } this._bazTab=id;this.buildBazaar();},'tab_'+id);});
     if(tab==='thread'){ this.buildThreadShop(top); this.menu.setVisible(true); return; }
     this.buildChestShop(top); this.menu.setVisible(true);
   }
@@ -17052,7 +17057,7 @@ class Game extends Phaser.Scene {
   tradeInCandidates(){ return (Save.data.gearItems||[]).filter(x=>x&&!x.locked&&!x.favorite&&x.grade!=='start'&&!this.tradeWorn(x)).sort((a,b)=>(b.itemLevel||1)-(a.itemLevel||1)); }
   tradeInPreview(sel){ if(sel.length<3)return null; const avg=sel.reduce((t,x)=>t+(x.itemLevel||1),0)/sel.length; return {lo:Math.min(100,Math.round(avg)+2),hi:Math.min(100,Math.round(avg)+5)}; }
   buildTradeIn(){
-    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789','gear');
+    this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789',(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)?'bazaar':'gear');
     const w=this.W,h=this.H,hs=this._hdrShift(),items=this.tradeInCandidates();this._tradeSel=(this._tradeSel||[]).filter(u=>items.some(x=>x.uid===u));
     const sel=items.filter(x=>this._tradeSel.includes(x.uid)),pv=this.tradeInPreview(sel);
     const T=(x,y,t,sz,c,o)=>{const tx=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:w-30}}).setOrigin(o??.5,.5);this.menu.add(tx);return tx;};
@@ -17650,7 +17655,7 @@ class Game extends Phaser.Scene {
     this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
-    this._runBoxes=[]; this._legendN=0; this.greedClear?.(); this._greed=null; this._oath=null; this._oathDone=false; this._oathWant=false; this._runCurrency={}; this._gpKilled=[]; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
+    this._runBoxes=[]; this._legendN=0; this.greedClear?.(); this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false; this._runCurrency={}; this._gpKilled=[]; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
     if(typeof Save!=='undefined')Save._threadMul=1;this.eliteAffixClear?.();this._bossZoom=1;this._uqZoom=1;this._uqNudgeAt=null;this._uqPunchAt=null;this.applyMainZoom();
     this.bossUI.forEach(o=>o.setVisible(false));
     // 🎓 Training Ground — พื้นที่เปล่าสำหรับสอนเล่น (ไม่มี props / ไม่มีเวฟ / พื้นหลังโล่ง) coach คุมการสปอนเอง
@@ -25574,7 +25579,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   greedOk(){ return typeof GREED_ON!=='undefined'&&GREED_ON&&!this._inTutorial&&!this.recipeMode&&!this.bossRush&&!this._v83Tut&&(this.stageIndex||0)>=GREED_FROM&&(this._greed?.n||0)<GREED_MAX; }
   greedN(id){ return (this._greed&&this._greed[id])||0; }
   greedSum(k){ if(typeof GREED_CARDS==='undefined'||!this._greed)return 0; let s=0; for(const c of GREED_CARDS)s+=(c[k]||0)*this.greedN(c.id); return s; }
-  greedSlot(res){ if(!Array.isArray(res)||res.length<3||!this.greedOk())return res; if(res.some(c=>!c||c.special||c.mutation||c.evolution||c.kind==='Build Path'||c.kind==='Flavor Infusion'||c.kind==='Greed'))return res; if(Math.random()>=GREED_P)return res;
+  greedSlot(res){ if(!Array.isArray(res)||res.length<3||!this.greedOk())return res; if(res.some(c=>!c||c.special||c.mutation||c.evolution||c.kind==='Build Path'||c.kind==='Flavor Infusion'||c.kind==='Greed'))return res; const lv=this.level||1,must=typeof GREED_SURE_LV!=='undefined'&&lv>=GREED_SURE_LV&&!this._greedSeen; if(!must&&Math.random()>=Math.min(1,GREED_P+(typeof GREED_P_LV!=='undefined'?GREED_P_LV:0)*Math.max(0,lv-2)))return res; this._greedSeen=true;   /* v8.3.165 เจ้าของ: เลเวลสูงออกบ่อยขึ้น 25%+2%/เลเวล · Lv15+ การันตี 1 ครั้งต่อด่าน (ถ้ายังไม่เคยออก) */
     const d=GREED_CARDS[Math.floor(Math.random()*GREED_CARDS.length)],n=this.greedN(d.id);
     res[res.length-1]={type:'greed',key:'greed_'+d.id,lvl:n+1,max:GREED_MAX,kind:'Greed',color:0xff6f5e,emoji:d.em,title:d.name,headline:'🍯 Harder stage, better loot',desc:d.desc+((this._greed?.n||0)>0?'  ·  Greed '+((this._greed.n||0)+1)+'/'+GREED_MAX:''),apply:()=>this.greedTake(d)};
     return res; }

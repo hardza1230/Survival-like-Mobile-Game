@@ -92,11 +92,13 @@ const RUN_CARD_OFF=1.5, RUN_CARD_DEF=1.15, RUN_CARD_MUL=Math.sqrt(RUN_CARD_OFF*R
    ATK: Unique (ส่วนแบ่งดาเมจ ~25% ที่คูลดาวน์ฐาน · เร็วขึ้น = มากขึ้น) · ตัวรองเรียกมาช่วย (~12% · ชาร์จเร็วขึ้นมากขึ้น · ไม่มีตัวรอง = ต่ำกว่าฐาน) · ดาเมจบอส (บอสครึ่งหนึ่งของภัย) · EXP (เลเวลในด่าน)
    DEF: Dash (หลบ) · ลดดาเมจตอนเลือดน้อย · ความเร็ววิ่ง · ฟื้นเลือดต่อการฆ่า/การฮีล · เทียนชุบชีวิต */
 const POWER_UQ_SHARE=.25,POWER_SUP_SHARE=.12;
+const POWER_COND_MODS=[2,6,7,10,11,12,17,18,21,29,31,32,33,41,42,45,48,49,64,97,100,115,117,118,122,139],POWER_COND_W={o:.4,d:.4,u:.1,revive:.15};   // v8.3.165 เจ้าของ: mod แบบมีเงื่อนไขที่เดิมได้ 0 Power
 function powerExtras(p,cid){ let o=1,d=1; const uq=Math.max(.3,p.uniqueCdMul||1); o*=(1+POWER_UQ_SHARE/uq)/(1+POWER_UQ_SHARE);
   const sp=typeof Save!=='undefined'&&Save.supportHero?.(cid||Save.data?.character); o*=(1+(sp?POWER_SUP_SHARE/Math.max(.3,p.supportCdMul||1):0))/(1+POWER_SUP_SHARE);
   o*=1+(p.bossDmg||0)*.5; o*=1+((p.xpMul||1)-1)*.3;
   const sp0=typeof BALANCE!=='undefined'&&BALANCE.moveSpeed||p.baseSpeed||1; d*=1+.1*(1/Math.max(.3,p.dashCdMul||1)-1); d*=1+(p.lowHpGuard||0)*.4; d*=1+.5*Math.max(-.5,(p.baseSpeed||sp0)/sp0-1);
   d*=1+Math.min(.3,(p.lifeOnKill||0)*.03)+.15*((p.healEffect||1)-1); if(typeof Save!=='undefined'&&Save.rankHas?.('revive'))d*=1.3;
+  const fm=p.forgeMods; if(fm&&typeof POWER_COND_MODS!=='undefined'&&typeof FORGE_DEFS!=='undefined')for(const k in fm){ const n=+k,v=Math.max(0,+fm[k]||0); if(!v||!POWER_COND_MODS.includes(n))continue; if(n===115){ d*=1+POWER_COND_W.revive; continue; } const c=(FORGE_DEFS.find(x=>x.number===n)||{}).category,w=c==='defense'?POWER_COND_W.d:c==='utility'?POWER_COND_W.u:POWER_COND_W.o; if(c==='defense')d*=1+w*v/100; else o*=1+w*v/100; }   /* v8.3.165 เจ้าของ: Power นับ mod ทุกตัว — mod มีเงื่อนไข (เดิม = 0) นับ 40% ของค่า (utility 10%) · Quick Equip/Salvage ใช้ Power นี้ */
   return {o,d}; }
 function heroOffense(p,cid){const crit=1+Math.min(1,p.critChance||0)*((p.critMul||1.55)-1),flat=((p.gearAttackMin||0)+(p.gearAttackMax||0))/2+(p.flatDmg||0);
   return Math.max(0.05,p.dmgMul||1)*(p.powerMul||1)*crit*(1+flat*ATK_PCT)/Math.max(0.1,p.cdMul||1)*powerExtras(p,cid).o;}

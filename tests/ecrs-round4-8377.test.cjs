@@ -19,7 +19,8 @@ assert.ok(econ.includes("'Open chests & Wardrobe'"), 'Bazaar description updated
 // E2 + C2: Bazaar 2-tab + Trade-in moved into Equipment
 assert.ok(menu.includes("bTabs=[['chests','Chests'],noIap?['wardrobe','Wardrobe']:['thread','🍭 Shop']]"), 'Bazaar has 2 tabs');
 assert.ok(menu.includes("tz.tag='gear_tradein'"), 'Gear Trade-in button present in Equipment');
-assert.ok(menu.includes("this._screenBg('Gear Trade-in','screen_gear_power_789','gear')"), 'Trade-in returns to gear');
+assert.ok(menu.includes("this._screenBg('Gear Trade-in','screen_gear_power_789',(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)?'bazaar':'gear')"), 'Trade-in returns to Bazaar (v8.3.165) or gear');
+assert.ok(menu.includes("bTabs.splice(1,0,['tradein','Trade-in'])")&&menu.includes("if(typeof GEAR_TRADE_IN_BAZAAR!=='undefined'&&!GEAR_TRADE_IN_BAZAAR){this.heroButton(ix0"), 'v8.3.165 owner: Trade-in is a Bazaar tab, Equipment button hidden');
 
 // E3: Direct Upgrade->gear + shared Equipment / Weave & Rank tabs
 assert.ok(hub.includes("drawUpgradeTabs(active){"), 'drawUpgradeTabs helper defined');
