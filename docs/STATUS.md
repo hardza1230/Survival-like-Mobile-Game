@@ -22,7 +22,10 @@
 **v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
 
 ## รออาร์ต/เสียง (ยังไม่ส่ง)
-- **ใบ 113 Hunt: Sugar Stalker + Stalker Captain ขยับได้** (`docs/art_orders/113_HUNT_STALKER_MOTION.md`) · 🟡 รออาร์ต · ส่งที่ `assets/incoming/hunt113/` · 4 ชีต (Stalker เดิน/โจมตี/ตาย + Captain เดิน)
+- **ใบ 114 มอนพิเศษ (Fog Wraith · Golden Thief · Shadow Twin)** (`docs/art_orders/114_SPECIAL_MONSTERS.md`) · 🟡 รออาร์ต · 9 ไฟล์ · ส่งที่ `assets/incoming/special114/` (เขียน 15 ธ.ค.)
+- **ใบ 113 ท่าตายมอนภารกิจ (เขียนใหม่ 15 ธ.ค.)** (`docs/art_orders/113_HUNT_STALKER_MOTION.md`) · 🟡 รออาร์ต · 13 ไฟล์ (นักล่า 7 · Soul Keeper · ลูกน้อง Herald 3 · Mirror Shade · Sapper) · ส่งที่ `assets/incoming/deaths113/`
+- **ใบ 115 การ์ดโลภ + สัญญาต้องสาป** (`docs/art_orders/115_GREED_OATH.md`) · 🟡 รออาร์ต · 11 ไฟล์ · **เสียง A40** (`docs/audio_orders/A40_GREED_OATH_SPECIAL_FOES.md`) · 🟡 รอเสียง · 12 คีย์
+- **ผลตรวจมอนพิเศษทุกตัว (15 ธ.ค.):** `docs/SPECIAL_MONSTER_AUDIT.md` · งานฝั่งโค้ดที่ไม่ต้องรออาร์ต: บทสอน Hunt ใช้ภาพนิ่ง → ใช้ชีตนักล่า · Abyss Brute มีท่าตี/ตายในชีตแต่โค้ดเล่นแค่เดิน
 - **งานอาร์ต/เสียง (1 ธ.ค.):** อาร์ต 104 + 108 ผูกแล้ว v8.3.135 · **ผูกแล้ว v8.3.65 · รอ QA มือถือ:** เสียง A28 (19), A29 (41 ทำซ้ำ A25–A27), A27 ส่วน D (3)
 - **ผูกแล้ว v8.3.59 · รอ QA มือถือ:** เสียง A24/A26/A27 (A–C) · อาร์ต 97/101/102/103
 - **ใบ 100 + เสียง A25 — ผูกแล้ว v8.3.57 · รอ QA มือถือ:** ตัวช่วย Support (ป้ายหน้า/ท่า VFX/เสียง+เสียงพูด) · กรอบการ์ดอันตรายบอส/มินิบอส · ป้ายแสง+เสียง ping วัตถุภารกิจรอง C1 · เสียงการ์ดใหม่แทน jsfxr · โค้ดใช้ภาพชั่วคราวใน v8.3.54/v8.3.56
