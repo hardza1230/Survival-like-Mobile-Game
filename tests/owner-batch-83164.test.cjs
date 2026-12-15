@@ -1,0 +1,21 @@
+// v8.3.164 owner batch: Mint basic damage, boss cages trap for real, C1 side missions in C2-C3
+const fs=require('fs'),assert=require('assert');
+const g=fs.readFileSync(__dirname+'/../game.js','utf8');
+assert(/HERO_BASIC_DMG=\{[^}]*mint:\.55/.test(g),'Mint basic multiplier .55');
+assert(/const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY=\{wax:\.4,prison:\.9\}/.test(g),'wall config');
+assert(/wall:'nest_acid'/.test(g)&&/kind==='wall'\?BOSS_WALL_W/.test(g),'wall kind has a solid body');
+assert(/o\.kind==='hole'\|\|o\.kind==='wall'\)\{if\(o\.life<=0\)/.test(g),'walls expire');
+assert(/hitBossObject\(b,o\)\{if\([^)]*o\.kind==='wall'\)return;/.test(g),'shots ignore walls');
+assert.equal((g.match(/this\.bossWall\?\.\(wx,wy,/g)||[]).length,2,'Wax Cage + Honey Prison place walls');
+assert(/BOSS_WALL_DELAY\.wax/.test(g)&&/BOSS_WALL_DELAY\.prison/.test(g));
+assert(/this\.physics\.add\.collider\(this\.player,this\.bossObjects\)/.test(g),'player collides with boss objects');
+assert(/const SIDE_C1_IN_C2=true/.test(g),'C1 side missions in C2');
+assert(/C1_SIDE_EVENTS\.filter\(e=>e\.mission&&!e\.g2\)\.map\(e=>\(\{\.\.\.e,half:false/.test(g),'full version, Golem stays in C2 pool');
+assert(/missionRoamArt\?\.\(roam\)/.test(g),'C1 mission art is loaded when drawn');
+assert(/const GEAR_AUTO_BTN=false/.test(g)&&/typeof GEAR_AUTO_BTN==='undefined'\|\|GEAR_AUTO_BTN/.test(g),'Auto button hidden in Equipment');
+assert(/const SFX_CRIT_GAP=\.2,SFX_RECIPE_GAP_MS=600/.test(g),'ting throttles');
+assert(/_rcAt\|\|0\)<\(typeof SFX_RECIPE_GAP_MS/.test(g)&&!/1319,1760/.test(g),'recipe ting throttled, no code tone');
+assert(!/this\.tone\(1480,0\.06/.test(g),'crit accent has no code tone');
+assert(/cleanAirV2Fog\(c,holes,alpha\)\{ if\(c\)c\._fogA=alpha;/.test(g)&&/const draw=\(\)=>\{ const fc=this\._cleanAir; if\(fc\?\.v3&&fc\._fogA>0\)/.test(g),'quest spotlight redraws the fog with the camera');
+assert(/cleanAir:\{emoji:'🫧',name:'Flavourless'/.test(g),'Clear the Fog renamed Flavourless');
+console.log('owner batch 8.3.164 passed');

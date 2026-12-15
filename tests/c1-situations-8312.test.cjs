@@ -21,7 +21,8 @@ let deck=g.c1SideDeck(0);assert.equal(JSON.stringify(deck.map(e=>e.name)),'["Hun
 for(let i=0;i<5;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert.equal(dk.length,i?3:2);assert(dk.every(e=>e.home<=i),'only events met before');assert(dk.filter(e=>e.g2).length<=1,'golem once');}
 {let own=0;const N=30000;for(let n=0;n<N;n++)own+=g.c1SideDeck(3).filter(e=>e.home===3).length;assert(Math.abs(own/N/3-.4)<.02,'home x2 -> 2/5 per slot at C1-4: '+own/N/3);}
 if(typeof ctx.C2_SIDE_MISSIONS!=='undefined'||/C2_SIDE_MISSIONS/.test(consts)){ ctx.WAVE_OBJECTIVES=ctx.WAVE_OBJECTIVES||{};
-  for(let n=0;n<200;n++){const d5=g.c1SideDeck(5);assert.equal(d5.length,3);assert(d5.every(m=>m.home===5));assert(d5.filter(m=>m.g2).length<=1);}
+  for(let n=0;n<200;n++){const d5=g.c1SideDeck(5);assert.equal(d5.length,3);assert(d5.every(m=>m.home===5||(m.home<5&&m.mission&&m.half===false&&!m.g2)),'v8.3.164 C2: own missions + full C1 side missions');assert(d5.filter(m=>m.g2).length<=1);}
+  { const c1m=new Set(); for(let n=0;n<600;n++)for(const m of g.c1SideDeck(8))if(m.home<5)c1m.add(m.mission); assert.deepEqual([...c1m].sort(),['frozenPantry','grandmasPot','hungerHerald','hungersMouth'],'v8.3.164 owner: C1 side missions appear in C2-C3'); }
   for(let i=6;i<15;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert(dk.every(m=>(m.mission||m.g2)&&m.mission!=='purge'&&(!m.only||m.home===i)),'Escort only in C2-1');}
   let seen=new Set();for(let n=0;n<500;n++)for(const m of g.c1SideDeck(6))seen.add(m.mission||'golem');assert(seen.has('cleanAir')&&seen.has('hunt')&&seen.has('golem'),[...seen].join()); }
 // Director: identity weight wins on an even field; full field avoids heavy patterns; last 2 never repeat

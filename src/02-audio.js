@@ -81,7 +81,7 @@ const Sfx = {
   streak(step){if(this.playFile('sfx_streak_real',0.32,1+Math.min(0.5,(step||0)*0.06)))return;const base=540+step*150;this.tone(base,0.10,'triangle',0.075,base+300);this.tone(base*1.5,0.11,'sine',0.05,base*1.5+240,0.05);},   // เสียงคอมโบ pitch สูงขึ้นตามสเต็ป
   xp(){ const t=this.ctx?this.ctx.currentTime:0; this._xpStep=(t-this._xpAt<0.7)?Math.min(12,this._xpStep+1):0; this._xpAt=t;   // ไล่โน้ตสูงขึ้นตอนเก็บต่อเนื่อง
     if(this._ok('xp',0.07)){const r=1+this._xpStep*0.045; if(!this.playFile('sfx_xp',0.16,r))this.tone(760*r,0.05,'sine',0.035,1020*r);}},
-  crit(){ if(!this._ok('crit',0.09))return; if(this.a21Pick&&this.a21('critical',.34,0))return; if(!this.playFile('sfx_crit',0.32))this.playFile('sfx_hit',0.30,1.25+Math.random()*0.1); if(!this.playFile('sfx_crit_accent_real',0.22))this.tone(1480,0.06,'triangle',0.045,2100); },   // คริ = เสียงตีสูง + ping
+  crit(){ if(!this._ok('crit',typeof SFX_CRIT_GAP!=='undefined'?SFX_CRIT_GAP:.2))return; if(this.a21Pick&&this.a21('critical',.34,0))return; if(!this.playFile('sfx_crit',0.32))this.playFile('sfx_hit',0.30,1.25+Math.random()*0.1); this.playFile('sfx_crit_accent_real',0.22); },   /* v8.3.164 เจ้าของ: เสียงติ้งถี่เกิน → คริเว้น SFX_CRIT_GAP · ตัดโทนจากโค้ด */   // คริ = เสียงตีสูง + ping
   bigKill(){ if(!this._ok('bigKill',0.18))return; this.duckBgm(260,0.7); if(!this.playFile('sfx_kill_big',0.34)&&!this.playFile('sfx_ult_bomb',0.30,1.15))this.tone(150,0.18,'sine',0.08,65); if(!this.playFile('sfx_bigkill_accent_real',0.3)){ this.tone(90,0.22,'sine',0.09,45); this.noise(0.12,0.05,0.02,true); } },   // ฆ่าตัวใหญ่ = ซ้อน 3 ชั้น
   setVolumes(mv,sv){ this.mv=mv; this.sv=sv;if(typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound){if(sv<=0)VoiceActing.stop();else VoiceActing.active.sound.setVolume(.65*sv);}if(sv<=0)this.eventLoopStop();else for(const snd of Object.values(this._eventLoops||{}))snd.setVolume((snd._sfxBaseVolume??.16)*sv); if(this._bgmGain)this._bgmGain.gain.value=0.5*mv; this.bgmIntense(this._bgmIntense); },
   hurt(){if(this._ok('hurt',0.42)){this.duckBgm(300,0.68);if(!this.playFile('sfx_hurt',0.36,0.96+Math.random()*0.08)&&!this.playFile('sfx_hit',0.42))this.tone(270,0.14,'triangle',0.09,120);}},
@@ -185,7 +185,7 @@ const Sfx = {
   digBreak(){if(!this.playFile('sfx_dig_break',0.45))this.tone(110,0.1,'triangle',0.1,70);},
   digFind(){if(!this.playFile('sfx_dig_find',0.45,1))this.seq([1175,1568],'sine',0.07,0.08);},
   digRare(){if(!this.playFile('sfx_dig_rare',0.55,1))this.seq([784,988,1175,1568,1976],'triangle',0.06,0.09);},
-  recipe(){const n=Date.now();if(n-(this._rcAt||0)<140)return;this._rcAt=n;if(!this.playFile('sfx_recipe_fire',0.32))this.seq([1319,1760],'triangle',0.04,0.04);},
+  recipe(){const n=Date.now();if(n-(this._rcAt||0)<(typeof SFX_RECIPE_GAP_MS!=='undefined'?SFX_RECIPE_GAP_MS:600))return;this._rcAt=n;this.playFile('sfx_recipe_fire',0.22);},   /* v8.3.164 เจ้าของ: ติ้งๆ ตอนตี = สูตร Grandma ทำงานได้ถึง 8 ครั้ง/วิ · เดิมเว้น 140ms → SFX_RECIPE_GAP_MS · เบาลง .32→.22 · ตัดโทนจากโค้ด */
   recipeMerge(){if(!this.playFile('sfx_recipe_merge',0.5,1))this.seq([523,659,784,1047,1319],'triangle',0.06,0.07);},
   digTrap(){if(!this.playFile('sfx_dig_trap',0.55))this.tone(90,0.2,'sawtooth',0.1,50);},
   digDescend(){if(!this.playFile('sfx_dig_descend',0.55,1))this.seq([880,660,440],'sine',0.12,0.08);},

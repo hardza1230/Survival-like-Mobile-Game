@@ -33,6 +33,10 @@ const CINE_TAP_MIN_MS=1200;
 const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
 const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
 const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
+const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY={wax:.4,prison:.9};   // v8.3.164 เจ้าของ: กรงบอสต้องขังจริง (ผนังตันกว้าง/สูง px · วินาทีก่อนผนังแข็ง · Honey Prison หนีทันถ้าออกก่อน 0.9 วิ)
+const SIDE_C1_IN_C2=true;   // v8.3.164 เจ้าของ: กองภารกิจรอง C2–C3 รวมภารกิจ C1 (Herald · Mouth · Pot · Pantry) ฉบับเต็ม น้ำหนักปกติ
+const SFX_CRIT_GAP=.2,SFX_RECIPE_GAP_MS=600;   // v8.3.164 เจ้าของ: เสียงติ้งตอนตีถี่เกิน (สูตร Grandma ยิงได้ 8 ครั้ง/วิ เดิมเว้น 140ms · คริเดิมเว้น .09 วิ)
+const GEAR_AUTO_BTN=false;   // v8.3.164 เจ้าของ: เอาปุ่ม ⚡ Auto (รวมของอัตโนมัติ) ในหน้า Equipment ออก · Merge ทีละชิ้นยังใช้ได้
 const ELITE_AFX_CHANCE={c3:.25,c4:.40,delve:.50},ELITE_AFX_DOUBLE_DEPTH=15,ELITE_AFX_XP=.5;
 const ELITE_AFX={swiftSpd:1.4,armorDr:.7,volatileR:110,volatileMs:800,volatileHp:.15,vampHeal:.15,splitN:2,frostR:120,frostSlow:.75,wardenEvery:6,wardenR:170,wardenShield:.2,toxicEvery:1,toxicLife:3,toxicR:38,toxicDmg:.35};
 const ELITE_AFFIXES=[
@@ -81,7 +85,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.163';
+const GAME_VERSION = '8.3.164';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -150,7 +154,7 @@ const GREED_ON=true,GREED_FROM=2,GREED_P=.25,GREED_MAX=3,GREED_CARDS=[{id:'juicy
 const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️',name:'Glass Oath',dmg:.4,hp:-.25,desc:'+40% damage. Max HP −25% for this stage.'},{id:'restless',em:'🌀',name:'Restless Oath',cd:-.25,desc:'Attacks and skills recharge 25% faster. You cannot heal this stage.'},{id:'greedy',em:'🧲',name:'Greedy Oath',pickup:1,sugar:.3,foeSpd:.15,desc:'+100% pickup range and +30% Sugar on boss kill. Foes move 15% faster.'}];
 /* v8.3.161 เจ้าของ: ดาเมจโจมตีพื้นฐานของฮีโร่อื่นเท่า Strawberry (วัด DPS เป้าเดียว Lv1: Strawberry 10 · Taro 16 · Sesame 21 · Mint 31 · Yuzu 50 · Cocoa 62)
    ตัวคูณทั้งเส้น (ทุกเลเวล) · ตัวตีหมู่ยังได้เปรียบตอนเจอฝูง = เอกลักษณ์เดิม */
-const HERO_BASIC_DMG={momo:1,mint:.38,cocoa:.16,taro:.64,yuzu:.2,sesame:.47};
+const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.47};   // v8.3.164 เจ้าของ: Mint เวฟแรกตีไม่ตาย → .38→.55
 function heroBasicMul(ch){ return (typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1; }
 const FIELD_ITEM_FROM=1;   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];

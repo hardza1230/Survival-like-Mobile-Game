@@ -1040,14 +1040,16 @@
 
   spawnBossObject(kind,x,y,life=10){
     if(kind==='crystal'||kind==='obelisk')return null;   // เอา "pillar-summon skill" (ผลึก/โอเบลิสก์) ออกจากบอส/มอนทุกตัว — ยิงไกลโกง + น่ารำคาญ
-    const map={hole:'nest_hole',egg:'nest_eggs',crystal:'nest_crystal',obelisk:'nest_obelisk',mound:'nest_mound',acid:'nest_acid'},key=map[kind];if(!key||!this.textures.exists(key))return null;
+    const map={hole:'nest_hole',egg:'nest_eggs',crystal:'nest_crystal',obelisk:'nest_obelisk',mound:'nest_mound',acid:'nest_acid',wall:'nest_acid'},key=map[kind];if(!key||!this.textures.exists(key))return null;
     let o=this.bossObjects.getFirstDead(false);if(!o)o=this.bossObjects.create(x,y,key);else{o.setTexture(key);o.setActive(true).setVisible(true);if(o.body)o.body.enable=true;o.setPosition(x,y);}
     if(!o)return null;o.kind=kind;o.life=life;o.tick=Phaser.Math.FloatBetween(1.0,1.9);o.hp=kind==='egg'?70:kind==='crystal'?68:kind==='obelisk'?95:kind==='mound'?150:999;o.maxhp=o.hp;   // ลด HP ให้ทำลายได้จริง (โดยเฉพาะสายดาเมจต่ำอย่าง Mint)
-    o.setScale(kind==='acid'?0.34:kind==='egg'?0.54:0.66).setDepth(kind==='acid'?(y-100000):(y-1)).clearTint().setAlpha(kind==='acid'?0.5:1);this.camWorld(o);   // acid = บ่อพื้น ย่อเล็ก โปร่ง วางใต้ตัวละคร กันบังจอ
-    const ghost=kind==='acid'||kind==='hole';if(o.body){o.body.setAllowGravity(false);o.body.setImmovable(!ghost);o.body.setSize(ghost?1:80,ghost?1:58,true);if(ghost)o.body.checkCollision.none=true;else o.body.checkCollision.none=false;}
-    this.vfxSpawnPoof(x,y);return o;
+    o.setScale(kind==='acid'?0.34:kind==='egg'?0.54:0.66).setDepth(kind==='acid'?(y-100000):(y-1)).clearTint().setAlpha(kind==='acid'?0.5:kind==='wall'?0:1);this.camWorld(o);   // acid = บ่อพื้น ย่อเล็ก โปร่ง วางใต้ตัวละคร กันบังจอ
+    const ghost=kind==='acid'||kind==='hole';if(o.body){o.body.setAllowGravity(false);o.body.setImmovable(!ghost);o.body.setSize(ghost?1:kind==='wall'?BOSS_WALL_W:80,ghost?1:kind==='wall'?BOSS_WALL_H:58,true);if(ghost)o.body.checkCollision.none=true;else o.body.checkCollision.none=false;}
+    if(kind!=='wall')this.vfxSpawnPoof(x,y);return o;
   }
-  hitBossObject(b,o){if(!b.active||!o.active||o.kind==='acid'||o.kind==='hole')return;const dmg=b.dmg||8;o.hp-=dmg;this.popDmg(Math.round(dmg),o.x,o.y,false);this.vfxHitRing(o.x,o.y,0x9dff45,false);if(!b.pierce)this.killBullet(b);if(o.hp<=0)this.killBossObject(o,false);}
+  /* v8.3.164 เจ้าของ: กรงของบอส (Wax Cage · Honey Prison) เดินทะลุได้ → ผนังตันจริงตามภาพ honey wall · delay = เวลาก่อนผนังแข็ง */
+  bossWall(x,y,life,delay=0){ const put=()=>{ if(this.state!=='play')return; this.spawnBossObject('wall',x,y,Math.max(.3,life-delay)); }; if(delay>0)this.time.delayedCall(delay*1000,put); else put(); }
+  hitBossObject(b,o){if(!b.active||!o.active||o.kind==='acid'||o.kind==='hole'||o.kind==='wall')return;const dmg=b.dmg||8;o.hp-=dmg;this.popDmg(Math.round(dmg),o.x,o.y,false);this.vfxHitRing(o.x,o.y,0x9dff45,false);if(!b.pierce)this.killBullet(b);if(o.hp<=0)this.killBossObject(o,false);}
   killBossObject(o,hatch){if(!o||!o.active)return;const k=o.kind,x=o.x,y=o.y,wasWeak=o._weak;this.burst(x,y,k==='egg'?0xffd0df:0x9dff45);o.setActive(false).setVisible(false);if(o.body){o.body.enable=false;o.body.checkCollision.none=false;}o.kind=null;o._weak=false;if(hatch){const n=k==='mound'?3:2;for(let i=0;i<n;i++)this.spawnEnemy(i%2?'acid':'fast');}
     if(wasWeak){this._weakCount=Math.max(0,(this._weakCount||1)-1);this.vfxHitRing(x,y,0xffe07a,true);if(this._weakCount<=0&&this._weakActive)this.time.delayedCall(50,()=>this.endWeakPoint(this.boss,true));}}
   // Objective ระหว่างสู้บอส/มินิ: บอสกางเกราะเป็นระยะ ต้องทำลาย "weak point" 3 pointsเพื่อทลายเกราะ (แก้เบื่อ)
@@ -1080,7 +1082,7 @@
   clearBossObjects(){this.clearArenaMech?.();this.clearDelveBoss&&this.clearDelveBoss();this._weakActive=false;if(this.bossObjects)this.bossObjects.children.iterate(o=>{if(o&&o.active){o._weak=false;this.killBossObject(o,false);}});this.resetBossObjective();}
   tickBossObjects(dt){
     if(!this.bossObjects)return;this.bossObjects.children.iterate(o=>{if(!o||!o.active)return;o.life-=dt;o.tick-=dt;if(o.kind==='acid'){if(this.dist(o.x,o.y,this.player.x,this.player.y)<68&&o.tick<=0){o.tick=0.55;this.hurtPlayer(11,0.28);}if(o.life<=0)this.killBossObject(o,false);return;}
-      if(o.kind==='hole'){if(o.life<=0)this.killBossObject(o,false);return;}
+      if(o.kind==='hole'||o.kind==='wall'){if(o.life<=0)this.killBossObject(o,false);return;}
       if(o.kind==='egg'&&o.life<=0){this.killBossObject(o,true);return;}
       if(o.tick<=0){
         if(o._weak){o.tick=1.5;}   // weak point (สีทอง) = แค่ทำลาย ไม่ยิงใส่ผู้เล่น (เดิมยิงด้วย = โหดซ้อน)

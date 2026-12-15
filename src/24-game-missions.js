@@ -114,7 +114,8 @@
     if(this.tuHas('ruby_point')){ const im=this.tuImg('ruby_point',0,0,0,84,84); ruby.add(im); let frame=0; const rn=this.textures.get('ruby_point')?.has?.('cell7')?8:4; pointTick=this.time.addEvent({delay:rn>=8?90:180,loop:true,callback:()=>{ if(im.active)im.setFrame('cell'+(++frame%rn)); }}); }   /* v8.2.84 เฟส 6: Ruby ชี้ 8 เฟรม × 90ms (รอบ 720ms เท่าเดิม) */
     else ruby.add(this.rubyAvatar(-40,40,76,'cheer')); this.rubySparkle(ruby,0,0);
     let done=false,cur=null; const spot={r:600,a:0},timers=[];
-    const draw=()=>{ g.clear(); if(!cur)return; const R=spot.r; g.lineStyle(3000,0x080410,.62*spot.a).strokeCircle(cur.x,cur.y,R+1500); g.lineStyle(4,0xfff1a8,.9*spot.a).strokeCircle(cur.x,cur.y,R); };
+    const draw=()=>{ const fc=this._cleanAir; if(fc?.v3&&fc._fogA>0)try{ this.cleanAirV2Fog?.(fc,[],fc._fogA); }catch(e){}   /* v8.3.164 เจ้าของ: สอนภารกิจหมอกแล้วกล้องเลื่อนไปมอนไกล เห็นขอบหมอก (หมอกวาดตามกล้องเฉพาะตอน play) → วาดตามกล้องระหว่างส่องด้วย */
+      g.clear(); if(!cur)return; const R=spot.r; g.lineStyle(3000,0x080410,.62*spot.a).strokeCircle(cur.x,cur.y,R+1500); g.lineStyle(4,0xfff1a8,.9*spot.a).strokeCircle(cur.x,cur.y,R); };
     const tw=this.tweens.addCounter({from:0,to:1,duration:1e9,onUpdate:draw});
     const finish=()=>{ if(done)return; done=true; timers.forEach(t=>t.remove?.()); pointTick?.remove(); ruby.destroy(); tw.remove(); g.destroy(); lab.destroy(); hint.destroy(); this._finishStoryCutscene=null;
       cam.pan(this.player.x,this.player.y,380,'Sine.easeInOut',true,(c,k)=>{ if(k<1)return; cam.startFollow(this.player,false,.2,.2); if(this.state==='cinematic'){ this.state='play'; this.physics.resume(); } }); };
@@ -2037,7 +2038,11 @@
   }
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
   /* v8.3.155 เจ้าของ: ภารกิจรองแบบกาชา · สุ่ม 2 ช่องจากใบที่ปลดล็อกแล้ว (home ≤ ด่านนี้ · ใบ only = เฉพาะด่านของมัน) · น้ำหนัก SIDE_RATE × ใบประจำด่าน SIDE_HOME_MUL × อัป Atlas · ไม่ซ้ำในด่านเดียวกัน */
-  c1SideDeck(i){ if(i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'){ const mk=m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]}); return this.sideRollDeck(C2_SIDE_MISSIONS.filter(m=>m.home<=i&&(!m.only||m.home===i)).map(mk),i,sideDealN(i)); }   /* v8.3.24 C2–C3 */
+  c1SideDeck(i){ if(i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'){ const mk=m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]}),
+      c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[],   /* v8.3.164 เจ้าของ: ภารกิจรอง C1 ออกใน C2–C3 ด้วย (ฉบับเต็ม · น้ำหนักปกติ) · Golem มีในกอง C2 อยู่แล้ว */
+      deck=this.sideRollDeck(C2_SIDE_MISSIONS.filter(m=>m.home<=i&&(!m.only||m.home===i)).map(mk).concat(c1),i,sideDealN(i));
+    const roam=[...new Set(deck.filter(m=>m.home<5&&m.mission).map(m=>m.mission))]; if(roam.length)try{ this.missionRoamArt?.(roam); }catch(e){}   /* โหลดอาร์ตภารกิจ C1 ที่จั่วได้ (stage-lazy) */
+    return deck; }   /* v8.3.24 C2–C3 */
     return this.c1SideDeckC1(i); }
   c1SideDeckC1(i){ return this.sideRollDeck(C1_SIDE_EVENTS.filter(e=>e.home<=i),i,sideDealN(i)); }
   sideRollDeck(pool,i,n){ let items=pool.slice();const out=[]; while(out.length<n&&items.length){ const wt=items.map(m=>SIDE_RATE*(m.home===i&&!m.generic?SIDE_HOME_MUL:1)*(typeof cardRankMul==='function'?cardRankMul('side:'+sideKey(m)):1));
