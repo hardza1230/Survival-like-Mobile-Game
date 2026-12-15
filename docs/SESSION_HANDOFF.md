@@ -1,3 +1,6 @@
+# Current checkpoint — v8.3.162 (2026-12-15)
+Deploy branch `claude/vampire-survival-mobile-game-yo9e8w` = v8.3.162, Pages live. v8.3.159–162 (14 Dec owner batches): fewer level-up cards, Mouth milestones, boss loot bomb, legend cap, Yuzu crew voices A39, timer always runs, field items from C1-2, `HERO_BASIC_DMG`, Greed cards, Cursed Oath, owner loading music. Next: owner phone feedback on hero damage / Greed numbers; art order 113 when delivered. Docs refreshed 15 Dec (HANDOFF_NEXT_AI current block, STATUS, PROJECT_SUMMARY_TH, audio rule: owner-supplied audio allowed).
+
 # v8.3.148 — Side Mission Art Pack C
 Base 9291b3fc. Source 03–05, 11, 21, 23–24. Rebuild with node scripts/pack-side-c.cjs and sharp 0.35.5. Preview in docs/art_orders/side_c_preview.webp. Tests in hunger-rift111-art and grandma-card. 356 checks and 12 browser suites passed. Android www 174.483 MiB. Phaser WebGL and Canvas checked 56 frames, plate popup, aisle boundaries and cleanup. Phone QA in STATUS.md remains open.
 

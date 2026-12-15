@@ -1,20 +1,19 @@
-# Current handoff — v8.2.53 · checked 2026-11-22
+# Current handoff — v8.3.162 · checked 2026-12-15
 
-Read in this order: `CLAUDE.md` (rules, locked decisions) → `docs/GAME_PILLARS.md` → `docs/LAUNCH_RULES.md` (rules) · "รอ QA" list: `docs/QA_PENDING.md` (read only when needed) → `docs/LESSONS.md` → `docs/STATUS.md` (art/audio/QA) → `docs/ECRS.md` (cut plan). Overview: `docs/PROJECT_SUMMARY_TH.md`.
+Read in this order: `CLAUDE.md` (rules, locked decisions) → `docs/GAME_PILLARS.md` → `docs/LAUNCH_RULES.md` → `docs/STATUS.md` (pending QA / art / owner decisions) → `docs/LESSONS.md`. Per-version QA list: `docs/QA_PENDING.md` (only when needed). System map with constants: `docs/PROJECT_SUMMARY_TH.md`. Last two releases in detail: `docs/DELIVERIES.md`.
 
-- **Goal:** Google Play Closed test on 25 Dec 2026 (package `com.oheart.mochimayhem`, `ADS_TEST=true`, `BETA_BUILD=true`). Every round: propose a plan, get owner approval, then code. Owner tests on the phone; headless runs only for bugs.
-- **Scope now = cut and polish, not add (ECRS).** Round 1 shipped v8.2.52: Kitchen hidden (`KITCHEN_ON=false`), Forge currencies 5→3 (Berry Jam/Honey Drop → Twist Cream, save ×2 `_cur8252`). The next E items wait for the owner in `docs/ECRS.md`.
-- **Heroes:** 6, all finished (Sesame done, `HEROES_WIP=[]` since v8.2.53).
-- **Missions:** 23 types, a stage signature each, a card deal before the stage (Start/Reroll taps fixed v8.2.46: in play, divide the pointer by `RENDER_DPR`).
-  - Hunger Crack is a PoE-Abyss style mission (v8.2.44/48).
-  - Mission foes emerge via `emergeFoe`.
-  - Monsters with `artFollow` overlays restore alpha if the overlay dies (v8.2.51).
-- **Expedition** replaced Dig + Patrol (v8.2.32). The owner wants it idle + strategy, not tapping. A round-1 proposal (team slots / titan traits / synergy / Rally) waits for approval in `docs/IDEAS.md`. Do not add tap mechanics.
-- **Pending owner decisions:** Expedition idle round 1 · Seed Rift shorter (target 8→6, spawn 2.1→1.4 s, wave 100→75 s) · next ECRS items.
-- **Waiting for art/audio:** order 92 (code B/C already live with code-drawn visuals), order 93, A20. Wire them with the `wire-art` skill when they arrive.
-- **Release flow:** `release` skill. Run `bash scripts/ci-checks.sh` → `bump-version.mjs` → `npm run check` → commit → fetch + ancestor check → push the deploy branch, then the session branch. Then check `pages.yml` + `android.yml`. Docs-only commits skip the version bump.
-- **Tests:** vm method-extract tests. Hash tests (`taro-feedback` for `damage()`, `taro-foundation` for `castSkill`) need a normalisation line whenever those methods change.
-- **QA bots:** `node scripts/qa-bots.cjs --ids=pool:<mission>` after `node scripts/build-www.mjs`. Bots skip UI taps (they call `_finishDeal`), so new buttons need a real Playwright touch test (lesson 11).
+- **Goal:** Google Play Closed test on 25 Dec 2026 (package `com.oheart.mochimayhem`, `ADS_TEST=true`, `BETA_BUILD=true`). Talk to the owner in Thai; ask with options + pros/cons before changing design or numbers (exceptions in CLAUDE.md §2).
+- **Heroes:** 6 finished (Strawberry, Mint, Cocoa, Taro, Yuzu, Sesame). Basic damage is normalised to Strawberry's single-target DPS by `HERO_BASIC_DMG` (v8.3.161, measured at Lv1); crowd heroes keep their group advantage. Owner still has to feel it on the phone.
+- **Story:** 3 chapters × 5 stages, Easy/Medium/Hard per stage (v8.3.156, first clear is Easy). Level-up curve `storyXpNext` × `XP_CARD_MUL` 1.9 (~10–15 cards per C1 stage). Side missions never pause the stage timer (`SIDE_PAUSE_TIMER=false`, v8.3.161). One side mission per wave.
+- **Mid-run choices:** Build Path → Mutation → Evolution, Relics, Flavor Infusion (from C2-2), Greed cards 🍯 (from C1-3, `GREED_CARDS`), Cursed Oath ☠️ (after Chapter 2, `OATH_CARDS`). Plan: `docs/PLAN_GREED_PACT.md`.
+- **Rewards:** boss loot bomb per difficulty (`BOSS_BOMB`), max 1 Legendary per Story stage (`STORY_LEGEND_CAP`), mini-boss wheel with Gear / field item / Rift fragments / EXP, field items from C1-2 (`FIELD_ITEM_FROM`).
+- **Endgame:** Mochi Delve (depth = difficulty, `delveLoot`), Pinnacle, Hunger Rift (Rift Gate phase 1, v8.3.132), weekly events, Mochi Garden (replaced Temple Expedition). Boss Rush and Kitchen are hidden.
+- **Audio:** ElevenLabs by order, or files the owner sends (owner 15 Dec; e.g. loading music v8.3.162). Never code-generated audio.
+- **Waiting for art:** order 113 Hunt Stalker motion (`assets/incoming/hunt113/`). Wire with the `wire-art` skill.
+- **Pending owner decisions:** see `docs/STATUS.md` → "รอเจ้าของตัดสินใจ" (hero damage feel, Greed frequency/numbers, Seed Rift length, remaining Fun Audit items, native Google sign-in setup).
+- **Release flow:** `release` skill: `bash scripts/ci-checks.sh` → `node scripts/bump-version.mjs "Title" "items|..." "Thai QA" < block.md` (stdin starts with `# Latest delivery: `) → commit → fetch deploy branch + ancestor check → push deploy branch `claude/vampire-survival-mobile-game-yo9e8w`, then the session branch → confirm the "Deploy Web (GitHub Pages)" run.
+- **Tests:** vm method-extract tests appended to `check:tests` in package.json. Hash/exact-text tests (`taro-foundation`, `taro-chain`, `taro-feedback` and the `doDash` checks) need a `.replace()` normalisation line whenever those methods change.
+- **Measuring:** headless is for finding bugs, not balance. A DPS dummy harness was used once for v8.3.161 (hero on immortal dummies, Lv1, 20 s); results are recorded in `src/00-config.js` above `HERO_BASIC_DMG`.
 
 ## Historical handoffs
 

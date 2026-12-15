@@ -1,4 +1,4 @@
-# Game source (v8.3.11)
+# Game source (v8.3.162 · layout unchanged since v8.3.11)
 
 `game.js` is **generated**: `scripts/build-game.mjs` joins `src/NN-*.js` in file-name order, byte for byte. The files stay plain classic-script code with shared globals, and the order matters.
 
@@ -17,7 +17,7 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 
 | File | What is inside |
 |---|---|
-| 00-config | header, HUD rows, COLORS/BALANCE, run traits, `GAME_VERSION`, C1 wave plan / combat director constants |
+| 00-config | header, HUD rows, COLORS/BALANCE, run traits, `GAME_VERSION`, C1 wave plan / combat director constants, tuning tables (`HERO_BASIC_DMG`, `GREED_CARDS`, `OATH_CARDS`, `BOSS_BOMB`, `FIELD_ITEMS`) |
 | 01-changelog | `CHANGELOG` (player-facing News) |
 | 02-audio | `Sfx` (SFX/BGM playback) |
 | 03-assets-images | `ASSET_IMAGES` |
@@ -35,8 +35,8 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 23-game-run-waves | run start, stage loading, waves, continuous combat HUD, card deal |
 | 24-game-missions | mission logic (Escort, Frozen Pantry, Hunger Crack, …), C1 combat director |
 | 25-game-story-clear | boss intros, story voice, stage clear and rewards |
-| 26-game-cards-attacks | level-up cards, hero basic attacks |
+| 26-game-cards-attacks | level-up cards (incl. Greed cards / Cursed Oath), hero basic attacks, Yuzu crew |
 | 27-game-hero-skills | hero uniques/skills (Yuzu, Cocoa, Taro, Sesame, …) |
-| 28-game-combat-enemies | damage, kills, enemy behaviour |
+| 28-game-combat-enemies | damage, kills, enemy behaviour, loot / field items, mini-boss wheel |
 | 29-game-bosses-vfx-update | boss AI, VFX helpers, `update()`, end of `class Game` |
 | 30-bootstrap | canvas sizing, Phaser config, `new Phaser.Game` |

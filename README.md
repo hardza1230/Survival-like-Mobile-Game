@@ -6,23 +6,7 @@
 >
 > สถานะเอกสาร: **15 ธันวาคม 2026 · โค้ดเกม v8.3.162** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
-**v8.3.148 · Art Pack C** พื้นใหม่สำหรับ Heart Seed, Cold Storage และ Prism Court พร้อมจานอาหารที่โต๊ะคุณยายและเอฟเฟกต์ภารกิจ 6 แบบ [ดูภาพเคลื่อนไหว](docs/art_orders/side_c_preview.webp)
-
-**v8.3.147 · Art Pack B** บอส 4 ตัวและนักล่า 7 สีมีภาพเคลื่อนไหวเฉพาะตัว [ดูภาพรวมแอนิเมชัน](docs/art_orders/side_b_preview.webp) ไฟล์ตัวอย่างอยู่ในเอกสารเท่านั้น
-
-**v8.3.146 · Art Pack A** เพิ่มไอคอน 36 ช่องและผังศิลา 4×4 ในหน้า Event พร้อมไอคอนรสชาติ Jewel และป้าย Herald กับ Vault ในด่าน ใช้ WebP รวม 44,366 ไบต์
-
-**v8.3.145 · Phase 3** เข้า Event → Rifts · Pantry · Hunt · Seed & Gear → Seed · Gear เพื่อฝังอัญมณีอย่างน้อย 8 ช่อง เปิด Heart Seed หรือกด Enchant เพื่อลง Grudge Mark บนอุปกรณ์ที่ใส่อยู่ Jewel จาก Hunger Crack มีผลเฉพาะรันนั้น
-
-**v8.3.144 · Phase 2** เข้า Event → Rifts · Pantry · Hunt → Frozen Pantry & Hunt เพื่อใช้ Frozen Key หรือ Grudge Marks จากนักล่า 7 สี ลอง Grandma’s Kitchen และเก็บวิญญาณใน Hunger Crack [วิธีเล่นและค่าทดลอง](docs/SIDE_MISSION_REWORK_PLAN.md)
-
-**v8.3.143** · Phase 1 เพิ่มเส้นเตือน Hex Orbs แสดงผลคำสาปก่อนเสี่ยงต่อใน Vault Altar และ Sugar Crown Trial และป้องกันรับรางวัลซ้ำ [รายละเอียด](docs/SIDE_MISSION_REWORK_PLAN.md)
-
-**v8.3.142** ใช้ `npm run build:www -- --android` สำหรับแอป และ `npm run build:www` สำหรับเว็บที่มีหน้าดาวน์โหลดและประวัติอัปเดต ดูผลวัดใน [ECRS](docs/ECRS.md)
-
-**v8.3.141 · รอ QA มือถือ** — ยกเลิกโหลด Hunger Rift หรือ Ember Chambers แล้วกลับเข้าเกมปกติได้โดยไม่พกคำขอเดิมไปด้วย ป้าย Story แยกยอด Ember และ Rift โดยใช้รางวัลเดิม
-
-**v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
+**ล่าสุด (v8.3.159–162 · 14–15 ธ.ค.):** ระดับง่าย/กลาง/ยาก + loot bomb บอส · การ์ดเลเวลอัพน้อยลง ~30% · Hunger’s Mouth มี Elite/มือบอสตามจำนวนฆ่า · เวลาด่านเดินเสมอ · ไอเทมสนามตั้งแต่ C1-2 · ดาเมจโจมตีพื้นฐานฮีโร่เท่า Strawberry · การ์ดโลภ 🍯 · สัญญาต้องสาป ☠️ · เสียงสหาย Yuzu · เพลงหน้าโหลดใหม่ · รายละเอียด `docs/DELIVERIES.md` · รายการรอ QA `docs/STATUS.md`
 
 [เล่นบนเว็บ](https://hardza1230.github.io/Survival-like-Mobile-Game/) · [ดาวน์โหลด APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/latest/mochi-mayhem-debug.apk) · [Store-like APK ทดสอบ](https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk) · [GitHub Actions](https://github.com/hardza1230/Survival-like-Mobile-Game/actions) · [สรุปสถานะและงานถัดไป](docs/PROJECT_SUMMARY_TH.md)
 
