@@ -15,6 +15,7 @@ on:
       - "manifest.webmanifest"
       - "scripts/**"
       - ".github/workflows/android.yml"
+      - ".github/ci/**"
     tags: [ "v*" ]
   workflow_dispatch:
 
@@ -38,6 +39,16 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      # Maven Central rate-limits shared GitHub runner IPs (HTTP 429) → gradlew failed at random.
+      # Cache ~/.gradle between runs + download Central artifacts from Google's mirror instead.
+      - name: Setup Gradle (dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Use Google's Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/ci/maven-central-mirror.gradle ~/.gradle/init.d/
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -121,6 +132,16 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      # Maven Central rate-limits shared GitHub runner IPs (HTTP 429) → gradlew failed at random.
+      # Cache ~/.gradle between runs + download Central artifacts from Google's mirror instead.
+      - name: Setup Gradle (dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Use Google's Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/ci/maven-central-mirror.gradle ~/.gradle/init.d/
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
