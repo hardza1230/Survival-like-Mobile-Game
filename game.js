@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.165';
+const GAME_VERSION = '8.3.166';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -206,7 +206,6 @@ const C2_SIDE_MISSIONS=[
   {mission:'hunt',home:5,generic:true,key:'mo96_hunt',icon:'🎯',color:0xff8a5a},
   {mission:'capture',home:5,generic:true,key:'mo96_crack',icon:'🕳️',color:0xb48cff},
   {mission:'cleanAir',home:6,key:'mo96_fog_wisp',icon:'🫧',color:0x9fe0c0},
-  {mission:'creepingRoots',home:7,key:'mo96_roots_flower',icon:'🌱',color:0x8fd06a},
   {mission:'shakeTrees',home:11,key:'msn71_tree',icon:'🌳',color:0xc9e07a},
   {mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff},
   {mission:'defendNectar',home:14,key:'objective_nectar_flower',icon:'🌸',color:0xff8fb0}   /* v8.3.130 แทน Last Light (ยุบรวม) */
@@ -363,6 +362,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.166',date:'2026-12-16',title:'Creeping Roots removed, lighter graphics memory',items:['Creeping Roots is gone from the game.','The game now frees unused pictures while you play, to avoid running out of graphics memory.']},
   {v:'8.3.165',date:'2026-12-15',title:'Quick Equip counts every mod',items:['Quick Equip and Salvage now value every mod, so they keep your better gear.','Gear Trade-in is back in the Bazaar.','Greed cards show up more at higher levels, and once for sure from level 15.','Magnets and other field items drop more often.']},
   {v:'8.3.164',date:'2026-12-15',title:'Owner batch: Mint, boss cages, side deck',items:['Mint’s basic attack hits harder.','Boss cages now really trap you — find the gap to escape.','Chapter 1 side missions can now appear in Chapters 2 and 3.','The Auto button is gone from Equipment.','Quieter attacks: recipe and critical-hit chimes no longer spam.','Clear the Fog is now called Flavourless, and its tutorial no longer shows the fog’s edge.']},
   {v:'8.3.163',date:'2026-12-15',title:'Clear the Fog fix and closed-test QA fixes',items:['Clear the Fog no longer covers the whole screen in solid white; the fog is see-through again.','The loading and title music is a little louder.','Cloud saves from two phones at the same progress now ask which one to keep.','GM tools stay off if the game cannot check where it is running.']},
@@ -6069,6 +6069,7 @@ const MENU_TEX_SOFT_MB=300;
 const MENU_TEX_CAP_MB=_isAndroid?240:MENU_TEX_SOFT_MB;
 const STAGE_MOOD=[0xffb35c,0x5fd6c0,0xff6a3d,0x8fd8ff,0xff8a4d,0x9be86b,0x7fd6b0,0xffc95c,0xc9a8ff,0x56e5bd,0xffa86b,0xffd18a,0xa8e6ff,0xffe08a,0xd9a6ff];   // v8.1.128 สีบรรยากาศประจำด่าน (ขอบจอ/ก้อนแป้ง)
 const TEX_BUDGET_MB=(_isAndroid||_lowMemFlag||Number(navigator.deviceMemory||8)<=4)?340:(Number(navigator.deviceMemory||0)>=8?520:420);   /* v8.3.68 Android/Capacitor (เช่น OPPO A94 RAM 8 GB แต่ WebView GL เพดาน ~350 MB) ล็อกงบ 340 MB + เมนู 240 MB · v8.1.122 low 250 → 340 · desktop 8 GB 520 */
+const TEX_RUN_EVERY=10,TEX_RUN_TARGET=.9;   // v8.3.166 เจ้าของ: คืนภาพที่ไม่ได้ใช้ระหว่างเล่นทุก 10 วิเมื่อเกินงบ (เหลือ 90% ของงบ)
 function clearLowMem(){ _lowMemFlag=false; try{ localStorage.removeItem('mochi_lowmem'); }catch(e){} }   // ผู้เล่นเลือก Performance เอง = ปิดโหมดหน่วยความจำต่ำ (มีผลเปิดเกมครั้งหน้า)
 
 class Boot extends Phaser.Scene {
@@ -9935,7 +9936,7 @@ const STAGES = [
     waves:6, recommendedPower:3000, miniAt:2, mini:'Fungal Juggernaut', boss:'Mycelium Behemoth', bossHp:5600, bossDmg:64 },
   { name:'Nectar Hive', en:'Nectar Hive', emoji:'🐝', grid:0x4b3521, tint:0xffc95c, chapter:1, chapterStage:3, ready:true,
     lore:'Fermented nectar draws a royal swarm that drains the last memory-bearing flowers from the garden',
-    objectives:['hunt','creepingRoots','purge'],lead:'creepingRoots',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.166 เจ้าของ: เอา Creeping Roots ออกจากเกม (MISSION_CUT) · C2-3 ยังไม่มีภารกิจประจำด่าน */
     waves:6, recommendedPower:4200, miniAt:2, mini:'Royal Stinger', boss:'Ferment Hornet Queen', bossHp:6800, bossDmg:72 },
   { name:'Four-Season Conservatory', en:'Four-Season Conservatory', emoji:'🌦️', grid:0x29364a, tint:0x8fdcff, chapter:1, chapterStage:4, ready:true,
     lore:'Time-ferment forces heat, frost, toxic rain and storm to bloom together inside a shattered glass garden',
@@ -10850,7 +10851,7 @@ const FP_ARMY=[30,45],FP_DOME=760,FP_ROLES=['captain','tank','shooter','shooter'
 const HUNT_THROW_R=300,HUNT_LOB_T=.85,HUNT_LOB_R=44,HUNT_WIND=.55,HUNT_FLEE=2.8,HUNT_THROW_CD=1.6,HUNT_STK_MAX=10,DEAL_SHOW_MS=1350,DEAL_FLIP_MS=200,DEAL_BIG=2.3,MC86_ORDER=['survive','fill','hunt','purge','capture','cleanAir','defendNectar','breakRoots','seasonCycle','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain','miniboss','boss'],HH87_ART={heal:'hh87_healer',buff:'hh87_booster',possess:'hh87_possessor'},FP85_ROW={sugar:0,gear:1,honeydrop:2,recipeink:3,starsugar:4},STACK_ON=true,STACK_FROM=5,STACK_AT=18,STACK_MIN_LEFT=45,STACK_CHANCE=.7,STACK_POOL=['shakeTrees','mirrorPath','lastLight','hungerHerald','creepingRoots','grandmasGolem','grandmasPot'],STACK_CAT={capture:'zone',purge:'zone',cleanAir:'zone',defendNectar:'zone',lastLight:'zone',creepingRoots:'zone',grandmasPot:'zone',breakRoots:'zone',shakeTrees:'roam',mirrorPath:'roam',grandmasGolem:'roam',seedRift:'hunt',hungerHerald:'hunt',hunt:'hunt',fill:'hunt',frozenPantry:'global',hungersMouth:'global',vaultAltar:'global',ultimatum:'global',hungerSiege:'global',hungerDomain:'global',seasonCycle:'global'},ANT_SHOT_C11=[.8,1],WAVE_TIMED=true,WAVE_WRAP=8,MISSION_HALF_AT=.5,MISSION_WAVE_DUR={_:90,hunt:80,purge:80,capture:115,frozenPantry:100,grandmasGolem:100,grandmasPot:100,hungerHerald:60,seedRift:75,breakRoots:100,vaultAltar:120,ultimatum:150,hungerDomain:120,seasonCycle:120},MISSION_TIMED_GOAL=['lastLight','creepingRoots','hungerSiege'],MP_SHADE_CD=[6.5,5],MP_DRAIN=.3,LL_MOTH_CD=[6,4.5],LL_MOTH_STEAL=30,LL_WISP_CD=14,HS_SAPPER_CD=8,HS_SAPPER_COST=5,HS_SUPPLY=[15,30],HD_PHASE=[.66,.33],GG_GOLD=.3,GG_ESCORT=2,CR_KINDS={fast:{em:'🌱',c:0x9cff6b,type:'fast',spawn:.65,cut:2.2,name:'Quick root'},thick:{em:'🪵',c:0xc8955a,type:'tank',spawn:1.5,cut:3.2,name:'Thick root'},split:{em:'🌿',c:0xd9a6ff,type:'basic',spawn:1,cut:2.2,split:true,name:'Splitting root'}},CR_BRANCH_LIGHT=24,SR_KINDS=[['basic',.4],['fast',.25],['armored',.2],['split',.15]],SR_LOOK={basic:{c:0x9cff6b,type:'basic'},fast:{c:0xd8ff6b,type:'fast'},armored:{c:0x4f9a2a,type:'tank',worth:2},split:{c:0x6bffd0,type:'basic',split:true}},ST_TREES=[4,5],ST_KINDS=['fruit','hive','golden','mimic','fruit'],ST_HIVE=5,HM_LORD_LIGHT=50,HM_LORD_FULL=80,HM_ELITE_LIGHT=25,HM_ELITE_FULL=40,HM_LIFE_LIGHT=16,HM_LIFE_FULL=14,HM_LIFE_MAX=25,HM_HAND_GROW=.8,HM_MIX=['basic','basic','fast','fast','shooter','tank'],HH_GATES=['swarm','brute','archer'],HH_GATE_LOOK={swarm:{em:'🐜',c:0xff9f6b,name:'Swarm'},brute:{em:'🛡️',c:0x8fb6d8,name:'Brute'},archer:{em:'🏹',c:0x9cff6b,name:'Archer'}},HH_DUR=60,HH_ORBIT=260,HH_BEAM_R=560,HH_BEAM_CD=[2.6,2],HH_POW={hp:1.6,spd:1.2,dmg:1.25},HH_MINIONS=['heal','buff','possess'],HH_MIN_LOOK={heal:{em:'💚',name:'Healer',c:0x6dffb4,type:'basic'},buff:{em:'🎺',name:'Booster',c:0xffd166,type:'basic'},possess:{em:'👻',name:'Possessor',c:0xe8e8ff,type:'fast'}},HH_MIN_MAX=4,HH_HEAL_R=170,HH_HEAL=.04,HH_BUFF_CD=6,HH_GEAR_AT=8;   // v8.2.17 ภารกิจขัดเกลารอบ 2
 const SIG_MISSIONS=['seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.164 เจ้าของ: ภารกิจกระจุก (เจอแต่ Hunt/Capture/Escort) → ภารกิจประจำด่านที่เคยเจอ (หรือด่านนั้นผ่านแล้ว) เข้า pool กลาง แล้วสุ่มไปแทนช่อง Capture/Escort/Survive ในด่านอื่น 60% · ไม่เอา Seasonal Harvest (ผูกกับฤดูของ C2-4) · บ้านของภารกิจ = ด่านที่โหลดอาร์ตของมัน */
-const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,grandmasGolem:4,defendNectar:5,cleanAir:6,creepingRoots:7,breakRoots:9,shakeTrees:11,mirrorPath:12,vaultAltar:13},MISSION_CUT=['lastLight'],MISSION_ROAM_CHANCE=.6;
+const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,grandmasGolem:4,defendNectar:5,cleanAir:6,breakRoots:9,shakeTrees:11,mirrorPath:12,vaultAltar:13},MISSION_CUT=['lastLight','creepingRoots'],MISSION_ROAM_CHANCE=.6;
 const C1_LATER_LEAGUE=['hungersMouth','grandmasPot','grandmasGolem'];
 /* v8.2.6 เจ้าของ: สำรับภารกิจ — ด่านละ 1 ใบประจำด่าน + ที่เหลือจั่วจากสำรับกลาง (ไม่ซ้ำจนกว่าจะครบรอบ) · C1-1 รอบแรกล็อกแผนสอน · แจกไพ่ก่อนเริ่มด่าน */
 const FILL_TARGET_MAX=35;
@@ -10924,7 +10925,7 @@ function maCardInfo(k){ const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
 function maToggleFocus(type){ const m=maData(),i=m.focus.indexOf(type); if(i>=0){ m.focus.splice(i,1); return true; } if(m.focus.length>=maFocusSlots())return false; m.focus.push(type); return true; }
 const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
 const MISSION_TIER={survive:1,fill:1,hunt:1,purge:1,capture:1,cleanAir:1,defendNectar:1,breakRoots:2,seasonCycle:2,seedRift:2,shakeTrees:2,mirrorPath:2,lastLight:2,vaultAltar:3,ultimatum:3,frozenPantry:3,hungersMouth:3,creepingRoots:3,hungerHerald:3,grandmasPot:3,grandmasGolem:3,hungerSiege:3,hungerDomain:3};
-const LEAGUE_MISSIONS=['frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
+const LEAGUE_MISSIONS=['frozenPantry','hungersMouth','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.85 League phase 6 (Metamorph → Grandma’s Golem): ชิ้นรสจาก Elite · แต่ละชิ้นให้สกิลโกเลม */
 const KITCHEN_FLAVORS=[
   {k:'spicy',em:'🌶',label:'Damage +25%',bonus:20},
@@ -11636,6 +11637,10 @@ class Game extends Phaser.Scene {
       return drop.size; }catch(e){ return 0; } }
   texBudget(){ if(this.texMB()>TEX_BUDGET_MB)this.texEvict(()=>true,TEX_BUDGET_MB); }
   texMemRelief(){ const now=Date.now(); if(now-(this._memReliefAt||0)<3000)return 0; this._memReliefAt=now; const n=this.texEvict(()=>true,TEX_BUDGET_MB*.7,true); this._memRelief=(this._memRelief||0)+1; return n; }   /* v8.2.82 โหลดพลาด → คืนภาพที่ไม่ได้แสดง (LRU) ลงเหลือ 70% ของงบ (v8.3.68 force ข้ามโล่ 20 วิ) */
+  /* v8.3.166 เจ้าของ: ระหว่างเล่นเจอ graphic ran out of memory · วัดจริง C2-5 ใช้ ~530 MB (งบ Android 340) และระหว่างเล่นไม่มีการคืนภาพเลย (คืนเฉพาะในเมนู/ตอนโหลดพลาด)
+     → ทุก TEX_RUN_EVERY วิระหว่างเล่น: แตะภาพที่แสดงอยู่ (LRU) แล้วถ้าเกินงบ คืนภาพที่ไม่ได้แสดง ไม่ได้ปักไว้กับด่าน และไม่ใช่ภาพหน้า hub (bootKeep) ลงเหลือ TEX_RUN_TARGET ของงบ · ภาพเพิ่งโหลดมีโล่ 20 วิ */
+  texRunTick(dt){ if(this.state!=='play'||typeof TEX_BUDGET_MB==='undefined')return; this._texRunT=(this._texRunT||0)+dt; if(this._texRunT<(typeof TEX_RUN_EVERY!=='undefined'?TEX_RUN_EVERY:10))return; this._texRunT=0;
+    try{ this.texTouch(this.texInUse()); if(this.texMB()<=TEX_BUDGET_MB)return; const n=this.texEvict(k=>!bootKeep(k),TEX_BUDGET_MB*(typeof TEX_RUN_TARGET!=='undefined'?TEX_RUN_TARGET:.9)); if(n)this._texRunFreed=(this._texRunFreed||0)+n; }catch(e){} }
   runArtEndgame(){ return !!(this._recipeRequested||this._pinnacleRequested||this._riftRequested||this.recipeMode); }
   // ภาพ lazy ที่ด่านนี้ต้องใช้: ฮีโร่ที่เลือก (+มินเนียนยูซุ) และอาร์ต endgame เมื่อเล่น Delve/Pinnacle/Rift
   runArtKeys(){ const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),out=[];
@@ -30679,6 +30684,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(time>(this._genTexAt||0)){ this._genTexAt=time+1000; this.codeGenericTex?.(); }   /* v8.1.156 */
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
+    this.texRunTick?.(dt);   /* v8.3.166 เจ้าของ: graphic ran out of memory ระหว่างเล่น */
     this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}

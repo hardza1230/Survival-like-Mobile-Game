@@ -16,3 +16,8 @@ const base=ctx.pe({},'momo'),m=ctx.pe({forgeMods:{10:12,117:10,115:1}},'momo');
 assert(Math.abs(m.o/base.o-(1+.4*.12)*(1+.1*.1))<1e-9,'offense + utility weighted');
 assert(Math.abs(m.d/base.d-1.15)<1e-9,'Last Crumb revive');
 console.log('owner batch 8.3.165 passed');
+// v8.3.166: Creeping Roots cut, in-run texture budget
+assert(g.includes("MISSION_CUT=['lastLight','creepingRoots']")&&!/MISSION_HOME=\{[^}]*creepingRoots/.test(g)&&!/LEAGUE_MISSIONS=\[[^\]]*creepingRoots/.test(g)&&!g.includes("{mission:'creepingRoots',home:7"),'Creeping Roots removed from every pool');
+assert(g.includes("objectives:['hunt','purge','capture'],lead:null,"),'C2-3 without Creeping Roots');
+assert(/const TEX_RUN_EVERY=10,TEX_RUN_TARGET=\.9/.test(g)&&g.includes('this.texRunTick?.(dt);')&&g.includes("this.texEvict(k=>!bootKeep(k),TEX_BUDGET_MB*"),'in-run texture budget');
+console.log('owner batch 8.3.166 passed');

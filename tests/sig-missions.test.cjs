@@ -65,7 +65,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
 
 { // v8.1.82 League phase 2: Hunger's Mouth + Creeping Roots
   for(const n of ['hmSetup','hmOpen','hmTick','hmOnKill','hmLordHoard','hmChest','hmSplinters','hmBurst','crLane','crGrowPts','crGrowTick','crDraw','crSetup','crTick'])m(n);
-  assert.ok(src.includes("objectives:['hungersMouth','hunt','capture','purge'],lead:'hungersMouth',")&&src.includes("objectives:['hunt','creepingRoots','purge'],"),'C1-2 Mouth (first wave), C2-3 Roots');
+  assert.ok(src.includes("objectives:['hungersMouth','hunt','capture','purge'],lead:'hungersMouth',")&&src.includes("objectives:['hunt','purge','capture'],lead:null,")&&src.includes("MISSION_CUT=['lastLight','creepingRoots']"),'C1-2 Mouth (first wave), C2-3 Roots cut v8.3.166');
   assert.ok(src.includes("if(st&&st.lead&&!this._leadUsed)")&&src.includes("this._replayMeter=null;this._leadUsed=false;"),'lead mission first');
   assert.ok(src.includes("if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}")&&src.includes("&&!e._wispRaider&&!e._goTo){"),'lane walkers follow waypoints, not culled');
   assert.ok(/if\(S\.lanes\|\|S\.herald\|\|S\.guards\|\|S\.minions\|\|S\.carriers\|\|S\.chests\|\|S\.domain\|\|S\.shades\|\|S\.moths\|\|S\.saps\)this\.enemies/.test(m('sigClear')),'lane/herald flags cleared');

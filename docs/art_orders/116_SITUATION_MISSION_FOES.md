@@ -12,7 +12,6 @@
 - **Minefield March** — มอนวิ่ง (fast/basic) ทิ้งระเบิดน้ำตาลนับถอยหลังไว้ข้างหลัง
 - **Fortress** — แถวโล่ (tank) ด้านหน้า มือยิง (shooter) ด้านหลัง
 - **Escort the Wisp** (ภารกิจ `purge`) — ทุก ~7 วิ "Wisp Raider" สีแดง 2 ตัวพุ่งเข้าหา Wisp ต้องสกัด · ตอนนี้ = fast ย้อมแดง `0xff6a6a`
-- **Creeping Roots** (`creepingRoots`) — รากงอกจากดอกไม้ไปหา Root mother ผู้เล่นยืนตัด · ตอนนี้ไม่มีมอนประจำ ใช้มอนปกติของด่าน → ขอ "Root Crawler" ให้มอนที่เกิดในภารกิจนี้
 - **Hunger Crack** (`capture`) — มอนคลานออกจากรอยแยก (normal/fast/dasher) · หลุมสุดท้ายมี Abyss Brute (มีภาพแล้ว `hc94_abyss_brute`) → ขอ "Crack Crawler" ให้มอนที่คลานออกจากรอย
 - ทุกตัวใช้ระบบภาพทับตัว (`artFollow`): `<key>` = เดิน (วนลูป) · `<key>_attack` = ท่าตี (ครั้งเดียว · ถ้ามี) · `<key>_death` = ท่าตาย (ครั้งเดียว)
 - ศัตรูหันซ้าย/ขวาด้วย flipX → **วาดหันขวาเท่านั้น** · ใช้ร่วมทุกด่าน C1–C3 จึงต้องเข้ากับทุกฉาก (ไม่ผูกกับธีมด่านใดด่านหนึ่ง)
@@ -71,13 +70,7 @@
 | `fo116_wisp_raider_attack.png` | **6 เฟรม** × 160×160 · แถวเดียว 960×160 | หุบปีก → โฉบพุ่งไปข้างหน้า → กางปีกกลับท่าบิน |
 | `fo116_wisp_raider_death.png` | **8 เฟรม** × 160×160 · ตาราง 4×2 | หมุนติ้ว → ปีกเยลลี่ละลาย → สลายเป็นประกายแดงจาง |
 
-### G — Root Crawler (Creeping Roots · แสดงจริง ~80 px)
-แมงมุมรากไม้น่ารัก: ตัวเป็นหัวมันเผาโมจิกลม ขา 4 ขาเป็นรากไม้บิดเกลียว มีใบอ่อน 2 ใบบนหัว ตาเรืองม่วงอ่อน (ม่วงเดียวกับรากในภารกิจ `0xd9a6ff`)
-| ไฟล์ | ขนาด | ภาพ |
-|---|---|---|
-| `fo116_root_crawler.png` | **8 เฟรม (ห้ามน้อยกว่านี้)** × 160×160 · ตาราง 4×2 · วนลูป | คลานไปทางขวา ขารากยกสลับ ใบบนหัวไหว |
-| `fo116_root_crawler_attack.png` | **6 เฟรม** × 160×160 · แถวเดียว 960×160 | ยกขารากหน้า 2 ขา → แทงลงพื้นข้างหน้า → ดึงกลับ |
-| `fo116_root_crawler_death.png` | **8 เฟรม** × 160×160 · ตาราง 4×2 | ขาเหี่ยวงอ → ตัวแห้งแตก → กลายเป็นฝุ่นดินกับใบไม้ปลิวจาง |
+### G — ~~Root Crawler~~ (ตัดออก 16 ธ.ค. · เจ้าของเอา Creeping Roots ออกจากเกม v8.3.166 · ไม่ต้องทำ)
 
 ### H — Crack Crawler (Hunger Crack · แสดงจริง ~75 px)
 มอนคลานจากรอยแยกความหิว: ตัวเป็นโมจิสีดำม่วงเหมือนหลุมลึก มีรอยแตกเรืองม่วงชมพูรอบปากใหญ่ (เข้ากับ `mo96_crack` และ Abyss Brute `hc94_abyss_brute`) แขนยาวลากพื้น คลานต่ำ · ต้องดูเป็น "ลูกน้องตัวเล็ก" ของ Abyss Brute
@@ -87,7 +80,7 @@
 | `fo116_crack_crawler_attack.png` | **6 เฟรม** × 160×160 · แถวเดียว 960×160 | อ้าปากกว้าง → งับไปข้างหน้า → หุบ กลับท่าคลาน |
 | `fo116_crack_crawler_death.png` | **8 เฟรม** × 160×160 · ตาราง 4×2 | ตัวยุบลงเป็นรอยแยกเล็ก ๆ บนพื้น → รอยปิด เหลือประกายม่วงจาง |
 
-**รวม 24 ไฟล์** (8 ตัว + ระเบิด 1 · 182 เฟรม)
+**รวม 21 ไฟล์** (7 ตัว + ระเบิด 1 · 160 เฟรม · ตัด Root Crawler 3 ไฟล์)
 
 ## ข้อห้าม
 - ห้ามตัวหนังสือ ตัวเลข โลโก้ · ห้ามมงกุฎทุกตัว
@@ -95,7 +88,7 @@
 - ห้ามเลือด/อวัยวะ/หน้าสยอง — โลกขนมหวาน น่ารักแต่เป็นศัตรู
 - ศัตรูห้ามสว่าง/อิ่มสีกว่าฮีโร่ (กฎ Style Guide)
 - ห้ามภาพเกินกรอบเฟรม (Juggernaut ชาร์จต้องอยู่ในเฟรม)
-- ต้องอ่านออกที่ขนาดจริง: silhouette แยกกันชัด — Commander = กระบองชูขึ้น · Juggernaut = เขาเกราะ ตัวใหญ่ · Splitter = เยลลี่ใส · Mine Layer = ตะกร้าบนหลัง · Shield Bearer = โล่บังตัว · Raider = ปีกแดง · Root Crawler = ขาราก · Crack Crawler = ปากรอยแตก
+- ต้องอ่านออกที่ขนาดจริง: silhouette แยกกันชัด — Commander = กระบองชูขึ้น · Juggernaut = เขาเกราะ ตัวใหญ่ · Splitter = เยลลี่ใส · Mine Layer = ตะกร้าบนหลัง · Shield Bearer = โล่บังตัว · Raider = ปีกแดง · Crack Crawler = ปากรอยแตก
 - ห้ามซ้ำกับมอนที่มีแล้ว: Abyss Brute (`hc94`) · Hunter (`side_b_hunter_*`) · มอน 114 (Fog Wraith / Golden Thief / Shadow Twin)
 
 ## MANIFEST.json
@@ -109,7 +102,6 @@
 - **ผูก (ภาพทับ · hitbox/HP/ความเร็ว/รางวัลไม่เปลี่ยน):**
   - สถานการณ์ → `chapterCombatSpawn` (src/24 ~2200–2245): `Commander` ตัว `i===0` → `fo116_commander` 100 · `Juggernaut` elite → `fo116_juggernaut` 130 (เลิกย้อม `0xff9b6a` เมื่อมีภาพ) · `Splitters` → `fo116_splitter` 90 · ตัวเล็กตอนแยก (src/24 ~2558) → `fo116_splitter_mini` 55 · `Minefield` (`_c1Miner`) → `fo116_mine_layer` 70 · ระเบิดใน `S.mech.mines` → sprite `fo116_sugar_mine` 40 (fallback วงกลมเดิม) · `Fortress` tank → `fo116_shield_bearer` 100
   - Escort the Wisp → src/24 ~17 ตอนตั้ง `_wispRaider` → `fo116_wisp_raider` 75 (เลิกย้อมแดงเมื่อมีภาพ)
-  - Creeping Roots → มอนที่เกิดระหว่าง `waveObjective.type==='creepingRoots'` → `fo116_root_crawler` 80
   - Hunger Crack → มอนที่ติด `_hcTag` แต่ไม่ใช่ `_hcBrute` (src/23 ~2136) → `fo116_crack_crawler` 75
 - **fallback:** ไม่มีภาพ = มอนของด่าน + ย้อมสีแบบเดิม
 - เทส `tests/foes116-art.test.cjs` (MANIFEST · คีย์ · stage-lazy · ภาพทับเมื่อมี texture · fallback)

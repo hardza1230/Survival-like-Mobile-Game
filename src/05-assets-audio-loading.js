@@ -1204,5 +1204,6 @@ const MENU_TEX_SOFT_MB=300;
 const MENU_TEX_CAP_MB=_isAndroid?240:MENU_TEX_SOFT_MB;
 const STAGE_MOOD=[0xffb35c,0x5fd6c0,0xff6a3d,0x8fd8ff,0xff8a4d,0x9be86b,0x7fd6b0,0xffc95c,0xc9a8ff,0x56e5bd,0xffa86b,0xffd18a,0xa8e6ff,0xffe08a,0xd9a6ff];   // v8.1.128 สีบรรยากาศประจำด่าน (ขอบจอ/ก้อนแป้ง)
 const TEX_BUDGET_MB=(_isAndroid||_lowMemFlag||Number(navigator.deviceMemory||8)<=4)?340:(Number(navigator.deviceMemory||0)>=8?520:420);   /* v8.3.68 Android/Capacitor (เช่น OPPO A94 RAM 8 GB แต่ WebView GL เพดาน ~350 MB) ล็อกงบ 340 MB + เมนู 240 MB · v8.1.122 low 250 → 340 · desktop 8 GB 520 */
+const TEX_RUN_EVERY=10,TEX_RUN_TARGET=.9;   // v8.3.166 เจ้าของ: คืนภาพที่ไม่ได้ใช้ระหว่างเล่นทุก 10 วิเมื่อเกินงบ (เหลือ 90% ของงบ)
 function clearLowMem(){ _lowMemFlag=false; try{ localStorage.removeItem('mochi_lowmem'); }catch(e){} }   // ผู้เล่นเลือก Performance เอง = ปิดโหมดหน่วยความจำต่ำ (มีผลเปิดเกมครั้งหน้า)
 

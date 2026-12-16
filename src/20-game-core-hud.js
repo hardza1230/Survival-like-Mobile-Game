@@ -207,6 +207,10 @@ class Game extends Phaser.Scene {
       return drop.size; }catch(e){ return 0; } }
   texBudget(){ if(this.texMB()>TEX_BUDGET_MB)this.texEvict(()=>true,TEX_BUDGET_MB); }
   texMemRelief(){ const now=Date.now(); if(now-(this._memReliefAt||0)<3000)return 0; this._memReliefAt=now; const n=this.texEvict(()=>true,TEX_BUDGET_MB*.7,true); this._memRelief=(this._memRelief||0)+1; return n; }   /* v8.2.82 โหลดพลาด → คืนภาพที่ไม่ได้แสดง (LRU) ลงเหลือ 70% ของงบ (v8.3.68 force ข้ามโล่ 20 วิ) */
+  /* v8.3.166 เจ้าของ: ระหว่างเล่นเจอ graphic ran out of memory · วัดจริง C2-5 ใช้ ~530 MB (งบ Android 340) และระหว่างเล่นไม่มีการคืนภาพเลย (คืนเฉพาะในเมนู/ตอนโหลดพลาด)
+     → ทุก TEX_RUN_EVERY วิระหว่างเล่น: แตะภาพที่แสดงอยู่ (LRU) แล้วถ้าเกินงบ คืนภาพที่ไม่ได้แสดง ไม่ได้ปักไว้กับด่าน และไม่ใช่ภาพหน้า hub (bootKeep) ลงเหลือ TEX_RUN_TARGET ของงบ · ภาพเพิ่งโหลดมีโล่ 20 วิ */
+  texRunTick(dt){ if(this.state!=='play'||typeof TEX_BUDGET_MB==='undefined')return; this._texRunT=(this._texRunT||0)+dt; if(this._texRunT<(typeof TEX_RUN_EVERY!=='undefined'?TEX_RUN_EVERY:10))return; this._texRunT=0;
+    try{ this.texTouch(this.texInUse()); if(this.texMB()<=TEX_BUDGET_MB)return; const n=this.texEvict(k=>!bootKeep(k),TEX_BUDGET_MB*(typeof TEX_RUN_TARGET!=='undefined'?TEX_RUN_TARGET:.9)); if(n)this._texRunFreed=(this._texRunFreed||0)+n; }catch(e){} }
   runArtEndgame(){ return !!(this._recipeRequested||this._pinnacleRequested||this._riftRequested||this.recipeMode); }
   // ภาพ lazy ที่ด่านนี้ต้องใช้: ฮีโร่ที่เลือก (+มินเนียนยูซุ) และอาร์ต endgame เมื่อเล่น Delve/Pinnacle/Rift
   runArtKeys(){ const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),out=[];

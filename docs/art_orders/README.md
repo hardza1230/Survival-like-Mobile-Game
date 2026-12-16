@@ -74,7 +74,7 @@
 | 113 | `113_HUNT_STALKER_MOTION.md` | **เขียนใหม่ 15 ธ.ค.:** ท่าตาย 8 เฟรมของมอนภารกิจที่ยังขาด: นักล่า Hunt 7 สี · Soul Keeper · ลูกน้อง Herald 3 · Mirror Shade · Sapper (ใบเดิมขอท่าเดิน Sugar Stalker → ไม่จำเป็นแล้ว เพราะ Hunt ใช้นักล่าใบ 112 ตั้งแต่ v8.3.152) | 13 | กลาง | 🟡 รออาร์ต |
 | 114 | `114_SPECIAL_MONSTERS.md` | มอนพิเศษที่ยังยืมภาพมอนด่าน+ย้อมสี: Fog Wraith · Golden Thief · Shadow Twin (เดิน 8 · ตี 6 · ตาย 8 / ขโมยหนี 8) | 9 | สูง | 🟡 รออาร์ต |
 | 115 | `115_GREED_OATH.md` | การ์ดโลภ + สัญญาต้องสาป (v8.3.161): ไอคอนการ์ด 7 · ไอคอน HUD · VFX รับการ์ดโลภ/ตราคำสาป/ออร่าคำสาป | 11 | กลาง | 🟡 รออาร์ต |
-| 116 | `116_SITUATION_MISSION_FOES.md` | มอนพิเศษประจำสถานการณ์ต่อสู้ (Commander · Juggernaut · Splitter+ตัวเล็ก · Mine Layer+ระเบิด · Shield Bearer) + ภารกิจรอง (Wisp Raider · Root Crawler · Crack Crawler) | 24 | กลาง | 🟡 รออาร์ต (15 ธ.ค.) |
+| 116 | `116_SITUATION_MISSION_FOES.md` | มอนพิเศษประจำสถานการณ์ต่อสู้ (Commander · Juggernaut · Splitter+ตัวเล็ก · Mine Layer+ระเบิด · Shield Bearer) + ภารกิจรอง (Wisp Raider · Crack Crawler · Root Crawler ตัด 16 ธ.ค.) | 21 | กลาง | 🟡 รออาร์ต (15 ธ.ค.) |
 | 56 | `56_YUZU_SEEDLINGS.md` | Yuzu Seedlings ลูกกระจ๊อก 4 ชนิด (Bite/Tank/Throw/Pop) เดิน+โจมตี, แตก/งอกใหม่/เมล็ดปา/ระเบิดเปรี้ยว, ไอคอนการ์ด | 9 | กลาง | 🟢 ส่งครบ 9 · ผูกแล้ว v8.0.69 |
 | 57 | `57_POWER_FAMILY_ICONS.md` | ไอคอนชุดหน้า Power family: แก่น Weave 3 สี, ตรา/ด้าย/เลื่อนอันดับ, ช่องอุปกรณ์ว่าง 6 ช่อง, Equip best/Salvage/Sets/Lock, Merge keep/rarity up, Forge FP/Add/Swap/Star up/Remove/Lucky (1 atlas 6×4) | 24 | กลาง | 🟢 ผูกแล้ว v8.0.77 (Weave) · Equipment/Merge/Forge ถัดไป |
 | 58 | `58_POWER_FAMILY_EXTRA.md` | ภาพประกอบการ์ดสรุป Weave/Equipment/Merge/Forge + ภาพหน้าว่าง 3 แบบ | 7 | เล็ก | 🟢 ผูกแล้ว v8.0.79 |

@@ -71,6 +71,7 @@
 | E1 / S1 / S3 | อัปเดตคำอธิบายสกุลเงินและ `HUB_GROUPS` ให้ตรงกับระบบปัจจุบัน (ซ่อนแถว Affix Forge เมื่อ `GEAR_SIMPLE=true`, ลบคำอธิบาย Shop/Sell เก่า) |
 | E2 / C2 | ย้าย **Gear Trade-in (3→1)** ไปไว้บนหัวกระเป๋าในหน้า **Equipment** (ข้างปุ่ม Salvage/Equip Best) และตัดแท็บ `Trade` / Sell materials ออกจาก **Bazaar** (เหลือ 2 แท็บ: `Chests` \| `Wardrobe`) |
 | E2 (ย้อน · v8.3.165) | เจ้าของขอ: **Gear Trade-in กลับไปเป็นแท็บใน Bazaar** (Chests · Trade-in · Wardrobe/Shop) · ปุ่ม 🔄 บนหัวกระเป๋า Equipment ซ่อน (`GEAR_TRADE_IN_BAZAAR=true`) · หน้า Trade-in กดกลับไป Bazaar |
+| ตัด (v8.3.166) | เจ้าของ: **เอา Creeping Roots ออกจากเกม** · `MISSION_CUT` + ถอดจาก `MISSION_HOME`, `LEAGUE_MISSIONS`, กองภารกิจรอง C2 และด่าน C2-3 (Nectar Hive เหลือ hunt/purge/capture · ไม่มีภารกิจประจำด่าน) · โค้ด `crSetup/crTick` เก็บไว้ไม่ถูกเรียก · ใบ 116 ตัด Root Crawler |
 | E3 | แถบล่าง **Upgrade** เปิดเข้าหน้า **Equipment** ตรง ๆ พร้อมแถบแท็บ `⚔ Equipment` \| `✦ Weave & Rank` ด้านบนสลับใน 1 แตะ (ข้ามหน้ากลาง `gLoadout`) |
 | C3 | รวมหน้า **Codex** (`Recipes` \| `Bestiary` \| `Story`) ด้วยแถบแท็บด้านบน ปุ่ม Codex หน้า Lobby พาเข้าตรงทันที |
 | R1 / R2 | หน้า **Heroes** แยกภาพลักษณ์ `★ Main · Talents ›` vs `🤝 Support Partner · Lv X` (โชว์ป้ายเลเวลบนการ์ดตัวรอง) + เพิ่มปุ่มลัด `🤝 Support` บนหน้า **Lobby** กดสลับบิ้ว 3 แบบได้ทันที |

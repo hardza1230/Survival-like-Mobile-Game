@@ -150,7 +150,7 @@ const STAGES = [
     waves:6, recommendedPower:3000, miniAt:2, mini:'Fungal Juggernaut', boss:'Mycelium Behemoth', bossHp:5600, bossDmg:64 },
   { name:'Nectar Hive', en:'Nectar Hive', emoji:'🐝', grid:0x4b3521, tint:0xffc95c, chapter:1, chapterStage:3, ready:true,
     lore:'Fermented nectar draws a royal swarm that drains the last memory-bearing flowers from the garden',
-    objectives:['hunt','creepingRoots','purge'],lead:'creepingRoots',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.166 เจ้าของ: เอา Creeping Roots ออกจากเกม (MISSION_CUT) · C2-3 ยังไม่มีภารกิจประจำด่าน */
     waves:6, recommendedPower:4200, miniAt:2, mini:'Royal Stinger', boss:'Ferment Hornet Queen', bossHp:6800, bossDmg:72 },
   { name:'Four-Season Conservatory', en:'Four-Season Conservatory', emoji:'🌦️', grid:0x29364a, tint:0x8fdcff, chapter:1, chapterStage:4, ready:true,
     lore:'Time-ferment forces heat, frost, toxic rain and storm to bloom together inside a shattered glass garden',
