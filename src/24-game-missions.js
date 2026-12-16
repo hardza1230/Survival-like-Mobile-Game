@@ -337,7 +337,7 @@
   /* v8.2.27 เจ้าของ: Reroll ได้ 1 ครั้งต่อการแจก · สุ่มชุดใหม่ทั้งชุด (ยกเว้นใบประจำด่าน) · ผู้เล่นเลือกเองไม่ได้ */
   missionDealReroll(deal,ad){ if(!deal||deal.plan||(ad?deal.adRerolled:deal.rerolled)||!Array.isArray(deal.slots))return false; const idx=this.stageIndex||0,rest=deal.slots.filter(w=>w!==deal.leadSlot),old=rest.map(w=>deal.waves[w]);
     const got=this.missionDeckSort(this.missionDeckDraw(rest.length,(deal.lead?[deal.lead]:[]).concat(old))); rest.forEach((w,i)=>{ deal.waves[w]=got[i]||old[i]||'survive'; }); deal.rerolled=true; if(ad)deal.adRerolled=true;
-    const roam=Object.values(deal.waves).filter(t=>MISSION_HOME[t]!=null&&MISSION_HOME[t]!==idx); this._roamMissions=roam; if(roam.length)this.missionRoamArt?.(roam); try{ Save.save?.(); }catch(e){} return true; }
+    const roam=Object.values(deal.waves).filter(t=>MISSION_HOME[t]!=null&&MISSION_HOME[t]!==idx); this._roamMissions=roam; if(roam.length)this.missionRoamArt?.(roam); this.missionTexNeed?.(Object.values(deal.waves)); try{ Save.save?.(); }catch(e){} return true; }
   /* v8.2.6 แจกไพ่ก่อนเริ่มด่าน: สับ → แจก 1 ใบต่อเวฟ (มินิบอส = 💀) → พลิกเปิด · ใบประจำด่านขอบทอง · NEW = ยังไม่เคยเจอ · แตะเพื่อข้าม */
   missionDealShow(deal,done){ const st=STAGES[this.stageIndex]||{},W=this.W,H=this.H,n=(st.waves||5)+1;   /* v8.2.7 เจ้าของ: 6 ใบ = เวฟ 1–5 + บอสใบสุดท้าย (จั่วจริงแค่ 4) */ if(!deal||!this.add?.container||!W){ done(); return; }
     const d=(typeof Save!=='undefined'&&Save.data)||{},log=Object.assign({},d.seenMissions||{},d.missionLog||{});
@@ -1878,7 +1878,22 @@
     out.forEach((g,i)=>{ if(g.dropType!=='sugar')return; const a=i/out.length*Math.PI*2+Math.random()*.5,d=50+Math.random()*60; this.tweens.killTweensOf(g); g.setPosition(P.x,P.y); this.tweens.add({targets:g,x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d*.8,duration:420,ease:'Quad.out',onUpdate:()=>g.body?.reset?.(g.x,g.y)}); });
     this.time?.delayedCall?.(6000,()=>out.forEach(g=>{ if(g.active)g._mag=true; })); this.vfxHitRing?.(P.x,P.y,0xffd166,true); if(typeof Sfx!=='undefined')Sfx.orderCue?.('mission_loot_burst',.45,.3); return out; }
   /* mission_end keeps the old how field for existing queries; outcome distinguishes successful play from cleanup. */
-  missionTele(o,outcome){ if(!o||o._teleSent||o._teleTutorial||this._inTutorial||typeof Tele==='undefined'||!Tele.ev)return false; o._teleSent=true;
+  /* v8.3.167 เจ้าของ (กราฟิกเมมเต็ม เฟส 2): อาร์ตภารกิจ = คืนเมื่อภารกิจนั้นไม่มีทางเริ่มอีกในด่านนี้ (ตอนแจกไพ่ + 8 วิหลังภารกิจจบ) · ภารกิจที่ยังเริ่มได้ = ไพ่เวฟที่เหลือ · วัตถุภารกิจรองที่ยังไม่ทำ · ภารกิจซ้อน · ภารกิจประจำด่าน · ที่กำลังเล่นอยู่ */
+  missionTexKeys(types){ const F=typeof MISSION_TEX_FAM!=='undefined'?MISSION_TEX_FAM:{},pre=[]; for(const t of types||[])for(const p of F[t]||[])pre.push(p); const out=new Set(); if(!pre.length)return out; const add=k=>{ if(pre.some(p=>k.startsWith(p)))out.add(k); }; for(const k in ASSET_IMAGES)add(k); for(const k in ASSET_SHEETS)add(k); for(const k in ASSET_FX)add(k); return out; }
+  missionTexLive(after){ const d=this._missionDeal; if(this.recipeMode||this._recipeRequested||this.riftMode||this.bossRush||this._inTutorial||this._replayMeter||!d)return null;   // โหมดอื่นสุ่มภารกิจระหว่างเล่น → ไม่คืน
+    const live=new Set(),idx=this.stageIndex|0,st=(typeof STAGES!=='undefined'&&STAGES[idx])||{},w0=after?(this.waveIndex|0)+1:0;
+    for(const w in d.waves||{})if((+w)>=w0)live.add(d.waves[w]); for(const t of st.objectives||[])live.add(t); if(st.lead)live.add(st.lead);
+    const C=this._c1Combat; for(const ob of C?.objects||[])if(!ob.done&&ob.def?.mission)live.add(ob.def.mission); if(!C?.objects)for(const m of C?.deck||[])if(m.mission)live.add(m.mission);
+    if(typeof STACK_ON!=='undefined'&&STACK_ON&&idx>=(typeof STACK_FROM!=='undefined'?STACK_FROM:5)&&typeof STACK_POOL!=='undefined')for(const t of STACK_POOL)if(WAVE_OBJECTIVES[t]&&!(typeof MISSION_CUT!=='undefined'&&MISSION_CUT.includes(t)))live.add(t);
+    for(const o of [this.waveObjective,this._stack?.o,this._stackPrimary,this._v83Mission?.o])if(o&&!o.done&&o.type)live.add(o._teleType||o.type);
+    if(this._g2?.golem)live.add('grandmasGolem'); if(!after)for(const t of this._roamMissions||[])live.add(t);
+    return live; }
+  texMissionFree(after){ if(typeof TEX_MISSION_FREE==='undefined'||!TEX_MISSION_FREE||typeof MISSION_TEX_FAM==='undefined')return 0; try{ const live=this.missionTexLive(after); if(!live)return 0;
+      const ks=this.missionTexKeys(Object.keys(MISSION_TEX_FAM).filter(t=>!live.has(t))); for(const k of this.missionTexKeys([...live]))ks.delete(k); if(!ks.size)return 0;
+      for(const k of ks)this._stagePinned?.delete(k); const n=this.texEvict(k=>ks.has(k),null,true,{core:true}); if(n)this._texMisFreed=(this._texMisFreed||0)+n; return n; }catch(e){ return 0; } }
+  missionTexNeed(types){ try{ const ks=this.missionTexKeys(types); for(const k of [...ks])if(this.realTex(k))ks.delete(k); else this._stagePinned?.add(k); if(ks.size)this.ensureGroup(k=>ks.has(k),()=>{ try{ this.buildDeferredAnims?.(); }catch(e){} },{all:true,fx:true,quiet:true}); }catch(e){} }   // ไพ่ใหม่/ภารกิจซ้อนที่อาร์ตถูกคืนไปแล้ว → โหลดกลับ
+  texMissionDone(o){ if(!o||o._texDone||typeof TEX_MISSION_FREE==='undefined'||!TEX_MISSION_FREE)return; o._texDone=true; const ep=this._artEpoch; this.time?.delayedCall?.(typeof TEX_MISSION_FREE_DELAY!=='undefined'?TEX_MISSION_FREE_DELAY:8000,()=>{ if(this._artEpoch!==ep||!['play','levelup'].includes(this.state))return; this.texMissionFree(true); }); }
+  missionTele(o,outcome){ this.texMissionDone?.(o); if(!o||o._teleSent||o._teleTutorial||this._inTutorial||typeof Tele==='undefined'||!Tele.ev)return false; o._teleSent=true;
     const how=['done','death'].includes(outcome)?outcome:'end';
     const sec=Math.max(0,Math.round(((this.elapsed||0)-(o._teleT??(this.elapsed||0)))*10)/10),R=(outcome==='done'||outcome==='cash_out')?o._rw:null;
     const src=o._teleSrc||(this.recipeMode?(this._amapNode?'delve':'recipe'):this._replayMission?.o===o?'bounty':this._v83Mission?.o===o||o._stack?'side':this.riftMode?'rift':'story');
@@ -2861,7 +2876,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const z=this._shz,r=Math.max(360,950-(now-z.t0)*6.5); z.r=r; const g=this._shzG; g.clear(); g.lineStyle(6,0xff4d6d,0.75); g.strokeCircle(z.x,z.y,r); g.lineStyle(2,0xffffff,0.35); g.strokeCircle(z.x,z.y,r-8);
       if(this.dist(p.x,p.y,z.x,z.y)>r){ this._shAcc=(this._shAcc||0)+dt; if(this._shAcc>=0.25){ this._shAcc=0; if(!(p.iframe>0)){ p.hp=Math.max(1,p.hp-p.maxhp*0.015); this.drawBars&&this.drawBars(); } if(now-(this._shMsgAt||0)>3){ this._shMsgAt=now; this.floatText?.(p.x,p.y-60,'⭕ Back inside!',0xff4d6d); } } } } }
   clearDelveMods(){ if(this._shzG){ this._shzG.destroy(); this._shzG=null; } this._shz=null; this._stillT=0; }
-  spawnFinalBoss(){ if(this.state==='play'&&this.stageIndex===12&&this.mcStory?.()&&this.mcGate?.('s15',()=>this.spawnFinalBoss()))return;if(this.state==='play')this.voiceBark?.('boss');   // v8.0.2 กระจกความทรงจำก่อนบอส C3-3
+  spawnFinalBoss(){ if(this.texBossGate?.(()=>this.spawnFinalBoss()))return;   /* v8.3.167 รออาร์ตบอสที่โหลดตอนใกล้ใช้ */
+    if(this.state==='play'&&this.stageIndex===12&&this.mcStory?.()&&this.mcGate?.('s15',()=>this.spawnFinalBoss()))return;if(this.state==='play')this.voiceBark?.('boss');   // v8.0.2 กระจกความทรงจำก่อนบอส C3-3
     if(!this.bossRush)this.rubyTip?.('boss',4200);
     if(this.state==='levelup'){this._queuedBossIntro='final';return;}
     if(this.state!=='play')return;

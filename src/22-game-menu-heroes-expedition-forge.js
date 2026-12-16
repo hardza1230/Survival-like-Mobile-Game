@@ -1930,7 +1930,7 @@
     this.state='loading';
     BGM_MODE=(this._recipeRequested||this._pinnacleRequested)?'endgame':null;
     this.menu.setVisible(false);
-    try{ this.menu.removeAll(true); this.texFreeForRun(idx); }catch(e){}   // v7.4 คืนภาพหน้าเมนูย่อย/ฮีโร่ตัวอื่นออกจาก GPU ระหว่างเล่น
+    try{ this.menu.removeAll(true); this.texFreeForRun(idx); this.texFreeLobby?.(idx); this._texLateWant=this._texLateOn=!!this.texLateSkip?.(); this._texBossWaited=false; }catch(e){}   // v7.4 คืนภาพหน้าเมนูย่อย/ฮีโร่ตัวอื่นออกจาก GPU ระหว่างเล่น
     if(window.GameLoader){ this.stageLoadCover?.(idx); window.GameLoader.show('Preparing the stage...',0.08); }
 
     // เพลงหลายด่านเป็นไฟล์ใหญ่ จึงโหลดเฉพาะด่านที่เลือกภายในหน้านี้

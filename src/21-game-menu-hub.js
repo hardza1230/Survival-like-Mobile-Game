@@ -299,6 +299,7 @@
       const pred=['gear','craft'].includes(s)?((k,u)=>menuGroupRe(s).test(u||'')&&this.equipmentAssetNeeded(k,u||'')):menuGroupRe(s);
       this.menuLoadSoft(s,(go)=>this.ensureGroup(pred,go,{quiet:true}),()=>{ this._grpOk[s]=true; },true); return; }
     // v7.4 ภาพของหน้าย่อยถอดรหัสตอนเปิดหน้า (ไม่ได้ถอดรหัสตอนบูตแล้ว) · ลองครั้งเดียวต่อ 15 วิ กันวนถ้าไฟล์เสีย
+    if(s==='hub'&&this._menuNoWait!=='hub'&&Date.now()-(this._lobbyTry||0)>15000&&this.lobbyMissing?.().length){ this._lobbyTry=Date.now(); this.menuLoadSoft('hub',(go)=>this.texLobbyBack(go),null,true); return; }   /* v8.3.167 อาร์ต Lobby ถูกคืนตอนเข้าด่าน → โหลดกลับก่อนวาด (≤300ms แล้ววาดด้วยภาพสำรองก่อน) */
     if(s!=='hub'){ const T=this._menuArtTry||(this._menuArtTry={}),miss=Date.now()-(T[s]||0)>15000?this.menuLazyMissing(s):[];
       if(miss.length&&this._menuNoWait!==s){ T[s]=Date.now(); const ks=new Set(miss); this.menuLoadSoft(s,(go)=>this.ensureGroup(k=>ks.has(k),go,{all:true,quiet:true})); return; } }
     if(s!=='dig'&&this._curMenu==='dig')this.stopDigPresentation(); this.menuMusic(s);

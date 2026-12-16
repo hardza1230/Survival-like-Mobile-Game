@@ -595,6 +595,7 @@
     const generation=this._summaryView;const z={...r,tag,fn:()=>{if(this.state==='summary'&&generation===this._summaryView&&this._summaryBtns.includes(z))fn();}};this._summaryBtns.push(z);return[g,t];
   }
   showStageSummary(last){
+    this.texLobbyBack?.();
     this.stopSummaryPresentation();this.loadBook?.();
     if(this.state!=='dead'&&!this._quitSummary&&typeof Stats!=='undefined')Stats.end(this,'win');
     this.state='summary';this.physics.pause();this.player.setVelocity(0,0);this._summaryLast=last;
@@ -721,6 +722,7 @@
     else this.time.delayedCall(ms,()=>{ if(tok===this._bannerTok)hide([this.bannerT,this.bannerS]); });
   }
   victory(){
+    this.texLobbyBack?.();   /* v8.3.167 โหลดอาร์ต Lobby กลับระหว่างหน้าสรุป */
     Stats.end(this,'win');this.rubyVoiceReact?.('clear',1200);
     this.state='win'; this.physics.pause(); this.player.setVelocity(0,0);
     this.gainCharExp(this.kills+200);

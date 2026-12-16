@@ -1097,6 +1097,16 @@ const STAGE_SHEET_KEYS=new Set(STAGE_SHEETS.flat());
 // v6.37 โหลดเร็วขึ้น: ภาพที่ใช้เฉพาะหน้าย่อย/ในด่าน + VFX ทั้งหมด ไม่โหลดตอนบูต → โหลดเบื้องหลังหลังเข้าเมนู (ensureDeferred)
 // v6.38 บูตโหลดเฉพาะของที่เมนูหลักใช้ · ที่เหลือทั้งหมดโหลดเบื้องหลัง (ensureDeferred) ก่อนเข้าด่าน/หน้าย่อย
 function bootKeep(k){return /^hub_btn_|^hub_ui_|^hub_(?:momo|fg|sky|window|cloud)_|^vfx_hub_|^menu_hub|^vfx_poof$|^replay_progress_art$|^chapter\d_cover$|^chapter_endgame_cover$|^tile___/.test(k);}
+/* v8.3.167 เจ้าของ (กราฟิกเมมเต็ม เฟส 2): เข้าด่าน = คืนอาร์ต Lobby (โหลดกลับตอนจบด่าน/กลับ Lobby) · ไม่ปักอาร์ตที่ด่านนี้ไม่ใช้ · คืนอาร์ตภารกิจที่จบแล้ว
+   ใช้ในด่านเสมอ: vfx_poof · tile___tutorial · ปก Chapter ของบทที่กำลังเล่น (ฉากเปิดบท) */
+const TEX_LOBBY_FREE=true,TEX_MISSION_FREE=true,TEX_MISSION_FREE_DELAY=8000,TEX_BOSS_WAIT_MS=5000,TEX_LATE_RESULT=['sc44_background','sc44_frame'];
+const TR_DEAD_RE=/^(?:tr_curtain|tr_edge|tr_emblem|vfx_tr_edge_sparkle|vfx_tr_puff)$/;   // อาร์ตม่านเปลี่ยนหน้า: menuTransition ปิดไว้ตั้งแต่ v7.9.35
+const STAGE5_ONLY_ART=['e_void_crumb','e_crown_ripper','e_banquet_eye','e_maw_truffle','e_royal_oven_sentinel','fx_hunger_metamorph','story_final_hunger'];
+function lobbyArt(k,idx){ if(k==='vfx_poof'||k==='tile___tutorial')return false; const m=/^chapter(\d)_cover$/.exec(k); if(m&&idx!=null&&+m[1]===(idx<5?1:idx<10?2:3))return false; return bootKeep(k)||TR_DEAD_RE.test(k)||k==='painted_nav_button'; }
+// ด่านนี้ไม่ใช้แน่ ๆ → ไม่ต้องโหลด/ปักตอนเข้าด่าน (endgame ใช้ชุดเดิมทั้งหมด)
+// อาร์ตเฉพาะภารกิจ (prefix) → คืนได้เมื่อภารกิจนั้นไม่มีทางเริ่มอีกในด่านนี้ · gp96_parts ใช้ร่วม Pot/Golem จึงไม่อยู่ในตาราง
+const MISSION_TEX_FAM={hungerHerald:['hh_','hh85_','hh87_','vfx78_gates_shut'],hungersMouth:['hm_','brm_','vfx78_breach_','vfx78_splinter_pick','vfx78_stone_fuse'],grandmasPot:['gp_','vfx78_dish_served','fx96_pot_dust'],frozenPantry:['fp_','fp85_','vfx78_statue_paint'],grandmasGolem:['gg_','gg87_','vfx78_golem_bake','ui96_oven_slot','cs105_golem_ready'],breakRoots:['cr94_','cr87_','cr_root_','vfx78_root_cut'],capture:['hc94_'],shakeTrees:['st87_','msn71_tree'],mirrorPath:['mp85_','msn71_mirror','msn71_crystal','vfx_mirror_path_lock','cs105_mirror_obj'],vaultAltar:['ult_','ult85_','vfx78_trial_'],lastLight:['ll85_','msn71_lantern','cs105_lantern_obj'],seasonCycle:['msn71_season_shrines','msn71_petals'],defendNectar:['msn71_bubble']};
+function stageRunSkip(k,idx,eg,recipes){ if(TR_DEAD_RE.test(k))return true; if(eg)return false; if(idx!==4&&STAGE5_ONLY_ART.includes(k))return true; if(idx!==0&&k==='bg1')return true; if(!recipes&&k.startsWith('vfx_recipe_'))return true; return false; }
 // v6.43 (เจ้าของ: แยกโหลดเฉพาะหน้าที่เข้า) แต่ละหน้าเมนูรอแค่โฟลเดอร์ของตัวเอง · ที่เหลือโหลดเบื้องหลังตามเดิม
 // v7.8.49 Temple Weave UI: key → [cellW, cellH, cols, nineSlice [l,t,r,b] | null] (จาก assets/art/temple/ui/MANIFEST.json)
 // v7.8.59 ใบ 25: ชั้นหน้าเมนู [key, x, y, w, h (พิกัดผืน 1080×1920), originX, originY (pivot), anchorX, anchorY] เรียงหลัง→หน้า

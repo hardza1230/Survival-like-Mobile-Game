@@ -47,7 +47,7 @@ assert.strictEqual(desk.TEX_BUDGET_MB, 520, 'Desktop 8 GB keeps 520 MB budget');
 assert.strictEqual(desk.MENU_TEX_CAP_MB, 300, 'Desktop keeps 300 MB menu soft cap');
 
 // 2. texEvict: 20s shield applies to soft budget trim only; explicit run/stage free (budgetMB=null) and force=true evict immediately.
-const evictCode = extractBlock(src, /texEvict\(pred,budgetMB,force\)\{/, /texMemRelief\(\)\{[^\n]+/);
+const evictCode = extractBlock(src, /texEvict\(pred,budgetMB,force,opts\)\{/, /texMemRelief\(\)\{[^\n]+/);
 function runEvictCase(budgetMB, force) {
   const removed = [];
   const now = Date.now();
