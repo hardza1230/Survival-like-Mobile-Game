@@ -1,0 +1,97 @@
+[
+  {
+    "key": "sc117_common",
+    "width": 1536,
+    "height": 1024,
+    "rgba": true,
+    "minimumClearMarginPx": 15,
+    "marginViolations": 0,
+    "nontransparentPixelsPerCell": [
+      35759,
+      35855,
+      37138,
+      35474,
+      33588,
+      36103,
+      35497,
+      37286,
+      37728,
+      37507,
+      35642,
+      35317,
+      36473,
+      36527,
+      33043,
+      35196,
+      37700,
+      34488,
+      38931,
+      32229,
+      38161,
+      33612,
+      34528,
+      32669
+    ],
+    "textSeen": false,
+    "reviewSizes": [
+      50,
+      115
+    ]
+  },
+  {
+    "key": "sc117_rare",
+    "width": 1536,
+    "height": 512,
+    "rgba": true,
+    "minimumClearMarginPx": 15,
+    "marginViolations": 0,
+    "nontransparentPixelsPerCell": [
+      30169,
+      28370,
+      32627,
+      31094,
+      38046,
+      34314,
+      33743,
+      37829,
+      28350,
+      36559,
+      36526,
+      33330
+    ],
+    "textSeen": false,
+    "reviewSizes": [
+      50,
+      115
+    ]
+  },
+  {
+    "key": "sc117_epic",
+    "width": 1792,
+    "height": 512,
+    "rgba": true,
+    "minimumClearMarginPx": 15,
+    "marginViolations": 0,
+    "nontransparentPixelsPerCell": [
+      36179,
+      34253,
+      39229,
+      34857,
+      38120,
+      38280,
+      37415,
+      30977,
+      39433,
+      37666,
+      37587,
+      34523,
+      36692,
+      32356
+    ],
+    "textSeen": false,
+    "reviewSizes": [
+      50,
+      115
+    ]
+  }
+]

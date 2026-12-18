@@ -1,0 +1,352 @@
+[
+  {
+    "id": "ambush",
+    "model": "ImageGen",
+    "prompt": "Correct six individual candy island icons for this game. Match reference style cute glossy candy mochi monsters, dark plum outlines, painted highlights, each on a separate little grassy round biscuit island, 3/4 top down. Transparent PNG landscape 3 columns 2 rows with generous clear gutters and margins. No letters, numbers, borders, crowns, hero or arrows. SIX icons in reading order:\nTop left exactly SIX mochi emerging from six dirt holes with flying soil around a small pink light ring.\nTop middle FORTRESS: back rank two clearly visible big gunners pointing long candy cannons over front row of THREE round waffle shields, gun barrels must be visible.\nTop right BARRAGE: three small gunners clustered along far upper rim firing long high curved trails of pink jelly balls falling into middle, show the curved arcs.\nBottom left THREE separate glowing ingredients: red berry, pink flower and golden egg, each with own purple guard mochi next to it.\nBottom middle EIGHT rainbow colored running mochi with long curved rainbow trails, all entirely inside cell.\nBottom right FIVE gunner mochi with visible guns surrounding a little pink ring aiming inward. Violet highlights.",
+    "reference": "common and epic draft islands",
+    "sourceCell": 0
+  },
+  {
+    "id": "fortress",
+    "model": "ImageGen",
+    "prompt": "Correct six individual candy island icons for this game. Match reference style cute glossy candy mochi monsters, dark plum outlines, painted highlights, each on a separate little grassy round biscuit island, 3/4 top down. Transparent PNG landscape 3 columns 2 rows with generous clear gutters and margins. No letters, numbers, borders, crowns, hero or arrows. SIX icons in reading order:\nTop left exactly SIX mochi emerging from six dirt holes with flying soil around a small pink light ring.\nTop middle FORTRESS: back rank two clearly visible big gunners pointing long candy cannons over front row of THREE round waffle shields, gun barrels must be visible.\nTop right BARRAGE: three small gunners clustered along far upper rim firing long high curved trails of pink jelly balls falling into middle, show the curved arcs.\nBottom left THREE separate glowing ingredients: red berry, pink flower and golden egg, each with own purple guard mochi next to it.\nBottom middle EIGHT rainbow colored running mochi with long curved rainbow trails, all entirely inside cell.\nBottom right FIVE gunner mochi with visible guns surrounding a little pink ring aiming inward. Violet highlights.",
+    "reference": "common and epic draft islands",
+    "sourceCell": 1
+  },
+  {
+    "id": "barrage",
+    "model": "ImageGen",
+    "prompt": "Correct six individual candy island icons for this game. Match reference style cute glossy candy mochi monsters, dark plum outlines, painted highlights, each on a separate little grassy round biscuit island, 3/4 top down. Transparent PNG landscape 3 columns 2 rows with generous clear gutters and margins. No letters, numbers, borders, crowns, hero or arrows. SIX icons in reading order:\nTop left exactly SIX mochi emerging from six dirt holes with flying soil around a small pink light ring.\nTop middle FORTRESS: back rank two clearly visible big gunners pointing long candy cannons over front row of THREE round waffle shields, gun barrels must be visible.\nTop right BARRAGE: three small gunners clustered along far upper rim firing long high curved trails of pink jelly balls falling into middle, show the curved arcs.\nBottom left THREE separate glowing ingredients: red berry, pink flower and golden egg, each with own purple guard mochi next to it.\nBottom middle EIGHT rainbow colored running mochi with long curved rainbow trails, all entirely inside cell.\nBottom right FIVE gunner mochi with visible guns surrounding a little pink ring aiming inward. Violet highlights.",
+    "reference": "common and epic draft islands",
+    "sourceCell": 2
+  },
+  {
+    "id": "stampede",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 2
+  },
+  {
+    "id": "pincer",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: six mochi emerging from dirt holes encircling pink light | three biscuit shields in front of candy gunners peeking above them | three distant shooters firing arcing streams of jelly balls toward center | long diagonal charging mochi queue with one gap in middle and dust | two packs squeezing pink light from left and right | plumed cookie officer raising whipped baton rallying rushing minions",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 4
+  },
+  {
+    "id": "commander",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: six mochi emerging from dirt holes encircling pink light | three biscuit shields in front of candy gunners peeking above them | three distant shooters firing arcing streams of jelly balls toward center | long diagonal charging mochi queue with one gap in middle and dust | two packs squeezing pink light from left and right | plumed cookie officer raising whipped baton rallying rushing minions",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 5
+  },
+  {
+    "id": "hazard_shift",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 5
+  },
+  {
+    "id": "hunter_pack",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 0
+  },
+  {
+    "id": "last_stand",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 4
+  },
+  {
+    "id": "crossfire",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: three sliding orange hot syrup pools with trails | three sprinting pointy ear mochi wolves glowing eyes | dense crowd surrounded by orange flames pink light on rim | shooters on top and left firing crossing perpendicular candy streams | four pudding helmet enemies marching abreast with round waffle shields only | tiny fast monsters in curling spiral around pink light",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 3
+  },
+  {
+    "id": "shield_wall",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: three sliding orange hot syrup pools with trails | three sprinting pointy ear mochi wolves glowing eyes | dense crowd surrounded by orange flames pink light on rim | shooters on top and left firing crossing perpendicular candy streams | four pudding helmet enemies marching abreast with round waffle shields only | tiny fast monsters in curling spiral around pink light",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 4
+  },
+  {
+    "id": "spiral_swarm",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: three sliding orange hot syrup pools with trails | three sprinting pointy ear mochi wolves glowing eyes | dense crowd surrounded by orange flames pink light on rim | shooters on top and left firing crossing perpendicular candy streams | four pudding helmet enemies marching abreast with round waffle shields only | tiny fast monsters in curling spiral around pink light",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 5
+  },
+  {
+    "id": "sniper_line",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 1
+  },
+  {
+    "id": "dasher_wave",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 2
+  },
+  {
+    "id": "twin_flanks",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four snipers abreast holding long candy rifles red targeting rays | three jelly frogs leaping different ways with curved trails | two squads attacking from northwest and southeast | three luminous boiling rings erupt sugar bubbles | huge armored horned biscuit juggernaut charging toward viewer kicking dust | falling candy cannonballs above three warning circles",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 2
+  },
+  {
+    "id": "boiling_floor",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four snipers abreast holding long candy rifles red targeting rays | three jelly frogs leaping different ways with curved trails | two squads attacking from northwest and southeast | three luminous boiling rings erupt sugar bubbles | huge armored horned biscuit juggernaut charging toward viewer kicking dust | falling candy cannonballs above three warning circles",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 3
+  },
+  {
+    "id": "juggernaut",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four snipers abreast holding long candy rifles red targeting rays | three jelly frogs leaping different ways with curved trails | two squads attacking from northwest and southeast | three luminous boiling rings erupt sugar bubbles | huge armored horned biscuit juggernaut charging toward viewer kicking dust | falling candy cannonballs above three warning circles",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 4
+  },
+  {
+    "id": "mortar_rain",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four snipers abreast holding long candy rifles red targeting rays | three jelly frogs leaping different ways with curved trails | two squads attacking from northwest and southeast | three luminous boiling rings erupt sugar bubbles | huge armored horned biscuit juggernaut charging toward viewer kicking dust | falling candy cannonballs above three warning circles",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 5
+  },
+  {
+    "id": "box_in",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 5
+  },
+  {
+    "id": "relay_runners",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four packs squeezing from four corners square formation | three headband runners passing candy baton horizontally | green cleric staff sends green beams to three minions | mirrored identical squads separated by bright vertical line | goggles basket miner dropping line of striped fuse candy bombs | tight wedge V of mochi rushing toward camera",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 1
+  },
+  {
+    "id": "healer_cult",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 3
+  },
+  {
+    "id": "mirror_squad",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four packs squeezing from four corners square formation | three headband runners passing candy baton horizontally | green cleric staff sends green beams to three minions | mirrored identical squads separated by bright vertical line | goggles basket miner dropping line of striped fuse candy bombs | tight wedge V of mochi rushing toward camera",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 3
+  },
+  {
+    "id": "minefield",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four packs squeezing from four corners square formation | three headband runners passing candy baton horizontally | green cleric staff sends green beams to three minions | mirrored identical squads separated by bright vertical line | goggles basket miner dropping line of striped fuse candy bombs | tight wedge V of mochi rushing toward camera",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 4
+  },
+  {
+    "id": "blitz_rush",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Bright candy colors. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: four packs squeezing from four corners square formation | three headband runners passing candy baton horizontally | green cleric staff sends green beams to three minions | mirrored identical squads separated by bright vertical line | goggles basket miner dropping line of striped fuse candy bombs | tight wedge V of mochi rushing toward camera",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 5
+  },
+  {
+    "id": "spore_bloom",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 0
+  },
+  {
+    "id": "splitters",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 1
+  },
+  {
+    "id": "elite_duo",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 2
+  },
+  {
+    "id": "sniper_nest",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 3
+  },
+  {
+    "id": "shield_carrier",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 4
+  },
+  {
+    "id": "shrinking_arena",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground. Reference image shows enemy designs only; use relevant characters, ignore its layout. In reading order across then down: puffed mushroom sprouting from fallen monster nearby mushroom bursts spores | big blue pink transparent soda jelly splitting into two little blobs flying apart | two large elites linked by glowing shield | two sniper tubes behind curved thorny sugar hedge | large enemy carrying one translucent bubble dome protecting three minions | shrinking glowing safe circle surrounded by encroaching fog light trails inward",
+    "reference": "fo116 shield_bearer, commander, juggernaut, mine_layer, splitter walk sheets",
+    "sourceCell": 5
+  },
+  {
+    "id": "root_lure",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: giant roots burst from ground lunging at boulder | steamed bun bomb lit fuse floating over pink light marked glowing enemy beside | two monsters feet stuck in sticky caramel pool | one giant slow mochi six fast tiny orbiting ones | red and green candy traffic lights half monsters frozen in sugar ice | procession of colorful paper pinata monsters scattering rainbow sugar",
+    "reference": null,
+    "sourceCell": 0
+  },
+  {
+    "id": "hot_potato",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 3
+  },
+  {
+    "id": "syrup_floor",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: giant roots burst from ground lunging at boulder | steamed bun bomb lit fuse floating over pink light marked glowing enemy beside | two monsters feet stuck in sticky caramel pool | one giant slow mochi six fast tiny orbiting ones | red and green candy traffic lights half monsters frozen in sugar ice | procession of colorful paper pinata monsters scattering rainbow sugar",
+    "reference": null,
+    "sourceCell": 2
+  },
+  {
+    "id": "giant_tiny",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: giant roots burst from ground lunging at boulder | steamed bun bomb lit fuse floating over pink light marked glowing enemy beside | two monsters feet stuck in sticky caramel pool | one giant slow mochi six fast tiny orbiting ones | red and green candy traffic lights half monsters frozen in sugar ice | procession of colorful paper pinata monsters scattering rainbow sugar",
+    "reference": null,
+    "sourceCell": 3
+  },
+  {
+    "id": "red_light",
+    "model": "ImageGen",
+    "prompt": "Create six new painted mobile game icons in the same glossy cute style, separate little grassy cookie islands with generous transparent padding. Top-down 3/4. Wide 3x2 layout, exactly three columns two rows six islands. No text arrows UI numbers hero crown or border. Replace subjects completely:\n1 Three fluffy WOLVES with tall pointed ears, little fangs, glowing eyes and tails sprint fast.\n2 Four snipers in a single straight horizontal line shoulder to shoulder hold long striped candy rifles, four thin red aiming lasers pointing down.\n3 Three green and turquoise jelly FROGS with bulging eyes and legs leap on bright curved trails.\n4 Round steamed bun bomb, burning fuse floats over small pink light ring. One tiny purple mochi monster with glowing mark beside it.\n5 Red and green candy traffic signal on pole beside two mochi enemies, one enemy frozen inside blue ice cube the other running.\n6 Three separate hot orange syrup puddles sliding with movement trails, no monsters.",
+    "reference": "revised islands sheet",
+    "sourceCell": 4
+  },
+  {
+    "id": "pinata_parade",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 3 columns TWO rows of equal squares.  Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Pale blue lilac lighting. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: giant roots burst from ground lunging at boulder | steamed bun bomb lit fuse floating over pink light marked glowing enemy beside | two monsters feet stuck in sticky caramel pool | one giant slow mochi six fast tiny orbiting ones | red and green candy traffic lights half monsters frozen in sugar ice | procession of colorful paper pinata monsters scattering rainbow sugar",
+    "reference": null,
+    "sourceCell": 5
+  },
+  {
+    "id": "golden_caravan",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: four speeding golden carts spilling coins | holy gold glowing ground ring rising sparkles monsters outside | glowing berry flower golden egg each guarded | three different elites shield gun charger linked violet triangle | purple vertical torn portal spilling purple monsters | mythic radiant white gold banquet table gold circle apron monster guard | legend eight rainbow mochi running leaving rainbow tails",
+    "reference": null,
+    "sourceCell": 0
+  },
+  {
+    "id": "blessing_circle",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: four speeding golden carts spilling coins | holy gold glowing ground ring rising sparkles monsters outside | glowing berry flower golden egg each guarded | three different elites shield gun charger linked violet triangle | purple vertical torn portal spilling purple monsters | mythic radiant white gold banquet table gold circle apron monster guard | legend eight rainbow mochi running leaving rainbow tails",
+    "reference": null,
+    "sourceCell": 1
+  },
+  {
+    "id": "secret_ingredient",
+    "model": "ImageGen",
+    "prompt": "Correct six individual candy island icons for this game. Match reference style cute glossy candy mochi monsters, dark plum outlines, painted highlights, each on a separate little grassy round biscuit island, 3/4 top down. Transparent PNG landscape 3 columns 2 rows with generous clear gutters and margins. No letters, numbers, borders, crowns, hero or arrows. SIX icons in reading order:\nTop left exactly SIX mochi emerging from six dirt holes with flying soil around a small pink light ring.\nTop middle FORTRESS: back rank two clearly visible big gunners pointing long candy cannons over front row of THREE round waffle shields, gun barrels must be visible.\nTop right BARRAGE: three small gunners clustered along far upper rim firing long high curved trails of pink jelly balls falling into middle, show the curved arcs.\nBottom left THREE separate glowing ingredients: red berry, pink flower and golden egg, each with own purple guard mochi next to it.\nBottom middle EIGHT rainbow colored running mochi with long curved rainbow trails, all entirely inside cell.\nBottom right FIVE gunner mochi with visible guns surrounding a little pink ring aiming inward. Violet highlights.",
+    "reference": "common and epic draft islands",
+    "sourceCell": 3
+  },
+  {
+    "id": "elite_triumvirate",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: four speeding golden carts spilling coins | holy gold glowing ground ring rising sparkles monsters outside | glowing berry flower golden egg each guarded | three different elites shield gun charger linked violet triangle | purple vertical torn portal spilling purple monsters | mythic radiant white gold banquet table gold circle apron monster guard | legend eight rainbow mochi running leaving rainbow tails",
+    "reference": null,
+    "sourceCell": 3
+  },
+  {
+    "id": "rift_tear",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: four speeding golden carts spilling coins | holy gold glowing ground ring rising sparkles monsters outside | glowing berry flower golden egg each guarded | three different elites shield gun charger linked violet triangle | purple vertical torn portal spilling purple monsters | mythic radiant white gold banquet table gold circle apron monster guard | legend eight rainbow mochi running leaving rainbow tails",
+    "reference": null,
+    "sourceCell": 4
+  },
+  {
+    "id": "secret_feast",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: four speeding golden carts spilling coins | holy gold glowing ground ring rising sparkles monsters outside | glowing berry flower golden egg each guarded | three different elites shield gun charger linked violet triangle | purple vertical torn portal spilling purple monsters | mythic radiant white gold banquet table gold circle apron monster guard | legend eight rainbow mochi running leaving rainbow tails",
+    "reference": null,
+    "sourceCell": 5
+  },
+  {
+    "id": "rainbow_stampede",
+    "model": "ImageGen",
+    "prompt": "Correct six individual candy island icons for this game. Match reference style cute glossy candy mochi monsters, dark plum outlines, painted highlights, each on a separate little grassy round biscuit island, 3/4 top down. Transparent PNG landscape 3 columns 2 rows with generous clear gutters and margins. No letters, numbers, borders, crowns, hero or arrows. SIX icons in reading order:\nTop left exactly SIX mochi emerging from six dirt holes with flying soil around a small pink light ring.\nTop middle FORTRESS: back rank two clearly visible big gunners pointing long candy cannons over front row of THREE round waffle shields, gun barrels must be visible.\nTop right BARRAGE: three small gunners clustered along far upper rim firing long high curved trails of pink jelly balls falling into middle, show the curved arcs.\nBottom left THREE separate glowing ingredients: red berry, pink flower and golden egg, each with own purple guard mochi next to it.\nBottom middle EIGHT rainbow colored running mochi with long curved rainbow trails, all entirely inside cell.\nBottom right FIVE gunner mochi with visible guns surrounding a little pink ring aiming inward. Violet highlights.",
+    "reference": "common and epic draft islands",
+    "sourceCell": 4
+  },
+  {
+    "id": "rift_overdrive",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: legend two dimensional rips joined by gold violet lightning elite between | mythic radiant white gold helmeted spear captain before gold vault door two shields | legend five shooting ingredient stars golden trails warning rings below | dense monster wall sweeping in like huge ocean wave | three translucent sprinters with long motion streaks crisp faces | five gunners surrounding pink light aiming inward | three marching elites plain purple banner flying",
+    "reference": null,
+    "sourceCell": 0
+  },
+  {
+    "id": "vault_guard",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: legend two dimensional rips joined by gold violet lightning elite between | mythic radiant white gold helmeted spear captain before gold vault door two shields | legend five shooting ingredient stars golden trails warning rings below | dense monster wall sweeping in like huge ocean wave | three translucent sprinters with long motion streaks crisp faces | five gunners surrounding pink light aiming inward | three marching elites plain purple banner flying",
+    "reference": null,
+    "sourceCell": 1
+  },
+  {
+    "id": "starfall",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 1
+  },
+  {
+    "id": "horde",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: legend two dimensional rips joined by gold violet lightning elite between | mythic radiant white gold helmeted spear captain before gold vault door two shields | legend five shooting ingredient stars golden trails warning rings below | dense monster wall sweeping in like huge ocean wave | three translucent sprinters with long motion streaks crisp faces | five gunners surrounding pink light aiming inward | three marching elites plain purple banner flying",
+    "reference": null,
+    "sourceCell": 3
+  },
+  {
+    "id": "frenzy",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: legend two dimensional rips joined by gold violet lightning elite between | mythic radiant white gold helmeted spear captain before gold vault door two shields | legend five shooting ingredient stars golden trails warning rings below | dense monster wall sweeping in like huge ocean wave | three translucent sprinters with long motion streaks crisp faces | five gunners surrounding pink light aiming inward | three marching elites plain purple banner flying",
+    "reference": null,
+    "sourceCell": 4
+  },
+  {
+    "id": "shooterAmbush",
+    "model": "ImageGen",
+    "prompt": "Same art style, six separate round grass islands, exactly 3 columns 2 rows transparent margins, ample spacing. No letters numbers UI crowns or hero. Top left: exactly FIVE purple mochi gunners arranged in pentagon (one at top, two at sides, two below) aiming inward at pink glowing ring, no sixth. Top middle: exactly FIVE gold shooting stars in sky with long gold tails falling on glowing targets, dark violet glints. Top right: a long diagonal stampede queue of charging mochi split into two groups of four by one clear gap, dust flying. Bottom left: GREEN hooded mochi priest with leafy staff shoots three green healing beams to three little allies. Bottom middle: very dense mob of many mochi inside fiery orange perimeter with visible glowing pink light ring on ground at front edge. Bottom right: four tight pairs of small charging mochi one pair at each corner closing in towards empty center.",
+    "reference": null,
+    "sourceCell": 0
+  },
+  {
+    "id": "eliteSquad",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem polished glossy painted candy RPG diorama icons. Landscape sheet EXACTLY 4 columns TWO rows of equal squares. Last eighth cell leave empty. Generous clear transparent gutters. Each miniature is fully contained on its OWN separate round soft mint grass cookie island, top down 3/4, identical scale, ample clear margins. Bold dark plum outlines, readable at 50px, simple chunky shapes, mischievous cute enemy mochi, glossy highlights. Rich violet glow except gold rainbow for legend and blazing white gold for mythic. No hero, grandma, crown, UI, arrows, letters, words, borders, numbers, frames, logos, shadows outside island. Pink light means a tiny pink glowing ring on ground.  In reading order across then down: legend two dimensional rips joined by gold violet lightning elite between | mythic radiant white gold helmeted spear captain before gold vault door two shields | legend five shooting ingredient stars golden trails warning rings below | dense monster wall sweeping in like huge ocean wave | three translucent sprinters with long motion streaks crisp faces | five gunners surrounding pink light aiming inward | three marching elites plain purple banner flying",
+    "reference": null,
+    "sourceCell": 6
+  }
+]
