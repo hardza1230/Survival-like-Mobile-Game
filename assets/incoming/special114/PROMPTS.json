@@ -1,0 +1,142 @@
+[
+  {
+    "key": "sp114_fog_wraith",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Pale blue white translucent sugar mist mochi wraith, two big luminous cyan eyes, tiny hungry open mouth, no legs, curling smoke hem. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: float, smoke waves and icing flecks. Rows 3 and 4 eight consecutive action poses: inflate, lunge forward biting wide, retreat. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then eyes close, unravel into mist then glinting sugar dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "fog_wraith",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "sp114_fog_wraith_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Pale blue white translucent sugar mist mochi wraith, two big luminous cyan eyes, tiny hungry open mouth, no legs, curling smoke hem. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: float, smoke waves and icing flecks. Rows 3 and 4 eight consecutive action poses: inflate, lunge forward biting wide, retreat. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then eyes close, unravel into mist then glinting sugar dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "fog_wraith",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      0
+    ]
+  },
+  {
+    "key": "sp114_fog_wraith_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Pale blue white translucent sugar mist mochi wraith, two big luminous cyan eyes, tiny hungry open mouth, no legs, curling smoke hem. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: float, smoke waves and icing flecks. Rows 3 and 4 eight consecutive action poses: inflate, lunge forward biting wide, retreat. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then eyes close, unravel into mist then glinting sugar dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "fog_wraith",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "sp114_gold_thief",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mischievous plump cream golden mochi fox thief wearing black bandit eye mask. Golden bushy tail and giant brown canvas sack of coins and cookies on back. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: quick sneaky run, bouncing sack drops one coin. Rows 3 and 4 eight consecutive action poses: escape: sticks out tongue, jumps into gold smoke puff, vanishes leaving one spinning coin. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then dizzy spiral eyes, bag bursts spraying coins and cookies, fox dissolves in gold smoke. Last two cells just scattered tiny fragments, fading.",
+    "source": "gold_thief",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "sp114_gold_thief_escape",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mischievous plump cream golden mochi fox thief wearing black bandit eye mask. Golden bushy tail and giant brown canvas sack of coins and cookies on back. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: quick sneaky run, bouncing sack drops one coin. Rows 3 and 4 eight consecutive action poses: escape: sticks out tongue, jumps into gold smoke puff, vanishes leaving one spinning coin. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then dizzy spiral eyes, bag bursts spraying coins and cookies, fox dissolves in gold smoke. Last two cells just scattered tiny fragments, fading.",
+    "source": "gold_thief",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "key": "sp114_gold_thief_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mischievous plump cream golden mochi fox thief wearing black bandit eye mask. Golden bushy tail and giant brown canvas sack of coins and cookies on back. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: quick sneaky run, bouncing sack drops one coin. Rows 3 and 4 eight consecutive action poses: escape: sticks out tongue, jumps into gold smoke puff, vanishes leaving one spinning coin. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then dizzy spiral eyes, bag bursts spraying coins and cookies, fox dissolves in gold smoke. Last two cells just scattered tiny fragments, fading.",
+    "source": "gold_thief",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "sp114_shadow_twin",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Glossy ink black violet teardrop slime, lilac cracks, glowing purple slit eyes, slight sly smile, inky mist trailing left. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slide squish and stretch, curl smoky tip. Rows 3 and 4 eight consecutive action poses: stretch ink arm then whip it right and retract. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then cracks brighten, melt into ink puddle then evaporate violet mist. Last two cells just scattered tiny fragments, fading.",
+    "source": "shadow_twin",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "sp114_shadow_twin_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Glossy ink black violet teardrop slime, lilac cracks, glowing purple slit eyes, slight sly smile, inky mist trailing left. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slide squish and stretch, curl smoky tip. Rows 3 and 4 eight consecutive action poses: stretch ink arm then whip it right and retract. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then cracks brighten, melt into ink puddle then evaporate violet mist. Last two cells just scattered tiny fragments, fading.",
+    "source": "shadow_twin",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      0
+    ]
+  },
+  {
+    "key": "sp114_shadow_twin_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Glossy ink black violet teardrop slime, lilac cracks, glowing purple slit eyes, slight sly smile, inky mist trailing left. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slide squish and stretch, curl smoky tip. Rows 3 and 4 eight consecutive action poses: stretch ink arm then whip it right and retract. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then cracks brighten, melt into ink puddle then evaporate violet mist. Last two cells just scattered tiny fragments, fading.",
+    "source": "shadow_twin",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  }
+]

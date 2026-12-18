@@ -1,0 +1,425 @@
+{
+  "scope": "Offline PNG checks only. Boxes in local pixels, peaks measure alpha or maximum RGB on black. No engine or device testing.",
+  "checks": [
+    {
+      "key": "gr115_juicy",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.48371
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          28,
+          26,
+          227,
+          230
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_boss",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.48794
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          26,
+          28,
+          230,
+          228
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_feast",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.41223
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          26,
+          33,
+          230,
+          223
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_oath_glass",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.22938
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          42,
+          26,
+          213,
+          230
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_oath_restless",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.28285
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          38,
+          26,
+          217,
+          230
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_oath_greedy",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.25686
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          26,
+          34,
+          230,
+          222
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_oath_refuse",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.42299
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          27,
+          26,
+          228,
+          230
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_hud_greed",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        0.50552
+      ],
+      "peaks": [
+        255
+      ],
+      "boxes": [
+        [
+          7,
+          7,
+          57,
+          56
+        ]
+      ],
+      "distinct": 1
+    },
+    {
+      "key": "gr115_fx_greed_take",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "peaks": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "boxes": [
+        [
+          37,
+          51,
+          221,
+          214
+        ],
+        [
+          35,
+          47,
+          223,
+          213
+        ],
+        [
+          33,
+          33,
+          222,
+          213
+        ],
+        [
+          33,
+          16,
+          220,
+          199
+        ],
+        [
+          38,
+          10,
+          214,
+          203
+        ],
+        [
+          42,
+          9,
+          204,
+          204
+        ],
+        [
+          55,
+          9,
+          195,
+          192
+        ],
+        [
+          57,
+          7,
+          185,
+          190
+        ]
+      ],
+      "distinct": 8
+    },
+    {
+      "key": "gr115_fx_oath_seal",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "peaks": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        0
+      ],
+      "boxes": [
+        [
+          40,
+          47,
+          245,
+          242
+        ],
+        [
+          26,
+          39,
+          235,
+          246
+        ],
+        [
+          11,
+          38,
+          234,
+          247
+        ],
+        [
+          15,
+          32,
+          222,
+          252
+        ],
+        [
+          29,
+          29,
+          248,
+          226
+        ],
+        [
+          19,
+          29,
+          245,
+          228
+        ],
+        [
+          16,
+          20,
+          250,
+          236
+        ],
+        [
+          5,
+          8,
+          239,
+          245
+        ],
+        [
+          36,
+          7,
+          223,
+          206
+        ],
+        [
+          47,
+          31,
+          217,
+          175
+        ],
+        [
+          81,
+          50,
+          186,
+          157
+        ],
+        [
+          256,
+          256,
+          -1,
+          -1
+        ]
+      ],
+      "distinct": 12
+    },
+    {
+      "key": "gr115_fx_oath_aura",
+      "grid": true,
+      "edges": 0,
+      "alphaFractions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "peaks": [
+        133,
+        229,
+        255,
+        255,
+        255,
+        216,
+        165,
+        79
+      ],
+      "boxes": [
+        [
+          33,
+          65,
+          155,
+          128
+        ],
+        [
+          30,
+          56,
+          157,
+          131
+        ],
+        [
+          27,
+          49,
+          162,
+          133
+        ],
+        [
+          24,
+          37,
+          167,
+          135
+        ],
+        [
+          27,
+          50,
+          164,
+          133
+        ],
+        [
+          31,
+          58,
+          158,
+          129
+        ],
+        [
+          33,
+          65,
+          156,
+          128
+        ],
+        [
+          33,
+          65,
+          155,
+          126
+        ]
+      ],
+      "distinct": 8
+    }
+  ]
+}

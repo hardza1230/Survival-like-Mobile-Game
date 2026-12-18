@@ -1,0 +1,346 @@
+[
+  {
+    "key": "fo116_commander",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mochi officer with chunky cookie helmet with spun sugar plume, small dark red cape and whipped cream baton. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: march proudly swinging baton and cape. Rows 3 and 4 eight consecutive action poses: raise baton shout, swing down right then return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then helmet flies off, fall backward, dissolve into sugar flakes. Last two cells just scattered tiny fragments, fading.",
+    "source": "commander",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_commander_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mochi officer with chunky cookie helmet with spun sugar plume, small dark red cape and whipped cream baton. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: march proudly swinging baton and cape. Rows 3 and 4 eight consecutive action poses: raise baton shout, swing down right then return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then helmet flies off, fall backward, dissolve into sugar flakes. Last two cells just scattered tiny fragments, fading.",
+    "source": "commander",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      0
+    ]
+  },
+  {
+    "key": "fo116_commander_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Mochi officer with chunky cookie helmet with spun sugar plume, small dark red cape and whipped cream baton. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: march proudly swinging baton and cape. Rows 3 and 4 eight consecutive action poses: raise baton shout, swing down right then return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then helmet flies off, fall backward, dissolve into sugar flakes. Last two cells just scattered tiny fragments, fading.",
+    "source": "commander",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "fo116_juggernaut",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Giant husky mochi in massive stewpot-shaped golden brown cracker armor, front charge spike of biscuit, broad shoulders stubby feet, orange glowing armor cracks. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: heavy lumbering walk with tiny dust. Rows 3 and 4 eight consecutive action poses: lower head, powerful charge to right, brake and return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then armor breaks apart, small exposed mochi shrinks into dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "juggernaut",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_juggernaut_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Giant husky mochi in massive stewpot-shaped golden brown cracker armor, front charge spike of biscuit, broad shoulders stubby feet, orange glowing armor cracks. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: heavy lumbering walk with tiny dust. Rows 3 and 4 eight consecutive action poses: lower head, powerful charge to right, brake and return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then armor breaks apart, small exposed mochi shrinks into dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "juggernaut",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      0
+    ]
+  },
+  {
+    "key": "fo116_juggernaut_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Giant husky mochi in massive stewpot-shaped golden brown cracker armor, front charge spike of biscuit, broad shoulders stubby feet, orange glowing armor cracks. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: heavy lumbering walk with tiny dust. Rows 3 and 4 eight consecutive action poses: lower head, powerful charge to right, brake and return. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then armor breaks apart, small exposed mochi shrinks into dust. Last two cells just scattered tiny fragments, fading.",
+    "source": "juggernaut",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "fo116_splitter",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Blue pink translucent soda jelly blob with floating bubbles and two large eyes suspended inside. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: wobble and stretch jelly, bubbles rise. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then tremble, split vertically into TWO separate smaller jelly blobs flying apart then vanish. Last two cells just scattered tiny fragments, fading.",
+    "source": "splitter",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_splitter_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Blue pink translucent soda jelly blob with floating bubbles and two large eyes suspended inside. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: wobble and stretch jelly, bubbles rise. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then tremble, split vertically into TWO separate smaller jelly blobs flying apart then vanish. Last two cells just scattered tiny fragments, fading.",
+    "source": "splitter",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "key": "fo116_splitter_mini",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Small squat blue pink translucent soda jelly with bubbles and two extra huge floating eyes. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: very quick squishy bouncy hops. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then burst into jelly droplets and vanish. Last two cells just scattered tiny fragments, fading.",
+    "source": "splitter_mini",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_splitter_mini_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Small squat blue pink translucent soda jelly with bubbles and two extra huge floating eyes. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: very quick squishy bouncy hops. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then burst into jelly droplets and vanish. Last two cells just scattered tiny fragments, fading.",
+    "source": "splitter_mini",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      12,
+      14,
+      15
+    ]
+  },
+  {
+    "key": "fo116_mine_layer",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Tiny mischievous running mochi with aviator goggles carrying wicker basket of round wrapped candies on back. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: run with bouncing candy basket. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then trip forward, candies spill and scatter, body dissolves into sugar. Last two cells just scattered tiny fragments, fading.",
+    "source": "mine_layer",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_mine_layer_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Tiny mischievous running mochi with aviator goggles carrying wicker basket of round wrapped candies on back. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 4 ROWS (16 distinct poses), canvas ratio 4:4. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: run with bouncing candy basket. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then trip forward, candies spill and scatter, body dissolves into sugar. Last two cells just scattered tiny fragments, fading.",
+    "source": "mine_layer",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "key": "fo116_sugar_mine",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. One round red and cream striped hard candy wrapped in cellophane with short candy stick fuse on top, no face. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 2 ROWS (8 distinct poses), canvas ratio 4:2. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: gentle pulse with flickering spark on fuse. No explosion or disappearance.",
+    "source": "sugar_mine",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_shield_bearer",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Chubby mochi in pudding cup helmet peeking over huge round waffle biscuit shield at front right, only eyes visible above shield. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slow steps shield held to right. Rows 3 and 4 eight consecutive action poses: shield bash forward then recoil. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then shield breaks in half then tumble and dissolve in crumbs. Last two cells just scattered tiny fragments, fading.",
+    "source": "shield_bearer",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_shield_bearer_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Chubby mochi in pudding cup helmet peeking over huge round waffle biscuit shield at front right, only eyes visible above shield. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slow steps shield held to right. Rows 3 and 4 eight consecutive action poses: shield bash forward then recoil. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then shield breaks in half then tumble and dissolve in crumbs. Last two cells just scattered tiny fragments, fading.",
+    "source": "shield_bearer",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      0
+    ]
+  },
+  {
+    "key": "fo116_shield_bearer_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Chubby mochi in pudding cup helmet peeking over huge round waffle biscuit shield at front right, only eyes visible above shield. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: slow steps shield held to right. Rows 3 and 4 eight consecutive action poses: shield bash forward then recoil. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then shield breaks in half then tumble and dissolve in crumbs. Last two cells just scattered tiny fragments, fading.",
+    "source": "shield_bearer",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "fo116_wisp_raider",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Legless flying cherry red mochi bat, translucent red jelly wings, yellow glowing eyes and two tiny cute fangs. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: full wing flap cycle up then down. Rows 3 and 4 eight consecutive action poses: fold wings, swoop forward and reopen. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then spin, jelly wings melt, red sparkles disperse. Last two cells just scattered tiny fragments, fading.",
+    "source": "wisp_raider",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_wisp_raider_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Legless flying cherry red mochi bat, translucent red jelly wings, yellow glowing eyes and two tiny cute fangs. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: full wing flap cycle up then down. Rows 3 and 4 eight consecutive action poses: fold wings, swoop forward and reopen. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then spin, jelly wings melt, red sparkles disperse. Last two cells just scattered tiny fragments, fading.",
+    "source": "wisp_raider",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      0
+    ]
+  },
+  {
+    "key": "fo116_wisp_raider_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Legless flying cherry red mochi bat, translucent red jelly wings, yellow glowing eyes and two tiny cute fangs. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: full wing flap cycle up then down. Rows 3 and 4 eight consecutive action poses: fold wings, swoop forward and reopen. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then spin, jelly wings melt, red sparkles disperse. Last two cells just scattered tiny fragments, fading.",
+    "source": "wisp_raider",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "key": "fo116_crack_crawler",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Low crawling dark purple black mochi creature with large hollow mouth rimmed by glowing magenta fissures and long dragging arms. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: crawl alternately pulling with arms. Rows 3 and 4 eight consecutive action poses: open wide chomp forward then close. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then collapse into a shrinking floor fissure and vanish in purple sparks. Last two cells just scattered tiny fragments, fading.",
+    "source": "crack_crawler",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "fo116_crack_crawler_attack",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Low crawling dark purple black mochi creature with large hollow mouth rimmed by glowing magenta fissures and long dragging arms. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: crawl alternately pulling with arms. Rows 3 and 4 eight consecutive action poses: open wide chomp forward then close. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then collapse into a shrinking floor fissure and vanish in purple sparks. Last two cells just scattered tiny fragments, fading.",
+    "source": "crack_crawler",
+    "sourceCellsZeroBased": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      0
+    ]
+  },
+  {
+    "key": "fo116_crack_crawler_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Transparent PNG sprite atlas. Low crawling dark purple black mochi creature with large hollow mouth rimmed by glowing magenta fissures and long dragging arms. ALWAYS face screen RIGHT. One identical character repeated in exactly FOUR COLUMNS and 6 ROWS (24 distinct poses), canvas ratio 4:6. Every pose centered in its own equal square with 12% clear padding on all sides and visible horizontal and vertical gutters. No touching. Same scale and design throughout. Rows 1 and 2 are eight consecutive walk cycle poses in place, alternate limbs, last loops into first: crawl alternately pulling with arms. Rows 3 and 4 eight consecutive action poses: open wide chomp forward then close. Last TWO rows eight consecutive defeat poses, starting with neutral first pose, stagger, then collapse into a shrinking floor fissure and vanish in purple sparks. Last two cells just scattered tiny fragments, fading.",
+    "source": "crack_crawler",
+    "sourceCellsZeroBased": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  }
+]

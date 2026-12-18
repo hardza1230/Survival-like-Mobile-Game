@@ -1,0 +1,126 @@
+[
+  {
+    "key": "gr115_juicy",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      0
+    ]
+  },
+  {
+    "key": "gr115_boss",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      1
+    ]
+  },
+  {
+    "key": "gr115_feast",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      2
+    ]
+  },
+  {
+    "key": "gr115_oath_glass",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      3
+    ]
+  },
+  {
+    "key": "gr115_oath_restless",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      4
+    ]
+  },
+  {
+    "key": "gr115_oath_greedy",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      5
+    ]
+  },
+  {
+    "key": "gr115_oath_refuse",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      6
+    ]
+  },
+  {
+    "key": "gr115_hud_greed",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. transparent eight distinct icons. Row one: fat mochi monster dripping red syrup into honey jar; hunger boss mouth biting gold gear treasure chest; flaming feast platter two treasure chests and little elite shield; cracked glowing purple sugar glass sword. Row two: purple spinning candy hourglass wind tiny broken heart below; violet candy magnet pulling sugar coins running footprints behind; safe muted lavender old contract scroll sealed white ribbon; very simple thick outline red orange dripping honey pot.",
+    "source": "icons",
+    "sourceCellsZeroBased": [
+      7
+    ]
+  },
+  {
+    "key": "gr115_fx_greed_take",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. Sequential game VFX animation isolated on pure opaque black #000 background no noise no character centered fixed pivot. orange red honey ring coins spin upward dissolve sparkles",
+    "source": "greed_take",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "key": "gr115_fx_oath_seal",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 3 rows, square cells wide landscape sheet 20% clear padding each cell. Sequential game VFX animation isolated on pure opaque black #000 background no noise no character centered fixed pivot. double violet magic circle draws cracked candy emblem flashes collapses inward disappears",
+    "source": "oath_seal",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "key": "gr115_fx_oath_aura",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. FOUR columns 2 rows, square cells wide landscape sheet 20% clear padding each cell. Sequential game VFX animation isolated on pure opaque black #000 background no noise no character centered fixed pivot. very faint thin dim violet smoke ring horizontal ellipse glimmer motes floating up subtly loop same size",
+    "source": "oath_aura",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+]

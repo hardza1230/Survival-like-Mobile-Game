@@ -1,0 +1,223 @@
+[
+  {
+    "key": "hh87_booster_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. orange red aura bursts, falls flat",
+    "source": "hh87_booster",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "hh87_booster.webp"
+  },
+  {
+    "key": "hh87_healer_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. drops staff, leaks green light, turns to flour",
+    "source": "hh87_healer",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "hh87_healer.webp"
+  },
+  {
+    "key": "hh87_possessor_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet smoke curls inward pops",
+    "source": "hh87_possessor",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "hh87_possessor.webp"
+  },
+  {
+    "key": "hs85_sapper_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. falls, fuse extinguishes small smoke, NO explosion, candy rolls out",
+    "source": "hs85_sapper",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "hs85_sapper.webp"
+  },
+  {
+    "key": "mp85_shade_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. purple mirror shards eyes fade last",
+    "source": "mp85_shade",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "mp85_shade.webp"
+  },
+  {
+    "key": "sb_hunter_b_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_b",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_b.png"
+  },
+  {
+    "key": "sb_hunter_g_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_g",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_g.png"
+  },
+  {
+    "key": "sb_hunter_k_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_k",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_k.png"
+  },
+  {
+    "key": "sb_hunter_o_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_o",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_o.png"
+  },
+  {
+    "key": "sb_hunter_p_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_p",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_p.png"
+  },
+  {
+    "key": "sb_hunter_r_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_r",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_r.png"
+  },
+  {
+    "key": "sb_hunter_y_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. violet crack splits gingerbread into 4 biscuit pieces matching icing, sugar grains cloak falls, purple smoke fades",
+    "source": "sb_hunter_y",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_hunter_y.png"
+  },
+  {
+    "key": "sb_soul_death",
+    "model": "ImageGen",
+    "prompt": "Mochi Mayhem mobile game, glossy hand painted confectionery fantasy RPG sprites, 3/4 slightly top down, crisp soft dark plum outline, delicious dimensional highlights, muted colors, funny grumpy cute, never scary. No text, numbers, labels, grid lines, watermark, crowns, blood, floor or cast shadows. Use this exact supplied character, gear and colors. Transparent landscape 2:1 sprite sheet FOUR columns TWO rows evenly spaced square cells with generous gutters. Eight consecutive defeat poses facing right. 1 supplied idle 2 stagger 3 reel 4 collapse 5 break 6 crumble 7 tiny debris 8 just sparse sparkles. lid pops glass shatters colorful flavor motes released upwards",
+    "source": "sb_soul",
+    "sourceCellsZeroBased": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "sb_soul.png"
+  }
+]

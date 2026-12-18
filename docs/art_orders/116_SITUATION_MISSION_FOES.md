@@ -107,4 +107,4 @@
 - เทส `tests/foes116-art.test.cjs` (MANIFEST · คีย์ · stage-lazy · ภาพทับเมื่อมี texture · fallback)
 
 ## ส่งมอบ
-(ฝั่งอาร์ตเติมตอนส่ง)
+ส่งครบตามตาราง 22 PNG รวม 168 เฟรม (ยอดสรุปเดิม 21 ไฟล์ 160 เฟรม) รวม Splitter Mini และ Sugar Mine ตัด Root Crawler แล้ว รอทดสอบในเกม
