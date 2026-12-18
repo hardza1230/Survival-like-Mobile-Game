@@ -4,13 +4,11 @@
 หัวข้อ "ผูกเข้าเกม" ในแต่ละใบเป็นโน้ตของฝั่งโค้ด ข้ามได้ · ส่งงานพร้อม `MANIFEST.json` (ฟิลด์ตามใบ) + `PROMPTS.json` + `QA_REPORT.json` ตรวจไฟล์ด้วยสคริปต์ (ขนาด/กริด/พื้นหลัง/ความยาว/peak) ไม่ต้องเปิดดูทีละไฟล์
 เมื่อส่งเสร็จ: แก้แถว "ส่งมอบ" ในใบนั้น (วันที่ · จำนวนไฟล์ · ไฟล์ที่ขาด) + สถานะในตารางด้านล่างเป็น "📦 ส่งแล้ว รอผูก" · commit เฉพาะ `assets/incoming/<batch>/` และเอกสาร แล้ว push สาขาของตัวเอง (ไม่ต้อง push สาขา deploy)
 
+- **ใบ 113 · 114 · 115 · 116 ผูกแล้ว v8.3.168** · รอ QA มือถือ (55 ไฟล์ · branch asset-delivery/orders114-116-113-115)
+
 ## ค้างอยู่ตอนนี้ (ทำตามลำดับ)
-1. **ใบ 114 มอนพิเศษที่ยังไม่มีภาพของตัวเอง** (`art_orders/114_SPECIAL_MONSTERS.md`) · 9 ไฟล์ · Fog Wraith · Golden Thief · Shadow Twin · ส่งที่ `assets/incoming/special114/`
-2. **ใบ 113 ท่าตายมอนภารกิจ (เขียนใหม่ 15 ธ.ค.)** (`art_orders/113_HUNT_STALKER_MOTION.md`) · 13 ไฟล์ · นักล่า 7 · Soul Keeper · ลูกน้อง Herald 3 · Mirror Shade · Sapper · ส่งที่ `assets/incoming/deaths113/` · **ไม่ต้องทำท่าเดิน Sugar Stalker ตามใบเดิมแล้ว**
-3. **ใบ 115 การ์ดโลภ + สัญญาต้องสาป** (`art_orders/115_GREED_OATH.md`) · 11 ไฟล์ · ไอคอน 7 + HUD 1 + VFX 3 · ส่งที่ `assets/incoming/greed115/`
-4. **ใบ 116 มอนพิเศษสถานการณ์ + ภารกิจรอง** (`art_orders/116_SITUATION_MISSION_FOES.md`) · 21 ไฟล์ · 7 ตัว + ระเบิดน้ำตาล (Root Crawler ตัด) · ส่งที่ `assets/incoming/foes116/` · ตอนนี้ยืมมอนด่าน+ย้อมสี
-5. **ใบ 117 ภาพหน้าการ์ดสถานการณ์** (`art_orders/117_SITUATION_CARDS.md`) · 3 แผ่น 50 ช่อง (ใบละภาพ แทนอีโมจิ) · ส่งที่ `assets/incoming/sitcards117/`
-6. **เสียง A40** (`audio_orders/A40_GREED_OATH_SPECIAL_FOES.md`) · SFX 10 + Ruby 2 · ส่งที่ `assets/incoming/audio_a40/`
+1. **ใบ 117 ภาพหน้าการ์ดสถานการณ์** (`art_orders/117_SITUATION_CARDS.md`) · 3 แผ่น 50 ช่อง (ใบละภาพ แทนอีโมจิ) · ส่งที่ `assets/incoming/sitcards117/`
+2. **เสียง A40** (`audio_orders/A40_GREED_OATH_SPECIAL_FOES.md`) · SFX 10 + Ruby 2 · ส่งที่ `assets/incoming/audio_a40/`
 
 ผลตรวจมอนพิเศษทุกตัว (ตัวไหนมี/ไม่มีแผ่นท่า): `docs/SPECIAL_MONSTER_AUDIT.md`
 

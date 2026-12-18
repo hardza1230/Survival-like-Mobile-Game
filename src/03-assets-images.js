@@ -1316,6 +1316,7 @@ const ASSET_IMAGES = {
 
 
 
+  gr115_juicy:'assets/art/greed115/gr115_juicy.webp',gr115_boss:'assets/art/greed115/gr115_boss.webp',gr115_feast:'assets/art/greed115/gr115_feast.webp',gr115_oath_glass:'assets/art/greed115/gr115_oath_glass.webp',gr115_oath_restless:'assets/art/greed115/gr115_oath_restless.webp',gr115_oath_greedy:'assets/art/greed115/gr115_oath_greedy.webp',gr115_oath_refuse:'assets/art/greed115/gr115_oath_refuse.webp',gr115_hud_greed:'assets/art/greed115/gr115_hud_greed.webp',   // v8.3.168 ใบ 115 ไอคอนการ์ดโลภ/สัญญา + HUD (stage-lazy)
 };
 // map skills/พร → ไอคอนรูปจริง (มีเท่าที่อาร์ตทำมา · null=ใช้อีโมจิ)
 const YUZU_SEEDLING_ART_KEYS=['yzs_seed_bite','yzs_seed_tank','yzs_seed_throw','yzs_seed_pop','yzs_pop','yzs_regrow','yzs_seed_shot','vfx_yzs_sour_burst','ic_yz_seedling'];

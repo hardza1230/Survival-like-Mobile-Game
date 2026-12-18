@@ -658,7 +658,7 @@
     this._mintArsenalAt=-Infinity;this._mintVfxWindow=null;this._mintVfxCount=0;this._mintShardWindow=null;this._mintShardCount=0;this._mintImpactAt=-Infinity;
     if(this.basicAttack)this.basicAttack._impalerFullShots=0;
     this._glacierBusy=false;this._glacierWindow=null;this._glacierBursts=0;this._glacierVfx=0;
-    this._artEpoch=(this._artEpoch||0)+1;
+    this._artEpoch=(this._artEpoch||0)+1; this.oathAuraClear?.();   /* v8.3.168 ใบ 115 */
     for(const ev of this._artTimers||[])ev.remove(false);if(this._artTimers)this._artTimers.clear();
     for(const o of [...(this._artVfx||[])]){this.tweens.killTweensOf(o);if(o.active)o.destroy();}
     if(this._artVfx)this._artVfx.clear();this._iceTrails=[];this._shellArt=null;this._frZones=[];this._frBuddy=null;this._frOrbit=null;

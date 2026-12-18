@@ -1582,24 +1582,29 @@
   greedSum(k){ if(typeof GREED_CARDS==='undefined'||!this._greed)return 0; let s=0; for(const c of GREED_CARDS)s+=(c[k]||0)*this.greedN(c.id); return s; }
   greedSlot(res){ if(!Array.isArray(res)||res.length<3||!this.greedOk())return res; if(res.some(c=>!c||c.special||c.mutation||c.evolution||c.kind==='Build Path'||c.kind==='Flavor Infusion'||c.kind==='Greed'))return res; const lv=this.level||1,must=typeof GREED_SURE_LV!=='undefined'&&lv>=GREED_SURE_LV&&!this._greedSeen; if(!must&&Math.random()>=Math.min(1,GREED_P+(typeof GREED_P_LV!=='undefined'?GREED_P_LV:0)*Math.max(0,lv-2)))return res; this._greedSeen=true;   /* v8.3.165 เจ้าของ: เลเวลสูงออกบ่อยขึ้น 25%+2%/เลเวล · Lv15+ การันตี 1 ครั้งต่อด่าน (ถ้ายังไม่เคยออก) */
     const d=GREED_CARDS[Math.floor(Math.random()*GREED_CARDS.length)],n=this.greedN(d.id);
-    res[res.length-1]={type:'greed',key:'greed_'+d.id,lvl:n+1,max:GREED_MAX,kind:'Greed',color:0xff6f5e,emoji:d.em,title:d.name,headline:'🍯 Harder stage, better loot',desc:d.desc+((this._greed?.n||0)>0?'  ·  Greed '+((this._greed.n||0)+1)+'/'+GREED_MAX:''),apply:()=>this.greedTake(d)};
+    res[res.length-1]={type:'greed',key:'greed_'+d.id,lvl:n+1,max:GREED_MAX,kind:'Greed',color:0xff6f5e,emoji:d.em,iconKey:'gr115_'+d.id,title:d.name,headline:'🍯 Harder stage, better loot',desc:d.desc+((this._greed?.n||0)>0?'  ·  Greed '+((this._greed.n||0)+1)+'/'+GREED_MAX:''),apply:()=>this.greedTake(d)};
     return res; }
   greedTake(d){ const G=this._greed||(this._greed={n:0}); G[d.id]=(G[d.id]||0)+1; G.n=(G.n||0)+1;
     if(d.hp)(this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e?.active&&!e.isBoss&&!e._dummy){ e.hp*=1+d.hp; e.maxhp=(e.maxhp||e.hp)*(1+d.hp); } });
     if(d.bossHp&&this.boss?.active){ this.boss.hp*=1+d.bossHp; this.boss.maxhp*=1+d.bossHp; this.boss.dmg=Math.round((this.boss.dmg||10)*(1+(d.bossDmg||0))); }
-    this.showBanner?.(d.em+' '+d.name,'🍯 Greed '+G.n+'/'+GREED_MAX+' · harder foes, bigger reward',1800); this.greedHud?.(); }
-  greedHud(){ const n=this._greed?.n||0; if(!n||!this.add?.text)return; const t=this._greedTxt&&this._greedTxt.active?this._greedTxt:(this._greedTxt=(this.camUI||(o=>o)).call(this,this.add.text(0,0,'',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#ffb3a8',stroke:'#2a0f14',strokeThickness:3}).setOrigin(1,0).setScrollFactor(1).setDepth(51))); const R=this.runSugarTxt; t.setText('🍯 Greed ×'+n).setPosition(R?R.x:(this.W||360)-10,(R?R.y:66)+18); }
-  greedClear(){ this._greedTxt?.destroy?.(); this._greedTxt=null; }
+    this.showBanner?.(d.em+' '+d.name,'🍯 Greed '+G.n+'/'+GREED_MAX+' · harder foes, bigger reward',1800); this.greedHud?.(); const p=this.player; if(p)this.artFx?.('gr115_fx_greed_take',p.x,p.y,150); }   /* v8.3.168 ใบ 115 */
+  greedHud(){ const n=this._greed?.n||0; if(!n||!this.add?.text)return; const t=this._greedTxt&&this._greedTxt.active?this._greedTxt:(this._greedTxt=(this.camUI||(o=>o)).call(this,this.add.text(0,0,'',{fontFamily:'sans-serif',fontSize:'12px',fontStyle:'bold',color:'#ffb3a8',stroke:'#2a0f14',strokeThickness:3}).setOrigin(1,0).setScrollFactor(1).setDepth(51))); const R=this.runSugarTxt,ico=this.realTex?.('gr115_hud_greed'); t.setText((ico?'':'🍯 ')+'Greed ×'+n).setPosition(R?R.x:(this.W||360)-10,(R?R.y:66)+18);
+    if(ico&&this.add.image){ const im=this._greedIco&&this._greedIco.active?this._greedIco:(this._greedIco=(this.camUI||(o=>o)).call(this,this.add.image(0,0,'gr115_hud_greed').setDisplaySize(18,18).setScrollFactor(1).setDepth(51))); im.setPosition(t.x-(t.width||60)-11,t.y+(t.height||16)/2); } }   /* v8.3.168 ใบ 115 ไอคอน HUD (ไม่มีภาพ = 🍯) */
+  greedClear(){ this._greedTxt?.destroy?.(); this._greedTxt=null; this._greedIco?.destroy?.(); this._greedIco=null; this.oathAuraClear?.(); }
+  /* v8.3.168 ใบ 115 ออร่าสัญญาตามตัวผู้เล่นทั้งด่าน */
+  oathAura(){ this.oathAuraClear(); const p=this.player; if(!p||!this.realTex?.('gr115_fx_oath_aura'))return null; const a=this.artSpr?.('gr115_fx_oath_aura',p.x,p.y,120,0,{sig:false,feet:false,depth:(p.depth||10)-1}); if(!a)return null; a.setAlpha?.(.75); this._oathAura=a;
+    const fn=()=>{ const P=this.player; if(!a.active||!P){ this.oathAuraClear(); return; } a.setPosition(P.x,P.y+6).setDepth((P.depth||10)-1); }; this._oathAuraFn=fn; this.events?.on?.('postupdate',fn); return a; }
+  oathAuraClear(){ if(this._oathAuraFn){ this.events?.off?.('postupdate',this._oathAuraFn); this._oathAuraFn=null; } if(this._oathAura?.active)this._oathAura.destroy(); this._oathAura=null; }
   /* v8.3.161 เจ้าของ: สัญญาต้องสาป */
   oathOk(){ return typeof OATH_ON!=='undefined'&&OATH_ON&&!this._oathDone&&!this._inTutorial&&!this.recipeMode&&!this.bossRush&&typeof Save!=='undefined'&&(Save.data?.unlockedStage||0)>=OATH_UNLOCK; }
   oathCheck(why){ if(!this.oathOk()||this.state!=='play')return false; if(why!=='mini'&&(this.level||1)<OATH_LV)return false; this._oathDone=true; this._oathWant=false;
-    const pool=OATH_CARDS.slice().sort(()=>Math.random()-.5).slice(0,2),cards=pool.map(d=>({type:'oath',key:'oath_'+d.id,lvl:1,max:1,kind:'Cursed Oath',color:0x9b5cff,emoji:d.em,title:d.name,headline:'☠️ Big power with a curse',desc:d.desc,apply:()=>this.oathTake(d)}));
-    cards.push({type:'oath',key:'oath_skip',lvl:1,max:1,kind:'Cursed Oath',color:0x6f6a80,emoji:'🚫',title:'Refuse',headline:'Stay safe',desc:'Refuse every oath. Nothing changes.',apply:()=>this.showBanner?.('🚫 Oath refused','No curse this stage',1300)});
+    const pool=OATH_CARDS.slice().sort(()=>Math.random()-.5).slice(0,2),cards=pool.map(d=>({type:'oath',key:'oath_'+d.id,lvl:1,max:1,kind:'Cursed Oath',color:0x9b5cff,emoji:d.em,iconKey:'gr115_oath_'+d.id,title:d.name,headline:'☠️ Big power with a curse',desc:d.desc,apply:()=>this.oathTake(d)}));
+    cards.push({type:'oath',key:'oath_skip',lvl:1,max:1,kind:'Cursed Oath',color:0x6f6a80,emoji:'🚫',iconKey:'gr115_oath_refuse',title:'Refuse',headline:'Stay safe',desc:'Refuse every oath. Nothing changes.',apply:()=>this.showBanner?.('🚫 Oath refused','No curse this stage',1300)});
     this._forcedOpts=cards; this.pendingLvl=(this.pendingLvl||0)+1; this.openLevelUp?.(); return true; }
   oathTake(d){ const p=this.player; if(!p)return; this._oath=d.id;
     if(d.dmg)p.dmgMul=(p.dmgMul||1)*(1+d.dmg); if(d.hp){ p.maxhp=Math.max(1,Math.round(p.maxhp*(1+d.hp))); p.hp=Math.min(p.hp,p.maxhp); } if(d.cd)p.cdMul=(p.cdMul||1)*(1+d.cd); if(d.pickup)p.pickup=(p.pickup||100)*(1+d.pickup);
     if(d.foeSpd)(this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e?.active&&!e.isBoss)e.spd=(e.spd||50)*(1+d.foeSpd); });
-    this.drawBars?.(); this.showBanner?.(d.em+' '+d.name,'☠️ Oath sworn for this stage',1900); this.screenFlash?.(0x9b5cff,.18,240); }   // v7.8.93 กองการ์ดสกิล/Passive/Awaken ยุคเก่าตัดแล้ว (ทุกฮีโร่ใช้ Basic Attack)
+    this.drawBars?.(); this.showBanner?.(d.em+' '+d.name,'☠️ Oath sworn for this stage',1900); this.screenFlash?.(0x9b5cff,.18,240); this.artFx?.('gr115_fx_oath_seal',p.x,p.y,190); this.oathAura?.(); }   /* v8.3.168 ใบ 115 ตราสัญญา + ออร่า */   // v7.8.93 กองการ์ดสกิล/Passive/Awaken ยุคเก่าตัดแล้ว (ทุกฮีโร่ใช้ Basic Attack)
   clearStarGuardFx(){
     (this.ringBalls||[]).forEach(b=>{if(b&&b.active)b.destroy();});this.ringBalls=[];
     (this.starGuardFields||[]).forEach(f=>{if(f&&f.active)f.destroy();});this.starGuardFields=[];

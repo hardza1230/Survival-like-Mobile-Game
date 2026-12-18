@@ -1,6 +1,7 @@
 # รอ QA บนมือถือ (รายเวอร์ชัน · ใหม่สุดก่อน)
 
 ## รอ QA (AI เพิ่ม · เจ้าของเทสแล้วลบ)
+- v8.3.168 ดูมอนพิเศษ (Fog Wraith · Golden Thief · Shadow Twin · Commander · Juggernaut · Splitter · Mine Layer + ระเบิด · Shield Bearer · Wisp Raider · Crack Crawler) มีภาพของตัวเอง ไม่ใช่มอนย้อมสี · นักล่า Hunt/Soul/Healer ตายแล้วมีท่าตาย · การ์ดโลภ/สัญญามีไอคอน + เอฟเฟกต์ · FPS ไม่ตก
 - v8.3.167 ตรวจ: เล่น C2-5/C3-3 จนจบ — Lobby กลับมาครบหลังจบด่าน · บอสออกมาพร้อมภาพจริง (ไม่ใช่ภาพสำรอง) · ภารกิจรอง/ภารกิจซ้อนมีภาพครบ · ไม่ขึ้น graphics ran out of memory
 - v8.3.166 ไม่เจอ Creeping Roots อีก · เล่นนาน ๆ แล้วไม่ขึ้น graphic ran out of memory (ยังอาจเจอบ้าง รอเฟส 2)
 - v8.3.165 Quick Equip/Salvage นับ mod มีเงื่อนไข · Trade-in อยู่แท็บ Bazaar · การ์ดโลภออกถี่ขึ้นตามเลเวล Lv15 การันตี · ไอเทมสนามดรอปบ่อยขึ้น
