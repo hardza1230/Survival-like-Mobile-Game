@@ -26,6 +26,7 @@
 - **ใบ 113 ท่าตายมอนภารกิจ (เขียนใหม่ 15 ธ.ค.)** (`docs/art_orders/113_HUNT_STALKER_MOTION.md`) · 🟡 รออาร์ต · 13 ไฟล์ (นักล่า 7 · Soul Keeper · ลูกน้อง Herald 3 · Mirror Shade · Sapper) · ส่งที่ `assets/incoming/deaths113/`
 - **ใบ 115 การ์ดโลภ + สัญญาต้องสาป** (`docs/art_orders/115_GREED_OATH.md`) · 🟡 รออาร์ต · 11 ไฟล์ · **เสียง A40** (`docs/audio_orders/A40_GREED_OATH_SPECIAL_FOES.md`) · 🟡 รอเสียง · 12 คีย์
 - **ใบ 116 มอนพิเศษสถานการณ์ + ภารกิจรอง** (`docs/art_orders/116_SITUATION_MISSION_FOES.md`) · 🟡 รออาร์ต · 21 ไฟล์ · Commander · Juggernaut · Splitter · Mine Layer · Shield Bearer · Wisp Raider · Crack Crawler (Root Crawler ตัด 16 ธ.ค.) (เจ้าของเลือก 15 ธ.ค.)
+- **ใบ 117 ภาพหน้าการ์ดสถานการณ์** (`docs/art_orders/117_SITUATION_CARDS.md`) · 🟡 รออาร์ต · 3 แผ่น 50 ช่อง · การ์ดสถานการณ์ 46 + การ์ดพิเศษ 4 ใบละภาพแทนอีโมจิ (เจ้าของสั่ง 18 ธ.ค.)
 - **ผลตรวจมอนพิเศษทุกตัว (15 ธ.ค.):** `docs/SPECIAL_MONSTER_AUDIT.md` · งานฝั่งโค้ดที่ไม่ต้องรออาร์ต: บทสอน Hunt ใช้ภาพนิ่ง → ใช้ชีตนักล่า · Abyss Brute มีท่าตี/ตายในชีตแต่โค้ดเล่นแค่เดิน
 - **งานอาร์ต/เสียง (1 ธ.ค.):** อาร์ต 104 + 108 ผูกแล้ว v8.3.135 · **ผูกแล้ว v8.3.65 · รอ QA มือถือ:** เสียง A28 (19), A29 (41 ทำซ้ำ A25–A27), A27 ส่วน D (3)
 - **ผูกแล้ว v8.3.59 · รอ QA มือถือ:** เสียง A24/A26/A27 (A–C) · อาร์ต 97/101/102/103
