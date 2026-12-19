@@ -19,7 +19,7 @@ for(const [b,n] of [['deaths113',13],['special114',9],['foes116',22],['greed115'
 }
 // loading class: stage, never boot
 const fnSrc=n=>{ const i=g.indexOf('function '+n+'('); return g.slice(i,g.indexOf('\n',i)); };
-assert(g.includes("if(/^(?:sp114|fo116|gr115)_/.test(k))return 'stage';"),'stage class for 114/115/116');
+assert(g.includes("if(/^(?:sp114|fo116|gr115|sc117)_/.test(k))return 'stage';"),'stage class for 114/115/116');
 assert(/\|hs85\|hh85\|mc86\|hn87\|hh87\|/.test(g)&&/k\.startsWith\('side_b_'\)/.test(fnSrc('artClass')),'113 keys ride existing stage classes');
 // hooks
 const has=(s,m)=>assert(g.includes(s),m);

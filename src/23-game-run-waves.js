@@ -168,7 +168,7 @@
     }
     else this._missionDeal=MISSION_DECK&&!this.riftMode&&!this._inTutorial?this.missionDeckDeal?.():null;   /* v8.2.6 สำรับภารกิจ + แจกไพ่ */
     this.texMissionFree?.(false);   /* v8.3.167 คืนอาร์ตภารกิจที่ด่านนี้ไม่มีทางเจอ */
-    if(this._missionDeal)this.time.delayedCall(700,()=>{ if(this._busy())this.missionDealShow(this._missionDeal,()=>{ if(this._busy())this.startWave(0); }); });
+    if(this._missionDeal){ const deal=this._missionDeal; this.time.delayedCall(700,()=>{ const show=()=>{ if(this._busy())this.missionDealShow(deal,()=>{ this.sitCardFree?.(deal); if(this._busy())this.startWave(0); }); }; if(!this.sitCardPrep?.(deal,show))show(); }); }   /* v8.3.169 ใบ 117 */
     else this.time.delayedCall(1400,()=>{ if(this._busy()) this.startWave(0); });
   }
   // 📜 Recipe run (R2): ไม่มีเวฟ/มินิ · ฆ่าเติม Hunger Meter เต็ม → บอสโผล่ทันที · เคลียร์เร็ว=จบเร็ว · กันค้าง: ครบ RECIPE_HUNGER_CAP วิ บอสมาเอง
