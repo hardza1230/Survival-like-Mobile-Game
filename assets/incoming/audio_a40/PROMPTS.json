@@ -1,0 +1,656 @@
+[
+ {
+  "key": "sfx_a40_greed_offer",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Tempting sugar coins rolling and clinking on a small plate, with a soft low hungry tummy rumble underneath, playful and teasing, not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_greed_offer__t1.mp3",
+  "bytes": 13835,
+  "sha256": "e65f1935e90c483e2f915da4e6d5b7c00b181be07014a2f4a9d0c76ca4a3d317"
+ },
+ {
+  "key": "sfx_a40_greed_offer",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Tempting sugar coins rolling and clinking on a small plate, with a soft low hungry tummy rumble underneath, playful and teasing, not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_greed_offer__t2.mp3",
+  "bytes": 13835,
+  "sha256": "8b9c06b83721eff7e2ff072704f2cf8f583737ebd0bfd1a6983eeda37698d5c1"
+ },
+ {
+  "key": "sfx_a40_greed_offer",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Tempting sugar coins rolling and clinking on a small plate, with a soft low hungry tummy rumble underneath, playful and teasing, not scary. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_greed_offer__t3.mp3",
+  "bytes": 13835,
+  "sha256": "bb4ea2bd5cce29858c8027cbff34531029f2859f0d895d6530a31bb4ff9beefb"
+ },
+ {
+  "key": "sfx_a40_greed_take",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Thick honey glugs into a jar with a deep gulp, golden coins pour and jingle, then a soft warm low boom, risky but rewarding feeling. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.3,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_greed_take__t1.mp3",
+  "bytes": 21358,
+  "sha256": "92925b125f0438d7bfc66f2d6308688dfb50ec793d998f5301d6301358f26d40"
+ },
+ {
+  "key": "sfx_a40_greed_take",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Thick honey glugs into a jar with a deep gulp, golden coins pour and jingle, then a soft warm low boom, risky but rewarding feeling. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.3,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_greed_take__t2.mp3",
+  "bytes": 21358,
+  "sha256": "6212f64dd9ff535ef0de4e8c774056925f628483f6914c87e920c9dfa9c1e1a3"
+ },
+ {
+  "key": "sfx_a40_greed_take",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Thick honey glugs into a jar with a deep gulp, golden coins pour and jingle, then a soft warm low boom, risky but rewarding feeling. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.3,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_greed_take__t3.mp3",
+  "bytes": 21358,
+  "sha256": "f365f856dd68d41d74f3eeca74b67701b7be603e09ac827370f713e21b2dacd8"
+ },
+ {
+  "key": "sfx_a40_greed_payout",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Candy jackpot: three sugar bells ringing upward in pitch, a long cascade of coins pouring out, bright sparkles, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_greed_payout__t1.mp3",
+  "bytes": 33061,
+  "sha256": "33de567651ee32723fabaa1c5fa94f495aa850d4aa43375536b53182a87af566"
+ },
+ {
+  "key": "sfx_a40_greed_payout",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Candy jackpot: three sugar bells ringing upward in pitch, a long cascade of coins pouring out, bright sparkles, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_greed_payout__t2.mp3",
+  "bytes": 33061,
+  "sha256": "1d0c6ee101f7be1d97f34928c4d618840edbd2431268801f50af8fc855358522"
+ },
+ {
+  "key": "sfx_a40_greed_payout",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Candy jackpot: three sugar bells ringing upward in pitch, a long cascade of coins pouring out, bright sparkles, triumphant and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_greed_payout__t3.mp3",
+  "bytes": 33061,
+  "sha256": "e1cec3fc5bef0444ac1cbd4becb547b7dfca623dfbfa24a6d7d6bc166c0af93f"
+ },
+ {
+  "key": "sfx_a40_oath_appear",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Mysterious low wordless humming choir slowly swelling in, with a trembling glass bell shimmer, dark and magical but still candy-themed and cute, not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_oath_appear__t1.mp3",
+  "bytes": 33061,
+  "sha256": "efa0cb0a41db535c153d24f5551d28d80b03b814527a793b281d8b0e479beff2"
+ },
+ {
+  "key": "sfx_a40_oath_appear",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Mysterious low wordless humming choir slowly swelling in, with a trembling glass bell shimmer, dark and magical but still candy-themed and cute, not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_oath_appear__t2.mp3",
+  "bytes": 33061,
+  "sha256": "b3947088ef4c7d060567a1c17ae257e1ccd273347868a4febfae275d8b909731"
+ },
+ {
+  "key": "sfx_a40_oath_appear",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Mysterious low wordless humming choir slowly swelling in, with a trembling glass bell shimmer, dark and magical but still candy-themed and cute, not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a40_oath_appear__t3.mp3",
+  "bytes": 33061,
+  "sha256": "d528b90d2dd50b52c10c5188bca0fef221d7a1f817838819cd6f18f9f9a964ae"
+ },
+ {
+  "key": "sfx_a40_oath_swear",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A cursed magic seal stamps down: a short breathy whisper of air, then a deep heavy soft thump, followed by a resonant purple glass ring humming and fading. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a40_oath_swear__t1.mp3",
+  "bytes": 26792,
+  "sha256": "88fdeef9969f389a234308f70e6d5c50a8a71104e09f739c2c173ac38b383aea"
+ },
+ {
+  "key": "sfx_a40_oath_swear",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A cursed magic seal stamps down: a short breathy whisper of air, then a deep heavy soft thump, followed by a resonant purple glass ring humming and fading. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a40_oath_swear__t2.mp3",
+  "bytes": 26792,
+  "sha256": "26de61210a7d45f567555f9117940ccda804ce1ca101c979a2065505c402bdb6"
+ },
+ {
+  "key": "sfx_a40_oath_swear",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A cursed magic seal stamps down: a short breathy whisper of air, then a deep heavy soft thump, followed by a resonant purple glass ring humming and fading. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a40_oath_swear__t3.mp3",
+  "bytes": 26792,
+  "sha256": "7a8a3d13a38a8311f46dbed21aa8b426656be24d91ac11884704d10ccb173c1e"
+ },
+ {
+  "key": "sfx_a40_oath_refuse",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A paper scroll rolls up and folds shut, followed by one small clear bright bell note, safe and relieved. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_oath_refuse__t1.mp3",
+  "bytes": 13835,
+  "sha256": "2ed12ebc47ed37bd8022e197e1fc425f438cf14c6cf74f930778d2a4f0183755"
+ },
+ {
+  "key": "sfx_a40_oath_refuse",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A paper scroll rolls up and folds shut, followed by one small clear bright bell note, safe and relieved. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_oath_refuse__t2.mp3",
+  "bytes": 13835,
+  "sha256": "d530fa6b3efee8378e0ff6732c8b75cf793b74aacec23a61521ea6f666597168"
+ },
+ {
+  "key": "sfx_a40_oath_refuse",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A paper scroll rolls up and folds shut, followed by one small clear bright bell note, safe and relieved. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a40_oath_refuse__t3.mp3",
+  "bytes": 13835,
+  "sha256": "0dc02def5d9ea946fa7e9cef5c43a31869b0655d760fb0a76c870bde23000ee0"
+ },
+ {
+  "key": "sfx_a40_wraith_die",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A misty fog ghost dissolves: an airy soft whooshing sigh, then glittering sugar flakes tinkling and fading away, gentle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_wraith_die__t1.mp3",
+  "bytes": 15089,
+  "sha256": "9cd64d6eb9eb2b54c24d70fa84fbcc43877598a93640b42056836d7b0c525261"
+ },
+ {
+  "key": "sfx_a40_wraith_die",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A misty fog ghost dissolves: an airy soft whooshing sigh, then glittering sugar flakes tinkling and fading away, gentle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_wraith_die__t2.mp3",
+  "bytes": 15089,
+  "sha256": "9f90b253654fd670a62aef776333dd9a2cb616c9b98e05c6a49dc28e68c0f005"
+ },
+ {
+  "key": "sfx_a40_wraith_die",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A misty fog ghost dissolves: an airy soft whooshing sigh, then glittering sugar flakes tinkling and fading away, gentle. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_wraith_die__t3.mp3",
+  "bytes": 15089,
+  "sha256": "e042f7fe24d5a5a4b19bd6cc75a1c730fc69d04888bbb61af489bf8e1bc36247"
+ },
+ {
+  "key": "sfx_a40_thief_escape",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A short cheeky cartoon giggle without words, then a soft puff of smoke pop, and a single coin rolling away. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_thief_escape__t1.mp3",
+  "bytes": 17179,
+  "sha256": "2436e1ec01e5427070e8f6a1e13a07614d01bbb3beff72ec831b033a230b1eca"
+ },
+ {
+  "key": "sfx_a40_thief_escape",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A short cheeky cartoon giggle without words, then a soft puff of smoke pop, and a single coin rolling away. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_thief_escape__t2.mp3",
+  "bytes": 17179,
+  "sha256": "d37e06b0084dd42914c110044a61f8a5195c4a9aa54fee43065f1dae04551efa"
+ },
+ {
+  "key": "sfx_a40_thief_escape",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A short cheeky cartoon giggle without words, then a soft puff of smoke pop, and a single coin rolling away. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_thief_escape__t3.mp3",
+  "bytes": 17179,
+  "sha256": "c84538375007c7eabbc0ffb2b8a28efa040017026ab999ebbeb9b3de4a33142e"
+ },
+ {
+  "key": "sfx_a40_twin_rise",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Liquid shadow ink bubbles up out of the ground with a gooey blub and stretches upward, with a low eerie hum, cartoon not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_twin_rise__t1.mp3",
+  "bytes": 20105,
+  "sha256": "43016589f33e2e4dd9479bb9508feb423f0107092b81cc82c5bb854eb8ac0aa2"
+ },
+ {
+  "key": "sfx_a40_twin_rise",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Liquid shadow ink bubbles up out of the ground with a gooey blub and stretches upward, with a low eerie hum, cartoon not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_twin_rise__t2.mp3",
+  "bytes": 20105,
+  "sha256": "17146bb3960630d492aa077a2d2b4b164f7f481b80404a03ce14fad26d4bdd4b"
+ },
+ {
+  "key": "sfx_a40_twin_rise",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Liquid shadow ink bubbles up out of the ground with a gooey blub and stretches upward, with a low eerie hum, cartoon not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a40_twin_rise__t3.mp3",
+  "bytes": 20105,
+  "sha256": "190d4b474e1245af5a9c4f18dca28c413379d0b485a22c5e7167ef430dc6922a"
+ },
+ {
+  "key": "sfx_a40_twin_die",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Shadow ink melts into a puddle with a soft gentle sizzle and evaporates away, quiet. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_twin_die__t1.mp3",
+  "bytes": 15089,
+  "sha256": "7229e7e8c1199bac357d2a66e98ae250e71654214621c8addb9fb4c1e78e5fca"
+ },
+ {
+  "key": "sfx_a40_twin_die",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Shadow ink melts into a puddle with a soft gentle sizzle and evaporates away, quiet. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_twin_die__t2.mp3",
+  "bytes": 15089,
+  "sha256": "532b62edf6a1e5ea169a4cfb3fe1aa6b7794d5f0d099f1d48da1546f26861d9d"
+ },
+ {
+  "key": "sfx_a40_twin_die",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Shadow ink melts into a puddle with a soft gentle sizzle and evaporates away, quiet. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a40_twin_die__t3.mp3",
+  "bytes": 15089,
+  "sha256": "885d04af967ce89b241264b69f3cf8eaed19670cc7360ee2de77626fd44de461"
+ },
+ {
+  "key": "ruby_greed_first",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Ooh, a Greed card! Tougher foes… but way better loot. Your call, Seedbearer!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "p18JQxYQHl0J9hizw2we",
+   "character-cost": "17"
+  },
+  "file": "originals/ruby_greed_first__t1.mp3",
+  "bytes": 118743,
+  "sha256": "5c9b60cb365a1bb477551d4eaa0e2b6b169904227f69b3fe82094e2d5c35adc6",
+  "stt": "Ooh, a greed card. Tougher foes, but way better loot. Your call, seed bearer.",
+  "sttWordMatch": 0.923,
+  "selected": true
+ },
+ {
+  "key": "ruby_greed_first",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Ooh, a Greed card! Tougher foes… but way better loot. Your call, Seedbearer!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "GHNTl5vr2oQHXqixGdMA",
+   "character-cost": "17"
+  },
+  "file": "originals/ruby_greed_first__t2.mp3",
+  "bytes": 117489,
+  "sha256": "e45d93c350c430f10576dd4eac5a31afdadb3ebb8fb197369e10e4a90e559bf5",
+  "stt": "Ooh, a greed card. Tougher foes, but way better loot. Your call, seed bearer.",
+  "sttWordMatch": 0.923,
+  "selected": false
+ },
+ {
+  "key": "ruby_greed_first",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Ooh, a Greed card! Tougher foes… but way better loot. Your call, Seedbearer!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "M7RxY6ueyflI9zSIv8JE",
+   "character-cost": "17"
+  },
+  "file": "originals/ruby_greed_first__t3.mp3",
+  "bytes": 117489,
+  "sha256": "572edf1b07a90e7ee0cef15d0ade010052a12fc9bc3c7f8878d5744c2fab7091",
+  "stt": "Ooh, a greed card. Tougher foes, but way better loot. Your call, seed bearer.",
+  "sttWordMatch": 0.923,
+  "selected": false
+ },
+ {
+  "key": "ruby_oath_first",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "A Cursed Oath… huge power, but it bites back all stage. Choose carefully — or just say no!",
+   "model_id": "eleven_v4"
+  },
+  "response": {
+   "request-id": "GDrvED5miVjoSfcsP1kl",
+   "character-cost": "20"
+  },
+  "file": "originals/ruby_oath_first__t1.mp3",
+  "bytes": 131700,
+  "sha256": "df0a5d24c99579b84e32a838fc4ea4a7179f352ad1d6f8a9e9b786d06e1e7931",
+  "stt": "A cursed oath, huge power, but it bites back all stage. Choose carefully or just say no.",
+  "sttWordMatch": 1.0,
+  "selected": true
+ }
+]

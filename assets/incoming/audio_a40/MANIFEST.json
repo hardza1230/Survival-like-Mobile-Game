@@ -1,0 +1,370 @@
+[
+ {
+  "key": "sfx_a40_greed_offer",
+  "file": "assets/audio/sfx/a40/sfx_a40_greed_offer.mp3",
+  "role": "sfx",
+  "selectedTake": 3,
+  "durationMs": 800,
+  "bytes": 6940,
+  "sha256": "349ecee43d7c33d9aeefa81df91d1122c980bc016de1e4ae462ec57a38b170a0",
+  "lufs": -18.7,
+  "peakDbtp": -1.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_greed_offer__t1.mp3",
+    "durationMs": 787,
+    "lufs": -20.6,
+    "truePeakDbtp": -1.2
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_greed_offer__t2.mp3",
+    "durationMs": 800,
+    "lufs": -20.9,
+    "truePeakDbtp": -1.4
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_greed_offer__t3.mp3",
+    "durationMs": 800,
+    "lufs": -18.7,
+    "truePeakDbtp": -1.4
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_greed_take",
+  "file": "assets/audio/sfx/a40/sfx_a40_greed_take.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1280,
+  "bytes": 10701,
+  "sha256": "b7d50695cb98162219bfca1308f098d6cba738d080ca2bb5981198183c6113cf",
+  "lufs": -19.2,
+  "peakDbtp": -1.1,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_greed_take__t1.mp3",
+    "durationMs": 1280,
+    "lufs": -20.0,
+    "truePeakDbtp": -2.8
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_greed_take__t2.mp3",
+    "durationMs": 1280,
+    "lufs": -19.2,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_greed_take__t3.mp3",
+    "durationMs": 1280,
+    "lufs": -20.1,
+    "truePeakDbtp": -1.2
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_greed_payout",
+  "file": "assets/audio/sfx/a40/sfx_a40_greed_payout.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 2000,
+  "bytes": 16553,
+  "sha256": "1486a87d3f8a28210add05afbc9589de3619f8abee53c404100df4be7b6816c1",
+  "lufs": -16.1,
+  "peakDbtp": -1.1,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_greed_payout__t1.mp3",
+    "durationMs": 2000,
+    "lufs": -18.6,
+    "truePeakDbtp": -1.6
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_greed_payout__t2.mp3",
+    "durationMs": 2000,
+    "lufs": -16.1,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_greed_payout__t3.mp3",
+    "durationMs": 2000,
+    "lufs": -17.6,
+    "truePeakDbtp": -1.0
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_oath_appear",
+  "file": "assets/audio/sfx/a40/sfx_a40_oath_appear.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 2000,
+  "bytes": 16553,
+  "sha256": "e219cc88ff5af12f7c8494d12eef9bd6b3bf567908ad605ea2201f660b5e0b12",
+  "lufs": -16.1,
+  "peakDbtp": -3.9,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_oath_appear__t1.mp3",
+    "durationMs": 2000,
+    "lufs": -16.1,
+    "truePeakDbtp": -3.9
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_oath_appear__t2.mp3",
+    "durationMs": 2000,
+    "lufs": -15.7,
+    "truePeakDbtp": -3.9
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_oath_appear__t3.mp3",
+    "durationMs": 2000,
+    "lufs": -16.3,
+    "truePeakDbtp": -2.5
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_oath_swear",
+  "file": "assets/audio/sfx/a40/sfx_a40_oath_swear.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1600,
+  "bytes": 13418,
+  "sha256": "4d5f43b01effd800465876f109803418a375e4b24176d91bc2269846bed95182",
+  "lufs": -16.4,
+  "peakDbtp": -1.5,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_oath_swear__t1.mp3",
+    "durationMs": 1600,
+    "lufs": -21.0,
+    "truePeakDbtp": -1.2
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_oath_swear__t2.mp3",
+    "durationMs": 1600,
+    "lufs": -16.4,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_oath_swear__t3.mp3",
+    "durationMs": 1600,
+    "lufs": -17.0,
+    "truePeakDbtp": -1.6
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_oath_refuse",
+  "file": "assets/audio/sfx/a40/sfx_a40_oath_refuse.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 800,
+  "bytes": 6940,
+  "sha256": "1ead6def09094776b5c23787535f245903a5dd7af38872dfbf4508c3016fb86a",
+  "lufs": -19.3,
+  "peakDbtp": -1.3,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_oath_refuse__t1.mp3",
+    "durationMs": 800,
+    "lufs": -19.3,
+    "truePeakDbtp": -1.3
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_oath_refuse__t2.mp3",
+    "durationMs": 800,
+    "lufs": -20.7,
+    "truePeakDbtp": -1.9
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_oath_refuse__t3.mp3",
+    "durationMs": 800,
+    "lufs": -19.5,
+    "truePeakDbtp": -1.0
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_wraith_die",
+  "file": "assets/audio/sfx/a40/sfx_a40_wraith_die.mp3",
+  "role": "sfx",
+  "selectedTake": 3,
+  "durationMs": 873,
+  "bytes": 7567,
+  "sha256": "66e2596f5be804d747d01e4a05dc11cb0313782515bfa1c73c35278400db2068",
+  "lufs": -16.1,
+  "peakDbtp": -2.3,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_wraith_die__t1.mp3",
+    "durationMs": 880,
+    "lufs": -19.6,
+    "truePeakDbtp": -1.2
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_wraith_die__t2.mp3",
+    "durationMs": 880,
+    "lufs": -16.9,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_wraith_die__t3.mp3",
+    "durationMs": 873,
+    "lufs": -16.1,
+    "truePeakDbtp": -2.3
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_thief_escape",
+  "file": "assets/audio/sfx/a40/sfx_a40_thief_escape.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1000,
+  "bytes": 8612,
+  "sha256": "3cda550be67bd5c4e93f67b1121684104aba7c5fdedabe14b4fd6e7bbf0176ef",
+  "lufs": -16.8,
+  "peakDbtp": -1.1,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_thief_escape__t1.mp3",
+    "durationMs": 1000,
+    "lufs": -16.8,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_thief_escape__t2.mp3",
+    "durationMs": 1000,
+    "lufs": -17.8,
+    "truePeakDbtp": -1.3
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_thief_escape__t3.mp3",
+    "durationMs": 1000,
+    "lufs": -19.4,
+    "truePeakDbtp": -1.5
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_twin_rise",
+  "file": "assets/audio/sfx/a40/sfx_a40_twin_rise.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1200,
+  "bytes": 10075,
+  "sha256": "138c8b89ec0304b92826a23c3002c2b1151179b517078e30c5646c937796cbb1",
+  "lufs": -18.0,
+  "peakDbtp": -1.2,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_twin_rise__t1.mp3",
+    "durationMs": 1200,
+    "lufs": -19.4,
+    "truePeakDbtp": -1.3
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_twin_rise__t2.mp3",
+    "durationMs": 1200,
+    "lufs": -18.0,
+    "truePeakDbtp": -1.2
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_twin_rise__t3.mp3",
+    "durationMs": 1200,
+    "lufs": -19.8,
+    "truePeakDbtp": -1.3
+   }
+  ]
+ },
+ {
+  "key": "sfx_a40_twin_die",
+  "file": "assets/audio/sfx/a40/sfx_a40_twin_die.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 880,
+  "bytes": 7567,
+  "sha256": "d7553a4f1d9b08408f6d870ec4fc71652306f498c2a68e3211727ec4b6760c11",
+  "lufs": -20.8,
+  "peakDbtp": -1.5,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a40_twin_die__t1.mp3",
+    "durationMs": 880,
+    "lufs": -23.1,
+    "truePeakDbtp": -1.2
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a40_twin_die__t2.mp3",
+    "durationMs": 880,
+    "lufs": -20.8,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a40_twin_die__t3.mp3",
+    "durationMs": 880,
+    "lufs": -21.3,
+    "truePeakDbtp": -1.3
+   }
+  ]
+ },
+ {
+  "key": "ruby_greed_first",
+  "file": "assets/audio/acting/vo_ruby_react_greed_first.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Ooh, a Greed card! Tougher foes… but way better loot. Your call, Seedbearer!",
+  "sttWordMatch": 0.923,
+  "durationMs": 7091,
+  "bytes": 28845,
+  "sha256": "0dc883aa882f98cff5019e72372ec03a02f74d3953e2da418356b1133772eb82",
+  "lufs": -21.5,
+  "peakDbtp": -4.9
+ },
+ {
+  "key": "ruby_oath_first",
+  "file": "assets/audio/acting/vo_ruby_react_oath_first.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "A Cursed Oath… huge power, but it bites back all stage. Choose carefully — or just say no!",
+  "sttWordMatch": 1.0,
+  "durationMs": 7842,
+  "bytes": 31821,
+  "sha256": "c51a1e1af9fccbcf921fe8b38729d73508ac3a3b0a92c351352ed97f534f972f",
+  "lufs": -21.5,
+  "peakDbtp": -3.9
+ }
+]

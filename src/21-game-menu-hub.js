@@ -1570,7 +1570,7 @@
   thiefOk(){ return typeof Events!=='undefined'&&Events.is('invasion')&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!this._inTutorial&&this.mode!=='boss'&&!(this.boss&&this.boss.active); }
   tickThief(dt){ const e=this._thief;
     if(e){ if(!e.active||!e._thief){ if(e)e._thief=false; this._thief=null; return; } e._thiefLife-=dt; e._huntFlee=this.dist(this.player.x,this.player.y,e.x,e.y)<300; if(e.tintColor!==GOLD_TINT){ e.tintColor=GOLD_TINT; e.setTint?.(GOLD_TINT); }
-      if(e._thiefLife<=0){ e._thief=false; e._huntFlee=false; e._fleeing=true; this._thief=null; this.showBanner('💨 The Golden Thief escaped','Catch it faster next stage',1400);
+      if(e._thiefLife<=0){ e._thief=false; e._huntFlee=false; e._fleeing=true; this._thief=null; this.showBanner('💨 The Golden Thief escaped','Catch it faster next stage',1400); if(typeof Sfx!=='undefined')Sfx.a40?.('thief_escape',.5,1);   /* v8.3.170 A40 */
         const ov=e._artOv; if(ov?.active&&this.realTex?.('sp114_gold_thief_escape')){ ov._deathTried=true; this.artFx?.('sp114_gold_thief_escape',e.x,e.y,ov._px)?.setFlipX?.(!!ov.flipX); e._artOv=null; ov.destroy(); e._fleeing=false; e.setAlpha(1); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; return; }   /* v8.3.168 ใบ 114 ท่าหนี (ไม่เล่นท่าตาย) */
         this.tweens.add({targets:e,alpha:0,duration:1200,onComplete:()=>{ if(e.active&&e._fleeing){ e._fleeing=false; e.setAlpha(1); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } }}); }
       return; }

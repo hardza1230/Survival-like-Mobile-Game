@@ -7,7 +7,7 @@
 - **ใบ 113 · 114 · 115 · 116 ผูกแล้ว v8.3.168 · ใบ 117 ผูกแล้ว v8.3.169** · รอ QA มือถือ (55 ไฟล์ · branch asset-delivery/orders114-116-113-115)
 
 ## ค้างอยู่ตอนนี้ (ทำตามลำดับ)
-1. **เสียง A40** (`audio_orders/A40_GREED_OATH_SPECIAL_FOES.md`) · SFX 10 + Ruby 2 · ส่งที่ `assets/incoming/audio_a40/`
+(ไม่มีงานค้าง · A40 ผูกแล้ว v8.3.170)
 
 ผลตรวจมอนพิเศษทุกตัว (ตัวไหนมี/ไม่มีแผ่นท่า): `docs/SPECIAL_MONSTER_AUDIT.md`
 

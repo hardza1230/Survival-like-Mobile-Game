@@ -1,0 +1,55 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; only trim, constant gain and fades. Loudness/true peak measured on the encoded MP3 with ffmpeg ebur128. Ruby lines checked with scribe_v1 speech-to-text.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "sfx_a40_greed_offer",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_greed_take",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_greed_payout",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_oath_appear",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_oath_swear",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_oath_refuse",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_wraith_die",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_thief_escape",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_twin_rise",
+   "passed": true
+  },
+  {
+   "key": "sfx_a40_twin_die",
+   "passed": true
+  },
+  {
+   "key": "ruby_greed_first",
+   "passed": true
+  },
+  {
+   "key": "ruby_oath_first",
+   "passed": true
+  }
+ ]
+}

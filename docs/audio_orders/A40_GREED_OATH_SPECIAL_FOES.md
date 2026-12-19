@@ -1,6 +1,6 @@
 # A40 — การ์ดโลภ · สัญญาต้องสาป · มอนพิเศษใหม่ · ใบสั่งเสียง
 
-สถานะ: 🟡 รอเสียง · เขียน 15 ธ.ค. 2026 (เกม v8.3.162) · ตอนนี้การ์ดโลภ/สัญญาต้องสาป **เงียบทั้งหมด** · Fog Wraith และ Golden Thief มีเสียงตอนโผล่/โดนจับ (A32) แต่ไม่มีเสียงตาย/หนี
+สถานะ: 🟢 ผูกแล้ว v8.3.170 (ElevenLabs · รอ QA มือถือ) · เขียน 15 ธ.ค. 2026 (เกม v8.3.162) · ตอนนี้การ์ดโลภ/สัญญาต้องสาป **เงียบทั้งหมด** · Fog Wraith และ Golden Thief มีเสียงตอนโผล่/โดนจับ (A32) แต่ไม่มีเสียงตาย/หนี
 เครื่องมือ (ElevenLabs หรือไฟล์ที่เจ้าของส่งมาเอง ตามกฎ 15 ธ.ค.):
 - **SFX:** `eleven_text_to_sound_v2` · 3 take ต่อคีย์ (prompt_influence 0.45/0.6/0.75)
 - **เสียง Ruby:** `eleven_v4` · เสียง Ruby เดิม `GVG9R2Ywg9D3iQVsW8Z6` · ห้ามเร่งความเร็ว
@@ -44,4 +44,8 @@
 - เทส `tests/a40-audio.test.cjs` (คีย์ · ไฟล์ · จุดผูก)
 
 ## ส่งมอบ
-(ฝั่งเสียงเติมตอนส่ง)
+- 19 ธ.ค. 2026 · สร้างด้วย ElevenLabs (`scripts/generate-audio-a40.py`) · ต้นฉบับ 30 take SFX + Ruby 2 อยู่ `assets/incoming/audio_a40/originals/` (`PROMPTS.json`)
+- แพ็ก `scripts/pack-audio-a40.py` (เลือก take ที่ใกล้ −16 LUFS สุด · เปลี่ยนได้ด้วย `key=take`) → `assets/audio/sfx/a40/sfx_a40_<k>.mp3` 64k โมโน · Ruby → `assets/audio/acting/vo_ruby_react_{greed_first,oath_first}.mp3` 32k โมโน 24 kHz · รวม 12 ไฟล์ 161 KB
+- เบากว่าเป้าเพราะชนเพดาน peak: greed_take −19.2 · oath_refuse −19.3 · twin_die −20.8 LUFS
+- Ruby ตรวจด้วย STT: greed 0.92 (STT ได้ยิน "Seedbearer" เป็น "seed bearer") · oath 1.0
+- ผูก: `Sfx.a40(name)` · Ruby ผ่าน `rubyFirstVo(ev)` (ธง `Save.data.rubySeen['vo_'+ev]` ครั้งเดียวต่อเซฟ) · Twin ตายผ่าน `sigOnKill` · payout ใน sugar ตอนล้มบอส
