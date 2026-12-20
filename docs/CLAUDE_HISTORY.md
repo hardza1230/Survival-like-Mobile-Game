@@ -6010,3 +6010,12 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - Order 115: Greed and Oath cards use `iconKey` art; HUD "Greed ×N" gets a small icon; taking Greed plays `gr115_fx_greed_take`; an Oath plays the seal and keeps an aura on the player until the run ends (`oathAura` / `oathAuraClear`). Greed icons load with stages from C1-2; Oath art once the Oath is unlocked.
 - Not done yet (code-only items in order 113): Hunt tutorial hunter art and the rest of the Abyss Brute poses.
 - Docs: order 117 (situation card faces, 50 cells) written earlier today. Test: `tests/art-113-116.test.cjs`.
+
+# Delivery: v8.3.169 — Situation cards get their own faces (art order 117)
+
+- Delivery `asset-delivery/sitcards117` merged: 3 sheets, 50 cells (46 `SIT_POOL` situations + 4 `SITU_SPECIAL`), MANIFEST sha/bytes match. `scripts/pack-sitcards117.py` cuts cells 256 → 192 (≤2× the ~115 px enlarged card) · 531 KB WebP · 7.0 MiB decoded. Stage-lazy (`sc117_` → stage), never boot.
+- `SIT_CARD_ART` / `sitCardArt(id)` (src/11) map each card id to [sheet, cell] in MANIFEST `cells` order.
+- Pre-stage deal (`c1PreviewDeal` labels → `missionDealShow` face): the card face shows the art at the size of the old mission faces; no art = the old emoji.
+- `sitCardPrep` loads only the sheets the deal uses and waits for them (max `SIT_CARD_WAIT_MS` 1.5 s, then the emoji shows); sheets are pinned during the deal and freed after it (`sitCardFree`) since nothing in combat uses them.
+- Mission Atlas: card rows and the card detail show the art (`maCardInfo().art`; `maArtLoad` also loads `sc117_` sheets).
+- Test: `tests/sitcards117-art.test.cjs` (every card id has a cell, MANIFEST order, hooks, fallback, load-once).

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.171',date:'2026-12-20',title:'Side missions spread across the whole stage',items:['Side missions are spread out over the stage instead of all at the start']},
   {v:'8.3.170',date:'2026-12-19',title:'Greed, Oath and special foe sounds (audio A40)',items:['10 new ElevenLabs SFX for Greed cards, Cursed Oaths, Fog Wraith, Golden Thief and Shadow Twins','Ruby speaks the first time you see a Greed card and a Cursed Oath']},
   {v:'8.3.169',date:'2026-12-19',title:'Situation cards get their own faces (art order 117)',items:['Every situation card has its own picture on the pre-stage deal and in the Mission Atlas']},
   {v:'8.3.168',date:'2026-12-18',title:'Art orders 113–116: special monsters, death poses, Greed and Oath art',items:['Special monsters have their own art (Fog Wraith, Golden Thief, Shadow Twin)','Situation foes have their own art (Commander, Juggernaut, Splitter, Mine Layer, Shield Bearer, Wisp Raider, Crack Crawler)','Mission foes play a death animation','Greed and Oath cards have icons and effects']},
