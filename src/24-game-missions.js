@@ -1088,7 +1088,8 @@
     for(let i=0;i<n;i++){ const a=i/n*TAU+Math.random()*.3,e=this.sigSpawnAt(S.x+Math.cos(a)*(S.R+70),S.y+Math.sin(a)*(S.R+70),elite&&i===0); if(e){ e._gpFoe=true; e._gpNoRec=true; e.setTint?.(0xffc078); e.tintColor=0xffc078; S.foes.push(e); } }
     S.maxFlavor+=n+(elite?3:0); this.gpDark(S,true); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.floatText?.(S.x,S.y-120,'🍲 Course '+S.round+'! Feed the pot',0xffe08a); if(typeof Sfx!=='undefined')(this.a12?.('lg_pot_ritual',.5,.5)||Sfx.bossWarn?.()); this.gpCard(S); }
   /* v8.3.107 วงอยู่กับที่ · ผู้เล่นออกนอกวงไม่ได้ (ดันกลับขอบใน) */
-  gpClamp(p,S){ const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy),m=S.R-18; if(d<=m||d<1)return; const k=m/d; p.x=S.x+dx*k; p.y=S.y+dy*k; p.body?.reset?.(p.x,p.y); }
+  /* v8.3.172 บั๊กเจ้าของ 21 ธ.ค. "ติดขอบขยับไม่ได้": เดิม body.reset ทำความเร็วเป็น 0 และปัดทศนิยมทำให้ยังนับว่าอยู่นอกวงทุกเฟรม → ค้าง · ตอนนี้ดันเข้าวงนิดหนึ่งและเก็บความเร็วเดินเข้า/เลียบขอบไว้ (ตัดเฉพาะส่วนที่พุ่งออก) */
+  gpClamp(p,S){ const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy),m=S.R-18; if(d<=m||d<1)return; const k=(m-1)/d,nx=dx/d,ny=dy/d,v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0,vn=vx*nx+vy*ny,ox=vn>0?vx-vn*nx:vx,oy=vn>0?vy-vn*ny:vy; p.x=S.x+dx*k; p.y=S.y+dy*k; if(p.body?.reset){ p.body.reset(p.x,p.y); p.setVelocity?.(ox,oy); } }
   /* v8.3.130 Fun Audit: นอกวงช่วง leftovers = 🍲 ลด GP_LEFT_LEAK ต่อวินาที (ไม่ต่ำกว่า 0) · กลับเข้าวง = หยุดลด */
   gpLeak(dt,S){ if(this.sigNear(S.x,S.y,S.R)){ S.leak=0; return false; } S.leak=(S.leak||0)+dt; if(S.leak<1)return false; S.leak-=1; const n=typeof GP_LEFT_LEAK==='number'?GP_LEFT_LEAK:1; if(S.flavor>0){ S.flavor=Math.max(0,S.flavor-n); this.floatText?.(S.x,S.y-60,'-'+n+' 🍲 · get back in!',0xff9b9b); this.gpCard(S); } return true; }
   /* v8.3.107 คอร์สสุดท้าย "ของเหลือคุณยาย": ปลุก Elite/Miniboss ที่ฆ่าไปแล้วในด่านนี้ (สูงสุด 3) · Elite 6 🍲 · Miniboss 10 🍲 · ไม่มีที่ฆ่าไว้ = ข้าม */

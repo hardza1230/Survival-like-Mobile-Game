@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.171';
+const GAME_VERSION = '8.3.172';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -364,6 +364,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.172',date:'2026-12-21',title:'Fix getting stuck at the Grandma’s Pot ring edge',items:['You no longer get stuck on the edge of Grandma’s Pot ring']},
   {v:'8.3.171',date:'2026-12-20',title:'Side missions spread across the whole stage',items:['Side missions are spread out over the stage instead of all at the start']},
   {v:'8.3.170',date:'2026-12-19',title:'Greed, Oath and special foe sounds (audio A40)',items:['10 new ElevenLabs SFX for Greed cards, Cursed Oaths, Fog Wraith, Golden Thief and Shadow Twins','Ruby speaks the first time you see a Greed card and a Cursed Oath']},
   {v:'8.3.169',date:'2026-12-19',title:'Situation cards get their own faces (art order 117)',items:['Every situation card has its own picture on the pre-stage deal and in the Mission Atlas']},
@@ -20945,7 +20946,8 @@ class Game extends Phaser.Scene {
     for(let i=0;i<n;i++){ const a=i/n*TAU+Math.random()*.3,e=this.sigSpawnAt(S.x+Math.cos(a)*(S.R+70),S.y+Math.sin(a)*(S.R+70),elite&&i===0); if(e){ e._gpFoe=true; e._gpNoRec=true; e.setTint?.(0xffc078); e.tintColor=0xffc078; S.foes.push(e); } }
     S.maxFlavor+=n+(elite?3:0); this.gpDark(S,true); this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.floatText?.(S.x,S.y-120,'🍲 Course '+S.round+'! Feed the pot',0xffe08a); if(typeof Sfx!=='undefined')(this.a12?.('lg_pot_ritual',.5,.5)||Sfx.bossWarn?.()); this.gpCard(S); }
   /* v8.3.107 วงอยู่กับที่ · ผู้เล่นออกนอกวงไม่ได้ (ดันกลับขอบใน) */
-  gpClamp(p,S){ const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy),m=S.R-18; if(d<=m||d<1)return; const k=m/d; p.x=S.x+dx*k; p.y=S.y+dy*k; p.body?.reset?.(p.x,p.y); }
+  /* v8.3.172 บั๊กเจ้าของ 21 ธ.ค. "ติดขอบขยับไม่ได้": เดิม body.reset ทำความเร็วเป็น 0 และปัดทศนิยมทำให้ยังนับว่าอยู่นอกวงทุกเฟรม → ค้าง · ตอนนี้ดันเข้าวงนิดหนึ่งและเก็บความเร็วเดินเข้า/เลียบขอบไว้ (ตัดเฉพาะส่วนที่พุ่งออก) */
+  gpClamp(p,S){ const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy),m=S.R-18; if(d<=m||d<1)return; const k=(m-1)/d,nx=dx/d,ny=dy/d,v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0,vn=vx*nx+vy*ny,ox=vn>0?vx-vn*nx:vx,oy=vn>0?vy-vn*ny:vy; p.x=S.x+dx*k; p.y=S.y+dy*k; if(p.body?.reset){ p.body.reset(p.x,p.y); p.setVelocity?.(ox,oy); } }
   /* v8.3.130 Fun Audit: นอกวงช่วง leftovers = 🍲 ลด GP_LEFT_LEAK ต่อวินาที (ไม่ต่ำกว่า 0) · กลับเข้าวง = หยุดลด */
   gpLeak(dt,S){ if(this.sigNear(S.x,S.y,S.R)){ S.leak=0; return false; } S.leak=(S.leak||0)+dt; if(S.leak<1)return false; S.leak-=1; const n=typeof GP_LEFT_LEAK==='number'?GP_LEFT_LEAK:1; if(S.flavor>0){ S.flavor=Math.max(0,S.flavor-n); this.floatText?.(S.x,S.y-60,'-'+n+' 🍲 · get back in!',0xff9b9b); this.gpCard(S); } return true; }
   /* v8.3.107 คอร์สสุดท้าย "ของเหลือคุณยาย": ปลุก Elite/Miniboss ที่ฆ่าไปแล้วในด่านนี้ (สูงสุด 3) · Elite 6 🍲 · Miniboss 10 🍲 · ไม่มีที่ฆ่าไว้ = ข้าม */

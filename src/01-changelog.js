@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.172',date:'2026-12-21',title:'Fix getting stuck at the Grandma’s Pot ring edge',items:['You no longer get stuck on the edge of Grandma’s Pot ring']},
   {v:'8.3.171',date:'2026-12-20',title:'Side missions spread across the whole stage',items:['Side missions are spread out over the stage instead of all at the start']},
   {v:'8.3.170',date:'2026-12-19',title:'Greed, Oath and special foe sounds (audio A40)',items:['10 new ElevenLabs SFX for Greed cards, Cursed Oaths, Fog Wraith, Golden Thief and Shadow Twins','Ruby speaks the first time you see a Greed card and a Cursed Oath']},
   {v:'8.3.169',date:'2026-12-19',title:'Situation cards get their own faces (art order 117)',items:['Every situation card has its own picture on the pre-stage deal and in the Mission Atlas']},

@@ -6,7 +6,7 @@ const CFG='const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_
 assert(s.includes('const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},')&&s.includes('const GP_FOLLOW=false,'),'config');
 const K=vm.runInNewContext(CFG+'const TAU=Math.PI*2;class K{'+['gpClamp','gpLeftovers','gpReroll','gpMenu','gpOnKill','sideMissionPaused','killEnemy'].map(method).join('\n')+'};K',{Math,Save:{data:{}}});
 // clamp: player pushed back inside the ring
-{ const k=new K(),p={x:1000,y:0,body:{reset(x,y){p.rx=x;}}},S={x:0,y:0,R:300}; k.gpClamp(p,S); assert.equal(Math.round(p.x),282,'kept inside'); assert.equal(Math.round(p.rx),282,'body reset');
+{ const k=new K(),p={x:1000,y:0,body:{reset(x,y){p.rx=x;}}},S={x:0,y:0,R:300}; k.gpClamp(p,S); assert.equal(Math.round(p.x),281,'kept inside (1 px in · v8.3.172)'); assert.equal(Math.round(p.rx),281,'body reset');
   const q={x:100,y:50}; k.gpClamp(q,S); assert.equal(q.x,100,'inside untouched'); }
 // leftovers: none killed -> skipped; else revive last 3 with tags
 { const k=Object.assign(new K(),{_gpKilled:[],gpCard(){},gpDark(){},floatText(){}}); const S={x:0,y:0,R:300,maxFlavor:0}; assert.equal(k.gpLeftovers({},S),false,'skip when none'); assert(S.leftDone);
