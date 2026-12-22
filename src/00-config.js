@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.174';
+const GAME_VERSION = '8.3.175';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -134,8 +134,8 @@ const C1_COMBAT_PATTERNS={
 const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ้าของ: ทุกเวฟไม่เกิน 30 วิ · v8.3.106 เจ้าของ 6 ธ.ค.: ด่านจบเร็วไป → เวฟละ 60 วิ (เวฟแรก 48)
 /* v8.3.106 เจ้าของ: ภารกิจรองไม่ต้องเดินไปเหยียบ → เริ่มเองรอบตัวผู้เล่น (ว่าง 4 วิ · เวฟเหลือ ≥ 25 วิ) · เตาโกเลมยังเดินไปเปิดเหมือนเดิม */
 const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;   // v8.3.123 FTUE เจ้าของ: ภารกิจรองแรกของด่านเริ่มเองได้หลังวินาทีที่ 20 (เดิม ~5 วิ ชนกับแบนเนอร์เปิดด่าน)
-const SIDE_SPREAD=true;   // v8.3.171 เจ้าของ 20 ธ.ค.: เกลี่ยภารกิจรองเท่า ๆ กันทั้งด่าน (5 เวฟ = 2,4,5 · 6 = 2,5,6 · 7 = 2,5,7 · 1-1 สองใบ = 2,5)
-function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let w=1;w<(st.waves||5);w++)if(w!==st.miniAt)L.push(w); if(!L.length)return null; if(n===1)return [L[0]]; const o=[]; for(let k=0;k<n;k++)o.push(L[Math.min(L.length-1,Math.round(k*(L.length-1)/(n-1)))]); return o; }
+const SIDE_SPREAD=true;   // v8.3.171 เจ้าของ 20 ธ.ค.: เกลี่ยภารกิจรองเท่า ๆ กันทั้งด่าน (5 เวฟ = 2,4,5 · 6 = 2,4,6 (v8.3.175 เดิม 2,5,6) · 7 = 2,5,7 · 1-1 สองใบ = 2,5)
+function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let w=1;w<(st.waves||5);w++)if(w!==st.miniAt)L.push(w); if(!L.length)return null; if(n===1)return [L[0]]; const o=[]; for(let k=0;k<n;k++)o.push(L[Math.min(L.length-1,Math.floor(k*(L.length-1)/(n-1)))]); return o; }
 /* v8.3.106 เจ้าของ: Ritual (Grandma’s Pot) วงตามผู้เล่น · คอร์สละไม่เกิน 20 วิ · โต๊ะคุณยายเป็น popup แตะซื้อ (หยุดเกม) */
 const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;
 /* v8.3.107 เจ้าของ: วง Ritual กว้าง 300 อยู่กับที่ ออกนอกวงไม่ได้ · Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) · คอร์สสุดท้าย "ของเหลือคุณยาย" ปลุก Elite/Miniboss ที่ฆ่าในด่านนี้ สูงสุด 3 ตัว (6/10 🍲) · เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ */
