@@ -6027,3 +6027,10 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - Hooks (`Sfx.a40(name)`, missing file = silent): greed_offer in `greedSlot` · greed_take in `greedTake` · greed_payout on boss kill when `_greed.n>0` · oath_appear in `oathCheck` · oath_swear in `oathTake` · oath_refuse on the refuse card · wraith_die in `fogWraithKill` · thief_escape when the Golden Thief escapes · twin_rise once per `bossTwistShadows` · twin_die in `sigOnKill` for Shadow Twins.
 - Ruby: `rubyFirstVo(ev)` plays `vo_ruby_react_greed_first` / `_oath_first` once per save (`Save.data.rubySeen`), marked seen only if it actually played.
 - Test `tests/a40-audio.test.cjs`; voice catalog count 601 → 603.
+
+# Delivery: v8.3.171 — Side missions spread across the whole stage
+
+- Owner 20 Dec: side missions no longer bunch up at the start. Before, the 3 auto-started missions ran in waves 1, 2 and 4 back to back and the rest of the stage had none.
+- `SIDE_SPREAD` + `sideSpreadWaves(st,n)` (src/00) spread them evenly over the combat waves, skipping wave 1 and the miniboss wave: 5 waves → 2, 4, 5 · 6 waves → 2, 5, 6 · 7 waves → 2, 5, 7 · C1-1 (2 missions) → 2, 5.
+- `sidePlanWave(d)` (src/24) gates the SIDE_AUTO start: the next mission waits for its planned wave (or later if it was blocked). Known issue (22 Dec test): if a long mission runs into the last planned wave, the next one can be skipped for that stage. Start timing inside the wave is unchanged (4 s delay, ≥25 s left). Delve (empty deck) is unchanged.
+- Test `tests/side-spread.test.cjs`.

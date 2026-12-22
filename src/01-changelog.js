@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.173',date:'2026-12-22',title:'Stronger early Mint, Strawberry and Taro, lighter Sesame',items:['Mint, Strawberry and Taro hit harder at the start of a stage. The boost fades out by level 10.','Sesame’s basic attack is lighter, closer to the other heroes.']},
   {v:'8.3.172',date:'2026-12-21',title:'Fix getting stuck at the Grandma’s Pot ring edge',items:['You no longer get stuck on the edge of Grandma’s Pot ring']},
   {v:'8.3.171',date:'2026-12-20',title:'Side missions spread across the whole stage',items:['Side missions are spread out over the stage instead of all at the start']},
   {v:'8.3.170',date:'2026-12-19',title:'Greed, Oath and special foe sounds (audio A40)',items:['10 new ElevenLabs SFX for Greed cards, Cursed Oaths, Fog Wraith, Golden Thief and Shadow Twins','Ruby speaks the first time you see a Greed card and a Cursed Oath']},
