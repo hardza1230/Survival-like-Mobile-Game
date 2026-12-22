@@ -33,6 +33,10 @@ t._shockAura=null;s.tickStatusArt();assert.equal(p.loopKey,'st_shock','1–4 sta
 // caps: ≤24 loops, ≤40 tracked, vfx off clears
 enemies=Array.from({length:60},()=>E({_burnT:3}));s.tickStatusArt();const live=[...s._statusArt.values()];assert.equal(live.length,40);assert.equal(live.filter(q=>q.loop).length,24);
 Save.data.settings.vfx=0;s.tickStatusArt();assert.equal(s._statusArt.size,0);assert(objs.filter(o=>o.key&&o.key.startsWith('st_')).every(o=>!o.active),'all status art destroyed');Save.data.settings.vfx=2;
+// v8.3.180 owner: a gear mark (Hunter’s Mark hops to every new target) is silent; other statuses still ring once per frame
+{ const rang=[];ctx.Sfx={orderCue:k=>rang.push(k)};const g1=E({}),g2=E({_burnT:2}),old=s._forgeState;s._forgeState={mark:g1};enemies=[g1,g2];s.tickStatusArt();
+  assert.deepEqual([...s._statusArt.get(g1).prev],['mark'],'icon and ring stay');assert.deepEqual(rang,['st_burn'],'gear mark makes no sound and does not swallow the next cue');
+  const g3=E({_titanMarkT:12});enemies=[g3];s.tickStatusArt();assert.deepEqual(rang,['st_burn','st_mark'],'Titan mark still rings');delete ctx.Sfx;s._forgeState=old;enemies=[];s.tickStatusArt(); }
 // no art loaded: no loops/icons, old Tremor/Frost Burn row still works
 tex=false;enemies=[E({_burnT:2,_trem:3,_tremT:4900})];s.tickStatusArt();p=[...s._statusArt.values()][0];assert.equal(p.loop,null);assert.equal(p.icons.length,0);tex=true;s.clearStatusArt();
 // hero: poison + slow → 2 loops by priority; HUD icons after relic text with numbers; cleanse when they end; barrier break

@@ -718,7 +718,7 @@
     if((e._glacierBrittleUntil||0)>now)L.push('brittle');if(e._chill>0&&e._chillAt!=null&&now-e._chillAt<2500&&!(e.frozen>0))L.push('chill');if(e._decoyT>0)L.push('lured');if(e._enraged)L.push('enraged');return L;}
   tickStatusArt(){
     if((Save.data.settings?.vfx??2)===0){this.clearStatusArt();return;}if(!this.enemies?.children)return;
-    const map=this._statusArt||(this._statusArt=new Map()),seen=new Set(),now=this.time.now,el=this.elapsed||0,ic=this.textures.exists('st_icons');let count=0,loops=0,pops=0;
+    const map=this._statusArt||(this._statusArt=new Map()),seen=new Set(),now=this.time.now,el=this.elapsed||0,ic=this.textures.exists('st_icons');let count=0,loops=0,pops=0,rang=false;
     this.enemies.children.iterate(e=>{if(!e?.active||count>=40)return;const frost=e._frostBurnUntil>now?e._frostBurnStacks||0:0,tremor=now-(e._tremT??-1e9)<=3000?e._trem||0:0,st=this.statusList62(e,now,el);if(!frost&&!tremor&&!st.length)return;seen.add(e);count++;
       let pack=map.get(e);if(pack&&pack.icons.some(o=>!o.active)){for(const o of pack.items)o.destroy();pack.loop?.destroy();map.delete(e);pack=null;}if(!pack){const pairs=['ic_status_tremor','ic_status_frostburn'].map(key=>({im:this.textures.exists(key)?this.camWorld(this.add.image(0,0,key).setDisplaySize(18,18).setDepth(93000)):null,tx:this.camWorld(this.add.text(0,0,'',{fontSize:'11px',fontStyle:'bold',color:'#ffffff',stroke:'#201526',strokeThickness:3}).setDepth(93001).setOrigin(0,.5))}));pack={pairs,items:pairs.flatMap(p=>[p.im,p.tx].filter(Boolean)),icons:[],loop:null,loopKey:null,prev:new Set()};map.set(e,pack);}
       // ไอคอน: Tempest มีตัวนับ marker อยู่แล้ว → ไม่ซ้ำไอคอน shock
@@ -733,7 +733,8 @@
         const big=e.isBoss||e.isMini,sz=Math.max(56,Math.min(160,(e.body?.halfWidth||20)*2.6)),feet=lk==='st_chill';pack.loop.setDisplaySize(sz,sz).setOrigin(.5,feet?.85:.5).setPosition(e.x,feet?e.y+(e.body?.halfHeight||20)*.8:e.y).setDepth((e.depth||0)+(feet?-1:1)).setAlpha(big?.85:1);}
       else if(pack.loop){pack.loop.destroy();pack.loop=null;pack.loopKey=null;}
       // เพิ่งติดสถานะ → วงสีสั้น ๆ (≤6 ต่อเฟรม)
-      for(const k of st)if(!pack.prev.has(k)&&pops<6&&ST62_COL[k]!=null&&this.bpAnim?.('st_fx_apply')){pops++;if(pops===1)(typeof Sfx!=='undefined'&&Sfx.orderCue?.('st_'+(k==='frozen'?'freeze':k==='brittle'?'chill':k),.22,.25));this.heroFx?.('st_fx_apply',e.x,e.y,Math.max(48,Math.min(120,(e.body?.halfWidth||20)*2.4)),{tint:ST62_COL[k],depth:(e.depth||0)+2});}
+      for(const k of st)if(!pack.prev.has(k)&&pops<6&&ST62_COL[k]!=null&&this.bpAnim?.('st_fx_apply')){pops++;const gearMark=k==='mark'&&!((e._titanMarkT||0)>el);   /* v8.3.180 เจ้าของ: เสียงติ๊งรัว = Mod Hunter’s Mark ย้ายเป้าทุกครั้งที่โดนมอนตัวใหม่ → เครื่องหมายจาก Gear ไม่มีเสียง (ไอคอน/วงยังอยู่) */
+        if(!rang&&!gearMark){rang=true;if(typeof Sfx!=='undefined')Sfx.orderCue?.('st_'+(k==='frozen'?'freeze':k==='brittle'?'chill':k),.22,.25);}this.heroFx?.('st_fx_apply',e.x,e.y,Math.max(48,Math.min(120,(e.body?.halfWidth||20)*2.4)),{tint:ST62_COL[k],depth:(e.depth||0)+2});}
       pack.prev=new Set(st);
     });for(const [e,pack] of map)if(!seen.has(e)){for(const o of pack.items)o.destroy();for(const o of pack.icons)o.destroy();pack.loop?.destroy();map.delete(e);}
     this.tickHeroStatus62?.(el);

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.180',date:'2026-12-22',title:'Monster shadows and quieter gear marks',items:['Every monster now has a clear shadow under its feet','Hunter’s Mark from gear no longer rings on every new target']},
   {v:'8.3.179',date:'2026-12-22',title:'Clearer Yuzu Support text',items:['Yuzu’s Support bonus now shows the real healing: +0.3 HP per second or more']},
   {v:'8.3.178',date:'2026-12-22',title:'Less graphics memory, Garden art back and shop fixes',items:['Switching menu pages quickly and entering a stage use much less graphics memory on Android','The Mochi Garden trip scene has its art back, with a correct clock','The full Support description is easy to read on the Heroes page','The Bazaar Back button returns to the lobby','The Sugar Chest starts at your best item level']},
   {v:'8.3.177',date:'2026-12-22',title:'A prettier Event page and Rift pages',items:['🎪 The Event page has a new look: a festival banner, reward chests on one bar and picture cards in the Cookie Shop','🌀 Hunger Rift, Hunts, Heart Seed, Enchant, Jewels and Hunger’s Mouth now share the same painted style','🎁 Tap any goal chest to see what is inside']},

@@ -884,18 +884,18 @@
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(255,244,222,0.9)'); g.addColorStop(.45,'rgba(255,236,206,0.45)'); g.addColorStop(1,'rgba(255,230,200,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); this.textures.addCanvas(K,c); }
     if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.12:.17); }
   drawFoeShadows(){ if(!this.enemies||!this.add||typeof document==='undefined')return; const K='mm_soft_shadow';
-    if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.62)'); g.addColorStop(.55,'rgba(10,5,16,0.34)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
+    if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.8)'); g.addColorStop(.55,'rgba(10,5,16,0.5)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
     const P=this._foeSh||(this._foeSh=[]),dark=this._chapter25D?1.25:1; let n=0;
     const pl=this.player; this.enemies.children.iterate(e=>{ if(!e||!e.active||!e.visible)return;
       const pantry=e._fpTok&&e._artOv?.active?e._artOv:null;
-      const pose=pantry||e;
+      const ov=e._artOv?.active&&e._artOv.visible!==false?e._artOv:null,pose=ov||e;   /* v8.3.180 เจ้าของ: มอนที่ใช้ภาพทับ (Juggernaut · Commander · Golem · โจรทอง ฯลฯ) ซ่อนตัวจริงไว้ (alpha .01) เงาเลยหาย → วัดเงาจากภาพทับ */
       if(pantry){
         const occludes=pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<pose.displayWidth*.42&&e.y-pl.y<pose.displayHeight*.7;
         pantry.setAlpha(occludes?.5:1);
       }
       /* v8.1.120 เจ้าของ: มอนที่ยืนบังตัวเรา (อยู่หน้าและทับตัว) จางลงครึ่งหนึ่ง เห็นตัวเราชัด */ const occ=!pantry&&!!pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<(e.displayWidth||40)*.42&&e.y-pl.y<(e.displayHeight||40)*.7; if(occ&&!e._occ&&e.alpha>=.95){ e._occ=true; e._occA=1; e.setAlpha(.5); } else if(!occ&&e._occ){ e._occ=false; if(e.alpha<=.55)e.setAlpha(1); }   /* v8.1.155 เจ้าของ 🐞 มอนตัวจางค้าง: เดิมจำค่า alpha ตอนกำลังเฟดเข้า (spawnRise 0→1) แล้วคืนค่านั้น = จางถาวร → จางเฉพาะตัวที่ทึบเต็ม · คืนเป็น 1 เสมอ */
-      const ea=pantry?1:e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
-      const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.72)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.4).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
+      const ea=pantry?1:ov?(ov.alpha??1):e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
+      const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.8)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.44).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
     this.drawPlayerLight?.();
     for(let i=n;i<P.length;i++)if(P[i]&&P[i].visible)P[i].setVisible(false); }
 

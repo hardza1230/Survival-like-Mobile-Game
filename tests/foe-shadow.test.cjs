@@ -8,9 +8,13 @@ const C=vm.runInContext('class C{'+method('drawFoeShadows')+'\n}C',ctx);const ma
 const img=()=>{const o={active:true,visible:false,setDepth(){return o;},setPosition(x,y){o.x=x;o.y=y;return o;},setDisplaySize(w,h){o.w=w;o.h=h;return o;},setAlpha(a){o.a=a;return o;},setVisible(v){o.visible=v;return o;}};made.push(o);return o;};
 const tex={};const foes=[{active:true,visible:true,alpha:1,x:10,y:20,displayWidth:100,displayHeight:100},{active:false},{active:true,visible:true,alpha:0}];
 const sc=Object.assign(new C(),{textures:{exists:k=>k in tex,addCanvas(k){tex[k]=1;}},add:{image:img},camWorld:x=>x,enemies:{children:{iterate(f){foes.forEach(f);}}}});
-sc.drawFoeShadows();assert.equal(made.length,1);assert(tex.mm_soft_shadow);assert.equal(made[0].x,10);assert.equal(made[0].y,60);assert.equal(made[0].w,72);assert(made[0].visible);
+sc.drawFoeShadows();assert.equal(made.length,1);assert(tex.mm_soft_shadow);assert.equal(made[0].x,10);assert.equal(made[0].y,64);assert.equal(made[0].w,80);assert(made[0].visible);
 foes[0].active=false;sc.drawFoeShadows();assert.equal(made.length,1,'pooled');assert.equal(made[0].visible,false,'hidden when the monster is gone');
 console.log('foe shadow ok');
+// v8.3.180 owner: monsters drawn by an overlay picture (base sprite alpha .01) keep a shadow sized from the overlay.
+{ const ov={active:true,visible:true,alpha:1,displayWidth:130,displayHeight:130},e={active:true,visible:true,alpha:.01,_artOv:ov,x:10,y:20,displayWidth:50,displayHeight:50};foes.length=0;foes.push(e);
+  sc.drawFoeShadows();assert(made[0].visible,'overlay monster has a shadow');assert.equal(made[0].y,77.2);assert(Math.abs(made[0].w-104)<.01);
+  ov.active=false;sc.drawFoeShadows();assert.equal(made[0].visible,false,'no overlay and transparent = no shadow'); }
 // v8.1.120 owner: spawn rise (in-view spawns fade in + 0.42s no contact damage), occluding monsters fade, player light, EXP hop.
 assert(method('spawnEnemy').includes('this.spawnRise?.(e,x,y,chapterArrival)')&&method('touchEnemy').includes('(e._spawnGrace&&(this.time?.now||0)<e._spawnGrace))return;'),'spawn grace');
 const sr=method('spawnRise');assert(sr.includes('v.contains?.(x,y)')&&sr.includes('e._spawnGrace=now+420')&&sr.includes('e._occ=false'));

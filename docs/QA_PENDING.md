@@ -1,6 +1,7 @@
 # รอ QA บนมือถือ (รายเวอร์ชัน · ใหม่สุดก่อน)
 
 ## รอ QA (AI เพิ่ม · เจ้าของเทสแล้วลบ)
+- v8.3.180 เงาใต้เท้ามอน: ตัวพิเศษ (Juggernaut · Commander · Shield Bearer · Mine Layer · Golden Thief · Fog Wraith · Golem) ต้องมีเงา และเงามอนทุกตัวชัดขึ้น · เสียงติ๊งรัวจาก Mod Hunter’s Mark บน Gear ต้องหาย (ไอคอนเป้ายังอยู่)
 - v8.3.179 Heroes → Yuzu เป็นตัวรอง: ข้อความเป็น “+0.3 HP/s or more” อ่านครบไม่ล้น
 - v8.3.178 OPPO A94: สลับหน้าเมนูเร็ว ๆ 2–3 นาทีแล้วเข้าด่าน ต้องไม่ขึ้น graphics memory ran out · Mochi Garden เห็นฉากและฮีโร่ เวลานับถูก · Heroes อ่านคำอธิบายตัวรองครบ ภาพใหญ่ไม่เป็นอีโมจิ · Bazaar กดกลับไป Lobby · Sugar Chest เปิดมาที่ iLv สูงสุด
 - v8.3.177 หน้า Event ใหม่และหน้าย่อย Rift 6 หน้า: ดูความสวย ตัวหนังสืออ่านออกไหม แตะหีบเคลม ซื้อของในร้าน และเข้า Rift/Hunts/Seed/Enchant/Jewels/Mouth ได้ครบ

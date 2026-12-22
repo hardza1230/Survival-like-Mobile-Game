@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.179';
+const GAME_VERSION = '8.3.180';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -367,6 +367,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.180',date:'2026-12-22',title:'Monster shadows and quieter gear marks',items:['Every monster now has a clear shadow under its feet','Hunter’s Mark from gear no longer rings on every new target']},
   {v:'8.3.179',date:'2026-12-22',title:'Clearer Yuzu Support text',items:['Yuzu’s Support bonus now shows the real healing: +0.3 HP per second or more']},
   {v:'8.3.178',date:'2026-12-22',title:'Less graphics memory, Garden art back and shop fixes',items:['Switching menu pages quickly and entering a stage use much less graphics memory on Android','The Mochi Garden trip scene has its art back, with a correct clock','The full Support description is easy to read on the Heroes page','The Bazaar Back button returns to the lobby','The Sugar Chest starts at your best item level']},
   {v:'8.3.177',date:'2026-12-22',title:'A prettier Event page and Rift pages',items:['🎪 The Event page has a new look: a festival banner, reward chests on one bar and picture cards in the Cookie Shop','🌀 Hunger Rift, Hunts, Heart Seed, Enchant, Jewels and Hunger’s Mouth now share the same painted style','🎁 Tap any goal chest to see what is inside']},
@@ -26646,7 +26647,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if((e._glacierBrittleUntil||0)>now)L.push('brittle');if(e._chill>0&&e._chillAt!=null&&now-e._chillAt<2500&&!(e.frozen>0))L.push('chill');if(e._decoyT>0)L.push('lured');if(e._enraged)L.push('enraged');return L;}
   tickStatusArt(){
     if((Save.data.settings?.vfx??2)===0){this.clearStatusArt();return;}if(!this.enemies?.children)return;
-    const map=this._statusArt||(this._statusArt=new Map()),seen=new Set(),now=this.time.now,el=this.elapsed||0,ic=this.textures.exists('st_icons');let count=0,loops=0,pops=0;
+    const map=this._statusArt||(this._statusArt=new Map()),seen=new Set(),now=this.time.now,el=this.elapsed||0,ic=this.textures.exists('st_icons');let count=0,loops=0,pops=0,rang=false;
     this.enemies.children.iterate(e=>{if(!e?.active||count>=40)return;const frost=e._frostBurnUntil>now?e._frostBurnStacks||0:0,tremor=now-(e._tremT??-1e9)<=3000?e._trem||0:0,st=this.statusList62(e,now,el);if(!frost&&!tremor&&!st.length)return;seen.add(e);count++;
       let pack=map.get(e);if(pack&&pack.icons.some(o=>!o.active)){for(const o of pack.items)o.destroy();pack.loop?.destroy();map.delete(e);pack=null;}if(!pack){const pairs=['ic_status_tremor','ic_status_frostburn'].map(key=>({im:this.textures.exists(key)?this.camWorld(this.add.image(0,0,key).setDisplaySize(18,18).setDepth(93000)):null,tx:this.camWorld(this.add.text(0,0,'',{fontSize:'11px',fontStyle:'bold',color:'#ffffff',stroke:'#201526',strokeThickness:3}).setDepth(93001).setOrigin(0,.5))}));pack={pairs,items:pairs.flatMap(p=>[p.im,p.tx].filter(Boolean)),icons:[],loop:null,loopKey:null,prev:new Set()};map.set(e,pack);}
       // ไอคอน: Tempest มีตัวนับ marker อยู่แล้ว → ไม่ซ้ำไอคอน shock
@@ -26661,7 +26662,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         const big=e.isBoss||e.isMini,sz=Math.max(56,Math.min(160,(e.body?.halfWidth||20)*2.6)),feet=lk==='st_chill';pack.loop.setDisplaySize(sz,sz).setOrigin(.5,feet?.85:.5).setPosition(e.x,feet?e.y+(e.body?.halfHeight||20)*.8:e.y).setDepth((e.depth||0)+(feet?-1:1)).setAlpha(big?.85:1);}
       else if(pack.loop){pack.loop.destroy();pack.loop=null;pack.loopKey=null;}
       // เพิ่งติดสถานะ → วงสีสั้น ๆ (≤6 ต่อเฟรม)
-      for(const k of st)if(!pack.prev.has(k)&&pops<6&&ST62_COL[k]!=null&&this.bpAnim?.('st_fx_apply')){pops++;if(pops===1)(typeof Sfx!=='undefined'&&Sfx.orderCue?.('st_'+(k==='frozen'?'freeze':k==='brittle'?'chill':k),.22,.25));this.heroFx?.('st_fx_apply',e.x,e.y,Math.max(48,Math.min(120,(e.body?.halfWidth||20)*2.4)),{tint:ST62_COL[k],depth:(e.depth||0)+2});}
+      for(const k of st)if(!pack.prev.has(k)&&pops<6&&ST62_COL[k]!=null&&this.bpAnim?.('st_fx_apply')){pops++;const gearMark=k==='mark'&&!((e._titanMarkT||0)>el);   /* v8.3.180 เจ้าของ: เสียงติ๊งรัว = Mod Hunter’s Mark ย้ายเป้าทุกครั้งที่โดนมอนตัวใหม่ → เครื่องหมายจาก Gear ไม่มีเสียง (ไอคอน/วงยังอยู่) */
+        if(!rang&&!gearMark){rang=true;if(typeof Sfx!=='undefined')Sfx.orderCue?.('st_'+(k==='frozen'?'freeze':k==='brittle'?'chill':k),.22,.25);}this.heroFx?.('st_fx_apply',e.x,e.y,Math.max(48,Math.min(120,(e.body?.halfWidth||20)*2.4)),{tint:ST62_COL[k],depth:(e.depth||0)+2});}
       pack.prev=new Set(st);
     });for(const [e,pack] of map)if(!seen.has(e)){for(const o of pack.items)o.destroy();for(const o of pack.icons)o.destroy();pack.loop?.destroy();map.delete(e);}
     this.tickHeroStatus62?.(el);
@@ -30536,18 +30538,18 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(255,244,222,0.9)'); g.addColorStop(.45,'rgba(255,236,206,0.45)'); g.addColorStop(1,'rgba(255,230,200,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); this.textures.addCanvas(K,c); }
     if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.12:.17); }
   drawFoeShadows(){ if(!this.enemies||!this.add||typeof document==='undefined')return; const K='mm_soft_shadow';
-    if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.62)'); g.addColorStop(.55,'rgba(10,5,16,0.34)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
+    if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.8)'); g.addColorStop(.55,'rgba(10,5,16,0.5)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
     const P=this._foeSh||(this._foeSh=[]),dark=this._chapter25D?1.25:1; let n=0;
     const pl=this.player; this.enemies.children.iterate(e=>{ if(!e||!e.active||!e.visible)return;
       const pantry=e._fpTok&&e._artOv?.active?e._artOv:null;
-      const pose=pantry||e;
+      const ov=e._artOv?.active&&e._artOv.visible!==false?e._artOv:null,pose=ov||e;   /* v8.3.180 เจ้าของ: มอนที่ใช้ภาพทับ (Juggernaut · Commander · Golem · โจรทอง ฯลฯ) ซ่อนตัวจริงไว้ (alpha .01) เงาเลยหาย → วัดเงาจากภาพทับ */
       if(pantry){
         const occludes=pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<pose.displayWidth*.42&&e.y-pl.y<pose.displayHeight*.7;
         pantry.setAlpha(occludes?.5:1);
       }
       /* v8.1.120 เจ้าของ: มอนที่ยืนบังตัวเรา (อยู่หน้าและทับตัว) จางลงครึ่งหนึ่ง เห็นตัวเราชัด */ const occ=!pantry&&!!pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<(e.displayWidth||40)*.42&&e.y-pl.y<(e.displayHeight||40)*.7; if(occ&&!e._occ&&e.alpha>=.95){ e._occ=true; e._occA=1; e.setAlpha(.5); } else if(!occ&&e._occ){ e._occ=false; if(e.alpha<=.55)e.setAlpha(1); }   /* v8.1.155 เจ้าของ 🐞 มอนตัวจางค้าง: เดิมจำค่า alpha ตอนกำลังเฟดเข้า (spawnRise 0→1) แล้วคืนค่านั้น = จางถาวร → จางเฉพาะตัวที่ทึบเต็ม · คืนเป็น 1 เสมอ */
-      const ea=pantry?1:e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
-      const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.72)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.4).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
+      const ea=pantry?1:ov?(ov.alpha??1):e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
+      const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.8)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.44).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
     this.drawPlayerLight?.();
     for(let i=n;i<P.length;i++)if(P[i]&&P[i].visible)P[i].setVisible(false); }
 
