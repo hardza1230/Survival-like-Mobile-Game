@@ -6093,3 +6093,9 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - **Bazaar:** Back goes to the lobby. The Sugar Chest opens on your highest item level band. The Thread line is gone from the chest page, because chests cost Sugar.
 - **Unchanged:** prices, rewards, drop rates, damage, page order and buttons.
 - Code: `menuTexTrim` + the evict line in `buildMenuScreen` (`src/21`), `menuPark` in `startRun` (`src/22`), `gfx_lost` event (`src/30`), `sugarChestBand` (`src/08`), `supportDesc/supportLines` (`src/22`), `pt_*` keys (`src/03/04`). Test: `tests/garden-support-shop-83178.test.cjs`.
+
+# Delivery: v8.3.179 — Clearer Yuzu Support text
+
+- **Heroes → Yuzu as Support:** the passive now reads “+0.3 HP/s or more” instead of “+5% HP regen”. The game gives at least 0.3 HP per second, and more once max HP is above 600.
+- **Unchanged:** the healing itself and every other Support.
+- Code: `SUPPORT_KIT.yuzu.bonus` (`src/00`). Test: `tests/garden-support-shop-83178.test.cjs`.

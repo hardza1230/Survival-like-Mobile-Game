@@ -41,8 +41,6 @@ const ASSET_IMAGES = {
   pathuq82_yuzu_zestSwarm:'assets/art/pathuq82/pathuq82_yuzu_zestSwarm.webp',
   pathuq82_yuzu_citrusGuardian:'assets/art/pathuq82/pathuq82_yuzu_citrusGuardian.webp',
   pathuq82_yuzu_juiceWorkshop:'assets/art/pathuq82/pathuq82_yuzu_juiceWorkshop.webp',
-  forge80_anvil:'assets/art/special_picks80/forge80_anvil.webp',
-  book80_spread:'assets/art/special_picks80/book80_spread.webp',
   pathcard80_back:'assets/art/special_picks80/pathcard80_back.webp',
   pathcard80_sniper:'assets/art/special_picks80/pathcard80_sniper.webp',
   pathcard80_shotgun:'assets/art/special_picks80/pathcard80_shotgun.webp',

@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.180';
+const GAME_VERSION = '8.3.181';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -367,6 +367,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.181',date:'2026-12-22',title:'Mutation and Evolution cards',items:['Mutation and Evolution picks now use the same card style as level-ups','The full description is always shown']},
   {v:'8.3.180',date:'2026-12-22',title:'Monster shadows and quieter gear marks',items:['Every monster now has a clear shadow under its feet','Hunter’s Mark from gear no longer rings on every new target']},
   {v:'8.3.179',date:'2026-12-22',title:'Clearer Yuzu Support text',items:['Yuzu’s Support bonus now shows the real healing: +0.3 HP per second or more']},
   {v:'8.3.178',date:'2026-12-22',title:'Less graphics memory, Garden art back and shop fixes',items:['Switching menu pages quickly and entering a stage use much less graphics memory on Android','The Mochi Garden trip scene has its art back, with a correct clock','The full Support description is easy to read on the Heroes page','The Bazaar Back button returns to the lobby','The Sugar Chest starts at your best item level']},
@@ -2422,8 +2423,6 @@ const ASSET_IMAGES = {
   pathuq82_yuzu_zestSwarm:'assets/art/pathuq82/pathuq82_yuzu_zestSwarm.webp',
   pathuq82_yuzu_citrusGuardian:'assets/art/pathuq82/pathuq82_yuzu_citrusGuardian.webp',
   pathuq82_yuzu_juiceWorkshop:'assets/art/pathuq82/pathuq82_yuzu_juiceWorkshop.webp',
-  forge80_anvil:'assets/art/special_picks80/forge80_anvil.webp',
-  book80_spread:'assets/art/special_picks80/book80_spread.webp',
   pathcard80_back:'assets/art/special_picks80/pathcard80_back.webp',
   pathcard80_sniper:'assets/art/special_picks80/pathcard80_sniper.webp',
   pathcard80_shotgun:'assets/art/special_picks80/pathcard80_shotgun.webp',
@@ -4866,7 +4865,6 @@ const ASSET_FX = {
   hm_hand_lord:{url:'assets/art/league72/hm_hand_lord.webp',fw:384,fh:384,frames:6,rate:8,anchor:'center',loop:true},
   hm_collapse:{url:'assets/art/league72/hm_collapse.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center',black:true},
   hm_breachlord:{url:'assets/art/league72/hm_breachlord.webp',fw:256,fh:256,frames:6,rate:8,anchor:'center',loop:true},
-  book80_page_glow:{url:'assets/art/special_picks80/book80_page_glow.webp',fw:288,fh:360,frames:6,rate:10,anchor:'center',loop:true},
   cr_root_mother:{url:'assets/art/league72/cr_root_mother.webp',fw:256,fh:256,frames:2,rate:8,anchor:'feet'},
   cr_root_vine:{url:'assets/art/league72/cr_root_vine.webp',fw:256,fh:64,frames:1,rate:8,anchor:'center'},
   hh_herald:{url:'assets/art/league72/hh_herald.webp',fw:256,fh:256,frames:6,rate:8,anchor:'center',loop:true},
@@ -11822,7 +11820,7 @@ class Game extends Phaser.Scene {
     if(typeof OATH_UNLOCK!=='undefined'&&(Save.data?.unlockedStage||0)>=OATH_UNLOCK)keys.push('gr115_oath_glass','gr115_oath_restless','gr115_oath_greedy','gr115_oath_refuse','gr115_fx_oath_seal','gr115_fx_oath_aura');
     if(idx>=0&&idx<15&&typeof C1_SIDE_EVENTS!=='undefined')keys.push(...C1_SIDE_EVENTS.map(e=>e.key));
     keys.push(...(this.missionArtKeys?.(idx)||[])); keys.push('cb93_back','cb93_back_shine','cb100_danger_frame','cb100_danger_flip');   /* v8.1.93 อาร์ตภารกิจ */ if(idx<5)keys.push('so100_beacon','so100_ping'); if(idx>=5)keys.push('ic_fi_dango','ic_fi_jelly','ic_fi_tornado','ic_fi_decoy','vfx_fi_tornado','fi_decoy_doll','ic_gp_tea','ic_gp_onigiri','ic_gp_stew','ic_gp_spool','ic_gp_curry','ic_gp_cake');   /* v8.3.135 ใบ 108 ของตก/จานคุณยาย (บทที่ 2+) */ { const su=Save.supportHero?.(this.character||Save.data.character); if(su)keys.push('sup100_badge_'+su,'sup100_call','sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust',...Object.keys(ASSET_FX).filter(k=>(k.startsWith('sup100_')||k.startsWith('sup110_'))&&k.endsWith('_'+su)),...(typeof SUPPORT_BOT!=='undefined'&&SUPPORT_BOT?['char_'+su+'_run','char_'+su+'_attack',...Object.values((typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[su])||{}).filter(v=>typeof v==='string')]:[])); }   /* v8.3.118 บอทตัวรองใช้ท่าวิ่ง + VFX จริงของฮีโร่ (stage-lazy เฉพาะตัวรองที่เลือก) */   /* v8.3.57 ใบ 100 */
-    { const hh=this.character||Save.data.character; keys.push('vault80_bg','vault80_pedestal','forge80_anvil','book80_spread','book80_page_glow',...((typeof BASIC_PATHS!=='undefined'&&BASIC_PATHS[hh])||[]).map(p=>'pathuq82_'+hh+'_'+p.id)); }   /* v8.1.146 Build Path art = order 82 (order-80 path cards no longer loaded: flip layout off since v8.1.144) */   /* v8.1.137 ใบ 80 */
+    { const hh=this.character||Save.data.character; keys.push('vault80_bg','vault80_pedestal',...((typeof BASIC_PATHS!=='undefined'&&BASIC_PATHS[hh])||[]).map(p=>'pathuq82_'+hh+'_'+p.id)); }   /* v8.1.146 Build Path art = order 82 (order-80 path cards no longer loaded: flip layout off since v8.1.144) */   /* v8.1.137 ใบ 80 */
     { const hh=this.character||Save.data.character; keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('ev90_')),...Object.keys(ASSET_IMAGES).filter(k=>/^(?:relic|trade)_/.test(k)&&/relics8[18]\//.test(ASSET_IMAGES[k])),...(((typeof MODIFIERS!=='undefined'&&MODIFIERS[hh])||[]).map(m=>'mod_'+m.id.slice(2)))); }   /* v8.1.151 ใบ 81: Relic 8 + Trade-off 5 + Modifier ของฮีโร่ที่เล่น 6 (~1.2 MB GPU) */
     { const A=k=>keys.push(...[...Object.keys(ASSET_FX),...Object.keys(ASSET_IMAGES)].filter(x=>x.startsWith(k))), ob=((typeof STAGES!=='undefined'&&STAGES[idx])||{}).objectives||[], roam=this._roamMissions||[], has=t=>ob.includes(t)||roam.includes(t);   /* v8.2.86 ใบ 94/95 */
       A('fb94_'); if(idx>=5){ A('tw95_'); A('sr94_'); keys.push('mo96_escort','mo96_hunt','mo96_crack','mo96_fog_wisp','mo96_roots_flower','msn71_tree','ult_altar'); }   /* v8.3.29 ใบ 96 วัตถุภารกิจรอง */
@@ -23776,6 +23774,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     // v6.52.1: คำอธิบายสั้นลง — แยกแท็กไปบรรทัดดาว · ตัดท่อนที่ซ้ำกับหัวข้อเขียว
     let dd=String(o.desc||''),tagS=''; if(o.kind==='Build Path'){ const m=dd.match(/^[^.!?]*[.!?]/); if(m&&m[0].length>=20)dd=m[0]; }   /* v8.1.144 owner: short, simple text */{const ti=dd.search(/\s{2}·\s{2}|\s⬆\s/);if(ti>=0){tagS=dd.slice(ti).replace(/^\s*·\s*/,'').trim();dd=dd.slice(0,ti);}}
     if(hl&&hl.t){const h=hl.t.replace(/^[^A-Za-z0-9+\-−×]+/,'').replace(/…$/,'').trim();if(h.length>3&&dd.trim().startsWith(h)){const r=dd.trim().slice(h.length).replace(/^[\s,·;—-]+/,'');if(r.length>3)dd=r.charAt(0).toUpperCase()+r.slice(1);}}
+    /* v8.3.181 เจ้าของ: การ์ด Mutation / Evolution = ข้อความเต็มไม่ตัดกลางประโยค ไม่ซ้ำหัวข้อ ไม่มี Lv 1/1 */
+    const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;
+    if(whole){ hl=null; const full=String(o.desc||'').split(/\s{2}·\s{2}|\s⬆\s/)[0]; dd=[o.headline&&o.headline!==o.desc?o.headline:'',full].filter(Boolean).join('\n').replace(/^[✨🧬]+\s*/u,'').replace(/\s+🧬 Fusion with/,'\n🧬 Fusion with'); tagS=''; }
+    const fit=(t,max)=>{ let fs=parseInt(t.style?.fontSize)||12; while(t.height>max&&fs>9)t.setFontSize(--fs+'px'); };
     if(wide){
       /* v8.1.146 art order 82: Build Path = painted Unique art over the whole card, text on the darker right side */
       const fk=isPath?'pathuq82_'+((this.basicAttack&&this.basicAttack.character)||this.character||'')+'_'+o.key:null,full=!!(fk&&this.realTex?.(fk));
@@ -23784,26 +23786,28 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       else { halo=this.lvlSocket(iconX,iconY,Math.min(45,h*0.34)*2.05,color)||this.add.circle(iconX,iconY,Math.min(45,h*0.34),color,0.13).setStrokeStyle(2,color,0.30);
       icon=iconKey?this.add.image(iconX,iconY,iconKey,iconFrame).setDisplaySize(iconSize,iconSize):this.add.text(iconX,iconY,o.emoji||'?',{fontSize:Math.round(iconSize*0.72)+'px'}).setOrigin(0.5); }
       badgeT=this.add.text(textX,y+10,badge,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:badgeColor}).setOrigin(0,0);
-      nameT=this.add.text(textX,y+29,title+(options.starting||isPath?'':'  Lv'+lvl+jump),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:isPath?'18px':w<300?'14px':'16px',color:nameColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
+      nameT=this.add.text(textX,y+29,title+(options.starting||isPath||whole?'':'  Lv'+lvl+jump),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:isPath?'18px':w<300?'14px':'16px',color:nameColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
       roleT=hl?this.add.text(textX,y+51,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:hl.c,stroke:hl.s,strokeThickness:3,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0):this.add.text(textX,y+55,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:roleColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(textX,y+75,dd,{fontFamily:'sans-serif',fontSize:w<300?'9px':'11px',color:descriptionColor,lineSpacing:2,wordWrap:{width:textW},maxLines:2}).setOrigin(0,0);
-      let stars='';if(!options.starting&&!isPath&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
+      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
+      if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }
       ctaT=this.add.text(x+w-16,y+h-18,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
       if(full){ for(const t of [nameT,descT,starsT]){ t.setColor?.(t===nameT?'#fff6e6':t===descT?'#f1e7f7':'#bfeaff'); t.setStroke?.('#120a1c',3); } }
-      group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);this.lvlBadge(group,o,badgeT);
+      group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);if(!whole)this.lvlBadge(group,o,badgeT);
     }else{
       const iconX=x+w/2,iconY=y+h*0.25,iconSize=Math.min(70,h*0.25),textW=w-22;
       const halo=this.lvlSocket(iconX,iconY,Math.min(42,w*0.22)*2.05,color)||this.add.circle(iconX,iconY,Math.min(42,w*0.22),color,0.13).setStrokeStyle(2,color,0.30);
       icon=iconKey?this.add.image(iconX,iconY,iconKey,iconFrame).setDisplaySize(iconSize,iconSize):this.add.text(iconX,iconY,o.emoji||'?',{fontSize:Math.round(iconSize*0.72)+'px'}).setOrigin(0.5);
       badgeT=this.add.text(x+w/2,y+9,badge,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:badgeColor}).setOrigin(0.5,0);
-      nameT=this.add.text(x+w/2,y+h*0.42,title+(options.starting||isPath?'':'  Lv'+lvl+jump),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:isPath?'18px':'14px',color:nameColor,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0);
+      nameT=this.add.text(x+w/2,y+h*0.42,title+(options.starting||isPath||whole?'':'  Lv'+lvl+jump),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:isPath?'18px':'14px',color:nameColor,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0);
       roleT=hl?this.add.text(x+w/2,y+h*0.505,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:hl.c,stroke:hl.s,strokeThickness:3,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0):this.add.text(x+w/2,y+h*0.52,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:roleColor,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(x+w/2,y+h*0.60,dd,{fontFamily:'sans-serif',fontSize:'9px',color:descriptionColor,align:'center',lineSpacing:2,wordWrap:{width:textW},maxLines:3}).setOrigin(0.5,0);
-      let stars='';if(!options.starting&&!isPath&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
+      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(x+w/2,y+h*0.85,o.carry,{fontFamily:'sans-serif',fontSize:'8.5px',color:'#9be8ff',align:'center',wordWrap:{width:textW},maxLines:2}).setOrigin(0.5):this.add.text(x+w/2,y+h*0.87,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0.5);
+      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); fit(descT,h*0.49-30); }
       ctaT=this.add.text(x+w/2,y+h-14,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(0.5);
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);
     }
@@ -24233,18 +24237,19 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const rows=Math.ceil(opts.length/cols),cardW=Math.min(portrait?190:178,(w-side*2-gap*(cols-1))/cols);
     const finalCardW=portrait?(w-side*2):cardW;
     const _nt=resizeTutorial?null:this.newCardIntro(opts),_nH=_nt?78:0;   // v7.9.50 first time a card type shows up → short explainer under the cards
-    const ch=Math.min(portrait?150:220,(h-startY-22-_nH-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
-    const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
     /* v8.1.122 เจ้าของ: Relic / Evolution ไม่ใช่การ์ด → ห้องสมบัติ (ของลอยบนแท่น) / เตาหลอม · ใช้ระบบแตะ 2 ครั้งเดิม (lvlCards + onFocus) */
-    const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,forge=!vault&&opts.length===1&&opts[0]&&opts[0].evolution;
-    const book=!vault&&!forge&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation)&&this.realTex?.('book80_spread'),pcards=false&&!vault&&!forge&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 สมุดสูตร Mutation · การ์ด Build Path */
-    if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(forge&&this.drawEvoForge?.(opts[0],startY,t)){} else if(book&&this.drawRecipeBook?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else
+    const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,evoPick=!vault&&opts.length===1&&!!opts[0]?.evolution,mutPick=!vault&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation);   /* v8.3.181 เจ้าของ: Mutation / Evolution ใช้การ์ดธีมเกม (เอาสมุดสูตรกับเตาหลอมออก) */
+    const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
+    const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
+    const pcards=false&&!vault&&!evoPick&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 การ์ด Build Path */
+    if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else
     opts.forEach((o,i)=>{
       const col=i%cols,row=Math.floor(i/cols),x=lx+col*(finalCardW+gap), y=startY+row*(ch+gap);
       this.drawReadableChoiceCard(this.lvlUp,o,x,y,finalCardW,ch,{index:i});
       this.lvlCards.push({left:x,right:x+finalCardW,top:y,bottom:y+ch,apply:o.apply,title:o.title,opt:o});
     });
     const pathPick=opts[0]&&(opts[0].kind==='Build Path'||opts[0].kind==='Flavor Infusion'); if(pathPick)t.setText(opts[0].kind==='Build Path'?'🛤 CHOOSE YOUR BUILD PATH · tap twice':'🍯 INFUSION — pick 1 · tap again to confirm');
+    else if(mutPick)t.setText('🧬 MUTATION · pick one · tap twice'); else if(evoPick)t.setText('✨ EVOLUTION · tap twice to evolve');
     this.lvlTitleArt?.(t,this._chestReward?1:this._relicPick?2:pathPick?3:0,!_wasLvl);
     if(_nt)this.drawCardIntro(_nt,side,startY+rows*(ch+gap)+4,w-side*2,_nH-10);
     if(resizeTutorial&&prior){
@@ -24296,34 +24301,6 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         it.setText((o.emoji?o.emoji+' ':'')+(o.title||'')); id.setText([o.kind&&o.kind!=='Relic'?'['+o.kind+']':'',o.short||String(o.desc||'').split(/(?<=[.!])\s/)[0],o.note||''].filter(Boolean).join('\n')); centre();   /* v8.1.150 เจ้าของ: ข้อความ Relic ยาวไป → ประโยคสั้นเดียว + คอมโบ (ถ้ามี) */ hint?.setText('Tap again to take “'+(o.title||'')+'”'); };
       items.push({card,ic,ped,lab,glow,s0}); this.lvlCards.push(card); });
     return true; }
-  /* ===== v8.1.122 เตาหลอม Evolution: อาวุธลอยเหนือทั่ง + ประกายไฟ · แตะ = ไฟลุก · แตะซ้ำ = หลอม ===== */
-  drawEvoForge(o,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add)return false; const cy=top+Math.min(190,(H-top)*.32),b=this.basicAttack||{};
-    hint?.setText('🔥 EVOLUTION FORGE · tap the forge');
-    if(this.realTex?.('forge80_anvil')){ const a=this.add.image(W/2,cy+96,'forge80_anvil'); a.setScale(Math.min(220,W*.6)/Math.max(1,a.width)); G.add(a); }
-    else { const a=this.add.graphics(); a.fillStyle(0x3b3346,1); a.fillRoundedRect(W/2-90,cy+70,180,30,8); a.fillRect(W/2-34,cy+100,68,34); a.fillRoundedRect(W/2-70,cy+130,140,16,6); a.fillStyle(0xff9a3d,.5); a.fillEllipse(W/2,cy+72,150,10); G.add(a); }
-    const glow=this.add.circle(W/2,cy,92,0xffb347,.18),ik=['ic_path_'+b.path,o.iconKey].find(k=>k&&this.textures.exists(k)),ic=ik?this.add.image(W/2,cy,ik):this.add.text(W/2,cy,'⚔️',{fontSize:'64px'}).setOrigin(.5); if(ik)ic.setScale(110/Math.max(ic.width||1,ic.height||1)); const s0=ic.scale||1;
-    const tt=this.add.text(W/2,cy+160,'✨ '+(o.title||'Evolution'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'20px',color:'#ffd54a',align:'center',stroke:'#1a1224',strokeThickness:4,wordWrap:{width:W-40}}).setOrigin(.5,0),
-      td=this.add.text(W/2,cy+194,o.desc||'',{fontFamily:'sans-serif',fontSize:'13px',color:'#ffffff',align:'center',wordWrap:{width:W-48},lineSpacing:3}).setOrigin(.5,0);
-    G.add([glow,ic,tt,td]); this.tweens.add({targets:ic,y:cy-8,duration:1000,yoyo:true,repeat:-1,ease:'Sine.inOut'}); this.tweens.add({targets:glow,alpha:{from:.12,to:.3},duration:700,yoyo:true,repeat:-1});
-    let hot=false; const card={left:16,right:W-16,top:cy-90,bottom:Math.min(H-10,cy+240),apply:o.apply,title:o.title,opt:o}; const spark=()=>{ if(!G.active||!this.lvlUp.visible||!(this.lvlCards||[]).includes(card))return; const n=hot?4:2; for(let i=0;i<n;i++){ const sp=this.add.text(W/2+(Math.random()-.5)*120,cy+70,'✦',{fontSize:(8+Math.random()*8)+'px',color:Math.random()<.5?'#ffd54a':'#ff8a3d'}).setOrigin(.5); G.add(sp); this.tweens.add({targets:sp,y:sp.y-60-Math.random()*70,x:sp.x+(Math.random()-.5)*40,alpha:0,duration:600+Math.random()*400,onComplete:()=>sp.destroy()}); } this.time.delayedCall(hot?120:260,spark); }; spark();
-    card.onFocus=()=>{ hot=true; this.tweens.killTweensOf(ic); ic.setScale(s0*1.2); this.tweens.add({targets:ic,y:cy-8,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); glow.setFillStyle(0xff8a3d,.32); hint?.setText('Tap again to forge “'+(o.title||'')+'”'); };
-    this.lvlCards.push(card); return true; }
-  /* ===== v8.1.137 ใบ 80 สมุดสูตรคุณยาย (Mutation 2 ตัวเลือก = หน้าซ้าย/ขวา) · แตะหน้า = หมึกเรืองแสง · แตะซ้ำ = เลือก ===== */
-  drawRecipeBook(opts,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add||!this.realTex?.('book80_spread'))return false;
-    const BW=Math.min(W-12,460),s=BW/1024,BH=640*s,bx=W/2-BW/2,by=top+Math.max(0,Math.min(40,(H-top-BH-150)/2)),book=this.add.image(W/2,by,'book80_spread').setOrigin(.5,0).setDisplaySize(BW,BH); G.add(book);
-    hint?.setText('📖 GRANDMA’S BATTLE RECIPE · tap a page'); const pages=[];
-    const info=this.add.text(W/2,by+BH+12,'Read both recipes · tap one page, then tap it again',{fontFamily:'sans-serif',fontSize:'13px',color:'#ffe08a',align:'center',stroke:'#1a1224',strokeThickness:3,wordWrap:{width:W-40}}).setOrigin(.5,0); G.add(info);
-    opts.slice(0,2).forEach((o,i)=>{ const r=i?[560,70,380,480]:[70,70,380,480],x=bx+r[0]*s,y=by+r[1]*s,w=r[2]*s,h=r[3]*s,cx=x+w/2,fs=Math.max(10,Math.min(15,Math.round(w/11)));
-      let glow=null; if(this.realTex?.('book80_page_glow')){ glow=this.add.sprite(cx,y+h/2,'book80_page_glow',0).setDisplaySize(w*1.08,h*1.08).setVisible(false); if(!this.anims.exists('book80_page_glow'))this.anims.create({key:'book80_page_glow',frames:this.anims.generateFrameNumbers('book80_page_glow',{start:0,end:5}),frameRate:10,repeat:-1}); G.add(glow); }
-      const em=this.add.text(cx,y+h*.04,o.emoji||'⭐',{fontSize:Math.round(fs*2)+'px'}).setOrigin(.5,0),
-        tt=this.add.text(cx,y+h*.04+fs*2.4,o.title||'',{fontFamily:'serif',fontStyle:'bold',fontSize:(fs+2)+'px',color:'#5a2a1c',align:'center',wordWrap:{width:w-6}}).setOrigin(.5,0),
-        td=this.add.text(cx,tt.y+tt.height+6,[o.headline&&o.headline!==o.desc?o.headline:'',o.desc||''].filter(Boolean).join('\n'),{fontFamily:'serif',fontSize:fs+'px',color:'#3b2418',align:'center',wordWrap:{width:w-8},lineSpacing:2}).setOrigin(.5,0);
-      if(td.y+td.height>y+h){ td.setFontSize(Math.max(9,fs-2)); } G.add([em,tt,td]);
-      const card={left:x,right:x+w,top:y,bottom:y+h,apply:o.apply,title:o.title,opt:o};
-      card.onFocus=()=>{ for(const q of pages){ const on=q.card===card; q.glow?.setVisible(on); if(on)q.glow?.play?.('book80_page_glow'); else q.glow?.stop?.(); for(const z of q.txt)z.setAlpha(on?1:.45); }
-        info.setText('Tap the page again to learn “'+(o.title||'')+'”'); hint?.setText('📖 Tap again to choose “'+(o.title||'')+'”'); };
-      pages.push({card,glow,txt:[em,tt,td]}); this.lvlCards.push(card); });
-    this.tweens.add({targets:book,alpha:{from:0,to:1},duration:260}); return true; }
   /* ===== v8.1.137 ใบ 80 การ์ด Build Path แบบภาพวาด: 3 ใบคว่ำ → พลิกหงายทีละใบ · แตะ = ซูม + อ่าน · แตะซ้ำ = เลือก ===== */
   drawPathCards(opts,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add||!this.realTex?.('pathcard80_back'))return false;
     const n=opts.length,gap=10,cw=Math.min(132,(W-28-gap*(n-1))/n),ch=cw*1.5,cy=top+16+ch/2,items=[];

@@ -1148,7 +1148,6 @@ const ASSET_FX = {
   hm_hand_lord:{url:'assets/art/league72/hm_hand_lord.webp',fw:384,fh:384,frames:6,rate:8,anchor:'center',loop:true},
   hm_collapse:{url:'assets/art/league72/hm_collapse.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center',black:true},
   hm_breachlord:{url:'assets/art/league72/hm_breachlord.webp',fw:256,fh:256,frames:6,rate:8,anchor:'center',loop:true},
-  book80_page_glow:{url:'assets/art/special_picks80/book80_page_glow.webp',fw:288,fh:360,frames:6,rate:10,anchor:'center',loop:true},
   cr_root_mother:{url:'assets/art/league72/cr_root_mother.webp',fw:256,fh:256,frames:2,rate:8,anchor:'feet'},
   cr_root_vine:{url:'assets/art/league72/cr_root_vine.webp',fw:256,fh:64,frames:1,rate:8,anchor:'center'},
   hh_herald:{url:'assets/art/league72/hh_herald.webp',fw:256,fh:256,frames:6,rate:8,anchor:'center',loop:true},

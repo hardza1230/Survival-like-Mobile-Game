@@ -113,3 +113,4 @@
 - C: Codex + Bestiary + Memory Book + Mission Atlas → 📖 Collection · Login/Daily/Awards/Daily chest → กล่องรับของเดียว · Pact Relics + Relic vault → ระบบ Relic เดียว · Supplies → ขั้นเตรียมตัวก่อนเข้าด่าน
 - R: เปิดระบบตามจังหวะ (15 นาทีแรก = เล่นด่าน → อัปฮีโร่ → อุปกรณ์) · ✅ บางส่วน v8.3.96 (User Journey: ปลดระบบหลัง C1-1 จาก 5 ระบบ → 2 แล้วทยอยถึง C1-4) · เมนูเรียงตามความถี่ที่ใช้ · ภารกิจซับซ้อนไม่โผล่ใน Ch1
 - **ตัวนับการเข้าแต่ละหน้ามีอยู่แล้ว** (`run_stats` mode `event` result `screen`) → หลัง Closed test ดึงข้อมูลแบบรอบ 2 อีกครั้ง
+- ✅ v8.3.181 (เจ้าของเลือก): ตัดหน้าสมุดสูตร Mutation + ทั่ง Evolution → ใช้การ์ดธีมเดียวกับ Level Up (ลดภาพ 3 ไฟล์)

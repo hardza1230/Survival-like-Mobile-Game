@@ -41,34 +41,6 @@
         it.setText((o.emoji?o.emoji+' ':'')+(o.title||'')); id.setText([o.kind&&o.kind!=='Relic'?'['+o.kind+']':'',o.short||String(o.desc||'').split(/(?<=[.!])\s/)[0],o.note||''].filter(Boolean).join('\n')); centre();   /* v8.1.150 เจ้าของ: ข้อความ Relic ยาวไป → ประโยคสั้นเดียว + คอมโบ (ถ้ามี) */ hint?.setText('Tap again to take “'+(o.title||'')+'”'); };
       items.push({card,ic,ped,lab,glow,s0}); this.lvlCards.push(card); });
     return true; }
-  /* ===== v8.1.122 เตาหลอม Evolution: อาวุธลอยเหนือทั่ง + ประกายไฟ · แตะ = ไฟลุก · แตะซ้ำ = หลอม ===== */
-  drawEvoForge(o,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add)return false; const cy=top+Math.min(190,(H-top)*.32),b=this.basicAttack||{};
-    hint?.setText('🔥 EVOLUTION FORGE · tap the forge');
-    if(this.realTex?.('forge80_anvil')){ const a=this.add.image(W/2,cy+96,'forge80_anvil'); a.setScale(Math.min(220,W*.6)/Math.max(1,a.width)); G.add(a); }
-    else { const a=this.add.graphics(); a.fillStyle(0x3b3346,1); a.fillRoundedRect(W/2-90,cy+70,180,30,8); a.fillRect(W/2-34,cy+100,68,34); a.fillRoundedRect(W/2-70,cy+130,140,16,6); a.fillStyle(0xff9a3d,.5); a.fillEllipse(W/2,cy+72,150,10); G.add(a); }
-    const glow=this.add.circle(W/2,cy,92,0xffb347,.18),ik=['ic_path_'+b.path,o.iconKey].find(k=>k&&this.textures.exists(k)),ic=ik?this.add.image(W/2,cy,ik):this.add.text(W/2,cy,'⚔️',{fontSize:'64px'}).setOrigin(.5); if(ik)ic.setScale(110/Math.max(ic.width||1,ic.height||1)); const s0=ic.scale||1;
-    const tt=this.add.text(W/2,cy+160,'✨ '+(o.title||'Evolution'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'20px',color:'#ffd54a',align:'center',stroke:'#1a1224',strokeThickness:4,wordWrap:{width:W-40}}).setOrigin(.5,0),
-      td=this.add.text(W/2,cy+194,o.desc||'',{fontFamily:'sans-serif',fontSize:'13px',color:'#ffffff',align:'center',wordWrap:{width:W-48},lineSpacing:3}).setOrigin(.5,0);
-    G.add([glow,ic,tt,td]); this.tweens.add({targets:ic,y:cy-8,duration:1000,yoyo:true,repeat:-1,ease:'Sine.inOut'}); this.tweens.add({targets:glow,alpha:{from:.12,to:.3},duration:700,yoyo:true,repeat:-1});
-    let hot=false; const card={left:16,right:W-16,top:cy-90,bottom:Math.min(H-10,cy+240),apply:o.apply,title:o.title,opt:o}; const spark=()=>{ if(!G.active||!this.lvlUp.visible||!(this.lvlCards||[]).includes(card))return; const n=hot?4:2; for(let i=0;i<n;i++){ const sp=this.add.text(W/2+(Math.random()-.5)*120,cy+70,'✦',{fontSize:(8+Math.random()*8)+'px',color:Math.random()<.5?'#ffd54a':'#ff8a3d'}).setOrigin(.5); G.add(sp); this.tweens.add({targets:sp,y:sp.y-60-Math.random()*70,x:sp.x+(Math.random()-.5)*40,alpha:0,duration:600+Math.random()*400,onComplete:()=>sp.destroy()}); } this.time.delayedCall(hot?120:260,spark); }; spark();
-    card.onFocus=()=>{ hot=true; this.tweens.killTweensOf(ic); ic.setScale(s0*1.2); this.tweens.add({targets:ic,y:cy-8,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); glow.setFillStyle(0xff8a3d,.32); hint?.setText('Tap again to forge “'+(o.title||'')+'”'); };
-    this.lvlCards.push(card); return true; }
-  /* ===== v8.1.137 ใบ 80 สมุดสูตรคุณยาย (Mutation 2 ตัวเลือก = หน้าซ้าย/ขวา) · แตะหน้า = หมึกเรืองแสง · แตะซ้ำ = เลือก ===== */
-  drawRecipeBook(opts,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add||!this.realTex?.('book80_spread'))return false;
-    const BW=Math.min(W-12,460),s=BW/1024,BH=640*s,bx=W/2-BW/2,by=top+Math.max(0,Math.min(40,(H-top-BH-150)/2)),book=this.add.image(W/2,by,'book80_spread').setOrigin(.5,0).setDisplaySize(BW,BH); G.add(book);
-    hint?.setText('📖 GRANDMA’S BATTLE RECIPE · tap a page'); const pages=[];
-    const info=this.add.text(W/2,by+BH+12,'Read both recipes · tap one page, then tap it again',{fontFamily:'sans-serif',fontSize:'13px',color:'#ffe08a',align:'center',stroke:'#1a1224',strokeThickness:3,wordWrap:{width:W-40}}).setOrigin(.5,0); G.add(info);
-    opts.slice(0,2).forEach((o,i)=>{ const r=i?[560,70,380,480]:[70,70,380,480],x=bx+r[0]*s,y=by+r[1]*s,w=r[2]*s,h=r[3]*s,cx=x+w/2,fs=Math.max(10,Math.min(15,Math.round(w/11)));
-      let glow=null; if(this.realTex?.('book80_page_glow')){ glow=this.add.sprite(cx,y+h/2,'book80_page_glow',0).setDisplaySize(w*1.08,h*1.08).setVisible(false); if(!this.anims.exists('book80_page_glow'))this.anims.create({key:'book80_page_glow',frames:this.anims.generateFrameNumbers('book80_page_glow',{start:0,end:5}),frameRate:10,repeat:-1}); G.add(glow); }
-      const em=this.add.text(cx,y+h*.04,o.emoji||'⭐',{fontSize:Math.round(fs*2)+'px'}).setOrigin(.5,0),
-        tt=this.add.text(cx,y+h*.04+fs*2.4,o.title||'',{fontFamily:'serif',fontStyle:'bold',fontSize:(fs+2)+'px',color:'#5a2a1c',align:'center',wordWrap:{width:w-6}}).setOrigin(.5,0),
-        td=this.add.text(cx,tt.y+tt.height+6,[o.headline&&o.headline!==o.desc?o.headline:'',o.desc||''].filter(Boolean).join('\n'),{fontFamily:'serif',fontSize:fs+'px',color:'#3b2418',align:'center',wordWrap:{width:w-8},lineSpacing:2}).setOrigin(.5,0);
-      if(td.y+td.height>y+h){ td.setFontSize(Math.max(9,fs-2)); } G.add([em,tt,td]);
-      const card={left:x,right:x+w,top:y,bottom:y+h,apply:o.apply,title:o.title,opt:o};
-      card.onFocus=()=>{ for(const q of pages){ const on=q.card===card; q.glow?.setVisible(on); if(on)q.glow?.play?.('book80_page_glow'); else q.glow?.stop?.(); for(const z of q.txt)z.setAlpha(on?1:.45); }
-        info.setText('Tap the page again to learn “'+(o.title||'')+'”'); hint?.setText('📖 Tap again to choose “'+(o.title||'')+'”'); };
-      pages.push({card,glow,txt:[em,tt,td]}); this.lvlCards.push(card); });
-    this.tweens.add({targets:book,alpha:{from:0,to:1},duration:260}); return true; }
   /* ===== v8.1.137 ใบ 80 การ์ด Build Path แบบภาพวาด: 3 ใบคว่ำ → พลิกหงายทีละใบ · แตะ = ซูม + อ่าน · แตะซ้ำ = เลือก ===== */
   drawPathCards(opts,top,hint){ const W=this.W,H=this.H,G=this.lvlUp; if(!G||!this.add||!this.realTex?.('pathcard80_back'))return false;
     const n=opts.length,gap=10,cw=Math.min(132,(W-28-gap*(n-1))/n),ch=cw*1.5,cy=top+16+ch/2,items=[];

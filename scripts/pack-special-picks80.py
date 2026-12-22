@@ -8,8 +8,10 @@ os.makedirs(DST, exist_ok=True)
 man=json.load(open(f'{SRC}/MANIFEST.json'))
 assert len(man)==21, len(man)
 SIZE={'vault80_bg':(540,756),'book80_spread':(768,480)}
+RETIRED={'forge80_anvil','book80_spread','book80_page_glow'}  # v8.3.181: Mutation / Evolution use the themed cards
 tot=0; dec=0
 for m in man:
+  if m['key'] in RETIRED: continue
   key=m['key']; path=f"{SRC}/{m['file']}"; raw=open(path,'rb').read()
   assert len(raw)==m['bytes'] and hashlib.sha256(raw).hexdigest()==m['sha256'], key
   im=Image.open(path).convert('RGBA'); assert im.size==(m['width'],m['height']), key
