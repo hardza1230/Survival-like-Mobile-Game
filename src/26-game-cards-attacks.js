@@ -434,7 +434,7 @@
   taroTempestProfile(level=this.skills?.thunder||1){
     const p=this.player,b=this.basicAttack,sw=this.signatureWeaponInfo(),f=p.forgeMods||{},r=p.forgeMods?forgeState(this):{};
     const cadence=(1+(f[5]||0)/200)/(1+Math.min(.5,(f[2]||0)/100+((this.elapsed||0)<(r.breakHasteUntil||0)?(f[95]||0)/100:0)));
-    return this.taroProfile(level,{skillPower:BALANCE.skillPower.thunder*(typeof heroBasicMul==='function'?heroBasicMul('taro'):1),weaponDamage:sw.skill==='thunder'?(p.weaponDmgMul||1):1,weaponCooldown:sw.skill==='thunder'?(p.weaponCdMul||1):1,forgeCadence:cadence,infusionDirect:b.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===b.infusion)?.direct??1):1});
+    return this.taroProfile(level,{skillPower:BALANCE.skillPower.thunder*(typeof heroBasicMul==='function'?heroBasicMul('taro',this.level||1):1),weaponDamage:sw.skill==='thunder'?(p.weaponDmgMul||1):1,weaponCooldown:sw.skill==='thunder'?(p.weaponCdMul||1):1,forgeCadence:cadence,infusionDirect:b.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===b.infusion)?.direct??1):1});
   }
   taroCandidates(origin,range){return this.enemies.getChildren().map(taroEnemyToken).filter(token=>taroTargetValid(token,origin,range));}
   taroRemoveFx(fx){const t=this._taro;if(!fx)return;for(const child of fx._taroAttached||[])this.taroRemoveFx(child);t?.fx.delete(fx);if(fx.active)fx.destroy();}

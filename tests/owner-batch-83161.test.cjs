@@ -12,10 +12,10 @@ assert(/SIDE_PAUSE_TIMER=false;/.test(s),'side pause off');
 has('const FIELD_ITEM_FROM=1;');
 // 3 hero basic damage table + hooks
 has("const HERO_BASIC_DMG={momo:1,");
-has("basicDmg*(basic&&typeof heroBasicMul==='function'?heroBasicMul(this.character):1),",'castSkill basic mul');
-has("skillPower:BALANCE.skillPower.thunder*(typeof heroBasicMul==='function'?heroBasicMul('taro'):1),",'taro path mul');
+has("basicDmg*(basic&&typeof heroBasicMul==='function'?heroBasicMul(this.character,this.level||1):1),",'castSkill basic mul');
+has("skillPower:BALANCE.skillPower.thunder*(typeof heroBasicMul==='function'?heroBasicMul('taro',this.level||1):1),",'taro path mul');
 has("amount*=(typeof heroBasicMul==='function'?heroBasicMul('yuzu'):1);",'yuzu mul');
-has("inf*(typeof heroBasicMul==='function'?heroBasicMul('mint'):1);",'glacier mul');
+has("inf*(typeof heroBasicMul==='function'?heroBasicMul('mint',this.level||1):1);",'glacier mul');
 { const c=vm.createContext({});vm.runInContext(cfg('HERO_BASIC_DMG')+'\n'+/function heroBasicMul\([^\n]*/.exec(s)[0],c);
   assert.equal(vm.runInContext('heroBasicMul("momo")',c),1);assert(vm.runInContext('heroBasicMul("cocoa")',c)<1);assert.equal(vm.runInContext('heroBasicMul("nobody")',c),1); }
 

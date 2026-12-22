@@ -158,8 +158,11 @@ const GREED_ON=true,GREED_FROM=2,GREED_P=.25,GREED_MAX=3,GREED_CARDS=[{id:'juicy
 const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️',name:'Glass Oath',dmg:.4,hp:-.25,desc:'+40% damage. Max HP −25% for this stage.'},{id:'restless',em:'🌀',name:'Restless Oath',cd:-.25,desc:'Attacks and skills recharge 25% faster. You cannot heal this stage.'},{id:'greedy',em:'🧲',name:'Greedy Oath',pickup:1,sugar:.3,foeSpd:.15,desc:'+100% pickup range and +30% Sugar on boss kill. Foes move 15% faster.'}];
 /* v8.3.161 เจ้าของ: ดาเมจโจมตีพื้นฐานของฮีโร่อื่นเท่า Strawberry (วัด DPS เป้าเดียว Lv1: Strawberry 10 · Taro 16 · Sesame 21 · Mint 31 · Yuzu 50 · Cocoa 62)
    ตัวคูณทั้งเส้น (ทุกเลเวล) · ตัวตีหมู่ยังได้เปรียบตอนเจอฝูง = เอกลักษณ์เดิม */
-const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.47};   // v8.3.164 เจ้าของ: Mint เวฟแรกตีไม่ตาย → .38→.55
-function heroBasicMul(ch){ return (typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1; }
+const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.32};   // v8.3.164 เจ้าของ: Mint เวฟแรกตีไม่ตาย → .38→.55
+/* v8.3.173 เจ้าของ: ช่วงต้นด่าน 3 ตัวที่อ่อน (วัด C1-3 เวฟ 1–2) ตีแรงขึ้นที่ Lv1 แล้วลดเป็นเส้นตรงจนเท่าเดิมที่ Lv10 · Sesame .47→.32 (แรงกว่าเพื่อน ~5 เท่า) */
+const HERO_EARLY_DMG={mint:1.8,momo:1.5,taro:1.5},HERO_EARLY_LV=10;
+function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO_EARLY_DMG[ch])||1; return 1+(m-1)*Math.max(0,Math.min(1,(HERO_EARLY_LV-Math.max(1,lv||1))/(HERO_EARLY_LV-1))); }
+function heroBasicMul(ch,lv){ return ((typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1)*(lv?heroEarlyMul(ch,lv):1); }
 const FIELD_ITEM_FROM=1;   /* v8.3.165 เจ้าของ: ดรอปน้อยไป → ลัง 6→10% · Elite 20→30% · เว้น 40→25 วิ (FIELD_ITEM_DROP) */   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];
 const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};

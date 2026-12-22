@@ -312,7 +312,7 @@
     if(key==='meteor'&&this.character==='cocoa'&&this.basicAttack&&(this._cc?.busy||this._cocoaFlicker||this.dashTime>0))return;
     const sw=this.signatureWeaponInfo(),weaponMul=sw.skill===key?(this.player.weaponDmgMul||1):1;
     const basic=this.basicAttackInfo()?.skill===key?this.basicAttack:null,basicDmg=basic?(1+(basic.ranks.power||0)*0.12+(basic.ranks.overdrive||0)*0.05)*(basic._pm?basic._pm.dmg:1)*(basic.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===basic.infusion)||{direct:1}).direct:1):1;
-    const dm=this.player.dmgMul*(BALANCE.skillPower[key]||1)*weaponMul*basicDmg*(basic&&typeof heroBasicMul==='function'?heroBasicMul(this.character):1), cf={}, aw=lvl>=SKILL_AWAKEN_LV; this.pulseSkill(key);   // cf ปิดแล้ว (เลิกระบบคอมโบ) — เหลือแต่ Awaken
+    const dm=this.player.dmgMul*(BALANCE.skillPower[key]||1)*weaponMul*basicDmg*(basic&&typeof heroBasicMul==='function'?heroBasicMul(this.character,this.level||1):1), cf={}, aw=lvl>=SKILL_AWAKEN_LV; this.pulseSkill(key);   // cf ปิดแล้ว (เลิกระบบคอมโบ) — เหลือแต่ Awaken
     if(aw&&Math.random()<0.5)this.awakenSpark(key);
     const _castColors={sprinkle:0xffb6e1,star:0xffe08a,thunder:0xfff2a8,whirl:0x8fd0ff,boomer:0xf0a92e,frost:0x7fc9ff,popcorn:0xffed8a,bubble:0x80e8d0,aura:0xff9ec4,fork:0xcccccc,mine:0xff8fb5,beam:0xfff2a8,meteor:0xffa54d,cloud:0xb6f0d6,rocket:0xff5a6e,wave:0xbfe8ff,mirror:0x9fe8ff,memory:0xd59cff,thread:0xffc6df,decoy:0x8fe8d0,triseal:0xffd166,echoStep:0xbca7ff};
     if(!(this.character==='cocoa'&&key==='meteor'))this.vfxCastGlow(_castColors[key]||0xffffff);   // v6.58.6 Chocolate เรียกทุกจังหวะหมัด (แม้ไม่มีศัตรู) → แสงวับรอบตัวตลอด
@@ -1400,7 +1400,7 @@
   glacierHitPower(){
     const b=this.basicAttack,p=this.player,lvl=this.skills.frost||1;
     const inf=b.infusion?(FLAVOR_INFUSIONS.find(f=>f.id===b.infusion)||{direct:1}).direct:1;
-    return (16+lvl*4)*(p.dmgMul||1)*(p.weaponDmgMul||1)*(BALANCE.skillPower.frost||1)*(1+0.12*(b.ranks.power||0)+0.05*(b.ranks.overdrive||0))*(b._pm?.dmg||1)*inf*(typeof heroBasicMul==='function'?heroBasicMul('mint'):1);
+    return (16+lvl*4)*(p.dmgMul||1)*(p.weaponDmgMul||1)*(BALANCE.skillPower.frost||1)*(1+0.12*(b.ranks.power||0)+0.05*(b.ranks.overdrive||0))*(b._pm?.dmg||1)*inf*(typeof heroBasicMul==='function'?heroBasicMul('mint',this.level||1):1);
   }
   glacierFrostHit(e){
     if(this._glacierBusy||!this.glacierPrimed(e)||e._phaseGateLocked||(e._phaseInvuln||0)>0)return;
