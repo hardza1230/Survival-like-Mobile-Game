@@ -30,7 +30,7 @@ b._enraged=true;g.gateArtTick(.4);assert.equal(b.f,6);b.texture={key:'boss3'};g.
 assert(method('bossPose').includes('if(b?._gateArt){ this.gateArtPose?.(b,frame,ms); return; }'));assert(method('applyBossInk').includes('e._gateArt'));assert(s.includes('this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);'));
 const t=method('gateTick');assert(t.includes("this.realTex?.('vfx_hr_honey_pool')?")&&t.includes('this.add.circle(x,y,R.r,C.tint,.28)'),'honey art + circle fallback');assert(t.includes("this.artFx?.(fk,x,y,(R.r||70)*2)"));
 assert(method('gateSetupRun').includes('if(!this.gateFloor?.(G))try{ this.bgTile?.setTint?.(C.tint); }catch(e){} this.gateArtLoad?.(G);'));
-const bg=method('buildGate');assert(bg.includes("this.loadGateArt?.()")&&bg.includes("'hr_gate_header'")&&bg.includes("'hr_icons',4+i"));assert(s.includes("else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k])"),'event card emoji fallback');
+const bg=method('buildGate');assert(bg.includes("this.loadGateArt?.()")&&bg.includes("'hr_gate_header'")&&bg.includes("'hr_icons',4+i"));assert(method('buildEvent').includes("else this.evText(ix-8,Y+12,C.em"),'event card emoji fallback');
 console.log('hunger-rift111-art ok');
 
 // Side Mission Art Pack A. All 36 cells are 40 px, and the board loads on demand.

@@ -302,9 +302,9 @@
   // ภาพทั้งช่อง (ไม่ยืดแบบ 9 ส่วน) · h ไม่ใส่ = ตามสัดส่วนช่อง
   tuImg(key,cell,x,y,w,h){ if(!this.tuHas(key))return null; this.tuFrames(key); const [cw,ch]=TEMPLE_UI[key]; return this.add.image(x,y,key,'cell'+cell).setDisplaySize(w,h??w*ch/cw); }
   // กรอบ 9 ส่วน มุมบนซ้ายที่ (x,y) · มุมย่อตามความสูง (k=h/cellH) ไม่ยืด · คืน container
-  tuPanel(key,cell,x,y,w,h){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
+  tuPanel(key,cell,x,y,w,h,cap){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
     const c=this.add.container(x,y); if(!ns){ c.add(this.add.image(0,0,key,'cell'+cell).setOrigin(0).setDisplaySize(w,h)); return c; }
-    const [l,t,r,b]=ns; let k=h/ch; if((l+r)*k>w)k=w/(l+r);
+    const [l,t,r,b]=ns; let k=h/ch; if(cap)k=Math.min(k,cap); if((l+r)*k>w)k=w/(l+r);
     const xs=[0,l*k,w-r*k,w],ys=[0,t*k,h-b*k,h];
     for(let j=0;j<9;j++){ const cx=j%3,cy=Math.floor(j/3),f='c'+cell+'_'+j,dw=xs[cx+1]-xs[cx],dh=ys[cy+1]-ys[cy]; if(dw<=0.01||dh<=0.01||!this.textures.get(key).has(f))continue;
       c.add(this.add.image(xs[cx],ys[cy],key,f).setOrigin(0).setDisplaySize(dw+(cx<2?.5:0),dh+(cy<2?.5:0))); }   // +.5 กันรอยต่อ

@@ -6060,3 +6060,9 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - Boss wheel and Hunger Rift labels now match what is paid (`grantCurrencyReward(..., exact)`). Before, the label showed the amount before the drop multiplier. Wheel Currency ×1 (×2 from C2-2), JACKPOT ×2, Rift ×2 (hunts of 3 and 4 marks ×3).
 - Sugar income unchanged by owner choice. Saved Cream is kept.
 - Test `tests/cream-economy-83174.test.cjs`; `gear-simple-8333` and `hunger-rift-83132` updated.
+
+# Delivery: v8.3.175 — Side missions on waves 2, 4 and 6 in Chapter 2
+
+- Owner 22 Dec: 6-wave stages (all of Chapter 2) start side missions on waves 2, 4, 6 instead of 2, 5, 6. Long missions carry over into the next wave, so the last one sometimes never started before the boss.
+- `sideSpreadWaves` (src/00) rounds down instead of to nearest. 5-wave stages stay 2, 4, 5 and 7-wave stages stay 2, 5, 7.
+- Test `tests/side-spread.test.cjs` updated; the 7-wave case now uses Chapter 3’s real miniboss wave (4).

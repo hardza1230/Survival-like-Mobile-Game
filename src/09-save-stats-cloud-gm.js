@@ -797,24 +797,24 @@ try{ if(typeof window!=='undefined')setTimeout(()=>Notify.init(),0); }catch(e){}
    ตัวเลขทั้งหมด AI ตั้ง (บันทึกใน docs/STATUS.md รอเจ้าของยืนยัน) */
 const EVENT_EPOCH='2026-01-05';   // วันจันทร์ — นับสัปดาห์จากวันนี้
 const WEEK_EVENTS=[
-  {id:'lucky',emoji:'🌟',name:'Lucky Situations',desc:'Epic, Legend and Mythic Combat Situations roll 3× as often.',play:'stage'},
-  {id:'goldrush',emoji:'💰',name:'Gold Rush',desc:'Gold Waves roll 20% of the time (normally 5%).',play:'stage'},
-  {id:'bossrush',emoji:'👑',name:'Boss Rush Week',desc:'Boss Rush is open! Each full Boss Rush counts as 3 event points.',play:'bossrush'},
-  {id:'delve',emoji:'🔥',name:'Deep Delve Week',desc:'Delve Streak gives +30% loot per step (normally +15%). Your first death each day keeps the streak.',play:'recipes',needs:'endgame'},
-  {id:'botw',emoji:'⚔️',name:'Boss of the Week',desc:'One boss on Hard. Beat it fast — the best time this week earns Cookies.',play:'botw'},
-  {id:'invasion',emoji:'👾',name:'Invasion Week',desc:'A Golden Thief sneaks into every story stage. Catch it in 20 s for Sugar and Cookies.',play:'stage'}];
-const EVENT_FESTIVAL={id:'winter',emoji:'❄️',name:'Winter Mochi Festival',desc:'Cookies ×2 and Gold Waves 10% all festival long. Finish all 3 goals for the “Snow Mochi” title.',play:'stage',from:[12,15],to:[1,5]};
+  {id:'lucky',emoji:'🌟',name:'Lucky Situations',desc:'Epic, Legend and Mythic Combat Situations roll 3× as often.',short:'Epic, Legend and Mythic\nSituations roll 3× as often',play:'stage'},
+  {id:'goldrush',emoji:'💰',name:'Gold Rush',desc:'Gold Waves roll 20% of the time (normally 5%).',short:'Gold Waves 20% of the time\n(normally 5%)',play:'stage'},
+  {id:'bossrush',emoji:'👑',name:'Boss Rush Week',desc:'Boss Rush is open! Each full Boss Rush counts as 3 event points.',short:'Boss Rush is open!\nEach full run = 3 points',play:'bossrush'},
+  {id:'delve',emoji:'🔥',name:'Deep Delve Week',desc:'Delve Streak gives +30% loot per step (normally +15%). Your first death each day keeps the streak.',short:'Delve Streak +30% loot per step\nFirst death each day keeps it',play:'recipes',needs:'endgame'},
+  {id:'botw',emoji:'⚔️',name:'Boss of the Week',desc:'One boss on Hard. Beat it fast — the best time this week earns Cookies.',short:'One boss on Hard\nBest time this week earns Cookies',play:'botw'},
+  {id:'invasion',emoji:'👾',name:'Invasion Week',desc:'A Golden Thief sneaks into every story stage. Catch it in 20 s for Sugar and Cookies.',short:'A Golden Thief in every stage\nCatch it in 20 s for rewards',play:'stage'}];
+const EVENT_FESTIVAL={id:'winter',emoji:'❄️',name:'Winter Mochi Festival',desc:'Cookies ×2 and Gold Waves 10% all festival long. Finish all 3 goals for the “Snow Mochi” title.',short:'Cookies ×2 · Gold Waves 10%\nAll 3 goals: “Snow Mochi” title',play:'stage',from:[12,15],to:[1,5]};
 const EVENT_GOAL=[3,8,15];   // แต้มอีเวนต์: เคลียร์ด่าน/โหนด Delve = 1 · Boss Rush ครบ = 3 · Boss of the Week ชนะ = 2
 const EVENT_REWARD=[{sugar:300,gear:'rare',cookie:10},{sugar:800,gear:'epic',cookie:20},{sugar:1500,gear:'legend',cookie:30}];
 const EVENT_COOKIE_CLEAR=2, EVENT_FEST_MUL=2, EVENT_LUCKY_MUL=3, EVENT_GOLD_CHANCE=.20, EVENT_FEST_GOLD=.10, EVENT_DELVE_STEP=.30;
 const EVENT_THIEF_AT=40, EVENT_THIEF_LIFE=20, EVENT_THIEF_COOKIE=5;   // วินาทีในด่านที่โจรโผล่ · เวลาก่อนหนี · คุกกี้เมื่อจับได้
 const EVENT_BOTW_DIFF=2, EVENT_BOTW_TIERS=[[90,30],[150,20],[1e9,10]];   // [เวลาไม่เกิน(วิ), คุกกี้]
 const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสัปดาห์ · ไม่ขายพลังด้วยเงินจริง (คุกกี้ได้จากการเล่นเท่านั้น)
-  {id:'sugar',emoji:'🍬',name:'500 Sugar',cost:10,max:5},
-  {id:'thread',emoji:'🧶',name:'5 Weave Thread',cost:15,max:3},
-  {id:'epic',emoji:'🟣',name:'Epic gear',cost:40,max:2},
-  {id:'legend',emoji:'🟠',name:'Legend gear',cost:120,max:1},
-  {id:'title',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
+  {id:'sugar',art:'prize_sugar_bag',emoji:'🍬',name:'500 Sugar',cost:10,max:5},
+  {id:'thread',art:'prize_thread',emoji:'🧶',name:'5 Weave Thread',cost:15,max:3},
+  {id:'epic',art:'chest_silver',emoji:'🟣',name:'Epic gear',cost:40,max:2},
+  {id:'legend',art:'chest_gold',emoji:'🟠',name:'Legend gear',cost:120,max:1},
+  {id:'title',art:'ic_side_awards',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
 const Events={
   weekIndex(now){ const a=new Date(EVENT_EPOCH+'T12:00'),d=now?new Date(now):new Date(); d.setHours(12,0,0,0); return Math.max(0,Math.floor(Math.round((d-a)/864e5)/7)); },
   festival(now){ const d=now?new Date(now):new Date(),m=d.getMonth()+1,day=d.getDate(),F=EVENT_FESTIVAL; return (m===F.from[0]&&day>=F.from[1])||(m===F.to[0]&&day<=F.to[1]); },
