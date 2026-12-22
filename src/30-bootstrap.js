@@ -79,7 +79,7 @@ window.__g = new Phaser.Game({
 });
 // v6.91 กราฟิก (WebGL) ดับเพราะหน่วยความจำเต็ม → จอขาวแต่เสียงยังเล่น: เซฟแล้วรีโหลดเอง
 (function(){ const hook=()=>{ const cv=window.__g&&window.__g.canvas; if(!cv){setTimeout(hook,500);return;}
-  cv.addEventListener('webglcontextlost',e=>{ try{e.preventDefault();}catch(_){} try{Save.save(true);}catch(_){} try{localStorage.setItem('mochi_ctx_lost',String(Date.now())); localStorage.setItem('mochi_lowmem','1'); localStorage.setItem('mochi_lowmem_note','1');}catch(_){}
+  cv.addEventListener('webglcontextlost',e=>{ try{e.preventDefault();}catch(_){} try{ const g=window.__g.scene.getScene('Game'); Tele.ev('gfx_lost',{screen:g.menuScreen||null,state:g.state||null,stage:g.stageIndex??null,mb:Math.round(g.texMB?.()||0)}); }catch(_){}   /* v8.3.178 เก็บจุดที่กราฟิกดับ */ try{Save.save(true);}catch(_){} try{localStorage.setItem('mochi_ctx_lost',String(Date.now())); localStorage.setItem('mochi_lowmem','1'); localStorage.setItem('mochi_lowmem_note','1');}catch(_){}
     try{ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b1424;color:#ffe08a;display:flex;align-items:center;justify-content:center;font:bold 16px sans-serif;text-align:center;padding:24px'; d.textContent='Graphics memory ran out — reloading in low-memory mode…'; document.body.appendChild(d); }catch(_){}
     setTimeout(()=>location.reload(),1200); },false); };
   hook(); })();

@@ -1,5 +1,5 @@
 // v8.2.33 wire art order 91 (Temple Expedition: back-view heroes, front titans/bosses, deep backgrounds, hit FX, icons) · menu-lazy on the dig screen · fallbacks kept
-/* v8.3.94 ECRS app size: retired Expedition/Patrol + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^(ex91_|pt_)|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/(expedition91|patrol70)\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
+/* v8.3.94 ECRS app size: retired Expedition + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^ex91_|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/expedition91\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert');const root=path.join(__dirname,'..');
 const src=fs.readFileSync(path.join(root,'game.js'),'utf8');
 const M=JSON.parse(fs.readFileSync(path.join(root,'assets/incoming/expedition91/MANIFEST.json')));assert.equal(M.length,13);

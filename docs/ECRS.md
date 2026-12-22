@@ -80,7 +80,7 @@
 ## รอบ 5 ขนาดแอป (เจ้าของอนุมัติ 5 ธ.ค. · v8.3.94) — ที่มา: Play Console 8.2.0 ขนาดติดตั้ง 201 MB เกินเพดาน 200 MB
 | ตัว | อะไร | ผล |
 |---|---|---|
-| E | เลิกส่งไฟล์ระบบที่เลิกแล้ว: อาร์ต Expedition (`ex91_*`), Patrol (`pt_*`, `tile_patrol`), ชุด Lost Wisps/Fog Shade (`fg94_dark_claw`, `fg94_fog_tile`, `fg94_lantern_edge`, `fx96_wisp_fly`, `e96_shade_walk`) · 32 คีย์ | −1.7 MB |
+| E | เลิกส่งไฟล์ระบบที่เลิกแล้ว: อาร์ต Expedition (`ex91_*`), Patrol (`tile_patrol` · `pt_*` ตัดผิด Mochi Garden ยังใช้ คืนแล้ว v8.3.178), ชุด Lost Wisps/Fog Shade (`fg94_dark_claw`, `fg94_fog_tile`, `fg94_lantern_edge`, `fx96_wisp_fly`, `e96_shade_walk`) · 32 คีย์ | −1.7 MB |
 | S1 | เพลง 56 ไฟล์ 64k → 48k (ช่องเสียงเดิม) | 26.7 → 20.1 MB |
 | S2 | เสียงพูด/acting 650 ไฟล์ 48k → 32k โมโน 24 kHz | 9.6 → 6.5 MB |
 | S3 | WebP ≥ 60 KB 840 ไฟล์ บีบ q65 (alpha 80) **ขนาดภาพเท่าเดิม** — ไม่ย่อความละเอียดเพราะ sprite sheet ล็อกขนาดเฟรมไว้ 1,040 จุด ย่อแล้วเฟรมพัง | 110.8 → 90.9 MB |

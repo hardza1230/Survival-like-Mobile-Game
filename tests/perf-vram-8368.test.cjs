@@ -82,7 +82,7 @@ assert.strictEqual(runEvictCase(240, true).n, 1, 'Forced trim (e.g. menu stage-c
 
 // 3. buildMenuScreen evicts finished stage textures first before menu textures.
 assert(
-  src.includes("if(this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='stage',MENU_TEX_CAP_MB,true); if(this.texMB()>MENU_TEX_SOFT_MB)this.texEvict((k,c)=>c==='menu',MENU_TEX_SOFT_MB);"),
+  src.includes("if(this.texMB()>MENU_TEX_CAP_MB)this.texEvict((k,c)=>c==='stage',MENU_TEX_CAP_MB,true); if(this.texMB()>MENU_TEX_SOFT_MB)this.texEvict(oth,MENU_TEX_SOFT_MB);"),
   'buildMenuScreen must evict unused stage textures before menu textures'
 );
 

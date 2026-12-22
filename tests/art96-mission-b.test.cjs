@@ -1,5 +1,5 @@
 // v8.3.29 art order 96: packed files, stage/on-demand loading, hooks keep fallbacks
-/* v8.3.94 ECRS app size: retired Expedition/Patrol + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^(ex91_|pt_)|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/(expedition91|patrol70)\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
+/* v8.3.94 ECRS app size: retired Expedition + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^ex91_|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/expedition91\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
 const s=fs.readFileSync('game.js','utf8'),M=JSON.parse(fs.readFileSync('assets/incoming/mission_plan_b96/MANIFEST.json','utf8'));
 assert.equal(M.length,13);

@@ -1,5 +1,5 @@
 // v8.2.84: animation phases 5C (Ch3/Pinnacle boss VFX 28) + 5D (boss shots 11 + counter ring) + 6 (menu/Ruby/Expedition 15) + phase 4 fixes (Ant Drone, Equinox) · audio A20 (Ruby stage entry).
-/* v8.3.94 ECRS app size: retired Expedition/Patrol + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^(ex91_|pt_)|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/(expedition91|patrol70)\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
+/* v8.3.94 ECRS app size: retired Expedition + Lost Wisps fog art no longer shipped */ const OFF8394=k=>/^ex91_|^tile_patrol$|^fg94_(dark_claw|fog_tile|lantern_edge)$|^fx96_wisp_fly$|^e96_shade_walk$/.test(k)||/\/expedition91\//.test(k)||/\/(fg94_(dark_claw|fog_tile|lantern_edge)|fx96_wisp_fly|e96_shade_walk)\./.test(k);
 const fs=require('fs'),assert=require('assert'),crypto=require('crypto');const R=__dirname+'/../',src=fs.readFileSync(R+'game.js','utf8');
 const M=JSON.parse(fs.readFileSync(R+'scripts/motion-phase5c-6.json','utf8'));let rows=0;
 for(const [old,v] of Object.entries(M)){const b=fs.readFileSync(R+v.url);assert.equal(b.toString('latin1',8,12),'WEBP',v.url);

@@ -416,6 +416,9 @@ const ASSET_SHEETS = {
   char_yuzu_run__summer:{url:'assets/art/skins69/yuzu/char_yuzu_run__summer.webp',frame:128},
   /* v8.1.93 ใบ 70/73 ชีตเมนู */
   codex_badges:{url:'assets/art/menu74/codex_badges.webp',frame:128},
+  pt_foes:{url:'assets/art/patrol70/pt_foes.webp',frame:128},
+  pt_pop:{url:'assets/art/patrol70/pt_pop.webp',frame:128},
+  pt_loot:{url:'assets/art/patrol70/pt_loot.webp',frame:64},
 
 
 
