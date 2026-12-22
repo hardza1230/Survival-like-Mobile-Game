@@ -521,6 +521,13 @@ const ASSET_AUDIO = {
   sfx_a37_boss_rise: 'assets/audio/sfx/a37/sfx_a37_boss_rise.mp3',
   sfx_a37_rift_clear: 'assets/audio/sfx/a37/sfx_a37_rift_clear.mp3',
   sfx_a37_stone_form: 'assets/audio/sfx/a37/sfx_a37_stone_form.mp3',
+  /* v8.3.176 A41 Rift เสริม 3 แบบ (ElevenLabs) */
+  sfx_a41_pantry_open: 'assets/audio/sfx/a41/sfx_a41_pantry_open.mp3',
+  sfx_a41_hunt_open: 'assets/audio/sfx/a41/sfx_a41_hunt_open.mp3',
+  sfx_a41_seed_open: 'assets/audio/sfx/a41/sfx_a41_seed_open.mp3',
+  sfx_a41_pantry_boss: 'assets/audio/sfx/a41/sfx_a41_pantry_boss.mp3',
+  sfx_a41_hunt_boss: 'assets/audio/sfx/a41/sfx_a41_hunt_boss.mp3',
+  sfx_a41_seed_boss: 'assets/audio/sfx/a41/sfx_a41_seed_boss.mp3',
   sfx_a40_greed_offer: 'assets/audio/sfx/a40/sfx_a40_greed_offer.mp3',   // v8.3.170 A40 การ์ดโลภ/สัญญา/มอนพิเศษ (ElevenLabs)
   sfx_a40_greed_take: 'assets/audio/sfx/a40/sfx_a40_greed_take.mp3',
   sfx_a40_greed_payout: 'assets/audio/sfx/a40/sfx_a40_greed_payout.mp3',

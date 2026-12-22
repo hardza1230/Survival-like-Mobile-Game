@@ -74,6 +74,7 @@ function computeHeroStats(cid,basic){
       if(it&&it.apply){if(inst.grudge){sideMod(p,grudgeMod(inst.grudge));mark('Grudge · '+nm);}if(it.tier==='start')it.apply(p,el);else applyScaledGear(p,it,el,inst.itemLevel,inst);mark('Gear · '+nm+(it.tier==='start'?'':' ('+Math.round(gearBaseScale(inst.itemLevel)*100)+'%)'));}
       applyItemLevelBonus(p,inst);mark('Gear · '+nm+' iLv bonus');if(slot.slot==='weapon'&&it&&it.tier!=='start')p.powerMul=itemPowerMul(inst.itemLevel);
       for(const a of gearActiveAffixes(inst)){ const d=affixDef(a.id); if(d&&d.apply&&!weaponLocalMod(inst,a.id)){d.apply(p,a.v);mark('Mod · '+(d.label||a.id)+' T'+(a.t!=null?a.t:'?')+' ('+(it?it.name:slot.slot)+')');} } }
+    if(typeof applyGearJewels==='function')applyGearJewels(p,mark);   /* v8.3.176 Gear Jewel */
     { const sc=gearSetCounts(); for(const sid in sc){ const def=GEAR_SETS[sid]; if(!def)continue; for(const need in def.bonuses){ if(sc[sid]>=+need&&def.bonuses[need].apply){def.bonuses[need].apply(p);mark('Set · '+def.name+' '+need+'pc');} } } }
     const rp=Save.data.rankPerks||{}; 
     if(Save.ancientHas('deepRoots')){ p.regen=(p.regen||0)+1; } mark('Ancient Perks');

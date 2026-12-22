@@ -1,0 +1,206 @@
+[
+ {
+  "key": "sfx_a41_pantry_open",
+  "file": "assets/audio/sfx/a41/sfx_a41_pantry_open.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1760,
+  "bytes": 14672,
+  "sha256": "fc81620a921ddf539bcb5c25f27b5a5ff02fccf74fd0819c4ba53358e7642a42",
+  "lufs": -20.4,
+  "peakDbtp": -1.1,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_pantry_open__t1.mp3",
+    "durationMs": 1760,
+    "lufs": -26.1,
+    "truePeakDbtp": -1.0
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_pantry_open__t2.mp3",
+    "durationMs": 1760,
+    "lufs": -20.4,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_pantry_open__t3.mp3",
+    "durationMs": 1759,
+    "lufs": -22.2,
+    "truePeakDbtp": -1.3
+   }
+  ]
+ },
+ {
+  "key": "sfx_a41_hunt_open",
+  "file": "assets/audio/sfx/a41/sfx_a41_hunt_open.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1760,
+  "bytes": 14672,
+  "sha256": "52912e011f163dfbc741cfc45b9f66e069fd6d569af60f7bfc1d39d1f7c958ee",
+  "lufs": -16.0,
+  "peakDbtp": -1.7,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_hunt_open__t1.mp3",
+    "durationMs": 1760,
+    "lufs": -16.0,
+    "truePeakDbtp": -1.7
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_hunt_open__t2.mp3",
+    "durationMs": 1760,
+    "lufs": -15.9,
+    "truePeakDbtp": -5.7
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_hunt_open__t3.mp3",
+    "durationMs": 1760,
+    "lufs": -16.1,
+    "truePeakDbtp": -5.0
+   }
+  ]
+ },
+ {
+  "key": "sfx_a41_seed_open",
+  "file": "assets/audio/sfx/a41/sfx_a41_seed_open.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 1760,
+  "bytes": 14672,
+  "sha256": "fcac1a5af449450a54f670db7c43b531235ae8689900cea9381fdad54b706015",
+  "lufs": -22.8,
+  "peakDbtp": -1.5,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_seed_open__t1.mp3",
+    "durationMs": 1751,
+    "lufs": -25.9,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_seed_open__t2.mp3",
+    "durationMs": 1760,
+    "lufs": -22.8,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_seed_open__t3.mp3",
+    "durationMs": 1760,
+    "lufs": -24.0,
+    "truePeakDbtp": -1.2
+   }
+  ]
+ },
+ {
+  "key": "sfx_a41_pantry_boss",
+  "file": "assets/audio/sfx/a41/sfx_a41_pantry_boss.mp3",
+  "role": "sfx",
+  "selectedTake": 3,
+  "durationMs": 2194,
+  "bytes": 18016,
+  "sha256": "246d7621eb23d1b8cce7cc0e49f6aa1df0bb137a301041e0e3df0717cfaf9230",
+  "lufs": -20.5,
+  "peakDbtp": -1.0,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_pantry_boss__t1.mp3",
+    "durationMs": 2196,
+    "lufs": -25.8,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_pantry_boss__t2.mp3",
+    "durationMs": 2193,
+    "lufs": -20.6,
+    "truePeakDbtp": -1.5
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_pantry_boss__t3.mp3",
+    "durationMs": 2194,
+    "lufs": -20.5,
+    "truePeakDbtp": -1.0
+   }
+  ]
+ },
+ {
+  "key": "sfx_a41_hunt_boss",
+  "file": "assets/audio/sfx/a41/sfx_a41_hunt_boss.mp3",
+  "role": "sfx",
+  "selectedTake": 2,
+  "durationMs": 2200,
+  "bytes": 18225,
+  "sha256": "e3a599987ab886e705ba55d957666e9c69b17dc59591169b35fc3e14d7f970f9",
+  "lufs": -16.0,
+  "peakDbtp": -3.0,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_hunt_boss__t1.mp3",
+    "durationMs": 2200,
+    "lufs": -16.2,
+    "truePeakDbtp": -1.1
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_hunt_boss__t2.mp3",
+    "durationMs": 2200,
+    "lufs": -16.0,
+    "truePeakDbtp": -3.0
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_hunt_boss__t3.mp3",
+    "durationMs": 2200,
+    "lufs": -18.6,
+    "truePeakDbtp": -1.3
+   }
+  ]
+ },
+ {
+  "key": "sfx_a41_seed_boss",
+  "file": "assets/audio/sfx/a41/sfx_a41_seed_boss.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 2200,
+  "bytes": 18225,
+  "sha256": "ad8e5f58d29785fb84ec735c3d79ee293e47502955da3dc946c55ad0c60f6647",
+  "lufs": -23.7,
+  "peakDbtp": -1.4,
+  "takes": [
+   {
+    "take": 1,
+    "file": "takes/sfx_a41_seed_boss__t1.mp3",
+    "durationMs": 2200,
+    "lufs": -23.7,
+    "truePeakDbtp": -1.4
+   },
+   {
+    "take": 2,
+    "file": "takes/sfx_a41_seed_boss__t2.mp3",
+    "durationMs": 2200,
+    "lufs": -26.8,
+    "truePeakDbtp": -1.3
+   },
+   {
+    "take": 3,
+    "file": "takes/sfx_a41_seed_boss__t3.mp3",
+    "durationMs": 2197,
+    "lufs": -28.3,
+    "truePeakDbtp": -1.3
+   }
+  ]
+ }
+]

@@ -1077,8 +1077,15 @@
     this.floatText?.(e.x,e.y-56,'◆ Crack Jewel',0x97fff3);
   }
   crackCleared(){
-    const w=sideWallet();w.crackClear=true;Save.save();
+    const w=sideWallet();w.crackClear=true;Save.save();const got=this.grantJewels?.(JEWEL_CRACK)||[];
     this.floatText?.(this.player.x,this.player.y-72,'◆ '+jewelSlots(w)+'/3 jewel slots',0x97fff3);
+    if(got.length)this.time?.delayedCall?.(1500,()=>this.showBanner?.('◆ Gear Jewel · '+got.join(' · '),'Kept forever · socket it at Event → Rifts → Jewels',2400));
+  }
+  /* v8.3.176 Gear Jewel ถาวร Lv1 แบบสุ่ม · บันทึกทันที · คืนชื่อเม็ดที่ได้ */
+  grantJewels(n){
+    const got=[];if(typeof jewelOpen!=='function'||!jewelOpen())return got;
+    for(let i=0;i<n;i++){const k=CRACK_JEWELS[Math.floor(Math.random()*CRACK_JEWELS.length)][1];jewelAdd(k);got.push(jewelMod(k,1)[0]);}
+    return got;
   }
   setJewel(i,mod){
     const slots=this._jewels??=[];
@@ -1133,7 +1140,7 @@
   gateBegin(){ const k=this._gateRequested; this._gateRequested=null; this._gateRun=null; this._gateSpd=1; if(!k||typeof GATE_ON==='undefined'||!GATE_ON||typeof hrData!=='function')return null; const C=hrDef(k),h=hrData(),seed=k==='seed'?seedLayout(sideWallet().seedBoard,true):null; if(!C||!(C.cost?sideGateCost(C,true):h.stone[k]>0))return null;
     if(!C.cost)h.stone[k]--; Save.save?.(); const d=gateDepth(); this._gateRun={k,seed,rule:C.rule,d,layer:1,t:3,pools:[],slowT:0,t0:this.elapsed||0}; return this._gateRun; }
   gateSetupRun(){ const G=this._gateRun; if(!G)return; const C=hrDef(G.k); if(G.seed)this.seedStart(G); this._amapNode={id:'gate',d:G.d,type:'gate',name:C.map,emoji:C.em,mods:[]};
-    if(!this.gateFloor?.(G))try{ this.bgTile?.setTint?.(C.tint); }catch(e){} this.gateArtLoad?.(G); if(typeof Sfx!=='undefined'){ Sfx.a37?.('gate_open',.5,1); this.time?.delayedCall?.(0,()=>{ if(this._gateRun===G)Sfx.playMissionBgm?.('bgm_hr_rift'); }); } this.rubyVoiceReact?.('hr_open',3400);   /* v8.3.133 A37 */
+    if(!this.gateFloor?.(G))try{ this.bgTile?.setTint?.(C.tint); }catch(e){} this.gateArtLoad?.(G); if(typeof Sfx!=='undefined'){ const a=C.cost?Sfx.a41?.((C.hunt?'hunt':C.k)+'_open',.5,1):false; if(!a)Sfx.a37?.('gate_open',.5,1); this.time?.delayedCall?.(0,()=>{ if(this._gateRun===G)Sfx.playMissionBgm?.('bgm_hr_rift'); }); } this.rubyVoiceReact?.('hr_open',3400);   /* v8.3.133 A37 */
     this.stageTxt?.setText?.(C.em+' '+C.map+' · Layer 1/'+(typeof GATE_LEN==='number'?GATE_LEN:3)+' · ⛏ '+G.d);
     this.time?.delayedCall?.(2700,()=>{ if(this._gateRun===G)this.showBanner?.(C.em+' '+C.map,(GATE_RULE[C.rule]||{}).txt+' · fill the Hunger 3 times to face '+C.boss,3000); }); }
   gateTick(dt,frac){ const G=this._gateRun,p=this.player; if(!G||G.paid||!p||this.state!=='play')return; const R=GATE_RULE[G.rule]||{},C=hrDef(G.k),N=typeof GATE_LEN==='number'?GATE_LEN:3;
@@ -1158,7 +1165,7 @@
     }
     if(this.realTex?.(art)){ this.stopBossInk?.(b,false); b._bossInk=null; b.anims?.stop?.(); b.setTexture(art,0); b._gateArt=art; b.tintColor=null; b.clearTint?.(); b.baseScale=b._baseScale=.72; b.setScale?.(.72); b.setCircle?.(92,68,110); b._gT=0; b._gPoseT=0; b._gHp=b.hp; }   /* v8.3.134 ใบ 111 บอสยูนีค · ไม่มีภาพ = บอสเดิมย้อมสี */
     else{ b.tintColor=C.tint; b.setTint?.(C.tint); }
-    if(C.cost&&art!==C.sprite){b.tintColor=C.tint;b.setTint?.(C.tint);} if(this.bossName)this.bossName.setText('👹 '+C.boss+' · ⛏ '+G.d); if(!b._gateArt)this.applyBossInk?.(b); this.bossIntro?.(b,C.em+' '+C.boss); if(typeof Sfx!=='undefined')Sfx.a37?.('boss_rise',.55,2); this.rubyVoiceReact?.('hr_boss',2600); return true; }
+    if(C.cost&&art!==C.sprite){b.tintColor=C.tint;b.setTint?.(C.tint);} if(this.bossName)this.bossName.setText('👹 '+C.boss+' · ⛏ '+G.d); if(!b._gateArt)this.applyBossInk?.(b); this.bossIntro?.(b,C.em+' '+C.boss); if(typeof Sfx!=='undefined'){ const a=C.cost?Sfx.a41?.((C.hunt?'hunt':C.k)+'_boss',.55,2):false; if(!a)Sfx.a37?.('boss_rise',.55,2); } this.rubyVoiceReact?.('hr_boss',2600); return true; }
   gateArtKeys(k){ const R=(GATE_RULE[(hrDef(k)||{}).rule]||{}),fx=R===GATE_RULE.honey?'vfx_hr_honey_pool':R===GATE_RULE.lava?'vfx_hr_lava':R===GATE_RULE.shards?'vfx_hr_shard':'vfx_hr_roots'; const C=hrDef(k); k=C?.art||k; return [C?.sprite||'boss_hr_'+k,C?.floor||'hr_floor_'+k,fx,...(C?.k==='seed'?['side_c_purify']:[])]; }   /* v8.3.134 ใบ 111 โหลดเฉพาะสีที่เลือก */
   gateArtLoad(G){ const keys=this.gateArtKeys(G.k),miss=keys.filter(k=>!this.realTex?.(k)); const pin=()=>{
       if(G._tele||G.paid)return;
@@ -1248,6 +1255,7 @@
     }
     const su=Math.round((this.sugarStage||0)*((RW.sugar||1)*(1+bonus+.25*(gems?.Topaz||0))-1)); if(su>0){ this.sugarStage+=su; this.sugarRun=(this.sugarRun||0)+su; got.push('🍬 +'+su); }
     const cur=Math.max(1,Math.round((RW.cur*(1+bonus)+(C.hunt?C.cost-1:0))*.5)),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
+    { const j=this.grantJewels?.(JEWEL_GATE)||[]; if(j.length)got.push('◆ '+j.join(' + ')); }
     try{ const p=this.player,L0=this._lootAt; this._lootAt=p?{x:p.x,y:p.y}:L0; this.missionLootBurst?.({type:'gate',noCur:true},Math.max(40,su)); this._lootAt=L0; }catch(e){}
     Save.data.gateClears=(Save.data.gateClears|0)+1; Save.save?.(); this.gateTele?.(true); if(typeof Sfx!=='undefined')Sfx.a37?.('rift_clear',.55,2);   /* v8.3.133 A37 · Ruby hr_clear แทน bossdown ใน onBossDown */
     this.time?.delayedCall?.(1400,()=>this.showBanner?.('🖐️ '+C.map+' cleared!',got.concat(['💠 ×'+curN+' currency']).join(' · '),2600)); }

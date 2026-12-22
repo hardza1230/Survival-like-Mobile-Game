@@ -7,7 +7,7 @@
 //   NODE_PATH=/opt/node22/lib/node_modules node scripts/qa-bots.cjs [--only=persona,persona] [--shard=1/4] [--par=2] [--max=240] [--out=qa-bots.json] [--list]
 // Personas: unique (every hero/path casts its Unique) · replay (lose → Replay → HUD check) · daily (calendar claim checks) · build (every hero × build path) · cards (first/random/relic/modifier picks) · missions (walks onto every objective) · pool (v8.2.14: forces every mission of the deck pool off its home stage and plays it to the end — follows questFocusTargets, presses Frozen Pantry's jar, walks Vault Altar pads)
 //           idle (never moves) · mortal (no god mode, kites and dodges) · screens (tablet / landscape / small phone)
-//           stress (Low quality + ×3 speed) · endgame (Delve rooms + Pinnacle) · menus (taps every menu screen, scripts/qa-menus.cjs)
+//           gate (all 10 Rifts from the Event page) · stress (Low quality + ×3 speed) · endgame (Delve rooms + Pinnacle) · menus (taps every menu screen, scripts/qa-menus.cjs)
 const fs=require('fs'),http=require('http'),path=require('path'),{spawnSync}=require('child_process'),{chromium}=require('playwright');
 const A=Object.fromEntries(process.argv.slice(2).map(a=>{const m=a.match(/^--([^=]+)(?:=(.*))?$/);return m?[m[1],m[2]??'1']:[a,'1'];}));
 const MAX=+(A.max||240),PAR=Math.max(1,+(A.par||2)),OUT=A.out||'qa-bots.json',ONLY=A.only?A.only.split(','):null;
@@ -27,6 +27,7 @@ function jobs(){const J=[],add=(persona,o)=>J.push({id:persona+':'+(o.tag||o.sta
     .forEach(([t,v,s])=>add('screens',{tag:t,view:v,stage:s,hero:'yuzu',card:'random',dmg:true,rotate:t==='rotate'}));   // landscape alone only shows "turn your phone upright" (portrait game) → rotate mid-run and back instead
   [2,9].forEach(s=>add('stress',{tag:'s'+s,stage:s,quality:1,speed:3,hero:'taro',card:'random',dmg:true}));
   ['d:normal','d:elite','d:vault','d:shrine','d:trial','d:siege','d:boss','d:city','d:glaze','d:gauntlet','d:delirium','d:goldvault','pinnacle'].forEach(s=>add('endgame',{tag:s,stage:s,hero:'mint',card:'random',dmg:true,speed:2}));
+  ['y','r','b','g','pantry','hunt1','hunt2','hunt3','hunt4','seed'].forEach(k=>add('gate',{tag:k,stage:'g:'+k,hero:'mint',card:'random',dmg:true,speed:3}));   // v8.3.176 every Rift from the Event page, entry to payout
   // v8.2.2 (owner D1): bugs the phone found that bots missed
   for(const [h,paths] of Object.entries(HEROES))for(const p of paths)add('unique',{tag:h+'.'+p,hero:h,card:'path:'+p,stage:h==='momo'||h==='mint'?4:9,move:'kite',unique:true});   // every hero/path casts its Unique (Titan hold+release, charge aims) → Unique must deal damage
   [[2,'cocoa'],[6,'taro']].forEach(([s,h])=>add('replay',{tag:h+'@'+s,stage:s,hero:h,god:false,move:'idle',card:'random',speed:1,replay:true}));   // lose → Replay → HUD art must come back
@@ -65,6 +66,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
       if(cfg.speed>1&&s.gameSpeed!==cfg.speed&&s.setGameSpeed)s.setGameSpeed(cfg.speed);
       if(cfg.runes&&s._sesRuneMode&&typeof SES_RUNE_RECIPES!=='undefined'){const t0=s.time.now;if(t0-(s.__qaRuneAt||0)>1500){s.__qaRuneAt=t0;const K=Object.keys(SES_RUNE_RECIPES),rk=K[(s.__qaRuneI=(s.__qaRuneI||0)+1)%K.length];for(const ch of rk)s.sesRuneAdd?.(ch);s.sesRuneCast?.();(window.__qaPicks=window.__qaPicks||[]).length<40&&window.__qaPicks.push('Rune:'+rk);}}
       if(cfg.god&&P.hp<P.maxhp*.5)P.hp=P.maxhp;
+      if(cfg.persona==='gate'&&s._gateRun&&s.mode!=='boss'&&s._hunger!=null)s._hunger+=(s.recipeHungerGoal?.()||0)*.008;   // a full Rift is 8–10 min; fill the meter in about a minute, layers and boss still play out
       const t=s.time.now/1000,S=s._sig;let ob=null;try{ob=(s.mode==='wave'&&s._nearestWaveObjective)?s._nearestWaveObjective():null;}catch(e){}
       if(!ob&&S&&S.lanes){const L=S.lanes.find(L=>L.open&&(L.grow==null||L.grow>=1));if(L)ob=L.pts[0];}
       if(!ob&&s.mode==='waveclear'&&s._nearestEnemy)ob=s._nearestEnemy();
@@ -91,6 +93,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
 
 function startRun(i){const s=window.__g.scene.getScene('Game');const d=Save.data;d.tutorialDone=true;d.unlockedStage=Math.max(d.unlockedStage||0,14);d.stageMastery=d.stageMastery||{};for(let k=0;k<15;k++)d.stageMastery[k]=d.stageMastery[k]||1;
   if(typeof i==='number'){s.startRun(i);return 'story '+i;}
+  if(i.startsWith('g:')){const k=i.slice(2),w=sideWallet();hrData();for(const c of 'yrbg')d.hstone[c]=1;w.keys=1;for(const h in w.marks)w.marks[h]=4;w.seedBoard=SEED_GEMS.concat(SEED_GEMS).slice(0,16).map(g=>g.name);window.__qaGate={clears:d.gateClears|0};return (s.startGate(k)?'gate ':'GATE REFUSED ')+k;}
   const want=i==='pinnacle'?'boss':i.slice(2),dv=delveSave();let node=null;
   for(let D=1;D<=45&&!node;D++){for(const n of delveRow(D)){const nd=amapNode(n.id);if(nd.type===want&&(want!=='boss'||D>=10)){node=nd;break;}}}
   if(!node)return 'no node '+want;
@@ -176,8 +179,9 @@ async function runStage(browser,port,job){
   }
   res.sec=Math.round((Date.now()-start)/1000);if(!res.result)res.result='timeout';
   const tail=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');let mx=null;try{const m=s.mxSummary?.();if(m)mx={sec:m.sec,dealt:m.dealt,dBoss:m.dBoss,dMini:m.dMini,dMob:m.dMob,taken:m.taken,kills:m.kills,src:(m.src||[]).slice(0,5),bsrc:(m.bsrc||[]).slice(0,5),wv:m.wv,lv:m.lv,end:m.end};}catch(e){mx={err:e.message};}
-    return {mx,missions:window.__qaMis||[],picks:(window.__qaPicks||[]).slice(0,40),path:s.basicAttack?.path||null,uq:window.__qaUq||null,uqCd:s.uniqueCd,uqT:s._cocoaUniqueT,uqDmg:Math.round(s._mx?.src?.unique?.[0]||0)};}).catch(()=>({}));
+    return {mx,missions:window.__qaMis||[],picks:(window.__qaPicks||[]).slice(0,40),path:s.basicAttack?.path||null,uq:window.__qaUq||null,uqCd:s.uniqueCd,uqT:s._cocoaUniqueT,uqDmg:Math.round(s._mx?.src?.unique?.[0]||0),gate:window.__qaGate?{paid:(Save.data.gateClears|0)-window.__qaGate.clears,jewels:Object.values(sideWallet().jewels).flat().reduce((a,b)=>a+b,0)}:null};}).catch(()=>({}));
   Object.assign(res,{mx:tail.mx||null,missions:tail.missions||[],picks:tail.picks||[],path:tail.path||null});
+  if(tail.gate){res.gate=tail.gate;if(['summary','win'].includes(res.result)&&(tail.gate.paid!==1||tail.gate.jewels!==2))res.stuck.push({bot:'Rift payout wrong: '+JSON.stringify(tail.gate)});}
   if(job.unique){res.uq=tail.uq;res.uqDmg=tail.uqDmg;if((tail.uq?.casts||0)>=2&&!tail.uqDmg&&!['yuzu','taro'].includes(job.hero))res.stuck.push({bot:'Unique cast '+tail.uq.casts+'× but dealt 0 damage'});}
   if(fps.length){res.fpsMin=Math.round(Math.min(...fps));res.fpsAvg=Math.round(fps.reduce((a,b)=>a+b,0)/fps.length);}res.heapMaxMB=Math.round(heap);res.texMaxMB=Math.round(tex);
   if(process.env.QA_SHOT_DIR&&(errs.length||res.stuck.length||!['summary','win','dead','over','timeout'].includes(res.result)))await page.screenshot({path:path.join(process.env.QA_SHOT_DIR,job.id.replace(/[^a-z0-9.@_-]/gi,'_')+'.png')}).catch(()=>{});

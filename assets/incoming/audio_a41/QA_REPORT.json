@@ -1,0 +1,31 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; only trim, constant gain and fades. Loudness/true peak measured on the encoded MP3 with ffmpeg ebur128. Ruby lines checked with scribe_v1 speech-to-text.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "sfx_a41_pantry_open",
+   "passed": true
+  },
+  {
+   "key": "sfx_a41_hunt_open",
+   "passed": true
+  },
+  {
+   "key": "sfx_a41_seed_open",
+   "passed": true
+  },
+  {
+   "key": "sfx_a41_pantry_boss",
+   "passed": true
+  },
+  {
+   "key": "sfx_a41_hunt_boss",
+   "passed": true
+  },
+  {
+   "key": "sfx_a41_seed_boss",
+   "passed": true
+  }
+ ]
+}

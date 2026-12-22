@@ -256,7 +256,7 @@ const HUNGER_PER_KILL=0.19, FEAST_SHARE=0.12, FEAST_EVERY=16, FEAST_FIRST=6, FEA
 function hrData(){ const d=(typeof Save!=='undefined'&&Save.data)||null; if(!d)return {frag:{y:0,r:0,b:0,g:0},stone:{y:0,r:0,b:0,g:0}};
   if(!d.hfrag||typeof d.hfrag!=='object'){ const s=Math.max(0,d.splinters|0),q=Math.floor(s/4); d.hfrag={y:q+(s-q*4),r:q,b:q,g:q}; d.splinters=0; }
   if(!d.hstone||typeof d.hstone!=='object')d.hstone={y:0,r:0,b:0,g:0};
-  { const per=typeof HFRAG_PER_STONE==='number'?HFRAG_PER_STONE:100; for(const k of ['y','r','b','g'])while((d.hfrag[k]|0)>=per){ d.hfrag[k]-=per; d.hstone[k]=(d.hstone[k]|0)+1; } }   /* เศษเกิน 100 (จากเซฟเก่า) กลายเป็นหินทันที */
+  { const per=typeof HFRAG_PER_STONE==='number'?HFRAG_PER_STONE:100; for(const k of ['y','r','b','g'])while((d.hfrag[k]|0)>=per){ d.hfrag[k]-=per; d.hstone[k]=(d.hstone[k]|0)+1; } }   /* เศษเกินเกณฑ์ (จากเซฟเก่า) กลายเป็นหินทันที */
   for(const k of ['y','r','b','g']){ d.hfrag[k]=Math.max(0,d.hfrag[k]|0); d.hstone[k]=Math.max(0,d.hstone[k]|0); } return {frag:d.hfrag,stone:d.hstone}; }
 function hrColorOf(si,delve){ return delve?'g':si>=10?'b':si>=5?'r':'y'; }
 // Special gates share the existing run lifecycle, never the Domain stone balance.
@@ -285,12 +285,51 @@ const GRUDGE_MODS=[
 const CRACK_JEWELS=[...GRUDGE_MODS,['Crit damage +20%','critMul',.2],['Range +10%','atkRangeMul',.1],['Heal 1 on kill','lifeOnKill',1]];
 function grudgeMod(k){return GRUDGE_MODS[RIFT_HUNTERS.findIndex(h=>h.k===k)];}
 function sideMod(p,mod,sign=1){
-  if(mod)p[mod[1]]=(p[mod[1]]??0)+sign*mod[2];
+  if(mod)p[mod[1]]=(p[mod[1]]??(mod[1].endsWith('Mul')?1:0))+sign*mod[2];   /* v8.3.176 ตัวคูณที่ยังไม่ตั้งค่า = ×1 (เดิม 0 → Power ตกเมื่อใส่ XP) */
 }
 function weaveMark(uid,k,old){
   const item=Save.gearItem(uid),w=sideWallet();
   if(!item||Save.equippedGearItem(item.slot)!==item||item.grudge!==old||old===k||!grudgeMod(k)||!w.marks[k])return false;
   item.grudge=k;w.marks[k]--;Save.save();return true;
+}
+/* v8.3.176 เจ้าของ 22 ธ.ค.: Gear Jewel ถาวร · ช่องอุปกรณ์ละ 1 (ผูกกับช่อง ไม่ผูกกับชิ้น) · 10 ชนิดเดิมของ Crack · Lv1/2/3 = 50/75/100%
+   ใส่ชนิดเดียวกันได้ไม่เกิน 2 · รวม 3 เม็ดเหมือนกัน + 10 Twist Cream + 500 Sugar = เลเวลถัดไป · เปิดหลังจบ Chapter 2 · ได้จาก Hunger Crack (1) และบอส Rift (2) */
+const JEWEL_LV=[.5,.75,1],JEWEL_FUSE={n:3,cream:10,sugar:500},JEWEL_SAME=2,JEWEL_CRACK=1,JEWEL_GATE=2,
+  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],
+  JEWEL_SHORT={dmgMul:'Damage',bossDmg:'Boss',xpMul:'XP',pickup:'Pickup',armor:'Armor',critChance:'Crit',baseSpeed:'Speed',critMul:'Crit dmg',atkRangeMul:'Range',lifeOnKill:'Heal'};
+function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
+function jewelMod(k,l){
+  const d=CRACK_JEWELS.find(m=>m[1]===k),f=JEWEL_LV[l-1];
+  return d&&f?[d[0].replace(/[\d.]+/,n=>String(+(n*f).toFixed(2))),k,d[2]*f]:null;
+}
+function jewelAdd(k,l=1,n=1){const w=sideWallet();w.jewels[k][l-1]+=n;Save.save();}
+function jewelSocket(slot,k,l){
+  const w=sideWallet(),old=w.sockets[slot];
+  if(!JEWEL_SLOTS.includes(slot))return false;
+  if(k){
+    if(!jewelMod(k,l)||!(w.jewels[k][l-1]>0)||(old&&old.k===k&&old.l===l))return false;
+    if(JEWEL_SLOTS.filter(s=>s!==slot&&w.sockets[s]?.k===k).length>=JEWEL_SAME)return false;
+    w.jewels[k][l-1]--;
+  }else if(!old)return false;
+  if(old)w.jewels[old.k][old.l-1]++;
+  w.sockets[slot]=k?{k,l}:null;Save.save();return true;
+}
+function jewelFuse(k,l){
+  const w=sideWallet();
+  if(!jewelMod(k,l)||l>=JEWEL_LV.length||w.jewels[k][l-1]<JEWEL_FUSE.n)return false;
+  if((Save.data.sugar||0)<JEWEL_FUSE.sugar||(Save.currency('transmute')||0)<JEWEL_FUSE.cream)return false;
+  Save.spendCurrency('transmute',JEWEL_FUSE.cream);Save.spend(JEWEL_FUSE.sugar);
+  w.jewels[k][l-1]-=JEWEL_FUSE.n;w.jewels[k][l]++;Save.save();return true;
+}
+/* มีเม็ดที่ใส่ช่องว่างได้จริง = จุดแดง */
+function jewelReady(){
+  if(!jewelOpen())return false;
+  const w=sideWallet();
+  return JEWEL_SLOTS.some(s=>!w.sockets[s])&&CRACK_JEWELS.some(([,k])=>w.jewels[k].some(n=>n>0)&&JEWEL_SLOTS.filter(s=>w.sockets[s]?.k===k).length<JEWEL_SAME);
+}
+function applyGearJewels(p,mark){
+  const w=sideWallet();
+  for(const s of JEWEL_SLOTS){const j=w.sockets[s],m=j&&jewelMod(j.k,j.l);if(m){sideMod(p,m);mark?.('Jewel · '+m[0]+' ('+s+')');}}
 }
 function rollSeedGem(){
   let roll=Math.random()*100;
@@ -335,6 +374,10 @@ function sideWallet(){
   for(const g of SEED_GEMS)w.gems[g.name]=clean(w.gems[g.name]);
   const board=Array.isArray(w.seedBoard)?w.seedBoard:[];
   w.seedBoard=Array.from({length:16},(_,i)=>SEED_GEMS.some(g=>g.name===board[i])?board[i]:null);
+  if(!w.jewels||typeof w.jewels!=='object'||Array.isArray(w.jewels))w.jewels={};
+  for(const m of CRACK_JEWELS)w.jewels[m[1]]=JEWEL_LV.map((_,i)=>clean(w.jewels[m[1]]?.[i]));
+  if(!w.sockets||typeof w.sockets!=='object'||Array.isArray(w.sockets))w.sockets={};
+  for(const s of JEWEL_SLOTS){const j=w.sockets[s];if(!j||!jewelMod(j.k,j.l))w.sockets[s]=null;}
   const f=clean(w.shards);w.keys=clean(w.keys)+Math.floor(f/50);w.shards=f%50;
   return w;
 }

@@ -1,0 +1,344 @@
+[
+ {
+  "key": "sfx_a41_pantry_open",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heavy frozen pantry door cracks its ice seal and swings open: crisp candy-ice crackle, a soft deep creak, then a gentle cold misty breath rushing out with tiny frosty sparkles, magical and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_pantry_open__t1.mp3",
+  "bytes": 29300,
+  "sha256": "4a6be98693521c29d0d988f0a1cb50c98416c7df302f39eb95978f9d602a41f4"
+ },
+ {
+  "key": "sfx_a41_pantry_open",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heavy frozen pantry door cracks its ice seal and swings open: crisp candy-ice crackle, a soft deep creak, then a gentle cold misty breath rushing out with tiny frosty sparkles, magical and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_pantry_open__t2.mp3",
+  "bytes": 29300,
+  "sha256": "717187189b73a023ddbbfc74661cad063ead440fecd184478a927d35799963ac"
+ },
+ {
+  "key": "sfx_a41_pantry_open",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heavy frozen pantry door cracks its ice seal and swings open: crisp candy-ice crackle, a soft deep creak, then a gentle cold misty breath rushing out with tiny frosty sparkles, magical and cute. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_pantry_open__t3.mp3",
+  "bytes": 29300,
+  "sha256": "7165500ea03cebd59f6e834c48a160e2d01b4fa44d3370763b8147997c5cca40"
+ },
+ {
+  "key": "sfx_a41_hunt_open",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Seven coloured crystal prisms light up one after another in a quick rising glassy shimmer, then a magical royal gate unlocks with a soft deep whoosh, grand and playful. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_hunt_open__t1.mp3",
+  "bytes": 29300,
+  "sha256": "d78281d07f2a42143080d58e441a47bc4a6b113a172c20d1d5cb898f7244ca7f"
+ },
+ {
+  "key": "sfx_a41_hunt_open",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Seven coloured crystal prisms light up one after another in a quick rising glassy shimmer, then a magical royal gate unlocks with a soft deep whoosh, grand and playful. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_hunt_open__t2.mp3",
+  "bytes": 29300,
+  "sha256": "e405fa8fb47dbc9325bf434ceea6e2d5950789f710a2c7e4cad0188d237859f3"
+ },
+ {
+  "key": "sfx_a41_hunt_open",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Seven coloured crystal prisms light up one after another in a quick rising glassy shimmer, then a magical royal gate unlocks with a soft deep whoosh, grand and playful. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_hunt_open__t3.mp3",
+  "bytes": 29300,
+  "sha256": "09121b229a77103bf9ef9e2cfb589abad1c2e2eb99dde766032ebf781717237f"
+ },
+ {
+  "key": "sfx_a41_seed_open",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant magical seed awakens: one slow warm soft heartbeat thump, roots gently unfurling with an earthy creak, then a sparkling blossom of flower petals opening, hopeful with a hint of danger. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_seed_open__t1.mp3",
+  "bytes": 29300,
+  "sha256": "e4267c35058152c8ac86ef0c6916e662f1ff505b6e30bcef708e14e1cd6d72ba"
+ },
+ {
+  "key": "sfx_a41_seed_open",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant magical seed awakens: one slow warm soft heartbeat thump, roots gently unfurling with an earthy creak, then a sparkling blossom of flower petals opening, hopeful with a hint of danger. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_seed_open__t2.mp3",
+  "bytes": 29300,
+  "sha256": "70af5e8bc02a8f31b73f7f9d65034c35feed7036cb632d641b0fac259f1e8e38"
+ },
+ {
+  "key": "sfx_a41_seed_open",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant magical seed awakens: one slow warm soft heartbeat thump, roots gently unfurling with an earthy creak, then a sparkling blossom of flower petals opening, hopeful with a hint of danger. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a41_seed_open__t3.mp3",
+  "bytes": 29300,
+  "sha256": "72e3caa853b6e35809b88bbd0ee59d97c262045d7b6f63f0a6d4162a80f24608"
+ },
+ {
+  "key": "sfx_a41_pantry_boss",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant frozen candy king rises: thick sugar ice cracking and splitting, a heavy frosty stomp, and a deep cold windy bellow like air blowing across a huge jar, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_pantry_boss__t1.mp3",
+  "bytes": 36405,
+  "sha256": "a40eff123bfab3e26f12de3bc66dcb919953e6854380316d7abb42c0a98ff81f"
+ },
+ {
+  "key": "sfx_a41_pantry_boss",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant frozen candy king rises: thick sugar ice cracking and splitting, a heavy frosty stomp, and a deep cold windy bellow like air blowing across a huge jar, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_pantry_boss__t2.mp3",
+  "bytes": 36405,
+  "sha256": "0aab442ea0dc79a56bc01a12c70a918d35bcaf84aacea84a8ac0f1bf5a90bc48"
+ },
+ {
+  "key": "sfx_a41_pantry_boss",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant frozen candy king rises: thick sugar ice cracking and splitting, a heavy frosty stomp, and a deep cold windy bellow like air blowing across a huge jar, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_pantry_boss__t3.mp3",
+  "bytes": 36405,
+  "sha256": "f0919b465d47801c9a61ddc71bcdf8cf6a8b4bf00fd079a1e18e25d304df83a7"
+ },
+ {
+  "key": "sfx_a41_hunt_boss",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A mischievous ringleader boss arrives: spinning circus-like swirl of magic wind, seven bright crystal glints flying together, then one big bouncy heavy boom landing, cartoon epic and cheeky. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_hunt_boss__t1.mp3",
+  "bytes": 36405,
+  "sha256": "880bece2d1e3823101a7bac50eeb6632094f335213178804409b0338bf8ed0ed"
+ },
+ {
+  "key": "sfx_a41_hunt_boss",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A mischievous ringleader boss arrives: spinning circus-like swirl of magic wind, seven bright crystal glints flying together, then one big bouncy heavy boom landing, cartoon epic and cheeky. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_hunt_boss__t2.mp3",
+  "bytes": 36405,
+  "sha256": "ad76049b638ef4a7fdc6fae650bf9523451517552c632939c6daa8f94f612555"
+ },
+ {
+  "key": "sfx_a41_hunt_boss",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A mischievous ringleader boss arrives: spinning circus-like swirl of magic wind, seven bright crystal glints flying together, then one big bouncy heavy boom landing, cartoon epic and cheeky. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_hunt_boss__t3.mp3",
+  "bytes": 36405,
+  "sha256": "66f21b3256fa23c0238469597da0e82100e782afa115731f0ff50c00ffa80da2"
+ },
+ {
+  "key": "sfx_a41_seed_boss",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "An ancient plant guardian bursts out of soft soil: deep ground rumble, thick roots tearing upward with woody cracks, leaves rustling, and a low earthy hollow roar made of wind, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.45,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_seed_boss__t1.mp3",
+  "bytes": 36405,
+  "sha256": "b67f61bb8ca555535785cb4df4dda87d8223c980797ccaf4c4500cd15eb8f295"
+ },
+ {
+  "key": "sfx_a41_seed_boss",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "An ancient plant guardian bursts out of soft soil: deep ground rumble, thick roots tearing upward with woody cracks, leaves rustling, and a low earthy hollow roar made of wind, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.6,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_seed_boss__t2.mp3",
+  "bytes": 36405,
+  "sha256": "bc8c18cd467bd476b3ab01fa1a816af4774addeeea8c242e33f03d88ffee4b13"
+ },
+ {
+  "key": "sfx_a41_seed_boss",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "An ancient plant guardian bursts out of soft soil: deep ground rumble, thick roots tearing upward with woody cracks, leaves rustling, and a low earthy hollow roar made of wind, cartoon epic not horror. Original cute candy fantasy game sound, clean onset, close dry recording, no speech, no music, no real gun, no metal, no laser.",
+   "duration_seconds": 2.2,
+   "loop": false,
+   "prompt_influence": 0.75,
+   "model_id": "eleven_text_to_sound_v2"
+  },
+  "response": {
+   "character-cost": "12"
+  },
+  "file": "originals/sfx_a41_seed_boss__t3.mp3",
+  "bytes": 36405,
+  "sha256": "376605929ec7b2306dfcf1dc766cf557574f31203f52350c63376baf25152ec6"
+ }
+]

@@ -1633,7 +1633,7 @@
     this.uiPillBtn(this.menu,w/2,y+24,Math.min(cw,300),46,COLORS.pink,'',lab,fn); y+=60;
     if(typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined')){ const H=hrData(),g=this.add.graphics(),hh=46; g.fillStyle(0x221430,.95).fillRoundedRect(cx,y,cw,hh,12).lineStyle(2,hrStonesAll()>0?0xb88cff:0x4a4059,1).strokeRoundedRect(cx,y,cw,hh,12); this.menu.add(g);   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
       T(y+7,'Rifts · Pantry · Hunt · Seed & Gear',13,'#e6d0ff','bold'); this.loadGateArt?.(); if(this.realTex?.('hr_icons')){ HR_COLORS.forEach((C,i)=>{ const ix=this.W/2+(i-1.5)*62; this.menu.add(this.add.image(ix-10,y+33,'hr_icons',4+i).setDisplaySize(20,20)); this.menu.add(this.add.text(ix+2,y+33,'×'+H.stone[C.k],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffffff'}).setOrigin(0,.5)); }); T(y+26,'›',11,'#ffffff','bold').setX(cx+cw-14); }   /* v8.3.134 ใบ 111 ไอคอนหินสี · ไม่มีภาพ = emoji */
-      else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0)this.drawBadgeDot(this.menu,cx+cw-6,y+6);
+      else T(y+26,HR_COLORS.map(C=>C.em+'🪨'+H.stone[C.k]).join('   ')+'   ›',11,'#ffffff','bold'); if(hrStonesAll()>0||jewelReady())this.drawBadgeDot(this.menu,cx+cw-6,y+6);
       this._zone(cx,y,cw,hh,()=>{ Sfx.select?.(); this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); }); y+=hh+10; }
     this.uiPillBtn(this.menu,w/2,y+20,Math.min(cw,300),36,0x8f4b42,'🔺','Hunger’s Mouth',()=>{this.menuScreen='mouthEvent';this.buildMenuScreen();}); y+=48;
     // ร้านคุกกี้
@@ -1645,14 +1645,15 @@
       this._zone(cx,yy,cw,rh,()=>{ if(!can){ this.menuToast(left?'Need 🍪 '+it.cost+' Cookies — clear stages to earn them':'Sold out this week','#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Jewels':this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift',null,'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>{ const o=this.add.text(x,yy,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:ww||cw-24}}).setOrigin(.5,0); this.menu.add(o); return o; };
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
     if(this._seedPage){this.buildSeedPage(T,y,cw);return;}
     if(this._sideGatePage){this.buildSideGates(T,y,cw);return;} if(this.realTex?.('hr_gate_header')&&h>=760){ const hw=Math.min(cw,360),hh2=hw/3; this.menu.add(this.add.image(w/2,y+hh2/2,'hr_gate_header').setDisplaySize(hw,hh2)); y+=hh2-6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     const g0=this.add.graphics(); g0.fillStyle(0x221430,.92).fillRoundedRect(cx,y,cw,78,12).lineStyle(1.5,0xb88cff,1).strokeRoundedRect(cx,y,cw,78,12); this.menu.add(g0);
-    T(w/2,y+8,'100 Mouth fragments → 1 Rift stone',14,'#e6d0ff','bold'); this.uiPillBtn(this.menu,w/2-cw/4,y+53,cw/2-4,40,0x574785,'❄','Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();});
-    this.uiPillBtn(this.menu,w/2+cw/4,y+53,cw/2-4,40,0x386859,'◆','Seed · Gear',()=>{this._seedPage='seed';this.buildGate();});
+    T(w/2,y+8,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#e6d0ff','bold'); const jw=jewelOpen(),bw0=cw/(jw?3:2); this.uiPillBtn(this.menu,cx+bw0*.5,y+53,bw0-4,40,0x574785,'❄',jw?'Hunts':'Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();});
+    this.uiPillBtn(this.menu,cx+bw0*1.5,y+53,bw0-4,40,0x386859,'✿',jw?'Seed':'Seed · Gear',()=>{this._seedPage='seed';this.buildGate();});
+    if(jw){ this.uiPillBtn(this.menu,cx+bw0*2.5,y+53,bw0-4,40,0x2f6f78,'◆','Jewels',()=>{this._seedPage='jewel';this.buildGate();}); if(jewelReady())this.drawBadgeDot(this.menu,cx+cw-8,y+37); }   /* v8.3.176 */
     y+=88; const gw=(cw-10)/2,gh=158,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+10),yy=y+Math.floor(i/2)*(gh+10),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},g=this.add.graphics(),mx=x+gw/2;
       g.fillStyle(0x1a1222,.96).fillRoundedRect(x,yy,gw,gh,12).lineStyle(2,n>0?C.tint:0x4a4059,1).strokeRoundedRect(x,yy,gw,gh,12); this.menu.add(g);
@@ -1681,8 +1682,9 @@
       if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
-    cell(x-w/4,y+16,w/2,39,'‹ Rifts',false,()=>page(null));
-    cell(x+w/4,y+16,w/2,39,gear?'Heart Seed ›':'Enchant ›',false,()=>page(gear?'seed':'gear'));
+    const tabs=[['‹ Rifts',null],['Heart Seed ›','seed'],['Enchant ›','gear'],...(jewelOpen()?[['Jewels ›','jewel']]:[])].filter(t=>t[1]!==this._seedPage);
+    tabs.forEach(([t,k],i)=>cell(x+(i-(tabs.length-1)/2)*w/tabs.length,y+16,w/tabs.length,39,t,false,()=>page(k)));
+    if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
       T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
       const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
@@ -1723,6 +1725,30 @@
     cell(x,y+380,w,42,L.filled>=8?'Purify Heart Seed · spend '+L.filled+' gems':'Place at least 8 gems',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
     T(x,y+404,'All placed gems are spent at entry, even on defeat.',11,'#ffd4be','normal',w);
   }
+  /* v8.3.176 เจ้าของ: หน้า Gear Jewel · บน = 6 ช่องอุปกรณ์ · กลาง = เม็ดที่มีตามเลเวล · ล่าง = ใส่/ถอด และรวม */
+  buildJewelPage(T,cell,y,w){
+    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],name=j=>jewelMod(j.k,j.l)[0]+' · Lv'+j.l;
+    const k=JEWEL_SHORT[this._jewK]?this._jewK:now?.k||CRACK_JEWELS.find(m=>W.jewels[m[1]].some(Boolean))?.[1]||'dmgMul',l=this._jewL||now?.l||1,own=W.jewels[k][l-1];
+    T(x,y+42,'One jewel per gear slot · max '+JEWEL_SAME+' of a kind',12,'#ffe6a0','bold',w);
+    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot];
+      cell(x+(i%2-.5)*w/2,y+84+Math.floor(i/2)*46,w/2,46,s.label+'\n'+(j?name(j):'Empty'),s.slot===S.slot,()=>{this._jewSlot=s.slot;this._jewK=j?j.k:this._jewK;this._jewL=j?j.l:this._jewL;this.buildGate();},j?0x97fff3:0xbcaad7);});
+    JEWEL_LV.forEach((_,i)=>cell(x+(i-1)*w/3,y+220,w/3,38,'Lv'+(i+1)+' · ×'+CRACK_JEWELS.reduce((n,m)=>n+W.jewels[m[1]][i],0),l===i+1,()=>{this._jewK=k;this._jewL=i+1;this.buildGate();},0xffdc99));
+    CRACK_JEWELS.forEach((m,i)=>{const n=W.jewels[m[1]][l-1];
+      cell(x+(i%5-2)*w/5,y+264+Math.floor(i/5)*46,w/5,46,JEWEL_SHORT[m[1]]+'\n×'+n,m[1]===k,()=>{this._jewK=m[1];this._jewL=l;this.buildGate();},n?0x97fff3:0x8d7f9c);});
+    T(x,y+337,jewelMod(k,l)[0]+' · Lv'+l+' · own '+own,14,'#ffffff','bold',w);
+    const same=now&&now.k===k&&now.l===l,used=JEWEL_SLOTS.filter(s=>s!==S.slot&&W.sockets[s]?.k===k).length>=JEWEL_SAME,pow=()=>heroPower(Save.data.character||'momo',null);
+    const can=same||own>0&&!used,done=(t,p0)=>{this.buildGate();const p1=pow();this.menuToast(t+(p1!==p0?' · Power '+p0+' → '+p1:''));};
+    cell(x-w/4,y+379,w/2,44,same?'Remove from '+S.label:used?'Max '+JEWEL_SAME+' of a kind':own<1?'None owned':(now?'Swap into ':'Socket in ')+S.label,can,()=>{
+      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;
+      done(same?'Removed':'Socketed · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%2-.5)*w/2,y+84+Math.floor(GEAR_SLOTS.indexOf(S)/2)*46,48,true);},0x97fff3);
+    const top=l>=JEWEL_LV.length,enough=!top&&own>=JEWEL_FUSE.n,pay=(Save.data.sugar||0)>=JEWEL_FUSE.sugar&&(Save.currency('transmute')||0)>=JEWEL_FUSE.cream;
+    cell(x+w/4,y+379,w/2,44,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+' + 🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
+      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' jewels','#ff9bb5');return;}
+      if(!pay){this.menuToast('Need '+JEWEL_FUSE.cream+' Twist Cream and '+JEWEL_FUSE.sugar+' Sugar','#ff9bb5');return;}
+      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+344,60,true);}},0xffdc99);
+    T(x,y+405,'Swapping is free. Jewels stay when you change gear. Find them in Hunger Cracks (1) and Rift bosses (2).',11,'#dec9ed','normal',w);
+    this.menu.setVisible(true);
+  }
   buildSideGates(T,y,w){
     const W=this.W,x=W/2,wallet=sideWallet(),button=(yy,title,ready,fn)=>{
       this.uiPillBtn(this.menu,x,yy,w-10,40,ready?0x386859:0x433452,yy===y+17?'‹':yy===y+109?'❄':'✦',title,fn);
@@ -1753,7 +1779,7 @@
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
     this.menu.setVisible(true);
   }
-  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board','side_c_socket');if(this._seedPage==='gear')keys.push('side_c_enchant');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
+  loadGateArt(){ if(this._hrArt)return; const keys=['hr_icons','hr_gate_header','side_a_icons'];if(this._seedPage==='seed')keys.push('side_a_board','side_c_socket');if(this._seedPage==='jewel')keys.push('side_c_socket');if(this._seedPage==='gear')keys.push('side_c_enchant');const miss=keys.filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; this._hrArt=true;   /* v8.3.134 ใบ 111 โหลดตอนเปิดหน้า Event/Rift */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._hrArt=false; if(this.state==='menu'&&(this.menuScreen==='gate'||this.menuScreen==='event'))this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._hrArt=false; } }
   startGate(k){ if(this.state!=='menu'||this._enteringStageArt||this._gateRequested||this._mouthRedRequest||this._recipeRequested)return false; const C=hrDef(k); if(!C||!(C.cost?sideGateCost(C):hrData().stone[k]>0))return false; const d=gateDepth(); this.a12?.('ui_domain_button',.45); this.stageDiff=1;
     this._recipeRequested={uid:'gate',node:null,theme:C.theme,tier:Math.max(1,Math.min(typeof RECIPE_TIER_MAX==='number'?RECIPE_TIER_MAX:10,Math.ceil(d/2))),rarity:'rare',mods:[]}; this._gateRequested=k; this._domainRequested=false; this._farmFocusRequested='all'; this._sugarRewardMap=false; this.startRun(C.theme); return true; }

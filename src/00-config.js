@@ -142,9 +142,9 @@ const GP_FOLLOW=false,GP_COURSE_MAX=20,GP_POPUP=true;
 const GP_R=300,GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},GP_LEFTOVER_MAX=3,GP_LEFTOVER_PTS={elite:6,mini:10},GP_LEFT_FREE=true,GP_LEFT_LEAK=1,ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
 /* v8.3.132 เจ้าของ 9 ธ.ค. (แผน docs/SIDE_MISSION_REWORK_PLAN.md §2): Hunger Rift = Rift Gate เฟสแรก
-   เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 100 เศษสีเดียว = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค
+   เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 60 เศษสีเดียว (เดิม 100 · v8.3.176) = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค
    ภาพบอสชั่วคราว = บอสเดิมย้อมสี (รออาร์ตใหม่ทุกตัว) · หิน 🪨 เดิมยังใช้ Domain ได้ และ Domain รับหินสีได้ด้วย */
-const GATE_ON=true,HFRAG_PER_STONE=100,GATE_LEN=3,GATE_MIN_DEPTH=5,GATE_BOSS_HP=1.5,GATE_REWARD={cur:3,box:1,sugar:2},
+const GATE_ON=true,HFRAG_PER_STONE=60,GATE_LEN=3,GATE_MIN_DEPTH=5,GATE_BOSS_HP=1.5,GATE_REWARD={cur:3,box:1,sugar:2},
   HR_COLORS=[{k:'y',em:'🟡',name:'Honey',map:'Cracked Honey Fields',boss:'The Starving Honey Queen',theme:6,tint:0xffd34d,src:'Chapter 1',rule:'honey'},
     {k:'r',em:'🔴',name:'Chili',map:'Chili Furnace',boss:'The Chili Furnace Giant',theme:2,tint:0xff7a5a,src:'Chapter 2',rule:'lava'},
     {k:'b',em:'🔵',name:'Frost',map:'Sugar Ice Cave',boss:'The Frozen Jelly Snail',theme:3,tint:0x8fd0ff,src:'Chapter 3',rule:'shards'},

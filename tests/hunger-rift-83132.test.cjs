@@ -3,21 +3,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(__dirname+'/../game.js','utf8');
 function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at+1,at+2+next.index);}
 function fn(name){const at=s.indexOf('function '+name+'(');assert(at>=0,name);let i=s.indexOf('{',at),dep=0;for(;i<s.length;i++){if(s[i]==='{')dep++;else if(s[i]==='}'&&--dep===0)break;}return s.slice(at,i+1);}
-const cfg=s.slice(s.indexOf('const GATE_ON=true'),s.indexOf(';',s.indexOf("GATE_RULE={"))+1);assert(cfg.includes('HFRAG_PER_STONE=100,GATE_LEN=3'),'config');
+const cfg=s.slice(s.indexOf('const GATE_ON=true'),s.indexOf(';',s.indexOf("GATE_RULE={"))+1);assert(cfg.includes('HFRAG_PER_STONE=60,GATE_LEN=3'),'config');
 const ctx={Math,Save:{data:{splinters:203,hungerStones:1},save(){}},delveBestDepth:()=>12};const ctx2={Math,Save:{data:{splinters:450},save(){}}};
 vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+['hrData','hrColorOf','hrDef','hrStonesAll','hrSeen','gateDepth','domainStones','domainSpendStone'].map(fn).join('\n'),ctx);
 // migration: 203 splinters → 50 each, remainder 3 to yellow; old stone untouched
 const h=ctx.hrData();assert.equal(JSON.stringify(h.frag),JSON.stringify({y:53,r:50,b:50,g:50}));assert.equal(ctx.Save.data.splinters,0);assert.equal(ctx.Save.data.hungerStones,1);
-vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+fn('hrData'),ctx2);const h2=ctx2.hrData();assert.equal(JSON.stringify([h2.frag,h2.stone]),JSON.stringify([{y:14,r:12,b:12,g:12},{y:1,r:1,b:1,g:1}]),'old 450 splinters → 1 stone + 12 of each colour');
+vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+fn('hrData'),ctx2);const h2=ctx2.hrData();assert.equal(JSON.stringify([h2.frag,h2.stone]),JSON.stringify([{y:54,r:52,b:52,g:52},{y:1,r:1,b:1,g:1}]),'old 450 splinters → 1 stone + 52 of each colour');
 assert.deepEqual(['hrColorOf(0)','hrColorOf(4)','hrColorOf(5)','hrColorOf(9)','hrColorOf(10)','hrColorOf(14)','hrColorOf(3,true)'].map(e=>vm.runInContext(e,ctx)),['y','y','r','r','b','b','g'],'colour by chapter, Delve green');
 assert.equal(ctx.gateDepth(),12);ctx.delveBestDepth=()=>2;assert.equal(ctx.gateDepth(),5,'min depth 5');
 // Domain: plain stone first, then the colour with the most
 h.stone.r=2;h.stone.b=1;assert.equal(ctx.domainStones(),4);assert.equal(ctx.domainSpendStone(),true);assert.equal(ctx.Save.data.hungerStones,0);
 assert.equal(ctx.domainSpendStone(),true);assert.equal(h.stone.r,1);assert.equal(ctx.domainSpendStone(),true);ctx.domainSpendStone();assert.equal(ctx.domainStones(),0);assert.equal(ctx.domainSpendStone(),false);
-// Mouth fragments: colour of the chapter, 100 → stone
+// Mouth fragments: colour of the chapter, 60 → stone (v8.3.176, was 100)
 const K=vm.runInContext('(class K{'+method('hmSplinters')+'\n'+method('hmFragTag')+'})',ctx);const k=new K(),ban=[];k.showBanner=t=>ban.push(t);k.stageIndex=6;k.recipeMode=false;
-h.frag.r=90;k.hmSplinters(25);assert.equal(h.frag.r,15);assert.equal(h.stone.r,1);assert(ban[0].includes('Chili Hunger Stone'),'stone banner');
-assert.equal(k.hmFragTag(),'🔴🔮 15/100 → 🔴🪨');k.recipeMode=true;k.hmSplinters(5);assert.equal(h.frag.g,55,'Delve = green');
+h.frag.r=50;k.hmSplinters(25);assert.equal(h.frag.r,15);assert.equal(h.stone.r,1);assert(ban[0].includes('Chili Hunger Stone'),'stone banner');
+assert.equal(k.hmFragTag(),'🔴🔮 15/60 → 🔴🪨');k.recipeMode=true;k.hmSplinters(5);assert.equal(h.frag.g,55,'Delve = green');
 // gate run: spends the stone, synthetic depth node, 3-layer meter, hazards scale with layer
 const G=vm.runInContext('(class G{'+['gateBegin','gateSetupRun','gateTick','gateBossSetup','gatePayout','gateTele'].map(method).join('\n')+'})',Object.assign(ctx,{delveMul:()=>({dmg:1}),delveLoot:()=>({tier:'legend'})}));
 const g=new G();g.player={x:0,y:0};g.state='play';const hz=[];g.spawnHazard=(x,y,r,d,c)=>hz.push(r);g.showBanner=()=>{};g.time={delayedCall:()=>{}};
