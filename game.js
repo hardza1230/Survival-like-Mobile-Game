@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.175';
+const GAME_VERSION = '8.3.176';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -367,6 +367,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.176',date:'2026-12-22',title:'Gear Jewels and easier Rifts',items:['New Gear Jewels: after Chapter 2, socket one permanent jewel into each of your 6 gear slots (Event → Rifts → Jewels)','Find jewels by closing Hunger Cracks and beating Rift bosses, and fuse 3 of a kind into a stronger one','Rift stones now need 60 fragments instead of 100','New gate and boss sounds for Cold Storage, Prism Court and Heart Seed','Fixed: a Grudge XP mark no longer lowers the Power shown on screen']},
   {v:'8.3.175',date:'2026-12-22',title:'Chapter 2 side missions spread out',items:['Chapter 2 side missions now start on waves 2, 4 and 6, so the last one has time to appear before the boss']},
   {v:'8.3.174',date:'2026-12-22',title:'Twist Cream economy and mod rerolls',items:['Reroll a gear mod with 10 Twist Cream and 300 Sugar after Chapter 2: tap a mod on your gear','Twist Cream drops less often during stages','Boss wheel and Hunger Rift now show the exact currency you receive']},
   {v:'8.3.173',date:'2026-12-22',title:'Stronger early Mint, Strawberry and Taro, lighter Sesame',items:['Mint, Strawberry and Taro hit harder at the start of a stage. The boost fades out by level 10.','Sesame’s basic attack is lighter, closer to the other heroes.']},
