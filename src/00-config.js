@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.178';
+const GAME_VERSION = '8.3.179';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -355,7 +355,7 @@ const SUPPORT_KIT={
   mint:{name:'Frost Gale',n:12,dmg:28,r:200,col:0x8fd0ff,bonus:'+5% crowd control'},
   cocoa:{name:'Bear Slam',n:10,dmg:60,r:170,col:0xd9a066,bonus:'+5% max HP'},
   taro:{name:'Chain Spark',n:6,dmg:46,r:340,col:0xb9a3ff,bonus:'+5% area'},
-  yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
+  yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+0.3 HP/s or more'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 /* v8.3.63 เจ้าของ: ตัวช่วยกระโดดเข้ามา ร่าย ~1 วิ แล้วปล่อยหน้าตา Unique ของตัวเอง (แรงเท่าเดิม 40%) · ผู้เล่นเลือกแบบ Unique ที่หน้า Heroes · style = ring (วงรอบตัว) / beam (ลำแสงใส่เป้า) / rain (ตกใส่เป้า) */
 const SUPPORT_UQ={

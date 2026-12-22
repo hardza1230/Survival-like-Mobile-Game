@@ -36,4 +36,6 @@ const mk=(android,mb)=>{const calls=[],T={hub_menu:1,own_a:1,e_void_crumb:1,mini
 const run=method('startRun');assert(run.indexOf('this.menuPark?.(idx)')>0&&run.indexOf('this.menuPark?.(idx)')<run.indexOf('this.ensureStageArt(idx'),'menu art is freed before the stage art loads');
 assert(s.includes("if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }"),'a failed load can draw the menu again');
 assert(s.includes("Tele.ev('gfx_lost'"));
+// v8.3.179 Yuzu's passive text matches the code: max(0.3, max HP × 5% × 1%) HP per second
+assert(g.supportDesc('yuzu')[2].endsWith('+0.3 HP/s or more'));assert.equal((s.match(/Math\.max\(\.3,\(p\.maxhp\|\|100\)\*k\*\.01\)/g)||[]).length,2);
 console.log('garden-support-shop ok');

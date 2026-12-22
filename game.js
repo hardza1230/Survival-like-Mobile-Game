@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.178';
+const GAME_VERSION = '8.3.179';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -355,7 +355,7 @@ const SUPPORT_KIT={
   mint:{name:'Frost Gale',n:12,dmg:28,r:200,col:0x8fd0ff,bonus:'+5% crowd control'},
   cocoa:{name:'Bear Slam',n:10,dmg:60,r:170,col:0xd9a066,bonus:'+5% max HP'},
   taro:{name:'Chain Spark',n:6,dmg:46,r:340,col:0xb9a3ff,bonus:'+5% area'},
-  yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+5% HP regen'},
+  yuzu:{name:'Citrus Cheer',n:5,dmg:30,r:300,col:0xffd166,heal:.06,bonus:'+0.3 HP/s or more'},
   sesame:{name:'Rune Beams',n:3,dmg:90,r:360,col:0xc9a3ff,bonus:'-5% cooldowns'}};
 /* v8.3.63 เจ้าของ: ตัวช่วยกระโดดเข้ามา ร่าย ~1 วิ แล้วปล่อยหน้าตา Unique ของตัวเอง (แรงเท่าเดิม 40%) · ผู้เล่นเลือกแบบ Unique ที่หน้า Heroes · style = ring (วงรอบตัว) / beam (ลำแสงใส่เป้า) / rain (ตกใส่เป้า) */
 const SUPPORT_UQ={
@@ -367,6 +367,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.179',date:'2026-12-22',title:'Clearer Yuzu Support text',items:['Yuzu’s Support bonus now shows the real healing: +0.3 HP per second or more']},
   {v:'8.3.178',date:'2026-12-22',title:'Less graphics memory, Garden art back and shop fixes',items:['Switching menu pages quickly and entering a stage use much less graphics memory on Android','The Mochi Garden trip scene has its art back, with a correct clock','The full Support description is easy to read on the Heroes page','The Bazaar Back button returns to the lobby','The Sugar Chest starts at your best item level']},
   {v:'8.3.177',date:'2026-12-22',title:'A prettier Event page and Rift pages',items:['🎪 The Event page has a new look: a festival banner, reward chests on one bar and picture cards in the Cookie Shop','🌀 Hunger Rift, Hunts, Heart Seed, Enchant, Jewels and Hunger’s Mouth now share the same painted style','🎁 Tap any goal chest to see what is inside']},
   {v:'8.3.176',date:'2026-12-22',title:'Gear Jewels and easier Rifts',items:['New Gear Jewels: after Chapter 2, socket one permanent jewel into each of your 6 gear slots (Event → Rifts → Jewels)','Find jewels by closing Hunger Cracks and beating Rift bosses, and fuse 3 of a kind into a stronger one','Rift stones now need 60 fragments instead of 100','New gate and boss sounds for Cold Storage, Prism Court and Heart Seed','Fixed: a Grudge XP mark no longer lowers the Power shown on screen']},

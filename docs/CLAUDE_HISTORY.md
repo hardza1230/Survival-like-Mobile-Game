@@ -6076,3 +6076,11 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - **Bug fixed:** a Grudge XP mark lowered the Power shown on screen by about 28% (an unset multiplier started at 0 instead of 1 in `sideMod`). Only the number was wrong, not the fight.
 - **Bots:** `scripts/qa-bots.cjs --only=gate` plays all 10 Rifts from the Event page to the payout.
 - Test: `tests/gear-jewel-83176.test.cjs`. Numbers are not checked on a phone yet.
+
+# Delivery: v8.3.177 — A prettier Event page and Rift pages
+
+- **Event page (owner picked mockup A, one page):** festival banner with the event art, garland and snow · the 3 goals are chests on one progress bar (tap any chest to see its reward, tap a glowing one to claim) · golden play button · picture tiles for Hunger Rifts and Hunger’s Mouth · Cookie Shop as 5 picture cards. The header shows Cookies instead of Sugar.
+- **Rift pages in the same style:** Hunger Rift, Special Gates (Hunts), Heart Seed, Enchant, Jewels and Hunger’s Mouth use the painted background, gold frames, one button style and fragment bars. Buttons keep their order and their functions.
+- **Fix:** the Hunger Rift header picture never showed on 780 px tall phones (the height check did not count the bottom bar).
+- **Unchanged:** rewards, prices, limits, costs and Rift rules.
+- Code: `evPanel/evText/evBtn/evTile/loadEventPageArt` in `src/21`, `EVENT_PAGE_KEYS` in `src/05`, `short`/`art` fields in `src/09`, `tuPanel(…,cap)` in `src/22`. Existing art only, loaded when the page opens; drawn boxes stay as fallback. Test: `tests/event-page-83177.test.cjs`.
