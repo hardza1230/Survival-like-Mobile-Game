@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.173';
+const GAME_VERSION = '8.3.174';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -367,6 +367,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.174',date:'2026-12-22',title:'Twist Cream economy and mod rerolls',items:['Reroll a gear mod with 10 Twist Cream and 300 Sugar after Chapter 2: tap a mod on your gear','Twist Cream drops less often during stages','Boss wheel and Hunger Rift now show the exact currency you receive']},
   {v:'8.3.173',date:'2026-12-22',title:'Stronger early Mint, Strawberry and Taro, lighter Sesame',items:['Mint, Strawberry and Taro hit harder at the start of a stage. The boost fades out by level 10.','Sesame’s basic attack is lighter, closer to the other heroes.']},
   {v:'8.3.172',date:'2026-12-21',title:'Fix getting stuck at the Grandma’s Pot ring edge',items:['You no longer get stuck on the edge of Grandma’s Pot ring']},
   {v:'8.3.171',date:'2026-12-20',title:'Side missions spread across the whole stage',items:['Side missions are spread out over the stage instead of all at the start']},
@@ -8532,7 +8533,8 @@ function forgeAdvOpen(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; ret
 function forgeGlazeCost(a){return Math.max(1,11-Math.max(1,a&&a.t!=null?a.t:10));}
 // v8.0.83 Simple Forge (เจ้าของ 1 พ.ย. · docs/FORGE_SIMPLE.md): 2 ท่า — Add (เลือก 1 ใน 3) / Upgrade ★ · ไม่มี Forge Points · สกุลเงินเดียว Twist Cream
 // ราคาต่อครั้งบนชิ้นนั้น = 1 + floor(crafts/2) · Merge รีเซ็ต crafts · item.fp ในเซฟเก่าไม่ใช้แล้ว
-const FORGE_DROP_MUL=.5;
+/* v8.3.174 เจ้าของ: Twist Cream ล้น → ดรอปในด่านลดครึ่ง (.5→.25 · มอนธรรมดา 2.8%→1.4% · ภารกิจ 100%→50%) และเพิ่มที่ใช้: สุ่ม Mod 1 แถวใหม่ 10 Cream + 300 Sugar หลังจบ Chapter 2 */
+const FORGE_DROP_MUL=.25,CREAM_KILL_P=.014,CREAM_MISSION_P=.5,MOD_REROLL_COST={cream:10,sugar:300},MOD_REROLL_OPEN=10;
 function forgePrice(item){return 1+Math.floor(Math.max(0,Number(item&&item.crafts)||0)/4);}
 function forgeRowCur(line){return line<=2?'transmute':'starsugar';}   // v8.1.84 เจ้าของ: อัปเกรดแต่ละแถวใช้สกุลต่างกัน
 function forgeUpPrice(item,line){return line<=0?forgePrice(item):1+Math.floor(Math.max(0,Number(item&&item.crafts)||0)/6);}
@@ -9233,6 +9235,10 @@ const Save = {
     main.grade=GRADE_NEXT[from];delete main.crafts;delete main.forgeOffers;main.itemLevel=Math.max(main.itemLevel||1,...fod.map(f=>f.itemLevel||1));main.enhanceLv=newLv;
     if(pick){const ls=forgeLines(main);ls[pick.line]=Object.assign({},pick.a);forgeSetLines(main,ls);} if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)gearFillLines(main);   /* v8.3.33 ระดับใหม่ = Mod แถวใหม่สุ่มให้ */
     const gone=new Set(fUids);this.data.gearItems=this.data.gearItems.filter(x=>!gone.has(x.uid));this.data.merges=(this.data.merges||0)+1; if(refund){ if(refund.sugar)this.data.sugar=clampSugar((this.data.sugar||0)+refund.sugar); if(refund.cream){ const c=this.data.currency||(this.data.currency={}); c.transmute=(c.transmute||0)+refund.cream; } } this.save();return {item:main,from,to:main.grade,carried:pick?pick.id:null,refund};},
+  /* v8.3.174 สุ่ม Mod 1 แถวใหม่ด้วย Twist Cream + Sugar (เปิดหลังจบ Chapter 2) · จ่ายเมื่อสุ่มสำเร็จเท่านั้น */
+  modRerollOpen(){return storyCleared()>=MOD_REROLL_OPEN;},
+  modRerollCan(){return (this.data.sugar||0)>=MOD_REROLL_COST.sugar&&(this.currency('transmute')||0)>=MOD_REROLL_COST.cream;},
+  modReroll(uid,line){const it=this.gearItem(uid);if(!it||it.locked||!this.modRerollOpen()||!this.modRerollCan()||!forgeLines(it)[line])return null;const r=gearModReroll(it,line);if(!r)return null;this.spendCurrency('transmute',MOD_REROLL_COST.cream);this.spend(MOD_REROLL_COST.sugar);return r;},
   // v8.3.33 รวมอัตโนมัติ: ช่องเดียวกัน ระดับเดียวกัน ทีละ 3 ชิ้น (ตัวหลัก = ชิ้นที่สวมอยู่ หรือ iLv/เลเวลสูงสุด) · ไม่แตะของที่ล็อก/ชอบ/สวม (ยกเว้นเป็นตัวหลัก)
   autoMergeAll(){let n=0,guard=0;this._lastAutoRefund={sugar:0,cream:0};const items=()=>this.data.gearItems||[];
     for(const g of GRADE_ORDER){if(!GRADE_NEXT[g])continue;for(const slot of GEAR_SLOTS.map(x=>x.slot)){while(guard++<400){const pool=items().filter(x=>x&&x.slot===slot&&gearGrade(x)===g&&this.mergeCanMain(x));if(!pool.length)break;
@@ -18849,10 +18855,10 @@ class Game extends Phaser.Scene {
       }
     }
     const su=Math.round((this.sugarStage||0)*((RW.sugar||1)*(1+bonus+.25*(gems?.Topaz||0))-1)); if(su>0){ this.sugarStage+=su; this.sugarRun=(this.sugarRun||0)+su; got.push('🍬 +'+su); }
-    const cur=Math.round(RW.cur*(1+bonus))+(C.hunt?C.cost-1:0); if(cur>0)this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map); for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
+    const cur=Math.max(1,Math.round((RW.cur*(1+bonus)+(C.hunt?C.cost-1:0))*.5)),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
     try{ const p=this.player,L0=this._lootAt; this._lootAt=p?{x:p.x,y:p.y}:L0; this.missionLootBurst?.({type:'gate',noCur:true},Math.max(40,su)); this._lootAt=L0; }catch(e){}
     Save.data.gateClears=(Save.data.gateClears|0)+1; Save.save?.(); this.gateTele?.(true); if(typeof Sfx!=='undefined')Sfx.a37?.('rift_clear',.55,2);   /* v8.3.133 A37 · Ruby hr_clear แทน bossdown ใน onBossDown */
-    this.time?.delayedCall?.(1400,()=>this.showBanner?.('🖐️ '+C.map+' cleared!',got.concat(['💠 ×'+cur+' currency']).join(' · '),2600)); }
+    this.time?.delayedCall?.(1400,()=>this.showBanner?.('🖐️ '+C.map+' cleared!',got.concat(['💠 ×'+curN+' currency']).join(' · '),2600)); }
   gateTele(ok){ const G=this._gateRun; if(!G||G._tele)return false; G._tele=true; G.treasures?.forEach(q=>{if(!q.open)q.icon.destroy();});G.treasures=[]; G.aisles?.destroy?.();G.aisles=null;this._gateSpd=1; try{ if(typeof Tele!=='undefined')Tele.ev?.('gate_end',{k:G.k,ok:!!ok,d:G.d,layer:G.layer,sec:Math.round((this.elapsed||0)-(G.t0||0))},this.stageIndex); }catch(e){} return true; }
   maActive(){ return typeof maUnlocked==='function'&&maUnlocked()&&!this._inTutorial; }
   maBadge(type){ if(!this.maActive()||typeof maData!=='function'||typeof MA_TREE==='undefined')return ''; const a=(maData().nodes||{})[type]||[]; let s=''; for(let i=0;i<3;i++){ const n=a[i]&&MA_TREE[i]&&MA_TREE[i][a[i]-1]; if(n)s+=n.em; } return s; }   /* v8.3.131 Fun Audit: ไอคอนโหนด Atlas บนการ์ดภารกิจ */
@@ -21750,7 +21756,7 @@ class Game extends Phaser.Scene {
   missionLootBurst(o,sugar){ if(!this.loots||!this.player)return []; const P=this.missionPoint(o),out=[],n=Math.max(4,Math.min(6,Math.round(sugar/8)||4)); sugar=Math.max(0,Math.round(sugar||0));
     if(sugar>0){ this.sugarStage-=sugar; this.sugarRun-=sugar; let left=sugar; for(let i=0;i<n;i++){ const v=i===n-1?left:Math.floor(sugar/n); left-=v; let g=this.loots.getFirstDead(false); const tex=this.textures?.exists?.('ic_sugar')?'ic_sugar':'gift'; if(!g)g=this.loots.create(P.x,P.y,tex); else { g.setActive(true).setVisible(true); if(g.body)g.body.enable=true; g.setPosition(P.x,P.y); } if(!g){ this.sugarStage+=v; this.sugarRun+=v; continue; }
       g.setTexture(tex).clearTint().setAlpha(1); g.setScale(22/Math.max(1,g.width||36)); g.dropType='sugar'; g.sugarVal=v; g.curKey=null; g.lootTier=null; g.forgeExtra=false; g._mag=false; g._holdUntil=(this.time?.now||0)+(typeof MISSION_PULL_MS!=='undefined'?MISSION_PULL_MS:600); g._vac=false; if(g.body)g.body.setAllowGravity?.(false); this.camWorld(g); out.push(g); this._msnCollect?.push(g); } }   /* v8.2.27 พุ่งเข้าตัวหลัง 0.6 วิ */
-    const ck=o?.noCur?null:typeof forgeCurrency==='function'?forgeCurrency(this.currencyTierFor?.(),this._forgeLoot):null; if(ck){ const cg=this.spawnCurrencyDrop(P.x,P.y,ck); if(cg&&typeof cg==='object')out.push(cg); } 
+    const ck=o?.noCur||(typeof CREAM_MISSION_P==='number'&&Math.random()>=CREAM_MISSION_P)?null:typeof forgeCurrency==='function'?forgeCurrency(this.currencyTierFor?.(),this._forgeLoot):null; if(ck){ const cg=this.spawnCurrencyDrop(P.x,P.y,ck); if(cg&&typeof cg==='object')out.push(cg); } 
     if(o?.bonus?.ok){ this._lootMinRare=true; try{ const ga=Math.random()*Math.PI*2; const lg=this.spawnLoot(P.x+Math.cos(ga)*70,P.y+Math.sin(ga)*56,(this.stageIndex>=10||this.endgameDropActive?.())?2:1); if(lg)this.lootHold(lg,1900); } finally { this._lootMinRare=false; } }   /* v8.1.67 กล่องเกิดที่จุดตกเลย (เดิมวงแสง/ลำแสงค้างที่จุดกลาง) */
     if(!o?.noHold)out.forEach(g=>this.lootHold(g,1900));   /* v8.1.75 เจ้าของ: ของภารกิจค้างให้เห็นก่อน ~1.9 วิ แล้วดูดเข้าตัวพร้อมกันทั้งหมด */
     out.forEach((g,i)=>{ if(g.dropType!=='sugar')return; const a=i/out.length*Math.PI*2+Math.random()*.5,d=50+Math.random()*60; this.tweens.killTweensOf(g); g.setPosition(P.x,P.y); this.tweens.add({targets:g,x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d*.8,duration:420,ease:'Quad.out',onUpdate:()=>g.body?.reset?.(g.x,g.y)}); });
@@ -23158,13 +23164,13 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     return true; }
   // v6.54.9: ล้มบอส = การ์ดสุ่ม 3 ใบ (ของหลายชนิด) เลือก 1 แบบ Jackpot Event
   openBossLootCards(done){ if(this._bossLootOpen)return; this._bossLootOpen=true; const _d0=done; done=()=>{this._bossLootOpen=false;_d0&&_d0();};   // v7.8.97 เจ้าของ (แบบ A): รางวัลบอส = วงล้อทอง + ปุ่ม Double or Nothing
-    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.max(1,Math.round(n*(1+si*0.3)*dr));
+    const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.max(1,Math.round(n*(1+si*0.3)*dr)),curN=1+Math.floor(si/6);
     const pool=[
       {id:'sugar',artKey:'prize_sugar',name:'Sugar',sub:'+'+S(120),w:5,color:0xff7fb0,give:()=>{this.sugarStage+=S(120);}},
-      {id:'currency',artKey:'prize_currency',name:'Currency',sub:'×'+(2+Math.floor(si/3)),w:5,color:0x7fd0ff,give:()=>this.grantCurrencyReward(2+Math.floor(si/3),this.currencyTierFor(),'Boss wheel')},
+      {id:'currency',artKey:'prize_currency',name:'Currency',sub:'×'+curN,w:5,color:0x7fd0ff,give:()=>this.grantCurrencyReward(curN,this.currencyTierFor(),'Boss wheel',true)},
       {id:'thread',artKey:'prize_thread',name:'Weave Thread',sub:'+'+S(25),w:5,color:0xd59bff,give:()=>Save.addThreads(S(25))},
       {id:'gear',artKey:'prize_chest',name:'Gear',sub:'Random item',w:3,color:0x8ff0b0,give:()=>{ const t=Math.random()<0.15*dr?'epic':'rare'; this.grantGear&&this.grantGear(t); }},
-      {id:'jackpot',artKey:'prize_jackpot',name:'JACKPOT',sub:'Sugar +'+S(250)+' · Currency ×3',w:2.4,color:0xffd166,jackpot:true,give:()=>{this.sugarStage+=S(250);this.grantCurrencyReward(3,this.currencyTierFor(),'JACKPOT');}}];   /* v8.3.20 เจ้าของ: เอา Shovels ออกจากเกมทั้งหมด */
+      {id:'jackpot',artKey:'prize_jackpot',name:'JACKPOT',sub:'Sugar +'+S(250)+' · Currency ×2',w:2.4,color:0xffd166,jackpot:true,give:()=>{this.sugarStage+=S(250);this.grantCurrencyReward(2,this.currencyTierFor(),'JACKPOT',true);}}];   /* v8.3.20 เจ้าของ: เอา Shovels ออกจากเกมทั้งหมด */
     this.openPrizeWheel('gold',()=>done(),{prizes:pool,title:'👑 Boss Loot',double:true});
   }
   openDoubleOrNothing(p,done){
@@ -27798,15 +27804,21 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       this.heroButton(px-22,py,22,18,'›',()=>{ this._modPage=(modPage+1)%modPages; Sfx.select?.(); this.buildMenuScreen(); },{fontSize:11}); this.tapZones[this.tapZones.length-1].tag='mod_next'; }
     else if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE){ let lx=w-22; for(const [k,n] of [['play','Play'],['defense','Sustain'],['offense','Power']]){ const c=AFFIX_CATEGORY[k],tx=this.add.text(lx,top+6,'■ '+n,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:c.hex}).setOrigin(1,0); this.menu.add(tx); lx-=tx.width+8; } } else   /* v8.3.36 เจ้าของ: สีแยกหมวด Mod */
     this.menu.add(this.add.text(w-22,top+6,free?'🛠 '+free+' free slot'+(free>1?'s':''):'🛠 slots full',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:free?'#7de0a1':'#a99fbb'}).setOrigin(1,0));
+    if(lines.some(l=>l.ln!=null)&&!selIt.locked&&Save.modRerollOpen?.()&&!Save.data.modRerollTip){ Save.data.modRerollTip=1; Save.save(); this.time?.delayedCall?.(500,()=>{ if(this.state==='menu')this.menuToast?.('New: tap a mod to reroll it with Twist Cream','#ffd166'); }); }
     let ry=top+22;
     lines.forEach((l,i)=>{ const hh=rh(l); if(J){if(i>0)this.jrImg('jr_divider',0,w/2,ry-1,w-52,10)?.setAlpha(.8);} else if(i%2===0){const zb=this.add.graphics();zb.fillStyle(0xffffff,0.045);zb.fillRect(16,ry-1,w-32,hh);this.menu.add(zb);}
       if(l.bar){ const cb=this.add.graphics(); cb.fillStyle(l.bar,1).fillRoundedRect(16,ry+1,4,hh-4,2); this.menu.add(cb); }   /* v8.3.36 แถบสีหมวด Mod */
-      const t=this.add.text(l.bar?24:22,ry+3,l.t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:l.c});const room=w-44-(l.r?40:0);if(t.width>room)t.setScale(room/t.width);this.menu.add(t);
-      const dOk=typeof DELVE_CUR!=='undefined'&&typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE&&l.ln!=null&&!!Save.endgameUnlocked?.()&&!selIt.locked,selRow=dOk&&this._modSel&&this._modSel.uid===selIt.uid&&this._modSel.line===l.ln;   /* v8.3.37 แตะแถว Mod → 💎 Reroll / 👑 Tier+ */
+      const t=this.add.text(l.bar?24:22,ry+3,l.t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:l.c});const mSel=this._modSel,isSel=l.ln!=null&&!selIt.locked&&mSel&&mSel.uid===selIt.uid&&mSel.line===l.ln,room=w-44-(isSel?150:l.r?40:0);if(t.width>room)t.setScale(room/t.width);this.menu.add(t);
+      const dOk=typeof DELVE_CUR!=='undefined'&&typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE&&l.ln!=null&&(!!Save.endgameUnlocked?.()||!!Save.modRerollOpen?.())&&!selIt.locked,selRow=dOk&&this._modSel&&this._modSel.uid===selIt.uid&&this._modSel.line===l.ln;   /* v8.3.37 แตะแถว Mod → 💎 Reroll / 👑 Tier+ */
       if(dOk){ this._zone(16,ry-1,w-32,hh,()=>{ this._modSel=selRow?null:{uid:selIt.uid,line:l.ln}; Sfx.select?.(); this.buildMenuScreen(); }); if(selRow){ const hl=this.add.graphics(); hl.lineStyle(1.5,0xffd166,1).strokeRoundedRect(15,ry-1,w-30,hh,6); this.menu.add(hl); } }
-      if(selRow){ const gz=Save.currency('glaze'),cr=Save.currency('crown'),pb=(bx,label,n,fn)=>this.heroButton(bx,ry+1,46,Math.min(20,hh-4),label+n,n>0?fn:null,{fontSize:9,disabled:n<=0});
+      if(selRow&&this._modSel.ask){ const C=MOD_REROLL_COST,ok=Save.modRerollCan(); this.heroButton(w-22-144,ry+1,144,Math.min(20,hh-4),'Reroll · 🟢'+C.cream+' + 🍬'+C.sugar,()=>{   /* v8.3.174 แตะครั้งที่ 2 = ยืนยัน */
+          if(!Save.modRerollCan()){ Sfx.error?.(); this.menuToast?.('Need '+C.cream+' Twist Cream and '+C.sugar+' Sugar','#f295a8'); return; }
+          if(Save.modReroll(selIt.uid,l.ln)){ this._modSel={uid:selIt.uid,line:l.ln}; this.menuArtFx?.('vfx_rarity_up',this.W/2,ry,110); Sfx.menuCue?.('merge_keep_mod',.35)||Sfx.select?.(); } else Sfx.error?.(); this.buildMenuScreen(); },{fontSize:10,disabled:!ok}); }
+      else if(selRow){ const end=!!Save.endgameUnlocked?.(),gz=Save.currency('glaze'),cr=Save.currency('crown'),pb=(bx,label,n,fn)=>this.heroButton(bx,ry+1,46,Math.min(20,hh-4),label+n,n>0?fn:null,{fontSize:9,disabled:n<=0});
+        if(Save.modRerollOpen?.())this.heroButton(end?w-22-46*3-8:w-22-72,ry+1,end?46:72,Math.min(20,hh-4),end?'🟢'+MOD_REROLL_COST.cream:'🟢 Reroll',()=>{ this._modSel={uid:selIt.uid,line:l.ln,ask:1}; Sfx.select?.(); this.buildMenuScreen(); },{fontSize:9});
+        if(end){
         pb(w-22-46*2-4,'💎',gz,()=>{ const it=Save.gearItem(selIt.uid); if(it&&Save.spendCurrency('glaze',1)&&gearModReroll(it,l.ln)){ Save.save(); this.menuArtFx?.('vfx_rarity_up',this.W/2,ry,110); Sfx.menuCue?.('merge_keep_mod',.35)||Sfx.select?.(); } else Sfx.error?.(); this.buildMenuScreen(); });
-        pb(w-22-46,'👑',cr,()=>{ const it=Save.gearItem(selIt.uid); const cur=it&&forgeLines(it)[l.ln]; if(!cur||!(cur.t>0)){ Sfx.error?.(); this.menuToast?.('This mod is already at its best tier','#ffd166'); return; } if(Save.spendCurrency('crown',1)&&gearModTierUp(it,l.ln)){ Save.save(); this.screenFlash?.(0xffd166,.35,240); this.menuArtFx?.('vfx_rarity_up',this.W/2,ry,130); } this.buildMenuScreen(); }); }
+        pb(w-22-46,'👑',cr,()=>{ const it=Save.gearItem(selIt.uid); const cur=it&&forgeLines(it)[l.ln]; if(!cur||!(cur.t>0)){ Sfx.error?.(); this.menuToast?.('This mod is already at its best tier','#ffd166'); return; } if(Save.spendCurrency('crown',1)&&gearModTierUp(it,l.ln)){ Save.save(); this.screenFlash?.(0xffd166,.35,240); this.menuArtFx?.('vfx_rarity_up',this.W/2,ry,130); } this.buildMenuScreen(); }); } }
       else if(l.r)this.menu.add(this.add.text(w-22,ry+3,l.r,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',color:l.rc||'#a99fbb'}).setOrigin(1,0));
       if(l.d&&!compact){const dt=this.add.text(22,ry+18,l.d,{fontFamily:'NunitoUI, sans-serif',fontSize:'9.5px',color:'#b9abc5'});if(dt.width>w-44)dt.setScale((w-44)/dt.width);this.menu.add(dt);}
       ry+=hh; });
@@ -28208,7 +28220,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(isMini) this.grantCurrencyReward(2+Math.floor(Math.random()*2),this.currencyTierFor(),'🧪 Miniboss Down!');
     else if(isElite && Math.random()<0.75) this.grantCurrencyReward(1,this.currencyTierFor(),null);
     // 🧪 มอนธรรมดามีโอกาสดรอป currency เป็นชิ้นในสนาม (เก็บ → สะสมในสรุปด่าน)
-    else if(!big && Math.random()<0.028*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
+    else if(!big && Math.random()<CREAM_KILL_P*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
     if((isElite||isMini)&&Math.random()<forgeLootValue(this,121))this.grantCurrencyReward(1,this.currencyTierFor(),null);
     if(isBoss&&Math.random()<forgeLootValue(this,122))this.grantCurrencyReward(2,this.currencyTierFor(),null);
     if(this._forgeLoot){const r=forgeState(this);if(!isBoss&&this.player.hp<this.player.maxhp*.4&&(this.elapsed||0)>=(r.medicAt||0)&&Math.random()<forgeLootValue(this,142)){if(this.dropHeal(e.x,e.y,'elite'))r.medicAt=(this.elapsed||0)+25;}}
@@ -28508,9 +28520,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   // เกรด orb pool ตามความยาก+Stage (คนขยัน/เล่นยาก ได้ของดี — กฎเหล็ก)
   currencyTierFor(){ if(this.recipeMode&&this._amapNode&&!this._pinnacleRun)return delveLoot(this._amapNode.d).tier; const diff=this.stageDiff||1, st=this.stageIndex||0; if(diff>=3)return 'legend'; if(diff>=2)return st>=3?'legend':'epic'; return st>=3?'epic':'rare'; }
   // แจก currency แน่นอน N ชิ้น (ข้าม 28% miss ของ rollCurrencyDrop) + แบนเนอร์
-  grantCurrencyReward(n,tier,head){
+  /* v8.3.174 exact = จำนวนที่ขึ้นป้ายไว้แล้ว ไม่คูณ FORGE_DROP_MUL (ป้ายต้องตรงกับของที่ได้) */
+  grantCurrencyReward(n,tier,head,exact){
     if(n>0)n=Math.max(1,Math.round(n*(this._currencyLuckMul||1)*(this.player.currencyFindMul||1)*(this.isEndgameRun()?this.zoneModMul().reward:1)*(this.recipeMode&&this._amapNode&&!this._pinnacleRun?delveLoot(this._amapNode.d).mul:1)));   // Fortune perk
-    if(n>0&&typeof FORGE_DROP_MUL==='number'){const h=n*FORGE_DROP_MUL;n=Math.floor(h)+(Math.random()<h-Math.floor(h)?1:0);}   // v8.0.33 Forge ไม่สุ่มแล้ว → ดรอปครึ่งเดียว
+    if(n>0&&!exact&&typeof FORGE_DROP_MUL==='number'){const h=n*FORGE_DROP_MUL;n=Math.floor(h)+(Math.random()<h-Math.floor(h)?1:0);}   // v8.0.33 Forge ไม่สุ่มแล้ว → ดรอปครึ่งเดียว
     const got={}; for(let i=0;i<n;i++){ const k=forgeCurrency(tier,this._forgeLoot); got[k]=(got[k]||0)+1; Save.addCurrency(k,1); }
     if(head&&this.showBanner){ const txt=Object.keys(got).map(k=>currencyDef(k).emoji+'×'+got[k]).join(' '); this.showBanner(head,txt,1800); } return got; }
   // ---- หีบสมบัติ (ดWaitปจากบอส) → เดินไปเก็บ = เปิดหน้าสุ่มสกิล ----

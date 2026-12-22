@@ -29,7 +29,7 @@ g.gateTick(3.1,.1);assert.equal(hz.length,4,'layer 1 shards = 4');assert.equal(R
 const b={hp:1000,setTint(c){this.t=c;}};g.bossName={setText(t){this.t=t;}};assert.equal(g.gateBossSetup(b),true);assert.equal(b.maxhp,1500);assert.equal(b.t,0x8fd0ff);assert(g.bossName.t.includes('The Frozen Jelly Snail'));
 // payout once: sugar ×2, currency, gear, telemetry
 const ev=[];ctx.Tele={ev:(n,d)=>ev.push([n,d])};g.sugarStage=100;g.sugarRun=100;let cur=0,gear=[];g.grantCurrencyReward=(n,t)=>cur+=n;g.grantGear=t=>gear.push(t);
-g.gatePayout();g.gatePayout();assert.equal(g.sugarStage,200);assert.equal(cur,3);assert.equal(gear.join(),'legend');assert.equal(ctx.Save.data.gateClears,1);assert.equal(ev.length,1);assert.equal(ev[0][0],'gate_end');assert.equal(ev[0][1].ok,true);
+g.gatePayout();g.gatePayout();assert.equal(g.sugarStage,200);assert.equal(cur,2);assert.equal(gear.join(),'legend');assert.equal(ctx.Save.data.gateClears,1);assert.equal(ev.length,1);assert.equal(ev[0][0],'gate_end');assert.equal(ev[0][1].ok,true);
 // wiring
 assert(method('recipeHungerGoal').includes('*(this._gateRun?(typeof GATE_LEN'),'meter ×3');
 assert(method('tickRecipeHunger').includes('this.gateTick?.(dt,this._hunger/goal);'),'tick');
@@ -111,7 +111,7 @@ console.log('hunger-rift-83132 ok');
     for(const h of RIFT_HUNTERS)w.marks[h.k]=tier;
     assert(x.startGate('hunt'+tier));x.gateBegin();assert.deepEqual(Object.values(w.marks),Array(7).fill(0));
     let paid=0;x.grantCurrencyReward=n=>paid+=n;
-    x.gatePayout();x.gatePayout();assert.equal(paid,2+tier);x.cancelMissionEntry();
+    x.gatePayout();x.gatePayout();assert.equal(paid,[2,2,3,3][tier-1]);x.cancelMissionEntry();
   }
   let dash=0,blast=0,lob=0,blink=0;const shots=[];
   x.tweens={add:()=>dash++};x.spawnHazard=()=>blast++;x.huntLob=()=>lob++;

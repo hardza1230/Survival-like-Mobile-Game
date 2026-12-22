@@ -254,6 +254,10 @@ const Save = {
     main.grade=GRADE_NEXT[from];delete main.crafts;delete main.forgeOffers;main.itemLevel=Math.max(main.itemLevel||1,...fod.map(f=>f.itemLevel||1));main.enhanceLv=newLv;
     if(pick){const ls=forgeLines(main);ls[pick.line]=Object.assign({},pick.a);forgeSetLines(main,ls);} if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)gearFillLines(main);   /* v8.3.33 ระดับใหม่ = Mod แถวใหม่สุ่มให้ */
     const gone=new Set(fUids);this.data.gearItems=this.data.gearItems.filter(x=>!gone.has(x.uid));this.data.merges=(this.data.merges||0)+1; if(refund){ if(refund.sugar)this.data.sugar=clampSugar((this.data.sugar||0)+refund.sugar); if(refund.cream){ const c=this.data.currency||(this.data.currency={}); c.transmute=(c.transmute||0)+refund.cream; } } this.save();return {item:main,from,to:main.grade,carried:pick?pick.id:null,refund};},
+  /* v8.3.174 สุ่ม Mod 1 แถวใหม่ด้วย Twist Cream + Sugar (เปิดหลังจบ Chapter 2) · จ่ายเมื่อสุ่มสำเร็จเท่านั้น */
+  modRerollOpen(){return storyCleared()>=MOD_REROLL_OPEN;},
+  modRerollCan(){return (this.data.sugar||0)>=MOD_REROLL_COST.sugar&&(this.currency('transmute')||0)>=MOD_REROLL_COST.cream;},
+  modReroll(uid,line){const it=this.gearItem(uid);if(!it||it.locked||!this.modRerollOpen()||!this.modRerollCan()||!forgeLines(it)[line])return null;const r=gearModReroll(it,line);if(!r)return null;this.spendCurrency('transmute',MOD_REROLL_COST.cream);this.spend(MOD_REROLL_COST.sugar);return r;},
   // v8.3.33 รวมอัตโนมัติ: ช่องเดียวกัน ระดับเดียวกัน ทีละ 3 ชิ้น (ตัวหลัก = ชิ้นที่สวมอยู่ หรือ iLv/เลเวลสูงสุด) · ไม่แตะของที่ล็อก/ชอบ/สวม (ยกเว้นเป็นตัวหลัก)
   autoMergeAll(){let n=0,guard=0;this._lastAutoRefund={sugar:0,cream:0};const items=()=>this.data.gearItems||[];
     for(const g of GRADE_ORDER){if(!GRADE_NEXT[g])continue;for(const slot of GEAR_SLOTS.map(x=>x.slot)){while(guard++<400){const pool=items().filter(x=>x&&x.slot===slot&&gearGrade(x)===g&&this.mergeCanMain(x));if(!pool.length)break;

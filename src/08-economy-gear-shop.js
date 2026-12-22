@@ -704,7 +704,8 @@ function forgeAdvOpen(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; ret
 function forgeGlazeCost(a){return Math.max(1,11-Math.max(1,a&&a.t!=null?a.t:10));}
 // v8.0.83 Simple Forge (เจ้าของ 1 พ.ย. · docs/FORGE_SIMPLE.md): 2 ท่า — Add (เลือก 1 ใน 3) / Upgrade ★ · ไม่มี Forge Points · สกุลเงินเดียว Twist Cream
 // ราคาต่อครั้งบนชิ้นนั้น = 1 + floor(crafts/2) · Merge รีเซ็ต crafts · item.fp ในเซฟเก่าไม่ใช้แล้ว
-const FORGE_DROP_MUL=.5;
+/* v8.3.174 เจ้าของ: Twist Cream ล้น → ดรอปในด่านลดครึ่ง (.5→.25 · มอนธรรมดา 2.8%→1.4% · ภารกิจ 100%→50%) และเพิ่มที่ใช้: สุ่ม Mod 1 แถวใหม่ 10 Cream + 300 Sugar หลังจบ Chapter 2 */
+const FORGE_DROP_MUL=.25,CREAM_KILL_P=.014,CREAM_MISSION_P=.5,MOD_REROLL_COST={cream:10,sugar:300},MOD_REROLL_OPEN=10;
 function forgePrice(item){return 1+Math.floor(Math.max(0,Number(item&&item.crafts)||0)/4);}
 function forgeRowCur(line){return line<=2?'transmute':'starsugar';}   // v8.1.84 เจ้าของ: อัปเกรดแต่ละแถวใช้สกุลต่างกัน
 function forgeUpPrice(item,line){return line<=0?forgePrice(item):1+Math.floor(Math.max(0,Number(item&&item.crafts)||0)/6);}

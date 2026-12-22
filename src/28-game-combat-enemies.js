@@ -56,7 +56,7 @@
     if(isMini) this.grantCurrencyReward(2+Math.floor(Math.random()*2),this.currencyTierFor(),'🧪 Miniboss Down!');
     else if(isElite && Math.random()<0.75) this.grantCurrencyReward(1,this.currencyTierFor(),null);
     // 🧪 มอนธรรมดามีโอกาสดรอป currency เป็นชิ้นในสนาม (เก็บ → สะสมในสรุปด่าน)
-    else if(!big && Math.random()<0.028*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
+    else if(!big && Math.random()<CREAM_KILL_P*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
     if((isElite||isMini)&&Math.random()<forgeLootValue(this,121))this.grantCurrencyReward(1,this.currencyTierFor(),null);
     if(isBoss&&Math.random()<forgeLootValue(this,122))this.grantCurrencyReward(2,this.currencyTierFor(),null);
     if(this._forgeLoot){const r=forgeState(this);if(!isBoss&&this.player.hp<this.player.maxhp*.4&&(this.elapsed||0)>=(r.medicAt||0)&&Math.random()<forgeLootValue(this,142)){if(this.dropHeal(e.x,e.y,'elite'))r.medicAt=(this.elapsed||0)+25;}}
@@ -356,9 +356,10 @@
   // เกรด orb pool ตามความยาก+Stage (คนขยัน/เล่นยาก ได้ของดี — กฎเหล็ก)
   currencyTierFor(){ if(this.recipeMode&&this._amapNode&&!this._pinnacleRun)return delveLoot(this._amapNode.d).tier; const diff=this.stageDiff||1, st=this.stageIndex||0; if(diff>=3)return 'legend'; if(diff>=2)return st>=3?'legend':'epic'; return st>=3?'epic':'rare'; }
   // แจก currency แน่นอน N ชิ้น (ข้าม 28% miss ของ rollCurrencyDrop) + แบนเนอร์
-  grantCurrencyReward(n,tier,head){
+  /* v8.3.174 exact = จำนวนที่ขึ้นป้ายไว้แล้ว ไม่คูณ FORGE_DROP_MUL (ป้ายต้องตรงกับของที่ได้) */
+  grantCurrencyReward(n,tier,head,exact){
     if(n>0)n=Math.max(1,Math.round(n*(this._currencyLuckMul||1)*(this.player.currencyFindMul||1)*(this.isEndgameRun()?this.zoneModMul().reward:1)*(this.recipeMode&&this._amapNode&&!this._pinnacleRun?delveLoot(this._amapNode.d).mul:1)));   // Fortune perk
-    if(n>0&&typeof FORGE_DROP_MUL==='number'){const h=n*FORGE_DROP_MUL;n=Math.floor(h)+(Math.random()<h-Math.floor(h)?1:0);}   // v8.0.33 Forge ไม่สุ่มแล้ว → ดรอปครึ่งเดียว
+    if(n>0&&!exact&&typeof FORGE_DROP_MUL==='number'){const h=n*FORGE_DROP_MUL;n=Math.floor(h)+(Math.random()<h-Math.floor(h)?1:0);}   // v8.0.33 Forge ไม่สุ่มแล้ว → ดรอปครึ่งเดียว
     const got={}; for(let i=0;i<n;i++){ const k=forgeCurrency(tier,this._forgeLoot); got[k]=(got[k]||0)+1; Save.addCurrency(k,1); }
     if(head&&this.showBanner){ const txt=Object.keys(got).map(k=>currencyDef(k).emoji+'×'+got[k]).join(' '); this.showBanner(head,txt,1800); } return got; }
   // ---- หีบสมบัติ (ดWaitปจากบอส) → เดินไปเก็บ = เปิดหน้าสุ่มสกิล ----
