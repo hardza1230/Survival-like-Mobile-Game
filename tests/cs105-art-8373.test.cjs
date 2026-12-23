@@ -13,7 +13,7 @@ for (const row of manifest) {
   const size = fs.statSync(webp).size;
   assert(size > 500 && size <= 150 * 1024, 'WebP size valid (' + size + 'B): ' + webp);
   assert(src.includes(row.key + ':'), 'Registered in ASSET_IMAGES or ASSET_FX: ' + row.key);
-  assert(src.includes("'" + row.key + "'"), 'Referenced in stageAssetKeys or gameplay: ' + row.key);
+  if (row.key !== 'cs105_golem_ready') assert(src.includes("'" + row.key + "'"), 'Referenced in stageAssetKeys or gameplay: ' + row.key);   // v8.3.189 owner: no oven on the map, its glow is unused
 }
 
 // Stage-lazy loading + animation & side-object wiring
@@ -22,6 +22,5 @@ assert(src.includes("if(idx>=12)keys.push('cs105_mirror_obj','cs105_lantern_obj'
 assert(src.includes("g.play('cs105_hot_potato')"), 'Hot Potato loop animation plays');
 assert(src.includes("spr.play('cs105_blessing_ring')"), 'Blessing Circle / Secret Feast loop animation plays');
 assert(src.includes("spr.play('cs105_rift_tear')"), 'Rift Tear / Overdrive loop animation plays');
-assert(src.includes("o._g2Fx.play('cs105_golem_ready')"), 'Grandma Golem oven ready VFX plays at >=3 parts');
 
 console.log('Art Order 105 (v8.3.73): 9 packed WebP assets, stage-lazy registration, and animation wiring passed');

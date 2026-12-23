@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.188';
+const GAME_VERSION = '8.3.189';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -205,7 +205,7 @@ const C1_POT_R=95;   // v8.3.25 เจ้าของ: วง Grandma’s Pot �
    ดรอป: มอน 3% ชิ้นธรรมดา · มินิบอส ชิ้นหายาก 1 · บอส ชิ้นระดับสูง 2 (ชนิดของบอสด่านนั้น) · เตา: popup ใส่ 3 ช่อง → อบ
    ชนิดที่ใส่มากสุด = Monster ลูกน้อง (ยิง/เร็ว/พุ่ง/ถึก/ฝูง) · ทุกชนิดที่ใส่ = สกิลบอสของ Golem */
 const G2_KINDS=[{k:'acid',em:'🧪',name:'Acid Gland',boss:'Sour Ant Queen',skill:'spits acid volleys',minion:'shooter',c:0x9dff45},{k:'drain',em:'🌀',name:'Drain Core',boss:'Drain King',skill:'slowing splash',minion:'fast',c:0x72e8d1},{k:'chili',em:'🌶️',name:'Chili Heart',boss:'Chili Engine',skill:'leaves fire pools',minion:'dasher',c:0xff8a5a},{k:'frost',em:'❄️',name:'Frost Shard',boss:'Frost Warden',skill:'fires ice rings',minion:'tank',c:0x9fe0ff},{k:'oven',em:'🔥',name:'Oven Brick',boss:'Crown Oven',skill:'slams the ground',minion:'basic',c:0xd59cff}];
-const G2_TIERS=['','Common','Rare','Epic'],G2_DROP_MOB=.03,G2_SLOTS=3,G2_MAX_INV=12,G2_PICK_R=40,G2_PICK_LIFE=30;
+const G2_TIERS=['','Common','Rare','Epic'],G2_DROP_MOB=.03,G2_SLOTS=3,G2_MAX_INV=12,G2_PICK_R=40,G2_PICK_LIFE=30,G2_ASK=3;
 const C2_SIDE_MISSIONS=[
   {g2:true,home:5,generic:true,mission:'',key:'gg_oven',icon:'🗿',color:0xf2b06b,name:'Grandma’s Golem'},
   {mission:'vaultAltar',home:13,only:true,key:'ult_altar',icon:'🗝️',color:0xff8fb0},

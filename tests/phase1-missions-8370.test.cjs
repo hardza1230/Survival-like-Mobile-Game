@@ -133,7 +133,7 @@ assert.equal(lootCalls.length, 1, 'Master Roast awards Rare+ Gear box even at pt
 assert.equal(s._runCurrency.recipeink, 1, 'Master Roast awards Recipe Ink');
 assert.equal(doubleClear, 'side', 'Golem down triggers doubleClearMark(side)');
 assert(src.includes('⚡ Auto-Fill Best'), 'Golem oven has Auto-Fill Best button');
-assert(src.includes("🗿 '+nParts+' ready"), 'Oven shows ready badge');
+assert(src.includes('G2_ASK=3'), 'Bake panel opens by itself at 3 parts (v8.3.189)');
 
 // 6) Structural checks for Shake Trees, Hunger Herald, Frozen Pantry, Mirror Path, Clear the Fog, Escort
 assert(src.includes('t.waitFoes=[]'), 'Shake Trees tracks hive/mimic foes before incrementing progress');

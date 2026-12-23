@@ -5,14 +5,14 @@ function method(name){const at=s.indexOf('  '+name+'('),tail=s.slice(at+1),next=
 assert(s.includes('const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;'),'60 s waves');
 assert(s.includes('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;')&&s.includes('GP_POPUP=true;'),'config');
 // side auto-start: waits SIDE_AUTO_DELAY idle seconds in a wave, moves the object to the player, then starts it
-{ const K=vm.runInNewContext('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25;class K{'+method('tickChapterSideObjects')+'};K',{});
+{ const K=vm.runInNewContext('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=0,G2_ASK=3;class K{'+method('tickChapterSideObjects')+'};K',{});
   const started=[],d={objects:[{def:{mission:'hunt'},x:900,y:900,visuals:[],done:false},{def:{g2:true},x:0,y:0,visuals:[],done:false}]};
   const sc=Object.assign(new K(),{player:{x:10,y:20},mode:'wave',waveTimer:50,elapsed:0,_stack:null,_v83Mission:null,g2Inv:()=>[],dist:()=>999,sideAsk:(dd,o)=>{started.push(o);o.done=true;}});
   sc.tickChapterSideObjects(d); sc.elapsed=3; sc.tickChapterSideObjects(d); assert.equal(started.length,0,'waits 4 s');
   sc.elapsed=4.1; sc.tickChapterSideObjects(d); assert.equal(started.length,1,'starts by itself'); assert.equal(started[0].x,10); assert.equal(started[0].y,20,'around the player');
   d.objects.push({def:{mission:'purge'},x:1,y:1,visuals:[],done:false}); sc.waveTimer=20; sc.elapsed=20; sc.tickChapterSideObjects(d); sc.elapsed=30; sc.tickChapterSideObjects(d); assert.equal(started.length,1,'not with < 25 s left');
   sc.waveTimer=50; sc._v83Mission={}; sc.elapsed=40; sc.tickChapterSideObjects(d); sc.elapsed=50; sc.tickChapterSideObjects(d); assert.equal(started.length,1,'one at a time'); }
-assert(method('placeChapterSideObjects').includes("if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO&&!def.g2){ d.objects.push({def,x,y,visuals,done:false}); return; }"),'no far pillars for auto missions');
+assert(method('placeChapterSideObjects').includes("if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ const ob={def,x,y,visuals,done:false}; d.objects.push(ob);"),'no far pillars for auto missions');
 const T=method('gpTick'),Tb=method('gpTable'),P=method('gpPopup');
 assert(T.includes('||S.popup)return;')&&T.includes('S.rt>=GP_SEC'),'popup guard · round time (v8.3.187 pot follows the player)');
 assert(Tb.includes('this.gpPopup(o,S);'),'table opens the popup');
