@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
   {v:'8.3.189',date:'2026-12-23',title:'Golem bake panel opens by itself',items:['Grandma’s Golem: the bake panel opens by itself when you have 3 golem parts, no more walking to the oven','Later keeps your golem parts for the next stage']},
   {v:'8.3.188',date:'2026-12-23',title:'Choices are popups',items:['Grandma’s Golem: a popup asks to bake or keep gathering, with spices to tap on or off','Vault Altar and Sugar Crown Trial open the curse choice right away','Seasonal Harvest: pick the next season in a popup when one is full']},
   {v:'8.3.187',date:'2026-12-23',title:'Grandma’s Pot follows you, missions ask first',items:['Grandma’s Pot now follows you. Defeat any monster to fill it, then serve or cook on for more Flavor','No more ring: the pot never holds you in place','Side missions and Bounties ask Start or Skip before they begin','Hunger’s Mouth and Frozen Pantry open right where you stand']},

@@ -1,0 +1,44 @@
+[
+ {
+  "key": "vo_ruby_tip_grandmasPot",
+  "file": "vo_ruby_tip_grandmasPot.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Grandma’s pot follows you! Beat monsters to fill it, then serve or cook on.",
+  "sttWordMatch": 1.0,
+  "duration_ms": 5526,
+  "bytes": 22605,
+  "sha256": "cc65cf16bef075ff5919ffe62c6615a1a9c89953e989db58bc55c0a597b9c82b",
+  "lufs": -20.4,
+  "peakDbtp": -3.9
+ },
+ {
+  "key": "vo_ruby_short_grandmasPot",
+  "file": "vo_ruby_short_grandmasPot.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 3,
+  "text": "Beat monsters to fill the pot!",
+  "sttWordMatch": 1.0,
+  "duration_ms": 2228,
+  "bytes": 9357,
+  "sha256": "f36e4af91fa7c78543edb038f97b40c3fe5005791da0500519477fe490823626",
+  "lufs": -20.7,
+  "peakDbtp": -7.3
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "file": "vo_ruby_tip_hungersMouth.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 2,
+  "text": "The Hunger’s hand opens a breach! Kills inside keep it open.",
+  "sttWordMatch": 1.0,
+  "duration_ms": 4528,
+  "bytes": 18573,
+  "sha256": "fdf7676d5eff1a2afb893fc86dedf25673b061d103de726ce5b95d326a138cf3",
+  "lufs": -20.4,
+  "peakDbtp": -3.5
+ }
+]

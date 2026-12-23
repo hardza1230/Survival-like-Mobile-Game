@@ -6175,3 +6175,11 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - Unchanged: dish prices, reroll cost, saved Flavor, mission rewards, when side missions appear. Still to do in v8.3.188: popups for Golem bake, Vault Altar / Trial first round and Seasonal Harvest.
 - Three Ruby lines changed and are silent until audio order `A42` is recorded.
 - Code: `src/24` `gp*`, `msnChoice`, `missionAsk`, `sideAsk`; `src/23` `stackTick`, `replayBountyStart`; `src/00` `GP_*`. Test: `pot-popup-83187`.
+
+# Delivery: v8.3.188 — Choices are popups
+
+- **Grandma’s Golem:** when there are enough parts the game pauses and asks **Bake now** or **Keep gathering**. The three spices are switches in the same popup (tap on / off) instead of spots on the floor. It asks again with each new part, or after 15 s without a new one, so a run cannot dead-end. The oven moves near the player and the golem rises there. No more standing at the oven for 2 s.
+- **Vault Altar and Sugar Crown Trial:** the first curse popup opens by itself 0.6 s after the mission starts. No walk to the altar.
+- **Seasonal Harvest:** the shrines are gone. When a season’s petals are full, a popup asks which unfinished season comes next; the last one is called by itself. Seasons still change every 10 s.
+- Unchanged: part and spice numbers, golem strength, curses, pot, petals needed (12 each), rewards. The Chapter 1 golem oven (its own bake panel) still opens by walking to it.
+- Code: `src/24` `ggAsk`, `ggBake`, `msnChoice` (cards + buttons = switches), `ultTick`; `src/23` `seasonAskTick`; `src/11` `GG_REASK`. Test: `choice-popups-83188`.

@@ -42,7 +42,7 @@
 | `A39_YUZU_CREW_VOICES.md` | สหาย Yuzu 4 ตัว × 4 จังหวะ (ออกมา/สั่งท่า/In Sync/วิวัฒน์) eleven_v4 · `vo_<kind>_crew_<ev>` | 16 | ✅ ผูกแล้ว v8.3.160 (สร้างผ่าน API · STT ตรง 100%) |
 | `A40_GREED_OATH_SPECIAL_FOES.md` | การ์ดโลภ/สัญญาต้องสาป SFX 6 · มอนพิเศษใหม่ SFX 4 (Fog Wraith ตาย · โจรทองหนี · Shadow Twin เกิด/ตาย) · Ruby ครั้งแรก 2 | 12 | 🟡 รอเสียง (เขียน 15 ธ.ค.) |
 | `A41_SIDE_RIFTS.md` | เปิดประตู + บอสของ Cold Storage · Prism Court · Heart Seed SFX 6 | 6 | 🟢 ผูกแล้ว v8.3.176 (ElevenLabs) |
-| `A42_RUBY_POT_MOUTH.md` | Ruby พูดภารกิจแบบใหม่ Grandma’s Pot 2 + Hunger’s Mouth 1 | 3 | 🟡 รอเสียง (v8.3.187) |
+| `A42_RUBY_POT_MOUTH.md` | Ruby พูดภารกิจแบบใหม่ Grandma’s Pot 2 + Hunger’s Mouth 1 | 3 | 🟢 ผูกแล้ว v8.3.190 (ElevenLabs) · รอเจ้าของฟัง |
 | `LEGACY_VOICE_V4.md` | อัดเสียงพากย์เดิม 28 บท (A08/A11/A18/A20/A22/A25/A27) ใหม่ด้วย Eleven v4 ความเร็วธรรมชาติ ไม่เร่ง/ไม่ตัดช่วงพัก | 28 | ✅ ผูกแล้ว v8.3.136 · รอฟังบนมือถือ |
 
 | `A21_COMBAT_ATTACK_IMPACTS.md` | เสียงโจมตีประจำฮีโร่ 45 + เสียงกระทบวัสดุ/คริติคอล 24 · variations | 69 | ✅ ผูกแล้ว v8.2.85 · รอฟังบนมือถือ |

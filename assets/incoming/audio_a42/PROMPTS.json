@@ -1,0 +1,218 @@
+[
+ {
+  "key": "vo_ruby_tip_grandmasPot",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Grandma’s pot follows you! Beat monsters to fill it, then serve or cook on.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "WCSZpmkAM48GaIgbhZuS",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_ruby_tip_grandmasPot__t1.mp3",
+  "bytes": 93247,
+  "sha256": "1f14ad7ad2496e3f0cf47142dac23c74fb91c67dcd2b6d66701243fd34946738",
+  "stt": "Grandma's pot follows you. Beat monsters to fill it, then serve or cook on.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_grandmasPot",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Grandma’s pot follows you! Beat monsters to fill it, then serve or cook on.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "X4U7xrOkyxezkCcPZkqI",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_ruby_tip_grandmasPot__t2.mp3",
+  "bytes": 94501,
+  "sha256": "f29c8339052a177eb16486534585a70954cebadd46f030a6fcb68e6cf69ad225",
+  "stt": "Grandma's pot follows you. Beat monsters to fill it, then serve or cook on.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_grandmasPot",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Grandma’s pot follows you! Beat monsters to fill it, then serve or cook on.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "XAnMKl0VyrPldElD3iN4",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_ruby_tip_grandmasPot__t3.mp3",
+  "bytes": 95755,
+  "sha256": "d4e89c2a2663da92369490983fa66ba050c9b92e8314b407696bea4ac7c17cbe",
+  "stt": "Grandma's pot follows you. Beat monsters to fill it, then serve or cook on.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasPot",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Beat monsters to fill the pot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "EWahNjp7i8pnulictmrs",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_grandmasPot__t1.mp3",
+  "bytes": 40585,
+  "sha256": "4c1f7de66c8e5590ba11386b1a4ef7de1fbb9734311c3871a6ee1c08c6c5a4a2",
+  "stt": "Beat monsters to fill the pot.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasPot",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Beat monsters to fill the pot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "PzUGhUaqFNMuUMJHShPI",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_grandmasPot__t2.mp3",
+  "bytes": 40585,
+  "sha256": "a34ee74109f96bfe125071d36a979264799151f88f1af547a4430c649aece1fd",
+  "stt": "Beat monsters to fill the pot.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasPot",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Beat monsters to fill the pot!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "xi92dNkXcCa8w9qBuSwE",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_grandmasPot__t3.mp3",
+  "bytes": 39331,
+  "sha256": "c773621672c43038cfd3b9911136a856d8a588ac21cb10edf537666d044ee087",
+  "stt": "Beat monsters to fill the pot.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a breach! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "yJHifGwhovyD6rNEGOkA",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t1.mp3",
+  "bytes": 80291,
+  "sha256": "88c2b08aefd180ca0aaf12a0653d5fc4de86fdbaa4dc77cee1861964447f9e38",
+  "stt": "The Hunger's hand opens a breach. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a breach! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "Y1wgyk98DX2zlAGooUjF",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t2.mp3",
+  "bytes": 76529,
+  "sha256": "112c7003df239741fe91aeb22ee80d8a82f5757524e40bf028d9bb53b42edcca",
+  "stt": "The hunger's hand opens a breach. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a breach! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "mgq6uNnpzYKET1aca8OB",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t3.mp3",
+  "bytes": 80291,
+  "sha256": "bd96bf7bb31021633177096645b78ef16c8fddfee95afabb2f303a2e4e8f41a3",
+  "stt": "The Hunger's hand opens a breach. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ }
+]
