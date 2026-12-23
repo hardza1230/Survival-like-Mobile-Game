@@ -6106,3 +6106,12 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - **Ringing sound:** the gear Mod Hunter’s Mark moves to every new target hit, and each move played `sfx_st_mark` (loud, high bell). Gear marks are now silent; the icon and ring stay. Cocoa’s Titan mark and all other statuses still ring.
 - Unchanged: damage, hitboxes, rewards, mark effect, art files, app size.
 - Code: `src/29` `drawFoeShadows`, `src/27` `tickStatusArt`. Test: `foe-shadow`, `status62-art`. Owner to confirm on the phone that the sound is the right one.
+
+# Delivery: v8.3.181 — Mutation and Evolution cards
+
+- **Owner choice A:** the Mutation recipe book and the Evolution anvil are gone. Both picks now use the themed level-up cards (purple Mutation frame, gold Evolution frame, painted icon, ribbon). Titles: `🧬 MUTATION · pick one · tap twice` / `✨ EVOLUTION · tap twice to evolve`.
+- **Full text:** these cards show the whole description (no headline cut mid-sentence, no repeated line, no `Lv 1/1`); the text shrinks to fit a taller card (150 → 190). Fusion partners sit on their own line.
+- Removed: `drawRecipeBook`, `drawEvoForge` and 3 pictures (`book80_spread`, `book80_page_glow`, `forge80_anvil`) from the game and from stage loading. Sources stay in `assets/incoming/special_picks80/`.
+- **Sound confirmed:** the owner confirmed the ringing sound was Hunter’s Mark, already silent since v8.3.180.
+- Unchanged: Mutation / Evolution effects, unlock levels, tap-twice confirm, Relic vault, Build Path cards.
+- Code: `src/25` `openLevelUp` / `drawReadableChoiceCard`, `src/26`, `src/03`, `src/04`, `src/20`. Test: `special-picks`, `special-picks80-art`, `card-tutorial-layout`.

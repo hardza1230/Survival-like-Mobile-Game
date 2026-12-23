@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **23 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.182** · `game.js` ~31.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.183** · `game.js` ~31.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -50,6 +50,7 @@
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |
 | อีเวนต์รายสัปดาห์ (v8.3.86 · อาร์ตใบ 107 v8.3.87: `EVENT_ART_KEYS` menu-lazy `loadEventArt` · `lobbyFestival` หิมะ+พวงมาลัย) | `Events` (src/09): สัปดาห์นับจาก `EVENT_EPOCH` วนครบ 6 อัน (`WEEK_EVENTS`) · เปิดหลังจบ C1 · แต้มจากเคลียร์ด่าน/โหนด Delve (`eventClearCue`) · เป้า `EVENT_GOAL` 3/8/15 รางวัล `EVENT_REWARD` · 🍪 `eventCookies` ร้าน `EVENT_SHOP` · Lucky = `luckyMul` ใน `rollCombatSituation`/`delveSitPick` · Gold Rush = `goldChance` · Deep Delve = `delveStep` + `delveSave` · Boss Rush Week เปิดหน้า `bossrush` ที่ซ่อนไว้ · Boss of the Week = `startBotw` (Boss Rush 1 ตัว Hard · `botwRecord`) · Invasion = `tickThief`/`thiefCaught` · เทศกาลหนาว `EVENT_FESTIVAL` |
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
+| ข้อความทับ/ล้นในเมนู (v8.3.183) | แท็บ Codex (`drawCodexTabs`) จบที่ y 104 แนวตั้ง · เนื้อหาหน้า Bestiary / Recipe Book / Story เริ่มใต้แท็บ · ชื่อหน้าไม่ชนชิป Sugar |
 | ชุด “อีกสักด่าน” (v8.3.182) | `summaryNextStage` ปุ่ม Next Stage · `deathNear` ข้อความเกือบชนะ · `tickGoldMochi` (`GOLD_MOCHI_AFTER` 30 วิ · `GOLD_MOCHI_MAX` 3) · `uqCrowdHit` (`UQ_CROWD_N` 10 ตัว/3 วิ → คืน 25%) · `cardNextTier` นับถอยหลัง Mutation/Evolution |
 | หน้าเลือก Mutation / Evolution (v8.3.181) | การ์ดธีมเกมผ่าน `drawReadableChoiceCard` (`whole` = คำอธิบายเต็ม) · ตัด `drawRecipeBook` / `drawEvoForge` และภาพ 3 ไฟล์ออกจากเกม |
 | หน่วยความจำเมนู (v8.3.178) | Android: `menuTexTrim(s)` ตอนเปลี่ยนหน้า คืนภาพหน้าอื่นโดยไม่รอโล่ 20 วิ จนไม่เกิน `MENU_TEX_CAP_MB` 240 + คืนอาร์ตที่ใช้เฉพาะในด่าน (โหลดกลับผ่าน `stageRequiredKeys`) · ไม่คืนภาพของหน้าที่เปิดอยู่ · `menuPark(idx)` คืนภาพเมนูก่อนโหลดภาพด่าน (โหลดไม่ผ่าน = วาดเมนูใหม่) · สถิติ `gfx_lost` บอกหน้า/ด่าน/MB ตอนกราฟิกดับ |

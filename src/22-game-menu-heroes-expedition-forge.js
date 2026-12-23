@@ -21,8 +21,8 @@
     this.rosterChrome('badge',tx,badgeY,badgeW,badgeH);this.rosterIcon(detail[1].toLowerCase(),tx+badgeH*.5,badgeY+badgeH/2,badgeH*.65);
     badgeText.setPosition(tx+badgeH+3,badgeY+badgeH/2).setOrigin(0,.5);let bf=parseFloat(badgeText.style.fontSize);while(badgeText.width>badgeW-badgeH-7&&bf>8)badgeText.setFontSize(--bf+'px');this.menu.add(badgeText);
     const sw=SIGNATURE_WEAPONS[c.weapon],weapon=this.add.text(tx,top+panelH*.47,sw.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(11,28*p)+'px',color:'#ffe5aa',wordWrap:{width:rw},maxLines:1});this.menu.add(weapon);
-    const hint=this.add.text(tx,top+panelH*.60,detail[2],{fontFamily:'NunitoUI, sans-serif',fontSize:Math.max(10,25*p)+'px',color:'#ddd0e3',lineSpacing:2,wordWrap:{width:rw},maxLines:2});this.menu.add(hint);
-    if(typeof HERO_TAGS!=='undefined'&&HERO_TAGS[id]){ const ty=Math.max(hint.y+hint.height+6,top+panelH*.78),tg=this.add.text(tx,ty,heroTagLine(id),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(9,21*p)+'px',color:'#bfe8ff',wordWrap:{width:rw}}),df=this.add.text(tx,ty+tg.height+3,heroDiffLine(id),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(9,21*p)+'px',color:['','#9dffc0','#ffe08a','#ff9bb5'][HERO_TAGS[id].diff]||'#fff'}); for(const o of [tg,df])if(o.width>rw)o.setScale(rw/o.width); this.menu.add([tg,df]); }   /* v8.3.39 แท็กแนวเล่น + ความยาก */
+    const hint=this.add.text(tx,Math.min(top+panelH*.60,weapon.y+weapon.height+2),detail[2],{fontFamily:'NunitoUI, sans-serif',fontSize:Math.max(10,25*p)+'px',color:'#ddd0e3',lineSpacing:2,wordWrap:{width:rw},maxLines:2});this.menu.add(hint);
+    if(typeof HERO_TAGS!=='undefined'&&HERO_TAGS[id]){ const ty=Math.max(hint.y+hint.height+3,top+panelH*.76),tg=this.add.text(tx,ty,heroTagLine(id),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(9,21*p)+'px',color:'#bfe8ff',wordWrap:{width:rw}}),df=this.add.text(tx,ty+tg.height,heroDiffLine(id),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.max(9,21*p)+'px',color:['','#9dffc0','#ffe08a','#ff9bb5'][HERO_TAGS[id].diff]||'#fff'}); for(const o of [tg,df])if(o.width>rw)o.setScale(rw/o.width); this.menu.add([tg,df]); if(df.y+df.height>top+panelH-6)df.setVisible(false); }   /* v8.3.39 แท็กแนวเล่น + ความยาก */
     this.rosterChrome('badge',infoX,infoY,infoSize,infoSize);this.menu.add(this.add.text(infoX+infoSize/2,infoY+infoSize/2,'!',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'20px',color:'#fff1ee'}).setOrigin(.5));
     this._zone(infoX,infoY,infoSize,infoSize,()=>this.showCharacterInfo(id));this.tapZones[this.tapZones.length-1].tag='hero_details';
 
@@ -665,7 +665,7 @@
         this._zone(x,y,cw,cw,()=>{ if(b){ Sfx.error?.(); this.menuToast?.('Already on a garden trip','#ffd166'); return; } const at=pick.indexOf(c); if(at>=0)pick.splice(at,1); else if(pick.length<3)pick.push(c); Sfx.select?.(); this.buildMenuScreen(); }); });
       y+=cw+10; const camp=this.gardenCampInfo(z),hs=GARDEN_TRIP_H.concat(camp.long>8?[camp.long]:[]),bw=(w-28-(hs.length-1)*6)/hs.length; if(!hs.includes(this._gardenH))this._gardenH=hs[1]||hs[0];
       hs.forEach((hh,i)=>{ this.heroButton(14+i*(bw+6),y,bw,32,hh+'h',()=>{ this._gardenH=hh; Sfx.select?.(); this.buildMenuScreen(); },{active:this._gardenH===hh,fontSize:13}); }); y+=40;
-      const e=this.gardenEstimate(z,pick,this.gardenAssigned(z.id),this._gardenH); T(cx,y,'About 🍬'+e.sugar+'  🟢'+e.cream+'  · 🎁 '+Math.round(e.box*100)+'%/h · 💌 '+Math.round(e.card*100)+'%/h',12,'#cfc1d4'); y+=22;
+      const e=this.gardenEstimate(z,pick,this.gardenAssigned(z.id),this._gardenH); y+=4; T(cx,y,'About 🍬'+e.sugar+'  🟢'+e.cream+'  · 🎁 '+Math.round(e.box*100)+'%/h · 💌 '+Math.round(e.card*100)+'%/h',12,'#cfc1d4'); y+=22;
       const can=this.gardenZoneOpen(z)&&pick.length>0; this.heroButton(30,y,w-60,44,'▶ Send to '+z.name,can?()=>{ if(this.gardenStart(z,pick,this._gardenH)){ this._gardenPick=null; this.buildMenuScreen(); } }:null,{active:can,disabled:!can,fontSize:15}); this.tapZones[this.tapZones.length-1].tag='garden_send'; y+=54; }
     // ผู้ช่วย + แคมป์
     const camp=this.gardenCampInfo(z),as=g.slots[z.id]||[],sw=Math.min(110,(w-28-(camp.slots-1)*6)/camp.slots);
@@ -700,7 +700,7 @@
     const w=this.W,h=this.H,F='NunitoUI, sans-serif',add=o=>{ this.menu.add(o); return o; };
     const rank=Save.data.rank||0,rb=rankAutoBonus(rank),hs=this._hdrShift(),gap=7,cardW=(w-28-gap)/2,burst=this._rrBurst; this._rrBurst=null;
     const hd=add(this.add.text(w/2,56+hs,'Rank '+rank+'  ·  auto bonus +'+Math.round(rb.sugar*100)+'% Sugar · +'+Math.round(rb.cur*100)+'% crafting currency',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#ffd166',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5));
-    const sub=add(this.add.text(w/2,72+hs,'Each Rank lets you pick 1 reward (1 of 3 from Rank 5) · tap another any time to switch',{fontFamily:F,fontSize:'10.5px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:2}).setOrigin(0.5));
+    const sub=add(this.add.text(w/2,72+hs,'Pick 1 reward per Rank · switch any time',{fontFamily:F,fontSize:'10.5px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:2}).setOrigin(0.5));
     if(hd.width>w-20)hd.setScale((w-20)/hd.width); if(sub.width>w-16)sub.setScale((w-16)/sub.width);
     let y=88+hs; const rowH=64,rowH3=86,cardW3=(w-28-gap*2)/3;   // v8.3.114 ยศ 1–10 · ล้นจอ = เลื่อนได้ (setupMenuScroll)
     // ป้าย RANK: ริบบิ้น + อัญมณีซ้าย + หัวลูกศร + เส้นยาวถึงขอบขวา
@@ -733,7 +733,7 @@
         for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ const px=sx*(cw/2-7),py=sy*(ch/2-7); g.fillStyle(bd,st==='lock'?.6:1).fillPoints([{x:px,y:py-3.5},{x:px+3.5,y:py},{x:px,y:py+3.5},{x:px-3.5,y:py}],true); }
         const mr=three?11:15,mx=three?-cw/2+17:-cw/2+24,my=three?-ch/2+19:0; g.fillStyle(st==='on'?0x3a0f28:0x1a1426,1).fillCircle(mx,my,mr); g.lineStyle(2,bd,st==='lock'?.6:1).strokeCircle(mx,my,mr); g.lineStyle(1,0xffffff,.18).strokeCircle(mx,my,mr*.77);
         const em=this.add.text(mx,my,o.emoji||'✦',{fontSize:three?'12px':'15px'}).setOrigin(0.5).setAlpha(open?1:.35); box.add(em);
-        const tx=three?-cw/2+32:-cw/2+46,tw=three?cw-(open?38:54):cw-54;   /* 3 ใบ: ชื่อข้างเหรียญด้านบน · คำอธิบายเต็มความกว้างด้านล่าง */
+        const tx=three?-cw/2+32:-cw/2+46,tw=three?cw-38:cw-54;   /* 3 ใบ: ชื่อข้างเหรียญด้านบน · คำอธิบายเต็มความกว้างด้านล่าง */
         const nm=this.add.text(tx,three?my:-ch*.18,o.name+(on?' ✓':''),{fontFamily:F,fontStyle:'bold',fontSize:'11.5px',color:on?'#a8ffc8':(open?'#ffffff':'#b9adc9'),stroke:'#1a0d18',strokeThickness:2}).setOrigin(0,0.5);
         const ds=this.add.text(three?-cw/2+9:tx,three?ch*.16:ch*.18,o.desc,{fontFamily:F,fontSize:three?'10px':'10.5px',color:open?'#e2d6ee':'#a99dba',wordWrap:{width:three?cw-18:tw}}).setOrigin(0,0.5);
         if(nm.width>tw)nm.setScale(tw/nm.width); if(ds.height>ch*.55)ds.setScale(Math.max(.75,ch*.55/ds.height)); box.add([nm,ds]);
@@ -745,7 +745,7 @@
         else if(st==='lock'){ // หมอกม่วงลอย + โซ่ล่าง + กุญแจที่เหรียญ
           for(let k=0;k<3;k++){ const fg=add(this.add.graphics()); fg.fillStyle(0x8a5cc8,.11).fillEllipse(0,0,cw*.42,ch*.7); fg.fillStyle(0xb48cf0,.07).fillEllipse(0,0,cw*.26,ch*.42); fg.setPosition(x+cw*(.22+.28*k),y+ch*.5);
             TW({targets:fg,x:fg.x+cw*(k%2?-.12:.12),alpha:{from:.5,to:1},yoyo:true,repeat:-1,duration:2600+k*700,ease:'Sine.inOut'}); }
-          chain(x+8,x+cw-8,y+ch-6,.55); padlock(x+cw-16,y+15,1,.85); if(!three)padlock(x+24+9,y+ch/2+8,.75,.95); }
+          chain(x+8,x+cw-8,y+ch-6,.55); padlock(x+cw-16,three?y+ch-20:y+15,1,.85); if(!three)padlock(x+24+9,y+ch/2+8,.75,.95); }
         if(burst&&burst.r===row.r&&burst.id===o.id){ box.setScale(1.14,.86); TW({targets:box,scaleX:1,scaleY:1,duration:420,ease:'Back.easeOut'});
           const ring=add(this.add.graphics().setPosition(cx,cy)); ring.lineStyle(3,0xfff0b0,1).strokeRoundedRect(-cw/2,-ch/2,cw,ch,11); TW({targets:ring,scaleX:1.18,scaleY:1.45,alpha:0,duration:520,ease:'Cubic.easeOut',onComplete:()=>ring.destroy()});
           const cols=[0xffe08a,0x8bffb4,0xff9ec4,0xffffff];
@@ -934,10 +934,10 @@
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('📦 Reward Inbox','screen_inbox','gLoadout');
     const w=this.W,cap=Save.data.gearInventoryCap||100,items=Save.gearInboxItems(),mode=Save.data.gearAutoDismantle||'off',labels={off:'OFF',common:'COMMON',rare:'COMMON + RARE'};
     let y=w<=this.H?96:64;   /* v7.8.70: เดิม 64 ทับปุ่ม Back บนจอแนวตั้ง */const info=this.add.text(14,y,'Bag '+Save.gearInventoryCount()+' / '+cap+'   ·   Inbox '+items.length+' / '+GEAR_INBOX_CAP,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:Save.gearInventoryFull()?'#ff8da2':'#d8cde2'}).setOrigin(0,0);
-    const auto=this.add.graphics();auto.fillStyle(mode==='off'?0x3a3550:0x704a20,1);auto.fillRoundedRect(w-170,y-6,156,28,9);const at=this.add.text(w-92,y+8,'Auto: '+labels[mode],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'8.5px',color:mode==='off'?'#a99fbb':'#ffd166'}).setOrigin(.5);this.menu.add([info,auto,at]);
+    const auto=this.add.graphics();auto.fillStyle(mode==='off'?0x3a3550:0x704a20,1);auto.fillRoundedRect(w-170,y-6,156,28,9);const at=this.add.text(w-92,y+8,'Auto: '+labels[mode],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:mode==='off'?'#d8cde2':'#ffd166'}).setOrigin(.5);this.menu.add([info,auto,at]);
     this._zone(w-170,y-6,156,28,()=>{Save.setGearAutoDismantle(mode==='off'?'common':mode==='common'?'rare':'off');this.buildGearInbox();});y+=34;
-    const note=this.add.text(14,y,'Auto mode affects overflow only. Favorite, Locked, Epic and Legend are always protected.',{fontFamily:'sans-serif',fontSize:'8.5px',color:'#a99fbb',wordWrap:{width:w-28}}).setOrigin(0,0);this.menu.add(note);y+=Math.max(30,note.height+10);
-    if(!items.length){const empty=this.add.text(w/2,y+80,'Inbox is empty\nLoot goes here when your '+cap+'-slot bag is full.',{fontFamily:'sans-serif',fontSize:'13px',color:'#9a90ab',align:'center',lineSpacing:7}).setOrigin(.5);this.menu.add(empty);this.menu.setVisible(true);return;}
+    const note=this.add.text(14,y,'Auto mode affects overflow only. Favorite, Locked, Epic and Legend are always protected.',{fontFamily:'sans-serif',fontSize:'11px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:3,wordWrap:{width:w-28}}).setOrigin(0,0);this.menu.add(note);y+=Math.max(30,note.height+10);
+    if(!items.length){const empty=this.add.text(w/2,y+80,'Inbox is empty\nLoot goes here when your '+cap+'-slot bag is full.',{fontFamily:'sans-serif',fontSize:'13px',color:'#f3e4ff',stroke:'#1d0f16',strokeThickness:4,align:'center',lineSpacing:7}).setOrigin(.5);this.menu.add(empty);this.menu.setVisible(true);return;}
     if(!this.inboxPage)this.inboxPage=0;const pageSize=5,pages=Math.max(1,Math.ceil(items.length/pageSize));this.inboxPage=Math.max(0,Math.min(pages-1,this.inboxPage));const visible=items.slice(this.inboxPage*pageSize,this.inboxPage*pageSize+pageSize);
     visible.forEach((item,i)=>{const base=GEAR_ALL.find(g=>g.id===item.baseId),tl=TIER_LABEL[item.grade]||TIER_LABEL.common,ry=y+i*68,g=this.add.graphics();g.fillStyle(0x241a33,.97);g.fillRoundedRect(14,ry,w-28,60,12);g.lineStyle(1.5,Phaser.Display.Color.HexStringToColor(tl.color).color,1);g.strokeRoundedRect(14,ry,w-28,60,12);this.menu.add(g);
       const key=base&&'gear_'+base.id,art=key&&this.textures.exists(key)?this.add.image(43,ry+30,key).setDisplaySize(42,42):this.add.text(43,ry+30,base?base.emoji:'🎁',{fontSize:'25px'}).setOrigin(.5);

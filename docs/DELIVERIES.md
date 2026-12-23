@@ -1,6 +1,17 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.182 — One more stage
+# Latest delivery: v8.3.183 — Cleaner menus
+
+- **Layout bugs only** (every menu page checked at 360×740 and the Codex, Heroes and News pages at 320×568).
+- **Codex:** the Recipe Book tabs covered the Recipes / Bestiary / Story tabs, and Bestiary text ran over them and off the screen. All three pages now start below the tabs.
+- **Story:** long titles wrap inside their card; the `Story so far` line is visible again.
+- **News:** long titles stop before the date. **Page titles** stop before the Sugar chip.
+- **Heroes:** the Difficulty line is no longer cut by the panel. **Rank Rewards:** full reward names, short hint line. **Garden:** the estimate no longer touches the hour buttons.
+- **Reward Inbox and Settings:** readable text over the background; setting hints fit without `…`.
+- Unchanged: page structure, buttons, prices, rewards, gameplay.
+- Code: `src/21`, `src/22`, `src/23`. Test: `menu-overlap-83183`.
+
+# Previous delivery: v8.3.182 — One more stage
 
 - **Owner picked pack 1** of the "one more run" ideas; numbers as approved.
 - **Next Stage button:** after a Story win the main button is `Next Stage · C1-x ›`; `Lobby` is the second button and the ×2 Sugar ad stays. Shown only when the next stage is open. After C1-1 to C1-3, while Lobby lessons (gear, Support) are still waiting, the old `Back to Lobby` button stays so no lesson is lost.
@@ -11,12 +22,3 @@
 - **Bug fixed:** late menu art no longer wipes the difficulty popup.
 - Unchanged: hero damage, boss HP, EXP curve, card rates, rewards, app size.
 - Code: `src/25` `showStageSummary` / `summaryNextStage`, `src/28` `deathNear`, `src/21` `tickGoldMochi`, `src/20` `uqCrowdHit`, `src/26` `cardNextTier`, constants in `src/00`. Test: `one-more-run182`.
-
-# Previous delivery: v8.3.181 — Mutation and Evolution cards
-
-- **Owner choice A:** the Mutation recipe book and the Evolution anvil are gone. Both picks now use the themed level-up cards (purple Mutation frame, gold Evolution frame, painted icon, ribbon). Titles: `🧬 MUTATION · pick one · tap twice` / `✨ EVOLUTION · tap twice to evolve`.
-- **Full text:** these cards show the whole description (no headline cut mid-sentence, no repeated line, no `Lv 1/1`); the text shrinks to fit a taller card (150 → 190). Fusion partners sit on their own line.
-- Removed: `drawRecipeBook`, `drawEvoForge` and 3 pictures (`book80_spread`, `book80_page_glow`, `forge80_anvil`) from the game and from stage loading. Sources stay in `assets/incoming/special_picks80/`.
-- **Sound confirmed:** the owner confirmed the ringing sound was Hunter’s Mark, already silent since v8.3.180.
-- Unchanged: Mutation / Evolution effects, unlock levels, tap-twice confirm, Relic vault, Build Path cards.
-- Code: `src/25` `openLevelUp` / `drawReadableChoiceCard`, `src/26`, `src/03`, `src/04`, `src/20`. Test: `special-picks`, `special-picks80-art`, `card-tutorial-layout`.
