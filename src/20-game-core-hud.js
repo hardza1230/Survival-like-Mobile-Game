@@ -575,7 +575,7 @@ class Game extends Phaser.Scene {
     this.time.delayedCall(160,()=>this.player.clearTint());
     this._sqX=1.35; this._sqY=0.7;   // ยืดตอนพุ่ง (เจลลี่)
     if(this._rel&&this._rel.jam)this.relicJamTrail(d);
-    if(this.basicAttack&&this.basicAttack.mods)this.modOnDash(d);
+    if(this.basicAttack&&this.basicAttack.mods)this.modOnDash(d); if(this._ps)this.psOnDash?.();
     if(this.player.gearDashNova){const P=this.player;this.time.delayedCall(180,()=>{ if(this.state==='play')this.gearModBoom(P.x,P.y,110,P.gearDashNova,0x9fe8ff); });}
     if(this._rel&&this._rel.dashcharge){this._sparkHits=3;this._sparkUntil=(this.elapsed||0)+3;}   // 🔮 Spark Step
   }

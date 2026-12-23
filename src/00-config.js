@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.197';
+const GAME_VERSION = '8.3.198';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -307,9 +307,19 @@ const C1_HEAVY_PATTERNS=['Commander','Fortress','Pincer','Last Stand','Shield Ca
 /* v7.9.86 เจ้าของ: มอน/บอส/มินิบอสห้ามเกิดนอกแมพ · จุดที่อยู่นอกแมพ → ย้ายไปกลางแมพ (สุ่มรอบ ๆ กลางเล็กน้อย) */
 function inMapPt(x,y,m=80){ const L=WORLD/2-m; return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))]; }   // v8.1.105 เจ้าของ: มอนโผล่กลางจอ — เดิมจุดนอกแมพถูกสุ่มไปใกล้กลางแมพ → ตอนนี้ดันเข้าขอบแมพแทน
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
-const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7};
-const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes was tucked in your Heart Seed! Pick 1 of 3 fighting styles for this stage. Your next cards follow that style.'],relic:['🔮','Relic','A strong passive bonus that lasts the whole stage. You can hold a few.'],unique:['⭐','Unique Upgrade','You used your Unique 3 times — now you can power it up.'],mod:['🧩','Modifier','Adds a new trick to your attack, like an explosion or chain hit.'],mutation:['⭐','Mutation','Change how your attack works. Pick 1, the other locks.'],evolution:['✨','Evolution','Your attack is maxed — evolve it into its final form!'],infusion:['🍯','Flavor Infusion','Give your attack a flavor: burn, freeze, poison or heal.'],trade:['⚖️','Trade-off','Big bonus with a cost. Read both sides before you take it.']};
-function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Path'?'path':k==='Relic'?'relic':(o.uniqueCard||k==='⭐ Unique'||k==='⭐ Unique Mutation')?'unique':k==='Modifier'?'mod':o.mutation?'mutation':o.evolution?'evolution':k==='Flavor Infusion'?'infusion':k==='Trade-off'?'trade':null; }
+const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
+/* v8.3.198 เจ้าของ: การ์ด Playstyle เปลี่ยนวิธีเล่น · ด่านละ 1 ครั้งที่ Lv 9 เลือก 1 จาก 3 · ตั้งแต่ Chapter 2 · ไอคอนอีโมจิชั่วคราว (ใบสั่ง 118) */
+const PLAYSTYLE_LV=9,PLAYSTYLE_FROM=5,PS_NUM={stillSec:1,still:1.5,move:.85,runPx:400,runR:120,runMul:1.6,pullR:220,pullSec:.25,plateKills:4,plateMax:5,plateSec:6,plateNeed:3,plateWin:5,haste:1.4,hasteSec:4,slow:2,bigR:90,bigFoes:3,bombEvery:8,bombFuse:3,bombR:150,bombMul:4};
+const PLAYSTYLES=[
+  {id:'steady',emoji:'🧘',name:'Steady Hands',headline:'Stand still 1s: +50% damage',desc:'Plant your feet to hit hard. While you move you deal 15% less damage.'},
+  {id:'runner',emoji:'👟',name:'Hot Laps',headline:'Run far enough: boom!',desc:'Every short run (about 2 seconds) sets off a blast around you. Keep moving!'},
+  {id:'gather',emoji:'🌀',name:'Dough Whirl',headline:'Dash pulls foes together',desc:'Foes near you are pulled to the spot you dashed from. Bosses are not moved.'},
+  {id:'plates',emoji:'🍽️',name:'Clean Plates',headline:'3 plates in 5s: +40% attack speed',desc:'Beaten foes drop plates. Step on 3 within 5 seconds to attack faster for 4 seconds.'},
+  {id:'big',emoji:'🥞',name:'Big Portions',headline:'Half attack speed, double area',desc:'Your attack is half as fast, but every hit also lands on up to 3 foes beside the target.'},
+  {id:'bomb',emoji:'💣',name:'Sticky Bomb',headline:'A bomb sticks to you every 8s',desc:'It blows up 3 seconds later and never hurts you. Carry it into the crowd!'}
+];
+const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes was tucked in your Heart Seed! Pick 1 of 3 fighting styles for this stage. Your next cards follow that style.'],relic:['🔮','Relic','A strong passive bonus that lasts the whole stage. You can hold a few.'],unique:['⭐','Unique Upgrade','You used your Unique 3 times — now you can power it up.'],mod:['🧩','Modifier','Adds a new trick to your attack, like an explosion or chain hit.'],mutation:['⭐','Mutation','Change how your attack works. Pick 1, the other locks.'],evolution:['✨','Evolution','Your attack is maxed — evolve it into its final form!'],infusion:['🍯','Flavor Infusion','Give your attack a flavor: burn, freeze, poison or heal.'],playstyle:['🎭','Playstyle','Changes how you play this stage. You pick one, once per stage.'],trade:['⚖️','Trade-off','Big bonus with a cost. Read both sides before you take it.']};
+function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Path'?'path':k==='Relic'?'relic':(o.uniqueCard||k==='⭐ Unique'||k==='⭐ Unique Mutation')?'unique':k==='Modifier'?'mod':o.mutation?'mutation':o.evolution?'evolution':k==='Flavor Infusion'?'infusion':k==='Trade-off'?'trade':k==='Playstyle'?'playstyle':null; }
 function storyXpNext(level,noMul){const L=Math.max(1,level);return Math.round((!noMul&&typeof XP_CARD_MUL!=='undefined'?XP_CARD_MUL:1)*(12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-(typeof XP_LATE_FROM!=='undefined'?XP_LATE_FROM:10))));}   // v8.3.154 เจ้าของ: เลเวลสูงขึ้นยาก +4%/เลเวลหลัง Lv5 (Lv10 79 · Lv20 202 · Lv30 372)   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.04,XP_LATE_FROM=5,XP_CARD_MUL=1.9;   /* v8.3.160 เจ้าของ: การ์ดเลเวลอัพน้อยลง ~30% (จบด่าน C1 ~10–15 ใบ แทน 14–21) */
 
