@@ -3601,7 +3601,7 @@ const ASSET_IMAGES = {
   tile_skills:'assets/art/menu_buttons/tile_skills.webp',
   tile_stats:'assets/art/menu_buttons/tile_stats.webp',
   tile_talents:'assets/art/menu_buttons/tile_talents.webp',
-  tile_upgrade:'assets/art/menu_buttons/tile_upgrade.webp',  bg1:'assets/generated/bg1_sour_ant_nest.webp', bg2:'assets/generated/bg2_rotting_drain.jpg', bg3:'assets/bg3.webp', bg4:'assets/bg4.webp', bg5:'assets/bg5.webp', bg6:'assets/bg6.webp',
+  tile_upgrade:'assets/art/menu_buttons/tile_upgrade.webp',  bg1:'assets/art/floors/floor_c11.webp', bg2:'assets/art/floors/floor_c12.webp', bg3:'assets/art/floors/floor_c13.webp', bg4:'assets/art/floors/floor_c14.webp', bg5:'assets/art/floors/floor_c15.webp', bg6:'assets/bg6.webp',
   fx_frost:'assets/fx_frost.webp', fx_donut:'assets/fx_donut.webp',   // VFX รูปจริงที่ผ่านการตรวจ alpha แล้ว
   fx_ult_vortex:'assets/fx_ult_vortex.webp',   // VFX อัลติ (bomb/blackhole)
   proj_rocket:'assets/proj_rocket.webp', proj_fork:'assets/proj_fork.webp', proj_boomer:'assets/proj_boomer.webp',   // กระสุนรูปจริง (คีย์เขียว)
@@ -3629,7 +3629,7 @@ const ASSET_IMAGES = {
   proj_popcorn:'assets/generated/proj_popcorn.webp', bubble:'assets/generated/proj_bubble.webp',
   proj_enemy:'assets/generated/proj_enemy.webp', proj_foe:'assets/generated/proj_foe.webp', proj_mine:'assets/generated/proj_mine.webp',
   // static VFX sprite จริง — ขยาย/หมุน/เฟดด้วย tween แทนการวาด vector ทุกครั้ง
-  vfx_ring:'assets/generated/vfx_hit_ring.webp', vfx_poof:'assets/generated/vfx_spawn_poof.webp',
+  vfx_ring:'assets/generated/vfx_hit_ring.webp', vfx_poof:'assets/art/floors/fx_puff_neutral.webp',
   vfx_glow:'assets/generated/vfx_cast_glow.webp', vfx_line:'assets/generated/vfx_speed_line.webp',
   vfx_chain_bolt:'assets/generated/vfx_chain_bolt.webp', vfx_telegraph:'assets/generated/vfx_telegraph.webp',
   vfx_magic_circle:'assets/generated/vfx_magic_circle.webp',   // วงเวทกระจกสมมาตร (โซน/สนาม)
@@ -26784,6 +26784,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   // 🍓 Sniper: กล้องเล็งระหว่างชาร์จ
   fxScopeStart(){ this.fxScopeStop(); this._scopeFx=this.screenFx(0,(g,w,h,k,el)=>{ const cx=w/2,cy=h/2,R=Math.min(w,h)*(.46-.06*Math.min(1,el/1.2));
       g.fillStyle(0x000000,.55); g.fillRect(0,0,w,cy-R); g.fillRect(0,cy+R,w,h-cy-R); g.fillRect(0,cy-R,cx-R,2*R); g.fillRect(cx+R,cy-R,w-cx-R,2*R);
+      for(const [sx,sy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const pts=[{x:cx+sx*R,y:cy+sy*R}]; for(let i=0;i<=12;i++){ const a=i/12*Math.PI/2; pts.push({x:cx+sx*Math.cos(a)*R,y:cy+sy*Math.sin(a)*R}); } g.fillPoints(pts,true); }   /* v8.3.197 มุมสี่เหลี่ยมรอบวงเล็งมืดเท่ากัน (เดิมเห็นขอบกล่องสว่าง) */
       for(let i=0;i<10;i++){ g.lineStyle(R*.07,0x000000,.5*(1-i/10)).strokeCircle(cx,cy,R-i*R*.035); }
       g.lineStyle(1.5,0xff9ec4,.7); g.lineBetween(cx-R*.9,cy,cx-14,cy); g.lineBetween(cx+14,cy,cx+R*.9,cy); g.lineBetween(cx,cy-R*.9,cx,cy-14); g.lineBetween(cx,cy+14,cx,cy+R*.9); g.strokeCircle(cx,cy,6); }); }
   fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.65*(1-k)).fillRect(0,0,w,h); }); }

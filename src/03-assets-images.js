@@ -1202,7 +1202,7 @@ const ASSET_IMAGES = {
   tile_skills:'assets/art/menu_buttons/tile_skills.webp',
   tile_stats:'assets/art/menu_buttons/tile_stats.webp',
   tile_talents:'assets/art/menu_buttons/tile_talents.webp',
-  tile_upgrade:'assets/art/menu_buttons/tile_upgrade.webp',  bg1:'assets/generated/bg1_sour_ant_nest.webp', bg2:'assets/generated/bg2_rotting_drain.jpg', bg3:'assets/bg3.webp', bg4:'assets/bg4.webp', bg5:'assets/bg5.webp', bg6:'assets/bg6.webp',
+  tile_upgrade:'assets/art/menu_buttons/tile_upgrade.webp',  bg1:'assets/art/floors/floor_c11.webp', bg2:'assets/art/floors/floor_c12.webp', bg3:'assets/art/floors/floor_c13.webp', bg4:'assets/art/floors/floor_c14.webp', bg5:'assets/art/floors/floor_c15.webp', bg6:'assets/bg6.webp',
   fx_frost:'assets/fx_frost.webp', fx_donut:'assets/fx_donut.webp',   // VFX รูปจริงที่ผ่านการตรวจ alpha แล้ว
   fx_ult_vortex:'assets/fx_ult_vortex.webp',   // VFX อัลติ (bomb/blackhole)
   proj_rocket:'assets/proj_rocket.webp', proj_fork:'assets/proj_fork.webp', proj_boomer:'assets/proj_boomer.webp',   // กระสุนรูปจริง (คีย์เขียว)
@@ -1230,7 +1230,7 @@ const ASSET_IMAGES = {
   proj_popcorn:'assets/generated/proj_popcorn.webp', bubble:'assets/generated/proj_bubble.webp',
   proj_enemy:'assets/generated/proj_enemy.webp', proj_foe:'assets/generated/proj_foe.webp', proj_mine:'assets/generated/proj_mine.webp',
   // static VFX sprite จริง — ขยาย/หมุน/เฟดด้วย tween แทนการวาด vector ทุกครั้ง
-  vfx_ring:'assets/generated/vfx_hit_ring.webp', vfx_poof:'assets/generated/vfx_spawn_poof.webp',
+  vfx_ring:'assets/generated/vfx_hit_ring.webp', vfx_poof:'assets/art/floors/fx_puff_neutral.webp',
   vfx_glow:'assets/generated/vfx_cast_glow.webp', vfx_line:'assets/generated/vfx_speed_line.webp',
   vfx_chain_bolt:'assets/generated/vfx_chain_bolt.webp', vfx_telegraph:'assets/generated/vfx_telegraph.webp',
   vfx_magic_circle:'assets/generated/vfx_magic_circle.webp',   // วงเวทกระจกสมมาตร (โซน/สนาม)
