@@ -45,7 +45,7 @@
 | E2 | Mochi Miners เลิก (อัปไม่ได้ตั้งแต่ Depths หาย · ซ้ำ Expedition) · จ่ายด้ายค้าง + เลเวลเดิม = คุกกี้ Expedition +10%/เลเวล ถาวร | `MINERS_ON=false` · `_miners8254` · `exp.mb` |
 | E3 | Daily chest ของ Expedition เลิก (ของรายวัน 6 → 4 จุด · Daily Quest "Defeat 30 Expedition foes" ยังอยู่) | `EXP_DAILY_ON=false` |
 | E4 | Play Stats / Combat Meter ในตั้งค่า → เห็นเฉพาะ GM | `DEV_STATS_ON=false` |
-| E5 | แท็บ Ranking ใน Rewards ซ่อน (ยังไม่มีเซิร์ฟเวอร์ตรวจคะแนน) | `RANKING_ON=false` |
+| E5 | แท็บ Ranking ใน Rewards ซ่อน (ยังไม่มีเซิร์ฟเวอร์ตรวจคะแนน) · v8.3.192 หยุดส่งคะแนน | `RANKING_ON=false` |
 | S1 | กล่อง Gear Silver/Gold จ่ายด้วย 🍬 Sugar (ราคาตามระดับไอเทม: Silver ×1.4 · Gold ×4 ของ Sugar Chest) | `chestSugarCost` |
 | S4 | Chapter 1 ไม่มี Run trait / วงล้อ Mimic (เริ่ม Ch2) | `CH1_CALM_UNTIL=5` |
 

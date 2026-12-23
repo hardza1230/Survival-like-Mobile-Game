@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.192',date:'2026-12-23',title:'Rankings fully off',items:['Hidden Rankings no longer send scores in the background']},
   {v:'8.3.191',date:'2026-12-23',title:'Delete Account',items:['You can now delete your account and data in Settings']},
   {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
   {v:'8.3.189',date:'2026-12-23',title:'Golem bake panel opens by itself',items:['Grandma’s Golem: the bake panel opens by itself when you have 3 golem parts, no more walking to the oven','Later keeps your golem parts for the next stage']},

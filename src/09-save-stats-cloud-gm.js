@@ -635,7 +635,8 @@ const Board={ _at:0, _cache:{},
   setName(n){ const v=this.validName(n); if(!v)return false; Save.data.boardName=v; Save.save(); this._at=0; this.submit(true); return true; },
   scores(d){ const o={}; for(const c of BOARD_CATS)o[c.col]=Math.max(0,Math.floor(c.get(d||{})||0)); return o; },
   online(){ return !!(typeof Cloud!=='undefined'&&Cloud.ready&&Cloud.sb&&Cloud.user); },
-  async submit(force){ if(!this.online()||!Save.data||Save.data.gmUsed||(typeof GM!=='undefined'&&GM.testing()))return false; const now=Date.now(); if(!force&&now-this._at<120000)return false; this._at=now;
+  async submit(force){ if(typeof RANKING_ON!=='undefined'&&!RANKING_ON)return false;   /* v8.3.192 ซ่อน Rankings = ไม่ส่งชื่อ/คะแนนขึ้นคลาวด์ (ตารางยังไม่ได้สร้าง) */
+    if(!this.online()||!Save.data||Save.data.gmUsed||(typeof GM!=='undefined'&&GM.testing()))return false; const now=Date.now(); if(!force&&now-this._at<120000)return false; this._at=now;
     try{ const row=Object.assign({user_id:Cloud.user.id,name:this.name(),hero:Save.data.character||'momo',updated_at:new Date().toISOString()},this.scores(Save.data)); const {error}=await Cloud.sb.from('leaderboard').upsert(row); if(error){ this._err=error.message; return false; } this._err=null; return true; }catch(e){ this._err=String(e&&e.message||e); return false; } },
   async top(cat,limit=50){ if(!this.online())return null; const c=BOARD_CATS.find(x=>x.id===cat)||BOARD_CATS[0];
     try{ const {data,error}=await Cloud.sb.from('leaderboard').select('user_id,name,hero,'+c.col).order(c.col,{ascending:false}).limit(limit); if(error){ this._err=error.message; return null; }

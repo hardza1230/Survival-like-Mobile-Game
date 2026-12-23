@@ -9,3 +9,5 @@ assert.ok(Board.setName('Heart'));assert.strictEqual(Board.name(),'Heart');asser
 const sql=fs.readFileSync(__dirname+'/../docs/sql/leaderboard.sql','utf8');for(const c of ctx.BOARD_CATS)assert.ok(sql.includes(c.col),c.col);assert.ok(sql.includes('auth.uid() = user_id'));
 assert.ok(src.includes("['ranking','👑 Ranks',false]")&&src.includes("s==='ranking')this.buildRanking()"));
 console.log('Leaderboard: 8 categories scored from save, name default/validation/profanity, offline guard, SQL columns + owner-only write RLS passed');
+// v8.3.192 hidden Rankings = nothing is sent to the cloud
+(async()=>{for(const [on,n] of [[false,0],[true,1]]){let sent=0;const c={Math,Object,String,Date,RANKING_ON:on,Save:{data:{sugar:5},save(){}},Cloud:{ready:true,user:{id:'u'},sb:{from:()=>({upsert:async()=>{sent++;return{};}})}}};vm.createContext(c);vm.runInContext(src.slice(a,b)+';this.Board=Board;',c);assert.strictEqual(await c.Board.submit(true),on);assert.strictEqual(sent,n);}console.log('v8.3.192 hidden Rankings send nothing passed');})().catch(e=>{console.error(e);process.exit(1);});
