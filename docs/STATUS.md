@@ -26,7 +26,7 @@
 ## รออาร์ต/เสียง (ยังไม่ส่ง)
 - **เสียง A41 Rift เสริม 3 แบบ** (`docs/audio_orders/A41_SIDE_RIFTS.md`) · 🟢 ผูกแล้ว v8.3.176 · รอเจ้าของฟังบนมือถือ
 - **หน้า Event ใหม่ + หน้าย่อย Rift 6 หน้า** v8.3.177 · รอ QA มือถือ · ตรวจ: ตัวหนังสืออ่านออก · แตะหีบเคลมและดูรางวัล · ซื้อของใน Cookie Shop · เข้า Rift / Hunts / Seed / Enchant / Jewels / Mouth ได้ครบ
-- **Delete Account** v8.3.191 · 🟡 ต้องติดตั้ง `docs/sql/delete_my_account.sql` ใน Supabase ก่อนปล่อย · ภาพหน้าจอเก่าในรายงาน (`kind=delete_shot`) เจ้าของลบไฟล์เองใน Storage
+- **Delete Account** v8.3.191 · 🟢 ติดตั้ง `docs/sql/delete_my_account.sql` ใน Supabase แล้ว 23 ธ.ค. · รอเจ้าของลองบนมือถือ · ภาพหน้าจอเก่าในรายงาน (`kind=delete_shot`) เจ้าของลบไฟล์เองใน Storage
 - **เสียง Ruby A42** 3 ประโยค (`docs/audio_orders/A42_RUBY_POT_MOUTH.md`) · 🟢 ผูกแล้ว v8.3.190 · รอเจ้าของฟังบนมือถือ
 - **แผงอบ Golem ขึ้นเอง** v8.3.189 · ตรวจ: ชิ้นส่วนครบ 3 แล้วขึ้น 1 ครั้งต่อด่าน · Later แล้วชิ้นส่วนยังอยู่ด่านหน้า
 - **ทางเลือกเป็น popup** v8.3.188 · ตรวจ: Golem Bake now / Keep gathering + เครื่องเทศ · Vault Altar / Trial ขึ้นเอง · Harvest เลือกฤดูถัดไป
