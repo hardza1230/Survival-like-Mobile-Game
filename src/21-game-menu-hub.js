@@ -1946,7 +1946,7 @@
     if(tone)g.fillStyle(t.edge,.85).fillRoundedRect(x+7,y+h*.25,3,h*.5,1.5);
     this.menu.add(g);return g;
   }
-  hubMotionAllowed(){return !(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+  hubMotionAllowed(){if(typeof window==='undefined'||!window.matchMedia)return true;let q=this._rmQ;if(!q||this._rmF!==window.matchMedia){this._rmF=window.matchMedia;q=this._rmQ=window.matchMedia('(prefers-reduced-motion: reduce)');}return !q.matches;}   /* v8.3.199 เก็บ MediaQueryList ไว้ใช้ซ้ำ (ค่า matches อัปเดตเอง) · เดิมสร้างใหม่ทุกเฟรมต่อมอนทุกตัว */
   hubTween(config){if(!this.hubMotionAllowed())return null;const t=this.tweens.add(config);if(t)(this._hubTweens||(this._hubTweens=[])).push(t);return t;}
   stopHubMotion(){this._lobbyVoice=null;for(const t of this._hubTweens||[])t.remove();this._hubTweens=[];for(const e of this._hubEvents||[])e.remove(false);this._hubEvents=[];for(const n of this._hubMotes||[])if(n.active)n.destroy();this._hubMotes=[];}
   startHubAmbience(logoY){

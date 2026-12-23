@@ -180,13 +180,14 @@
       s._own=o;o._trail=s;const w=Math.max(16,XP_ORB_PX[o._tier||1]*.55);s.setVisible(true).setTint(XP_TIER_COL[o._tier||1]).setDisplaySize(w,w*2);}
     const L=s.displayHeight*.45;s.setRotation(ang+Math.PI/2).setPosition(o.x-Math.cos(ang)*L,o.y-Math.sin(ang)*L);}
   xpTrailOff(o){if(o)o._th=null;const s=o&&o._trail;if(s){s._own=null;if(s.scene)s.setVisible(false);o._trail=null;}}
+  orbCull(o,off){ o._cull=off; o.setVisible(!off); if(o.anims?.currentAnim)o.anims[off?'pause':'resume'](); const s=o._sh; if(s?.scene){ if(off){ o._shWas=s.visible||o._shWas; s.setVisible(false); } else if(o._shWas){ o._shWas=false; s.setVisible(true).setPosition(o.x,o.y+(o._shDy||0)); } } if(off&&o._trail)this.xpTrailOff(o); }
   dropOrb(x,y,value){ value=value||1;
     const budget=this.usesStoryBudget?.()?this._storyBudget:null;
     /* v7.9.8 เจ้าของ: EXP ห้ามหาย — เม็ดบนพื้นเยอะ (≥300) รวมเข้าเม็ดที่ใกล้สุด · pool เต็มทุกโหมดให้ EXP ทันที */
     if((this.orbs.countActive?.(true)||0)>=300){let best=null,bd=90*90;this.orbs.children.iterate(q=>{if(!q||!q.active||q._storyBudget!==budget)return;const dx=q.x-x,dy=q.y-y,d2=dx*dx+dy*dy;if(d2<bd){bd=d2;best=q;}});
       if(best){if(budget)budget.issued+=value;best.value=(best.value||1)+value;this.orbSkin(best,best.value);if(best._xp&&this.xpFxOk())this.heroFx('vfx_xp_merge',best.x,best.y,XP_ORB_PX[best._tier]*1.3,{depth:80001});return;}}
     let o=this.orbs.getFirstDead(false);
-    if(!o) o=this.orbs.create(x,y,'candy'); else { o.setActive(true).setVisible(true); o.setPosition(x,y); }
+    if(!o) o=this.orbs.create(x,y,'candy'); else { if(o._cull)this.orbCull(o,false); o.setActive(true).setVisible(true); o.setPosition(x,y); }
     if(!o){if(budget){budget.issued+=value;budget.paid+=value;}this.gainXp(value);return;}   // v7.9.8 pool เต็ม = ได้ EXP ทันทีทุกโหมด (เดิมเฉพาะ Story)
     if(budget)budget.issued+=value;
     o._storyBudget=budget; o.value=value; o._vac=false; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);

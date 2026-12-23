@@ -65,6 +65,13 @@ function fpsCapStep(t,rate){ this.now=t; const e=Math.max(0,t-this.lastTime); th
   if(this._capNext==null||this._capNext<t-rate)this._capNext=t;
   if(t<this._capNext-1)return false;
   this._capNext+=rate; let d=t-(this._capLast??(t-rate)); this._capLast=t; if(this.smoothStep)d=this.smoothDelta(d); this.delta=d; this.framesThisSecond++; this.callback(t,d); return true; }
+/* v8.3.199 สั่งค่าข้อความซ้ำค่าเดิม = ไม่ต้องวาดใหม่ · Phaser วาด canvas + ส่งภาพขึ้น GPU ใหม่ทุกครั้งที่เรียก setColor/setWordWrapWidth/… แม้ค่าเดิม (HUD เรียกทุกเฟรม) */
+function textStyleSkipSame(P){ if(!P||P._mmSkip)return; P._mmSkip=true;
+  const w=(fn,same)=>{ const o=P[fn]; if(typeof o==='function')P[fn]=function(...a){ return this.parent&&same(this,a)?this.parent:o.apply(this,a); }; };
+  w('setColor',(s,a)=>typeof a[0]==='string'&&s.color===a[0]); w('setFill',(s,a)=>typeof a[0]==='string'&&s.color===a[0]);
+  w('setBackgroundColor',(s,a)=>s.backgroundColor===a[0]); w('setResolution',(s,a)=>s.resolution===a[0]); w('setAlign',(s,a)=>s.align===(a[0]===undefined?'left':a[0]));
+  w('setMaxLines',(s,a)=>s.maxLines===(a[0]||0)); w('setWordWrapWidth',(s,a)=>s.wordWrapWidth===a[0]&&!!s.wordWrapUseAdvanced===!!a[1]); }
+textStyleSkipSame(Phaser.GameObjects?.TextStyle?.prototype);
 if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,

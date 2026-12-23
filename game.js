@@ -15316,7 +15316,7 @@ class Game extends Phaser.Scene {
     if(tone)g.fillStyle(t.edge,.85).fillRoundedRect(x+7,y+h*.25,3,h*.5,1.5);
     this.menu.add(g);return g;
   }
-  hubMotionAllowed(){return !(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+  hubMotionAllowed(){if(typeof window==='undefined'||!window.matchMedia)return true;let q=this._rmQ;if(!q||this._rmF!==window.matchMedia){this._rmF=window.matchMedia;q=this._rmQ=window.matchMedia('(prefers-reduced-motion: reduce)');}return !q.matches;}   /* v8.3.199 เก็บ MediaQueryList ไว้ใช้ซ้ำ (ค่า matches อัปเดตเอง) · เดิมสร้างใหม่ทุกเฟรมต่อมอนทุกตัว */
   hubTween(config){if(!this.hubMotionAllowed())return null;const t=this.tweens.add(config);if(t)(this._hubTweens||(this._hubTweens=[])).push(t);return t;}
   stopHubMotion(){this._lobbyVoice=null;for(const t of this._hubTweens||[])t.remove();this._hubTweens=[];for(const e of this._hubEvents||[])e.remove(false);this._hubEvents=[];for(const n of this._hubMotes||[])if(n.active)n.destroy();this._hubMotes=[];}
   startHubAmbience(logoY){
@@ -28630,13 +28630,14 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       s._own=o;o._trail=s;const w=Math.max(16,XP_ORB_PX[o._tier||1]*.55);s.setVisible(true).setTint(XP_TIER_COL[o._tier||1]).setDisplaySize(w,w*2);}
     const L=s.displayHeight*.45;s.setRotation(ang+Math.PI/2).setPosition(o.x-Math.cos(ang)*L,o.y-Math.sin(ang)*L);}
   xpTrailOff(o){if(o)o._th=null;const s=o&&o._trail;if(s){s._own=null;if(s.scene)s.setVisible(false);o._trail=null;}}
+  orbCull(o,off){ o._cull=off; o.setVisible(!off); if(o.anims?.currentAnim)o.anims[off?'pause':'resume'](); const s=o._sh; if(s?.scene){ if(off){ o._shWas=s.visible||o._shWas; s.setVisible(false); } else if(o._shWas){ o._shWas=false; s.setVisible(true).setPosition(o.x,o.y+(o._shDy||0)); } } if(off&&o._trail)this.xpTrailOff(o); }
   dropOrb(x,y,value){ value=value||1;
     const budget=this.usesStoryBudget?.()?this._storyBudget:null;
     /* v7.9.8 เจ้าของ: EXP ห้ามหาย — เม็ดบนพื้นเยอะ (≥300) รวมเข้าเม็ดที่ใกล้สุด · pool เต็มทุกโหมดให้ EXP ทันที */
     if((this.orbs.countActive?.(true)||0)>=300){let best=null,bd=90*90;this.orbs.children.iterate(q=>{if(!q||!q.active||q._storyBudget!==budget)return;const dx=q.x-x,dy=q.y-y,d2=dx*dx+dy*dy;if(d2<bd){bd=d2;best=q;}});
       if(best){if(budget)budget.issued+=value;best.value=(best.value||1)+value;this.orbSkin(best,best.value);if(best._xp&&this.xpFxOk())this.heroFx('vfx_xp_merge',best.x,best.y,XP_ORB_PX[best._tier]*1.3,{depth:80001});return;}}
     let o=this.orbs.getFirstDead(false);
-    if(!o) o=this.orbs.create(x,y,'candy'); else { o.setActive(true).setVisible(true); o.setPosition(x,y); }
+    if(!o) o=this.orbs.create(x,y,'candy'); else { if(o._cull)this.orbCull(o,false); o.setActive(true).setVisible(true); o.setPosition(x,y); }
     if(!o){if(budget){budget.issued+=value;budget.paid+=value;}this.gainXp(value);return;}   // v7.9.8 pool เต็ม = ได้ EXP ทันทีทุกโหมด (เดิมเฉพาะ Story)
     if(budget)budget.issued+=value;
     o._storyBudget=budget; o.value=value; o._vac=false; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);
@@ -31246,7 +31247,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     // orb vacuum + ออร์บAlive (หมุนช้า + เต้นวิบวับ)
     if(this._xpTr)for(const s of this._xpTr)if(s._own&&!s._own.active)this.xpTrailOff(s._own);
     if(this._xpTrG?.active)this._xpTrG.clear();   /* v8.1.156 หางเม็ด EXP โค้ด: ล้างทุกเฟรม แล้ว xpTrail วาดใหม่ */
+    const orbV=this.cameras?.main?.worldView;   /* v8.3.199 เม็ด EXP + เงาที่อยู่นอกจอ (ท้ายด่าน ~800 ชิ้น) ไม่ต้องวาดและไม่เล่นอนิเมชัน · ระยะดูด/ค่า EXP เท่าเดิม */
     this.orbs.children.iterate(o=>{ if(!o||!o.active){if(o&&o._sh&&o._sh.visible)o._sh.setVisible(false);return;}
+      if(orbV&&orbV.width&&!o._hop){ const off=o.x<orbV.x-70||o.x>orbV.right+70||o.y<orbV.y-70||o.y>orbV.bottom+70; if(off===o.visible||off!==!!o._cull)this.orbCull(o,off); if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=this.player.pickup){o._mT=0;return;} }
       if(o._xp){o.rotation=0;o.setScale((o._sc||1)*(1+Math.sin(this.elapsed*4+o.x*0.05)*0.05));}   // v7.9.26 หยดไม่หมุน · เต้นเบา ๆ
       else{ o.rotation+=dt*2.2; const bob=1+Math.sin(this.elapsed*5+o.x*0.05)*0.12; o.setScale((o._sc||1)*bob); }
       if(o._hop){ const H=o._hop; if(o._vac){ o._hop=null; } else { H.t+=dt/.3; const k=Math.min(1,H.t),bx=H.x0+(H.x1-H.x0)*k,by=H.y0+(H.y1-H.y0)*k; o.setPosition(bx,by-Math.sin(Math.PI*k)*22); if(o._sh)o._sh.setPosition(bx,by+(o._shDy||0)); if(k>=1)o._hop=null; else return; } }
@@ -31370,6 +31373,13 @@ function fpsCapStep(t,rate){ this.now=t; const e=Math.max(0,t-this.lastTime); th
   if(this._capNext==null||this._capNext<t-rate)this._capNext=t;
   if(t<this._capNext-1)return false;
   this._capNext+=rate; let d=t-(this._capLast??(t-rate)); this._capLast=t; if(this.smoothStep)d=this.smoothDelta(d); this.delta=d; this.framesThisSecond++; this.callback(t,d); return true; }
+/* v8.3.199 สั่งค่าข้อความซ้ำค่าเดิม = ไม่ต้องวาดใหม่ · Phaser วาด canvas + ส่งภาพขึ้น GPU ใหม่ทุกครั้งที่เรียก setColor/setWordWrapWidth/… แม้ค่าเดิม (HUD เรียกทุกเฟรม) */
+function textStyleSkipSame(P){ if(!P||P._mmSkip)return; P._mmSkip=true;
+  const w=(fn,same)=>{ const o=P[fn]; if(typeof o==='function')P[fn]=function(...a){ return this.parent&&same(this,a)?this.parent:o.apply(this,a); }; };
+  w('setColor',(s,a)=>typeof a[0]==='string'&&s.color===a[0]); w('setFill',(s,a)=>typeof a[0]==='string'&&s.color===a[0]);
+  w('setBackgroundColor',(s,a)=>s.backgroundColor===a[0]); w('setResolution',(s,a)=>s.resolution===a[0]); w('setAlign',(s,a)=>s.align===(a[0]===undefined?'left':a[0]));
+  w('setMaxLines',(s,a)=>s.maxLines===(a[0]||0)); w('setWordWrapWidth',(s,a)=>s.wordWrapWidth===a[0]&&!!s.wordWrapUseAdvanced===!!a[1]); }
+textStyleSkipSame(Phaser.GameObjects?.TextStyle?.prototype);
 if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,

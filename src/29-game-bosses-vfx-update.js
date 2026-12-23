@@ -1440,7 +1440,9 @@
     // orb vacuum + ออร์บAlive (หมุนช้า + เต้นวิบวับ)
     if(this._xpTr)for(const s of this._xpTr)if(s._own&&!s._own.active)this.xpTrailOff(s._own);
     if(this._xpTrG?.active)this._xpTrG.clear();   /* v8.1.156 หางเม็ด EXP โค้ด: ล้างทุกเฟรม แล้ว xpTrail วาดใหม่ */
+    const orbV=this.cameras?.main?.worldView;   /* v8.3.199 เม็ด EXP + เงาที่อยู่นอกจอ (ท้ายด่าน ~800 ชิ้น) ไม่ต้องวาดและไม่เล่นอนิเมชัน · ระยะดูด/ค่า EXP เท่าเดิม */
     this.orbs.children.iterate(o=>{ if(!o||!o.active){if(o&&o._sh&&o._sh.visible)o._sh.setVisible(false);return;}
+      if(orbV&&orbV.width&&!o._hop){ const off=o.x<orbV.x-70||o.x>orbV.right+70||o.y<orbV.y-70||o.y>orbV.bottom+70; if(off===o.visible||off!==!!o._cull)this.orbCull(o,off); if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=this.player.pickup){o._mT=0;return;} }
       if(o._xp){o.rotation=0;o.setScale((o._sc||1)*(1+Math.sin(this.elapsed*4+o.x*0.05)*0.05));}   // v7.9.26 หยดไม่หมุน · เต้นเบา ๆ
       else{ o.rotation+=dt*2.2; const bob=1+Math.sin(this.elapsed*5+o.x*0.05)*0.12; o.setScale((o._sc||1)*bob); }
       if(o._hop){ const H=o._hop; if(o._vac){ o._hop=null; } else { H.t+=dt/.3; const k=Math.min(1,H.t),bx=H.x0+(H.x1-H.x0)*k,by=H.y0+(H.y1-H.y0)*k; o.setPosition(bx,by-Math.sin(Math.PI*k)*22); if(o._sh)o._sh.setPosition(bx,by+(o._shDy||0)); if(k>=1)o._hop=null; else return; } }
