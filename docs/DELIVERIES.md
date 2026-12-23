@@ -1,6 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.195 — Smoother runs from stage to stage
+# Latest delivery: v8.3.196 — Better hero attacks
+
+Owner: hero attack animations feel odd, and a Chocolate sheet is still badly cut. Owner choices: short shot pose while running, flash together with the shot, release.
+
+- **Cut art:** the old slicer cut at a fixed cell width, so gloves, bursts, boots and hair ended up in the neighbour frame. `scripts/pack-hero-cuts196.py` puts each piece back (11 sheets: Chocolate basic punch + Chef, Momo attack + dash, Taro + Star, Sesame, Yuzu, Mint attack + gale + Snow run). Nothing redrawn; originals in `assets/incoming/hero_cuts196/`.
+- **Feet:** enlarged poses sank 5–12 px on every attack. `BP_FOOT` (made by `scripts/measure-hero-foot.py`) keeps every pose on the running foot line; the hit circle does not move.
+- **Size:** Taro and Sesame no longer shrink ~20% in the middle of a cast; Mint gale matches her run size.
+- **Facing:** standing heroes turn to their target; Chocolate keeps facing the target during a punch while running.
+- **Chocolate:** sheets hold two punches; one is drawn per hit now, alternating hands.
+- **Owner choices:** `HERO_SHOT` starts the pose on the flash frame; while running a 0.18 s shot pose, at most once per 0.6 s (Momo, Mint, Taro, Sesame, Yuzu).
+- Damage, range and attack speed unchanged. Test: `tests/hero-attack-83196.test.cjs`.
+
+# Previous delivery: v8.3.195 — Smoother runs from stage to stage
 
 Owner phone test of 8.3.192 (OPPO A94). Three bugs and the Taro Sentry nerf.
 
@@ -9,12 +21,3 @@ Owner phone test of 8.3.192 (OPPO A94). Three bugs and the Taro Sentry nerf.
 - **Reload to the title after 4–5 stages (`gfx_lost` 23 Dec):** every stage used 485–560 MB of textures against a 340 MB budget. On small-budget devices (all Android) `installTexHalf` (src/05) sends big effect/monster sheets to the GPU at half resolution; frame sizes, on-screen sizes and hitboxes do not change. Heroes, bosses, floors and menus stay full. Headless with an Android user agent: play 280–303 MB, highest 332 MB on the result screen, flat over 4 chained stages.
 - **Taro Sentry Build −30% damage (owner picked):** sentry Ball Lightning damage .30 → .21 of basic power (`taroSwarmProfile`), so zaps, Fade Burst and Tesla Link all drop together. Storm Beacon and the other builds are unchanged. In the owner's C2-4 run the build did 5,384 DPS to the boss; the estimate after the change is about 3,880.
 - Test: `tests/support-slow-tex-83195.test.cjs`.
-
-# Previous delivery: v8.3.194 — No more endless invulnerability
-
-- Bug (owner, phone): Yuzu stood on the C1-5 boss and never died. Not Yuzu and not the boss: three Combat Situation hazards (Spore Bloom, thorn wall, Shrinking Arena) passed the map position as the invulnerability seconds, so one hit at x=1500 gave 1,200 s. It also carried into the next stage (owner run: C1-5 boss 244 s and all of C2-1 without a hit). In the code since v8.3.23.
-- Reproduced in the real game: one spore hit gave 720 s before, 0.4 s now.
-- Fix: the three hazards send .5 s; `hurtPlayer` uses the normal .5 s for anything outside 0–1 s; every stage starts with no leftover invulnerability.
-- Same mistake with angles in boss lane/arena attacks (0–2.5 s, or none and repeated hits): now the normal .5 s.
-- Placeholder boss / miniboss / Elite art (only when the real art did not load) uses its own hitbox; it was shifted off the body.
-- Balance note: runs that felt easy because of this bug will now be harder. Test: `stuck-iframe-83194`.

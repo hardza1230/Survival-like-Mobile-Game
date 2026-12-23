@@ -24,4 +24,14 @@ assert.deepEqual(seen(1,3),[1,2,3]);assert.deepEqual(seen(5,3),[5,6,7]);assert.e
 // 4. packed files exist, originals kept
 for(const f of fs.readdirSync('assets/incoming/hero_cuts196'))assert(fs.statSync('assets/incoming/hero_cuts196/'+f).size>1000);
 assert.equal(fs.readdirSync('assets/incoming/hero_cuts196').length,11);
+// 5. owner choice: the flash frame shows with the shot, and a short shot pose while running
+const SHOT={momo:[4,0],mint:[2,0],taro:[3,0],sesame:[3,0],yuzu:[3,0]};assert(src.includes('const HERO_SHOT='+JSON.stringify(SHOT).replace(/"/g,'')+',RUN_SHOT_T=.18,RUN_SHOT_GAP=.6;'));
+Object.assign(ctx,{HERO_SHOT:SHOT,RUN_SHOT_T:.18,RUN_SHOT_GAP:.6});
+const M=vm.runInContext('(class{'+['shotFrame','startRunShot','tickRunShot','faceAim'].map(method).join('\n')+'\n})',ctx);
+for(const h of Object.keys(SHOT)){const q=new M();q.character=h;const k='char_'+h+'_attack',[f,lead]=SHOT[h];assert.equal(q.shotFrame(k,lead,.34,8),f,h);const all=[...Array(41)].map((_,i)=>q.shotFrame(k,lead+i/40*(.34-lead),.34,8));assert(all.every((v,i)=>!i||v>=all[i-1])&&all.at(-1)===7,h);assert.equal(q.shotFrame('char_mint_gale',0,.5,8),null);}
+{const q=new M(),show=[];Object.assign(q,{character:'momo',dashTime:0,_poseHold:0,textures:{exists:()=>true},nearestEnemy:()=>({x:-80,y:0}),player:{x:0,y:0,texture:{key:'char_momo_run'},setTexture(k){this.texture.key=k;},setFrame(){},setFlipX(v){this.flip=v;}}});
+ for(let i=0;i<120;i++){if(i%6===0)q.startRunShot('char_momo_attack');const on=q.tickRunShot(1/60,true);if(q._runShot?.done)q._runShot=null;show.push(on);}
+ const starts=show.filter((v,i)=>v&&!show[i-1]).length,len=show.filter(Boolean).length/starts;assert(starts===4&&len<=11,'at most one short pose per .6 s: '+starts+'/'+len);assert.equal(q.player.flip,true);
+ q._runShotCd=0;q.startRunShot('char_momo_attack');q._poseHold=.2;assert.equal(q.tickRunShot(1/60,true),false,'hurt wins');
+ const c=new M();c.character='cocoa';c.startRunShot('char_cocoa_attack');assert.equal(c._runShot,undefined);}
 console.log('hero-attack-83196 PASS');

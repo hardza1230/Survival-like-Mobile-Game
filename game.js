@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.195';
+const GAME_VERSION = '8.3.196';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.196',date:'2026-12-23',title:'Better hero attacks',items:['Chocolate, Momo, Taro, Sesame and Mint attack pictures are no longer cut off','Heroes stay on the ground and keep their size when they attack','Heroes face their target, and show a short attack pose while running']},
   {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game','Taro Sentry Build: Ball Lightning deals 30% less damage']},
   {v:'8.3.194',date:'2026-12-23',title:'No more endless invulnerability',items:['Fixed: some wave hazards could make you invulnerable for minutes','Boss lane attacks now give the normal short protection after a hit']},
   {v:'8.3.193',date:'2026-12-23',title:'Google sign-in returns to the game',items:['Google sign-in no longer gets stuck loading','Clear message when sign-in does not finish']},
@@ -4164,6 +4165,8 @@ const ASSET_SHEETS = {
 /* v8.2.7 เจ้าของ: Cocoa ตัวเล็กลงตอนโจมตี → วัดขนาดตัวทุกชีตเทียบท่าวิ่ง แล้วปรับตัวคูณให้เท่ากัน (ต่อยปกติ 1.14→1.45 · motion823 เดิมไม่มีตัวคูณ) */
 /* v8.2.13 ใบ 84: สกินบางชุดสัดส่วนท่าต่างจากชุดปกติ → ตัวคูณรายสกิน (key__tag) มาก่อนตัวคูณชุดปกติ */
 const BP_POSE_SCALE_SKIN={char_mint_attack__snow:1.03,char_mint_gale__snow:1.11,char_mint_lance_charged__snow:1.01,char_yuzu_combo_motion823__summer:1.13,char_cocoa_phantom__chef:.89,char_taro_attack__star:1.18,char_sesame_attack__moon:1};
+/* v8.3.196 เจ้าของ: ชีตโจมตีพื้นฐาน [เฟรมที่แสงปากกระบอกขึ้น, วินาทีที่กระสุนออกหลังกดท่า] · ท่าสั้นตอนวิ่ง .18 วิ ไม่เกิน 1 ครั้งต่อ .6 วิ */
+const HERO_SHOT={momo:[4,0],mint:[2,0],taro:[3,0],sesame:[3,0],yuzu:[3,0]},RUN_SHOT_T=.18,RUN_SHOT_GAP=.6;
 /* v8.3.196 จุดเท้าของแต่ละชีตท่า (px ในเฟรม) ให้ยืนเส้นเดียวกับท่าวิ่ง · สร้างด้วย scripts/measure-hero-foot.py */
 const BP_FOOT={char_cocoa:6,char_cocoa_attack:13,char_cocoa_attack__chef:8,char_cocoa_dash_jab:12,char_cocoa_dash_jab__chef:8,char_cocoa_dash_leap:12,char_cocoa_dash_leap__chef:8,char_cocoa_fire_fin:14,char_cocoa_fire_fin__chef:9,char_cocoa_fire_jab:12,char_cocoa_fire_jab__chef:8,char_cocoa_hurt:3,char_cocoa_hurt__chef:-2,char_cocoa_phantom:9,char_cocoa_phantom__chef:-13,char_cocoa_rocket:15,char_cocoa_rocket__chef:10,char_cocoa_rocket_motion823:13,char_cocoa_rocket_motion823__chef:8,char_cocoa_titan_charge:8,char_cocoa_titan_colossus:11,char_cocoa_titan_colossus__chef:8,char_cocoa_titan_hop:11,char_cocoa_titan_hop__chef:7,char_cocoa_titan_motion823:16,char_cocoa_titan_motion823__chef:11,char_cocoa_titan_run_motion823__chef:-6,char_cocoa_titan_slam:13,char_cocoa_titan_slam__chef:8,char_cocoa_titan_walk:2,char_cocoa_titan_walk__chef:-4,char_cocoa_victory:11,char_cocoa_victory__chef:7,char_mint:3,char_mint__snow:9,char_mint_attack:-5,char_mint_attack__snow:7,char_mint_bloom_motion823:3,char_mint_bloom_motion823__snow:9,char_mint_gale:14,char_mint_gale__snow:11,char_mint_hurt__snow:6,char_mint_impaler_charge:3,char_mint_impaler_charge__snow:9,char_mint_impaler_move:3,char_mint_impaler_move__snow:8,char_mint_impaler_release:3,char_mint_impaler_release__snow:8,char_mint_impaler_run_motion823:2,char_mint_impaler_run_motion823__snow:8,char_mint_lance_charged:16,char_mint_lance_charged__snow:5,char_mint_victory__snow:6,char_momo:4,char_momo__sakura:2,char_momo_attack:10,char_momo_attack__sakura:9,char_momo_dash:9,char_momo_dash__sakura:8,char_momo_sniper_charge_motion823:11,char_momo_sniper_charge_motion823__sakura:8,char_momo_victory__sakura:-2,char_sesame__moon:-4,char_sesame_attack:10,char_sesame_attack__moon:-2,char_sesame_hurt:-4,char_sesame_hurt__moon:-6,char_sesame_meteor_motion823:-2,char_sesame_meteor_motion823__moon:-4,char_sesame_victory:-4,char_sesame_victory__moon:-6,char_taro_attack:11,char_taro_attack__star:8,char_taro_hurt:-4,char_taro_hurt__star:-4,char_taro_plasma_motion823:-2,char_taro_plasma_motion823__star:-2,char_taro_victory:-4,char_taro_victory__star:-4,char_yuzu_combo_motion823__summer:8,char_yuzu_hurt:-4,char_yuzu_hurt__summer:-3,char_yuzu_victory:-4,char_yuzu_victory__summer:-3};
 const BP_POSE_SCALE={char_mint_attack:.91,char_mint_gale:1.4,char_taro_attack:1.25,char_sesame_attack:1.22,char_momo_attack:1.2,char_momo_dash:1.18,char_momo_sniper_charge_motion823:1.23,char_sesame:1.12,char_cocoa_attack:1.45,char_cocoa_titan_slam:1.45,char_cocoa_titan_hop:1.38,char_cocoa_titan_charge:1.3,char_cocoa_titan_walk:1/.88,char_cocoa_titan_colossus:1.42,char_cocoa_fire_jab:1.4,char_cocoa_fire_fin:1.48,char_cocoa_rocket:1.52,char_cocoa_rocket_motion823:1.33,char_cocoa_titan_motion823:1.42,char_cocoa_dash_leap:1.4,char_cocoa_dash_jab:1.4,char_cocoa_phantom:1/.62,char_cocoa_hurt:1.15,char_cocoa_victory:1.38,char_mint_lance_charged:1/.66};
@@ -30670,7 +30673,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._hasFrames = this.textures.exists(key) && this.textures.get(key).frameTotal>1;
     if(this._hasFrames){ this.player.setFrame(CF.idle); this._blinkT=Phaser.Math.FloatBetween(2,4); this._poseHold=0; }
     const r=24, off=Math.max(0,(src-2*r)/2);
-    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;this._footY=0;this.player?.setOrigin?.(.5,.5);
+    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;this._footY=0;this._runShot=null;this._runShotCd=0;this._atkFaceT=0;this.player?.setOrigin?.(.5,.5);
     this.resetCharacterRenderer();
   }
   resetCharacterRenderer(){
@@ -30744,6 +30747,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     // Keep gait phase through casts, hits and Dash; Chocolate accelerates its cadence during Dash.
     this._charRunT=(this._charRunT||0)+(moving?dt*(this.character==='cocoa'&&this.dashTime>0?1.6:1):0);
     const gait=this.actorGaitStep?this.actorGaitStep(dt,moving):this._charRunT;
+    if(this.tickRunShot?.(dt,moving))return;
     // A suppressed Chocolate punch must not appear halfway through when movement stops.
     if(this.character==='cocoa'&&(moving||this.dashTime>0)){this._attackPoseTime=0;this._attackTextureKey=null;}
     if(this._attackPoseTime>0){
@@ -30751,7 +30755,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const attackKey=this._attackTextureKey||'char_'+this.character+'_attack';
       if(this.textures.exists(attackKey)&&!(moving||this.dashTime>0)){
         if(this.player.texture.key!==attackKey)this.player.setTexture(attackKey);
-        {const n=Math.max(1,(this.textures.get?.(attackKey)?.frameTotal||9)-1),progress=1-this._attackPoseTime/this._attackPoseDuration;this.player.setFrame(this.actorAttackFrame?this.actorAttackFrame(progress,n):Math.min(n-1,Math.floor(progress*n)));}
+        {const n=Math.max(1,(this.textures.get?.(attackKey)?.frameTotal||9)-1),progress=1-this._attackPoseTime/this._attackPoseDuration;const sf=this.shotFrame?.(attackKey,this._attackPoseDuration-this._attackPoseTime,this._attackPoseDuration,n);this.player.setFrame(sf!=null?sf:this.actorAttackFrame?this.actorAttackFrame(progress,n):Math.min(n-1,Math.floor(progress*n)));}
         if(this._attackPoseTime>0)return;
       }
     }
@@ -30827,12 +30831,18 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     }
     if(this.character==='cocoa')this._castRecoilT=0.18;
     this._poseHold=0;this._attackTextureKey=key;this._attackPoseDuration=(ms||400)/1000;this._attackPoseTime=this._attackPoseDuration;
-    if(moving||this.dashTime>0)return;
+    if(moving||this.dashTime>0){ if(moving&&!(this.dashTime>0))this.startRunShot?.(key); return; }
     if(!textureKey&&this.character!=='cocoa')this.faceAim?.(this._impalerCharge?.angle??this._berryCharge?.angle??this._snipe?.ang);
-    this.player.setTexture(key).setFrame(0);
+    this.player.setTexture(key).setFrame(this.shotFrame?.(key,0,this._attackPoseDuration,Math.max(1,(this.textures.get?.(key)?.frameTotal||9)-1))||0);
   }
   // v8.3.196 ระยะยกชีตท่าให้เท้าอยู่เส้นเดียวกับท่าวิ่ง (เดิมท่าที่ขยายภาพทำให้ตัวจมลง 5–12 px ทุกครั้งที่โจมตี)
   poseFootY(key){ if(typeof BP_FOOT==='undefined')return 0; const k=this._skinTag?key+'__'+this._skinTag:key; return (this._skinTag&&ASSET_SHEETS[k]?BP_FOOT[k]:BP_FOOT[key])||0; }
+  // v8.3.196 แสงขึ้นพร้อมกระสุน: เริ่มที่เฟรมยิง ค้างสั้น ๆ แล้วเล่นท่าเก็บ
+  shotFrame(key,t,dur,n){ const h=typeof HERO_SHOT!=='undefined'&&HERO_SHOT[this.character]; if(!h||key!=='char_'+this.character+'_attack')return null; const [f,lead]=h; if(t<lead)return f-1; const u=(t-lead)/Math.max(.05,dur-lead); return Math.min(n-1,u<.3?f:f+1+Math.floor((u-.3)/.7*(n-1-f))); }
+  startRunShot(key){ const h=typeof HERO_SHOT!=='undefined'&&HERO_SHOT[this.character]; if(!h||key!=='char_'+this.character+'_attack'||this._runShotCd>0||this._runShot||this._poseHold>0||this._bpPose||this._impalerCharge||this._berryCharge||this._snipe||this.hubMotionAllowed?.()===false)return; this._runShotCd=RUN_SHOT_GAP; this._runShot={key,t:-h[1]}; }
+  tickRunShot(dt,moving){ this._runShotCd=Math.max(0,(this._runShotCd||0)-dt); const q=this._runShot; if(!q||q.done)return false; q.t+=dt; if(!moving||this.dashTime>0||this._poseHold>0||q.t>=RUN_SHOT_T||!this.textures.exists(q.key)){ q.done=true; return false; } if(q.t<0)return false;
+    if(!q.on){ q.on=true; this._atkFaceT=RUN_SHOT_T-q.t+.02; this.faceAim(); }
+    if(this.player.texture.key!==q.key)this.player.setTexture(q.key); this.player.setFrame(HERO_SHOT[this.character][0]+(q.t>RUN_SHOT_T*.6?1:0)); return true; }
   // ฮีโร่ยืนยิง = หันหาเป้า (เดิมหันค้างทิศที่วิ่งล่าสุด จึงยิงข้างหลังตัวเอง)
   faceAim(angle){ let c=angle==null?null:Math.cos(angle); if(c===null){ const t=this.nearestEnemy?.(760); if(!t)return; c=Math.sign(t.x-this.player.x)*Math.min(1,Math.abs(t.x-this.player.x)/60); } if(Math.abs(c)>.1)this.player.setFlipX?.(c<0); }
   // อนิเมชันตัวละคร: สปริงเจลลี่ + หายใจ + หันหน้าตามทิศ + ควันฝุ่น + เงา Dash
@@ -30873,7 +30883,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       this.character==='mint'&&texture==='char_mint_gale'?1.26:
       ((texture!==runKey&&CHAR_ACTION_SCALE[this.character])||1));
     const base=(this._pBase||1)*actMul;
-    { const idleK='char_'+this.character; if(texture!==this._lastPoseTex){ const a=this._lastPoseTex; this._lastPoseTex=texture; const calm=k=>k===idleK||k===runKey||k===idleK+'_idle'; if(a&&!(calm(a)&&calm(texture))){ this._sqX=1.08; this._sqY=.92; } } }   /* v8.2.9 สลับท่า = บีบสั้น ๆ กลบรอยต่อ */
+    { const idleK='char_'+this.character; if(texture!==this._lastPoseTex){ const a=this._lastPoseTex; this._lastPoseTex=texture; const calm=k=>k===idleK||k===runKey||k===idleK+'_idle'; if(a&&!(calm(a)&&calm(texture))){ const q=[this._sqX,this._sqY]; this._sqX=1.08; this._sqY=.92; if(this._runShot)[this._sqX,this._sqY]=q; } } if(this._runShot?.done)this._runShot=null; }   /* v8.2.9 สลับท่า = บีบสั้น ๆ กลบรอยต่อ */
     const sqX=Phaser.Math.Clamp(this._sqX,0.85,1.15);   /* v8.2.9 เดิม ±6% → ยืด/บีบตอน Dash/โดนตี/ชาร์จเห็นได้ */
     const sqY=Phaser.Math.Clamp(this._sqY,0.85,1.15);
     p.setScale(base*sqX*(1-breathe), base*sqY*(1+breathe));
