@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.181';
+const GAME_VERSION = '8.3.182';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -160,6 +160,8 @@ const OATH_ON=true,OATH_UNLOCK=10,OATH_LV=15,OATH_CARDS=[{id:'glass',em:'🗡️
    ตัวคูณทั้งเส้น (ทุกเลเวล) · ตัวตีหมู่ยังได้เปรียบตอนเจอฝูง = เอกลักษณ์เดิม */
 const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.32};   // v8.3.164 เจ้าของ: Mint เวฟแรกตีไม่ตาย → .38→.55
 /* v8.3.173 เจ้าของ: ช่วงต้นด่าน 3 ตัวที่อ่อน (วัด C1-3 เวฟ 1–2) ตีแรงขึ้นที่ Lv1 แล้วลดเป็นเส้นตรงจนเท่าเดิมที่ Lv10 · Sesame .47→.32 (แรงกว่าเพื่อน ~5 เท่า) */
+/* v8.3.182 เจ้าของ (ชุด "อีกสักด่าน"): Golden Mochi = ไม่ได้เลเวล 30 วิ มอนทองโผล่ใกล้ตัว ฆ่าแล้วได้ EXP 1 เลเวล (≤3/ด่าน) · Unique โดน ≥10 ตัวใน 3 วิ = คืนคูลดาวน์ 25% (ครั้งเดียวต่อการกด) */
+const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
 const HERO_EARLY_DMG={mint:1.8,momo:1.5,taro:1.5},HERO_EARLY_LV=10;
 function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO_EARLY_DMG[ch])||1; return 1+(m-1)*Math.max(0,Math.min(1,(HERO_EARLY_LV-Math.max(1,lv||1))/(HERO_EARLY_LV-1))); }
 function heroBasicMul(ch,lv){ return ((typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1)*(lv?heroEarlyMul(ch,lv):1); }

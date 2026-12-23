@@ -22,6 +22,11 @@ for(const [w,h]of [[320,568],[360,640],[390,844],[430,932],[691,1536],[768,1024]
  click(s,'tab_stars');if(!quit)assert(objects.some(o=>o.text==='★ Finish with 70%+ HP'));click(s,'close_details');
  const ad=click(s,'ad');assert(s.adCallback);s.adCallback();assert.equal(s.doubled,1);s._summaryDoubled=true;s.showStageSummary(true);assert(!s._summaryBtns.some(z=>z.tag==='ad'));assert.equal(Save.saves,quit?0:1,'redraw cannot save rewards again');ad.fn();assert.equal(s.doubled,1,'stale rebuilt ad action ignored');click(s,'continue');assert(s.continued);
 }
+for(const [w,h]of [[320,568],[360,740],[768,1024],[844,390],[640,360]])for(const ad of [true,false]){   // v8.3.182 Next Stage + Lobby + ad share the footer
+ const{s}=setup(w,h);s.summaryNextStage=()=>1;if(!ad)s.sugarStage=0;let got;s.continueFromSummary=(f,n)=>{got=n;};s.showStageSummary(false);
+ const F=s._summaryBtns.filter(z=>['next_stage','continue','ad'].includes(z.tag));assert.equal(F.length,ad?3:2);
+ for(const z of F){within(z,w,h);assert(z.h>=44&&z.w>=80,z.tag+' tap size '+z.w);for(const q of F)if(q!==z)assert(z.x+z.w<=q.x+.01||q.x+q.w<=z.x+.01||z.y+z.h<=q.y+.01||q.y+q.h<=z.y+.01,'no overlap');}
+ click(s,'next_stage');assert.equal(got,1);}
 {const{s}=setup(390,844);s.showStageSummary(false);click(s,'details');let guard=0;while(!s._summaryBtns.some(z=>z.tag==='bestiary')&&guard++<20)click(s,'next');click(s,'bestiary');assert.equal(s.continued,'a');}
 {const{s}=setup(390,844);s.showStageSummary(false);click(s,'ad');s.state='menu';s.adCallback();assert(!s.doubled,'late ad callback cannot grant in another screen');}
 {const{s,timers}=setup(390,844);s.hubMotionAllowed=()=>true;s.showStageSummary(false);const r=s._summaryReveal;assert(r);s.finishSummaryPresentation();assert(!s._summaryReveal);assert(r.rewards.flat().every(o=>o.alpha===1));assert(r.stars.every(o=>o.alpha===1));const text=r.sugarText.text;timers.forEach(t=>t.fn());assert.equal(r.sugarText.text,text,'late reveals do not overwrite completed presentation');assert(timers.every(t=>t.removed));}

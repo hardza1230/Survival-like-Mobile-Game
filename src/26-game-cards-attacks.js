@@ -1467,6 +1467,10 @@
     if(PT.still&&st>=0.6)m*=1-PT.still; if(PT.ghillie&&st>=1.5)m*=0.4; if(PT.stillWall&&st>=0.6)m*=0.6; if(PT.moveGuard&&st===0&&P.body&&P.body.velocity.length()>40)m*=1-PT.moveGuard; if(PT.farmor&&(this.elapsed||0)<(this._ptArmorT||0))m*=0.7; if(PT.chin)m*=1-PT.chin; if(PT.dashGuard&&this._dashBuffT>0)m*=0.7; if(PT.trGuard&&this._titanHold)m*=1-PT.trGuard;
     if(PT.surround){let n=0;this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,P.x,P.y)<170)n++;});if(n>=5)m*=1-PT.surround;} return m; }
   cardOpen(t){ const n=CARD_UNLOCK[t]; if(n==null||this._inTutorial||!this.usesStoryBudget?.()||typeof Save==='undefined'||!Save.data)return true; return Math.max(this.stageIndex||0,Save.data.unlockedStage||0)>=n; }
+  /* v8.3.182 เจ้าของ: การ์ด Basic บอกว่าอีกกี่ใบถึง Mutation / Evolution (โชว์เมื่อเลือกใบนี้แล้วเหลือ ≤2) */
+  cardNextTier(o){ const b=this.basicAttack,d=b&&this.basicAttackInfo?.(); if(!d||!o||o.type!=='basic'||o.special||o.mutation||o.evolution||/^endless_/.test(o.key||'')||o.kind!=='Basic Attack'||this._inTutorial)return '';
+    const mut=!b.mutation&&(d.mutations||[]).some(u=>!this.banishedKeys?.['b:'+u.id])&&this.cardOpen?.('mutation')!==false,evo=!b.evolved&&!this.isSesRune?.()&&!this.banishedKeys?.['b:evolution']&&this.cardOpen?.('evolution')!==false;
+    const need=mut?10:evo?(b._evoAt||16):0; if(!need)return ''; const left=need-((b.mastery||0)+1),name=mut?'🧬 Mutation':'✨ Evolution'; return left<=0?name+' is next!':left<=2?left+' more → '+name:''; }
   rollBasicAttackUpgrades(n,opts){
     const d=this.basicAttackInfo(),b=this.basicAttack;if(!d||!b)return [];
     const noSpecial=opts&&opts.noSpecial;
@@ -1490,7 +1494,7 @@
         return muts.map(u=>makeCard(u,{mutation:true,special:true,apply:()=>{b.mutation=u.id;this.syncBasicAttack();this.showBanner(u.emoji+' '+u.name,'Mutation path chosen · the other is locked',1700);}})); }
     }
     // ✨ ช่วงพิเศษ #2 — Evolution timesเดียว: การ์ดเดียวเด่น ๆ ให้รู้สึกใหญ่
-    const evoAt=Math.min(16,d.upgrades.reduce((s,u)=>s+(this.banishedKeys?.['b:'+u.id]?(b.lv[u.id]||0):u.max),0)+1);   // v4.54: เดิม 20 แต่ mastery สูงสุดได้แค่ 17 (16 อัพ+1 mutation) = evolution ไม่มีวันออก
+    const evoAt=b._evoAt=Math.min(16,d.upgrades.reduce((s,u)=>s+(this.banishedKeys?.['b:'+u.id]?(b.lv[u.id]||0):u.max),0)+1);   // v4.54: เดิม 20 แต่ mastery สูงสุดได้แค่ 17 (16 อัพ+1 mutation) = evolution ไม่มีวันออก
     if(!this.isSesRune?.()&&!noSpecial&&b.mastery>=evoAt&&!b.evolved&&!this.banishedKeys?.['b:evolution']&&this.cardOpen?.('evolution')!==false){
       this.showBanner('✨ Ready to Evolve!','Ultimate upgrade for your Basic Attack',1600);
       const EVO_DESC=BASIC_EVO_DESC||{sprinkle:'Seeds fly straight and fast, piercing everything (no homing)',thunder:'Screen-wide lightning storm — multiple strikes, far longer chains',frost:'Fires 3 piercing lances (trident), each shattering ice shards at the end',meteor:'Bear Slam echoes, heals 2% HP, and Dash recharges 30% faster',mirror:'An extra mirror beam + longer, wider, harder-hitting shots'};

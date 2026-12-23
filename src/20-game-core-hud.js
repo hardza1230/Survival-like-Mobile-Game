@@ -590,7 +590,7 @@ class Game extends Phaser.Scene {
   sentryWardMul(){ const b=this.basicAttack,w=b?.path==='tempest'?(b.lv?.p_sentry_ward||0):0; if(!w||this.character!=='taro')return 1; const p=this.player; return (this._taro?.nodes||[]).some(n=>!n.beacon&&this.dist(n.x,n.y,p.x,p.y)<160)?1-.05*w:1; }   // v7.9.23 Sentry Ward
   uqGuardMul(){return ((this.elapsed||0)<(this._uqGuardT||0)?(this._uqGuardM||1):1)*(this.isSesRune?.()?this.sesRuneGuardMul():1);}
   // v7.9.22 ⭐ Unique cards: นับการใช้ (เปิดการ์ดหลัง 3 ครั้ง) · Echo · Mutation ตอนกด
-  uniqueCastFx(){ const p=this.player; if(!p)return;this.uniquePunch?.();if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
+  uniqueCastFx(){ const p=this.player; if(!p)return;this._uqCrowd={t:this.elapsed||0,cd:this.uniqueCd||0,key:this._sesRune?.projectKey,hit:new Set(),done:false};this.uniquePunch?.();if(typeof VoiceActing!=='undefined')VoiceActing.unique(this); this._uqUses=(this._uqUses||0)+1; if(!this._inTutorial&&Save.data)Save.data.uniqueCasts=(Save.data.uniqueCasts||0)+1; (typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('unique'); const um=this.uqMul(),b=this.basicAttack,mut=this.uqMut(),T=this.elapsed||0;
     if(this.uqLv('uq_echo')){ this.artDelay?.(400,()=>{ if(this.state!=='play')return; this.vfxHitRing?.(p.x,p.y,0xffd166,true); this.explodeAt(p.x,p.y,150,this.relicDmg(4)*um); }); }
     if(!mut||!b)return; const path=b.path;
     if(mut==='reb_shield'&&(this._shield||0)<2){this._shield=(this._shield||0)+1;this.floatText?.(p.x,p.y-44,'🫧 Sugar Shell',0x9fe8ff);}
@@ -613,6 +613,14 @@ class Game extends Phaser.Scene {
       else if(mut==='lance_mines'){ const x0=p.x,y0=p.y; this.artDelay?.(350,()=>{ if(this.state!=='play')return; const x1=p.x,y1=p.y; for(let i=1;i<=3;i++){ const x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4,m=this.trackArtVfx?.(this.camWorld(this.add.circle(x,y,9,0x9fe8ff,.9).setStrokeStyle(2,0xffffff).setDepth(8))); this.artDelay?.(600+i*80,()=>{ if(m?.active)m.destroy(); if(this.state==='play')this.modBoom(x,y,80,2.2*um,true); }); } }); } } }
   /* v8.2.63 เจ้าของ: Phantom Rush ลดคูลดาวน์รวม (Dash/ฆ่า/Ghost Refund) ได้ไม่เกิน 40% ต่อรอบ */
   phRefund(n){ if(!(n>0)||!(this.uniqueCd>0))return; if(this.basicAttack?.path!=='dashboxer'){ this.uniqueCd=Math.max(0,this.uniqueCd-n); return; } const left=Math.max(0,(this._phCap||0)-(this._phRef||0)),k=Math.min(n,left); this._phRef=(this._phRef||0)+k; this.uniqueCd=Math.max(0,this.uniqueCd-k); }
+  /* v8.3.182 เจ้าของ: Unique โดนฝูง ≥10 ตัว = คืนคูลดาวน์ 25% · ครั้งเดียวต่อการกด · เคารพเพดานเดิมของ Phantom Rush / Cocoa */
+  uqCrowdHit(e,force=false){ const c=this._uqCrowd,T=this.elapsed||0; if(!c||c.done||!e||e.isDummy||T<c.t||T-c.t>UQ_CROWD_SEC)return false;
+    const own=this._yzHitOwner; if(!(force||this._uqHit||/^(taro\.)?unique$|^sesame\.rune\./.test(this.mxSrcName?.()||'')||(own&&own===this._yzBuff?.m)))return false;
+    c.hit.add(e); if(c.hit.size<UQ_CROWD_N)return false; c.done=true; const n=c.cd*UQ_CROWD_CD; if(!(n>0))return false;
+    if(this.isSesRune?.()){ const s=this._sesRune; if(!s||!c.key)return false; this.sesRuneCommitCooldown(); s.cooldowns[c.key]=Math.max(0,(s.cooldowns[c.key]||0)-n); this.sesRuneProjectCooldown(); }
+    else if(this.character==='cocoa'&&this.basicAttack?.path!=='dashboxer'){ const floor=Math.max(0,(this._cocoaMinGap||0)-(T-(this._cocoaUsedAt??-99))); this.uniqueCd=Math.min(this.uniqueCd||0,Math.max(floor,(this.uniqueCd||0)-n)); }
+    else this.phRefund(n);
+    const p=this.player; this._uqCrowdN=(this._uqCrowdN||0)+1; this.floatText?.(p.x,p.y-74,'⭐ Big hit! Unique −25%',0xffe07a); this.flashBtn?.(this.uniqueBtn); return true; }
   uqOnKill(e){ if(this.isSesRune?.()){this.sesRuneReduceCooldowns(.1*this.uqLv('uq_kill'));return;}const T=this.elapsed||0; if(this.uniqueCd>0){ const k=this.uqLv('uq_kill'); if(k)this.phRefund(.1*k); if(this.uqMut()==='phantom_refund'&&T<(this._uqWinT||0))this.phRefund(.5); } }
   uqSeedRing(n,dmg,tint,bounce=0,fire){ const P=this.player; for(let i=0;i<n;i++){ const c=this.getBullet(P.x,P.y,0xffffff,fire?0.2:0.13); if(!c)break; c.setTexture(fire&&this.textures.exists('proj_rocket')?'proj_rocket':'proj_sprinkle').setTint(tint); c.faceVel=true; c.dmg=dmg; c.life=1.1; c.pierce=false; c.hitGapV=0.16; c.bounce=bounce; c.homing=0; c.headshot=0; c.bigMul=0; c.closeMul=0; c.bounceGain=0; c.seedPierce=false; c.penGain=0; c.forceHs=false; c.cqMul=0; c.dragon=false; c.lastMul=0; c.seekMul=1; c.splitCh=0; c.boomer2=false; c.loopT=false; c.explode=fire?55:0; this.physics.velocityFromRotation(i*Math.PI*2/n,640,c.body.velocity); } }
   uqOverFinale(){ const t=this._taro; if(!t||this.state!=='play'||this.character!=='taro')return; const f=this.taroSwarmProfile?.(); if(!f)return; const id=++t.attackSeq; for(const n of t.nodes||[]){ if(n.beacon)continue; for(let i=0;i<8;i++)this.taroSpawnProjectile({kind:'sentry',x:n.x,y:n.y,angle:i*Math.PI/4,speed:n.speed,life:n.orbLife,damage:n.damage*2,radius:n.orbRadius,range:n.range,attackId:id}); } this.showBanner?.('🎆 Finale Burst','',700); }
@@ -957,7 +965,7 @@ class Game extends Phaser.Scene {
     this.windRushT=dur;this.windRushMul=mul;this.moveSlowT=0;
     this.player.iframe=Math.max(this.player.iframe||0,0.35);
     const cx=this.player.x,cy=this.player.y;
-    this.enemies.children.iterate(e=>{if(!e||!e.active||e.isBoss||e.isMini)return;const d=this.dist(e.x,e.y,cx,cy);if(d<r){const a=Math.atan2(e.y-cy,e.x-cx),f=(260+ul*60)*(1-d/r*0.5);e.setVelocity(Math.cos(a)*f,Math.sin(a)*f);e._knockT=0.25;}});
+    this.enemies.children.iterate(e=>{if(!e||!e.active||e.isBoss||e.isMini)return;const d=this.dist(e.x,e.y,cx,cy);if(d<r){const a=Math.atan2(e.y-cy,e.x-cx),f=(260+ul*60)*(1-d/r*0.5);e.setVelocity(Math.cos(a)*f,Math.sin(a)*f);e._knockT=0.25;this.uqCrowdHit?.(e,true);}});   /* v8.3.182 ลมพัดโดน = นับว่าโดน */
     if(this.textures.exists('fx_mint_gale'))this.trackArtVfx(this.spawnFxAnim('fx_mint_gale',cx,cy,{scale:r*2.3/320,depth:9,normal:true}));
     else {
     for(let k=0;k<2;k++){const ring=this.camWorld(this.add.circle(cx,cy,24,0xc8f4ff,0).setStrokeStyle(4-k,0xbff4e8,0.85).setDepth(9));

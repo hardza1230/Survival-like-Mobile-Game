@@ -32,7 +32,7 @@
     e.tintColor=null;e.clearTint();this.resetEnemyPresentation(e);return true;
   }
   /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
-  resetEnemyRuntime(e){ if(!e)return; this.hhChargeRelease?.(e,true); e._hhBasic=false;
+  resetEnemyRuntime(e){ if(!e)return; e._goldMochi=false; this.hhChargeRelease?.(e,true); e._hhBasic=false;
     e._hunter=e._hunterOwner=e._hcTag=e._kitchenOwner=null;e._hcBrute=false;e._soulBoss=false;e._ggPart=null;e._golem=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;
     for(const k of ['_hhMi','_hhAu','_hhIc']){if(e[k]?.active)e[k].destroy();e[k]=null;}e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false;e._xpMul=null;e._horde=false;e._frenzy=false; }   /* v8.3.153 บั๊ก: _xpMul (Herald ¼ · รังผึ้ง ½) ค้างใน sprite ที่ pool นำกลับมาใช้ */
   stopEnemyPresentation(e){
@@ -1131,7 +1131,7 @@
   // ❄️ Frost Lance (Shatter Lance) — ชาร์จสั้น ๆ พุ่งหอกเจาะทะลุ แล้ว "shatters into ice shards" กระจายที่ปลายทาง (แบบลูกซอง)
   berryBullet(x,y,scale,basic){
     let n=0;this.bullets.children.iterate(b=>{if(b?.active&&b.berrySeed)n++;});if(n>=32)return null;
-    const b=this.getBullet(x,y,0xffffff,scale);if(b)b.berrySeed={basic,epoch:this._artEpoch||0,visited:new Map(),splashed:new Map(),legs:0,base:0};return b;
+    const b=this.getBullet(x,y,0xffffff,scale);if(b)b.berrySeed={uq:!!this._uqCrowd&&this._uqCrowd.t===(this.elapsed||0),basic,epoch:this._artEpoch||0,visited:new Map(),splashed:new Map(),legs:0,base:0};return b;
   }
   berrySplash(x,y,power,r,skip=null,seed=null){
     let n=0;this.enemies.children.iterate(e=>{if(n>=16||!e?.active||e===skip||e._phaseGateLocked||(e._phaseInvuln||0)>0||this.dist(e.x,e.y,x,y)>r)return;
@@ -1942,7 +1942,7 @@
     for(let j=0;j<bullet.chain;j++){ let nb=null,nd=300*300;
       this.enemies.children.iterate(o=>{ if(o&&o.active&&!hit.has(o)){ const d=(o.x-src.x)**2+(o.y-src.y)**2; if(d<nd){nd=d;nb=o;} } });
       if(!nb)break; hit.add(nb); this.chainBolt(src.x,src.y,nb.x,nb.y); this.damage(nb,bullet.dmg*0.55,nb.x,nb.y); src=nb; } }
-  hitEnemy(bullet,enemy){ this._sgHit=!!bullet.sgPellet; const fr=!!bullet.frShot; if(fr)this._frDmg=true; try{ this._hitEnemyCore(bullet,enemy); this.hitNudge?.(enemy); } finally { this._sgHit=false; if(fr)this._frDmg=false; } }
+  hitEnemy(bullet,enemy){ this._sgHit=!!bullet.sgPellet; this._uqHit=!!bullet.berrySeed?.uq; const fr=!!bullet.frShot; if(fr)this._frDmg=true; try{ this._hitEnemyCore(bullet,enemy); this.hitNudge?.(enemy); } finally { this._sgHit=false; this._uqHit=false; if(fr)this._frDmg=false; } }
   _hitEnemyCore(bullet,enemy){ if(!bullet.active||!enemy.active)return;
     if(bullet.mintEpoch!=null&&bullet.mintEpoch!==(this._artEpoch||0)){this.killBullet(bullet);return;}
     if(bullet.berrySeed){this.hitBerrySeed(bullet,enemy);return;}
@@ -2364,7 +2364,7 @@
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
-    this.mxDeal?.(e,amount,crit);e.hp-=amount;if(amount>0&&e.hp>0&&e===this._mouthRed?.boss)this.hmRedHit?.(e);if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
+    this.mxDeal?.(e,amount,crit);this.uqCrowdHit?.(e);e.hp-=amount;if(amount>0&&e.hp>0&&e===this._mouthRed?.boss)this.hmRedHit?.(e);if(taroDirect?.smiteProfile)this.taroAfterSmite(taroDirect,e);else if(!taroDirect?.noEffects)this.taroAfterDirect?.(taroDirect,e);
     if(e.hp>0&&Math.random()<0.24)this.c3BossPose(e,5,240);
     if(RL&&RL.chill&&e.hp>0&&(this.elapsed||0)>=(this._coldSnapAt||0)){ this._coldSnapAt=(this.elapsed||0)+6; this.relicColdSnap(e); }
     if(!e.isBoss&&!e.isMini&&e.hp>0)this.enemyAction(e,'hurt',120);

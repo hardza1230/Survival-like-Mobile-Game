@@ -640,11 +640,14 @@
     this.summaryText(box,T.x+4,T.y+22,mm+':'+ss.toString().padStart(2,'0')+'  ·  '+(this.stageKills||0)+' KOs',12,'#c8b5d2',T.w-detailW-12);
     this.summaryButton(box,{x:T.x+T.w-detailW,y:T.y,w:detailW,h:T.h},'Details',()=>this.openSummaryDetails('run'),false,'details');
     const F=L.footer,hasAd=this.sugarStage>0&&!this._summaryDoubled,primary=L.land?{x:F.x,y:F.y,w:hasAd?F.w*.58:F.w,h:48}:{x:F.x,y:F.y,w:F.w,h:48};
-    this.summaryButton(box,primary,last&&!this._quitSummary?'View Adventure Summary':this.recipeMode?'Back to Delve':'Back to Lobby',()=>this.continueFromSummary(),true,'continue');
+    const nx=last?null:this.summaryNextStage?.();   /* v8.3.182 เจ้าของ: ปุ่มหลัก = Next Stage · Lobby เป็นปุ่มรอง */
+    if(nx!=null){ const lob=L.land?{x:F.x+F.w*(hasAd?.4:.62)+8,y:F.y,w:F.w*(hasAd?.22:.38)-8,h:48}:hasAd?{x:F.x,y:F.y+60,w:F.w*.34,h:44}:{x:F.x,y:F.y+60,w:F.w,h:44};
+      if(L.land)primary.w=F.w*(hasAd?.4:.62); this.summaryButton(box,primary,'Next Stage · C'+(Math.floor(nx/5)+1)+'-'+(nx%5+1)+' ›',()=>this.continueFromSummary(null,nx),true,'next_stage'); this.summaryButton(box,lob,'Lobby',()=>this.continueFromSummary(),false,'continue'); }
+    else this.summaryButton(box,primary,last&&!this._quitSummary?'View Adventure Summary':this.recipeMode?'Back to Delve':'Back to Lobby',()=>this.continueFromSummary(),true,'continue');
     this._summaryBonus=this.sugarStage;
-    if(hasAd){const ad=L.land?{x:F.x+F.w*.58+12,y:F.y,w:F.w*.42-12,h:48}:{x:F.x,y:F.y+60,w:F.w,h:44};const owner=this._summaryOwner;
-      this.summaryAdButton(box,ad,'📺 Watch Ad · ×2 Sugar (+'+this._summaryBonus+')',()=>{if(this._adBusy)return;this.finishSummaryPresentation();this.showRewardedAd('Get double Sugar (+'+this._summaryBonus+')',()=>{if(this.state!=='summary'||this._summaryOwner!==owner)return;this.adDoubleSugar();});});
-    }else if(!L.land)this.summaryText(box,F.x+F.w/2,F.y+79,'Rewards saved · ready when you are',11,'#af9ebc',F.w-24,.5);
+    if(hasAd){const ad=L.land?{x:F.x+F.w*(nx!=null?.62:.58)+12,y:F.y,w:F.w*(nx!=null?.38:.42)-12,h:48}:nx!=null?{x:F.x+F.w*.34+8,y:F.y+60,w:F.w*.66-8,h:44}:{x:F.x,y:F.y+60,w:F.w,h:44};const owner=this._summaryOwner;
+      this.summaryAdButton(box,ad,nx!=null?'📺 Ad · ×2 Sugar (+'+this._summaryBonus+')':'📺 Watch Ad · ×2 Sugar (+'+this._summaryBonus+')',()=>{if(this._adBusy)return;this.finishSummaryPresentation();this.showRewardedAd('Get double Sugar (+'+this._summaryBonus+')',()=>{if(this.state!=='summary'||this._summaryOwner!==owner)return;this.adDoubleSugar();});});
+    }else if(!L.land&&nx==null)this.summaryText(box,F.x+F.w/2,F.y+79,'Rewards saved · ready when you are',11,'#af9ebc',F.w-24,.5);
     this.over.add(box);this.over.setVisible(true);
     if(!this._summaryPresentationShown){this._summaryPresentationShown=true;this.animateSummaryRewards(sugarText,rewardGroups);}
   }
@@ -687,12 +690,16 @@
     this.stopSummaryPresentation();
     if(this.showBanner)this.showBanner('🍬 Sugar x2!','Get an extra +'+bonus+' from an ad',1700);
     if(this.state==='summary')this.showStageSummary(this._summaryLast);if(bonus>0)Sfx.result('double'); }
-  continueFromSummary(focus){
+  /* v8.3.182 ด่านต่อไปที่กดเล่นได้ทันที · null = ใช้ปุ่ม Lobby เดิม (แพ้/ออก · Delve/Event · ด่านสุดท้าย · Lobby ยังมีบทสอนรออยู่) */
+  summaryNextStage(){ const d=typeof Save!=='undefined'&&Save.data,i=this.stageIndex|0,n=i+1; if(!d||!d.tutorialDone||this._quitSummary||this._inTutorial||this.recipeMode||this.riftMode||this.bossRush||this._gateRun||this._mouthRed)return null;
+    if(n>=STAGES.length||!isStageReady(n)||(d.unlockedStage||0)<n)return null;
+    if(i<3&&d.gearTut!==-1)return null; if(this.supportJourneyGoal?.()==='setup')return null; return n; }
+  continueFromSummary(focus,next=null){
     if(this.state!=='summary')return;
     this.stopSummaryPresentation();
     this.over.setVisible(false); this.physics.resume(); this.state='play';
     if(this._summaryLast&&!this._quitSummary){ this._quitSummary=false; this.victory(); return; }
-    this._quitSummary=false;this._stageReward=null;this.sugarStage=0;const wasAtlas=!!this.recipeMode;this.exitStage();if(wasAtlas){this._atlasTab='board';this.menuScreen='atlas';}else if(typeof focus==='string'){this._bestFocus=focus;this._bestSel=focus;this.menuScreen='bestiary';}else this.menuScreen='hub';this.buildMenuScreen();   // v4.29 (v6.28: Atlas run กลับหน้า Atlas): จบด่านกลับหน้าเมนูหลักเสมอ
+    this._quitSummary=false;this._stageReward=null;this.sugarStage=0;const wasAtlas=!!this.recipeMode;this.exitStage();if(wasAtlas){this._atlasTab='board';this.menuScreen='atlas';}else if(next!=null){ this.selectedChapter=Math.floor(next/5);this.menuScreen='stage';this.buildMenuScreen();this.startStoryStage(next);return; }else if(typeof focus==='string'){this._bestFocus=focus;this._bestSel=focus;this.menuScreen='bestiary';}else this.menuScreen='hub';this.buildMenuScreen();   // v4.29 (v6.28: Atlas run กลับหน้า Atlas): จบด่านกลับหน้าเมนูหลักเสมอ
   }
   // v4.27: จบ tutorial → พาเข้าหน้า Flavor Weave ตรง ๆ + สอนให้ใช้ Sugar อัพแก่น (Weave เปิดตั้งแต่เริ่ม แม้ Gear&Power ตัวอื่นยังล็อก)
   openTutorialWeave(){
@@ -819,6 +826,7 @@
     let dd=String(o.desc||''),tagS=''; if(o.kind==='Build Path'){ const m=dd.match(/^[^.!?]*[.!?]/); if(m&&m[0].length>=20)dd=m[0]; }   /* v8.1.144 owner: short, simple text */{const ti=dd.search(/\s{2}·\s{2}|\s⬆\s/);if(ti>=0){tagS=dd.slice(ti).replace(/^\s*·\s*/,'').trim();dd=dd.slice(0,ti);}}
     if(hl&&hl.t){const h=hl.t.replace(/^[^A-Za-z0-9+\-−×]+/,'').replace(/…$/,'').trim();if(h.length>3&&dd.trim().startsWith(h)){const r=dd.trim().slice(h.length).replace(/^[\s,·;—-]+/,'');if(r.length>3)dd=r.charAt(0).toUpperCase()+r.slice(1);}}
     /* v8.3.181 เจ้าของ: การ์ด Mutation / Evolution = ข้อความเต็มไม่ตัดกลางประโยค ไม่ซ้ำหัวข้อ ไม่มี Lv 1/1 */
+    let tierNext=false;
     const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;
     if(whole){ hl=null; const full=String(o.desc||'').split(/\s{2}·\s{2}|\s⬆\s/)[0]; dd=[o.headline&&o.headline!==o.desc?o.headline:'',full].filter(Boolean).join('\n').replace(/^[✨🧬]+\s*/u,'').replace(/\s+🧬 Fusion with/,'\n🧬 Fusion with'); tagS=''; }
     const fit=(t,max)=>{ let fs=parseInt(t.style?.fontSize)||12; while(t.height>max&&fs>9)t.setFontSize(--fs+'px'); };
@@ -834,7 +842,7 @@
       roleT=hl?this.add.text(textX,y+51,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:hl.c,stroke:hl.s,strokeThickness:3,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0):this.add.text(textX,y+55,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:roleColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(textX,y+75,dd,{fontFamily:'sans-serif',fontSize:w<300?'9px':'11px',color:descriptionColor,lineSpacing:2,wordWrap:{width:textW},maxLines:2}).setOrigin(0,0);
-      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
+      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
       if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }
       ctaT=this.add.text(x+w-16,y+h-18,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
@@ -849,12 +857,13 @@
       roleT=hl?this.add.text(x+w/2,y+h*0.505,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:hl.c,stroke:hl.s,strokeThickness:3,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0):this.add.text(x+w/2,y+h*0.52,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'9px',color:roleColor,align:'center',wordWrap:{width:textW},maxLines:1}).setOrigin(0.5,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(x+w/2,y+h*0.60,dd,{fontFamily:'sans-serif',fontSize:'9px',color:descriptionColor,align:'center',lineSpacing:2,wordWrap:{width:textW},maxLines:3}).setOrigin(0.5,0);
-      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
+      let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(x+w/2,y+h*0.85,o.carry,{fontFamily:'sans-serif',fontSize:'8.5px',color:'#9be8ff',align:'center',wordWrap:{width:textW},maxLines:2}).setOrigin(0.5):this.add.text(x+w/2,y+h*0.87,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0.5);
       if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); fit(descT,h*0.49-30); }
       ctaT=this.add.text(x+w/2,y+h-14,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(0.5);
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);
     }
+    if(tierNext){ starsT.setFontSize?.('12px'); starsT.setFontStyle?.('bold'); starsT.setColor?.(lightCard?'#8a2be2':'#ffd54a'); }
     // v6.51.0: การ์ดพิเศษ (Mutation/Evolution/Relic/Path/Infusion/Fusion/Modifier) เด่นขึ้น — กรอบทองเต้น+ริบบิ้น+แสงวิ่ง+ประกาย
     const SPK={'Companion Evolution':['COMPANION FORM',0xffd447],'Build Path':['PICK ONE BUILD',0x7fd8ff],'Flavor Infusion':['INFUSION',0xff9a4d],'Dual Infusion':['DUAL INFUSION',0xff9a4d],'Fusion':['FUSION',0xc58bff],'Relic':['RELIC',0xff7ad9],'Modifier':['MODIFIER',0x6fe3c4]};
     const sp=o.evolution?['✨ EVOLUTION',0xffd447]:o.mutation?['🧬 MUTATION',0xc58bff]:SPK[o.kind]?['✦ '+SPK[o.kind][0],SPK[o.kind][1]]:null;

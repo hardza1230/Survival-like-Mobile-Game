@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.182',date:'2026-12-23',title:'One more stage',items:['Next Stage button after a win','Defeat screen shows how close you were','Golden Mochi: a full level of EXP when you have not leveled for a while','Hit 10 or more foes with your Unique to get 25% of its cooldown back','Cards tell you how many picks are left until Mutation and Evolution']},
   {v:'8.3.181',date:'2026-12-22',title:'Mutation and Evolution cards',items:['Mutation and Evolution picks now use the same card style as level-ups','The full description is always shown']},
   {v:'8.3.180',date:'2026-12-22',title:'Monster shadows and quieter gear marks',items:['Every monster now has a clear shadow under its feet','Hunter’s Mark from gear no longer rings on every new target']},
   {v:'8.3.179',date:'2026-12-22',title:'Clearer Yuzu Support text',items:['Yuzu’s Support bonus now shows the real healing: +0.3 HP per second or more']},
