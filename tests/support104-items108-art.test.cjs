@@ -12,7 +12,7 @@ assert(s.includes("sup104_dust:{url:'assets/art/support104/sup104_dust.webp',fw:
 const ac=vm.runInNewContext('('+fn('artClass').replace(/if\(k==='hr_icons'.*$/s,"return null; })"),{bootKeep:()=>false});
 assert.equal(ac('mouth_red_boss','x'),'stage');
 for(const k of ['sup104_act_momo','sup104_cutin_yuzu','sup104_dust','ic_fi_dango','ic_gp_tea','fi_decoy_doll','vfx_fi_tornado'])assert.equal(ac(k,'x'),'stage',k);
-assert(s.includes("'sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust'"));assert(s.includes("if(idx>=5)keys.push('ic_fi_dango'"));
+assert(s.includes("'sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust'"));assert(s.includes("keys.push('ic_fi_dango'")&&!s.includes("if(idx>=5)keys.push('ic_fi_dango'"));
 // supportAct: switches to the act sheet (feet at .93, 1.27× height) and back to char_<id>; no art = untouched
 const ctx={Math};const C=vm.runInNewContext('(class C{'+['supportAct'].map(method).join('\n')+'})',ctx);const c=new C();const have=new Set(['sup104_act_momo']),made=new Set();
 c.realTex=k=>have.has(k);c.textures={getFrame:()=>({height:128})};c.anims={exists:k=>made.has(k),create:o=>made.add(o.key),generateFrameNumbers:(k,r)=>[r.start,r.end]};

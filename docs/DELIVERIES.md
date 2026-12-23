@@ -11,6 +11,7 @@ Owner: power cards mostly add numbers; more cards should change how the player p
 - **Clean Plates:** every 4th foe beaten drops a plate; 3 plates in 5 s = attack speed +40% for 4 s.
 - **Big Portions:** attack rate halved; each hit also lands on up to 3 foes within 90 px at full damage. Most hero shots have no area to double, so the wide hit is the same for every hero.
 - **Sticky Bomb:** every 8 s a bomb sticks to the hero, blows up after 3 s (radius 150), never hurts the hero.
+- **Field items (owner: “picked up Dango Bomb, nothing happened”):** the effect worked, but only a tiny ring showed it. Dango Bomb and Jelly Freeze now send a screen-wide wave plus blasts / ice on the 10 nearest foes (`fieldItemBlast`); frozen foes turn ice blue. The item art was not loaded in Chapter 1 although items drop there since v8.3.161; fixed. Damage unchanged (15%, bosses 3%).
 - Numbers: `PS_NUM` in `src/00-config.js`; logic: `ps*` methods in `src/26-game-cards-attacks.js`. Emoji icons until art order 118. Test: `tests/playstyle-83198.test.cjs`.
 
 # Previous delivery: v8.3.197 — Clearer hero effects and cleaner floors

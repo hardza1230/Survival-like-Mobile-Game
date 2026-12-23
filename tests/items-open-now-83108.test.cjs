@@ -13,7 +13,8 @@ const K=vm.runInNewContext(cfg.replace(/,GEAR_OPEN_NOW=true;/,';')+'\nconst GP_L
 // dango + jelly
 { const hits=[],E=[{active:true,maxhp:100,x:0,y:0},{active:true,maxhp:1000,isBoss:true,x:0,y:0},{active:true,maxhp:100,x:9999,y:0}],k=Object.assign(new K(),{player:{x:0,y:0},W:360,H:780,viewZoom:1,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),enemies:{children:{iterate(f){E.forEach(f);}}},damage(e,d){hits.push(d);}});
   k.fieldItemUse({k:'dango',name:'x',em:'x',c:0},0,0); assert.equal(hits.join(),'15,30','15% / boss 3% · off-screen untouched');
-  k.fieldItemUse({k:'jelly',name:'x',em:'x',c:0},0,0); assert.equal(E[0].frozen,3); assert.equal(E[1].frozen,.8); assert.equal(E[2].frozen,undefined); }
+  k.fieldItemUse({k:'jelly',name:'x',em:'x',c:0},0,0); assert.equal(E[0].frozen,3); assert.equal(E[1].frozen,.8); assert.equal(E[2].frozen,undefined);
+  const seen=[]; k.fieldItemBlast=(c,r,L,b)=>seen.push([L.length,b]); k.fieldItemUse({k:'dango',c:0},0,0); k.fieldItemUse({k:'jelly',c:0},0,0); assert.deepEqual(seen,[[2,true],[2,false]],'v8.3.198 every use shows a blast'); }
 // dishes
 { const p={hp:50,maxhp:100,dmgMul:1,xpMul:1,x:0,y:0},k=Object.assign(new K(),{player:p,xp:3,xpNext:10,gainXp(n){this.got=n;}});
   k.gpDishFx('tea'); assert.equal(p.hp,100); assert.equal(k._gpTeaT,20); k.gpDishFx('stew'); assert.equal(Math.round(p.maxhp),115); assert.equal(Math.round(p.hp),115);
