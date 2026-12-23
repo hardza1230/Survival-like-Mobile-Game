@@ -44,9 +44,13 @@ const RENDER_DPR=RENDER_BASE_DPR*UI_SCALE;   // layout px → backing px (รว
 const RENDER_W = Math.max(1,Math.round(_vs0.w*RENDER_BASE_DPR));
 const RENDER_H = Math.max(1,Math.round(_vs0.h*RENDER_BASE_DPR));
 // Phaser Text มี CanvasTexture แยกและค่าเริ่มต้น resolution 1 จึงต้องเพิ่มตาม DPR เช่นกัน
+// v8.3.184 เจ้าของ: ฟอนต์เดียวทั้งเกม + ตัวหนังสือไม่เล็กกว่า 10px (จุดเดียว ครอบทุกหน้า)
+const UI_FONT='NunitoUI, sans-serif',UI_MIN_FONT=10;
+function uiTextStyle(st){ if(!st)return st; const fam=st.fontFamily==='sans-serif',n=typeof st.fontSize==='number'?st.fontSize:parseFloat(st.fontSize),small=n>0&&n<UI_MIN_FONT; if(!fam&&!small)return st;
+  const o=Object.assign({},st); if(fam)o.fontFamily=UI_FONT; if(small)o.fontSize=UI_MIN_FONT+'px'; return o; }
 const _textFactory=Phaser.GameObjects.GameObjectFactory.prototype.text;
 Phaser.GameObjects.GameObjectFactory.prototype.text=function(x,y,value,style){
-  return _textFactory.call(this,x,y,value,style).setResolution(RENDER_DPR);
+  return _textFactory.call(this,x,y,value,uiTextStyle(style)).setResolution(RENDER_DPR);
 };
 // v8.0.1 เจ้าของ: แท็บล่างต้องอยู่ทุกหน้า → builder ระดับหน้าทุกตัวผ่าน navWrapBuild (เรียกซ้อนใน buildMenuScreen = ทำงานตามเดิม)
 const NAV_WRAP=['buildAchievements','buildBazaar','buildBestiary','buildChapterSelect','buildCraftBench','buildMerge','buildDaily','buildDig','buildGear','buildGearInbox','buildHub','buildHubGroup','buildKitchen','buildNews','buildPlayStats','buildRankPerks','buildSettings','buildSkillArchive','buildStageSelect','buildTradeIn','buildUpgrade','buildChars','buildTalents','buildStats','buildLobby','buildWardrobe','buildPatrol','buildRanking','buildGm','buildHeroes','buildStoryBook'];   // v8.1.71 หน้าใหม่ (Wardrobe/Patrol/Ranks/GM) ลืมใส่ → กดปุ่มในหน้าแล้วแท็บล่างหาย

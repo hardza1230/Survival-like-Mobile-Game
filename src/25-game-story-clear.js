@@ -616,7 +616,7 @@
     const sr=this._quitSummary?null:this._starRes,S=L.stars;this._summaryStarObjs=[];
     if(sr||S)this.summaryCard(box,S,0x1f1730,0x8a6a4f);
     if(sr){const cell=S.w/3;for(let b=0;b<3;b++){const got=!!(sr.mask&(1<<b)),x=S.x+cell*(b+.5);{const si79=this.tuHas?.('sc79_star_socket')&&this.tuImg?.('sc79_star_socket',got?1:0,x-12,S.y+22,38,38);if(si79)box.push(si79);else{const so=this.add.graphics();so.fillStyle?.(got?0x5a3a1c:0x2a2236,1);so.fillCircle?.(x-12,S.y+22,17);so.lineStyle?.(2,got?0xffd27a:0x5d5070,got?.95:.6);so.strokeCircle?.(x-12,S.y+22,17);box.push(so);}}const star=this.add.star?this.add.star(x-12,S.y+22,5,7.5,16,got?0xffda89:0x3a3048).setStrokeStyle(2,got?0xfff1c4:0x796c8b,got?.9:.8):this.summaryText(box,x-12,S.y+22,got?'★':'☆',28,got?'#ffda89':'#796c8b',40,.5);if(this.add.star)box.push(star);this._summaryStarObjs.push(star);   /* v8.1.144 owner 🐞: ★ glyph sat off the socket → shape centred on it */if(animate&&got)star.setAlpha(0);
-      this.summaryText(box,x+16,S.y+23,sr.fresh&(1<<b)?'NEW':'',9,'#bff0d3',30,.5);this._summaryBtns.push({x:S.x+b*cell,y:S.y,w:cell,h:S.h,tag:'star_'+b,fn:()=>this.openSummaryDetails('stars',b)});}
+      this.summaryText(box,x+23,S.y+23,sr.fresh&(1<<b)?'NEW':'',9,'#bff0d3',30,.5);this._summaryBtns.push({x:S.x+b*cell,y:S.y,w:cell,h:S.h,tag:'star_'+b,fn:()=>this.openSummaryDetails('stars',b)});}
     }else this.summaryText(box,S.x+S.w/2,S.y+22,this._quitSummary?'Collected rewards are saved':'Adventure complete',13,'#c5b4d1',S.w-16,.5);
     const R=L.loot;this.summaryRewardPanel(box,R);this.summaryText(box,R.x+32,R.y+22,'REWARDS',10,'#c9b4d4',R.w-32);this.summaryText(box,R.x+R.w-32,R.y+22,'View all ›',10,'#e8d1a3',90,1);
     const topH=R.h-46,sugarText=this.summaryText(box,R.x+16,R.y+topH*.56,'+'+Math.max(0,this.sugarStage||0),Math.min(32,R.w*.09),'#ffdf9a',R.w*.4-20);
@@ -637,7 +637,7 @@
     this.summaryText(box,G.x+16,G.y+40,gain>0?'Power +'+gain:'Power '+(this._powerAfter??Save.power(this.character)),14,'#efffe9',G.w-32);
     this.buildSummaryExpBar(box,L.x,L.y,L.w,L.h,12,animate);
     const T=L.stats;this.summaryCard(box,T,0x1c1627,0x49384e);const mm=Math.floor((this.elapsed||0)/60),ss=Math.floor((this.elapsed||0)%60),detailW=Math.min(96,T.w*.32);
-    this.summaryText(box,T.x+4,T.y+22,mm+':'+ss.toString().padStart(2,'0')+'  ·  '+(this.stageKills||0)+' KOs',12,'#c8b5d2',T.w-detailW-12);
+    this.summaryText(box,T.x+14,T.y+22,mm+':'+ss.toString().padStart(2,'0')+'  ·  '+(this.stageKills||0)+' KOs',12,'#c8b5d2',T.w-detailW-22);
     this.summaryButton(box,{x:T.x+T.w-detailW,y:T.y,w:detailW,h:T.h},'Details',()=>this.openSummaryDetails('run'),false,'details');
     const F=L.footer,hasAd=this.sugarStage>0&&!this._summaryDoubled,primary=L.land?{x:F.x,y:F.y,w:hasAd?F.w*.58:F.w,h:48}:{x:F.x,y:F.y,w:F.w,h:48};
     const nx=last?null:this.summaryNextStage?.();   /* v8.3.182 เจ้าของ: ปุ่มหลัก = Next Stage · Lobby เป็นปุ่มรอง */
@@ -842,6 +842,7 @@
       roleT=hl?this.add.text(textX,y+51,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:hl.c,stroke:hl.s,strokeThickness:3,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0):this.add.text(textX,y+55,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:roleColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(textX,y+75,dd,{fontFamily:'sans-serif',fontSize:w<300?'9px':'11px',color:descriptionColor,lineSpacing:2,wordWrap:{width:textW},maxLines:2}).setOrigin(0,0);
+      if(!whole&&h>=140&&(descT.getWrappedText?.(dd)?.length||0)>2)descT.setFontSize('10px').setLineSpacing(0).setMaxLines(0).setY(y+73),descT.height>48&&descT.setWordWrapWidth(textW*1.14).setScale(Math.min(.88,48/descT.height));   /* v8.3.184 คำอธิบายยาวได้ 3 บรรทัด */
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
       if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }

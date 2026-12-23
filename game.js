@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.183';
+const GAME_VERSION = '8.3.184';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.184',date:'2026-12-23',title:'One look for every page',items:['One font in menus and battle','Small text is bigger','Heroes and Equipment share the same page header','Full descriptions on level-up cards']},
   {v:'8.3.183',date:'2026-12-23',title:'Cleaner menus',items:['Codex tabs no longer overlap','Long story and news titles fit','Clearer text in Heroes, Rank Rewards, Inbox and Settings']},
   {v:'8.3.182',date:'2026-12-23',title:'One more stage',items:['Next Stage button after a win','Defeat screen shows how close you were','Golden Mochi: a full level of EXP when you have not leveled for a while','Hit 10 or more foes with your Unique to get 25% of its cooldown back','Cards tell you how many picks are left until Mutation and Evolution']},
   {v:'8.3.181',date:'2026-12-22',title:'Mutation and Evolution cards',items:['Mutation and Evolution picks now use the same card style as level-ups','The full description is always shown']},
@@ -13285,12 +13286,13 @@ class Game extends Phaser.Scene {
     const stageLabel=st.chapterStage?('C'+(st.chapter+1)+'-'+st.chapterStage):String(index+1).padStart(2,'0');
     const chapter=this.add.text(x+37,y+20,'Stage '+stageLabel,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#172014':'#ddd5e5'}).setOrigin(0.5);
     const icon=this.add.text(x+19,y+h-25,open?st.emoji:(st.ready===false?'🛠️':'🔒'),{fontSize:'22px'}).setOrigin(0.5);
-    const name=this.add.text(x+39,y+43,st.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:h<92?'13px':'15px',color:open?'#fffaf2':'#c4bdca',stroke:'#120a16',strokeThickness:2}).setOrigin(0,0.5);
+    const name=this.add.text(x+39,y+(h<96?39:43),st.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:h<92?'13px':'15px',color:open?'#fffaf2':'#c4bdca',stroke:'#120a16',strokeThickness:2}).setOrigin(0,0.5);
     const en=this.add.text(x+39,y+61,st.en.toUpperCase(),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'8px',color:open?Phaser.Display.Color.IntegerToColor(color).rgba:'#82798d'}).setOrigin(0,0.5);
     const power=this.add.text(x+w-16,y+20,open?('⚡ '+currentPower+' / '+recommended+'  '+ps.label):('⚡ '+currentPower+' / suggested '+recommended),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:open?'10px':'8px',color:open?ps.hex:'#8f8798'}).setOrigin(1,0.5);
     if(open){const pw=power.width+14,pb=this.add.graphics();pb.fillStyle(0x0d0913,0.82);pb.fillRoundedRect(x+w-16-pw+7,y+11,pw,18,9);pb.lineStyle(1.4,ps.color,0.9);pb.strokeRoundedRect(x+w-16-pw+7,y+11,pw,18,9);cont.add(pb);}
     const desc=open?st.lore:(st.ready===false?'Boss fight and stage art are still in production':('Clear the previous stage to unlock this path'));
-    const lore=this.add.text(x+39,y+h-25,desc,{fontFamily:'sans-serif',fontSize:h<92?'8px':'9px',color:open?'#ddd4df':'#8f8798',wordWrap:{width:w-39-actionW-28},maxLines:2}).setOrigin(0,0.5);
+    const lore=this.add.text(x+39,y+h-(h<96?22:25),desc,{fontFamily:'sans-serif',fontSize:h<92?'8px':'9px',color:open?'#ddd4df':'#8f8798',wordWrap:{width:w-39-actionW-28},maxLines:2}).setOrigin(0,0.5);
+    { const L=lore.getWrappedText?.(desc)||[]; if(L.length>2)lore.setText(L[0].trim()+'\n'+L[1].trim().replace(/[\s,—-]*\S+$/,'')+'…'); }   /* v8.3.184 ข้อความยาวจบด้วย … ไม่ขาดกลางคำ */
     const action=this.add.text(actionX+actionW/2,y+h-22.5,open?'Play  ▶':(st.ready===false?'Coming soon':'Locked'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#d8ffe5':'#9b91a5'}).setOrigin(0.5);
     if(h<96)en.setVisible(false);   // การ์ดเตี้ย (แนวนอน) ซับไตเติลซ้อนทับ lore — ซ่อน (เป็นชื่อซ้ำตัวพิมพ์ใหญ่อยู่แล้ว)
     cont.add([chapter,icon,name,en,power,lore,action]);this._zone(x,y,w,h,open?fn:()=>Sfx.select());
@@ -13559,7 +13561,7 @@ class Game extends Phaser.Scene {
       });
       this.load.image(artKey,verUrl(url));if(!this.load.isLoading())this.load.start();
     }
-    if((artKey==='screen_heroes'&&title!=='Event')||title==='Equipment'||title==='Affix Forge'){if(title==='Affix Forge'&&veil)veil.setFillStyle(0x110c19,.84).setAlpha(1);else if(title!=='Heroes'&&veil)veil.setAlpha(.84);this.menu.add(veil?[bg,veil]:[bg]);if(drawHeader)this.drawRosterHeader(backScreen,artKey==='screen_heroes'?'Heroes':title);return;}
+    if((artKey==='screen_heroes'&&title!=='Event')||title==='Equipment'||title==='Affix Forge'){if(title==='Affix Forge'&&veil)veil.setFillStyle(0x110c19,.84).setAlpha(1);else if(title!=='Heroes'&&veil)veil.setAlpha(.84);if(artKey==='screen_heroes')title='Heroes';}   /* v8.3.184 หัวหน้าแบบเดียวกันทุกหน้า */
     if(!drawHeader){this.menu.add(veil?[bg,veil]:[bg]);return;}   // v8.0.85 หน้าที่วาดหัวเอง (Forge) ไม่ให้หัวมาตรฐานซ้อน
     const headY=compact?27:52;
     const chrome=this.headerTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',currency:'#f4d9a1',shadow:'#27182f',surface:0x261e30,border:0x6d536d};
@@ -13993,13 +13995,13 @@ class Game extends Phaser.Scene {
     const w=this.W,y=54+(this._hdrShift?.()||0),bw=Math.min(w-28,360),x0=(w-bw)/2,tw=bw/2,F='NunitoUI, sans-serif';
     [['gear','⚔ Equipment'],['upgrade','✦ Weave & Rank']].forEach(([id,lbl],i)=>{
       const tx=x0+i*tw,on=id===active,g=this.add.graphics();
-      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,26,13);
-      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,26,13);
+      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,30,15);
+      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,30,15);
       this.menu.add(g);
-      this.menu.add(this.add.text(tx+tw/2,y+13,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      this.menu.add(this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
       if(id==='upgrade'&&this.hasTargetBadge?.('upgrade'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
       if(id==='gear'&&this.hasTargetBadge?.('gear'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
-      this._zone(tx+2,y,tw-4,26,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
       this.tapZones[this.tapZones.length-1].tag='upg_tab_'+id;
     });
   }
@@ -14007,11 +14009,11 @@ class Game extends Phaser.Scene {
     const w=this.W,y=50+(this._hdrShift?.()||0),bw=Math.min(w-28,390),x0=(w-bw)/2,tabs=[['skills','📖 Recipes'],['bestiary','👾 Bestiary'],['story','📜 Story']],tw=bw/tabs.length,F='NunitoUI, sans-serif';
     tabs.forEach(([id,lbl],i)=>{
       const tx=x0+i*tw,on=id===active,g=this.add.graphics();
-      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,24,12);
-      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,24,12);
+      g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,30,15);
+      g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,30,15);
       this.menu.add(g);
-      this.menu.add(this.add.text(tx+tw/2,y+12,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'10.5px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
-      this._zone(tx+2,y,tw-4,24,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this.menu.add(this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
       this.tapZones[this.tapZones.length-1].tag='codex_tab_'+id;
     });
   }
@@ -14019,12 +14021,12 @@ class Game extends Phaser.Scene {
     this.menu.removeAll(true); this.tapZones=[]; this._screenBg('📖 Bestiary','screen_bestiary'); this.drawCodexTabs?.('bestiary');
     const w=this.W,h=this.H,hs=this._hdrShift(),L=BESTIARY.slice().sort((x,y)=>x.ord-y.ord),seen=L.filter(m=>Save.kills(m.id)>0).length,weak=L.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).length;
     const paperAreas=[];const T=(x,y,t,sz,c,st,ox=0,oy=0)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:paperAreas.some(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)?this.menuArtInk(c):c||'#fff'}).setOrigin(ox,oy);this.menu.add(q);return q;};
-    T(w/2,87+hs,'Found '+seen+' / '+L.length+' · Weak spots '+weak+' · 💭 '+(Save.data.memories|0)+' Memories',11,'#ffe08a','bold',.5,.5);
-    const tierT=T(w/2,103+hs,'Defeat 1 · 100 · 1,000 (bosses 1 · 5 · 25) to earn 💭 Memories',11,'#8bd3ff','normal',.5,.5);if(tierT.width>w-24)tierT.setScale((w-24)/tierT.width);   /* v8.3.183 เดิมทับแท็บ Codex และล้นจอ */
-    const portrait=w<=h,cols=portrait?2:3,gap=7,cardW=(w-28-gap*(cols-1))/cols,rows=portrait?Math.max(3,Math.min(6,Math.floor((h-116-hs-46)/77))):3,perPage=cols*rows,pages=Math.max(1,Math.ceil(L.length/perPage));
+    T(w/2,92+hs,'Found '+seen+' / '+L.length+' · Weak spots '+weak+' · 💭 '+(Save.data.memories|0)+' Memories',11,'#ffe08a','bold',.5,.5);
+    const tierT=T(w/2,108+hs,'Defeat 1 · 100 · 1,000 (bosses 1 · 5 · 25) to earn 💭 Memories',11,'#8bd3ff','normal',.5,.5);if(tierT.width>w-24)tierT.setScale((w-24)/tierT.width);   /* v8.3.183 เดิมทับแท็บ Codex และล้นจอ */
+    const portrait=w<=h,cols=portrait?2:3,gap=7,cardW=(w-28-gap*(cols-1))/cols,rows=portrait?Math.max(3,Math.min(6,Math.floor((h-120-hs-46)/77))):3,perPage=cols*rows,pages=Math.max(1,Math.ceil(L.length/perPage));
     if(this._bestFocus){ const k=L.findIndex(m=>m.id===this._bestFocus); if(k>=0)this._bestPage=Math.floor(k/perPage); this._bestFocus=null; }
     this._bestPage=Phaser.Math.Clamp(this._bestPage||0,0,pages-1);
-    const items=L.slice(this._bestPage*perPage,this._bestPage*perPage+perPage),y0=(portrait?116:114)+hs,cardH=Math.min(portrait?84:80,(h-y0-46-gap*(rows-1))/rows);
+    const items=L.slice(this._bestPage*perPage,this._bestPage*perPage+perPage),y0=(portrait?120:119)+hs,cardH=Math.min(portrait?84:80,(h-y0-46-gap*(rows-1))/rows);
     this._bestArtQueued=this._bestArtQueued||new Set();let queued=false;
     for(const m of items){if(!m.tex||!m.tex.startsWith('codex_c3_')||this.textures.exists(m.tex)||this._bestArtQueued.has(m.tex))continue;
       this._bestArtQueued.add(m.tex);queued=true;
@@ -14207,7 +14209,7 @@ class Game extends Phaser.Scene {
   buildSkillArchive(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Recipe Book','screen_codex');this.drawCodexTabs?.('skills');
     const w=this.W,h=this.H,portrait=w<=h;let tab=this._skillArchiveTab||'builds';if(tab==='attack'||tab==='passive'||tab==='weapons')tab='builds';   // v8.0.29 Weapons → Heroes & Builds   // v4.62: สกิล/passive เดิมเลิกใช้แล้ว (character-first)
-    const tabY=82+(this._hdrShift?.()||0),tabH=32,tabGap=6,tabN=5,tabW=Math.min(120,(w-32-tabGap*(tabN-1))/tabN),tabX=w/2-(tabW*tabN+tabGap*(tabN-1))/2;
+    const tabY=86+(this._hdrShift?.()||0),tabH=32,tabGap=6,tabN=5,tabW=Math.min(120,(w-32-tabGap*(tabN-1))/tabN),tabX=w/2-(tabW*tabN+tabGap*(tabN-1))/2;
     const drawTab=(x,label,on,fn,color)=>{const g=this.add.graphics();g.fillStyle(on?this._darken(color,.55):0x292032,0.96);g.fillRoundedRect(x,tabY,tabW,tabH,10);g.lineStyle(1.8,on?color:0x51445f,1);g.strokeRoundedRect(x,tabY,tabW,tabH,10);const t=this.add.text(x+tabW/2,tabY+tabH/2,label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:tabW<72?'8px':tabW<110?'9px':'10px',color:on?'#ffffff':'#998da7'}).setOrigin(0.5);this.menu.add([g,t]);this._zone(x,tabY,tabW,tabH,fn);};
     drawTab(tabX,'📖 Builds',tab==='builds',()=>{this._skillArchiveTab='builds';this._skillArchiveSelected=null;this.buildSkillArchive();},0xf0a54a);
     drawTab(tabX+tabW+tabGap,'🔮 Relics '+Object.keys(RELICS).length,tab==='relics',()=>{this._skillArchiveTab='relics';this._codexRelicPage=0;this._skillArchiveSelected=null;this.buildSkillArchive();},0xc07bff);
@@ -15735,7 +15737,7 @@ class Game extends Phaser.Scene {
     if(fn)this._zone(x,y,w,h,()=>{Sfx.select&&Sfx.select();fn();});return art;
   }
   heroesContentTop(){const L=this.rosterTabLayout();return Math.max(this.W<=this.H?193*this.W/941:102,L.y+L.h+10);}
-  rosterTabLayout(){const w=this.W,p=w/941,h=Math.max(36,Math.min(48,86*p)),gap=Math.max(8,18*p),tw=Math.min(w*.245,220),y=w<=this.H?Math.max(42,110*p):50;return{tw,h,gap,y,x0:(w-tw*3-gap*2)/2};}
+  rosterTabLayout(){const w=this.W,p=w/941,h=Math.max(36,Math.min(48,86*p)),gap=Math.max(8,18*p),tw=Math.min(w*.245,220),y=w<=this.H?Math.max(78,110*p):50;return{tw,h,gap,y,x0:(w-tw*3-gap*2)/2};}
   heroTone(){const id=(this._heroesTab||'roster')==='roster'?(this._heroPreview||Save.data.character):Save.data.character;return({momo:{fill:0xa52f53,edge:0xffb99b},mint:{fill:0x22616b,edge:0x8bece5},cocoa:{fill:0x754327,edge:0xf5bd7c},taro:{fill:0x63398c,edge:0xd3a1ff},yuzu:{fill:0x756123,edge:0xffe67d},sesame:{fill:0x444552,edge:0xe9e3f6}})[id]||{fill:0xa52f53,edge:0xffb99b};}
   menuRasterIcon(key,x,y,size){if(!this.textures.exists(key))return null;const im=this.add.image(x,y,key),scale=Math.min(size/im.width,size/im.height);im.setScale(scale);this.menu.add(im);return im;}
   menuRasterPanel(key,x,y,w,h,sourceCap){
@@ -15890,7 +15892,7 @@ class Game extends Phaser.Scene {
       const g=this.add.graphics();g.fillStyle(open?0x17101f:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xffc85a:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xffc85a,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}
       const icon=this.add.text(x+30,y+ch/2,open?c.emoji:'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#fff4df':'#98909f'}).setOrigin(0,0);
-      const desc=this.add.text(x+57,y+40,c.desc,{fontFamily:'sans-serif',fontSize:'9px',color:open?'#cfc2d5':'#746d7a',wordWrap:{width:cw-126},maxLines:2}).setOrigin(0,0);
+      const desc=this.add.text(x+57,y+40,c.desc,{fontFamily:'sans-serif',fontSize:'9px',color:open?'#cfc2d5':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
       const state=this.add.text(x+cw-13,y+ch/2,open?'Enter  ▶':i===0&&!tutorialPassed?'Clear Tutorial':c.ready?('Clear Chapter '+i):'Coming soon',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#ffe08a':'#756d7e'}).setOrigin(1,0.5);
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.selectedChapter=i;this.menuScreen='stage';this.buildMenuScreen();}:()=>this.showBanner('🔒 '+c.name,i===0&&!tutorialPassed?'Clear the Tutorial card above to unlock Chapter 1':c.ready?'Defeat The Great Hunger and clear Chapter 1 first':'This Chapter is in development',1200));
     });
@@ -15900,7 +15902,7 @@ class Game extends Phaser.Scene {
       const g=this.add.graphics();g.fillStyle(open?0x1a1030:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xc58bff:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xc58bff,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}
       const icon=this.add.text(x+30,y+ch/2,open?'📜':'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,'Endgame · Recipe Maps',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#f3e4ff':'#98909f'}).setOrigin(0,0);
-      const desc=this.add.text(x+57,y+40,'Maps, Atlas, Uniques and the Pinnacle Boss',{fontFamily:'sans-serif',fontSize:'9px',color:open?'#d4c2e6':'#746d7a',wordWrap:{width:cw-126},maxLines:2}).setOrigin(0,0);
+      const desc=this.add.text(x+57,y+40,'Maps, Atlas, Uniques and the Pinnacle Boss',{fontFamily:'sans-serif',fontSize:'9px',color:open?'#d4c2e6':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
       const state=this.add.text(x+cw-13,y+ch/2,open?'Enter  ▶':'Finish Chapter 3',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#e2b8ff':'#756d7e'}).setOrigin(1,0.5);
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.menuScreen='recipes';this.buildMenuScreen();}:()=>this.showBanner('🔒 Endgame','Finish the story (Chapter 3) to unlock Recipe Maps',1200));
     }
@@ -18351,8 +18353,8 @@ class Game extends Phaser.Scene {
   mcOpen(id){ const d=Save.data||{},g=MC_GALLERY.find(x=>x[0]===id); if(!g||!this.mcScene(id))return false; if((d.mcSeen||{})[id])return true; return g[3]<0?!!d.tutorialDone:!!(d.stageMastery||{})[g[3]]; }
   buildStoryBook(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg('Story','screen_chapter','hub'); this.drawCodexTabs?.('story');
     const w=this.W,h=this.H,hs=this._hdrShift(),list=MC_GALLERY.filter(g=>this.mcScene(g[0])),open=list.filter(g=>this.mcOpen(g[0])).length,F='NunitoUI, sans-serif';
-    this.menu.add(this.add.text(w/2,88+hs,'📖 Story so far · '+open+' / '+list.length+' scenes',{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:'#ffe08a'}).setOrigin(.5));
-    const top=102+hs,gap=8,cols=2,cw=(w-28-gap)/cols,rows=Math.ceil(list.length/cols),th=Math.max(52,Math.min(66,(h-top-12)/rows-gap));
+    this.menu.add(this.add.text(w/2,93+hs,'📖 Story so far · '+open+' / '+list.length+' scenes',{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:'#ffe08a'}).setOrigin(.5));
+    const top=106+hs,gap=8,cols=2,cw=(w-28-gap)/cols,rows=Math.ceil(list.length/cols),th=Math.max(52,Math.min(66,(h-top-12)/rows-gap));
     list.forEach(([id,em,name],i)=>{ const x=14+(i%cols)*(cw+gap),y=top+Math.floor(i/cols)*(th+gap),ok=this.mcOpen(id),sc=this.mcScene(id),g=this.add.graphics();
       g.fillStyle(0x000000,.35).fillRoundedRect(x+2,y+3,cw,th,12).fillStyle(ok?0x2c1f3c:0x1d1726,.95).fillRoundedRect(x,y,cw,th,12).lineStyle(1.5,ok?0xe0b981:0x463c55,ok?.9:.8).strokeRoundedRect(x,y,cw,th,12);
       const r=Math.min(18,th*.32),cx=x+10+r,cy=y+th/2; g.fillStyle(ok?0x4a2f5e:0x2a2334,1).fillCircle(cx,cy,r); this.menu.add(g);
@@ -23597,7 +23599,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const sr=this._quitSummary?null:this._starRes,S=L.stars;this._summaryStarObjs=[];
     if(sr||S)this.summaryCard(box,S,0x1f1730,0x8a6a4f);
     if(sr){const cell=S.w/3;for(let b=0;b<3;b++){const got=!!(sr.mask&(1<<b)),x=S.x+cell*(b+.5);{const si79=this.tuHas?.('sc79_star_socket')&&this.tuImg?.('sc79_star_socket',got?1:0,x-12,S.y+22,38,38);if(si79)box.push(si79);else{const so=this.add.graphics();so.fillStyle?.(got?0x5a3a1c:0x2a2236,1);so.fillCircle?.(x-12,S.y+22,17);so.lineStyle?.(2,got?0xffd27a:0x5d5070,got?.95:.6);so.strokeCircle?.(x-12,S.y+22,17);box.push(so);}}const star=this.add.star?this.add.star(x-12,S.y+22,5,7.5,16,got?0xffda89:0x3a3048).setStrokeStyle(2,got?0xfff1c4:0x796c8b,got?.9:.8):this.summaryText(box,x-12,S.y+22,got?'★':'☆',28,got?'#ffda89':'#796c8b',40,.5);if(this.add.star)box.push(star);this._summaryStarObjs.push(star);   /* v8.1.144 owner 🐞: ★ glyph sat off the socket → shape centred on it */if(animate&&got)star.setAlpha(0);
-      this.summaryText(box,x+16,S.y+23,sr.fresh&(1<<b)?'NEW':'',9,'#bff0d3',30,.5);this._summaryBtns.push({x:S.x+b*cell,y:S.y,w:cell,h:S.h,tag:'star_'+b,fn:()=>this.openSummaryDetails('stars',b)});}
+      this.summaryText(box,x+23,S.y+23,sr.fresh&(1<<b)?'NEW':'',9,'#bff0d3',30,.5);this._summaryBtns.push({x:S.x+b*cell,y:S.y,w:cell,h:S.h,tag:'star_'+b,fn:()=>this.openSummaryDetails('stars',b)});}
     }else this.summaryText(box,S.x+S.w/2,S.y+22,this._quitSummary?'Collected rewards are saved':'Adventure complete',13,'#c5b4d1',S.w-16,.5);
     const R=L.loot;this.summaryRewardPanel(box,R);this.summaryText(box,R.x+32,R.y+22,'REWARDS',10,'#c9b4d4',R.w-32);this.summaryText(box,R.x+R.w-32,R.y+22,'View all ›',10,'#e8d1a3',90,1);
     const topH=R.h-46,sugarText=this.summaryText(box,R.x+16,R.y+topH*.56,'+'+Math.max(0,this.sugarStage||0),Math.min(32,R.w*.09),'#ffdf9a',R.w*.4-20);
@@ -23618,7 +23620,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.summaryText(box,G.x+16,G.y+40,gain>0?'Power +'+gain:'Power '+(this._powerAfter??Save.power(this.character)),14,'#efffe9',G.w-32);
     this.buildSummaryExpBar(box,L.x,L.y,L.w,L.h,12,animate);
     const T=L.stats;this.summaryCard(box,T,0x1c1627,0x49384e);const mm=Math.floor((this.elapsed||0)/60),ss=Math.floor((this.elapsed||0)%60),detailW=Math.min(96,T.w*.32);
-    this.summaryText(box,T.x+4,T.y+22,mm+':'+ss.toString().padStart(2,'0')+'  ·  '+(this.stageKills||0)+' KOs',12,'#c8b5d2',T.w-detailW-12);
+    this.summaryText(box,T.x+14,T.y+22,mm+':'+ss.toString().padStart(2,'0')+'  ·  '+(this.stageKills||0)+' KOs',12,'#c8b5d2',T.w-detailW-22);
     this.summaryButton(box,{x:T.x+T.w-detailW,y:T.y,w:detailW,h:T.h},'Details',()=>this.openSummaryDetails('run'),false,'details');
     const F=L.footer,hasAd=this.sugarStage>0&&!this._summaryDoubled,primary=L.land?{x:F.x,y:F.y,w:hasAd?F.w*.58:F.w,h:48}:{x:F.x,y:F.y,w:F.w,h:48};
     const nx=last?null:this.summaryNextStage?.();   /* v8.3.182 เจ้าของ: ปุ่มหลัก = Next Stage · Lobby เป็นปุ่มรอง */
@@ -23823,6 +23825,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       roleT=hl?this.add.text(textX,y+51,hl.t,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:hl.c,stroke:hl.s,strokeThickness:3,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0):this.add.text(textX,y+55,role,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:roleColor,wordWrap:{width:textW},maxLines:1}).setOrigin(0,0);
       if(hl&&hl.prog){roleT.setWordWrapWidth(null);let fs=parseInt(roleT.style.fontSize)||14;while(roleT.width>textW&&fs>9)roleT.setFontSize(--fs+'px');}
       descT=this.add.text(textX,y+75,dd,{fontFamily:'sans-serif',fontSize:w<300?'9px':'11px',color:descriptionColor,lineSpacing:2,wordWrap:{width:textW},maxLines:2}).setOrigin(0,0);
+      if(!whole&&h>=140&&(descT.getWrappedText?.(dd)?.length||0)>2)descT.setFontSize('10px').setLineSpacing(0).setMaxLines(0).setY(y+73),descT.height>48&&descT.setWordWrapWidth(textW*1.14).setScale(Math.min(.88,48/descT.height));   /* v8.3.184 คำอธิบายยาวได้ 3 บรรทัด */
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
       if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }
@@ -31188,9 +31191,13 @@ const RENDER_DPR=RENDER_BASE_DPR*UI_SCALE;   // layout px → backing px (รว
 const RENDER_W = Math.max(1,Math.round(_vs0.w*RENDER_BASE_DPR));
 const RENDER_H = Math.max(1,Math.round(_vs0.h*RENDER_BASE_DPR));
 // Phaser Text มี CanvasTexture แยกและค่าเริ่มต้น resolution 1 จึงต้องเพิ่มตาม DPR เช่นกัน
+// v8.3.184 เจ้าของ: ฟอนต์เดียวทั้งเกม + ตัวหนังสือไม่เล็กกว่า 10px (จุดเดียว ครอบทุกหน้า)
+const UI_FONT='NunitoUI, sans-serif',UI_MIN_FONT=10;
+function uiTextStyle(st){ if(!st)return st; const fam=st.fontFamily==='sans-serif',n=typeof st.fontSize==='number'?st.fontSize:parseFloat(st.fontSize),small=n>0&&n<UI_MIN_FONT; if(!fam&&!small)return st;
+  const o=Object.assign({},st); if(fam)o.fontFamily=UI_FONT; if(small)o.fontSize=UI_MIN_FONT+'px'; return o; }
 const _textFactory=Phaser.GameObjects.GameObjectFactory.prototype.text;
 Phaser.GameObjects.GameObjectFactory.prototype.text=function(x,y,value,style){
-  return _textFactory.call(this,x,y,value,style).setResolution(RENDER_DPR);
+  return _textFactory.call(this,x,y,value,uiTextStyle(style)).setResolution(RENDER_DPR);
 };
 // v8.0.1 เจ้าของ: แท็บล่างต้องอยู่ทุกหน้า → builder ระดับหน้าทุกตัวผ่าน navWrapBuild (เรียกซ้อนใน buildMenuScreen = ทำงานตามเดิม)
 const NAV_WRAP=['buildAchievements','buildBazaar','buildBestiary','buildChapterSelect','buildCraftBench','buildMerge','buildDaily','buildDig','buildGear','buildGearInbox','buildHub','buildHubGroup','buildKitchen','buildNews','buildPlayStats','buildRankPerks','buildSettings','buildSkillArchive','buildStageSelect','buildTradeIn','buildUpgrade','buildChars','buildTalents','buildStats','buildLobby','buildWardrobe','buildPatrol','buildRanking','buildGm','buildHeroes','buildStoryBook'];   // v8.1.71 หน้าใหม่ (Wardrobe/Patrol/Ranks/GM) ลืมใส่ → กดปุ่มในหน้าแล้วแท็บล่างหาย

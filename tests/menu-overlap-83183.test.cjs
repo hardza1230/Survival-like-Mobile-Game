@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=fs.readFileSync('game.js','utf8');
 const body=n=>{const i=src.indexOf('\n  '+n+'(');assert(i>=0,n);const j=src.slice(i+3).search(/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/);return src.slice(i,i+3+j);};
 const num=(s,re)=>{const m=re.exec(s);assert(m,String(re));return +m[1];};
-const tabs=body('drawCodexTabs'),tabEnd=num(tabs,/y=(\d+)\+\(this\._hdrShift/)+24;
+const tabs=body('drawCodexTabs'),tabEnd=num(tabs,/y=(\d+)\+\(this\._hdrShift/)+30;
 const best=body('buildBestiary'),story=body('buildStoryBook');
 assert(num(best,/T\(w\/2,(\d+)\+hs,'Found '/)-7>=tabEnd,'Found line below the tabs');
 assert(num(best,/tierT=T\(w\/2,(\d+)\+hs/)-7>=tabEnd,'tier line below the tabs');

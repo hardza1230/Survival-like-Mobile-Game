@@ -6,7 +6,7 @@ assert(ol.includes('if(vault&&this.drawRelicVault?.(opts,startY,t)){} else'),'fa
 assert(method('highlightCard').includes('if(c&&c.onFocus){ c.onFocus(); return; }'));assert(method('pickCardAt').includes('if(this.levelChoiceHint&&!c.onFocus)'));
 const rv=method('drawRelicVault');assert(rv.includes("realTex?.('vault80_bg')")&&rv.includes("realTex?.('vault80_pedestal')")&&rv.includes('this.lvlCards.push(card)')&&rv.includes("'Tap again to take “'"));
 assert(!s.includes('drawEvoForge')&&!s.includes('drawRecipeBook')&&ol.includes("'🧬 MUTATION · pick one · tap twice'")&&ol.includes("'✨ EVOLUTION · tap twice to evolve'"),'v8.3.181 owner: Mutation / Evolution = themed cards');
-const rc=method('drawReadableChoiceCard');assert(rc.includes('const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;')&&(rc.match(/setMaxLines\(0\)/g)||[]).length===2,'full text, never cut');
+const rc=method('drawReadableChoiceCard');assert(rc.includes('const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;')&&(rc.match(/if\(whole\)\{[^\n]*setMaxLines\(0\)/g)||[]).length===2,'full text, never cut');
 const ao=fs.readFileSync('docs/art_orders/80_SPECIAL_PICKS.md','utf8');for(const k of ['vault80_bg','vault80_pedestal','forge80_anvil','book80_spread','book80_page_glow','pathcard80_back'])assert(ao.includes(k),k);
 for(const id of ['sniper','shotgun','ricochet','glacier','barrage','pierce','brawler','titan','dashboxer','storm','smite','tempest','prism','lens','sentinel']){assert(ao.includes('pathcard80_'+id+'.png'),id);assert(s.includes("{id:'"+id+"',"),'real path id '+id);}
 console.log('special picks ok');
