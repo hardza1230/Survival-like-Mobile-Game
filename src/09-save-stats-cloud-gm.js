@@ -589,6 +589,15 @@ const Cloud = {
       this.user=r.data.user||r.data.session?.user; this.ready=true; this.loginTele('native',t0,'ok'); try{ this._onLogin&&this._onLogin(); }catch(e){} return {ok:true,native:true,done:true};
     }catch(e){ const m=String(e&&e.message||e); this.loginTele('native',t0,'err:'+m.slice(0,80)); if(/cancel/i.test(m))return {ok:false,msg:'Sign-in cancelled'}; return null; } },
   loginTele(way,t0,res){ try{ if(typeof Tele!=='undefined')Tele.ev('login',{way,ms:Date.now()-t0,res}); }catch(e){} },
+  /* v8.3.191 ปุ่ม Delete Account (กฎ Google Play · docs/sql/delete_my_account.sql): เซิร์ฟเวอร์ลบบัญชี+เซฟ+สถิติของเครื่องนี้ก่อน สำเร็จแล้วค่อยล้างในเครื่อง · ล้มเหลว = ไม่แตะอะไรเลย */
+  async deleteAccount(){ if(typeof GM!=='undefined'&&GM.testing())return {ok:false,msg:'End the test profile first'}; if(!(await this.ensureClient()))return {ok:false,msg:'No connection. Nothing was deleted.'};
+    const hold=this.hold,on=Tele.on,google=this.isGoogle(); this.hold=true; clearTimeout(this._pushT); clearTimeout(this._statT); Tele.on=()=>false;
+    const fail=msg=>{ this.hold=hold; Tele.on=on; return {ok:false,msg}; };
+    try{ for(let i=0;i<20&&Tele._busy;i++)await new Promise(r=>setTimeout(r,150));
+      if(google){ const s=(await this.sb.auth.getSession()).data.session; if(!s)return fail('Sign in again, then delete your account'); }
+      const {data,error}=await this.sb.rpc('delete_my_account',{p_install:Tele.id()}); if(error||!data||!data.ok||(google&&!data.account)){ console.warn('[cloud] delete',error&&error.message); return fail('Could not delete right now. Nothing was deleted.'); }
+    }catch(e){ console.warn('[cloud] delete',e); return fail('No connection. Nothing was deleted.'); }
+    try{ await this.sb.auth.signOut({scope:'local'}); }catch(e){} this.user=null; this.ready=false; return {ok:true}; },
   async signOut(){ try{ if(this.sb)await this.sb.auth.signOut(); }catch(e){} this.user=null;this.ready=false; },
 };
 

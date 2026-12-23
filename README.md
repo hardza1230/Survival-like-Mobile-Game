@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **23 ธันวาคม 2026 · โค้ดเกม v8.3.190** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **23 ธันวาคม 2026 · โค้ดเกม v8.3.191** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 **ล่าสุด (v8.3.159–162 · 14–15 ธ.ค.):** ระดับง่าย/กลาง/ยาก + loot bomb บอส · การ์ดเลเวลอัพน้อยลง ~30% · Hunger’s Mouth มี Elite/มือบอสตามจำนวนฆ่า · เวลาด่านเดินเสมอ · ไอเทมสนามตั้งแต่ C1-2 · ดาเมจโจมตีพื้นฐานฮีโร่เท่า Strawberry · การ์ดโลภ 🍯 · สัญญาต้องสาป ☠️ · เสียงสหาย Yuzu · เพลงหน้าโหลดใหม่ · รายละเอียด `docs/DELIVERIES.md` · รายการรอ QA `docs/STATUS.md`
 
@@ -62,6 +62,7 @@
   - **แจ้งเตือน + Daily Streak v8.3.85 (แนว Duolingo):** `@capacitor/local-notifications` 8.3.1 · `Notify` เตือนสวนเสร็จ (ตรงเวลา) · ภารกิจรายวัน 19:00 พรุ่งนี้ · หายไป 48 ชม. / 7 วัน (Ruby พูดกวนขึ้นเรื่อย ๆ `NOTIFY_LINES`) · ขอสิทธิ์หลังชนะ C1-2 โดย Ruby อธิบายก่อน · Settings ⏰ Reminders · `Streak` 🔥 วันที่เคลียร์ด่าน/Delve node ติดกัน · Freeze 1/สัปดาห์ · รางวัล 7/30/100 วัน · Ruby ทักตอนกลับมาหลังหายไป ≥2 วัน
   - **🎪 อีเวนต์รายสัปดาห์ v8.3.86 (อาร์ตใบ 107 v8.3.87: ไอคอน + หิมะเทศกาล):** `Events` (src/09) หมุน 6 อันทุกวันจันทร์ (`WEEK_EVENTS`: Lucky Situations · Gold Rush · Boss Rush Week · Deep Delve Week · Boss of the Week · Invasion Week) · เปิดหลังจบ C1 (`FEATURE_OPEN.event=5`) · เป้า 3 ขั้น `EVENT_GOAL` 3/8/15 แต้ม · 🍪 Cookie + ร้าน `EVENT_SHOP` (จำกัดต่อสัปดาห์) · ❄️ Winter Festival 15 ธ.ค.–5 ม.ค. (`EVENT_FESTIVAL`) · หน้า `buildEvent` + ปุ่ม `lobbyEventBtn` · อาร์ตใบ 107 ส่งครบ 11 ไฟล์ · รอผูก
   - **หน้า Event ใหม่ v8.3.177 (เจ้าของเลือกแบบ A หน้าเดียว):** ป้ายเทศกาล + หีบเป้าหมาย 3 ใบบนหลอดเดียว + การ์ดภาพ Hunger Rifts / Hunger’s Mouth + Cookie Shop 5 การ์ด · หน้าย่อย Rift 6 หน้าใช้กรอบและพื้นหลังชุดเดียวกัน · ใช้อาร์ตเดิม รางวัลและราคาไม่เปลี่ยน
+  - **Delete Account v8.3.191:** ลบบัญชีและข้อมูลได้ใน Settings → Account
   - **เสียง Ruby A42 v8.3.190:** ประโยคใหม่ของ Grandma’s Pot 2 + Hunger’s Mouth 1 (ElevenLabs)
   - **แผงอบ Golem ขึ้นเอง v8.3.189:** ไม่มีเตาในแมพแล้ว · มีชิ้นส่วนครบ 3 → แผงอบขึ้นเอง 1 ครั้งต่อด่าน · Later เก็บชิ้นไว้ด่านหน้า
   - **ทางเลือกเป็น popup v8.3.188:** Golem ถาม Bake now / Keep gathering + เครื่องเทศแตะเปิดปิด · Vault Altar / Trial เลือกคำสาปทันที · Seasonal Harvest เลือกฤดูถัดไปเมื่อเต็ม

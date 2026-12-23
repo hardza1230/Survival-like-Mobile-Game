@@ -11,9 +11,9 @@ const run=(gm,W=360,H=668)=>{ const texts=[],rows=[];
 for(const gm of [false,true])for(const [w,h] of [[320,496],[360,668],[412,843]]){ const {s,texts,rows}=run(gm,w,h),g=n=>texts.find(t=>t.t===n).y;
   assert(g('Sound')<g('Gameplay')&&g('Gameplay')<g('Account'));
   const names=rows.map(r=>r.n);assert.equal(new Set(names).size,names.length,'no row twice');
-  assert.equal(rows.length,gm?19:16,'every setting is on the page');
+  assert.equal(rows.length,gm?20:17,'every setting is on the page');
   const sec=n=>{const y=rows.find(r=>r.n===n).y;return y>g('Account')?'A':y>g('Gameplay')?'G':'S';};
-  assert.equal(['Music Volume','Button Size','Frame Rate','Cloud Save Account','Reminders','Share Play Stats','Ad Privacy'].map(sec).join(''),'SGGAAAA');
+  assert.equal(['Music Volume','Button Size','Frame Rate','Cloud Save Account','Reminders','Share Play Stats','Ad Privacy','Delete My Data'].map(sec).join(''),'SGGAAAAA');
   const z=s.tapZones.filter(q=>/^set_/.test(q.tag||''));assert.equal(z.length,rows.length);assert(rows.every(r=>r.h>=44),'easy to tap');
   const all=[...s.tapZones].sort((a,b)=>a.y-b.y);for(let k=1;k<all.length;k++)if(all[k-1].x+all[k-1].w>all[k].x&&all[k].x+all[k].w>all[k-1].x)assert(all[k].y>=all[k-1].y+all[k-1].h,'tap areas do not overlap');
 }

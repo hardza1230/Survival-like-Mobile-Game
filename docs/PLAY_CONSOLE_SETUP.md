@@ -17,7 +17,7 @@
 ## Data safety
 
 - เก็บหรือแชร์ข้อมูลไหม → **Yes** · เข้ารหัสระหว่างส่ง → **Yes** · ผู้ใช้ขอลบข้อมูลได้ → **Yes**
-- Delete account URL → privacy.html (ข้อ 6: อีเมลขอลบ ภายใน 30 วัน) · ในแอปมี Sign out + Reset ใน Settings
+- Delete account URL → privacy.html (ข้อ 6: ปุ่มในแอป Settings → Account → Delete Account หรืออีเมล ภายใน 30 วัน · v8.3.191) · ในแอปมี Sign out + Reset ใน Settings
 
 | ประเภทข้อมูล | เก็บ | แชร์ | บังคับ/เลือกได้ | จุดประสงค์ |
 |---|---|---|---|---|

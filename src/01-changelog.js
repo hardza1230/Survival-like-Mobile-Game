@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.191',date:'2026-12-23',title:'Delete Account',items:['You can now delete your account and data in Settings']},
   {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
   {v:'8.3.189',date:'2026-12-23',title:'Golem bake panel opens by itself',items:['Grandma’s Golem: the bake panel opens by itself when you have 3 golem parts, no more walking to the oven','Later keeps your golem parts for the next stage']},
   {v:'8.3.188',date:'2026-12-23',title:'Choices are popups',items:['Grandma’s Golem: a popup asks to bake or keep gathering, with spices to tap on or off','Vault Altar and Sugar Crown Trial open the curse choice right away','Seasonal Harvest: pick the next season in a popup when one is full']},

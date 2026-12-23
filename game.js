@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.190';
+const GAME_VERSION = '8.3.191';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.191',date:'2026-12-23',title:'Delete Account',items:['You can now delete your account and data in Settings']},
   {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
   {v:'8.3.189',date:'2026-12-23',title:'Golem bake panel opens by itself',items:['Grandma’s Golem: the bake panel opens by itself when you have 3 golem parts, no more walking to the oven','Later keeps your golem parts for the next stage']},
   {v:'8.3.188',date:'2026-12-23',title:'Choices are popups',items:['Grandma’s Golem: a popup asks to bake or keep gathering, with spices to tap on or off','Vault Altar and Sugar Crown Trial open the curse choice right away','Seasonal Harvest: pick the next season in a popup when one is full']},
@@ -9610,6 +9611,15 @@ const Cloud = {
       this.user=r.data.user||r.data.session?.user; this.ready=true; this.loginTele('native',t0,'ok'); try{ this._onLogin&&this._onLogin(); }catch(e){} return {ok:true,native:true,done:true};
     }catch(e){ const m=String(e&&e.message||e); this.loginTele('native',t0,'err:'+m.slice(0,80)); if(/cancel/i.test(m))return {ok:false,msg:'Sign-in cancelled'}; return null; } },
   loginTele(way,t0,res){ try{ if(typeof Tele!=='undefined')Tele.ev('login',{way,ms:Date.now()-t0,res}); }catch(e){} },
+  /* v8.3.191 ปุ่ม Delete Account (กฎ Google Play · docs/sql/delete_my_account.sql): เซิร์ฟเวอร์ลบบัญชี+เซฟ+สถิติของเครื่องนี้ก่อน สำเร็จแล้วค่อยล้างในเครื่อง · ล้มเหลว = ไม่แตะอะไรเลย */
+  async deleteAccount(){ if(typeof GM!=='undefined'&&GM.testing())return {ok:false,msg:'End the test profile first'}; if(!(await this.ensureClient()))return {ok:false,msg:'No connection. Nothing was deleted.'};
+    const hold=this.hold,on=Tele.on,google=this.isGoogle(); this.hold=true; clearTimeout(this._pushT); clearTimeout(this._statT); Tele.on=()=>false;
+    const fail=msg=>{ this.hold=hold; Tele.on=on; return {ok:false,msg}; };
+    try{ for(let i=0;i<20&&Tele._busy;i++)await new Promise(r=>setTimeout(r,150));
+      if(google){ const s=(await this.sb.auth.getSession()).data.session; if(!s)return fail('Sign in again, then delete your account'); }
+      const {data,error}=await this.sb.rpc('delete_my_account',{p_install:Tele.id()}); if(error||!data||!data.ok||(google&&!data.account)){ console.warn('[cloud] delete',error&&error.message); return fail('Could not delete right now. Nothing was deleted.'); }
+    }catch(e){ console.warn('[cloud] delete',e); return fail('No connection. Nothing was deleted.'); }
+    try{ await this.sb.auth.signOut({scope:'local'}); }catch(e){} this.user=null; this.ready=false; return {ok:true}; },
   async signOut(){ try{ if(this.sb)await this.sb.auth.signOut(); }catch(e){} this.user=null;this.ready=false; },
 };
 
@@ -14805,8 +14815,11 @@ class Game extends Phaser.Scene {
     /* v8.3.186 เจ้าของ: จัดเป็น 3 กลุ่ม เสียง / การเล่น / บัญชี · แถวสูงขึ้น · เลื่อนหน้าได้ */
     const isG=(typeof Cloud!=='undefined'&&Cloud.isGoogle&&Cloud.isGoogle()),label=(typeof Cloud!=='undefined'&&Cloud.accountLabel)?Cloud.accountLabel():'Not connected';
     const cloud={k:'cloud',e:isG?'✅':'☁️',n:'Cloud Save Account',sub:isG?('Google: '+label):'Protects your save with Google',value:()=>isG?'Sign out':'Sign in with Google',col:isG?'#e0788a':'#8bd3a0',fn:()=>this.doGoogleAuth(isG)};
+    /* v8.3.191 กฎ Google Play: ลบบัญชีได้ในแอป · กด 3 ครั้งแบบ Reset · ยังไม่ล็อกอิน = ลบสถิติของเครื่องนี้ */
+    const dc=this._delTaps||0,del={k:'delete',e:'🗑️',n:isG?'Delete Account':'Delete My Data',sub:dc?'This can’t be undone':(isG?'Account, cloud save and play stats':'Progress and play stats of this device'),value:()=>dc?'Tap '+(3-dc)+' more':'Delete',col:'#ff8fb5',
+      fn:()=>{ clearTimeout(this._delTapTimer); this._delTaps=(this._delTaps||0)+1; if(this._delTaps>=3){ this._delTaps=0; Sfx.select(); this.deleteAccount(); return; } Sfx.select(); this.buildSettings(); this._delTapTimer=setTimeout(()=>{ this._delTaps=0; if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); },4000); }};
     const SND=['sound','musicVol','sfxVol','voices'],PLAY=['ctrlSize','ctrlLeft','shake','flash','damageNumbers','vfx','quality','fps','mx'],pick=ks=>ks.map(k=>rows.find(q=>q.k===k)).filter(Boolean);
-    const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k))]]];
+    const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k)),del]]];
     const rowH=52,gap=6,rw=Math.min(w-30,520),rx=(w-rw)/2; let y=portrait?92:66;
     for(const [name,list] of groups){
       this.menu.add(this.add.text(rx+6,y+10,name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffe08a',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0,.5)); y+=26;
@@ -15143,6 +15156,13 @@ class Game extends Phaser.Scene {
     try{ const r=(Save.data.rev||0)+1; Save.reset(); if(cloudToo&&typeof Cloud!=='undefined'&&Cloud.ready){ Save.data.rev=r; Save.data.savedAt=Date.now(); try{ localStorage.setItem('mochi_save',JSON.stringify(Save.data)); }catch(e){} await Cloud.push(Save.data); } }catch(e){}
     if(!cloudToo){ try{ await Cloud.signOut(); }catch(e){} try{ localStorage.removeItem('mochi_save'); }catch(e){} }
     try{ localStorage.removeItem('mochi_cloud_base'); }catch(e){} window.__titleShown=false; setTimeout(()=>location.reload(),150); }
+  /* v8.3.191 ลบบัญชี: เซิร์ฟเวอร์ลบสำเร็จก่อน แล้วล้างทุกคีย์ของเกมในเครื่อง (เหลือเฉพาะค่าของเครื่อง เช่น โหมดแรมน้อย) → เปิดเกมใหม่ */
+  async deleteAccount(){ if(this._delBusy)return; this._delBusy=true; try{ GameLoader.show?.('Deleting…',.3); }catch(e){}
+    const r=await Cloud.deleteAccount().catch(()=>({ok:false,msg:'Could not delete right now.'}));
+    if(!r.ok){ this._delBusy=false; try{ GameLoader.hide?.(); }catch(e){} Sfx.error?.(); if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); this.menuToast('⚠️ '+r.msg,'#ff9bb5'); return; }
+    try{ Save.reset(); Save.cancelSave?.(); Notify.cancel?.(); }catch(e){}
+    try{ for(const k of Object.keys(localStorage))if(/^mochi_/.test(k)&&!/^mochi_(lowmem|ctx_lost|full_cached|last_ver|apk_skip|gm$)/.test(k))localStorage.removeItem(k); }catch(e){}
+    window.__titleShown=false; setTimeout(()=>location.reload(),150); }
   // เข้าสู่ระบบ / ออกจากระบบ Google สำหรับ Cloud Save
   doGoogleAuth(signedIn){
     Sfx.select();

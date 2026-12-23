@@ -1499,8 +1499,11 @@
     /* v8.3.186 เจ้าของ: จัดเป็น 3 กลุ่ม เสียง / การเล่น / บัญชี · แถวสูงขึ้น · เลื่อนหน้าได้ */
     const isG=(typeof Cloud!=='undefined'&&Cloud.isGoogle&&Cloud.isGoogle()),label=(typeof Cloud!=='undefined'&&Cloud.accountLabel)?Cloud.accountLabel():'Not connected';
     const cloud={k:'cloud',e:isG?'✅':'☁️',n:'Cloud Save Account',sub:isG?('Google: '+label):'Protects your save with Google',value:()=>isG?'Sign out':'Sign in with Google',col:isG?'#e0788a':'#8bd3a0',fn:()=>this.doGoogleAuth(isG)};
+    /* v8.3.191 กฎ Google Play: ลบบัญชีได้ในแอป · กด 3 ครั้งแบบ Reset · ยังไม่ล็อกอิน = ลบสถิติของเครื่องนี้ */
+    const dc=this._delTaps||0,del={k:'delete',e:'🗑️',n:isG?'Delete Account':'Delete My Data',sub:dc?'This can’t be undone':(isG?'Account, cloud save and play stats':'Progress and play stats of this device'),value:()=>dc?'Tap '+(3-dc)+' more':'Delete',col:'#ff8fb5',
+      fn:()=>{ clearTimeout(this._delTapTimer); this._delTaps=(this._delTaps||0)+1; if(this._delTaps>=3){ this._delTaps=0; Sfx.select(); this.deleteAccount(); return; } Sfx.select(); this.buildSettings(); this._delTapTimer=setTimeout(()=>{ this._delTaps=0; if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); },4000); }};
     const SND=['sound','musicVol','sfxVol','voices'],PLAY=['ctrlSize','ctrlLeft','shake','flash','damageNumbers','vfx','quality','fps','mx'],pick=ks=>ks.map(k=>rows.find(q=>q.k===k)).filter(Boolean);
-    const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k))]]];
+    const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k)),del]]];
     const rowH=52,gap=6,rw=Math.min(w-30,520),rx=(w-rw)/2; let y=portrait?92:66;
     for(const [name,list] of groups){
       this.menu.add(this.add.text(rx+6,y+10,name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffe08a',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0,.5)); y+=26;
@@ -1837,6 +1840,13 @@
     try{ const r=(Save.data.rev||0)+1; Save.reset(); if(cloudToo&&typeof Cloud!=='undefined'&&Cloud.ready){ Save.data.rev=r; Save.data.savedAt=Date.now(); try{ localStorage.setItem('mochi_save',JSON.stringify(Save.data)); }catch(e){} await Cloud.push(Save.data); } }catch(e){}
     if(!cloudToo){ try{ await Cloud.signOut(); }catch(e){} try{ localStorage.removeItem('mochi_save'); }catch(e){} }
     try{ localStorage.removeItem('mochi_cloud_base'); }catch(e){} window.__titleShown=false; setTimeout(()=>location.reload(),150); }
+  /* v8.3.191 ลบบัญชี: เซิร์ฟเวอร์ลบสำเร็จก่อน แล้วล้างทุกคีย์ของเกมในเครื่อง (เหลือเฉพาะค่าของเครื่อง เช่น โหมดแรมน้อย) → เปิดเกมใหม่ */
+  async deleteAccount(){ if(this._delBusy)return; this._delBusy=true; try{ GameLoader.show?.('Deleting…',.3); }catch(e){}
+    const r=await Cloud.deleteAccount().catch(()=>({ok:false,msg:'Could not delete right now.'}));
+    if(!r.ok){ this._delBusy=false; try{ GameLoader.hide?.(); }catch(e){} Sfx.error?.(); if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); this.menuToast('⚠️ '+r.msg,'#ff9bb5'); return; }
+    try{ Save.reset(); Save.cancelSave?.(); Notify.cancel?.(); }catch(e){}
+    try{ for(const k of Object.keys(localStorage))if(/^mochi_/.test(k)&&!/^mochi_(lowmem|ctx_lost|full_cached|last_ver|apk_skip|gm$)/.test(k))localStorage.removeItem(k); }catch(e){}
+    window.__titleShown=false; setTimeout(()=>location.reload(),150); }
   // เข้าสู่ระบบ / ออกจากระบบ Google สำหรับ Cloud Save
   doGoogleAuth(signedIn){
     Sfx.select();
