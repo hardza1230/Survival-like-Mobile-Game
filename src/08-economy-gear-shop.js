@@ -227,6 +227,7 @@ const Cos={
 };
 function pickWeighted(list){ let r=Math.random(),acc=0; for(const [k,p] of list){ acc+=p; if(r<acc)return k; } return list[list.length-1][0]; }
 function talentsOpen(){ const d=(typeof Save!=='undefined'&&Save.data)||{},sm=d.stageMastery||{}; return !!sm[2]||(d.unlockedStage||0)>=3; }   // v8.0.86 เจ้าของ: Talent เปิดพร้อมบทสอน (จบด่าน 3)
+const NEWS_MAX=20;   /* v8.3.185 หน้า Updates โชว์ 20 เวอร์ชันล่าสุด */
 const RANKING_ON=false, DEV_STATS_ON=false;   // v8.2.54 ECRS2 E5 ซ่อน Ranking · E4 Play Stats/Combat Meter เห็นเฉพาะ GM
 const GEAR_INBOX_ON=false;   // v8.2.54 ECRS2 E1: ไม่มีผู้เล่นเปิด Reward Inbox เลย → ของดีที่ล้นเข้ากระเป๋าตรง ๆ (เกินช่องได้) · ของธรรมดาแยกชิ้นเหมือนเดิม
 const KITCHEN_ON=false;   // v8.2.52 เจ้าของ (ECRS · E): ซ่อน Kitchen ก่อน Closed test · เปิดกลับ = true

@@ -461,7 +461,7 @@
   buildKitchenSimple(){
     this.menu.removeAll(true); this.tapZones=[]; this._screenBg('🍳 Flavor Kitchen','ui_talent_hall','gActivity');
     const w=this.W,h=this.H,hs=this._hdrShift(),cur=frPick(),cw=w-28,top=100+hs,n=FR_PRESETS.length,rowH=Math.max(62,Math.min(86,(h-top-70)/n-8));
-    this.menu.add(this.add.text(w/2,70+hs,'Pick one signature move. It fires in every run.\nFree to swap any time.',{fontFamily:'sans-serif',fontSize:'11px',color:'#b7abc9',align:'center'}).setOrigin(0.5));
+    this.menu.add(this.add.text(w/2,70+hs,'Pick one signature move. It fires in every run.\nFree to swap any time.',{fontFamily:'sans-serif',fontSize:'12px',color:'#efe4f8',stroke:'#1d0f16',strokeThickness:3,align:'center'}).setOrigin(0.5));
     FR_PRESETS.forEach((p,i)=>{ const y=top+i*(rowH+8),on=i===cur,t=frPart(p.t)||{},e=frPart(p.e)||{},g=this.add.graphics();
       g.fillStyle(on?0x3a2c48:0x2c2338,1); g.fillRoundedRect(14,y,cw,rowH,14); g.lineStyle(on?3:1.5,on?0xffd166:0x4a4059,1); g.strokeRoundedRect(14,y,cw,rowH,14); this.menu.add(g);
       const iz=Math.min(34,rowH-28),iy=y+rowH/2; [[p.t,t.emoji,26],[p.e,e.emoji,26+iz+4]].forEach(([k,fb,x])=>{ const ik=frIconKey(k); this.menu.add(ik&&this.textures.exists(ik)?this.add.image(x+iz/2,iy,ik).setDisplaySize(iz,iz):this.add.text(x+iz/2,iy,fb||'?',{fontSize:Math.round(iz*.75)+'px'}).setOrigin(0.5)); });
@@ -471,7 +471,7 @@
       this.menu.add(this.add.text(tx,y+rowH-16,(t.emoji||'')+' '+(t.name||'')+'  ▸  '+(e.emoji||'')+' '+(e.name||''),{fontFamily:'sans-serif',fontSize:'9px',color:'#9d90b0'}));
       this.menu.add(this.add.text(14+cw-12,iy,on?'✓ In use':'Use',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:on?'#9ff0c8':'#ffd9a8'}).setOrigin(1,0.5));
       this._zone(14,y,cw,rowH,()=>{ Save.data.frPick=on?-1:i; Save.save(); if(on){ Sfx.select(); this.menuToast?.('Signature move removed','#d8cce6'); } else { Sfx.card?Sfx.card():Sfx.select(); this.menuToast?.('🍳 '+p.name+' is ready for your next run!','#9ff0c8'); } this.buildMenuScreen(); }); });
-    if(Object.keys(Save.data.fparts||{}).length)this.menu.add(this.add.text(w/2,h-22,'Custom recipes are resting for now — your parts are kept safe.',{fontFamily:'sans-serif',fontSize:'9px',color:'#8d8195'}).setOrigin(0.5));
+    if(Object.keys(Save.data.fparts||{}).length)this.menu.add(this.add.text(w/2,h-22,'Custom recipes are resting for now — your parts are kept safe.',{fontFamily:'sans-serif',fontSize:'11px',color:'#efe4f8',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5));
   }
   buildKitchen(){ if(FR_SIMPLE)return this.buildKitchenSimple();
     this.menu.removeAll(true); this.tapZones=[]; this._screenBg('🍳 Flavor Kitchen','ui_talent_hall','gActivity');
@@ -1282,7 +1282,7 @@
     this.menu.add(this.add.text(w/2,h-14,'GM saves are marked and never sent to Rankings'+(GM.testing()?' · TEST PROFILE (cloud sync off)':''),{fontFamily:'sans-serif',fontSize:'9px',color:'#a89cb6'}).setOrigin(.5)); }
   buildRanking(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Rankings','screen_bazaar','hub'); this.rewardsTabs?.('ranking');
     const w=this.W,h=this.H,hs=this._hdrShift(),cat=this._boardCat=BOARD_CATS.some(c=>c.id===this._boardCat)?this._boardCat:'sugar',C=BOARD_CATS.find(c=>c.id===cat); let y=124+hs;
-    const tw=(w-28)/4; BOARD_CATS.forEach((c,i)=>this.paintedNavButton(this.menu,14+tw*((i%4)+.5),y+14+Math.floor(i/4)*34,tw-6,28,c.emoji+' '+c.name,c.id===cat,()=>{this._boardCat=c.id;this.buildRanking();},'board_'+c.id)); y+=76;
+    const tw=(w-28)/4; BOARD_CATS.forEach((c,i)=>this.paintedNavButton(this.menu,14+tw*((i%4)+.5),y+14+Math.floor(i/4)*34,tw-6,28,c.name,c.id===cat,()=>{this._boardCat=c.id;this.buildRanking();},'board_'+c.id)); y+=76;
     const T=(x,yy,t,sz,col,ox=0,st='bold')=>{ const q=this.add.text(x,yy,t,{fontFamily:'sans-serif',fontStyle:st,fontSize:sz+'px',color:col}).setOrigin(ox,.5); this.menu.add(q); return q; };
     T(14,y,'You: '+Board.name(),12,'#ffe08a'); this.paintedNavButton(this.menu,w-60,y,92,26,'✏️ Name',false,()=>this.boardRename(),'board_name'); y+=24;
     T(14,y,C.name+' · '+(Board.scores(Save.data)[C.col]).toLocaleString()+' '+C.unit,11,'#cfc2d5',0,'normal'); y+=20;

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.185',date:'2026-12-23',title:'Fewer red dots',items:['Red dots only for things to claim or upgrade','Updates page keeps the last 20 versions','Clearer text in Lobby, Awards, Merge and Event']},
   {v:'8.3.184',date:'2026-12-23',title:'One look for every page',items:['One font in menus and battle','Small text is bigger','Heroes and Equipment share the same page header','Full descriptions on level-up cards']},
   {v:'8.3.183',date:'2026-12-23',title:'Cleaner menus',items:['Codex tabs no longer overlap','Long story and news titles fit','Clearer text in Heroes, Rank Rewards, Inbox and Settings']},
   {v:'8.3.182',date:'2026-12-23',title:'One more stage',items:['Next Stage button after a win','Defeat screen shows how close you were','Golden Mochi: a full level of EXP when you have not leveled for a while','Hit 10 or more foes with your Unique to get 25% of its cooldown back','Cards tell you how many picks are left until Mutation and Evolution']},

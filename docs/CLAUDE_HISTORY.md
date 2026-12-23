@@ -6127,3 +6127,14 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - **Bug fixed:** late menu art no longer wipes the difficulty popup.
 - Unchanged: hero damage, boss HP, EXP curve, card rates, rewards, app size.
 - Code: `src/25` `showStageSummary` / `summaryNextStage`, `src/28` `deathNear`, `src/21` `tickGoldMochi`, `src/20` `uqCrowdHit`, `src/26` `cardNextTier`, constants in `src/00`. Test: `one-more-run182`.
+
+# Delivery: v8.3.183 — Cleaner menus
+
+- **Layout bugs only** (every menu page checked at 360×740 and the Codex, Heroes and News pages at 320×568).
+- **Codex:** the Recipe Book tabs covered the Recipes / Bestiary / Story tabs, and Bestiary text ran over them and off the screen. All three pages now start below the tabs.
+- **Story:** long titles wrap inside their card; the `Story so far` line is visible again.
+- **News:** long titles stop before the date. **Page titles** stop before the Sugar chip.
+- **Heroes:** the Difficulty line is no longer cut by the panel. **Rank Rewards:** full reward names, short hint line. **Garden:** the estimate no longer touches the hour buttons.
+- **Reward Inbox and Settings:** readable text over the background; setting hints fit without `…`.
+- Unchanged: page structure, buttons, prices, rewards, gameplay.
+- Code: `src/21`, `src/22`, `src/23`. Test: `menu-overlap-83183`.
