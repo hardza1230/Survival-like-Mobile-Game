@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.199',date:'2026-12-23',title:'Smoother fights',items:['Smoother fights with many foes and EXP on the floor','Fixed Frozen Pantry: time now really stands still']},
   {v:'8.3.198',date:'2026-12-23',title:'Playstyle cards',items:['New Playstyle cards change how you play a stage','Pick 1 of 3 at level 9, from Chapter 2 on','Field items like Dango Bomb now show a clear blast']},
   {v:'8.3.197',date:'2026-12-23',title:'Clearer hero effects and cleaner floors',items:['Hero shots are easier to see, with a short light tail','Big effects no longer hide you or the foes','Chapter 1 floors are seamless and have new details']},
   {v:'8.3.196',date:'2026-12-23',title:'Better hero attacks',items:['Chocolate, Momo, Taro, Sesame and Mint attack pictures are no longer cut off','Heroes stay on the ground and keep their size when they attack','Heroes face their target, and show a short attack pose while running']},

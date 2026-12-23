@@ -96,6 +96,8 @@
         let o=d.pool.pop(); if(!o)o=this.camWorld(this.add.image(0,0,it.key)); o.setTexture(it.key).setPosition(x,y).setScale(sc).setFlipX(flip).setRotation(rot).setAlpha(al).setDepth(-99500).setVisible(true);o._stageLifeBase={key:it.key,rotation:rot,alpha:al}; arr.push(o); }
       d.chunks.set(k,arr); }
     for(const [k,arr] of d.chunks){ if(want.has(k))continue; arr.forEach(o=>{o.setVisible(false);d.pool.push(o);}); d.chunks.delete(k); }
+    const V=this.cameras?.main?.worldView;   /* v8.3.199 ของตกแต่งนอกจอไม่ต้องวาด (C2-4 ~210 ชิ้น) · ขอบ 220 px เผื่อเดิน/Dash ระหว่างรอบตรวจ 0.2 วิ */
+    if(V&&V.width)for(const arr of d.chunks.values())for(const o of arr){ const off=o.x<V.x-220||o.x>V.right+220||o.y<V.y-220||o.y>V.bottom+220; if(o.visible===off)o.setVisible(!off); }
   }
   clearStageProps(){ this.clearBiome&&this.clearBiome(); this.clearDecor(); this.clearChapterDepth();if(this.decoProps)this.decoProps.clear(true,true); if(this.solidProps)this.solidProps.clear(true,true); }
   // จัดวาง props เป็น "Room" Waitบจุดเกิด (0,0) — เดินเรื่องด้วยเลย์เอาต์ที่ตั้งใจ ไม่ใช่พื้นลอย ๆ

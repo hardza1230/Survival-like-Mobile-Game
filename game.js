@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.198';
+const GAME_VERSION = '8.3.199';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -379,6 +379,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.199',date:'2026-12-23',title:'Smoother fights',items:['Smoother fights with many foes and EXP on the floor','Fixed Frozen Pantry: time now really stands still']},
   {v:'8.3.198',date:'2026-12-23',title:'Playstyle cards',items:['New Playstyle cards change how you play a stage','Pick 1 of 3 at level 9, from Chapter 2 on','Field items like Dango Bomb now show a clear blast']},
   {v:'8.3.197',date:'2026-12-23',title:'Clearer hero effects and cleaner floors',items:['Hero shots are easier to see, with a short light tail','Big effects no longer hide you or the foes','Chapter 1 floors are seamless and have new details']},
   {v:'8.3.196',date:'2026-12-23',title:'Better hero attacks',items:['Chocolate, Momo, Taro, Sesame and Mint attack pictures are no longer cut off','Heroes stay on the ground and keep their size when they attack','Heroes face their target, and show a short attack pose while running']},
@@ -17948,6 +17949,8 @@ class Game extends Phaser.Scene {
         let o=d.pool.pop(); if(!o)o=this.camWorld(this.add.image(0,0,it.key)); o.setTexture(it.key).setPosition(x,y).setScale(sc).setFlipX(flip).setRotation(rot).setAlpha(al).setDepth(-99500).setVisible(true);o._stageLifeBase={key:it.key,rotation:rot,alpha:al}; arr.push(o); }
       d.chunks.set(k,arr); }
     for(const [k,arr] of d.chunks){ if(want.has(k))continue; arr.forEach(o=>{o.setVisible(false);d.pool.push(o);}); d.chunks.delete(k); }
+    const V=this.cameras?.main?.worldView;   /* v8.3.199 ของตกแต่งนอกจอไม่ต้องวาด (C2-4 ~210 ชิ้น) · ขอบ 220 px เผื่อเดิน/Dash ระหว่างรอบตรวจ 0.2 วิ */
+    if(V&&V.width)for(const arr of d.chunks.values())for(const o of arr){ const off=o.x<V.x-220||o.x>V.right+220||o.y<V.y-220||o.y>V.bottom+220; if(o.visible===off)o.setVisible(!off); }
   }
   clearStageProps(){ this.clearBiome&&this.clearBiome(); this.clearDecor(); this.clearChapterDepth();if(this.decoProps)this.decoProps.clear(true,true); if(this.solidProps)this.solidProps.clear(true,true); }
   // จัดวาง props เป็น "Room" Waitบจุดเกิด (0,0) — เดินเรื่องด้วยเลย์เอาต์ที่ตั้งใจ ไม่ใช่พื้นลอย ๆ
@@ -20622,11 +20625,12 @@ class Game extends Phaser.Scene {
   fpOpen(o,S){ if(S.phase!=='seek')return; this.pantryShard?.(S); this.missionMusic?.('bgm_m_frozen_still'); this.a12?.('lg_jar_open',.45,.3); const si=this.stageIndex||0,n=o.target; S.phase='paint'; S.btn?.setVisible(false); S.glow?.setVisible(false);
     /* v8.1.112 เจ้าของ: ช่วงกดปุ่มต้องอลังแบบ Legion ของ PoE → โหลสั่นแล้วแตกเป็นคลื่นน้ำแข็งแผ่ออก · พื้นที่ในคลื่นกลายเป็นโซนเวลาหยุด (โดมน้ำแข็ง) · รูปปั้นผุดตามคลื่นที่ผ่านไป */
     const BR=S.BR=FP_DOME,jx=S.x,jy=S.y; this.tweens.add({targets:S.jar,x:{from:(S.jar.x||jx)-4,to:(S.jar.x||jx)+4},duration:50,yoyo:true,repeat:5,onComplete:()=>{ S.jar.setAlpha?.(.45); }});
-    this.time?.delayedCall?.(320,()=>{ if(S.phase!=='paint')return; this.screenFlash?.(0xdff6ff,.35,320); this.screenShake?.(320,.012); if(typeof Sfx!=='undefined')Sfx.bossWarn?.(); this.artFx?.('fp_shatter',jx,jy,200);
+    const inStack=this._stack?.o===o,burst=()=>{ if(S.phase!=='paint'||this._sig!==S)return; this.screenFlash?.(0xdff6ff,.35,320); this.screenShake?.(320,.012); if(typeof Sfx!=='undefined')Sfx.bossWarn?.(); this.artFx?.('fp_shatter',jx,jy,200);
       S.bubble=this.sigAdd(this.add.circle(jx,jy,BR,0xe9e9ef,.82).setStrokeStyle(6,0xffffff,.9).setDepth(-98500).setAlpha(0)); this.tweens.add({targets:S.bubble,alpha:1,duration:700});   // v8.1.113 เจ้าของ: ในโดม = โลกขาวเทา (เวลาหยุด) แล้วผู้เล่นระบายสีรุ้งพาสเทลลงไป
       S.stopOn=true; S.global=true; this._holdFire=true; this.fpTimeStop(S,true);   /* v8.1.125 เจ้าของ: ช่วงระบายสี = มอนทั้งแผนที่หยุด + ตัวละครไม่โจมตี · ช่วงสั้น ๆ */
       for(let w=0;w<2;w++){ const wave=this.sigAdd(this.add.circle(jx,jy,40,0xdff6ff,0).setStrokeStyle(w?4:10,w?0x9fe0ff:0xffffff,.95).setDepth(90005)); this.tweens.add({targets:wave,scale:BR/40,alpha:{from:1,to:0},duration:760+w*220,delay:w*90,ease:'Cubic.easeOut',onComplete:()=>wave.destroy?.()}); }
-      this.showBanner?.('⏳ TIME STANDS STILL','Paint the frozen army — '+S.T+'s',1100); });
+      this.showBanner?.('⏳ TIME STANDS STILL','Paint the frozen army — '+S.T+'s',1100); };
+    this.time?.delayedCall?.(320,()=>{ if(o.done)return; if(inStack){ if(this._stack?.o===o)this.stackRun(burst); } else burst(); });   /* v8.3.199 บั๊ก: เป็นภารกิจรองแล้ว _sig ว่างตอนตัวตั้งเวลาทำงาน → เฟรมพัง ไม่มีโดมและมอนไม่หยุด */
     const groups=S.full?6:5,lim=WORLD/2-130,gen=n-1; let k=0;   // v8.2.16 หมู่ละ: Captain 1 · Tank 1 · Shooter 2 · ที่เหลือ basic/fast/dasher · Frost General ทุกครั้ง (ยืนใกล้โหล)
     const rise=(t,x,y,d,big)=>this.time?.delayedCall?.(d,()=>{ if(!t.active&&t.active!==undefined)return; t.setAlpha(.85); const sx=t.scaleX||1,sy=t.scaleY||1,ty=t.y; t.setScale?.(sx*.2,sy*.2); t.y=ty+18; this.tweens.add({targets:t,scaleX:sx,scaleY:sy,y:ty,duration:340,ease:'Back.easeOut'}); this.artFx?.('fp_shatter',x,y,big?110:70); if(big||Math.random()<.34)this.vfxHitRing?.(x,y,0xbfe8ff,false); });
     const at=(x,y)=>380+Math.hypot(x-jx,y-jy)/.68,per=Math.ceil((n-1)/groups);

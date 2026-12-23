@@ -21,4 +21,10 @@ const body=(head)=>{const at=src.indexOf(head);assert(at>=0,head);let i=src.inde
   assert(src.includes('if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=this.player.pickup)'),'magnet and wide pickup still pull off-screen orbs'); }
 // D
 { const b=fs.readFileSync('scripts/qa-bots.cjs','utf8'); assert(b.includes("act='jewel'")&&b.includes('s.H*.73*k')&&!b.includes('s.H*.64*k')); }
+// E: Frozen Pantry as a side mission: the timer runs inside the side-mission context, so time really stops
+{ const at=src.indexOf('  fpOpen(o,S){'),b=src.slice(at,at+4200); assert(b.includes('this._stack?.o===o)this.stackRun(burst)')&&b.includes("if(S.phase!=='paint'||this._sig!==S)return;"),'dome timer keeps its mission'); }
+// F: floor decor outside the camera is hidden, and comes back
+{ const K=vm.runInNewContext('(class{'+body('tickDecor(dt){')+'})',{DECOR_CHUNK:400,WORLD:4000,Math,Set,mulberry32:()=>()=>.5}),k=new K(); const mk=x=>({x,y:0,visible:true,setVisible(v){this.visible=v;}}),near=mk(100),far=mk(900);
+  Object.assign(k,{W:360,H:780,viewZoom:1,player:{x:0,y:0},cameras:{main:{worldView:{x:-180,y:-390,width:360,height:780,right:180,bottom:390}}}}); const chunks=new Map(); for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)chunks.set(a+','+b,[]); chunks.set('0,0',[near,far]); k._decor={acc:0,chunks,pool:[],cfg:{}};
+  k.tickDecor(.3); assert(near.visible&&!far.visible); k.cameras.main.worldView={x:700,y:-390,width:360,height:780,right:1060,bottom:390}; k.tickDecor(.3); assert(far.visible&&!near.visible); }
 console.log('Perf 8.3.199: text redraw skip, motion query, off-screen EXP, bot popups passed');
