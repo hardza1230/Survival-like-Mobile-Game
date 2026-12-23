@@ -665,13 +665,21 @@
   hitStop(ms){
     if(this._isHitStop) return;
     this._isHitStop = true;
-    const oldSpd = this.physics.world.timeScale;
+    const own = this._hitStopN = (this._hitStopN||0)+1;
     this.physics.world.timeScale = 12;   // inverted: big = near-freeze (impact punch)
     this.time.delayedCall(ms, () => {
-      this.physics.world.timeScale = oldSpd;
-      this._isHitStop = false;
+      if(this._slowmo||this._msnSlow||this._hitStopN!==own)return;   // สโลว์โมตัวอื่นคุมอยู่ → ให้ตัวนั้นคืนเอง
+      this._isHitStop = false; this.physSpeedReset();
     });
   }
+  /* v8.3.195 เจ้าของ (C2-4 เดินช้า แดชสั้นทั้งด่าน): hitStop จำความเร็ว "ตอนเริ่ม" ไว้คืน · ถ้าเริ่มระหว่างสโลว์โมตอนฆ่าบอส/มินิ มันคืนค่าช้า (35%) ค้างทั้งด่าน
+     → ทุกจุดคืนเป็นความเร็วปกติของเกมเสมอ + physSpeedTick ตรวจทุกเฟรม */
+  physSpeedReset(){ const w=this.physics?.world; if(w)w.timeScale=1/(this.gameSpeed||1); }
+  physSpeedClear(){ this._isHitStop=this._slowmo=this._msnSlow=this._cutSlow=false; this._slowHeld=0; this._hitStopN=(this._hitStopN||0)+1; this.physSpeedReset(); if(this.tweens)this.tweens.timeScale=this.gameSpeed||1; }
+  physSpeedTick(delta){ const w=this.physics?.world; if(!w)return; const base=1/(this.gameSpeed||1);
+    if(Math.abs(w.timeScale-base)<1e-6&&!this._isHitStop){ this._slowHeld=0; return; }
+    if(!this._isHitStop&&!this._slowmo&&!this._msnSlow&&!this._cutSlow){ this._slowHeld=0; this.physSpeedReset(); return; }
+    this._slowHeld=(this._slowHeld||0)+delta; if(this._slowHeld>PHYS_SLOW_MAX_MS)this.physSpeedClear(); }
   // Juice: ป็อปคอมโบกลางจอตอนถึงหมุดหมาย (10/25/50/...) — เด้ง + เสียง + เขย่าเบา
   // Presentation-only sprites: central clearArtVfx destroys all tracked world art on transitions.
   combatReadSprite(key,x,y,w,h=w,depth=8){if(!this.textures?.exists?.(key))return null;const o=this.add.image(x,y,key).setDisplaySize(w,h).setDepth(depth);this.camWorld?.(o);this.trackArtVfx?.(o);return o;}
@@ -1299,7 +1307,7 @@
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
     this.texRunTick?.(dt);   /* v8.3.166 เจ้าของ: graphic ran out of memory ระหว่างเล่น */
-    this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
+    if(this.state==='play')this.physSpeedTick?.(delta); this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
 

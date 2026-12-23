@@ -18,7 +18,7 @@ const kill=(x,n,el)=>{for(let i=0;i<n;i++)x.sc.gpOnKill({x:0,y:0,isElite:!!el},x
   const x=mk(false),{sc,o,S,en}=x; assert.deepEqual([S.max,S.need,S.phase],[2,8,'cook']); assert.equal(en.length,4,'half the goal at once');
   sc.player.x=2000; for(let i=0;i<30;i++)sc.gpTick(.1,o,S); assert.equal(sc.player.x,2000); assert(Math.abs(S.x-2000)<90,'pot follows'); assert.equal(en.length,8,'the rest arrive');
   kill(x,7); sc.gpTick(.01,o,S); assert.equal(sc.state,'play'); kill(x,1); sc.gpTick(.01,o,S); assert.equal(sc.state,'cinematic'); assert(sc.paused&&sc._msnChoice.n===3); assert.equal(S.flavor,8);
-  sc._msnChoice.pick(2); assert.equal(sc.state,'play'); assert.deepEqual([S.round,S.need,S.style],[2,12,'spicy']); for(let i=0;i<30;i++)sc.gpTick(.1,o,S); assert(S.spices.length+(sc.hurt||0)>0,'chilies fall');
+  sc._msnChoice.pick(2); assert.equal(sc.state,'play'); assert.deepEqual([S.round,S.need,S.style],[2,12,'spicy']); let seen=0; for(let i=0;i<30;i++){ sc.gpTick(.1,o,S); seen+=S.spices.length; } assert(seen>0,'chilies fall');
   kill(x,12); sc.gpTick(.01,o,S); assert.equal(S.flavor,8+18,'×1.5'); assert.equal(S.phase,'serve','last round goes straight to the table'); assert.equal(sc.sugarRun,20,'Sugar that came from the Golem'); for(let i=0;i<12;i++)sc.gpTick(.1,o,S); assert.equal(sc.table,26); }
 { const x=mk(false),{sc,o,S}=x; kill(x,3); for(let i=0;i<170;i++)sc.gpTick(.1,o,S); assert.equal(sc.table,3,'first round too slow = keep what you have'); }
 { const x=mk(false),{sc,o,S,en}=x; kill(x,8); sc.gpTick(.01,o,S); sc._msnChoice.pick(1); assert.equal(en[0].hp,130,'salty +30% HP'); assert.equal(en.at(-1).hp,130); kill(x,2); for(let i=0;i<170;i++)sc.gpTick(.1,o,S); assert.equal(sc.table,7,'(8+2) −30%'); }

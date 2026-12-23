@@ -1129,9 +1129,9 @@
     const arts=(has?[add(real,0,W*.5,bh*1.25)]:[add('char_'+hero,0,W*.32,bh*1.15),add('yz_'+kind,0,W*.7,bh*1.05,true)]).filter(Boolean);
     const txt=ui(this.add.text(W/2,by+bh*.5,name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(22,W*.055))+'px',color:'#ffffff',stroke:'#3a1a10',strokeThickness:4}).setOrigin(.5).setDepth(99993));
     const show=[...arts,txt],T={a:0,b:motion?0:1};show.forEach(o=>o.setAlpha(motion?0:1));draw(T.a,T.b);this._cutinOn=true;
-    const IN=220,HOLD=260,OUT=280;let fin=false,dead=false,slowed=false,oldPhys=1;
-    const slow=on=>{const w=this.physics?.world;if(!w||this._isHitStop)return;if(on&&!slowed){slowed=true;oldPhys=w.timeScale;w.timeScale=2;}else if(!on&&slowed){slowed=false;w.timeScale=oldPhys;}};   // 2 = ช้าลงครึ่งหนึ่ง (กลับด้าน)
-    const end=()=>{if(fin)return;fin=true;this._cutinOn=false;slow(false);objs.forEach(o=>o.active&&o.destroy());};
+    const IN=220,HOLD=260,OUT=280;let fin=false,dead=false,slowed=false;
+    const slow=on=>{const w=this.physics?.world;if(!w||this._isHitStop)return;if(on&&!slowed){slowed=true;this._cutSlow=true;w.timeScale=2/(this.gameSpeed||1);}};const unslow=()=>{if(!slowed)return;slowed=false;this._cutSlow=false;if(!this._isHitStop)this.physSpeedReset?.();};   // 2 = ช้าลงครึ่งหนึ่ง (กลับด้าน)
+    const end=()=>{if(fin)return;fin=true;this._cutinOn=false;unslow();objs.forEach(o=>o.active&&o.destroy());};
     this.events.once('shutdown',()=>{dead=true;end();});
     const cast=()=>{if(dead||(this._artEpoch||0)!==epoch||!this.player?.active)return;if(this.state==='play')done();else this.time.delayedCall(150,cast);};   // ท่าออกเมื่อกำลังเล่น (กันชนหน้าเลเวลอัป/หยุด)
     if(motion){this.tweens.add({targets:T,b:1,duration:IN,ease:'Quad.out',onUpdate:()=>draw(T.a,T.b)});arts.forEach((o,i)=>{const tx=o.x;o.x=tx-W*.25;this.tweens.add({targets:o,x:tx,alpha:1,duration:IN+60,delay:i*50,ease:'Back.out'});});this.tweens.add({targets:txt,alpha:1,duration:160,delay:IN*.6});

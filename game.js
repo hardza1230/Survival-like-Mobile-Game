@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.194';
+const GAME_VERSION = '8.3.195';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game']},
   {v:'8.3.194',date:'2026-12-23',title:'No more endless invulnerability',items:['Fixed: some wave hazards could make you invulnerable for minutes','Boss lane attacks now give the normal short protection after a hit']},
   {v:'8.3.193',date:'2026-12-23',title:'Google sign-in returns to the game',items:['Google sign-in no longer gets stuck loading','Clear message when sign-in does not finish']},
   {v:'8.3.192',date:'2026-12-23',title:'Rankings fully off',items:['Hidden Rankings no longer send scores in the background']},
@@ -6152,6 +6153,19 @@ const MENU_TEX_SOFT_MB=300;
 const MENU_TEX_CAP_MB=_isAndroid?240:MENU_TEX_SOFT_MB;
 const STAGE_MOOD=[0xffb35c,0x5fd6c0,0xff6a3d,0x8fd8ff,0xff8a4d,0x9be86b,0x7fd6b0,0xffc95c,0xc9a8ff,0x56e5bd,0xffa86b,0xffd18a,0xa8e6ff,0xffe08a,0xd9a6ff];   // v8.1.128 สีบรรยากาศประจำด่าน (ขอบจอ/ก้อนแป้ง)
 const TEX_BUDGET_MB=(_isAndroid||_lowMemFlag||Number(navigator.deviceMemory||8)<=4)?340:(Number(navigator.deviceMemory||0)>=8?520:420);   /* v8.3.68 Android/Capacitor (เช่น OPPO A94 RAM 8 GB แต่ WebView GL เพดาน ~350 MB) ล็อกงบ 340 MB + เมนู 240 MB · v8.1.122 low 250 → 340 · desktop 8 GB 520 */
+const PHYS_SLOW_MAX_MS=2500;   // v8.3.195 สโลว์โม/hitStop ที่ยาวกว่านี้ = ค้าง → คืนความเร็วปกติ
+/* v8.3.195 เจ้าของ (OPPO A94 เล่น 4–5 ด่านแล้วเด้งไปหน้าโหลด): ในด่านใช้ภาพ 485–560 MB ทุกด่าน (งบ 340) และภาพที่ปักไว้กับด่านคืนไม่ได้
+   → เครื่องงบน้อย ส่งชีตเอฟเฟกต์/มอนสเตอร์ใบใหญ่เข้า GPU ที่ครึ่งความละเอียด (ใช้เมม 1/4) · source.width คงเดิม เฟรม/ขนาดบนจอ/ฮิตบ็อกซ์จึงไม่เปลี่ยน
+   ไม่ย่อ: ตัวฮีโร่ ตัวบอส/มินิบอส พื้นด่าน หน้าเมนู */
+const TEX_HALF_ON=TEX_BUDGET_MB<=340,TEX_HALF_MIN=180000;
+function texHalfKey(k){ if(!k||bootKeep(k)||/^(?:boss|mb\d|c3_boss|char_|card_|roster_)/.test(k))return false; const c=artClass(k); if(c==='menu')return false; if(ASSET_FX[k])return true; return !!ASSET_SHEETS[k]&&(c==='stage'||k.startsWith('yz_')||k==='mimic_chest_animated'); }
+function installTexHalf(){ const P=typeof Phaser!=='undefined'&&Phaser.Textures?.TextureSource?.prototype; if(!P||P._half195||!TEX_HALF_ON)return false; P._half195=true; const init=P.init;
+  P.init=function(game){ const im=this.image,k=this.texture?.key,w=im?.width|0,h=im?.height|0; let cv=null;
+    try{ if(this.renderer?.gl&&typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement&&w*h>=TEX_HALF_MIN&&!(w&1)&&!(h&1)&&texHalfKey(k)){ cv=document.createElement('canvas'); cv.width=w/2; cv.height=h/2; const x=cv.getContext('2d',{willReadFrequently:true}); if(!x)cv=null; else x.drawImage(im,0,0,w/2,h/2); } }catch(e){ cv=null; }
+    if(!cv)return init.call(this,game);
+    this.image=cv; try{ return init.call(this,game); }finally{ this.image=im; this._gpuDiv=4; if(this.glTexture)this.glTexture.pixels=null; cv.width=cv.height=0; } };
+  return true; }
+installTexHalf();
 const TEX_RUN_EVERY=10,TEX_RUN_TARGET=.9;   // v8.3.166 เจ้าของ: คืนภาพที่ไม่ได้ใช้ระหว่างเล่นทุก 10 วิเมื่อเกินงบ (เหลือ 90% ของงบ)
 function clearLowMem(){ _lowMemFlag=false; try{ localStorage.removeItem('mochi_lowmem'); }catch(e){} }   // ผู้เล่นเลือก Performance เอง = ปิดโหมดหน่วยความจำต่ำ (มีผลเปิดเกมครั้งหน้า)
 
@@ -11750,7 +11764,7 @@ class Game extends Phaser.Scene {
     }catch(e){} }
   // v7.4 ตัวจัดงบหน่วยความจำกราฟิก (GPU): นับ MB ที่ถอดรหัสแล้ว · คืนภาพ lazy ที่ไม่ได้แสดงอยู่ เรียงจากที่ใช้ล่าสุดนานสุด (LRU)
   realTex(k){ if(!this.textures.exists(k))return false; const t=this.textures.get(k); if(t&&t._codeTex)return true;   /* v8.3.31 ภาพ VFX ที่โค้ดวาดแทนไฟล์ตั้งใจ (codeGenericTex) = พร้อมแล้ว · เดิมนับว่าขาด → โหลดวนและเด้งหน้าโหลดรอบ 2 หลังเลือกการ์ด */ const s=t.getSourceImage(); return !(s instanceof HTMLCanvasElement); }
-  texBytes(k){ const t=this.textures.list[k]; let b=0; if(t)for(const x of t.source||[])if(x&&x.width)b+=x.width*x.height*4; return b; }
+  texBytes(k){ const t=this.textures.list[k]; let b=0; if(t)for(const x of t.source||[])if(x&&x.width)b+=x.width*x.height*4/(x._gpuDiv||1); return b; }
   texMB(){ let b=0; for(const k in this.textures.list)if(k[0]!=='_')b+=this.texBytes(k); return b/1e6; }
   texInUse(){ const used=new Set(),walk=list=>{ for(const o of list){ if(!o||o.active===false)continue; if(o.texture&&o.texture.key)used.add(o.texture.key); if(o.displayTexture&&o.displayTexture.key)used.add(o.displayTexture.key); if(Array.isArray(o.list))walk(o.list); } }; walk(this.children.list); return used; }
   // v7.6.2 ก่อนลบ texture: ตัดทุกอ็อบเจกต์ (รวมตัวที่พักใน pool) ออกจากภาพ/อนิเมชันนั้น — เดิมเหลือเฟรมที่ถูกทำลาย → 'reading sourceSize' crash ตอนเปลี่ยนด่าน
@@ -12926,8 +12940,9 @@ class Game extends Phaser.Scene {
   killSlowmo(power=1){ if(!this.physics?.world||!this.tweens||this._slowmo)return; Sfx.orderCue?.('kill_freeze',.45,.5);this.time?.delayedCall(120,()=>{if(this.state!=='menu'&&this.state!=='dead')Sfx.orderCue?.('kill_slowmo',.3,.5);});this._slowmo=true; this._isHitStop=true;
     const w=this.physics.world,gs=this.gameSpeed||1,freeze=Math.round(90+30*power),slow=Math.round(380+320*power);
     w.timeScale=12; this.tweens.timeScale=.04; this.cameras?.main?.flash?.(110,255,255,255,false);
-    const done=()=>{ this._slowmo=false; this._isHitStop=false; if(this.sys?.isActive?.()!==false)this.setGameSpeed(this.gameSpeed||gs); };
-    setTimeout(()=>{ if(!this.sys||this.sys.isActive?.()===false){done();return;} w.timeScale=1/(gs*.35); this.tweens.timeScale=gs*.35;
+    const own=this._slowmoN=(this._slowmoN||0)+1,live=()=>this._slowmoN===own&&this._slowmo;   /* v8.3.195 เข้าด่านใหม่ระหว่างสโลว์โม → ตัวจับเวลาเก่าห้ามแตะความเร็ว */
+    const done=()=>{ if(!live())return; this._slowmo=false; this._isHitStop=false; if(this.sys?.isActive?.()!==false)this.setGameSpeed(this.gameSpeed||gs); };
+    setTimeout(()=>{ if(!live())return; if(!this.sys||this.sys.isActive?.()===false){done();return;} this._isHitStop=true; w.timeScale=1/(gs*.35); this.tweens.timeScale=gs*.35;
       setTimeout(done,slow); },freeze); }
   // v8.0.16 ตัวเลขฆ่า/Sugar เด้งตอนเปลี่ยน · Survive เหลือ <5 วิ กระพริบแดง
   hudJuice(){ if(!this.tweens)return;const motion=this.hubMotionAllowed?.()!==false&&!(typeof Save!=='undefined'&&Save.data.settings?.vfx===0);
@@ -17441,7 +17456,7 @@ class Game extends Phaser.Scene {
     applyFrUpkeep(p);
     clampPlayerStats(p);   // เพดานรวม (STAT_CAPS) — ความเร็ว/คูลดาวน์/คริ/ดาเมจ/เกราะ
     if(p._supHpMul>1)p.maxhp=Math.round(p.maxhp*p._supHpMul);   // v8.3.54 Cocoa ตัวช่วย +5% HP
-    { this._supBusy=false; const sp=Save.supportHero?.(this.character); this._supFight=null; this._dpsW=0; this._dpsT=0; if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._wheelFx=null; this._wheelSpd=1; this._wheelAmb=null; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
+    { this.supportClear?.(); this._supBusy=false; const sp=Save.supportHero?.(this.character); this._supFight=null; this._dpsW=0; this._dpsT=0; if(sp!==this._supId){ this._supId=sp; this._supT=SUPPORT_CD*.4; } this._supKb=0; this._wheelFx=null; this._wheelSpd=1; this._wheelAmb=null; this._supBuff=null; this._supShield=0; this._supMint=false; this._supAura=null; this.supIcon?.destroy?.(); this.supIcon=null; this._supIconId=null; }
     p.hp=p.maxhp;
   }
   // ให้ Character EXPปัจจุบัน + คำนวณเลเวล/แต้ม (คืน obj สรุปเพื่อโชว์)
@@ -17452,7 +17467,7 @@ class Game extends Phaser.Scene {
     if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
-  showMenu(){ this.clearJewels?.();if(this._gateRun)this.gateTele?.(false); this._mouthRed=null;this.cancelMissionEntry();try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
+  showMenu(){ this.clearJewels?.();if(this._gateRun)this.gateTele?.(false); this._mouthRed=null;this.cancelMissionEntry();try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.supportClear?.(); this.physSpeedClear?.(); this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
     this.menuScreen=_title?'title':(window.__pendingMenu||'hub'); window.__pendingMenu=null; if(this.pauseUI)this.pauseUI.setVisible(false); this.buildMenuScreen(); this.hudVisible(false);
     const rp=window.__pendingRun; window.__pendingRun=null; if(rp!=null){ this.time.delayedCall(60,()=>{ if(this.state==='menu')this.startRun(rp); }); return; }   // v7.9.45 Replay ตอนแพ้ = รีสตาร์ทฉากแล้วเริ่มด่านเดิมใหม่ (เดิมเรียก startRun ตรง ๆ ศัตรู/บอสเดิมค้างในสนาม)
     if(this._isStoreApp)this.time?.delayedCall?.(800,()=>this.storeUpdateTick?.());   /* v8.3.14 กลับ Hub = เช็กอัปเดตแอป Store อีกครั้ง */
@@ -17772,7 +17787,7 @@ class Game extends Phaser.Scene {
         }
         this.character=CHARACTERS[Save.data.character]?Save.data.character:'momo';
         this._sesRuneMode=this.character==='sesame';   /* v8.3.55 tutorial uses the real rune kit (every hero is pickable now) */
-        if(this.player)this.player.iframe=0;   /* v8.3.194 อมตะค้างต้องไม่ข้ามด่าน */
+        if(this.player)this.player.iframe=0; this.physSpeedClear?.();   /* v8.3.194 อมตะค้างต้องไม่ข้ามด่าน */
         this.skills={}; this.basicAttack=null; this.passives={}; this.resetRelics(); this._clearT=0; this._clearFled=false; this.uniqueCd=0; this.uniqueLevel=typeof uniqueTalentLevel==='function'?uniqueTalentLevel(this.character||Save.data.character):1;this._cocoaRegenT=0; this.wardGuardT=0; this.pathHasteT=0; this.windRushT=0; this.swarmAcc=null;this._triSeals=[];this._echoTrail=[];this._echoTrailAcc=0;
         this.skillCd={};for(const k in SKILLDEFS)this.skillCd[k]=0;this.level=1;this.xp=0;this.xpNext=12;this.pendingLvl=0;this._queuedBossIntro=null;
         this.banishedKeys={};this._boxAcc=null;this._reviveLeft=(Save.rankHas?.("revive")?1:0)+Save.gearReviveCount();this._adRevived=false;   // โควตาสุ่มใหม่/ลบสกิล + สิทธิ์ฟื้นด้วยโฆษณา ต่อWaitบ
@@ -25471,9 +25486,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const arts=(has?[add(real,0,W*.5,bh*1.25)]:[add('char_'+hero,0,W*.32,bh*1.15),add('yz_'+kind,0,W*.7,bh*1.05,true)]).filter(Boolean);
     const txt=ui(this.add.text(W/2,by+bh*.5,name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(22,W*.055))+'px',color:'#ffffff',stroke:'#3a1a10',strokeThickness:4}).setOrigin(.5).setDepth(99993));
     const show=[...arts,txt],T={a:0,b:motion?0:1};show.forEach(o=>o.setAlpha(motion?0:1));draw(T.a,T.b);this._cutinOn=true;
-    const IN=220,HOLD=260,OUT=280;let fin=false,dead=false,slowed=false,oldPhys=1;
-    const slow=on=>{const w=this.physics?.world;if(!w||this._isHitStop)return;if(on&&!slowed){slowed=true;oldPhys=w.timeScale;w.timeScale=2;}else if(!on&&slowed){slowed=false;w.timeScale=oldPhys;}};   // 2 = ช้าลงครึ่งหนึ่ง (กลับด้าน)
-    const end=()=>{if(fin)return;fin=true;this._cutinOn=false;slow(false);objs.forEach(o=>o.active&&o.destroy());};
+    const IN=220,HOLD=260,OUT=280;let fin=false,dead=false,slowed=false;
+    const slow=on=>{const w=this.physics?.world;if(!w||this._isHitStop)return;if(on&&!slowed){slowed=true;this._cutSlow=true;w.timeScale=2/(this.gameSpeed||1);}};const unslow=()=>{if(!slowed)return;slowed=false;this._cutSlow=false;if(!this._isHitStop)this.physSpeedReset?.();};   // 2 = ช้าลงครึ่งหนึ่ง (กลับด้าน)
+    const end=()=>{if(fin)return;fin=true;this._cutinOn=false;unslow();objs.forEach(o=>o.active&&o.destroy());};
     this.events.once('shutdown',()=>{dead=true;end();});
     const cast=()=>{if(dead||(this._artEpoch||0)!==epoch||!this.player?.active)return;if(this.state==='play')done();else this.time.delayedCall(150,cast);};   // ท่าออกเมื่อกำลังเล่น (กันชนหน้าเลเวลอัป/หยุด)
     if(motion){this.tweens.add({targets:T,b:1,duration:IN,ease:'Quad.out',onUpdate:()=>draw(T.a,T.b)});arts.forEach((o,i)=>{const tx=o.x;o.x=tx-W*.25;this.tweens.add({targets:o,x:tx,alpha:1,duration:IN+60,delay:i*50,ease:'Back.out'});});this.tweens.add({targets:txt,alpha:1,duration:160,delay:IN*.6});
@@ -28180,7 +28195,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   supportAssist(){ const id=this._supId,kit=typeof SUPPORT_KIT!=='undefined'&&SUPPORT_KIT[id],P=this.player; if(!kit||!P||!P.active||this.state!=='play'||!this.enemies)return false;
     /* v8.3.90 เจ้าของ: บัพใช้ได้ทุกเมื่อ ไม่ต้องมีศัตรูในระยะ */
     if(this._supBusy)return false; this._supBusy=true; const uq=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||{name:kit.name,em:'✦'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
-    const _midRun=()=>['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],done=(fail)=>{ this._supBusy=false; this._supSp=null; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); };   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
+    const _ep=this._supEpoch|0,_midRun=()=>(this._supEpoch|0)===_ep&&['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],_done=(fail)=>{ this._supBusy=false; this._supSp=null; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); },done=(fail)=>{ if((this._supEpoch|0)===_ep)_done(fail); else objs.forEach(o=>o?.active&&o.destroy()); };this._supObjs=objs;   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
     const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
     if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); sp._h0=h; this.supportAct?.(sp,id,0); } const base=sp.scaleY; sp.setDepth(gy+2); this._supSp=sp;   /* v8.3.149 บั๊ก (เจ้าของ): ตัวช่วยไม่มีเงาที่เท้า → drawShadows วาดให้ */   /* v8.3.135 ใบ 104 ท่ากระโดด/ลง/ร่าย/ปล่อย · ไม่มีภาพ = char เดิม */
     try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}
@@ -28241,6 +28256,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._supBuff={id,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,regen:B.regen||0,undo};
     const au=this.camWorld(this.add.ellipse(p.x,p.y+14,92,34,col,.18).setStrokeStyle(3,col,.85).setDepth((p.depth||p.y)-1)); this._supAura=au; this.tweens.add({targets:au,scaleX:1.12,scaleY:1.12,yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'});
     this.vfxHitRing?.(p.x,p.y,col,true); this.popDmg?.(B.em+' '+B.name,p.x,p.y-70,false); this.refreshCombatStats?.(); }
+  /* v8.3.195 เจ้าของ: ตัวช่วยที่เรียกไว้ในด่านก่อนยืนค้างในด่านถัดไป (จบด่านแล้วไม่มีใครลบภาพ) → ลบตัว/วงบัพ/ของประกอบ และตัดท่าที่ค้างคิว ทุกครั้งที่ออกจากด่านและเข้าด่านใหม่ */
+  supportClear(){ this._supEpoch=(this._supEpoch|0)+1; const kill=o=>{ if(!o)return; try{ this.tweens?.killTweensOf?.(o); if(o.scene)o.destroy(); }catch(e){} };
+    try{ this.supportBuffEnd?.(); }catch(e){} kill(this._supAura); kill(this._supFight?.sp); kill(this._supSp); (this._supObjs||[]).forEach(kill);
+    this._supAura=null; this._supFight=null; this._supSp=null; this._supObjs=null; this._supBusy=false; }
   supportBuffEnd(){ const b=this._supBuff; if(!b)return; this._supBuff=null; for(const f of b.undo||[]){ try{ f(); }catch(e){} } const au=this._supAura; this._supAura=null; if(au){ this.tweens.killTweensOf(au); au.destroy(); } this.refreshCombatStats?.(); }
   supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
     if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
@@ -30388,13 +30407,21 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   hitStop(ms){
     if(this._isHitStop) return;
     this._isHitStop = true;
-    const oldSpd = this.physics.world.timeScale;
+    const own = this._hitStopN = (this._hitStopN||0)+1;
     this.physics.world.timeScale = 12;   // inverted: big = near-freeze (impact punch)
     this.time.delayedCall(ms, () => {
-      this.physics.world.timeScale = oldSpd;
-      this._isHitStop = false;
+      if(this._slowmo||this._msnSlow||this._hitStopN!==own)return;   // สโลว์โมตัวอื่นคุมอยู่ → ให้ตัวนั้นคืนเอง
+      this._isHitStop = false; this.physSpeedReset();
     });
   }
+  /* v8.3.195 เจ้าของ (C2-4 เดินช้า แดชสั้นทั้งด่าน): hitStop จำความเร็ว "ตอนเริ่ม" ไว้คืน · ถ้าเริ่มระหว่างสโลว์โมตอนฆ่าบอส/มินิ มันคืนค่าช้า (35%) ค้างทั้งด่าน
+     → ทุกจุดคืนเป็นความเร็วปกติของเกมเสมอ + physSpeedTick ตรวจทุกเฟรม */
+  physSpeedReset(){ const w=this.physics?.world; if(w)w.timeScale=1/(this.gameSpeed||1); }
+  physSpeedClear(){ this._isHitStop=this._slowmo=this._msnSlow=this._cutSlow=false; this._slowHeld=0; this._hitStopN=(this._hitStopN||0)+1; this.physSpeedReset(); if(this.tweens)this.tweens.timeScale=this.gameSpeed||1; }
+  physSpeedTick(delta){ const w=this.physics?.world; if(!w)return; const base=1/(this.gameSpeed||1);
+    if(Math.abs(w.timeScale-base)<1e-6&&!this._isHitStop){ this._slowHeld=0; return; }
+    if(!this._isHitStop&&!this._slowmo&&!this._msnSlow&&!this._cutSlow){ this._slowHeld=0; this.physSpeedReset(); return; }
+    this._slowHeld=(this._slowHeld||0)+delta; if(this._slowHeld>PHYS_SLOW_MAX_MS)this.physSpeedClear(); }
   // Juice: ป็อปคอมโบกลางจอตอนถึงหมุดหมาย (10/25/50/...) — เด้ง + เสียง + เขย่าเบา
   // Presentation-only sprites: central clearArtVfx destroys all tracked world art on transitions.
   combatReadSprite(key,x,y,w,h=w,depth=8){if(!this.textures?.exists?.(key))return null;const o=this.add.image(x,y,key).setDisplaySize(w,h).setDepth(depth);this.camWorld?.(o);this.trackArtVfx?.(o);return o;}
@@ -31022,7 +31049,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
     this.texRunTick?.(dt);   /* v8.3.166 เจ้าของ: graphic ran out of memory ระหว่างเล่น */
-    this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
+    if(this.state==='play')this.physSpeedTick?.(delta); this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
 
