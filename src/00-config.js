@@ -167,7 +167,7 @@ function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO
 function heroBasicMul(ch,lv){ return ((typeof HERO_BASIC_DMG!=='undefined'&&HERO_BASIC_DMG[ch])||1)*(lv?heroEarlyMul(ch,lv):1); }
 const FIELD_ITEM_FROM=1;   /* v8.3.165 เจ้าของ: ดรอปน้อยไป → ลัง 6→10% · Elite 20→30% · เว้น 40→25 วิ (FIELD_ITEM_DROP) */   /* v8.3.161 เจ้าของ: ไอเทมสนามตกตั้งแต่ C1-2 ขึ้นไป (เดิมปลดตาม Chapter 2/3) */
 const FIELD_ITEMS=[{k:'dango',em:'🍡',name:'Dango Bomb',ch:2,c:0xff9ec4},{k:'jelly',em:'🧊',name:'Jelly Freeze',ch:2,c:0x9fe8ff},{k:'tornado',em:'🌀',name:'Sugar Tornado',ch:2,c:0xffe08a},{k:'decoy',em:'🍫',name:'Cocoa Decoy',ch:3,c:0xd09a6a}];
-const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:.15,dangoBoss:.03,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
+const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:1,dangoElite:.5,dangoMini:.25,dangoBoss:.1,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};
 const POWER_SCALES_ENEMY=false;   // v8.3.114 เจ้าของ: พลังผู้เล่นไม่ปรับความยากมอน
 const GP_DISH_FX={teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2},GEAR_OPEN_NOW=true;
 // v8.3.10 เจ้าของ: ภารกิจแทรกโผล่เฉพาะที่เคยเจอ · home = ด่านที่ภารกิจเต็มอยู่ (C1-2 Hunger’s Mouth · C1-3 Grandma’s Pot · C1-4 Frozen Pantry)
