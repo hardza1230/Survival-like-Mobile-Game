@@ -2,7 +2,7 @@
 // Native Credential Manager first (account sheet, no browser) → Supabase signInWithIdToken · fall back to the Custom Tab · pull = 1 query.
 const fs=require('fs'),assert=require('assert'),vm=require('vm');const src=fs.readFileSync(__dirname+'/../game.js','utf8');
 const a=src.indexOf('const Cloud = {'),b=src.indexOf('\n};',a)+3;
-const mk=(clientId,SL)=>{ const calls=[];const ctx={console,Date,Math,Array,Uint8Array,TextEncoder,String,URLSearchParams,crypto:require('crypto').webcrypto,GOOGLE_WEB_CLIENT_ID:clientId,Tele:{ev:(n,d)=>calls.push(['tele',n,d])},
+const mk=(clientId,SL)=>{ const calls=[];const ctx={console,Date,Math,Array,Uint8Array,TextEncoder,String,URLSearchParams,crypto:require('crypto').webcrypto,GOOGLE_WEB_CLIENT_ID:clientId,LOGIN_RETURN_URL:'https://web/',Tele:{ev:(n,d)=>calls.push(['tele',n,d])},
   window:{supabase:{},Capacitor:{isNativePlatform:()=>true,Plugins:{SocialLogin:SL,Browser:{open:async o=>calls.push(['tab',o.url]),close:async()=>{}},App:{addListener(){}}}}},CLOUD_URL:'u',CLOUD_KEY:'k',localStorage:{getItem(){return null},setItem(){}}};
   vm.createContext(ctx);vm.runInContext(src.slice(a,b).replace('const Cloud =','this.Cloud =')+';',ctx);const C=ctx.Cloud;
   C.sb={auth:{signInWithIdToken:async o=>{calls.push(['idtoken',o]);return {data:{user:{id:'u1',app_metadata:{provider:'google'}}}};},signInWithOAuth:async()=>({data:{url:'https://x/auth'}}),getSession:async()=>({data:{session:null}})}};C._onLogin=()=>calls.push(['onLogin']);

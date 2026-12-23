@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.192';
+const GAME_VERSION = '8.3.193';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.193',date:'2026-12-23',title:'Google sign-in returns to the game',items:['Google sign-in no longer gets stuck loading','Clear message when sign-in does not finish']},
   {v:'8.3.192',date:'2026-12-23',title:'Rankings fully off',items:['Hidden Rankings no longer send scores in the background']},
   {v:'8.3.191',date:'2026-12-23',title:'Delete Account',items:['You can now delete your account and data in Settings']},
   {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
@@ -9479,7 +9480,7 @@ const Tele={ Q:'mochi_tele_q', MAX:120,
   ev(name,data,stage){ if(!this.on())return; try{ this._evN=(this._evN||0)+1; if(this._evN>150)return; const t0=this._t0||(this._t0=Date.now()),d=(typeof Save!=='undefined'&&Save.data)||{};
       const row={install_id:this.id(),v:typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?',hero:d.character||null,path:null,mode:'event',stage:stage||null,diff:0,result:String(name).slice(0,40),sec:Math.round((Date.now()-t0)/1000),
         data:Object.assign({unlocked:d.unlockedStage|0,tut:!!d.tutorialDone,sugar:d.sugar|0},data||{},this.ftueContext())};
-      const a=this.load(); a.push(row); this.save(a); if(name==='session'||name==='ad'||name==='tutorial_done'||name==='support_first_call')this.flush(); }catch(e){} },
+      const a=this.load(); a.push(row); this.save(a); if(name==='session'||name==='ad'||name==='login'||name==='tutorial_done'||name==='support_first_call')this.flush(); }catch(e){} },
   status(){ const n=this.load().length; return !this.on()?'Off':(n?n+' waiting'+(this.err?' ('+this.err+')':''):'On'+(this.sent?' · '+this.sent+' sent':'')); }
 };
 const CLOUD_URL='https://tohsnflngkfoutqcfrwi.supabase.co';
@@ -9543,6 +9544,8 @@ const QA={ Q:'mochi_qa_q', errs:[], sentKeys:{}, autoN:0, AUTO_MAX:5,
 try{ QA.init(); }catch(e){}
 /* v8.2.60 ล็อกอิน Google แบบ native (Android Credential Manager · แผ่นเลือกบัญชีด้านล่าง ไม่เปิดเบราว์เซอร์) · ใส่ Web client ID ของ Google Cloud (ตัวเดียวกับที่ Supabase ใช้) · ว่าง = ใช้ Custom Tab เดิม */
 const GOOGLE_WEB_CLIENT_ID='';
+/* v8.3.193 Chrome ไม่ยอมเด้งจาก Google กลับเข้าแอปตรง ๆ (หน้าค้างโหลด) → กลับมาที่หน้าเว็บเกมก่อน (สคริปต์บนสุดของ index.html) แล้วหน้านั้นเปิดแอป + มีปุ่มสำรอง */
+const LOGIN_RETURN_URL='https://hardza1230.github.io/Survival-like-Mobile-Game/';
 const Cloud = {
   sb:null, user:null, ready:false, _pushT:null, _deeplinkBound:false, _onLogin:null,
   enabled(){ try{ return !!(window.supabase&&CLOUD_URL&&CLOUD_KEY); }catch(e){ return false; } },
@@ -9558,13 +9561,14 @@ const Cloud = {
     try{ const App=window.Capacitor.Plugins.App; if(!App)return;
       App.addListener('appUrlOpen', async (ev)=>{ const url=ev&&ev.url; if(!url||url.indexOf('login-callback')<0)return;
         try{ const B=window.Capacitor.Plugins.Browser; if(B)B.close().catch?.(()=>{}); }catch(e){}   /* v8.2.60 ปิดหน้าเว็บก่อน แลก code ทีหลัง (ไม่ค้างหน้า Google) */
+        let okLogin=false;
         try{ const qs=(url.split('?')[1]||'').split('#')[0], p=new URLSearchParams(qs), code=p.get('code');
           if(code){ await this.sb.auth.exchangeCodeForSession(code); }
           else { const hp=new URLSearchParams(url.split('#')[1]||''), at=hp.get('access_token'), rt=hp.get('refresh_token'); if(at&&rt)await this.sb.auth.setSession({access_token:at,refresh_token:rt}); }
-          const s=(await this.sb.auth.getSession()).data.session; if(s){ this.user=s.user; this.ready=true; } if(this._loginT0){ this.loginTele('tab',this._loginT0,s?'ok':'no_session'); this._loginT0=0; }
-        }catch(e){ console.warn('[cloud] deeplink',e); }
+          const s=(await this.sb.auth.getSession()).data.session; if(s){ this.user=s.user; this.ready=true; okLogin=true; } if(this._loginT0){ this.loginTele('tab',this._loginT0,s?'ok':'no_session'); this._loginT0=0; }
+        }catch(e){ console.warn('[cloud] deeplink',e); if(this._loginT0){ this.loginTele('tab',this._loginT0,'err:'+String(e&&e.message||e).slice(0,80)); this._loginT0=0; } }
         try{ const B=window.Capacitor.Plugins.Browser; if(B)await B.close(); }catch(e){}
-        try{ if(this._onLogin)this._onLogin(); }catch(e){}
+        try{ if(okLogin){ if(this._onLogin)this._onLogin(); } else if(this._onLoginFail)this._onLoginFail(); }catch(e){}
       });
       this._deeplinkBound=true;
     }catch(e){ console.warn('[cloud] bindDeepLink',e); } },
@@ -9588,14 +9592,14 @@ const Cloud = {
       // ในแอป Android: เปิด Custom Tab Lockedอิน แล้วเด้งกลับผ่าน deep link (WebView Lockedอิน Google ตรง ๆ ไม่ได้)
       if(this.native()){
         const nat=await this.nativeGoogle?.(); if(nat)return nat;   /* v8.2.60 แผ่นเลือกบัญชีของ Android ก่อน · ไม่ได้ = Custom Tab เดิม */
-        this.bindDeepLink(); this._loginT0=Date.now(); this._loginWay='tab';
-        const {data,error}=await this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'com.oheart.mochimayhem://login-callback',skipBrowserRedirect:true}});
+        this.bindDeepLink(); this._loginT0=Date.now(); this._loginWay='tab'; this.watchReturn?.();
+        const {data,error}=await this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:LOGIN_RETURN_URL,skipBrowserRedirect:true}});
         if(error)return {ok:false,msg:error.message};
         if(data&&data.url){ const B=window.Capacitor.Plugins.Browser; if(!B)return {ok:false,msg:'Browser plugin not ready (reinstall the APK)'}; await B.open({url:data.url,presentationStyle:'popover'}); return {ok:true,native:true}; }
         return {ok:false,msg:'Failed to get login URL'};
       }
       // เว็บ: redirect ในหน้า · มี session (anon) → ผูก Google เก็บ progress เดิม · None → sign-in ตรง
-      const redirectTo=(location.origin+location.pathname);
+      const redirectTo=(location.origin+location.pathname); try{ sessionStorage.setItem('mochi_web_login','1'); }catch(e){}   /* แท็บนี้เริ่มล็อกอินเอง = ไม่ใช่แอป */
       const sess=(await this.sb.auth.getSession()).data.session;
       let r = sess ? await this.sb.auth.linkIdentity({provider:'google',options:{redirectTo}})
                    : await this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
@@ -9611,6 +9615,9 @@ const Cloud = {
       const r=await this.sb.auth.signInWithIdToken({provider:'google',token:idToken,nonce:raw}); if(r.error){ this.loginTele('native',t0,'sb:'+r.error.message); return null; }
       this.user=r.data.user||r.data.session?.user; this.ready=true; this.loginTele('native',t0,'ok'); try{ this._onLogin&&this._onLogin(); }catch(e){} return {ok:true,native:true,done:true};
     }catch(e){ const m=String(e&&e.message||e); this.loginTele('native',t0,'err:'+m.slice(0,80)); if(/cancel/i.test(m))return {ok:false,msg:'Sign-in cancelled'}; return null; } },
+  /* v8.3.193 กลับมาที่เกมแล้วแต่ผลล็อกอินไม่มาใน 5 วิ = บอกผู้เล่นและบันทึก (ลิงก์ที่มาช้ายังใช้ได้) */
+  watchReturn(){ if(typeof document==='undefined'||!document.addEventListener||this._watching)return; this._watching=true;
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible'||!this._loginT0)return; const t0=this._loginT0; setTimeout(()=>{ if(this._loginT0!==t0||document.visibilityState!=='visible')return; this.loginTele('tab',t0,'no_return'); try{ this._onLoginFail&&this._onLoginFail(); }catch(e){} },5000); }); },
   loginTele(way,t0,res){ try{ if(typeof Tele!=='undefined')Tele.ev('login',{way,ms:Date.now()-t0,res}); }catch(e){} },
   /* v8.3.191 ปุ่ม Delete Account (กฎ Google Play · docs/sql/delete_my_account.sql): เซิร์ฟเวอร์ลบบัญชี+เซฟ+สถิติของเครื่องนี้ก่อน สำเร็จแล้วค่อยล้างในเครื่อง · ล้มเหลว = ไม่แตะอะไรเลย */
   async deleteAccount(){ if(typeof GM!=='undefined'&&GM.testing())return {ok:false,msg:'End the test profile first'}; if(!(await this.ensureClient()))return {ok:false,msg:'No connection. Nothing was deleted.'};
@@ -11591,7 +11598,7 @@ class Game extends Phaser.Scene {
     this.comboFlags={}; this.combosOwned={}; this.sugarStage=0; this.sugarRun=0;
     if(!Save._cloudReady&&Save.syncCloud){ Save.syncCloud().then(()=>{ if(Save._cloudConflict&&this.state==='menu'){ this.buildMenuScreen(); return; } if(Save._cloudAdopted&&this.state==='menu'){ this.buildMenuScreen&&this.buildMenuScreen(); if(this.showBanner)this.showBanner('☁️ Cloud sync','Loaded your latest progress from the cloud',1600); } }); }   // ซิงค์เซฟกับ Supabase (กันเซฟหาย)
     // ในแอป: หลังLockedอิน Google เด้งกลับผ่าน deep link → ซิงค์ + Updatesหน้าSettings + แจ้งผล
-    if(typeof Cloud!=='undefined'){ Cloud._onLogin=()=>{ Save._cloudReady=false; if(Save.syncCloud)Save.syncCloud().then(()=>{ if((Save._cloudConflict||Save._cloudAdopted)&&this.state==='menu')this.buildMenuScreen(); }); this._acctChecked=false; if(this.menuToast)this.menuToast('✅ Signed in with Google','#8bd3a0'); if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); if(this.state==='menu'&&this.menuScreen==='title'&&!this._titleGo)this.buildTitle(); }; if(Cloud.bindDeepLink)Cloud.ensureClient&&Cloud.ensureClient(); }
+    if(typeof Cloud!=='undefined'){ Cloud._onLoginFail=()=>{ if(this.state==='menu')this.menuToast?.('⚠️ Google sign-in did not finish. Please try again.','#ff9bb5'); }; Cloud._onLogin=()=>{ Save._cloudReady=false; if(Save.syncCloud)Save.syncCloud().then(()=>{ if((Save._cloudConflict||Save._cloudAdopted)&&this.state==='menu')this.buildMenuScreen(); }); this._acctChecked=false; if(this.menuToast)this.menuToast('✅ Signed in with Google','#8bd3a0'); if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); if(this.state==='menu'&&this.menuScreen==='title'&&!this._titleGo)this.buildTitle(); }; if(Cloud.bindDeepLink)Cloud.ensureClient&&Cloud.ensureClient(); }
 
     this.cameras.main.removeBounds();   // v7.6.1 กล้องอยู่กลางตัวละครเสมอ (เดิมชนขอบโลก → ขอบล่าง/ชาร์จสไนเปอร์ซูมออก ตัวละครหลุดไปล่างจอ วงเล็งไม่ตรง) · พื้นวาดตามมุมกล้องอยู่แล้ว
     this.physics.world.setBounds(-WORLD/2,-WORLD/2,WORLD,WORLD);

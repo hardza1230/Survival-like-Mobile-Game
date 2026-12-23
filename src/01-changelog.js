@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.193',date:'2026-12-23',title:'Google sign-in returns to the game',items:['Google sign-in no longer gets stuck loading','Clear message when sign-in does not finish']},
   {v:'8.3.192',date:'2026-12-23',title:'Rankings fully off',items:['Hidden Rankings no longer send scores in the background']},
   {v:'8.3.191',date:'2026-12-23',title:'Delete Account',items:['You can now delete your account and data in Settings']},
   {v:'8.3.190',date:'2026-12-23',title:'Ruby’s new mission lines',items:['Ruby now speaks the new Grandma’s Pot and Hunger’s Mouth tips']},
