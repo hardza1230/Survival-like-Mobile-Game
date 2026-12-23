@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.187',date:'2026-12-23',title:'Grandma’s Pot follows you, missions ask first',items:['Grandma’s Pot now follows you. Defeat any monster to fill it, then serve or cook on for more Flavor','No more ring: the pot never holds you in place','Side missions and Bounties ask Start or Skip before they begin','Hunger’s Mouth and Frozen Pantry open right where you stand']},
   {v:'8.3.186',date:'2026-12-23',title:'Settings in groups',items:['Settings are grouped: Sound, Gameplay, Account','Bigger rows, easier to tap']},
   {v:'8.3.185',date:'2026-12-23',title:'Fewer red dots',items:['Red dots only for things to claim or upgrade','Updates page keeps the last 20 versions','Clearer text in Lobby, Awards, Merge and Event']},
   {v:'8.3.184',date:'2026-12-23',title:'One look for every page',items:['One font in menus and battle','Small text is bigger','Heroes and Equipment share the same page header','Full descriptions on level-up cards']},

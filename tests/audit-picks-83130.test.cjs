@@ -2,13 +2,7 @@
 // · Ultimatum curse popup · bigger deal card names · Last Light merged into Defend Nectar (C3-5)
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(__dirname+'/../game.js','utf8');
 function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at+1,at+2+next.index);}
-// 1 Pot: leftovers no longer clamp the player; outside the ring flavor drops 1 per second, never below 0
-assert(s.includes('GP_LEFT_FREE=true,GP_LEFT_LEAK=1,'),'pot config');
-const tick=method('gpTick');assert(tick.includes("(S.phase==='left'&&!leftFree))this.gpClamp?.(p,S);")&&tick.includes("S.phase==='ritual'||S.phase==='rest'")&&tick.includes('if(leftFree)this.gpLeak?.(dt,S);'),'clamp only in ritual/rest');
-const K=vm.runInNewContext('const GP_LEFT_LEAK=1;class K{'+method('gpLeak')+'};K',{Math});
-const k=new K(),fl=[];let near=false;k.sigNear=()=>near;k.floatText=(x,y,t)=>fl.push(t);k.gpCard=()=>{};
-const S={x:0,y:0,R:300,flavor:3};k.gpLeak(.6,S);assert.equal(S.flavor,3,'under 1 s: no loss');k.gpLeak(.5,S);assert.equal(S.flavor,2,'1 s outside = -1');
-k.gpLeak(1,S);k.gpLeak(1,S);k.gpLeak(1,S);assert.equal(S.flavor,0,'never below 0');near=true;k.gpLeak(5,S);assert.equal(S.leak,0,'back inside resets');
+// 1 Pot leak/leftovers removed in v8.3.187 (tests/pot-popup-83187)
 // 2 Stamp: reward line comes right after the title and big · Sugar line small at the bottom (numbers untouched)
 const st=method('missionStamp');assert(st.includes("{t:'🎁 '+reward,sz:19,")&&st.indexOf("'🎁 '+reward")<st.indexOf('{t:sub,sz:11'),'reward first');
 // 3 Telemetry: one mission_end per mission (done / end / death)

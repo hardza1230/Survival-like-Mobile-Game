@@ -31,7 +31,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   for(const n of ['fpFull','fpSetup','fpBtnOver','fpBtnHit','fpOpen','fpBlob','fpTimeStop','fpThaw','fpWake','fpResolve','fpVanish','fpTick','fpOnKill'])m(n);
   assert.ok(/\n  frozenPantry:\{emoji:/.test(src)&&src.includes("frozenPantry:['Take 6 hits or fewer'"),'def + bonus goal');
   assert.ok(src.includes("objectives:['survive','hunt','frozenPantry','capture']"),'C1-4 has Frozen Pantry');
-  assert.ok(src.includes("else if(type==='frozenPantry'){ this.fpSetup(o,S); }")&&src.includes("else if(o.type==='frozenPantry'){ this.fpTick(dt,o,S); }")&&src.includes('if(e&&e._fpTok&&this.fpOnKill(e,o,S))return;'),'hooks');
+  assert.ok(src.includes("if(type==='frozenPantry')this.fpSetup(o,S); else this.hmSetup(o,S); }")&&src.includes("else if(o.type==='frozenPantry'){ this.fpTick(dt,o,S); }")&&src.includes('if(e&&e._fpTok&&this.fpOnKill(e,o,S))return;'),'hooks');
   assert.ok(src.includes('if(this.fpBtnHit?.(p))return;')&&m('joyBlocked').includes('this.fpBtnOver?.(p)'),'jar button tap, joystick ignores it');
   assert.ok(/storyCleared\(\)>=10/.test(m('fpFull'))&&/_replayMeter/.test(m('fpFull')),'light first play, full on replay/after Ch2');
   const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console};vm.createContext(ctx);vm.runInContext(K8217,ctx);
@@ -98,13 +98,13 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   console.log('League phase 2: Hunger’s Mouth PoE breach (hand, expand, kill-extend, splinters, chests, collapse) + Creeping Roots (lanes, waypoints, cut, early end) passed'); }
 
 { // v8.1.83 League phase 3: Hunger Herald + Grandma's Pot
-  for(const n of ['hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe'])m(n);
+  for(const n of ['hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpMenu','gpTable','gpCard','gpBuy','gpFinish','gpTick'])m(n);
   assert.ok(src.includes("objectives:['hungerHerald','hunt','capture','purge'],lead:'hungerHerald',")&&src.includes("objectives:['grandmasPot','hunt','capture','purge'],lead:'grandmasPot',"),'C1-1 Herald, C1-3 Pot');
   assert.ok(/if\(stL&&!this\._bountyLead&&pool\.includes\(stL\)\)/.test(m('replayBountyTick'))&&/LEAGUE_MISSIONS\.includes\(type\)\)\?70:45/.test(m('replayBountyTick')),'league bounty first + 70s');
   const vm=require('vm');const SD={};const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))},Utils:{Array:{Shuffle:a=>a}}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console,Save:{data:SD,save(){},addCurrency(k,n){SD['c_'+k]=(SD['c_'+k]||0)+n;}}};vm.createContext(ctx);ctx.HH_EMPOWER_GOAL=12;ctx.HH_GEAR_AT=8;
   vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,visible:true,setRadius(){return o},setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setScale(){return o},setText(t){o.text=t;return o},setVisible(v){o.visible=v;return o},setOrigin(){return o},setAlpha(){return o},setTint(){return o},setRotation(){return o},setPosition(x,y){o.x=x;o.y=y;return o}};return o;};
-  vm.runInContext('class S{'+['fpFull','hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpSetup','gpCard','gpDark','gpRound','gpOnKill','gpMenu','gpTable','gpPlate','gpBuy','gpFinish','gpTick','gpServe','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
+  vm.runInContext('class S{'+['fpFull','hhSetup','hhEmpower','hhOverheadMark','heraldHud','hhTick','hhFinish','hhPack','gpMenu','gpTable','gpCard','gpBuy','gpFinish','gpTick','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
   const mk=()=>{for(const k in SD)delete SD[k];const sc=new ctx.K();const en=[];Object.assign(sc,{SD,stageIndex:2,player:{x:0,y:0},sugarStage:0,sugarRun:0,tweens:{add(){}},add:{circle:()=>obj(),rectangle:()=>obj(),text:()=>obj()},
     objectivePosition:(i)=>({x:300+i*50,y:0}),sigText:()=>obj(),sigAdd:o=>o,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),sigNear(x,y,R){return Math.hypot(this.player.x-x,this.player.y-y)<R;},enemies:{countActive:()=>en.filter(e=>e.active).length},
     sigSpawnAt:(x,y,el,type)=>{const e={x,y,type,active:true,isElite:!!el,maxhp:50,hp:50,spd:60,dmg:10,scaleX:1,setTint(){},setScale(){},setAlpha(){},setActive(v){e.active=v;},setVisible(){}};en.push(e);return e;},completeWaveObjective(){this.done=true;}});return [sc,en];};
@@ -114,17 +114,8 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
     for(let k=0;k<80;k++)sc.hhTick(.1,o,S);assert.ok(en.length>3,'gates keep pouring packs');assert.ok(en.some(e=>e._hhPow),'the beam empowers a monster');assert.ok(en.some(e=>e._hhMin)||S.minions.length||en.some(e=>!e.active),'special minions come out');
     sc.player={x:3000,y:0};for(let k=0;k<30;k++)sc.hhTick(.1,o,S);assert.ok(Math.hypot(S.h.x-3000,S.h.y)<700,'Herald follows the player');
     S.powKills=9;for(let k=0;k<700&&!sc.done;k++)sc.hhTick(.1,o,S);assert.ok(sc.done&&S.gates.length===0,'ends when time runs out');assert.ok(sc.sugarRun>0); }
-  { const [sc,en]=mk();sc.fpFull=()=>false;sc.hurtPlayer=()=>{sc.hurt=(sc.hurt||0)+1;};const o={},S={};sc.gpSetup(o,S);assert.strictEqual(o.target,2);assert.strictEqual(S.phase,'wait');sc.gpTick(.1,o,S);assert.strictEqual(S.phase,'wait','far away: ritual waits');   // v8.1.106 Ritual-style pot
-    sc.player={x:S.x,y:S.y};sc.gpTick(.1,o,S);assert.strictEqual(S.phase,'ritual');assert.strictEqual(S.round,1);assert.ok(S.foes.length>=7,'course spawns hungry mochi');
-    const n1=S.foes.length;S.foes.forEach(e=>{e.x=S.x;e.y=S.y;sc.gpOnKill(e,o,S);e.active=false;});assert.strictEqual(S.flavor,n1,'kills inside the light feed the pot');sc.gpTick(.1,o,S);assert.strictEqual(S.phase,'rest');assert.strictEqual(o.progress,1);
-    for(let k=0;k<30;k++)sc.gpTick(.1,o,S);assert.strictEqual(S.round,2,'next course starts');sc.player={x:S.x+900,y:S.y};const before=S.flavor;S.foes[0].x=S.x;sc.gpOnKill(S.foes[0],o,S);assert.strictEqual(S.flavor,before,'kills outside the ring do not count');
-    for(let k=0;k<40;k++)sc.gpTick(.1,o,S);assert.ok(S.spice<=3.2&&(S.spices.length>0||(sc.hurt||0)>0||S.spice<3.2),'spice hazard ticks');S.foes.forEach(e=>e.active=false);sc.player={x:S.x,y:S.y};sc.gpTick(.1,o,S);assert.strictEqual(S.phase,'table','v8.1.115 Grandma’s table after the last course');assert.strictEqual(o.progress,2);
-    assert.strictEqual(S.plates.length,5,'4 dishes + Done');assert.ok(S.plates.some(P=>P.id==='sugar_s'),'cheap dish always offered');S.tribute=20;const cheap=S.plates.find(P=>P.id==='sugar_s');sc.player={x:cheap.x,y:cheap.y};for(let k=0;k<6;k++)sc.gpTick(.1,o,S);
-    assert.ok(cheap.taken&&S.tribute===16&&sc.sugarRun>0,'stand on a dish to buy it with flavor');const dn=S.plates.find(P=>P.done);sc.player={x:dn.x,y:dn.y};for(let k=0;k<6;k++)sc.gpTick(.1,o,S);assert.ok(sc.done,'Done ends the table');
-    assert.strictEqual(sc.SD.potFlavor,8,'half the leftover flavor is saved'); }
-  { const [sc]=mk();sc.fpFull=()=>false;const o={},S={};sc.gpSetup(o,S);sc.SD.potDeferred='ink';S.flavor=3;sc.gpTable(o,S);assert.strictEqual(S.plates[0].id,'ink','deferred dish comes back first');const top=S.plates.filter(P=>!P.done).sort((a,b)=>b.cost-a.cost)[0].id;sc.gpFinish(o,S);assert.strictEqual(sc.SD.potDeferred,top,'priciest dish you could not afford is saved for next time'); }
-  { const [sc]=mk();sc.fpFull=()=>true;const o={},S={};sc.gpSetup(o,S);assert.strictEqual(o.target,3,'full = 3 courses');sc.player={x:S.x,y:S.y};sc.gpTick(.1,o,S);sc.gpTick(.1,o,S);assert.ok(S.spices.length>=0); }
-  console.log('League phase 3: Hunger Herald (v8.2.20 untouchable, beams power, special minions, gates stay open, timed) + Grandma’s Pot (ritual ring, courses, kills in the light, spice hazard, Grandma’s table: buy dishes with flavor, Done, save leftovers, defer) passed'); }
+  { const [sc]=mk();sc.fpFull=()=>false;const o={},S={x:0,y:0,flavor:0};sc.SD.potDeferred='ink';S.flavor=3;sc.gpTable(o,S);assert.strictEqual(S.plates[0].id,'ink','deferred dish comes back first');const top=S.plates.filter(P=>!P.done).sort((a,b)=>b.cost-a.cost)[0].id;sc.gpFinish(o,S);assert.strictEqual(sc.SD.potDeferred,top,'priciest dish you could not afford is saved for next time'); }
+  console.log('League phase 3: Hunger Herald (v8.2.20 untouchable, beams power, special minions, gates stay open, timed) + Grandma’s table defer passed (pot flow: tests/pot-popup-83187)'); }
 
 { // v8.1.85 League phase 6: Grandma's Golem (Metamorph)
   for(const n of ['ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggBake','ggSpawnGolem','ggDown'])m(n);

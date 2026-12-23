@@ -30,5 +30,5 @@ const cu=method('supportCutin');assert(cu.includes("ck='sup104_cutin_'+id,cut=th
 const fd=method('fieldItemDrop');assert(fd.includes("this.realTex?.(ik)?this.add.image(x,y,ik).setDisplaySize(40,40)")&&fd.includes('this.add.text(x,y,def.em'));
 const fu=method('fieldItemUse');assert(fu.includes("this.add.sprite(P.x,P.y,'vfx_fi_tornado',0).setDisplaySize(130,130)")&&fu.includes("this.add.text(P.x,P.y,'🌀'"));assert(fu.includes("this.add.image(x,y+28,'fi_decoy_doll').setOrigin(.5,.9375)")&&fu.includes("this.add.text(x,y,'🍫'"));assert(fu.includes("'ic_fi_'+def.k,def.em"));
 assert(method('fieldItemTick').includes('if(T.o&&!T.art)T.o.rotation'),'tornado art not spun');
-assert(method('gpPlate').includes("this.realTex?.('ic_gp_'+m.id)?this.add.image(x,y-6,'ic_gp_'+m.id)"));const gp=method('gpPopup');assert(gp.includes("gpIc=c=>{ const k='ic_gp_'+c.P.id")&&gp.includes('cards.forEach(gpIc)')&&gp.includes('gpIc(c);'));
+const gp=method('gpPopup');assert(gp.includes("gpIc=c=>{ const k='ic_gp_'+c.P.id")&&gp.includes('cards.forEach(gpIc)')&&gp.includes('gpIc(c);'));
 console.log('support104-items108-art ok');

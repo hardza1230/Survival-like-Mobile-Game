@@ -22,7 +22,7 @@ const WAVE_OBJECTIVES = {
   creepingRoots:{emoji:'🌱',name:'Creeping Roots',desc:'Quick, thick and splitting roots crawl toward the nectar flower — stand on each root mother to cut its path'},
   /* v8.1.83 League phase 3: Harbinger → Hunger Herald · Ritual (แนว ก.) → Grandma’s Pot */
   hungerHerald:{emoji:'📯',name:'Hunger Herald',desc:'An untouchable herald beams power into monsters while its gates stay open — beat the empowered ones and its healers, boosters and possessors until it retreats'},
-  grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'Grandma’s Kitchen — fill the pot, gather parts, season and beat the golem to spend Flavor at the table'},
+  grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'The pot follows you — defeat monsters to fill it, then serve or cook on for more Flavor'},
   hungerDomain:{emoji:'🪨',name:'Hunger’s Domain',desc:'A Hunger Stone tears the whole cave into the breach — survive the flood, then face the Breachlord'},
   hungerSiege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Hold the circle while five gates pour monsters in — every kill inside fills the pot; stop the 💣 sappers and grab 📦 supplies'},
   grandmasGolem:{emoji:'🗿',name:'Grandma’s Golem',desc:'Grandma’s Kitchen — collect parts, add optional flavors for more Sugar and defeat your golem'}

@@ -135,17 +135,17 @@ console.log('hunger-rift-83132 ok');
 
 {
   const data=s.slice(s.indexOf('const KITCHEN_FLAVORS='),s.indexOf(';',s.indexOf('const GOLEM_PARTS='))+1);
-  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpDark','gpCard'];
+  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpCard'];
   const ctx={GG_GOLD:0,WORLD:4000,TAU:2*Math.PI,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(x,l,r)=>Math.max(l,Math.min(x,r))}},Save:{data:{}}};
   const Scene=vm.runInNewContext(data+'\nclass Kitchen{'+methods.map(method).join('\n')+'\n};Kitchen',ctx);
   const obj=()=>new Proxy({},{get:(t,k,r)=>()=>r});
-  for(const type of ['grandmasPot','grandmasGolem']){
+  for(const type of ['grandmasGolem']){   // v8.3.187 the Pot no longer becomes a Golem fight
     const o={type},S={type,phase:'ritual',half:true,flavor:5,foes:[],round:1,rounds:1,rt:0,spices:[],spice:5};
     const sc=Object.assign(new Scene(),{waveObjective:o,_sig:S,player:{x:0,y:0},stageIndex:4,sugarStage:0,sugarRun:0,
       fpFull:()=>false,objectivePosition:()=>({x:0,y:0}),add:{text:obj,circle:obj},sigAdd:t=>t,sigArt:obj,
       sigSpawnAt:()=>({x:0,y:0,active:true,hp:100,maxhp:100,dmg:20,spd:100}),sigNear:()=>true,
       dist:()=>0,ggGoldLoot(){},gpTable(o,S){S.phase='table';},ggCarrier(){}});
-    if(type==='grandmasPot')sc.gpTick(.1,o,S);else sc.kitchenStart(o,S);
+    sc.kitchenStart(o,S);
     assert.equal(S.phase,'collect');assert.equal(S.sides.length,3);
     S.parts=S.want.map(p=>p.k);sc.kitchenTick(1,o,S);sc.kitchenTick(1,o,S);
     assert.equal(S.phase,'fight');assert.equal(S.bonus,50);
@@ -153,7 +153,7 @@ console.log('hunger-rift-83132 ok');
     sc.sigOnKill(e);sc.sigOnKill(e);assert.equal(S.phase,'serve');assert.equal(S.flavor,23);
     sc.kitchenTick(.1,o,S);assert.equal(S.phase,'table');
   }
-  console.log('Both Kitchen routes: gather, season, bake, defeat and serve passed');
+  console.log('Golem Kitchen: gather, season, bake, defeat and serve passed');
 }
 
 // Heart Seed, Grudge and temporary Crack slots share a save but spend independently.
