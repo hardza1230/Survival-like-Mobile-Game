@@ -12,7 +12,7 @@ assert.ok(/!\(typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS\.includes\(o\.type
 assert.ok(src.includes("dropHeal(x,y,source='crate'){ if(this._sig?.noHeal)return null;")&&/\*\(o\._altarMul\|\|1\)/.test(src),'altar curse + reward multiplier');
 console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, setup/tick/kill/clear hooks, altar pacts passed');
 { // v8.1.79 รอบ 3
-  for(const n of ['cleanAirBubbles','seasonDropPetal','seasonPetalTick','seasonShrineTick','missionArmable','missionArm','missionArmClear','missionArmTick'])m(n);   /* v8.2.36 E1: Overcharge removed */
+  for(const n of ['cleanAirBubbles','seasonDropPetal','seasonPetalTick','seasonAskTick','missionArmable','missionArm','missionArmClear','missionArmTick'])m(n);   /* v8.2.36 E1: Overcharge removed */
   assert.ok(/close\?1\.25:1/.test(src)&&/t\.away/.test(src),'escort: faster near (v8.1.144 ×1.25), slow drift when away');assert.ok(/pulse\?1\.3:2\.6/.test(src)&&/Root guardians/.test(src),'roots pulse + guardians');
   assert.ok(/if\(forceIdx==null&&o\.storm&&o\.storm\.harvest\)return this\.seasonDropPetal\(o,e\)/.test(src),'petals are pickups');
   const ar=m('missionArmable');for(const t of ['survive','fill','hunt'])assert.ok(ar.includes("'"+t+"'"),'no arm for '+t);assert.ok(/!\(p&&p\.forceType\)/.test(ar),'bounties not armed');
@@ -118,17 +118,17 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   console.log('League phase 3: Hunger Herald (v8.2.20 untouchable, beams power, special minions, gates stay open, timed) + Grandma’s table defer passed (pot flow: tests/pot-popup-83187)'); }
 
 { // v8.1.85 League phase 6: Grandma's Golem (Metamorph)
-  for(const n of ['ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggBake','ggSpawnGolem','ggDown'])m(n);
+  for(const n of ['ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown'])m(n);
   assert.ok(src.includes("objectives:['grandmasGolem','hunt','capture','purge'],lead:'grandmasGolem',"),'C1-5 Golem first');
   assert.ok(src.includes("if(e&&(e._ggPart||e._golem)){"),'kill hook');
-  const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console,
+  const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,storyCleared:()=>0,console,GG_REASK:15,
     GOLEM_PARTS:[{k:'head',em:'🍰',name:'Cake Head',skill:'a'},{k:'arms',em:'🥨',name:'Arms',skill:'b'},{k:'legs',em:'🥖',name:'Legs',skill:'c'},{k:'tail',em:'🍭',name:'Tail',skill:'d'},{k:'heart',em:'💗',name:'Heart',skill:'e'}]};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setText(t){o.text=t;return o},setVisible(){return o},setOrigin(){return o},setPosition(x,y){o.x=x;o.y=y;return o}};return o;};
-  vm.runInContext('class S{'+['fpFull','ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggBake','ggSpawnGolem','ggDown','ggGoldLoot','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
+  vm.runInContext('class S{'+['fpFull','ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','ggGoldLoot','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
   for(const full of [false,true]){ const sc=new ctx.K();const en=[];Object.assign(sc,{_replayMeter:full?{}:null,stageIndex:4,player:{x:0,y:0},sugarStage:0,sugarRun:0,add:{circle:()=>obj(),rectangle:()=>obj(),text:()=>obj()},
     objectivePosition:()=>({x:300,y:0}),sigText:()=>obj(),sigAdd:o=>o,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),sigNear(x,y,R){return Math.hypot(this.player.x-x,this.player.y-y)<R;},
     sigSpawnAt:(x,y,el)=>{const e={x,y,active:true,isElite:!!el,maxhp:100,hp:100,scaleX:1,setScale(){},setTint(){},clearTint(){}};en.push(e);return e;},completeWaveObjective(){this.done=true;}});
-    const o={},S={};sc.ggSetup(o,S);assert.strictEqual(o.target,full?5:3);for(let k=0;k<55;k++)sc.ggTick(.1,o,S);const car=en.filter(e=>e._ggPart);assert.strictEqual(car.length,o.target,'every part has a carrier');
+    const o={},S={};sc.waveObjective=o;sc.msnChoice=P=>{P.onPick(0);return true;};sc.ggSetup(o,S);assert.strictEqual(o.target,full?5:3);for(let k=0;k<55;k++)sc.ggTick(.1,o,S);const car=en.filter(e=>e._ggPart);assert.strictEqual(car.length,o.target,'every part has a carrier');
     sc.player={x:300,y:0};for(let k=0;k<25;k++)sc.ggTick(.1,o,S);assert.strictEqual(S.phase,'collect','cannot bake with no parts');
     for(const e of car.slice(0,S.min)){ const k=e._ggPart;e._ggPart=null;e.active=false;sc.ggDropPart(S,e,k);sc.player={x:e.x,y:e.y};sc.ggTick(.1,o,S); }
     assert.strictEqual(S.parts.length,S.min);sc.player={x:300,y:0};for(let k=0;k<25;k++)sc.ggTick(.1,o,S);assert.strictEqual(S.phase,'fight','bake with min parts');

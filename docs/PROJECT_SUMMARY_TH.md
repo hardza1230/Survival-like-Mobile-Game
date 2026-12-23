@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **23 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.187** · `game.js` ~31.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.188** · `game.js` ~31.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -50,6 +50,7 @@
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |
 | อีเวนต์รายสัปดาห์ (v8.3.86 · อาร์ตใบ 107 v8.3.87: `EVENT_ART_KEYS` menu-lazy `loadEventArt` · `lobbyFestival` หิมะ+พวงมาลัย) | `Events` (src/09): สัปดาห์นับจาก `EVENT_EPOCH` วนครบ 6 อัน (`WEEK_EVENTS`) · เปิดหลังจบ C1 · แต้มจากเคลียร์ด่าน/โหนด Delve (`eventClearCue`) · เป้า `EVENT_GOAL` 3/8/15 รางวัล `EVENT_REWARD` · 🍪 `eventCookies` ร้าน `EVENT_SHOP` · Lucky = `luckyMul` ใน `rollCombatSituation`/`delveSitPick` · Gold Rush = `goldChance` · Deep Delve = `delveStep` + `delveSave` · Boss Rush Week เปิดหน้า `bossrush` ที่ซ่อนไว้ · Boss of the Week = `startBotw` (Boss Rush 1 ตัว Hard · `botwRecord`) · Invasion = `tickThief`/`thiefCaught` · เทศกาลหนาว `EVENT_FESTIVAL` |
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
+| ทางเลือกเป็น popup (v8.3.188) | Golem: ชิ้นส่วนพอ → `ggAsk` Bake now / Keep gathering + เครื่องเทศ 3 ใบแตะเปิดปิด (ถามใหม่เมื่อได้ชิ้นใหม่หรือครบ `GG_REASK` 15 วิ · เตาย้ายมาใกล้ผู้เล่น) · Vault Altar / Trial รอบแรกขึ้นเอง .6 วิ · Seasonal Harvest `seasonAskTick` เลือกฤดูถัดไปเมื่อกลีบเต็ม (ไม่มีแท่น · ฤดูยังหมุนทุก 10 วิ) |
 | Grandma’s Pot + popup เริ่มภารกิจ (v8.3.187) | หม้อลอยตามผู้เล่น ไม่มีวง (`GP_SEC` 15 วิ · `GP_GOALS` C1 8,12 · เต็ม 10,14,18 · Elite +4) · ระหว่างรอบ popup Serve / Salty (มอน HP +30% · ×1.3) / Spicy (พริกตก · ×1.5) · ต้มต่อแล้วไม่ทันเสีย 30% · จบที่โต๊ะคุณยายเสมอ · ภารกิจรอง ภารกิจซ้อน และ Bounty ถาม Start / Skip (`missionAsk` · `msnChoice`) · Mouth และ Pantry เปิดตรงตัวผู้เล่น |
 | หน้า Settings (v8.3.186) | 3 กลุ่ม Sound / Gameplay / Account · แถวสูง 52px เลื่อนหน้าได้ · Reset progress อยู่ล่างสุด กด 3 ครั้งเหมือนเดิม |
 | จุดแดงและหน้า Updates (v8.3.185) | Equipment ขึ้นจุดเมื่อมีของดีกว่าที่สวม (`_gearBetter`) ไม่ใช่แค่ของใหม่ · News ขึ้นเมื่อมีแอปเวอร์ชันใหม่ให้โหลด · Streak ไม่มีจุด · Updates โชว์ `NEWS_MAX` = 20 เวอร์ชัน |

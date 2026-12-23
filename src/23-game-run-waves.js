@@ -1523,7 +1523,7 @@
     }else if(type==='defendNectar'){
       o.target=Math.max(34,Math.round((p.dur||52)*.74));o.desc='Stay close to heal the flower · if it falls, lose 20% of the goal and follow the marker';this.spawnNectarGarden();
     }else if(type==='seasonCycle'){
-      o.target=4;o.desc='Pick up petals from defeated monsters · step on a shrine to call its season · fill all 4 ('+SEASON_PETALS+' each)';this.spawnSeasonSanctuaries();
+      o.target=4;o.desc='Pick up petals from defeated monsters · choose the next season each time one is full · fill all 4 ('+SEASON_PETALS+' each)';this.spawnSeasonSanctuaries();
     }else if(type==='breakRoots'){
       o.target=3;o.desc='A crown root burrows after you — lead its strike into the '+o.target+' anchor stones';this.spawnRootAnchors(o.target);this.spawnCrownRoot?.(o);   /* v8.2.8 เจ้าของ: Sever → Lure the Crown Root (ล่อรากให้พุ่งชนหิน) */
     }else if((typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(type))){
@@ -1815,14 +1815,15 @@
     const img=this.artSpr('msn71_petals',e.x,e.y,28,idx%4,{sig:false})||this.camWorld(key?this.add.image(e.x,e.y,key).setTint(info.color).setScale(.9):this.add.circle(e.x,e.y,9,info.color,.95)); img.setDepth(e.y+2); this.tweens?.add({targets:img,angle:{from:-15,to:15},duration:600,yoyo:true,repeat:-1}); D.push({x:e.x,y:e.y,idx,elite:!!e.isElite,img,life:14}); return false; }
   seasonPetalTick(o,dt){ const D=o.storm?.drops; if(!D||!D.length)return false; const p=this.player; for(let i=D.length-1;i>=0;i--){ const d=D[i]; d.life-=dt; const dd=this.dist(p.x,p.y,d.x,d.y); if(dd<110&&dd>1){ const k=Math.min(dd,380*dt); d.x+=(p.x-d.x)/dd*k; d.y+=(p.y-d.y)/dd*k; d.img.setPosition(d.x,d.y); }
       if(dd<36){ d.img.destroy(); D.splice(i,1); if(this.seasonHarvest(o,{isElite:d.elite,x:d.x,y:d.y},d.idx))return true; } else if(d.life<=0){ d.img.destroy(); D.splice(i,1); } } return false; }
-  seasonShrineTick(o,dt){ const st=o.storm; if(!st.shrines){ st.shrines=[0,1,2,3].map(k=>{ const q=this.objectivePosition(k,4,230,330),info=this.seasonInfo(k); return {k,x:q.x,y:q.y,pc:0,ring:this.camWorld(this.add.circle(q.x,q.y,58,info.color,.12).setStrokeStyle(3,info.color,.8).setDepth(q.y-2)),t:this.artSpr('msn71_season_shrines',q.x,q.y+40,110,k,{sig:false})||this.camWorld(this.add.text(q.x,q.y,info.emoji,{fontSize:'30px'}).setOrigin(.5).setDepth(q.y+4))}; }); }
-    const S=this._seasonState; if(!S)return; for(const sh of st.shrines){ const done=st.passed[sh.k],cur=S.idx===sh.k; sh.ring.setAlpha(done?.25:cur?1:.75); sh.t.setAlpha(done?.35:1); if(done||cur){ sh.pc=0; continue; } const near=this.dist(this.player.x,this.player.y,sh.x,sh.y)<58; sh.pc=near?sh.pc+dt:0;
-      if(sh.pc>=1){ sh.pc=0; S.idx=sh.k; S.t=10; const info=this.seasonInfo(sh.k); this.showBanner?.(info.emoji+' '+info.name,'You called this season',900); this.screenFlash?.(info.color,.14,200); } } }
+  /* v8.3.188 เจ้าของ: กลีบฤดูไหนเต็ม = popup เลือกฤดูถัดไป (แทนเดินไปเหยียบแท่น) · เหลือฤดูเดียว = เปลี่ยนให้เลย */
+  seasonAskTick(o){ const st=o.storm,S=this._seasonState; if(!st.ask||!S||this.state!=='play')return; const left=[0,1,2,3].filter(k=>!st.passed[k]),call=k=>{ if(this.waveObjective!==o||o.done)return; S.idx=k; S.t=10; const info=this.seasonInfo(k); this.showBanner?.(info.emoji+' '+info.name,'You called this season',900); this.screenFlash?.(info.color,.14,200); };
+    if(!left.length){ st.ask=false; return; } if(left.length===1){ st.ask=false; call(left[0]); return; }
+    if(this.msnChoice?.({title:'🌦️ Harvest full!',lines:[{t:'Choose the next season',c:'#b8f0ff',sz:14}],cards:left.map(k=>{ const info=this.seasonInfo(k); return {em:info.emoji,art:['msn71_season_shrines',k],name:info.name,txt:'Petals '+(st.harvest[k]||0)+'/'+SEASON_PETALS,col:info.color}; }),onPick:i=>call(left[i])}))st.ask=false; }
   seasonHarvest(o,e,forceIdx){ if(forceIdx==null&&o.storm&&o.storm.harvest)return this.seasonDropPetal(o,e); const H=o.storm.harvest,idx=forceIdx??(this._seasonState?.idx??0);let k=idx,amt=e.isElite?3:1;
     if(H[k]>=SEASON_PETALS){k=-1;let lo=1e9;for(let j=0;j<4;j++)if(H[j]<SEASON_PETALS&&H[j]<lo){lo=H[j];k=j;}if(k<0)return false;o._spill=(o._spill||0)+amt*.5;amt=Math.floor(o._spill);o._spill-=amt;if(!amt)return false;}
     H[k]=Math.min(SEASON_PETALS,H[k]+amt);const info=this.seasonInfo(k);
     if(forceIdx==null&&this.add&&this.textures?.exists?.('sakura_petal')&&this.player){const p=this.camWorld(this.add.image(e.x,e.y,'sakura_petal').setTint(info.color).setDepth(90300).setScale(.7));this.tweens.add({targets:p,x:this.player.x,y:this.player.y-30,scale:.3,alpha:.2,duration:420,ease:'Quad.in',onComplete:()=>p.destroy()});} else if(forceIdx!=null)this.burst?.(e.x,e.y,info.color);
-    if(H[k]>=SEASON_PETALS&&!o.storm.passed[k]){o.storm.passed[k]=true;this.c24Fx?.('vfx_c24_trial_pass',this.player.x,this.player.y,190,{tint:info.color});this.floatText?.(this.player.x,this.player.y-60,info.emoji+' '+info.name.split(' ')[0]+' harvest full!',info.color);this.screenFlash?.(info.color,.18,240);Sfx.clear&&Sfx.clear();}
+    if(H[k]>=SEASON_PETALS&&!o.storm.passed[k]){o.storm.passed[k]=true;o.storm.ask=true;this.c24Fx?.('vfx_c24_trial_pass',this.player.x,this.player.y,190,{tint:info.color});this.floatText?.(this.player.x,this.player.y-60,info.emoji+' '+info.name.split(' ')[0]+' harvest full!',info.color);this.screenFlash?.(info.color,.18,240);Sfx.clear&&Sfx.clear();}
     o.progress=H.reduce((s,v)=>s+Math.min(SEASON_PETALS,v),0)/SEASON_PETALS;this.renderWaveObjectiveHUD();
     if(o.storm.passed.every(Boolean)){o.progress=o.target;this.completeWaveObjective();return true;}
     return false; }
@@ -1836,7 +1837,7 @@
   stormHit(o,dmgMul){ const c=o.storm.cur;c.hits++;this.player.iframe=0;this.hurtPlayer(Math.max(4,Math.round((this.player.maxhp||100)*dmgMul)),.5);this.cameras.main.shake(120,.004); }
   tickSeasonObjective(dt){
     const o=this.waveObjective;if(!o||o.type!=='seasonCycle'||!o.storm)return;const g=this.objNodeG;if(!g)return;g.clear();
-    if(o.storm.harvest){ this.seasonShrineTick?.(o,dt); if(this.seasonPetalTick?.(o,dt))return; }
+    if(o.storm.harvest){ this.seasonAskTick?.(o); if(this.seasonPetalTick?.(o,dt))return; }
     this._stormHudT=(this._stormHudT||0)-dt;if(this._stormHudT<=0){this._stormHudT=.25;this.renderWaveObjectiveHUD();}
     const idx=this._seasonState?this._seasonState.idx:0;let c=o.storm.cur;if(!c||c.idx!==idx){this.stormEndSeason(o);if(o.progress>=o.target){this.completeWaveObjective();return;}this.stormBeginSeason(o,idx,false);c=o.storm.cur;}
     if(o.storm.passed[idx]){this.c24ClearCur(c);return;}   // ฤดูที่ผ่านแล้ว = พัก ไม่มีภัย

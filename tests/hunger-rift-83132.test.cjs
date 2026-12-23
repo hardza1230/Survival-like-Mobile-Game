@@ -135,8 +135,8 @@ console.log('hunger-rift-83132 ok');
 
 {
   const data=s.slice(s.indexOf('const KITCHEN_FLAVORS='),s.indexOf(';',s.indexOf('const GOLEM_PARTS='))+1);
-  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpCard'];
-  const ctx={GG_GOLD:0,WORLD:4000,TAU:2*Math.PI,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(x,l,r)=>Math.max(l,Math.min(x,r))}},Save:{data:{}}};
+  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpCard'];
+  const ctx={GG_GOLD:0,GG_REASK:15,WORLD:4000,TAU:2*Math.PI,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(x,l,r)=>Math.max(l,Math.min(x,r))}},Save:{data:{}}};
   const Scene=vm.runInNewContext(data+'\nclass Kitchen{'+methods.map(method).join('\n')+'\n};Kitchen',ctx);
   const obj=()=>new Proxy({},{get:(t,k,r)=>()=>r});
   for(const type of ['grandmasGolem']){   // v8.3.187 the Pot no longer becomes a Golem fight
@@ -144,10 +144,10 @@ console.log('hunger-rift-83132 ok');
     const sc=Object.assign(new Scene(),{waveObjective:o,_sig:S,player:{x:0,y:0},stageIndex:4,sugarStage:0,sugarRun:0,
       fpFull:()=>false,objectivePosition:()=>({x:0,y:0}),add:{text:obj,circle:obj},sigAdd:t=>t,sigArt:obj,
       sigSpawnAt:()=>({x:0,y:0,active:true,hp:100,maxhp:100,dmg:20,spd:100}),sigNear:()=>true,
-      dist:()=>0,ggGoldLoot(){},gpTable(o,S){S.phase='table';},ggCarrier(){}});
+      msnChoice(P){sc.ask=P;return true;},dist:()=>0,ggGoldLoot(){},gpTable(o,S){S.phase='table';},ggCarrier(){}});
     sc.kitchenStart(o,S);
     assert.equal(S.phase,'collect');assert.equal(S.sides.length,3);
-    S.parts=S.want.map(p=>p.k);sc.kitchenTick(1,o,S);sc.kitchenTick(1,o,S);
+    S.parts=S.want.map(p=>p.k);sc.kitchenTick(1,o,S);assert.equal(S.phase,'collect','asks first');sc.ask.cards.forEach(c=>{c.q.on=true;});sc.ask.onPick(0);
     assert.equal(S.phase,'fight');assert.equal(S.bonus,50);
     const e=S.golem;assert.equal(e.dmg,25);assert.equal(e.spd,120);
     sc.sigOnKill(e);sc.sigOnKill(e);assert.equal(S.phase,'serve');assert.equal(S.flavor,23);

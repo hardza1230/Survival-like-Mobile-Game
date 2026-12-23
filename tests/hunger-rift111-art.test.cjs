@@ -50,7 +50,7 @@ console.log('hunger-rift111-art ok');
   m.realTex=()=>false;m.ensureGroup=(accept,done)=>{loaded=['side_a_icons','side_a_board'].filter(accept);done();};
   m.loadGateArt();assert.deepEqual(loaded,['side_a_icons']);
   m._seedPage='seed';m.loadGateArt();assert.deepEqual(loaded,['side_a_icons','side_a_board']);
-  for(const name of ['buildSeedPage','buildSideGates','offerJewel','kitchenStart','g2OvenOpen','sideTag'])assert(method(name).includes('side_a_icons'),name);
+  for(const name of ['buildSeedPage','buildSideGates','offerJewel','ggAsk','g2OvenOpen','sideTag'])assert(method(name).includes('side_a_icons'),name);
 }
 
 // Pack B. Gate body geometry is inherited. Each selected character loads independently.
