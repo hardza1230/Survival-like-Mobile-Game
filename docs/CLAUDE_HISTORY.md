@@ -6208,3 +6208,10 @@ Owner 16 Dec 2026 picked all three phase-2 options:
 - Needs the Supabase function in `docs/sql/delete_my_account.sql` **before** going live.
 - Unchanged: Sign out, Reset progress, saves and gameplay.
 - Code: `Cloud.deleteAccount` (src/09), `deleteAccount` + `buildSettings` (src/21). Test: `delete-account`.
+
+# Delivery: v8.3.192 — Rankings fully off
+
+- The Rankings tab has been hidden since v8.2.54, but the lobby still tried to send the player’s name and scores to a table that does not exist. With `RANKING_ON=false` nothing is sent any more.
+- Unchanged: Login, Daily and Awards tabs, cloud save, Delete Account.
+- To bring Rankings back: create the table (`docs/sql/leaderboard.sql`), add server-side score checks, set `RANKING_ON=true`.
+- Code: `Board.submit` (src/09). Test: `leaderboard`.

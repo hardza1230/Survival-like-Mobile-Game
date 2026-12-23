@@ -2575,14 +2575,14 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   tickChapterNewPatterns(d,dt){ const P=this.player; if(!P)return; this.g2Tick(dt); this.tickV83Mission();
     if(d.spores){ for(const s of d.spores){ s.t-=dt; if(s.t>0)continue; s.done=true; s.g?.destroy?.(); this.vfxHitRing?.(s.x,s.y,0xb48cff,true); const pw=(10+this.stageIndex*2)*(P.dmgMul||1);
         this.enemies.children.iterate(e=>{ if(e&&e.active&&!e.isBoss&&this.dist(e.x,e.y,s.x,s.y)<80)this.damage(e,pw*3,e.x,e.y); });
-        if(this.dist(P.x,P.y,s.x,s.y)<62)this.hurtPlayer?.(3+this.stageIndex,s.x,s.y); }
+        if(this.dist(P.x,P.y,s.x,s.y)<62)this.hurtPlayer?.(3+this.stageIndex,.5); }
       d.spores=d.spores.filter(s=>!s.done); if(!d.spores.length)d.spores=null; }
     if(d.duo){ const [a,b]=d.duo; const live=q=>q.enemy.active&&q.enemy._c1SpawnId===q.id; if(!live(a)||!live(b)){ for(const q of d.duo)if(live(q)){ q.enemy._c1Dr=0; q.enemy.clearTint?.(); } d.duo=null; }
       else { const near=this.dist(a.enemy.x,a.enemy.y,b.enemy.x,b.enemy.y)<260; for(const q of d.duo){ q.enemy._c1Dr=near?.5:0; if(near)q.enemy.setTint?.(0xffd166); else q.enemy.clearTint?.(); } } }
     if(d.wall){ const W=d.wall; W.left-=dt; W.cd-=dt; if(W.left<=0){ this.clearChapterThornWall(d); }
-      else if(W.cd<=0){ const t=Math.max(0,Math.min(1,((P.x-W.x1)*(W.x2-W.x1)+(P.y-W.y1)*(W.y2-W.y1))/W.len2)),qx=W.x1+(W.x2-W.x1)*t,qy=W.y1+(W.y2-W.y1)*t; if(Math.hypot(P.x-qx,P.y-qy)<22){ W.cd=.8; this.hurtPlayer?.(3+this.stageIndex,qx,qy); } } }
+      else if(W.cd<=0){ const t=Math.max(0,Math.min(1,((P.x-W.x1)*(W.x2-W.x1)+(P.y-W.y1)*(W.y2-W.y1))/W.len2)),qx=W.x1+(W.x2-W.x1)*t,qy=W.y1+(W.y2-W.y1)*t; if(Math.hypot(P.x-qx,P.y-qy)<22){ W.cd=.8; this.hurtPlayer?.(3+this.stageIndex,.5); } } }
     if(d.arena){ const A=d.arena; A.left-=dt; A.r=Math.max(A.rMin,A.r-(A.r0-A.rMin)/14*dt); A.g?.clear?.(); A.g?.lineStyle?.(6,0x9b5cff,.75)?.strokeCircle?.(A.x,A.y,A.r); A.g?.lineStyle?.(18,0x9b5cff,.14)?.strokeCircle?.(A.x,A.y,A.r+12);
-      A.cd-=dt; if(this.dist(P.x,P.y,A.x,A.y)>A.r&&A.cd<=0){ A.cd=1; this.hurtPlayer?.(4+this.stageIndex,P.x,P.y); this.floatText?.(P.x,P.y-50,'Back inside!',0xc9a3ff); }
+      A.cd-=dt; if(this.dist(P.x,P.y,A.x,A.y)>A.r&&A.cd<=0){ A.cd=1; this.hurtPlayer?.(4+this.stageIndex,.5); this.floatText?.(P.x,P.y-50,'Back inside!',0xc9a3ff); }
       const S=d.sit; if(A.left<=0||(S&&S.def.pattern==='Shrinking Arena'&&S.state!=='active'&&S.state!=='pending'))this.clearChapterArena(d); } }
   startChapterThornWall(d,angle,r){ if(d.wall)return; const P=this.player,c=Math.cos(angle),s=Math.sin(angle),cx=P.x+c*(r+30),cy=P.y+s*(r+30),half=150,[x1,y1]=inMapPt(cx-s*half,cy+c*half),[x2,y2]=inMapPt(cx+s*half,cy-c*half);
     const g=this.camWorld(this.add.graphics().setDepth(-985)); g.lineStyle(10,0x5b3a2a,.9).lineBetween(x1,y1,x2,y2); g.lineStyle(3,0x9fdc6a,.9).lineBetween(x1,y1,x2,y2);
@@ -2850,7 +2850,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let mRadius=this.stageIndex===4?57:(this.stageIndex===5?54:(this.stageIndex===6?58:(this.stageIndex===7?55:(this.stageIndex===1?48:(mArt?52:26))))),mOff=this.stageIndex===4?71:(this.stageIndex===5?74:(this.stageIndex===6?70:(this.stageIndex===7?73:(this.stageIndex===1?48:(mArt?18:5)))));
     if(this.stageIndex===8){mRadius=57;mOff=71;}if(this.stageIndex===9){mRadius=42.64;mOff=85.36;}
     if(this.stageIndex>=10&&ASSET_SHEETS[mkey]){mScale=.62;mRadius=70;mOff=58;}
-    b.setScale(mScale).setCircle(mRadius,mOff,this.stageIndex>=10&&ASSET_SHEETS[mkey]?82:mOff); b.isMini=true; b.isBoss=false;
+    if(!mArt){b.baseScale=mScale=1.7;mRadius=26;mOff=5;}   /* v8.3.194 ภาพสำรอง 62px ใช้กรอบชนของตัวเอง (เดิมใช้ของอาร์ตจริง = กรอบเลื่อนออกนอกตัว) */
+    b.setScale(mScale).setCircle(mRadius,mOff,mArt&&this.stageIndex>=10&&ASSET_SHEETS[mkey]?82:mOff); b.isMini=true; b.isBoss=false;
     const _mdI=Math.max(0,Math.min(DIFFS.length-1,(this.stageDiff||1)-1)),_mStoryC=[1,1.45,2.11,3.07,4.47,6.49,9.44,13.73,19.96,29.02,42.18,61.33,82.25,114.5,159],_mStory=!this.recipeMode,_mScale=_mdI===0?1.0:(_mdI===1?this.bossHpMul()*this.diffMul().hp:this.bossHpMul()*this.diffMul().hp*1.6);b.hp=_mStory?STAGES[0].bossHp*2*1.75/0.9*(_mStoryC[this.stageIndex]??_mStoryC[14]*Math.pow(1.578,this.stageIndex-14))*0.25*_mScale*(typeof STORY_HP_MUL==="number"?STORY_HP_MUL:1):st.bossHp*1.0/0.9*realStageBossMul(this.stageIndex,this.recipeMode)*this.bossHpMul()*this.diffMul().hp; b.maxhp=b.hp;   /* v7.8.66 เจ้าของ A+B+C: Story มินิ = 25% ของบอสด่านเดียวกัน · สเกลเลเวล/ความยากแบบเดียวกับบอส · Recipe คงสูตรเดิม */ b.spd=this.stageIndex===6?104:96;   // มินิบอส C2-2 เดินเร็วขึ้นเล็กน้อย แต่ทุกท่าหนักมี telegraph
     b.dmg=Math.round(st.bossDmg*1.1*0.75/*v6.55.66 boss dmg*/*(this._powerGuide||this.getPowerGuide(this.stageIndex)).enemyDmg*this.diffMul().dmg);if(!this.recipeMode){const _sd=[1,1.082,1.171,1.267,1.371,1.483,1.605,1.736,1.879,2.033,2.199,2.38,2.689,3.038,3.433],_tk=18*1.3*(_sd[this.stageIndex]??_sd[14]*Math.pow(1.13,this.stageIndex-14))*(this._powerGuide||this.getPowerGuide(this.stageIndex)).enemyDmg*this.diffMul().dmg;b.dmg=Math.max(b.dmg,Math.round(_tk*1.2));}   /* v7.8.66 D: มินิชน ≥ 1.2× Tank */ b.xp=15; b.frozen=0; b._glacierLifeToken=(b._glacierLifeToken||0)+1;b._frostBurnStacks=0;b._frostBurnUntil=0;b._frostBurnPower=0;b._frostBurnTick=0; b._glacierFrost=0; b._glacierFrostAt=0; b._glacierBrittleUntil=0;b._mintImpale=0;b._mintImpaleAt=-Infinity;b._mintRuptureAt=-Infinity; b._glacierBurstAt=-Infinity; b._chill=0; b._chillAt=null; b.knock=0; b.phase3=false;   // ต้องอยู่นอก comment: ป้องกันมินิบอสไร้ดาเมจ/ค่า combat undefined
     if(mArt){ b.tintColor=null; b.clearTint(); } else { b.tintColor=st.tint; b.setTint(st.tint); }
@@ -2876,9 +2877,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(!e) e=this.enemies.create(ex,ey,mArt?mkey:'e_brute');
       else { e.setTexture(mArt?mkey:'e_brute'); e.setActive(true).setVisible(true); if(e.body)e.body.enable=true; e.setPosition(ex,ey); }
       if(!e)continue;
-      this.tagTaroEnemy?.(e);const c3Raster=this.stageIndex>=10&&!!ASSET_SHEETS[mkey];
-      const sc=c3Raster?0.48:this.stageIndex===4?0.5:(this.stageIndex===5?0.46:(this.stageIndex===1?0.62:(mArt?0.8:1.25))); e.baseScale=sc; e._sqX=1; e._sqY=1; e.setScale(sc);
-      const rr=c3Raster?58:this.stageIndex===4?46:(this.stageIndex===5?42:(mArt?40:22)), off=c3Raster?70:this.stageIndex===4?74:(this.stageIndex===5?78:(mArt?16:5)); e.setCircle(rr,off,c3Raster?90:off);
+      this.tagTaroEnemy?.(e);const c3Raster=mArt&&this.stageIndex>=10&&!!ASSET_SHEETS[mkey];
+      const sc=!mArt?1.25:c3Raster?0.48:this.stageIndex===4?0.5:(this.stageIndex===5?0.46:(this.stageIndex===1?0.62:(mArt?0.8:1.25))); e.baseScale=sc; e._sqX=1; e._sqY=1; e.setScale(sc);
+      const rr=!mArt?22:c3Raster?58:this.stageIndex===4?46:(this.stageIndex===5?42:(mArt?40:22)), off=!mArt?5:c3Raster?70:this.stageIndex===4?74:(this.stageIndex===5?78:(mArt?16:5)); e.setCircle(rr,off,c3Raster?90:off);
       e.isBoss=false; e.isMini=false; e.isElite=true;   // elite = ตายแล้วไม่ทริกเกอร์จบเวฟ
       e.hp=st.bossHp*0.6*this.bossHpMul(); e.maxhp=e.hp; e.spd=68; e.dmg=Math.round(st.bossDmg); e.xp=12; e.frozen=0; e._glacierLifeToken=(e._glacierLifeToken||0)+1;e._frostBurnStacks=0;e._trem=0;e._shock=0;e._frostBurnUntil=0;e._frostBurnPower=0;e._frostBurnTick=0; e._glacierFrost=0; e._glacierFrostAt=0; e._glacierBrittleUntil=0;e._mintImpale=0;e._mintImpaleAt=-Infinity;e._mintRuptureAt=-Infinity; e._glacierBurstAt=-Infinity; e._chill=0; e._chillAt=null; e.knock=0; e.phase3=false;
       e.shooter=false; e.bomber=false; e.acid=false; e.dasher=false; e.siege=false; e.dashState=null; e.bloomStacks=0; e.bloomUntil=0;
@@ -2923,7 +2924,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let fRadius=this.stageIndex===4?61:(this.stageIndex===5?60:(this.stageIndex===6?62:(this.stageIndex===7?58:([1,2,3].includes(this.stageIndex)?58:(isArt?54:26))))),fOff=this.stageIndex===4?67:(this.stageIndex===5?68:(this.stageIndex===6?66:(this.stageIndex===7?70:([1,2,3].includes(this.stageIndex)?70:(isArt?16:5)))));
     if(this.stageIndex===8){fRadius=60;fOff=68;}if(this.stageIndex===9){fRadius=62;fOff=66;}
     if(this.stageIndex>=10&&ASSET_SHEETS[bkey]){fScale=.88;fRadius=82;fOff=46;}
-    b.setScale(fScale).setCircle(fRadius,fOff,this.stageIndex>=10&&ASSET_SHEETS[bkey]?74:fOff); b.isBoss=true; b.isMini=false;
+    if(!isArt){b.baseScale=fScale=2.5;fRadius=26;fOff=5;}   /* v8.3.194 ภาพสำรองใช้กรอบชนของตัวเอง */
+    b.setScale(fScale).setCircle(fRadius,fOff,isArt&&this.stageIndex>=10&&ASSET_SHEETS[bkey]?74:fOff); b.isBoss=true; b.isMini=false;
     const _dIdx=Math.max(0,Math.min(DIFFS.length-1,(this.stageDiff||1)-1));   // 0=Normal 1=ยาก 2=นรก
     // Normal (ง่าย) = เลือด Fix ตายตัว Noneตัวคูณ (ไม่สเกลตามเลเวล/ความยาก) · ยาก = เริ่มคูณ · นรก = คูณโหดมาก
     const _bossScale=_dIdx===0?1.0:(_dIdx===1?this.bossHpMul()*this.diffMul().hp:this.bossHpMul()*this.diffMul().hp*1.6);

@@ -907,7 +907,8 @@
       swarm:['🐜 Swarmed by enemies','Keep moving and use Dash to escape crowds.']};
     return R[top]||R.swarm; }
   // โดนกระสุน/สแลม/hazard ของศัตรู (iframe สั้นกว่า → หลบยาก)
-  hurtPlayer(dmg,ix){ if(this.state!=='play'||this.player.iframe>0)return;
+  // v8.3.194 ix = วินาทีอมตะหลังโดน (ไม่ใช่พิกัด/มุม) · นอกช่วง 0–1 วิ ใช้ค่าปกติ .5 (เคยส่งพิกัดเข้ามา = อมตะเป็นพันวิ)
+  hurtPlayer(dmg,ix){ if(!(ix>0&&ix<=1))ix=.5; if(this.state!=='play'||this.player.iframe>0)return;
     if(this.consumeShell())return;   // 🔮 Candy Shell
     if(this._inTutorial)return;
     if(typeof GM!=='undefined'&&GM.opt('god'))return;
@@ -1308,7 +1309,7 @@
   /* v7.9.13 เจ้าของ: กลไกสนามที่ต้องใช้ฝีมือ (docs/BOSS_ARENA_MECHANICS.md · นำร่อง 3 ตัว) · Counter Object = Dash ชนแล้วพุ่งกลับใส่บอส */
   arenaMechDue(b){ const now=this.elapsed||0; if(b._mechNext==null){b._mechNext=now+4.5;return false;} if(now<b._mechNext||b._arenaBusy)return false; b._mechNext=now+(b.phase3?8.5:b.phase2?10:12); return true; }
   arenaVw(){ return this.W/(this.cameras?.main?.zoom||1); }
-  arenaHurt(dmg,x,y,r){ const p=this.player; if(p&&this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(dmg,Math.atan2(p.y-y,p.x-x)); }
+  arenaHurt(dmg,x,y,r){ const p=this.player; if(p&&this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(dmg,.5); }
   bossStun(b,sec,label){ if(!b?.active)return; b.knock=Math.max(b.knock||0,sec); b.setVelocity?.(0,0); b.atkCd=Math.max(b.atkCd||0,sec+.4); b._mechNext=Math.max(b._mechNext||0,(this.elapsed||0)+sec+3);
     this.popDmg?.(label||'Stunned!',b.x,b.y-60,true); const r=this.camWorld(this.add.circle(b.x,b.y-70,14,0xffe08a,.9).setDepth(b.depth+2)); this.tweens.add({targets:r,angle:360,alpha:0,y:r.y-20,duration:sec*1000,onComplete:()=>r.destroy()}); }
   bossPctHit(b,pct){ if(!b?.active)return; const was=this._infTick; this._infTick=true; try{ this.damage(b,b.maxhp*pct,b.x,b.y); }finally{ this._infTick=was; } }
