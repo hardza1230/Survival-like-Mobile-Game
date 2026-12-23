@@ -1,0 +1,10 @@
+const {chromium}=require('playwright'),fs=require('fs');const R='/home/user/Survival-like-Mobile-Game/',b64=f=>fs.readFileSync(R+f).toString('base64');
+const C={c1:['The swarm is','hungry!'],c2:['Pick your','power!'],c3:['6 mochi','heroes'],c4:['Giant','bosses!'],c5:['Unleash your','Unique!']};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
+const css=`<style>@font-face{font-family:N;src:url(data:font/ttf;base64,${b64('assets/fonts/NunitoUI-Bold.ttf')})}*{margin:0}body{width:1080px;height:1920px;font-family:N;font-weight:800;background:transparent;text-align:center;overflow:hidden}
+.t{position:absolute;left:0;right:0;top:130px;font-size:128px;line-height:1.02;color:#fff;-webkit-text-stroke:22px #3a1530;paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(40,10,35,.55))}.t b{color:#ffd76a}
+.e{position:absolute;left:0;right:0}</style>`;
+const N={n_mint:'Mint',n_cocoa:'Cocoa',n_yuzu:'Yuzu',n_taro:'Taro',n_sesame:'Sesame',n_straw:'Strawberry'};for(const k in N){await p.setContent(css+`<div class=t style="top:1690px;font-size:104px;-webkit-text-stroke-width:18px">${N[k]}</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'cards/'+k+'.png',omitBackground:true});}
+for(const k in C){await p.setContent(css+`<div class=t style="${k==='c2'?'top:1610px':''}">${C[k][0]}<br><b>${C[k][1]}</b></div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'cards/'+k+'.png',omitBackground:true});}
+await p.setContent(css+`<div class=e style="inset:0;background:linear-gradient(rgba(30,10,40,.88) 14%,rgba(30,10,40,.12) 32%,rgba(30,10,40,.12) 60%,rgba(30,10,40,.97) 74%)"></div><img class=e style="top:150px;width:940px;left:70px" src="data:image/webp;base64,${b64('assets/art/hub_reference/logo.webp')}"><div class=t style="top:1470px;font-size:84px;-webkit-text-stroke-width:16px">Dash. Dodge. Power up!<br><b style="font-size:72px">Coming soon to Android</b></div>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'cards/end.png',omitBackground:true});await b.close();})();
