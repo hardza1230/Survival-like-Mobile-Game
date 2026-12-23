@@ -4163,8 +4163,10 @@ const ASSET_SHEETS = {
 // v6.60.3 build-path pose sheets are packed at half size; scale them back to the run sheet's on-screen size
 /* v8.2.7 เจ้าของ: Cocoa ตัวเล็กลงตอนโจมตี → วัดขนาดตัวทุกชีตเทียบท่าวิ่ง แล้วปรับตัวคูณให้เท่ากัน (ต่อยปกติ 1.14→1.45 · motion823 เดิมไม่มีตัวคูณ) */
 /* v8.2.13 ใบ 84: สกินบางชุดสัดส่วนท่าต่างจากชุดปกติ → ตัวคูณรายสกิน (key__tag) มาก่อนตัวคูณชุดปกติ */
-const BP_POSE_SCALE_SKIN={char_mint_attack__snow:1.03,char_mint_gale__snow:1.11,char_mint_lance_charged__snow:1.01,char_yuzu_combo_motion823__summer:1.13,char_cocoa_phantom__chef:.89};
-const BP_POSE_SCALE={char_mint_attack:.91,char_momo_attack:1.2,char_momo_dash:1.18,char_momo_sniper_charge_motion823:1.23,char_sesame:1.12,char_cocoa_attack:1.45,char_cocoa_titan_slam:1.45,char_cocoa_titan_hop:1.38,char_cocoa_titan_charge:1.3,char_cocoa_titan_walk:1/.88,char_cocoa_titan_colossus:1.42,char_cocoa_fire_jab:1.4,char_cocoa_fire_fin:1.48,char_cocoa_rocket:1.52,char_cocoa_rocket_motion823:1.33,char_cocoa_titan_motion823:1.42,char_cocoa_dash_leap:1.4,char_cocoa_dash_jab:1.4,char_cocoa_phantom:1/.62,char_cocoa_hurt:1.15,char_cocoa_victory:1.38,char_mint_lance_charged:1/.66};
+const BP_POSE_SCALE_SKIN={char_mint_attack__snow:1.03,char_mint_gale__snow:1.11,char_mint_lance_charged__snow:1.01,char_yuzu_combo_motion823__summer:1.13,char_cocoa_phantom__chef:.89,char_taro_attack__star:1.18,char_sesame_attack__moon:1};
+/* v8.3.196 จุดเท้าของแต่ละชีตท่า (px ในเฟรม) ให้ยืนเส้นเดียวกับท่าวิ่ง · สร้างด้วย scripts/measure-hero-foot.py */
+const BP_FOOT={char_cocoa:6,char_cocoa_attack:13,char_cocoa_attack__chef:8,char_cocoa_dash_jab:12,char_cocoa_dash_jab__chef:8,char_cocoa_dash_leap:12,char_cocoa_dash_leap__chef:8,char_cocoa_fire_fin:14,char_cocoa_fire_fin__chef:9,char_cocoa_fire_jab:12,char_cocoa_fire_jab__chef:8,char_cocoa_hurt:3,char_cocoa_hurt__chef:-2,char_cocoa_phantom:9,char_cocoa_phantom__chef:-13,char_cocoa_rocket:15,char_cocoa_rocket__chef:10,char_cocoa_rocket_motion823:13,char_cocoa_rocket_motion823__chef:8,char_cocoa_titan_charge:8,char_cocoa_titan_colossus:11,char_cocoa_titan_colossus__chef:8,char_cocoa_titan_hop:11,char_cocoa_titan_hop__chef:7,char_cocoa_titan_motion823:16,char_cocoa_titan_motion823__chef:11,char_cocoa_titan_run_motion823__chef:-6,char_cocoa_titan_slam:13,char_cocoa_titan_slam__chef:8,char_cocoa_titan_walk:2,char_cocoa_titan_walk__chef:-4,char_cocoa_victory:11,char_cocoa_victory__chef:7,char_mint:3,char_mint__snow:9,char_mint_attack:-5,char_mint_attack__snow:7,char_mint_bloom_motion823:3,char_mint_bloom_motion823__snow:9,char_mint_gale:14,char_mint_gale__snow:11,char_mint_hurt__snow:6,char_mint_impaler_charge:3,char_mint_impaler_charge__snow:9,char_mint_impaler_move:3,char_mint_impaler_move__snow:8,char_mint_impaler_release:3,char_mint_impaler_release__snow:8,char_mint_impaler_run_motion823:2,char_mint_impaler_run_motion823__snow:8,char_mint_lance_charged:16,char_mint_lance_charged__snow:5,char_mint_victory__snow:6,char_momo:4,char_momo__sakura:2,char_momo_attack:10,char_momo_attack__sakura:9,char_momo_dash:9,char_momo_dash__sakura:8,char_momo_sniper_charge_motion823:11,char_momo_sniper_charge_motion823__sakura:8,char_momo_victory__sakura:-2,char_sesame__moon:-4,char_sesame_attack:10,char_sesame_attack__moon:-2,char_sesame_hurt:-4,char_sesame_hurt__moon:-6,char_sesame_meteor_motion823:-2,char_sesame_meteor_motion823__moon:-4,char_sesame_victory:-4,char_sesame_victory__moon:-6,char_taro_attack:11,char_taro_attack__star:8,char_taro_hurt:-4,char_taro_hurt__star:-4,char_taro_plasma_motion823:-2,char_taro_plasma_motion823__star:-2,char_taro_victory:-4,char_taro_victory__star:-4,char_yuzu_combo_motion823__summer:8,char_yuzu_hurt:-4,char_yuzu_hurt__summer:-3,char_yuzu_victory:-4,char_yuzu_victory__summer:-3};
+const BP_POSE_SCALE={char_mint_attack:.91,char_mint_gale:1.4,char_taro_attack:1.25,char_sesame_attack:1.22,char_momo_attack:1.2,char_momo_dash:1.18,char_momo_sniper_charge_motion823:1.23,char_sesame:1.12,char_cocoa_attack:1.45,char_cocoa_titan_slam:1.45,char_cocoa_titan_hop:1.38,char_cocoa_titan_charge:1.3,char_cocoa_titan_walk:1/.88,char_cocoa_titan_colossus:1.42,char_cocoa_fire_jab:1.4,char_cocoa_fire_fin:1.48,char_cocoa_rocket:1.52,char_cocoa_rocket_motion823:1.33,char_cocoa_titan_motion823:1.42,char_cocoa_dash_leap:1.4,char_cocoa_dash_jab:1.4,char_cocoa_phantom:1/.62,char_cocoa_hurt:1.15,char_cocoa_victory:1.38,char_mint_lance_charged:1/.66};
 const BATTLE_OUTLINE810_MAP={"bpx_cocoa_titan_slam":"bpx_cocoa810_slam","bpx_cocoa_crush":"bpx_cocoa810_slam","bpx_cocoa_crack":"bpx_cocoa810_shockwave","bpx_cocoa_shockwave":"bpx_cocoa810_shockwave","bpx_cocoa_landing_dust":"bpx_cocoa810_shockwave","bpx_cocoa_dashring":"bpx_cocoa810_dashring","bpx_cocoa_crater":"bpx_cocoa810_crater","bpx_cocoa_rage1":"bpx_cocoa810_rage","bpx_cocoa_rage2":"bpx_cocoa810_rage","bpx_cocoa_rage3":"bpx_cocoa810_rage","bpx_cocoa_fist":"bpx_cocoa810_fist","bpx_cocoa_fireball":"bpx_cocoa810_fireball","bpx_cocoa_gauntlet":"bpx_cocoa810_gauntlet","bpx_cocoa_explode":"bpx_cocoa810_explosion","bpx_cocoa_stick":"bpx_cocoa810_explosion","bpx_cocoa_shadowfist":"bpx_cocoa810_shadowfist","bpx_cocoa_dash_trail":"bpx_cocoa810_dashtrail","fx_cocoa_punch":"bpx_cocoa810_punch","bpx_taro_arc_bolt":"bpx_taro810_bolt","bpx_taro_arc_loop":"bpx_taro810_bolt","bpx_taro_ball_zap":"bpx_taro810_bolt","bpx_taro_tesla":"bpx_taro810_bolt","bpx_taro_sentry_bolt":"bpx_taro810_bolt","bpx_taro_arc_hit":"bpx_taro810_hit","bpx_taro_spark_hit":"bpx_taro810_hit","bpx_taro_spark_split":"bpx_taro810_hit","bpx_taro_spark_bounce":"bpx_taro810_hit","bpx_taro_ball_zap_hit":"bpx_taro810_hit","bpx_taro_plasma_hit":"bpx_taro810_hit","bpx_taro_spark":"bpx_taro810_spark","bpx_taro_spark_burst":"bpx_taro810_burst","bpx_taro_orb_burst":"bpx_taro810_burst","bpx_taro_ball_fade":"bpx_taro810_burst","bpx_taro_sentry_detonate":"bpx_taro810_burst","bpx_taro_sentry_overload":"bpx_taro810_burst","bpx_taro_sentry_expire":"bpx_taro810_burst","bpx_taro_arc_overload_hit":"bpx_taro810_burst","bpx_taro_plasma_cast":"bpx_taro810_burst","bpx_taro_ball_core":"bpx_taro810_core","bpx_taro_ball_gold":"bpx_taro810_core","bpx_taro_ball_field":"bpx_taro810_field","bpx_taro_plasma_ring":"bpx_taro810_plasma","bpx_taro_shock_aura":"bpx_taro810_plasma","bpx_taro_beacon_strike":"bpx_taro810_strike","bpx_momo_sniperhit":"bpx_momo810_sniperhit","bpx_momo_pellethit":"bpx_momo810_pellethit","bpx_momo_seed_pop":"bpx_momo810_seedpop","bpx_momo_pinball":"bpx_momo810_pinball","bpx_momo_dash":"bpx_momo810_dash","bpx_momo_bounce":"bpx_momo810_bounce","bpx_momo_link":"bpx_momo810_link"};
 const BOSS_OUTLINE813_MAP={"vfx_b01_impact":"vfx813_b01_impact","vfx_b01_wave":"vfx813_b01_wave","vfx_b01_lane":"vfx813_b01_lane","vfx_b01_nest_collapse":"vfx813_b01_nest_collapse","vfx_b02_impact":"vfx813_b02_impact","vfx_b02_wave":"vfx813_b02_wave","vfx_b02_lane":"vfx813_b02_lane","vfx_b02_suction":"vfx813_b02_suction","vfx_b03_impact":"vfx813_b03_impact","vfx_b03_wave":"vfx813_b03_wave","vfx_b03_lane":"vfx813_b03_lane","vfx_b03_grinder_blade":"vfx813_b03_grinder_blade","vfx_b04_impact":"vfx813_b04_impact","vfx_b04_wave":"vfx813_b04_wave","vfx_b04_lane":"vfx813_b04_lane","vfx_b04_blizzard":"vfx813_b04_blizzard","vfx_b05_impact":"vfx813_b05_impact","vfx_b05_wave":"vfx813_b05_wave","vfx_b05_lane":"vfx813_b05_lane","vfx_b05_void_maw":"vfx813_b05_void_maw","vfx_b02_bubble_cage":"vfx813_b02_bubble_cage","vfx_b03_fire_cross":"vfx813_b03_fire_cross","vfx_b04_ice_bars":"vfx813_b04_ice_bars","vfx_b05_crown_blade":"vfx813_b05_crown_blade","vfx_b05_eclipse":"vfx813_b05_eclipse","vfx_b01_burrow_burst":"vfx813_b01_burrow_burst","vfx_b04_frost_breath":"vfx813_b04_frost_breath","vfx_b02_sludge_band":"vfx813_b02_sludge_band","vfx_body_shockwave":"vfx813_body_shockwave","vfx_body_skydrop":"vfx813_body_skydrop","vfx_body_sweep":"vfx813_body_sweep","vfx_body_charge":"vfx813_body_charge"};
 const BOSS_OUTLINE814_MAP={"vfx_b06_impact":"vfx814_b06_impact","vfx_b06_wave":"vfx814_b06_wave","vfx_b06_lane":"vfx814_b06_lane","vfx_b06_root_breach":"vfx814_b06_root_breach","vfx_b07_impact":"vfx814_b07_impact","vfx_b07_wave":"vfx814_b07_wave","vfx_b07_lane":"vfx814_b07_lane","vfx_b07_spore_mortar":"vfx814_b07_spore_mortar","vfx_b08_impact":"vfx814_b08_impact","vfx_b08_wave":"vfx814_b08_wave","vfx_b08_lane":"vfx814_b08_lane","vfx_b08_honey_wall":"vfx814_b08_honey_wall","vfx_b09_impact":"vfx814_b09_impact","vfx_b09_wave":"vfx814_b09_wave","vfx_b09_lane":"vfx814_b09_lane","vfx_b09_clock_hand_long":"vfx814_b09_clock_hand_long","vfx_b10_impact":"vfx814_b10_impact","vfx_b10_wave":"vfx814_b10_wave","vfx_b10_lane":"vfx814_b10_lane","vfx_b10_crown_cage":"vfx814_b10_crown_cage","vfx_b06_full_bloom":"vfx814_b06_full_bloom","vfx_b07_heartstorm":"vfx814_b07_heartstorm","vfx_b08_dive_trail":"vfx814_b08_dive_trail","vfx_b09_clock_hand_short":"vfx814_b09_clock_hand_short","vfx_b10_choir_note":"vfx814_b10_choir_note","vfx_b10_memory_eclipse":"vfx814_b10_memory_eclipse","vfx_b06_pod_shield":"vfx814_b06_pod_shield","vfx_b10_root_band":"vfx814_b10_root_band"};
@@ -26517,7 +26519,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const gl=this._cocoaGlide,p=this.player;if(!gl)return;if(!p?.active||gl.player!==p){this._cocoaGlide=null;return;}
     gl.t+=dt;const k=Math.min(1,gl.t/gl.dur),e=1-Math.pow(1-k,3),clamp=n=>Math.max(-WORLD/2+40,Math.min(WORLD/2-40,n));
     const x=clamp(gl.sx+(gl.dest.x-gl.sx)*e),y=clamp(gl.sy+(gl.dest.y-gl.sy)*e),v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0;if(p.body?.reset){p.body.reset(x,y);p.setVelocity(vx,vy);}else p.setPosition(x,y);
-    if(gl.t>=gl.ghostAt&&k<1&&this.add?.image&&this.tweens&&p.texture){gl.ghostAt=gl.t+.035;const gh=this.camWorld(this.add.image(x,y,p.texture.key,p.frame.name).setScale(p.scaleX,p.scaleY).setFlipX(p.flipX).setTint(0xc9a3ff).setAlpha(.45).setDepth(p.depth-1));this.tweens.add({targets:gh,alpha:0,duration:220,onComplete:()=>gh.destroy()});}
+    if(gl.t>=gl.ghostAt&&k<1&&this.add?.image&&this.tweens&&p.texture){gl.ghostAt=gl.t+.035;const gh=this.camWorld(this.add.image(x,y,p.texture.key,p.frame.name).setOrigin(p.originX??.5,p.originY??.5).setScale(p.scaleX,p.scaleY).setFlipX(p.flipX).setTint(0xc9a3ff).setAlpha(.45).setDepth(p.depth-1));this.tweens.add({targets:gh,alpha:0,duration:220,onComplete:()=>gh.destroy()});}
     if(k>=1)this._cocoaGlide=null;
   }
   finishCocoaFlicker(cancel=false){
@@ -26597,8 +26599,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const angle=()=>{const next=target.active?target:this.nearestEnemy(reach*1.2)||target;if(!next.active&&!flickerHit&&this.joy?.active&&this.moveDir.lengthSq()>.04)return this.moveDir.angle();return Math.atan2(next.y-p.y,next.x-p.x);};
     const a=angle(),lock={x:p.x+Math.cos(a)*reach*.6,y:p.y+Math.sin(a)*reach*.6};p.setFlipX(Math.cos(a)<0);cc.busy=true;
     const wind=ti?.24:(fin?.16:.12),mark=ti?this.cocoaMark(lock.x,lock.y,reach*.9):null;
+    this._atkFaceT=wind+.2;
     /* v7.6.14 Titan ไม่มีรอบคอมโบ 5 หมัดแล้ว: ทุกหมัด = Ground Pound เท่ากัน + ติด Tremor ให้ศัตรู */
-    this._ccCdMul=ti?1.05:fin?1.08:.72;if(ti){this.bpPose?.('char_cocoa_titan_slam',wind+.2);/* v6.77: no lunge — walk freely while attacking */}else{const pk=fire?(fin?'char_cocoa_fire_fin':'char_cocoa_fire_jab'):path==='dashboxer'?'char_cocoa_dash_jab':'char_cocoa_attack';if(pk&&this.bpPose)this.bpPose(pk,wind+.2);else this.poseAttack(wind*1000+150,pk||undefined);}
+    this._ccCdMul=ti?1.05:fin?1.08:.72;if(ti){this.bpPose?.('char_cocoa_titan_slam',wind+.2);/* v6.77: no lunge — walk freely while attacking */}else{const pk=fire?(fin?'char_cocoa_fire_fin':'char_cocoa_fire_jab'):path==='dashboxer'?'char_cocoa_dash_jab':'char_cocoa_attack';if(pk&&this.bpPose){const one=!(fire&&fin);this.bpPose(pk,wind+.2,one?(beat%2?(fire?5:4):1):0,one?3:0);}   /* v8.3.196 ชีตมี 2 หมัด: เล่นหมัดเดียวต่อดาเมจ 1 ครั้ง สลับมือ เฟรมโดนตรงจังหวะดาเมจ */else this.poseAttack(wind*1000+150,pk||undefined);}
     this.cocoaLater(wind,()=>{
       this.cocoaUnmark(mark);if((cc.gen||0)!==gen)return;cc.busy=false;
       const ang=path==='titan'?a:angle(),td=target.active?Math.min(reach*.6,this.dist(p.x,p.y,target.x,target.y)):reach*.6,x=path==='titan'?lock.x:p.x+Math.cos(ang)*td,y=path==='titan'?lock.y:p.y+Math.sin(ang)*td;
@@ -30511,6 +30514,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       .setScale(p.scaleX,p.scaleY)
       .setRotation(p.rotation)
       .setFlipX(p.flipX)
+      .setOrigin(p.originX??.5,p.originY??.5)
       .setAlpha(0.65)
       .setTint(0x8fd0ff));
     this.tweens.add({targets:g,alpha:0,scaleX:g.scaleX*0.85,scaleY:g.scaleY*0.85,duration:240,onComplete:()=>g.destroy()});
@@ -30666,7 +30670,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._hasFrames = this.textures.exists(key) && this.textures.get(key).frameTotal>1;
     if(this._hasFrames){ this.player.setFrame(CF.idle); this._blinkT=Phaser.Math.FloatBetween(2,4); this._poseHold=0; }
     const r=24, off=Math.max(0,(src-2*r)/2);
-    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;
+    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;this._footY=0;this.player?.setOrigin?.(.5,.5);
     this.resetCharacterRenderer();
   }
   resetCharacterRenderer(){
@@ -30724,11 +30728,11 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     p.rotation=Math.max(-.17,Math.min(.17,u.lean+gait-kick*side+settle*(p.flipX?-1:1)+charge));
   }
   // เลือกเฟรมท่าทาง: พุ่ง=ยืด ·s่ง=สลับก้าว · โดนตี=ย่อ · Normal=ยืน+กะพริบตา
-  bpPose(key,d){if(this.textures?.exists?.(key)){if(/_motion823$/.test(key))d=Math.max(d||0,.95);this._bpPose={key,t:0,d};this._attackPoseTime=0;}}   // v8.1.32 เจ้าของ: ท่าใหม่เห็นแต่ไม่ชัด → เล่นอย่างน้อย 0.95 วิ (เดิม 0.4–0.5) + ค้างเฟรมกลาง
+  bpPose(key,d,from=0,len=0){if(this.textures?.exists?.(key)){if(/_motion823$/.test(key))d=Math.max(d||0,.95);this._bpPose={key,t:0,d,from,len};this._attackPoseTime=0;}}   // v8.1.32 เจ้าของ: ท่าใหม่เห็นแต่ไม่ชัด → เล่นอย่างน้อย 0.95 วิ (เดิม 0.4–0.5) + ค้างเฟรมกลาง
   updatePose(dt){
     if(this.state&&this.state!=='play')return;
     if(!this._hasFrames)return;
-    if(this._bpPose){const q=this._bpPose;q.t+=dt;if(q.t<q.d&&this.textures.exists(q.key)){if(this.player.texture.key!==q.key)this.player.setTexture(q.key);const n=Math.max(1,(this.textures.get?.(q.key)?.frameTotal||9)-1);const k=q.t/q.d,e=/_motion823$/.test(q.key)?(k<.3?k/.3*.45:k<.75?.45+(k-.3)/.45*.2:.65+(k-.75)/.25*.35):k;this.player.setFrame(Math.min(n-1,Math.floor(e*n)));return;}this._bpPose=null;}   // motion823: เร็วช่วงง้าง ค้างช่วงท่าเด่นกลางชีต แล้วกลับ
+    if(this._bpPose){const q=this._bpPose;q.t+=dt;if(q.t<q.d&&this.textures.exists(q.key)){if(this.player.texture.key!==q.key)this.player.setTexture(q.key);const n=Math.max(1,(this.textures.get?.(q.key)?.frameTotal||9)-1);const k=q.t/q.d,e=/_motion823$/.test(q.key)?(k<.3?k/.3*.45:k<.75?.45+(k-.3)/.45*.2:.65+(k-.75)/.25*.35):k;this.player.setFrame(q.len?Math.min(n-1,q.from+Math.min(q.len-1,Math.floor(e*q.len))):Math.min(n-1,Math.floor(e*n)));return;}this._bpPose=null;}   // motion823: เร็วช่วงง้าง ค้างช่วงท่าเด่นกลางชีต แล้วกลับ
     if(this.character==='cocoa'&&this._titanHold&&this.textures.exists('char_cocoa_titan_charge')){const mv=this.player.body&&this.player.body.velocity.length()>24,k=mv&&this.textures.exists('char_cocoa_titan_walk')?'char_cocoa_titan_walk':'char_cocoa_titan_charge';this._bpLoopT=(this._bpLoopT||0)+dt;if(this.player.texture.key!==k)this.player.setTexture(k);this.player.setFrame(Math.floor(this._bpLoopT*10)%(k==='char_cocoa_titan_walk'?12:8));return;}
     if(this.character==='cocoa'&&this._cocoaFlickerPose){
       const pose=this._cocoaFlickerPose;pose.t+=dt;
@@ -30824,8 +30828,13 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.character==='cocoa')this._castRecoilT=0.18;
     this._poseHold=0;this._attackTextureKey=key;this._attackPoseDuration=(ms||400)/1000;this._attackPoseTime=this._attackPoseDuration;
     if(moving||this.dashTime>0)return;
+    if(!textureKey&&this.character!=='cocoa')this.faceAim?.(this._impalerCharge?.angle??this._berryCharge?.angle??this._snipe?.ang);
     this.player.setTexture(key).setFrame(0);
   }
+  // v8.3.196 ระยะยกชีตท่าให้เท้าอยู่เส้นเดียวกับท่าวิ่ง (เดิมท่าที่ขยายภาพทำให้ตัวจมลง 5–12 px ทุกครั้งที่โจมตี)
+  poseFootY(key){ if(typeof BP_FOOT==='undefined')return 0; const k=this._skinTag?key+'__'+this._skinTag:key; return (this._skinTag&&ASSET_SHEETS[k]?BP_FOOT[k]:BP_FOOT[key])||0; }
+  // ฮีโร่ยืนยิง = หันหาเป้า (เดิมหันค้างทิศที่วิ่งล่าสุด จึงยิงข้างหลังตัวเอง)
+  faceAim(angle){ let c=angle==null?null:Math.cos(angle); if(c===null){ const t=this.nearestEnemy?.(760); if(!t)return; c=Math.sign(t.x-this.player.x)*Math.min(1,Math.abs(t.x-this.player.x)/60); } if(Math.abs(c)>.1)this.player.setFlipX?.(c<0); }
   // อนิเมชันตัวละคร: สปริงเจลลี่ + หายใจ + หันหน้าตามทิศ + ควันฝุ่น + เงา Dash
   animatePlayer(dt){
     const p=this.player; if(!p||!p.body)return;
@@ -30844,7 +30853,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._sqX=Phaser.Math.Clamp(this._sqX,0.55,1.6); this._sqY=Phaser.Math.Clamp(this._sqY,0.55,1.6);
     const sp=p.body.velocity.length(), moving=sp>24;
     // หันหน้าซ้าย-ขวาตามทิศทางการวิ่ง
-    if(Math.abs(p.body.velocity.x)>15) p.setFlipX(p.body.velocity.x < 0);
+    this._atkFaceT=Math.max(0,(this._atkFaceT||0)-dt);   /* v8.3.196 ระหว่างออกหมัด Cocoa หันหาเป้า ไม่ถูกทิศวิ่งพลิกกลับ */
+    if(Math.abs(p.body.velocity.x)>15&&!(this._atkFaceT>0)) p.setFlipX(p.body.velocity.x < 0);
     this._wob += dt*(moving?14:3.4);
     const breathe=Math.sin(this._wob)*(moving?0.025:0.012);
     const waddle=moving?Math.sin(this._wob*0.5)*0.025:0;
@@ -30867,7 +30877,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const sqX=Phaser.Math.Clamp(this._sqX,0.85,1.15);   /* v8.2.9 เดิม ±6% → ยืด/บีบตอน Dash/โดนตี/ชาร์จเห็นได้ */
     const sqY=Phaser.Math.Clamp(this._sqY,0.85,1.15);
     p.setScale(base*sqX*(1-breathe), base*sqY*(1+breathe));
-    if(this._bodyMul!==actMul&&p.body?.setCircle){ this._bodyMul=actMul; const fw=p.frame?.realWidth||p.frame?.width||128,r=24/actMul; p.body.setCircle(r,Math.max(0,fw/2-r),Math.max(0,fw/2-r)); }   /* v8.2.7 ท่าที่ขยายภาพ (BP_POSE_SCALE) ไม่ทำให้ฮิตบ็อกซ์โตตาม */
+    const footY=this.poseFootY?.(texture)||0;
+    if((this._bodyMul!==actMul||(this._footY||0)!==footY)&&p.body?.setCircle){ this._bodyMul=actMul; this._footY=footY; const fw=p.frame?.realWidth||p.frame?.width||128,r=24/actMul; p.body.setCircle(r,Math.max(0,fw/2-r),Math.max(0,fw/2-r+footY)); p.setOrigin?.(.5,.5+footY/fw); }   /* v8.2.7 ท่าที่ขยายภาพ (BP_POSE_SCALE) ไม่ทำให้ฮิตบ็อกซ์โตตาม */
     const motion=this.hubMotionAllowed?.()!==false;if(!motion)p.setScale(base,base);this.tickActorWeight?.(dt);
     // ปล่อยฝุ่นละอองน้ำตาลใต้เท้าขณะวิ่ง
     if(moving&&motion){

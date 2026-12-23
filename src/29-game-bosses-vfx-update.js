@@ -769,6 +769,7 @@
       .setScale(p.scaleX,p.scaleY)
       .setRotation(p.rotation)
       .setFlipX(p.flipX)
+      .setOrigin(p.originX??.5,p.originY??.5)
       .setAlpha(0.65)
       .setTint(0x8fd0ff));
     this.tweens.add({targets:g,alpha:0,scaleX:g.scaleX*0.85,scaleY:g.scaleY*0.85,duration:240,onComplete:()=>g.destroy()});
@@ -924,7 +925,7 @@
     this._hasFrames = this.textures.exists(key) && this.textures.get(key).frameTotal>1;
     if(this._hasFrames){ this.player.setFrame(CF.idle); this._blinkT=Phaser.Math.FloatBetween(2,4); this._poseHold=0; }
     const r=24, off=Math.max(0,(src-2*r)/2);
-    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;
+    if(this.player&&this.player.body)this.player.body.setCircle(r,off,off);this._bodyMul=1;this._footY=0;this.player?.setOrigin?.(.5,.5);
     this.resetCharacterRenderer();
   }
   resetCharacterRenderer(){
@@ -982,11 +983,11 @@
     p.rotation=Math.max(-.17,Math.min(.17,u.lean+gait-kick*side+settle*(p.flipX?-1:1)+charge));
   }
   // เลือกเฟรมท่าทาง: พุ่ง=ยืด ·s่ง=สลับก้าว · โดนตี=ย่อ · Normal=ยืน+กะพริบตา
-  bpPose(key,d){if(this.textures?.exists?.(key)){if(/_motion823$/.test(key))d=Math.max(d||0,.95);this._bpPose={key,t:0,d};this._attackPoseTime=0;}}   // v8.1.32 เจ้าของ: ท่าใหม่เห็นแต่ไม่ชัด → เล่นอย่างน้อย 0.95 วิ (เดิม 0.4–0.5) + ค้างเฟรมกลาง
+  bpPose(key,d,from=0,len=0){if(this.textures?.exists?.(key)){if(/_motion823$/.test(key))d=Math.max(d||0,.95);this._bpPose={key,t:0,d,from,len};this._attackPoseTime=0;}}   // v8.1.32 เจ้าของ: ท่าใหม่เห็นแต่ไม่ชัด → เล่นอย่างน้อย 0.95 วิ (เดิม 0.4–0.5) + ค้างเฟรมกลาง
   updatePose(dt){
     if(this.state&&this.state!=='play')return;
     if(!this._hasFrames)return;
-    if(this._bpPose){const q=this._bpPose;q.t+=dt;if(q.t<q.d&&this.textures.exists(q.key)){if(this.player.texture.key!==q.key)this.player.setTexture(q.key);const n=Math.max(1,(this.textures.get?.(q.key)?.frameTotal||9)-1);const k=q.t/q.d,e=/_motion823$/.test(q.key)?(k<.3?k/.3*.45:k<.75?.45+(k-.3)/.45*.2:.65+(k-.75)/.25*.35):k;this.player.setFrame(Math.min(n-1,Math.floor(e*n)));return;}this._bpPose=null;}   // motion823: เร็วช่วงง้าง ค้างช่วงท่าเด่นกลางชีต แล้วกลับ
+    if(this._bpPose){const q=this._bpPose;q.t+=dt;if(q.t<q.d&&this.textures.exists(q.key)){if(this.player.texture.key!==q.key)this.player.setTexture(q.key);const n=Math.max(1,(this.textures.get?.(q.key)?.frameTotal||9)-1);const k=q.t/q.d,e=/_motion823$/.test(q.key)?(k<.3?k/.3*.45:k<.75?.45+(k-.3)/.45*.2:.65+(k-.75)/.25*.35):k;this.player.setFrame(q.len?Math.min(n-1,q.from+Math.min(q.len-1,Math.floor(e*q.len))):Math.min(n-1,Math.floor(e*n)));return;}this._bpPose=null;}   // motion823: เร็วช่วงง้าง ค้างช่วงท่าเด่นกลางชีต แล้วกลับ
     if(this.character==='cocoa'&&this._titanHold&&this.textures.exists('char_cocoa_titan_charge')){const mv=this.player.body&&this.player.body.velocity.length()>24,k=mv&&this.textures.exists('char_cocoa_titan_walk')?'char_cocoa_titan_walk':'char_cocoa_titan_charge';this._bpLoopT=(this._bpLoopT||0)+dt;if(this.player.texture.key!==k)this.player.setTexture(k);this.player.setFrame(Math.floor(this._bpLoopT*10)%(k==='char_cocoa_titan_walk'?12:8));return;}
     if(this.character==='cocoa'&&this._cocoaFlickerPose){
       const pose=this._cocoaFlickerPose;pose.t+=dt;
@@ -1082,8 +1083,13 @@
     if(this.character==='cocoa')this._castRecoilT=0.18;
     this._poseHold=0;this._attackTextureKey=key;this._attackPoseDuration=(ms||400)/1000;this._attackPoseTime=this._attackPoseDuration;
     if(moving||this.dashTime>0)return;
+    if(!textureKey&&this.character!=='cocoa')this.faceAim?.(this._impalerCharge?.angle??this._berryCharge?.angle??this._snipe?.ang);
     this.player.setTexture(key).setFrame(0);
   }
+  // v8.3.196 ระยะยกชีตท่าให้เท้าอยู่เส้นเดียวกับท่าวิ่ง (เดิมท่าที่ขยายภาพทำให้ตัวจมลง 5–12 px ทุกครั้งที่โจมตี)
+  poseFootY(key){ if(typeof BP_FOOT==='undefined')return 0; const k=this._skinTag?key+'__'+this._skinTag:key; return (this._skinTag&&ASSET_SHEETS[k]?BP_FOOT[k]:BP_FOOT[key])||0; }
+  // ฮีโร่ยืนยิง = หันหาเป้า (เดิมหันค้างทิศที่วิ่งล่าสุด จึงยิงข้างหลังตัวเอง)
+  faceAim(angle){ let c=angle==null?null:Math.cos(angle); if(c===null){ const t=this.nearestEnemy?.(760); if(!t)return; c=Math.sign(t.x-this.player.x)*Math.min(1,Math.abs(t.x-this.player.x)/60); } if(Math.abs(c)>.1)this.player.setFlipX?.(c<0); }
   // อนิเมชันตัวละคร: สปริงเจลลี่ + หายใจ + หันหน้าตามทิศ + ควันฝุ่น + เงา Dash
   animatePlayer(dt){
     const p=this.player; if(!p||!p.body)return;
@@ -1102,7 +1108,8 @@
     this._sqX=Phaser.Math.Clamp(this._sqX,0.55,1.6); this._sqY=Phaser.Math.Clamp(this._sqY,0.55,1.6);
     const sp=p.body.velocity.length(), moving=sp>24;
     // หันหน้าซ้าย-ขวาตามทิศทางการวิ่ง
-    if(Math.abs(p.body.velocity.x)>15) p.setFlipX(p.body.velocity.x < 0);
+    this._atkFaceT=Math.max(0,(this._atkFaceT||0)-dt);   /* v8.3.196 ระหว่างออกหมัด Cocoa หันหาเป้า ไม่ถูกทิศวิ่งพลิกกลับ */
+    if(Math.abs(p.body.velocity.x)>15&&!(this._atkFaceT>0)) p.setFlipX(p.body.velocity.x < 0);
     this._wob += dt*(moving?14:3.4);
     const breathe=Math.sin(this._wob)*(moving?0.025:0.012);
     const waddle=moving?Math.sin(this._wob*0.5)*0.025:0;
@@ -1125,7 +1132,8 @@
     const sqX=Phaser.Math.Clamp(this._sqX,0.85,1.15);   /* v8.2.9 เดิม ±6% → ยืด/บีบตอน Dash/โดนตี/ชาร์จเห็นได้ */
     const sqY=Phaser.Math.Clamp(this._sqY,0.85,1.15);
     p.setScale(base*sqX*(1-breathe), base*sqY*(1+breathe));
-    if(this._bodyMul!==actMul&&p.body?.setCircle){ this._bodyMul=actMul; const fw=p.frame?.realWidth||p.frame?.width||128,r=24/actMul; p.body.setCircle(r,Math.max(0,fw/2-r),Math.max(0,fw/2-r)); }   /* v8.2.7 ท่าที่ขยายภาพ (BP_POSE_SCALE) ไม่ทำให้ฮิตบ็อกซ์โตตาม */
+    const footY=this.poseFootY?.(texture)||0;
+    if((this._bodyMul!==actMul||(this._footY||0)!==footY)&&p.body?.setCircle){ this._bodyMul=actMul; this._footY=footY; const fw=p.frame?.realWidth||p.frame?.width||128,r=24/actMul; p.body.setCircle(r,Math.max(0,fw/2-r),Math.max(0,fw/2-r+footY)); p.setOrigin?.(.5,.5+footY/fw); }   /* v8.2.7 ท่าที่ขยายภาพ (BP_POSE_SCALE) ไม่ทำให้ฮิตบ็อกซ์โตตาม */
     const motion=this.hubMotionAllowed?.()!==false;if(!motion)p.setScale(base,base);this.tickActorWeight?.(dt);
     // ปล่อยฝุ่นละอองน้ำตาลใต้เท้าขณะวิ่ง
     if(moving&&motion){

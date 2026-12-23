@@ -510,7 +510,7 @@
     const gl=this._cocoaGlide,p=this.player;if(!gl)return;if(!p?.active||gl.player!==p){this._cocoaGlide=null;return;}
     gl.t+=dt;const k=Math.min(1,gl.t/gl.dur),e=1-Math.pow(1-k,3),clamp=n=>Math.max(-WORLD/2+40,Math.min(WORLD/2-40,n));
     const x=clamp(gl.sx+(gl.dest.x-gl.sx)*e),y=clamp(gl.sy+(gl.dest.y-gl.sy)*e),v=p.body?.velocity,vx=v?.x||0,vy=v?.y||0;if(p.body?.reset){p.body.reset(x,y);p.setVelocity(vx,vy);}else p.setPosition(x,y);
-    if(gl.t>=gl.ghostAt&&k<1&&this.add?.image&&this.tweens&&p.texture){gl.ghostAt=gl.t+.035;const gh=this.camWorld(this.add.image(x,y,p.texture.key,p.frame.name).setScale(p.scaleX,p.scaleY).setFlipX(p.flipX).setTint(0xc9a3ff).setAlpha(.45).setDepth(p.depth-1));this.tweens.add({targets:gh,alpha:0,duration:220,onComplete:()=>gh.destroy()});}
+    if(gl.t>=gl.ghostAt&&k<1&&this.add?.image&&this.tweens&&p.texture){gl.ghostAt=gl.t+.035;const gh=this.camWorld(this.add.image(x,y,p.texture.key,p.frame.name).setOrigin(p.originX??.5,p.originY??.5).setScale(p.scaleX,p.scaleY).setFlipX(p.flipX).setTint(0xc9a3ff).setAlpha(.45).setDepth(p.depth-1));this.tweens.add({targets:gh,alpha:0,duration:220,onComplete:()=>gh.destroy()});}
     if(k>=1)this._cocoaGlide=null;
   }
   finishCocoaFlicker(cancel=false){
@@ -590,8 +590,9 @@
     const angle=()=>{const next=target.active?target:this.nearestEnemy(reach*1.2)||target;if(!next.active&&!flickerHit&&this.joy?.active&&this.moveDir.lengthSq()>.04)return this.moveDir.angle();return Math.atan2(next.y-p.y,next.x-p.x);};
     const a=angle(),lock={x:p.x+Math.cos(a)*reach*.6,y:p.y+Math.sin(a)*reach*.6};p.setFlipX(Math.cos(a)<0);cc.busy=true;
     const wind=ti?.24:(fin?.16:.12),mark=ti?this.cocoaMark(lock.x,lock.y,reach*.9):null;
+    this._atkFaceT=wind+.2;
     /* v7.6.14 Titan ไม่มีรอบคอมโบ 5 หมัดแล้ว: ทุกหมัด = Ground Pound เท่ากัน + ติด Tremor ให้ศัตรู */
-    this._ccCdMul=ti?1.05:fin?1.08:.72;if(ti){this.bpPose?.('char_cocoa_titan_slam',wind+.2);/* v6.77: no lunge — walk freely while attacking */}else{const pk=fire?(fin?'char_cocoa_fire_fin':'char_cocoa_fire_jab'):path==='dashboxer'?'char_cocoa_dash_jab':'char_cocoa_attack';if(pk&&this.bpPose)this.bpPose(pk,wind+.2);else this.poseAttack(wind*1000+150,pk||undefined);}
+    this._ccCdMul=ti?1.05:fin?1.08:.72;if(ti){this.bpPose?.('char_cocoa_titan_slam',wind+.2);/* v6.77: no lunge — walk freely while attacking */}else{const pk=fire?(fin?'char_cocoa_fire_fin':'char_cocoa_fire_jab'):path==='dashboxer'?'char_cocoa_dash_jab':'char_cocoa_attack';if(pk&&this.bpPose){const one=!(fire&&fin);this.bpPose(pk,wind+.2,one?(beat%2?(fire?5:4):1):0,one?3:0);}   /* v8.3.196 ชีตมี 2 หมัด: เล่นหมัดเดียวต่อดาเมจ 1 ครั้ง สลับมือ เฟรมโดนตรงจังหวะดาเมจ */else this.poseAttack(wind*1000+150,pk||undefined);}
     this.cocoaLater(wind,()=>{
       this.cocoaUnmark(mark);if((cc.gen||0)!==gen)return;cc.busy=false;
       const ang=path==='titan'?a:angle(),td=target.active?Math.min(reach*.6,this.dist(p.x,p.y,target.x,target.y)):reach*.6,x=path==='titan'?lock.x:p.x+Math.cos(ang)*td,y=path==='titan'?lock.y:p.y+Math.sin(ang)*td;
