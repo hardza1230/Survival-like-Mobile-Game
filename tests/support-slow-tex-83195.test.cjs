@@ -26,4 +26,5 @@ const obj=(names,ctx={})=>vm.runInNewContext('({'+names.map(method).join(',\n')+
   assert.deepEqual(go(true,'c25_x',1536,1024),[768,4]); assert.deepEqual(go(true,'vfx_a',2048,256),[1024,4]);
   for(const k of ['boss10_x','char_momo'])assert.deepEqual(go(true,k,1536,1024),[1536,1]); assert.deepEqual(go(true,'c25_x',256,256),[256,1]); assert.deepEqual(go(false,'c25_x',1536,1024),[1536,1]);
 }
+assert(/unitC\),damage:base\.unitD\*\.21,/.test(src),'owner: Sentry -30%');
 console.log('support/slow/half-texture v8.3.195: PASS');

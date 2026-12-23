@@ -1,5 +1,5 @@
 const CHANGELOG = [
-  {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game']},
+  {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game','Taro Sentry Build: Ball Lightning deals 30% less damage']},
   {v:'8.3.194',date:'2026-12-23',title:'No more endless invulnerability',items:['Fixed: some wave hazards could make you invulnerable for minutes','Boss lane attacks now give the normal short protection after a hit']},
   {v:'8.3.193',date:'2026-12-23',title:'Google sign-in returns to the game',items:['Google sign-in no longer gets stuck loading','Clear message when sign-in does not finish']},
   {v:'8.3.192',date:'2026-12-23',title:'Rankings fully off',items:['Hidden Rankings no longer send scores in the background']},
