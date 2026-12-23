@@ -739,7 +739,19 @@ const GEAR_BUY = { start:0, common:160, rare:420, epic:820, legend:0 };
 // v5.55 Bear Beat Rush (Cocoa Unique) — หมัด 4 แบบ · สี=จับคู่เร็ว · dx/dy = ตำแหน่งปุ่มแบบกากบาท
 const DECOR_CHUNK=560;
 const FLOOR_KEYS={5:'floor_c21',6:'floor_c22',7:'floor_c23',8:'floor_c24',9:'floor_c25',10:'floor_c31',11:'floor_c32',12:'floor_c33',13:'floor_c34',14:'floor_c35'};
+const SHOT_UP=1.3,SHOT_TRAIL_MAX=24,SHOT_TRAIL={momo:0xff7fb0,mint:0x7fdcff,taro:0xb98cff};   // v8.3.197 กระสุนฮีโร่ชัดขึ้น
 const STAGE_DECOR={
+  /* v8.3.197 เจ้าของ: Chapter 1 มีของตกแต่งพื้นแล้ว (ใช้ภาพที่มีในเกม · 2–4 ชิ้นต่อช่อง · เดินทะลุได้) */
+  0:{seed:101,per:[2,4],clearR:170,items:[
+    {key:'dec_c32_worm_hole',size:84,w:4},{key:'dec_c31_stone',size:58,w:4},{key:'dec_c32_twig_bundle',size:62,w:3,rot:true},{key:'dec_c32_dead_branch',size:80,w:3,rot:true},{key:'dec_c32_fruit_rot',size:52,w:3} ]},
+  1:{seed:102,per:[2,4],clearR:170,items:[
+    {key:'dec_c33_pipe',size:76,w:3},{key:'dec_c21_jar',size:62,w:4},{key:'dec_c21_puddle',size:110,w:4},{key:'dec_c33_pot_shard',size:62,w:3},{key:'dec_c34_chain',size:62,w:3,rot:true} ]},
+  2:{seed:103,per:[2,4],clearR:170,items:[
+    {key:'dec_c31_ash_pile',size:70,w:4},{key:'dec_c31_scorch_mark',size:100,w:4},{key:'dec_c31_ember_seed',size:50,w:3},{key:'dec_c31_stone',size:60,w:3},{key:'dec_c33_gear',size:70,w:3,rot:true} ]},
+  3:{seed:104,per:[2,4],clearR:170,items:[
+    {key:'dec_c24_winter_frost',size:74,w:5},{key:'dec_c33_glass_shard',size:62,w:4},{key:'dec_c24_glass_shard',size:58,w:4,rot:true},{key:'dec_c31_stone',size:54,w:2} ]},
+  4:{seed:105,per:[2,4],clearR:170,items:[
+    {key:'dec_c35_candle',size:48,w:3},{key:'dec_c34_chain',size:64,w:4,rot:true},{key:'dec_c31_scorch_mark',size:100,w:4},{key:'dec_c35_banner_scrap',size:66,w:3},{key:'dec_c34_lock',size:50,w:2} ]},
   5:{seed:501,per:[4,7],clearR:170,items:[
     {key:'dec_c21_mushroom',emoji:'🍄',size:70,w:6,base:0x2a6b4f},
     {key:'dec_c21_moss',emoji:'🌿',size:62,w:7,base:0x1f5a44},

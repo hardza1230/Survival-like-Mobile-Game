@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.197',date:'2026-12-23',title:'Clearer hero effects and cleaner floors',items:['Hero shots are easier to see, with a short light tail','Big effects no longer hide you or the foes','Chapter 1 floors are seamless and have new details']},
   {v:'8.3.196',date:'2026-12-23',title:'Better hero attacks',items:['Chocolate, Momo, Taro, Sesame and Mint attack pictures are no longer cut off','Heroes stay on the ground and keep their size when they attack','Heroes face their target, and show a short attack pose while running']},
   {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game','Taro Sentry Build: Ball Lightning deals 30% less damage']},
   {v:'8.3.194',date:'2026-12-23',title:'No more endless invulnerability',items:['Fixed: some wave hazards could make you invulnerable for minutes','Boss lane attacks now give the normal short protection after a hit']},

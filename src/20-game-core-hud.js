@@ -422,7 +422,7 @@ class Game extends Phaser.Scene {
     this.pSpark=add('spark',{ speed:{min:40,max:170}, scale:{start:0.55,end:0}, alpha:{start:0.95,end:0},
       lifespan:{min:200,max:360}, blendMode:'ADD', rotate:{min:0,max:360} }, 9);
     // ควันตาย — ก้อนนุ่มขยายแล้วจาง ลอยขึ้นเล็กน้อย
-    this.pSmoke=add('vfx_poof',{ speed:{min:12,max:60}, scale:{start:0.28,end:0.95}, alpha:{start:0.7,end:0},
+    this.pSmoke=add('vfx_poof',{ speed:{min:12,max:60}, scale:{start:0.17,end:0.57}, alpha:{start:0.7,end:0},
       lifespan:{min:280,max:460}, gravityY:-40, rotate:{min:-40,max:40} }, 7);
     // ฝุ่นดีใจ (เลเวลอัพ/ฉลอง) — เม็ดกลมพุ่งกว้างแล้วร่วง
     this.pDust=add('dot',{ speed:{min:60,max:150}, scale:{start:0.9,end:0}, alpha:{start:1,end:0},
@@ -687,7 +687,7 @@ class Game extends Phaser.Scene {
       g.lineStyle(30,0x9fe8ff,0.12+0.12*c); g.lineBetween(pl.x,pl.y,pl.x+ca*L,pl.y+sa*L); g.lineStyle(3,s.full?0xffffff:0x9fe8ff,0.7); g.lineBetween(pl.x,pl.y,pl.x+ca*L,pl.y+sa*L);
       g.fillStyle(0xffffff,0.8); g.fillCircle(pl.x+ca*L,pl.y+sa*L,6+c*4); if(s.aura&&s.aura.active)s.aura.setVisible(false); return; }
     if(s.blast){ const bm=this.blastMods(),R=300,h=bm.cone/2; if(c>=1&&!s.full){ s.full=true; Sfx.bp?.('uq_shotgun_full',.55,.3)||Sfx.bp?.('shared_unique_charge_full',.55,.3)||(Sfx.beatFx&&Sfx.beatFx('cue')); }
-      g.clear(); {const a=this.snipeArt?.(s,'bpx_momo_aim_cone',pl.x,pl.y);if(a){a.setOrigin(115/512,.5).setPosition(pl.x,pl.y).setRotation(s.ang).setScale(R/264,R*Math.sin(h)/124).setAlpha(.55+.4*c);if(s.full)a.setTint(0xffe9a8);else a.clearTint();if(s.aura&&s.aura.active)s.aura.setPosition(pl.x,pl.y-24).setAlpha(0.4+c*0.5).setRotation(t*1.2);return;}}
+      g.clear(); {const a=this.snipeArt?.(s,'bpx_momo_aim_cone',pl.x,pl.y);if(a){a.setOrigin(115/512,.5).setPosition(pl.x,pl.y).setRotation(s.ang).setScale(R/264,R*Math.sin(h)/124).setAlpha(.25+.2*c)/* v8.3.197 เจ้าของ: กรวยทึบ 95% → 45% */;if(s.full)a.setTint(0xffe9a8);else a.clearTint();if(s.aura&&s.aura.active)s.aura.setPosition(pl.x,pl.y-24).setAlpha(0.4+c*0.5).setRotation(t*1.2);return;}}
       g.fillStyle(s.full?0xffd166:0xff76a8,0.12+0.14*c); g.slice(pl.x,pl.y,R,s.ang-h,s.ang+h,false); g.fillPath();
       g.lineStyle(2,s.full?0xffd166:0xff9ec4,0.5+0.4*c); g.beginPath(); g.arc(pl.x,pl.y,R,s.ang-h,s.ang+h); g.strokePath();
       g.lineStyle(2,0xffffff,0.35); g.beginPath(); g.arc(pl.x,pl.y,120,s.ang-h,s.ang+h); g.strokePath();

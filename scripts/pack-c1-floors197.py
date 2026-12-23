@@ -31,11 +31,17 @@ def level(a):                      # take out the slow light-to-dark drift betwe
     return np.clip(a+(b.mean((0,1))-b)*.55,0,255)
 for k,f in FILES.items():
     im=Image.open(SRC+f).convert('RGB'); n=im.width; a=level(np.asarray(im).astype(float)); ov=n//5
+    if k=='floor_c15':             # owner: glowing pink lines 40% softer, they fought with the red foes
+        pk=np.clip((a[...,0]-a[...,1]-70)/60,0,1)[...,None]; a=a*(1-.4*pk)
     a=seamless_x(a,ov); a=seamless_x(a.transpose(1,0,2),ov).transpose(1,0,2)
     o=Image.fromarray(a.clip(0,255).astype('uint8')); p=OUT+k+'.webp'; o.save(p,quality=80,method=6)
     if os.path.getsize(p)>150*1024: o.save(p,quality=75,method=6)
     d=lambda x,y:np.abs(x-y).mean(); v=np.asarray(Image.open(p).convert('RGB')).astype(float)
     print(k,o.size,os.path.getsize(p)//1024,'KB seam x %.2f y %.2f'%(d(v[:,0],v[:,-1])/d(v[:,1:],v[:,:-1]),d(v[0],v[-1])/d(v[1:],v[:-1])))
+# C2-2 floor: 25% less fine contrast, so foes and shots read better on it.
+a=np.asarray(Image.open(SRC+'floor_c22.webp').convert('RGB')).astype(float); t=np.tile(a,(3,3,1)); n=a.shape[0]
+b=np.asarray(Image.fromarray(t.astype('uint8')).filter(ImageFilter.GaussianBlur(24))).astype(float)[n:2*n,n:2*n]
+Image.fromarray(np.clip(b+(a-b)*.75,0,255).astype('uint8')).save(OUT+'floor_c22.webp',quality=75,method=6); print('floor_c22',os.path.getsize(OUT+'floor_c22.webp')//1024,'KB')
 # Death puff: the sheet itself was painted purple, so the pale tint from v8.1.144 still came out purple. Neutral white-grey now; code tints it.
 im=Image.open(SRC+'vfx_spawn_poof.webp').convert('RGBA'); a=np.asarray(im).astype(float); g=a[...,:3].max(2); hi=np.percentile(g[a[...,3]>60],95)
 a[...,:3]=np.clip(g/hi*255,0,255)[...,None]; o=Image.fromarray(a.astype('uint8')); o.save('assets/art/floors/fx_puff_neutral.webp',quality=80,alpha_quality=85,method=6)

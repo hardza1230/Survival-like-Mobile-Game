@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.196';
+const GAME_VERSION = '8.3.197';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -369,6 +369,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.197',date:'2026-12-23',title:'Clearer hero effects and cleaner floors',items:['Hero shots are easier to see, with a short light tail','Big effects no longer hide you or the foes','Chapter 1 floors are seamless and have new details']},
   {v:'8.3.196',date:'2026-12-23',title:'Better hero attacks',items:['Chocolate, Momo, Taro, Sesame and Mint attack pictures are no longer cut off','Heroes stay on the ground and keep their size when they attack','Heroes face their target, and show a short attack pose while running']},
   {v:'8.3.195',date:'2026-12-23',title:'Smoother runs from stage to stage',items:['Support heroes no longer stay behind in the next stage','Fixed a bug that could leave a whole stage in slow motion','Lower graphics memory on Android, so long sessions should no longer restart the game','Taro Sentry Build: Ball Lightning deals 30% less damage']},
   {v:'8.3.194',date:'2026-12-23',title:'No more endless invulnerability',items:['Fixed: some wave hazards could make you invulnerable for minutes','Boss lane attacks now give the normal short protection after a hit']},
@@ -8629,7 +8630,19 @@ const GEAR_BUY = { start:0, common:160, rare:420, epic:820, legend:0 };
 // v5.55 Bear Beat Rush (Cocoa Unique) — หมัด 4 แบบ · สี=จับคู่เร็ว · dx/dy = ตำแหน่งปุ่มแบบกากบาท
 const DECOR_CHUNK=560;
 const FLOOR_KEYS={5:'floor_c21',6:'floor_c22',7:'floor_c23',8:'floor_c24',9:'floor_c25',10:'floor_c31',11:'floor_c32',12:'floor_c33',13:'floor_c34',14:'floor_c35'};
+const SHOT_UP=1.3,SHOT_TRAIL_MAX=24,SHOT_TRAIL={momo:0xff7fb0,mint:0x7fdcff,taro:0xb98cff};   // v8.3.197 กระสุนฮีโร่ชัดขึ้น
 const STAGE_DECOR={
+  /* v8.3.197 เจ้าของ: Chapter 1 มีของตกแต่งพื้นแล้ว (ใช้ภาพที่มีในเกม · 2–4 ชิ้นต่อช่อง · เดินทะลุได้) */
+  0:{seed:101,per:[2,4],clearR:170,items:[
+    {key:'dec_c32_worm_hole',size:84,w:4},{key:'dec_c31_stone',size:58,w:4},{key:'dec_c32_twig_bundle',size:62,w:3,rot:true},{key:'dec_c32_dead_branch',size:80,w:3,rot:true},{key:'dec_c32_fruit_rot',size:52,w:3} ]},
+  1:{seed:102,per:[2,4],clearR:170,items:[
+    {key:'dec_c33_pipe',size:76,w:3},{key:'dec_c21_jar',size:62,w:4},{key:'dec_c21_puddle',size:110,w:4},{key:'dec_c33_pot_shard',size:62,w:3},{key:'dec_c34_chain',size:62,w:3,rot:true} ]},
+  2:{seed:103,per:[2,4],clearR:170,items:[
+    {key:'dec_c31_ash_pile',size:70,w:4},{key:'dec_c31_scorch_mark',size:100,w:4},{key:'dec_c31_ember_seed',size:50,w:3},{key:'dec_c31_stone',size:60,w:3},{key:'dec_c33_gear',size:70,w:3,rot:true} ]},
+  3:{seed:104,per:[2,4],clearR:170,items:[
+    {key:'dec_c24_winter_frost',size:74,w:5},{key:'dec_c33_glass_shard',size:62,w:4},{key:'dec_c24_glass_shard',size:58,w:4,rot:true},{key:'dec_c31_stone',size:54,w:2} ]},
+  4:{seed:105,per:[2,4],clearR:170,items:[
+    {key:'dec_c35_candle',size:48,w:3},{key:'dec_c34_chain',size:64,w:4,rot:true},{key:'dec_c31_scorch_mark',size:100,w:4},{key:'dec_c35_banner_scrap',size:66,w:3},{key:'dec_c34_lock',size:50,w:2} ]},
   5:{seed:501,per:[4,7],clearR:170,items:[
     {key:'dec_c21_mushroom',emoji:'🍄',size:70,w:6,base:0x2a6b4f},
     {key:'dec_c21_moss',emoji:'🌿',size:62,w:7,base:0x1f5a44},
@@ -12024,7 +12037,7 @@ class Game extends Phaser.Scene {
     this.pSpark=add('spark',{ speed:{min:40,max:170}, scale:{start:0.55,end:0}, alpha:{start:0.95,end:0},
       lifespan:{min:200,max:360}, blendMode:'ADD', rotate:{min:0,max:360} }, 9);
     // ควันตาย — ก้อนนุ่มขยายแล้วจาง ลอยขึ้นเล็กน้อย
-    this.pSmoke=add('vfx_poof',{ speed:{min:12,max:60}, scale:{start:0.28,end:0.95}, alpha:{start:0.7,end:0},
+    this.pSmoke=add('vfx_poof',{ speed:{min:12,max:60}, scale:{start:0.17,end:0.57}, alpha:{start:0.7,end:0},
       lifespan:{min:280,max:460}, gravityY:-40, rotate:{min:-40,max:40} }, 7);
     // ฝุ่นดีใจ (เลเวลอัพ/ฉลอง) — เม็ดกลมพุ่งกว้างแล้วร่วง
     this.pDust=add('dot',{ speed:{min:60,max:150}, scale:{start:0.9,end:0}, alpha:{start:1,end:0},
@@ -12289,7 +12302,7 @@ class Game extends Phaser.Scene {
       g.lineStyle(30,0x9fe8ff,0.12+0.12*c); g.lineBetween(pl.x,pl.y,pl.x+ca*L,pl.y+sa*L); g.lineStyle(3,s.full?0xffffff:0x9fe8ff,0.7); g.lineBetween(pl.x,pl.y,pl.x+ca*L,pl.y+sa*L);
       g.fillStyle(0xffffff,0.8); g.fillCircle(pl.x+ca*L,pl.y+sa*L,6+c*4); if(s.aura&&s.aura.active)s.aura.setVisible(false); return; }
     if(s.blast){ const bm=this.blastMods(),R=300,h=bm.cone/2; if(c>=1&&!s.full){ s.full=true; Sfx.bp?.('uq_shotgun_full',.55,.3)||Sfx.bp?.('shared_unique_charge_full',.55,.3)||(Sfx.beatFx&&Sfx.beatFx('cue')); }
-      g.clear(); {const a=this.snipeArt?.(s,'bpx_momo_aim_cone',pl.x,pl.y);if(a){a.setOrigin(115/512,.5).setPosition(pl.x,pl.y).setRotation(s.ang).setScale(R/264,R*Math.sin(h)/124).setAlpha(.55+.4*c);if(s.full)a.setTint(0xffe9a8);else a.clearTint();if(s.aura&&s.aura.active)s.aura.setPosition(pl.x,pl.y-24).setAlpha(0.4+c*0.5).setRotation(t*1.2);return;}}
+      g.clear(); {const a=this.snipeArt?.(s,'bpx_momo_aim_cone',pl.x,pl.y);if(a){a.setOrigin(115/512,.5).setPosition(pl.x,pl.y).setRotation(s.ang).setScale(R/264,R*Math.sin(h)/124).setAlpha(.25+.2*c)/* v8.3.197 เจ้าของ: กรวยทึบ 95% → 45% */;if(s.full)a.setTint(0xffe9a8);else a.clearTint();if(s.aura&&s.aura.active)s.aura.setPosition(pl.x,pl.y-24).setAlpha(0.4+c*0.5).setRotation(t*1.2);return;}}
       g.fillStyle(s.full?0xffd166:0xff76a8,0.12+0.14*c); g.slice(pl.x,pl.y,R,s.ang-h,s.ang+h,false); g.fillPath();
       g.lineStyle(2,s.full?0xffd166:0xff9ec4,0.5+0.4*c); g.beginPath(); g.arc(pl.x,pl.y,R,s.ang-h,s.ang+h); g.strokePath();
       g.lineStyle(2,0xffffff,0.35); g.beginPath(); g.arc(pl.x,pl.y,120,s.ang-h,s.ang+h); g.strokePath();
@@ -24569,8 +24582,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   taroArt(key,x,y,w,o={}){if((typeof CODE_VFX!=='undefined'&&CODE_VFX.taroBurst)&&/^bpx_taro_(?:orb_burst|spark_burst|arc_overload_hit)$/.test(key))return this.codeBurst?.(x,y,w*.42,o.tint??(this._taro?.path==='smite'?0xffda89:this._taro?.path==='tempest'?0xa9e8ee:0xc6a2ed),{depth:o.depth??90400,dur:(o.life||.3)*1100});const oldKey=key;key=this.battleOutlineKey?.(key)||key;const t=this._taro;if(!t?.enabled||!this.bpAnim?.(key))return null;if(o.life>0&&!this.taroVisualBudget(true))return null;const fd=ASSET_FX[key],s=this.camWorld(this.add.sprite(x,y,key,0)).setDepth(o.depth??90400);
     s.setOrigin(fd.anchor==='left'?0:.5,fd.anchor==='bottom'?1:.5).setDisplaySize(w,o.h??w*fd.fh/fd.fw);if(o.tint)s.setTint(o.tint);if(o.rot!=null)s.setRotation(o.rot);if(o.alpha!=null)s.setAlpha(o.alpha);s.play(key);this.battleOutlineTrack?.(s,oldKey,key);if(o.then&&this.bpAnim(o.then))s.chain(o.then);return o.track===false?s:this.taroTrackVisual(s,o.life||0);}
   taroNodeVisual(node){const t=this._taro;if(!t?.enabled)return null;const c=this.camWorld(this.add.container(node.x,node.y).setDepth(89990)),ring=this.add.circle(0,0,28,0x241c38,.12).setStrokeStyle(2,node.beacon?0xffda89:0xc6a2ed,.9),anim=this.bpAnim?.(node.beacon?'bpx_taro_beacon_idle':'bpx_taro_sentry_deploy'),art=anim?this.add.sprite(0,node.beacon?-24:-14,node.beacon?'bpx_taro_beacon_idle':'bpx_taro_sentry_deploy',0).setDisplaySize(node.beacon?80:58,node.beacon?80:58):this.textures.exists('fx_taro_sentry')?this.add.image(0,-14,'fx_taro_sentry').setDisplaySize(58,58):this.add.circle(0,-14,16,0xa98cf0,.9),bar=this.add.rectangle(-22,29,44,3,node.beacon?0xffda89:0xbba0ed).setOrigin(0,.5);c.add([ring,art,bar]);c._bar=bar;if(anim){c._art=art;art.play(node.beacon?'bpx_taro_beacon_idle':'bpx_taro_sentry_deploy');if(!node.beacon&&this.bpAnim('bpx_taro_sentry_idle'))art.chain('bpx_taro_sentry_idle');}c._taroDuration=node.life;this.taroTrackVisual(c,0);return c;}
-  taroProjectileVisual(p){if(!this._taro?.enabled||this.state!=='play'||!this.add)return null;/* v7.8.76 เจ้าของ: Spark มีดาเมจแต่มองไม่เห็น — เดิมภาพลูกกระสุนใช้โควตาเดียวกับเอฟเฟกต์ตอนโดน (20 ชิ้น) · ตอนนี้ลูกกระสุนมีภาพเสมอ (จำนวนลูกถูกคุมด้วยเพดานอยู่แล้ว) */{const sp=p.kind==='spark'||p.kind==='sparkChild';if(sp&&this.bpAnim?.('bpx_taro_spark')){const s=this.taroArt('bpx_taro_spark',p.x,p.y,46*(TARO_SPARK_SCALE[p.gen||0]||.65),{rot:p.angle});if(s)return s;}
-      if(!sp&&this.bpAnim?.('bpx_taro_ball_core')){const gold=p.kind==='beacon',s=this.taroArt(gold?'bpx_taro_ball_gold':'bpx_taro_ball_core',p.x,p.y,gold?30:26);if(s){const fl=this.bpAnim('bpx_taro_ball_field')?this.taroArt('bpx_taro_ball_field',p.x,p.y,Math.min(80,Math.max(34,p.radius||40)),{alpha:.3,depth:90380,tint:gold?0xffe7a8:null}):null;if(fl)s._taroAttached=[fl];return s;}}}const g=this.camWorld(this.add.graphics().setDepth(90400));if(p.kind==='spark'||p.kind==='sparkChild'){g.setScale(TARO_SPARK_SCALE[p.gen||0]||.65);g.lineStyle(4,0x34234d,.9);g.strokePoints([{x:-14,y:3},{x:-5,y:-3},{x:0,y:0},{x:6,y:-2}]);g.lineStyle(2,0xc6e9ff,1);g.strokePoints([{x:-14,y:3},{x:-5,y:-3},{x:0,y:0},{x:6,y:-2}]);g.fillStyle(0xf4edff,1);g.fillCircle(0,0,2);}else{const R=Math.min(40,Math.max(15,p.radius||15)),col=p.kind==='beacon'?0xffda89:0xa9e8ee;g.fillStyle(col,.05);g.fillCircle(0,0,R);g.lineStyle(1,col,.22);g.strokeCircle(0,0,R);g.fillStyle(col,.35);g.fillCircle(0,0,17);g.lineStyle(4,0x34234d,.85);g.strokeCircle(0,0,11);g.lineStyle(2.5,col,1);g.strokeCircle(0,0,11);g.fillStyle(0xffffff,.95);g.fillCircle(0,0,6);}if(p.kind!=='spark'&&p.kind!=='sparkChild')g.setScale(.7);/* Compact fallback art; gameplay zap radius stays unchanged. */this.taroTrackVisual(g,0);g.setPosition(p.x,p.y).setRotation(p.angle);return g;}
+  taroProjectileVisual(p){if(!this._taro?.enabled||this.state!=='play'||!this.add)return null;/* v7.8.76 เจ้าของ: Spark มีดาเมจแต่มองไม่เห็น — เดิมภาพลูกกระสุนใช้โควตาเดียวกับเอฟเฟกต์ตอนโดน (20 ชิ้น) · ตอนนี้ลูกกระสุนมีภาพเสมอ (จำนวนลูกถูกคุมด้วยเพดานอยู่แล้ว) */{const sp=p.kind==='spark'||p.kind==='sparkChild';if(sp&&this.bpAnim?.('bpx_taro_spark')){const s=this.taroArt('bpx_taro_spark',p.x,p.y,60*(TARO_SPARK_SCALE[p.gen||0]||.65),{rot:p.angle});if(s)return s;}
+      if(!sp&&this.bpAnim?.('bpx_taro_ball_core')){const gold=p.kind==='beacon',s=this.taroArt(gold?'bpx_taro_ball_gold':'bpx_taro_ball_core',p.x,p.y,gold?39:34);if(s){const fl=this.bpAnim('bpx_taro_ball_field')?this.taroArt('bpx_taro_ball_field',p.x,p.y,Math.min(80,Math.max(34,p.radius||40)),{alpha:.3,depth:90380,tint:gold?0xffe7a8:null}):null;if(fl)s._taroAttached=[fl];return s;}}}const g=this.camWorld(this.add.graphics().setDepth(90400));if(p.kind==='spark'||p.kind==='sparkChild'){g.setScale(TARO_SPARK_SCALE[p.gen||0]||.65);g.lineStyle(4,0x34234d,.9);g.strokePoints([{x:-14,y:3},{x:-5,y:-3},{x:0,y:0},{x:6,y:-2}]);g.lineStyle(2,0xc6e9ff,1);g.strokePoints([{x:-14,y:3},{x:-5,y:-3},{x:0,y:0},{x:6,y:-2}]);g.fillStyle(0xf4edff,1);g.fillCircle(0,0,2);}else{const R=Math.min(40,Math.max(15,p.radius||15)),col=p.kind==='beacon'?0xffda89:0xa9e8ee;g.fillStyle(col,.05);g.fillCircle(0,0,R);g.lineStyle(1,col,.22);g.strokeCircle(0,0,R);g.fillStyle(col,.35);g.fillCircle(0,0,17);g.lineStyle(4,0x34234d,.85);g.strokeCircle(0,0,11);g.lineStyle(2.5,col,1);g.strokeCircle(0,0,11);g.fillStyle(0xffffff,.95);g.fillCircle(0,0,6);}if(p.kind!=='spark'&&p.kind!=='sparkChild')g.setScale(.7);/* Compact fallback art; gameplay zap radius stays unchanged. */this.taroTrackVisual(g,0);g.setPosition(p.x,p.y).setRotation(p.angle);return g;}
   taroSpawnProjectile(options){const t=this._taro;if(!t?.enabled||this.state!=='play')return null;t.projectiles=t.projectiles||[];const spark=options.kind==='spark'||options.kind==='sparkChild',cap=spark?(options.storm?72:80):TARO_ORB_CAP,pool=t.projectiles.filter(p=>p.left>0&&(p.kind==='spark'||p.kind==='sparkChild')===spark&&(!spark||!!p.storm===!!options.storm));
     /* v7.8.72 เจ้าของ: บางจังหวะ Spark ปกติไม่ออก — เดิมเพดาน 36 นับรวมลูกแตกตัว (1 ลูก→4) และลูกจาก Unique ด้วย · ตอนนี้แยกนับ ลูก Unique ไม่กินโควตา · เต็มแล้วการยิงใหม่ (gen 0) ไล่ลูกเก่าที่ใกล้หมดอายุออกแทน */
     if(pool.length>=cap){if(spark&&!options.storm&&!(options.gen>0)){pool.sort((a,b)=>a.left-b.left);const n=Math.min(pool.length,pool.length-cap+1);for(let i=0;i<n;i++){pool[i].left=0;this.taroRemoveFx(pool[i].fx);pool[i].fx=null;}}else return null;}
@@ -26656,9 +26669,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     {const SR=this.titanSlamRadius(r);let pv=this._ragePv;if(pv&&!pv.active)pv=this._ragePv=null;if(!pv&&this.bpAnim?.('bpx_cocoa_rage_preview')){pv=this._ragePv=this.heroFx('bpx_cocoa_rage_preview',p.x,p.y,256,{must:true,depth:4});}   // v7.8.45 C3 art วงพรีวิว
       if(pv){pv.setPosition(p.x,p.y+(p.displayHeight||56)*.38).setScale((70+r*18)/.9/256,(70+r*18)*.55/.9/256).setAlpha(.55+lv*.12+.1*Math.sin(t*5));if(lv>=3)pv.setTint(0xff8a7a);else if(lv>=2)pv.setTint(0xffb08a);else pv.clearTint();}
       else{G.fillStyle(col,.06+lv*.03).fillCircle(p.x,p.y,SR);G.lineStyle(3,col,.5+.35*Math.abs(Math.sin(t*5))).strokeCircle(p.x,p.y,SR);G.lineStyle(1.5,0xffffff,.35).strokeCircle(p.x,p.y,SR*.48);}
-      const tg=this._rageTg||(this._rageTg=[]);let ti=0;   // v7.6.9 วงระยะทุบจริง (วงใน = โซนแรงพิเศษ)
+      const tg=this._rageTg||(this._rageTg=[]);let ti=0;const near5=[];this.enemies.children.iterate(e=>{if(e?.active){const d=this.dist(e.x,e.y,p.x,p.y);if(d<=SR)near5.push([d,e]);}});near5.sort((a,b)=>a[0]-b[0]);const mark5=new Set(near5.slice(0,5).map(q=>q[1])),signs=!!this.bpAnim?.('bpx_cocoa_rage_target');   /* v8.3.197 เจ้าของ: ป้ายเฉพาะ 5 ตัวใกล้สุด (เดิม 12) */   // v7.6.9 วงระยะทุบจริง (วงใน = โซนแรงพิเศษ)
       let n=0;this.enemies.children.iterate(e=>{if(n>=40||!e||!e.active||this.dist(e.x,e.y,p.x,p.y)>SR)return;n++;const er=Math.max(12,(e.body?.halfWidth||14)+4);
-        if(ti<12){let s=tg[ti];if(s&&!s.active)s=tg[ti]=null;if(!s&&this.bpAnim?.('bpx_cocoa_rage_target'))s=tg[ti]=this.heroFx('bpx_cocoa_rage_target',e.x,e.y,56,{must:true});if(s){ti++;const k=e.isBoss||e.isMini?1.6:1;s.setVisible(true).setPosition(e.x,e.y-er-24*k).setDepth(e.y+40).setScale(56*k/128);return;}}   // v7.8.45 C4 ป้ายกำปั้นเหนือหัว (สูงสุด 12)
+        if(signs&&!mark5.has(e))return;if(ti<5){let s=tg[ti];if(s&&!s.active)s=tg[ti]=null;if(!s&&this.bpAnim?.('bpx_cocoa_rage_target'))s=tg[ti]=this.heroFx('bpx_cocoa_rage_target',e.x,e.y,56,{must:true});if(s){ti++;const k=e.isBoss||e.isMini?1.6:1;s.setVisible(true).setPosition(e.x,e.y-er-24*k).setDepth(e.y+40).setScale(56*k/128);return;}}   // v7.8.45 C4 ป้ายกำปั้นเหนือหัว (สูงสุด 12)
         G.lineStyle(2,e.isBoss||e.isMini?0xffe08a:col,.85).strokeCircle(e.x,e.y,er);});
       for(let i=ti;i<tg.length;i++)tg[i]?.active&&tg[i].setVisible(false);}
     {const bw=60,bh=8,bx=p.x-bw/2,by=p.y-66;G.fillStyle(0x1a0d06,.85).fillRoundedRect(bx-2,by-2,bw+4,bh+4,3);const MX=this.titanMaxLv();G.fillStyle(col,1).fillRect(bx,by,bw*(r/MX),bh);
@@ -26787,7 +26800,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       for(const [sx,sy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const pts=[{x:cx+sx*R,y:cy+sy*R}]; for(let i=0;i<=12;i++){ const a=i/12*Math.PI/2; pts.push({x:cx+sx*Math.cos(a)*R,y:cy+sy*Math.sin(a)*R}); } g.fillPoints(pts,true); }   /* v8.3.197 มุมสี่เหลี่ยมรอบวงเล็งมืดเท่ากัน (เดิมเห็นขอบกล่องสว่าง) */
       for(let i=0;i<10;i++){ g.lineStyle(R*.07,0x000000,.5*(1-i/10)).strokeCircle(cx,cy,R-i*R*.035); }
       g.lineStyle(1.5,0xff9ec4,.7); g.lineBetween(cx-R*.9,cy,cx-14,cy); g.lineBetween(cx+14,cy,cx+R*.9,cy); g.lineBetween(cx,cy-R*.9,cx,cy-14); g.lineBetween(cx,cy+14,cx,cy+R*.9); g.strokeCircle(cx,cy,6); }); }
-  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.65*(1-k)).fillRect(0,0,w,h); }); }
+  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.25*(1-k)).fillRect(0,0,w,h); }); }
   // 🍓 Rebound: รอยกระแทกชมพูที่ขอบจอ
   fxReboundScreen(){ const hits=[...Array(5)].map((_,i)=>{ const s=i%4; return {s,u:.15+Math.random()*.7,d:i*.12}; });
     this.screenFx(1.1,(g,w,h,k,el)=>{ for(const p of hits){ const t=(el-p.d)/.6; if(t<0||t>1)continue; const x=p.s===0?0:p.s===1?w:p.u*w,y=p.s===2?0:p.s===3?h:p.u*h;
@@ -27802,7 +27815,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         this.enemies.children.iterate(e=>{if(!sesRuneEnemyValid(e)||q.hit.get(e)===e._sesSpawnId&&q.hit.has(e)||sesRuneSegmentDistance(e.x,e.y,ox,oy,q.x,q.y)>32*q.area+(e.body?.halfWidth||0))return;q.hit.set(e,e._sesSpawnId);this.sesRuneDamage(e,(120+q.ul*25)*q.dm,q.key,q.orbDamage);this.sesRuneBurst(s,12,e.x,e.y,150,.3);if(q.tw&&s===this._sesRune)this.sesRuneArea(e.x,e.y,80*q.area,40*q.dm,q.key,q.orbDamage);this.sesRuneSound('impact',.45);if(e.isBoss||e.isMini)this.screenShake?.(100,.003);});
         if(!q.g.active)return;q.images[0]?.setPosition(q.x,q.y).setRotation(q.angle).setDisplaySize(210,90);
       }else if(q.key==='pmb'){
-        const radius=Math.min(1,q.t/.65)*330*q.area;q.g.clear();for(let j=0;j<3;j++)q.g.lineStyle(5-j,SES_RUNE_TYPES[j][2],.8).strokeCircle(q.x,q.y,Math.max(1,radius-j*13));q.images[0]?.setPosition(q.x,q.y).setDisplaySize(Math.max(30,radius*2),Math.max(30,radius*2)).setAlpha(Math.max(.15,1-q.t/.85));this.sesRuneWave(q,radius,(100+q.ul*15),true);
+        const radius=Math.min(1,q.t/.65)*330*q.area;q.g.clear();for(let j=0;j<3;j++)q.g.lineStyle(5-j,SES_RUNE_TYPES[j][2],.52).strokeCircle(q.x,q.y,Math.max(1,radius-j*13));q.images[0]?.setPosition(q.x,q.y).setDisplaySize(Math.max(30,radius*2),Math.max(30,radius*2)).setAlpha(.65*Math.max(.15,1-q.t/.85))/* v8.3.197 จางลง 35% ไม่บังตัว */;this.sesRuneWave(q,radius,(100+q.ul*15),true);
       }else{
         if(q.key==='mmb'){const f=Math.min(1,q.t/.45);if(f<1||!q.tw){q.x=q.sx+(q.ex-q.sx)*f;q.y=q.sy+(q.ey-q.sy)*f;}else{const t=this.sesRuneTarget(q.x,q.y,320);if(t){const dx=t.x-q.x,dy=t.y-q.y,d=Math.hypot(dx,dy)||1,mv=Math.min(d,110*step);q.x+=dx/d*mv;q.y+=dy/d*mv;}}this.enemies.children.iterate(e=>{const d=Math.hypot(e.x-q.x,e.y-q.y);if(d<145*q.area&&d>25)this.sesRunePushEnemy(e,q.x,q.y,-130,.12);});}
         if(q.key==='mbb'){q.x=p.x;q.y=p.y;}
@@ -30638,9 +30651,15 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   }
   /* v8.1.118 เจ้าของ: มอนกลืนไปกับฉาก → เงานุ่มใต้เท้าทุกตัว · ใช้รูปเดียว (canvas ไล่สี) เป็น image pool ไม่ใช่ ellipse ใน Graphics (เคยเป็นแท่งดำบน Android WebView) · ภาพเดียวกัน depth เดียวกัน = batch เดียว */
   /* v8.1.120 เจ้าของ: แสงนุ่มรอบตัวผู้เล่น (พื้นรอบตัวสว่างกว่าขอบจอ) · รูป canvas ไล่สีครั้งเดียว · ADD จาง ๆ ใต้ทุกตัว */
+  /* v8.3.197 เจ้าของ: กระสุนฮีโร่ดูน้อยไป → ภาพใหญ่ขึ้น 30% + หางแสงสั้นสีประจำตัว (สูงสุด 24 เส้น · วาดรวมใน Graphics เดียว) · วงชน/ดาเมจ/ระยะเท่าเดิม · VFX ต่ำสุด = ไม่มีหาง */
+  drawShotTrails(){ const col=SHOT_TRAIL[this.character]; if(!col||!this.bullets||!this.add?.graphics)return; const live=this.state==='play'; if(!live)return;
+    const on=(typeof Save==='undefined'?1:Save.data?.settings?.vfx??1)!==0&&!(typeof PERF!=='undefined'&&PERF.lvl>=2); let G=this._trailG; if(!G||!G.active){ if(!on)G=null; else { G=this._trailG=this.camWorld(this.add.graphics()); G.setDepth?.(89990); } } G?.clear?.(); let n=0;
+    const tail=(x,y,vx,vy,w)=>{ if(!G||!on||n>=SHOT_TRAIL_MAX)return; const v=Math.hypot(vx,vy); if(v<60)return; n++; const ux=vx/v,uy=vy/v,L=Math.min(58,18+v*.045); G.lineStyle(w,col,.22).lineBetween(x-ux*L,y-uy*L,x-ux*4,y-uy*4); G.lineStyle(w*.45,0xffffff,.5).lineBetween(x-ux*L*.55,y-uy*L*.55,x-ux*4,y-uy*4); };
+    this.bullets.children.iterate(b=>{ if(!b||!b.active)return; const f=b._chargeFx; if(!f?.active)return; if(!f._big197){ f._big197=1; f.setScale(f.scaleX*SHOT_UP,f.scaleY*SHOT_UP); } const v=b.body?.velocity; if(v)tail(b.x,b.y,v.x,v.y,9); });
+    if(this.character==='taro')for(const p of this._taro?.projectiles||[])if(p.left>0&&p.fx)tail(p.x,p.y,Math.cos(p.angle)*(p.speed||0),Math.sin(p.angle)*(p.speed||0),8); }
   drawPlayerLight(){ const p=this.player; if(!p||!this.add||typeof document==='undefined')return; const K='mm_player_light'; let L=this._pLight;
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(255,244,222,0.9)'); g.addColorStop(.45,'rgba(255,236,206,0.45)'); g.addColorStop(1,'rgba(255,230,200,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); this.textures.addCanvas(K,c); }
-    if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.12:.17); }
+    if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.17:.24); }
   drawFoeShadows(){ if(!this.enemies||!this.add||typeof document==='undefined')return; const K='mm_soft_shadow';
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.8)'); g.addColorStop(.55,'rgba(10,5,16,0.5)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
     const P=this._foeSh||(this._foeSh=[]),dark=this._chapter25D?1.25:1; let n=0;
@@ -30654,7 +30673,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       /* v8.1.120 เจ้าของ: มอนที่ยืนบังตัวเรา (อยู่หน้าและทับตัว) จางลงครึ่งหนึ่ง เห็นตัวเราชัด */ const occ=!pantry&&!!pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<(e.displayWidth||40)*.42&&e.y-pl.y<(e.displayHeight||40)*.7; if(occ&&!e._occ&&e.alpha>=.95){ e._occ=true; e._occA=1; e.setAlpha(.5); } else if(!occ&&e._occ){ e._occ=false; if(e.alpha<=.55)e.setAlpha(1); }   /* v8.1.155 เจ้าของ 🐞 มอนตัวจางค้าง: เดิมจำค่า alpha ตอนกำลังเฟดเข้า (spawnRise 0→1) แล้วคืนค่านั้น = จางถาวร → จางเฉพาะตัวที่ทึบเต็ม · คืนเป็น 1 เสมอ */
       const ea=pantry?1:ov?(ov.alpha??1):e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
       const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.8)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.44).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
-    this.drawPlayerLight?.();
+    this.drawPlayerLight?.(); this.drawShotTrails?.();
     for(let i=n;i<P.length;i++)if(P[i]&&P[i].visible)P[i].setVisible(false); }
 
   // ปรับสเกล+ขอบชนของตัวละครให้เท่ากราฟิกเดิม (60px) ไม่ว่ารูปจริงจะกี่พิกเซล

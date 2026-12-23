@@ -889,9 +889,15 @@
   }
   /* v8.1.118 เจ้าของ: มอนกลืนไปกับฉาก → เงานุ่มใต้เท้าทุกตัว · ใช้รูปเดียว (canvas ไล่สี) เป็น image pool ไม่ใช่ ellipse ใน Graphics (เคยเป็นแท่งดำบน Android WebView) · ภาพเดียวกัน depth เดียวกัน = batch เดียว */
   /* v8.1.120 เจ้าของ: แสงนุ่มรอบตัวผู้เล่น (พื้นรอบตัวสว่างกว่าขอบจอ) · รูป canvas ไล่สีครั้งเดียว · ADD จาง ๆ ใต้ทุกตัว */
+  /* v8.3.197 เจ้าของ: กระสุนฮีโร่ดูน้อยไป → ภาพใหญ่ขึ้น 30% + หางแสงสั้นสีประจำตัว (สูงสุด 24 เส้น · วาดรวมใน Graphics เดียว) · วงชน/ดาเมจ/ระยะเท่าเดิม · VFX ต่ำสุด = ไม่มีหาง */
+  drawShotTrails(){ const col=SHOT_TRAIL[this.character]; if(!col||!this.bullets||!this.add?.graphics)return; const live=this.state==='play'; if(!live)return;
+    const on=(typeof Save==='undefined'?1:Save.data?.settings?.vfx??1)!==0&&!(typeof PERF!=='undefined'&&PERF.lvl>=2); let G=this._trailG; if(!G||!G.active){ if(!on)G=null; else { G=this._trailG=this.camWorld(this.add.graphics()); G.setDepth?.(89990); } } G?.clear?.(); let n=0;
+    const tail=(x,y,vx,vy,w)=>{ if(!G||!on||n>=SHOT_TRAIL_MAX)return; const v=Math.hypot(vx,vy); if(v<60)return; n++; const ux=vx/v,uy=vy/v,L=Math.min(58,18+v*.045); G.lineStyle(w,col,.22).lineBetween(x-ux*L,y-uy*L,x-ux*4,y-uy*4); G.lineStyle(w*.45,0xffffff,.5).lineBetween(x-ux*L*.55,y-uy*L*.55,x-ux*4,y-uy*4); };
+    this.bullets.children.iterate(b=>{ if(!b||!b.active)return; const f=b._chargeFx; if(!f?.active)return; if(!f._big197){ f._big197=1; f.setScale(f.scaleX*SHOT_UP,f.scaleY*SHOT_UP); } const v=b.body?.velocity; if(v)tail(b.x,b.y,v.x,v.y,9); });
+    if(this.character==='taro')for(const p of this._taro?.projectiles||[])if(p.left>0&&p.fx)tail(p.x,p.y,Math.cos(p.angle)*(p.speed||0),Math.sin(p.angle)*(p.speed||0),8); }
   drawPlayerLight(){ const p=this.player; if(!p||!this.add||typeof document==='undefined')return; const K='mm_player_light'; let L=this._pLight;
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(255,244,222,0.9)'); g.addColorStop(.45,'rgba(255,236,206,0.45)'); g.addColorStop(1,'rgba(255,230,200,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); this.textures.addCanvas(K,c); }
-    if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.12:.17); }
+    if(!L||!L.active){ L=this._pLight=this.camWorld(this.add.image(p.x,p.y,K)); L.setDepth?.(-99500); L.setBlendMode?.(typeof Phaser!=='undefined'?Phaser.BlendModes.ADD:1); L.setDisplaySize?.(620,460); } const on=this.state==='play'&&p.visible!==false; L.setVisible(on); if(on)L.setPosition(p.x,p.y+18).setAlpha(this._chapter25D?.17:.24); }
   drawFoeShadows(){ if(!this.enemies||!this.add||typeof document==='undefined')return; const K='mm_soft_shadow';
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.8)'); g.addColorStop(.55,'rgba(10,5,16,0.5)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
     const P=this._foeSh||(this._foeSh=[]),dark=this._chapter25D?1.25:1; let n=0;
@@ -905,7 +911,7 @@
       /* v8.1.120 เจ้าของ: มอนที่ยืนบังตัวเรา (อยู่หน้าและทับตัว) จางลงครึ่งหนึ่ง เห็นตัวเราชัด */ const occ=!pantry&&!!pl&&e.depth>pl.depth&&Math.abs(e.x-pl.x)<(e.displayWidth||40)*.42&&e.y-pl.y<(e.displayHeight||40)*.7; if(occ&&!e._occ&&e.alpha>=.95){ e._occ=true; e._occA=1; e.setAlpha(.5); } else if(!occ&&e._occ){ e._occ=false; if(e.alpha<=.55)e.setAlpha(1); }   /* v8.1.155 เจ้าของ 🐞 มอนตัวจางค้าง: เดิมจำค่า alpha ตอนกำลังเฟดเข้า (spawnRise 0→1) แล้วคืนค่านั้น = จางถาวร → จางเฉพาะตัวที่ทึบเต็ม · คืนเป็น 1 เสมอ */
       const ea=pantry?1:ov?(ov.alpha??1):e._occ?(e._occA??1):e.alpha; if(ea<.05)return; let sh=P[n]; if(!sh||!sh.active){ sh=P[n]=this.camWorld(this.add.image(0,0,K).setDepth(-99000)); } n++;
       const w=Math.max(26,Math.min(260,(pose.displayWidth||40)*.8)); sh.setPosition(e.x,e.y+(pose.displayHeight||40)*.44).setDisplaySize(w,w*.34).setAlpha(Math.min(1,ea*dark)).setVisible(true); });
-    this.drawPlayerLight?.();
+    this.drawPlayerLight?.(); this.drawShotTrails?.();
     for(let i=n;i<P.length;i++)if(P[i]&&P[i].visible)P[i].setVisible(false); }
 
   // ปรับสเกล+ขอบชนของตัวละครให้เท่ากราฟิกเดิม (60px) ไม่ว่ารูปจริงจะกี่พิกเซล
