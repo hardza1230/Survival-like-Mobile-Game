@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.186',date:'2026-12-23',title:'Settings in groups',items:['Settings are grouped: Sound, Gameplay, Account','Bigger rows, easier to tap']},
   {v:'8.3.185',date:'2026-12-23',title:'Fewer red dots',items:['Red dots only for things to claim or upgrade','Updates page keeps the last 20 versions','Clearer text in Lobby, Awards, Merge and Event']},
   {v:'8.3.184',date:'2026-12-23',title:'One look for every page',items:['One font in menus and battle','Small text is bigger','Heroes and Equipment share the same page header','Full descriptions on level-up cards']},
   {v:'8.3.183',date:'2026-12-23',title:'Cleaner menus',items:['Codex tabs no longer overlap','Long story and news titles fit','Clearer text in Heroes, Rank Rewards, Inbox and Settings']},

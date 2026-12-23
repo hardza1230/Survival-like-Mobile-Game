@@ -1483,12 +1483,12 @@
       {k:'voices',e:'💬',n:'Character Voices',sub:'Spoken dialogue and character sounds',value:()=>st.voices!==false?'On':'Off',toggle:()=>{st.voices=st.voices===false;if(!st.voices)this.voiceStop?.();}},
       {k:'notify',e:'⏰',n:'Reminders',sub:'Garden, quests and Ruby notes',value:()=>!Save.data.notifyOk?'Allow':(st.notify===false?'Off':'On'),toggle:()=>{ if(typeof Notify==='undefined')return; if(!Notify.P()){this.menuToast('Reminders work in the Android app','#ffd9b0');return;} if(!Save.data.notifyOk){ Notify.ask().then(ok=>{ if(!ok)this.menuToast('Allow notifications for Mochi Mayhem in your phone settings','#ffd9b0'); if(this.menuScreen==='settings')this.buildMenuScreen(); }); return; } st.notify=st.notify===false; Save.data.settings=st; if(st.notify===false)Notify.cancel(); else Notify.schedule(); }},   /* v8.3.85 */
       {k:'shake',e:'📳',n:'Screen Shake',sub:'Camera shake strength',value:()=>['Off','Light','Normal'][st.shake||0],toggle:()=>{st.shake=((st.shake||0)+1)%3;}},
-      {k:'flash',e:'✨',n:'Screen Flash',sub:'Flashes on big moves & phase changes',value:()=>st.flash?'On':'Off',toggle:()=>{st.flash=!st.flash;}},
+      {k:'flash',e:'✨',n:'Screen Flash',sub:'Flashes on big moves',value:()=>st.flash?'On':'Off',toggle:()=>{st.flash=!st.flash;}},
       {k:'damageNumbers',e:'💥',n:'Damage Numbers',sub:'Show damage and criticals',value:()=>st.damageNumbers?'On':'Off',toggle:()=>{st.damageNumbers=!st.damageNumbers;}},
       {k:'ctrlSize',e:'🎮',n:'Button Size',sub:'Dash & Unique button size',value:()=>['Normal','Large','Extra Large'][st.ctrlSize||0],toggle:()=>{st.ctrlSize=((st.ctrlSize||0)+1)%3;}},
       {k:'ctrlLeft',e:'✋',n:'Button Side',sub:'Left-handed? Move buttons left',value:()=>st.ctrlLeft?'Left':'Right',toggle:()=>{st.ctrlLeft=!st.ctrlLeft;}},
       {k:'vfx',e:'🎆',n:'VFX Quality',sub:'Particle count and boss effects',value:()=>['Low','Mid','High'][st.vfx||0],toggle:()=>{st.vfx=((st.vfx||0)+1)%3;}},
-      {k:'quality',e:'⚡',n:'Performance',sub:'Resolution changes after a restart',value:()=>(_lowMemFlag?'Low-memory · ':'')+['Auto','Low','High'][st.quality||0],toggle:()=>{st.quality=((st.quality||0)+1)%3;clearLowMem();this.menuToast&&this.menuToast('Resolution changes apply next launch');}},
+      {k:'quality',e:'⚡',n:'Performance',sub:'Applies after a restart',value:()=>(_lowMemFlag?'Low-memory · ':'')+['Auto','Low','High'][st.quality||0],toggle:()=>{st.quality=((st.quality||0)+1)%3;clearLowMem();this.menuToast&&this.menuToast('Resolution changes apply next launch');}},
       {k:'fps',e:'🔋',n:'Frame Rate',sub:'30 FPS saves battery',value:()=>st.fps===30?'30 FPS':'60 FPS',toggle:()=>{st.fps=st.fps===30?60:30;FPS_CAP_SET=st.fps;}},
       {k:'share',e:'📡',n:'Share Play Stats',sub:'Anonymous stage results only',value:()=>Tele.status(),toggle:()=>{st.share=!st.share;Save.data.settings=st;if(st.share)setTimeout(()=>Tele.flush(),50);}},
             ...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON&&!(typeof GM!=='undefined'&&GM.on()))?[]:[{k:'mx',e:'📈',n:'Combat Meter',sub:'Live DPS / boss / FPS numbers in battle · full report in Play Stats',value:()=>st.mx?'On':'Off',toggle:()=>{st.mx=!st.mx;}}]),   /* v8.2.54 ECRS2 E4: เครื่องมือพัฒนา → เห็นเฉพาะ GM */
@@ -1496,28 +1496,30 @@
       ...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON&&!(typeof GM!=='undefined'&&GM.on()))?[]:[{k:'stats',e:'📊',n:'Play Stats',sub:'Your runs on this device: wins, deaths, cards',value:()=>'Open',toggle:()=>{},open:true}]),
     ];
     if(typeof GM!=='undefined'&&GM.on())rows.push({k:'gm',e:'🛠',n:'GM Tools'+(GM.testing()?' · TEST PROFILE':''),sub:'Testing only · resources, unlocks, save tools',value:()=>'Open',toggle:()=>{},gm:true});
-    const nRows=rows.length+1;   // +1 = แถวบัญชี Cloud
-    const top=portrait?92:66,gap=portrait?10:8,rowH=Math.min(portrait?68:54,(h-top-52-gap*(nRows-1))/nRows),rw=Math.min(w-30,520),rx=(w-rw)/2;
-    rows.forEach((r,i)=>{const y=top+i*(rowH+gap);this._rowBtn(y,rowH,r.e,r.n,r.sub,r.value(),'#ffe08a',()=>{if(r.gm){Sfx.select();this.menuScreen='gm';this.buildMenuScreen();return;}if(r.open){Sfx.select();this._heroesTab='roster';this.menuScreen='playstats';this.buildMenuScreen();return;}r.toggle();Save.data.settings=st;Save.save();Sfx.select();this.layoutControls();this.buildSettings();},rx,rw);});
-    if(typeof GM!=='undefined'&&GM_ENABLED&&!GM.on()){ this._zone(w-40,h-40,40,40,()=>{ const now=Date.now(); this._gmTaps=(now-(this._gmTapAt||0)<1500)?(this._gmTaps||0)+1:1; this._gmTapAt=now; if(this._gmTaps>=7){ this._gmTaps=0; let c=null; try{ c=window.prompt('Code'); }catch(e){} if(c!=null){ if(GM.unlock(c)){ Sfx.clear?.(); this.showBanner?.('🛠 GM Tools on','Open GM Tools in Settings',1500); } else Sfx.error?.(); this.buildSettings(); } } }); const z=this.tapZones[this.tapZones.length-1]; z.noBounce=true; z.quiet=true; }
-    // ☁️ บัญชี Cloud Save + เข้าสู่ระบบด้วย Google
-    const accY=top+rows.length*(rowH+gap);
-    const isG=(typeof Cloud!=='undefined'&&Cloud.isGoogle&&Cloud.isGoogle());
-    const label=(typeof Cloud!=='undefined'&&Cloud.accountLabel)?Cloud.accountLabel():'Not connected';
-    this._rowBtn(accY,rowH,isG?'✅':'☁️','Cloud Save Account',isG?('Google: '+label):'Protects your save with Google',isG?'Sign out':'Sign in with Google',isG?'#e0788a':'#8bd3a0',()=>this.doGoogleAuth(isG),rx,rw);
+    /* v8.3.186 เจ้าของ: จัดเป็น 3 กลุ่ม เสียง / การเล่น / บัญชี · แถวสูงขึ้น · เลื่อนหน้าได้ */
+    const isG=(typeof Cloud!=='undefined'&&Cloud.isGoogle&&Cloud.isGoogle()),label=(typeof Cloud!=='undefined'&&Cloud.accountLabel)?Cloud.accountLabel():'Not connected';
+    const cloud={k:'cloud',e:isG?'✅':'☁️',n:'Cloud Save Account',sub:isG?('Google: '+label):'Protects your save with Google',value:()=>isG?'Sign out':'Sign in with Google',col:isG?'#e0788a':'#8bd3a0',fn:()=>this.doGoogleAuth(isG)};
+    const SND=['sound','musicVol','sfxVol','voices'],PLAY=['ctrlSize','ctrlLeft','shake','flash','damageNumbers','vfx','quality','fps','mx'],pick=ks=>ks.map(k=>rows.find(q=>q.k===k)).filter(Boolean);
+    const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k))]]];
+    const rowH=52,gap=6,rw=Math.min(w-30,520),rx=(w-rw)/2; let y=portrait?92:66;
+    for(const [name,list] of groups){
+      this.menu.add(this.add.text(rx+6,y+10,name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffe08a',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0,.5)); y+=26;
+      for(const r of list){ this._rowBtn(y,rowH,r.e,r.n,r.sub,r.value(),r.col||'#ffe08a',r.fn||(()=>{if(r.gm){Sfx.select();this.menuScreen='gm';this.buildMenuScreen();return;}if(r.open){Sfx.select();this._heroesTab='roster';this.menuScreen='playstats';this.buildMenuScreen();return;}r.toggle();Save.data.settings=st;Save.save();Sfx.select();this.layoutControls();this.buildSettings();}),rx,rw); this.tapZones[this.tapZones.length-1].tag='set_'+r.k; y+=rowH+gap; }
+      y+=10; }
     // โหลดสถานะบัญชีจากคลาวด์ (async) แล้ว rebuild ให้แถวUpdates (เช่น หลังกลับจาก Google redirect โชว์อีเมล)
     if(typeof Cloud!=='undefined'&&Cloud.ensureClient&&!this._acctChecked){ this._acctChecked=true; Cloud.ensureClient().then(()=>{ if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); }); }
     // 🗑️ รีเซ็ตความคืบหน้า — ซ่อนลึกในหน้าSettings + ต้องยืนยัน 3 timesกันกดพลาด (เดิมอยู่หน้า Hub แรกเข้าถึงง่ายไป)
     const rc=this._resetTaps||0;
     const labels=['🗑️ Reset progress (tap to wipe)','⚠️ Tap 2 more times to confirm','⚠️ Tap 1 more time to confirm'];
-    const rt=this.add.text(w/2,h-30,labels[Math.min(rc,2)],{fontFamily:'sans-serif',fontSize:'11px',color:rc>0?'#ff8fb5':'#6f6578'}).setOrigin(0.5);this.menu.add(rt);
-    this._zone(w/2-140,h-44,280,30,()=>{
+    const rt=this.add.text(w/2,y+14,labels[Math.min(rc,2)],{fontFamily:'sans-serif',fontSize:'12px',color:rc>0?'#ff8fb5':'#cfc1d4',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5);this.menu.add(rt);
+    this._zone(w/2-120,y-1,240,30,()=>{
       this._resetTaps=(this._resetTaps||0)+1;
       if(this._resetTaps>=3){ this._resetTaps=0; Sfx.clear(); this.wipeAndRestart?.(true); return; }   // v7.9.73 เจ้าของ: รีเซ็ตแล้วโหลดเกมใหม่ (หน้าเปิดเกม → บทสอน)
       Sfx.select(); this.buildSettings();
       clearTimeout(this._resetTapTimer); this._resetTapTimer=setTimeout(()=>{ if(this._resetTaps){ this._resetTaps=0; if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); } },2600);
     });
-    const hint=this.add.text(w/2,h-14,'Tap a row to change it · saved automatically',{fontFamily:'sans-serif',fontSize:'11px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5);this.menu.add(hint);this.menu.setVisible(true);
+    if(typeof GM!=='undefined'&&GM_ENABLED&&!GM.on()){ this._zone(w-40,y+16,40,40,()=>{ const now=Date.now(); this._gmTaps=(now-(this._gmTapAt||0)<1500)?(this._gmTaps||0)+1:1; this._gmTapAt=now; if(this._gmTaps>=7){ this._gmTaps=0; let c=null; try{ c=window.prompt('Code'); }catch(e){} if(c!=null){ if(GM.unlock(c)){ Sfx.clear?.(); this.showBanner?.('🛠 GM Tools on','Open GM Tools in Settings',1500); } else Sfx.error?.(); this.buildSettings(); } } }); const z=this.tapZones[this.tapZones.length-1]; z.noBounce=true; z.quiet=true; }
+    const hint=this.add.text(w/2,y+42,'Tap a row to change it · saved automatically',{fontFamily:'sans-serif',fontSize:'11px',color:'#e2d6ee',stroke:'#1d0f16',strokeThickness:3}).setOrigin(0.5);this.menu.add(hint);this.menu.setVisible(true);
   }
   // v6.95 📊 หน้าสถิติการเล่น (ข้อมูลในเครื่องนี้เท่านั้น)
   buildPlayStats(){   // v7.4.2 ชื่อแยกจาก buildStats (แท็บ Stats หน้า Heroes) — เดิมชื่อซ้ำ ตัวหลังทับ → เปิด Heroes แล้วเด้งมาหน้านี้
