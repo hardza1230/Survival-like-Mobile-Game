@@ -211,6 +211,14 @@ const Save = {
   setGearAutoDismantle(mode){this.data.gearAutoDismantle=['off','common','rare'].includes(mode)?mode:'off';this.save();return this.data.gearAutoDismantle;},
   equipGearInstance(slot,uid){ const item=this.gearItem(uid); if(!item||item.slot!==slot)return false;
     this.data.equippedGear[slot]=item.uid; this.data.gear[slot]=item.baseId; item.isNew=false; this.save(); return true; },
+  /* v8.3.201 ช่องบันทึกชุด Gear: เก็บ uid ต่อช่อง · ชิ้นที่ถูกย่อย/รวมไปแล้ว = ข้าม */
+  gearSetSlots(){ return Math.min(GSET_MAX,GSET_FREE+Math.max(0,this.data.gsetBought|0)); },
+  gearSet(i){ const l=this.data.gearSets,s=Array.isArray(l)?l[i]:null; return s&&typeof s==='object'?s:null; },
+  gearSetSave(i){ if(!(i>=0&&i<this.gearSetSlots()))return false; const o={},eq=this.data.equippedGear||{}; for(const k in eq)if(this.gearItem(eq[k]))o[k]=eq[k]; if(!Object.keys(o).length)return false; if(!Array.isArray(this.data.gearSets))this.data.gearSets=[]; this.data.gearSets[i]=o; this.save(); return true; },
+  gearSetWorn(i){ const s=this.gearSet(i),eq=this.data.equippedGear||{}; if(!s)return false; const ks=Object.keys(s).filter(k=>this.gearItem(s[k])); return ks.length>0&&ks.every(k=>eq[k]===s[k]); },
+  gearSetWear(i){ const s=i<this.gearSetSlots()?this.gearSet(i):null; if(!s)return null; let on=0,gone=0; for(const k in s){ if(this.equipGearInstance(k,s[k]))on++; else gone++; } return {on,gone}; },
+  gearSetBuy(){ if(this.gearSetSlots()>=GSET_MAX||!this.spendLollipops(GSET_PRICE))return false; this.data.gsetBought=(this.data.gsetBought|0)+1; this.save(); return true; },
+  inGearSet(uid){ return Array.isArray(this.data.gearSets)&&this.data.gearSets.some(s=>s&&Object.values(s).includes(uid)); },
   removeGearInstance(uid){ const item=this.gearItem(uid); if(!item||item.locked||item.favorite||this.isGearEquipped(uid))return false;
     this.data.gearItems=this.data.gearItems.filter(x=>x.uid!==uid); this.save(); return true; },
   dismantleGearInbox(uid){const item=this.gearInboxItem(uid);if(!item||item.locked||item.forgeChoice||item.favorite||gradeRank(item.grade)>=3||item.grade==='start')return 0;const shards=gearDismantleValue(item);this.data.gearInbox=this.data.gearInbox.filter(x=>x&&x.uid!==uid);this.data.threads=(this.data.threads||0)+shards;this.save();(typeof DailyQ!=='undefined')&&DailyQ.tick('shards',shards);return shards;},
@@ -243,7 +251,7 @@ const Save = {
   // v7.8.84 เจ้าของ: รวม Sell+Dismantle เป็น Salvage ปุ่มเดียว — ได้ทั้ง 🔩 Shard และ 🍬 Sugar
   // v8.0.32 รวมของ: หลัก + 2 ชิ้นช่อง/ระดับเดียวกัน (ไม่ได้สวม/ล็อก) → ระดับ +1 · iLv/ตีบวก = สูงสุด · เลือกย้าย mod จากของที่ใช้รวมได้ 1 อันลงช่องว่าง
   mergeCanMain(item){const b=item&&GEAR_ALL.find(g=>g.id===item.baseId);return !!(b&&b.tier!=='start'&&!item.forgeChoice&&GRADE_NEXT[gearGrade(item)]&&(this.data.gearItems||[]).includes(item));},
-  mergeFodder(main){if(!this.mergeCanMain(main))return [];const g=gearGrade(main);return (this.data.gearItems||[]).filter(x=>x&&x!==main&&x.slot===main.slot&&gearGrade(x)===g&&!x.locked&&!x.favorite&&!x.forgeChoice&&!this.isGearEquipped(x.uid)&&GEAR_ALL.some(b=>b.id===x.baseId&&b.tier!=='start'&&!b.unique))
+  mergeFodder(main){if(!this.mergeCanMain(main))return [];const g=gearGrade(main);return (this.data.gearItems||[]).filter(x=>x&&x!==main&&x.slot===main.slot&&gearGrade(x)===g&&!x.locked&&!x.favorite&&!x.forgeChoice&&!this.isGearEquipped(x.uid)&&!this.inGearSet?.(x.uid)&&GEAR_ALL.some(b=>b.id===x.baseId&&b.tier!=='start'&&!b.unique))
     .sort((a,b)=>((a.itemLevel||1)-(b.itemLevel||1))||((a.enhanceLv||0)-(b.enhanceLv||0))||((a.affixes||[]).length-(b.affixes||[]).length));},
   mergeCarryOptions(main,fod){if(!main||(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE))return [];const res={baseId:main.baseId,slot:main.slot,grade:GRADE_NEXT[gearGrade(main)]||gearGrade(main),itemLevel:Math.max(main.itemLevel||1,...fod.map(f=>f.itemLevel||1)),affixes:main.affixes},cur=forgeLines(main),out=[];
     const free=forgeLines(res).map((_,i)=>i).find(i=>!cur[i]&&forgeLineOpen(res,i));if(free==null)return [];for(const f of fod){forgeLines(f).forEach(a=>{const d=a&&affixDef(a.id);if(d&&!d.bad&&(!d.slots||d.slots.includes(main.slot)))out.push({uid:f.uid,id:a.id,line:free,a});});}   // v8.0.87 ไม่แบ่งหมวด: ย้ายไปแถวว่างแรก

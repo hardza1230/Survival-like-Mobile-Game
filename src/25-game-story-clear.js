@@ -582,7 +582,7 @@
   summaryAdButton(box,r,label,fn){
     const cx=r.x+r.w/2,cy=r.y+r.h/2,w=r.w,h=r.h,c=this.add.container(cx,cy),g=this.add.graphics();
     g.fillStyle(0x0b4f27,1).fillRoundedRect(-w/2,-h/2+4,w,h,16);g.fillStyle(0x27c265,1).fillRoundedRect(-w/2,-h/2,w,h,16);g.fillStyle(0xffffff,.24).fillRoundedRect(-w/2+6,-h/2+4,w-12,h*.4,12);g.lineStyle(2.5,0xeaffd9,1).strokeRoundedRect(-w/2,-h/2,w,h,16);
-    const t=this.add.text(0,0,label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',stroke:'#0b4f27',strokeThickness:4}).setOrigin(.5);if(t.width>w-18)t.setScale((w-18)/t.width);
+    const t=this.add.text(0,0,this.adLabel?.(label)||label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',stroke:'#0b4f27',strokeThickness:4}).setOrigin(.5);if(t.width>w-18)t.setScale((w-18)/t.width);
     const shine=this.add.graphics();shine.fillStyle(0xffffff,.32).fillRoundedRect(-10,-h/2,20,h,4);shine.x=-w/2-30;c.add([g,shine,t]);box.push(c);
     if(this.hubMotionAllowed?.()!==false&&this.tweens){const tw=[this.tweens.add({targets:c,scale:{from:1,to:1.07},duration:620,yoyo:true,repeat:-1,ease:'Sine.inOut'}),
       this.tweens.add({targets:c,angle:{from:-3.5,to:3.5},duration:70,yoyo:true,repeat:5,repeatDelay:0,loop:-1,loopDelay:1900}),

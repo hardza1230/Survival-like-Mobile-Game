@@ -730,7 +730,7 @@
         const mk=(i,label,col,fn)=>{ const y=by+i*(bh+10),g=this.add.graphics();g.fillStyle(col,1);g.fillRoundedRect(w/2-bw/2,y,bw,bh,12);g.lineStyle(2,0xffffff,0.5);g.strokeRoundedRect(w/2-bw/2,y,bw,bh,12);const t=this.add.text(w/2,y+bh/2,label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',stroke:'#000',strokeThickness:3}).setOrigin(0.5);cont.add([g,t]);btns.push({x:w/2-bw/2,y,w:bw,h:bh,fn}); };
         mk(0,'✅ Keep '+p.name,0x3f9160,()=>{ this._rollBtns=[]; close(1); });
         if(!opt.noDouble)mk(1,'🎲 Double or Nothing',0xb8402f,()=>{ this._rollBtns=[]; close(0,()=>this.openDoubleOrNothing(p,done)); });
-        if(!opt.noReroll)mk(opt.noDouble?1:2,'📺 Reroll cards (Ad)',0x5a4fb8,()=>{ this._rollBtns=[]; this.showRewardedAd?this.showRewardedAd('Reroll the Boss Loot cards',()=>close(0,()=>opt.reroll())):close(0,()=>opt.reroll()); });
+        if(!opt.noReroll)mk(opt.noDouble?1:2,this.adLabel?.('📺 Reroll cards (Ad)')||'📺 Reroll cards (Ad)',0x5a4fb8,()=>{ this._rollBtns=[]; this.showRewardedAd?this.showRewardedAd('Reroll the Boss Loot cards',()=>close(0,()=>opt.reroll())):close(0,()=>opt.reroll()); });
         this._rollBtns=btns; }); }}));
   }
   // v5.18 กล่องมิมิค 12%: แตะแล้วกล่องกลายเป็นมอนกัด · ฆ่าได้ = กล่องระดับสูงขึ้น 1 ขั้น (ไม่เป็นมิมิคซ้ำ)

@@ -76,9 +76,9 @@
 | 115 | `115_GREED_OATH.md` | การ์ดโลภ + สัญญาต้องสาป (v8.3.161): ไอคอนการ์ด 7 · ไอคอน HUD · VFX รับการ์ดโลภ/ตราคำสาป/ออร่าคำสาป | 11 | กลาง | 🟢 ผูกแล้ว v8.3.168 · รอ QA มือถือ |
 | 116 | `116_SITUATION_MISSION_FOES.md` | มอนพิเศษประจำสถานการณ์ต่อสู้ (Commander · Juggernaut · Splitter+ตัวเล็ก · Mine Layer+ระเบิด · Shield Bearer) + ภารกิจรอง (Wisp Raider · Crack Crawler · Root Crawler ตัด 16 ธ.ค.) | 21 | กลาง | 🟢 ผูกแล้ว v8.3.168 · รอ QA มือถือ |
 | 117 | `117_SITUATION_CARDS.md` | ภาพหน้าการ์ดสถานการณ์ต่อสู้ใบละภาพ (แทนอีโมจิ): common 24 · rare 12 · epic/legend/mythic 10 · การ์ดพิเศษ 4 · 3 แผ่น ช่อง 256 | 3 (50 ช่อง) | 🟠 | 🟢 ผูกแล้ว v8.3.169 · รอ QA มือถือ |
-| 118 | `118_PLAYSTYLE_CARDS.md` | ไอคอนการ์ด Playstyle 6 ใบ (แทนอีโมจิ) + จานและระเบิดในสนาม | 8 | กลาง | 🟡 รออาร์ต (โค้ดพร้อม v8.3.198) |
-| 119 | `119_WARDROBE_SETS.md` | Wardrobe 3 คอลเลกชัน (Snow Cake · Ocean Soda · Luk Chup Garden) ปีก/สัตว์เลี้ยง/รอยเท้า/Dash/Pop + ไอคอนร้าน | 16 | กลาง | 🟡 รออาร์ต (ยังไม่มีโค้ด) |
-| 120 | `120_UNIQUE_ICONS.md` | ไอคอนปุ่ม Unique 10 · Unique Gear 12 · การ์ดศาลเจ้า Delve 3 (แทนอีโมจิ) · prompt: `120_PROMPT.txt` | 25 | สูง | 🟡 รออาร์ต (ยังไม่มีโค้ด) |
+| 118 | `118_PLAYSTYLE_CARDS.md` | ไอคอนการ์ด Playstyle 6 ใบ (แทนอีโมจิ) + จานและระเบิดในสนาม | 8 | กลาง | ✅ ผูกแล้ว v8.3.201 · รอ QA มือถือ |
+| 119 | `119_WARDROBE_SETS.md` | Wardrobe 3 คอลเลกชัน (Snow Cake · Ocean Soda · Luk Chup Garden) ปีก/สัตว์เลี้ยง/รอยเท้า/Dash/Pop + ไอคอนร้าน | 16 | กลาง | ✅ ผูกแล้ว v8.3.201 · รอ QA มือถือ |
+| 120 | `120_UNIQUE_ICONS.md` | ไอคอนปุ่ม Unique 10 · Unique Gear 12 · การ์ดศาลเจ้า Delve 3 (แทนอีโมจิ) · prompt: `120_PROMPT.txt` | 25 | สูง | ✅ ผูกแล้ว v8.3.201 · รอ QA มือถือ |
 | 56 | `56_YUZU_SEEDLINGS.md` | Yuzu Seedlings ลูกกระจ๊อก 4 ชนิด (Bite/Tank/Throw/Pop) เดิน+โจมตี, แตก/งอกใหม่/เมล็ดปา/ระเบิดเปรี้ยว, ไอคอนการ์ด | 9 | กลาง | 🟢 ส่งครบ 9 · ผูกแล้ว v8.0.69 |
 | 57 | `57_POWER_FAMILY_ICONS.md` | ไอคอนชุดหน้า Power family: แก่น Weave 3 สี, ตรา/ด้าย/เลื่อนอันดับ, ช่องอุปกรณ์ว่าง 6 ช่อง, Equip best/Salvage/Sets/Lock, Merge keep/rarity up, Forge FP/Add/Swap/Star up/Remove/Lucky (1 atlas 6×4) | 24 | กลาง | 🟢 ผูกแล้ว v8.0.77 (Weave) · Equipment/Merge/Forge ถัดไป |
 | 58 | `58_POWER_FAMILY_EXTRA.md` | ภาพประกอบการ์ดสรุป Weave/Equipment/Merge/Forge + ภาพหน้าว่าง 3 แบบ | 7 | เล็ก | 🟢 ผูกแล้ว v8.0.79 |

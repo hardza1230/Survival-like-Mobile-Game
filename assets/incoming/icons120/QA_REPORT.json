@@ -1,0 +1,377 @@
+[
+  {
+    "key": "ic_uq_berry_rebound",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_mint_gale",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_bear_slam",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_rocket_gauntlet",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_colossus_fist",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_phantom_rush",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_citrus_command",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_meteor_peel",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_piercing_shot",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "ic_uq_flavor_storm",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_glass_pin",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_twin_whisk",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_spice_mitts",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_giant_gloves",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_candy_shell",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_rage_apron",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_rush_boots",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_frost_treads",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_echo_locket",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_dash_heart",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_hunger_ring",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "gear_uq_lucky_charm",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "dv_shrine_overdrive",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "dv_shrine_chain",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  },
+  {
+    "key": "dv_shrine_reach",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 40,
+    "textSeen": false
+  }
+]

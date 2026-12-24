@@ -133,6 +133,10 @@ function chestSugarCost(c){ const b=(typeof GACHA_LEVELS!=='undefined'&&typeof g
    v8.2.55 เจ้าของ 22 พ.ย.: เงินจริง → 🍭 Lollipops (สกุลใหม่) ใช้ได้แค่ของแต่งตัว/Pass · 🧶 Thread = ได้จากการเล่นเท่านั้น (Thread ซื้อพลังได้ → ห้ามขาย) */
 const IAP_PACKS=[{id:'lolli_60',lolli:60,bonus:0,price:'THB 35'},{id:'lolli_200',lolli:180,bonus:20,price:'THB 99'},{id:'lolli_400',lolli:330,bonus:70,price:'THB 179'},{id:'lolli_850',lolli:650,bonus:200,price:'THB 349'},{id:'lolli_1800',lolli:1300,bonus:500,price:'THB 699'},{id:'lolli_4000',lolli:2600,bonus:1400,price:'THB 1,450'}];
 const MOCHI_PASS={id:'mochi_pass',price:'THB 129',instant:300,daily:60,days:30};
+/* v8.3.201 เจ้าของ 24 ธ.ค.: ขาย Quality of life ได้ (เวลา/ความสะดวก) ไม่ขายพลัง · ปุ่มซื้อซ่อนตาม IAP_ENABLED
+   AD_SKIP = รับรางวัลโฆษณาโดยไม่ต้องดู จำนวนครั้งเท่าผู้เล่นฟรี · GSET = ช่องบันทึกชุด Gear ฟรี 2 ซื้อเพิ่มได้ถึง 5 ช่องละ 60 🍭 */
+const AD_SKIP={id:'ad_skip',price:'THB 149'},GSET_FREE=2,GSET_MAX=5,GSET_PRICE=60,GSET_OPEN=5;
+function adSkipOn(){ return !!(typeof Save!=='undefined'&&Save.data&&Save.data.adSkip); }
 const Iap={
   available(){ return !!(typeof window!=='undefined'&&window.MochiBilling&&window.MochiBilling.ready); },
   pack(id){ return IAP_PACKS.find(p=>p.id===id)||null; },
@@ -142,6 +146,7 @@ const Iap={
   /* เรียกหลัง Play ยืนยันการซื้อแล้วเท่านั้น · คืนจำนวน 🍭 ที่ได้ (v8.2.55: ไม่ให้ 🧶 Thread จากเงินจริงอีก) */
   grant(id,now){ const d=Save.data; if(!d)return 0; now=now||Date.now();
     if(id===MOCHI_PASS.id){ const ps=d.mochiPass||{}; ps.until=Math.max(ps.until||0,now)+MOCHI_PASS.days*864e5; ps.left=(ps.left>0?ps.left:0)+MOCHI_PASS.days; d.mochiPass=ps;   /* v8.1.67 รับได้ไม่เกิน 30 ครั้งต่อ Pass */ Save.addLollipops(MOCHI_PASS.instant); return MOCHI_PASS.instant; }
+    if(id===AD_SKIP.id){ d.adSkip=1; Save.save(); return 1; }   /* ซื้อครั้งเดียว · กู้คืนการซื้อ = เรียก grant ซ้ำได้ */
     const p=this.pack(id); if(!p)return 0; const first=this.firstBonus(id),n=(first?p.lolli*2:p.lolli)+p.bonus; d.iapFirst=Object.assign({},d.iapFirst,{[id]:1}); Save.addLollipops(n); return n; },
   claimPass(now){ if(!this.passClaimable(now))return 0; Save.data.mochiPass.day=localDayKey(); if(Save.data.mochiPass.left!=null)Save.data.mochiPass.left--; Save.addLollipops(MOCHI_PASS.daily); return MOCHI_PASS.daily; },
   buy(id,done){ if(!this.available()){ done&&done(false,'unavailable'); return; } try{ window.MochiBilling.buy(id,ok=>{ const n=ok?this.grant(id):0; done&&done(!!ok,n); }); }catch(e){ done&&done(false,'error'); } }
@@ -182,10 +187,28 @@ const COSMETICS=[
   {id:'pop_heart',slot:'pop',name:'Heart Pop',price:300,col:0xff8fb5,icon:['cos_icons2',9]},
   {id:'pop_sprinkle',slot:'pop',name:'Sprinkle Pop',price:300,col:0xa8f0d0,icon:['cos_icons2',10]},
   {id:'pop_star',slot:'pop',name:'Star Pop',price:300,col:0xffe08a,icon:['cos_icons2',11]},
-  {id:'pop_berry',slot:'pop',name:'Berry Pop',price:300,col:0xff5c8a,emoji:'🍓',icon:['cos_accessories_paint',14]}];
+  {id:'pop_berry',slot:'pop',name:'Berry Pop',price:300,col:0xff5c8a,emoji:'🍓',icon:['cos_accessories_paint',14]},
+  /* v8.3.201 ใบ 119: 3 คอลเลกชัน (Snow Cake · Ocean Soda · Luk Chup Garden) ราคาเท่าของประเภทเดียวกัน */
+  {id:'wing_snowcake',slot:'wings',name:'Snow Cake Wings',price:450,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',0]},
+  {id:'pet_penguin',slot:'pet',name:'Snow Cake Penguin',price:300,col:0xdff2ff,emoji:'🐧',icon:['cos_icons119',1]},
+  {id:'trail_snowcake',slot:'trail',name:'Snowflake Trail',price:150,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',2]},
+  {id:'dash_snowcake',slot:'dash',name:'Powder Snow Dash',price:250,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',3]},
+  {id:'pop_snowcake',slot:'pop',name:'Snow Puff Pop',price:300,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',4]},
+  {id:'wing_soda',slot:'wings',name:'Ocean Soda Wings',price:450,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',5]},
+  {id:'pet_whale',slot:'pet',name:'Soda Whale',price:300,col:0x5fd0f0,emoji:'🐳',icon:['cos_icons119',6]},
+  {id:'trail_soda',slot:'trail',name:'Soda Splash Trail',price:150,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',7]},
+  {id:'dash_soda',slot:'dash',name:'Soda Wave Dash',price:250,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',8]},
+  {id:'pop_soda',slot:'pop',name:'Fizz Pop',price:300,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',9]},
+  {id:'wing_lukchup',slot:'wings',name:'Luk Chup Wings',price:450,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',10]},
+  {id:'pet_chick',slot:'pet',name:'Luk Chup Chick',price:300,col:0xffa63d,emoji:'🐥',icon:['cos_icons119',11]},
+  {id:'trail_lukchup',slot:'trail',name:'Tiny Fruit Trail',price:150,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',12]},
+  {id:'dash_lukchup',slot:'dash',name:'Leafy Dash',price:250,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',13]},
+  {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:300,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]}];
 const COS_ACC_ICONS=['trail_heart','trail_star','trail_sugar','trail_note','trail_bubble','trail_flower','trail_mint','dash_bubble','dash_confetti','dash_cream','dash_caramel','pop_heart','pop_sprinkle','pop_star','pop_berry','pet_fox'];   // v8.3.21 cos_accessories_paint cell order
 const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยายภาพเล็กเกิน ~3 เท่า → แตก · จำกัดไม่เกิน 1.6 เท่าของต้นฉบับ
 /* v8.1.70 เจ้าของ: ปีก/ฮาโล/วงใต้เท้า แปะตัวแล้วดูลอย → เลิกขายแยก (คืนด้ายเต็มราคา) · ขายเป็นสกินเต็มตัวแทน (ใบ 69) */
+/* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
+function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
 const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */

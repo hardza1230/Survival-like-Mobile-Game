@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.200**. Next release:8.3.201. Fetch the deploy branch before new work.
+Current release: **8.3.201**. Next release:8.3.202. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.200 — A longer Grandma’s Pot and a Crown Root on the loose** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.201 — New Wardrobe sets, gear Loadouts and painted icons** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -25,7 +25,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - **เสียงใช้ ElevenLabs ตามใบสั่ง หรือไฟล์ที่เจ้าของส่งมาเอง (15 ธ.ค.):** ไฟล์เสียง/เพลงที่เจ้าของส่งมาใช้ได้เลย (แพ็กตามมาตรฐาน §3 · เก็บต้นฉบับใน `assets/incoming/`) · AI ห้ามสร้างเสียงด้วยโค้ด, Runway หรือเครื่องมืออื่นเอง · ใบสั่งอาร์ตใช้ skill art-order · ใบสั่งเสียงอยู่ `docs/audio_orders/`
 - **รายได้ (`docs/LAUNCH_RULES.md` กฎ 4):** **ห้ามขายพลัง**
   - ช่วงทดสอบใช้โฆษณา rewarded
-  - เงินจริงซื้อ 🍭 Lollipops ใช้ได้กับของแต่งตัวและ Pass เท่านั้น
+  - เงินจริงซื้อ 🍭 Lollipops ใช้ได้กับของแต่งตัว Pass และ Quality of life ที่ไม่กระทบเกมมาก (เจ้าของ 24 ธ.ค. · v8.3.201 Ad Skip + ช่อง Loadout)
   - 🧶 Thread ได้จากการเล่นเท่านั้น ห้ามขาย
   - QoL และ supplies ขายได้ หลังมี Play Billing + เซิร์ฟเวอร์ตรวจใบเสร็จ
 - **ไม่ต้องรัน headless หรือถ่ายภาพหน้าจอ:** ไม่ต้องจูนบาลานซ์ด้วย headless และไม่ต้องตรวจ UI ด้วยภาพหน้าจอ เจ้าของตรวจบนมือถือเอง (headless ใช้หาบั๊กได้)

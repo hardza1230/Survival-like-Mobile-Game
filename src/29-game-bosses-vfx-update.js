@@ -1210,7 +1210,7 @@
     box.push(this.add.text(w/2,py+ph*.775,ps.label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(14,pw*.037)+'px',color:'#ffe6a3'}).setOrigin(.5));
     { const nm=this.deathNear?.(); if(nm)box.push(this.add.text(w/2,py+ph*.665,nm,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(17,pw*.046)+'px',color:'#ffd76a',stroke:TS,strokeThickness:4,align:'center'}).setOrigin(.5)); }   /* v8.3.182 เจ้าของ: เกือบชนะแค่ไหน */
     let y=py+ph+8;
-    if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=58;}
+    if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=58;}
     const zl=this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}),bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Delve':'🏠 Back to Hub');
     this._overBtns.push({...zl,fn:()=>{window.__pendingRun=this.stageIndex;this.scene.restart();}});
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
@@ -1218,8 +1218,11 @@
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}
     this.over.add(box);this.over.setVisible(true); }
   // ---- Rewarded Ad: แสดงโฆษณาแล้วให้รางวัล (ตอนนี้เดโมจำลอง · ต่อ AdMob จริงได้ที่ hasRealAds/plugin) ----
+  /* v8.3.201 Ad Skip: ป้ายปุ่มไม่พูดถึงโฆษณา · รับรางวัลเลย · จำนวนครั้งเท่าเดิม */
+  adLabel(t){ if(typeof adSkipOn!=='function'||!adSkipOn())return t; return t.replace('📺','⏩').replace(/\s*\((?:watch )?ad\)/i,'').replace(/(?:Watch )?Ad · /,''); }
   showRewardedAd(label,onReward){
     if(this._adBusy)return;
+    if(typeof adSkipOn==='function'&&adSkipOn()){ this._adBusy=true; try{ Tele.ev('ad',{where:label||'',r:'skip_owned'}); }catch(e){} this.time.delayedCall(80,()=>{ this._adBusy=false; onReward&&onReward(); }); return; }
     if(AdManager.hasRealAds()){ this._adBusy=true;
       const ctx=Sfx.ctx,gs=window.__g&&window.__g.sound,wasMute=!!(gs&&gs.mute); try{ if(ctx&&ctx.state==='running')ctx.suspend(); if(gs)gs.mute=true; }catch(e){}   /* v8.1.142 owner 🐞: game music kept playing under the ad */
       const back=()=>{ this._adBusy=false; try{ if(ctx&&!Sfx.muted)ctx.resume(); if(gs)gs.mute=wasMute; }catch(e){} };
@@ -1250,7 +1253,7 @@
     this.player.iframe=2.6; this.player.wardGuardT=1.8; this.clearFoes();
     if(this._hasFrames){ const bk='char_'+this.character; if(this.textures.exists(bk))this.player.setTexture(bk); this.player.setFrame(CF.idle); this.player.setScale(this._pBase||1); }
     this.screenFlash(0xffe08a,0.5,420); Sfx.clear&&Sfx.clear();
-    if(this.showBanner)this.showBanner('✨ Revived!','Ad watched — back to the fight · HP 50%',1800);
+    if(this.showBanner)this.showBanner('✨ Revived!',typeof adSkipOn==='function'&&adSkipOn()?'Back to the fight · HP 50%':'Ad watched — back to the fight · HP 50%',1800);
   }
 
   _offscreenHuntTarget(){const wv=this.cameras?.main?.worldView,p=this.player;if(!wv||!wv.width||!p||!this.enemies)return null;let mini=null,md=Infinity,any=null,ad=Infinity,seen=false;

@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **24 ธันวาคม 2026 · โค้ดเกม v8.3.200** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **24 ธันวาคม 2026 · โค้ดเกม v8.3.201** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 **ล่าสุด (v8.3.159–162 · 14–15 ธ.ค.):** ระดับง่าย/กลาง/ยาก + loot bomb บอส · การ์ดเลเวลอัพน้อยลง ~30% · Hunger’s Mouth มี Elite/มือบอสตามจำนวนฆ่า · เวลาด่านเดินเสมอ · ไอเทมสนามตั้งแต่ C1-2 · ดาเมจโจมตีพื้นฐานฮีโร่เท่า Strawberry · การ์ดโลภ 🍯 · สัญญาต้องสาป ☠️ · เสียงสหาย Yuzu · เพลงหน้าโหลดใหม่ · รายละเอียด `docs/DELIVERIES.md` · รายการรอ QA `docs/STATUS.md`
 
@@ -86,7 +86,7 @@
   - **การ์ด Mutation / Evolution v8.3.181:** ใช้การ์ดธีมเดียวกับหน้า Level Up แสดงคำอธิบายเต็ม (เลิกใช้สมุดสูตรกับทั่ง) · v8.3.180 เงามอนครบทุกตัว
   - **หน่วยความจำกราฟิก + Garden/Heroes/Bazaar v8.3.178:** Android เปลี่ยนหน้าเมนู = คืนภาพหน้าอื่นทันที และเข้าด่าน = คืนภาพเมนูก่อนโหลดภาพด่าน (วัดบนเครื่องจำลอง: เมนู 399 → ~340 MB · เข้า C1-5 622 → ~525 MB) · ฉาก Mochi Garden กลับมา (คีย์ `pt_*` ถูกตัดผิดใน v8.3.94) · คำอธิบายตัวรองครบ · Sugar Chest เริ่มที่ iLv สูงสุด
 - **ความก้าวหน้า:** **Gear แบบ Archero 2** (`GEAR_SIMPLE`: มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod และคืนทรัพยากรอัปเกรด 100% · **สุ่ม Mod 1 แถวใหม่ด้วย 🟢10 + 🍬300 หลังจบ Chapter 2 และดรอป Twist Cream ในด่านลดครึ่ง (v8.3.174)** · สกุล Delve `💎 Crystal Glaze` รีโรลแถว / `👑 Crown Icing` ดัน Tier แถวเมื่อปลด Endgame) · Flavor Weave & Rank + Rank Rewards (Rank 1–10 · Rank 1–4 เลือก 1 ใน 2 · Rank 5+ เลือก 1 ใน 3 · v8.3.114) · **🌸 Mochi Garden** (ส่งฮีโร่และโมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. แทน Expedition) · Bazaar · Rewards (Login 30 วัน / Daily / Awards) · Codex (Recipe Book / Bestiary)
-- **บริการและรายได้:** Cloud Save (Google) · โฆษณา rewarded แบบทดสอบ (`ADS_TEST=true`) · ห้ามขายพลัง (เงินจริงอนาคตได้ 🍭 Lollipops ใช้เฉพาะแฟชั่น/Pass · 🧶 Thread ได้จากการเล่นเท่านั้น) · ปุ่ม 🐞 รายงานบั๊ก/ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA เล่นอัตโนมัติทุกคืน
+- **บริการและรายได้:** Cloud Save (Google) · โฆษณา rewarded แบบทดสอบ (`ADS_TEST=true`) · ห้ามขายพลัง (เงินจริงอนาคตได้ 🍭 Lollipops ใช้กับแฟชั่น/Pass/ความสะดวก เช่น ช่อง Loadout · Ad Skip ซื้อครั้งเดียว · 🧶 Thread ได้จากการเล่นเท่านั้น) · ปุ่ม 🐞 รายงานบั๊ก/ส่ง error อัตโนมัติ (`BETA_BUILD=true` → Supabase `qa_reports`) · บอท QA เล่นอัตโนมัติทุกคืน
 - **ระบบที่ซ่อน/เลิกแล้ว:** หน้า Affix Forge เดิม (`→ Archero Gear` v8.3.33) · Temple Expedition (`→ Mochi Garden` v8.3.34) · Boss Rage & Stage Ambience (ปิด v8.3.31) · Shovels & Ancient Perks (ลบ v8.3.15/20) · Kitchen (ซ่อน v8.2.52) · Reward Inbox / Miners (เลิก v8.2.54) · Dig/Patrol · Overcharge · Midnight Kitchen Endless · ไฟล์อาร์ตของ Expedition/Patrol/Lost Wisps เลิกส่งในแอป (v8.3.94 ECRS ขนาดแอป → 159.7 MB)
 
 ## อัปเดตล่าสุด

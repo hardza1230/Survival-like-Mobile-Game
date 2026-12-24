@@ -626,6 +626,23 @@ const ASSET_FX = {
   cos_pop_star_motion:{url:'assets/art/wardrobe_motion/cos_pop_star_motion.webp',fw:144,fh:144,frames:8,rate:18,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
   cos_pop_berry_motion:{url:'assets/art/wardrobe_motion/cos_pop_berry_motion.webp',fw:144,fh:144,frames:8,rate:18,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
   cos_pet_fox_motion:{url:'assets/art/wardrobe_motion/cos_pet_fox_motion.webp',fw:144,fh:144,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5000},
+  /* v8.3.201 order 119 */
+  cos_wing_snowcake_motion:{url:'assets/art/wardrobe_motion/cos_wing_snowcake_motion.webp',fw:320,fh:288,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5972},
+  cos_wing_soda_motion:{url:'assets/art/wardrobe_motion/cos_wing_soda_motion.webp',fw:320,fh:288,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5972},
+  cos_wing_lukchup_motion:{url:'assets/art/wardrobe_motion/cos_wing_lukchup_motion.webp',fw:320,fh:288,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5972},
+  cos_pet_penguin_motion:{url:'assets/art/wardrobe_motion/cos_pet_penguin_motion.webp',fw:144,fh:144,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5000},
+  cos_pet_whale_motion:{url:'assets/art/wardrobe_motion/cos_pet_whale_motion.webp',fw:144,fh:144,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5000},
+  cos_pet_chick_motion:{url:'assets/art/wardrobe_motion/cos_pet_chick_motion.webp',fw:144,fh:144,frames:8,rate:8,anchor:'center',loop:true,ox:0.5000,oy:0.5000},
+  cos_trail_snowcake_motion:{url:'assets/art/wardrobe_motion/cos_trail_snowcake_motion.webp',fw:144,fh:144,frames:8,rate:14,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_trail_soda_motion:{url:'assets/art/wardrobe_motion/cos_trail_soda_motion.webp',fw:144,fh:144,frames:8,rate:14,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_trail_lukchup_motion:{url:'assets/art/wardrobe_motion/cos_trail_lukchup_motion.webp',fw:144,fh:144,frames:8,rate:14,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_dash_snowcake_motion:{url:'assets/art/wardrobe_motion/cos_dash_snowcake_motion.webp',fw:144,fh:144,frames:8,rate:20,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_dash_soda_motion:{url:'assets/art/wardrobe_motion/cos_dash_soda_motion.webp',fw:144,fh:144,frames:8,rate:20,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_dash_lukchup_motion:{url:'assets/art/wardrobe_motion/cos_dash_lukchup_motion.webp',fw:144,fh:144,frames:8,rate:20,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_pop_snowcake_motion:{url:'assets/art/wardrobe_motion/cos_pop_snowcake_motion.webp',fw:144,fh:144,frames:8,rate:18,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_pop_soda_motion:{url:'assets/art/wardrobe_motion/cos_pop_soda_motion.webp',fw:144,fh:144,frames:8,rate:18,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_pop_lukchup_motion:{url:'assets/art/wardrobe_motion/cos_pop_lukchup_motion.webp',fw:144,fh:144,frames:8,rate:18,anchor:'center',loop:false,ox:0.5000,oy:0.5000},
+  cos_icons119:{url:'assets/art/cosmetics/cos_icons119.webp',fw:128,fh:128,frames:15,rate:8,anchor:'center',loop:false},
   cos_accessories_paint:{url:'assets/art/cosmetics/cos_accessories_paint.webp',fw:144,fh:144,frames:16,rate:8,anchor:'center',loop:false},   // v8.3.21 shop icons: trails, dashes, pops, fox
   // v8.3.29 ใบ 96 (stage / on demand)
 

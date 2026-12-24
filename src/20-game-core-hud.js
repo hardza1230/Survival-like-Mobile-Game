@@ -266,6 +266,8 @@ class Game extends Phaser.Scene {
     keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('st_')),'st_icons');   // v8.0.85 ใบ 62 สถานะติดตัว ทุกด่านใช้ร่วม (≈3.8 MiB)
     if(idx>=5)keys.push('floor_c'+(idx<10?'2'+(idx-4):'3'+(idx-9)));
     if(typeof GREED_FROM!=='undefined'&&idx>=GREED_FROM)keys.push('gr115_juicy','gr115_boss','gr115_feast','gr115_hud_greed','gr115_fx_greed_take');   /* v8.3.168 ใบ 115 ไอคอนต้องพร้อมก่อนเลเวลอัปแรก */
+    if(typeof UNIQUE_ICONS!=='undefined')keys.push(...Object.values(UNIQUE_ICONS[this.character||Save.data?.character||'momo']||{})); if(typeof PLAYSTYLES!=='undefined'&&idx>=PLAYSTYLE_FROM)keys.push(...PLAYSTYLES.map(p=>'ps118_'+p.id),'ps118_field_plate','ps118_field_bomb');   /* v8.3.201 ใบ 118/120 */
+    if(this.runArtEndgame?.())keys.push(...Object.keys(ASSET_IMAGES).filter(k=>k.startsWith('dv_shrine_')||k.startsWith('gear_uq_')));
     if(typeof OATH_UNLOCK!=='undefined'&&(Save.data?.unlockedStage||0)>=OATH_UNLOCK)keys.push('gr115_oath_glass','gr115_oath_restless','gr115_oath_greedy','gr115_oath_refuse','gr115_fx_oath_seal','gr115_fx_oath_aura');
     if(idx>=0&&idx<15&&typeof C1_SIDE_EVENTS!=='undefined')keys.push(...C1_SIDE_EVENTS.map(e=>e.key));
     keys.push(...(this.missionArtKeys?.(idx)||[])); keys.push('cb93_back','cb93_back_shine','cb100_danger_frame','cb100_danger_flip');   /* v8.1.93 อาร์ตภารกิจ */ if(idx<5)keys.push('so100_beacon','so100_ping'); keys.push('ic_fi_dango','ic_fi_jelly','ic_fi_tornado','ic_fi_decoy','vfx_fi_tornado','fi_decoy_doll');/* v8.3.198 ไอเทมตกตั้งแต่ C1 แล้ว ภาพต้องมาด้วย */ if(idx>=5)keys.push('ic_gp_tea','ic_gp_onigiri','ic_gp_stew','ic_gp_spool','ic_gp_curry','ic_gp_cake');   /* v8.3.135 ใบ 108 ของตก/จานคุณยาย (บทที่ 2+) */ { const su=Save.supportHero?.(this.character||Save.data.character); if(su)keys.push('sup100_badge_'+su,'sup100_call','sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust',...Object.keys(ASSET_FX).filter(k=>(k.startsWith('sup100_')||k.startsWith('sup110_'))&&k.endsWith('_'+su)),...(typeof SUPPORT_BOT!=='undefined'&&SUPPORT_BOT?['char_'+su+'_run','char_'+su+'_attack',...Object.values((typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[su])||{}).filter(v=>typeof v==='string')]:[])); }   /* v8.3.118 บอทตัวรองใช้ท่าวิ่ง + VFX จริงของฮีโร่ (stage-lazy เฉพาะตัวรองที่เลือก) */   /* v8.3.57 ใบ 100 */
@@ -1505,16 +1507,18 @@ class Game extends Phaser.Scene {
       g.arc(b.x,b.y,b.radius+4,-Math.PI/2,-Math.PI/2+Math.PI*2*frac,false); g.strokePath();
     } else { g.lineStyle(2,0xbff3e8,0.35); g.strokeCircle(b.x,b.y,b.radius+4); }
   }
-  syncUniqueIcon(){const tx=this.uniqueTxt;if(!tx)return;const tp=this.basicAttack?.path,ik=this.character!=='taro'?null:tp==='smite'?'ic_taro_storm_mark':tp==='tempest'?'ic_taro_overcharge':'ic_taro_plasma_field',want=!!ik&&this.textures?.exists?.(ik);   /* v7.8.30 ไอคอน Unique ตาม Build */
+  syncUniqueIcon(){const tx=this.uniqueTxt;if(!tx)return;const tp=this.basicAttack?.path,um=typeof UNIQUE_ICONS!=='undefined'?UNIQUE_ICONS[this.character]:null,ik=um?(um[tp]||um['']):this.character!=='taro'?null:tp==='smite'?'ic_taro_storm_mark':tp==='tempest'?'ic_taro_overcharge':'ic_taro_plasma_field',want=!!ik&&this.textures?.exists?.(ik);   /* v7.8.30 ไอคอน Unique ตาม Build */
     if(want&&!this.uniqueImg?.active)this.uniqueImg=this.camUI(this.add.image(tx.x,tx.y,ik).setScrollFactor(1).setDepth(51));if(want&&this.uniqueImg?.active&&this.uniqueImg.texture.key!==ik)this.uniqueImg.setTexture(ik);
     if(this.uniqueImg?.active){this.uniqueImg.setVisible(!!want&&tx.visible).setPosition(tx.x,tx.y+6*tx.scaleY).setDisplaySize(52*tx.scaleX,52*tx.scaleY);}tx.setAlpha(want&&this.uniqueImg?.active?0:1);}
-  drawUniqueRing(){
+  /* v8.3.201 มีภาพ = จางที่ภาพ (อีโมจิซ่อน) · ไม่มีภาพ = จางที่อีโมจิเดิม */
+  uqAlpha(a){ const im=this.uniqueImg,on=!!(im?.active&&im.visible); if(on)im.setAlpha(a); this.uniqueTxt.setAlpha(on?0:a); }
+  drawUniqueRing(){ const ua=a=>this.uqAlpha?this.uqAlpha(a):this.uniqueTxt.setAlpha(a);
     this.sesRuneRefreshUI?.();
     const g=this.uniqueRing,b=this.uniqueBtn;this.syncUniqueIcon?.();if(!g||!b)return;g.clear();if(!b.visible)return;const u=this.uniqueInfo();this.updateUniqueHint();this.refreshFlickerUI();
-    if(this.isSesRune?.()&&!u.ready){this.uniqueTxt.setAlpha(.35);g.lineStyle(1,0x7d7285,.5).strokeCircle(b.x,b.y,b.radius+4);return;}
+    if(this.isSesRune?.()&&!u.ready){ua(.35);g.lineStyle(1,0x7d7285,.5).strokeCircle(b.x,b.y,b.radius+4);return;}
     { const mx=this.lanceChMax?.()||1; if(mx>1){ const have=(this.uniqueCd<=0?1:0)+(this._lnBank|0); for(let k=0;k<mx;k++){ const a=-Math.PI/2+(k-(mx-1)/2)*.42,px=b.x+Math.cos(a)*(b.radius+13),py=b.y+Math.sin(a)*(b.radius+13); g.fillStyle(k<have?0x9fe8ff:0x2a3a4a,1).fillCircle(px,py,4); g.lineStyle(1.5,0xffffff,.85).strokeCircle(px,py,4); } } }   // v8.0.9 จุดชาร์จ Lance
-    if(this._snipe){const charge=this.snipeCharge();g.lineStyle(2,u.color,.35).strokeCircle(b.x,b.y,b.radius+4);g.lineStyle(4,charge>=1?0xffd166:0xffffff,1).beginPath();g.arc(b.x,b.y,b.radius+4,-Math.PI/2,-Math.PI/2+TAU*charge,false);g.strokePath();this.uniqueTxt.setAlpha(1);return;}
-    if(this.uniqueCd>0){const frac=Phaser.Math.Clamp(1-this.uniqueCd/(this.isSesRune?.()?(this._sesRune?.cdMax?.[u.key]||this.uniqueCooldown(u)):this.uniqueCooldown(u)),0,1);g.lineStyle(3.5,u.color,0.95);g.beginPath();g.arc(b.x,b.y,b.radius+4,-Math.PI/2,-Math.PI/2+Math.PI*2*frac,false);g.strokePath();this.uniqueTxt.setAlpha(0.48);}else{g.lineStyle(2,u.color,0.42);g.strokeCircle(b.x,b.y,b.radius+4);this.uniqueTxt.setAlpha(1);this.uniqueReadyGlow?.(g,b,u.color);}
+    if(this._snipe){const charge=this.snipeCharge();g.lineStyle(2,u.color,.35).strokeCircle(b.x,b.y,b.radius+4);g.lineStyle(4,charge>=1?0xffd166:0xffffff,1).beginPath();g.arc(b.x,b.y,b.radius+4,-Math.PI/2,-Math.PI/2+TAU*charge,false);g.strokePath();ua(1);return;}
+    if(this.uniqueCd>0){const frac=Phaser.Math.Clamp(1-this.uniqueCd/(this.isSesRune?.()?(this._sesRune?.cdMax?.[u.key]||this.uniqueCooldown(u)):this.uniqueCooldown(u)),0,1);g.lineStyle(3.5,u.color,0.95);g.beginPath();g.arc(b.x,b.y,b.radius+4,-Math.PI/2,-Math.PI/2+Math.PI*2*frac,false);g.strokePath();ua(0.48);}else{g.lineStyle(2,u.color,0.42);g.strokeCircle(b.x,b.y,b.radius+4);ua(1);this.uniqueReadyGlow?.(g,b,u.color);}
     if(this.uniqueCd>0)this._uqReadyAt=null;
   }
   /* แถบ "Owned" — โชว์Attack Skill + Passiveที่มีตอนนี้ (ใช้ในเลเวลอัพ/หยุดเกม) · คืน y ล่างสุด */
