@@ -6352,3 +6352,15 @@ Order 121 art wired as a GM-only trial. Normal players see no change.
 - GM Tools: beret, glasses, shirt colour, shorts colour.
 - Not done: no sale, default outfit unchanged, other five heroes not ordered.
 - Test: `tests/plain-outfit-83204.test.cjs`.
+
+# Delivery: v8.3.205 — Everyday Outfit for Everyone
+
+Owner 24 Dec: open the Everyday outfit to all players, free and as the default. Beret and glasses stay closed (GM only). GM Tools stay for testing.
+
+- **Default:** `SKINS` row `momo_plain` has `free:1,def:1`; `Cos.skinSel(hero)` returns the worn row or the default, `Cos.skin` returns null for base art. Players with a bought Strawberry skin keep it.
+- **Battle Outfit:** new row `momo_battle` (`base:1`) = the old look, free in Wardrobe > Skins.
+- **Colours:** Shirt and Shorts buttons in Wardrobe while wearing Everyday (`Cos.tee`, free), saved with Outfits. `plainDye` repaints from the raw sheet when a colour changes.
+- **First hero pick:** always uses the main banners so the six cards match; the subtitle now fits the screen.
+- Patrol shows the worn outfit. Story comics, covers and banners still show the Battle Outfit.
+- Browser check: new-player tutorial, Lobby, Wardrobe, Heroes and a stage with default, dyed and Battle outfits; no page errors.
+- Tests: `tests/plain-outfit-83204.test.cjs` (default, free costume, colours, GM-only gear).

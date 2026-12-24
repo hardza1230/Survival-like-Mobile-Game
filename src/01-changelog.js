@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.207',date:'2026-12-24',title:'Smoother, Smarter Support',items:['Support heroes move and attack more smoothly, with a 3-hit combo','Each Support picks targets in their own way: bosses, big groups, weak foes or whoever is close to you']},
   {v:'8.3.206',date:'2026-12-24',title:'Everyday Outfits for All Six Heroes',items:['Everyday outfits for Mint, Cocoa, Taro, Yuzu and Sesame, free and worn by default','The old outfits are now free Battle Outfits in Wardrobe','Support heroes wear the outfit you picked for them']},
   {v:'8.3.205',date:'2026-12-24',title:'Everyday Outfit for Everyone',items:['Strawberry now wears a simple Everyday outfit, so wings and pets stand out','Her red Battle Outfit is a free costume in Wardrobe, Skins','Pick your shirt and shorts colours in the Wardrobe for free']},
   {v:'8.3.204',date:'2026-12-24',title:'Strawberry Everyday Outfit (trial)',items:['Preparing a simple everyday outfit for Strawberry (test builds only)','Skins page: all cards fit above the button']},

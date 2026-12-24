@@ -2202,7 +2202,7 @@
       s28('land',.4); if(sp._act){ sp.setFrame?.(3); this.time.delayedCall(220,()=>{ if(sp.active&&sp._act&&!sp._casting)this.supportAct?.(sp,id,-1); }); } if(this.realTex?.('sup104_dust')&&this.spawnFxAnim?.('sup104_dust',gx,gy-4,{force:true,normal:true,scale:110/128,depth:gy+1})){} else for(let k=0;k<7;k++){ const a=Math.PI*(k/6),d=this.camWorld(this.add.circle(gx,gy-4,5+Math.random()*4,0xe9d8c4,.75).setDepth(gy+1)); objs.push(d); this.tweens.add({targets:d,x:gx+Math.cos(a)*(26+Math.random()*16)*(k%2?1:-1),y:gy-6-Math.sin(a)*10,scale:2.1,alpha:0,duration:420,ease:'Quad.out',onComplete:()=>d.destroy()}); }   // ฝุ่นที่เท้าตอนลง
       if(key&&!sp._act){ sp.scaleY=base*.78; this.tweens.add({targets:sp,scaleY:base,duration:220,ease:'Back.out'}); } this.cameras.main?.shake?.(80,.002);
       if(typeof SUPPORT_BOT!=='undefined'&&SUPPORT_BOT){ this.supportBuff(id,kit,gx,gy-(sp.displayHeight||70)*.55);   /* v8.3.118 เจ้าของ: ลงมาแล้วบัพทันที → เดินตีเอง → ร่าย Unique → หายไป */
-        const bye=()=>{ if(!sp.active){ done(); return; } s28('jump_out'); this.vfxHitRing?.(sp.x,sp.y-30,col,true); this.tweens.killTweensOf(sp); this.tweens.add({targets:sp,alpha:0,scaleX:sp.scaleX*1.3,scaleY:sp.scaleY*1.3,duration:280,ease:'Quad.in',onComplete:()=>done()}); };
+        const bye=()=>{ if(!sp.active){ done(); return; } s28('jump_out'); this.vfxHitRing?.(sp.x,sp.y-30,col,true); this.tweens.killTweensOf(sp); const ox=sp.x>=P.x?1:-1; sp.setRotation?.(0); sp.setFlipX?.(ox>0); sp._casting=false; sp.stop?.(); this.supportAct?.(sp,id,0); arc(sp.x,sp.y,sp.x+ox*300,sp.y-200,SUPPORT_JUMP_MS+50,110,()=>done()); this.tweens.add({targets:sp,alpha:0,delay:Math.max(0,SUPPORT_JUMP_MS-150),duration:200}); };   /* v8.3.207 กระโดดออกแทนการจางหาย */
         this._supFight={sp,id,col,side,kit,base,h0:sp._h0,bot:true,until:(this.elapsed||0)+SUPPORT_BOT_SEC,cd:.25,out:bye,alive}; return; }
       this.supportCutin(id,uq,col);
       let ring=null; if(this.realTex?.('sup100_call')&&this.bpAnim?.('sup100_call')){ ring=this.camWorld(this.add.sprite(gx,gy-6,'sup100_call',0).setDisplaySize(120,60).setTint(col).setDepth(gy-1)); objs.push(ring); ring.play({key:'sup100_call',repeat:-1}); }
@@ -2276,40 +2276,64 @@
     if(sp.type==='Sprite'){ const s0=sp.scaleY; this.tweens.add({targets:sp,scaleY:s0*.9,duration:70,yoyo:true}); }
     this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); if(!e.active||e.hp<=0||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } const hk=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id; if(this.realTex?.(hk)&&ASSET_FX[hk])this.spawnFxAnim?.(hk,e.x,e.y-10,{force:true,depth:99001,scale:56/ASSET_FX[hk].fw}); else this.vfxHitRing?.(e.x,e.y,F.col,false); }}); }   /* v8.3.117 แสงโดนประจำตัว · ไม่มีภาพ = วงแหวนเดิม */
   /* v8.3.118 เจ้าของ: บอทตัวรอง — ไล่ศัตรูที่อยู่ในรัศมี SUPPORT_BOT_LEASH รอบตัวหลัก เข้าระยะแล้วตีทุก 0.5 วิ ด้วยภาพจริงของฮีโร่ · ครบเวลา → supportBotUnique */
-  supportBotTick(F,dt){ const sp=F.sp,P=this.player,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{range:170};
+  supportBotTick(F,dt){ const sp=F.sp,P=this.player,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{range:170},now=this.elapsed||0;
     if(F.casting)return;
-    if((this.elapsed||0)>=F.until){ F.casting=true; this.supportBotUnique(F); return; }
+    if(now>=F.until&&!(F.sw&&this.state==='play')){ F.casting=true; this.supportBotUnique(F); return; }   /* v8.3.207 เหวี่ยงให้จบไม้ก่อนร่าย */
     if(this.state!=='play')return;
-    F.rt=(F.rt||0)-dt; if(F.rt<=0||!F.tg?.active||!(F.tg.hp>0)){ F.rt=.2; F.tg=this.supportBotTarget(sp,P); }
-    const e=F.tg,tx=e?e.x:P.x+F.side*70,ty=e?e.y:P.y,stop=e?(X.range||170):40,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy)||1;
+    if(F.t0===undefined)F.t0=now; if(sp._act&&now-F.t0<.24)return;   /* v8.3.207 ท่าลงพื้นเล่นจบก่อนออกวิ่ง */
+    F.rt=(F.rt||0)-dt; const bad=!this.supportBotValid(F.tg,P,80);
+    if(bad?(F.tg||F.rt<=0):now>=(F.lock||0)){ F.rt=.2; F.tg=this.supportBotTarget(sp,P,F.id,bad?null:F.tg); F.lock=now+SUPPORT_LOCK_SEC; }   /* v8.3.207 ล็อกเป้าอย่างน้อย 1 วิ เว้นแต่เป้าตาย/หลุดระยะ */
+    const e=F.tg,tx=e?e.x:P.x+F.side*70,ty=e?e.y:P.y,stop=e?(X.range||170)+Math.max(0,(e.body?.halfWidth||0)-20):40,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy)||1,busy=!!F.sw||F.atkUntil>now;
     /* v8.3.160 เจ้าของ: เดินธรรมชาติขึ้น = เร่ง/ชะลอนุ่ม · ช้าลงเมื่อใกล้จุด · ตามไม่ทันวิ่งเร็วขึ้นแทนการวาร์ป · หันตัวมีหน่วง */
     let wx=0,wy=0; const lx0=sp.x-P.x,ly0=sp.y-P.y,far=Math.hypot(lx0,ly0)>SUPPORT_BOT_LEASH,boost=far?1.8:1;
     if(d>stop){ const k=Math.min(1,(d-stop)/60)*boost; wx=dx/d*SUPPORT_BOT_SPD*k; wy=dy/d*SUPPORT_BOT_SPD*k; }
     else if(e&&SUPPORT_BOT_STRAFE>0){ F.orbT=(F.orbT||0)-dt; if(F.orbT<=0){ F.orbT=1.2+Math.random()*1.3; F.orb=Math.random()<.5?-1:1; } const o=F.orb||1,pull=(d-stop*.85)/d; wx=(-dy/d*o)*SUPPORT_BOT_SPD*SUPPORT_BOT_STRAFE+dx*pull*3; wy=(dx/d*o)*SUPPORT_BOT_SPD*SUPPORT_BOT_STRAFE+dy*pull*3; }
+    if(busy){ const k=d>stop+24?.6:.25; wx*=k; wy*=k; }   /* v8.3.207 ตีอยู่ = ก้าวช้า เท้าไม่ไถล */
     { const a=Math.min(1,dt*7); F.vx=(F.vx||0)+(wx-(F.vx||0))*a; F.vy=(F.vy||0)+(wy-(F.vy||0))*a; sp.x+=F.vx*dt; sp.y+=F.vy*dt; }
     { const lx=sp.x-P.x,ly=sp.y-P.y,ld=Math.hypot(lx,ly),L=SUPPORT_BOT_LEASH+260; if(ld>L){ sp.x=P.x+lx/ld*L; sp.y=P.y+ly/ld*L; } }
-    sp.setDepth?.(sp.y+2); { const mx=sp.x-(F.lx??sp.x),my=sp.y-(F.ly??sp.y),spd=Math.hypot(mx,my)/Math.max(.001,dt); F.lx=sp.x; F.ly=sp.y; F.flipT=Math.max(0,(F.flipT||0)-dt); const face=v=>{ if(F.flipT>0||sp.flipX===v)return; sp.setFlipX?.(v); F.flipT=.25; }; if(spd>35){ F.walkT=.25; if(F.atkUntil>(this.elapsed||0)){ if(e&&Math.abs(dx)>12)face(dx>0); } else if(Math.abs(F.vx||0)>30)face((F.vx||0)>0); } else { F.walkT=Math.max(0,(F.walkT||0)-dt); if(e&&Math.abs(dx)>12)face(dx>0); } this.supportBotAnim(F,F.walkT>0); }   /* v8.3.120 บั๊กเจ้าของ: ท่าวิ่งเล่นตามการขยับจริง (เดินตามตัวหลัก/ถูกดึงกลับก็วิ่ง) ไม่ใช่แค่ตอนห่างเป้า */
-    F.cd-=dt; if(F.cd>0||!e||d>stop+24)return; F.cd=SUPPORT_FIGHT_EVERY;
-    this.supportBotHit(F,e,Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_FIGHT_EVERY),X); }
-  supportBotTarget(sp,P){ let best=null,bd=Infinity; const L2=SUPPORT_BOT_LEASH*SUPPORT_BOT_LEASH;
-    this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const px=e.x-P.x,py=e.y-P.y; if(px*px+py*py>L2)return; const q=(e.x-sp.x)**2+(e.y-sp.y)**2; if(q<bd){ bd=q; best=e; } }); return best; }
+    sp.setDepth?.(sp.y+2); { const mx=sp.x-(F.lx??sp.x),my=sp.y-(F.ly??sp.y),spd=Math.hypot(mx,my)/Math.max(.001,dt); F.lx=sp.x; F.ly=sp.y; F.spd=(F.spd||0)+(spd-(F.spd||0))*Math.min(1,dt*10); F.flipT=Math.max(0,(F.flipT||0)-dt); const face=v=>{ if(busy||F.flipT>0||sp.flipX===v)return; sp.setFlipX?.(v); F.flipT=.25; }; if(spd>35){ F.walkT=.25; if(Math.abs(F.vx||0)>30)face((F.vx||0)>0); } else { F.walkT=Math.max(0,(F.walkT||0)-dt); if(e&&Math.abs(dx)>12)face(dx>0); } this.supportBotAnim(F,F.walkT>0); }   /* v8.3.120 บั๊กเจ้าของ: ท่าวิ่งเล่นตามการขยับจริง (เดินตามตัวหลัก/ถูกดึงกลับก็วิ่ง) ไม่ใช่แค่ตอนห่างเป้า */
+    if(F.sw)this.supportBotSwingTick(F,dt,X); this.supportBotSpring(F,dt);
+    F.cd-=dt; if(F.cd>0||F.sw||!e||d>stop+24)return; if(now-(F.stepAt??-9)>1.2)F.step=0;
+    this.supportBotSwing(F,e); }
+  /* v8.3.207 เป้าที่ตีได้จริง: ยังอยู่ · อยู่ในระยะรอบผู้เล่น · ไม่ใช่ช่วงอมตะ */
+  supportBotValid(e,P,pad){ if(!e||!e.active||!(e.hp>0)||e.isDummy||e._phaseGateLocked||(e._phaseInvuln||0)>0||(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil))return false; return Math.hypot(e.x-P.x,e.y-P.y)<=SUPPORT_BOT_LEASH+(pad||0); }
+  supportBotTarget(sp,P,id,cur){ const L=[],role=(typeof SUPPORT_ROLE!=='undefined'&&SUPPORT_ROLE[id])||'near'; this.enemies?.children?.iterate?.(e=>{ if(this.supportBotValid(e,P,0))L.push(e); });
+    if(cur&&!L.includes(cur))L.push(cur); let best=null,bs=Infinity; const near=role==='crowd'&&L.length>80?L.slice().sort((a,b)=>Math.hypot(a.x-sp.x,a.y-sp.y)-Math.hypot(b.x-sp.x,b.y-sp.y)).slice(0,80):L;
+    for(const e of near){ const d=Math.hypot(e.x-sp.x,e.y-sp.y); let q=d;
+      if(role==='big')q=d+(e.isBoss||e.isMini?0:e.isElite?1e4:2e4);
+      else if(role==='guard')q=Math.hypot(e.x-P.x,e.y-P.y);
+      else if(role==='weak')q=e.hp*(1+d/SUPPORT_BOT_LEASH);
+      else if(role==='crowd'){ let n=0; for(const o of near)if((o.x-e.x)**2+(o.y-e.y)**2<12100)n++; q=d*.5-n*70; }
+      if(e===cur)q-=role==='weak'?q*.2:60;   // เป้าเดิมได้แต้มต่อ กันสลับไปมา
+      if(q<bs){ bs=q; best=e; } }
+    return best; }
+  /* v8.3.207 ใส่ภาพ + ขนาด + เส้นเท้าของแต่ละชีต (ขอบล่างของเฟรมว่างไม่เท่ากัน เดิมตัวจม/ลอยทุกครั้งที่ตี) · kind 0 ยืน 1 วิ่ง 2 ตี */
+  supportBotFit(F,k,kind){ const sp=F.sp,fr=this.textures.getFrame?.(k,0),bk='char_'+F.id+['','_run','_attack'][kind]; if(!fr?.height)return; F.sc=F.h/fr.height*(typeof BP_POSE_SCALE!=='undefined'&&BP_POSE_SCALE[bk]||1); sp.setScale(F.sc); sp.setOrigin?.(.5,1-((typeof SUPPORT_FOOT!=='undefined'&&SUPPORT_FOOT[F.id]?.[kind])||0)/128); }
   supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; if(F.atkUntil>(this.elapsed||0))return; if(F.atkUntil){ F.atkUntil=0; F.moving=undefined; } const rk=this.supArt('char_',F.id,'_run'),ck=this.supArt('char_',F.id),ak='supbot_run_'+rk.slice(5);
     if(F.runOk===undefined){ F.runOk=false; if(sp._act&&!sp._casting)this.supportAct?.(sp,F.id,-1); F.h=F.h0||sp.displayHeight; if(this.realTex?.(rk)&&this.anims){ if(!this.anims.exists(ak)){ const n=Math.max(1,(this.textures.get(rk).frameTotal||2)-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(rk,{start:0,end:n-1}),frameRate:12,repeat:-1}); } F.runOk=this.anims.exists(ak); } }
-    const fit=k=>{ const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height); };
-    if(mv&&F.moving!==true){ F.moving=true; if(F.runOk){ sp.play(ak); fit(rk); } }
-    else if(!mv&&F.moving!==false){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture(ck,0); fit(ck); } }
+    if(mv&&F.moving!==true){ F.moving=true; if(F.runOk){ sp.play(ak); this.supportBotFit(F,rk,1); } }
+    else if(!mv&&F.moving!==false){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture(ck,0); this.supportBotFit(F,ck,0); } }
+    if(F.moving&&sp.anims)sp.anims.timeScale=Math.max(.6,Math.min(1.6,(F.spd||0)/170));   /* v8.3.207 ก้าวเร็วช้าตามความเร็วจริง */
     if(!F.runOk){ F.bob=(F.bob||0)+(mv?.3:0); sp.scaleY=(F.base||sp.scaleX)*(1+(mv?Math.sin(F.bob)*.06:0)); } }
+  /* v8.3.207 คอมโบ 3 จังหวะ: เริ่มเหวี่ยง → ดาเมจออกที่เฟรมโดน → เก็บท่า · ค้างท่าระหว่างไม้ ไม่สลับกลับไปวิ่ง */
+  supportBotSwing(F,e){ const now=this.elapsed||0,st=(F.step||0)%SUPPORT_CHAIN.length,C=SUPPORT_CHAIN[st],fin=st===SUPPORT_CHAIN.length-1,sp=F.sp;
+    F.sw={t:0,e,fin,from:st?1:0,dur:C.dur,hit:C.hit,dmg:Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_CHAIN_SEC*C.share)}; F.step=st+1; F.stepAt=now; F.cd=Math.max(-.05,F.cd)+C.gap; F.atkUntil=now+(fin?C.dur:C.gap+.06); F.moving=undefined;
+    if(Math.abs(e.x-sp.x)>4)sp.setFlipX?.(e.x>sp.x); const k=this.supArt?.('char_',F.id,'_attack'); F.sw.k=sp.type==='Sprite'&&this.realTex?.(k)?k:null; if(F.sw.k){ F.h=F.h||F.h0||sp.displayHeight; sp.stop?.(); sp.setTexture(k,F.sw.from); this.supportBotFit(F,k,2); } }
+  supportBotSwingTick(F,dt,X){ const w=F.sw,sp=F.sp; w.t+=dt;
+    if(w.k){ const n=Math.max(1,(this.textures.get(w.k).frameTotal||9)-1),f=Math.min(n-1,(typeof SUPPORT_STRIKE!=='undefined'&&SUPPORT_STRIKE[F.id])||3),u=w.t<w.hit?0:Math.min(1,(w.t-w.hit)/(w.dur-w.hit)); sp.setFrame?.(w.t<w.hit?Math.min(f-1,w.from+Math.floor(w.t/w.hit*(f-w.from))):u<.35?f:Math.min(n-1,f+1+Math.floor((u-.35)/.65*(n-1-f)))); }
+    if(!w.done){ F.sq=-.5*Math.min(1,w.t/w.hit); if(w.t>=w.hit){ w.done=true; F.sq=w.fin?1.7:1; const r=(X.range||170)+90; let e=w.e; if(!e.active||!(e.hp>0)){ e=null; let bd=r; this.enemies?.children?.iterate?.(o=>{ if(!this.supportBotValid(o,this.player,80))return; const q=Math.hypot(o.x-sp.x,o.y-sp.y); if(q<bd){ bd=q; e=o; } }); } if(e)this.supportBotHit(F,e,w.dmg,X,w.fin); } }
+    if(w.t>=w.dur)F.sw=null; }
+  supportBotSpring(F,dt){ const sp=F.sp; if(!F.sc||sp.type!=='Sprite')return; if(!F.sw||F.sw.done)F.sq=(F.sq||0)*Math.exp(-dt*11); const q=(F.sq||0)*.07,ln=F.sw?0:Math.max(-.09,Math.min(.09,(F.vx||0)/SUPPORT_BOT_SPD*.07)); sp.setScale(F.sc*(1+q),F.sc*(1-q)); F.lean=(F.lean||0)+(ln-(F.lean||0))*Math.min(1,dt*10); sp.setRotation?.(F.lean); }
   supportBotFx(F,k,x,y,size){ const alt=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id,key=[k,alt].find(q=>q&&this.realTex?.(q)&&ASSET_FX[q]);
     if(key)this.spawnFxAnim?.(key,x,y,{force:true,normal:!/^sup1/.test(key),depth:99001,scale:size/ASSET_FX[key].fw}); else this.vfxHitRing?.(x,y,F.col,false); }
-  supportBotAtkAnim(F){ const sp=F.sp,bk='char_'+F.id+'_attack',k=this.supArt('char_',F.id,'_attack'),ak='supbot_atk_'+k.slice(5); if(sp?.type!=='Sprite'||!this.realTex?.(k)||!this.anims)return false; if(!this.anims.exists(ak)){ const n=Math.max(1,this.textures.get(k).frameTotal-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(k,{start:0,end:n-1}),frameRate:Math.max(10,Math.round(n/SUPPORT_BOT_ATK_SEC)),repeat:0}); } if(!this.anims.exists(ak))return false; F.h=F.h||F.h0||sp.displayHeight; sp.play(ak); const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height*(typeof BP_POSE_SCALE!=='undefined'&&BP_POSE_SCALE[bk]||1)); F.atkUntil=(this.elapsed||0)+SUPPORT_BOT_ATK_SEC; F.moving=undefined; return true; }   /* v8.3.159 เจ้าของ: ซัพพอร์ตใช้ท่าโจมตีจาก sprite sheet ตัวเอง */
-  supportBotHit(F,e,dmg,X){ const sp=F.sp,sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55; if(e&&Math.abs(e.x-sp.x)>4)sp.setFlipX?.(e.x>sp.x); this.supportBotAtkAnim?.(F);
-    const land=()=>{ if(!e.active||!(e.hp>0)||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.hit,e.x,e.y-10,X.hs||56); };
-    if(X.melee){ const ox=sp.x; this.tweens.add({targets:sp,x:ox+(e.x>ox?14:-14),duration:80,yoyo:true}); land(); return; }
-    const k=[X.shot,'sup110_shot_'+F.id].find(q=>q&&this.realTex?.(q)&&this.bpAnim?.(q)),own=k&&k===X.shot,sz=own?(X.ss||36):28;
-    const b=this.camWorld(k?this.add.sprite(sx,sy,k,0).setDisplaySize(sz,sz).setBlendMode(own?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD).setRotation(Math.atan2(e.y-10-sy,e.x-sx)).setDepth(99000):this.add.circle(sx,sy,7,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000)); if(k)b.play?.({key:k,repeat:-1});
-    this.tweens.add({targets:b,x:e.x,y:e.y-10,duration:Math.min(260,60+this.dist(sx,sy,e.x,e.y)*.5),ease:'Quad.in',onComplete:()=>{ b.destroy(); land(); }}); }
+  supportBotHit(F,e,dmg,X,fin){ const sp=F.sp,big=fin?1.35:1,sx=sp.x+(e.x>sp.x?14:-14),sy=sp.y-(sp.displayHeight||70)*.5;
+    const land=()=>{ if(!e.active||!(e.hp>0)||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.hit,e.x,e.y-10,(X.hs||56)*big); };
+    if(X.melee){ const a=Math.atan2(e.y-sp.y,e.x-sp.x),v=fin?260:160; F.vx=(F.vx||0)+Math.cos(a)*v; F.vy=(F.vy||0)+Math.sin(a)*v; land(); return; }   /* v8.3.207 พุ่งด้วยความเร็วจริง ไม่ใช้ tween ชนกับการเดิน */
+    const k=[X.shot,'sup110_shot_'+F.id].find(q=>q&&this.realTex?.(q)&&this.bpAnim?.(q)),own=k&&k===X.shot,sz=(own?(X.ss||36):28)*big;
+    const b=this.camWorld(k?this.add.sprite(sx,sy,k,0).setDisplaySize(sz,sz).setBlendMode(own?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD).setRotation(Math.atan2(e.y-10-sy,e.x-sx)).setDepth(99000):this.add.circle(sx,sy,7*big,F.col,1).setStrokeStyle(2,0xffffff,.9).setDepth(99000)); if(k)b.play?.({key:k,repeat:-1});
+    const o={t:0}; let ex=e.x,ey=e.y-10; this.tweens.add({targets:o,t:1,duration:Math.min(260,60+this.dist(sx,sy,ex,ey)*.5),ease:'Quad.in',onUpdate:()=>{ if(!b.active)return; if(e.active&&e.hp>0){ ex=e.x; ey=e.y-10; } b.setPosition(sx+(ex-sx)*o.t,sy+(ey-sy)*o.t); },onComplete:()=>{ b.destroy(); land(); }}); }   /* v8.3.207 กระสุนตามเป้าที่ขยับ */
   supportBotUnique(F){ const sp=F.sp,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{},fin=()=>{ this._supFight=null; F.out(); };
-    if(!sp?.active||!F.alive()){ fin(); return; } this.supportBotAnim(F,false); this.supportAct?.(sp,F.id,'cast');
+    if(!sp?.active||!F.alive()){ fin(); return; } F.sw=null; F.atkUntil=0; F.sq=0; F.lean=0; this.supportBotAnim(F,false); if(F.sc)sp.setScale?.(F.sc); sp.setRotation?.(0); this.supportAct?.(sp,F.id,'cast');
     try{ Sfx.playFile?.('sfx_a28_sup_cast',.32,1); }catch(e){} this.supportCutin?.(F.id,{em:X.em||'✦',name:X.name||F.kit?.name||'Unique'},F.col);
     const cy=sp.y-(sp.displayHeight||70)*.5,chg=this.camWorld(this.add.circle(sp.x,cy,14,F.col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(sp.y+4));
     this.tweens.add({targets:chg,scale:{from:.6,to:2.4},alpha:{from:.15,to:.95},duration:SUPPORT_BOT_CAST_MS,ease:'Quad.in'}); this.tweens.add({targets:sp,y:sp.y-8,duration:220,yoyo:true,repeat:1,ease:'Sine.inOut'});

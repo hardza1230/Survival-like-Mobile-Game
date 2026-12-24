@@ -7,7 +7,7 @@ assert(P.includes("if(inStack&&this._stack?.o===o)this.stackRun(()=>this.gpFinis
 assert(method('gpTick').includes("if(S.phase==='table'){ if(S.plates?.length)this.gpFinish(o,S); return; }"),'no lingering popup table phase');
 // 2. walk anim follows real movement (following the hero / leash pull too)
 const cfg=s.match(/const SUPPORT_BOT=true,[^\n]*\n/)[0]+s.match(/const SUPPORT_BOT_FX=\{[\s\S]*?\}\};\n/)[0];
-const K=vm.runInNewContext('const SUPPORT_FIGHT_POW=.4,SUPPORT_FIGHT_EVERY=.5;'+cfg+'class K{'+['supportBotTick','supportBotTarget','supportBotAnim','mainDps'].map(method).join('\n')+'};K',{Math,Infinity});
+const K=vm.runInNewContext('const SUPPORT_FIGHT_POW=.4,SUPPORT_FIGHT_EVERY=.5,SUPPORT_LOCK_SEC=1;'+cfg+'class K{'+['supportBotTick','supportBotTarget','supportBotValid','supportBotSpring','supportBotAnim','mainDps'].map(method).join('\n')+'};K',{Math,Infinity});
 { const k=new K(),calls=[]; Object.assign(k,{elapsed:0,state:'play',player:{x:0,y:0},enemies:{children:{iterate(){}}},_dpsW:0,_dpsT:0}); k.supportBotAnim=(F,mv)=>calls.push(mv);
   const sp={x:-70,y:0,setDepth(){},setFlipX(){}},F={sp,id:'mint',side:-1,until:10,cd:1};
   k.supportBotTick(F,.033); for(let i=1;i<=12;i++){ k.player.x=i*12; k.supportBotTick(F,.033); }   // v8.3.160 bot ignores tiny moves (40px dead zone) · hero walks → bot catches up in small hops, anim keeps playing between hops

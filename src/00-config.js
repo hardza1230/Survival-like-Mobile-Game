@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.206';
+const GAME_VERSION = '8.3.207';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -356,7 +356,13 @@ const SUPPORT_BUFF={
 /* v8.3.118 เจ้าของ 6 ธ.ค.: ตัวรองเป็นบอท เดินไล่ตีศัตรูในรัศมี 250 px รอบตัวหลักเอง 10 วิ (แรง 40% ของดาเมจต่อวิของตัวหลัก) แล้วร่าย Unique จริง 1 ครั้งก่อนหายไป
    ใช้ภาพจริงของฮีโร่ตัวนั้น (ท่าวิ่ง char_<id>_run · ลูกยิง/แสงโดน/Unique จากชุด VFX ของฮีโร่) · ไม่มีภาพ = ลูกยิงใบ 110 → ลูกกลมสี
    Unique ต่อเป้า = มากกว่าระหว่าง (SUPPORT_KIT.dmg × SUPPORT_POWER × เลเวล) กับ (ดาเมจต่อวิตัวหลัก × SUPPORT_BOT_UQ_POW × SUPPORT_BOT_UQ_SEC) · บอส/มินิบอส ×0.8 */
-const SUPPORT_BOT=true, SUPPORT_BOT_SEC=10, SUPPORT_BOT_LEASH=250, SUPPORT_BOT_SPD=230, SUPPORT_BOT_CAST_MS=900, SUPPORT_BOT_UQ_POW=.4, SUPPORT_BOT_UQ_SEC=2, SUPPORT_BOT_STRAFE=.45, SUPPORT_BOT_ATK_SEC=.42;   // v8.3.159 วนรอบเป้า 45% ความเร็ว · ท่าโจมตี 0.42 วิ
+const SUPPORT_BOT=true, SUPPORT_BOT_SEC=10, SUPPORT_BOT_LEASH=250, SUPPORT_BOT_SPD=230, SUPPORT_BOT_CAST_MS=900, SUPPORT_BOT_UQ_POW=.4, SUPPORT_BOT_UQ_SEC=2, SUPPORT_BOT_STRAFE=.45;   // v8.3.159 วนรอบเป้า 45% ความเร็ว · ท่าโจมตี 0.42 วิ
+/* v8.3.207 เจ้าของ: ตัวรองตี 3 จังหวะใน 1.5 วิ (25/25/50% ดาเมจรวมเท่าเดิม) · gap = เวลาถึงไม้ถัดไป · dur = ความยาวท่า · hit = วินาทีที่ดาเมจออก */
+const SUPPORT_CHAIN_SEC=1.5, SUPPORT_CHAIN=[{share:.25,gap:.38,dur:.36,hit:.14},{share:.25,gap:.38,dur:.36,hit:.14},{share:.5,gap:.74,dur:.5,hit:.22}], SUPPORT_LOCK_SEC=1;
+/* หน้าที่ประจำตัว: big = บอส/Elite ก่อน · crowd = กลุ่มแน่นสุด · guard = ตัวที่ใกล้ผู้เล่นสุด · weak = เลือดน้อยสุด */
+const SUPPORT_ROLE={momo:'big',sesame:'big',mint:'crowd',taro:'crowd',cocoa:'guard',yuzu:'weak'};
+const SUPPORT_STRIKE={momo:4,mint:2,cocoa:3,taro:3,yuzu:3,sesame:3};   // เฟรมที่เหวี่ยงโดนในชีต attack
+const SUPPORT_FOOT={momo:[5,8,8],mint:[7,10,10],cocoa:[3,6,11],taro:[5,6,6],yuzu:[6,6,6],sesame:[14,6,6]};   // ขอบว่างใต้เท้า (px ของเฟรม 128) ชีตยืน/วิ่ง/ตี วัดจากไฟล์จริง
 const SUPPORT_BOT_FX={
   momo:{name:'Strawberry Rebound',em:'🍓',style:'rain',range:170,shot:'bpx_momo810_seed',ss:44,hit:'bpx_momo810_pellethit',hs:70,uq:'bpx_momo810_pinball',us:120},
   mint:{name:'Mint Gale',em:'🌬️',style:'ring',range:170,shot:'bpx_mint819_shard',ss:40,hit:'bpx_mint819_hit',hs:64,uq:'vfx_glacier_bloom'},
