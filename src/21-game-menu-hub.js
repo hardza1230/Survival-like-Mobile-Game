@@ -2112,7 +2112,7 @@
     const art=k=>this.tuHas(k),panel=(k,x,y,pw0,ph0,tone,cell=0)=>{ const p=art(k)?this.tuPanel(k,cell,x,y,pw0,ph0):null; if(p)this.menu.add(p); else this.hubPanel(x,y,pw0,ph0,tone); return p; },img=(k,cell,x,y,w0,h0)=>{ const o=art(k)?this.tuImg(k,cell,x,y,w0,h0):null; if(o)this.menu.add(o); return o; };
     const dim=this.add.graphics();dim.fillStyle(0x0d0816,.24).fillRect(0,0,w,h);this.menu.add(dim);this._cosBackAt=this.menu.length;   /* v8.3.202 ปีกใหญ่วางตรงนี้ = หลังปุ่มทุกปุ่ม */
     const top=Math.max(10,h*.014),side=12,pw=Math.min(184,w*.47),ph=58;panel('lb_profile_frame',side,top,pw,ph);
-    const fc=LOBBY_FACE[c];   // v7.9.62 หน้าฮีโร่จาก card_<hero> (roster_ เป็นภาพแนวนอน ครอปแล้วเห็นแค่ผม)
+    const fc=lobbyFace(c);   // v7.9.62 หน้าฮีโร่จาก card_<hero> (roster_ เป็นภาพแนวนอน ครอปแล้วเห็นแค่ผม)
     if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,fx=fc[0]*iw-q/2,fy=fc[1]*ih-q/2,k=44/q;av.setCrop(fx,fy,q,q).setScale(k).setPosition(side+31-(fx+q/2)*k,top+ph/2-(fy+q/2)*k);this.menu.add(av); }
     else if(this.textures.exists('roster_'+c)){ const av=this.add.image(side+31,top+ph/2,this.skinKey?.('roster_'+c,c)||('roster_'+c)),q=Math.min(av.width,av.height);av.setCrop((av.width-q)/2,(av.height-q)/2,q,q).setScale(44/q);this.menu.add(av); }
     if(!img('lb_avatar_ring',0,side+31,top+ph/2,54,54)){ const fr=this.add.graphics();fr.lineStyle(2,0xffd36e,.9).strokeRoundedRect(side+8,top+ph/2-23,46,46,8);this.menu.add(fr); }
@@ -2160,7 +2160,7 @@
     const seen=d.cardSeen||{},nw=Object.keys(CARD_UNLOCK).filter(k=>CARD_UNLOCK[k]===si&&!seen[k]);   // v7.9.50 progression hint
     const heroY=panY-(nw.length?20:10),heroH=Math.min(h*.46,heroY-(top+ph+126));
     // v7.9.62 ฉากหลังมืดลง + แสงนุ่มหลังตัว + แท่นแสง/เงาใต้เท้า (เดิมฮีโร่ลอยและกลืนกับฉาก)
-    { const g=this.add.graphics(),hc=ch.color||0xffc6e0,gx0=w/2,gy0=heroY-heroH*.5,R0=heroH*.62,fy=heroY-heroH*(1-((LOBBY_FACE[c]||[])[3]||1))-2;
+    { const g=this.add.graphics(),hc=ch.color||0xffc6e0,gx0=w/2,gy0=heroY-heroH*.5,R0=heroH*.62,fy=heroY-heroH*(1-((lobbyFace(c)||[])[3]||1))-2;
       for(let i=32;i>=1;i--)g.fillStyle(i>22?hc:0xfff1dc,.014).fillCircle(gx0,gy0,R0*i/32);
       for(let i=10;i>=1;i--)g.fillStyle(0xffe2a6,.08).fillEllipse(w/2,fy,heroH*.8*i/10,heroH*.15*i/10);
       const sg=this.add.graphics().setPosition(w/2,fy); if(!art('lb_hero_shadow')){sg.lineStyle(1.5,0xffe7b0,.5).strokeEllipse(0,0,heroH*.6,heroH*.1);sg.fillStyle(0x1a0f24,.35).fillEllipse(0,0,heroH*.4,heroH*.06).fillStyle(0x1a0f24,.25).fillEllipse(0,0,heroH*.24,heroH*.035);}this.menu.add(g);this.menu.add(sg);const si=img('lb_hero_shadow',0,w/2,fy,heroH*.8,heroH*.24);
@@ -2171,9 +2171,10 @@
     if(this.textures.exists(hk)&&this.lobbyHeroWarp?.(hk,w/2,heroY,heroH)){}
     else if(this.textures.exists(hk)){ const hi=this.add.image(w/2,heroY,hk).setOrigin(.5,1);hi.setScale(heroH/hi.height);this.menu.add(hi);this.hubTween({targets:hi,y:heroY-5,duration:1600,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
     else this.hubText(w/2,heroY-heroH/2,ch.emoji||'🍡',Math.min(96,heroH*.5),'#fff',.5);
+    this.plainLobby?.(hk,w/2,heroY,heroH);
     this.lobbyHeroAmbient?.('front',w/2,heroY,heroH,ch.color||0xffc6e0);
     /* v7.9.94 เจ้าของ: กล่องคำพูดลอยเหนือหัวฮีโร่ (หางชี้ลง) · กว้างไม่เกินช่องระหว่างปุ่มข้างจอ */
-    { const gapW=w-2*(side+54)-8,bw=Math.max(120,Math.min(170,gapW-16)),lf=LOBBY_FACE[c]||[.5,.28,.27,1],headY=Math.min(heroY-heroH*(1-lf[1]+lf[2]*.62),heroY-heroH*.95+10),hx=w/2+(lf[0]-.5)*heroH*.55;
+    { const gapW=w-2*(side+54)-8,bw=Math.max(120,Math.min(170,gapW-16)),lf=lobbyFace(c)||[.5,.28,.27,1],headY=Math.min(heroY-heroH*(1-lf[1]+lf[2]*.62),heroY-heroH*.95+10),hx=w/2+(lf[0]-.5)*heroH*.55;
       this.startLobbyVoice(c,hx,headY,bw,top+ph+8,side+54+4,w-side-54-4); }
     // กล่องด่าน (A1) · CHAPTER · C1-1 · ชื่อ · ดาว 3 ดวง (D1)
     if(!panel('lb_stage_panel',px,panY,panW,panH)){ const pg=this.add.graphics();pg.fillStyle(0x000000,.4).fillRoundedRect(px+3,panY+4,panW,panH,18).fillStyle(0x2a1a3a,.96).fillRoundedRect(px,panY,panW,panH,18).lineStyle(3,0xffc43d,1).strokeRoundedRect(px,panY,panW,panH,18);this.menu.add(pg); }

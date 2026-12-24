@@ -217,6 +217,7 @@ const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Tra
 const SKIN_PRICE=1200;
 const SKINS=[
   {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
+  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],gm:1},   /* v8.3.204 ใบ 121 ทดลอง: เห็นและใส่ได้เฉพาะ GM ไม่ขาย */
   {id:'mint_snow',hero:'mint',tag:'snow',name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
   {id:'cocoa_chef',hero:'cocoa',tag:'chef',name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
   {id:'taro_star',hero:'taro',tag:'star',name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
@@ -233,13 +234,14 @@ const Cos={
   skinItem(id){ return SKINS.find(k=>k.id===id)||null; },
   skinsFor(hero){ return SKINS.filter(k=>k.hero===hero); },
   skinReady(k){ return !!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['card_'+k.hero+'__'+k.tag]; },
-  skinOwns(id){ return !!this.data().sown[id]; },
+  skins(){ return SKINS.filter(k=>!k.gm||(typeof GM!=='undefined'&&GM.on())); },
+  skinOwns(id){ return this.skinItem(id)?.gm?typeof GM!=='undefined'&&GM.on():!!this.data().sown[id]; },
   skin(hero){ const id=this.data().skin[hero],k=this.skinItem(id); return k&&this.skinOwns(id)&&this.skinReady(k)?k:null; },
   setSkin(hero,id){ if(id&&(!this.skinOwns(id)||this.skinItem(id)?.hero!==hero))return false; this.data().skin[hero]=id||null; Save.save(); return true; },
   /* v8.2.55 จ่ายได้ 2 ทาง: cur='thread' (🧶 ได้จากการเล่น · ค่าเริ่ม) หรือ 'lolli' (🍭 เงินจริง) · ราคาเท่ากัน */
   pay(n,cur){ return cur==='lolli'?Save.spendLollipops(n):Save.spendThreads(n); },
   canPay(n,cur){ return (cur==='lolli'?Save.lollipops():Save.threads())>=n; },
-  buySkin(id,cur){ const k=this.skinItem(id); if(!k||this.skinOwns(id)||!this.skinReady(k))return false; if(!this.pay(SKIN_PRICE,cur))return false; this.data().sown[id]=1; this.data().skin[k.hero]=id; Save.save(); return true; },
+  buySkin(id,cur){ const k=this.skinItem(id); if(!k||k.gm||this.skinOwns(id)||!this.skinReady(k))return false; if(!this.pay(SKIN_PRICE,cur))return false; this.data().sown[id]=1; this.data().skin[k.hero]=id; Save.save(); return true; },
   item(id){ return COSMETICS.find(c=>c.id===id)||null; },
   owns(id){ return !!this.data().own[id]; },
   equipped(slot){ if(COS_RETIRED.includes(slot))return null; const id=this.data().eq[slot]; return id&&this.owns(id)?this.item(id):null; },
@@ -261,6 +263,33 @@ const Cos={
 };
 /* v8.3.202 เจ้าของ: ปีก/สัตว์เลี้ยงไม่เด่นและไม่สมส่วน → ขนาดและตำแหน่งต่อฮีโร่ (วัดจากภาพจริง) · ปีกต้องกว้างกว่าผม/ชุด ไม่งั้นโดนบังหมด
    lw = ขนาดปีกในเมนู ÷ ความสูงฮีโร่ · ly = ตำแหน่งปีก 0 หัว → 1 เท้า · lp = [x,y,ขนาด] สัตว์เลี้ยงในเมนู · sw/sy = ปีกในด่าน (เท่า, พิกเซลจากกลางตัว) · sp = [x,y] สัตว์เลี้ยงในด่าน */
+/* v8.3.204 ใบ 121 ชุดเรียบ: จุดยึดหัวต่อเฟรม [x,y,องศา,ขนาด] ในเฟรม 128 (0 = ซ่อน) · สร้างด้วย scripts/pack-plain121.py --anchors */
+const COS_ANCHOR={
+  char_momo_idle:[[80,50,0,1],[81,48,0,0.98],[81,50,0,1],[80,51,0,0.98],[82,50,0,1.02],[83,48,0,1],[82,50,0,1.02],[82,50,0,1.02]],
+  char_momo_run:[[87,44,0,1.02],[88,47,0,0.98],[90,45,0,1.02],[91,44,0,1.04],[92,47,2,1.02],[91,46,2,1.02],[92,46,2,1],[91,47,2,1],[91,47,0,1.02],[92,48,0,0.98],[93,47,2,1],[91,47,2,1]],
+  char_momo:[[80,45,2,1.04],[80,45,4,1.06],[75,56,0,1.12],[96,49,4,1.06],[79,45,0,0.98],[78,51,22,1.1],0,[70,44,-2,1.04]],
+  char_momo_attack:[[79,61,0,0.82],[78,61,0,0.82],[78,61,0,0.82],[78,61,0,0.82],[80,63,0,0.8],[78,63,0,0.8],[78,64,0,0.78],[78,64,0,0.78]],
+  char_momo_dash:[[81,81,4,0.78],[82,75,2,0.8],[85,74,4,0.78],[91,78,6,0.78],[95,84,6,0.8],[86,69,0,0.78],[83,80,4,0.82],[83,63,0,0.82]],
+  char_momo_hurt:[[88,51,-2,0.96],[84,53,4,0.92],[87,54,4,0.96],[91,57,14,0.98],[89,71,16,0.98],[87,66,16,0.94],[89,58,2,0.96],[89,53,0,0.98]],
+  char_momo_victory:[[83,47,0,0.94],[84,48,0,0.98],[84,45,0,0.94],[86,45,-4,0.98],[84,47,-4,0.98],[84,45,-4,0.96],[84,45,-4,0.96],[84,45,0,0.96]],
+  char_momo_sniper_run_motion823:[[85,53,0,0.94],[87,55,2,0.88],[88,54,0,0.92],[88,54,2,0.92],[88,54,0,0.94],[88,55,2,0.9],[87,55,2,0.9],[89,54,2,0.92]],
+  char_momo_sniper_charge_motion823:[[83,64,-4,0.76],[81,62,-4,0.76],[81,64,-4,0.74],[80,65,0,0.74],[80,65,-2,0.76],[83,65,-2,0.76],[84,65,-2,0.74],[85,65,-2,0.76]]};
+/* k=ภาพ · p=จุดสวมในภาพ (สัดส่วน) · f=[dx,dy,กว้าง,เอียง] จากกลางหัวในเฟรม · c=[x,y,กว้าง,เอียง] บนภาพเต็มตัว 768×1024 */
+const PLAIN_GEAR=[{opt:'glasses',k:'cos_glasses_round',p:[294/512,114/256],f:[1,14.5,42,0],c:[410,284,240,-3]},{opt:'hat',k:'cos_hat_beret',p:[.5,388/512],f:[-1,-13,62,4],c:[392,150,372,3]}];
+/* หน้ากากเปลี่ยนสี: แดง = เสื้อ · เขียว = กางเกง (สีใช้ชุดเดียวกับ COS_DYES) */
+const PLAIN_MASK={
+  card_momo__plain:'assets/art/skins121/momo/mask/card_momo__plain.webp',
+  roster_momo__plain:'assets/art/skins121/momo/mask/roster_momo__plain.webp',
+  char_momo__plain:'assets/art/skins121/momo/mask/char_momo__plain.webp',
+  char_momo_attack__plain:'assets/art/skins121/momo/mask/char_momo_attack__plain.webp',
+  char_momo_dash__plain:'assets/art/skins121/momo/mask/char_momo_dash__plain.webp',
+  char_momo_hurt__plain:'assets/art/skins121/momo/mask/char_momo_hurt__plain.webp',
+  char_momo_idle__plain:'assets/art/skins121/momo/mask/char_momo_idle__plain.webp',
+  char_momo_run__plain:'assets/art/skins121/momo/mask/char_momo_run__plain.webp',
+  char_momo_sniper_charge_motion823__plain:'assets/art/skins121/momo/mask/char_momo_sniper_charge_motion823__plain.webp',
+  char_momo_sniper_run_motion823__plain:'assets/art/skins121/momo/mask/char_momo_sniper_run_motion823__plain.webp',
+  char_momo_victory__plain:'assets/art/skins121/momo/mask/char_momo_victory__plain.webp'};
+function lobbyFace(c,tag){ const t=tag!==undefined?tag:typeof Cos!=='undefined'&&typeof Save!=='undefined'&&Save.data&&Cos.skin?.(c)?.tag; return (t&&LOBBY_FACE[c+'__'+t])||LOBBY_FACE[c]; }
 const COS_FIT={
   momo:{lw:1.3,ly:.2,lp:[.56,-.04,.3],sw:.74,sy:-10,sp:[42,-38]},
   mint:{lw:1.3,ly:.2,lp:[.56,-.04,.3],sw:.78,sy:-12,sp:[44,-40]},

@@ -6316,3 +6316,13 @@ Owner 24 Dec: art orders 118–120 arrived; quality of life may now be sold (nev
 - **Loadouts:** Equipment → 🎒 Loadout after Chapter 1. 2 free slots, up to 3 more at 60 Lollipops each. Saved gear is skipped by quick salvage, merge fodder and trade-in; single salvage asks first.
 - **Ad Skip** (THB 149, once): ad rewards without the ad, same daily limits. Real-money buttons stay hidden while `IAP_ENABLED=false`; GM has a test toggle.
 - 49 delivered files checked by sha, ~1.0 MB packed, all lazy, emoji fallbacks kept. The white cut-out line around the Tiny Fruit Trail is cleaned in `scripts/pack-shop118-119-120.py`.
+
+# Delivery: v8.3.202 — Battle speed, bigger bag, saved outfits and wings that fit
+
+- **Speed button:** Story stages that were cleared before the run show the speed button: ×1 / ×1.5 free, ×2 with a permanent 120 🍭 purchase (`SPEED2_PRICE`, `Save.data.speed2`). Hidden on a first clear, tutorial, Delve, Hunger Rift, Red Mouth and Boss Rush (`speedRunOk`, `speedSteps`, `speedNext` in src/00). GM keeps ×1–×4. `setGameSpeed` now accepts half steps.
+- **Gear bag:** +50 slots for 60 🍭, twice (100 → 200) · `Save.gearBagBuy`, `BAG_*`.
+- **Outfits:** Wardrobe → 👗 Outfits saves worn items, dyes and the current hero's skin; 1 slot free, 40 🍭 per extra slot, 5 max (`Cos.set*`, `OSET_*`). Shares the popup with Loadouts (`slotPopup`).
+- **Shop:** ×2 Speed and Gear Bag cards under Ad Skip, two taps to buy. All 🍭 purchases stay hidden while `IAP_ENABLED=false`.
+- **Wings and pets fit each hero:** `COS_FIT` (src/08) holds size and position per hero for Lobby, Wardrobe and stage. Wings are about 40–80% bigger, no longer jump when a pose changes size, and sit behind the Lobby buttons.
+- **Fixed:** wings were drawn in front of the hero at the stage start (depth 0 was read as "no depth").
+- **Art order 121:** plain normal outfit for Strawberry (12 files), with prompt.

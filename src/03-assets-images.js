@@ -1328,6 +1328,14 @@ const ASSET_IMAGES = {
   roster_taro__star:'assets/art/skins69/taro/roster_taro__star.webp',
   card_yuzu__summer:'assets/art/skins69/yuzu/card_yuzu__summer.webp',
   roster_yuzu__summer:'assets/art/skins69/yuzu/roster_yuzu__summer.webp',
+  /* v8.3.204 ใบ 121 ชุดเรียบ Strawberry (ทดลอง · GM) */
+  card_momo__plain:'assets/art/skins121/momo/card_momo__plain.webp',
+  roster_momo__plain:'assets/art/skins121/momo/roster_momo__plain.webp',
+  skin_icon_momo_plain:'assets/art/skins121/momo/skin_icon_momo_plain.webp',
+  cos_hat_beret:'assets/art/skins121/momo/cos_hat_beret.webp',
+  cos_hat_beret_s:'assets/art/skins121/momo/cos_hat_beret_s.webp',
+  cos_glasses_round:'assets/art/skins121/momo/cos_glasses_round.webp',
+  cos_glasses_round_s:'assets/art/skins121/momo/cos_glasses_round_s.webp',
   /* v8.1.93 ใบ 70/72–74 ภาพเมนู (menu-lazy · art/menu74, art/patrol70) */
   ic_hunger_splinter:'assets/art/menu74/ic_hunger_splinter.webp',
   ic_hunger_stone:'assets/art/menu74/ic_hunger_stone.webp',

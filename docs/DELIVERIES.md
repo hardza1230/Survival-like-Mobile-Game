@@ -1,6 +1,19 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.203 — Tougher Elites and Sticky Mochi
+# Latest delivery: v8.3.204 — Strawberry Everyday Outfit (trial)
+
+Order 121 art wired as a GM-only trial. Normal players see no change.
+
+- **Art:** 14 files checked (sha, bytes, frame grid; feet match the old sheets on every frame) and packed to `assets/art/skins121/momo/` (`scripts/pack-plain121.py`, 0.6 MB with masks), menu/stage-lazy.
+- **Outfit:** `SKINS` row `momo_plain` with `gm:1`. `Cos.skins()` lists it and `skinOwns` allows it only while GM is on; it cannot be bought. GM off = the normal outfit again.
+- **Beret and glasses:** one picture each. `COS_ANCHOR` holds the head centre, tilt and size for all 76 frames (KO hides them); `plainTick` places them before each render, `plainLobby` in the Lobby and Wardrobe.
+- **Shirt and shorts colours:** masks per sheet, tinted once with the free dye colours (`plainDye`).
+- `lobbyFace` gives the new standing pose its own face and foot point. Skins page fits a third row.
+- GM Tools: beret, glasses, shirt colour, shorts colour.
+- Not done: no sale, default outfit unchanged, other five heroes not ordered.
+- Test: `tests/plain-outfit-83204.test.cjs`.
+
+# Previous delivery: v8.3.203 — Tougher Elites and Sticky Mochi
 
 Owner 24 Dec: Elites and special foes die too fast · merging mochi foes as a random event (approved numbers).
 
@@ -12,13 +25,3 @@ Owner 24 Dec: Elites and special foes die too fast · merging mochi foes as a ra
 - **Sticky Mochi event:** 15% per wave from C1-3, once per stage, 25 s (`SM_*`, `stickyTick`). Nearby normal foes merge: up to 12 per blob, 3 blobs, HP = what is left ×1.3, slower but hits harder. Pop = EXP ×1.5, and every foe inside counts for KOs and Sugar. A full ×12 blob drops one Gear box per event. Merging waits during missions, Seed Rift and Crown Root. Mission and special foes never merge.
 - GM Tools: “Sticky Mochi in every stage”. No new art or sound files.
 - Test: `tests/sticky-elite-83203.test.cjs`.
-
-# Previous delivery: v8.3.202 — Battle speed, bigger bag, saved outfits and wings that fit
-
-- **Speed button:** Story stages that were cleared before the run show the speed button: ×1 / ×1.5 free, ×2 with a permanent 120 🍭 purchase (`SPEED2_PRICE`, `Save.data.speed2`). Hidden on a first clear, tutorial, Delve, Hunger Rift, Red Mouth and Boss Rush (`speedRunOk`, `speedSteps`, `speedNext` in src/00). GM keeps ×1–×4. `setGameSpeed` now accepts half steps.
-- **Gear bag:** +50 slots for 60 🍭, twice (100 → 200) · `Save.gearBagBuy`, `BAG_*`.
-- **Outfits:** Wardrobe → 👗 Outfits saves worn items, dyes and the current hero's skin; 1 slot free, 40 🍭 per extra slot, 5 max (`Cos.set*`, `OSET_*`). Shares the popup with Loadouts (`slotPopup`).
-- **Shop:** ×2 Speed and Gear Bag cards under Ad Skip, two taps to buy. All 🍭 purchases stay hidden while `IAP_ENABLED=false`.
-- **Wings and pets fit each hero:** `COS_FIT` (src/08) holds size and position per hero for Lobby, Wardrobe and stage. Wings are about 40–80% bigger, no longer jump when a pose changes size, and sit behind the Lobby buttons.
-- **Fixed:** wings were drawn in front of the hero at the stage start (depth 0 was read as "no depth").
-- **Art order 121:** plain normal outfit for Strawberry (12 files), with prompt.

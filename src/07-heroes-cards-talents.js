@@ -148,7 +148,7 @@ const RELIC_SYNERGIES = [
 ];
 /* ---- CHARACTER COMBAT PROFILES: บทบาท + Stats + อาวุธประจำตัว ---- */
 // v7.9.62 จุดกลางหน้า [x/กว้าง, y/สูง, ขนาด/สูง] ใน card_<hero> สำหรับรูปโปรไฟล์ Lobby
-const LOBBY_FACE={momo:[.492,.278,.273,.985],mint:[.521,.293,.273,.984],cocoa:[.521,.361,.234,.902],taro:[.449,.259,.264,.966],sesame:[.475,.278,.264,.975],yuzu:[.540,.278,.273,.98]};   // [3] = เท้า (ขอบล่างของภาพทึบ)
+const LOBBY_FACE={momo:[.492,.278,.273,.985],mint:[.521,.293,.273,.984],cocoa:[.521,.361,.234,.902],taro:[.449,.259,.264,.966],sesame:[.475,.278,.264,.975],yuzu:[.540,.278,.273,.98],momo__plain:[.527,.272,.273,.981]};   // [3] = เท้า (ขอบล่างของภาพทึบ)
 // Alternating spoken lines / thoughts, following the personalities in art order34.
 const LOBBY_LINES={   // v7.9.94 เจ้าของ: สั้น กวน ๆ น่ารัก (ลอยเหนือหัว)
   momo:[['says','Poke me again. I dare you!'],['thinks','Cake first. Saving the world second.'],['says','Pew pew! Did you see that?'],['thinks','I tripped. It was a dance move.'],['says','Let’s go! My feet are bouncy!'],['thinks','Is it snack time yet?']],
