@@ -1,0 +1,32 @@
+[
+  {
+    "key": "sup104_cutin_momo__plain",
+    "prompt": "Costume-only edit of FIRST supplied picture. Preserve EXACT same action framing and the big glowing RED HEART WEAPON in front of the extended punching hand. Essential: luminous red heart projectile nestled in red and gold rings, sparks and swooshing pink trails. Pink hair green eyes smiling chibi, side ponytail with tiny strawberry clip and small bow. Replace outfit with simple white T-shirt fully covering waist, small red fitted fighting gloves cream cuffs as second reference. Transparent RGBA wide landscape 8:3 banner. Entire character and heart within LEFT 45 percent of canvas. Right half totally empty transparent. No text no background.",
+    "reference": "incoming/support104/sup104_cutin_momo.png"
+  },
+  {
+    "key": "sup104_act_momo__plain",
+    "prompt": "Edit FIRST image precisely, costume change only. Second image is outfit reference.  (must match the approved full-body cards)\n- Strawberry (momo): plain white crew-neck T-shirt, blue denim shorts, small red fitted gloves, slim pink ponytail with a small red bow and strawberry clip. Match assets/art/skins121/momo/card_momo__plain.webp\n7-12. sup104_act_<id>__plain.png - 1152x384 - 12 frames of 192x192, 6 columns x 2 rows, never fewer. Frames 1-3 in the air, 4 landing, 5-10 casting loop (10 connects back to 5), 11-12 release. Same pose per frame, feet within 6 px, body center within 10 px, same character size, 8% empty at the bottom. Keep the colored glow at the hand and the weapon. Reference: assets/incoming/support104/sup104_act_<id>.png\nNo text, logo or print. No wings or pets. No solid background, checkerboard or white halo. No change to face, eye color, hair color or proportions. The characters are child-like chibis: fully and modestly dressed, waist and belly covered.\n\nExactly 6 columns by 2 rows. Transparent background.",
+    "reference": "incoming/support104/sup104_act_momo.png"
+  },
+  {
+    "key": "sup100_badge_momo__plain",
+    "prompt": "Edit FIRST image precisely, costume change only. Second image is outfit reference.  (must match the approved full-body cards)\n- Strawberry (momo): plain white crew-neck T-shirt, blue denim shorts, small red fitted gloves, slim pink ponytail with a small red bow and strawberry clip. Match assets/art/skins121/momo/card_momo__plain.webp\n13-18. sup100_badge_<id>__plain.png - 128x128 - face in a circle, same expression and ring color, white collar visible. Must read at 44 px. Reference: assets/incoming/support100/sup100_badge_<id>.png\nNo text, logo or print. No wings or pets. No solid background, checkerboard or white halo. No change to face, eye color, hair color or proportions. The characters are child-like chibis: fully and modestly dressed, waist and belly covered.\n\n Transparent background.",
+    "reference": "incoming/support100/sup100_badge_momo.png"
+  },
+  {
+    "key": "sup104_cutin_mint__plain",
+    "prompt": "Edit FIRST supplied reference. Same chibi mint exact face and hair color. SECOND reference shows new everyday outfits only (Cocoa Mint Sesame Taro Yuzu left to right). Match mint ONLY. - Top: white polo shirt, short sleeves, plain flat collar - Bottom: blue denim A-line culottes ending just above the knee, clearly shorts, not a skirt - Feet: white and mint sneakers, white mid-calf socks - Hair: same mint ponytail, slimmer. One small white flower with one mint leaf at the base of the ponytail (no blue flower) - Hands: bare hands - Accent color (shoes, clip): mint #35C9A5 White #FFFFFF top denim blue #4A86C5 bottom. Modest fully covered waist. No cape armor original costume jewelry or hat. No text borders grid or backdrop, transparent RGBA. One landscape 8:3 action cutin like first, identical action and weapon plus speed lines left 45% only, rest empty transparent.",
+    "reference": "incoming/support104/sup104_cutin_mint.png"
+  },
+  {
+    "key": "sup104_act_mint__plain",
+    "prompt": "Edit FIRST supplied reference. Same chibi mint exact face and hair color. SECOND reference shows new everyday outfits only (Cocoa Mint Sesame Taro Yuzu left to right). Match mint ONLY. - Top: white polo shirt, short sleeves, plain flat collar - Bottom: blue denim A-line culottes ending just above the knee, clearly shorts, not a skirt - Feet: white and mint sneakers, white mid-calf socks - Hair: same mint ponytail, slimmer. One small white flower with one mint leaf at the base of the ponytail (no blue flower) - Hands: bare hands - Accent color (shoes, clip): mint #35C9A5 - Standing mood: calm and composed, soft small smile, hands resting at the sides - Kept in the sprite sheets: ice lance exactly where the reference shows it, no shield. Keep the lance pale icy cyan, clearly lighter than the denim White #FFFFFF top denim blue #4A86C5 bottom. Modest fully covered waist. No cape armor original costume jewelry or hat. No text borders grid or backdrop, transparent RGBA. EXACTLY 12 DIFFERENT consecutive poses. Arrange SIX columns TWO rows square cells. Follow first reference pose by pose reading order, do not skip any. Consistent big head tiny body every cell. Whole feet hair and weapon inside each cell, wide transparent gutters. Jump land cast release. Keep hand glow.",
+    "reference": "incoming/support104/sup104_act_mint.png"
+  },
+  {
+    "key": "sup100_badge_mint__plain",
+    "prompt": "Edit FIRST supplied reference. Same chibi mint exact face and hair color. SECOND reference shows new everyday outfits only (Cocoa Mint Sesame Taro Yuzu left to right). Match mint ONLY. - Top: white polo shirt, short sleeves, plain flat collar - Bottom: blue denim A-line culottes ending just above the knee, clearly shorts, not a skirt - Feet: white and mint sneakers, white mid-calf socks - Hair: same mint ponytail, slimmer. One small white flower with one mint leaf at the base of the ponytail (no blue flower) - Hands: bare hands - Accent color (shoes, clip): mint #35C9A5 White #FFFFFF top denim blue #4A86C5 bottom. Modest fully covered waist. No cape armor original costume jewelry or hat. No text borders grid or backdrop, transparent RGBA. ONE circular character badge, same colored ring and expression and angle as first image, visible white collar.",
+    "reference": "incoming/support100/sup100_badge_mint.png"
+  }
+]
