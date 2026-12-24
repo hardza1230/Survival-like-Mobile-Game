@@ -136,6 +136,8 @@ const MOCHI_PASS={id:'mochi_pass',price:'THB 129',instant:300,daily:60,days:30};
 /* v8.3.201 เจ้าของ 24 ธ.ค.: ขาย Quality of life ได้ (เวลา/ความสะดวก) ไม่ขายพลัง · ปุ่มซื้อซ่อนตาม IAP_ENABLED
    AD_SKIP = รับรางวัลโฆษณาโดยไม่ต้องดู จำนวนครั้งเท่าผู้เล่นฟรี · GSET = ช่องบันทึกชุด Gear ฟรี 2 ซื้อเพิ่มได้ถึง 5 ช่องละ 60 🍭 */
 const AD_SKIP={id:'ad_skip',price:'THB 149'},GSET_FREE=2,GSET_MAX=5,GSET_PRICE=60,GSET_OPEN=5;
+// v8.3.202 เจ้าของ 24 ธ.ค.: ความเร็ว ×2 ถาวร 120 🍭 · กระเป๋า +50 ช่อง 60 🍭 ซื้อได้ 2 ครั้ง (100 → 200) · ชุดที่บันทึก ฟรี 1 ช่อง เพิ่มช่องละ 40 🍭
+const SPEED2_PRICE=120,BAG_BASE=100,BAG_STEP=50,BAG_MAX=200,BAG_PRICE=60,OSET_FREE=1,OSET_MAX=5,OSET_PRICE=40;
 function adSkipOn(){ return !!(typeof Save!=='undefined'&&Save.data&&Save.data.adSkip); }
 const Iap={
   available(){ return !!(typeof window!=='undefined'&&window.MochiBilling&&window.MochiBilling.ready); },
@@ -246,8 +248,28 @@ const Cos={
   col(c){ return this.tint(c)??c.col; },
   nextDye(id){ if(!this.owns(id))return false; this.data().dye[id]=(this.dye(id)+1)%COS_DYES.length; Save.save(); return true; },
   buy(id,cur){ const c=this.item(id); if(!c||this.owns(id)||this.retired(c))return false; if(!this.pay(c.price,cur))return false; this.data().own[id]=1; this.data().eq[c.slot]=id; Save.save(); return true; },
-  toggle(id){ const c=this.item(id); if(!c||!this.owns(id))return false; const eq=this.data().eq; eq[c.slot]=eq[c.slot]===id?null:id; Save.save(); return true; }
+  toggle(id){ const c=this.item(id); if(!c||!this.owns(id))return false; const eq=this.data().eq; eq[c.slot]=eq[c.slot]===id?null:id; Save.save(); return true; },
+  /* v8.3.202 ชุดที่บันทึกไว้ (Outfits): ของแต่งทุกช่อง + สีย้อม + สกินของฮีโร่ที่เลือกตอนบันทึก */
+  setSlots(){ return Math.min(OSET_MAX,OSET_FREE+Math.max(0,this.data().setN|0)); },
+  set(i){ const l=this.data().sets,s=Array.isArray(l)?l[i]:null; return s&&typeof s==='object'&&s.eq?s:null; },
+  setNow(hero){ const eq={},dye={}; for(const [sl] of COS_SLOTS){ const c=this.equipped(sl); if(c){ eq[sl]=c.id; dye[c.id]=this.dye(c.id); } } return {hero,skin:this.skin(hero)?.id||null,eq,dye}; },
+  setSave(i,hero){ if(!(i>=0&&i<this.setSlots()))return false; const s=this.setNow(hero); if(!s.skin&&!Object.keys(s.eq).length)return false; const d=this.data(); if(!Array.isArray(d.sets))d.sets=[]; d.sets[i]=s; Save.save(); return true; },
+  setWorn(i){ const s=this.set(i); if(!s)return false; const n=this.setNow(s.hero); return n.skin===(s.skin||null)&&COS_SLOTS.every(([sl])=>(n.eq[sl]||null)===(s.eq[sl]||null)&&(!s.eq[sl]||n.dye[s.eq[sl]]===(s.dye?.[s.eq[sl]]|0))); },
+  setWear(i){ const s=i<this.setSlots()?this.set(i):null; if(!s)return false; const d=this.data(); for(const [sl] of COS_SLOTS){ if(sl==='skin')continue; const id=s.eq[sl]; d.eq[sl]=id&&this.owns(id)?id:null; if(d.eq[sl])d.dye[id]=s.dye?.[id]|0; }
+    d.skin[s.hero]=s.skin&&this.skinOwns(s.skin)?s.skin:null; Save.save(); return true; },
+  cosSetBuy(){ if(this.setSlots()>=OSET_MAX||!Save.spendLollipops(OSET_PRICE))return false; const d=this.data(); d.setN=(d.setN|0)+1; Save.save(); return true; }
 };
+/* v8.3.202 เจ้าของ: ปีก/สัตว์เลี้ยงไม่เด่นและไม่สมส่วน → ขนาดและตำแหน่งต่อฮีโร่ (วัดจากภาพจริง) · ปีกต้องกว้างกว่าผม/ชุด ไม่งั้นโดนบังหมด
+   lw = ขนาดปีกในเมนู ÷ ความสูงฮีโร่ · ly = ตำแหน่งปีก 0 หัว → 1 เท้า · lp = [x,y,ขนาด] สัตว์เลี้ยงในเมนู · sw/sy = ปีกในด่าน (เท่า, พิกเซลจากกลางตัว) · sp = [x,y] สัตว์เลี้ยงในด่าน */
+const COS_FIT={
+  momo:{lw:1.3,ly:.2,lp:[.56,-.04,.3],sw:.74,sy:-10,sp:[42,-38]},
+  mint:{lw:1.3,ly:.2,lp:[.56,-.04,.3],sw:.78,sy:-12,sp:[44,-40]},
+  cocoa:{lw:1.35,ly:.16,lp:[.6,-.08,.3],sw:.78,sy:-12,sp:[44,-40]},
+  taro:{lw:1.3,ly:.22,lp:[.56,-.04,.3],sw:.78,sy:-14,sp:[44,-44]},
+  yuzu:{lw:1.4,ly:.2,lp:[.6,-.06,.3],sw:.82,sy:-14,sp:[46,-44]},
+  sesame:{lw:1.4,ly:.2,lp:[.6,-.06,.3],sw:.82,sy:-14,sp:[46,-44]}
+};
+function cosFit(hero){ return COS_FIT[hero]||COS_FIT.momo; }
 function pickWeighted(list){ let r=Math.random(),acc=0; for(const [k,p] of list){ acc+=p; if(r<acc)return k; } return list[list.length-1][0]; }
 function talentsOpen(){ const d=(typeof Save!=='undefined'&&Save.data)||{},sm=d.stageMastery||{}; return !!sm[2]||(d.unlockedStage||0)>=3; }   // v8.0.86 เจ้าของ: Talent เปิดพร้อมบทสอน (จบด่าน 3)
 const NEWS_MAX=20;   /* v8.3.185 หน้า Updates โชว์ 20 เวอร์ชันล่าสุด */

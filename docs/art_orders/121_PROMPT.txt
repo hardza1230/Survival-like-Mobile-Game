@@ -1,0 +1,47 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 121: a plain "normal outfit" for the hero Strawberry (key: momo). 12 files in total. This is an outfit swap on existing art, not a new character.
+
+WHY
+Players dress the hero with wings and pets. The current outfit is so busy that the wings are hidden. This outfit is the clean base: cute and complete on its own, but with a narrow silhouette and a clear back and shoulders.
+
+THE OUTFIT (identical in every file)
+- Face, green eyes, skin, expression and chibi proportions: exactly as in the reference art.
+- Hair: same pink, same side ponytail, but tidy and slimmer, about 75% of the reference width. One small red bow and one small strawberry hair clip. No flowers, no long ribbons.
+- Top: plain cream crew-neck T-shirt, short sleeves, one thin red line on each sleeve hem. Covers the waist.
+- Bottom: plain loose strawberry-red shorts ending just above the knee.
+- Feet: white and red sneakers, short white socks.
+- Hands: the same big boxing gloves, same size and same position as the reference, but plain red with a cream cuff. No straps, no emblems.
+- Remove: jacket, belts, ruffles, leg straps, cloth tails, jewelry, light trails, floating strawberries, sparkles.
+- Colors: cream #FFF3E0, strawberry red #D93A4A, the original hair pink. Dark warm outline, soft 2-3 step shading, big flat color areas.
+
+NEVER
+No text, numbers, logo or print on the shirt. No wings, pets or accessories. No change to face, eye color, hair color, body proportions or pose. No revealing clothes; the character is a child-like chibi and stays fully and modestly dressed. No background, checkerboard, white halo or frame.
+
+OUTPUT: PNG 32-bit RGBA, real transparent background, exact sizes, exact lowercase file names. Use the reference file as the pose guide for every file.
+
+A. Large images
+1. card_momo__plain.png - 768x1024 - full body, same pose, head and feet in the same place. Reference: assets/character_cards/card_momo.webp
+2. roster_momo__plain.png - 768x460 - half body, same framing, face centered. Reference: assets/art/hero_roster/momo.webp
+3. skin_icon_momo_plain.png - 256x256 - chest-up portrait, no frame
+
+B. Sprite sheets - every frame 128x128, left to right then top to bottom, no gaps
+4. char_momo__plain.png - 1024x128 - 8 frames (8x1). Reference: assets/char_momo_fighter_sheet.webp
+5. char_momo_idle__plain.png - 512x256 - 8 frames (4x2), loop. Reference: assets/characters/momo_v2/momo_idle_8f.webp
+6. char_momo_run__plain.png - 512x384 - 12 frames (4x3), loop. Reference: assets/characters/momo_v2/momo_run_12f.webp
+7. char_momo_attack__plain.png - 512x256 - 8 frames (4x2). Reference: assets/characters/momo_v2/momo_attack_8f.webp
+8. char_momo_dash__plain.png - 512x256 - 8 frames (4x2). Reference: assets/characters/momo_v2/momo_dash_8f.webp
+9. char_momo_hurt__plain.png - 512x256 - 8 frames (4x2). Reference: assets/characters/momo_v2/momo_hurt_8f.webp
+10. char_momo_victory__plain.png - 512x256 - 8 frames (4x2). Reference: assets/art/hero_poses83/char_momo_victory.webp
+11. char_momo_sniper_run_motion823__plain.png - 1024x128 - 8 frames (8x1), loop. Reference: assets/art/hero_motion823/sniper.webp
+12. char_momo_sniper_charge_motion823__plain.png - 1024x128 - 8 frames (8x1). Reference: assets/art/hero_motion823/sniper_charge.webp
+
+SHEET RULES
+- Frame N shows the same pose as frame N of the reference. Never use fewer frames.
+- Feet line within 6 px and body center within 10 px of the reference frame. Gloves and weapon stay in the same place, because the game fires effects from there.
+- Remove attack effects painted into the reference; the game draws its own.
+- Same outfit and hair in every frame, no flicker or redrawn details. Hair must not touch the frame edge.
+- The hero is only about 40 px tall on the phone: large flat shapes, clear outline, no fine pattern.
+
+DELIVERY
+- Round 1: files 1 and 6 only, then stop and wait for approval. Round 2: the other 10 files.
+- If you can write files, put them in assets/incoming/plain121/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background, sourceKey), PROMPTS.json and QA_REPORT.json (feet, center and edge check per frame). If you can open the repository, read docs/art_orders/00_STYLE_GUIDE.md and docs/art_orders/121_PLAIN_OUTFIT_STRAWBERRY.md first. If you cannot open it, ask for the reference images before you start.
+- Do not change game code and do not add extra images.

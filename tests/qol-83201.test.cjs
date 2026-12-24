@@ -18,5 +18,5 @@ const L={'📺 REVIVE (Watch Ad) · HP 50%':'⏩ REVIVE · HP 50%','📺 Reroll 
 let paid=0;const q=[];g.time={delayedCall:(t,f)=>q.push(f)};g.showRewardedAd('x',()=>paid++);g.showRewardedAd('x',()=>paid++);assert.equal(q.length,1,'double tap gives one reward');q[0]();assert.equal(paid,1);assert.equal(g._adBusy,false);
 // saved items are protected, purchases stay hidden until IAP opens
 assert(m('gearWorseItems').includes('inGearSet')&&m('tradeInCandidates').includes('inGearSet')&&m('mergeFodder').includes('inGearSet'),'protected');
-assert(/IAP_ENABLED = false/.test(src)&&m('gearSetPopup').includes("typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED&&own<GSET_MAX"),'paid slots hidden');
+assert(/IAP_ENABLED = false/.test(src)&&m('slotPopup').includes("typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED&&own<o.max"),'paid slots hidden');
 console.log('qol 8.3.201 ok');

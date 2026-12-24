@@ -218,6 +218,9 @@ const Save = {
   gearSetWorn(i){ const s=this.gearSet(i),eq=this.data.equippedGear||{}; if(!s)return false; const ks=Object.keys(s).filter(k=>this.gearItem(s[k])); return ks.length>0&&ks.every(k=>eq[k]===s[k]); },
   gearSetWear(i){ const s=i<this.gearSetSlots()?this.gearSet(i):null; if(!s)return null; let on=0,gone=0; for(const k in s){ if(this.equipGearInstance(k,s[k]))on++; else gone++; } return {on,gone}; },
   gearSetBuy(){ if(this.gearSetSlots()>=GSET_MAX||!this.spendLollipops(GSET_PRICE))return false; this.data.gsetBought=(this.data.gsetBought|0)+1; this.save(); return true; },
+  speed2Buy(){ if(this.data.speed2||!this.spendLollipops(SPEED2_PRICE))return false; this.data.speed2=1; this.save(); return true; },
+  gearBagFull(){ return (this.data.gearInventoryCap||BAG_BASE)>=BAG_MAX; },
+  gearBagBuy(){ if(this.gearBagFull()||!this.spendLollipops(BAG_PRICE))return false; this.data.gearInventoryCap=Math.min(BAG_MAX,(this.data.gearInventoryCap||BAG_BASE)+BAG_STEP); this.save(); return true; },
   inGearSet(uid){ return Array.isArray(this.data.gearSets)&&this.data.gearSets.some(s=>s&&Object.values(s).includes(uid)); },
   removeGearInstance(uid){ const item=this.gearItem(uid); if(!item||item.locked||item.favorite||this.isGearEquipped(uid))return false;
     this.data.gearItems=this.data.gearItems.filter(x=>x.uid!==uid); this.save(); return true; },

@@ -5,7 +5,7 @@ const fs=require('fs'),assert=require('assert'),vm=require('vm');const src=fs.re
 const spends=[...src.matchAll(/spendLollipops\(/g)].map(m=>src.lastIndexOf('\n',m.index));
 const lines=spends.map(i=>src.slice(i+1,src.indexOf('\n',i+1)));
 assert.ok(lines.length>=2,'spend + Cos.pay');
-for(const l of lines)assert.ok(/^\s*(spendLollipops\(n\)\{|pay\(n,cur\)\{|gearSetBuy\(\)\{)/.test(l),'spendLollipops only in Save + Cos.pay + Loadout slots (QoL, owner 24 Dec): '+l.slice(0,80));
+for(const l of lines)assert.ok(/^\s*(spendLollipops\(n\)\{|pay\(n,cur\)\{|gearSetBuy\(\)\{|speed2Buy\(\)\{|gearBagBuy\(\)\{|cosSetBuy\(\)\{)/.test(l),'spendLollipops only in Save + Cos.pay + Loadout slots (QoL, owner 24 Dec): '+l.slice(0,80));
 assert.ok(!/addThreads\([^)]*lolli|threads[^\n]{0,40}=[^\n]{0,40}lollipops\(\)/.test(src),'no Lollipop → Thread conversion');
 // 2) Cos pays with either currency at the same price
 const a=src.indexOf('const Cos={')>0?src.indexOf('const Cos={'):src.indexOf('const Cos =');assert.ok(a>0,'Cos');

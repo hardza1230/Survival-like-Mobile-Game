@@ -1357,7 +1357,7 @@
     if(this.aura)this.aura.setPosition(this.player.x,this.player.y);
     this.tickCocoaFlicker(dt);this.updatePose(dt);this.animatePlayer(dt);if(this._impalerCharge)this.tickImpalerCharge();if(this._berryCharge)this.tickBerryCharge();
     if(this.iso){ const pd=Math.round(this.player.y); if(this.player.depth!==pd)this.player.setDepth(pd); this.drawShadows(); }
-    if(this._cosW?.active)this._cosW.setDepth((this.player.depth||5)-2);   // v8.1.48 ปีกต้องอยู่หลังตัวเสมอ (ตั้งหลัง depth ของผู้เล่นในเฟรมนี้)
+    if(this._cosW?.active)this._cosW.setDepth((this.player.depth??5)-2);   // v8.1.48 ปีกต้องอยู่หลังตัวเสมอ (ตั้งหลัง depth ของผู้เล่นในเฟรมนี้)
     // Copy the current depth after Y sorting; stale depth can cover the hero when walking upward.
     this.tickPlayerReadability?.();
     if(!this.dashReady){ this.dashCd-=dt; if(this.dashCd<=0)this.dashReady=true; }

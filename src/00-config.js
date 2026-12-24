@@ -51,7 +51,11 @@ const ELITE_AFFIXES=[
   {id:'toxic',emoji:'☠️',name:'Toxic',color:0x7dff6a}
 ];   // v8.3.100 ฉากเรื่อง: แตะข้ามได้หลังหน้าค้าง 1.2 วิ (กันกดรัวแล้วข้ามทั้งเรื่อง)
 // v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
-function speedBtnOn(){ return typeof GM!=='undefined'&&!!GM.on?.(); }
+// v8.3.202 เจ้าของ: ผู้เล่นได้ปุ่มเร่งเฉพาะด่าน Story ที่เคยผ่านแล้ว · ×1.5 ฟรี · ×2 = ซื้อถาวร (SPEED2_PRICE)
+function speedRunOk(g){ return !!(g&&g._spdOk&&!g._inTutorial&&!g.recipeMode&&!g.riftMode&&!g.bossRush&&!g._gateRun&&!g._mouthRed); }
+function speedSteps(g){ return typeof GM!=='undefined'&&GM.on?.()?[1,2,3,4]:speedRunOk(g)?(Save.data.speed2?[1,1.5,2]:[1,1.5]):[1]; }
+function speedNext(g){ const L=speedSteps(g); return L.find(v=>v>(g?.gameSpeed||1))||L[0]; }
+function speedBtnOn(g){ return speedSteps(g).length>1; }
 let FPS_CAP_SET=60;
 function fpsCapNow(){ return FPS_CAP_SET===30?30:60; }
 function perfQuality(){ const st=Save.data&&Save.data.settings; const q=st&&st.quality; return q===0||q===1||q===2?q:0; }
@@ -86,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.201';
+const GAME_VERSION = '8.3.202';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)

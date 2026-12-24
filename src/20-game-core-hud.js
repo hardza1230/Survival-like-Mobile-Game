@@ -469,7 +469,7 @@ class Game extends Phaser.Scene {
         if(hit)this._hudPress={k:hit,t:this.time?.now||0};
         if(hit==='mute'){ const m=Sfx.toggle(); this.muteTxt.setText(m?'🔇':'🔊'); this.hudBtnArtSync?.(); return; }
         if(hit==='pause'&&(this.state==='play'||this.state==='paused')){ this.togglePause(); return; }
-        if(hit==='speed'&&this.state==='play'){ this.setGameSpeed((this.gameSpeed||1)>=4?1:(this.gameSpeed||1)+1); this.speedPopup?.(); Sfx.select(); return; } }
+        if(hit==='speed'&&this.state==='play'){ this.setGameSpeed(speedNext(this)); this.speedPopup?.(); Sfx.select(); return; } }
       if(this.state==='paused'){ // แตะปุ่มในเมนูหยุด
         for(const z of (this._pauseBtns||[])){ if(p.x>=z.x&&p.x<=z.x+z.w&&p.y>=z.y&&p.y<=z.y+z.h){ Sfx.uiAction('click',()=>z.fn()); return; } }
         return; }
@@ -1361,7 +1361,7 @@ class Game extends Phaser.Scene {
   // v8.0.16 กดเปลี่ยนความเร็ว → ป้าย x1–x4 เด้งกลางจอ
   speedPopup(){ if(!this.add||!this.tweens)return; let t=this._spdPop;
     if(!t||!t.active){ t=this._spdPop=this.add.text(0,0,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'40px',color:'#bff5d8',stroke:'#14301f',strokeThickness:6}).setOrigin(.5).setScrollFactor(1).setDepth(70); this.camUI?.(t); }
-    const gs=this.gameSpeed||1;if(gs>1)Sfx.orderCue?.('speed_change_x'+Math.min(4,gs),.3,.15); t._tw?.stop?.(); t.setText('x'+gs+(gs>1?' ⏩':'')).setColor(gs>1?'#bff5d8':'#fff0c7').setPosition(this.W/2,this.H*.38).setAlpha(1).setScale(.6).setVisible(true);
+    const gs=this.gameSpeed||1;if(gs>1)Sfx.orderCue?.('speed_change_x'+Math.min(4,Math.ceil(gs)),.3,.15); t._tw?.stop?.(); t.setText('x'+gs+(gs>1?' ⏩':'')).setColor(gs>1?'#bff5d8':'#fff0c7').setPosition(this.W/2,this.H*.38).setAlpha(1).setScale(.6).setVisible(true);
     t._tw=this.tweens.add({targets:t,scale:{from:.6,to:1.12},duration:150,ease:'Back.easeOut',onComplete:()=>{ t._tw=this.tweens.add({targets:t,alpha:0,y:t.y-18,scale:1,delay:380,duration:320,onComplete:()=>t.setVisible(false)}); }}); }
   // หลอดน้ำมุมโค้งนิด ๆ · pal 0 = ฟ้าเขียว (ภารกิจ) · 1 = ชมพูแดง (เลือดบอส) · pop 1→0 = กระเพื่อม + แสงแวบ
   liquidTube(g,L,tf,key,pal,pop,o={}){
@@ -1428,11 +1428,11 @@ class Game extends Phaser.Scene {
     for(const [k,b] of [['speed',this.speedBtn],['pause',this.pauseBtn],['mute',this.muteBtn]]){ if(!b)continue; b.setAlpha(0);
       const f=pr&&pr.k===k&&now-pr.t<140&&this.state!=='paused'?2:(k==='speed'&&gs>1?1:0); H[k].setFrame('cell'+f).setDisplaySize(36,36).setPosition(b.x,b.y).setVisible(!!b.visible); }
     const sb=this.speedBtn,pb=this.pauseBtn,mb=this.muteBtn;
-    if(sb)H.ring.setFrame('cell'+Phaser.Math.Clamp(gs-1,0,3)).setDisplaySize(36,36).setPosition(sb.x,sb.y).setVisible(!!sb.visible);
+    if(sb)H.ring.setFrame('cell'+Phaser.Math.Clamp(Math.ceil(gs)-1,0,3)).setDisplaySize(36,36).setPosition(sb.x,sb.y).setVisible(!!sb.visible);
     const showP=!!pb?.visible&&this.state!=='paused'; if(pb)H.pi.setPosition(pb.x,pb.y).setDisplaySize(17,17).setVisible(showP); this.pauseTxt?.setAlpha(showP?0:1);
     if(mb)H.mi.setFrame('cell'+(Sfx.muted?1:0)).setDisplaySize(18,18).setPosition(mb.x,mb.y).setVisible(!!mb.visible); this.muteTxt?.setAlpha(0);
   }
-  hudVisible(v){ if(!v){this._sig?.tagHud?.setVisible(false);this._stack?.S?.tagHud?.setVisible(false);} this._hudLayoutKey=null;this.hudList.forEach(o=>o.setVisible(v));if(typeof speedBtnOn==='function'&&!speedBtnOn()){this.speedBtn?.setVisible(false);this.speedTxt?.setVisible(false);} /* v8.3.98 เจ้าของ: ปุ่ม ×ความเร็วมีไว้ทดสอบ = เห็นเฉพาะ GM */this.sesRuneRefreshUI?.(v); this.traitTxt?.setVisible(!!(v&&this._runTrait)); if(v){this.refreshFlickerUI();this.renderWaveObjectiveHUD();if(this.replayProgressFrame)this.replayProgressFrame.setVisible(!!this._replayMeter&&this.mode==='wave');if(this.replayProgressFill)this.replayProgressFill.setVisible(!!this._replayMeter&&this.mode==='wave'&&this._replayMeter.kills>0);} if(this.skillBar)this.skillBar.setVisible(false); /* v8.3.89 เจ้าของ: แถบไอคอนสกิลล่างจอต้องซ่อนเสมอ (เดิม hudVisible(true) ทำให้กลับมา) */ if(!v){for(const o of [...(this._hst62?.icons||[]),...(this._hst62?.nums||[])])o.setVisible(false);this.hudLiqG?.setVisible(false);this.hudBossLiqG?.setVisible(false);this._bossPipImg?.setVisible(false);} if(!v&&this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} }
+  hudVisible(v){ if(!v){this._sig?.tagHud?.setVisible(false);this._stack?.S?.tagHud?.setVisible(false);} this._hudLayoutKey=null;this.hudList.forEach(o=>o.setVisible(v));if(typeof speedBtnOn==='function'&&!speedBtnOn(this)){this.speedBtn?.setVisible(false);this.speedTxt?.setVisible(false);} /* v8.3.202 ผู้เล่นเห็นเฉพาะด่านที่ผ่านแล้ว · GM เห็นเสมอ */this.sesRuneRefreshUI?.(v); this.traitTxt?.setVisible(!!(v&&this._runTrait)); if(v){this.refreshFlickerUI();this.renderWaveObjectiveHUD();if(this.replayProgressFrame)this.replayProgressFrame.setVisible(!!this._replayMeter&&this.mode==='wave');if(this.replayProgressFill)this.replayProgressFill.setVisible(!!this._replayMeter&&this.mode==='wave'&&this._replayMeter.kills>0);} if(this.skillBar)this.skillBar.setVisible(false); /* v8.3.89 เจ้าของ: แถบไอคอนสกิลล่างจอต้องซ่อนเสมอ (เดิม hudVisible(true) ทำให้กลับมา) */ if(!v){for(const o of [...(this._hst62?.icons||[]),...(this._hst62?.nums||[])])o.setVisible(false);this.hudLiqG?.setVisible(false);this.hudBossLiqG?.setVisible(false);this._bossPipImg?.setVisible(false);} if(!v&&this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} }
   drawBars(){
     const pad=this._pad, g=this.barG; if(!g)return; g.clear();
     this.drawCombatHUDPanels?.(g);
