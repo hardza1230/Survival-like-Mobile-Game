@@ -12,8 +12,8 @@ const p={dmgTakenMul:1,baseSpeed:100,cdMul:1};ta.apply(p);assert.strictEqual(p.b
 const s=new ctx.K();s._rel={elitebait:true,t:false};s.basicAttack={trades:['t_armor']};
 assert.strictEqual(s.rpMul('eliteRate'),3);assert.strictEqual(s.rpMul('eliteDrop'),2.25);assert.strictEqual(s.rpMul('nothing'),1);
 s._rel={cursedcrown:true,hastyclock:true,frostdebt:true,stormlantern:true,rootpact:true};s.basicAttack={};
-assert(Math.abs(s.rpMsnRw('hunt')-2.1)<1e-9);assert(Math.abs(s.rpMsnRw('frozenPantry')-3.15)<1e-9);assert.strictEqual(s.rpCurPlus('mirrorPath'),1);assert.strictEqual(s.rpCurPlus('breakRoots'),1);assert.strictEqual(s.rpMul('msnTime'),.85);
-const o={type:'frozenPantry',target:20};s.rpMissionSetup(o);assert.strictEqual(o.target,26);const o2={type:'creepingRoots'};s.rpMissionSetup(o2);assert.strictEqual(o2._rpFast,1.25);
+assert(Math.abs(s.rpMsnRw('hunt')-2.1)<1e-9);assert(Math.abs(s.rpMsnRw('frozenPantry')-3.15)<1e-9);assert.strictEqual(s.rpCurPlus('mirrorPath'),1);assert.strictEqual(s.rpMul('msnTime'),.85);
+const o={type:'frozenPantry',target:20};s.rpMissionSetup(o);assert.strictEqual(o.target,26);assert.strictEqual(s.rpMul('rootFast'),1.25,'v8.3.200: speeds up the Crown Root event');
 s.time={delayedCall(){}};const c=s.rpWaveCurse();assert(c&&c.fx);assert(s.rpMul('spawn')>=1);s._rel={};assert.strictEqual(s.rpWaveCurse(),null);
 s._rel={glassgarden:true};assert.strictEqual(s.rpAdd('starsugar'),1);s._rel={goldenappetite:true};assert.strictEqual(s.rpAdd('gold'),.12);
 // hooks

@@ -39,10 +39,10 @@ vm.runInContext(
 const { SIT_POOL, SIT_RARITY_META, C1_SIT_EMOJI } = ctx;
 
 // 1) Full 30-situation pool: 15 Common + 5 Weird + 5 Rare + 5 Mythic
-// v8.3.83: one deck of 46 cards in 5 item tiers
-assert.equal(SIT_POOL.length, 46, '46 Combat Situations in one deck');
+// v8.3.83: one deck of 45 cards (v8.3.200: Root Lure out) in 5 item tiers
+assert.equal(SIT_POOL.length, 45, '45 Combat Situations in one deck');
 assert.equal(SIT_POOL.filter(s => s.rarity === 'common').length, 24, '24 Common');
-assert.equal(SIT_POOL.filter(s => s.rarity === 'rare').length, 12, '12 Rare');
+assert.equal(SIT_POOL.filter(s => s.rarity === 'rare').length, 11, '11 Rare');
 assert.equal(SIT_POOL.filter(s => s.rarity === 'epic').length, 5, '5 Epic');
 assert.equal(SIT_POOL.filter(s => s.rarity === 'legend').length, 3, '3 Legend');
 assert.equal(SIT_POOL.filter(s => s.rarity === 'mythic').length, 2, '2 Mythic');

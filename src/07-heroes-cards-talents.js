@@ -124,7 +124,7 @@ const RELICS = {
   elitebait: { emoji:'🪝', name:'Elite Bait', ch2:true, headline:'+20% vs elites · 2× elites', desc:'+20% damage to elites, minibosses and bosses', stage:'Twice as many Elites', reward:'Elites drop gear 50% more' },
   cursedcrown:{emoji:'👑', name:'Cursed Crown', ch2:true, headline:'Wave curses · missions +50%', desc:'Mission rewards +50%', stage:'Every wave starts with a random curse (swarm, elites or fast monsters)', reward:'Mission Sugar and currency +50%' },
   frostdebt: { emoji:'🧊', name:'Frost Debt', ch2:true, headline:'+20% vs frozen · big Pantry', desc:'+20% damage to frozen or chilled enemies', stage:'Frozen Pantry armies are 30% bigger', reward:'Frozen Pantry rewards ×1.5' },
-  rootpact:  { emoji:'🌱', name:'Root Pact', ch2:true, headline:'+20% in roots · fast roots', desc:'+20% damage during Creeping Roots and Crown Root missions', stage:'Creeping roots grow 25% faster', reward:'Root missions give +1 currency' },
+  rootpact:  { emoji:'🌱', name:'Root Pact', ch2:true, headline:'+20% while a root hunts', desc:'+20% damage while a Crown Root hunts you', stage:'Crown Roots move 25% faster', reward:'Outlast a Crown Root: +1 Recipe Ink' },
   hastyclock:{ emoji:'⏳', name:'Hasty Clock', ch2:true, headline:'−10% cooldowns · less time', desc:'Cooldowns 10% shorter', stage:'Mission waves are 15% shorter', reward:'Mission rewards +40%' },
   glassgarden:{emoji:'🪟', name:'Glass Garden', ch2:true, headline:'+25% damage · fast bullets', desc:'+25% damage', stage:'Monster bullets fly 20% faster', reward:'+1 Star Sugar when you clear the stage' },
   giantslayer:{emoji:'🗡️', name:'Giant Slayer',   headline:'+25% vs bosses and elites', desc:'+25% damage to elites, minibosses and bosses, but 10% less to normal enemies.', for:'Titan · Sniper · Impaler', paths:['titan','sniper','pierce'] },
@@ -132,7 +132,7 @@ const RELICS = {
 // คู่ synergy — ถือครบทั้งคู่ = ผลพิเศษเพิ่ม (โชว์ในการ์ดเมื่อถืออีกครึ่งอยู่แล้ว)
 /* v8.2.29 Pact Relics: ผลกับด่าน (ตัวคูณ) · id = key ของ RELICS หรือ TRADEOFFS */
 const RP_FX={t_armor:{eliteRate:1.5,eliteDrop:1.5},t_rush:{foeSpd:1.15},glass:{foeHp:1.2,lootUp:.25},stormlantern:{shade:2,cur:['mirrorPath','defendNectar']},goldenappetite:{foeSpd:1.1,gold:.12},elitebait:{eliteRate:2,eliteDrop:1.5},
-  cursedcrown:{curse:1,msnRw:1.5},frostdebt:{pantry:1.3,rwType:{frozenPantry:1.5}},rootpact:{rootFast:1.25,cur:['creepingRoots','breakRoots']},hastyclock:{msnTime:.85,msnRw:1.4},glassgarden:{foeShot:1.2,starsugar:1}},
+  cursedcrown:{curse:1,msnRw:1.5},frostdebt:{pantry:1.3,rwType:{frozenPantry:1.5}},rootpact:{rootFast:1.25},hastyclock:{msnTime:.85,msnRw:1.4},glassgarden:{foeShot:1.2,starsugar:1}},
   RP_CURSES=[{id:'swarm',em:'🐜',name:'Swarm',fx:{spawn:1.35}},{id:'elite',em:'💀',name:'Elite Pack',fx:{eliteRate:1.6}},{id:'fast',em:'💨',name:'Fast Monsters',fx:{foeSpd:1.15}}];
 const RELIC_SYNERGIES = [
   { a:'splinter', b:'burst',     name:'Chain Reaction', desc:'Splinter kills always explode' },

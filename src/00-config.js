@@ -86,7 +86,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.199';
+const GAME_VERSION = '8.3.200';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -136,8 +136,8 @@ const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ�
 const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;   // v8.3.123 FTUE เจ้าของ: ภารกิจรองแรกของด่านเริ่มเองได้หลังวินาทีที่ 20 (เดิม ~5 วิ ชนกับแบนเนอร์เปิดด่าน)
 const SIDE_SPREAD=true;   // v8.3.171 เจ้าของ 20 ธ.ค.: เกลี่ยภารกิจรองเท่า ๆ กันทั้งด่าน (5 เวฟ = 2,4,5 · 6 = 2,4,6 (v8.3.175 เดิม 2,5,6) · 7 = 2,5,7 · 1-1 สองใบ = 2,5)
 function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let w=1;w<(st.waves||5);w++)if(w!==st.miniAt)L.push(w); if(!L.length)return null; if(n===1)return [L[0]]; const o=[]; for(let k=0;k<n;k++)o.push(L[Math.min(L.length-1,Math.floor(k*(L.length-1)/(n-1)))]); return o; }
-/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · รอบละ 15 วิ · C1 เติม 8, 12 · เต็ม 10, 14, 18 · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อแล้วไม่ทัน เสีย 30% */
-const GP_SEC=15,GP_GOALS={c1:[8,12],full:[10,14,18]},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
+/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% */
+const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45],get:[8,14,20]},full:{need:[25,60,100],get:[10,18,28]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
 /* v8.3.107 เจ้าของ: Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) */
 const GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
@@ -222,8 +222,8 @@ const C2_SIDE_MISSIONS=[
 /* v8.3.83 เจ้าของ 3 ธ.ค.: ยุบกองประจำด่าน 60 อันเป็นการ์ดละท่าเข้ากองกลาง SIT_POOL · ตารางนี้เหลือแค่ "ท่าประจำด่าน" (น้ำหนักสุ่ม ×SIT_STAGE_THEME_MUL ในด่านนั้น) */
 const SIT_STAGE_THEME=[
   ['Ambush','Fortress','Barrage','Stampede'],['Pincer','Commander','Hazard Shift','Last Stand'],['Hunter Pack','Barrage','Fortress','Stampede'],['Commander','Fortress','Hazard Shift','Pincer'],['Commander','Barrage','Hazard Shift','Last Stand'],
-  ['Ambush','Splitters','Hazard Shift','Last Stand'],['Spore Bloom','Pincer','Commander'],['Splitters','Stampede','Elite Duo','Last Stand'],['Pincer','Fortress','Elite Duo','Hazard Shift'],['Ambush','Fortress','Root Lure','Last Stand'],
-  ['Sniper Nest','Root Lure','Shield Carrier','Shrinking Arena'],['Ambush','Splitters','Sniper Nest','Stampede'],['Sniper Nest','Shield Carrier','Root Lure','Shrinking Arena'],['Shield Carrier','Fortress','Elite Duo','Root Lure'],['Commander','Sniper Nest','Shrinking Arena','Last Stand']
+  ['Ambush','Splitters','Hazard Shift','Last Stand'],['Spore Bloom','Pincer','Commander'],['Splitters','Stampede','Elite Duo','Last Stand'],['Pincer','Fortress','Elite Duo','Hazard Shift'],['Ambush','Fortress','Last Stand'],
+  ['Sniper Nest','Shield Carrier','Shrinking Arena'],['Ambush','Splitters','Sniper Nest','Stampede'],['Sniper Nest','Shield Carrier','Shrinking Arena'],['Shield Carrier','Fortress','Elite Duo'],['Commander','Sniper Nest','Shrinking Arena','Last Stand']
 ];
 const SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID='ambush';
 const C1_SIT_SEC=20,C1_SIT_XP=.5;
@@ -255,7 +255,6 @@ const SIT_POOL=[
   {id:'sniper_nest',name:'Sniper Nest',pattern:'Sniper Nest',rarity:'rare',goal:'pack',hint:'Snipers hide behind a thorn wall — go around it, don’t touch it'},
   {id:'shield_carrier',name:'Shield Carrier',pattern:'Shield Carrier',rarity:'rare',goal:'leader',hint:'The carrier shields its pack — break the carrier first'},
   {id:'shrinking_arena',name:'Shrinking Arena',pattern:'Shrinking Arena',rarity:'rare',goal:'pack',hint:'The safe ground shrinks — clear the pack before it closes'},
-  {id:'root_lure',name:'Root Lure',pattern:'Root Lure',rarity:'rare',goal:'lure',only:[9,10,12,13],hint:'The crown root burrows after you — stand by a stone, dodge, and let it smash the stone'},
   // 15 Common Combat Situations
   {id:'crossfire',name:'Crossfire Alley',pattern:'Crossfire',rarity:'common',goal:'pack',hint:'Shooters line up on two sides — cut across one flank first'},
   {id:'shield_wall',name:'Shield Wall',pattern:'Shield Wall',rarity:'common',goal:'pack',hint:'Heavy tanks march in a wall — flank behind their shields'},

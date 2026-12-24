@@ -38,8 +38,8 @@ assert(s21.includes('DELVE_RISKS.forEach((q,i)=>'),'risk chips in Delve panel');
 
 // mythic x2 at Floor 10+ in situation pick
 const fn=s23.slice(s23.indexOf('  delveSitPick(d){'),s23.indexOf('  delveNodeRewards('));
-const c2={SIT_POOL:[{id:'a',rarity:'common',goal:'pack'},{id:'m',rarity:'mythic',goal:'pack'},{id:'l',rarity:'common',goal:'lure'}],SIT_RARITY_WEIGHT:{common:50,mythic:50},DELVE_MYTHIC_DEPTH:10,Math};
+const c2={SIT_POOL:[{id:'a',rarity:'common',goal:'pack'},{id:'m',rarity:'mythic',goal:'pack'}],SIT_RARITY_WEIGHT:{common:50,mythic:50},DELVE_MYTHIC_DEPTH:10,Math};
 vm.createContext(c2); vm.runInContext('var K={'+fn+'};',c2);
-const count=(d)=>{ let m=0; for(let i=0;i<4000;i++){ const o={_amapNode:{d,type:'normal'}}; const c=c2.K.delveSitPick.call(o,{}); assert(c.id!=='l','no lure in Delve'); if(c.id==='m')m++; } return m/4000; };
+const count=(d)=>{ let m=0; for(let i=0;i<4000;i++){ const o={_amapNode:{d,type:'normal'}}; const c=c2.K.delveSitPick.call(o,{}); if(c.id==='m')m++; } return m/4000; };
 const sh=count(5),dp=count(12); assert(sh>0.4&&sh<0.6,'shallow 50/50 '+sh); assert(dp>0.6&&dp<0.73,'deep mythic x2 '+dp);
 console.log('delve-plus-8381 OK');

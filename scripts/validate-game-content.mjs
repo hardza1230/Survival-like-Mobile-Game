@@ -300,7 +300,7 @@ for(const contract of [
   "chapterStage:5, ready:true",
   "c2Root:{ hp:1.16, dmg:1.12, speed:1.08, maxLive:88 }",
   "breakRoots:{emoji:'🐛'",
-  "spawnRootAnchors(n=4)",
+  "crownRootEventTick(dt)",
   "tickRootThrone(dt)",
   "rootRole==='barkGuard'",
   "rootRole==='rootChoir'",

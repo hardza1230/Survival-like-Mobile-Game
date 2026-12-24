@@ -24,9 +24,9 @@ s._twist=null;assert(!voices[0].valid(),'late voice is rejected after twist ends
 s.bossTwistStart('roots');assert.equal(voices.length,1,'each twist voice once per stage/run');
 Save.data.settings.noRuby=true;assert.equal(s.a22Voice('vo_ruby_perfect',()=>true,s,'perfect'),false);Save.data.settings.noRuby=false;
 s.a22Voice('vo_ruby_perfect',()=>true,s,'perfect');const perfect=voices.at(-1);s._rubyEpoch++;assert(!perfect.valid(),'late audio from old stage is rejected');
-let shutdown;Object.assign(s,{events:{once(n,fn){assert.equal(n,'shutdown');shutdown=fn;}},_lure:{heads:[{st:'warn',t:0},{st:'burrow',t:.1}]}});
+let shutdown;Object.assign(s,{events:{once(n,fn){assert.equal(n,'shutdown');shutdown=fn;}},_lure:{st:'burrow',t:.1}});
 s.a22RootLoop();assert.equal(loops.at(-1)[0],'a22_root_burrow');s.state='paused';s.a22RootLoop();assert.equal(stopped.at(-1),'a22_root_burrow');s.state='play';s.a22RootLoop();assert.equal(loops.length,2,'resume restarts only the shared root loop');
-s._lure.fin={};s.a22RootLoop();assert.equal(stopped.at(-1),'a22_root_burrow');shutdown();assert.equal(s._a22Shutdown,false);
+s._lure.st='warn';s.a22RootLoop();assert.equal(stopped.at(-1),'a22_root_burrow');shutdown();assert.equal(s._a22Shutdown,false);
 s.clearCrownRoot();assert.equal(s._lure,null);assert(stopped.includes('a22_root_burrow'));
 // Rift warning must precede opening and not consume the existing event duration.
 const constants=src.match(/const SR_EVENT_WARN=[^\n]*\n/)[0];
@@ -40,6 +40,5 @@ const before=cue.length;r._srEv={carriers:[],objs:[]};r.seedRiftEventEnd(false);
 const preload=grab('preloadAll'),defer=grab('ensureDeferred');
 assert(preload.includes("if(k.startsWith('sfx_a22_'))continue;"));assert(defer.includes("if(k.startsWith('sfx_a22_'))continue;"));
 assert(grab('ensureStageAudio').includes("if(idx>=5)keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a22_')))"));
-for(const k of ['seed_pop','seed_hatch','fruit_splat','twist_survive','root_warn','root_strike','anchor_break','perfect_dodge','root_combo','head_burst','rift_feed'])assert(src.includes("'a22_"+k+"'"),k);
-assert(grab('crownRootFinTick').includes("Sfx.a21?.('hit_plant'"));
+for(const k of ['seed_pop','seed_hatch','fruit_splat','twist_survive','root_warn','root_strike','perfect_dodge','root_combo','rift_feed'])assert(src.includes("'a22_"+k+"'"),k);
 console.log('A22: 28 source/runtime files, exact Ruby text, fallback, once/epoch/noRuby guards, loop lifecycle and warning/open/close ordering passed');

@@ -1,28 +1,28 @@
-// v8.2.81 owner: Lure the Crown Root was bland → SCAMPER 1–4: escalation + split, pull + combo, perfect dodge, stuck crown head finale.
+// v8.3.200 owner: Lure the Crown Root is no longer a mission → a random stage event like the Seed Rift (20 s, hurts the hero and monsters).
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const src=fs.readFileSync(__dirname+'/../game.js','utf8');
 const grab=n=>{ const i=src.indexOf('\n  '+n+'('); assert(i>0,n); let k=src.indexOf('\n',i+1); while(src.startsWith('\n    ',k))k=src.indexOf('\n',k+1); if(src.startsWith('\n  }',k))k+=4; return src.slice(i+3,k); };
-const cm=src.match(/const CR_ESC_SPD=[^;]+;/)[0];
-const T=vm.runInNewContext(cm+'class T{'+['crownRootHead','spawnCrownRoot','clearCrownRoot','crownRootSplit','tickCrownRoot','crownRootTickHead','crownRootStrike','crownRootFinale','crownRootFinTick','destroyWaveObjectiveNode'].map(grab).join('\n')+' drawCrownRoot(){} }; T',{Math,Sfx:{},Phaser:{Math:{Between:(a)=>a}}});
-const G=()=>({active:true,setDepth(){return this;},clear(){},destroy(){this.active=false;},lineStyle(){return this;},beginPath(){},moveTo(){},lineTo(){},strokePath(){},arc(){}});
-const mk=(prog=0)=>{ const t=new T(),ev={done:0,smashed:0,hurt:0,stop:[]},anchors=[{x:300,y:0,active:true,_lure:true,_waveObjectiveNode:true,setActive(){return this;},setVisible(){}}],mobs=[];
-  Object.assign(t,{state:'play',stageIndex:6,sugarStage:0,sugarRun:0,player:{x:300,y:0},dist:(a,b,c,d)=>Math.hypot(a-c,b-d),floatText(){},screenShake(){},hitStop:ms=>ev.stop.push(ms),burst(){},screenFlash(){},captureFinishSweep(){},showBanner(){},emergeFoe(){},renderWaveObjectiveHUD(){},
-    hurtPlayer:()=>ev.hurt++,damage:(e,d)=>{e.hp-=d;if(e.hp<=0)e.active=false;},completeWaveObjective:()=>ev.done++,camWorld:o=>o,add:{graphics:G},objectivePosition:()=>({x:900,y:0}),
-    enemies:{getChildren:()=>mobs},waveNodes:{children:{iterate:f=>anchors.forEach(f)}},time:{now:0},tweens:{killTweensOf(){}},
-    spawnEnemy:()=>{const e={active:true,hp:100,maxhp:100,scaleX:1,scaleY:1,setPosition(){},setScale(){},setTint(){}};mobs.push(e);return e;}});
-  const o={type:'breakRoots',done:false,progress:prog,target:3}; t.waveObjective=o; t.spawnCrownRoot(o); return {t,ev,anchors,mobs,o}; };
-// (1) escalation: faster + shorter warning after stones break; locks quickly (no 4 s wait)
-{ const a=mk(0),b=mk(2); a.t.player=b.t.player={x:2000,y:0}; a.t.tickCrownRoot(.5,a.o); b.t.tickCrownRoot(.5,b.o); assert(b.t._lure.x-900>(a.t._lure.x-900)*1.3,'faster after 2 stones');
-  for(let i=0;i<30&&a.t._lure.st==='burrow';i++)a.t.tickCrownRoot(.1,a.o); assert.equal(a.t._lure.st,'warn'); assert(a.t._lure.t<.2); 
-  b.t._lure.st='burrow'; b.t._lure.t=3; b.t.tickCrownRoot(.01,b.o); assert(Math.abs(b.t._lure.warn-.66)<1e-9,'warning .9 → .66 at 2 stones'); }
-// (2) pull + combo, (3) perfect dodge, (1) split after the 2nd stone
-{ const {t,ev,mobs,o}=mk(1); t.player={x:300,y:0}; const L=t._lure; L.x=300; L.y=0; t.tickCrownRoot(.01,o); assert.equal(L.st,'warn');
-  for(let i=0;i<3;i++)mobs.push({active:true,hp:20,maxhp:20,x:300+130,y:0,setVelocity(vx){this.vx=vx;}}); t.tickCrownRoot(.01,o); assert(mobs[0].vx<0,'warning circle pulls monsters in');
-  mobs.forEach(m=>m.x=330); L.t=L.warn-.2; t.tickCrownRoot(.01,o); assert(L.close,'hero inside at the end of the warning'); t.player={x:500,y:0}; L.t=L.warn; t.tickCrownRoot(.01,o);
-  assert.equal(L.st,'strike'); assert.equal(ev.hurt,0); assert.equal(L.hold,1.6,'perfect dodge: root stuck longer'); assert(ev.stop.includes(140),'slow-mo'); assert(mobs.every(m=>!m.active),'root kills pulled monsters');
-  assert.equal(t.sugarRun,3+3,'perfect +3 and combo ×3'); assert.equal(o.progress,2); assert.equal(t._lure.heads.length,2,'2nd stone → root splits'); }
-// (4) last stone → stuck crown head; sugar every 10%; dies → complete
-{ const {t,ev,anchors,mobs,o}=mk(2); t.destroyWaveObjectiveNode(anchors[0]); assert.equal(o.progress,3); assert.equal(ev.done,0,'finale instead of instant complete'); const F=t._lure.fin,e=F.e; assert(e._crownHead&&e._timeStop&&e.hp===600);
-  e.hp=290; t.tickCrownRoot(.1,o); assert.equal(F.pops,5,'5 pops at 48% hp'); assert.equal(ev.done,0); e.hp=0; e.active=false; t.tickCrownRoot(.1,o); assert.equal(F.pops,10); assert.equal(ev.done,1); assert(o._crownFinDone); assert.equal(t._lure,null); }
-{ const {t,ev,anchors,o}=mk(2); t.destroyWaveObjectiveNode(anchors[0]); const e=t._lure.fin.e; for(let i=0;i<90;i++)t.tickCrownRoot(.1,o); assert.equal(ev.done,1,'8 s timeout completes'); assert(!e._timeStop&&!e.active,'head bursts'); }
-console.log('Crown Root 8.2.81: escalation/split, pull+combo, perfect dodge, stuck-head finale passed');
+const cr=/const CR_WARN=[^;]+;/.exec(src)[0],ev=/const CR_EVENT_ON=[^\n]*/.exec(src)[0];
+assert(ev.includes('CR_EVENT_FROM=5,CR_EVENT_HOME=9,CR_EVENT_CHANCE=[.15,.35],CR_EVENT_AT=[8,20],CR_EVENT_DUR=20,CR_EVENT_WARN=1.5;'),'owner numbers');
+let rnd=0; const M=Object.create(Math); M.random=()=>rnd; for(const k of ['hypot','round','min','max','PI'])M[k]=Math[k]; const cur=[];
+const T=vm.runInNewContext(cr+ev+'class T{'+['crownRootEventTick','spawnCrownRoot','crownRootRun','crownRootLeave','clearCrownRoot','crownRootTickHead','crownRootStrike'].map(grab).join('\n')+' drawCrownRoot(){} }; T',{Math:M,Sfx:{},Save:{addCurrency:(k,n)=>cur.push([k,n])}});
+const mk=(si=5)=>{ const t=new T(),e={hurt:[],stop:[],texts:[]},mobs=[]; Object.assign(t,{state:'play',mode:'wave',stageIndex:si,waveIndex:0,sugarStage:0,sugarRun:0,player:{x:0,y:0},dist:(a,b,c,d)=>Math.hypot(a-c,b-d),floatText:(x,y,s)=>e.texts.push(s),screenShake(){},hitStop:ms=>e.stop.push(ms),burst(){},screenFlash(){},hurtPlayer:d=>e.hurt.push(d),damage:(m,d)=>{m.hp-=d;if(m.hp<=0)m.active=false;},camWorld:o=>o,add:{graphics:()=>({active:true,setDepth(){return this;},destroy(){this.active=false;}})},objectivePosition:()=>({x:450,y:0}),enemies:{getChildren:()=>mobs}}); return {t,e,mobs}; };
+const run=(t,s)=>{ for(let i=0;i<Math.round(s*20);i++)t.crownRootEventTick(.05); };
+// chance per wave: 15% from Chapter 2, 35% in C2-5, never in Chapter 1, special modes or next to a Seed Rift
+const starts=(si,r,o={})=>{ rnd=r; const {t}=mk(si); Object.assign(t,o); t.crownRootEventTick(.05); rnd=0; run(t,21); return !!t._lure; };
+assert(starts(5,.14)&&!starts(5,.16)&&starts(9,.34)&&!starts(9,.36)&&!starts(4,0));
+for(const o of [{recipeMode:true},{riftMode:true},{bossRush:true},{_srEv:{}},{waveObjective:{type:'cleanAir'}}])assert(!starts(9,0,o),JSON.stringify(o));
+assert(src.includes("if(this._lure||o&&(o.type==='cleanAir'||o.type==='seedRift'))return;"),'Seed Rift waits for the root too');
+{ rnd=0; const {t,e,mobs}=mk(9); run(t,8.1); const L=t._lure; assert(L&&L.st==='wake'); assert.equal(L.left,20,'the 1.5 s warning is not part of the 20 s'); run(t,1.6); assert.notEqual(L.st,'wake');
+  let hits=0,last=''; for(let i=0;i<20*20+40&&t._lure;i++){ t.crownRootEventTick(.05); if(L.st==='strike'&&last!=='strike')hits++; last=L.st; }
+  assert(!t._lure&&!L.g.active,'leaves and is cleaned up'); assert(hits>=6&&hits<=14,'strikes: '+hits); assert.equal(e.hurt.length,hits,'standing still hurts every time'); assert.equal(e.hurt[0],Math.round(10+9*1.6)); assert(!cur.length); }
+{ const {t,e,mobs}=mk(9); const L=t.spawnCrownRoot(); L.st='warn'; L.tx=300; L.ty=0; L.warn=.9; L.t=.9-.2; t.player={x:300,y:0}; for(let i=0;i<3;i++)mobs.push({active:true,hp:20,maxhp:20,x:330,y:0,setVelocity(){}}); const el={active:true,isElite:true,hp:100,maxhp:100,x:330,y:0}; mobs.push(el);
+  t.crownRootRun(L,.01); assert(L.close); t.player={x:500,y:0}; t.crownRootRun(L,.2); assert.equal(L.st,'strike'); assert.equal(e.hurt.length,0); assert.equal(L.hold,1.6,'perfect dodge: stuck longer'); assert(e.stop.includes(140)); assert.equal(t.sugarRun,3+3,'perfect +3, 3 kills +3'); assert.equal(el.hp,70,'Elite loses 30%'); assert.equal(L.kills,3);
+  t._rel={rootpact:true}; t.crownRootLeave(L); assert.deepEqual(cur,[['recipeink',1]],'Root Pact pays on survival'); }
+{ const {t}=mk(9); const L=t.spawnCrownRoot(); t.mode='mini'; t.crownRootRun(L,.05); assert.equal(t._lure,null); }
+assert(src.includes("if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); }"),'a miniboss or boss clears both events');
+assert.equal(src.split('this.seedRiftEventEnd?.(false); this.clearCrownRoot?.();').length,3,'stage start and end clean up'); assert(!/clearHungerCrack\?\.\(\);this\.clearCrownRoot/.test(src),'finishing a mission does not remove the root');
+// no longer a mission anywhere
+assert(src.includes("objectives:['hunt','purge','capture'],lead:null,   /* v8.3.200")&&!/MISSION_HOME=\{[^}]*breakRoots/.test(src)&&src.includes("DELVE_MISSIONS=['hunt','purge','capture','cleanAir','defendNectar'];")&&!src.includes("id:'root_lure'"));
+{ const line=n=>src.split('\n').find(l=>l.startsWith('function '+n+'(')),d={matlas:{pts:9,nodes:{breakRoots:[1,1,0],hunt:[1,0,0]},focus:['breakRoots','hunt'],card:{'sit:root_lure':3,'sit:ambush':1}}}; const c=vm.createContext({Save:{data:d},MISSION_CUT:['breakRoots'],SIT_POOL:[{id:'ambush'}],MA_COST:[1,2,3],maCardCost:r=>r}); vm.runInContext(line('maData')+line('maSpent'),c); assert.equal(c.maSpent(),2,'Atlas stars in removed things come back'); assert.deepEqual([...d.matlas.focus],['hunt']); }
+console.log('crown-root-83200 event: ok');

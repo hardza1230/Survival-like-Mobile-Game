@@ -1395,7 +1395,7 @@
   patrolCollect(quiet){ const a=this.patrolData(),su=Math.floor(a.pend.sugar),ex=Math.floor(a.pend.exp); if(su<1&&ex<1)return 0; a.pend.sugar-=su; a.pend.exp-=ex; if(su>0)Save.addSugar(su); if(ex>0)this.menuGiveExp(ex); Save.save(); if(!quiet){ Sfx.menuCue?.('miners_collect',.35)||Sfx.clear?.(); this.menuToast?.('🌙 Patrol loot  🍬 +'+su+'  ·  EXP +'+ex,'#a8ffb0'); } return su; }
   /* v8.1.108 A12: เสียงภารกิจ League/Trial/Forge/Patrol · ui_* เล่นแบบเมนู (จำกัดซ้อน) · ไม่มีไฟล์ = เงียบ (คืน false ให้เสียงเดิมเล่นแทนได้) */
   a22Voice(key,valid,owner,once){ if(typeof VoiceActing==='undefined'||(typeof Save!=='undefined'&&Save.data?.settings?.noRuby)||once&&this._a22Said?.[once])return false; const epoch=this._rubyEpoch,ok=VoiceActing.play(this,key,()=>this.state==='play'&&this._rubyEpoch===epoch&&!(typeof Save!=='undefined'&&Save.data?.settings?.noRuby)&&(!valid||valid()),owner); if(ok&&once)(this._a22Said||(this._a22Said={}))[once]=true; return ok; }
-  a22RootLoop(){ if(typeof Sfx==='undefined')return; const L=this._lure,on=this.state==='play'&&L&&!L.fin&&(L.heads||[L]).some(h=>h.st==='burrow'&&h.t>=0); if(!on){Sfx.eventLoopStop?.('a22_root_burrow');return;} if(!this._a22Shutdown&&this.events?.once){this._a22Shutdown=true;this.events.once('shutdown',()=>{Sfx.eventLoopStop?.('a22_root_burrow');this._a22Shutdown=false;});} Sfx.eventLoopStart?.('a22_root_burrow',.2); }
+  a22RootLoop(){ if(typeof Sfx==='undefined')return; const L=this._lure,on=this.state==='play'&&L&&L.st==='burrow'; if(!on){Sfx.eventLoopStop?.('a22_root_burrow');return;} if(!this._a22Shutdown&&this.events?.once){this._a22Shutdown=true;this.events.once('shutdown',()=>{Sfx.eventLoopStop?.('a22_root_burrow');this._a22Shutdown=false;});} Sfx.eventLoopStart?.('a22_root_burrow',.2); }
   a23Cue(family,vol=.25,gap=.4){return typeof Sfx!=='undefined'&&Sfx.a23?.(family,vol,gap);}
   a12(k,vol=.4,gap=.15){ if(typeof Sfx==='undefined')return false; return k.startsWith('ui_')?Sfx.menuCue?.(k,vol,gap):Sfx.orderCue?.(k,vol,gap); }
   patrolStop(){ this._patrolOn=false; this.patrolCollect(true); }   /* v8.2.36 E1: หน้า Patrol ลบแล้ว (รวมเป็น Expedition) · เก็บไว้รับของค้างในเซฟเก่า */
@@ -1805,7 +1805,7 @@
     this._bossZoom=1; this.applyMainZoom();
     this.boss=null; this.mode='clear'; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
     this.enemies.children.iterate(e=>{ if(e&&e.active){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
-    this.clearFoes(); this.clearBossObjects(); this.clearWaveObjective(true); this.clearPickups(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false);   /* v8.2.86 */ this.waveAlive=0; if(this.pipG)this.pipG.clear();
+    this.clearFoes(); this.clearBossObjects(); this.clearWaveObjective(true); this.clearPickups(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false); this.clearCrownRoot?.();   /* v8.2.86 */ this.waveAlive=0; if(this.pipG)this.pipG.clear();
     this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
     this._powerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);} this.gainCharExp(Math.floor((this.kills||0)*0.4));this._powerAfter=Save.power(this.character);this._firstMastery=false;this._dailyBonus=0;this._starRes=null;
     if(this.bossRush){ _closeStory(); this.state='dead';if(this._arenaFogCast)this.endArenaFog(this._arenaFogCast); if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead(); this.finishBossRush(false); return; }
@@ -1822,7 +1822,7 @@
     this.boss=null; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
     this.enemies.children.iterate(e=>{ if(e){ if(e._aura){e._aura.destroy();e._aura=null;} e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearChapterCombatWave(true);
-    this.clearFoes(); this.clearPickups(true); this.clearExitPortal();this.clearWaveObjective(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false);   /* v8.2.86 */this.clearStageProps(); if(this.pipG)this.pipG.clear();
+    this.clearFoes(); this.clearPickups(true); this.clearExitPortal();this.clearWaveObjective(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false); this.clearCrownRoot?.();   /* v8.2.86 */this.clearStageProps(); if(this.pipG)this.pipG.clear();
     this.bullets.children.iterate(b=>{if(b&&b.active)this.killBullet(b);});
     this.showMenu();
   }

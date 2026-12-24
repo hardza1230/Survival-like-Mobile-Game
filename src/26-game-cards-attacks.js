@@ -1349,7 +1349,7 @@
   rpHas(key){ return this.rpIds().some(id=>typeof RP_FX!=='undefined'&&RP_FX[id]&&RP_FX[id][key]!=null); }
   rpMsnRw(type){ let m=this.rpMul('msnRw'); for(const id of this.rpIds()){ const f=typeof RP_FX!=='undefined'&&RP_FX[id]; if(f&&f.rwType&&f.rwType[type])m*=f.rwType[type]; } return m; }
   rpCurPlus(type){ let n=0; for(const id of this.rpIds()){ const f=typeof RP_FX!=='undefined'&&RP_FX[id]; if(f&&Array.isArray(f.cur)&&f.cur.includes(type))n++; } return n; }
-  rpMissionSetup(o){ if(!o)return; if(o.type==='frozenPantry'){ const m=this.rpMul('pantry'); if(m>1&&o.target>0)o.target=Math.ceil(o.target*m); } if(['creepingRoots','breakRoots'].includes(o.type))o._rpFast=this.rpMul('rootFast'); }
+  rpMissionSetup(o){ if(!o)return; if(o.type==='frozenPantry'){ const m=this.rpMul('pantry'); if(m>1&&o.target>0)o.target=Math.ceil(o.target*m); } }
   rpWaveCurse(){ this._crownCurse=null; if(!this.rpHas('curse')||typeof RP_CURSES==='undefined')return null; const c=RP_CURSES[Math.floor(Math.random()*RP_CURSES.length)]; this._crownCurse=c;
     this.time?.delayedCall?.(1300,()=>{ if(this.state!=='play'||this._crownCurse!==c)return; this.showBanner?.('👑 Cursed Crown: '+c.em+' '+c.name,'Mission rewards +50% this stage',1800); this.a12?.('a18_curse',.45,.5); this.rubyVoiceReact?.('curse',400);
       const P=this.player,fi=RP_CURSES.indexOf(c); if(P&&fi>=0&&this.realTex?.('ev90_curses')&&this.add?.image){ const im=this.camWorld(this.add.image(P.x,P.y-80,'ev90_curses',fi).setDisplaySize(40,40).setDepth(95001)); this.tweens?.add?.({targets:im,y:P.y-130,alpha:{from:1,to:0},duration:1500,ease:'Cubic.out',onComplete:()=>im.destroy()}); } }); return c; }   /* v8.2.31 ใบ 90 + A18 */
@@ -1390,7 +1390,7 @@
     if(RL.giantslayer)m*=(e.isBoss||e.isMini||e.isElite)?1.25:.9;
     if(RL.stormlantern&&((e._shock>0&&this._taro&&typeof TARO_SHOCK_LIFE!=='undefined'&&this._taro.time-(e._shockAt??-1e9)<=TARO_SHOCK_LIFE)||(e._arcShockT||0)>el))m*=1.3;   /* v8.2.29 Pact Relics */
     if(RL.elitebait&&(e.isBoss||e.isMini||e.isElite))m*=1.2; if(RL.frostdebt&&((e.frozen||0)>0||(e._chill>0&&now-(e._chillAt??-1e9)<2500)))m*=1.2; if(RL.glassgarden)m*=1.25;
-    if(RL.rootpact&&['creepingRoots','breakRoots'].includes(this.waveObjective?.type))m*=1.2;
+    if(RL.rootpact&&this._lure)m*=1.2;
     return m; }
   relicOnCrit(e,amount,x,y){ const R=this._rel;
     if(R.splinter&&!this._inSplinter&&!this.taroIsSecondary?.()){ const near=[];

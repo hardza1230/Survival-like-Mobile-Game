@@ -12,7 +12,7 @@ const {SIT_POOL,SIT_STAGE_THEME,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
 // every C1 stage: 4 situations (waves 1,2,4,5), valid patterns + goals, readable hint
 const formation=method('chapterCombatFormation');
 assert.equal(SIT_STAGE_THEME.length,15);   /* v8.3.83 stage pile folded into SIT_POOL; only stage theme weights remain */
-const old=SIT_POOL.filter(x=>SIT_STAGE_THEME.some(r=>r.includes(x.pattern)));assert.equal(old.length,16);
+const old=SIT_POOL.filter(x=>SIT_STAGE_THEME.some(r=>r.includes(x.pattern)));assert.equal(old.length,15);
 for(const x of old){assert(['pack','leader','dodge','lure'].includes(x.goal),x.name);if(x.goal==='lure')continue;assert(x.hint.length>12&&!/[฀-๿]/.test(x.hint+x.name));
   assert(x.pattern==='Last Stand'||formation.includes("'"+x.pattern+"'"),x.pattern);if(x.goal==='leader')assert(['Commander','Shield Carrier'].includes(x.pattern),x.pattern);if(x.goal==='dodge')assert.equal(x.pattern,'Hazard Shift');}
 const g=new ctx.G();g.stageIndex=0;
@@ -48,11 +48,10 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
   require('assert').ok(src.includes("if(o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)){ S.offer=pick;")&&src.includes('  ultCursePopup(o,S){')&&src.includes("this.physics?.pause?.(); this.state='cinematic';"),'Vault Altar curse popup freezes time');
   require('assert').ok(/const C1_POT_R=95;/.test(src)&&src.includes('<C1_POT_R)e.hold='),'Pot ring radius 95');
   require('assert').ok(src.includes("{mission:'vaultAltar',home:13,only:true"),'Vault Altar is the C3-4 stage mission'); }
-// v8.3.26 Seasonal Harvest environment event + Root Lure
+// v8.3.26 Seasonal Harvest environment event
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;/.test(src)&&src.includes('  seasonEnvPick(i){')&&src.includes('this.seasonEnvPick?.(i);'),'season environment picked per continuous stage');
-  A.ok(src.includes("if(S.def.pattern==='Root Lure'){ const K=!this._stack&&this.v83MissionStart?.('breakRoots');"),'Root Lure starts Lure the Crown Root');
-  A.ok(src.includes("pattern:'Root Lure',rarity:'rare',goal:'lure',only:[9,10,12,13]"),'Root Lure only where the crown root stones are'); }
+  A.ok(!src.includes("pattern:'Root Lure'"),'v8.3.200 Root Lure card is gone: the Crown Root is a random event'); }
 // v8.3.27 Grandma's Golem (Metamorph)
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/G2_DROP_MOB=\.03,G2_SLOTS=3,G2_MAX_INV=12/.test(src),'approved defaults: 3% mob drop, 3 slots, bag 12');
@@ -66,6 +65,6 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
   // v8.3.30 owner 27 Nov: C1 side objects start the full league mission at half time / half target
   for(const [n,m] of [['Hunger Herald','hungerHerald'],['Hunger’s Mouth','hungersMouth'],['Grandma’s Pot','grandmasPot'],['Frozen Pantry','frozenPantry']]){ const e=C1_SIDE_EVENTS.find(x=>x.name===n); A.equal(e.mission,m); A.equal(e.half,true); }
   A.equal(C1_SIDE_EVENTS.find(x=>x.g2).mission,undefined,'golem keeps the oven popup');
-  A.ok(src.includes("T=half?Math.round(T0*C1_SIDE_HALF):T0;")&&src.includes("this._sigForceFull=half;")&&src.includes("o.target=Math.max(1,Math.ceil((o.target||1)*C1_SIDE_HALF)); if(S&&S.rounds)S.rounds=o.target;")&&src.includes("fpFull(){ if(this._sigForceFull)return true;"),'full version, half time and half target');
+  A.ok(src.includes("T=type==='grandmasPot'&&!boss?T0:half?Math.round(T0*C1_SIDE_HALF):T0;")&&src.includes("this._sigForceFull=half;")&&src.includes("o.target=Math.max(1,Math.ceil((o.target||1)*C1_SIDE_HALF)); if(S&&S.rounds)S.rounds=o.target;")&&src.includes("fpFull(){ if(this._sigForceFull)return true;"),'full version, half time and half target');
   A.ok(src.includes("clearWaveObjective(force,outcome='end'){const VM=this._v83Mission;if(!force&&VM&&this._v83Run&&this.waveObjective===VM.o&&!VM.o.done)return;"),'wave change keeps the running mission');
   A.ok(src.includes('  tickV83Mission(){'),'mission expiry / boss end'); }

@@ -31,7 +31,7 @@ function jobs(){const J=[],add=(persona,o)=>J.push({id:persona+':'+(o.tag||o.sta
   // v8.2.2 (owner D1): bugs the phone found that bots missed
   for(const [h,paths] of Object.entries(HEROES))for(const p of paths)add('unique',{tag:h+'.'+p,hero:h,card:'path:'+p,stage:h==='momo'||h==='mint'?4:9,move:'kite',unique:true});   // every hero/path casts its Unique (Titan hold+release, charge aims) → Unique must deal damage
   [[2,'cocoa'],[6,'taro']].forEach(([s,h])=>add('replay',{tag:h+'@'+s,stage:s,hero:h,god:false,move:'idle',card:'random',speed:1,replay:true}));   // lose → Replay → HUD art must come back
-  ['fill','survive','hunt','purge','capture','hungerHerald','hungersMouth','grandmasPot','frozenPantry','grandmasGolem','defendNectar','cleanAir','creepingRoots','breakRoots','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight'].forEach(t=>add('pool',{tag:t,kind:'pool',type:t,stage:t==='grandmasPot'?3:2}));   // v8.2.14 every deck mission must finish outside its home stage
+  ['fill','survive','hunt','purge','capture','hungerHerald','hungersMouth','grandmasPot','frozenPantry','grandmasGolem','defendNectar','cleanAir','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight'].forEach(t=>add('pool',{tag:t,kind:'pool',type:t,stage:t==='grandmasPot'?3:2}));   // v8.2.14 every deck mission must finish outside its home stage
   add('daily',{tag:'calendar',kind:'daily'});   // day change: Login / Daily reset and claim once per day
   add('menus',{tag:'all',kind:'menus'});
   if(A.set)for(const j of J)for(const kv of A.set.split(',')){const [k,v]=kv.split(':');j[k]=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;}   // e.g. --set=move:chase,dmg:true

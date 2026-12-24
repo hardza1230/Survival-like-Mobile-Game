@@ -10,9 +10,9 @@ assert(g.includes("if(/^(?:sp114|fo116|gr115|sc117)_/.test(k))return 'stage';"),
 // every card id has a cell, matching the MANIFEST order
 const grab=n=>{ const i=g.indexOf('const '+n+'='); let j=g.indexOf('[',i),d=0; for(let k=j;;k++){ if(g[k]==='[')d++; else if(g[k]===']'&&!--d)return g.slice(j,k+1); } };
 const ctx={}; vm.runInNewContext('this.P='+grab('SIT_POOL')+';this.S='+grab('SITU_SPECIAL')+';'+g.match(/const SIT_CARD_ART=[^\n]+/)[0]+'\n'+g.match(/function sitCardArt\([^\n]+/)[0]+'\nthis.A=SIT_CARD_ART;this.f=sitCardArt;',ctx);
-const ids=[...ctx.P.map(s=>s.id),...ctx.S.map(s=>s.id)]; assert.strictEqual(ids.length,50);
+const ids=[...ctx.P.map(s=>s.id),...ctx.S.map(s=>s.id)]; assert.strictEqual(ids.length,49);
 for(const id of ids)assert(ctx.A[id],'cell for '+id);
-for(const r of rows)r.cells.forEach((id,i)=>assert.deepStrictEqual([...ctx.A[id]],[r.key,i],id));
+for(const r of rows)r.cells.forEach((id,i)=>ctx.A[id]&&assert.deepStrictEqual([...ctx.A[id]],[r.key,i],id));
 assert.strictEqual(ctx.f('nope'),null);
 // hooks
 const has=(s,m)=>assert(g.includes(s),m);

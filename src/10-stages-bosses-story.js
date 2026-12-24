@@ -159,7 +159,7 @@ const STAGES = [
     waves:6, recommendedPower:5700, miniAt:2, mini:'Season Keeper', boss:'Chronobloom Orchid', bossHp:8200, bossDmg:82 },
   { name:'Root Throne', en:'Root Throne', emoji:'🌳', grid:0x24172b, tint:0xd56bff, chapter:1, chapterStage:5, ready:true,
     lore:'All memory roots converge on a living throne — and point onward to the one who planted the First Tree',
-    objectives:['hunt','breakRoots','purge'],lead:'breakRoots',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.200 เจ้าของ: Crown Root เป็นเหตุการณ์สุ่ม (CR_EVENT) · C2-5 สุ่มภารกิจจากกองกลาง */
     waves:6, recommendedPower:7600, miniAt:2, mini:'Ancient Root Knight', boss:'The True Rootmother', bossHp:11000, bossDmg:95 },
   // ===== Chapter 3 · Throne of the First Seed (v4.73 · อาร์ตยังเป็น placeholder ที่วาดด้วยโค้ด — key c3_* / bg11-15 รอ AI อีกตัวทำภาพจริงมาใส่ ASSET_IMAGES ทับได้เลย) =====
   { name:'Ashen Seedfields', en:'Ashen Seedfields', emoji:'🌾', grid:0x2e2622, tint:0xe0a86a, chapter:2, chapterStage:1, ready:true,
@@ -702,7 +702,6 @@ const RUBY_TIPS={
   capture:{say:'Touch the [crack] — it races to the next hole!',short:'Touch the [crack], clear the holes!'},
   defendNectar:{say:'Protect the [flower]! Stay close.',short:'Protect the [flower]!' },
   seasonCycle:{say:'Grab [petals] for all [4 seasons]!',short:'Gather [petals] for all [four seasons]!'},
-  breakRoots:{say:'Lure the [root] into the [anchor stones]!',short:'Make the [root] hit the [stones]!'},
   cleanAir:{say:'The [fog] makes monsters tougher! Hold on, and hunt the [Fog Wraiths] for more loot!',short:'Survive the [fog]!'},   /* v8.1.162 ข้อความใหม่ · v8.3.103 อัดเสียงใหม่แล้ว (A30) */
   counter:{say:'[Dash into] the glowing item to kick it at the boss!',short:'[Dash] into the glowing item!'},
   mini:{say:'A [Miniboss]! Beat it to spin the [reward wheel]!',short:'Beat the [Miniboss]!'},

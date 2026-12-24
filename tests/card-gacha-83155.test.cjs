@@ -11,9 +11,9 @@ const ctx={Math,Save:{data:{matlas:{pts:10,nodes:{},focus:[],situ:{horde:1}}}},s
 vm.createContext(ctx);
 vm.runInContext(['CARD_RATE','SITU_SPECIAL','SIT_POOL','SIT_STAGE_THEME','SIT_RARITY_META','C1_SIT_EMOJI','C1_SIDE_EVENTS','C2_SIDE_MISSIONS'].map(cst).join('\n')+'\nvar SIDE_DEAL_N=3,SIT_STORY_REPEAT=true,sideDealN=i=>(i|0)===0?2:3,MA_COST=[1,2,3],SITU_RANK_COST=[1,2,3],SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID="ambush",HORDE_FROM=2;\n'+
   ['maData','maUnlocked','maCap','maSpent','maFree','maReset','maCardRank','maCardCost','maCardSet','cardRankMul','situRate','sideKey','cardPct','maCardKeys','maCardInfo'].map(fn).join('\n'),ctx);
-// base pile sums to 60 so 4 specials x 10 = 40% of 100
-const base=ctx.SIT_POOL.reduce((a,s)=>a+ctx.CARD_RATE[s.rarity||'common'],0);   // full pile incl. stage-only Root Lure
-assert(Math.abs(base-60)<1e-9,'base pile = 60: '+base);
+// base pile 58.75 + 4 specials x 10
+const base=ctx.SIT_POOL.reduce((a,s)=>a+ctx.CARD_RATE[s.rarity||'common'],0);
+assert(Math.abs(base-58.75)<1e-9,'base pile = 58.75 (Root Lure left in v8.3.200): '+base);
 // migration of v8.3.154 special ranks + shared star budget
 assert.equal(ctx.maCardRank('sp:horde'),1);assert(!ctx.Save.data.matlas.situ);assert.equal(ctx.maSpent(),1);
 assert(Math.abs(ctx.situRate('horde')-.15)<1e-9);

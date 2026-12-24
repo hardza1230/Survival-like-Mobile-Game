@@ -450,13 +450,9 @@ const ASSET_FX = {
   cr94_burrow:{url:'assets/art/mission94/cr94_burrow.webp',fw:128,fh:96,frames:8,rate:12,anchor:'feet',loop:true},
   cr94_warn_crack:{url:'assets/art/mission94/cr94_warn_crack.webp',fw:256,fh:160,frames:8,rate:10,anchor:'center'},
   cr94_strike:{url:'assets/art/mission94/cr94_strike.webp',fw:192,fh:256,frames:8,rate:10.7,anchor:'feet'},
-  cr94_crown_head:{url:'assets/art/mission94/cr94_crown_head.webp',fw:256,fh:256,frames:12,rate:10,anchor:'feet',loop:true},
-  cr94_anchor_break:{url:'assets/art/mission94/cr94_anchor_break.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},
   sr94_rift_warn:{url:'assets/art/mission94/sr94_rift_warn.webp',fw:256,fh:160,frames:8,rate:12,anchor:'center',loop:true},
-  cr94_crown_burst:{url:'assets/art/mission94/cr94_crown_burst.webp',fw:256,fh:256,frames:12,rate:16,anchor:'center'},
 
   hc94_abyss_brute:{url:'assets/art/mission94/hc94_abyss_brute.webp',fw:256,fh:256,frames:16,rate:8,anchor:'feet'},
-  cr94_crown_hurt:{url:'assets/art/mission94/cr94_crown_hurt.webp',fw:256,fh:256,frames:6,rate:18,anchor:'feet'},
   fb94_combo_badge:{url:'assets/art/mission94/fb94_combo_badge.webp',fw:256,fh:96,frames:6,rate:20,anchor:'center'},
   fb94_perfect_badge:{url:'assets/art/mission94/fb94_perfect_badge.webp',fw:256,fh:96,frames:6,rate:20,anchor:'center'},
   tw95_root_tile:{url:'assets/art/twist95/tw95_root_tile.webp',fw:256,fh:64,frames:8,rate:10,anchor:'center',loop:true},

@@ -1,6 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.199 — Smoother fights and a Frozen Pantry fix
+# Latest delivery: v8.3.200 — A longer Grandma’s Pot and a Crown Root on the loose
+
+Owner: make Lure the Crown Root an environment event like the sucking hole (Seed Rift), and Grandma’s Pot ends far too fast (4.4 / 7.6 / 8.4 s on real phones). Numbers picked by the owner 24 Dec.
+
+- **Crown Root = random stage event** (`crownRootEventTick`, `CR_EVENT_*`): Chapter 2+ 15% per wave, C2-5 35%, never together with a Seed Rift. 1.5 s rumble, then the root hunts the hero for 20 s: burrow, .9 s crack, strike. It hurts the hero (10 + stage×1.6) and crushes monsters within 120 px (Sugar per kill, Perfect dodge +3). No goal, no wave change.
+- **Removed:** the mission (`MISSION_CUT`, `MISSION_HOME`, Delve), 3 anchor stones, root split, stuck crown head, and the Root Lure situation card (46 → 45). Atlas stars and Focus slots spent on them come back. C2-5 now draws from the shared mission pool like C2-3.
+- **Root Pact relic** follows the event: +20% damage while a root hunts, roots 25% faster, +1 Recipe Ink per root outlasted.
+- **Grandma’s Pot is timed:** round 1 always lasts 30 s (`GP_SEC`), kills raise the pot level (`GP_LV`: C1 10/25/45 → 8/14/20 Flavor, full 25/60/100 → 10/18/28), then Serve or cook on 20 s (`GP_COOK`: C1 25 kills +12, full 60 kills +14, × Salty 1.3 / Spicy 1.5, too few = −30%). Max 2 rounds in C1, 3 later.
+- **Bugs:** a level-up on the same frame could skip the Serve / Salty / Spicy popup; a Seed Rift could stay on screen when the miniboss arrived.
+- Four unused Crown Root sheets (~0.3 MB) no longer ship; the event loads 3 small sheets in Chapter 2+.
+- Checked in a real browser run: C1-3, C2-3, C2-5, C3-1, no errors. Tests: `tests/crown-root-8281.test.cjs`, `tests/pot-popup-83187.test.cjs`.
+
+# Previous delivery: v8.3.199 — Smoother fights and a Frozen Pantry fix
 
 Owner: check performance again and hunt for bugs. Real runs on the owner's OPPO (8.3.192) showed 52–313 low-FPS seconds per Chapter 2 stage.
 
@@ -12,17 +24,3 @@ Owner: check performance again and hunt for bugs. Real runs on the owner's OPPO 
 - **QA bots:** they could not answer the Jewel slot popup, nor the curse popup on tall screens, so most Chapter 2+ night runs stopped half way as “stuck cinematic”. Both handled.
 - Horde Rush (200 weak foes, owner design) is the source of 130–260 foes on screen; not changed.
 - Test: `tests/perf-83199.test.cjs`.
-
-# Previous delivery: v8.3.198 — Playstyle cards
-
-Owner: power cards mostly add numbers; more cards should change how the player plays. Owner choice: 6 Playstyle cards.
-
-- **When:** once per stage at level 9, pick 1 of 3, from Chapter 2 on (`PLAYSTYLE_LV`, `PLAYSTYLE_FROM`), after the Build Path.
-- **Steady Hands:** stand still 1 s = +50% damage, moving = −15%.
-- **Hot Laps:** every 400 px run = a blast around the hero (radius 120).
-- **Dough Whirl:** Dash pulls foes within 220 px to the start point; Elites half way, bosses and minibosses not at all.
-- **Clean Plates:** every 4th foe beaten drops a plate; 3 plates in 5 s = attack speed +40% for 4 s.
-- **Big Portions:** attack rate halved; each hit also lands on up to 3 foes within 90 px at full damage. Most hero shots have no area to double, so the wide hit is the same for every hero.
-- **Sticky Bomb:** every 8 s a bomb sticks to the hero, blows up after 3 s (radius 150), never hurts the hero.
-- **Field items (owner: “picked up Dango Bomb, nothing happened”):** the effect worked, but only a tiny ring showed it. Dango Bomb and Jelly Freeze now send a screen-wide wave plus blasts / ice on the 10 nearest foes (`fieldItemBlast`); frozen foes turn ice blue. The item art was not loaded in Chapter 1 although items drop there since v8.3.161; fixed. Owner: Dango Bomb damage is now 100% of max HP for normal foes, 50% Elites, 25% minibosses, 10% bosses (was 15% / 15% / 3% / 3%).
-- Numbers: `PS_NUM` in `src/00-config.js`; logic: `ps*` methods in `src/26-game-cards-attacks.js`. Emoji icons until art order 118. Test: `tests/playstyle-83198.test.cjs`.

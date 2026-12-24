@@ -13,7 +13,7 @@ assert.ok(src.includes("dropHeal(x,y,source='crate'){ if(this._sig?.noHeal)retur
 console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, setup/tick/kill/clear hooks, altar pacts passed');
 { // v8.1.79 รอบ 3
   for(const n of ['cleanAirBubbles','seasonDropPetal','seasonPetalTick','seasonAskTick','missionArmable','missionArm','missionArmClear','missionArmTick'])m(n);   /* v8.2.36 E1: Overcharge removed */
-  assert.ok(/close\?1\.25:1/.test(src)&&/t\.away/.test(src),'escort: faster near (v8.1.144 ×1.25), slow drift when away');assert.ok(/pulse\?1\.3:2\.6/.test(src)&&/Root guardians/.test(src),'roots pulse + guardians');
+  assert.ok(/close\?1\.25:1/.test(src)&&/t\.away/.test(src),'escort: faster near (v8.1.144 ×1.25), slow drift when away');
   assert.ok(/if\(forceIdx==null&&o\.storm&&o\.storm\.harvest\)return this\.seasonDropPetal\(o,e\)/.test(src),'petals are pickups');
   const ar=m('missionArmable');for(const t of ['survive','fill','hunt'])assert.ok(ar.includes("'"+t+"'"),'no arm for '+t);assert.ok(/!\(p&&p\.forceType\)/.test(ar),'bounties not armed');
   assert.ok(src.includes('if(o0&&!o0.done&&o0._armPad&&this.missionArmTick?.(o0,dt))return; }'),'arm gate ticks');
@@ -65,7 +65,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
 
 { // v8.1.82 League phase 2: Hunger's Mouth + Creeping Roots
   for(const n of ['hmSetup','hmOpen','hmTick','hmOnKill','hmLordHoard','hmChest','hmSplinters','hmBurst','crLane','crGrowPts','crGrowTick','crDraw','crSetup','crTick'])m(n);
-  assert.ok(src.includes("objectives:['hungersMouth','hunt','capture','purge'],lead:'hungersMouth',")&&src.includes("objectives:['hunt','purge','capture'],lead:null,")&&src.includes("MISSION_CUT=['lastLight','creepingRoots']"),'C1-2 Mouth (first wave), C2-3 Roots cut v8.3.166');
+  assert.ok(src.includes("objectives:['hungersMouth','hunt','capture','purge'],lead:'hungersMouth',")&&src.includes("objectives:['hunt','purge','capture'],lead:null,")&&src.includes("MISSION_CUT=['lastLight','creepingRoots','breakRoots']"),'C1-2 Mouth (first wave), C2-3 Roots cut v8.3.166');
   assert.ok(src.includes("if(st&&st.lead&&!this._leadUsed)")&&src.includes("this._replayMeter=null;this._leadUsed=false;"),'lead mission first');
   assert.ok(src.includes("if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}")&&src.includes("&&!e._wispRaider&&!e._goTo){"),'lane walkers follow waypoints, not culled');
   assert.ok(/if\(S\.lanes\|\|S\.herald\|\|S\.guards\|\|S\.minions\|\|S\.carriers\|\|S\.chests\|\|S\.domain\|\|S\.shades\|\|S\.moths\|\|S\.saps\)this\.enemies/.test(m('sigClear')),'lane/herald flags cleared');

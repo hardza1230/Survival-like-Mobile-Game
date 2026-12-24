@@ -14,7 +14,7 @@ assert(s.includes('const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,
   sc.waveTimer=50; sc._v83Mission={}; sc.elapsed=40; sc.tickChapterSideObjects(d); sc.elapsed=50; sc.tickChapterSideObjects(d); assert.equal(started.length,1,'one at a time'); }
 assert(method('placeChapterSideObjects').includes("if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ const ob={def,x,y,visuals,done:false}; d.objects.push(ob);"),'no far pillars for auto missions');
 const T=method('gpTick'),Tb=method('gpTable'),P=method('gpPopup');
-assert(T.includes('||S.popup)return;')&&T.includes('S.rt>=GP_SEC'),'popup guard · round time (v8.3.187 pot follows the player)');
+assert(T.includes('||S.popup)return;')&&T.includes('S.rt>=this.gpSec(S)'),'popup guard · round time (v8.3.187 pot follows the player)');
 assert(Tb.includes('this.gpPopup(o,S);'),'table opens the popup');
 assert(P.includes("this.physics?.pause?.(); this.state='cinematic';")&&P.includes('this.gpBuy(S,c.P);')&&P.includes('else this.gpFinish(o,S);')&&P.includes('this._gpPopupDone=close;'),'popup pauses, buys, Done finishes');
 assert(fs.readFileSync('scripts/qa-bots.cjs','utf8').split('_gpPopupDone').length>=3,'bots close the popup');
