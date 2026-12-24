@@ -6364,3 +6364,15 @@ Owner 24 Dec: open the Everyday outfit to all players, free and as the default. 
 - Patrol shows the worn outfit. Story comics, covers and banners still show the Battle Outfit.
 - Browser check: new-player tutorial, Lobby, Wardrobe, Heroes and a stage with default, dyed and Battle outfits; no page errors.
 - Tests: `tests/plain-outfit-83204.test.cjs` (default, free costume, colours, GM-only gear).
+
+# Delivery: v8.3.206 — Everyday Outfits for All Six Heroes
+
+Art orders 122 (64 files) and 123 (18 files) arrived complete and are wired.
+
+- **Outfits:** `SKINS` rows `<hero>_plain` (`free:1,def:1`) and `<hero>_battle` (`base:1`) for Mint, Cocoa, Taro, Yuzu and Sesame. Everyday is the free default; the old look is the free Battle Outfit. A bought skin that is worn stays on.
+- **Colours:** shirt and shorts colours work on every hero (`PLAIN_MASK`, masks from `scripts/pack-plain122.py`). One shared colour choice for all heroes (`Cos.tee`).
+- **Support:** `supArt` uses the Everyday cut-in, action sheet, badge, run and attack sheets when that hero wears Everyday, only when the full set has loaded.
+- **Wardrobe > Skins:** one hero per row, 18 outfits over three pages; Battle Outfit icons now show the face.
+- **Art fixes in the pack step (sources untouched):** white glow or checkerboard behind four cut-ins removed, Mint gale frames set to one body size, second half of Cocoa attack put back on the ground line. `poseFootY` uses the base foot values for Everyday.
+- Not included: beret and glasses anchors for the five heroes (still GM only on Strawberry).
+- Browser check: Lobby, Wardrobe and a stage with a Support for five heroes; no page errors. Tests: `tests/plain-outfit-83206.test.cjs`.

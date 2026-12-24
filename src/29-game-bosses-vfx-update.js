@@ -523,16 +523,21 @@
   bossBigMove(b,dt){ if(!b||!b.isBoss||!b.active||this._inTutorial||this.state!=='play')return false; const B=b._big,R=280,col=0xff4d6d;
     if(B&&B.boss!==this._bossEpoch){ b._big=null; b._bigHold=false; b._bigT=0; return false; }   /* บอสตัวใหม่จาก pool: ล้างสถานะเก่า */
     if(!B){ if((b._phaseInvuln||0)>0||b.frozen>0)return false; b._bigT=(b._bigT||0)+dt; if(b._bigT<(b.phase3?9:b.phase2?11:14))return false; b._bigT=0;
-      const ring=this.camWorld(this.add.circle(b.x,b.y,R,col,.1).setStrokeStyle(5,col,.9).setDepth(2)),fill=this.camWorld(this.add.circle(b.x,b.y,R,col,.22).setDepth(2).setScale(.05));
+      /* v8.3.208 วงเตือนเต็มขึ้นตามเวลา + พลังดูดเข้าตัวบอส */
+      const cw=this.supFxOn?.()?this.codeTelegraph?.(0,0,R,1400,col):null;
+      if(cw){ const mo=this.camWorld(this.add.graphics().setDepth((b.depth||b.y)+2)),gl=this.supGlow(b.x,b.y,120,120,col,(b.depth||b.y)+1),objs=[cw.fill,cw.rim,mo,gl].filter(Boolean); for(const o of objs)o.setPosition(b.x,b.y); mo._in=Array.from({length:18},(_,i)=>({a:i/18*TAU+Math.random()*.3,o:Math.random()})); b._big={t:1.4,stage:'charge',objs,mo,gl,boss:this._bossEpoch}; b._bigHold=true; b.setVelocity?.(0,0); this.time.delayedCall(3200,()=>{ for(const o of objs)if(o.active)o.destroy(); }); }
+      else { const ring=this.camWorld(this.add.circle(b.x,b.y,R,col,.1).setStrokeStyle(5,col,.9).setDepth(2)),fill=this.camWorld(this.add.circle(b.x,b.y,R,col,.22).setDepth(2).setScale(.05));
       this.tweens.add({targets:fill,scale:1,duration:1400,ease:'Sine.in'}); this.tweens.add({targets:ring,alpha:{from:.5,to:1},duration:180,yoyo:true,repeat:3});
-      b._big={t:1.4,stage:'charge',objs:[ring,fill],boss:this._bossEpoch}; b._bigHold=true; b.setVelocity?.(0,0); this.time.delayedCall(3200,()=>{ for(const o of [ring,fill])if(o.active)o.destroy(); });
+      b._big={t:1.4,stage:'charge',objs:[ring,fill],boss:this._bossEpoch}; b._bigHold=true; b.setVelocity?.(0,0); this.time.delayedCall(3200,()=>{ for(const o of [ring,fill])if(o.active)o.destroy(); }); }
       const nm=(STAGES[this.stageIndex]||{}).boss||'The boss'; this._bnMoveT=this.time?.now??-1; this.showBanner?.('⚠️ '+nm+' gathers power!','Get out of the red circle!',1300); if(typeof Sfx!=='undefined')Sfx.bossWarn?.(); this.screenShake?.(240,.004); return true; }
     B.t-=dt; if(B.objs)for(const o of B.objs)if(o.active)o.setPosition(b.x,b.y);
+    if(B.objs&&B.mo?.active){ const k=Math.min(1,1-Math.max(0,B.t)/1.4),g=B.mo; g.clear(); for(const q of g._in){ const u=(q.o+k*2.6)%1,r=R*.9*(1-u)*(1-u)+22,l=10+26*u,c=Math.cos(q.a+u*.7),s=Math.sin(q.a+u*.7); g.lineStyle(2+2.5*u,u>.6?0xffffff:0xff9fb0,.25+.7*u).lineBetween(c*(r+l),s*(r+l),c*r,s*r); } if(B.gl?.active)B.gl.setDisplaySize(120+170*k,120+170*k).setAlpha(.22+.38*k); }
     if(B.stage==='charge'){ if(B.t>0)return true; const p=this.player,bd=Math.max(12,Math.round((b.dmg||20)*.45));
       for(const o of B.objs||[])if(o.active)o.destroy(); B.objs=null;
       if(p&&this.dist(p.x,p.y,b.x,b.y)<R)this.hurtPlayer(Math.max(15,Math.round((b.dmg||20)*.9)));
       for(let w=0;w<2;w++)this.time.delayedCall(w*240,()=>{ if(!b.active||this.state!=='play')return; const n=b.phase3?24:18,off=w*Math.PI/n; for(let i=0;i<n;i++)this.foeShot(b.x,b.y,off+i*TAU/n,230+w*40,bd,col,1.1); });
-      for(let w=0;w<2;w++){ const sw=this.camWorld(this.add.circle(b.x,b.y,30,col,0).setStrokeStyle(w?4:10,w?0xffffff:col,.95).setDepth(90005)); this.tweens.add({targets:sw,scale:R/30,alpha:{from:1,to:0},duration:420+w*160,delay:w*70,ease:'Cubic.easeOut',onComplete:()=>sw.destroy()}); }
+      if(this.supFxOn?.()){ this.shockPop(b.x,b.y,R,0xff7a90,90004); this.codeShock?.(b.x,b.y,R,col,{depth:90005,flat:1,rings:2,dust:14,dur:520}); }
+      else for(let w=0;w<2;w++){ const sw=this.camWorld(this.add.circle(b.x,b.y,30,col,0).setStrokeStyle(w?4:10,w?0xffffff:col,.95).setDepth(90005)); this.tweens.add({targets:sw,scale:R/30,alpha:{from:1,to:0},duration:420+w*160,delay:w*70,ease:'Cubic.easeOut',onComplete:()=>sw.destroy()}); }
       this.screenShake?.(320,.014); this.screenFlash?.(col,.18,240); if(typeof Sfx!=='undefined')Sfx.zap?.();
       B.stage='rest'; B.t=1.1; this.floatText?.(b.x,b.y-(b.displayHeight||120)*.6,'💫 Opening!',0xffe08a); return true; }
     if(B.t>0)return true; b._bigHold=false; b._big=null; b.atkCd=Math.min(b.atkCd||1,.8); return false; }

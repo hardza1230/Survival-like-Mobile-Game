@@ -997,15 +997,15 @@ class Game extends Phaser.Scene {
   castJamOverdrive(dm,ul){
     ul=ul||1;const boosted=!!this.player.pressurizedJam,up=this.uniquePower();
     const salvos=4+ul+(boosted?2:0),barrels=1+(ul>=2?1:0)+(ul>=4?1:0)+(boosted?1:0),gap=Math.max(145,285-ul*25);
-    const petals=[];for(let i=0;i<Math.min(5,barrels+1);i++){const a=i*TAU/Math.min(5,barrels+1),p=this.camWorld(this.add.circle(this.player.x+Math.cos(a)*48,this.player.y+Math.sin(a)*34,7,i%2?0xffd166:0xff5f88,0.92).setStrokeStyle(2,0xffffff,0.75).setDepth(8));p._a=a;petals.push(p);}
+    const petals=[];for(let i=0;i<Math.min(5,barrels+1);i++){const a=i*TAU/Math.min(5,barrels+1),jam=this.supFxOn?.()&&this.realTex?.('vfx_relic_jam'),p=this.camWorld(jam?this.add.image(this.player.x+Math.cos(a)*48,this.player.y+Math.sin(a)*34,'vfx_relic_jam').setDisplaySize(30,30).setTint(i%2?0xffd9a0:0xffffff).setDepth(8):this.add.circle(this.player.x+Math.cos(a)*48,this.player.y+Math.sin(a)*34,7,i%2?0xffd166:0xff5f88,0.92).setStrokeStyle(2,0xffffff,0.75).setDepth(8));p._jam=!!jam;p._a=a;petals.push(p);}
     let fired=0;const fire=()=>{
       if(this.state!=='play'&&this.state!=='levelup')return;fired++;
       const priority=this.priorityBossTarget(820),targets=[];this.enemies.children.iterate(e=>{if(e&&e.active&&this.dist(e.x,e.y,this.player.x,this.player.y)<820)targets.push(e);});targets.sort((a,b)=>this.dist(a.x,a.y,this.player.x,this.player.y)-this.dist(b.x,b.y,this.player.x,this.player.y));
-      for(let s=0;s<barrels;s++){const t=priority||targets[s%Math.max(1,targets.length)];if(!t)continue;const ang=Math.atan2(t.y-this.player.y,t.x-this.player.x)+(s-(barrels-1)/2)*0.10,b=this.getBullet(this.player.x,this.player.y-4,0xffffff,0.19+ul*0.012);if(!b)continue;b.setTexture('proj_sprinkle').setTint(s%2?0xffd166:0xff5f88);b.faceVel=true;b.dmg=(9+ul*3.2)*dm*up;b.life=1.7;b.homing=380+ul*45;b.pierce=ul>=3;b.hitGapV=0.13;this.physics.velocityFromRotation(ang,650+ul*30,b.body.velocity);}
-      petals.forEach((p,i)=>{if(!p.active)return;const a=p._a+fired*0.55;p.setPosition(this.player.x+Math.cos(a)*48,this.player.y+Math.sin(a)*34);});this.vfxHitRing(this.player.x,this.player.y,0xff5f88,false);Sfx.shoot();
+      for(let s=0;s<barrels;s++){const t=priority||targets[s%Math.max(1,targets.length)];if(!t)continue;const ang=Math.atan2(t.y-this.player.y,t.x-this.player.x)+(s-(barrels-1)/2)*0.10,b=this.getBullet(this.player.x,this.player.y-4,0xffffff,0.19+ul*0.012);if(!b)continue;b.setTexture('proj_sprinkle').setTint(s%2?0xffd166:0xff5f88);b.faceVel=true;b.dmg=(9+ul*3.2)*dm*up;b.life=1.7;b.homing=380+ul*45;b.pierce=ul>=3;b.hitGapV=0.13;this.physics.velocityFromRotation(ang,650+ul*30,b.body.velocity);if(!s)this.fxNew?.('vfx_shotgun_muzzle',this.player.x+Math.cos(ang)*18,this.player.y-4+Math.sin(ang)*18,{normal:false,scale:.55,rotation:ang,depth:9});}
+      petals.forEach((p,i)=>{if(!p.active)return;const a=p._a+fired*0.55;p.setPosition(this.player.x+Math.cos(a)*48,this.player.y+Math.sin(a)*34);});this.glowPop?.(this.player.x,this.player.y,70,0xff5f88,200,7,.5);this.vfxHitRing(this.player.x,this.player.y,0xff5f88,false);Sfx.shoot();
     };
     fire();this.time.addEvent({delay:gap,repeat:salvos-2,callback:fire});
-    this.time.delayedCall((salvos-1)*gap+420,()=>petals.forEach(p=>{if(!p.active)return;this.tweens.add({targets:p,scale:0.1,alpha:0,duration:180,onComplete:()=>p.destroy()});}));
+    this.time.delayedCall((salvos-1)*gap+420,()=>petals.forEach(p=>{if(!p.active)return;this.tweens.add({targets:p,scale:p._jam?0:0.1,alpha:0,duration:180,onComplete:()=>p.destroy()});}));
     this.showBanner('💗 Jam Overdrive Lv'+ul,barrels+' barrels · '+salvos+' salvos · auto lock-on',950);Sfx.clear();
   }
 

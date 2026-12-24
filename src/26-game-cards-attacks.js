@@ -508,6 +508,8 @@
   // v4.89.2: Candy Shell — ใช้โล่ 1 ชั้น (กระสุน+ชน) + ฟองแตกให้เห็น
   consumeShell(){ if(!((this._shield||0)>0))return false; this._shield--; const p=this.player; p.iframe=0.6; this.time.delayedCall(0,()=>this.fireRecipes('shield'));
     this.floatText(p.x,p.y-44,'🫧 Blocked!',0x9fe8ff); this.screenFlash(0x9fe8ff,0.18,160); Sfx.pick?.();
+    /* v8.3.208 โล่แตกกระจาย: ฟองพองแตก + เศษโล่ฟ้า + แสงวาบ */
+    if(this.supFxOn?.()&&this.realTex?.('vfx_shell_bubble')){ const b=this.camWorld(this.add.image(p.x,p.y,'vfx_shell_bubble').setDisplaySize(84,84).setDepth(96000)),k=b.scaleX; this.tweens.add({targets:b,scaleX:k*1.7,scaleY:k*1.7,alpha:0,duration:260,ease:'Cubic.out',onComplete:()=>b.destroy()}); this.fxNew('st_fx_barrier_break',p.x,p.y,{scale:1.35,depth:96001})?.setTintFill?.(0xc8f4ff); this.glowPop(p.x,p.y,90,0x7fdcff,320,96000); this._emit?.(this.pSpark,p.x,p.y,0xbff2ff,9); return true; }
     const r=this.camWorld(this.add.circle(p.x,p.y,34,0x9fe8ff,0.25).setStrokeStyle(4,0xdff8ff,0.95).setDepth(96000));
     this.tweens.add({targets:r,scale:2.2,alpha:0,duration:320,ease:'Cubic.out',onComplete:()=>r.destroy()});
     return true; }

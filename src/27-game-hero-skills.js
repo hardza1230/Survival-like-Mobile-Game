@@ -240,7 +240,7 @@
         if(t>=ms+60){ ev.remove(); g.destroy(); this._emergeLive=Math.max(0,(this._emergeLive|0)-1); } }}); }); }
   spawnRise(e,x,y,chapterArrival=false){ if(!e)return; e._occ=false; const v=this.cameras?.main?.worldView; if(!v||!v.width||!v.contains?.(x,y)||e.isBoss)return; const now=this.time?.now||0; e._spawnGrace=now+420;
     if(chapterArrival)e._emergeUntil=e._spawnGrace;
-    if(this.tweens){ e.setAlpha?.(0); this.tweens.add({targets:e,alpha:1,duration:300,ease:'Sine.out'}); const gy=y+(e.displayHeight||40)*.4,r=this.camWorld(this.add.ellipse(x,gy,24,9,0xb98cff,.0).setStrokeStyle(3,0xb98cff,.85).setDepth(-98990)); this.tweens.add({targets:r,scaleX:3.2,scaleY:3.2,alpha:0,duration:420,ease:'Cubic.out',onComplete:()=>r.destroy()}); } }
+    if(this.tweens){ e.setAlpha?.(0); this.tweens.add({targets:e,alpha:1,duration:300,ease:'Sine.out'}); const gy=y+(e.displayHeight||40)*.4; if(this.supFxOn?.()){ if(this.fxOk?.()){ this._emit?.(this.pSmoke,x,gy,0xc9a98a,4); this._emit?.(this.pDust,x,gy,0xb98cff,4); this.fxNew('sup104_dust',x,gy,{scale:.8,tint:0xd8bfa0,depth:-98990}); } return; }   /* v8.3.208 ฝุ่นพุ่งแทนวงม่วง */ const r=this.camWorld(this.add.ellipse(x,gy,24,9,0xb98cff,.0).setStrokeStyle(3,0xb98cff,.85).setDepth(-98990)); this.tweens.add({targets:r,scaleX:3.2,scaleY:3.2,alpha:0,duration:420,ease:'Cubic.out',onComplete:()=>r.destroy()}); } }
 
 
   /* ---------- COMBAT ---------- */
@@ -2060,7 +2060,7 @@
   modBoom(x,y,r,mul,freeze){ if(this._modTick)return; const t=this.elapsed||0; if(t-(this._modBT||0)>0.25){this._modBT=t;this._modBN=0;} if(++this._modBN>8)return; this._modTick=true; this.explodeAt(x,y,r,this.relicDmg(mul)); if(freeze)this.modFreeze(x,y,r); this._modTick=false; }
   modFreeze(x,y,r){ this.enemies.children.iterate(e=>{ if(e&&e.active&&this.dist(e.x,e.y,x,y)<r)this.applyFreeze(e,0.6,false); }); }
   // v6.67: item Play mods
-  gearModBoom(x,y,r,mul,col){ if(this._gmTick)return; this._gmTick=true; this.explodeAt(x,y,r,this.relicDmg(mul)); this._gmTick=false; if(col&&this.fxOk&&this.fxOk()){const c=this.camWorld(this.add.circle(x,y,r,col,0.18).setStrokeStyle(3,col,0.8).setDepth(8));this.tweens.add({targets:c,alpha:0,scale:1.15,duration:260,onComplete:()=>c.destroy()});} }
+  gearModBoom(x,y,r,mul,col){ if(this._gmTick)return; this._gmTick=true; this.explodeAt(x,y,r,this.relicDmg(mul)); this._gmTick=false; if(col&&this.fxOk&&this.fxOk()&&!this.shockPop?.(x,y,r,col,8)){const c=this.camWorld(this.add.circle(x,y,r,col,0.18).setStrokeStyle(3,col,0.8).setDepth(8));this.tweens.add({targets:c,alpha:0,scale:1.15,duration:260,onComplete:()=>c.destroy()});} }
   gearCritArc(e,amount){ const t=this.elapsed||0; if(t<(this._critArcAt||0))return; this._critArcAt=t+0.15; this._gmTick=true; let n=0;
     this.enemies.children.iterate(o=>{ if(n>=2||!o||!o.active||o===e||this.dist(o.x,o.y,e.x,e.y)>220)return; n++; this.chainBolt(e.x,e.y,o.x,o.y); this.damage(o,amount*this.player.gearCritArc,o.x,o.y); }); this._gmTick=false; }
   gearKillShell(){ this._ksAcc=(this._ksAcc||0)+this.player.gearKillShell; if(this._ksAcc<100)return; this._ksAcc-=100; if((this._shield||0)<2){ this._shield=(this._shield||0)+1; this.floatText(this.player.x,this.player.y-44,'🫧 Kill Shell',0x9fe8ff); } }
@@ -2251,7 +2251,7 @@
     if(B.uqCut){ this.uniqueCd=(this.uniqueCd||0)*(1-B.uqCut); }
     if(B.cd){ const m=1-B.cd; p.cdMul=(p.cdMul||1)*m; undo.push(()=>{ p.cdMul/=m; }); }
     this._supBuff={id,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,regen:B.regen||0,undo};
-    const au=this.camWorld(this.add.ellipse(p.x,p.y+14,92,34,col,.18).setStrokeStyle(3,col,.85).setDepth((p.depth||p.y)-1)); this._supAura=au; this.tweens.add({targets:au,scaleX:1.12,scaleY:1.12,yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'});
+    const circ=this.supFxOn?.()&&this.realTex?.('sup100_call'),au=this.camWorld(circ?this.add.sprite(p.x,p.y+14,'sup100_call',4).setDisplaySize(128,54).setTint(col).setBlendMode(Phaser.BlendModes.ADD).setDepth((p.depth||p.y)-1):this.add.ellipse(p.x,p.y+14,92,34,col,.18).setStrokeStyle(3,col,.85).setDepth((p.depth||p.y)-1)),ak=au.scaleX??1,akY=au.scaleY??1;   /* v8.3.208 วงเวทสีตัวรอง */ this._supAura=au; this.tweens.add({targets:au,scaleX:ak*1.12,scaleY:akY*1.12,yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'}); this.glowPop?.(p.x,p.y,90,col,380,(p.depth||p.y)+1);
     this.vfxHitRing?.(p.x,p.y,col,true); this.popDmg?.(B.em+' '+B.name,p.x,p.y-70,false); this.refreshCombatStats?.(); }
   /* v8.3.195 เจ้าของ: ตัวช่วยที่เรียกไว้ในด่านก่อนยืนค้างในด่านถัดไป (จบด่านแล้วไม่มีใครลบภาพ) → ลบตัว/วงบัพ/ของประกอบ และตัดท่าที่ค้างคิว ทุกครั้งที่ออกจากด่านและเข้าด่านใหม่ */
   supportClear(){ this._supEpoch=(this._supEpoch|0)+1; const kill=o=>{ if(!o)return; try{ this.tweens?.killTweensOf?.(o); if(o.scene)o.destroy(); }catch(e){} };
@@ -2325,6 +2325,11 @@
     if(w.t>=w.dur)F.sw=null; }
   /* v8.3.208 เจ้าของ: แสงชาร์จ + แสงออกอาวุธ + หางกระสุนของตัวรอง · ใช้แสงนุ่มที่เกมสร้างไว้แล้ว ย้อมสีประจำตัว · VFX ต่ำสุดหรือเครื่องช้า = ปิด · ดาเมจ/ระยะเท่าเดิม */
   supFxOn(){ return (typeof Save==='undefined'?1:Save.data?.settings?.vfx??1)!==0&&!(typeof PERF!=='undefined'&&PERF.lvl>=2)&&!!this.textures?.exists?.('mm_player_light'); }
+  /* v8.3.208 เจ้าของ: "ทำ vfx ที่ยังไม่มี กับปรับปรุงอันเก่า ๆ" — ตัวช่วยกลาง ใช้อาร์ตที่ด่านโหลดไว้แล้ว ย้อมสี · คืน null เมื่อปิด VFX / เครื่องช้า / ไม่มีภาพ → จุดเรียกใช้ของเดิม */
+  fxNew(key,x,y,o={}){ if(!this.supFxOn()||!this.realTex?.(key))return null; return this.spawnFxAnim?.(key,x,y,{normal:true,force:true,...o})||null; }
+  glowPop(x,y,r,col,ms=300,depth=7,a=.8){ const g=this.supGlow(x,y,r*.7,r*.7,col,depth); if(!g)return null; const k=g.scaleX; g.setAlpha(a); this.tweens.add({targets:g,scaleX:k*2.9,scaleY:k*2.9,alpha:0,duration:ms,ease:'Quad.out',onComplete:()=>g.destroy()}); return g; }
+  /* คลื่นกระแทก: หินแตกย้อมสี + แสงวาบ · ด่านที่ไม่มีภาพ = คลื่นวาดด้วยโค้ด */
+  shockPop(x,y,R,col,depth=8){ if(!this.supFxOn())return false; this.glowPop(x,y,R,col,320,depth); if(!this.fxNew('vfx_body_shockwave',x,y,{scale:R*2/235,tint:col,depth}))this.codeShock?.(x,y,R,col,{depth,rings:2,dust:8,dur:360}); return true; }
   supGlow(x,y,w,h,col,depth){ if(!this.supFxOn())return null; const g=this.camWorld(this.add.image(x,y,'mm_player_light')); return g.setDisplaySize(w,h).setTint(col).setBlendMode(Phaser.BlendModes.ADD).setDepth(depth); }
   /* แสงที่มือ: สะสมตอนเงื้อ (ไม้ 3 สว่างและใหญ่กว่า) → วาบตอนปล่อย → จางเร็ว · 1 ภาพต่อตัวรอง */
   supportBotLight(F,dt){ const sp=F.sp,w=F.sw; F.fl=(F.fl||0)*Math.exp(-dt*13); let a=F.fl*.9,z=46+F.fl*76; if(w&&!w.done){ const k=Math.min(1,w.t/w.hit); a=k*(w.fin?.85:.35); z=w.fin?26+58*k:18+20*k; }

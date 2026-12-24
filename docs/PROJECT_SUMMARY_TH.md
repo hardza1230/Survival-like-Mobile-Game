@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **24 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.207** · `game.js` ~31.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.208** · `game.js` ~31.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -52,6 +52,7 @@
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
 | ชุดเรียบ Everyday (v8.3.206) | ครบ 6 ตัว: ใบ 121 Strawberry + ใบ 122 อีก 5 ตัว · ตัวรองใส่ตาม (`supArt` ใบ 123) · ฟรีและเป็นชุดเริ่มต้น (`def`) · ชุดเดิม = Battle Outfit ฟรี (`base`) · สีเสื้อ/กางเกงฟรีใน Wardrobe (`Cos.tee` `plainDye`) · หมวก/แว่นเกาะหัวทุกเฟรม (`COS_ANCHOR`) ยังเปิดเฉพาะ GM |
 | ตัวรอง AI + คอมโบ (v8.3.207) | ตี 3 จังหวะ/1.5 วิ (`SUPPORT_CHAIN`) · ล็อกเป้า ≥ 1 วิ · หน้าที่ประจำตัว `SUPPORT_ROLE` (บอส / กลุ่ม / ใกล้ผู้เล่น / เลือดน้อย) · ดาเมจรวม 40% เท่าเดิม |
+| VFX ต่อสู้ (v8.3.208) | ตัวช่วยกลาง `fxNew`/`glowPop`/`shockPop`/`blastWarn` · 12 จุดเดิมที่เป็นวงเรียบเปลี่ยนเป็นอาร์ตย้อมสี · ปิดเองเมื่อ VFX = 0 หรือเครื่องช้า (`PERF.lvl>=2`) |
 | Elite ถึกขึ้น + Sticky Mochi (v8.3.203) | Story: Elite/มอนพิเศษ HP C1-1 เท่าเดิม · C1 ×1.3 · C2 ×2 · C3 ×2.5 + 2%/เลเวล (`eliteTough` / `foeTough` / `eliteBig` src/23) · Juicy Foes, ลักษณะรอบ และ Relic เลือดมอนมีผลกับ Elite แล้ว · เหตุการณ์สุ่ม Sticky Mochi 15%/เวฟ ตั้งแต่ C1-3 ด่านละครั้ง 25 วิ มอนรวมก้อนสูงสุด 12 ตัว (`stickyTick` · `SM_*` src/11) |
 | Crown Root เหตุการณ์สุ่ม (v8.3.200) | `crownRootEventTick` · `CR_EVENT_*` · Ch2 ขึ้นไป 15%/เวฟ C2-5 35% · รากไล่ 20 วิ โดนทั้งผู้เล่นและมอน · ไม่เกิดพร้อม Seed Rift · เลิกเป็นภารกิจและการ์ด Root Lure |
 | การ์ดแจกก่อนเริ่มด่าน (v8.3.200) | `missionDealShow` · `missionDealLayout` แถวละ 3 ใบ 104×128 ที่จอกว้าง 360 · จอเตี้ยย่อทั้งชุด · ชื่อ 13 px ย่ออัตโนมัติ `dealNameFit` |
