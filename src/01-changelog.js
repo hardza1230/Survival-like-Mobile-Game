@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.215',date:'2026-12-24',title:'Every Mission Goes Mayhem',items:['All 14 side missions now end with their own themed finale','A final horde rushes in near the end of every side mission','Foes killed by a finale give half EXP']},
   {v:'8.3.214',date:'2026-12-24',title:'Mayhem Finale',items:['Side missions now end with a big blast that clears the screen','A horde of 80 rushes in near the end of 5 missions','New finales for Herald, Mouth, Pot, Pantry and Golem']},
   {v:'8.3.213',date:'2026-12-24',title:'Mission Charms',items:['8 side missions now drop pieces: 20 make a mission charm','Use 1 charm per Story stage from the stage page, after clearing C1-5','Charms help with loot, Sugar, golem parts or healing']},
   {v:'8.3.212',date:'2026-12-24',title:'Boss Percent Damage Fix',items:['Attacks that take a percent of a boss’s HP now take exactly that much','Cocoa’s Colossus Fist no longer melts bosses','Sweet Infusion heals less: 0.2% of max HP per tick instead of 0.5%']},

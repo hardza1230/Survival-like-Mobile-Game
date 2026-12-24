@@ -6439,3 +6439,14 @@ Follow-up to v8.3.211 (owner, 24 Dec: fix damage more). The owner's Cocoa Titan 
 - **Sweet Infusion (`SWEET_HEAL`, owner approved):** heals 0.2% of max HP per 0.3 s of hits instead of 0.5%, and the 0.5 HP minimum is gone. With two Deep Flavor cards that is 1.1% per second, was 2.8%. In the C3-1 run healing gave back 1,227 of 1,545 damage taken.
 - **Unchanged:** % values, normal monsters and elites, and the slam's own damage. The boss shield still reduces these hits.
 - Tests: `tests/titan-pct-slam.test.cjs`.
+
+# Delivery: v8.3.213 — Mission Charms
+
+Owner request (24 Dec): every side mission should have its own item. The 8 missions without one now drop pieces that make a charm; the other 5 already had theirs.
+
+- **Pieces:** a finished mission gives 5 / 7 / 10 pieces (Easy / Medium / Hard); 20 make 1 charm. Old rewards are unchanged. Pieces count from the start; the UI opens after C1-5. A failed Vault Altar gives none.
+- **Charms (1 per Story stage, spent at stage start):** Herald’s Horn, Elite rate ×1.5 · Spice Jar, 1 random dish (tea, onigiri or stew) · Golem Dough, 2 Rare golem parts (kept if the bag is full) · Bottled Fog, +30% stage Sugar on clear (not saved in the Sweep reference) · Seed Pouch, box drops ×1.5 · Mirror Charm, +1 box on clear · Vault Key, +1 Epic or better box on clear · Nectar Vial, heals 30% once below 25% HP. None adds damage.
+- **UI:** a charm bar on the stage page opens the picker. On short screens it takes the place of the Support line. The mission start popup shows the pieces to earn.
+- **Save and stats:** `Save.data.charms` {frag, n, pick}; run stats record the charm in `mx.charm`.
+- **Art:** emoji for now; order 124 (16 icons) is written.
+- Tests: `tests/mission-charms-83213.test.cjs`.

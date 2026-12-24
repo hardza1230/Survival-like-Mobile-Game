@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.214';
+const GAME_VERSION = '8.3.215';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -180,8 +180,9 @@ const POWER_SCALES_ENEMY=false;   // v8.3.114 เจ้าของ: พลั�
 const SWEET_HEAL=.002;   /* v8.3.212 เจ้าของ: Sweet Infusion ฮีล 0.5% → 0.2% HP ต่อ 0.3 วิที่ตีโดน (ไม่มีขั้นต่ำแล้ว) */
 /* v8.3.213 เจ้าของ 24 ธ.ค.: ของประจำภารกิจรอง 8 แบบ · เศษ CHARM_PER → เครื่องราง 1 (ใช้ก่อนเข้าด่าน Story ได้ครั้งละ 1) · เศษต่อครั้งตามระดับง่าย/กลาง/ยาก · หน้าใช้เปิดหลังผ่าน C1-5 · ไม่มีใบไหนเพิ่มดาเมจ */
 /* v8.3.214 เจ้าของ 24 ธ.ค.: Mayhem Finale ของภารกิจรองใน Story · ฝูงท้าย 80 ตัว (HP 1) → ภาพช้า → ระเบิดตามธีม · ธรรมดาตายทั้งจอ Elite −30% บอส/มินิบอสไม่โดน */
-const FIN_HORDE=80,FIN_BATCH=40,FIN_SLOW=600,FIN_ELITE=.3,FIN_MID_R=320,FIN_LAST=6;
-const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'GOLEM SMASH'}};
+const FIN_HORDE=80,FIN_BATCH=40,FIN_SLOW=600,FIN_ELITE=.3,FIN_MID_R=320,FIN_LAST=6,FIN_XP=.5;
+const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'GOLEM SMASH'},
+  hunt:{c:0xff5a6a,slam:'THREAT DOWN'},capture:{c:0xc58bff,slam:'CRACK ERUPTED'},cleanAir:{c:0xe8f6ff,slam:'FLAVOUR BACK'},seasonCycle:{c:0xff9dc4,slam:'FOUR SEASONS'},shakeTrees:{c:0x9cff6b,slam:'FRUIT BOMB'},mirrorPath:{c:0xbfe8ff,slam:'CRYSTAL BLAST'},purge:{c:0xffe6a0,slam:'PURE LIGHT'},defendNectar:{c:0xff8fb5,slam:'FULL BLOOM'},vaultAltar:{c:0xffd166,slam:'JACKPOT'}};   /* v8.3.215 ครบทุกภารกิจรอง */
 const CHARM_PER=20,CHARM_GAIN=[5,7,10],CHARM_OPEN=5,CHARM_FX={elite:1.5,golem:2,sugar:.3,box:1.5,heal:.3,healAt:.25};
 const CHARMS=[
   {k:'herald',m:'hungerHerald',fem:'📯',frag:'Horn Shard',em:'📯',name:'Herald’s Horn',desc:'Elites appear 50% more often'},
