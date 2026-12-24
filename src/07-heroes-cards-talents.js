@@ -1360,3 +1360,21 @@ const STONE_THREADS=25;   // แก่นขั้นพิเศษ +1..+6 ถ�
 /* ---- v5.35 🍳 Flavor Recipes: ประกอบ perk เอง = Trigger + Effect (+ Modifier) · ชิ้นส่วนได้จากการขุด ---- */
 // cost = แต้มรสชาติ · สูตรหนึ่งรวมกันต้องไม่เกิน FR_FLAVOR_CAP (trigger ที่เกิดถี่ = แพง)
 const FR_FLAVOR_CAP=10, FR_SLOT_MAX=3, FR_MERGE_N=3, FR_LV_MAX=3, FR_SWAP_SUGAR=20;   // v5.38 ถอด/สลับชิ้นที่ใส่แล้ว = 🍬20
+/* v8.3.217 เจ้าของ: การ์ด Mutation / Evolution อ่านยาก → บรรทัดสั้น ๆ ไม่เกิน 3 ข้อ (โชว์บนการ์ดเท่านั้น · คำอธิบายเต็มอยู่หน้า Heroes) · คีย์: ฮีโร่ → 'สาย/การ์ด' ก่อน แล้วค่อย '/การ์ด' · evo = Evolution */
+const CARD_SHORT={
+  momo:{'sniper/evo':['Full charge: +30% power','Pierces 10 foes','Unique beam: +40% damage'],'shotgun/evo':['+35% pellet power, +2 pellets','+20% damage up close','Heavy middle pellet'],'ricochet/evo':['+2 bounces (max 8)','Last hit splashes foes'],
+    '/ricochet':['Seeds bounce to 2 more foes'],'/fan':['+2 seeds per shot','Wider spread'],'sniper/ricochet':['Heavy Seed: +2 pierce'],'sniper/fan':['+24% Heavy Seed power','Still one precise shot'],'shotgun/fan':['+2 pellets per blast','Over 12 pellets: +8% each']},
+  mint:{'barrage/evo':['Every 4s: 6 extra lances','70% power each'],'glacier/evo':['First Shatter: 65% wider','Shatter spreads +1 step'],'pierce/evo':['Every 3rd full throw:','+35% Lance and Rupture power','Pierces 8 foes'],
+    '/blizzard':['Lances burst on impact','50% damage to foes nearby'],'pierce/blizzard':['Lances burst on impact','25% damage to foes nearby'],'/permafrost':['Freeze at 3 Chill, not 4','Freezes last longer','+15% Lance damage'],'glacier/permafrost':['Freeze at 3 Chill, not 4','Bosses turn Brittle','+15% Lance damage']},
+  cocoa:{'brawler/evo':['Every 5th punch:','3 fire meteors fall'],'titan/evo':['Pounds make an aftershock','Level 3 Rage: hits all foes','Level 3 Rage: heals 10% HP'],'dashboxer/evo':['Dash fires 2 homing fists','Shadow joins first punch'],
+    '/rush':['2 extra finisher punches','Next combo 18% sooner'],'/breaker':['+25% finisher damage','Finisher aftershock'],'/counter':['Dash recharges 40% faster','30% less damage after a Dash'],
+    'brawler/rush':['5th punch: 3 fireballs','Combos run 18% faster'],'brawler/napalm':['Fireballs leave a fire pool','It burns for 2s'],'brawler/ricochet':['Fists bounce to 2 more foes'],
+    'titan/breaker':['+12% Ground Pound damage','Pounds make an aftershock'],'titan/bloodpact':['Colossus Fist: +30% damage','Rage costs 50% more HP'],'titan/quakestun':['Colossus Fist freezes 1.5s','Does not freeze bosses'],
+    'dashboxer/afterimage':['Dash Leap leaves a shadow','It punches 3 times in 2s'],'dashboxer/chainleap':['Dash Leap hits 1 more foe','Slams again on landing']},
+  taro:{'/evo':['+20% Arc damage','+3 jumps, +2 Arcs at once','Jumps reach 50% farther'],'smite/evo':['+50% Spark damage','+2 Sparks','Sparks reach 50% farther'],'tempest/evo':['+1 sentry, +20% damage','Sentries fire 30% faster','Bigger Ball Lightning'],
+    '/chainlord':['+2 Arc jumps','Jumps reach 40% farther'],'/stormcaller':['+2 Arcs at once','+20% damage'],'smite/chainlord':['+20% Spark damage','Sparks reach 40% farther'],'smite/stormcaller':['+2 Sparks','+20% Spark damage'],
+    'tempest/chainlord':['Sentries fire 20% faster'],'tempest/stormcaller':['+1 sentry, +20% damage','Bigger Ball Lightning']},
+  yuzu:{'/evo':['Whole build gets stronger','+1 Minion'],'citrusGuardian/evo':['Pulp Slam: +25% power','Wider aftershock','+1 Minion, all skills'],'zestSwarm/evo':['Form 1: twin arrows','Later forms: +20% power','+1 Minion, all skills'],'juiceWorkshop/evo':['Spells recharge 20% sooner','Sigils hit harder','+1 Minion, all spells'],
+    '/parting':['Dash leaves a sour patch'],'/pack':['+20% companion damage','While it stays close to you'],'/second':['Every 4th hit: +50% damage'],'/hardy':['Unique gives a shield','Worth 12% of your max HP']}
+};
+function cardShortLines(hero,path,id){ const T=CARD_SHORT[hero]; return T?(T[(path||'')+'/'+id]||T['/'+id]||null):null; }

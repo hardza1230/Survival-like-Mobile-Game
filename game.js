@@ -332,6 +332,7 @@ const C1_HEAVY_PATTERNS=['Commander','Fortress','Pincer','Last Stand','Shield Ca
 // v7.9.50 Card types unlock stage by stage in Story (owner: reveal card types gradually, as part of the tutorial) · value = stage index where the type first appears
 /* v7.9.86 เจ้าของ: มอน/บอส/มินิบอสห้ามเกิดนอกแมพ · จุดที่อยู่นอกแมพ → ย้ายไปกลางแมพ (สุ่มรอบ ๆ กลางเล็กน้อย) */
 function inMapPt(x,y,m=80){ const L=WORLD/2-m; return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))]; }   // v8.1.105 เจ้าของ: มอนโผล่กลางจอ — เดิมจุดนอกแมพถูกสุ่มไปใกล้กลางแมพ → ตอนนี้ดันเข้าขอบแมพแทน
+const ARENA_DARK={inS:2,outS:.5,alpha:.7,reach:2400,depth:89900};   // v8.3.217 Shrinking Arena: มืดเมื่ออยู่นอกวง
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
 /* v8.3.198 เจ้าของ: การ์ด Playstyle เปลี่ยนวิธีเล่น · ด่านละ 1 ครั้งที่ Lv 9 เลือก 1 จาก 3 · ตั้งแต่ Chapter 2 · ไอคอนอีโมจิชั่วคราว (ใบสั่ง 118) */
@@ -8100,6 +8101,24 @@ const STONE_THREADS=25;   // แก่นขั้นพิเศษ +1..+6 ถ�
 /* ---- v5.35 🍳 Flavor Recipes: ประกอบ perk เอง = Trigger + Effect (+ Modifier) · ชิ้นส่วนได้จากการขุด ---- */
 // cost = แต้มรสชาติ · สูตรหนึ่งรวมกันต้องไม่เกิน FR_FLAVOR_CAP (trigger ที่เกิดถี่ = แพง)
 const FR_FLAVOR_CAP=10, FR_SLOT_MAX=3, FR_MERGE_N=3, FR_LV_MAX=3, FR_SWAP_SUGAR=20;   // v5.38 ถอด/สลับชิ้นที่ใส่แล้ว = 🍬20
+/* v8.3.217 เจ้าของ: การ์ด Mutation / Evolution อ่านยาก → บรรทัดสั้น ๆ ไม่เกิน 3 ข้อ (โชว์บนการ์ดเท่านั้น · คำอธิบายเต็มอยู่หน้า Heroes) · คีย์: ฮีโร่ → 'สาย/การ์ด' ก่อน แล้วค่อย '/การ์ด' · evo = Evolution */
+const CARD_SHORT={
+  momo:{'sniper/evo':['Full charge: +30% power','Pierces 10 foes','Unique beam: +40% damage'],'shotgun/evo':['+35% pellet power, +2 pellets','+20% damage up close','Heavy middle pellet'],'ricochet/evo':['+2 bounces (max 8)','Last hit splashes foes'],
+    '/ricochet':['Seeds bounce to 2 more foes'],'/fan':['+2 seeds per shot','Wider spread'],'sniper/ricochet':['Heavy Seed: +2 pierce'],'sniper/fan':['+24% Heavy Seed power','Still one precise shot'],'shotgun/fan':['+2 pellets per blast','Over 12 pellets: +8% each']},
+  mint:{'barrage/evo':['Every 4s: 6 extra lances','70% power each'],'glacier/evo':['First Shatter: 65% wider','Shatter spreads +1 step'],'pierce/evo':['Every 3rd full throw:','+35% Lance and Rupture power','Pierces 8 foes'],
+    '/blizzard':['Lances burst on impact','50% damage to foes nearby'],'pierce/blizzard':['Lances burst on impact','25% damage to foes nearby'],'/permafrost':['Freeze at 3 Chill, not 4','Freezes last longer','+15% Lance damage'],'glacier/permafrost':['Freeze at 3 Chill, not 4','Bosses turn Brittle','+15% Lance damage']},
+  cocoa:{'brawler/evo':['Every 5th punch:','3 fire meteors fall'],'titan/evo':['Pounds make an aftershock','Level 3 Rage: hits all foes','Level 3 Rage: heals 10% HP'],'dashboxer/evo':['Dash fires 2 homing fists','Shadow joins first punch'],
+    '/rush':['2 extra finisher punches','Next combo 18% sooner'],'/breaker':['+25% finisher damage','Finisher aftershock'],'/counter':['Dash recharges 40% faster','30% less damage after a Dash'],
+    'brawler/rush':['5th punch: 3 fireballs','Combos run 18% faster'],'brawler/napalm':['Fireballs leave a fire pool','It burns for 2s'],'brawler/ricochet':['Fists bounce to 2 more foes'],
+    'titan/breaker':['+12% Ground Pound damage','Pounds make an aftershock'],'titan/bloodpact':['Colossus Fist: +30% damage','Rage costs 50% more HP'],'titan/quakestun':['Colossus Fist freezes 1.5s','Does not freeze bosses'],
+    'dashboxer/afterimage':['Dash Leap leaves a shadow','It punches 3 times in 2s'],'dashboxer/chainleap':['Dash Leap hits 1 more foe','Slams again on landing']},
+  taro:{'/evo':['+20% Arc damage','+3 jumps, +2 Arcs at once','Jumps reach 50% farther'],'smite/evo':['+50% Spark damage','+2 Sparks','Sparks reach 50% farther'],'tempest/evo':['+1 sentry, +20% damage','Sentries fire 30% faster','Bigger Ball Lightning'],
+    '/chainlord':['+2 Arc jumps','Jumps reach 40% farther'],'/stormcaller':['+2 Arcs at once','+20% damage'],'smite/chainlord':['+20% Spark damage','Sparks reach 40% farther'],'smite/stormcaller':['+2 Sparks','+20% Spark damage'],
+    'tempest/chainlord':['Sentries fire 20% faster'],'tempest/stormcaller':['+1 sentry, +20% damage','Bigger Ball Lightning']},
+  yuzu:{'/evo':['Whole build gets stronger','+1 Minion'],'citrusGuardian/evo':['Pulp Slam: +25% power','Wider aftershock','+1 Minion, all skills'],'zestSwarm/evo':['Form 1: twin arrows','Later forms: +20% power','+1 Minion, all skills'],'juiceWorkshop/evo':['Spells recharge 20% sooner','Sigils hit harder','+1 Minion, all spells'],
+    '/parting':['Dash leaves a sour patch'],'/pack':['+20% companion damage','While it stays close to you'],'/second':['Every 4th hit: +50% damage'],'/hardy':['Unique gives a shield','Worth 12% of your max HP']}
+};
+function cardShortLines(hero,path,id){ const T=CARD_SHORT[hero]; return T?(T[(path||'')+'/'+id]||T['/'+id]||null):null; }
 const FR_TRIGGERS=[
   {id:'dash',     emoji:'💨',name:'On Dash',            cost:3, icd:1.5},
   {id:'crit',     emoji:'🎯',name:'On Critical Hit',    cost:4, icd:0.6},
@@ -23256,6 +23275,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(d.wall){ const W=d.wall; W.left-=dt; W.cd-=dt; if(W.left<=0){ this.clearChapterThornWall(d); }
       else if(W.cd<=0){ const t=Math.max(0,Math.min(1,((P.x-W.x1)*(W.x2-W.x1)+(P.y-W.y1)*(W.y2-W.y1))/W.len2)),qx=W.x1+(W.x2-W.x1)*t,qy=W.y1+(W.y2-W.y1)*t; if(Math.hypot(P.x-qx,P.y-qy)<22){ W.cd=.8; this.hurtPlayer?.(3+this.stageIndex,.5); } } }
     if(d.arena){ const A=d.arena; A.left-=dt; A.r=Math.max(A.rMin,A.r-(A.r0-A.rMin)/14*dt); A.g?.clear?.(); A.g?.lineStyle?.(6,0x9b5cff,.75)?.strokeCircle?.(A.x,A.y,A.r); A.g?.lineStyle?.(18,0x9b5cff,.14)?.strokeCircle?.(A.x,A.y,A.r+12);
+      this.arenaDark(A,dt,this.dist(P.x,P.y,A.x,A.y)>A.r);
       A.cd-=dt; if(this.dist(P.x,P.y,A.x,A.y)>A.r&&A.cd<=0){ A.cd=1; this.hurtPlayer?.(4+this.stageIndex,.5); this.floatText?.(P.x,P.y-50,'Back inside!',0xc9a3ff); }
       const S=d.sit; if(A.left<=0||(S&&S.def.pattern==='Shrinking Arena'&&S.state!=='active'&&S.state!=='pending'))this.clearChapterArena(d); } }
   startChapterThornWall(d,angle,r){ if(d.wall)return; const P=this.player,c=Math.cos(angle),s=Math.sin(angle),cx=P.x+c*(r+30),cy=P.y+s*(r+30),half=150,[x1,y1]=inMapPt(cx-s*half,cy+c*half),[x2,y2]=inMapPt(cx+s*half,cy-c*half);
@@ -23264,7 +23284,11 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     d.wall={x1,y1,x2,y2,len2:Math.max(1,(x2-x1)**2+(y2-y1)**2),left:20,cd:0,g}; }
   clearChapterThornWall(d){ d.wall?.g?.destroy?.(); d.wall=null; }
   startChapterArena(d){ if(d.arena)return; const P=this.player,r0=Math.max(380,Math.min(460,this.W/(this.viewZoom||1)*.6)); d.arena={x:P.x,y:P.y,r0,r:r0,rMin:190,left:22,cd:1,g:this.camWorld(this.add.graphics().setDepth(-984))}; }
-  clearChapterArena(d){ d.arena?.g?.destroy?.(); d.arena=null; }
+  clearChapterArena(d){ d.arena?.g?.destroy?.(); d.arena?.dk?.destroy?.(); d.arena=null; }
+  /* v8.3.217 เจ้าของ: ออกนอกวงม่วง → รอบนอกค่อย ๆ มืด (เต็มที่ใน ARENA_DARK.inS วิ) ในวงยังสว่างให้เห็นทางกลับ · กลับเข้าวง = สว่างคืนเร็ว */
+  arenaDark(A,dt,out){ A.dark=Math.max(0,Math.min(1,(A.dark||0)+(out?dt/ARENA_DARK.inS:-dt/ARENA_DARK.outS))); if(!(A.dark>0)){ A.dk?.setVisible?.(false); return; }
+    if(!A.dk){ const g=this.add?.graphics?.(); if(!g)return; A.dk=this.camWorld(g.setDepth(ARENA_DARK.depth)); } const g=A.dk,N=48,R=A.r+ARENA_DARK.reach; g.setVisible?.(true); g.clear?.(); g.fillStyle?.(0x0a0414,ARENA_DARK.alpha*A.dark);
+    for(let i=0;i<N;i++){ const a=i/N*Math.PI*2,b=(i+1)/N*Math.PI*2,x1=A.x+Math.cos(a)*A.r,y1=A.y+Math.sin(a)*A.r,x2=A.x+Math.cos(b)*A.r,y2=A.y+Math.sin(b)*A.r,X1=A.x+Math.cos(a)*R,Y1=A.y+Math.sin(a)*R,X2=A.x+Math.cos(b)*R,Y2=A.y+Math.sin(b)*R; g.fillTriangle?.(x1,y1,X1,Y1,X2,Y2); g.fillTriangle?.(x1,y1,X2,Y2,x2,y2); } }
   clearChapterNewPatterns(d){ if(this._g2&&d===this._c1Combat&&!d.objects)this.g2Clear(); for(const s of d.spores||[])s.g?.destroy?.(); d.spores=null; if(d.duo){ for(const q of d.duo)if(q.enemy.active){ q.enemy._c1Dr=0; q.enemy.clearTint?.(); } d.duo=null; } this.clearChapterThornWall(d); this.clearChapterArena(d); }
   clearChapterCombatHazard(d){
     for(const q of d.hazard?.circles||[])q.ring.destroy();
@@ -24485,6 +24509,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let tierNext=false;
     const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;
     if(whole){ hl=null; const full=String(o.desc||'').split(/\s{2}·\s{2}|\s⬆\s/)[0]; dd=[o.headline&&o.headline!==o.desc?o.headline:'',full].filter(Boolean).join('\n').replace(/^[✨🧬]+\s*/u,'').replace(/\s+🧬 Fusion with/,'\n🧬 Fusion with'); tagS=''; }
+    /* v8.3.217 เจ้าของ: บรรทัดสั้น ขึ้นหัวข้อทีละข้อ + Fusion แยกบรรทัดเล็กด้านล่าง */
+    const short=whole&&typeof cardShortLines==='function'?cardShortLines(this.basicAttack?.character||this.character,this.basicAttack?.path,o.evolution?'evo':o.key):null; let fuseT='';
+    if(whole){ const m=dd.match(/\n?🧬 Fusion with (.+)$/u); if(m){ fuseT='🧬 Fuses with:\n'+m[1]; dd=dd.slice(0,m.index); } if(short)dd=short.map(t=>'•  '+t).join('\n'); }
     const fit=(t,max)=>{ let fs=parseInt(t.style?.fontSize)||12; while(t.height>max&&fs>9)t.setFontSize(--fs+'px'); };
     if(wide){
       /* v8.1.146 art order 82: Build Path = painted Unique art over the whole card, text on the darker right side */
@@ -24501,8 +24528,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(!whole&&h>=140&&(descT.getWrappedText?.(dd)?.length||0)>2)descT.setFontSize('10px').setLineSpacing(0).setMaxLines(0).setY(y+73),descT.height>48&&descT.setWordWrapWidth(textW*1.14).setScale(Math.min(.88,48/descT.height));   /* v8.3.184 คำอธิบายยาวได้ 3 บรรทัด */
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
-      if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }
-      ctaT=this.add.text(x+w-16,y+h-18,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
+      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); nameT.setFontSize?.('18px'); while(nameT.width>textW-8&&parseInt(nameT.style.fontSize)>13)nameT.setFontSize((parseInt(nameT.style.fontSize)-1)+'px'); descT.setFontSize(short?'14px':'13px').setLineSpacing?.(short?6:2); descT.setWordWrapWidth(short?null:textW-14); if(short)descT.setColor?.('#ffffff'); starsT.setText(fuseT); if(fuseT){ starsT.setFontSize?.('11px'); starsT.setColor?.('#d9b8ff'); starsT.setWordWrapWidth?.(textW-14); starsT.setOrigin?.(0,0); }
+        const fh=fuseT?starsT.height+8:0,room=h-24-44-30-fh; if(short){ let fs=14; while(fs>10&&(descT.height>room||descT.width>textW-8))descT.setFontSize(--fs+'px'); }else fit(descT,room); const top=y+Math.max(24,(h-14-(30+descT.height+fh))/2); nameT.setY(top); descT.setY(top+30); if(fuseT)starsT.setY(top+30+descT.height+8); }
+      ctaT=this.add.text(x+w-(whole?34:16),y+h-(whole?34:18),'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
       if(full){ for(const t of [nameT,descT,starsT]){ t.setColor?.(t===nameT?'#fff6e6':t===descT?'#f1e7f7':'#bfeaff'); t.setStroke?.('#120a1c',3); } }
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);if(!whole)this.lvlBadge(group,o,badgeT);
     }else{
@@ -24516,7 +24544,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       descT=this.add.text(x+w/2,y+h*0.60,dd,{fontFamily:'sans-serif',fontSize:'9px',color:descriptionColor,align:'center',lineSpacing:2,wordWrap:{width:textW},maxLines:3}).setOrigin(0.5,0);
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(x+w/2,y+h*0.85,o.carry,{fontFamily:'sans-serif',fontSize:'8.5px',color:'#9be8ff',align:'center',wordWrap:{width:textW},maxLines:2}).setOrigin(0.5):this.add.text(x+w/2,y+h*0.87,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0.5);
-      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); fit(descT,h*0.49-30); }
+      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); starsT.setText(fuseT); if(fuseT){ starsT.setFontSize?.('9px'); starsT.setWordWrapWidth?.(textW); } fit(descT,h*0.49-30-(fuseT?starsT.height+4:0)); }
       ctaT=this.add.text(x+w/2,y+h-14,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(0.5);
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);
     }
@@ -24965,7 +24993,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(_nt)this.drawCardIntro(_nt,side,startY+rows*(ch+gap)+4,w-side*2,_nH-10);
     if(resizeTutorial&&prior){
       const pick=this.lvlCards.find(c=>c.opt===prior);
-      if(pick){ this._pendingCardConfirm=pick; this.highlightCard(pick); if(!pick.onFocus)t.setText('Selected “'+pick.title+'” · tap again to confirm'); }
+      if(pick){ this._pendingCardConfirm=pick; this.highlightCard(pick); if(!pick.onFocus)t.setText('Tap again to confirm'); }
     }
     this.lvlUp.setVisible(true); if(!resizeTutorial&&this.tweens&&this.lvlUp.setAlpha){ this.lvlUp.setAlpha(0); this.tweens.add({targets:this.lvlUp,alpha:1,duration:280,ease:'Sine.out'}); }
   }
@@ -25033,7 +25061,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._pathTeach){ this._pathTeach.next(); return; }
     const c=this.lvlCards.find(c=>px>=c.left&&px<=c.right&&py>=c.top&&py<=c.bottom);
     if(!c||this.time.now<(this.levelCardReadyAt||0)) return;
-    if(this._pendingCardConfirm!==c){this._pendingCardConfirm=c;Sfx.ev?.('card_focus',.45,.05)||Sfx.select();this.highlightCard(c);if(this.levelChoiceHint&&!c.onFocus)this.levelChoiceHint.setText('Selected \u201c'+c.title+'\u201d · tap again to confirm');return;}
+    if(this._pendingCardConfirm!==c){this._pendingCardConfirm=c;Sfx.ev?.('card_focus',.45,.05)||Sfx.select();this.highlightCard(c);if(this.levelChoiceHint&&!c.onFocus)this.levelChoiceHint.setText('Tap again to confirm');return;}
     this.lvlConfirmFx?.(c); this.mxPick?.(c); this.recipeNote?.(c); Stats.card(c.title,c.opt&&c.opt.kind); c.apply();if(c.opt?.evolution){this._voiceEvolvePending=true;this._voiceLevelPending=false;} if(!(c.opt&&c.opt.evolution)){this.playGrowthWorld?.('levelup',0.6);const kd=c.opt&&c.opt.kind,cue=kd==='Build Path'?'build_path_select':kd==='Flavor Infusion'?'infusion_apply':kd==='Relic'?'relic_acquire':kd==='Modifier'?'modifier_acquire':kd==='Trade-off'?'tradeoff_acquire':(c.opt&&c.opt.awaken)?'skill_awaken':(this._chestReward||this._relicPick)?'special_card_confirm':'card_confirm';Sfx.ev?.(cue,.55,.3);this._cardCueAt=Date.now();}   /* v6.95.2 level-up FX on every normal card pick, 60% speed */ this._pendingCardConfirm=null; this.closeLevelUp();   // v5.24: เหลือเสียงเดียว (Sfx.card ใน closeLevelUp)
   }
   // แตะครั้งแรก = โชว์กWaitบเรืองWaitบการ์ด ให้ผู้เล่นรู้ว่ากำลังเลือกใบนี้ (ก่อนแตะซ้ำยืนยัน)

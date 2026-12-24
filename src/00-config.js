@@ -332,6 +332,7 @@ const C1_HEAVY_PATTERNS=['Commander','Fortress','Pincer','Last Stand','Shield Ca
 // v7.9.50 Card types unlock stage by stage in Story (owner: reveal card types gradually, as part of the tutorial) · value = stage index where the type first appears
 /* v7.9.86 เจ้าของ: มอน/บอส/มินิบอสห้ามเกิดนอกแมพ · จุดที่อยู่นอกแมพ → ย้ายไปกลางแมพ (สุ่มรอบ ๆ กลางเล็กน้อย) */
 function inMapPt(x,y,m=80){ const L=WORLD/2-m; return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))]; }   // v8.1.105 เจ้าของ: มอนโผล่กลางจอ — เดิมจุดนอกแมพถูกสุ่มไปใกล้กลางแมพ → ตอนนี้ดันเข้าขอบแมพแทน
+const ARENA_DARK={inS:2,outS:.5,alpha:.7,reach:2400,depth:89900};   // v8.3.217 Shrinking Arena: มืดเมื่ออยู่นอกวง
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
 /* v8.3.198 เจ้าของ: การ์ด Playstyle เปลี่ยนวิธีเล่น · ด่านละ 1 ครั้งที่ Lv 9 เลือก 1 จาก 3 · ตั้งแต่ Chapter 2 · ไอคอนอีโมจิชั่วคราว (ใบสั่ง 118) */

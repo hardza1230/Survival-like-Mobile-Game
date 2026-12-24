@@ -862,6 +862,9 @@
     let tierNext=false;
     const whole=!options.starting&&!!(o.mutation||o.evolution)&&!o.uniqueCard&&!o.companionForm;
     if(whole){ hl=null; const full=String(o.desc||'').split(/\s{2}·\s{2}|\s⬆\s/)[0]; dd=[o.headline&&o.headline!==o.desc?o.headline:'',full].filter(Boolean).join('\n').replace(/^[✨🧬]+\s*/u,'').replace(/\s+🧬 Fusion with/,'\n🧬 Fusion with'); tagS=''; }
+    /* v8.3.217 เจ้าของ: บรรทัดสั้น ขึ้นหัวข้อทีละข้อ + Fusion แยกบรรทัดเล็กด้านล่าง */
+    const short=whole&&typeof cardShortLines==='function'?cardShortLines(this.basicAttack?.character||this.character,this.basicAttack?.path,o.evolution?'evo':o.key):null; let fuseT='';
+    if(whole){ const m=dd.match(/\n?🧬 Fusion with (.+)$/u); if(m){ fuseT='🧬 Fuses with:\n'+m[1]; dd=dd.slice(0,m.index); } if(short)dd=short.map(t=>'•  '+t).join('\n'); }
     const fit=(t,max)=>{ let fs=parseInt(t.style?.fontSize)||12; while(t.height>max&&fs>9)t.setFontSize(--fs+'px'); };
     if(wide){
       /* v8.1.146 art order 82: Build Path = painted Unique art over the whole card, text on the darker right side */
@@ -878,8 +881,9 @@
       if(!whole&&h>=140&&(descT.getWrappedText?.(dd)?.length||0)>2)descT.setFontSize('10px').setLineSpacing(0).setMaxLines(0).setY(y+73),descT.height>48&&descT.setWordWrapWidth(textW*1.14).setScale(Math.min(.88,48/descT.height));   /* v8.3.184 คำอธิบายยาวได้ 3 บรรทัด */
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(textX,y+h-20,o.carry,{fontFamily:'sans-serif',fontSize:'9px',color:'#9be8ff',wordWrap:{width:Math.max(60,textW-110)},maxLines:2}).setOrigin(0,0.5):this.add.text(textX,y+h-20,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0,0.5);   /* v7.8.28 การ์ด Build Path: บรรทัดการ์ดเริ่มต้นที่พาไปด้วย */
-      if(whole){ badgeT.setText(''); roleT.setText(''); nameT.setY(y+24); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('13px').setWordWrapWidth(textW-14); descT.setY(y+50); fit(descT,h-50-34); }
-      ctaT=this.add.text(x+w-16,y+h-18,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
+      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); nameT.setFontSize?.('18px'); while(nameT.width>textW-8&&parseInt(nameT.style.fontSize)>13)nameT.setFontSize((parseInt(nameT.style.fontSize)-1)+'px'); descT.setFontSize(short?'14px':'13px').setLineSpacing?.(short?6:2); descT.setWordWrapWidth(short?null:textW-14); if(short)descT.setColor?.('#ffffff'); starsT.setText(fuseT); if(fuseT){ starsT.setFontSize?.('11px'); starsT.setColor?.('#d9b8ff'); starsT.setWordWrapWidth?.(textW-14); starsT.setOrigin?.(0,0); }
+        const fh=fuseT?starsT.height+8:0,room=h-24-44-30-fh; if(short){ let fs=14; while(fs>10&&(descT.height>room||descT.width>textW-8))descT.setFontSize(--fs+'px'); }else fit(descT,room); const top=y+Math.max(24,(h-14-(30+descT.height+fh))/2); nameT.setY(top); descT.setY(top+30); if(fuseT)starsT.setY(top+30+descT.height+8); }
+      ctaT=this.add.text(x+w-(whole?34:16),y+h-(whole?34:18),'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(1,0.5);
       if(full){ for(const t of [nameT,descT,starsT]){ t.setColor?.(t===nameT?'#fff6e6':t===descT?'#f1e7f7':'#bfeaff'); t.setStroke?.('#120a1c',3); } }
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);if(!whole)this.lvlBadge(group,o,badgeT);
     }else{
@@ -893,7 +897,7 @@
       descT=this.add.text(x+w/2,y+h*0.60,dd,{fontFamily:'sans-serif',fontSize:'9px',color:descriptionColor,align:'center',lineSpacing:2,wordWrap:{width:textW},maxLines:3}).setOrigin(0.5,0);
       let stars='';if(!options.starting&&!isPath&&!whole&&type!=='awk'&&type!=='heal'&&type!=='util'){const mx=o.max||5;stars='Lv '+lvl+' / '+(mx>=99?'∞':mx);const nt=this.cardNextTier?.(o);if(nt){stars=nt;tagS='';tierNext=true;}}   /* v7.6.1 เจ้าของ: ตัวเลขแทนดาว · อัปไม่จำกัด = ∞ */
       starsT=isPath&&o.carry?this.add.text(x+w/2,y+h*0.85,o.carry,{fontFamily:'sans-serif',fontSize:'8.5px',color:'#9be8ff',align:'center',wordWrap:{width:textW},maxLines:2}).setOrigin(0.5):this.add.text(x+w/2,y+h*0.87,stars+(tagS?'   '+tagS:''),{fontFamily:'sans-serif',fontSize:'10px',color:rankColor}).setOrigin(0.5);
-      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); fit(descT,h*0.49-30); }
+      if(whole){ badgeT.setText(''); roleT.setText(''); if(descT.setMaxLines)descT.setMaxLines(0); descT.setFontSize('11px').setY(y+h*0.51); starsT.setText(fuseT); if(fuseT){ starsT.setFontSize?.('9px'); starsT.setWordWrapWidth?.(textW); } fit(descT,h*0.49-30-(fuseT?starsT.height+4:0)); }
       ctaT=this.add.text(x+w/2,y+h-14,'CHOOSE ›',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff'}).setOrigin(0.5);
       group.add([panel,halo]);this.lvlCta(group,ctaT,color,options);group.add([icon,badgeT,nameT,roleT,descT,starsT,ctaT]);
     }
@@ -1342,7 +1346,7 @@
     if(_nt)this.drawCardIntro(_nt,side,startY+rows*(ch+gap)+4,w-side*2,_nH-10);
     if(resizeTutorial&&prior){
       const pick=this.lvlCards.find(c=>c.opt===prior);
-      if(pick){ this._pendingCardConfirm=pick; this.highlightCard(pick); if(!pick.onFocus)t.setText('Selected “'+pick.title+'” · tap again to confirm'); }
+      if(pick){ this._pendingCardConfirm=pick; this.highlightCard(pick); if(!pick.onFocus)t.setText('Tap again to confirm'); }
     }
     this.lvlUp.setVisible(true); if(!resizeTutorial&&this.tweens&&this.lvlUp.setAlpha){ this.lvlUp.setAlpha(0); this.tweens.add({targets:this.lvlUp,alpha:1,duration:280,ease:'Sine.out'}); }
   }

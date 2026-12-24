@@ -2653,6 +2653,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(d.wall){ const W=d.wall; W.left-=dt; W.cd-=dt; if(W.left<=0){ this.clearChapterThornWall(d); }
       else if(W.cd<=0){ const t=Math.max(0,Math.min(1,((P.x-W.x1)*(W.x2-W.x1)+(P.y-W.y1)*(W.y2-W.y1))/W.len2)),qx=W.x1+(W.x2-W.x1)*t,qy=W.y1+(W.y2-W.y1)*t; if(Math.hypot(P.x-qx,P.y-qy)<22){ W.cd=.8; this.hurtPlayer?.(3+this.stageIndex,.5); } } }
     if(d.arena){ const A=d.arena; A.left-=dt; A.r=Math.max(A.rMin,A.r-(A.r0-A.rMin)/14*dt); A.g?.clear?.(); A.g?.lineStyle?.(6,0x9b5cff,.75)?.strokeCircle?.(A.x,A.y,A.r); A.g?.lineStyle?.(18,0x9b5cff,.14)?.strokeCircle?.(A.x,A.y,A.r+12);
+      this.arenaDark(A,dt,this.dist(P.x,P.y,A.x,A.y)>A.r);
       A.cd-=dt; if(this.dist(P.x,P.y,A.x,A.y)>A.r&&A.cd<=0){ A.cd=1; this.hurtPlayer?.(4+this.stageIndex,.5); this.floatText?.(P.x,P.y-50,'Back inside!',0xc9a3ff); }
       const S=d.sit; if(A.left<=0||(S&&S.def.pattern==='Shrinking Arena'&&S.state!=='active'&&S.state!=='pending'))this.clearChapterArena(d); } }
   startChapterThornWall(d,angle,r){ if(d.wall)return; const P=this.player,c=Math.cos(angle),s=Math.sin(angle),cx=P.x+c*(r+30),cy=P.y+s*(r+30),half=150,[x1,y1]=inMapPt(cx-s*half,cy+c*half),[x2,y2]=inMapPt(cx+s*half,cy-c*half);
@@ -2661,7 +2662,11 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     d.wall={x1,y1,x2,y2,len2:Math.max(1,(x2-x1)**2+(y2-y1)**2),left:20,cd:0,g}; }
   clearChapterThornWall(d){ d.wall?.g?.destroy?.(); d.wall=null; }
   startChapterArena(d){ if(d.arena)return; const P=this.player,r0=Math.max(380,Math.min(460,this.W/(this.viewZoom||1)*.6)); d.arena={x:P.x,y:P.y,r0,r:r0,rMin:190,left:22,cd:1,g:this.camWorld(this.add.graphics().setDepth(-984))}; }
-  clearChapterArena(d){ d.arena?.g?.destroy?.(); d.arena=null; }
+  clearChapterArena(d){ d.arena?.g?.destroy?.(); d.arena?.dk?.destroy?.(); d.arena=null; }
+  /* v8.3.217 เจ้าของ: ออกนอกวงม่วง → รอบนอกค่อย ๆ มืด (เต็มที่ใน ARENA_DARK.inS วิ) ในวงยังสว่างให้เห็นทางกลับ · กลับเข้าวง = สว่างคืนเร็ว */
+  arenaDark(A,dt,out){ A.dark=Math.max(0,Math.min(1,(A.dark||0)+(out?dt/ARENA_DARK.inS:-dt/ARENA_DARK.outS))); if(!(A.dark>0)){ A.dk?.setVisible?.(false); return; }
+    if(!A.dk){ const g=this.add?.graphics?.(); if(!g)return; A.dk=this.camWorld(g.setDepth(ARENA_DARK.depth)); } const g=A.dk,N=48,R=A.r+ARENA_DARK.reach; g.setVisible?.(true); g.clear?.(); g.fillStyle?.(0x0a0414,ARENA_DARK.alpha*A.dark);
+    for(let i=0;i<N;i++){ const a=i/N*Math.PI*2,b=(i+1)/N*Math.PI*2,x1=A.x+Math.cos(a)*A.r,y1=A.y+Math.sin(a)*A.r,x2=A.x+Math.cos(b)*A.r,y2=A.y+Math.sin(b)*A.r,X1=A.x+Math.cos(a)*R,Y1=A.y+Math.sin(a)*R,X2=A.x+Math.cos(b)*R,Y2=A.y+Math.sin(b)*R; g.fillTriangle?.(x1,y1,X1,Y1,X2,Y2); g.fillTriangle?.(x1,y1,X2,Y2,x2,y2); } }
   clearChapterNewPatterns(d){ if(this._g2&&d===this._c1Combat&&!d.objects)this.g2Clear(); for(const s of d.spores||[])s.g?.destroy?.(); d.spores=null; if(d.duo){ for(const q of d.duo)if(q.enemy.active){ q.enemy._c1Dr=0; q.enemy.clearTint?.(); } d.duo=null; } this.clearChapterThornWall(d); this.clearChapterArena(d); }
   clearChapterCombatHazard(d){
     for(const q of d.hazard?.circles||[])q.ring.destroy();
