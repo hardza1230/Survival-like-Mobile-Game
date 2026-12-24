@@ -14,7 +14,5 @@ const mk=list=>{ const t=new T(),jobs=[],hits=[]; Object.assign(t,{player:{x:0,y
 { const {t}=mk([foe(90,0,{isBoss:true})]); assert.equal(t.titanFaultLine(0,0,100,50),null,'inside the pound: already hit'); }
 { const {t}=mk([foe(400,0,{isBoss:true}),foe(200,0)]); assert.equal(t.titanFaultLine(0,0,100,50),null,'too far / not a boss'); }
 assert(/if\(ti\)this\.titanFaultLine\?\.\(x,y,rr,power\);/.test(src)); assert(/this\.titanFistCombo\?\.\(x,y,r,lv,unit\*rm\);/.test(src));
-// C3: chest cinematic only for Epic/Legend
-{ const C=vm.runInNewContext('class C{'+grab('chestCine')+'}; C',{Math,Phaser:{BlendModes:{ADD:1}}}); const c=new C(); let n=0; c.add={}; c.chestCine('rare',{active:true},{}, {},()=>n++); c.chestCine('common',{active:true},{},{},()=>n++); assert.equal(n,2,'low tiers open at once'); }
-assert(/this\.time\.delayedCall\(1150,\(\)=>this\.chestCine\(tier,chest,glow,status,\(\)=>\{/.test(src));
+// C3: chest cinematic → v8.3.209 chestCharge (tests/juice-83209.test.cjs)
 console.log('owner round 8.2.3 (Titan fist combo + fault line, Epic/Legend chest cinematic) passed');

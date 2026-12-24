@@ -56,9 +56,9 @@
       // Juice: kill-streak — ฆ่าต่อเนื่องเร็ว = คอมโบไต่ขึ้น เด้งป็อป + เสียง pitch สูงขึ้นที่หมุดหมาย
       if(this.elapsed-(this._lastKillAt??-9)>1.6)this.killStreak=0;
       this.killStreak=(this.killStreak||0)+1; this._lastKillAt=this.elapsed;
-      // v5.23: เจ้าของสั่งเอาป็อปคอมโบออก (นับ streak ไว้เฉย ๆ)
+      if(!e.isDummy)this.multiKill?.();   // v8.3.209 เจ้าของ: ฆ่ารวดเดียว 15/30/50 → ข้อความกระแทกจอ (ป็อปคอมโบเดิมเอาออกตั้งแต่ v5.23)
     }
-    if(isElite||isMini){this.hitStop(45);Sfx.bigKill();}   // Juice: ฆ่าตัวใหญ่/elite = กระแทกหยุดเสี้ยววิ (บอสมีฉากตายของตัวเอง)
+    if(isElite||isMini){this.hitStop(45);if(typeof KILL_ZOOM!=='undefined')this.camPunch?.(isMini?KILL_ZOOM.mini:KILL_ZOOM.elite,isMini?420:220);Sfx.bigKill();}   // Juice: ฆ่าตัวใหญ่/elite = กระแทกหยุดเสี้ยววิ (บอสมีฉากตายของตัวเอง)
     // 🧪 currency ให้คนขยัน: elite = ลุ้นดWaitป · Miniboss = การันตี (เกรดตามความยาก)
     if(isMini) this.grantCurrencyReward(2+Math.floor(Math.random()*2),this.currencyTierFor(),'🧪 Miniboss Down!');
     else if(isElite && Math.random()<0.75) this.grantCurrencyReward(1,this.currencyTierFor(),null);
@@ -361,7 +361,7 @@
   /* v8.3.108 เจ้าของ: ของสวมใส่เปิดทันทีตอนเก็บ → เด้งชื่อ+สีความหายาก (ยังไปสวมได้หลังจบด่านเหมือนเดิม · หน้าสรุปยังแสดงครบ) */
   gearOpenNow(tier,x,y){ const r=this.openOneBox(tier); if(!r)return null; (this._preOpened||(this._preOpened=[])).push(r); const rar=(typeof FIELD_DROP_TABLE!=='undefined'&&FIELD_DROP_TABLE[tier])||{color:0xffffff,name:tier},P=this.player||{x,y},nm=String(rar.name||tier),RN=nm.charAt(0).toUpperCase()+nm.slice(1).toLowerCase();
     this.pickupLog?.('go_'+tier+'_'+(this._preOpened.length),1,r.name,null,r.emoji,rar.color); this.floatText?.(P.x,P.y-84,r.emoji+' '+r.name,rar.color); this.vfxCollectSparkle?.(x,y,rar.color);
-    if(tier==='epic'||tier==='legend')this.showBanner?.(r.emoji+' '+RN+'!',r.name,1400); return r; }
+    if((tier==='epic'||tier==='legend')&&!this.playSlam?.({kind:'loot',key:r.id?'gear_'+r.id:null,emoji:r.emoji,title:RN+'!',sub:r.name,col:rar.color,big:tier==='legend',ms:LOOT_SLAM_MS[tier]}))this.showBanner?.(r.emoji+' '+RN+'!',r.name,1400); return r; }
   // สุ่ม currency ดWaitปตาม tier ของ loot (นรก/ของสูง = ได้ orb ระดับสูง)
   rollCurrencyDrop(tier){
     if(Math.random()>0.72)return null;
@@ -491,8 +491,12 @@
     cont.add([backdrop,bg,rays,ring,tierBadge,ttl,hint,center]);
     const slots=pool.map((p,i)=>{const a=-Math.PI/2+i/n*TAU,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
       const g=this.add.graphics();const lab=this.add.image(x,y,p.artKey).setDisplaySize(42,42);cont.add([g,lab]);
-      const draw=(on)=>{g.clear();g.fillStyle(on?p.color:0x2a1f38,on?0.95:0.92);g.fillCircle(x,y,on?31:27);g.lineStyle(on?4:2,on?0xffffff:p.color,on?1:0.7);g.strokeCircle(x,y,on?31:27);};
+      const draw=(on,tr=0)=>{g.clear();g.fillStyle(on?p.color:0x2a1f38,on?0.95:0.92);g.fillCircle(x,y,on?31:27);if(tr>0){g.fillStyle(p.color,tr);g.fillCircle(x,y,28);}g.lineStyle(on?4:2,on?0xffffff:p.color,on?1:0.7);g.strokeCircle(x,y,on?31:27);};
       draw(false);return {x,y,g,lab,baseScaleX:lab.scaleX,baseScaleY:lab.scaleY,draw,p};});
+    /* v8.3.209 หางแสง + ไฟขอบวงล้อ + มืดรอบวงตอนใกล้หยุด (ภาพล้วน · ผลสุ่มและเวลาหมุนเท่าเดิม) */
+    const bulbs=this.add.graphics(),dim=this.add.rectangle(cx,h/2,w,h,0x08040e,0),comet=this.add.image(cx,cy-R,'vfx_glow').setDisplaySize(96,96).setTint(T0.color).setBlendMode(Phaser.BlendModes.ADD).setAlpha(.55),near=()=>stopped?Math.max(0,1-(total-k)/7):0;
+    cont.addAt(dim,2);cont.addAt(bulbs,3);cont.addAt(comet,4);
+    const bulbDraw=(z,win)=>{bulbs.clear();for(let i=0;i<24;i++){const a=i/24*TAU-Math.PI/2,lit=win?(i+z)%2===0:((i-z)%6+6)%6<2,bx1=cx+Math.cos(a)*(R+40),by1=cy+Math.sin(a)*(R+40);if(lit){bulbs.fillStyle(T0.color,.3);bulbs.fillCircle(bx1,by1,8);}bulbs.fillStyle(lit?0xfff6d0:0x6b5468,lit?1:.7);bulbs.fillCircle(bx1,by1,lit?4:3);}};bulbDraw(0);
     // ไฟวิ่ง: เร็วมากก่อนแล้วค่อยช้าลง ต้องจบที่ winIdx พอดี
     // v5.44 🛑 กดหยุดเอง: หมุนเร็วค้างไว้จนกด STOP (หรือครบ 6 วิ) แล้วไหลต่อ ~1.5 รอบค่อย ๆ ช้าลงไปจบที่ winIdx (ผลสุ่มไว้แล้ว)
     let total=1e9,steps=[],stopped=false,cur=-1,k=0;
@@ -506,7 +510,7 @@
     this.time.delayedCall(6000,()=>{ if(cont.active)doStop(); });
     const chestScaleX=center.scaleX,chestScaleY=center.scaleY;
     const hop=()=>{ if(!cont.active)return; if(cur>=0){const prev=slots[cur];prev.draw(false);prev.lab.setScale(prev.baseScaleX,prev.baseScaleY);}
-      cur=(cur+1)%n;const sl=slots[cur];sl.draw(true);sl.lab.setScale(sl.baseScaleX*1.2,sl.baseScaleY*1.2);if(Sfx.wheelTick)Sfx.wheelTick(stopped);else Sfx.chestTick(k);this.tweens.add({targets:sl.lab,y:{from:sl.y-12,to:sl.y},duration:170,ease:'Bounce.out'});
+      cur=(cur+1)%n;const sl=slots[cur],nr=near(),pop=1.2+.25*nr;for(let j=Math.min(4,n-1);j>0;j--){const o=slots[(cur-j+n)%n];o.draw(false,j<4?.62-.18*j:0);}sl.draw(true);sl.lab.setScale(sl.baseScaleX*pop,sl.baseScaleY*pop);this.tweens.killTweensOf(comet);comet.setTint(sl.p.color);this.tweens.add({targets:comet,x:sl.x,y:sl.y,duration:stopped?90:45});bulbDraw(k);if(nr>0){dim.setFillStyle(0x08040e,.55*nr);this.uiZoomTo?.(1+.09*nr,160);this.uiShake?.(60,.0015+.003*nr);}if(Sfx.wheelTick)Sfx.wheelTick(stopped);else Sfx.chestTick(k);this.tweens.add({targets:sl.lab,y:{from:sl.y-12,to:sl.y},duration:170,ease:'Bounce.out'});
       this.tweens.add({targets:center,scaleX:{from:chestScaleX*1.18,to:chestScaleX},scaleY:{from:chestScaleY*0.84,to:chestScaleY},duration:150,ease:'Back.out'});
       k++;if(upTier&&stopped&&k===this._stopBase+Math.floor((total-this._stopBase)*0.5))upgrade();
       if(k>=total){sg.setVisible(false);st.setVisible(false);Sfx.wheelWin?.();this.time.delayedCall(260,()=>land());return;}
@@ -521,12 +525,15 @@
       this.tweens.add({targets:fl,scale:3.4,alpha:0,duration:520,ease:'Cubic.out',onComplete:()=>fl.destroy()});
       this.screenFlash(T.color,0.35,260);Sfx.rewardCue?.('sfx_event_slot_stop',.45); };
     const land=()=>{ const sl=slots[winIdx],p=sl.p;
+      this.uiZoomTo?.(1,260);this.tweens.killTweensOf(comet);comet.setVisible(false);for(const q of slots)if(q!==sl)q.draw(false);for(let t=0;t<9;t++)this.time.delayedCall(t*110,()=>{if(cont.active)bulbDraw(t,true);});this.ringFx?.(cont,sl.x,sl.y,70,p.color,360);
+      if(p.jackpot&&this.raysFx)cont.setData?.('rays',this.raysFx(cont,cx,cy,R*1.05,p.color,14));
       this.tweens.killTweensOf(center);center.setVisible(false);Sfx.stopChestSpin();Sfx.slotReward(p.jackpot);
       for(let t=0;t<6;t++)this.time.delayedCall(t*90,()=>{sl.draw(t%2===0);});
       const big=this.add.image(sl.x,sl.y,p.artKey).setDisplaySize(42,42);cont.add(big);
-      this.tweens.add({targets:big,x:cx,scaleX:big.scaleX*3.2,scaleY:big.scaleY*3.2,duration:520,ease:'Back.out'});
-      this.tweens.add({targets:big,y:{from:sl.y,to:cy},duration:700,ease:'Bounce.out',onComplete:()=>{ if(!big.active)return;
-        this.tweens.add({targets:big,y:cy-10,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }});
+      const b0=big.scaleX,b1=big.scaleY,hit=p.jackpot?2:1.2;   /* v8.3.209 ของพุ่งใส่จอ (ใหญ่ขึ้น) แล้วกระแทกกลางวง */
+      this.tweens.add({targets:big,x:cx,y:cy-18,scaleX:b0*(p.jackpot?8:6),scaleY:b1*(p.jackpot?8:6),duration:300,ease:'Cubic.out',onComplete:()=>{ if(!big.active)return;
+        this.tweens.add({targets:big,y:cy,scaleX:b0*3.2,scaleY:b1*3.2,duration:150,ease:'Cubic.in',onComplete:()=>{ if(!big.active)return; this.uiShake?.(140+90*hit,.004+.005*hit);this.uiPunch?.(.03*hit,240);this.crackFx?.(cont,cx,cy,p.jackpot?125:95,p.color);this.ringFx?.(cont,cx,cy,p.jackpot?170:130,p.color);if(p.jackpot)this.confettiFx?.(cont,46);
+          this.tweens.add({targets:big,y:cy-10,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }}); }});
       const glow=this.add.circle(cx,cy,72,p.color,0.08).setStrokeStyle(2,p.color,0.5).setScale(0.2);cont.addAt(glow,2);
       this.tweens.add({targets:glow,scale:1.25,alpha:{from:1,to:0.55},duration:520,ease:'Cubic.out'});
       hint.setText(p.name+(opts.prizes&&p.sub?'\n'+p.sub:'')).setAlign('center').setWordWrapWidth(w-32).setFontSize(opts.prizes&&p.sub?(p.jackpot?'20px':'18px'):(p.jackpot?'26px':'20px')).setColor('#'+p.color.toString(16).padStart(6,'0'));
