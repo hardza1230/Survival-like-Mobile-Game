@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.212',date:'2026-12-24',title:'Boss Percent Damage Fix',items:['Attacks that take a percent of a boss’s HP now take exactly that much','Cocoa’s Colossus Fist no longer melts bosses']},
   {v:'8.3.211',date:'2026-12-24',title:'Card Damage Fix',items:['Card and relic blasts no longer grow twice in later stages, so bosses put up a fair fight','Normal attacks are unchanged']},
   {v:'8.3.210',date:'2026-12-24',title:'Smash the Chest',items:['Tap 3 times to smash chests open. Every hit cracks them further','Some Epic and Legend chests hide their true colour until the last moment','Epic and Legend gear appears as a mystery shape before the reveal','New Skip button when opening chests']},
   {v:'8.3.209',date:'2026-12-24',title:'Big Reveals',items:['Chests drop, charge up through the rarity colours and burst open. Tap to skip','The prize wheel lights up, zooms in and slams your prize at the screen','Epic and Legend gear crash onto the screen when you pick them up','Wipe out 15, 30 or 50 foes at once for a big shout']},

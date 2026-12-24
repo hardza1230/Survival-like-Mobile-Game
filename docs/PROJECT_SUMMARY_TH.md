@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **24 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.211** · `game.js` ~32.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.212** · `game.js` ~32.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -56,6 +56,7 @@
 | ความสะใจ (v8.3.209) | วงล้อ `openPrizeWheel` · `playSlam` ของดี/ฆ่ารวด (`MULTI_KILL` 15/30/50 ใน 1.5 วิ เว้น 8 วิ) · `uiShake`/`uiPunch`/`camPunch` ตามค่า Screen Shake · ไม่ขึ้นตอนสู้บอส |
 | เปิดหีบ (v8.3.210) | `chestPlan` + `chestCharge` · ทุบ 3 ที (`CHEST_HITS` · ไม่แตะ 1.2 วิ = ทุบให้เอง) · พลิกล็อก `CHEST_FLIP` 25% +0.8 วิ · เงาปริศนา `CHEST_SIL_MS` 0.6 วิ · ไม่แตะผลสุ่ม/ราคา/การันตี |
 | ดาเมจการ์ด/Relic (v8.3.211) | `relicDmg` = (10 + เลเวล×1.5) × `dmgMul` × ตัวคูณของใบ · โตตามอาวุธผ่าน `damage()` เท่านั้น (ตัด +35%/ด่าน) |
+| ดาเมจ % HP บอส (v8.3.212) | `pctHit` = หัก % ตรง ๆ เฉพาะบอส/มินิบอส · ใช้กับ `titanPctSlam` `titanSeek` `bossPctHit` และกับดักสนาม |
 | Elite ถึกขึ้น + Sticky Mochi (v8.3.203) | Story: Elite/มอนพิเศษ HP C1-1 เท่าเดิม · C1 ×1.3 · C2 ×2 · C3 ×2.5 + 2%/เลเวล (`eliteTough` / `foeTough` / `eliteBig` src/23) · Juicy Foes, ลักษณะรอบ และ Relic เลือดมอนมีผลกับ Elite แล้ว · เหตุการณ์สุ่ม Sticky Mochi 15%/เวฟ ตั้งแต่ C1-3 ด่านละครั้ง 25 วิ มอนรวมก้อนสูงสุด 12 ตัว (`stickyTick` · `SM_*` src/11) |
 | Crown Root เหตุการณ์สุ่ม (v8.3.200) | `crownRootEventTick` · `CR_EVENT_*` · Ch2 ขึ้นไป 15%/เวฟ C2-5 35% · รากไล่ 20 วิ โดนทั้งผู้เล่นและมอน · ไม่เกิดพร้อม Seed Rift · เลิกเป็นภารกิจและการ์ด Root Lure |
 | การ์ดแจกก่อนเริ่มด่าน (v8.3.200) | `missionDealShow` · `missionDealLayout` แถวละ 3 ใบ 104×128 ที่จอกว้าง 360 · จอเตี้ยย่อทั้งชุด · ชื่อ 13 px ย่ออัตโนมัติ `dealNameFit` |

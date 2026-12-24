@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.211';
+const GAME_VERSION = '8.3.212';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -394,6 +394,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.212',date:'2026-12-24',title:'Boss Percent Damage Fix',items:['Attacks that take a percent of a boss’s HP now take exactly that much','Cocoa’s Colossus Fist no longer melts bosses']},
   {v:'8.3.211',date:'2026-12-24',title:'Card Damage Fix',items:['Card and relic blasts no longer grow twice in later stages, so bosses put up a fair fight','Normal attacks are unchanged']},
   {v:'8.3.210',date:'2026-12-24',title:'Smash the Chest',items:['Tap 3 times to smash chests open. Every hit cracks them further','Some Epic and Legend chests hide their true colour until the last moment','Epic and Legend gear appears as a mystery shape before the reveal','New Skip button when opening chests']},
   {v:'8.3.209',date:'2026-12-24',title:'Big Reveals',items:['Chests drop, charge up through the rarity colours and burst open. Tap to skip','The prize wheel lights up, zooms in and slams your prize at the screen','Epic and Legend gear crash onto the screen when you pick them up','Wipe out 15, 30 or 50 foes at once for a big shout']},
@@ -18627,7 +18628,7 @@ class Game extends Phaser.Scene {
   ventErupt(v,dmg){ const p=this.player; v.g.setScale(v.r*1.6/256).setAlpha(0.35);
     if(this.anims.exists('fx_chilinova'))this.spawnFxAnim('fx_chilinova',v.x,v.y,{scale:(v.r*2.2)/ASSET_FX.fx_chilinova.fw,depth:4,anchor:'center'});
     else { const b=this.camWorld(this.fxImg(v.x,v.y,'vfx_ring').setDepth(4).setTint(0xff5a1e).setScale(v.r*2/256)); this.tweens.add({targets:b,alpha:0,scale:b.scale*1.3,duration:320,onComplete:()=>this.fxFree(b)}); }
-    let n=0; this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,v.x,v.y)<v.r+16){ this.damage(e,e.isBoss?Math.round(e.maxhp*0.012):e.isMini?Math.round(e.maxhp*0.04):Math.max(25,Math.round(e.maxhp*0.6))); n++; } });
+    let n=0; this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,v.x,v.y)<v.r+16){ this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.012):e.isMini?Math.round(e.maxhp*0.04):Math.max(25,Math.round(e.maxhp*0.6))); n++; } });
     if(n>=3)this.floatText(v.x,v.y-60,'🔥 Roasted ×'+n,0xff8a3d);
     if(this.dist(p.x,p.y,v.x,v.y)<v.r+8)this.hurtPlayer(dmg,0.5);
     if(this.dist(p.x,p.y,v.x,v.y)<520)Sfx.boom(); }
@@ -18652,16 +18653,16 @@ class Game extends Phaser.Scene {
       const ic=this.camWorld((this.textures.exists('biome_sweet_bomb')?this.add.image(x,y-260,'biome_sweet_bomb').setDisplaySize(70,70):this.add.text(x,y-260,'☄️',{fontSize:'34px'}).setOrigin(0.5)).setDepth(9000));
       this.tweens.add({targets:ic,y,duration:1400,ease:'Quad.easeIn'});
       this.bzWarn(x,y,r,0xffd166,1400,()=>{ ic.destroy(); this.burst&&this.burst(x,y,0xffd166); this.vfxHitRing&&this.vfxHitRing(x,y,0xffd166,true);
-        this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.damage(e,e.isBoss?Math.round(e.maxhp*0.015):e.isMini?Math.round(e.maxhp*0.05):Math.max(20,Math.round(e.maxhp*0.5))); });
+        this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.015):e.isMini?Math.round(e.maxhp*0.05):Math.max(20,Math.round(e.maxhp*0.5))); });
         if(this.dist(p.x,p.y,x,y)<r){ this.sugarRush(); this.sugarStage=(this.sugarStage||0)+3; this.floatText(p.x,p.y-60,'🍯 Sugar Rush!',0xffd166); } }); return; }
     if(id==='sour'){ if(this._bzT<(this._bzNext||3))return; this._bzT=0; this._bzNext=2.2+Math.random()*0.8;
       for(let i=0;i<2;i++){ const a=Math.random()*TAU,d=i?Math.random()*60:80+Math.random()*180,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d,r=72;
         this.bzWarn(x,y,r,0xd8ff4a,1200,()=>{ const pd=this.camWorld((this.textures.exists('biome_sour_pool')?this.add.image(x,y,'biome_sour_pool').setDisplaySize(r*2.2,r*2.2):this.add.image(x,y,'vfx_glow').setTint(0xd8ff4a).setScale(r*2/256)).setDepth(-99340).setAlpha(0.7)); this.tweens.add({targets:pd,alpha:0,delay:500,duration:700,onComplete:()=>pd.destroy()});
-          this.enemies.getChildren().forEach(e=>{ if(!e.active||this.dist(e.x,e.y,x,y)>r+14)return; e._sourT=Math.max(e._sourT||0,4); this.damage(e,e.isBoss?Math.round(e.maxhp*0.008):e.isMini?Math.round(e.maxhp*0.03):Math.max(12,Math.round(e.maxhp*0.3))); });
+          this.enemies.getChildren().forEach(e=>{ if(!e.active||this.dist(e.x,e.y,x,y)>r+14)return; e._sourT=Math.max(e._sourT||0,4); this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.008):e.isMini?Math.round(e.maxhp*0.03):Math.max(12,Math.round(e.maxhp*0.3))); });
           if(this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(dmgB,0.4); }); } return; } }
   bloatBurst(x,y){ const r=95,p=this.player; if((this._bloatN=(this._bloatN||0))>24)return; this._bloatN++;
     this.bzWarn(x,y,r,0xb07cff,450,()=>{ this._bloatN--; this.burst&&this.burst(x,y,0xb07cff); if(this.textures.exists('biome_fermented_patch')){ const c=this.camWorld(this.add.image(x,y,'biome_fermented_patch').setDisplaySize(r*2,r*2).setDepth(-99340).setAlpha(0.7)); this.tweens.add({targets:c,alpha:0,duration:900,onComplete:()=>c.destroy()}); }
-      this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.damage(e,e.isBoss?Math.round(e.maxhp*0.01):e.isMini?Math.round(e.maxhp*0.04):Math.max(20,Math.round(e.maxhp*0.7))); });
+      this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.01):e.isMini?Math.round(e.maxhp*0.04):Math.max(20,Math.round(e.maxhp*0.7))); });
       if(this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(Math.max(5,Math.round(7*this.diffMul().dmg)),0.4); }); }
   clearRecipeShrine(){ if(this._shrine){ this._shrine.g.destroy(); this._shrine=null; } }
   recipeHas(id){ if(id==='noheal'&&this.recipeMode&&this._gateRun?.seed?.count.Onyx)return true; return !!(this.recipeMode&&this._recipe&&(this._recipe.mods||[]).includes(id)); }
@@ -27237,8 +27238,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const follow=()=>{ if(!fx.active||!p.active){ this.events.off('postupdate',follow); return; } fx.setPosition(p.x,p.y-12); }; this.events.on('postupdate',follow); }
   // v7.6.12 เจ้าของเลือก A: Colossus Fist ใส่บอส/มินิในวงเพิ่ม % Max HP ตาม Rage 1/2/3/4 = 1/2/3/5% (มินิครึ่งเดียว) — โตตามด่านเอง · ไม่คริ/ไม่คูณ powerMul · Phase Gate ยังมีผล
   /* v8.1.62 เจ้าของ: บอสกระโดดหนีวง → รอยแยกแผ่นดินวิ่งไปหาบอส/มินิที่อยู่นอกวง (ไม่เกิน 3 เท่ารัศมี) ตัวใกล้สุด 1 ตัว · ดาเมจ 80% ของทุบ + %HP ครึ่งหนึ่ง */
+  /* v8.3.212 ดาเมจ % HP ของบอส/มินิ = ตรงตามที่ตั้ง ไม่คูณอาวุธ/Relic/mod ซ้ำ (เดิม Titan 3.75% กลายเป็น ~6%) · มอนธรรมดาคิดแบบเดิม */
+  pctHit(e,amount,x,y){ if(!(e.isBoss||e.isMini))return this.damage(e,amount,x,y); const was=this._rawPctHit; this._rawPctHit=true; try{ this.damage(e,amount,x,y); }finally{ this._rawPctHit=was; } }
   titanSeek(x,y,r,lv,dmg){ let best=null,bd=Infinity; this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.isBoss||e.isMini))return; const d=this.dist(e.x,e.y,x,y),hw=e.body?.halfWidth||0; if(d<=r*1.5+hw||d>r*3+hw)return; if(d<bd){bd=d;best=e;} }); if(!best)return null;
-    const t=best,tx=t.x,ty=t.y; this.cocoaVisual?.((x+tx)/2,(y+ty)/2,Math.max(40,bd/2),'wave',0xd59b65); this.cocoaLater?.(.25,()=>{ if(!t.active||t._phaseGateLocked||(t._phaseInvuln||0)>0)return; this.damage(t,dmg*.8,t.x,t.y); const pct=[0,.015,.03,.045,.075][Math.min(4,lv|0)]*.5; if(pct){ const was=this._frDmg; this._frDmg=true; try{ this.damage(t,(t.maxhp||t.hp||0)*pct*(t.isMini&&!t.isBoss?.5:1),t.x,t.y-30); }finally{ this._frDmg=was; } } this.bpFx?.('bpx_cocoa_shockwave',t.x,t.y,140); this.screenShake?.(80,.004); Sfx.bp?.('uq_titan_aftershock',.5,.2,1.1); }); return t; }
+    const t=best,tx=t.x,ty=t.y; this.cocoaVisual?.((x+tx)/2,(y+ty)/2,Math.max(40,bd/2),'wave',0xd59b65); this.cocoaLater?.(.25,()=>{ if(!t.active||t._phaseGateLocked||(t._phaseInvuln||0)>0)return; this.damage(t,dmg*.8,t.x,t.y); const pct=[0,.015,.03,.045,.075][Math.min(4,lv|0)]*.5; if(pct){ const was=this._frDmg; this._frDmg=true; try{ this.pctHit(t,(t.maxhp||t.hp||0)*pct*(t.isMini&&!t.isBoss?.5:1),t.x,t.y-30); }finally{ this._frDmg=was; } } this.bpFx?.('bpx_cocoa_shockwave',t.x,t.y,140); this.screenShake?.(80,.004); Sfx.bp?.('uq_titan_aftershock',.5,.2,1.1); }); return t; }
   /* v8.2.2+ เจ้าของเลือก A: Titan ตีเป้าเดี่ยวได้น้อย → Colossus Fist เป็นหมัดชุด 3 ครั้ง: ทุบหลักเดิม + หมัดตามอีก 2 ครั้ง (0.2 วิห่างกัน) ใส่บอส/มินิก่อน ไม่งั้นตัวเลือดเยอะสุดในวง ×1.5 · หมัดละ 60% ของทุบ (ไม่ซ้ำ %HP) */
   titanFistTarget(x,y,r){ let best=null,bs=-1; this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||e._phaseGateLocked||(e._phaseInvuln||0)>0)return; const d=this.dist(e.x,e.y,x,y),hw=e.body?.halfWidth||0; if(d>r*1.5+hw)return; const sc=(e.isBoss?3e9:e.isMini?2e9:0)+(e.hp||0); if(sc>bs){bs=sc;best=e;} }); return best; }
   titanFistCombo(x,y,r,lv,dmg){ for(let i=1;i<=2;i++)this.cocoaLater(.2*i,()=>{ const p=this.player; if(!p?.active)return; const t=this.titanFistTarget(p.x,p.y,r); if(!t)return; this.damage(t,dmg*.6,t.x,t.y); this.cocoaVisual(t.x,t.y,Math.max(60,r*.45),'fist',lv>=2?0xff6a1a:0xd59b65); this.bpFx?.('bpx_cocoa_shockwave',t.x,t.y,r*.9); this.screenShake?.(90+lv*30,.004+lv*.001); this.hitStop?.(30); Sfx.bp?.('cocoa_titan_slam',.5,.08,1+.08*i); }); }
@@ -27248,7 +27251,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       g.lineStyle(7,0x2a170b,.7); for(let i=0;i<n;i++)g.lineBetween(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]); g.lineStyle(3,0xffb347,.95); for(let i=0;i<n;i++)g.lineBetween(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]); this.tweens?.add({targets:g,alpha:0,delay:220,duration:380,onComplete:()=>g.destroy()}); }
     this.cocoaLater(.12,()=>{ if(!t.active||t._phaseGateLocked||(t._phaseInvuln||0)>0)return; this.damage(t,power*.6*1.4,t.x,t.y); this.bpFx?.('bpx_cocoa_crack',t.x,t.y,90,{depth:5}); this.screenShake?.(50,.002); }); return t; }
   titanPctSlam(x,y,r,lv){ const pct=[0,.015,.03,.045,.075][Math.min(4,lv|0)]||0; if(!pct)return; this.enemies.children.iterate(e=>{ if(!e||!e.active||!(e.isBoss||e.isMini)||this.dist(e.x,e.y,x,y)>r*1.5+(e.body?.halfWidth||0))return;   /* v8.1.62 เจ้าของ: สู้บอสกระโดดยาก → %HP +50% (1.5/3/4.5/7.5%) · ระยะถึงบอส ×1.5 */ if(e._phaseGateLocked||(e._phaseInvuln||0)>0)return;
-      const was=this._frDmg; this._frDmg=true; try{ this.damage(e,(e.maxhp||e.hp||0)*pct*(e.isMini&&!e.isBoss?.5:1),e.x,e.y-30); }finally{ this._frDmg=was; } }); }
+      const was=this._frDmg; this._frDmg=true; try{ this.pctHit(e,(e.maxhp||e.hp||0)*pct*(e.isMini&&!e.isBoss?.5:1),e.x,e.y-30); }finally{ this._frDmg=was; } }); }
   titanSlamRadius(rage){ const b=this.basicAttack,ul=this.uniqueLevel||1,size=Math.min(1.8,1+(b?.ranks?.size||0)*.12+(b?._pm?.range||0))*(this.player?.donutImpact?1.15:1),r=Math.max(0,rage||0),b0=(150+ul*12)*size;
     if(r<=3)return b0*(1+r*.22); const lo=b0*1.66,hi=Math.max(lo,600*Math.min(1.3,size)); return lo+(hi-lo)*(Math.min(4,r)-3); }   // v7.6.10 Rage 4 = เกือบทั้งจอ
   titanRageSpend(given){const lv=Math.min(this.titanMaxLv(),given||0);this._titanRage=0;
@@ -30324,7 +30327,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const tk=()=>{ if(!s.active||!b.active||this._bossEpoch!==ep||(this.elapsed||0)>=end){ this.events.off('postupdate',tk); if(s.active)s.destroy(); if(this._stunSp===s)this._stunSp=null; return; } s.setPosition(b.x,b.y-(b.displayHeight||120)*.3).setDepth((b.depth||b.y)+3); }; this.events.on('postupdate',tk); tk(); return s; }
   bossStun(b,sec,label){ if(!b?.active)return; b.knock=Math.max(b.knock||0,sec); b.setVelocity?.(0,0); b.atkCd=Math.max(b.atkCd||0,sec+.4); b._mechNext=Math.max(b._mechNext||0,(this.elapsed||0)+sec+3);
     this.popDmg?.(label||'Stunned!',b.x,b.y-60,true); if(this.stunStars?.(b,sec))return; const r=this.camWorld(this.add.circle(b.x,b.y-70,14,0xffe08a,.9).setDepth(b.depth+2)); this.tweens.add({targets:r,angle:360,alpha:0,y:r.y-20,duration:sec*1000,onComplete:()=>r.destroy()}); }
-  bossPctHit(b,pct){ if(!b?.active)return; const was=this._infTick; this._infTick=true; try{ this.damage(b,b.maxhp*pct,b.x,b.y); }finally{ this._infTick=was; } }
+  bossPctHit(b,pct){ if(!b?.active)return; const was=this._infTick; this._infTick=true; try{ this.pctHit(b,b.maxhp*pct,b.x,b.y); }finally{ this._infTick=was; } }
   // ของตอบโต้: kind ใช้สี/emoji · onHit(boss) ตอนพุ่งชนบอส · ไม่โดนเตะ 6 วิ = แตกเอง (เตือน 1 วิ)
   spawnCounter(b,x,y,{emoji='🥚',key=null,frame=null,tint=0xffe08a,life=10,onHit=null,drift=null,onArrive=null}={}){ const L=this._counters||(this._counters=[]); if(L.filter(c=>c.boss===b&&!c.dead).length>=(drift?6:2))return null;
     /* v8.0.18 เจ้าของ: ของให้เตะเกิดใกล้บอสเกินไป → ดันออกให้ห่างบอสอย่างน้อย 260px (ไปทางผู้เล่น) และอยู่นานขึ้น 6 → 10 วิ */ if(!drift&&b&&this.player){ const p=this.player,MD=260; let dx=x-b.x,dy=y-b.y,d=Math.hypot(dx,dy); if(d<MD){ if(d<20){ dx=p.x-b.x; dy=p.y-b.y; d=Math.hypot(dx,dy)||1; } x=b.x+dx/d*MD; y=b.y+dy/d*MD; } }

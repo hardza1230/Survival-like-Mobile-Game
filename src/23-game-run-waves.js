@@ -334,7 +334,7 @@
   ventErupt(v,dmg){ const p=this.player; v.g.setScale(v.r*1.6/256).setAlpha(0.35);
     if(this.anims.exists('fx_chilinova'))this.spawnFxAnim('fx_chilinova',v.x,v.y,{scale:(v.r*2.2)/ASSET_FX.fx_chilinova.fw,depth:4,anchor:'center'});
     else { const b=this.camWorld(this.fxImg(v.x,v.y,'vfx_ring').setDepth(4).setTint(0xff5a1e).setScale(v.r*2/256)); this.tweens.add({targets:b,alpha:0,scale:b.scale*1.3,duration:320,onComplete:()=>this.fxFree(b)}); }
-    let n=0; this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,v.x,v.y)<v.r+16){ this.damage(e,e.isBoss?Math.round(e.maxhp*0.012):e.isMini?Math.round(e.maxhp*0.04):Math.max(25,Math.round(e.maxhp*0.6))); n++; } });
+    let n=0; this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,v.x,v.y)<v.r+16){ this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.012):e.isMini?Math.round(e.maxhp*0.04):Math.max(25,Math.round(e.maxhp*0.6))); n++; } });
     if(n>=3)this.floatText(v.x,v.y-60,'🔥 Roasted ×'+n,0xff8a3d);
     if(this.dist(p.x,p.y,v.x,v.y)<v.r+8)this.hurtPlayer(dmg,0.5);
     if(this.dist(p.x,p.y,v.x,v.y)<520)Sfx.boom(); }
@@ -359,16 +359,16 @@
       const ic=this.camWorld((this.textures.exists('biome_sweet_bomb')?this.add.image(x,y-260,'biome_sweet_bomb').setDisplaySize(70,70):this.add.text(x,y-260,'☄️',{fontSize:'34px'}).setOrigin(0.5)).setDepth(9000));
       this.tweens.add({targets:ic,y,duration:1400,ease:'Quad.easeIn'});
       this.bzWarn(x,y,r,0xffd166,1400,()=>{ ic.destroy(); this.burst&&this.burst(x,y,0xffd166); this.vfxHitRing&&this.vfxHitRing(x,y,0xffd166,true);
-        this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.damage(e,e.isBoss?Math.round(e.maxhp*0.015):e.isMini?Math.round(e.maxhp*0.05):Math.max(20,Math.round(e.maxhp*0.5))); });
+        this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.015):e.isMini?Math.round(e.maxhp*0.05):Math.max(20,Math.round(e.maxhp*0.5))); });
         if(this.dist(p.x,p.y,x,y)<r){ this.sugarRush(); this.sugarStage=(this.sugarStage||0)+3; this.floatText(p.x,p.y-60,'🍯 Sugar Rush!',0xffd166); } }); return; }
     if(id==='sour'){ if(this._bzT<(this._bzNext||3))return; this._bzT=0; this._bzNext=2.2+Math.random()*0.8;
       for(let i=0;i<2;i++){ const a=Math.random()*TAU,d=i?Math.random()*60:80+Math.random()*180,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d,r=72;
         this.bzWarn(x,y,r,0xd8ff4a,1200,()=>{ const pd=this.camWorld((this.textures.exists('biome_sour_pool')?this.add.image(x,y,'biome_sour_pool').setDisplaySize(r*2.2,r*2.2):this.add.image(x,y,'vfx_glow').setTint(0xd8ff4a).setScale(r*2/256)).setDepth(-99340).setAlpha(0.7)); this.tweens.add({targets:pd,alpha:0,delay:500,duration:700,onComplete:()=>pd.destroy()});
-          this.enemies.getChildren().forEach(e=>{ if(!e.active||this.dist(e.x,e.y,x,y)>r+14)return; e._sourT=Math.max(e._sourT||0,4); this.damage(e,e.isBoss?Math.round(e.maxhp*0.008):e.isMini?Math.round(e.maxhp*0.03):Math.max(12,Math.round(e.maxhp*0.3))); });
+          this.enemies.getChildren().forEach(e=>{ if(!e.active||this.dist(e.x,e.y,x,y)>r+14)return; e._sourT=Math.max(e._sourT||0,4); this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.008):e.isMini?Math.round(e.maxhp*0.03):Math.max(12,Math.round(e.maxhp*0.3))); });
           if(this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(dmgB,0.4); }); } return; } }
   bloatBurst(x,y){ const r=95,p=this.player; if((this._bloatN=(this._bloatN||0))>24)return; this._bloatN++;
     this.bzWarn(x,y,r,0xb07cff,450,()=>{ this._bloatN--; this.burst&&this.burst(x,y,0xb07cff); if(this.textures.exists('biome_fermented_patch')){ const c=this.camWorld(this.add.image(x,y,'biome_fermented_patch').setDisplaySize(r*2,r*2).setDepth(-99340).setAlpha(0.7)); this.tweens.add({targets:c,alpha:0,duration:900,onComplete:()=>c.destroy()}); }
-      this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.damage(e,e.isBoss?Math.round(e.maxhp*0.01):e.isMini?Math.round(e.maxhp*0.04):Math.max(20,Math.round(e.maxhp*0.7))); });
+      this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,x,y)<r+14)this.pctHit(e,e.isBoss?Math.round(e.maxhp*0.01):e.isMini?Math.round(e.maxhp*0.04):Math.max(20,Math.round(e.maxhp*0.7))); });
       if(this.dist(p.x,p.y,x,y)<r)this.hurtPlayer(Math.max(5,Math.round(7*this.diffMul().dmg)),0.4); }); }
   clearRecipeShrine(){ if(this._shrine){ this._shrine.g.destroy(); this._shrine=null; } }
   recipeHas(id){ if(id==='noheal'&&this.recipeMode&&this._gateRun?.seed?.count.Onyx)return true; return !!(this.recipeMode&&this._recipe&&(this._recipe.mods||[]).includes(id)); }

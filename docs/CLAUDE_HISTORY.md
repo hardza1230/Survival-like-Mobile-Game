@@ -6409,3 +6409,13 @@ Owner asked for grander chest opening, a livelier prize wheel and "slam into the
 - **Result screen:** the best Epic/Legend item lands with the same slam.
 - **Fix:** screen shake never reached menus and the wheel (they are on the UI camera). `uiShake`/`uiPunch` do, and follow the Screen Shake setting. The rays behind a chest item were hidden by the stage art.
 - No new files. Tests: `tests/juice-83209.test.cjs`.
+
+# Delivery: v8.3.210 — Smash the Chest
+
+Owner picked three ideas to make chests more exciting (24 Dec). Odds, prices and the 10-chest Legend guarantee are the same; only the reveal changed.
+
+- **Smash it yourself (`chestCharge`, `CHEST_HITS`):** tap 3 times. Each hit cracks and shakes the chest, and the colour may jump. With no tap for 1.2 s it smashes itself. Fast tapping opens a chest in about 1 s; a small Skip button replaces tap-to-skip.
+- **Upgrade surprise (`CHEST_FLIP`):** 25% of Epic/Legend chests stop one colour low, half open, slam shut in the dark, then break open in the real colour (+0.8 s). It only ever goes up: the colour shown is never better than the prize (`chestPlan`).
+- **Mystery silhouette:** Epic/Legend gear lands as a black shape for 0.6 s before it is revealed. Name, confetti and Collect wait for the reveal, so fast taps cannot collect by accident.
+- **Longest case with no taps:** about 5.4 s. With VFX off: a short plain opening.
+- No new files. Replaces the fixed times of v8.3.209 (`CHEST_MS`). Tests: `tests/chest-smash-83210.test.cjs`.
