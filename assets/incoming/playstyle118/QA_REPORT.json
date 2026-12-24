@@ -1,0 +1,122 @@
+[
+  {
+    "key": "ps118_steady",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_runner",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_gather",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_plates",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_big",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_bomb",
+    "rgba8": true,
+    "width": 256,
+    "height": 256,
+    "uniqueFrames": 1,
+    "margins": [
+      19
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 75,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_field_plate",
+    "rgba8": true,
+    "width": 128,
+    "height": 128,
+    "uniqueFrames": 1,
+    "margins": [
+      10
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 26,
+    "textSeen": false
+  },
+  {
+    "key": "ps118_field_bomb",
+    "rgba8": true,
+    "width": 128,
+    "height": 128,
+    "uniqueFrames": 1,
+    "margins": [
+      9
+    ],
+    "peaks": [
+      255
+    ],
+    "reviewPx": 28,
+    "textSeen": false
+  }
+]

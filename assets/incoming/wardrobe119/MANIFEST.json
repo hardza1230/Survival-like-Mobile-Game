@@ -1,0 +1,303 @@
+[
+  {
+    "key": "cos_wing_snowcake_motion",
+    "file": "cos_wing_snowcake_motion.png",
+    "bytes": 571330,
+    "sha256": "d73b314bcfd7f49f3a66a518d7507ca0939827d26105bb7af5402efab2400103",
+    "width": 1280,
+    "height": 576,
+    "frameWidth": 320,
+    "frameHeight": 288,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      160,
+      172
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_wing_soda_motion",
+    "file": "cos_wing_soda_motion.png",
+    "bytes": 572309,
+    "sha256": "0cd8676af887835b9df3d7664c4f98a356dd385a08e520c3e59b402202d82f6e",
+    "width": 1280,
+    "height": 576,
+    "frameWidth": 320,
+    "frameHeight": 288,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      160,
+      172
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_wing_lukchup_motion",
+    "file": "cos_wing_lukchup_motion.png",
+    "bytes": 617025,
+    "sha256": "253ed451bf11c59145147a09f3b4d37b0840183634ea9c654f1ac0c05947e9a9",
+    "width": 1280,
+    "height": 576,
+    "frameWidth": 320,
+    "frameHeight": 288,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      160,
+      172
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pet_penguin_motion",
+    "file": "cos_pet_penguin_motion.png",
+    "bytes": 202704,
+    "sha256": "b840093dabb0ec3451ccd6858660a20d5fdf9260aef508ae2a4fc0586318b746",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pet_whale_motion",
+    "file": "cos_pet_whale_motion.png",
+    "bytes": 175715,
+    "sha256": "c87bc00eb5fe76a625008cc20890e279c24b850462639d8c17cc31fe83913351",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pet_chick_motion",
+    "file": "cos_pet_chick_motion.png",
+    "bytes": 188628,
+    "sha256": "5b38e69e06b9558a40478f5525cf5443265a9edf03ade41610a1eba9d0fc75b0",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "frameRate": 8,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_trail_snowcake_motion",
+    "file": "cos_trail_snowcake_motion.png",
+    "bytes": 104922,
+    "sha256": "562007f1de0fbe2bd2dab3f9180743f96bdf0207913658b5fdf4b56b2f753791",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 14,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_trail_soda_motion",
+    "file": "cos_trail_soda_motion.png",
+    "bytes": 96051,
+    "sha256": "024b6c27b4622bec8334ad944d4caf4a23510d925329f6c696fbf14cbca94b49",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 14,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_trail_lukchup_motion",
+    "file": "cos_trail_lukchup_motion.png",
+    "bytes": 143054,
+    "sha256": "767cd136d27d30da26ec191becbf688708e94e42d8c01b4abd0210ca56dba3de",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 14,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_dash_snowcake_motion",
+    "file": "cos_dash_snowcake_motion.png",
+    "bytes": 88282,
+    "sha256": "b2982482bb79a7ac88400a4e01db3559bbbc0b88cce8e601e33342b7983c0e6c",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 20,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_dash_soda_motion",
+    "file": "cos_dash_soda_motion.png",
+    "bytes": 105294,
+    "sha256": "d73f8805870d47960ae52f3b5a9bc4115cccd567442ac0a0bb9d1710d8203f7e",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 20,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_dash_lukchup_motion",
+    "file": "cos_dash_lukchup_motion.png",
+    "bytes": 99609,
+    "sha256": "b2d8c13420aa07330c78a489ab42d329a4425bd708944681688e602885736169",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 20,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pop_snowcake_motion",
+    "file": "cos_pop_snowcake_motion.png",
+    "bytes": 124141,
+    "sha256": "1561204ee9e55d469d46337e32641a5c4d4a15aa29070c882e8baa72caf92961",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 18,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pop_soda_motion",
+    "file": "cos_pop_soda_motion.png",
+    "bytes": 110431,
+    "sha256": "5a34f725c9c2ee5b10af7750e8ebe601056a510c2e75420df686cccd9a4ca311",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 18,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_pop_lukchup_motion",
+    "file": "cos_pop_lukchup_motion.png",
+    "bytes": 109366,
+    "sha256": "db33d5ee5ca0769c067df35a32449872e6c46e6783c661d983bf2047b105c25b",
+    "width": 576,
+    "height": 288,
+    "frameWidth": 144,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "frameRate": 18,
+    "anchor": [
+      72,
+      72
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "cos_icons119",
+    "file": "cos_icons119.png",
+    "bytes": 670996,
+    "sha256": "13405068825e5f3a56c9453d972ebd6f8f4c29c4b36ca717ec4162288e18f9df",
+    "width": 960,
+    "height": 576,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 15,
+    "columns": 5,
+    "loop": false,
+    "frameRate": 1,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

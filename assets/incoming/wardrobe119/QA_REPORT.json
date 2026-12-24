@@ -1,0 +1,510 @@
+[
+  {
+    "key": "cos_wing_snowcake_motion",
+    "rgba8": true,
+    "width": 1280,
+    "height": 576,
+    "uniqueFrames": 8,
+    "margins": [
+      10,
+      10,
+      32,
+      44,
+      45,
+      46,
+      15,
+      10
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 64,
+    "textSeen": false,
+    "wingRootY": [
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172
+    ]
+  },
+  {
+    "key": "cos_wing_soda_motion",
+    "rgba8": true,
+    "width": 1280,
+    "height": 576,
+    "uniqueFrames": 8,
+    "margins": [
+      10,
+      11,
+      10,
+      11,
+      11,
+      10,
+      10,
+      10
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 64,
+    "textSeen": false,
+    "wingRootY": [
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172
+    ]
+  },
+  {
+    "key": "cos_wing_lukchup_motion",
+    "rgba8": true,
+    "width": 1280,
+    "height": 576,
+    "uniqueFrames": 8,
+    "margins": [
+      10,
+      10,
+      21,
+      45,
+      26,
+      44,
+      10,
+      10
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 64,
+    "textSeen": false,
+    "wingRootY": [
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172,
+      172
+    ]
+  },
+  {
+    "key": "cos_pet_penguin_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      17,
+      15,
+      9,
+      8,
+      8,
+      12,
+      14,
+      15
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 38,
+    "textSeen": false
+  },
+  {
+    "key": "cos_pet_whale_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      13,
+      13,
+      14,
+      16,
+      15,
+      13,
+      13,
+      13
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 38,
+    "textSeen": false
+  },
+  {
+    "key": "cos_pet_chick_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      15,
+      12,
+      13,
+      16,
+      11,
+      9,
+      14,
+      15
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 38,
+    "textSeen": false
+  },
+  {
+    "key": "cos_trail_snowcake_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      29,
+      16,
+      14,
+      16,
+      19,
+      24,
+      31,
+      37
+    ],
+    "peaks": [
+      237,
+      255,
+      250,
+      224,
+      176,
+      115,
+      59,
+      14
+    ],
+    "reviewPx": 17,
+    "textSeen": false
+  },
+  {
+    "key": "cos_trail_soda_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      29,
+      16,
+      14,
+      16,
+      19,
+      24,
+      31,
+      37
+    ],
+    "peaks": [
+      237,
+      255,
+      250,
+      224,
+      176,
+      115,
+      59,
+      14
+    ],
+    "reviewPx": 17,
+    "textSeen": false
+  },
+  {
+    "key": "cos_trail_lukchup_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      29,
+      16,
+      14,
+      16,
+      19,
+      24,
+      31,
+      37
+    ],
+    "peaks": [
+      237,
+      255,
+      250,
+      224,
+      176,
+      115,
+      59,
+      14
+    ],
+    "reviewPx": 17,
+    "textSeen": false
+  },
+  {
+    "key": "cos_dash_snowcake_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      16,
+      11,
+      11,
+      8,
+      8,
+      10,
+      15,
+      19
+    ],
+    "peaks": [
+      153,
+      217,
+      253,
+      216,
+      165,
+      106,
+      50,
+      14
+    ],
+    "reviewPx": 72,
+    "textSeen": false
+  },
+  {
+    "key": "cos_dash_soda_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      16,
+      11,
+      11,
+      8,
+      8,
+      10,
+      15,
+      19
+    ],
+    "peaks": [
+      153,
+      217,
+      255,
+      217,
+      166,
+      107,
+      51,
+      14
+    ],
+    "reviewPx": 72,
+    "textSeen": false
+  },
+  {
+    "key": "cos_dash_lukchup_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      16,
+      11,
+      11,
+      8,
+      8,
+      10,
+      15,
+      19
+    ],
+    "peaks": [
+      153,
+      217,
+      255,
+      217,
+      166,
+      107,
+      51,
+      14
+    ],
+    "reviewPx": 72,
+    "textSeen": false
+  },
+  {
+    "key": "cos_pop_snowcake_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      40,
+      23,
+      16,
+      9,
+      15,
+      22,
+      30,
+      44
+    ],
+    "peaks": [
+      191,
+      214,
+      237,
+      255,
+      194,
+      128,
+      66,
+      14
+    ],
+    "reviewPx": 48,
+    "textSeen": false
+  },
+  {
+    "key": "cos_pop_soda_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      40,
+      23,
+      16,
+      9,
+      15,
+      22,
+      30,
+      44
+    ],
+    "peaks": [
+      191,
+      214,
+      237,
+      255,
+      194,
+      128,
+      66,
+      14
+    ],
+    "reviewPx": 48,
+    "textSeen": false
+  },
+  {
+    "key": "cos_pop_lukchup_motion",
+    "rgba8": true,
+    "width": 576,
+    "height": 288,
+    "uniqueFrames": 8,
+    "margins": [
+      40,
+      23,
+      16,
+      9,
+      15,
+      22,
+      30,
+      44
+    ],
+    "peaks": [
+      191,
+      214,
+      237,
+      255,
+      194,
+      128,
+      66,
+      14
+    ],
+    "reviewPx": 48,
+    "textSeen": false
+  },
+  {
+    "key": "cos_icons119",
+    "rgba8": true,
+    "width": 960,
+    "height": 576,
+    "uniqueFrames": 15,
+    "margins": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "peaks": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "reviewPx": 60,
+    "textSeen": false
+  }
+]
