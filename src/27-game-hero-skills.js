@@ -2103,7 +2103,7 @@
   infusionOnHit(e,amount,inf){ const pw=this.infusionPow();
     if(inf==='spicy'){ const bm=this.character==='cocoa'&&this.basicAttack?.path==='brawler'?1.5:1; this.applyBurn(e,amount*0.30*pw*bm/2,amount*0.6*pw*bm); }
     else if(inf==='sour'){ e._sourT=3; e._sourPow=pw; }
-    else if(inf==='sweet'){ const now=this.elapsed||0; if(now>=(this._sweetCd||0)){ this._sweetCd=now+0.3; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+Math.max(0.5,p.maxhp*0.005*pw)); } }
+    else if(inf==='sweet'){ const now=this.elapsed||0; if(now>=(this._sweetCd||0)){ this._sweetCd=now+0.3; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+p.maxhp*SWEET_HEAL*pw); } }
     else if(inf==='minty'){ if(Math.random()<0.30)this.applyFreeze(e,0.35*pw,false); } }
   tickInfusion(dt){ const b=this.basicAttack; if(!b)return; this._infAcc=(this._infAcc||0)+dt; if(this._infAcc<0.25)return; const step=this._infAcc; this._infAcc=0;
     this.enemies.children.iterate(e=>{ if(!e||!e.active)return;

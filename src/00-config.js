@@ -177,6 +177,7 @@ const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:1,dango
 const POWER_SCALES_ENEMY=false;   // v8.3.114 เจ้าของ: พลังผู้เล่นไม่ปรับความยากมอน
 /* v8.3.209 เจ้าของ 24 ธ.ค.: เปิดกล่อง/วงล้อ/ความสะใจ — ฆ่ารวดเดียว [จำนวน, ข้อความ, สี] ใน MULTI_WIN วิ เว้น MULTI_CD วิ · ของดีกระแทกจอ (ms) */
 /* v8.3.210 เจ้าของ 24 ธ.ค.: ทุบหีบ 3 ที (ไม่แตะ 1.2 วิ = ทุบให้เอง) · พลิกล็อก Epic/Legend 25% (+0.8 วิ · พลิกขึ้นเท่านั้น ผลสุ่มเท่าเดิม) · เงาปริศนา 0.6 วิ */
+const SWEET_HEAL=.002;   /* v8.3.212 เจ้าของ: Sweet Infusion ฮีล 0.5% → 0.2% HP ต่อ 0.3 วิที่ตีโดน (ไม่มีขั้นต่ำแล้ว) */
 const CHEST_HITS=3,CHEST_AUTO_MS=1200,CHEST_FLIP=.25,CHEST_FLIP_MS=800,CHEST_SIL_MS=600,CHEST_DROP_MS=620,CHEST_COL={common:0x8bd3a0,rare:0xffcf5a,epic:0xc9a3ff,legend:0xff8f3a};
 const MULTI_KILL=[[15,'GREAT!',0xffe27a],[30,'AMAZING!',0xff9ad0],[50,'MOCHI MAYHEM!',0xff7a4a]],MULTI_WIN=1.5,MULTI_CD=8,LOOT_SLAM_MS={epic:700,legend:1000},KILL_ZOOM={elite:.03,mini:.05};
 const GP_DISH_FX={teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2},GEAR_OPEN_NOW=true;

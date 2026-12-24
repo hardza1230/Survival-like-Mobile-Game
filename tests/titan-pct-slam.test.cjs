@@ -11,3 +11,5 @@ assert(/titanPctSlam\?\.\(x,y,r,lv\)/.test(src),'wired into the Titan release');
 {const s=new S();let raw=[];s.damage=()=>raw.push(!!s._rawPctHit);s.pctHit(boss,1);s.pctHit(mini,1);s.pctHit(mob,1);assert.deepEqual(raw,[true,true,false]);assert(!s._rawPctHit,'flag reset');}
 assert(!/this\.damage\((e|b|t),[^;]{0,40}maxhp[^;]{0,12}\*pct/.test(src),'boss % hits go through pctHit');
 console.log('Titan % slam (v8.1.62): 1.5/3/4.5/7.5%, 1.5x reach, titanSeek wired, boss max HP, minis half, mobs/out-of-range/locked skipped, no crit, wired passed');
+// v8.3.212 Sweet Infusion: 0.2% HP ต่อ 0.3 วิ ไม่มีขั้นต่ำ
+{const C=vm.runInNewContext('const SWEET_HEAL='+/SWEET_HEAL=([.\d]+)/.exec(src)[1]+';class S{'+method('infusionOnHit')+'}S',{});const s=new C();Object.assign(s,{elapsed:1,infusionPow:()=>1.7,player:{hp:50,maxhp:100}});s.infusionOnHit({},10,'sweet');s.infusionOnHit({},10,'sweet');assert(Math.abs(s.player.hp-50.34)<1e-9);}

@@ -6,6 +6,7 @@ Follow-up to v8.3.211 (owner, 24 Dec: fix damage more). The owner's Cocoa Titan 
 
 - **Cause:** hits meant to take a fixed % of a boss's max HP went through `damage()` and were multiplied again by weapon attack, relics and gear mods.
 - **Fix (`pctHit`):** on bosses and minibosses the % is now exact. Colossus Fist (1.5/3/4.5/7.5%) and its ground crack (half), counter objects kicked into a boss (`bossPctHit`), and four field hazards (0.8–1.5% boss, 3–5% miniboss).
+- **Sweet Infusion (`SWEET_HEAL`, owner approved):** heals 0.2% of max HP per 0.3 s of hits instead of 0.5%, and the 0.5 HP minimum is gone. With two Deep Flavor cards that is 1.1% per second, was 2.8%. In the C3-1 run healing gave back 1,227 of 1,545 damage taken.
 - **Unchanged:** % values, normal monsters and elites, and the slam's own damage. The boss shield still reduces these hits.
 - Tests: `tests/titan-pct-slam.test.cjs`.
 
