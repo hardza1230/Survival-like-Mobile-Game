@@ -8,4 +8,4 @@ ev.append((A+'sfx/a31/sfx_a31_levelup_alt.mp3',J['end']/30,.8))
 cmd=['ffmpeg','-v','error','-y','-i',k+'_v.mp4','-ss',str(ss),'-t','30','-i',mus];f='[1]aresample=48000,aformat=channel_layouts=stereo,afade=in:d=0.05,afade=out:st=28:d=2[m];'
 for i,(p,t,v) in enumerate(ev): cmd+=['-i',p];f+=f'[{i+2}]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int(t*1000)}:all=1[e{i}];'
 f+='[m]'+''.join(f'[e{i}]' for i in range(len(ev)))+f'amix=inputs={len(ev)+1}:normalize=0:duration=first,atrim=0:30,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[x]'
-subprocess.check_call(cmd+['-filter_complex',f,'-map','0:v','-map','[x]','-c:v','copy','-c:a','aac','-b:a','192k','-t','30','-movflags','+faststart',out])
+subprocess.check_call(cmd+['-filter_complex',f,'-map','0:v','-map','[x]','-c:v','libx264','-preset','veryfast','-crf','22','-maxrate','10M','-bufsize','20M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t','30','-movflags','+faststart',out])

@@ -47,7 +47,7 @@ class Shot:
             fr=put(fr,s.txt,s.ty,k*(1+.03*t),al,rng.normal(0,5*math.exp(-i/3)),0)
         return np.clip(fr,0,255).astype(np.uint8)
 def end(i,N,l1,l2,bg):
-    fr=bg.astype(np.float32)*.42;L=end.logo;k=1+.6*math.exp(-i/2.2)+.012*math.sin(i/14);fr=put(fr*VIG,L,760,k,min(1,(i+1)/3))
+    fr=bg.astype(np.float32)*.6;L=end.logo;k=1+.6*math.exp(-i/2.2)+.012*math.sin(i/14);fr=put(fr*VIG,L,760,k,min(1,(i+1)/3))
     if i>8: fr=put(fr,l1,1170,1+.5*math.exp(-(i-8)/1.6),min(1,(i-7)/3))
     if i>20: fr=put(fr,l2,1370,1+.035*math.sin((i-20)/5),min(1,(i-19)/5))
     if i<3: fr+=[170,80,30][i]
@@ -71,7 +71,7 @@ def PL():
       Shot(40,4,'g_mint_12',20,1,(1.5,1.9),'m',([('DESTROY.',1,'g')],200),punch=(13,)),
       Shot(44,2,'f_taro',2,1,(1.3,1.5),'p'),Shot(46,2,'f_momo',8,1,(1.3,1.5),'p'),Shot(48,2,'f_yuzu',4,1,(1.3,1.5),'p'),Shot(50,2,'g_mint_16',40,1,(1.2,1.4),'m'),
       Shot(52,4,'g_momo_20',30,.8,(1.5,2.0),'m',([('YOUR BUILD. YOUR WAY.',1,'w')],120),punch=(18,)),
-      ],stop=57)
+      ],stop=56)
     return dict(bpm=109,ph=.128,end=([('How far can YOU go?',1,'w')],100),bg=('f_mint',40),shots=[
       Shot(0,3,'g_mint_1',0,1,(2.3,2.7),'p',([('LV 1',1,'w'),('ALONE.',.6,'g')],230),1450,fx='soft'),
       Shot(3,4,'g_mint_4',0,1,(1.7,1.9),'p',([('LV 4',1,'w')],230),1450,punch=(18,)),
@@ -84,7 +84,7 @@ def PL():
       Shot(32,2,'f_yuzu',10,1,(1.25,1.4),'p',([('YUZU',1,'w')],170),1600),Shot(34,2,'g_ses_4',4,1,(1.4,1.6),'p',([('SESAME',1,'w')],170),1600),
       Shot(36,6,'f_mint',60,.7,(1.2,1.6),'m',([('6 HEROES',1,'w'),('15 BUILDS',1,'g')],160),1480,punch=(33,66)),
       Shot(42,4,'b05',50,.9,(1.5,2.0),'b',([('BRING IT ON.',1,'w')],150),1500,punch=(33,)),
-      ],stop=46.5)
+      ],stop=46)
 if __name__=='__main__':
     P=PL();spb=60/P['bpm']*FPS;f0=lambda b:0 if b==0 else round(P['ph']*FPS+b*spb);N=900;S=P['shots']
     miss={s.src for s in S if not os.path.isdir('out/'+s.src) or not any(x.endswith('.jpg') for x in os.listdir('out/'+s.src))};print('missing',miss)
