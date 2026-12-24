@@ -1,6 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.204 — Strawberry Everyday Outfit (trial)
+# Latest delivery: v8.3.205 — Everyday Outfit for Everyone
+
+Owner 24 Dec: open the Everyday outfit to all players, free and as the default. Beret and glasses stay closed (GM only). GM Tools stay for testing.
+
+- **Default:** `SKINS` row `momo_plain` has `free:1,def:1`; `Cos.skinSel(hero)` returns the worn row or the default, `Cos.skin` returns null for base art. Players with a bought Strawberry skin keep it.
+- **Battle Outfit:** new row `momo_battle` (`base:1`) = the old look, free in Wardrobe > Skins.
+- **Colours:** Shirt and Shorts buttons in Wardrobe while wearing Everyday (`Cos.tee`, free), saved with Outfits. `plainDye` repaints from the raw sheet when a colour changes.
+- **First hero pick:** always uses the main banners so the six cards match; the subtitle now fits the screen.
+- Patrol shows the worn outfit. Story comics, covers and banners still show the Battle Outfit.
+- Browser check: new-player tutorial, Lobby, Wardrobe, Heroes and a stage with default, dyed and Battle outfits; no page errors.
+- Tests: `tests/plain-outfit-83204.test.cjs` (default, free costume, colours, GM-only gear).
+
+# Previous delivery: v8.3.204 — Strawberry Everyday Outfit (trial)
 
 Order 121 art wired as a GM-only trial. Normal players see no change.
 
@@ -12,16 +24,3 @@ Order 121 art wired as a GM-only trial. Normal players see no change.
 - GM Tools: beret, glasses, shirt colour, shorts colour.
 - Not done: no sale, default outfit unchanged, other five heroes not ordered.
 - Test: `tests/plain-outfit-83204.test.cjs`.
-
-# Previous delivery: v8.3.203 — Tougher Elites and Sticky Mochi
-
-Owner 24 Dec: Elites and special foes die too fast · merging mochi foes as a random event (approved numbers).
-
-- **Why Elites felt weak:** miniboss HP grows ×159 from C1-1 to C3-5, Elite HP only ×45, so an Elite fell from 17% to 5% of a miniboss.
-- **Elite HP (Story):** C1-1 unchanged · C1-2 to C1-5 ×1.3 · Chapter 2 ×2 · Chapter 3 ×2.5 (`ELITE_TOUGH`), plus +2% per level in the stage like bosses (`eliteTough`). Delve is unchanged.
-- **Special foes** get the same multiplier (`foeTough`): Golden Mochi, Golem, Fog Wraith, Splitter, Shield Bearer, Shield Carrier, Mine Layer, Giant, Wisp Raider. Golden Thief, Grandma’s Golem, Commander and Juggernaut are Elite bodies and get it there.
-- Foes with their own big multiplier (Rare Elite, Feast, Mimic, Warlord, Hand Lord, Gauntlet) are not stacked: `eliteBig` keeps the old value or 1.25× a normal Elite, whichever is higher.
-- **Bug fixed:** Juicy Foes, run traits and relics that raise foe HP had no effect on Elites (`eliteStageMul`).
-- **Sticky Mochi event:** 15% per wave from C1-3, once per stage, 25 s (`SM_*`, `stickyTick`). Nearby normal foes merge: up to 12 per blob, 3 blobs, HP = what is left ×1.3, slower but hits harder. Pop = EXP ×1.5, and every foe inside counts for KOs and Sugar. A full ×12 blob drops one Gear box per event. Merging waits during missions, Seed Rift and Crown Root. Mission and special foes never merge.
-- GM Tools: “Sticky Mochi in every stage”. No new art or sound files.
-- Test: `tests/sticky-elite-83203.test.cjs`.

@@ -217,7 +217,8 @@ const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Tra
 const SKIN_PRICE=1200;
 const SKINS=[
   {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
-  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],gm:1},   /* v8.3.204 ใบ 121 ทดลอง: เห็นและใส่ได้เฉพาะ GM ไม่ขาย */
+  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1,def:1},   /* v8.3.205 เจ้าของ: ชุดเรียบ (ใบ 121) = ชุดเริ่มต้นฟรี · def = ใส่เมื่อยังไม่เลือกชุด */
+  {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
   {id:'mint_snow',hero:'mint',tag:'snow',name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
   {id:'cocoa_chef',hero:'cocoa',tag:'chef',name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
   {id:'taro_star',hero:'taro',tag:'star',name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
@@ -233,15 +234,17 @@ const Cos={
   shop(slot){ return COSMETICS.filter(c=>c.slot===slot&&!this.retired(c)); },
   skinItem(id){ return SKINS.find(k=>k.id===id)||null; },
   skinsFor(hero){ return SKINS.filter(k=>k.hero===hero); },
-  skinReady(k){ return !!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['card_'+k.hero+'__'+k.tag]; },
-  skins(){ return SKINS.filter(k=>!k.gm||(typeof GM!=='undefined'&&GM.on())); },
-  skinOwns(id){ return this.skinItem(id)?.gm?typeof GM!=='undefined'&&GM.on():!!this.data().sown[id]; },
-  skin(hero){ const id=this.data().skin[hero],k=this.skinItem(id); return k&&this.skinOwns(id)&&this.skinReady(k)?k:null; },
+  skinReady(k){ return !!k?.base||!!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['card_'+k.hero+'__'+k.tag]; },
+  skinOwns(id){ return !!this.skinItem(id)?.free||!!this.data().sown[id]; },
+  skinSel(hero){ const id=this.data().skin[hero],k=this.skinItem(id); return k&&k.hero===hero&&this.skinOwns(id)&&this.skinReady(k)?k:SKINS.find(q=>q.def&&q.hero===hero&&this.skinReady(q))||null; },   /* แถวที่ใส่อยู่ รวมชุดเริ่มต้น */
+  skin(hero){ const k=this.skinSel(hero); return k&&!k.base?k:null; },   /* null = ใช้ภาพหลัก */
+  tee(){ const t=this.data().tee; return Array.isArray(t)?[(t[0]|0)%COS_DYES.length,(t[1]|0)%COS_DYES.length]:[0,0]; },   /* สีเสื้อ/กางเกงของ Everyday */
+  teeNext(i){ const t=this.tee(); t[i]=(t[i]+1)%COS_DYES.length; this.data().tee=t; Save.save(); },
   setSkin(hero,id){ if(id&&(!this.skinOwns(id)||this.skinItem(id)?.hero!==hero))return false; this.data().skin[hero]=id||null; Save.save(); return true; },
   /* v8.2.55 จ่ายได้ 2 ทาง: cur='thread' (🧶 ได้จากการเล่น · ค่าเริ่ม) หรือ 'lolli' (🍭 เงินจริง) · ราคาเท่ากัน */
   pay(n,cur){ return cur==='lolli'?Save.spendLollipops(n):Save.spendThreads(n); },
   canPay(n,cur){ return (cur==='lolli'?Save.lollipops():Save.threads())>=n; },
-  buySkin(id,cur){ const k=this.skinItem(id); if(!k||k.gm||this.skinOwns(id)||!this.skinReady(k))return false; if(!this.pay(SKIN_PRICE,cur))return false; this.data().sown[id]=1; this.data().skin[k.hero]=id; Save.save(); return true; },
+  buySkin(id,cur){ const k=this.skinItem(id); if(!k||k.free||this.skinOwns(id)||!this.skinReady(k))return false; if(!this.pay(SKIN_PRICE,cur))return false; this.data().sown[id]=1; this.data().skin[k.hero]=id; Save.save(); return true; },
   item(id){ return COSMETICS.find(c=>c.id===id)||null; },
   owns(id){ return !!this.data().own[id]; },
   equipped(slot){ if(COS_RETIRED.includes(slot))return null; const id=this.data().eq[slot]; return id&&this.owns(id)?this.item(id):null; },
@@ -254,11 +257,11 @@ const Cos={
   /* v8.3.202 ชุดที่บันทึกไว้ (Outfits): ของแต่งทุกช่อง + สีย้อม + สกินของฮีโร่ที่เลือกตอนบันทึก */
   setSlots(){ return Math.min(OSET_MAX,OSET_FREE+Math.max(0,this.data().setN|0)); },
   set(i){ const l=this.data().sets,s=Array.isArray(l)?l[i]:null; return s&&typeof s==='object'&&s.eq?s:null; },
-  setNow(hero){ const eq={},dye={}; for(const [sl] of COS_SLOTS){ const c=this.equipped(sl); if(c){ eq[sl]=c.id; dye[c.id]=this.dye(c.id); } } return {hero,skin:this.skin(hero)?.id||null,eq,dye}; },
+  setNow(hero){ const eq={},dye={}; for(const [sl] of COS_SLOTS){ const c=this.equipped(sl); if(c){ eq[sl]=c.id; dye[c.id]=this.dye(c.id); } } const k=this.skinSel(hero),o={hero,skin:k?.id||null,eq,dye}; if(k?.tag==='plain')o.tee=this.tee(); return o; },
   setSave(i,hero){ if(!(i>=0&&i<this.setSlots()))return false; const s=this.setNow(hero); if(!s.skin&&!Object.keys(s.eq).length)return false; const d=this.data(); if(!Array.isArray(d.sets))d.sets=[]; d.sets[i]=s; Save.save(); return true; },
-  setWorn(i){ const s=this.set(i); if(!s)return false; const n=this.setNow(s.hero); return n.skin===(s.skin||null)&&COS_SLOTS.every(([sl])=>(n.eq[sl]||null)===(s.eq[sl]||null)&&(!s.eq[sl]||n.dye[s.eq[sl]]===(s.dye?.[s.eq[sl]]|0))); },
+  setWorn(i){ const s=this.set(i); if(!s)return false; const n=this.setNow(s.hero); return n.skin===(s.skin||null)&&(!s.tee||String(s.tee)===String(n.tee))&&COS_SLOTS.every(([sl])=>(n.eq[sl]||null)===(s.eq[sl]||null)&&(!s.eq[sl]||n.dye[s.eq[sl]]===(s.dye?.[s.eq[sl]]|0))); },
   setWear(i){ const s=i<this.setSlots()?this.set(i):null; if(!s)return false; const d=this.data(); for(const [sl] of COS_SLOTS){ if(sl==='skin')continue; const id=s.eq[sl]; d.eq[sl]=id&&this.owns(id)?id:null; if(d.eq[sl])d.dye[id]=s.dye?.[id]|0; }
-    d.skin[s.hero]=s.skin&&this.skinOwns(s.skin)?s.skin:null; Save.save(); return true; },
+    d.skin[s.hero]=s.skin&&this.skinOwns(s.skin)?s.skin:null; if(Array.isArray(s.tee))d.tee=s.tee.slice(0,2); Save.save(); return true; },
   cosSetBuy(){ if(this.setSlots()>=OSET_MAX||!Save.spendLollipops(OSET_PRICE))return false; const d=this.data(); d.setN=(d.setN|0)+1; Save.save(); return true; }
 };
 /* v8.3.202 เจ้าของ: ปีก/สัตว์เลี้ยงไม่เด่นและไม่สมส่วน → ขนาดและตำแหน่งต่อฮีโร่ (วัดจากภาพจริง) · ปีกต้องกว้างกว่าผม/ชุด ไม่งั้นโดนบังหมด

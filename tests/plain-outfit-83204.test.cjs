@@ -7,13 +7,15 @@ for(const u of new Set(src.match(/assets\/art\/skins121\/[a-z0-9_\/]+\.webp/g)))
 const grab=(a,b)=>{ const i=src.indexOf(a),j=src.indexOf(b,i); assert.ok(i>0&&j>i,a); return src.slice(i,j); };
 const ctx=vm.createContext({Math});vm.runInContext(grab('const COS_ANCHOR={','const COS_FIT={')+';this.A=COS_ANCHOR;this.G=PLAIN_GEAR;this.M=PLAIN_MASK;',ctx);
 for(const m of man.filter(m=>m.key.startsWith('char_'))){ const k=m.key.replace('__plain',''),a=ctx.A[k]; assert.strictEqual(a.length,m.frameCount,k); a.forEach((q,i)=>{ if(k==='char_momo'&&i===6)return assert.strictEqual(q,0,'KO hides the hat'); assert.ok(q[0]>40&&q[0]<110&&q[1]>30&&q[1]<100&&Math.abs(q[2])<=30&&q[3]>.6&&q[3]<1.3,k+i); }); assert.ok(ctx.M[m.key]&&fs.existsSync(path.join(R,ctx.M[m.key]))); }
-// GM gate: never owned, worn or sold for normal players
+// v8.3.205 owner: Everyday is the free default outfit, the old look is a free costume; hat and glasses stay GM only
 const cos=grab('const SKIN_PRICE=','/* v8.3.202 เจ้าของ: ปีก');
 const g=vm.createContext({Math,COSMETICS:[],COS_RETIRED:[],COS_SLOTS:[],ASSET_IMAGES:{card_momo__plain:'x'},GM:{v:false,on(){return this.v;}},Save:{data:{threads:9999},save(){},spendThreads(){return true;},threads:()=>9999}});
 vm.runInContext(cos+';this.Cos=Cos;',g);const C=g.Cos;
-assert.ok(!C.skins().some(k=>k.gm)&&!C.skinOwns('momo_plain')&&!C.setSkin('momo','momo_plain')&&!C.buySkin('momo_plain'));
-g.GM.v=true;assert.ok(C.skins().some(k=>k.gm)&&C.setSkin('momo','momo_plain')&&C.skin('momo').tag==='plain'&&!C.buySkin('momo_plain'));
-g.GM.v=false;assert.strictEqual(C.skin('momo'),null,'GM off = normal outfit again');
+assert.strictEqual(C.skin('momo').tag,'plain','default');assert.strictEqual(C.skin('mint'),null);assert.ok(C.skinOwns('momo_battle')&&!C.buySkin('momo_plain')&&!C.buySkin('momo_battle'));
+assert.ok(C.setSkin('momo','momo_battle'));assert.strictEqual(C.skin('momo'),null,'battle outfit = base art');assert.strictEqual(C.skinSel('momo').id,'momo_battle');C.setSkin('momo',null);assert.strictEqual(C.skin('momo').tag,'plain');
+C.teeNext(0);C.teeNext(1);C.teeNext(1);assert.deepStrictEqual([...C.tee()],[1,2]);const set=C.setNow('momo');assert.strictEqual(set.skin,'momo_plain');assert.deepStrictEqual([...set.tee],[1,2],'saved outfit keeps colours');
+g.ASSET_IMAGES={};assert.strictEqual(C.skin('momo'),null,'no art = base art');
+assert.ok(src.includes("PLAIN_GEAR.filter(g=>GM.opt(g.opt))"),'hat and glasses: GM only');
 // placement: mirrored when the hero turns, hidden without the plain sheet
 const body=src.match(/\n  (plainTick\(\)\{[\s\S]*?\n  )\/\/ /)[1];vm.runInContext('this.T={'+body+'}',ctx);
 const mk=()=>({active:true,width:96,setVisible(v){this.v=v;return this;},setPosition(x,y){this.x=x;this.y=y;return this;},setScale(){return this;},setRotation(r){this.r=r;return this;},setFlipX(f){this.f=f;return this;},setAlpha(){return this;},setDepth(){return this;}});

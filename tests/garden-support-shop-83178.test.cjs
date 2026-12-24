@@ -12,7 +12,7 @@ const clock=/const mt=Math\.ceil\(left\/60000\),hh=[^;]*;/.exec(s)[0],fmt=left=>
 assert.equal(fmt(8*3600e3-500),'8h 0m');assert.equal(fmt(7*3600e3+1),'7h 1m');assert.equal(fmt(59e3),'1m');
 for(let t=1;t<12*3600e3;t+=61111)assert(!/60m/.test(fmt(t)));
 // three heroes stay inside the scene frame
-const [,a,b]=/x=fx\+fw\*(\.\d+)-i\*(\d+),k='char_'\+hc/.exec(s).map(Number);assert(340*a-2*b>=36,'third hero inside the frame');
+const [,a,b]=/x=fx\+fw\*(\.\d+)-i\*(\d+),k=.{0,30}'char_'\+hc/.exec(s).map(Number);assert(340*a-2*b>=36,'third hero inside the frame');
 // Support text: always scaled to the width it is given, one description per hero
 const out=[],cfg=s.slice(s.indexOf('const SUPPORT_BUFF_SEC='),s.indexOf('const SUPPORT_UQ='));
 const G=vm.runInNewContext(cfg+';const SUPPORT_CD=25;(class{'+method('supportDesc')+method('supportLines')+'})',{});

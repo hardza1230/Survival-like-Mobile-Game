@@ -14,7 +14,7 @@ assert.ok(Cos.buy('pet_mochi'));assert.strictEqual(Save.data.threads,200);assert
 assert.ok(!Cos.buy('pet_mochi'));assert.ok(!Cos.buy('pet_turtle'));assert.strictEqual(Cos.equipped('trail'),null);
 assert.strictEqual(Cos.col(Cos.item('pet_mochi')),0xffd6e8);Cos.nextDye('pet_mochi');assert.strictEqual(Cos.col(Cos.item('pet_mochi')),0xffb6d9);for(let i=0;i<4;i++)Cos.nextDye('pet_mochi');assert.strictEqual(Cos.dye('pet_mochi'),0);assert.ok(!Cos.nextDye('pet_turtle'));Cos.toggle('pet_mochi');assert.strictEqual(Cos.equipped('pet'),null);assert.ok(!Cos.toggle('pet_turtle'));
 // สกิน: ยังไม่มีอาร์ต = ขายไม่ได้ · มีอาร์ต = ซื้อ/ใส่/ถอดรายฮีโร่
-assert.strictEqual(ctx.SKINS.filter(k=>!k.gm).length,6);assert.ok(!Cos.buySkin('momo_sakura'),'no art no sale');
+assert.strictEqual(ctx.SKINS.filter(k=>!k.free).length,6);assert.ok(!Cos.buySkin('momo_sakura'),'no art no sale');
 ctx.ASSET_IMAGES={card_momo__sakura:'assets/x.webp'};Save.data.threads=1300;assert.ok(Cos.buySkin('momo_sakura'));assert.strictEqual(Save.data.threads,100);assert.strictEqual(Cos.skin('momo').id,'momo_sakura');assert.strictEqual(Cos.skin('mint'),null);
 assert.ok(!Cos.setSkin('mint','momo_sakura'),'skin belongs to its hero');assert.ok(Cos.setSkin('momo',null));assert.strictEqual(Cos.skin('momo'),null);assert.ok(Cos.setSkin('momo','momo_sakura'));assert.ok(!Cos.buySkin('momo_sakura'));
 for(const m of ['lobbyCosHalo','cosDashFx','lobbyCos','buildWardrobe','wardBar','wardHero','cosAnchor','cosAttach','cosFollow','cosEnsurePrev','wardSkins','wardSkinBar','skinKey','skinLoad','skinSwap','skinFixAnims','cosTap','cosSetup','tickCos'])assert.ok(src.includes('\n  '+m+'('),m);
