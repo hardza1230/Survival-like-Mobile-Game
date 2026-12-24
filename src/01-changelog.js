@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.216',date:'2026-12-24',title:'Sugar Chest Smash',items:['The Sugar Chest now opens with the same smash scene as the Silver and Gold chests']},
   {v:'8.3.215',date:'2026-12-24',title:'Every Mission Goes Mayhem',items:['All 14 side missions now end with their own themed finale','A final horde rushes in near the end of every side mission','Foes killed by a finale give half EXP']},
   {v:'8.3.214',date:'2026-12-24',title:'Mayhem Finale',items:['Side missions now end with a big blast that clears the screen','A horde of 80 rushes in near the end of 5 missions','New finales for Herald, Mouth, Pot, Pantry and Golem']},
   {v:'8.3.213',date:'2026-12-24',title:'Mission Charms',items:['8 side missions now drop pieces: 20 make a mission charm','Use 1 charm per Story stage from the stage page, after clearing C1-5','Charms help with loot, Sugar, golem parts or healing']},

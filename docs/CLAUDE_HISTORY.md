@@ -6450,3 +6450,14 @@ Owner request (24 Dec): every side mission should have its own item. The 8 missi
 - **Save and stats:** `Save.data.charms` {frag, n, pick}; run stats record the charm in `mx.charm`.
 - **Art:** emoji for now; order 124 (16 icons) is written.
 - Tests: `tests/mission-charms-83213.test.cjs`.
+
+# Delivery: v8.3.214 — Mayhem Finale
+
+Owner request (24 Dec): side missions did not feel exciting or powerful enough for the name Mayhem. Owner picked the 5 Chapter 1 missions first and a horde of 80.
+
+- **Opening:** the mission name slams onto the screen with a shake; the usual banner follows 0.85s later.
+- **Last push:** near the end of Hunger Herald, Hunger’s Mouth, Grandma’s Pot, Frozen Pantry and Grandma’s Golem, 80 one-HP foes rush in (2 × 40, half damage, ¼ EXP, 60 / 40 on slow devices). Never in C1-1, never during a boss or mini boss. The Herald cannot empower them.
+- **Finale (`mayhemFinale`, src/24):** 0.6s slow motion, then a themed blast. Normal foes on screen fall in 6 waves, Elites lose 30% HP, mini bosses, bosses and the golem are spared. Herald: gates blow one by one. Mouth: foes are sucked in. Pot: boils over before Grandma’s table. Pantry: freezes, then shatters. Golem: 3 shockwaves. A big KO count closes it.
+- **Other side missions:** a medium blast, radius 320, no Elite damage. Mirror Path keeps its own.
+- **Scope:** side missions in Story only. Mission rewards unchanged; foes killed by the blast still drop their own EXP and items. Only existing art and sounds are used.
+- Tests: `tests/mayhem-finale-83214.test.cjs`.

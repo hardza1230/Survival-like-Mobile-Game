@@ -47,7 +47,7 @@ assert(featOpenLine.includes('dig:5'), 'Mochi Garden (dig) stays unlocked after 
 assert(featNameLine && !featNameLine.includes('patrol:'), 'FEATURE_NAME must not include Mochi Patrol');
 
 // 4. Bazaar chest opening bug fixed: _chestOpen & _gachaBusy always reset cleanly on openGachaReveal, openChest, buildBazaar, and Back key.
-assert(src.includes('this._gachaBusy=true;this._chestOpen=true;'), 'openGachaReveal must set _chestOpen=true to prevent background rebuilds destroying status');
+assert(/this\._gachaBusy=true; this\.setMenuScroll\(0\);[^\n]*this\._chestOpen=true;/.test(src), 'openChest (Sugar Chest too) must set _chestOpen=true to prevent background rebuilds destroying status');
 assert(src.includes("if(!status.active||this.state!=='menu'){ this._gachaBusy=false; this._chestOpen=false; return; }"), 'openGachaReveal early return must reset _gachaBusy and _chestOpen');
 assert(src.includes("buildBazaar(){ this.chestSfxLoad?.(); if(!this._chestOpen)this._gachaBusy=false;"), 'buildBazaar must ensure _gachaBusy is cleared when no chest is open');
 assert(src.includes("if(this._chestOpen){ this._chestOpen=false;"), 'handleBackKey must safely close _chestOpen instead of stranding it');
