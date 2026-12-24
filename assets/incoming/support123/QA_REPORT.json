@@ -1380,5 +1380,279 @@
     "frames": [],
     "distinct": 1,
     "needsReview": false
+  },
+  {
+    "key": "sup104_cutin_cocoa__plain",
+    "rgba8": true,
+    "frames": [],
+    "distinct": 1,
+    "needsReview": false
+  },
+  {
+    "key": "sup104_act_cocoa__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          28,
+          32,
+          159,
+          164
+        ],
+        "box": [
+          32,
+          32,
+          156,
+          164
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 27
+      },
+      {
+        "frame": 1,
+        "reference": [
+          29,
+          23,
+          158,
+          155
+        ],
+        "box": [
+          31,
+          23,
+          156,
+          155
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 23
+      },
+      {
+        "frame": 2,
+        "reference": [
+          28,
+          26,
+          156,
+          167
+        ],
+        "box": [
+          31,
+          26,
+          154,
+          167
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 24
+      },
+      {
+        "frame": 3,
+        "reference": [
+          29,
+          52,
+          158,
+          176
+        ],
+        "box": [
+          30,
+          52,
+          157,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 4,
+        "reference": [
+          32,
+          36,
+          156,
+          176
+        ],
+        "box": [
+          36,
+          36,
+          152,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 5,
+        "reference": [
+          32,
+          36,
+          158,
+          176
+        ],
+        "box": [
+          36,
+          36,
+          154,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 6,
+        "reference": [
+          29,
+          34,
+          159,
+          176
+        ],
+        "box": [
+          34,
+          34,
+          154,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 7,
+        "reference": [
+          28,
+          33,
+          160,
+          176
+        ],
+        "box": [
+          33,
+          33,
+          155,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 8,
+        "reference": [
+          29,
+          35,
+          160,
+          176
+        ],
+        "box": [
+          35,
+          35,
+          154,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 9,
+        "reference": [
+          30,
+          36,
+          159,
+          176
+        ],
+        "box": [
+          37,
+          36,
+          153,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 10,
+        "reference": [
+          25,
+          37,
+          166,
+          176
+        ],
+        "box": [
+          29,
+          37,
+          162,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 11,
+        "reference": [
+          29,
+          38,
+          155,
+          176
+        ],
+        "box": [
+          34,
+          38,
+          150,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      }
+    ],
+    "distinct": 12,
+    "needsReview": false
+  },
+  {
+    "key": "sup100_badge_cocoa__plain",
+    "rgba8": true,
+    "frames": [],
+    "distinct": 1,
+    "needsReview": false
   }
 ]

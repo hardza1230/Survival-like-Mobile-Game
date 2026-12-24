@@ -238,5 +238,53 @@
     "anchor": "center",
     "background": "transparent",
     "sourceKey": "sup100_badge_sesame"
+  },
+  {
+    "key": "sup104_cutin_cocoa__plain",
+    "file": "sup104_cutin_cocoa__plain.png",
+    "bytes": 340004,
+    "sha256": "f7b5e0cdce07f91e28dfc9f68bea178eeb0f01eca10f1ae379c7b742f6c83546",
+    "width": 1024,
+    "height": 384,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "sourceKey": "sup104_cutin_cocoa"
+  },
+  {
+    "key": "sup104_act_cocoa__plain",
+    "file": "sup104_act_cocoa__plain.png",
+    "bytes": 401525,
+    "sha256": "af78a0a4561a073cc9afe60b8c919a8735f43f84a13f9cde8b5eaf4abc747c3f",
+    "width": 1152,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 6,
+    "loop": false,
+    "anchor": "feet",
+    "background": "transparent",
+    "sourceKey": "sup104_act_cocoa"
+  },
+  {
+    "key": "sup100_badge_cocoa__plain",
+    "file": "sup100_badge_cocoa__plain.png",
+    "bytes": 35884,
+    "sha256": "f5c6133d0267fd1c8b6b2c7244061a7c16c1b532c1af3694820a3e5969c25477",
+    "width": 128,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "sourceKey": "sup100_badge_cocoa"
   }
 ]
