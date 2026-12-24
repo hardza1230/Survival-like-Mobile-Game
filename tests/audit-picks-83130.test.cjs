@@ -16,7 +16,7 @@ assert(method('clearWaveObjective').includes('this.missionTele?.(this.waveObject
 // 4 Ultimatum uses the Vault Altar freeze popup for curses
 assert(s.includes('ULT_POPUP=true,')&&method('ultNextPick').includes("o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)")&&method('ultCursePopup').includes("(o.type==='ultimatum'?'Trial':'Vault Altar')+' · Round '"),'ultimatum popup');
 // 5 Deal cards: names 11 px (were 7–8 px)
-assert(s.includes('DEAL_NAME_PX=11,')&&method('missionDealShow').includes("fontSize:(typeof DEAL_NAME_PX==='number'?DEAL_NAME_PX:11)+'px'")&&!method('missionDealShow').includes("fontSize:(cw<56?7:8)+'px'"),'deal names');
+assert(s.includes('DEAL_NAME_PX=13,')&&method('missionDealShow').includes("fontSize:(typeof DEAL_NAME_PX==='number'?DEAL_NAME_PX:13)+'px'")&&!method('missionDealShow').includes("fontSize:(cw<56?7:8)+'px'"),'deal names');
 // 6 Last Light merged: C3-5 lead is Defend Nectar, never dealt, roamed or used as a side mission; Atlas points refunded
 assert(s.includes("objectives:['hunt','defendNectar','capture'],lead:'defendNectar',")&&!/lead:'lastLight'/.test(s),'C3-5 lead');
 assert(!/lastLight:14/.test(s)&&s.includes("MISSION_CUT=['lastLight','creepingRoots','breakRoots']")&&!s.includes("{mission:'lastLight'"),'not in home/roam/side lists');

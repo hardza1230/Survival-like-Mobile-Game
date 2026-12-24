@@ -139,7 +139,7 @@ function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let 
 /* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% */
 const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45],get:[8,14,20]},full:{need:[25,60,100],get:[10,18,28]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
 /* v8.3.107 เจ้าของ: Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) */
-const GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},ULT_POPUP=true,DEAL_NAME_PX=11,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
+const GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.08},ULT_POPUP=true,DEAL_NAME_PX=13,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
 /* v8.3.132 เจ้าของ 9 ธ.ค. (แผน docs/SIDE_MISSION_REWORK_PLAN.md §2): Hunger Rift = Rift Gate เฟสแรก
    เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 60 เศษสีเดียว (เดิม 100 · v8.3.176) = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค

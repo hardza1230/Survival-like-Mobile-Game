@@ -10,6 +10,8 @@ Owner: make Lure the Crown Root an environment event like the sucking hole (Seed
 - **Grandma’s Pot is timed:** round 1 always lasts 30 s (`GP_SEC`), kills raise the pot level (`GP_LV`: C1 10/25/45 → 8/14/20 Flavor, full 25/60/100 → 10/18/28), then Serve or cook on 20 s (`GP_COOK`: C1 25 kills +12, full 60 kills +14, × Salty 1.3 / Spicy 1.5, too few = −30%). Max 2 rounds in C1, 3 later.
 - **Bugs:** a level-up on the same frame could skip the Serve / Salty / Spicy popup; a Seed Rift could stay on screen when the miniboss arrived.
 - Four unused Crown Root sheets (~0.3 MB) no longer ship; the event loads 3 small sheets in Chapter 2+.
+- **Pre-stage cards, 3 per row** (`missionDealLayout`, owner 24 Dec): 104×128 px on a 360 px phone (was 49×69, six in one row), names 13 px (`DEAL_NAME_PX`) and shrunk to fit by `dealNameFit` (min 9). Short screens scale the whole set. Order, timing, sounds and rewards unchanged. Test: `tests/deal-grid-83200.test.cjs`.
+- The Grandma’s Pot loading tip described the old ring; it now matches the pot that follows you.
 - Checked in a real browser run: C1-3, C2-3, C2-5, C3-1, no errors. Tests: `tests/crown-root-8281.test.cjs`, `tests/pot-popup-83187.test.cjs`.
 
 # Previous delivery: v8.3.199 — Smoother fights and a Frozen Pantry fix
