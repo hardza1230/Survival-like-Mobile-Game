@@ -1,6 +1,17 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.213 — Mission Charms
+# Latest delivery: v8.3.214 — Mayhem Finale
+
+Owner request (24 Dec): side missions did not feel exciting or powerful enough for the name Mayhem. Owner picked the 5 Chapter 1 missions first and a horde of 80.
+
+- **Opening:** the mission name slams onto the screen with a shake; the usual banner follows 0.85s later.
+- **Last push:** near the end of Hunger Herald, Hunger’s Mouth, Grandma’s Pot, Frozen Pantry and Grandma’s Golem, 80 one-HP foes rush in (2 × 40, half damage, ¼ EXP, 60 / 40 on slow devices). Never in C1-1, never during a boss or mini boss. The Herald cannot empower them.
+- **Finale (`mayhemFinale`, src/24):** 0.6s slow motion, then a themed blast. Normal foes on screen fall in 6 waves, Elites lose 30% HP, mini bosses, bosses and the golem are spared. Herald: gates blow one by one. Mouth: foes are sucked in. Pot: boils over before Grandma’s table. Pantry: freezes, then shatters. Golem: 3 shockwaves. A big KO count closes it.
+- **Other side missions:** a medium blast, radius 320, no Elite damage. Mirror Path keeps its own.
+- **Scope:** side missions in Story only. Mission rewards unchanged; foes killed by the blast still drop their own EXP and items. Only existing art and sounds are used.
+- Tests: `tests/mayhem-finale-83214.test.cjs`.
+
+# Previous delivery: v8.3.213 — Mission Charms
 
 Owner request (24 Dec): every side mission should have its own item. The 8 missions without one now drop pieces that make a charm; the other 5 already had theirs.
 
@@ -10,13 +21,3 @@ Owner request (24 Dec): every side mission should have its own item. The 8 missi
 - **Save and stats:** `Save.data.charms` {frag, n, pick}; run stats record the charm in `mx.charm`.
 - **Art:** emoji for now; order 124 (16 icons) is written.
 - Tests: `tests/mission-charms-83213.test.cjs`.
-
-# Previous delivery: v8.3.212 — Boss Percent Damage Fix
-
-Follow-up to v8.3.211 (owner, 24 Dec: fix damage more). The owner's Cocoa Titan run at C2-5 showed boss hits of about 12,000 each (6% of 194,364 HP) from an attack set to at most 3.75–7.5%.
-
-- **Cause:** hits meant to take a fixed % of a boss's max HP went through `damage()` and were multiplied again by weapon attack, relics and gear mods.
-- **Fix (`pctHit`):** on bosses and minibosses the % is now exact. Colossus Fist (1.5/3/4.5/7.5%) and its ground crack (half), counter objects kicked into a boss (`bossPctHit`), and four field hazards (0.8–1.5% boss, 3–5% miniboss).
-- **Sweet Infusion (`SWEET_HEAL`, owner approved):** heals 0.2% of max HP per 0.3 s of hits instead of 0.5%, and the 0.5 HP minimum is gone. With two Deep Flavor cards that is 1.1% per second, was 2.8%. In the C3-1 run healing gave back 1,227 of 1,545 damage taken.
-- **Unchanged:** % values, normal monsters and elites, and the slam's own damage. The boss shield still reduces these hits.
-- Tests: `tests/titan-pct-slam.test.cjs`.
