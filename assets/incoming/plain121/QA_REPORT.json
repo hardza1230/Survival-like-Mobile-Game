@@ -1,0 +1,2445 @@
+[
+  {
+    "key": "card_momo__plain",
+    "unique": 1,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          99,
+          40,
+          536,
+          1005
+        ],
+        "feet": 1005,
+        "cx": 317.5,
+        "cy": 522.5,
+        "edge": 18
+      }
+    ],
+    "rgba8": true
+  },
+  {
+    "key": "char_momo_idle__plain",
+    "unique": 8,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          19,
+          18,
+          106,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 68.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            12,
+            18,
+            114,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 68.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          19,
+          16,
+          106,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 67.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            16,
+            115,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 67.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          20,
+          18,
+          107,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 68.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            18,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 68.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          20,
+          19,
+          106,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 69,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            19,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 69,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          18,
+          18,
+          109,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 68.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            18,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 68.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          17,
+          16,
+          109,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 67.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            16,
+            119,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 67.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          16,
+          17,
+          109,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 68,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            17,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 68,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          17,
+          17,
+          109,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 68,
+        "edge": 8,
+        "reference": {
+          "box": [
+            13,
+            17,
+            114,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 68,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ],
+    "rgba8": true
+  },
+  {
+    "key": "char_momo_run__plain",
+    "unique": 12,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          12,
+          11,
+          113,
+          118
+        ],
+        "feet": 118,
+        "cx": 62.5,
+        "cy": 64.5,
+        "edge": 9,
+        "reference": {
+          "box": [
+            13,
+            11,
+            113,
+            118
+          ],
+          "feet": 118,
+          "cx": 63,
+          "cy": 64.5,
+          "edge": 9
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          13,
+          15,
+          113,
+          118
+        ],
+        "feet": 118,
+        "cx": 63,
+        "cy": 66.5,
+        "edge": 9,
+        "reference": {
+          "box": [
+            9,
+            15,
+            117,
+            118
+          ],
+          "feet": 118,
+          "cx": 63,
+          "cy": 66.5,
+          "edge": 9
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          10,
+          12,
+          116,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 65.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            12,
+            116,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 65.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          9,
+          10,
+          118,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 64.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            10,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 64,
+          "cy": 64.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          9,
+          13,
+          118,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 66,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            13,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          8,
+          12,
+          117,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 65.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            12,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 65.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          9,
+          13,
+          118,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 66,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            13,
+            119,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          9,
+          13,
+          117,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 66,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            13,
+            116,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 8,
+        "box": [
+          9,
+          14,
+          117,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 66.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            12,
+            14,
+            115,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 9,
+        "box": [
+          9,
+          16,
+          117,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 67.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            16,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 67.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 10,
+        "box": [
+          7,
+          13,
+          119,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 66,
+        "edge": 7,
+        "reference": {
+          "box": [
+            9,
+            13,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 11,
+        "box": [
+          9,
+          13,
+          117,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 66,
+        "edge": 8,
+        "reference": {
+          "box": [
+            12,
+            13,
+            115,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 66,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ],
+    "rgba8": true
+  },
+  {
+    "key": "cos_hat_beret",
+    "unique": 1,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          22,
+          80,
+          489,
+          431
+        ],
+        "feet": 431,
+        "cx": 255.5,
+        "cy": 255.5,
+        "edge": 22
+      }
+    ],
+    "rgba8": true
+  },
+  {
+    "key": "cos_glasses_round",
+    "unique": 1,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          57,
+          16,
+          454,
+          239
+        ],
+        "feet": 239,
+        "cx": 255.5,
+        "cy": 127.5,
+        "edge": 16
+      }
+    ],
+    "rgba8": true
+  },
+  {
+    "key": "roster_momo__plain",
+    "unique": 1,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          99,
+          40,
+          536,
+          459
+        ],
+        "feet": 459,
+        "cx": 317.5,
+        "cy": 249.5,
+        "edge": 0
+      }
+    ]
+  },
+  {
+    "key": "skin_icon_momo_plain",
+    "unique": 1,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          1,
+          19,
+          209,
+          255
+        ],
+        "feet": 255,
+        "cx": 105,
+        "cy": 137,
+        "edge": 0
+      }
+    ]
+  },
+  {
+    "key": "char_momo__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          18,
+          9,
+          109,
+          122
+        ],
+        "feet": 122,
+        "cx": 63.5,
+        "cy": 65.5,
+        "edge": 5,
+        "reference": {
+          "box": [
+            19,
+            9,
+            108,
+            122
+          ],
+          "feet": 122,
+          "cx": 63.5,
+          "cy": 65.5,
+          "edge": 5
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          17,
+          8,
+          109,
+          123
+        ],
+        "feet": 123,
+        "cx": 63,
+        "cy": 65.5,
+        "edge": 4,
+        "reference": {
+          "box": [
+            21,
+            8,
+            105,
+            123
+          ],
+          "feet": 123,
+          "cx": 63,
+          "cy": 65.5,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          8,
+          8,
+          117,
+          123
+        ],
+        "feet": 123,
+        "cx": 62.5,
+        "cy": 65.5,
+        "edge": 4,
+        "reference": {
+          "box": [
+            5,
+            8,
+            121,
+            123
+          ],
+          "feet": 123,
+          "cx": 63,
+          "cy": 65.5,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          4,
+          9,
+          121,
+          123
+        ],
+        "feet": 123,
+        "cx": 62.5,
+        "cy": 66,
+        "edge": 4,
+        "reference": {
+          "box": [
+            7,
+            9,
+            119,
+            123
+          ],
+          "feet": 123,
+          "cx": 63,
+          "cy": 66,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          14,
+          8,
+          111,
+          123
+        ],
+        "feet": 123,
+        "cx": 62.5,
+        "cy": 65.5,
+        "edge": 4,
+        "reference": {
+          "box": [
+            19,
+            8,
+            107,
+            123
+          ],
+          "feet": 123,
+          "cx": 63,
+          "cy": 65.5,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          8,
+          8,
+          118,
+          123
+        ],
+        "feet": 123,
+        "cx": 63,
+        "cy": 65.5,
+        "edge": 4,
+        "reference": {
+          "box": [
+            13,
+            8,
+            114,
+            123
+          ],
+          "feet": 123,
+          "cx": 63.5,
+          "cy": 65.5,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          3,
+          9,
+          122,
+          123
+        ],
+        "feet": 123,
+        "cx": 62.5,
+        "cy": 66,
+        "edge": 3,
+        "reference": {
+          "box": [
+            5,
+            9,
+            121,
+            123
+          ],
+          "feet": 123,
+          "cx": 63,
+          "cy": 66,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          10,
+          8,
+          113,
+          123
+        ],
+        "feet": 123,
+        "cx": 61.5,
+        "cy": 65.5,
+        "edge": 4,
+        "reference": {
+          "box": [
+            18,
+            8,
+            106,
+            123
+          ],
+          "feet": 123,
+          "cx": 62,
+          "cy": 65.5,
+          "edge": 4
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_victory__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          17,
+          13,
+          109,
+          117
+        ],
+        "feet": 117,
+        "cx": 63,
+        "cy": 65,
+        "edge": 10,
+        "reference": {
+          "box": [
+            17,
+            13,
+            110,
+            117
+          ],
+          "feet": 117,
+          "cx": 63.5,
+          "cy": 65,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          16,
+          13,
+          111,
+          117
+        ],
+        "feet": 117,
+        "cx": 63.5,
+        "cy": 65,
+        "edge": 10,
+        "reference": {
+          "box": [
+            15,
+            13,
+            113,
+            117
+          ],
+          "feet": 117,
+          "cx": 64,
+          "cy": 65,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          17,
+          12,
+          110,
+          116
+        ],
+        "feet": 116,
+        "cx": 63.5,
+        "cy": 64,
+        "edge": 11,
+        "reference": {
+          "box": [
+            17,
+            12,
+            110,
+            116
+          ],
+          "feet": 116,
+          "cx": 63.5,
+          "cy": 64,
+          "edge": 11
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          15,
+          12,
+          113,
+          116
+        ],
+        "feet": 116,
+        "cx": 64,
+        "cy": 64,
+        "edge": 11,
+        "reference": {
+          "box": [
+            11,
+            12,
+            117,
+            116
+          ],
+          "feet": 116,
+          "cx": 64,
+          "cy": 64,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          17,
+          14,
+          110,
+          117
+        ],
+        "feet": 117,
+        "cx": 63.5,
+        "cy": 65.5,
+        "edge": 10,
+        "reference": {
+          "box": [
+            16,
+            14,
+            111,
+            117
+          ],
+          "feet": 117,
+          "cx": 63.5,
+          "cy": 65.5,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          16,
+          12,
+          111,
+          117
+        ],
+        "feet": 117,
+        "cx": 63.5,
+        "cy": 64.5,
+        "edge": 10,
+        "reference": {
+          "box": [
+            16,
+            12,
+            111,
+            117
+          ],
+          "feet": 117,
+          "cx": 63.5,
+          "cy": 64.5,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          16,
+          13,
+          111,
+          117
+        ],
+        "feet": 117,
+        "cx": 63.5,
+        "cy": 65,
+        "edge": 10,
+        "reference": {
+          "box": [
+            16,
+            13,
+            111,
+            117
+          ],
+          "feet": 117,
+          "cx": 63.5,
+          "cy": 65,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          16,
+          12,
+          110,
+          117
+        ],
+        "feet": 117,
+        "cx": 63,
+        "cy": 64.5,
+        "edge": 10,
+        "reference": {
+          "box": [
+            16,
+            12,
+            111,
+            117
+          ],
+          "feet": 117,
+          "cx": 63.5,
+          "cy": 64.5,
+          "edge": 10
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_attack__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          25,
+          35,
+          101,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 77,
+        "edge": 8,
+        "reference": {
+          "box": [
+            26,
+            35,
+            101,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 77,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          24,
+          35,
+          102,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 77,
+        "edge": 8,
+        "reference": {
+          "box": [
+            20,
+            35,
+            107,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 77,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          24,
+          35,
+          102,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 77,
+        "edge": 8,
+        "reference": {
+          "box": [
+            15,
+            35,
+            111,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 77,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          24,
+          35,
+          101,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 77,
+        "edge": 8,
+        "reference": {
+          "box": [
+            15,
+            35,
+            110,
+            119
+          ],
+          "feet": 119,
+          "cx": 62.5,
+          "cy": 77,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          24,
+          37,
+          103,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 78,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            37,
+            119,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 78,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          25,
+          38,
+          100,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 78.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            38,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 78.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          27,
+          39,
+          99,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 79,
+        "edge": 8,
+        "reference": {
+          "box": [
+            24,
+            39,
+            102,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 79,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          27,
+          39,
+          99,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 79,
+        "edge": 8,
+        "reference": {
+          "box": [
+            26,
+            39,
+            101,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 79,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_dash__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          23,
+          51,
+          103,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 85,
+        "edge": 8,
+        "reference": {
+          "box": [
+            19,
+            51,
+            107,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 85,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          22,
+          45,
+          104,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 82,
+        "edge": 8,
+        "reference": {
+          "box": [
+            16,
+            45,
+            110,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 82,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          19,
+          44,
+          107,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 81.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            20,
+            44,
+            107,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 81.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          15,
+          47,
+          112,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 83,
+        "edge": 8,
+        "reference": {
+          "box": [
+            15,
+            47,
+            112,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 83,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          11,
+          51,
+          118,
+          119
+        ],
+        "feet": 119,
+        "cx": 64.5,
+        "cy": 85,
+        "edge": 8,
+        "reference": {
+          "box": [
+            12,
+            51,
+            117,
+            119
+          ],
+          "feet": 119,
+          "cx": 64.5,
+          "cy": 85,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          20,
+          38,
+          107,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 78.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            38,
+            119,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 78.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          20,
+          48,
+          105,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 83.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            20,
+            48,
+            106,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 83.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          21,
+          33,
+          106,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 76,
+        "edge": 8,
+        "reference": {
+          "box": [
+            22,
+            33,
+            105,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 76,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_hurt__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          12,
+          17,
+          113,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 68,
+        "edge": 8,
+        "reference": {
+          "box": [
+            10,
+            17,
+            116,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 68,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          13,
+          19,
+          114,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 69,
+        "edge": 8,
+        "reference": {
+          "box": [
+            13,
+            19,
+            114,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 69,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          13,
+          19,
+          112,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 69,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            19,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 69,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          9,
+          19,
+          116,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 69,
+        "edge": 8,
+        "reference": {
+          "box": [
+            8,
+            19,
+            118,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 69,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          14,
+          29,
+          113,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 74,
+        "edge": 8,
+        "reference": {
+          "box": [
+            12,
+            29,
+            115,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 74,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          15,
+          20,
+          112,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 69.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            14,
+            20,
+            113,
+            119
+          ],
+          "feet": 119,
+          "cx": 63.5,
+          "cy": 69.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          11,
+          21,
+          115,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 70,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            21,
+            115,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 70,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          11,
+          18,
+          115,
+          119
+        ],
+        "feet": 119,
+        "cx": 63,
+        "cy": 68.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            13,
+            18,
+            113,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 68.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_sniper_run_motion823__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          14,
+          19,
+          111,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 69,
+        "edge": 8,
+        "reference": {
+          "box": [
+            15,
+            19,
+            111,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 69,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          11,
+          22,
+          112,
+          119
+        ],
+        "feet": 119,
+        "cx": 61.5,
+        "cy": 70.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            22,
+            112,
+            119
+          ],
+          "feet": 119,
+          "cx": 61.5,
+          "cy": 70.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          10,
+          21,
+          114,
+          119
+        ],
+        "feet": 119,
+        "cx": 62,
+        "cy": 70,
+        "edge": 8,
+        "reference": {
+          "box": [
+            13,
+            21,
+            111,
+            119
+          ],
+          "feet": 119,
+          "cx": 62,
+          "cy": 70,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          9,
+          20,
+          114,
+          119
+        ],
+        "feet": 119,
+        "cx": 61.5,
+        "cy": 69.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            20,
+            112,
+            119
+          ],
+          "feet": 119,
+          "cx": 61.5,
+          "cy": 69.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          7,
+          20,
+          115,
+          120
+        ],
+        "feet": 120,
+        "cx": 61,
+        "cy": 70,
+        "edge": 7,
+        "reference": {
+          "box": [
+            11,
+            20,
+            111,
+            120
+          ],
+          "feet": 120,
+          "cx": 61,
+          "cy": 70,
+          "edge": 7
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          9,
+          21,
+          114,
+          119
+        ],
+        "feet": 119,
+        "cx": 61.5,
+        "cy": 70,
+        "edge": 8,
+        "reference": {
+          "box": [
+            11,
+            21,
+            113,
+            119
+          ],
+          "feet": 119,
+          "cx": 62,
+          "cy": 70,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          7,
+          22,
+          112,
+          119
+        ],
+        "feet": 119,
+        "cx": 59.5,
+        "cy": 70.5,
+        "edge": 7,
+        "reference": {
+          "box": [
+            9,
+            22,
+            111,
+            119
+          ],
+          "feet": 119,
+          "cx": 60,
+          "cy": 70.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          8,
+          20,
+          115,
+          120
+        ],
+        "feet": 120,
+        "cx": 61.5,
+        "cy": 70,
+        "edge": 7,
+        "reference": {
+          "box": [
+            10,
+            20,
+            113,
+            120
+          ],
+          "feet": 120,
+          "cx": 61.5,
+          "cy": 70,
+          "edge": 7
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "char_momo_sniper_charge_motion823__plain",
+    "unique": 8,
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "box": [
+          26,
+          36,
+          102,
+          119
+        ],
+        "feet": 119,
+        "cx": 64,
+        "cy": 77.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            25,
+            36,
+            103,
+            119
+          ],
+          "feet": 119,
+          "cx": 64,
+          "cy": 77.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 1,
+        "box": [
+          21,
+          35,
+          106,
+          119
+        ],
+        "feet": 119,
+        "cx": 63.5,
+        "cy": 77,
+        "edge": 8,
+        "reference": {
+          "box": [
+            20,
+            35,
+            108,
+            119
+          ],
+          "feet": 119,
+          "cx": 64,
+          "cy": 77,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 2,
+        "box": [
+          18,
+          36,
+          107,
+          119
+        ],
+        "feet": 119,
+        "cx": 62.5,
+        "cy": 77.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            16,
+            36,
+            110,
+            119
+          ],
+          "feet": 119,
+          "cx": 63,
+          "cy": 77.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 3,
+        "box": [
+          16,
+          36,
+          104,
+          119
+        ],
+        "feet": 119,
+        "cx": 60,
+        "cy": 77.5,
+        "edge": 8,
+        "reference": {
+          "box": [
+            15,
+            36,
+            106,
+            119
+          ],
+          "feet": 119,
+          "cx": 60.5,
+          "cy": 77.5,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 4,
+        "box": [
+          18,
+          37,
+          105,
+          119
+        ],
+        "feet": 119,
+        "cx": 61.5,
+        "cy": 78,
+        "edge": 8,
+        "reference": {
+          "box": [
+            18,
+            37,
+            106,
+            119
+          ],
+          "feet": 119,
+          "cx": 62,
+          "cy": 78,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      },
+      {
+        "frame": 5,
+        "box": [
+          22,
+          37,
+          108,
+          119
+        ],
+        "feet": 119,
+        "cx": 65,
+        "cy": 78,
+        "edge": 8,
+        "reference": {
+          "box": [
+            20,
+            37,
+            110,
+            119
+          ],
+          "feet": 119,
+          "cx": 65,
+          "cy": 78,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 6,
+        "box": [
+          24,
+          37,
+          108,
+          119
+        ],
+        "feet": 119,
+        "cx": 66,
+        "cy": 78,
+        "edge": 8,
+        "reference": {
+          "box": [
+            22,
+            37,
+            110,
+            119
+          ],
+          "feet": 119,
+          "cx": 66,
+          "cy": 78,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 7,
+        "box": [
+          24,
+          37,
+          105,
+          119
+        ],
+        "feet": 119,
+        "cx": 64.5,
+        "cy": 78,
+        "edge": 8,
+        "reference": {
+          "box": [
+            24,
+            37,
+            106,
+            119
+          ],
+          "feet": 119,
+          "cx": 65,
+          "cy": 78,
+          "edge": 8
+        },
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ]
+      }
+    ]
+  }
+]
