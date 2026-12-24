@@ -1,4 +1,4 @@
-You are the art production AI for the mobile game Mochi Mayhem. Produce art order 121: a plain "normal outfit" for the hero Strawberry (key: momo). 12 files in total. This is an outfit swap on existing art, not a new character.
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 121: a plain "normal outfit" for the hero Strawberry (key: momo). 12 files in total. Same character, new plain outfit. The full-body picture gets a NEW calm standing pose; the sprite sheets keep the reference poses.
 
 WHY
 Players dress the hero with wings and pets. The current outfit is so busy that the wings are hidden. This outfit is the clean base: cute and complete on its own, but with a narrow silhouette and a clear back and shoulders.
@@ -9,18 +9,24 @@ THE OUTFIT (identical in every file)
 - Top: plain cream crew-neck T-shirt, short sleeves, one thin red line on each sleeve hem. Covers the waist.
 - Bottom: plain loose strawberry-red shorts ending just above the knee.
 - Feet: white and red sneakers, short white socks.
-- Hands: the same big boxing gloves, same size and same position as the reference, but plain red with a cream cuff. No straps, no emblems.
+- Hands: small fitted fighting gloves, plain red with a cream cuff, the same in every file. Not the oversized boxing gloves of the reference card.
+- Hand-held slingshot: only in the attack and sniper sheets, exactly where the reference frame shows it.
 - Remove: jacket, belts, ruffles, leg straps, cloth tails, jewelry, light trails, floating strawberries, sparkles.
 - Colors: cream #FFF3E0, strawberry red #D93A4A, the original hair pink. Dark warm outline, soft 2-3 step shading, big flat color areas.
 
-NEVER
-No text, numbers, logo or print on the shirt. No wings, pets or accessories. No change to face, eye color, hair color, body proportions or pose. No revealing clothes; the character is a child-like chibi and stays fully and modestly dressed. No background, checkerboard, white halo or frame.
+STANDING POSE (files 1, 2 and 3)
+- Slight three-quarter view facing right, upright body, feet about shoulder width apart, arms relaxed close to the body, loose fists at waist height, confident smile.
+- Elbows and legs are not spread, nothing in front of the shoulders. Empty space on both sides of the upper body, because large wings appear behind it.
+- File 1 layout on the 768x1024 canvas: top of hair near y=40, soles near y=1005, body center near x=384, total width including hair 480 px or less.
 
-OUTPUT: PNG 32-bit RGBA, real transparent background, exact sizes, exact lowercase file names. Use the reference file as the pose guide for every file.
+NEVER
+No text, numbers, logo or print on the shirt. No wings, pets or accessories. No change to face, eye color, hair color or body proportions. No raised arms, spread elbows or wide stance in files 1 to 3. No revealing clothes; the character is a child-like chibi and stays fully and modestly dressed. No background, checkerboard, white halo or frame.
+
+OUTPUT: PNG 32-bit RGBA, real transparent background, exact sizes, exact lowercase file names. Files 1 to 3: use the reference for face and style only and draw the standing pose above. Files 4 to 12: use the reference as the pose guide, frame by frame.
 
 A. Large images
-1. card_momo__plain.png - 768x1024 - full body, same pose, head and feet in the same place. Reference: assets/character_cards/card_momo.webp
-2. roster_momo__plain.png - 768x460 - half body, same framing, face centered. Reference: assets/art/hero_roster/momo.webp
+1. card_momo__plain.png - 768x1024 - full body, new standing pose. Face and style reference: assets/character_cards/card_momo.webp
+2. roster_momo__plain.png - 768x460 - half body in the new standing pose, same face size as the reference, face centered. Reference: assets/art/hero_roster/momo.webp
 3. skin_icon_momo_plain.png - 256x256 - chest-up portrait, no frame
 
 B. Sprite sheets - every frame 128x128, left to right then top to bottom, no gaps
@@ -36,12 +42,13 @@ B. Sprite sheets - every frame 128x128, left to right then top to bottom, no gap
 
 SHEET RULES
 - Frame N shows the same pose as frame N of the reference. Never use fewer frames.
-- Feet line within 6 px and body center within 10 px of the reference frame. Gloves and weapon stay in the same place, because the game fires effects from there.
-- Remove attack effects painted into the reference; the game draws its own.
+- Feet line within 6 px and body center within 10 px of the reference frame. Hands and slingshot stay in the same place, because the game fires effects from there.
+- Keep the character size of each reference sheet. The attack, dash and sniper sheets are drawn smaller on purpose; do not enlarge them.
+- Remove projectiles, flashes, speed lines and dust; the game draws its own. Keep the dizzy stars and the small ghost in the hurt and knocked-out frames.
 - Same outfit and hair in every frame, no flicker or redrawn details. Hair must not touch the frame edge.
 - The hero is only about 40 px tall on the phone: large flat shapes, clear outline, no fine pattern.
 
 DELIVERY
-- Round 1: files 1 and 6 only, then stop and wait for approval. Round 2: the other 10 files.
-- If you can write files, put them in assets/incoming/plain121/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background, sourceKey), PROMPTS.json and QA_REPORT.json (feet, center and edge check per frame). If you can open the repository, read docs/art_orders/00_STYLE_GUIDE.md and docs/art_orders/121_PLAIN_OUTFIT_STRAWBERRY.md first. If you cannot open it, ask for the reference images before you start.
+- Round 1: files 1, 5 and 6 only, then stop and wait for approval. Round 2: the other 9 files.
+- If you can write files, put them in assets/incoming/plain121/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background, sourceKey; for file 1 also face [x, y, face width] and feetY), PROMPTS.json and QA_REPORT.json (feet, center and edge check per frame). If you can open the repository, read docs/art_orders/00_STYLE_GUIDE.md and docs/art_orders/121_PLAIN_OUTFIT_STRAWBERRY.md first. If you cannot open it, ask for the reference images before you start.
 - Do not change game code and do not add extra images.
