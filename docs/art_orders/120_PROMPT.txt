@@ -1,0 +1,50 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 120: exactly 25 separate still icons (not a sheet, not a contact sheet).
+
+STYLE (apply to every image)
+Hand-painted mobile game icon in the style of Mochi Mayhem: a cute candy-and-fruit fantasy world. Dark warm outline, soft 2-3 step shading, glossy candy highlights, gold trims, rich but clean colors. One single idea per image, strong readable silhouette, centered, object fills about 85% of the canvas with at least 8 px clear margin. Slight 3/4 view. True transparent background (RGBA alpha).
+
+NEVER
+No text, letters, numbers, logo or watermark. No frame, no round button, no card, no background, no checkerboard, no white halo or glow plate around the object. No playable hero or character face. No skulls, bones, blood, horns, real guns or realistic steel weapons, no crown. No flat vector look, no photo.
+
+OUTPUT
+- 25 separate files, PNG 32-bit RGBA with real alpha, exactly 256x256 px, lowercase file names exactly as listed.
+- Generate each icon on its own at a larger square size (1024x1024 is fine), remove the background cleanly, then downscale to 256x256.
+- Every icon must still be readable when scaled down to 40 px on a dark purple background (#2A1A3A).
+- If you can write files, put them in assets/incoming/icons120/ with MANIFEST.json, PROMPTS.json and QA_REPORT.json. If you can also open the repository, read docs/art_orders/00_STYLE_GUIDE.md and docs/art_orders/120_UNIQUE_ICONS.md first and match the reference files listed there. If you cannot write files, give me the images one by one with the file name under each.
+- Do not change game code and do not add extra images.
+
+GROUP A - Unique skill button icons (shown about 52 px on a round button; bold, simple shapes, the action must be obvious)
+1. ic_uq_berry_rebound.png - one glossy strawberry bouncing, two short curved rebound arcs with small impact sparkles, pink
+2. ic_uq_mint_gale.png - a swirling gust of icy wind wrapped around two mint leaves, pale blue and mint
+3. ic_uq_bear_slam.png - a chocolate bear paw slamming down, round purple shockwave ring and cocoa crumbs
+4. ic_uq_rocket_gauntlet.png - a chocolate boxing gauntlet flying diagonally to the upper right with an orange caramel flame trail
+5. ic_uq_colossus_fist.png - a giant chunky chocolate fist punching straight down, cracked biscuit ground under it, caramel brown
+6. ic_uq_phantom_rush.png - a chocolate boxing glove dashing to the right with two fading lilac after-images behind it
+7. ic_uq_citrus_command.png - a bright yuzu fruit with a small green leaf pennant planted on top, a round yellow target ring below
+8. ic_uq_meteor_peel.png - a big pomelo falling like a meteor, curling peel strips forming its golden trail
+9. ic_uq_piercing_shot.png - three lime-green light arrows spread in a narrow fan toward the upper right, the middle one biggest, lime slice arrowheads
+10. ic_uq_flavor_storm.png - a swirling vortex of pink fruit juice around one glowing pastel flavor orb
+
+GROUP B - Legendary "Unique" equipment (shown about 35-90 px in the bag; richer detail, gold trims, special glow, pairs are shown as a pair)
+11. gear_uq_glass_pin.png - Glass Rolling Pin: a rolling pin made of clear sugar glass with thin glowing hairline cracks, gold handles, placed diagonally
+12. gear_uq_twin_whisk.png - Twin Whisk: two slim golden whisks crossed in an X, small speed swirls of cream
+13. gear_uq_spice_mitts.png - Ember Spice Mitts: a pair of quilted oven mitts with a chili pattern and glowing ember cuffs
+14. gear_uq_giant_gloves.png - Bossbreaker Gloves: a pair of huge heavy baked-bread boxing gloves with golden waffle plates on the knuckles
+15. gear_uq_candy_shell.png - Candy Shell Plate: a chest plate made of thick glossy hard-candy shell, translucent aqua and pink, gold trim
+16. gear_uq_rage_apron.png - Rage Apron: a dark cherry-red chef apron with scorched edges, steam rising, an angry flame-shaped pocket
+17. gear_uq_rush_boots.png - Sugar Rush Boots: a pair of sneakers with candy-swirl stripes and fizzy sugar trails at the heels
+18. gear_uq_frost_treads.png - Frostbite Treads: a pair of chunky ice-cream boots with sugar-ice crystal soles and frosty mist
+19. gear_uq_echo_locket.png - Echo Locket: an open round golden locket on a chain, concentric glowing sound rings coming from inside
+20. gear_uq_dash_heart.png - Whirlwind Heart: a sky-blue jelly heart pendant on a ribbon, a tiny whirlwind swirling inside it
+21. gear_uq_hunger_ring.png - Ring of Endless Hunger: a dark purple glazed donut ring, its setting shaped like a small round hollow mouth breathing soft purple mist, cute not scary
+22. gear_uq_lucky_charm.png - Four-Leaf Gummy: a gold ring topped with a translucent green four-leaf clover gummy, sugar sparkles
+
+GROUP C - Delve shrine blessing cards (shown about 60-78 px; soft teal #7FE3D0 magic glow drawn close to the object)
+23. dv_shrine_overdrive.png - Support Overdrive: two small mochi hands doing a high five, a golden clock ring spinning around them
+24. dv_shrine_chain.png - Chain Detonation: three round candies popping one after another in a chain, linked by bright sparks
+25. dv_shrine_reach.png - Hyper Reach: a candy target ring with one long arrow shooting through it, speed lines
+
+WORK ORDER
+1. First make only number 1 (strawberry), number 11 (glass rolling pin) and number 23 (high five). Show me these three and wait for my approval of the style.
+2. Then finish groups A, B and C in order, keeping the same outline weight, light from the upper left and level of detail inside each group.
+3. Before delivery check all 25: size, real alpha, clean edges, no text, correct file names, readable at 40 px. Redo any that fail and tell me honestly about anything missing.
