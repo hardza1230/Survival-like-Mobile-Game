@@ -1,0 +1,159 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 122: plain "Everyday" outfits for five heroes: Mint, Cocoa, Taro, Yuzu and Sesame. 64 files in total. Same characters, new simple outfits. Strawberry already has this outfit and is the style target: assets/art/skins121/momo/card_momo__plain.webp
+
+WHY
+Players dress the heroes with wings and pets. The current outfits are so busy that the wings are hidden. These outfits are the clean base: cute on their own, but with a narrow silhouette and a clear back and shoulders.
+
+SHARED BY ALL FIVE
+- Face, eye color, hair color, skin and chibi proportions: exactly as in each reference.
+- Hair tidy and slimmer, at most about 75% of the reference width. Hair clip on the side only. The crown of the head is smooth, with no loose strand or loop sticking up, because hats will be placed there.
+- White #FFFFFF top with light blue-grey shading only. Denim blue #4A86C5 bottom. The cut is different for each hero.
+- The game recolors the top and the bottom by code. Use denim blue only on the bottom, keep a dark outline between top and bottom in every frame, and add no colored light on the cloth.
+- Remove coats, armor, capes, long ribbons, cloth tails, jewelry, light trails and sparkles.
+- Dark warm outline, soft 2-3 step shading, big flat color areas.
+
+STANDING POSE (card, roster and skin_icon files)
+- Same framing as the Strawberry card: slight three-quarter view facing right, upright, feet about shoulder width apart, arms close to the body. No weapon, no floating object, nothing in front of the shoulders. Empty space on both sides of the upper body for wings.
+- card layout on 768x1024: top of hair near y=40, soles near y=1005, body center near x=384, total width including hair 480 px or less.
+
+SHEET RULES (char_ files)
+- Every frame is 128x128, left to right then top to bottom, no gaps. Never use fewer frames.
+- Frame N shows the same pose as frame N of the reference. Feet within 6 px, body center within 10 px, hands and weapon in the same place, because the game fires effects from there.
+- Keep the character size of each reference sheet. Some sheets are drawn smaller on purpose.
+- Remove projectiles, flashes, punch arcs, speed lines, dust, auras, afterimages and magic circles; the game draws its own. Keep dizzy stars and X eyes in knocked-out frames.
+- Some reference frames have hair or feet cut off at the edge, or leftover checkerboard (char_cocoa, char_mint). Do not copy these faults: draw the whole body inside the frame on a clean transparent background.
+- Same outfit and hair in every frame, no flicker. Hair must not touch the frame edge.
+- The hero is only about 40 px tall on the phone: large flat shapes, no fine pattern.
+
+NEVER
+No text, logo or print. No wings, pets or extra accessories. No change to face, eye color, hair color or proportions. No revealing clothes: the characters are child-like chibis and stay fully and modestly dressed, waist and belly covered. No background, checkerboard, white halo or frame.
+
+OUTPUT: PNG 32-bit RGBA, real transparent background, exact sizes, exact lowercase file names.
+
+MINT (key: mint) - 15 files - folder assets/incoming/plain122/mint/
+- Top: white polo shirt, short sleeves, plain flat collar
+- Bottom: blue denim A-line culottes ending just above the knee, clearly shorts, not a skirt
+- Feet: white and mint sneakers, white mid-calf socks
+- Hair: same mint ponytail, slimmer. One small white flower with one mint leaf at the base of the ponytail (no blue flower)
+- Hands: bare hands
+- Accent color (shoes, clip): mint #35C9A5
+- Standing mood: calm and composed, soft small smile, hands resting at the sides
+- Kept in the sprite sheets: ice lance exactly where the reference shows it, no shield. Keep the lance pale icy cyan, clearly lighter than the denim
+Files:
+1. card_mint__plain.png - 768x1024 - full body, standing pose. Face and style reference: assets/character_cards/card_mint_frostleaf.webp
+2. roster_mint__plain.png - 768x460 - half body, standing pose, transparent background, face centered. Face size reference: assets/art/hero_roster/mint.webp
+3. skin_icon_mint_plain.png - 256x256 - chest-up portrait, no frame
+4. char_mint__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_mint_frostleaf_sheet.webp
+5. char_mint_run__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/char_mint_frostleaf_run_sheet.webp
+6. char_mint_bloom_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/mint_clean.webp
+7. char_mint_impaler_run_motion823__plain.png - 1024x128 - 8 frames (8x1) loop. Pose reference: assets/art/hero_motion823/mint_run.webp
+8. char_mint_attack__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_mint_attack_sheet.webp
+9. char_mint_gale__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_mint_gale_sheet.webp
+10. char_mint_hurt__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero-hurt3a/char_mint_hurt.webp
+11. char_mint_victory__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/hero_poses83/char_mint_victory.webp
+12. char_mint_lance_charged__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/mint_lance_throw_charged_sheet.webp
+13. char_mint_impaler_charge__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/mint55/char_mint_impaler_charge.webp
+14. char_mint_impaler_move__plain.png - 1024x128 - 8 frames (8x1) loop. Pose reference: assets/art/mint55/char_mint_impaler_move.webp
+15. char_mint_impaler_release__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/mint55/char_mint_impaler_release.webp
+
+COCOA (key: cocoa) - 22 files - folder assets/incoming/plain122/cocoa/
+- Top: plain white crew-neck T-shirt, short sleeves
+- Bottom: loose blue denim short overalls (dungarees), wide straps, two cream buttons, legs ending just above the knee
+- Feet: low brown ankle boots, cream socks
+- Hair: same red-brown ponytail, slimmer. One small bear-face clip at the base of the ponytail. No cream or sweets on the head
+- Hands: small fitted plain brown gloves in the card, roster and icon files; in the sprite sheets the brown boxing gloves at the reference size
+- Accent color (shoes, clip): chocolate brown #7A4526
+- Standing mood: steady and warm, big friendly smile, loose fists at waist height
+- Kept in the sprite sheets: the two brown boxing gloves, same size and place as the reference
+Files:
+16. card_cocoa__plain.png - 768x1024 - full body, standing pose. Face and style reference: assets/character_cards/card_cocoa.webp
+17. roster_cocoa__plain.png - 768x460 - half body, standing pose, transparent background, face centered. Face size reference: assets/art/hero_roster/cocoa.webp
+18. skin_icon_cocoa_plain.png - 256x256 - chest-up portrait, no frame
+19. char_cocoa__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_cocoa_awakened_sheet.webp
+20. char_cocoa_run__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/char_cocoa_run_sheet.webp
+21. char_cocoa_titan_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/cocoa.webp
+22. char_cocoa_titan_run_motion823__plain.png - 1024x128 - 8 frames (8x1) loop. Pose reference: assets/art/hero_motion823/titan_run.webp
+23. char_cocoa_rocket_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/rocket.webp
+24. char_cocoa_attack__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_cocoa_attack_sheet.webp
+25. char_cocoa_titan_slam__plain.png - 512x384 - 12 frames (4x3). Pose reference: assets/art/bp_fx/cocoa_titan_leap_slam_sheet.webp
+26. char_cocoa_titan_hop__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_titan_light_hop_sheet.webp
+27. char_cocoa_titan_charge__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_titan_charge_sheet.webp
+28. char_cocoa_titan_walk__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/art/bp_fx/cocoa_titan_charge_walk_sheet.webp
+29. char_cocoa_titan_colossus__plain.png - 512x512 - 16 frames (4x4). Pose reference: assets/art/bp_fx/cocoa_titan_colossus_sheet.webp
+30. char_cocoa_fire_jab__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_fire_jab_sheet.webp
+31. char_cocoa_fire_fin__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_fire_finisher_sheet.webp
+32. char_cocoa_rocket__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_rocket_launch_sheet.webp
+33. char_cocoa_dash_leap__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_dash_leap_sheet.webp
+34. char_cocoa_dash_jab__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_dash_jab_sheet.webp
+35. char_cocoa_phantom__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_phantom_rush_sheet.webp
+36. char_cocoa_hurt__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero-hurt3a/char_cocoa_hurt.webp
+37. char_cocoa_victory__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/bp_fx/cocoa_victory_sheet.webp
+
+TARO (key: taro) - 9 files - folder assets/incoming/plain122/taro/
+- Top: plain white loose T-shirt with elbow-length sleeves
+- Bottom: straight blue denim capri pants ending mid-calf
+- Feet: white and violet sneakers, short white socks
+- Hair: same short lavender hair, tidy. One small gold compass clip on the side of the head
+- Hands: bare hands. No coat, cape or bag
+- Accent color (shoes, clip): violet #8A63D2
+- Standing mood: relaxed, head slightly tilted, curious playful smile, hands at the sides
+- Kept in the sprite sheets: the small compass wand, held or floating exactly where the reference shows it
+Files:
+38. card_taro__plain.png - 768x1024 - full body, standing pose. Face and style reference: assets/character_cards/card_taro.webp
+39. roster_taro__plain.png - 768x460 - half body, standing pose, transparent background, face centered. Face size reference: assets/art/hero_roster/taro.webp
+40. skin_icon_taro_plain.png - 256x256 - chest-up portrait, no frame
+41. char_taro__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_taro_awakened_sheet.webp
+42. char_taro_run__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/characters/taro_run_sheet.webp
+43. char_taro_plasma_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/taro_clean.webp
+44. char_taro_hurt__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero-hurt3a/char_taro_hurt.webp
+45. char_taro_victory__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/hero_poses83/char_taro_victory.webp
+46. char_taro_attack__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/characters/taro_attack_sheet.webp
+
+YUZU (key: yuzu) - 9 files - folder assets/incoming/plain122/yuzu/
+- Top: plain white short-sleeve shirt with a small knot at the waist; it fully covers the belly
+- Bottom: loose blue denim shorts with rolled cuffs, ending just above the knee
+- Feet: white and yellow-orange sneakers, short white socks
+- Hair: same long wavy yellow hair, gathered narrower and resting behind one shoulder. Two small citrus leaves and one small white flower on the side of the head
+- Hands: bare hands
+- Accent color (shoes, clip): yellow-orange #F2A51E
+- Standing mood: cheerful, big open smile, hands at the sides
+- Kept in the sprite sheets: no weapon. Remove every floating citrus slice, fruit and helper creature
+Files:
+47. card_yuzu__plain.png - 768x1024 - full body, standing pose. Face and style reference: assets/character_cards/card_yuzu.webp
+48. roster_yuzu__plain.png - 768x460 - half body, standing pose, transparent background, face centered. Face size reference: assets/art/hero_roster/yuzu.webp
+49. skin_icon_yuzu_plain.png - 256x256 - chest-up portrait, no frame
+50. char_yuzu__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/characters/yuzu_sheet.webp
+51. char_yuzu_run__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/characters/yuzu_run_sheet.webp
+52. char_yuzu_attack__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/characters/yuzu_attack_sheet.webp
+53. char_yuzu_combo_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/yuzu_combo.webp
+54. char_yuzu_hurt__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero-hurt3a/char_yuzu_hurt.webp
+55. char_yuzu_victory__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/hero_poses83/char_yuzu_victory.webp
+
+SESAME (key: sesame) - 9 files - folder assets/incoming/plain122/sesame/
+- Top: plain white long-sleeve crew-neck T-shirt
+- Bottom: blue denim culottes ending mid-calf, narrow, not flared
+- Feet: flat black shoes, cream socks
+- Hair: same long straight black hair, gathered smoothly behind the body. One small white flower on the side of the head
+- Hands: bare hands
+- Accent color (shoes, clip): sesame black #2E2A2E and ivory #EFE3C8
+- Standing mood: quiet and neat, faint smile, hands at the sides
+- Kept in the sprite sheets: the floating lantern seal beside the hero, exactly where the reference shows it; keep the main lantern only
+Files:
+56. card_sesame__plain.png - 768x1024 - full body, standing pose. Face and style reference: assets/character_cards/card_sesame.webp
+57. roster_sesame__plain.png - 768x460 - half body, standing pose, transparent background, face centered. Face size reference: assets/art/hero_roster/sesame.webp
+58. skin_icon_sesame_plain.png - 256x256 - chest-up portrait, no frame
+59. char_sesame__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/char_sesame_awakened_sheet.webp
+60. char_sesame_run__plain.png - 512x384 - 12 frames (4x3) loop. Pose reference: assets/characters/sesame_run_sheet.webp
+61. char_sesame_meteor_motion823__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero_motion823/sesame_clean.webp
+62. char_sesame_hurt__plain.png - 1024x128 - 8 frames (8x1). Pose reference: assets/art/hero-hurt3a/char_sesame_hurt.webp
+63. char_sesame_victory__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/art/hero_poses83/char_sesame_victory.webp
+64. char_sesame_attack__plain.png - 512x256 - 8 frames (4x2). Pose reference: assets/characters/sesame_attack_sheet.webp
+
+EXTRA NOTES FOR COCOA
+- The titan_ sheets are the same hero in a bigger form: same overalls, scaled with the body. No red aura.
+- phantom: draw only the hero, not the purple copies. rocket: do not draw the flying glove; where the reference hand is bare after launch, draw a bare hand.
+
+DELIVERY
+- Round 1: only the five card_ files, then stop and wait for approval. After approval, deliver one hero at a time: Mint, Taro, Yuzu, Sesame, Cocoa.
+- If you can write files, put them in the folders above and add MANIFEST.json in assets/incoming/plain122/ (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background, sourceKey; for card files also face [x, y, face width] and feetY), PROMPTS.json and QA_REPORT.json (feet, center and edge check per frame).
+- If you can open the repository, read docs/art_orders/00_STYLE_GUIDE.md first. If you cannot open it, ask for the reference images before you start.
+- Do not change game code and do not add extra images.
