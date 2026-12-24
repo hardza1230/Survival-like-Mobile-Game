@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.210';
+const GAME_VERSION = '8.3.211';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -394,6 +394,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.211',date:'2026-12-24',title:'Card Damage Fix',items:['Card and relic blasts no longer grow twice in later stages, so bosses put up a fair fight','Normal attacks are unchanged']},
   {v:'8.3.210',date:'2026-12-24',title:'Smash the Chest',items:['Tap 3 times to smash chests open. Every hit cracks them further','Some Epic and Legend chests hide their true colour until the last moment','Epic and Legend gear appears as a mystery shape before the reveal','New Skip button when opening chests']},
   {v:'8.3.209',date:'2026-12-24',title:'Big Reveals',items:['Chests drop, charge up through the rarity colours and burst open. Tap to skip','The prize wheel lights up, zooms in and slams your prize at the screen','Epic and Legend gear crash onto the screen when you pick them up','Wipe out 15, 30 or 50 foes at once for a big shout']},
   {v:'8.3.208',date:'2026-12-24',title:'Brighter Fights',items:['Supports gather light before they strike, and their shots leave a glowing tail','New effects for healing, shields, stuns, buffs and gear explosions','Clearer blast warnings, toxic puddles and splitting foes','Bosses draw in energy before a big attack and go out with a bang']},
@@ -26223,7 +26224,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.enemies.getChildren().forEach(e=>{ if(e.active&&this.dist(e.x,e.y,p.x,p.y)<=R)this.damage(e,dmg); }); }
   // v5.30 ⛏️ Treasure Sense: ฆ่ามอนมีโอกาสได้พลั่ว (สูงสุด 3/ด่าน)
   ancientTreasure(e){ }   /* v8.3.20 เจ้าของ: Ancient Perks และ Shovels ถูกเอาออกแล้ว */
-  relicDmg(mul){ return (10+(this.level||1)*1.5)*(this.player.dmgMul||1)*(1+(this.stageIndex||0)*0.35)*mul; }
+  relicDmg(mul){ return (10+(this.level||1)*1.5)*(this.player.dmgMul||1)*mul; }   /* v8.3.211 เจ้าของ: ตัดโบนัส +35%/ด่าน (damage() คูณพลังอาวุธอยู่แล้ว = คูณซ้ำ · C3-1 เคยเป็น ×4.5) */
   /* v8.2.29 Pact Relics: รวมผลกับด่านจาก Relic + Trade-off ที่ถือ + คำสาป Cursed Crown ของเวฟนี้ */
   rpIds(){ const out=Object.keys(this._rel||{}).filter(k=>this._rel[k]); for(const t of (this.basicAttack?.trades||[]))out.push(t); return out; }
   rpMul(key){ if(typeof RP_FX==='undefined')return 1; let m=1; for(const id of this.rpIds()){ const f=RP_FX[id]; if(f&&typeof f[key]==='number')m*=f[key]; } const c=this._crownCurse; if(c&&c.fx&&typeof c.fx[key]==='number')m*=c.fx[key]; if(this._greed){ if(key==='eliteRate')m*=1+this.greedSum('eliteRate'); else if(key==='eliteDrop'){ const n=this.greedN('feast'); if(n)m*=Math.pow(2,n); } } return m; }
