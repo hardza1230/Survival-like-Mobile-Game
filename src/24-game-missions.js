@@ -14,7 +14,7 @@
         w._bleedT=(w._bleedT||0)+dt; if(w._bleedT>=.5){ w._bleedT=0; this.escortShadowStrike?.(P,w,stk); if(Sfx._ok?.('a28_escort',1))Sfx.playFile?.('sfx_a28_escort_strike',.4,1);   /* v8.3.65 A28 เงาฟัน (เดิมเงียบ) */ P.hp-=P.maxhp*.004*stk; P.setTint?.(0xff6a6a); this.time.delayedCall(120,()=>{ if(P.active)P.clearTint?.(); }); if(P.hp<=0){ this.die(); return; } } }
       else if(w._out){ w._out=Math.max(0,w._out-dt*4); if(!w._out){ w._bleedStk=0; w._bleedT=0; } } }
     // 🕯️ Raiders: ทุก ~7s ส่งมอนแดง 2 ตัวพุ่งเข้าหา Wisp (ต้องคอยสกัด)
-    this._raidT=(this._raidT??5)-dt;if(this._raidT<=0){this._raidT=7;if(this.enemies.countActive(true)<this.maxLive){let rx=0,ry=0,rn=0;for(let i=0;i<2;i++){const e=this.spawnEnemy('fast');if(e){e._wispRaider=true;e.tintColor=0xff6a6a;e.setTint(0xff6a6a);this.specialFoeArt?.(e,'fo116_wisp_raider',75,()=>e._wispRaider);rx+=e.x;ry+=e.y;rn++;}}this.floatText(w.x,w.y-60,'⚠ Raiders!',0xff6a6a);if(rn){const a=Math.atan2(ry/rn-w.y,rx/rn-w.x);this.floatText(w.x+Math.cos(a)*120,w.y+Math.sin(a)*120,'⚠',0xff6a6a);}   /* v8.1.79 บอกทิศโจร */}}
+    this._raidT=(this._raidT??5)-dt;if(this._raidT<=0){this._raidT=7;if(this.enemies.countActive(true)<this.maxLive){let rx=0,ry=0,rn=0;for(let i=0;i<2;i++){const e=this.spawnEnemy('fast');if(e){e._wispRaider=true;this.foeTough?.(e);e.tintColor=0xff6a6a;e.setTint(0xff6a6a);this.specialFoeArt?.(e,'fo116_wisp_raider',75,()=>e._wispRaider);rx+=e.x;ry+=e.y;rn++;}}this.floatText(w.x,w.y-60,'⚠ Raiders!',0xff6a6a);if(rn){const a=Math.atan2(ry/rn-w.y,rx/rn-w.x);this.floatText(w.x+Math.cos(a)*120,w.y+Math.sin(a)*120,'⚠',0xff6a6a);}   /* v8.1.79 บอกทิศโจร */}}
     // มอนกัดกินแสง
     let foes=0;this.enemies.children.iterate(e=>{if(e&&e.active&&!e.isBoss&&!e.isMini&&this.dist(e.x,e.y,w.x,w.y)<=t.drainR)foes++;});
     if(foes>0)w._light-=t.drain*foes*dt; else if(near)w._light=Math.min(1,w._light+t.regen*dt);
@@ -261,7 +261,7 @@
   /* v8.2.83 เจ้าของ: Seed Rift = แค่เหตุการณ์สุ่ม ไม่ใช่ภารกิจ เหมือนภัยธรรมชาติ · Ch2 ขึ้นไป สุ่ม 15%/เวฟ (C3-1 บ้านเกิด 35%) · รอยแยกเปิด 20 วิ ดูดเบา ๆ · ตัวขนเมล็ดวิ่งเข้า (ป้อนแล้วรอยแยกโตขึ้น + มอนทะลักออก) · ฆ่าตัวขน = 🍬 · ไม่ยืด/ไม่บังคับเวฟ */
   seedRiftEventTick(dt){ const R=this._srEv; if(R){ this.seedRiftEventRun(R,dt); return; } if(!SR_EVENT_ON||this.state!=='play'||this.mode!=='wave'||this.recipeMode||this.riftMode||this.bossRush||this._replayMeter||this._inTutorial||(this.stageIndex||0)<SR_EVENT_FROM)return;
     if(this._srWave!==this.waveIndex){ this._srWave=this.waveIndex; this._srClock=0; const ch=(this.stageIndex===SR_EVENT_HOME?SR_EVENT_CHANCE[1]:SR_EVENT_CHANCE[0]); this._srAt=Math.random()<ch?SR_EVENT_AT[0]+Math.random()*(SR_EVENT_AT[1]-SR_EVENT_AT[0]):null; }
-    if(this._srAt==null)return; const o=this.waveObjective; if(this._lure||o&&(o.type==='cleanAir'||o.type==='seedRift'))return; this._srClock=(this._srClock||0)+dt; if(this._srClock<this._srAt)return; this._srAt=null; this.seedRiftEventStart(); }
+    if(this._srAt==null)return; const o=this.waveObjective; if(this._lure||this._sticky||o&&(o.type==='cleanAir'||o.type==='seedRift'))return; this._srClock=(this._srClock||0)+dt; if(this._srClock<this._srAt)return; this._srAt=null; this.seedRiftEventStart(); }
   seedRiftEventStart(){ const q=this.objectivePosition?.(0,1,260,360)||{x:(this.player?.x||0)+300,y:this.player?.y||0},R=this._srEv={x:q.x,y:q.y,R:90,pull:SR_EVENT_PULL,t:SR_EVENT_DUR,spawn:.8,fed:0,hurtT:0,tag:'srev'+Math.random(),carriers:[],objs:[],kills:0};
     const ring=this.camWorld?.(this.add.circle(q.x,q.y,R.R,0x6a2bd8,.18).setStrokeStyle(5,0xb88cff,.9).setDepth(q.y-3)); if(ring){ R.ring=ring; R.objs.push(ring); }
     if(this.realTex?.('msn71_rift')){ const c=this.camWorld?.(this.add.image(q.x,q.y,'msn71_rift',0).setDisplaySize(R.R*2.1,R.R*2.1).setDepth(q.y-3)); if(c){ R.core=c; R.objs.push(c); this.tweens?.add?.({targets:c,rotation:TAU,duration:1600,repeat:-1}); } }
@@ -830,7 +830,7 @@
       S.spawn-=dt; if(S.spawn<=0){ S.spawn=S.full?.7:.95; const n=Math.min(5,2+Math.floor(S.R/350)); let cx=S.x,cy=S.y; for(let t=0;t<4;t++){ const a=Math.random()*TAU,r=S.R*(.25+.7*Math.random()); cx=S.x+Math.cos(a)*r; cy=S.y+Math.sin(a)*r; if(this.dist(cx,cy,p.x,p.y)>180)break; }
         S.pk++; { for(let k=0;k<n;k++){ const el=k===0&&S.pk%6===0,si0=this.stageIndex||0; let ty=el?(si0>=2?undefined:'tank'):HM_MIX[Math.floor(Math.random()*HM_MIX.length)]; if(ty==='tank'&&!el&&S.R<500)ty='basic'; const e=this.sigSpawnAt(cx+(Math.random()-.5)*90,cy+(Math.random()-.5)*90,el&&si0>=2,ty); if(e){ e._breach=true; e.setTint?.(0xc59bff); e.tintColor=0xc59bff; this.breachFoeArt?.(e); } } } }
       if(S.elite>0&&S.kills>=S.elite){ S.elite=-1; const a=Math.random()*TAU,e=this.sigSpawnAt(p.x+Math.cos(a)*300,p.y+Math.sin(a)*300,true); if(e){ e._breach=true; e.setTint?.(0xc59bff); e.tintColor=0xc59bff; this.breachFoeArt?.(e); this.showBanner?.('👁️ Breach Elite','A stronger foe crawls out of the breach',1300); } }
-      if(S.lord>0&&S.kills>=S.lord){ S.lord=-1; const a=Math.random()*TAU,e=this.sigSpawnAt(p.x+Math.cos(a)*320,p.y+Math.sin(a)*320,true); if(e){ this.a12?.('lg_hand_lord',.5,.5); e._breach=true; e._hmLord=true; if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*1.6); this.artFollow?.(e,'hm_hand_lord',160); if(e.maxhp){ e.maxhp*=S.full?4:2.5; e.hp=e.maxhp; } e.setTint?.(0x9b6bff); this.showBanner?.('🖐️ Hand of the Hunger','The breach’s master reaches through — beat it for a splinter hoard',1500); } }
+      if(S.lord>0&&S.kills>=S.lord){ S.lord=-1; const a=Math.random()*TAU,e=this.sigSpawnAt(p.x+Math.cos(a)*320,p.y+Math.sin(a)*320,true); if(e){ this.a12?.('lg_hand_lord',.5,.5); e._breach=true; e._hmLord=true; if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*1.6); this.artFollow?.(e,'hm_hand_lord',160); if(e.maxhp){ if(this.eliteBig)this.eliteBig(e,S.full?4:2.5); else { e.maxhp*=S.full?4:2.5; e.hp=e.maxhp; } } e.setTint?.(0x9b6bff); this.showBanner?.('🖐️ Hand of the Hunger','The breach’s master reaches through — beat it for a splinter hoard',1500); } }
     }
     if(S.phase==='close'){ S.R=Math.max(0,S.R-S.Rmax*dt/.85); S.ring.setRadius(Math.max(1,S.R)); this.hmRiftFx?.(S); this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&e._breach&&this.dist(e.x,e.y,S.x,S.y)>S.R){ e._breach=false; e._hmLord=false; e._brSp=null; if(e._aura){ e._aura.destroy(); e._aura=null; } this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; this.vfxSpawnPoof?.(e.x,e.y); } });
       for(const c of S.chests)if(c.t&&!c.open&&this.dist(c.x,c.y,S.x,S.y)>S.R){ c.open=true; c.t.setVisible?.(false); }
@@ -1340,7 +1340,7 @@
   hsTick(dt,o,S){ const g=this.objNodeG,inside=this.sigNear(S.x,S.y,S.R); S.t=(S.t||0)+dt; S.ring.setFillStyle(0xffd166,inside?.16:.06);
     if(inside)o.progress=Math.min(o.target,o.progress+dt); else { S.leak+=dt; if(S.leak>=1){ S.leak=0; if(S.pot>0){ S.pot--; S.potT?.setText('🍬 '+S.pot); this.floatText?.(S.x,S.y-40,'-1 · get back in!',0xff9b9b); } } }
     S.wave-=dt; if(S.wave<=0){ const k=o.progress<15?2:o.progress<30?3:5,per=2+Math.floor(S.d/8); S.wave=2.4; const order=S.gates.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,k); this.a12?.('lg_siege_gate',.22,1.2); for(const i of order){ const G=S.gates[i]; for(let n=0;n<per;n++)this.sigSpawnAt(G.x+(Math.random()-.5)*60,G.y+(Math.random()-.5)*60); this.vfxHitRing?.(G.x,G.y,0xb36bff,false); } }
-    if(S.warlord>0&&o.progress>=S.warlord){ S.warlord=-1; const G=S.gates[Math.floor(Math.random()*5)],e=this.sigSpawnAt(G.x,G.y,true); if(e){ e._hsWarlord=true; if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*1.6); this.artFollow?.(e,'hs_warlord',160); if(e.maxhp){ e.maxhp*=4; e.hp=e.maxhp; } e.setTint?.(0xff9b6a); this.showBanner?.('👑 Hunger Warlord','A warlord storms the gate — beat it for a huge pot bonus',1400); } }
+    if(S.warlord>0&&o.progress>=S.warlord){ S.warlord=-1; const G=S.gates[Math.floor(Math.random()*5)],e=this.sigSpawnAt(G.x,G.y,true); if(e){ e._hsWarlord=true; if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*1.6); this.artFollow?.(e,'hs_warlord',160); if(e.maxhp){ if(this.eliteBig)this.eliteBig(e,4); else { e.maxhp*=4; e.hp=e.maxhp; } } e.setTint?.(0xff9b6a); this.showBanner?.('👑 Hunger Warlord','A warlord storms the gate — beat it for a huge pot bonus',1400); } }
     for(const G of S.gates)if(!this.artIsSpr(G.t))G.t.setRotation?.((S.t*2)%TAU);
     this.hsExtrasTick(dt,o,S);
     g?.clear(); const f=o.progress/o.target; g?.fillStyle(0x190b24,.8).fillRoundedRect(S.x-60,S.y-S.R-24,120,8,4).fillStyle(0xffd166,.95).fillRoundedRect(S.x-58,S.y-S.R-22,116*f,4,2);
@@ -1374,7 +1374,7 @@
     S.hud?.setText(e.maxhp?'🖐️ Breachlord '+Math.max(0,Math.round(e.hp/e.maxhp*100))+'%':'').setPosition(p.x,p.y-84); g?.clear(); }
   hdLord(o,S){ this.a12?.('lg_breachlord',.55,.5); const p=this.player,a=Math.random()*TAU,lx=p.x+Math.cos(a)*300,ly=p.y+Math.sin(a)*300; if(S.phase==='flood'){ S.phase='clearing'; this.enemies?.children?.iterate?.(q=>{ if(q&&q.active&&q._breach&&!q.isBoss){ q._breach=false; q._brSp=null; if(q._aura){ q._aura.destroy(); q._aura=null; } this.stopEnemyPresentation?.(q); q.setActive(false).setVisible(false); if(q.body)q.body.enable=false; this.vfxSpawnPoof?.(q.x,q.y); } }); }   /* น้ำท่วมจบ → ดูดมอนรอยแยกกลับ เปิดที่ให้บอส */
     let e=this.sigSpawnAt(lx,ly,true); if(!e){ e=this.spawnElite?.(true,true); if(e)e.setPosition?.(lx,ly); } if(!e){ S.re=1; return; } S.phase='lord'; S.lord=e; e._hdLord=true; e._breach=false; this.artFollow?.(e,'hm_breachlord',240);
-    if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*2.2); if(e.maxhp){ e.maxhp*=10*(1+S.d*.05); e.hp=e.maxhp; } e.setTint?.(0x8a4fd8); e.tintColor=0x8a4fd8;
+    if(e.setScale)e.setScale((e.baseScale||e.scaleX||1)*2.2); if(e.maxhp){ if(this.eliteBig)this.eliteBig(e,10*(1+S.d*.05)); else { e.maxhp*=10*(1+S.d*.05); e.hp=e.maxhp; } } e.setTint?.(0x8a4fd8); e.tintColor=0x8a4fd8;
     this.screenShake?.(300,.012); this.showBanner?.('🖐️ The Breachlord','The master of the breach reaches through — beat it!',1800); }
   hdDown(e,o,S){ if(o.done)return; const si=this.stageIndex||0,su=Math.round((40+S.d*6)*(1+si*.05)),L0=this._lootAt; o.progress=1; this.sugarStage+=su; this.sugarRun+=su; this.screenFlash?.(0xd9a6ff,.35,320); this.screenShake?.(320,.014);
     this.floatText?.(e.x,e.y-90,'🖐️ The Breachlord falls!',0xe3c4ff); this._lootAt={x:e.x,y:e.y}; try{ this.missionLootBurst?.({type:'tree',noHold:true},su); }finally{ this._lootAt=L0; }
@@ -2240,10 +2240,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         this.spawnRise(enemy,point.x,point.y,true);
         if(pattern==='Elite Duo')duo.push({enemy,id});else leader=enemy;
       }else if(pattern==='Commander'||(pattern==='Shield Carrier'&&p.type!=='tank'))followers.push({enemy,id,speed:enemy.spd});
-      if(pattern==='Shield Carrier'&&p.type==='tank'&&!leader){leader=enemy;enemy.hp*=1.4;enemy.maxhp=enemy.hp;}
-      if(pattern==='Splitters'){enemy._c1Split=id;enemy.hp*=1.2;enemy.maxhp=enemy.hp;this.specialFoeArt?.(enemy,'fo116_splitter',90,()=>enemy._c1SpawnId===id);}
+      if(pattern==='Shield Carrier'&&p.type==='tank'&&!leader){leader=enemy;enemy.hp*=1.4;enemy.maxhp=enemy.hp;this.foeTough?.(enemy);}
+      if(pattern==='Splitters'){enemy._c1Split=id;enemy.hp*=1.2;enemy.maxhp=enemy.hp;this.foeTough?.(enemy);this.specialFoeArt?.(enemy,'fo116_splitter',90,()=>enemy._c1SpawnId===id);}
       if(pattern==='Commander'&&p.type==='elite')this.specialFoeArt?.(enemy,'fo116_commander',100,()=>enemy._c1SpawnId===id);   /* v8.3.168 ใบ 116 */
-      if(pattern==='Fortress'&&p.type==='tank')this.specialFoeArt?.(enemy,'fo116_shield_bearer',100,()=>enemy._c1SpawnId===id);
+      if(pattern==='Fortress'&&p.type==='tank'){this.foeTough?.(enemy);this.specialFoeArt?.(enemy,'fo116_shield_bearer',100,()=>enemy._c1SpawnId===id);}
       if(pattern==='Spore Bloom')enemy._c1Spore=id;
       if(pattern==='Sniper Nest'&&enemy.shooter){enemy.shootCd=1.4;enemy.spd*=.35;}
       if(pattern==='Stampede'){
@@ -2260,8 +2260,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(pattern==='Healer Cult'&&p.type!=='elite')followers.push({enemy,id,speed:enemy.spd});
       if(pattern==='Sniper Line'&&enemy.shooter)enemy.shootCd=1.3;
       if(pattern==='Relay'){ const [x,y]=inMapPt(ox-r*1.1*c-p.y*s,oy-r*1.1*s+p.y*c); const target={x,y}; enemy._goTo=target; enemy.spd=(enemy.spd||100)*1.35; routes.push({enemy,id,target}); }
-      if(pattern==='Minefield'){ enemy._c1Miner=id; this.specialFoeArt?.(enemy,'fo116_mine_layer',70,()=>enemy._c1SpawnId===id); if(!this.realTex?.('fo116_sugar_mine'))this.artFollowWant?.(['fo116_sugar_mine']); }
-      if(pattern==='Giant & Tiny'){ if(p.type==='tank'){ enemy.setScale?.((enemy.scaleX||1)*2.1); enemy.hp*=2.2; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||80)*.65; } else { enemy.setScale?.((enemy.scaleX||1)*.65); enemy.hp*=.45; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||100)*1.35; } }
+      if(pattern==='Minefield'){ enemy._c1Miner=id; this.foeTough?.(enemy); this.specialFoeArt?.(enemy,'fo116_mine_layer',70,()=>enemy._c1SpawnId===id); if(!this.realTex?.('fo116_sugar_mine'))this.artFollowWant?.(['fo116_sugar_mine']); }
+      if(pattern==='Giant & Tiny'){ if(p.type==='tank'){ enemy.setScale?.((enemy.scaleX||1)*2.1); enemy.hp*=2.2; enemy.maxhp=enemy.hp; this.foeTough?.(enemy); enemy.spd=(enemy.spd||80)*.65; } else { enemy.setScale?.((enemy.scaleX||1)*.65); enemy.hp*=.45; enemy.maxhp=enemy.hp; enemy.spd=(enemy.spd||100)*1.35; } }
       if(pattern==='Pinata Parade'){ enemy._c1Pinata=id; enemy.hp*=.85; enemy.maxhp=enemy.hp; enemy.setTint?.(0xffa6e8); enemy.tintColor=0xffa6e8; d.loot.set(enemy,id); }
       if(pattern==='Golden Caravan'||pattern==='Rainbow Stampede'){ const [x,y]=inMapPt(ox-r*1.15*c-p.y*s,oy-r*1.15*s+p.y*c); const target={x,y}; enemy._goTo=target; enemy.spd=(enemy.spd||100)*1.3; enemy.hp*=.8; enemy.maxhp=enemy.hp; const tint=pattern==='Golden Caravan'?0xffd166:([0xff76a8,0xffd166,0x7dff9b,0x8fe6ff,0xc98cff][routes.length%5]); enemy.setTint?.(tint); enemy.tintColor=tint; routes.push({enemy,id,target}); d.loot.set(enemy,id); }
       if(pattern==='Rift Tear'||pattern==='Rift Overdrive'){ enemy.setTint?.(0xc48cff); enemy.tintColor=0xc48cff; }
@@ -2558,7 +2558,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.input?.on?.('pointerdown',onTap); }
   g2SpawnGolem(o,sel){ const G=this._g2,P=this.player; if(!G||!P)return; const ang=Math.atan2(o.y-P.y,o.x-P.x),dist=Math.max(90,Math.hypot(o.x-P.x,o.y-P.y)),e=this.spawnEnemy('tank',ang,dist,true); if(!e){ this.floatText?.(o.x,o.y-80,'The oven is busy — try again',0xffe08a); for(const p of sel)this.g2Inv().push(p); o._askAt=(this.elapsed||0)+5; return; }
     const pts=sel.reduce((a,p)=>a+p.t,0),mk={}; sel.forEach(p=>mk[p.k]=(mk[p.k]||0)+1); const top=Object.keys(mk).sort((a,b)=>mk[b]-mk[a])[0],K=G2_KINDS.find(z=>z.k===top),kinds=[...new Set(sel.map(p=>p.k))];
-    e.maxhp=Math.round((e.maxhp||100)*(4+pts*1.2)); e.hp=e.maxhp; e.setScale?.((e.scaleX||1)*1.8); e.setTint?.(K.c); e.tintColor=K.c; this.artFollow?.(e,'gg_golem',160+pts*8); e._g2Id=(this._g2Seq=(this._g2Seq||0)+1);
+    e.maxhp=Math.round((e.maxhp||100)*(4+pts*1.2)); e.hp=e.maxhp; this.foeTough?.(e); e.setScale?.((e.scaleX||1)*1.8); e.setTint?.(K.c); e.tintColor=K.c; this.artFollow?.(e,'gg_golem',160+pts*8); e._g2Id=(this._g2Seq=(this._g2Seq||0)+1);
     const lab=this.camWorld(this.add.text(e.x,e.y-80,'🗿 Golem · '+kinds.map(k=>G2_KINDS.find(z=>z.k===k).em).join(''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe08a',stroke:'#1a0f08',strokeThickness:3}).setOrigin(.5).setDepth(90020));
     const hpG=this.add?.graphics&&this.camWorld?this.camWorld(this.add.graphics().setDepth(90019)):null;
     G.golem={e,id:e._g2Id,kinds,cd:{},minion:K.minion,col:K.c,minT:4,pts,lab,hpG,obj:o,mission:{type:'grandmasGolem',_teleT:this.elapsed||0,_teleW:this.waveIndex||0,_teleStage:this.stageIndex,_teleSrc:'side',_telePath:'golem'}};
@@ -2762,13 +2762,13 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)
     if((this.mode==='miniWarning'||this.mode==='mini')&&(this._cleanAir?.v2||this._cleanAir?.v3)&&this.waveObjective?.type==='cleanAir'&&!this.waveObjective.done){ this.tickCleanAir(dt); }
-    if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); }   /* v8.3.200 เข้ามินิบอส/บอสกลางเหตุการณ์ = เก็บทันที ไม่ค้างบนจอ */
+    if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); }   /* v8.3.200 เข้ามินิบอส/บอสกลางเหตุการณ์ = เก็บทันที ไม่ค้างบนจอ */
     if(this.mode==='wave'){
       if(!this._v83Run&&this.tickJackpotEvent(dt))return;
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
       if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */
       if(this._waveTimed&&!this._hurrySaid&&this.waveTimer>0&&this.waveTimer<=10&&this.waveObjective&&!this.waveObjective.done){ this._hurrySaid=true; this.rubyVoiceReact?.('hurry'); }   // v8.2.24 A16
-      if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.tickSitu?.(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);this.crownRootEventTick?.(dt);
+      if(!this._replayMeter){if(this.stageIndex===8)this.tickSeasonArena(dt);if(this.stageIndex===9)this.tickRootThrone(dt);}this.tickWaveObjective(dt);this.tickSitu?.(dt);this.stackTick?.(dt);this.tickSeasonEnv?.(dt);this.seedRiftEventTick?.(dt);this.crownRootEventTick?.(dt);this.stickyTick?.(dt);
       this.tickGoldMochi?.(dt);
       if(this.mode!=='wave')return;
       this.tickThief?.(dt);   /* v8.3.86 👾 Invasion */

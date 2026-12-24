@@ -12,7 +12,7 @@ const run=(t,s)=>{ for(let i=0;i<Math.round(s*20);i++)t.crownRootEventTick(.05);
 const starts=(si,r,o={})=>{ rnd=r; const {t}=mk(si); Object.assign(t,o); t.crownRootEventTick(.05); rnd=0; run(t,21); return !!t._lure; };
 assert(starts(5,.14)&&!starts(5,.16)&&starts(9,.34)&&!starts(9,.36)&&!starts(4,0));
 for(const o of [{recipeMode:true},{riftMode:true},{bossRush:true},{_srEv:{}},{waveObjective:{type:'cleanAir'}}])assert(!starts(9,0,o),JSON.stringify(o));
-assert(src.includes("if(this._lure||o&&(o.type==='cleanAir'||o.type==='seedRift'))return;"),'Seed Rift waits for the root too');
+assert(src.includes("if(this._lure||this._sticky||o&&(o.type==='cleanAir'||o.type==='seedRift'))return;"),'Seed Rift waits for the root too');
 { rnd=0; const {t,e,mobs}=mk(9); run(t,8.1); const L=t._lure; assert(L&&L.st==='wake'); assert.equal(L.left,20,'the 1.5 s warning is not part of the 20 s'); run(t,1.6); assert.notEqual(L.st,'wake');
   let hits=0,last=''; for(let i=0;i<20*20+40&&t._lure;i++){ t.crownRootEventTick(.05); if(L.st==='strike'&&last!=='strike')hits++; last=L.st; }
   assert(!t._lure&&!L.g.active,'leaves and is cleaned up'); assert(hits>=6&&hits<=14,'strikes: '+hits); assert.equal(e.hurt.length,hits,'standing still hurts every time'); assert.equal(e.hurt[0],Math.round(10+9*1.6)); assert(!cur.length); }
@@ -20,7 +20,7 @@ assert(src.includes("if(this._lure||o&&(o.type==='cleanAir'||o.type==='seedRift'
   t.crownRootRun(L,.01); assert(L.close); t.player={x:500,y:0}; t.crownRootRun(L,.2); assert.equal(L.st,'strike'); assert.equal(e.hurt.length,0); assert.equal(L.hold,1.6,'perfect dodge: stuck longer'); assert(e.stop.includes(140)); assert.equal(t.sugarRun,3+3,'perfect +3, 3 kills +3'); assert.equal(el.hp,70,'Elite loses 30%'); assert.equal(L.kills,3);
   t._rel={rootpact:true}; t.crownRootLeave(L); assert.deepEqual(cur,[['recipeink',1]],'Root Pact pays on survival'); }
 { const {t}=mk(9); const L=t.spawnCrownRoot(); t.mode='mini'; t.crownRootRun(L,.05); assert.equal(t._lure,null); }
-assert(src.includes("if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); }"),'a miniboss or boss clears both events');
+assert(src.includes("if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); }"),'a miniboss or boss clears both events');
 assert.equal(src.split('this.seedRiftEventEnd?.(false); this.clearCrownRoot?.();').length,3,'stage start and end clean up'); assert(!/clearHungerCrack\?\.\(\);this\.clearCrownRoot/.test(src),'finishing a mission does not remove the root');
 // no longer a mission anywhere
 assert(src.includes("objectives:['hunt','purge','capture'],lead:null,   /* v8.3.200")&&!/MISSION_HOME=\{[^}]*breakRoots/.test(src)&&src.includes("DELVE_MISSIONS=['hunt','purge','capture','cleanAir','defendNectar'];")&&!src.includes("id:'root_lure'"));

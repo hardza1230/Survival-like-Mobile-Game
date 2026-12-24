@@ -76,6 +76,8 @@ const A21_REF={sfx_strawberry_sniper_shot:'momo_sniper',sfx_shotgun:'momo_shotgu
 const A21_PRE={momo_shot:'sfx_a31_',momo_hit:'sfx_a31_'};   /* v8.3.102 A31 ใช้ระบบสุ่มเดียวกับ A21 แต่คีย์ขึ้นต้น sfx_a31_ */
 const A21_HERO={momo:['momo_shot','momo_hit','momo_ricochet','momo_sniper','momo_shotgun'],mint:['mint_needle','mint_shard'],cocoa:['cocoa_firefist','cocoa_finisher','cocoa_rocket','cocoa_titan'],taro:['taro_arc','taro_spark'],sesame:['sesame_flare'],yuzu:['lime_arrow','pomelo_punch','bloodorange_spell']};
 /* v8.3.200 เจ้าของ 24 ธ.ค.: Lure the Crown Root = เหตุการณ์สุ่มแบบ Seed Rift (ไม่ใช่ภารกิจ) · รากไล่ 20 วิ · Ch2 ขึ้นไป 15%/เวฟ · C2-5 35% */
+/* v8.3.203 เจ้าของ 24 ธ.ค.: Sticky Mochi = เหตุการณ์สุ่ม มอนธรรมดาที่อยู่ใกล้กันรวมเป็นก้อน · 15%/เวฟ ตั้งแต่ C1-3 · 1 ครั้ง/ด่าน · 25 วิ */
+const SM_ON=true,SM_FROM=2,SM_CHANCE=.15,SM_AT=[8,20],SM_DUR=25,SM_R=95,SM_MAX=12,SM_BLOBS=3,SM_HP=1.3,SM_XP=1.5,SM_TICK=.35,SM_DMG=.08,SM_SLOW=.04,SM_GROW=.42,SM_TINT=0xffb3d9;
 const CR_EVENT_ON=true,CR_EVENT_FROM=5,CR_EVENT_HOME=9,CR_EVENT_CHANCE=[.15,.35],CR_EVENT_AT=[8,20],CR_EVENT_DUR=20,CR_EVENT_WARN=1.5;
 const SR_EVENT_WARN=1.5,SR_EVENT_ON=true,SR_EVENT_FROM=5,SR_EVENT_HOME=10,SR_EVENT_CHANCE=[.15,.35],SR_EVENT_AT=[8,20],SR_EVENT_DUR=20,SR_EVENT_PULL=35,SR_EVENT_GAP=1.6,SR_EVENT_SPILL=2;   /* v8.2.83 Seed Rift = เหตุการณ์สุ่ม */
 const BOSS_TWIST_ON=true,BOSS_TWIST_AT=[.6,.3],BOSS_TWIST_DUR=15,BOSS_TWIST_RATE={roots:1.4,seeds:1.5,fruit:1.3},BOSS_SEED_HATCH=3,BOSS_DARK_SPD=1.3,BOSS_SHADOWS=3,BOSS_TWIST_SUGAR=[4,.8],BOSS_TWIST_BOX=true;   /* v8.2.83 ลูกเล่นบอส (แทนภารกิจบอส) */

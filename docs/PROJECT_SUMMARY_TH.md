@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **24 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.202** · `game.js` ~31.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.203** · `game.js` ~31.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -50,6 +50,7 @@
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |
 | อีเวนต์รายสัปดาห์ (v8.3.86 · อาร์ตใบ 107 v8.3.87: `EVENT_ART_KEYS` menu-lazy `loadEventArt` · `lobbyFestival` หิมะ+พวงมาลัย) | `Events` (src/09): สัปดาห์นับจาก `EVENT_EPOCH` วนครบ 6 อัน (`WEEK_EVENTS`) · เปิดหลังจบ C1 · แต้มจากเคลียร์ด่าน/โหนด Delve (`eventClearCue`) · เป้า `EVENT_GOAL` 3/8/15 รางวัล `EVENT_REWARD` · 🍪 `eventCookies` ร้าน `EVENT_SHOP` · Lucky = `luckyMul` ใน `rollCombatSituation`/`delveSitPick` · Gold Rush = `goldChance` · Deep Delve = `delveStep` + `delveSave` · Boss Rush Week เปิดหน้า `bossrush` ที่ซ่อนไว้ · Boss of the Week = `startBotw` (Boss Rush 1 ตัว Hard · `botwRecord`) · Invasion = `tickThief`/`thiefCaught` · เทศกาลหนาว `EVENT_FESTIVAL` |
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
+| Elite ถึกขึ้น + Sticky Mochi (v8.3.203) | Story: Elite/มอนพิเศษ HP C1-1 เท่าเดิม · C1 ×1.3 · C2 ×2 · C3 ×2.5 + 2%/เลเวล (`eliteTough` / `foeTough` / `eliteBig` src/23) · Juicy Foes, ลักษณะรอบ และ Relic เลือดมอนมีผลกับ Elite แล้ว · เหตุการณ์สุ่ม Sticky Mochi 15%/เวฟ ตั้งแต่ C1-3 ด่านละครั้ง 25 วิ มอนรวมก้อนสูงสุด 12 ตัว (`stickyTick` · `SM_*` src/11) |
 | Crown Root เหตุการณ์สุ่ม (v8.3.200) | `crownRootEventTick` · `CR_EVENT_*` · Ch2 ขึ้นไป 15%/เวฟ C2-5 35% · รากไล่ 20 วิ โดนทั้งผู้เล่นและมอน · ไม่เกิดพร้อม Seed Rift · เลิกเป็นภารกิจและการ์ด Root Lure |
 | การ์ดแจกก่อนเริ่มด่าน (v8.3.200) | `missionDealShow` · `missionDealLayout` แถวละ 3 ใบ 104×128 ที่จอกว้าง 360 · จอเตี้ยย่อทั้งชุด · ชื่อ 13 px ย่ออัตโนมัติ `dealNameFit` |
 | Performance (v8.3.199) | `textStyleSkipSame` ข้ามการวาดข้อความค่าเดิม · `orbCull` / `tickDecor` ซ่อนเม็ด EXP และของตกแต่งนอกจอ · `hubMotionAllowed` ใช้ media query ตัวเดียว |

@@ -6305,3 +6305,14 @@ Owner: make Lure the Crown Root an environment event like the sucking hole (Seed
 - **Pre-stage cards, 3 per row** (`missionDealLayout`, owner 24 Dec): 104×128 px on a 360 px phone (was 49×69, six in one row), names 13 px (`DEAL_NAME_PX`) and shrunk to fit by `dealNameFit` (min 9). Short screens scale the whole set. Order, timing, sounds and rewards unchanged. Test: `tests/deal-grid-83200.test.cjs`.
 - The Grandma’s Pot loading tip described the old ring; it now matches the pot that follows you.
 - Checked in a real browser run: C1-3, C2-3, C2-5, C3-1, no errors. Tests: `tests/crown-root-8281.test.cjs`, `tests/pot-popup-83187.test.cjs`.
+
+# Delivery: v8.3.201 — New Wardrobe sets, gear Loadouts and painted icons
+
+Owner 24 Dec: art orders 118–120 arrived; quality of life may now be sold (never power): build Ad Skip and gear loadout slots.
+
+- **Wardrobe +15** (order 119): Snow Cake, Ocean Soda and Luk Chup Garden, each wings 450 / pet 300 / trail 150 / dash 250 / pop 300 Thread, the same price as their type. Tabs with more pieces than fit now have ‹ › pages (`wardFit`), so no row hides under the buy bar. New dashes borrow the cream / bubble / confetti sounds.
+- **Painted icons** (order 120): Unique button for Strawberry, Mint, Cocoa (+3 Builds) and Yuzu (+3 Builds) via `UNIQUE_ICONS`; the icon itself dims on cooldown (`uqAlpha`). 12 Unique gear icons and 3 Delve shrine cards.
+- **Playstyle art** (order 118): 6 cards plus the plate and the sticky bomb on the field (`psProp`).
+- **Loadouts:** Equipment → 🎒 Loadout after Chapter 1. 2 free slots, up to 3 more at 60 Lollipops each. Saved gear is skipped by quick salvage, merge fodder and trade-in; single salvage asks first.
+- **Ad Skip** (THB 149, once): ad rewards without the ad, same daily limits. Real-money buttons stay hidden while `IAP_ENABLED=false`; GM has a test toggle.
+- 49 delivered files checked by sha, ~1.0 MB packed, all lazy, emoji fallbacks kept. The white cut-out line around the Tiny Fruit Trail is cleaned in `scripts/pack-shop118-119-120.py`.

@@ -49,7 +49,7 @@
     e.rotation=0;e.stepT=0;e._sqX=1;e._sqY=1;
   }
   resetEnemyPresentation(e,frame=0){
-    e._emergeUntil=0;
+    e._emergeUntil=0; e._smId=0; e._smN=0;
     e._spawnGrace=0;
     if(e._enemyArtKey==='feast_target_animated'){this.tweens.killTweensOf(e);e._fleeing=false;e._huntFlee=false;e.setAlpha(1);}
     this.stopEnemyPresentation(e);if(e.body)e.setVelocity(0,0);e._enemyArtKey=e.texture.key;e._enemyRestFrame=frame;

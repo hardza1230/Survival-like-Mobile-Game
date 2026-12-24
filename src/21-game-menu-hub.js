@@ -1597,7 +1597,7 @@
     if(this.state!=='play'||!['wave','mini'].includes(this.mode)||!this.usesStoryBudget?.()||(this._goldMochiN||0)>=GOLD_MOCHI_MAX)return;
     this._goldMochiT=(this._goldMochiT||0)+dt; if(this._goldMochiT<GOLD_MOCHI_AFTER)return;
     const sf=this._sigForce; this._sigForce=true; let g=null; try{ g=this.spawnEnemy('basic',Math.random()*Math.PI*2,210); }finally{ this._sigForce=sf; } if(!g){ this._goldMochiT=GOLD_MOCHI_AFTER-2; return; }   /* สนามเต็ม → ลองใหม่ทุก 2 วิ */
-    this._goldMochiN=(this._goldMochiN||0)+1; this._goldMochiE=g; g._goldMochi=true; g.xp=0; g.tintColor=GOLD_TINT; g.setTint?.(GOLD_TINT); g.baseScale=(g.baseScale||g.scaleX||1)*1.3; g.setScale?.(g.baseScale);
+    this._goldMochiN=(this._goldMochiN||0)+1; this._goldMochiE=g; g._goldMochi=true; this.foeTough?.(g); g.xp=0; g.tintColor=GOLD_TINT; g.setTint?.(GOLD_TINT); g.baseScale=(g.baseScale||g.scaleX||1)*1.3; g.setScale?.(g.baseScale);
     this.showBanner('✨ Golden Mochi!','Pop it for a full level of EXP',1400); }
   goldMochiPop(e){ if(!e?._goldMochi)return; e._goldMochi=false; if(this._goldMochiE===e)this._goldMochiE=null; this._goldMochiT=0; this.burst?.(e.x,e.y,GOLD_TINT); this.floatText?.(e.x,e.y-50,'✨ +1 Level EXP',GOLD_TINT);
     const go=()=>{ if(this.player?.active!==false&&this.state!=='dead'&&this.state!=='menu')this.gainXp((this.xpNext||0)/(this.player.xpMul||1)); }; this.time?.delayedCall?this.time.delayedCall(0,go):go(); }
