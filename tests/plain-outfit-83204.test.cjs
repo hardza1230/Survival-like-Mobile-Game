@@ -21,4 +21,4 @@ const body=src.match(/\n  (plainTick\(\)\{[\s\S]*?\n  )\/\/ /)[1];vm.runInContex
 const mk=()=>({active:true,width:96,setVisible(v){this.v=v;return this;},setPosition(x,y){this.x=x;this.y=y;return this;},setScale(){return this;},setRotation(r){this.r=r;return this;},setFlipX(f){this.f=f;return this;},setAlpha(){return this;},setDepth(){return this;}});
 const p={active:true,visible:true,texture:{key:'char_momo_run'},frame:{name:0},flipX:false,scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:100,y:100,alpha:1,depth:5},o=mk(),t={_plainG:[{g:ctx.G[1],o}],player:p,_skinSwapped:[['char_momo_run','q']]};
 ctx.T.plainTick.call(t);const dx=o.x-100;assert.ok(o.v&&dx>5&&o.y<90);p.flipX=true;ctx.T.plainTick.call(t);assert.ok(Math.abs(o.x-100+dx)<1e-6&&o.f===true);t._skinSwapped=[];ctx.T.plainTick.call(t);assert.strictEqual(o.v,false);
-assert.ok(/art\\\/skins\(\?:69\|121\)/.test(src),'menu-lazy');console.log('plain-outfit-83204: OK');
+assert.ok(/art\\\/skins\(\?:69\|12\[12\]\)/.test(src),'menu-lazy');console.log('plain-outfit-83204: OK');

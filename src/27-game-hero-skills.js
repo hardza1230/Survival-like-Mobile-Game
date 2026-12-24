@@ -2174,7 +2174,7 @@
     try{ Tele.ev('support_first_call',{support:id},Stats.stageLab(this.stageIndex)); }catch(_){}
   }
   supportHudTick(){ const b=this.supBtn; if(!b)return; const hud=!!(this.dashBtn&&this.dashBtn.visible),on=!!(SUPPORT_MANUAL&&this._supId&&!this._inTutorial&&hud);
-    if(on&&this._supIconId!==this._supId){ this._supIconId=this._supId; this.supIcon?.destroy(); const id=this._supId,bk='sup100_badge_'+id,r=b.radius||30;
+    if(on&&this._supIconId!==this._supId){ this._supIconId=this._supId; this.supIcon?.destroy(); const id=this._supId,bk=this.supArt('sup100_badge_',id),r=b.radius||30;
       this.supIcon=this.textures.exists(bk)?this.add.image(b.x,b.y,bk).setDisplaySize(r*1.5,r*1.5):this.add.text(b.x,b.y,(CHARACTERS[id]&&CHARACTERS[id].emoji)||'🤝',{fontSize:Math.round(r*.8)+'px'}).setOrigin(.5);
       this.supIcon.setScrollFactor(1).setDepth(51); this.camUI?.(this.supIcon); this.supIcon.setPosition(b.x,b.y); this._supIconSize=r; }
     const rd=on&&this.supportReady(),need=this.supportNeed(),f=on?Phaser.Math.Clamp((this._supT||0)/need,0,1):0;
@@ -2191,7 +2191,7 @@
     /* v8.3.90 เจ้าของ: บัพใช้ได้ทุกเมื่อ ไม่ต้องมีศัตรูในระยะ */
     if(this._supBusy)return false; this._supBusy=true; const uq=(typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[id])||{name:kit.name,em:'✦'},col=kit.col,side=P.flipX?1:-1,gx=P.x+side*70,gy=P.y,ch=CHARACTERS[id]||{};
     const _ep=this._supEpoch|0,_midRun=()=>(this._supEpoch|0)===_ep&&['play','levelup','rolling','rewardChoice','paused','startskill'].includes(this.state),alive=()=>_midRun()&&P.active&&this._supId===id,objs=[],_done=(fail)=>{ this._supBusy=false; this._supSp=null; if(fail===true&&this._supId===id&&typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL)this._supT=this.supportNeed?.()||SUPPORT_CD; objs.forEach(o=>o?.active&&o.destroy()); },done=(fail)=>{ if((this._supEpoch|0)===_ep)_done(fail); else objs.forEach(o=>o?.active&&o.destroy()); };this._supObjs=objs;   /* v8.3.89 บั๊ก: เลเวลอัปกลางท่า = ท่าถูกยกเลิก + เกจหาย → ไปต่อได้ระหว่างเลือกการ์ด และคืนเกจถ้ายกเลิกจริง */
-    const key=this.textures.exists('char_'+id)?'char_'+id:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
+    const ck=this.supArt('char_',id),key=this.textures.exists(ck)?ck:null,sp=key?this.camWorld(this.add.sprite(gx+side*260,gy-170,key,0)):this.camWorld(this.add.text(gx+side*260,gy-170,ch.emoji||'✦',{fontSize:'40px'}).setOrigin(.5,1)); objs.push(sp);
     if(key){ const h=(P.displayHeight||80)*.95; sp.setOrigin(.5,1).setScale(h/Math.max(1,sp.height)); sp.setFlipX(side>0); sp._h0=h; this.supportAct?.(sp,id,0); } const base=sp.scaleY; sp.setDepth(gy+2); this._supSp=sp;   /* v8.3.149 บั๊ก (เจ้าของ): ตัวช่วยไม่มีเงาที่เท้า → drawShadows วาดให้ */   /* v8.3.135 ใบ 104 ท่ากระโดด/ลง/ร่าย/ปล่อย · ไม่มีภาพ = char เดิม */
     try{ if(!Sfx.playFile?.('sfx_a25_sup_call',.4,1))Sfx.select?.(); if(!(typeof VoiceActing!=='undefined'&&VoiceActing.busy?.())&&!Sfx.muted&&Save.data?.settings?.voices!==false)Sfx.playFile?.('vo_a25_sup_'+id,.55,1); }catch(e){}
     const s28=(k,v)=>{ try{ Sfx.playFile?.('sfx_a28_sup_'+k,v||.36,1); }catch(e){} };   /* v8.3.65 A28 เสียงท่าตัวช่วย (ไม่มีไฟล์ = เงียบเหมือนเดิม) */ s28('jump_in');
@@ -2216,18 +2216,20 @@
         if(typeof SUPPORT_FIGHT!=='undefined'&&SUPPORT_FIGHT){ this.tweens.killTweensOf(sp); sp.scaleY=base; this._supFight={sp,id,col,side,until:(this.elapsed||0)+SUPPORT_BUFF_SEC,cd:.25,out,alive}; }   /* v8.3.115 เจ้าของ: อยู่สู้จนบัพหมด */
         else this.time.delayedCall(620,out); }); }); }
   /* v8.3.135 ใบ 104: สลับตัวช่วยเป็นชีต act (0-2 กระโดด 3 ลง 4-9 ร่ายวน 10-11 ปล่อย) · mode -1 = กลับ char_<id> · ไม่มีภาพ = ไม่ทำอะไร */
-  supportAct(sp,id,mode){ if(!sp?.active||sp.type!=='Sprite')return false; const ak='sup104_act_'+id,h=sp._h0||sp.displayHeight||76;
-    if(mode===-1){ sp._casting=false; if(!sp._act)return false; sp._act=false; sp.stop?.(); sp.setTexture('char_'+id,0); sp.setOrigin(.5,1); const fr=this.textures.getFrame?.('char_'+id,0); sp.setScale(h/Math.max(1,fr?.height||sp.height||128)); return true; }
+  /* v8.3.206 ใบ 123: ตัวช่วยใส่ชุดเดียวกับที่เลือกใน Wardrobe · ใช้เมื่อภาพชุดเรียบมาครบทุกชิ้นเท่านั้น กันชุดเปลี่ยนกลางฉาก */
+  supArt(p,id,s=''){ return typeof Cos!=='undefined'&&typeof Save!=='undefined'&&Save.data&&Cos.skin?.(id)?.tag==='plain'&&['sup100_badge_'+id,'sup104_cutin_'+id,'sup104_act_'+id,'char_'+id,'char_'+id+'_run','char_'+id+'_attack'].every(k=>this.realTex?.(k+'__plain'))?p+id+s+'__plain':p+id+s; }
+  supportAct(sp,id,mode){ if(!sp?.active||sp.type!=='Sprite')return false; const ak=this.supArt('sup104_act_',id),ck=this.supArt('char_',id),h=sp._h0||sp.displayHeight||76;
+    if(mode===-1){ sp._casting=false; if(!sp._act)return false; sp._act=false; sp.stop?.(); sp.setTexture(ck,0); sp.setOrigin(.5,1); const fr=this.textures.getFrame?.(ck,0); sp.setScale(h/Math.max(1,fr?.height||sp.height||128)); return true; }
     if(!this.realTex?.(ak))return false;
     if(!sp._act){ sp._act=true; sp.stop?.(); sp.setTexture(ak,0); sp.setOrigin(.5,.93); sp.setScale(h*1.27/160); }
     if(typeof mode==='number'){ sp.setFrame?.(mode); return true; }
-    const A=this.anims; if(!A)return true; const k=(mode==='cast'?'sup104_cast_':'sup104_rel_')+id;
+    const A=this.anims; if(!A)return true; const k=(mode==='cast'?'sup104_cast_':'sup104_rel_')+ak.slice(11);
     if(!A.exists(k))A.create({key:k,frames:A.generateFrameNumbers(ak,mode==='cast'?{start:4,end:9}:{start:10,end:11}),frameRate:mode==='cast'?12:10,repeat:mode==='cast'?-1:0});
     sp._casting=true; sp.play?.(k); return true; }
   supportCutin(id,uq,col){ const S=(typeof Save!=='undefined'&&Save.data?.settings)||{}; if(S.cutin===false||!this.add)return; try{ Sfx.playFile?.('sfx_a28_sup_cutin',.38,1); }catch(e){} const W=this.W,H=this.H,objs=[],ui=o=>{ this.camUI?.(o); o.setScrollFactor?.(0); objs.push(o); return o; };
     const bh=Math.min(48,H*.06),by=118,sl=bh*.22,band=ui(this.add.graphics().setDepth(99991)),T={a:0,b:0};
     const draw=()=>{ band.clear(); if(T.b<=T.a)return; const x0=T.a*(W+sl*2)-sl,x1=T.b*(W+sl*2)-sl,y=x=>by-bh*.46-(x/W)*bh*.12; band.fillStyle(col,.82); band.beginPath(); band.moveTo(x0,y(x0)); band.lineTo(x1,y(x1)); band.lineTo(x1,y(x1)+bh); band.lineTo(x0,y(x0)+bh); band.closePath(); band.fillPath(); band.lineStyle(2,0xfff3c4,.9); band.strokePath(); };
-    const ck='sup104_cutin_'+id,cut=this.realTex?.(ck),bk='sup100_badge_'+id,img=cut?ui(this.add.image(0,by,ck).setOrigin(0,.5).setDisplaySize(bh*1.9*512/192,bh*1.9).setDepth(99992)):this.textures.exists(bk)?ui(this.add.image(W*.22,by,bk).setDisplaySize(bh*1.05,bh*1.05).setDepth(99992)):(this.textures.exists('char_'+id)?ui(this.add.image(W*.22,by+bh*.42,'char_'+id,0).setOrigin(.5,1).setDepth(99992)):null); if(img&&!cut&&!this.textures.exists(bk))img.setScale(bh*1.25/Math.max(1,img.height));
+    const ck=this.supArt('sup104_cutin_',id),cut=this.realTex?.(ck),bk=this.supArt('sup100_badge_',id),img=cut?ui(this.add.image(0,by,ck).setOrigin(0,.5).setDisplaySize(bh*1.9*512/192,bh*1.9).setDepth(99992)):this.textures.exists(bk)?ui(this.add.image(W*.22,by,bk).setDisplaySize(bh*1.05,bh*1.05).setDepth(99992)):(this.textures.exists('char_'+id)?ui(this.add.image(W*.22,by+bh*.42,'char_'+id,0).setOrigin(.5,1).setDepth(99992)):null); if(img&&!cut&&!this.textures.exists(bk))img.setScale(bh*1.25/Math.max(1,img.height));
     const tx=ui(this.add.text(W*.56,by,((CHARACTERS[id]||{}).name||id)+' · '+uq.em+' '+uq.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(15,W*.038))+'px',color:'#ffffff',stroke:'#2a1020',strokeThickness:3,align:'center'}).setOrigin(.5).setDepth(99993));
     const items=[img,tx].filter(Boolean); items.forEach(o=>{ o.setAlpha(0); o.x-=40; }); const w=this.physics?.world; let slowed=false,old=1;
     const unslow=()=>{ if(slowed&&w){ w.timeScale=old; slowed=false; } };
@@ -2291,15 +2293,15 @@
     this.supportBotHit(F,e,Math.max(1,this.mainDps()*SUPPORT_FIGHT_POW*SUPPORT_FIGHT_EVERY),X); }
   supportBotTarget(sp,P){ let best=null,bd=Infinity; const L2=SUPPORT_BOT_LEASH*SUPPORT_BOT_LEASH;
     this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const px=e.x-P.x,py=e.y-P.y; if(px*px+py*py>L2)return; const q=(e.x-sp.x)**2+(e.y-sp.y)**2; if(q<bd){ bd=q; best=e; } }); return best; }
-  supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; if(F.atkUntil>(this.elapsed||0))return; if(F.atkUntil){ F.atkUntil=0; F.moving=undefined; } const rk='char_'+F.id+'_run',ak='supbot_run_'+F.id;
+  supportBotAnim(F,mv){ const sp=F.sp; if(sp.type!=='Sprite')return; if(F.atkUntil>(this.elapsed||0))return; if(F.atkUntil){ F.atkUntil=0; F.moving=undefined; } const rk=this.supArt('char_',F.id,'_run'),ck=this.supArt('char_',F.id),ak='supbot_run_'+rk.slice(5);
     if(F.runOk===undefined){ F.runOk=false; if(sp._act&&!sp._casting)this.supportAct?.(sp,F.id,-1); F.h=F.h0||sp.displayHeight; if(this.realTex?.(rk)&&this.anims){ if(!this.anims.exists(ak)){ const n=Math.max(1,(this.textures.get(rk).frameTotal||2)-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(rk,{start:0,end:n-1}),frameRate:12,repeat:-1}); } F.runOk=this.anims.exists(ak); } }
     const fit=k=>{ const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height); };
     if(mv&&F.moving!==true){ F.moving=true; if(F.runOk){ sp.play(ak); fit(rk); } }
-    else if(!mv&&F.moving!==false){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture('char_'+F.id,0); fit('char_'+F.id); } }
+    else if(!mv&&F.moving!==false){ F.moving=false; if(F.runOk){ sp.stop(); sp.setTexture(ck,0); fit(ck); } }
     if(!F.runOk){ F.bob=(F.bob||0)+(mv?.3:0); sp.scaleY=(F.base||sp.scaleX)*(1+(mv?Math.sin(F.bob)*.06:0)); } }
   supportBotFx(F,k,x,y,size){ const alt=F.id==='cocoa'?'sup110_hit_cocoa':'sup100_hit_'+F.id,key=[k,alt].find(q=>q&&this.realTex?.(q)&&ASSET_FX[q]);
     if(key)this.spawnFxAnim?.(key,x,y,{force:true,normal:!/^sup1/.test(key),depth:99001,scale:size/ASSET_FX[key].fw}); else this.vfxHitRing?.(x,y,F.col,false); }
-  supportBotAtkAnim(F){ const sp=F.sp,k='char_'+F.id+'_attack',ak='supbot_atk_'+F.id; if(sp?.type!=='Sprite'||!this.realTex?.(k)||!this.anims)return false; if(!this.anims.exists(ak)){ const n=Math.max(1,this.textures.get(k).frameTotal-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(k,{start:0,end:n-1}),frameRate:Math.max(10,Math.round(n/SUPPORT_BOT_ATK_SEC)),repeat:0}); } if(!this.anims.exists(ak))return false; F.h=F.h||F.h0||sp.displayHeight; sp.play(ak); const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height*(typeof BP_POSE_SCALE!=='undefined'&&BP_POSE_SCALE[k]||1)); F.atkUntil=(this.elapsed||0)+SUPPORT_BOT_ATK_SEC; F.moving=undefined; return true; }   /* v8.3.159 เจ้าของ: ซัพพอร์ตใช้ท่าโจมตีจาก sprite sheet ตัวเอง */
+  supportBotAtkAnim(F){ const sp=F.sp,bk='char_'+F.id+'_attack',k=this.supArt('char_',F.id,'_attack'),ak='supbot_atk_'+k.slice(5); if(sp?.type!=='Sprite'||!this.realTex?.(k)||!this.anims)return false; if(!this.anims.exists(ak)){ const n=Math.max(1,this.textures.get(k).frameTotal-1); this.anims.create({key:ak,frames:this.anims.generateFrameNumbers(k,{start:0,end:n-1}),frameRate:Math.max(10,Math.round(n/SUPPORT_BOT_ATK_SEC)),repeat:0}); } if(!this.anims.exists(ak))return false; F.h=F.h||F.h0||sp.displayHeight; sp.play(ak); const fr=this.textures.getFrame?.(k,0); if(fr?.height)sp.setScale(F.h/fr.height*(typeof BP_POSE_SCALE!=='undefined'&&BP_POSE_SCALE[bk]||1)); F.atkUntil=(this.elapsed||0)+SUPPORT_BOT_ATK_SEC; F.moving=undefined; return true; }   /* v8.3.159 เจ้าของ: ซัพพอร์ตใช้ท่าโจมตีจาก sprite sheet ตัวเอง */
   supportBotHit(F,e,dmg,X){ const sp=F.sp,sx=sp.x,sy=sp.y-(sp.displayHeight||70)*.55; if(e&&Math.abs(e.x-sp.x)>4)sp.setFlipX?.(e.x>sp.x); this.supportBotAtkAnim?.(F);
     const land=()=>{ if(!e.active||!(e.hp>0)||this.state!=='play')return; this._supHitAmt=dmg; try{ this.damage(e,dmg,e.x,e.y); }finally{ this._supHitAmt=null; } this.supportBotFx(F,X.hit,e.x,e.y-10,X.hs||56); };
     if(X.melee){ const ox=sp.x; this.tweens.add({targets:sp,x:ox+(e.x>ox?14:-14),duration:80,yoyo:true}); land(); return; }

@@ -1,6 +1,6 @@
 # 122 — ชุดเรียบ Everyday อีก 5 ฮีโร่ · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 24 ธ.ค. 2026 · ต่อจากใบ 121 (Strawberry ผูกแล้ว v8.3.205) · โค้ดระบบสกินพร้อม · tag `plain`
+สถานะ: 🟢 ผูกแล้ว v8.3.206
 ส่งไฟล์ที่ `assets/incoming/plain122/<hero>/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json` ที่ `assets/incoming/plain122/`
 สไตล์ตาม `00_STYLE_GUIDE.md` · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ** · prompt พร้อมใช้: `122_PROMPT.txt`
 
@@ -141,4 +141,4 @@
 - ขนาดคาด ~3 MB (แอป ~181 MB · เพดาน 190)
 
 ## ส่งมอบ
-(รอฝั่งอาร์ต)
+ส่งครบ 24 ธ.ค. (`asset-delivery/plain122-support123`) · ผูก v8.3.206 · สคริปต์แพ็กลบแสงขาว/ลายตารางหลัง cut-in, ปรับขนาดตัวใน `char_mint_gale` และเส้นเท้าใน `char_cocoa_attack` · จุดยึดหมวก/แว่นของ 5 ตัวยังไม่ทำ

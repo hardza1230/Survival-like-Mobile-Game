@@ -1,0 +1,4 @@
+{"id":"f_mint","hero":"mint","path":"glacier","stage":4,"warm":260,"minLv":15,"unique":true,"sec":5,"pow":2,"zoom":1.35,"noAim":1}
+{"id":"f_taro","hero":"taro","path":"storm","stage":9,"warm":260,"minLv":15,"unique":true,"sec":4,"pow":2,"zoom":1.35,"noAim":1}
+{"id":"f_momo","hero":"momo","path":"shotgun","stage":2,"warm":260,"minLv":15,"unique":true,"sec":4,"pow":2,"zoom":1.35,"noAim":1}
+{"id":"f_yuzu","hero":"yuzu","path":"citrusGuardian","stage":14,"warm":260,"minLv":15,"unique":true,"sec":4,"pow":2,"zoom":1.35,"noAim":1}

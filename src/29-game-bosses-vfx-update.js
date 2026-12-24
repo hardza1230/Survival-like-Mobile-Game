@@ -1094,7 +1094,7 @@
     this.player.setTexture(key).setFrame(this.shotFrame?.(key,0,this._attackPoseDuration,Math.max(1,(this.textures.get?.(key)?.frameTotal||9)-1))||0);
   }
   // v8.3.196 ระยะยกชีตท่าให้เท้าอยู่เส้นเดียวกับท่าวิ่ง (เดิมท่าที่ขยายภาพทำให้ตัวจมลง 5–12 px ทุกครั้งที่โจมตี)
-  poseFootY(key){ if(typeof BP_FOOT==='undefined')return 0; const k=this._skinTag?key+'__'+this._skinTag:key; return (this._skinTag&&ASSET_SHEETS[k]?BP_FOOT[k]:BP_FOOT[key])||0; }
+  poseFootY(key){ if(typeof BP_FOOT==='undefined')return 0; const k=this._skinTag?key+'__'+this._skinTag:key; return (this._skinTag&&ASSET_SHEETS[k]?BP_FOOT[k]??(this._skinTag==='plain'?BP_FOOT[key]:0):BP_FOOT[key])||0; }
   // v8.3.196 แสงขึ้นพร้อมกระสุน: เริ่มที่เฟรมยิง ค้างสั้น ๆ แล้วเล่นท่าเก็บ
   shotFrame(key,t,dur,n){ const h=typeof HERO_SHOT!=='undefined'&&HERO_SHOT[this.character]; if(!h||key!=='char_'+this.character+'_attack')return null; const [f,lead]=h; if(t<lead)return f-1; const u=(t-lead)/Math.max(.05,dur-lead); return Math.min(n-1,u<.3?f:f+1+Math.floor((u-.3)/.7*(n-1-f))); }
   startRunShot(key){ const h=typeof HERO_SHOT!=='undefined'&&HERO_SHOT[this.character]; if(!h||key!=='char_'+this.character+'_attack'||this._runShotCd>0||this._runShot||this._poseHold>0||this._bpPose||this._impalerCharge||this._berryCharge||this._snipe||this.hubMotionAllowed?.()===false)return; this._runShotCd=RUN_SHOT_GAP; this._runShot={key,t:-h[1]}; }

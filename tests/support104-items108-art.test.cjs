@@ -14,7 +14,7 @@ assert.equal(ac('mouth_red_boss','x'),'stage');
 for(const k of ['sup104_act_momo','sup104_cutin_yuzu','sup104_dust','ic_fi_dango','ic_gp_tea','fi_decoy_doll','vfx_fi_tornado'])assert.equal(ac(k,'x'),'stage',k);
 assert(s.includes("'sup104_cutin_'+su,'sup104_act_'+su,'sup104_dust'"));assert(s.includes("keys.push('ic_fi_dango'")&&!s.includes("if(idx>=5)keys.push('ic_fi_dango'"));
 // supportAct: switches to the act sheet (feet at .93, 1.27× height) and back to char_<id>; no art = untouched
-const ctx={Math};const C=vm.runInNewContext('(class C{'+['supportAct'].map(method).join('\n')+'})',ctx);const c=new C();const have=new Set(['sup104_act_momo']),made=new Set();
+const ctx={Math};const C=vm.runInNewContext('(class C{'+['supportAct','supArt'].map(method).join('\n')+'})',ctx);const c=new C();const have=new Set(['sup104_act_momo']),made=new Set();
 c.realTex=k=>have.has(k);c.textures={getFrame:()=>({height:128})};c.anims={exists:k=>made.has(k),create:o=>made.add(o.key),generateFrameNumbers:(k,r)=>[r.start,r.end]};
 const sp=()=>({type:'Sprite',active:true,_h0:76,displayHeight:76,height:128,setTexture(k,f){this.k=k;this.f=f;return this},setFrame(f){this.f=f},setOrigin(x,y){this.o=[x,y];return this},setScale(v){this.sc=v;return this},stop(){},play(k){this.pl=k}});
 const a=sp();assert.equal(c.supportAct(a,'momo',0),true);assert.equal(a.k,'sup104_act_momo');assert.deepEqual(a.o,[.5,.93]);assert(Math.abs(a.sc-76*1.27/160)<1e-9);
@@ -25,7 +25,7 @@ const z=sp();assert.equal(c.supportAct(z,'mint',0),false);assert.equal(z.k,undef
 const sa=method('supportAssist');assert(sa.includes("if(sp._act)sp.setFrame?.(Math.min(2,Math.floor(o.t*3)))"));assert(sa.includes("this.spawnFxAnim?.('sup104_dust',gx,gy-4,{force:true,normal:true,scale:110/128,depth:gy+1})"));assert(sa.includes('else for(let k=0;k<7;k++){'),'code dust fallback');
 assert(sa.includes("this.supportAct?.(sp,id,'cast')")&&sa.includes("this.supportAct?.(sp,id,'rel')"));assert(sa.includes('h0:sp._h0,bot:true'));
 const bu=method('supportBotUnique');assert(bu.includes("this.supportAct?.(sp,F.id,'cast')")&&bu.includes("this.supportAct?.(sp,F.id,'rel')"));assert(method('supportBotAnim').includes('F.h=F.h0||sp.displayHeight'));
-const cu=method('supportCutin');assert(cu.includes("ck='sup104_cutin_'+id,cut=this.realTex?.(ck)")&&cu.includes("this.textures.exists(bk)?"),'cut-in art + badge fallback');
+const cu=method('supportCutin');assert(cu.includes("ck=this.supArt('sup104_cutin_',id),cut=this.realTex?.(ck)")&&cu.includes("this.textures.exists(bk)?"),'cut-in art + badge fallback');
 // 108: field item icon / tornado / decoy with emoji fallbacks; dish icons
 const fd=method('fieldItemDrop');assert(fd.includes("this.realTex?.(ik)?this.add.image(x,y,ik).setDisplaySize(40,40)")&&fd.includes('this.add.text(x,y,def.em'));
 const fu=method('fieldItemUse');assert(fu.includes("this.add.sprite(P.x,P.y,'vfx_fi_tornado',0).setDisplaySize(130,130)")&&fu.includes("this.add.text(P.x,P.y,'🌀'"));assert(fu.includes("this.add.image(x,y+28,'fi_decoy_doll').setOrigin(.5,.9375)")&&fu.includes("this.add.text(x,y,'🍫'"));assert(fu.includes("'ic_fi_'+def.k,def.em"));

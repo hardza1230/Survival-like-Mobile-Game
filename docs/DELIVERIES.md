@@ -1,6 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.205 — Everyday Outfit for Everyone
+# Latest delivery: v8.3.206 — Everyday Outfits for All Six Heroes
+
+Art orders 122 (64 files) and 123 (18 files) arrived complete and are wired.
+
+- **Outfits:** `SKINS` rows `<hero>_plain` (`free:1,def:1`) and `<hero>_battle` (`base:1`) for Mint, Cocoa, Taro, Yuzu and Sesame. Everyday is the free default; the old look is the free Battle Outfit. A bought skin that is worn stays on.
+- **Colours:** shirt and shorts colours work on every hero (`PLAIN_MASK`, masks from `scripts/pack-plain122.py`). One shared colour choice for all heroes (`Cos.tee`).
+- **Support:** `supArt` uses the Everyday cut-in, action sheet, badge, run and attack sheets when that hero wears Everyday, only when the full set has loaded.
+- **Wardrobe > Skins:** one hero per row, 18 outfits over three pages; Battle Outfit icons now show the face.
+- **Art fixes in the pack step (sources untouched):** white glow or checkerboard behind four cut-ins removed, Mint gale frames set to one body size, second half of Cocoa attack put back on the ground line. `poseFootY` uses the base foot values for Everyday.
+- Not included: beret and glasses anchors for the five heroes (still GM only on Strawberry).
+- Browser check: Lobby, Wardrobe and a stage with a Support for five heroes; no page errors. Tests: `tests/plain-outfit-83206.test.cjs`.
+
+# Previous delivery: v8.3.205 — Everyday Outfit for Everyone
 
 Owner 24 Dec: open the Everyday outfit to all players, free and as the default. Beret and glasses stay closed (GM only). GM Tools stay for testing.
 
@@ -11,16 +23,3 @@ Owner 24 Dec: open the Everyday outfit to all players, free and as the default. 
 - Patrol shows the worn outfit. Story comics, covers and banners still show the Battle Outfit.
 - Browser check: new-player tutorial, Lobby, Wardrobe, Heroes and a stage with default, dyed and Battle outfits; no page errors.
 - Tests: `tests/plain-outfit-83204.test.cjs` (default, free costume, colours, GM-only gear).
-
-# Previous delivery: v8.3.204 — Strawberry Everyday Outfit (trial)
-
-Order 121 art wired as a GM-only trial. Normal players see no change.
-
-- **Art:** 14 files checked (sha, bytes, frame grid; feet match the old sheets on every frame) and packed to `assets/art/skins121/momo/` (`scripts/pack-plain121.py`, 0.6 MB with masks), menu/stage-lazy.
-- **Outfit:** `SKINS` row `momo_plain` with `gm:1`. `Cos.skins()` lists it and `skinOwns` allows it only while GM is on; it cannot be bought. GM off = the normal outfit again.
-- **Beret and glasses:** one picture each. `COS_ANCHOR` holds the head centre, tilt and size for all 76 frames (KO hides them); `plainTick` places them before each render, `plainLobby` in the Lobby and Wardrobe.
-- **Shirt and shorts colours:** masks per sheet, tinted once with the free dye colours (`plainDye`).
-- `lobbyFace` gives the new standing pose its own face and foot point. Skins page fits a third row.
-- GM Tools: beret, glasses, shirt colour, shorts colour.
-- Not done: no sale, default outfit unchanged, other five heroes not ordered.
-- Test: `tests/plain-outfit-83204.test.cjs`.
