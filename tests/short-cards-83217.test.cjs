@@ -17,3 +17,9 @@ const A={x:0,y:0,r:200};o.arenaDark(A,1,false);assert.equal(calls.length,0,'insi
 o.arenaDark(A,1,true);assert(Math.abs(g.a-.35)<1e-9,'half dark after 1s');o.arenaDark(A,5,true);assert(Math.abs(g.a-.7)<1e-9);o.arenaDark(A,.5,false);assert.equal(g.v,false,'bright again within 0.5s');
 assert(method('clearChapterArena').includes('dk?.destroy'));
 console.log('short cards + arena dark ok');
+// owner: card blasts hit a boss / miniboss at most 2 times per second; normal enemies unchanged
+const D={MOD_BLAST_BOSS:+s.match(/const MOD_BLAST_BOSS=(\d+)/)[1]};vm.createContext(D);const q=vm.runInContext('({'+method('modBlastOk')+','+method('modDmgMul')+'})',D);assert.equal(D.MOD_BLAST_BOSS,2);
+const e={isBoss:true};q.elapsed=5;assert.deepEqual([1,2,3].map(()=>q.modBlastOk(e)),[true,true,false]);q.elapsed=5.9;assert.equal(q.modBlastOk(e),false);q.elapsed=6;assert.equal(q.modBlastOk(e),true);q.elapsed=.1;assert.equal(q.modBlastOk(e),true,'a new run clears old times');
+Object.assign(q,{player:{x:0,y:0},dist:()=>0,modList:()=>[{kind:'nthHit',n:1,mul:3.5}],_modBlast:true});assert.equal(q.modDmgMul(e),1,'a blast on a boss is not a Crown Seed hit');assert.equal(q.modDmgMul({}),3.5,'normal enemies unchanged');q._modBlast=false;assert.equal(q.modDmgMul(e),3.5);
+assert(s.includes('if(this._modBlast&&(e.isBoss||e.isMini)&&!this.modBlastOk(e))return;'));
+console.log('boss blast cap ok');

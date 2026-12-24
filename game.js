@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.216';
+const GAME_VERSION = '8.3.217';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -332,6 +332,7 @@ const C1_HEAVY_PATTERNS=['Commander','Fortress','Pincer','Last Stand','Shield Ca
 // v7.9.50 Card types unlock stage by stage in Story (owner: reveal card types gradually, as part of the tutorial) · value = stage index where the type first appears
 /* v7.9.86 เจ้าของ: มอน/บอส/มินิบอสห้ามเกิดนอกแมพ · จุดที่อยู่นอกแมพ → ย้ายไปกลางแมพ (สุ่มรอบ ๆ กลางเล็กน้อย) */
 function inMapPt(x,y,m=80){ const L=WORLD/2-m; return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))]; }   // v8.1.105 เจ้าของ: มอนโผล่กลางจอ — เดิมจุดนอกแมพถูกสุ่มไปใกล้กลางแมพ → ตอนนี้ดันเข้าขอบแมพแทน
+const MOD_BLAST_BOSS=2;   // v8.3.217
 const ARENA_DARK={inS:2,outS:.5,alpha:.7,reach:2400,depth:89900};   // v8.3.217 Shrinking Arena: มืดเมื่ออยู่นอกวง
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
@@ -412,6 +413,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.217',date:'2026-12-24',title:'Clear Cards, Tougher Bosses',items:['Mutation and Evolution cards now use short, easy lines','Leaving the shrinking purple ring slowly darkens everything outside it','Card explosions hit bosses and minibosses at most 2 times per second, so Crown Seed no longer melts them']},
   {v:'8.3.216',date:'2026-12-24',title:'Sugar Chest Smash',items:['The Sugar Chest now opens with the same smash scene as the Silver and Gold chests']},
   {v:'8.3.215',date:'2026-12-24',title:'Every Mission Goes Mayhem',items:['All 14 side missions now end with their own themed finale','A final horde rushes in near the end of every side mission','Foes killed by a finale give half EXP']},
   {v:'8.3.214',date:'2026-12-24',title:'Mayhem Finale',items:['Side missions now end with a big blast that clears the screen','A horde of 80 rushes in near the end of 5 missions','New finales for Herald, Mouth, Pot, Pantry and Golem']},
@@ -12620,7 +12622,7 @@ class Game extends Phaser.Scene {
     else if(kind==='bloom'){ if(mut==='bloom_heal'&&c.n>0){const h=p.maxhp*Math.min(.16,.02*c.n);p.hp=Math.min(p.maxhp,p.hp+h);this.popHeal?.(p.x,p.y,Math.round(h));}
       else if(mut==='bloom_field'&&c.storm)c.storm.deepChill=true; }
     else if(kind==='lance'){ if(mut==='lance_guard')this.artDelay?.(300,()=>{this._uqGuardT=(this.elapsed||0)+3;this._uqGuardM=.6;});
-      else if(mut==='lance_mines'){ const x0=p.x,y0=p.y; this.artDelay?.(350,()=>{ if(this.state!=='play')return; const x1=p.x,y1=p.y; for(let i=1;i<=3;i++){ const x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4,m=this.trackArtVfx?.(this.camWorld(this.add.circle(x,y,9,0x9fe8ff,.9).setStrokeStyle(2,0xffffff).setDepth(8))); this.artDelay?.(600+i*80,()=>{ if(m?.active)m.destroy(); if(this.state==='play')this.modBoom(x,y,80,2.2*um,true); }); } }); } } }
+      else if(mut==='lance_mines'){ const x0=p.x,y0=p.y; this.artDelay?.(350,()=>{ if(this.state!=='play')return; const x1=p.x,y1=p.y; for(let i=1;i<=3;i++){ const x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4,m=this.trackArtVfx?.(this.camWorld(this.add.circle(x,y,9,0x9fe8ff,.9).setStrokeStyle(2,0xffffff).setDepth(8))); this.artDelay?.(600+i*80,()=>{ if(m?.active)m.destroy(); if(this.state==='play')this.modBoom(x,y,80,2.2*um,true,true); }); } }); } } }
   /* v8.2.63 เจ้าของ: Phantom Rush ลดคูลดาวน์รวม (Dash/ฆ่า/Ghost Refund) ได้ไม่เกิน 40% ต่อรอบ */
   phRefund(n){ if(!(n>0)||!(this.uniqueCd>0))return; if(this.basicAttack?.path!=='dashboxer'){ this.uniqueCd=Math.max(0,this.uniqueCd-n); return; } const left=Math.max(0,(this._phCap||0)-(this._phRef||0)),k=Math.min(n,left); this._phRef=(this._phRef||0)+k; this.uniqueCd=Math.max(0,this.uniqueCd-k); }
   /* v8.3.182 เจ้าของ: Unique โดนฝูง ≥10 ตัว = คืนคูลดาวน์ 25% · ครั้งเดียวต่อการกด · เคารพเพดานเดิมของ Phantom Rush / Cocoa */
@@ -28738,9 +28740,11 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       else if(k==='killCharge'&&this._killChg>=d.n&&!this.taroIsSecondary?.()){ this._killChg=0; m*=d.mul; this.floatText?.(e.x,e.y-30,'🔋',0xffe066); }
       else if(k==='dashRage'&&this._rageStk>0)m*=1+0.06*this._rageStk;
       else if(k==='execute'&&e.hp<e.maxhp*d.hp)m*=d.mul; else if(k==='bossBonus'&&(e.isBoss||e.isMini||e.isElite))m*=d.mul; else if(k==='frozenMul'&&(e.frozen>0||this.glacierBrittle(e)))m*=d.mul;
-      else if(k==='nthHit'&&!this.taroIsSecondary?.()){ this._modHits=(this._modHits||0)+1; if(this._modHits%d.n===0){ m*=d.mul; this.floatText&&this.floatText(e.x,e.y-30,d.emoji,0xffd166); if(d.boom)this.modBoom(e.x,e.y,d.boom,d.mul*0.5); } } }
+      else if(k==='nthHit'&&!this.taroIsSecondary?.()&&!(this._modBlast&&(e.isBoss||e.isMini))){ this._modHits=(this._modHits||0)+1; if(this._modHits%d.n===0){ m*=d.mul; this.floatText&&this.floatText(e.x,e.y-30,d.emoji,0xffd166); if(d.boom)this.modBoom(e.x,e.y,d.boom,d.mul*0.5); } } }
     return m; }
-  modBoom(x,y,r,mul,freeze){ if(this._modTick)return; const t=this.elapsed||0; if(t-(this._modBT||0)>0.25){this._modBT=t;this._modBN=0;} if(++this._modBN>8)return; this._modTick=true; this.explodeAt(x,y,r,this.relicDmg(mul)); if(freeze)this.modFreeze(x,y,r); this._modTick=false; }
+  modBoom(x,y,r,mul,freeze,full){ if(this._modTick)return; const t=this.elapsed||0; if(t-(this._modBT||0)>0.25){this._modBT=t;this._modBN=0;} if(++this._modBN>8)return; this._modTick=true; this._modBlast=!full; this.explodeAt(x,y,r,this.relicDmg(mul)); this._modBlast=false; if(freeze)this.modFreeze(x,y,r); this._modTick=false; }
+  /* v8.3.217 เจ้าของ: บอส/มินิบอสโดนระเบิดจากการ์ดได้ไม่เกิน MOD_BLAST_BOSS ครั้ง/วิ (Crown Seed เคยโดน ~17 ครั้ง/วิ = ดาเมจบอส ×3.5) · มอนธรรมดา/Elite เท่าเดิม */
+  modBlastOk(e){ const t=this.elapsed||0,L=e._blastAt=(e._blastAt||[]).filter(q=>t>=q&&t-q<1); if(L.length>=MOD_BLAST_BOSS)return false; L.push(t); return true; }
   modFreeze(x,y,r){ this.enemies.children.iterate(e=>{ if(e&&e.active&&this.dist(e.x,e.y,x,y)<r)this.applyFreeze(e,0.6,false); }); }
   // v6.67: item Play mods
   gearModBoom(x,y,r,mul,col){ if(this._gmTick)return; this._gmTick=true; this.explodeAt(x,y,r,this.relicDmg(mul)); this._gmTick=false; if(col&&this.fxOk&&this.fxOk()&&!this.shockPop?.(x,y,r,col,8)){const c=this.camWorld(this.add.circle(x,y,r,col,0.18).setStrokeStyle(3,col,0.8).setDepth(8));this.tweens.add({targets:c,alpha:0,scale:1.15,duration:260,onComplete:()=>c.destroy()});} }
@@ -29047,7 +29051,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       tg.forEach((e,k)=>this.time.delayedCall(k*90,()=>{ if(!e.active)return; const bm=X.uqBeam,dd=Math.hypot(e.x-ax,e.y-ay); if(has(bm))this.spawnFxAnim?.(bm,ax,ay,{force:true,normal:true,depth:99000,rotation:Math.atan2(e.y-ay,e.x-ax),scaleX:dd/ASSET_FX[bm].fw,scaleY:.85}); else { const g=this.camWorld(this.add.graphics().setDepth(99000)); g.lineStyle(6,F.col,.8); g.lineBetween(ax,ay,e.x,e.y); this.tweens.add({targets:g,alpha:0,duration:300,onComplete:()=>g.destroy()}); } hit(e); })); }
     else tg.forEach((e,k)=>this.time.delayedCall(k*70,()=>{ if(!e.active)return; if(has(X.uq))this.spawnFxAnim?.(X.uq,e.x,e.y-10,{force:true,normal:true,depth:99000,scale:(X.us||110)/ASSET_FX[X.uq].fw}); this.time.delayedCall(140,()=>hit(e)); })); }
   supMintSlow(e){ const P=this.player; if(!P)return 1; const dx=e.x-P.x,dy=e.y-P.y,r=SUPPORT_MINT_SLOW_R; return dx*dx+dy*dy<=r*r?1-(SUPPORT_BUFF.mint.slow||0):1; }
-  damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;const _rawAmt=this._rawPctHit?amount:null;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
+  damage(e,amount,x,y,sesameOrbDamage){ if(!e.active)return;if(this._modBlast&&(e.isBoss||e.isMini)&&!this.modBlastOk(e))return;const _rawAmt=this._rawPctHit?amount:null;if(e._c1Dr)amount*=e._c1Dr;   /* v8.3.23 Shield Carrier / Elite Duo */if(e._afxDr||e._afxShield>0){amount=this.eliteAffixAbsorb(e,amount);if(!(amount>0))return;}   /* v8.3.101 🛡️ Armored / 🔰 Warden */if(e._emergeUntil&&(this.time?.now||0)<e._emergeUntil)return;if(e._hhShell>0&&this.hhShellBlock?.(e))return;if(this.isSesRune?.())amount*=sesameOrbDamage??this.sesRuneStats().damage;const taroDirect=this.taroTakeDirect?.(e);
     // Phase Gate: Lockedดาเมจทันทีที่ชนเส้นเลือด และInvincibleจนแอนิเมชันเปลี่ยนเฟสจบ
     if((e.isBoss||e.isMini)&&(e._phaseGateLocked||(e._phaseInvuln||0)>0)){
       const now=this.elapsed||0;if(now>=(e._phaseImmunePopAt||0)){e._phaseImmunePopAt=now+0.38;this.popDmg('Invincible',x,y,false);}return;

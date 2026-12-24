@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **24 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.216** · `game.js` ~32.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ตรวจล่าสุด: **25 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.217** · `game.js` ~32.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -61,6 +61,7 @@
 | เครื่องรางภารกิจรอง (v8.3.213) | `CHARMS` 8 แบบ · เศษ 5/7/10 ต่อครั้งตามระดับ · 20 เศษ = 1 ชิ้น · เลือกที่หน้าเลือกด่านหลังผ่าน C1-5 · ไม่มีใบไหนเพิ่มดาเมจ |
 | Mayhem Finale (v8.3.214) | `mayhemFinale` + `finaleHorde` · ฝูง 80 ตัว HP 1 (เครื่องช้า 60/40 · C1-1 ไม่มี) → ภาพช้า 0.6 วิ → ระเบิดตามธีม · ธรรมดาตายทั้งจอ Elite −30% บอส/มินิบอสไม่โดน · เฉพาะภารกิจรองใน Story |
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
+| การ์ดอ่านง่าย + ดาเมจบอส (v8.3.217) | `CARD_SHORT` ข้อสั้นไม่เกิน 3 ข้อบนการ์ด Mutation/Evolution · `ARENA_DARK` Shrinking Arena มืดนอกวงใน 2 วิ · `MOD_BLAST_BOSS=2` ระเบิดจากการ์ด (`modBoom`) โดนบอส/มินิบอส ≤ 2 ครั้ง/วิ และไม่นับเป็นฮิตของ Crown Seed · มอน/Elite เท่าเดิม |
 | Sugar Chest (v8.3.216) | ใช้ฉาก `openChest` เดียวกับ Silver/Gold · หีบเงินย้อมชมพู · ราคา/โอกาส/เงินคืนเท่าเดิม |
 | Elite ถึกขึ้น + Sticky Mochi (v8.3.203) | Story: Elite/มอนพิเศษ HP C1-1 เท่าเดิม · C1 ×1.3 · C2 ×2 · C3 ×2.5 + 2%/เลเวล (`eliteTough` / `foeTough` / `eliteBig` src/23) · Juicy Foes, ลักษณะรอบ และ Relic เลือดมอนมีผลกับ Elite แล้ว · เหตุการณ์สุ่ม Sticky Mochi 15%/เวฟ ตั้งแต่ C1-3 ด่านละครั้ง 25 วิ มอนรวมก้อนสูงสุด 12 ตัว (`stickyTick` · `SM_*` src/11) |
 | Crown Root เหตุการณ์สุ่ม (v8.3.200) | `crownRootEventTick` · `CR_EVENT_*` · Ch2 ขึ้นไป 15%/เวฟ C2-5 35% · รากไล่ 20 วิ โดนทั้งผู้เล่นและมอน · ไม่เกิดพร้อม Seed Rift · เลิกเป็นภารกิจและการ์ด Root Lure |
