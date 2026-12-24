@@ -3122,5 +3122,1145 @@
     ],
     "distinct": 8,
     "needsReview": false
+  },
+  {
+    "key": "char_taro_victory__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          13,
+          11,
+          114,
+          117
+        ],
+        "box": [
+          26,
+          11,
+          102,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 1,
+        "reference": [
+          10,
+          13,
+          118,
+          117
+        ],
+        "box": [
+          27,
+          13,
+          102,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 2,
+        "reference": [
+          9,
+          10,
+          118,
+          116
+        ],
+        "box": [
+          25,
+          10,
+          103,
+          116
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 3,
+        "reference": [
+          6,
+          10,
+          121,
+          116
+        ],
+        "box": [
+          24,
+          10,
+          104,
+          116
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 4,
+        "reference": [
+          13,
+          13,
+          114,
+          117
+        ],
+        "box": [
+          26,
+          13,
+          101,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 5,
+        "reference": [
+          12,
+          11,
+          114,
+          117
+        ],
+        "box": [
+          25,
+          11,
+          102,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 6,
+        "reference": [
+          12,
+          11,
+          115,
+          117
+        ],
+        "box": [
+          26,
+          11,
+          102,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 10
+      },
+      {
+        "frame": 7,
+        "reference": [
+          12,
+          11,
+          115,
+          117
+        ],
+        "box": [
+          25,
+          11,
+          102,
+          117
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 10
+      }
+    ],
+    "distinct": 8,
+    "needsReview": false
+  },
+  {
+    "key": "char_taro_attack__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          13,
+          2,
+          114,
+          121
+        ],
+        "box": [
+          22,
+          2,
+          106,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 2
+      },
+      {
+        "frame": 1,
+        "reference": [
+          13,
+          2,
+          114,
+          121
+        ],
+        "box": [
+          27,
+          2,
+          101,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 2
+      },
+      {
+        "frame": 2,
+        "reference": [
+          5,
+          28,
+          123,
+          121
+        ],
+        "box": [
+          37,
+          28,
+          92,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 3,
+        "reference": [
+          4,
+          25,
+          121,
+          121
+        ],
+        "box": [
+          25,
+          25,
+          100,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 4,
+        "reference": [
+          5,
+          32,
+          123,
+          121
+        ],
+        "box": [
+          20,
+          32,
+          109,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 5,
+        "reference": [
+          4,
+          27,
+          121,
+          121
+        ],
+        "box": [
+          31,
+          27,
+          95,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 6,
+        "reference": [
+          4,
+          2,
+          122,
+          121
+        ],
+        "box": [
+          20,
+          2,
+          106,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 2
+      },
+      {
+        "frame": 7,
+        "reference": [
+          15,
+          2,
+          111,
+          121
+        ],
+        "box": [
+          19,
+          2,
+          107,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 2
+      }
+    ],
+    "distinct": 8,
+    "needsReview": false
+  },
+  {
+    "key": "char_yuzu__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          14,
+          7,
+          112,
+          121
+        ],
+        "box": [
+          26,
+          7,
+          100,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 1,
+        "reference": [
+          16,
+          7,
+          111,
+          121
+        ],
+        "box": [
+          27,
+          7,
+          100,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 2,
+        "reference": [
+          12,
+          44,
+          116,
+          121
+        ],
+        "box": [
+          25,
+          44,
+          103,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 3,
+        "reference": [
+          13,
+          8,
+          114,
+          121
+        ],
+        "box": [
+          24,
+          8,
+          104,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 4,
+        "reference": [
+          12,
+          14,
+          117,
+          121
+        ],
+        "box": [
+          25,
+          14,
+          104,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 5,
+        "reference": [
+          15,
+          26,
+          112,
+          121
+        ],
+        "box": [
+          29,
+          26,
+          98,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 6,
+        "reference": [
+          6,
+          65,
+          119,
+          121
+        ],
+        "box": [
+          12,
+          65,
+          114,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 7,
+        "reference": [
+          10,
+          18,
+          118,
+          121
+        ],
+        "box": [
+          27,
+          18,
+          102,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      }
+    ],
+    "distinct": 8,
+    "needsReview": false
+  },
+  {
+    "key": "char_yuzu_run__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          9,
+          6,
+          117,
+          121
+        ],
+        "box": [
+          25,
+          6,
+          101,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 1,
+        "reference": [
+          9,
+          6,
+          118,
+          121
+        ],
+        "box": [
+          23,
+          6,
+          104,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 2,
+        "reference": [
+          8,
+          6,
+          118,
+          121
+        ],
+        "box": [
+          23,
+          6,
+          104,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 3,
+        "reference": [
+          9,
+          6,
+          117,
+          121
+        ],
+        "box": [
+          21,
+          6,
+          106,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 4,
+        "reference": [
+          11,
+          14,
+          116,
+          121
+        ],
+        "box": [
+          22,
+          14,
+          105,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 5,
+        "reference": [
+          10,
+          14,
+          117,
+          121
+        ],
+        "box": [
+          20,
+          14,
+          107,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 6,
+        "reference": [
+          11,
+          11,
+          116,
+          121
+        ],
+        "box": [
+          20,
+          11,
+          108,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 7,
+        "reference": [
+          10,
+          6,
+          116,
+          121
+        ],
+        "box": [
+          17,
+          6,
+          109,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 8,
+        "reference": [
+          9,
+          6,
+          117,
+          121
+        ],
+        "box": [
+          17,
+          6,
+          109,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 9,
+        "reference": [
+          6,
+          7,
+          121,
+          121
+        ],
+        "box": [
+          16,
+          7,
+          111,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 10,
+        "reference": [
+          8,
+          6,
+          118,
+          121
+        ],
+        "box": [
+          19,
+          6,
+          108,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 11,
+        "reference": [
+          10,
+          6,
+          116,
+          121
+        ],
+        "box": [
+          21,
+          6,
+          106,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      }
+    ],
+    "distinct": 12,
+    "needsReview": false
+  },
+  {
+    "key": "char_yuzu_attack__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          8,
+          6,
+          119,
+          121
+        ],
+        "box": [
+          27,
+          6,
+          100,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 1,
+        "reference": [
+          6,
+          6,
+          121,
+          121
+        ],
+        "box": [
+          22,
+          6,
+          105,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 2,
+        "reference": [
+          20,
+          35,
+          107,
+          121
+        ],
+        "box": [
+          35,
+          35,
+          92,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 3,
+        "reference": [
+          6,
+          6,
+          121,
+          121
+        ],
+        "box": [
+          23,
+          6,
+          105,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 4,
+        "reference": [
+          6,
+          9,
+          121,
+          121
+        ],
+        "box": [
+          23,
+          9,
+          105,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 5,
+        "reference": [
+          20,
+          20,
+          107,
+          121
+        ],
+        "box": [
+          30,
+          20,
+          97,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 6,
+        "reference": [
+          15,
+          24,
+          112,
+          121
+        ],
+        "box": [
+          29,
+          24,
+          98,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 7,
+        "reference": [
+          18,
+          14,
+          110,
+          121
+        ],
+        "box": [
+          29,
+          14,
+          100,
+          121
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 6
+      }
+    ],
+    "distinct": 8,
+    "needsReview": false
+  },
+  {
+    "key": "char_yuzu_combo_motion823__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          19,
+          3,
+          108,
+          120
+        ],
+        "box": [
+          29,
+          3,
+          99,
+          120
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 3
+      },
+      {
+        "frame": 1,
+        "reference": [
+          20,
+          4,
+          112,
+          119
+        ],
+        "box": [
+          28,
+          4,
+          104,
+          119
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 4
+      },
+      {
+        "frame": 2,
+        "reference": [
+          20,
+          5,
+          114,
+          119
+        ],
+        "box": [
+          27,
+          5,
+          107,
+          119
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 5
+      },
+      {
+        "frame": 3,
+        "reference": [
+          19,
+          5,
+          109,
+          119
+        ],
+        "box": [
+          24,
+          5,
+          104,
+          119
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 5
+      },
+      {
+        "frame": 4,
+        "reference": [
+          21,
+          5,
+          111,
+          120
+        ],
+        "box": [
+          26,
+          5,
+          106,
+          120
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 5
+      },
+      {
+        "frame": 5,
+        "reference": [
+          23,
+          5,
+          108,
+          120
+        ],
+        "box": [
+          31,
+          5,
+          101,
+          120
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 5
+      },
+      {
+        "frame": 6,
+        "reference": [
+          23,
+          6,
+          110,
+          120
+        ],
+        "box": [
+          32,
+          6,
+          101,
+          120
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 6
+      },
+      {
+        "frame": 7,
+        "reference": [
+          24,
+          4,
+          109,
+          120
+        ],
+        "box": [
+          30,
+          4,
+          104,
+          120
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 4
+      }
+    ],
+    "distinct": 8,
+    "needsReview": false
   }
 ]

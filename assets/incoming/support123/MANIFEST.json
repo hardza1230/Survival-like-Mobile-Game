@@ -94,5 +94,53 @@
     "anchor": "center",
     "background": "transparent",
     "sourceKey": "sup100_badge_mint"
+  },
+  {
+    "key": "sup104_cutin_taro__plain",
+    "file": "sup104_cutin_taro__plain.png",
+    "bytes": 329741,
+    "sha256": "26b5fa1f429d5e3314b6f47f9019200ddf532bd48934c00c2449017d33c2ee39",
+    "width": 1024,
+    "height": 384,
+    "frameWidth": 1024,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "sourceKey": "sup104_cutin_taro"
+  },
+  {
+    "key": "sup104_act_taro__plain",
+    "file": "sup104_act_taro__plain.png",
+    "bytes": 322805,
+    "sha256": "5bd17e8f0de7164b826cbabc0b02e6bdc47eb98814d63ea37f0544cc2a475607",
+    "width": 1152,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 6,
+    "loop": false,
+    "anchor": "feet",
+    "background": "transparent",
+    "sourceKey": "sup104_act_taro"
+  },
+  {
+    "key": "sup100_badge_taro__plain",
+    "file": "sup100_badge_taro__plain.png",
+    "bytes": 33655,
+    "sha256": "c437d13fff7a76a217e5a04d88bd5462c5a142dd6666ffa641f75251b838cfcd",
+    "width": 128,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "sourceKey": "sup100_badge_taro"
   }
 ]

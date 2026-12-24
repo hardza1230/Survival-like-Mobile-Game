@@ -558,5 +558,279 @@
     "frames": [],
     "distinct": 1,
     "needsReview": false
+  },
+  {
+    "key": "sup104_cutin_taro__plain",
+    "rgba8": true,
+    "frames": [],
+    "distinct": 1,
+    "needsReview": false
+  },
+  {
+    "key": "sup104_act_taro__plain",
+    "rgba8": true,
+    "frames": [
+      {
+        "frame": 0,
+        "reference": [
+          40,
+          40,
+          156,
+          163
+        ],
+        "box": [
+          53,
+          40,
+          143,
+          163
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 28
+      },
+      {
+        "frame": 1,
+        "reference": [
+          42,
+          35,
+          155,
+          155
+        ],
+        "box": [
+          48,
+          35,
+          150,
+          155
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 35
+      },
+      {
+        "frame": 2,
+        "reference": [
+          37,
+          38,
+          154,
+          168
+        ],
+        "box": [
+          41,
+          38,
+          151,
+          168
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 23
+      },
+      {
+        "frame": 3,
+        "reference": [
+          40,
+          63,
+          158,
+          177
+        ],
+        "box": [
+          51,
+          62,
+          148,
+          176
+        ],
+        "feetDelta": -1,
+        "centerDelta": [
+          0.5,
+          -1
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 4,
+        "reference": [
+          46,
+          45,
+          152,
+          176
+        ],
+        "box": [
+          52,
+          45,
+          146,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 5,
+        "reference": [
+          46,
+          41,
+          152,
+          176
+        ],
+        "box": [
+          52,
+          41,
+          147,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 6,
+        "reference": [
+          44,
+          35,
+          155,
+          176
+        ],
+        "box": [
+          49,
+          35,
+          151,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0.5,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 7,
+        "reference": [
+          43,
+          33,
+          157,
+          176
+        ],
+        "box": [
+          47,
+          33,
+          153,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 8,
+        "reference": [
+          45,
+          36,
+          154,
+          176
+        ],
+        "box": [
+          49,
+          36,
+          150,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 9,
+        "reference": [
+          47,
+          40,
+          151,
+          176
+        ],
+        "box": [
+          52,
+          40,
+          146,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 10,
+        "reference": [
+          38,
+          40,
+          165,
+          176
+        ],
+        "box": [
+          41,
+          40,
+          161,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          -0.5,
+          0
+        ],
+        "edge": 15
+      },
+      {
+        "frame": 11,
+        "reference": [
+          41,
+          41,
+          162,
+          176
+        ],
+        "box": [
+          46,
+          41,
+          157,
+          176
+        ],
+        "feetDelta": 0,
+        "centerDelta": [
+          0,
+          0
+        ],
+        "edge": 15
+      }
+    ],
+    "distinct": 12,
+    "needsReview": false
+  },
+  {
+    "key": "sup100_badge_taro__plain",
+    "rgba8": true,
+    "frames": [],
+    "distinct": 1,
+    "needsReview": false
   }
 ]
