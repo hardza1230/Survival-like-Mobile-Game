@@ -123,7 +123,7 @@
     this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
-    this._runBoxes=[]; this._legendN=0; this.greedClear?.(); this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false; this._runCurrency={}; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
+    this._runBoxes=[]; this._legendN=0; this.greedClear?.(); this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false; this._runCurrency={}; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this._charm=null; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
     if(typeof Save!=='undefined')Save._threadMul=1;this.eliteAffixClear?.();this._bossZoom=1;this._uqZoom=1;this._uqNudgeAt=null;this._uqPunchAt=null;this.applyMainZoom();
     this.bossUI.forEach(o=>o.setVisible(false));
     // 🎓 Training Ground — พื้นที่เปล่าสำหรับสอนเล่น (ไม่มี props / ไม่มีเวฟ / พื้นหลังโล่ง) coach คุมการสปอนเอง
@@ -153,6 +153,7 @@
     this.showBanner(`${st.emoji} Stage ${stageNo}: ${st.name}`, st.lore+' · ⚡ '+pg.rating+'/'+pg.recommended+' '+pg.label, 3000);
     this.updateWaveText();
     this.expSupplyApply?.();   /* v8.2.32 Expedition Supplies */
+    this.charmApply?.();   /* v8.3.213 */
     if(this.bossRush){ this._finalStoryShown=true; this.stageTxt.setText(this._pinnacleRun?'✦ Pinnacle · The Hunger Beneath':'👑 Boss Rush '+(this._rushPos+1)+'/'+this._rushList.length+' · '+st.name);
       if(this._rushPos===0){ this._rushT0=this.elapsed||0; this.pendingLvl=(this.pendingLvl||0)+6; }
       if(this.pendingLvl>0)this.time.delayedCall(600,()=>{ if(this.state==='play'&&this.pendingLvl>0)this.openLevelUp(); });
@@ -1323,7 +1324,7 @@
     K.T-=dt; this.stackRun(()=>{ this.sigTick(dt,K.o); if(K.o._timedGoal&&K.S&&(K.S.t||0)>=K.o.target&&!K.o.done)this.hhFinish?.(K.o,K.S); if(!K.o.done&&K.o.target>0&&K.o.progress>=K.o.target)this.stackComplete(); });
     if(!K.o.done&&K.T<=0){ if(K.o.type==='grandmasPot'&&K.S?.max){ if(K.S.phase==='cook')this.stackRun(()=>this.gpRoundEnd(K.o,K.S,true)); return; }   /* v8.3.187 หม้อได้ไปโต๊ะเสมอ */ if(K.o._timedGoal)this.stackRun(()=>this.hhFinish?.(K.o,K.S)); else this.stackEnd(true,'timeout'); return; }
     const o=K.o,pot=o.type==='grandmasPot',v=pot?(K.S?.phase==='cook'?this.gpHud(K.S).slice(3):(K.S?.flavor|0)+' Flavor'):o.type==='hungerHerald'?'Defeat the marked foes':o._timedGoal?Math.ceil(Math.max(0,K.T))+'s':Math.floor(o.progress)+'/'+(o.target||1); K.txt?.setText('➕ '+o.emoji+' '+o.name+' · '+v+(o._timedGoal||pot?'':' · '+Math.ceil(Math.max(0,K.T))+'s')).setVisible(true); if(K.chip&&K.txt)K.chip.setDisplaySize(Math.max(160,K.txt.width+40),24); }
-  stackComplete(){ const K=this._stack; if(!K||K.o.done)return; const o=K.o; o.done=true; o._won=true; const bonus=Math.round((6+(this.stageIndex+1)*2+this.waveIndex*2)*(this.maPay?.(o)||1)); o._teleSugar=(o._teleSugar||0)+bonus; this.missionTele?.(o,o._ultResult==='take'?'cash_out':'done'); this.maEarn?.(1); this.sugarStage+=bonus; this.sugarRun+=bonus;   // ภารกิจเสริมจบ: รางวัลเต็มเหมือนภารกิจหลัก แต่ไม่ปิดเวฟ
+  stackComplete(){ const K=this._stack; if(!K||K.o.done)return; const o=K.o; o.done=true; o._won=true; this.charmGain?.(o.type); const bonus=Math.round((6+(this.stageIndex+1)*2+this.waveIndex*2)*(this.maPay?.(o)||1)); o._teleSugar=(o._teleSugar||0)+bonus; this.missionTele?.(o,o._ultResult==='take'?'cash_out':'done'); this.maEarn?.(1); this.sugarStage+=bonus; this.sugarRun+=bonus;   // ภารกิจเสริมจบ: รางวัลเต็มเหมือนภารกิจหลัก แต่ไม่ปิดเวฟ
     const sw=this._stackSwap; const give=()=>((f)=>this.msnGive?.(o,(false),f)??f())(()=>{ this.missionLootBurst?.(o,bonus); this.missionRewardGive?.(o); if(typeof LEAGUE_MISSIONS!=='undefined'&&LEAGUE_MISSIONS.includes(o.type))this.leagueCurrencyDrop?.(o); }); if(sw)give(); else this.stackRun(give);
     this.missionJuice?.(o); this.doubleClearMark?.('side');
     if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun); this.showBanner?.(o._ultResult==='take'?'🎁 Trial cashed out':'✅ Side mission complete','Sugar +'+bonus,1400); Sfx.orderCue?.('mission_tube_pop',.4,.5); this.time?.delayedCall?.(0,()=>{ if(this._stack===K)this.stackEnd(false); }); }

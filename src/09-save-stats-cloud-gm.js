@@ -419,7 +419,7 @@ const Stats={
       c.result=result; if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d; c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
       c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top; if(result==='quit')c.ui=quitContext(g);
       try{ const tot=Object.values(by).reduce((x,y)=>x+y,0)||1; c.dmg=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,5).map(k=>k+' '+Math.round(100*by[k]/tot)+'%').join(', '); c.maxhp=Math.round((g.player&&g.player.maxhp)||0); c.pwEnd=typeof heroPower==='function'?heroPower(c.hero,g.basicAttack):null; }catch(e){}
-      try{ c.mx=g.mxSummary?.(); }catch(e){}
+      try{ c.mx=g.mxSummary?.(); if(g._charm)c.mx=Object.assign(c.mx||{},{charm:g._charm}); }catch(e){}
       const a=this.load(); a.push(c); this.saveAll(a); try{ Tele.enqueue(c,this.stageLab(c.stage)); }catch(e){} try{ Cloud.queueStats(); }catch(e){} }catch(e){} },
   merge(remote){ const key=r=>(r&&r.t)+'|'+(r&&r.hero)+'|'+(r&&r.stage), seen=new Set(), out=[]; for(const r of this.load().concat(remote||[])){ if(!r||!r.t)continue; const k=key(r); if(seen.has(k))continue; seen.add(k); out.push(r); } out.sort((x,y)=>x.t-y.t); this.saveAll(out); return out; },
   clear(){ try{ localStorage.removeItem('mochi_stats'); }catch(e){} },

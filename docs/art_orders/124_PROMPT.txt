@@ -1,0 +1,25 @@
+You are the art production AI for the mobile game Mochi Mayhem (cute mochi and sweets fantasy, soft painted 3D look, thick dark-brown outline, warm light from the upper left). Produce art order 124: 16 item icons, 8 pairs of a small piece and the finished charm it makes.
+
+FILES (PNG 32-bit RGBA, 256x256, real transparent background, one object centered, 8% empty margin, exact lowercase names)
+1. ch124_frag_herald.png - broken brass horn tip, purple glow in the crack
+2. ch124_charm_herald.png - curved brass war horn with a pink ribbon
+3. ch124_frag_pot.png - a pinch of red-orange spice
+4. ch124_charm_pot.png - clay spice jar with a checkered cloth lid
+5. ch124_frag_golem.png - crumb of brown baked golem dough
+6. ch124_charm_golem.png - lump of dough shaped like a tiny golem face
+7. ch124_frag_fog.png - drop of gray-green fog
+8. ch124_charm_fog.png - corked glass bottle with swirling fog
+9. ch124_frag_trees.png - one golden seed
+10. ch124_charm_trees.png - cloth pouch full of golden seeds
+11. ch124_frag_mirror.png - pale blue mirror shard
+12. ch124_charm_mirror.png - silver hand mirror with one light flash
+13. ch124_frag_vault.png - broken half of a gold key
+14. ch124_charm_vault.png - complete gold key with a seed-shaped head
+15. ch124_frag_nectar.png - pink-gold drop of nectar
+16. ch124_charm_nectar.png - small nectar vial with a flower tied at the neck
+
+SIZE IN GAME: pieces (frag) are shown at 24-28 px, charms at 40-48 px. Use big simple shapes and strong contrast on dark purple. Each pair needs its own main color and silhouette. A piece must never be mistaken for its finished charm.
+
+NEVER: text, numbers, logos, frames, background, checkerboard, white halo, hands or characters.
+
+DELIVERY: assets/incoming/charms124/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount 1, columns 1, loop false, anchor [0.5,0.5], background "transparent"), PROMPTS.json and QA_REPORT.json. If you cannot write files, send the images with the exact file names. Do not change game code and do not add extra images.

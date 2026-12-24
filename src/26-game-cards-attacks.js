@@ -1346,7 +1346,7 @@
   relicDmg(mul){ return (10+(this.level||1)*1.5)*(this.player.dmgMul||1)*mul; }   /* v8.3.211 เจ้าของ: ตัดโบนัส +35%/ด่าน (damage() คูณพลังอาวุธอยู่แล้ว = คูณซ้ำ · C3-1 เคยเป็น ×4.5) */
   /* v8.2.29 Pact Relics: รวมผลกับด่านจาก Relic + Trade-off ที่ถือ + คำสาป Cursed Crown ของเวฟนี้ */
   rpIds(){ const out=Object.keys(this._rel||{}).filter(k=>this._rel[k]); for(const t of (this.basicAttack?.trades||[]))out.push(t); return out; }
-  rpMul(key){ if(typeof RP_FX==='undefined')return 1; let m=1; for(const id of this.rpIds()){ const f=RP_FX[id]; if(f&&typeof f[key]==='number')m*=f[key]; } const c=this._crownCurse; if(c&&c.fx&&typeof c.fx[key]==='number')m*=c.fx[key]; if(this._greed){ if(key==='eliteRate')m*=1+this.greedSum('eliteRate'); else if(key==='eliteDrop'){ const n=this.greedN('feast'); if(n)m*=Math.pow(2,n); } } return m; }
+  rpMul(key){ if(typeof RP_FX==='undefined')return 1; let m=1; for(const id of this.rpIds()){ const f=RP_FX[id]; if(f&&typeof f[key]==='number')m*=f[key]; } const c=this._crownCurse; if(c&&c.fx&&typeof c.fx[key]==='number')m*=c.fx[key]; if(key==='eliteRate'&&this._charm==='herald')m*=CHARM_FX.elite; if(this._greed){ if(key==='eliteRate')m*=1+this.greedSum('eliteRate'); else if(key==='eliteDrop'){ const n=this.greedN('feast'); if(n)m*=Math.pow(2,n); } } return m; }
   rpAdd(key){ if(typeof RP_FX==='undefined')return 0; let a=0; for(const id of this.rpIds()){ const f=RP_FX[id]; if(f&&typeof f[key]==='number')a+=f[key]; } return a; }
   rpHas(key){ return this.rpIds().some(id=>typeof RP_FX!=='undefined'&&RP_FX[id]&&RP_FX[id][key]!=null); }
   rpMsnRw(type){ let m=this.rpMul('msnRw'); for(const id of this.rpIds()){ const f=typeof RP_FX!=='undefined'&&RP_FX[id]; if(f&&f.rwType&&f.rwType[type])m*=f.rwType[type]; } return m; }

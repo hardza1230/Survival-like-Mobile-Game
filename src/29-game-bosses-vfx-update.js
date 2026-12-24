@@ -1353,7 +1353,7 @@
 
     if(this.player.iframe>0)this.player.iframe-=dt;
     if(!Number.isFinite(this.player.maxhp)||this.player.maxhp<=0)this.player.maxhp=90;
-    if(!Number.isFinite(this.player.hp))this.player.hp=this.player.maxhp;if(!this._voiceLowHp&&this.player.hp>0&&this.player.hp/this.player.maxhp<.25){if(this.voiceBark?.('lowhp'))this._voiceLowHp=true;if(!this._rubyLowHp){this._rubyLowHp=true;this.rubyVoiceReact?.('lowhp',4000);}}   // safety net: กัน HP ค้าง NaN
+    if(!Number.isFinite(this.player.hp))this.player.hp=this.player.maxhp;this.charmTick?.();if(!this._voiceLowHp&&this.player.hp>0&&this.player.hp/this.player.maxhp<.25){if(this.voiceBark?.('lowhp'))this._voiceLowHp=true;if(!this._rubyLowHp){this._rubyLowHp=true;this.rubyVoiceReact?.('lowhp',4000);}}   // safety net: กัน HP ค้าง NaN
     const regenPerSec=(this.recipeHas('noheal')||this.player._uqNoRegen?0:1)*this.pactHealMul()*Math.min(this.player.maxhp*0.03,(this.player.regen||0)+(this.player.regenFlat||0)+this.player.maxhp*((this.player.regenPct||0)+(this.isSesRune?.()?this.sesRuneStats().regen:0)));
     if(regenPerSec>0){if(this.player.forgeMods&&forgeValue(this.player,24))forgeHeal(this,regenPerSec*dt,false);   /* v8.3.90 เจ้าของ: Overflow Cream ไม่นับฟื้นเลือดต่อวิ */else if(this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+regenPerSec*dt);}
     if(this._cocoaRegenT>0){ this._cocoaRegenT-=dt; if(!this.recipeHas('noheal')&&this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+this.player.maxhp*(this._cocoaRegenPct||0)*this.pactHealMul()*dt); }   // v7.6.7 Cocoa Unique regen (นอกเพดาน 3%)

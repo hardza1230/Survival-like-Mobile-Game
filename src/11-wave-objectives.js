@@ -262,6 +262,12 @@ function hrData(){ const d=(typeof Save!=='undefined'&&Save.data)||null; if(!d)r
   if(!d.hstone||typeof d.hstone!=='object')d.hstone={y:0,r:0,b:0,g:0};
   { const per=typeof HFRAG_PER_STONE==='number'?HFRAG_PER_STONE:100; for(const k of ['y','r','b','g'])while((d.hfrag[k]|0)>=per){ d.hfrag[k]-=per; d.hstone[k]=(d.hstone[k]|0)+1; } }   /* เศษเกินเกณฑ์ (จากเซฟเก่า) กลายเป็นหินทันที */
   for(const k of ['y','r','b','g']){ d.hfrag[k]=Math.max(0,d.hfrag[k]|0); d.hstone[k]=Math.max(0,d.hstone[k]|0); } return {frag:d.hfrag,stone:d.hstone}; }
+/* v8.3.213 เครื่องรางภารกิจ: เซฟ {frag,n,pick} */
+function charmData(){ const d=(typeof Save!=='undefined'&&Save.data)||{},c=d.charms&&typeof d.charms==='object'&&!Array.isArray(d.charms)?d.charms:(d.charms={}),clean=n=>Number.isSafeInteger(n)&&n>0?n:0;
+  for(const q of ['frag','n'])if(!c[q]||typeof c[q]!=='object')c[q]={}; for(const C of CHARMS){ const f=clean(c.frag[C.k]); c.n[C.k]=clean(c.n[C.k])+Math.floor(f/CHARM_PER); c.frag[C.k]=f%CHARM_PER; }
+  if(!(c.n[c.pick]>0))c.pick=null; return c; }
+function charmOpen(){ return typeof storyCleared==='function'&&storyCleared()>=CHARM_OPEN; }
+function charmGainN(diff){ return CHARM_GAIN[Math.max(1,Math.min(3,diff|0))-1]; }
 function hrColorOf(si,delve){ return delve?'g':si>=10?'b':si>=5?'r':'y'; }
 // Special gates share the existing run lifecycle, never the Domain stone balance.
 const RIFT_HUNTERS=[

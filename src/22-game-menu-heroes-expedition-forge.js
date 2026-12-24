@@ -169,9 +169,13 @@
     const tx=portrait?this.add.text(W/2,y+bh-14,info,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe9b0'}).setOrigin(.5):this.add.text(fx0+rowW+14,y+bh/2,info,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffe9b0'}).setOrigin(0,.5);
     const mw=portrait?bw-16:bx+bw-tx.x-10; if(tx.width>mw)tx.setScale(mw/tx.width); this.menu.add(tx);
     /* v8.3.54 ช่องตัวช่วย (Support) · แถวที่ 2 ของแถบ · ล็อกจนชนะ C1-2 · แตะหน้า = เลือก/ยกเลิก */
-    let extra=0; if(typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON){ const y2=y+bh+4,F='sans-serif';
+    const chOn=typeof CHARMS!=='undefined'&&charmOpen(),chLow=chOn&&this.H<(portrait?720:420),chH=chLow?20:28;   /* จอเตี้ย: แถบเครื่องรางใช้ที่ของบรรทัด Support ไม่ดันการ์ดด่าน */
+    let extra=0; if(!chLow&&typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON){ const y2=y+bh+4,F='sans-serif';
       if(!Save.supportOpen()){ const lt=this.add.text(W/2,y2+9,'🔒 Support hero unlocks after clearing C1-2',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#b7abc9'}).setOrigin(.5); this.menu.add(lt); extra=22; }
       else { const su=Save.supportHero(cur),kt=su&&SUPPORT_KIT[su],lt=this.add.text(W/2,y2+9,kt?'🤝 Support: '+CHARACTERS[su].name+' · '+((typeof SUPPORT_BUFF!=='undefined'&&SUPPORT_BUFF[su]?.name)||kt.name)+' · change in Heroes':'🤝 Pick a Support hero in Heroes',{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#9dffcf'}).setOrigin(.5); if(lt.width>bw-12)lt.setScale((bw-12)/lt.width); this.menu.add(lt); extra=22; } }   /* v8.3.58 เจ้าของ: ย้ายที่เลือกตัวช่วยไปหน้า Heroes · ที่นี่แสดงอย่างเดียว */
+    if(chOn){ const c=charmData(),C=CHARMS.find(q=>q.k===c.pick),have=CHARMS.some(q=>c.n[q.k]>0),y3=y+bh+4+extra,b=this.add.graphics(); b.fillStyle(C?0x3f5a34:0x35264a,1).fillRoundedRect(bx,y3,bw,chH,10).lineStyle(1.5,C?0x9be07a:have?0xffd36e:0x6a5a86,1).strokeRoundedRect(bx,y3,bw,chH,10); this.menu.add(b);
+      const t=this.add.text(W/2,y3+chH/2,C?C.em+' '+C.name+' · '+C.desc:have?'🧿 Pick a mission charm for this stage':'🧿 Mission charms',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:C?'#d8ffc4':'#ffe9b0'}).setOrigin(.5); if(t.width>bw-20)t.setScale((bw-20)/t.width); this.menu.add(t);
+      this._zone(bx,y3-4,bw,chH+8,()=>this.charmPopup()); this.tapZones[this.tapZones.length-1].tag='charm_open'; extra+=chH+(chLow?2:6); }   /* v8.3.213 */
     return bh+(portrait?8:6)+extra;
   }
   // เลือกระดับความยาก 1-5 ก่อนเข้าStage — กฎเหล็ก: ยิ่งยาก ศัตรูยิ่งถึก/แรง แต่better rewards
@@ -939,6 +943,17 @@
     this.slotPopup({id:'oset',title:'Outfits',sub:'Save this look with its dyes, wear it again in one tap',name:'Outfit',own:()=>Cos.setSlots(),max:OSET_MAX,price:OSET_PRICE,get:i=>Cos.set(i),worn:i=>Cos.setWorn(i),save:i=>Cos.setSave(i,hero),buy:()=>Cos.cosSetBuy(),back:()=>{ this._cosPrev=null; this._skinPrev=null; this.buildWardrobe(); },
       wear:i=>{ if(!Cos.setWear(i))return false; Sfx.menuCue?.('ui_cos_equip',.4)||Sfx.select?.(); return true; },
       cells:set=>COS_SLOTS.map(([k])=>{ const c=k==='skin'?Cos.skinItem(set.skin):Cos.item(set.eq[k]),ic=c&&(k==='skin'?c.icon:this.cosIcon(c)); return {art:ic&&this.realTex?.(ic[0])?ic:null,emoji:c?c.emoji||'•':'—',edge:c?c.col:0x4a3f5c,tint:c&&k!=='skin'?COS_DYES[set.dye?.[c.id]|0]?.[1]:null}; })}); }
+  /* v8.3.213 เจ้าของ: เลือกเครื่องรางภารกิจก่อนเข้าด่าน (1 ใบต่อด่าน) · แตะซ้ำ = ถอด */
+  charmPopup(){ if(this._charmC?.active)return; const W=this.W,H=this.H,sy=this._mScroll||0,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); this._charmC=c; Sfx.menuCue?.('login_open',.3); const D=charmData(),two=W>H,cols=two?2:1,rows=CHARMS.length/cols,gap=6,pw=Math.min(W-20,two?720:390),bh=Math.min(62,Math.floor((H-132)/rows)-gap),ph=70+rows*(bh+gap)+42,px=(W-pw)/2,py=sy+Math.max(6,(H-ph)/2),bw=(pw-24-(cols-1)*8)/cols;
+    const shut=()=>{ this.tapZones=[]; c.destroy(); this._charmC=null; this.buildMenuScreen(); };
+    const T=(x,y,t,sz,col,ox=.5,mw=0)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center'}).setOrigin(ox,.5); if(mw&&q.width>mw)q.setScale(mw/q.width); c.add(q); return q; };
+    c.add(this.add.rectangle(0,sy,W,H,0x07040c,.82).setOrigin(0)); const g=this.add.graphics(); g.fillStyle(0x241a30,1).fillRoundedRect(px,py,pw,ph,18).lineStyle(2.5,0xffd166,1).strokeRoundedRect(px,py,pw,ph,18); c.add(g);
+    T(W/2,py+22,'Mission charms',18,'#ffe08a'); T(W/2,py+46,'Side missions drop pieces · '+CHARM_PER+' make a charm · 1 charm per stage',11,'#cfc2d5',.5,pw-24); this.tapZones=[]; this._zone(0,sy,W,H,()=>{},'none');
+    CHARMS.forEach((C,i)=>{ const x=px+12+(i%cols)*(bw+8),y=py+64+Math.floor(i/cols)*(bh+gap),n=D.n[C.k],f=D.frag[C.k],on=D.pick===C.k,b=this.add.graphics(); b.fillStyle(on?0x2f4a2c:n?0x3a2a4c:0x2a2136,1).fillRoundedRect(x,y,bw,bh,12).lineStyle(on?2.5:1.5,on?0x9be07a:n?0xffd36e:0x5a4a66,1).strokeRoundedRect(x,y,bw,bh,12); c.add(b);
+      T(x+26,y+bh/2,C.em,24,'#ffffff').setAlpha(n?1:.5); const tx=x+50,rx=x+bw-10,mw=bw-50-64; T(tx,y+bh*.25,C.name,13,n?'#ffffff':'#b7abc9',0,mw); T(tx,y+bh*.53,C.desc,11,n?'#e6d8ea':'#9a8fa8',0,mw); T(tx,y+bh*.8,C.fem+' '+f+'/'+CHARM_PER+' · '+(WAVE_OBJECTIVES[C.m]?.name||C.frag),10,'#ffd9a0',0,mw);
+      T(rx,y+bh*.32,'×'+n,15,n?'#ffe08a':'#8d8195',1); T(rx,y+bh*.7,on?'✓ On':n?'Use':'',12,on?'#9be07a':'#ffffff',1);
+      this._zone(x,y,bw,bh,()=>{ if(!n){ this.menuToast?.('Finish '+(WAVE_OBJECTIVES[C.m]?.name||C.name)+' to earn '+C.frag+' pieces','#ffd9a0'); return; } D.pick=on?null:C.k; Save.save(); Sfx.select?.(); shut(); }); this.tapZones[this.tapZones.length-1].tag='charm_'+C.k; });
+    const cy=py+ph-22; T(W/2,cy,'Close',14,'#ffb4b4'); this._zone(W/2-70,cy-20,140,40,shut); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='charm_close'; }
   /* v8.3.202 หน้าต่างช่องบันทึกใช้ร่วมกัน: Loadout อุปกรณ์ + Outfit ชุดแต่งตัว */
   slotPopup(o){ if(this._slotC?.active)return; const W=this.W,H=this.H,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); this._slotC=c; Sfx.menuCue?.('login_open',.3);
     const shut=()=>{ this._slotArm=null; c.destroy(); this._slotC=null; o.back(); },redraw=()=>{ c.destroy(); this._slotC=null; o.back(); this.slotPopup(o); };

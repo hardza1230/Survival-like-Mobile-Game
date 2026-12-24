@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.213',date:'2026-12-24',title:'Mission Charms',items:['8 side missions now drop pieces: 20 make a mission charm','Use 1 charm per Story stage from the stage page, after clearing C1-5','Charms help with loot, Sugar, golem parts or healing']},
   {v:'8.3.212',date:'2026-12-24',title:'Boss Percent Damage Fix',items:['Attacks that take a percent of a boss’s HP now take exactly that much','Cocoa’s Colossus Fist no longer melts bosses','Sweet Infusion heals less: 0.2% of max HP per tick instead of 0.5%']},
   {v:'8.3.211',date:'2026-12-24',title:'Card Damage Fix',items:['Card and relic blasts no longer grow twice in later stages, so bosses put up a fair fight','Normal attacks are unchanged']},
   {v:'8.3.210',date:'2026-12-24',title:'Smash the Chest',items:['Tap 3 times to smash chests open. Every hit cracks them further','Some Epic and Legend chests hide their true colour until the last moment','Epic and Legend gear appears as a mystery shape before the reveal','New Skip button when opening chests']},

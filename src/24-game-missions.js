@@ -1836,7 +1836,7 @@
     if(this._replayMeter&&this._replayMission&&this._replayMission.o===o)return Math.round((10+si*3)*(this.diffMul?.().reward||1));
     const zone=['purge','capture','cleanAir','breakRoots','defendNectar',...(typeof SIG_MISSIONS!=='undefined'?SIG_MISSIONS:[])].includes(o.type); return Math.round((6+(si+1)*2+wi*2)*(zone?1.5:1)*(o._altarMul||1)*(o._gold?GOLD_WAVE_MUL:1)*(this.rpMsnRw?.(o.type)||1)*pay); }
   missionBoxTier(o,R,bonus){ if(o?._gold||bonus)return 'gold'; if(R&&R.k==='gear')return 'purple'; if(R)return 'blue'; return 'white'; }
-  missionRewardLine(o){ if(!o||this._inTutorial)return ''; const R=o._rw||(o._rw=this.missionReward?.(o)),su=this.missionSugarPreview(o),D=MSN_BOX[this.missionBoxTier(o,R)],parts=[]; if(su>0)parts.push('🍬 ~'+su); if(R)parts.push(R.txt); return parts.length?'🎁 '+parts.join(' · ')+' · '+D.em+' '+D.name+' box':''; }
+  missionRewardLine(o){ if(!o||this._inTutorial)return ''; const R=o._rw||(o._rw=this.missionReward?.(o)),su=this.missionSugarPreview(o),D=MSN_BOX[this.missionBoxTier(o,R)],parts=[]; if(su>0)parts.push('🍬 ~'+su); if(R)parts.push(R.txt); { const C=typeof CHARMS!=='undefined'&&charmOpen()&&CHARMS.find(q=>q.m===o.type); if(C)parts.push(C.fem+' '+C.frag+' +'+charmGainN(this.stageDiff)); } return parts.length?'🎁 '+parts.join(' · ')+' · '+D.em+' '+D.name+' box':''; }
   msnSlowMo(ms){ const W=this.physics?.world; if(!W||this._isHitStop||this._msnSlow)return false; this._msnSlow=true; this._isHitStop=true; W.timeScale=(1/(this.gameSpeed||1))/MSN_SLOW;
     this.time?.delayedCall?.(ms,()=>{ this._msnSlow=false; this._isHitStop=false; if(this.physics?.world)this.physics.world.timeScale=1/(this.gameSpeed||1); }); return true; }
   msnGive(o,bonus,give){ const R=o?._rw||this.missionReward?.(o); this.missionBox(o,this.missionBoxTier(o,R,bonus),give); return true; }
@@ -1932,7 +1932,7 @@
   completeWaveObjective(){
     if(this._stackSwap)return this.stackComplete();
     if(this.waveObjective&&!this.waveObjective.done&&this.waveObjective.type!=='fill')this.missionMusicEnd?.(true);   // v8.2.21 ภารกิจเสริม (ซ้อน) จบ → ไม่ปิดเวฟ
-    const o=this.waveObjective;if(!o||o.done)return;const outcome=o._ultResult==='take'?'cash_out':'done';if(o.type==='defendNectar')this.a23Cue?.('event_defend_nectar_complete',.34,1);this.rubyVoiceReact?.('objdone',300);Sfx.orderCue?.('mission_tube_pop',.4,.5);
+    const o=this.waveObjective;if(!o||o.done)return;const outcome=o._ultResult==='take'?'cash_out':'done';this.charmGain?.(o.type);if(o.type==='defendNectar')this.a23Cue?.('event_defend_nectar_complete',.34,1);this.rubyVoiceReact?.('objdone',300);Sfx.orderCue?.('mission_tube_pop',.4,.5);
     if(!this.recipeMode&&o.type!=='fill')(typeof DailyQ!=='undefined')&&!this._inTutorial&&DailyQ.tick('objective'); this._liqPop=this.time?.now||0;   // v8.0.14 หลอดน้ำกระเพื่อม + เปล่งแสงตอนสำเร็จ
     if(outcome!=='cash_out'&&(o.type!=='fill'||!this.usesStoryBudget?.()))this.rubySay?.('We did it! Another little piece of [flavor] is safe. Nice work!',2400,{face:'happy'});
     if(o.type==='hunt'&&o._huntPhase!=='clear')Sfx.rewardCue?.('sfx_event_hunt_threat_complete',.65);
@@ -2571,7 +2571,22 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(Q.pts>=6&&this.spawnLoot){ this._lootMinRare=true; try{ const g=this.spawnLoot(e.x,e.y,Q.pts>=8?3:2); if(g)this.lootHold?.(g,1600); }finally{ this._lootMinRare=false; } }
     if(Q.kinds.length>=3){ if(this.spawnLoot){ this._lootMinRare=true; try{ const g=this.spawnLoot(e.x+36,e.y,2); if(g)this.lootHold?.(g,1800); }finally{ this._lootMinRare=false; } } if(typeof Save!=='undefined')Save.addCurrency?.('recipeink',1); const rc=this._runCurrency||(this._runCurrency={}); rc.recipeink=(rc.recipeink||0)+1; this.floatText?.(e.x,e.y-104,'🔥 Master Roast! Rare+ Gear & Ink',0xffd166); }
     if(Q.mission){ Q.mission._teleSugar=su; Q.mission._rw=Q.pts>=6||Q.kinds.length>=3?{k:'gear'}:null; this.missionTele?.(Q.mission,'done'); }
-    if(typeof DailyQ!=='undefined')DailyQ.tick?.('objective',1); this.doubleClearMark?.('side'); if(typeof maEarn==='function')maEarn(1); }
+    this.charmGain?.('grandmasGolem'); if(typeof DailyQ!=='undefined')DailyQ.tick?.('objective',1); this.doubleClearMark?.('side'); if(typeof maEarn==='function')maEarn(1); }
+  /* ===== v8.3.213 เจ้าของ 24 ธ.ค.: เศษ + เครื่องรางประจำภารกิจรอง ===== */
+  charmGain(type){ if(this._inTutorial||typeof CHARMS==='undefined'||!Save?.data)return 0; const C=CHARMS.find(q=>q.m===type); if(!C)return 0; const c=charmData(),n=charmGainN(this.stageDiff),had=c.n[C.k]; c.frag[C.k]+=n; charmData(); Save.save?.();
+    if(!charmOpen())return n; this.pickupLog?.('charm_'+C.k,n,C.frag,null,C.fem,0xffd9a0); const P=this.player; if(c.n[C.k]>had&&P)this.time?.delayedCall?.(1700,()=>this.showBanner?.(C.em+' '+C.name+' ready!',C.desc+' · pick it on the stage page',1800)); return n; }
+  /* ใช้เครื่องรางที่เลือกไว้ตอนเริ่มด่าน Story */
+  charmApply(){ this._charm=null; this._charmHealed=false; if(typeof CHARMS==='undefined'||!(this.stageIndex>=0&&this.stageIndex<15)||this._inTutorial||this.recipeMode||this.riftMode||this.bossRush||!charmOpen())return null;
+    const c=charmData(),C=CHARMS.find(q=>q.k===c.pick); if(!C)return null; let sub=C.desc;
+    if(C.k==='golem'){ const inv=this.g2Inv(); if(inv.length+CHARM_FX.golem>G2_MAX_INV){ this.time?.delayedCall?.(1600,()=>this.showBanner?.('🗿 Golem bag is full','Your '+C.name+' was not used',1800)); return null; }
+      const kinds=G2_KINDS.slice(); for(let i=0;i<CHARM_FX.golem;i++)inv.push({k:kinds.splice(Math.floor(Math.random()*kinds.length),1)[0].k,t:2}); }
+    c.n[C.k]--; if(!c.n[C.k])c.pick=null; Save.save?.(); this._charm=C.k;
+    if(C.k==='pot'){ const D=[['tea','🍵 Grandma’s Tea','Speed +20% for 20s'],['loot','🍙 Lucky Onigiri','Gear boxes drop 50% more often'],['stew','🍜 Hearty Stew','+15% max HP']],q=D[Math.floor(Math.random()*D.length)]; this.gpDishFx(q[0]); sub=q[1]+' · '+q[2]; }
+    this.time?.delayedCall?.(1600,()=>this.showBanner?.(C.em+' '+C.name,sub,1800)); return C.k; }
+  /* จบด่าน: Sugar/กล่องโบนัส · คืนจำนวน Sugar ที่เพิ่ม (ไม่นับในค่าอ้างอิง Sweep) */
+  charmClear(){ const k=this._charm; if(!k)return 0; if(k==='fog'){ const s=Math.round((this.sugarStage||0)*CHARM_FX.sugar); this.sugarStage+=s; this.sugarRun=(this.sugarRun||0)+s; return s; }
+    if(k==='mirror'||k==='vault'){ let t=rollFieldGearTier(this.stageIndex,1,0,this.storyHard?.()?STORY_HARD_LEGEND:0); if(t==='legend'&&!this.storyLegendTake?.())t='epic'; if(k==='vault'&&t!=='legend')t='epic'; (this._runBoxes||(this._runBoxes=[])).push(t); } return 0; }
+  charmTick(){ const P=this.player; if(this._charm!=='nectar'||this._charmHealed||!P||!(P.hp>0)||P.hp/P.maxhp>=CHARM_FX.healAt)return; this._charmHealed=true; const h=Math.round(P.maxhp*CHARM_FX.heal); P.hp=Math.min(P.maxhp,P.hp+h); this.popHeal?.(P.x,P.y,h); this.floatText?.(P.x,P.y-80,'🍯 Nectar Vial!',0xffd9a0); }
   g2Clear(){ const G=this._g2; if(!G)return; this.missionTele?.(G.golem?.mission,'end'); for(const q of G.picks||[]){ this.tweens?.killTweensOf?.([q.g,q.tx]); q.g?.destroy?.(); q.tx?.destroy?.(); } G.golem?.flavorArt?.destroy(); G.golem?.lab?.destroy?.(); G.golem?.hpG?.destroy?.(); this._g2=null; }
   /* ===== v8.3.23 เจ้าของ: Combat Situation แบบใหม่สำหรับ C2–C3 ===== */
   chapterNewPatternKill(d,e){ if(!e)return; const P=this.player; if(!P)return; this.g2OnKill(e);
