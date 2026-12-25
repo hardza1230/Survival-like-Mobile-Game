@@ -31,6 +31,8 @@ const CINE_TAP_MIN_MS=1200;
 /* v8.3.156 เจ้าของ 13 ธ.ค.: Story มี 3 ระดับอีกครั้ง (ใช้ DIFFS เดิม: กลาง HP ×1.75 ดาเมจ ×1.18 รางวัล ×1.85 · ยาก ×2.8/×1.38/×3.0) · ครั้งแรก = ง่าย ไม่มี popup · ด่านที่ผ่านแล้ว popup เลือกระดับก่อนเข้า
    ดาว: ง่าย 1★ · กลาง 2★ · ยาก 3★ (ได้ดาวระดับล่างด้วย · ดาวเดิมคงไว้) · ยาก: มอนทั่วไป 15% ได้ม็อด 1 อย่าง (ไม่ใส่ฝูง Horde/ลูกแตก · ป้ายวงสีไม่มีชื่อ · สูงสุดพร้อมกัน HARD_MOB_AFX_MAX) + Elite ได้ทุกตัว · บอส/มินิไม่ได้ */
 const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
+/* v8.3.227 เจ้าของ: Dash Boxer รัวไป → พุ่งถึงแล้วชาร์จ 0.15 วิก่อนทุบ · ดาเมจทุบ +20% · Phantom Rush ห่างกันคงที่ 0.30 วิ + ชาร์จ 0.08 */
+const COCOA_LEAP={glide:.2,charge:.15,slam:1.2,rushGap:.3,rushGlide:.14,rushCharge:.08};
 const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
 const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
 const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY={wax:.4,prison:.9};   // v8.3.164 เจ้าของ: กรงบอสต้องขังจริง (ผนังตันกว้าง/สูง px · วินาทีก่อนผนังแข็ง · Honey Prison หนีทันถ้าออกก่อน 0.9 วิ)
@@ -90,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.226';
+const GAME_VERSION = '8.3.227';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)

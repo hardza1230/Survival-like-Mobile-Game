@@ -31,6 +31,8 @@ const CINE_TAP_MIN_MS=1200;
 /* v8.3.156 เจ้าของ 13 ธ.ค.: Story มี 3 ระดับอีกครั้ง (ใช้ DIFFS เดิม: กลาง HP ×1.75 ดาเมจ ×1.18 รางวัล ×1.85 · ยาก ×2.8/×1.38/×3.0) · ครั้งแรก = ง่าย ไม่มี popup · ด่านที่ผ่านแล้ว popup เลือกระดับก่อนเข้า
    ดาว: ง่าย 1★ · กลาง 2★ · ยาก 3★ (ได้ดาวระดับล่างด้วย · ดาวเดิมคงไว้) · ยาก: มอนทั่วไป 15% ได้ม็อด 1 อย่าง (ไม่ใส่ฝูง Horde/ลูกแตก · ป้ายวงสีไม่มีชื่อ · สูงสุดพร้อมกัน HARD_MOB_AFX_MAX) + Elite ได้ทุกตัว · บอส/มินิไม่ได้ */
 const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
+/* v8.3.227 เจ้าของ: Dash Boxer รัวไป → พุ่งถึงแล้วชาร์จ 0.15 วิก่อนทุบ · ดาเมจทุบ +20% · Phantom Rush ห่างกันคงที่ 0.30 วิ + ชาร์จ 0.08 */
+const COCOA_LEAP={glide:.2,charge:.15,slam:1.2,rushGap:.3,rushGlide:.14,rushCharge:.08};
 const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
 const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
 const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY={wax:.4,prison:.9};   // v8.3.164 เจ้าของ: กรงบอสต้องขังจริง (ผนังตันกว้าง/สูง px · วินาทีก่อนผนังแข็ง · Honey Prison หนีทันถ้าออกก่อน 0.9 วิ)
@@ -90,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.226';
+const GAME_VERSION = '8.3.227';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -427,6 +429,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.227',date:'2026-12-25',title:'Bear With Rhythm',items:['Cocoa’s Dash Boxer build now charges for a beat before each slam, and the slam hits 20% harder.','Phantom Rush leaps keep one steady rhythm.','Fixed: tapping Dash quickly no longer cancels Cocoa’s slam.']},
   {v:'8.3.226',date:'2026-12-25',title:'Hats, Glasses, Cheeks and Neck',items:['New: 28 accessories for the Everyday outfit: 9 hats, 7 glasses, 6 cheek pieces and 6 neck pieces for every hero.','Fixed: glasses sit on the correct eye when a hero faces left.','Fixed: hats no longer slip behind the hair while walking down.','Fixed: Mochi Bazaar tabs no longer turn into black boxes after a stage.']},
   {v:'8.3.225',date:'2026-12-25',title:'Shorts to Match',items:['10 shorts patterns that match the new shirts, for every hero','Mix a shirt and shorts, or wear a full set','Dye them for free']},
   {v:'8.3.224',date:'2026-12-25',title:'Ten Shirt Patterns',items:['10 new shirt patterns for the Everyday outfit: stripes, dots, strawberries, cow, galaxy and more','One pattern fits every hero, and you can try it on before buying','Wardrobe shows more items per page']},
@@ -7557,7 +7560,7 @@ const COCOA_EVOLUTIONS={
 const COCOA_UNIQUES={
   brawler:{name:'Rocket Gauntlet',emoji:'🚀',cd:18,color:0xff7a2a,desc:'Tap once: launch 3 homing fire gauntlets at the strongest enemies nearby (one per target). Every gauntlet aimed at a Boss or Mini also blasts it 3 more times',tiers:{2:'4 gauntlets',3:'Bigger explosions',4:'5 gauntlets and a 4th extra blast'}},
   titan:{name:'Colossus Fist',emoji:'👊',cd:9,color:0xd59b65,desc:'Hold to charge Blood Rage while walking (drains HP, up to 3 levels); release to slam a giant fist on the strongest nearby enemy for up to ×4.2 damage, then two more fists hit it. Ground Pounds also crack the ground toward a boss just out of reach. Cooldown starts on release',tiers:{2:'Stronger central impact',3:'Wider central impact and aftershock',4:'Maximum central power and impact size'}},
-  dashboxer:{name:'Phantom Rush',emoji:'👻',cd:20,color:0xc9a3ff,desc:'Tap once: auto-leap 4 times onto the strongest enemy (boss first), slamming on each landing. Uses all your Dash charges: +1 leap each, and the leaps get faster. Then for 5.5–7s every Dash is free (2–3 shadow charges) and hits harder',tiers:{2:'6s shadow mode and stronger slams',3:'4 auto leaps, 3 shadow charges, 6.5s',4:'7s shadow mode and maximum slam power'}}
+  dashboxer:{name:'Phantom Rush',emoji:'👻',cd:20,color:0xc9a3ff,desc:'Tap once: auto-leap 4 times onto the strongest enemy (boss first), slamming on each landing. Uses all your Dash charges: +1 leap each. Then for 5.5–7s every Dash is free (2–3 shadow charges) and hits harder',tiers:{2:'6s shadow mode and stronger slams',3:'4 auto leaps, 3 shadow charges, 6.5s',4:'7s shadow mode and maximum slam power'}}
 };
 const COCOA_PATH_MUTS={
   brawler:[{id:'rush',name:'Fireball Barrage',emoji:'☄️',desc:'The 5th punch launches 3 fireballs instead of 1, and combos run 18% faster'},
@@ -12881,7 +12884,7 @@ class Game extends Phaser.Scene {
   doDash(){
     const coc=this.character==='cocoa';
     if(coc&&this.state==='play')this.finishCocoaFlicker(true);   // v5.70 โกโก้สะสม Dash ได้หลายชาร์จ
-    if(coc){ if(this.state!=='play'||(this.dashTime||0)>0.06)return; if(this._dpCh==null)this._dpCh=this.cocoaDashMax(); const temp=this._cocoaPhantom&&this._cocoaPhantom.t>0&&this._cocoaPhantom.charges>0;if(!temp&&this._dpCh<=0)return;if(temp)this._cocoaPhantom.charges--;else this._dpCh--; this._dashFree=temp; }
+    if(coc){ if(this.state!=='play'||this.cocoaLeapHold()||(this.dashTime||0)>0.06)return; if(this._dpCh==null)this._dpCh=this.cocoaDashMax(); const temp=this._cocoaPhantom&&this._cocoaPhantom.t>0&&this._cocoaPhantom.charges>0;if(!temp&&this._dpCh<=0)return;if(temp)this._cocoaPhantom.charges--;else this._dpCh--; this._dashFree=temp; this.cocoaLeapEnd(); }
     else if(!this.dashReady||this.state!=='play'||(this.character==='taro'&&this.basicAttack?.path==='tempest'&&this.dashTime>0)) return;
     if(this._impalerCharge)this.releaseImpalerCharge(false);if(this._berryCharge)this.releaseBerryCharge(false);
     if(this.player&&this.player._pt&&this.player._pt.hsDash)this._ptHsNext=true;
@@ -27747,7 +27750,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.dashTime>0||this.cocoaFlickerRetreat(f.anchor,f.target))this.finishCocoaFlicker(true);
   }
   cocoaComboHold(){const b=this.basicAttack;return b?.path==='brawler'?2.5:b?.path==='dashboxer'?3+.4*(b.lv.p_phantom||0):3;}
-  clearCocoaCombat(){this.finishCocoaFlicker(true);this._cocoaFlickerBoss=null;this._cocoaEpoch=(this._cocoaEpoch||0)+1;this._cocoaJobs=[];this._cocoaPhantom=null;this._cocoaTrail=null;this._cocoaNextPunch=false;this._cocoaUniqueT=0;this._cc=null;this._ccCdMul=0;this._ccLeech=null;this._cocoaUsedAt=null;this._cocoaMinGap=0;for(const fx of this._cocoaMarks||[]){this.tweens?.killTweensOf(fx);if(fx.active)fx.destroy();}this._cocoaMarks=new Set();this._ccDots?.clear?.();this._titanRage=0;this._rageG?.clear?.();for(const q of this._cocoaPools||[])q.g?.destroy?.();this._cocoaPools=[];}
+  clearCocoaCombat(){this.finishCocoaFlicker(true);this._cocoaFlickerBoss=null;this._cocoaEpoch=(this._cocoaEpoch||0)+1;this._cocoaJobs=[];this._cocoaPhantom=null;this._cocoaTrail=null;this._cocoaDashQ=false;this._cocoaNextPunch=false;this._cocoaUniqueT=0;this._cc=null;this._ccCdMul=0;this._ccLeech=null;this._cocoaUsedAt=null;this._cocoaMinGap=0;for(const fx of this._cocoaMarks||[]){this.tweens?.killTweensOf(fx);if(fx.active)fx.destroy();}this._cocoaMarks=new Set();this._ccDots?.clear?.();this._titanRage=0;this._rageG?.clear?.();for(const q of this._cocoaPools||[])q.g?.destroy?.();this._cocoaPools=[];}
   cocoaLater(delay,fn){const jobs=this._cocoaJobs||(this._cocoaJobs=[]);if(jobs.length>=32)return false;jobs.push({t:delay,fn,player:this.player,basic:this.basicAttack,path:this.basicAttack?.path,epoch:this._cocoaEpoch||0,src:this._mxSrc});return true;}   /* v8.2.2: delayed hits keep their Combat Meter source (Titan fist / aftershocks counted as Unique, not 'other') */
   tickCocoaCombat(dt){
     if(this.character!=='cocoa'){if(this._cocoaJobs?.length||this._cocoaPhantom)this.clearCocoaCombat();return;}if(this.state!=='play'||!this.player?.active)return;
@@ -27755,7 +27758,16 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const jobs=this._cocoaJobs||[];this._cocoaJobs=[];let fired=0;
     for(const j of jobs){if(j.player!==this.player||j.basic!==this.basicAttack||j.path!==this.basicAttack?.path||j.epoch!==(this._cocoaEpoch||0))continue;j.t-=dt;if(j.t<=0&&fired<4&&this.state==='play'){fired++;const ps=this._mxSrc;this._mxSrc=j.src??ps;try{j.fn();}finally{this._mxSrc=ps;}}else this._cocoaJobs.push(j);}
     const ph=this._cocoaPhantom;if(ph){ph.t-=dt;if(ph.t<=0||this.basicAttack?.path!=='dashboxer'){this._cocoaPhantom=null;this._cocoaTrail=null;}}
-    const tr=this._cocoaTrail;if(tr){const p=this.player;this.cocoaTrailHit(tr,p.x,p.y);tr.x=p.x;tr.y=p.y;if(this.dashTime<=0){if(tr.finale){const fr=tr.finaleR||85;this.cocoaHit(p.x,p.y,fr,tr.finale,{push:180});this.cocoaVisual(p.x,p.y,fr,tr.finaleR?'fist':'punch',0xc9a3ff);if(tr.bossT?.active&&this.dist(tr.bossT.x,tr.bossT.y,p.x,p.y)<=fr+(tr.bossT.body?.halfWidth||40))this.damage(tr.bossT,tr.finale*.9,tr.bossT.x,tr.bossT.y);if(tr.finaleR){p.iframe=Math.max(p.iframe||0,.3);this.screenShake?.(110,.005);this.hitStop?.(35);this.cocoaLandingFx(p.x,p.y,fr);if(tr.leap)this.cocoaLeapMutation(p.x,p.y,fr,tr.finale);}Sfx.comboPunch(tr.seen.size,'heavy');}this._cocoaTrail=null;}}
+    const tr=this._cocoaTrail;if(tr){const p=this.player;this.cocoaTrailHit(tr,p.x,p.y);tr.x=p.x;tr.y=p.y;if(tr.leap&&tr.finale&&!tr.chg&&this.dashTime<=COCOA_LEAP.charge&&this.dashTime>0){tr.chg=true;this.cocoaChargeFx(p.x,p.y,tr.finaleR,COCOA_LEAP.charge);}if(this.dashTime<=0){this.cocoaTrailSlam(tr);this._cocoaTrail=null;if(this._cocoaDashQ){this._cocoaDashQ=false;this.doDash();}}}
+  }
+  /* v8.3.227 ช่วงย่อตัวชาร์จ: ค้างเฟรมง้าง + วงม่วงหุบเข้าหาตัว (วงเริ่ม = ระยะทุบจริง) */
+  cocoaChargeFx(x,y,r,sec){const p=this.player;p.setVelocity(0,0);this.bpPose?.('char_cocoa_dash_leap',sec+.12,0,1);this._sqX=1.2;this._sqY=.8;if(!this.add?.graphics||!this.tweens||!this.fxOk())return;
+    const g=this.camWorld(this.add.graphics().setDepth((p.depth??8)-1)),c={k:0},draw=()=>{if(!g.active)return;const q=1-c.k,R=r*(.22+.78*q);g.clear();g.fillStyle(0xc9a3ff,.10+.22*c.k).fillEllipse(x,y+10,R*2,R*1.3);g.lineStyle(2+3*c.k,0xe6d2ff,.45+.5*c.k).strokeEllipse(x,y+10,R*2,R*1.3);};
+    draw();this.tweens.add({targets:c,k:1,duration:sec*1000/(this.gameSpeed||1),ease:'Quad.in',onUpdate:draw,onComplete:()=>g.destroy()});this.trackArtVfx?.(g);}
+  // กำลังพุ่ง/ชาร์จ: Dash ใหม่รอทุบก่อน แล้วพุ่งต่อทันที (เดิม Dash ใหม่ลบการทุบของครั้งก่อน) · กดซ้ำภายใน 0.16 วิแรกไม่นับ (เท่าเดิม)
+  cocoaLeapHold(){const tr=this._cocoaTrail;if(!tr?.leap||!tr.finale||!(this.dashTime>0))return false;if(this.dashTime<=COCOA_LEAP.charge+.06)this._cocoaDashQ=true;return true;}
+  cocoaLeapEnd(){this._cocoaDashQ=false;if(this._cocoaTrail?.finale)this.cocoaTrailSlam(this._cocoaTrail);}
+  cocoaTrailSlam(tr){const p=this.player;if(tr.finale){if(tr.chg)this.bpPose?.('char_cocoa_dash_leap',.2,5,2);const fr=tr.finaleR||85;this.cocoaHit(p.x,p.y,fr,tr.finale,{push:180});this.cocoaVisual(p.x,p.y,fr,tr.finaleR?'fist':'punch',0xc9a3ff);if(tr.bossT?.active&&this.dist(tr.bossT.x,tr.bossT.y,p.x,p.y)<=fr+(tr.bossT.body?.halfWidth||40))this.damage(tr.bossT,tr.finale*.9,tr.bossT.x,tr.bossT.y);if(tr.finaleR){p.iframe=Math.max(p.iframe||0,.3);this.screenShake?.(110,.005);this.hitStop?.(35);this.cocoaLandingFx(p.x,p.y,fr);if(tr.leap)this.cocoaLeapMutation(p.x,p.y,fr,tr.finale);}Sfx.comboPunch(tr.seen.size,'heavy');}tr.finale=0;
   }
   cocoaVisual(x,y,r,kind='wave',color=0xffb347){
     if(!this.fxOk())return;const now=this.elapsed||0;if(now-(this._cocoaFxAt??-99)>.2){this._cocoaFxAt=now;this._cocoaFxN=0;}if((this._cocoaFxN||0)>=6)return;this._cocoaFxN=(this._cocoaFxN||0)+1;
@@ -28136,13 +28148,13 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       // v7.6.13 เจ้าของ: Aftershock 2 ระลอก แรงขึ้นตาม Rage (เดิม 1 ระลอก unit×0.7)
       [[.6,1.25,.9+.3*lv],[1.0,1.5,.7+.25*lv]].forEach(([dt,rs,pm],wi)=>this.cocoaLater(dt,()=>{ if(!p.active)return; this.cocoaHit(x,y,r*rs,unit*pm,{push:120+lv*30}); this.cocoaVisual(x,y,r*rs,'wave',wi?0xffb347:0xd59b65); this.bpFx?.('bpx_cocoa_shockwave',x,y,r*rs*1.6); this.screenShake?.(90+lv*25,.003+lv*.0012); Sfx.bp?.('uq_titan_aftershock',.45+wi*.1,.25,wi?.85:1); }));
     }else if(path==='dashboxer'){
-      const duration=5+ul*.5;this._cocoaUniqueT=1.5;this._cocoaPhantom={t:duration,charges:2+(ul>=3?1:0),power:unit*(1+.1*(b.lv.p_phantom||0)),width:(35+ul*3)*size};this.cocoaVisual(p.x,p.y,110,'wave',0xc9a3ff);this.fxPhantomScreen?.(1.4);Sfx.bp?.('uq_phantom_enter',.65,.3)||Sfx.bp?.('cocoa_phantom_start',.65,.3);
+      const duration=5+ul*.5;this._cocoaUniqueT=1.5;this._cocoaPhantom={t:duration,charges:2+(ul>=3?1:0),power:unit*(1+.1*(b.lv.p_phantom||0)),width:(35+ul*3)*size};this.cocoaVisual(p.x,p.y,110,'wave',0xc9a3ff);Sfx.bp?.('uq_phantom_enter',.65,.3)||Sfx.bp?.('cocoa_phantom_start',.65,.3);
       // v6.58.4 Phantom Rush: พุ่งทุบอัตโนมัติ 3–4 ครั้งใส่เป้าแข็งสุด (บอสก่อน)
       /* v7.8.58 เจ้าของ: ยิ่ง Dash ก่อนกด มากครั้ง → พุ่งทุบเพิ่ม +1/Dash และถี่ขึ้น (สูงสุด 5) · กดแล้วนับใหม่ */
-      const dn=Math.min(5,this._phSpent||0);this._phSpent=0;this._phantomDashN=0;this._phRef=0;this._phCap=this.uniqueCooldown(this.uniqueInfo())*.4;if(this.ptv('dbRefund'))this.uniqueCd=Math.max(0,this.uniqueCd*(1-.2*this.ptv('dbRefund')));const leaps=(ul>=3?5:4)+dn,gapT=Math.max(.14,.3-.03*dn),slam=unit*1.1*(1+.1*(b.lv.p_phantom||0));if(dn)this.floatText?.(p.x,p.y-60,'👻 +'+dn+' leaps from Dash charges',0xc9a3ff);
+      const dn=Math.min(5,this._phSpent||0);this._phSpent=0;this._phantomDashN=0;this._phRef=0;this._phCap=this.uniqueCooldown(this.uniqueInfo())*.4;if(this.ptv('dbRefund'))this.uniqueCd=Math.max(0,this.uniqueCd*(1-.2*this.ptv('dbRefund')));const leaps=(ul>=3?5:4)+dn,gapT=COCOA_LEAP.rushGap,slam=unit*1.1*(1+.1*(b.lv.p_phantom||0));if(dn)this.floatText?.(p.x,p.y-60,'👻 +'+dn+' leaps from Dash charges',0xc9a3ff);this._cocoaUniqueT=Math.max(1.5,.1+leaps*gapT);this.fxPhantomScreen?.(Math.max(1.4,leaps*gapT));
       for(let i=0;i<leaps;i++)this.cocoaLater(.05+i*gapT,()=>{const t=this.cocoaPriorityTarget(480);if(!t||!p.active)return;const d=this.dist(t.x,t.y,p.x,p.y),gap=Math.max(36,(t.body?.halfWidth||20)+18),k=Math.max(0,(d-gap)/Math.max(1,d));
-        p.iframe=Math.max(p.iframe||0,.5);this.bpPose?.('char_cocoa_phantom',.4);this.cocoaGlideTo({x:p.x+(t.x-p.x)*k,y:p.y+(t.y-p.y)*k},.14);
-        this.cocoaLater(.14,()=>{if(!p.active)return;Sfx.bp?.('uq_phantom_strike',.6,.12);this.cocoaHit(p.x,p.y,110,slam,{push:200});this.cocoaVisual(p.x,p.y,110,'fist',0xc9a3ff);if(t.active&&(t.isBoss||t.isMini)&&!(t._phaseGateLocked||t._phaseInvuln>0))this.damage(t,slam*1.6,t.x,t.y);if(t.active){const now=this.elapsed||0;t._shadowN=Math.min(4,(t._shadowUntil>now?t._shadowN||0:0)+1);t._shadowUntil=now+5;this.floatText?.(t.x,t.y-50,'🌑 Shadow Mark ×'+t._shadowN,0xc9a3ff);Sfx.bp?.('cocoa_shadow_mark',.45,.1,0.94+0.05*t._shadowN);}this.cocoaLandingFx(p.x,p.y,110);this.screenShake?.(110,.005);this.hitStop?.(35);Sfx.bp?.('cocoa_dash_landing',.55,.1)||Sfx.comboPunch(i,'heavy');});});
+        p.iframe=Math.max(p.iframe||0,.5);this.bpPose?.('char_cocoa_phantom',COCOA_LEAP.rushGlide+.06);this.cocoaGlideTo({x:p.x+(t.x-p.x)*k,y:p.y+(t.y-p.y)*k},COCOA_LEAP.rushGlide);this.cocoaLater(COCOA_LEAP.rushGlide,()=>{if(p.active)this.cocoaChargeFx(p.x,p.y,110,COCOA_LEAP.rushCharge);});
+        this.cocoaLater(COCOA_LEAP.rushGlide+COCOA_LEAP.rushCharge,()=>{if(!p.active)return;this.bpPose?.('char_cocoa_dash_leap',.16,5,2);Sfx.bp?.('uq_phantom_strike',.6,.12);this.cocoaHit(p.x,p.y,110,slam,{push:200});this.cocoaVisual(p.x,p.y,110,'fist',0xc9a3ff);if(t.active&&(t.isBoss||t.isMini)&&!(t._phaseGateLocked||t._phaseInvuln>0))this.damage(t,slam*1.6,t.x,t.y);if(t.active){const now=this.elapsed||0;t._shadowN=Math.min(4,(t._shadowUntil>now?t._shadowN||0:0)+1);t._shadowUntil=now+5;this.floatText?.(t.x,t.y-50,'🌑 Shadow Mark ×'+t._shadowN,0xc9a3ff);Sfx.bp?.('cocoa_shadow_mark',.45,.1,0.94+0.05*t._shadowN);}this.cocoaLandingFx(p.x,p.y,110);this.screenShake?.(110,.005);this.hitStop?.(35);Sfx.bp?.('cocoa_dash_landing',.55,.1)||Sfx.comboPunch(i,'heavy');});});
     }else{this._cocoaUniqueT=.2;const r=(115+ul*10)*size;this.cocoaHit(p.x,p.y,r,unit*2.2,{push:250});if(!this.heroFx?.('bpx_cocoa_titan_slam',p.x,p.y,r*2/.9,{must:true,depth:6}))this.cocoaVisual(p.x,p.y,r);Sfx.comboPunch(0,'heavy');
       this.startHeroRegen?.(5+ul,.02+.005*ul);this.burst?.(p.x,p.y,0x7dff9a);this.showBanner('🐻 Bear Grit Slam','Regen '+Math.round((.02+.005*ul)*1000)/10+'% max HP/s for '+(5+ul)+'s',1100);}   // v7.6.7 เจ้าของ: ก่อนเลือกสาย กดแล้ว regen เลือดสูงขึ้น
     this.showBanner(this.uniqueInfo().emoji+' '+this.uniqueInfo().name,path==='dashboxer'?'Auto-leaping onto the strongest enemy · then Dash is free for a few seconds':path==='titan'?'Giant fist slams the strongest enemy':path==='brawler'?'Homing fire gauntlets · bosses take 3 extra blasts':'Slam nearby enemies',1400);
@@ -28156,7 +28168,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!best)return;if(b.lv?.p_leapstun&&!best.isBoss&&!best.isMini){best.knock=Math.max(best.knock||0,.4*b.lv.p_leapstun);best.setVelocity?.(0,0);}   // v7.9.23 Leap Stun
     if(b.lv?.p_recharge){const hl=p.maxhp*.015*b.lv.p_recharge;p.hp=Math.min(p.maxhp,p.hp+hl);this.popHeal?.(p.x,p.y,Math.round(hl));}   // v7.9.21 Leap Mend
     const dist=this.dist(best.x,best.y,p.x,p.y),gap=Math.max(36,(best.body?.halfWidth||20)+18),k=Math.max(0,(dist-gap)/dist);
-    p.setVelocity(0,0);p.iframe=Math.max(p.iframe||0,.45);this.bpPose?.('char_cocoa_dash_leap',.32);this.cocoaAfterimages?.(p.x,p.y,best.x,best.y);if(best.isBoss||best.isMini)tr.bossT=best;this.cocoaGlideTo({x:p.x+(best.x-p.x)*k,y:p.y+(best.y-p.y)*k},.2);this.dashTime=.22;const sw=b.lv?.p_slamwave||0;tr.finale*=1.5*(1+.1*sw+this.ptv('dbSlam'));tr.finaleR=Math.round(110*(1+.2*sw));tr.leap=true;
+    p.setVelocity(0,0);p.iframe=Math.max(p.iframe||0,.45);this.bpPose?.('char_cocoa_dash_leap',tr.finale?COCOA_LEAP.glide+.1:.32,tr.finale?1:0,tr.finale?3:0);this.cocoaAfterimages?.(p.x,p.y,best.x,best.y);if(best.isBoss||best.isMini)tr.bossT=best;this.cocoaGlideTo({x:p.x+(best.x-p.x)*k,y:p.y+(best.y-p.y)*k},COCOA_LEAP.glide);this.dashTime=.22+(tr.finale?COCOA_LEAP.charge:0);const sw=b.lv?.p_slamwave||0;tr.finale*=1.5*COCOA_LEAP.slam*(1+.1*sw+this.ptv('dbSlam'));tr.finaleR=Math.round(110*(1+.2*sw));tr.leap=true;
   }
   cocoaAfterimages(x0,y0,x1,y1){if(!this.textures?.exists?.('bpx_cocoa_afterimage'))return;const fl=this.player.flipX;for(let i=0;i<3;i++){const k=i/3,g=this.trackArtVfx(this.camWorld(this.add.image(x0+(x1-x0)*k,y0+(y1-y0)*k,'bpx_cocoa_afterimage').setScale(.42).setFlipX(fl).setAlpha(.55-i*.12).setDepth(y0-1)));this.tweens.add({targets:g,alpha:0,duration:320+i*60,onComplete:()=>g.destroy()});}}
   cocoaLeapMutation(x,y,r,power){const m=this.basicAttack?.mutation,p=this.player;
@@ -32162,7 +32174,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(this._dustT <= 0){ this._dustT = 0.16; this.spawnDust(p.x,p.y+32); }
     }
     // ปล่อยเงาตามตัว (Ghost Trail) + เส้นความเร็ว ตอนพุ่ง Dash
-    if(this.dashTime > 0&&motion){
+    if(this.dashTime > 0&&motion&&!this._cocoaTrail?.chg){
       this._ghostT = (this._ghostT || 0) - dt;
       if(this._ghostT <= 0){ this._ghostT = 0.04; this.spawnGhostTrail(); }
       this._lineT = (this._lineT || 0) - dt;

@@ -1159,7 +1159,7 @@
       if(this._dustT <= 0){ this._dustT = 0.16; this.spawnDust(p.x,p.y+32); }
     }
     // ปล่อยเงาตามตัว (Ghost Trail) + เส้นความเร็ว ตอนพุ่ง Dash
-    if(this.dashTime > 0&&motion){
+    if(this.dashTime > 0&&motion&&!this._cocoaTrail?.chg){
       this._ghostT = (this._ghostT || 0) - dt;
       if(this._ghostT <= 0){ this._ghostT = 0.04; this.spawnGhostTrail(); }
       this._lineT = (this._lineT || 0) - dt;
