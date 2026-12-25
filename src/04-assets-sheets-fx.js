@@ -1239,6 +1239,7 @@ const ASSET_FX = {
   gp_recipe_card:{url:'assets/art/league72/gp_recipe_card.webp',fw:384,fh:112,frames:1,rate:8,anchor:'center'},
   msn71_rift:{url:'assets/art/missions71/msn71_rift.webp',fw:256,fh:256,frames:6,rate:8,anchor:'center',loop:true},
   msn71_tree:{url:'assets/art/missions71/msn71_tree.webp',fw:256,fh:320,frames:2,rate:8,anchor:'feet'},
+  mw_aura1:{url:'assets/art/mirror231/mw_aura1.webp',fw:160,fh:160,frames:8,rate:12,anchor:'center',loop:true},mw_aura2:{url:'assets/art/mirror231/mw_aura2.webp',fw:160,fh:160,frames:8,rate:12,anchor:'center',loop:true},mw_aura3:{url:'assets/art/mirror231/mw_aura3.webp',fw:160,fh:160,frames:8,rate:12,anchor:'center',loop:true},   /* v8.3.231 เปลวเงาฮีโร่ (ย้อมสีตามดาว) */
   msn71_mirror:{url:'assets/art/missions71/msn71_mirror.webp',fw:192,fh:192,frames:2,rate:8,anchor:'feet'},
   msn71_crystal:{url:'assets/art/mission-motion2c/msn71_crystal.webp',fw:256,fh:256,frames:8,rate:16,anchor:'feet',loop:true},
   msn71_crystal_blast:{url:'assets/art/missions71/msn71_crystal_blast.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center',black:true},

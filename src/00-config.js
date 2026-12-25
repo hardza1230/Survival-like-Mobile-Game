@@ -214,6 +214,18 @@ const FIN_HORDE=80,FIN_BATCH=40,FIN_SLOW=600,FIN_ELITE=.3,FIN_MID_R=320,FIN_LAST
 const MW={sec:20,near:74,ally:.5,allyCd:.45,allyR:420,mob:.35,elite:.03,r:95,again:.25,perTick:4,shades:3,shadeAt:[1,4,7],shadowAt:2.5,col:0x7fb6ea,floor:0x4f6fd0};
 /* w = น้ำหนักสุ่มดาว · hp/dmg = เท่าของ Elite ด่านนั้น · n = ของที่ดรอป · sk = จำนวนท่า · afx = ม็อด Elite */
 const MW_SHADOW=[{w:30,hp:.7,dmg:.8,n:1,sk:1,afx:0},{w:30,hp:1.1,dmg:1,n:2,sk:1,afx:0},{w:22,hp:1.7,dmg:1.2,n:3,sk:2,afx:1},{w:13,hp:2.4,dmg:1.4,n:4,sk:2,afx:1},{w:5,hp:3.2,dmg:1.7,n:6,sk:3,afx:2}],MW_SHADOW_RND=.15,MW_SHADOW_SPD=[62,108],MW_DROP=[['gear',.35],['cur',.35],['sugar',.3]],MW_STAR_COL=[0xc9c4d8,0x8fe0a0,0x6fb6ff,0xc98cff,0xffc34d];
+/* สกิลของเงา = ท่าของฮีโร่ตัวนั้น · t: fan กระสุนพัด · line ลำแสงตามแนวเตือน · zone วงเตือนแล้วระเบิด · dash พุ่งทุบ · big = วงเดียวใหญ่ */
+const MW_KIT={
+  momo:[{n:'Berry Shotgun',t:'fan',fx:'bpx_momo810_seed',s:64},{n:'Sniper Shot',t:'line',fx:'bpx_momo810_blast',hit:'bpx_momo810_sniperhit'},{n:'Seed Burst',t:'zone',fx:'bpx_momo810_seedpop'}],
+  mint:[{n:'Ice Shards',t:'fan',fx:'bpx_mint819_shard',s:62},{n:'Frost Lance',t:'line',fx:'bpx_mint819_lance',hit:'bpx_mint819_blast'},{n:'Hailstorm',t:'zone',fx:'bpx_mint_hail'}],
+  cocoa:[{n:'Shadow Fists',t:'fan',fx:'bpx_cocoa810_shadowfist',s:78},{n:'Dash Slam',t:'dash',fx:'bpx_cocoa810_shockwave'},{n:'Titan Slam',t:'zone',big:1,fx:'bpx_cocoa810_slam'}],
+  taro:[{n:'Spark Volley',t:'fan',fx:'bpx_taro810_spark',s:70},{n:'Rift Bolt',t:'line',fx:'bpx_taro810_bolt',hit:'bpx_taro810_burst'},{n:'Thunder Strikes',t:'zone',fx:'bpx_taro810_strike'}],
+  yuzu:[{n:'Arrow Volley',t:'fan',fx:'bpx_yuzu810_arrow',s:74},{n:'Piercing Arrow',t:'line',fx:'bpx_yuzu810_pierce',hit:'bpx_yuzu810_fire'},{n:'Citrus Comet',t:'zone',big:1,fx:'bpx_yuzu810_comet'}],
+  sesame:[{n:'Rune Orbs',t:'fan',fx:'ses_orb_p',s:34},{n:'Sunlance',t:'line',fx:'ses_cast_ppm',hit:'ses_cast_pmb'},{n:'Rune Burst',t:'zone',fx:'ses_cast_ppp'}]};
+/* cd = พักระหว่างสกิลตามดาว · shots/zones = จำนวนตามดาว · dmg = สัดส่วนของดาเมจเงา · tele = เวลาเตือน (ms) */
+const MW_CAST={cd:[3,2.8,2.5,2.3,2.1],shots:[3,3,4,5,5],zones:[1,2,3,3,4],fan:.6,line:.9,zone:.8,tele:760,r:62,big:105,lineH:46,lineL:460,tint:0xb58cff,warn:0xd46bff};
+/* ภาพ: aura = แผ่นเปลว (0 ไม่มี) · w = ขนาดเปลว · a = ความเข้ม · ghost = เงาตามหลัง · pulse = คลื่นใต้เท้า */
+const MW_LOOK=[{aura:0,w:0,a:0},{aura:1,w:120,a:.75},{aura:2,w:145,a:.8,ghost:1},{aura:2,w:180,a:.95,ghost:1,pulse:1.4},{aura:3,w:225,a:1,ghost:1,pulse:.9}];
 const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'GOLEM SMASH'},
   hunt:{c:0xff5a6a,slam:'THREAT DOWN'},capture:{c:0xc58bff,slam:'CRACK ERUPTED'},cleanAir:{c:0xe8f6ff,slam:'FLAVOUR BACK'},seasonCycle:{c:0xff9dc4,slam:'FOUR SEASONS'},shakeTrees:{c:0x9cff6b,slam:'FRUIT BOMB'},mirrorPath:{c:0xbfe8ff,slam:'WORLD SHATTERED'},purge:{c:0xffe6a0,slam:'PURE LIGHT'},defendNectar:{c:0xff8fb5,slam:'FULL BLOOM'},vaultAltar:{c:0xffd166,slam:'JACKPOT'}};   /* v8.3.215 ครบทุกภารกิจรอง */
 const CHARM_PER=20,CHARM_GAIN=[5,7,10],CHARM_OPEN=5,CHARM_FX={elite:1.5,golem:2,sugar:.3,box:1.5,heal:.3,healAt:.25};
