@@ -16,7 +16,7 @@ assert(g.includes("el=gearEffectiveEnhance(item),enhance=1+(GEAR_SIMPLE?GEAR_LV_
 assert(g.includes("if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE&&GEAR_CUR_TO_CREAM[k]){ n=n*GEAR_CUR_TO_CREAM[k]; k='transmute'; }"),'Star Sugar / Recipe Ink rewards become Twist Cream');
 assert(g.includes("&&!this.data.gearSimple1){")&&g.includes('gearFillLines(it)'),'one-time save migration');
 assert(g.includes("if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)gearFillLines(main);")&&g.includes('  autoMergeAll(){'),'merge rolls a new mod; auto-merge');
-assert(g.includes("'⬆ Upgrade +'+(lv+1)+' 🍬'+uc.sugar+' 🟢'+uc.cream")&&g.includes("Save.spendCurrency('transmute',uc.cream)"),'upgrade button spends Sugar + Twist Cream');
+assert(g.includes("'⬆ Upgrade +'+(lv+1)+' 🍬'+uc.sugar+' 🟢'+uc.cream")&&g.includes("Save.spendCurrency('transmute',u.cream)"),'upgrade button spends Sugar + Twist Cream');
 assert(g.includes("&&!((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&r[0]==='craft')"),'Forge tile hidden');
 assert.equal(require('node:vm').runInContext('JSON.stringify(RAR_LINES)',ctx),J({start:0,common:1,rare:2,epic:3,legend:4,mythic:5,ancient:6,divine:6}),'v8.3.36 rows per rarity');
 assert.equal(J(ctx.gearUpTotal(10)),J({sugar:2200,cream:22}));assert.equal(J(ctx.gearUpTotal(0)),J({sugar:0,cream:0}));

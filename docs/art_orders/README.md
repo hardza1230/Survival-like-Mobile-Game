@@ -82,6 +82,7 @@
 | 121 | `121_PLAIN_OUTFIT_STRAWBERRY.md` | ชุดเรียบ Strawberry (ตัวทดลองก่อนทำครบ 6 ฮีโร่) card/roster/ไอคอน 3 + ชีตในด่าน 9 + หมวก/แว่นทดลองจุดยึด 2 · prompt: `121_PROMPT.txt` | 14 | สูง | 🟢 ผูกแล้ว v8.3.204 · เปิดทุกคน v8.3.205 (หมวก/แว่น GM) |
 | 122 | `122_PLAIN_OUTFIT_FIVE_HEROES.md` | ชุดเรียบ Everyday ของ Mint/Cocoa/Taro/Yuzu/Sesame: card/roster/ไอคอน 15 + ชีตในด่าน 49 · prompt: `122_PROMPT.txt` | 64 | สูง | 🟢 ผูกแล้ว v8.3.206 |
 | 123 | `123_SUPPORT_PLAIN.md` | ตัวช่วยในชุดเรียบ 6 ฮีโร่: cut-in 6 + ท่าร่าย 6 + ไอคอนหน้า 6 · prompt: `123_PROMPT.txt` | 18 | กลาง | 🟢 ผูกแล้ว v8.3.206 |
+| 125 | `125_UPGRADE_FORGE.md` | หน้าตีบวก: ค้อนขนม ทั่ง ฉากหลัง + VFX 4 · prompt: `125_PROMPT.txt` | 7 | กลาง | 🟡 รออาร์ต · โค้ดใช้ภาพเดิมใน v8.3.219 |
 | 124 | `124_MISSION_CHARMS.md` | เศษ 8 + เครื่องราง 8 ประจำภารกิจรอง (แทนอีโมจิ) · prompt: `124_PROMPT.txt` | 16 | กลาง | 🟡 รออาร์ต · โค้ดพร้อม v8.3.213 |
 | 56 | `56_YUZU_SEEDLINGS.md` | Yuzu Seedlings ลูกกระจ๊อก 4 ชนิด (Bite/Tank/Throw/Pop) เดิน+โจมตี, แตก/งอกใหม่/เมล็ดปา/ระเบิดเปรี้ยว, ไอคอนการ์ด | 9 | กลาง | 🟢 ส่งครบ 9 · ผูกแล้ว v8.0.69 |
 | 57 | `57_POWER_FAMILY_ICONS.md` | ไอคอนชุดหน้า Power family: แก่น Weave 3 สี, ตรา/ด้าย/เลื่อนอันดับ, ช่องอุปกรณ์ว่าง 6 ช่อง, Equip best/Salvage/Sets/Lock, Merge keep/rarity up, Forge FP/Add/Swap/Star up/Remove/Lucky (1 atlas 6×4) | 24 | กลาง | 🟢 ผูกแล้ว v8.0.77 (Weave) · Equipment/Merge/Forge ถัดไป |

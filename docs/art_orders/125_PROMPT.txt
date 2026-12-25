@@ -1,0 +1,18 @@
+You are the art production AI for the mobile game Mochi Mayhem (cute mochi and sweets fantasy, soft painted 3D look, thick dark-brown outline, warm light from the upper left). Produce art order 125: 7 files for the gear upgrade screen, where a hammer strikes an item three times and it bursts with light.
+
+A. STILLS
+1. up125_hammer.png - 512x512, real transparent background. Candy forge hammer: head is a chocolate-glazed cookie block with gold trim, handle is a red and white candy stick. Head at the upper right, handle end at the lower left, 45 degrees. Shown at 150 px.
+2. up125_anvil.png - 768x384, real transparent background. Candy anvil: dark chocolate block with gold edges, flat top, a little caramel dripping. Seen slightly from above. Shown at 240 px.
+3. up125_bg.png - 1080x2340, opaque. Candy smithy at night: warm orange ovens glowing at both sides, tool shelves. Keep the upper middle clear and dark for the item, and the lower half dark and plain for text and buttons.
+
+B. EFFECT SHEETS (solid black #000 background, equal frames, left to right then top to bottom, no gaps, plays once at 24 fps, origin at the frame center, last frame almost black)
+4. vfx_up125_spark.png - 8 frames of 256x256, 4 columns x 2 rows (1024x512). Sugar sparks flying from a hammer strike. Do not draw a hammer.
+5. vfx_up125_absorb.png - 8 frames of 256x256, 4x2 (1024x512). Pink sugar dust and green cream swirling inward to the center.
+6. vfx_up125_burst.png - 12 frames of 384x384, 4 columns x 3 rows (1536x1152). Golden light burst with a ring and sugar crystals.
+7. vfx_up125_bonus.png - 12 frames of 384x384, 4x3 (1536x1152). A big gold star breaks into small stars with light ribbons.
+
+Frame counts are minimums and must be exact. The item sits at the center, so no solid shape may cover the center for more than 2 frames.
+
+NEVER: text, numbers, logos, hands, characters, checkerboard, white halo.
+
+DELIVERY: assets/incoming/upgrade125/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop false, anchor [0.5,0.5], background "transparent", "black" or "opaque"), PROMPTS.json and QA_REPORT.json. If you cannot write files, send the images with the exact file names. Do not change game code and do not add extra images.

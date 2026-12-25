@@ -55,10 +55,10 @@ assert.equal(scene.forgeAdd(0),false,'filled row has no Add');
 assert.equal(scene.forgeUpgrade(0),false);assert.equal(save.data.currency.transmute,20,'iLv 1 caps stars, no charge');
 assert.equal(item.affixes.length,3,'legacy rows are retained');
 // A stale inventory callback must not charge once the item reached its cap or disappeared.
-const start=source.indexOf('can?()=>{ if(!afford){Sfx.error();'),finish=source.indexOf('this.buildMenuScreen(); }:null',start),callback=source.slice(start+4,finish)+'this.buildMenuScreen(); }';
+const start=source.indexOf('can?()=>{ if(!afford){Sfx.error();'),finish=source.indexOf('this.gearUpScreen(selected.uid); }:null',start),callback=source.slice(start+4,finish)+'this.gearUpScreen(selected.uid); }';
 for(const current of [null,{itemLevel:1,enhanceLv:3},{itemLevel:1,enhanceLv:2}]){
   let charges=0;const cbctx={afford:true,lv:1,cost:3,selected:{uid:'u'},gearEnhanceCap:limits.gearEnhanceCap,gearEffectiveEnhance:limits.gearEffectiveEnhance,Save:{gearItem:()=>current,spendShards(){charges++;return true;}},Sfx:{error(){}}};
-  const cb=vm.runInNewContext('(function(){return '+callback+';})',cbctx).call({buildMenuScreen(){},showBanner(){}});cb();assert.equal(charges,0);
+  const cb=vm.runInNewContext('(function(){return '+callback+';})',cbctx).call({buildMenuScreen(){},showBanner(){},gearUpScreen(){opened++;}});let opened=0;cb();assert.equal(charges,0);assert.equal(opened,0,'stale item never opens the upgrade screen');
 }
 item.affixes=item.affixes.filter(x=>x.line!==0);
 // First Forge lesson: gift once, Equipment opens Power, stale locked focus recovers, then one paid roll.
