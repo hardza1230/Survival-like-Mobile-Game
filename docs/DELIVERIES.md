@@ -1,6 +1,17 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.227 — Bear With Rhythm
+# Latest delivery: v8.3.228 — Steeper Upgrades
+
+Owner request (25 Dec): upgrading gear was too easy. Offered four ways; the owner picked a higher price of the same materials, starting after +10.
+
+- **Price:** every level after +10 costs **twice** the Sugar and Twist Cream. Up to +10 nothing changes.
+- **Totals for one item:** +10 is 2,200 Sugar and 22 Cream (same). +20 is 14,600 and 132 (was 8,400 and 77). +30 is 35,000 and 308 (was 18,600 and 165).
+- **Not changed:** no failure, item power, the bonus every +5, levels already reached.
+- **Merge:** the refund for spare items uses the new price, so a spare item levelled past +10 before this version returns more than it cost.
+- **How:** `GEAR_UP_STEEP` in src/08. Buttons, x5, Max and hub tips read the same price function.
+- **Tests:** `tests/gear-simple-8333.test.cjs`.
+
+# Previous delivery: v8.3.227 — Bear With Rhythm
 
 Owner request (25 Dec): Cocoa's dash build felt too rapid; add a short charge before the slam. Owner picked the numbers.
 
@@ -11,15 +22,3 @@ Owner request (25 Dec): Cocoa's dash build felt too rapid; add a short charge be
 - **Not changed:** a Dash with no enemy in reach (escape), the free shadow Dashes after Phantom Rush, Dash charges and recharge.
 - **How:** numbers in `COCOA_LEAP` (src/00), `cocoaChargeFx`, `cocoaTrailSlam`, `cocoaLeapHold`, `cocoaLeapEnd` (src/27). No new art.
 - **Tests:** `tests/cocoa-builds.test.cjs` measures the timing, the queued Dash and the +20%.
-
-# Previous delivery: v8.3.226 — Hats, Glasses, Cheeks and Neck
-
-Art order 127 arrived complete (28 stills, all sha/bytes correct) and is wired.
-
-- **28 new accessories for the Everyday outfit, all six heroes:** 9 hats (200 Thread), 7 glasses (150), 6 cheeks (80), 6 neck pieces (150). With the beret and round glasses that makes 30. Cheeks and Neck tabs are now open.
-- **Fit:** worn point and size of every piece checked on the six Everyday cards; numbers live in `scripts/pack-wear127.py` (`FIT`) and print the `COS_WEAR` rows.
-- **Loading:** `assets/art/wear127/`, 56 WebP files, 238 KB, menu-lazy. A Wardrobe page loads its pictures in one go and redraws once (`wearLoad`).
-- **Bug fixed (also in the live v8.3.223 for round glasses):** facing left, an off-centre piece was mirrored around its picture instead of its worn point, so a monocle sat on the wrong eye. The origin is mirrored too now.
-- **Bug fixed:** walking down, worn pieces could slip behind the hair because their depth was set after the scene sorted. Depth is set on `postupdate` now (`plainDepth`).
-- **Bug fixed (owner screenshot, Bazaar tabs as black boxes with a green line):** the tab button picture was freed on stage entry (since v8.3.167) and never loaded back. It returns with the lobby art now, and a plain button is drawn while it loads.
-- **Tests:** `tests/wear-83223.test.cjs` checks all 30 pieces, the order's sha/bytes and both fixes.

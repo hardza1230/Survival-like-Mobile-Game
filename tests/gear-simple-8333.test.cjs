@@ -5,7 +5,7 @@ require('node:vm').runInContext(source.slice(source.indexOf('function enhanceOdd
 const caps={common:10,rare:15,epic:20,legend:25,mythic:30};
 for(const [g,c] of Object.entries(caps))assert.equal(ctx.gearEnhanceCap({grade:g,itemLevel:1,baseId:'test'}),c,g+' cap by rarity, not iLv');
 for(let l=0;l<30;l++){const o=ctx.enhanceOdds(l);assert.equal(o.success,1);assert.equal(o.brk+o.destroy,0);}
-assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(0))),{sugar:40,cream:1});assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(9))),{sugar:400,cream:4});assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(19))),{sugar:800,cream:7});
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(0))),{sugar:40,cream:1});assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(9))),{sugar:400,cream:4});assert.deepEqual(JSON.parse(JSON.stringify(ctx.gearUpCost(19))),{sugar:1600,cream:14});
 for(const [g,n] of [['common',1],['rare',2],['epic',3],['legend',4]])   // v8.3.36 Legend 4 rows
 for(const L of [1,5,30])assert.equal(ctx.rollAffixes(g,L,base).length,n,g+' iLv'+L+' drops with its rarity mods');
 const it={uid:'u',baseId:'test',slot:'weapon',grade:'rare',itemLevel:30,enhanceLv:0,affixes:[{id:'f_might',v:10,t:5,line:0},{id:'f_vital_dough',v:50,t:5,line:1}]};
@@ -19,7 +19,7 @@ assert(g.includes("if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)gearFillLine
 assert(g.includes("'⬆ Upgrade +'+(lv+1)+' 🍬'+uc.sugar+' 🟢'+uc.cream")&&g.includes("Save.spendCurrency('transmute',u.cream)"),'upgrade button spends Sugar + Twist Cream');
 assert(g.includes("&&!((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&r[0]==='craft')"),'Forge tile hidden');
 assert.equal(require('node:vm').runInContext('JSON.stringify(RAR_LINES)',ctx),J({start:0,common:1,rare:2,epic:3,legend:4,mythic:5,ancient:6,divine:6}),'v8.3.36 rows per rarity');
-assert.equal(J(ctx.gearUpTotal(10)),J({sugar:2200,cream:22}));assert.equal(J(ctx.gearUpTotal(0)),J({sugar:0,cream:0}));
+assert.equal(J(ctx.gearUpTotal(10)),J({sugar:2200,cream:22}));/* v8.3.228 owner: twice the price after +10 */assert.equal(J(ctx.gearUpCost(10)),J({sugar:880,cream:8}));assert.equal(J(ctx.gearUpTotal(20)),J({sugar:14600,cream:132}));assert.equal(J(ctx.gearUpTotal(30)),J({sugar:35000,cream:308}));assert.equal(J(ctx.gearUpTotal(0)),J({sugar:0,cream:0}));
 assert(g.includes("refund={sugar:Math.max(0,spent.sugar-keep.sugar),cream:Math.max(0,spent.cream-keep.cream)};"),'merge refunds fodder upgrades 100%');
 assert(g.includes('function gearImplicit(item)')&&g.includes('function applyScaledGear(p,it,lv,ilvl,inst){if(it&&!it.unique&&inst){const im=gearImplicit(inst),'),'implicit scales with level');
 assert(g.includes('  gearUpPlan(item,n){')&&g.includes("multi(5,'×5',")&&g.includes("multi(99,'Max',"),'×5 / Max upgrade');

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.228',date:'2026-12-25',title:'Steeper Upgrades',items:['Gear upgrades past +10 now cost twice the Sugar and Twist Cream. Up to +10 the price is the same.']},
   {v:'8.3.227',date:'2026-12-25',title:'Bear With Rhythm',items:['Cocoa’s Dash Boxer build now charges for a beat before each slam, and the slam hits 20% harder.','Phantom Rush leaps keep one steady rhythm.','Fixed: tapping Dash quickly no longer cancels Cocoa’s slam.']},
   {v:'8.3.226',date:'2026-12-25',title:'Hats, Glasses, Cheeks and Neck',items:['New: 28 accessories for the Everyday outfit: 9 hats, 7 glasses, 6 cheek pieces and 6 neck pieces for every hero.','Fixed: glasses sit on the correct eye when a hero faces left.','Fixed: hats no longer slip behind the hair while walking down.','Fixed: Mochi Bazaar tabs no longer turn into black boxes after a stage.']},
   {v:'8.3.225',date:'2026-12-25',title:'Shorts to Match',items:['10 shorts patterns that match the new shirts, for every hero','Mix a shirt and shorts, or wear a full set','Dye them for free']},
