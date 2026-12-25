@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.228';
+const GAME_VERSION = '8.3.229';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -172,13 +172,18 @@ const ELITE_TOUGH=[1.3,2,2.5],ELITE_BIG_MIN=1.25;
 /* v8.3.221 เจ้าของ 25 ธ.ค.: ท้ายด่านชิวเกินไป → มอนโตตามเรา (Story ตั้งแต่ C1-2 สำหรับ Elite · ตั้งแต่ Chapter 2 สำหรับที่เหลือ)
    Elite ทั่วไป/Rare/นักล่า Hunt: เลือด C1/C2/C3 และดาเมจ (Elite ของภารกิจรอง โจร และบอสไม่เปลี่ยน) · เลือดมอนตามเวฟ · มาตรความหิว (up = วิที่เลือดเกิน hi ติดกัน · ค่าต่อขั้น) · ฮีลส่วนที่เกินครึ่งหลอด */
 const ELITE_UP={hp:[2,3,4],dmg:1.3,rareHp:6,rareDmg:1.5},HUNT_UP={hp:2,cap:4.5,dmg:2,cd:1.2};
-/* v8.3.222 เจ้าของ: พื้นมีลูกเล่นประจำด่าน (Chapter 1) + จุดน่าแวะ · mob/mini/player = สัดส่วนเลือดเต็ม · period = รอบปะทุ/น้ำพัด (วิ) · comet = ดาวตกทุกกี่วิ */
-const FLOOR_KIND={0:'acid',1:'stream',2:'vent',3:'ice',4:'comet'},FLOOR={n:4,mob:.3,mini:.02,player:.04,warn:1,again:3,freeze:1.6,period:[4.6,6.2],comet:[8,11],near:[210,560],ahead:[380,640],far:950,stream:{len:560,w:130,t:2.4,player:90,mob:170}};
-const FLOOR_LOOK={acid:{key:'biome_sour_pool',r:82,col:0xd8ff4a,warn:0xd8ff4a,txt:'🟢 Dissolved',title:'🟢 Acid pools',desc:'Lure monsters through the acid — it does not hurt you'},
-  stream:{key:'drain_grate',r:60,col:0x5fdcf5,warn:0xffe27a,txt:'🌊 Swept',title:'🌊 Rushing drains',desc:'When a channel flashes, a surge sweeps everyone along'},
-  vent:{key:'biome_spicy_vent',r:80,col:0xff6a2a,warn:0xff4a2a,txt:'🔥 Roasted',title:'🌋 Lava vents',desc:'They erupt on a beat — lure the swarm in, then step away'},
-  ice:{key:'biome_frosty_slick',r:90,col:0x9fe6ff,warn:0x9fe6ff,txt:'❄️ Frozen',title:'❄️ Ice patches',desc:'Monsters freeze on them — but they slow you down too'},
-  comet:{key:null,r:92,col:0xffd166,warn:0xffd166,txt:'☄️ Crushed',title:'☄️ Sugar comets',desc:'Stand in the bright ring as one lands for a Sugar Rush'}};
+/* v8.3.222 เจ้าของ: พื้นมีลูกเล่นประจำด่าน + จุดน่าแวะ · mob/mini/player = สัดส่วนเลือดเต็ม · period = รอบปะทุ/น้ำพัด (วิ) · comet = ดาวตกทุกกี่วิ
+   v8.3.229 Chapter 2: ฝนน้ำหมัก · ฝักสปอร์ระเบิดต่อกัน · แอ่งน้ำผึ้ง · C2-4 สลับ 4 แบบตามเวฟ · รากหนาม */
+const FLOOR_KIND={0:'acid',1:'stream',2:'vent',3:'ice',4:'comet',5:'rain',6:'pod',7:'honey',8:['pod','honey','rain','ice'],9:'thorn'},FLOOR={n:4,mob:.3,mini:.02,player:.04,warn:1,again:3,freeze:1.6,period:[4.6,6.2],comet:[8,11],near:[210,560],ahead:[380,640],far:950,stream:{len:560,w:130,t:2.4,player:90,mob:170},pod:{n:3,gap:92,wake:120,chain:.3,grow:6,space:330},honey:{mob:.5,elite:.75},rain:[70,430]};
+const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 Dissolved',title:'🟢 Acid pools',desc:'Lure monsters through the acid — it does not hurt you'},
+  stream:{key:'drain_grate',bed:'fl_stream',r:60,col:0x5fdcf5,warn:0xffe27a,txt:'🌊 Swept',title:'🌊 Rushing drains',desc:'When a channel flashes, a surge sweeps everyone along'},
+  vent:{key:'fl_vent',r:80,col:0xff6a2a,warn:0xff4a2a,txt:'🔥 Roasted',title:'🌋 Lava vents',desc:'They erupt on a beat — lure the swarm in, then step away'},
+  ice:{key:'fl_ice',r:90,col:0x9fe6ff,warn:0x9fe6ff,txt:'❄️ Frozen',title:'❄️ Ice patches',desc:'Monsters freeze on them — but they slow you down too'},
+  comet:{key:'fl_crater',drop:'biome_sweet_bomb',em:'☄️',r:92,col:0xffd166,warn:0xffd166,txt:'☄️ Crushed',title:'☄️ Sugar comets',desc:'Stand in the bright ring as one lands for a Sugar Rush'},
+  rain:{key:'fl_brew',drop:'biome_sour_drip',em:'💧',r:76,col:0xbfe06a,warn:0xe6ff7a,txt:'💧 Soaked',title:'🌧️ Ferment rain',desc:'Heavy drops fall on a beat — leave the ring, let the swarm walk in'},
+  pod:{key:'fl_mycel',pod:'fl_pod',fx:'vfx_b07_spore_mortar',r:78,col:0xb48cff,warn:0xd9b0ff,txt:'🟣 Popped',title:'🟣 Spore pods',desc:'Walk close to light a pod, then step back — the whole cluster pops in a chain'},
+  honey:{key:'fl_honey',r:92,col:0xffc24a,warn:0xffc24a,txt:'🍯 Stuck',title:'🍯 Honey pools',desc:'Monsters get stuck and hurt in the honey — it slows you down too'},
+  thorn:{key:'fl_root',fx:'fl_thorn',r:78,col:0xd59ac0,warn:0xff8fb8,txt:'🌿 Pierced',title:'🌿 Thorn roots',desc:'The roots tremble, then stab upward — lead the swarm over them'}};
 const POI={plan:{0:[['jar','xp']],1:[['jar','heart'],['shrine']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,stand:2,buff:20,dmg:.3,cd:.85,nestFrom:1,mobs:8,wake:300,arrow:1000};
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},shrine:{r:90,col:0xffd166,call:'⛩️ A sugar shrine appeared'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];

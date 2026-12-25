@@ -821,6 +821,9 @@ const ASSET_IMAGES = {
   biome_sweet_floor:'assets/art/biomes/biome_sweet_floor.webp', delve_bossfloor_sweet:'assets/art/delve/delve_bossfloor_sweet.webp',
   biome_sour_floor:'assets/art/biomes/biome_sour_floor.webp', delve_bossfloor_sour:'assets/art/delve/delve_bossfloor_sour.webp',
   biome_fermented_floor:'assets/art/biomes/biome_fermented_floor.webp', delve_bossfloor_fermented:'assets/art/delve/delve_bossfloor_fermented.webp',
+  /* v8.3.229 ลูกเล่นพื้นแบบกลืนกับด่าน (scripts/pack-floor229.py · จับโทนจากภาพเดิม) */
+  fl_acid:'assets/art/floor229/fl_acid.webp', fl_vent:'assets/art/floor229/fl_vent.webp', fl_ice:'assets/art/floor229/fl_ice.webp', fl_crater:'assets/art/floor229/fl_crater.webp', fl_stream:'assets/art/floor229/fl_stream.webp',
+  fl_brew:'assets/art/floor229/fl_brew.webp', fl_pod:'assets/art/floor229/fl_pod.webp', fl_mycel:'assets/art/floor229/fl_mycel.webp', fl_honey:'assets/art/floor229/fl_honey.webp', fl_root:'assets/art/floor229/fl_root.webp',
   biome_spicy_vent:'assets/art/biomes/biome_spicy_vent.webp',
   biome_spicy_ember:'assets/art/biomes/biome_spicy_ember.webp',
   biome_frosty_pillar:'assets/art/biomes/biome_frosty_pillar.webp',

@@ -6602,3 +6602,15 @@ Art order 127 arrived complete (28 stills, all sha/bytes correct) and is wired.
 - **Bug fixed:** walking down, worn pieces could slip behind the hair because their depth was set after the scene sorted. Depth is set on `postupdate` now (`plainDepth`).
 - **Bug fixed (owner screenshot, Bazaar tabs as black boxes with a green line):** the tab button picture was freed on stage entry (since v8.3.167) and never loaded back. It returns with the lobby art now, and a plain button is drawn while it loads.
 - **Tests:** `tests/wear-83223.test.cjs` checks all 30 pieces, the order's sha/bytes and both fixes.
+
+# Delivery: v8.3.227 — Bear With Rhythm
+
+Owner request (25 Dec): Cocoa's dash build felt too rapid; add a short charge before the slam. Owner picked the numbers.
+
+- **Dash Leap (Dash Boxer):** leap 0.2 s, crouch and charge **0.15 s**, then slam. Pressing to slam is 0.37 s (was 0.22). Slam damage **+20%**. During the charge Cocoa holds the crouch frame and a violet ring closes in from the real slam radius.
+- **Mashing:** a Dash pressed during the leap or charge is remembered and starts right after the slam. Three charges take about 1.1 s (was about 0.5).
+- **Bug fixed:** a fast second Dash used to erase the previous slam, so its damage never landed.
+- **Phantom Rush:** leaps are always **0.30 s** apart with a 0.08 s charge (was 0.30 down to 0.14 when Dash charges were spent). Same number of leaps, same damage. Skill text updated.
+- **Not changed:** a Dash with no enemy in reach (escape), the free shadow Dashes after Phantom Rush, Dash charges and recharge.
+- **How:** numbers in `COCOA_LEAP` (src/00), `cocoaChargeFx`, `cocoaTrailSlam`, `cocoaLeapHold`, `cocoaLeapEnd` (src/27). No new art.
+- **Tests:** `tests/cocoa-builds.test.cjs` measures the timing, the queued Dash and the +20%.

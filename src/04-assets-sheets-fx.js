@@ -974,6 +974,7 @@ const ASSET_FX = {
   vfx_b05_crown_blade:{url:'assets/art/boss_vfx/vfx_b05_crown_blade.webp',fw:512,fh:256,frames:6,rate:12,anchor:'left'},
   vfx_b05_void_maw:{url:'assets/art/boss_vfx/vfx_b05_void_maw.webp',fw:256,fh:256,frames:4,rate:8,anchor:'center',loop:true},
   vfx_b05_eclipse:{url:'assets/art/boss_vfx/vfx_b05_eclipse.webp',fw:256,fh:256,frames:8,rate:10,anchor:'center'},
+  fl_thorn:{url:'assets/art/floor229/fl_thorn.webp',fw:192,fh:192,frames:6,rate:12,anchor:'center'},   /* v8.3.229 */
   vfx_b06_root_breach:{url:'assets/art/boss_vfx/vfx_b06_root_breach.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   vfx_b06_full_bloom:{url:'assets/art/boss_vfx/vfx_b06_full_bloom.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   vfx_b07_spore_mortar:{url:'assets/art/boss_vfx/vfx_b07_spore_mortar.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},

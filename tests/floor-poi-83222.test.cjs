@@ -1,19 +1,20 @@
 // v8.3.222 owner: Chapter 1 floors have a gimmick each + jar piles, a buff shrine and a guarded nest
+// v8.3.229 owner: Chapter 2 floors (ferment rain, chain pods, honey, one kind per wave in C2-4, thorn roots)
 const fs=require('fs'),assert=require('assert'),vm=require('vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
 const m=n=>{const i=src.indexOf('\n  '+n+'(');assert.ok(i>0,n);const r=/\n  (?:\/\*|[A-Za-z_$][\w$]*\()/g;r.lastIndex=i+4;return src.slice(i,r.exec(src).index);};
 const grab=k=>{const i=src.indexOf('\nconst '+k+'=');assert.ok(i>0,k);return src.slice(i,src.indexOf('\nconst ',i+5)).replace(/\/\*[^]*?\*\//g,'');};
 const K=grab('FLOOR_KIND')+grab('FLOOR_LOOK')+grab('POI')+grab('POI_LOOK');
 assert.ok(K.includes('n:4,mob:.3,mini:.02,player:.04,warn:1')&&K.includes('jars:3')&&K.includes('stand:2,buff:20')&&K.includes('nestFrom:1,mobs:8'),'owner numbers');
-const names=['floorOn','floorClear','floorStart','floorMake','floorSpot','floorPlace','floorHit','floorHurt','floorBlast','floorIn','floorStreamDraw','floorTick','floorWarn','floorComet','poiTick','poiMake','poiGone','poiRing','poiJar','poiShrine','poiBuffEnd','poiNest','poiTarget'];
+const names=['floorOn','floorKind','floorArtKeys','floorDrop','floorShow','floorFill','floorMoved','floorFall','floorStain','floorHeat','floorPods','floorClear','floorStart','floorMake','floorSpot','floorPlace','floorHit','floorHurt','floorBlast','floorIn','floorStreamDraw','floorTick','floorWarn','floorComet','poiTick','poiMake','poiGone','poiRing','poiJar','poiShrine','poiBuffEnd','poiNest','poiTarget'];
 const T=vm.runInNewContext(K+"\nconst TAU=Math.PI*2,WORLD=4000,Sfx={},Save={data:{},save(){}};const inMapPt=(x,y,q=80)=>{const L=2000-q;return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];};\n(class{"+names.map(m).join('')+'})',{Math});
 let live=0; const obj=()=>{live++;const o=new Proxy({x:0,y:0,dead:false},{get:(t,k)=>k==='destroy'?()=>{if(!t.dead){t.dead=true;live--;}}:k in t||typeof k==='symbol'?t[k]:()=>o,set:(t,k,v)=>{t[k]=v;return true;}});return o;};
 const make=(si,o={})=>{ const list=[],g=new T(); Object.assign(g,{state:'play',mode:'wave',stageIndex:si,waveIndex:0,elapsed:0,_v83Run:true,player:{x:0,y:0,hp:1000,maxhp:1000,dmgMul:1,cdMul:1},log:[],hurt:[],add:{image:obj,graphics:obj,text:obj},tweens:{add(){},killTweensOf(){}},
   spawnCrate:()=>null,camWorld:q=>q,realTex:()=>true,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),enemies:{getChildren:()=>list,children:{iterate:f=>list.forEach(f)}},damage(e,a){ e.hp-=a; if(e.hp<=0)e.active=false; },hurtPlayer(d){ this.hurt.push(d); },list},o); return g; };
 const mob=(g,x,y,o={})=>{ const e=Object.assign({active:true,x,y,hp:100,maxhp:100},o); g.list.push(e); return e; };
 const run=(g,s)=>{ for(let i=0;i<s*20;i++){ g.elapsed+=.05; g.floorTick(.05); } };
-// only Chapter 1 Story; four spots, away from the hero and from each other
-for(const o of [{stageIndex:5},{_v83Run:false},{recipeMode:true},{_gateRun:{}},{_inTutorial:true}]){ const g=make(1,o); run(g,1); assert.equal(g._flo,undefined); }
-for(let si=0;si<5;si++){ const g=make(si); run(g,.1); assert.equal(g._flo.z.length,4); for(const z of g._flo.z)assert.ok(Math.abs(z.x)<=1830&&Math.abs(z.y)<=1830); }
+// only Chapter 1–2 Story; four spots, away from the hero and from each other
+for(const o of [{stageIndex:10},{_v83Run:false},{recipeMode:true},{_gateRun:{}},{_inTutorial:true}]){ const g=make(1,o); run(g,1); assert.equal(g._flo,undefined); }
+for(let si=0;si<10;si++){ const g=make(si); run(g,.1); assert.equal(g._flo.z.length,4); for(const z of g._flo.z)assert.ok(Math.abs(z.x)<=1830&&Math.abs(z.y)<=1830); }
 // damage shares: mobs 30%, Elite / miniboss 2%, boss none, player 4%
 { const g=make(2); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const a=mob(g,10,0),b=mob(g,0,10,{isElite:true}),c=mob(g,5,5,{isMini:true}),d=mob(g,1,1,{isBoss:true}),f=mob(g,400,0); g.floorBlast(z); assert.deepEqual([a.hp,b.hp,c.hp,d.hp,f.hp],[70,98,98,100,100]); assert.deepEqual(g.hurt,[40]); assert.ok(!g._rawPctHit); }
 // vent: 1 s warning ring before each blast
@@ -38,5 +39,20 @@ for(let si=0;si<5;si++){ const g=make(si); run(g,.1); assert.equal(g._flo.z.leng
   P.guards.slice(1).forEach(e=>e.active=false); run(g,.5); assert.equal(loot,0); P.guards[0]._nest=null; run(g,.5); assert.equal(loot,1); run(g,2); assert.equal(loot,1); assert.equal(g._flo.poi.length,0); }
 // jars: the last jar of a pile pays the bonus
 { const g=make(1); let orbs=0; g.dropOrb=()=>orbs++; g.dropHeal=()=>null; const cr=[]; g.spawnCrate=()=>{const c={setPosition(){}};cr.push(c);return c;}; run(g,.1); const P=g.poiMake(g._flo,'jar','heart'); assert.equal(cr.filter(c=>c._pile===P).length,3); g.poiJar(P,0,0); g.poiJar(P,0,0); assert.equal(orbs,0); g.poiJar(P,0,0); assert.equal(orbs,6,'no heart allowed → EXP'); }
-assert.ok(m('resetEnemyRuntime').includes('e._nest=null')&&m('spawnElite').includes('e._nest=null')&&m('spawnCrate').includes('c._pile=null')&&m('breakCrate').includes('this.poiJar?.(P,x,y)')&&m('clearStageProps').includes('this.floorClear?.()')&&m('stageArtKeys').includes("keys.push('dv_shrine_overdrive')"));
-console.log('chapter 1 floors and points of interest ok');
+assert.ok(m('resetEnemyRuntime').includes('e._nest=null')&&m('spawnElite').includes('e._nest=null')&&m('spawnCrate').includes('c._pile=null')&&m('breakCrate').includes('this.poiJar?.(P,x,y)')&&m('clearStageProps').includes('this.floorClear?.()')&&m('stageArtKeys').includes('this.floorArtKeys?.(idx)'));
+// every picture of every kind is a real key, loads with the stage only, and its file ships
+{ const g=make(1),all=new Set(); for(let si=0;si<10;si++){ const L=g.floorArtKeys(si); assert.ok(L.length>=2&&L.every(k=>typeof k==='string')); L.forEach(k=>all.add(k)); } assert.equal(g.floorArtKeys(10).length,0);
+  for(const k of all){ const u=new RegExp("[\\s{,]"+k+":(?:\\{url:)?'([^']+)'").exec(src); assert.ok(u&&fs.existsSync(__dirname+'/../'+u[1]),k); } assert.ok(['fl_brew','fl_pod','fl_mycel','fl_honey','fl_root','fl_thorn','fl_acid','fl_stream'].every(k=>all.has(k))); assert.ok(/if\(\/\^\(\?:fl_\|[^\n]*?\.test\(k\)\)return 'stage'/.test(src)); }
+// C2-1 rain: each spot falls after 1 s of warning, then moves on; 30% / 4%
+{ const g=make(5); g.floorTick(.05); g._flo.z.length=1; const z=g._flo.z[0]; z.x=z.y=0; z.t=z.per-1.02; const e=mob(g,0,0); run(g,.9); assert.equal(e.hp,100); assert.ok(z.bomb); run(g,.3); assert.equal(e.hp,70); assert.deepEqual(g.hurt,[40]); assert.ok(!z.bomb&&(z.x||z.y),'next spot'); }
+// C2-2 pods: asleep until the hero is close, 1 s fuse, neighbours follow, a mob is hit once per chain, regrow
+{ const g=make(6); g.floorTick(.05); g._flo.z.length=1; const z=g._flo.z[0]; z.x=0; z.y=0; z.a=0; g.floorMoved(z); assert.equal(z.pods.length,3); g.player.x=900; run(g,5); assert.ok(z.pods.every(q=>q.st==='calm')); const at=[]; const fb=g.floorBlast; g.floorBlast=function(q,o){ at.push([+g.elapsed.toFixed(2),o.at.x]); return fb.call(this,q,o); };
+  const e=mob(g,0,0),el=mob(g,0,0,{isElite:true}); g.player.x=-150; const t0=g.elapsed; run(g,.9); assert.equal(at.length,0); g.player.x=900; run(g,1.2); assert.equal(at.length,3,'the whole cluster pops'); assert.deepEqual(at.map(q=>Math.round(q[1])),[-92,0,92]); assert.ok(at[0][0]-t0>=1&&at[2][0]-at[0][0]>=.5); assert.equal(e.hp,70); assert.equal(el.hp,98); assert.deepEqual(g.hurt,[]); run(g,7); assert.ok(z.pods.every(q=>q.st==='calm')); }
+// C2-3 honey: slows mobs and the hero, 30% per 3 s, never hurts the hero, bosses ignore it
+{ const g=make(7); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const e=mob(g,0,0),b=mob(g,0,0,{isBoss:true}),mi=mob(g,0,0,{isMini:true}); run(g,.5); assert.ok(e._honeyT>g.elapsed&&!b._honeyT&&!mi._honeyT); assert.deepEqual([e.hp,b.hp,mi.hp],[70,100,98]); run(g,1.5); assert.equal(e.hp,70); assert.ok(g.moveSlowT>0); assert.deepEqual(g.hurt,[]); }
+// C2-4: one kind per wave, old pictures are freed; C2-5: 1 s warning, then the hit
+{ live=0; const g=make(8),seen=[]; for(let w=0;w<5;w++){ g.waveIndex=w; run(g,.1); assert.ok(g._flo.z.length===4&&g._flo.z.every(z=>z.kind===g._flo.kind)); seen.push(g._flo.kind); } assert.deepEqual(seen,['pod','honey','rain','ice','pod']); g.floorClear(); assert.equal(live,0); }
+{ const g=make(9); g.floorTick(.05); g._flo.z.length=1; const z=g._flo.z[0]; z.x=z.y=0; z.t=z.per-1.02; const e=mob(g,0,0); run(g,.9); assert.equal(e.hp,100); run(g,.3); assert.equal(e.hp,70); assert.deepEqual(g.hurt,[40]); }
+// a white hit flash must not block the floor (both used _flAt before v8.3.229)
+{ const g=make(0); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const e=mob(g,0,0,{_flAt:1e6}); run(g,.5); assert.equal(e.hp,70); assert.ok(m('resetEnemyRuntime').includes('e._floorAt=0; e._honeyT=0')); }
+console.log('chapter 1–2 floors and points of interest ok');
