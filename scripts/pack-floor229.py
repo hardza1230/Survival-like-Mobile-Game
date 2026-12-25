@@ -42,13 +42,16 @@ ground(B+'biome_frosty_slick.webp','fl_ice',((52,92,134),(108,156,198),(206,232,
 ground(A+'decor_c31/dec_c31_scorch_mark.webp','fl_crater',((22,8,22),(66,22,48),(206,82,122)),mix=.85,cut=1,feather=1.8,body=.85,rim=(14,5,16),rimA=.6)
 # C1-2 channel: shallow water over the stones (the tiles show through), in the green of that floor's drains.
 # Colours are taken from the pool art; soft slow bands, a broken foam line at the bank, a few of its bubbles
-W,H=560,150; u=np.linspace(-1,1,W)[None]; v=np.linspace(-1,1,H)[:,None]
-edge=.78+.2*(noise(W,H,46,5)-.5)+.1*(noise(W,H,15,6)-.5); capd=np.maximum(0,np.abs(u)*W/2-(W/2-H*.62))/(H*.62); d=np.sqrt(v**2+capd**2)/edge
-yy,xx=np.mgrid[0:H,0:W]; band=noise(W*2,H*3,40,8); band=band[np.clip((yy*2.6+7*np.sin(xx/38)+4*np.sin(xx/17+1)).astype(int)+20,0,H*3-1),np.clip((xx*.42).astype(int),0,W*2-1)]
-col=np.array([26,86,78])/255+(np.array([66,150,126])-np.array([26,86,78]))/255*np.clip((band-.3)*1.6,0,1)[...,None]
-foam=np.exp(-((d-.9)/.055)**2)*np.clip((noise(W,H,22,11)-.38)*3,0,1); glint=np.clip((band-.76)*7,0,1)*(d<.8)*.5; k=np.clip(foam*.75+glint,0,1)[...,None]; col=col*(1-k)+np.array([178,236,214])/255*k
-ai=np.clip((1-d)*6,0,1)*(.5+.14*np.clip(d,0,1))+k[...,0]*.25; ao=np.clip((1.24-d)*3.4,0,1)*.5*(1-ai); at=np.clip(ai+ao,0,1); rc=np.array([7,17,22])/255
-save(np.dstack([(col*ai[...,None]+rc*ao[...,None])/np.maximum(ai+ao,1e-4)[...,None],at]),'fl_stream')
+def stream(name,deep,shallow,light,dark,op=.5):
+    f=lambda c:np.array(c)/255
+    W,H=560,150; u=np.linspace(-1,1,W)[None]; v=np.linspace(-1,1,H)[:,None]
+    edge=.78+.2*(noise(W,H,46,5)-.5)+.1*(noise(W,H,15,6)-.5); capd=np.maximum(0,np.abs(u)*W/2-(W/2-H*.62))/(H*.62); d=np.sqrt(v**2+capd**2)/edge
+    yy,xx=np.mgrid[0:H,0:W]; band=noise(W*2,H*3,40,8); band=band[np.clip((yy*2.6+7*np.sin(xx/38)+4*np.sin(xx/17+1)).astype(int)+20,0,H*3-1),np.clip((xx*.42).astype(int),0,W*2-1)]
+    col=f(deep)+(f(shallow)-f(deep))*np.clip((band-.3)*1.6,0,1)[...,None]
+    foam=np.exp(-((d-.9)/.055)**2)*np.clip((noise(W,H,22,11)-.38)*3,0,1); glint=np.clip((band-.76)*7,0,1)*(d<.8)*.5; k=np.clip(foam*.75+glint,0,1)[...,None]; col=col*(1-k)+f(light)*k
+    ai=np.clip((1-d)*6,0,1)*(op+.14*np.clip(d,0,1))+k[...,0]*.25; ao=np.clip((1.24-d)*3.4,0,1)*.5*(1-ai); at=np.clip(ai+ao,0,1)
+    save(np.dstack([(col*ai[...,None]+f(dark)*ao[...,None])/np.maximum(ai+ao,1e-4)[...,None],at]),name)
+stream('fl_stream',(26,86,78),(66,150,126),(178,236,214),(7,17,22))
 # Chapter 2
 ground(A+'decor_c21/dec_c21_puddle.webp','fl_brew',((22,58,40),(70,128,70),(206,226,128)),mix=.75,cut=1,feather=1.6,rim=(8,28,22),body=.85,seed=9)
 ground(B+'biome_fermented_pod.webp','fl_pod',((52,36,72),(138,98,170),(226,206,244)),mix=.6,cut=0,feather=.8,body=1,rim=(20,14,28),rimA=.5,size=192)
@@ -58,3 +61,15 @@ ground(A+'decor_c25/dec_c25_root_knot.webp','fl_root',((34,22,34),(96,66,88),(17
 # C2-5 eruption: the root breach sheet (3x2) in the violet-brown of that floor
 x=np.asarray(load(A+'boss_vfx/vfx_b06_root_breach.webp'),float)/255; c,al=x[...,:3],x[...,3]; m=al>.05; g=c.copy(); g[m]=c[m]*.3+grade(c[m][None],((40,24,40),(118,78,104),(236,190,214)))[0]*.7
 t=Image.fromarray(np.uint8(np.clip(np.dstack([g,al]),0,1)*255),'RGBA').resize((576,384),Image.LANCZOS); save(np.asarray(t,float)/255,'fl_thorn')
+# Chapter 3
+C3=lambda n,k:A+f'decor_c3{n}/dec_c3{n}_{k}.webp'
+ground(C3(1,'cracked_soil'),'fl_tinder',((38,28,22),(98,68,46),(236,132,56)),mix=.6,cut=0,feather=1.4,body=.92,rim=(24,16,11),rimA=.55)
+ground(B+'biome_sour_pool.webp','fl_rot',((58,16,24),(108,34,46),(200,104,96)),mix=.9,rim=(34,10,18),body=.8,seed=13)
+ground(C3(3,'glass_shard'),'fl_crystal',((26,74,88),(86,170,178),(214,250,246)),mix=.35,cut=0,feather=.8,body=1,rim=(10,26,34),rimA=.6)
+ground(C3(4,'vault_tile'),'fl_rune',((42,28,20),(118,78,46),(246,190,92)),mix=.82,cut=0,feather=.9,body=1,rim=(26,16,10),rimA=.6)
+ground(C3(4,'vault_tile'),'fl_seal',((34,20,52),(98,66,132),(250,206,122)),mix=.82,cut=0,feather=.9,body=1,rim=(18,9,30),rimA=.6)
+stream('fl_flow',(60,38,100),(116,82,162),(255,222,150),(16,7,28),.42)
+# one glass splinter, pointing right, drawn as a cut of the shard art
+g=load(C3(3,'glass_shard')); g=np.asarray(g.crop(g.getchannel('A').getbbox()).resize((96,96),Image.LANCZOS),float)/255
+W,H=96,32; u=np.linspace(0,1,W)[None]; v=np.linspace(-1,1,H)[:,None]; half=np.where(u<.28,u/.28,(1-u)/.72); m=np.clip((half-np.abs(v))*9,0,1); t=np.clip(.55+.45*np.sign(-v)*np.clip(np.abs(v)*3,0,1)+.25*(u-.4),0,1)[...,None]
+col=(np.array([70,160,176])*(1-t)+np.array([232,255,250])*t)/255; col=col*.8+g[32:64,:,:3]*.2; save(np.dstack([col,m]),'fl_shard')

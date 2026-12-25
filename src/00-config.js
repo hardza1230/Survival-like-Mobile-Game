@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.229';
+const GAME_VERSION = '8.3.230';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -173,8 +173,9 @@ const ELITE_TOUGH=[1.3,2,2.5],ELITE_BIG_MIN=1.25;
    Elite ทั่วไป/Rare/นักล่า Hunt: เลือด C1/C2/C3 และดาเมจ (Elite ของภารกิจรอง โจร และบอสไม่เปลี่ยน) · เลือดมอนตามเวฟ · มาตรความหิว (up = วิที่เลือดเกิน hi ติดกัน · ค่าต่อขั้น) · ฮีลส่วนที่เกินครึ่งหลอด */
 const ELITE_UP={hp:[2,3,4],dmg:1.3,rareHp:6,rareDmg:1.5},HUNT_UP={hp:2,cap:4.5,dmg:2,cd:1.2};
 /* v8.3.222 เจ้าของ: พื้นมีลูกเล่นประจำด่าน + จุดน่าแวะ · mob/mini/player = สัดส่วนเลือดเต็ม · period = รอบปะทุ/น้ำพัด (วิ) · comet = ดาวตกทุกกี่วิ
-   v8.3.229 Chapter 2: ฝนน้ำหมัก · ฝักสปอร์ระเบิดต่อกัน · แอ่งน้ำผึ้ง · C2-4 สลับ 4 แบบตามเวฟ · รากหนาม */
-const FLOOR_KIND={0:'acid',1:'stream',2:'vent',3:'ice',4:'comet',5:'rain',6:'pod',7:'honey',8:['pod','honey','rain','ice'],9:'thorn'},FLOOR={n:4,mob:.3,mini:.02,player:.04,warn:1,again:3,freeze:1.6,period:[4.6,6.2],comet:[8,11],near:[210,560],ahead:[380,640],far:950,stream:{len:560,w:130,t:2.4,player:90,mob:170},pod:{n:3,gap:92,wake:120,chain:.3,grow:6,space:330},honey:{mob:.5,elite:.75},rain:[70,430]};
+   v8.3.229 Chapter 2: ฝนน้ำหมัก · ฝักสปอร์ระเบิดต่อกัน · แอ่งน้ำผึ้ง · C2-4 สลับ 4 แบบตามเวฟ · รากหนาม
+   v8.3.230 Chapter 3: ไฟลามพื้น · ผลไม้เน่าหล่นใส่ · คริสตัลยิงเศษแก้ว · แผ่นรูน · C3-5 แผ่นรูน 2 + กระแสพลัง 2 ('a+b' = สลับชนิดทีละจุด · as = ใช้กติกาของชนิดเดิม) */
+const FLOOR_KIND={0:'acid',1:'stream',2:'vent',3:'ice',4:'comet',5:'rain',6:'pod',7:'honey',8:['pod','honey','rain','ice'],9:'thorn',10:'fire',11:'fruit',12:'crystal',13:'rune',14:'seal+flow'},FLOOR={n:4,mob:.3,mini:.02,player:.04,warn:1,again:3,freeze:1.6,period:[4.6,6.2],comet:[8,11],near:[210,560],ahead:[380,640],far:950,stream:{len:560,w:130,t:2.4,player:90,mob:170},pod:{n:3,gap:92,wake:120,chain:.3,grow:6,space:330},honey:{mob:.5,elite:.75},rain:[70,430],fruit:[0,280],fire:{n:4,gap:84,burn:2.6,grow:5},crystal:{n:8,speed:420,reach:300,hit:26},rune:{step:54,grow:6}};
 const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 Dissolved',title:'🟢 Acid pools',desc:'Lure monsters through the acid — it does not hurt you'},
   stream:{key:'drain_grate',bed:'fl_stream',r:60,col:0x5fdcf5,warn:0xffe27a,txt:'🌊 Swept',title:'🌊 Rushing drains',desc:'When a channel flashes, a surge sweeps everyone along'},
   vent:{key:'fl_vent',r:80,col:0xff6a2a,warn:0xff4a2a,txt:'🔥 Roasted',title:'🌋 Lava vents',desc:'They erupt on a beat — lure the swarm in, then step away'},
@@ -183,7 +184,14 @@ const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 
   rain:{key:'fl_brew',drop:'biome_sour_drip',em:'💧',r:76,col:0xbfe06a,warn:0xe6ff7a,txt:'💧 Soaked',title:'🌧️ Ferment rain',desc:'Heavy drops fall on a beat — leave the ring, let the swarm walk in'},
   pod:{key:'fl_mycel',pod:'fl_pod',fx:'vfx_b07_spore_mortar',r:78,col:0xb48cff,warn:0xd9b0ff,txt:'🟣 Popped',title:'🟣 Spore pods',desc:'Walk close to light a pod, then step back — the whole cluster pops in a chain'},
   honey:{key:'fl_honey',r:92,col:0xffc24a,warn:0xffc24a,txt:'🍯 Stuck',title:'🍯 Honey pools',desc:'Monsters get stuck and hurt in the honey — it slows you down too'},
-  thorn:{key:'fl_root',fx:'fl_thorn',r:78,col:0xd59ac0,warn:0xff8fb8,txt:'🌿 Pierced',title:'🌿 Thorn roots',desc:'The roots tremble, then stab upward — lead the swarm over them'}};
+  thorn:{key:'fl_root',fx:'fl_thorn',r:78,col:0xd59ac0,warn:0xff8fb8,txt:'🌿 Pierced',title:'🌿 Thorn roots',desc:'The roots tremble, then stab upward — lead the swarm over them'},
+  fire:{key:'fl_tinder',flame:'st_burn',fx:'vfx815_b11_impact',r:62,col:0xff8a3a,warn:0xffa04a,txt:'🔥 Scorched',title:'🔥 Creeping fire',desc:'Dry patches catch fire one after another — draw the swarm across the line'},
+  fruit:{key:'fl_rot',drop:'dec_c32_hollow_apple',em:'🍎',fx:'tw95_fruit_splat',fw:1.1,r:84,col:0xff7a6a,warn:0xffb09a,txt:'🍎 Splatted',title:'🍎 Rotten windfall',desc:'Rotten fruit drops where you stand — move, and let the swarm take the hit'},
+  crystal:{key:'fl_crystal',shard:'fl_shard',r:58,col:0x9ff4ee,warn:0xb8fff8,txt:'💠 Shredded',title:'💠 Singing crystals',desc:'They hum, then fire glass in eight lines — stand between the lines'},
+  rune:{key:'fl_rune',fx:'vfx815_b14_impact',r:105,col:0xffcf5c,warn:0xffd76a,txt:'✨ Blasted',title:'✨ Rune plates',desc:'Step on a plate to arm it, then run — it blows up one second later'},
+  seal:{as:'rune',key:'fl_seal',fx:'vfx815_b15_impact',r:105,col:0xe2a0ff,warn:0xffd76a,txt:'✨ Blasted'},
+  flow:{as:'stream',key:'dec_c35_gold_root',bed:'fl_flow',r:60,col:0xffe0a0,warn:0xffe27a,txt:'🌊 Swept'},
+  'seal+flow':{title:'👑 Runes and currents',desc:'Let a surge carry the swarm onto a plate, then arm it'}};
 const POI={plan:{0:[['jar','xp']],1:[['jar','heart'],['shrine']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,stand:2,buff:20,dmg:.3,cd:.85,nestFrom:1,mobs:8,wake:300,arrow:1000};
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},shrine:{r:90,col:0xffd166,call:'⛩️ A sugar shrine appeared'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];

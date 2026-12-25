@@ -6614,3 +6614,14 @@ Owner request (25 Dec): Cocoa's dash build felt too rapid; add a short charge be
 - **Not changed:** a Dash with no enemy in reach (escape), the free shadow Dashes after Phantom Rush, Dash charges and recharge.
 - **How:** numbers in `COCOA_LEAP` (src/00), `cocoaChargeFx`, `cocoaTrailSlam`, `cocoaLeapHold`, `cocoaLeapEnd` (src/27). No new art.
 - **Tests:** `tests/cocoa-builds.test.cjs` measures the timing, the queued Dash and the +20%.
+
+# Delivery: v8.3.228 — Steeper Upgrades
+
+Owner request (25 Dec): upgrading gear was too easy. Offered four ways; the owner picked a higher price of the same materials, starting after +10.
+
+- **Price:** every level after +10 costs **twice** the Sugar and Twist Cream. Up to +10 nothing changes.
+- **Totals for one item:** +10 is 2,200 Sugar and 22 Cream (same). +20 is 14,600 and 132 (was 8,400 and 77). +30 is 35,000 and 308 (was 18,600 and 165).
+- **Not changed:** no failure, item power, the bonus every +5, levels already reached.
+- **Merge:** the refund for spare items uses the new price, so a spare item levelled past +10 before this version returns more than it cost.
+- **How:** `GEAR_UP_STEEP` in src/08. Buttons, x5, Max and hub tips read the same price function.
+- **Tests:** `tests/gear-simple-8333.test.cjs`.
