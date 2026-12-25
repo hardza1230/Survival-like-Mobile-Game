@@ -1,0 +1,50 @@
+[
+  {
+    "key": "cos_hat_cat_ears",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_glasses_heart",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_cheek_blush",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_neck_bow",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      1
+    ]
+  }
+]

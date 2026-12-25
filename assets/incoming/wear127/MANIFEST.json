@@ -1,0 +1,82 @@
+[
+  {
+    "key": "cos_hat_cat_ears",
+    "file": "cos_hat_cat_ears.png",
+    "bytes": 105837,
+    "sha256": "81252b13553bfb76cdc4b137c952cb4ba091035b0500b71fee0990dfec495a52",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_glasses_heart",
+    "file": "cos_glasses_heart.png",
+    "bytes": 88848,
+    "sha256": "37dd2a513072128a602ee4fae8a5de6073654c880ddde9752d1f4f76adb87b85",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 380
+  },
+  {
+    "key": "cos_cheek_blush",
+    "file": "cos_cheek_blush.png",
+    "bytes": 25043,
+    "sha256": "c07ff134fd7b26c2886fdca36b2b51ccd974f3475982ec42e47c7c87bbff8bcc",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 293
+  },
+  {
+    "key": "cos_neck_bow",
+    "file": "cos_neck_bow.png",
+    "bytes": 52105,
+    "sha256": "cf7ad2639d90baf13a4de7d194e81f895f2febc730f771d4e5f3436a331f71ad",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 260
+  }
+]
