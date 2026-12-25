@@ -24,4 +24,4 @@ assert(!method('openDifficultyChoice').includes('uiPillBtn'));assert(!method('op
 console.log('Progression polish: compact tier probabilities/locks, save value preservation, real gear stats, story curse isolation, store hit areas and Refresh separation at three sizes, direct entry, Heroes routes and replay art passed');
 
 vm.runInContext(source.slice(source.indexOf('const GEAR_COMPARE_STATS ='),source.indexOf('/* ---- Save:')),ctx);
-const compact=vm.runInContext("gearCompareRows(null,{baseId:'test_weapon',slot:'weapon',itemLevel:10}).filter(r=>r.range)",ctx);assert.equal(compact.length,1);assert.equal(compact[0].label,'ATK');ctx.compact=compact[0];assert.match(vm.runInContext('gearStatText(compact,compact.to)',ctx),/^\d+-\d+$/);
+const compact=vm.runInContext("gearCompareRows(null,{baseId:'test_weapon',slot:'weapon',itemLevel:10}).filter(r=>r.range)",ctx);assert.equal(compact.length,1);assert.equal(compact[0].label,'ATK');ctx.compact=compact[0];assert.match(vm.runInContext('gearStatText(compact,compact.to)',ctx),/^\d+(\.\d+)?-\d+(\.\d+)?$/);

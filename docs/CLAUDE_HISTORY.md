@@ -6472,3 +6472,12 @@ Owner request (24 Dec): themed finales for the 9 remaining side missions, the ho
 - **Unchanged:** 60 / 40 foes on slow devices, no horde in C1-1 or during a boss, Elites −30% HP, bosses and mini bosses spared, mission rewards. Existing art and sounds only.
 - **Watch:** Escort, Nectar and Vault are easier to lose with the horde; owner accepted this.
 - Tests: `tests/finale-hooks-83215.test.cjs`, `tests/mayhem-finale-83214.test.cjs`.
+
+# Delivery: v8.3.216 — Sugar Chest Smash
+
+Owner report (24 Dec): the Sugar Chest effect did not match the other chests. It still used the old gift-emoji reveal, missed by the v8.3.209 / v8.3.210 chest work.
+
+- **Same scene:** the Sugar Chest now goes through `openChest`: drop, 3 smashes, lock flip, silhouette, light pillar, confetti, rarity sounds, Skip.
+- **Look:** the silver chest art tinted pink, in the Bazaar card and in the scene (existing art, no new files).
+- **Unchanged:** price, odds (68 / 29 / 3), item level range, refund, daily quest count.
+- Tests: `tests/sugar-chest-83216.test.cjs`.

@@ -545,6 +545,7 @@
     if(!Save.mergeCanMain(main)){const s=Save.gearItem(this.gearSelectedUid);main=Save.mergeCanMain(s)&&Save.mergeFodder(s).length>=2?s:mains[0]||(Save.mergeCanMain(s)?s:null);this._mergeMain=main&&main.uid;this._mergeF=null;this._mergeCarry=undefined;}
     let y=(w<=h?92:70)+hs;
     { const sh=62; this.pwCard?.(x,y-14,bw,sh,false); this.pwArt?.('pw_hero_merge',x+bw-sh*.95,y-14+sh/2,sh*1.9,sh*.95)?.setAlpha(.3); const ic=this.pwIcon?.('rarity_up',x+30,y-14+sh/2,40),tx=ic?x+58:x+14; fit(T(tx,y+2,'Merge 3 items of the same slot and rarity',13,'#fff1e7',true),bw-(tx-x)-54); fit(T(tx,y+22,'→ 1 item of the next rarity (more mod slots)',11,'#cfc1d4',false),bw-(tx-x)-54); y+=sh+4; }
+    if(this._mergeShow)this.time?.delayedCall?.(1,()=>this.mergeShowPopup?.());
     if(!main){const g=this.add.graphics();g.fillStyle(0x261e30,.97).fillRoundedRect(x,y,bw,120,14).lineStyle(1,0x6d536d,.8).strokeRoundedRect(x,y,bw,120,14);this.menu.add(g);
       T(w/2,y+34,'Nothing to merge yet',16,'#ffffff',true,.5);T(w/2,y+60,'Collect 3 items of the same slot and rarity.',12,'#cdbfd8',false,.5);T(w/2,y+80,'Silver Chests in the Bazaar are a good source!',12,'#cdbfd8',false,.5);this.pwArt?.('pw_empty_merge',w/2,y+246,120,120);
       this.heroButton(x,y+136,(bw-8)/2,40,'🎒 Equipment',()=>{this.menuScreen='gear';this.buildMenuScreen();});this.heroButton(x+(bw+8)/2,y+136,(bw-8)/2,40,'🏪 Bazaar',()=>{this._bazTab='chests';this.menuScreen='bazaar';this.buildMenuScreen();});
@@ -592,8 +593,7 @@
     const done=()=>{ this._mergeBusy=false; const r=Save.mergeGear(main.uid,sel,carry); if(!r){Sfx.error?.();this.buildMerge();return;}
       this._adBase=null;this._mergeF=null;this._mergeCarry=undefined;this.gearSelectedUid=r.item.uid;try{Sfx.menuCue?.('merge_rarity_'+r.to,.5)||Sfx.craft?.();if(r.carried)this.time.delayedCall(300,()=>{if(this.state==='menu'&&this.menuScreen==='merge')Sfx.menuCue?.('merge_keep_mod',.3);});}catch(e){} this.screenFlash?.(Phaser.Display.Color.HexStringToColor((TIER_LABEL[r.to]||TIER_LABEL.common).color).color,.45,320);
       // Rarity cue already includes the Legend flourish.
-      const keep=Save.mergeCanMain(r.item)&&Save.mergeFodder(r.item).length>=2;if(!keep)this._mergeMain=null; this.buildMerge(); if(r.refund&&(r.refund.sugar||r.refund.cream))this.showBanner?.('🔗 '+(TIER_LABEL[r.to]||TIER_LABEL.common).name+'!','Refunded 🍬'+r.refund.sugar+' · 🟢'+r.refund.cream+' from merged upgrades',1700);   /* v8.3.36 */const fxY=this._mergeRes?this._mergeRes.y+this._mergeRes.h/2:this.H*.4;this.menuArtFx?.('vfx_merge_fuse',this.W/2,fxY,200,{tint:Phaser.Display.Color.HexStringToColor((TIER_LABEL[r.to]||TIER_LABEL.common).color).color});this.menuArtFx?.('vfx_rarity_up',this.W/2,fxY,160);
-      const d=r.carried&&affixDef(r.carried); this.showBanner('🔗 Merged! '+(TIER_LABEL[r.from]||{}).name+' → '+(TIER_LABEL[r.to]||{}).name,d?'Kept mod: '+(d.label||r.carried):'iLv '+(r.item.itemLevel||1)+(r.item.enhanceLv?' · +'+r.item.enhanceLv:''),1600); };
+      const keep=Save.mergeCanMain(r.item)&&Save.mergeFodder(r.item).length>=2;if(!keep)this._mergeMain=null; this._mergeShow=r; this.buildMerge();const fxY=this._mergeRes?this._mergeRes.y+this._mergeRes.h/2:this.H*.4;this.menuArtFx?.('vfx_merge_fuse',this.W/2,fxY,200,{tint:Phaser.Display.Color.HexStringToColor((TIER_LABEL[r.to]||TIER_LABEL.common).color).color});this.menuArtFx?.('vfx_rarity_up',this.W/2,fxY,160); };
     Sfx.menuCue?.('merge_fuse',.4);const objs=[].concat(...(fly||[])),R=this._mergeRes; if(!this.tweens||!objs.length||!R)return done(); this._mergeBusy=true;
     objs.forEach(o=>o.active&&this.tweens.add({targets:o,x:(o.x||0)+(o._mdx||0),alpha:.15,duration:260,ease:'Cubic.in'}));
     this.time.delayedCall(280,done); }
@@ -769,7 +769,7 @@
     const hd=this.add.text(w/2,y,ch.emoji+' '+ch.name+'  ·  ⚡ Power '+pow,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffd9a8'}).setOrigin(0.5); y+=16;
     const note=this.add.text(w/2,y,'Your equipped loadout',{fontFamily:'NunitoUI, sans-serif',fontSize:'10px',color:'#cbbfd4'}).setOrigin(0.5); this.menu.add([hd,note]); y+=22;
     const rows=[
-      ['💥','Attack Power',Math.round(p.dmgMul*100)+'','Power ×'+(p.powerMul||1).toFixed(2)+' · ATK '+(p.gearAttackMin||0)+'-'+(p.gearAttackMax||0),0xff8f5a],
+      ['💥','Attack Power',Math.round(p.dmgMul*100)+'','Power ×'+(p.powerMul||1).toFixed(2)+' · ATK '+gearAtkNum(p.gearAttackMin||0)+'-'+gearAtkNum(p.gearAttackMax||0),0xff8f5a],
       ['🎯','Crit Chance',Math.round(p.critChance*100)+'%','×'+p.critMul.toFixed(2)+' crit damage',0xffd166],
       ['⏱️','Cooldown',Math.round((1-p.cdMul)*100)+'% faster','skill cooldown ×'+p.cdMul.toFixed(2),0xb388ff],
       ['❤️','Max HP',Math.round(p.maxhp)+'','',0xff5f7a],

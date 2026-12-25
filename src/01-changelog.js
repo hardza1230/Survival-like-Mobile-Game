@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.218',date:'2026-12-25',title:'Gear Polish',items:['Rerolling a mod now lets you keep the old one or take the new one','New mods never repeat inside one item, and shield-only mods no longer roll','Every +5 upgrade raises the weakest mod by one tier','Weapon and ring ATK now rises with every upgrade','Merging shows the new item, its new mod and your refund']},
   {v:'8.3.217',date:'2026-12-24',title:'Clear Cards, Tougher Bosses',items:['Mutation and Evolution cards now use short, easy lines','Leaving the shrinking purple ring slowly darkens everything outside it','Card explosions hit bosses and minibosses at most 2 times per second, so Crown Seed no longer melts them']},
   {v:'8.3.216',date:'2026-12-24',title:'Sugar Chest Smash',items:['The Sugar Chest now opens with the same smash scene as the Silver and Gold chests']},
   {v:'8.3.215',date:'2026-12-24',title:'Every Mission Goes Mayhem',items:['All 14 side missions now end with their own themed finale','A final horde rushes in near the end of every side mission','Foes killed by a finale give half EXP']},

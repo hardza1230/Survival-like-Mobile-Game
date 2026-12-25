@@ -690,10 +690,16 @@ function gearImplicit(item){const im=ensureImplicit(item);if(!im||!GEAR_SIMPLE)r
 /* v8.3.37 เจ้าของ: สกุล Delve 2 ตัว (asset เดิม) · 💎 Crystal Glaze = สุ่ม Mod 1 แถวใหม่ · 👑 Crown Icing = ดัน tier แถวนั้นขึ้น 1 ขั้น (สูงสุด T1)
    ดรอปเฉพาะ Delve: บอส 2 Glaze · อีลิท 25% 1 Glaze · บอสชั้น 10+ 1 Crown · ใช้ได้หลังเปิด Delve */
 const DELVE_CUR={glaze:{emoji:'💎',asset:'currency_crystal_glaze',name:'Crystal Glaze',desc:'Reroll one mod row (found in Delve)'},crown:{emoji:'👑',asset:'currency_crown_icing',name:'Crown Icing',desc:'Raise one mod row by one tier, up to T1 (deep Delve)'}},DELVE_GLAZE_BOSS=2,DELVE_GLAZE_ELITE=.25,DELVE_CROWN_DEPTH=10;
-function gearModReroll(item,line){const ls=forgeLines(item),a=ls[line];if(!a||!forgeLineOpen(item,line))return null;const keep=ls.slice();keep[line]=null;forgeSetLines(item,keep);let mod=null;try{const pool=forgePool(item,line).filter(m=>m.id!==a.id);mod=pickWeightedMod(pool.length?pool:forgePool(item,line));}catch(e){mod=null;}if(!mod){forgeSetLines(item,ls);return null;}const n=forgeLines(item);n[line]=Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),item.itemLevel||1),{line});forgeSetLines(item,n);return n[line];}
+/* v8.3.218 เจ้าของ: Mod ใหม่ไม่ซ้ำกับแถวอื่นในชิ้นเดียวกัน · ตัด Mod ที่ไม่มีผลถ้าไม่มีโล่ (ของเดิมที่มีอยู่ยังทำงาน) */
+const MOD_NEEDS_SHIELD=new Set([43,61,62,71,95]),GEAR_MILESTONE=5;
+function gearModPool(item,line){const all=forgePool(item,line).filter(m=>!MOD_NEEDS_SHIELD.has(m.number)),used=new Set(((item&&item.affixes)||[]).filter(a=>a&&a.line!==line).map(a=>a.id)),free=all.filter(m=>!used.has(m.id));return free.length?free:all;}
+/* v8.3.218 เจ้าของ: ตีบวกครบทุก +5 → Mod ที่ต่ำสุดในชิ้นนั้นขึ้น 1 ขั้น · คืนรายการที่ขึ้น */
+function gearMilestones(item,from,to){const out=[];for(let k=Math.floor(from/GEAR_MILESTONE);k<Math.floor(to/GEAR_MILESTONE);k++){let line=-1,worst=0;forgeLines(item).forEach((a,i)=>{const d=a&&affixDef(a.id);if(!d||d.bad||!d.tiers||!forgeLineOpen(item,i))return;const q=(a.t||0)/Math.max(1,d.tiers.length-1);if(q>worst){worst=q;line=i;}});if(line<0)break;const old=forgeLines(item)[line],up=gearModTierUp(item,line);if(up)out.push({line,id:up.id,from:old.v,to:up.v});}return out;}
+function gearMilestoneText(item,ms){if(!ms||!ms.length)return '';const m=1+GEAR_LV_PCT*gearEffectiveEnhance(item),r=v=>Math.round(v*m*10)/10;return ms.map(q=>{const d=affixDef(q.id);return '⭐ '+modLine(d,r(q.to))+' (was '+d.fmt(r(q.from))+')';}).join(' · ');}
+function gearModReroll(item,line,peek){const ls=forgeLines(item),a=ls[line];if(!a||!forgeLineOpen(item,line))return null;const keep=ls.slice();keep[line]=null;forgeSetLines(item,keep);let mod=null;try{const pool=gearModPool(item,line).filter(m=>m.id!==a.id);mod=pickWeightedMod(pool.length?pool:gearModPool(item,line));}catch(e){mod=null;}if(!mod){forgeSetLines(item,ls);return null;}const n=forgeLines(item),got=Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),item.itemLevel||1),{line});if(peek){forgeSetLines(item,ls);return got;}n[line]=got;forgeSetLines(item,n);return got;}
 function gearModTierUp(item,line){const ls=forgeLines(item),a=ls[line],d=a&&affixDef(a.id);if(!a||!d||!d.tiers||!(a.t>0))return null;const t=a.t-1,band=d.tiers[t]||d.tiers[0];ls[line]=Object.assign({},a,{t,v:band[0]+Math.floor(Math.random()*(band[1]-band[0]+1)),line});forgeSetLines(item,ls);return ls[line];}
 function gearUpCost(lv){lv=Math.max(0,lv|0);return {sugar:40*(lv+1),cream:1+Math.floor(lv/3)};}
-function gearFillLines(item){if(!item)return 0;let n=0;for(let i=0;i<FORGE_MAX_LINES;i++){if(!forgeLineOpen(item,i)||forgeLines(item)[i])continue;let mod=null;try{mod=pickWeightedMod(forgePool(item,i));}catch(e){mod=null;}if(!mod)continue;const ls=forgeLines(item);ls[i]=Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),item.itemLevel||1),{line:i});forgeSetLines(item,ls);n++;}return n;}
+function gearFillLines(item){if(!item)return 0;let n=0;for(let i=0;i<FORGE_MAX_LINES;i++){if(!forgeLineOpen(item,i)||forgeLines(item)[i])continue;let mod=null;try{mod=pickWeightedMod(gearModPool(item,i));}catch(e){mod=null;}if(!mod)continue;const ls=forgeLines(item);ls[i]=Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),item.itemLevel||1),{line:i});forgeSetLines(item,ls);n++;}return n;}
 const GRADE_ORDER=['start','common','rare','epic','legend','mythic','ancient','divine'],FORGE_MAX_LINES=6;function gradeRank(g){return Math.max(0,GRADE_ORDER.indexOf(g));}   // v8.0.87 เจ้าของ: เหนือ Legend อีก 3 ขั้น (Merge อย่างเดียว) +1 แถวต่อขั้น
 function gearGrade(item){const g=item&&item.grade;if(g&&RAR_LINES[g]!=null)return g;const b=item&&GEAR_ALL.find(x=>x.id===item.baseId);return (b&&b.tier)||'common';}
 // v8.0.83 แถวเปิดตามความหายากอย่างเดียว (iLv คุมแค่ดาว)
@@ -793,7 +799,7 @@ function rollOneAffixLocked(mod,best,ilvl,lock){ if(!lock||lock.id!==mod.id)retu
   const band=mod.tiers[t]||mod.tiers[mod.tiers.length-1]; return {id:mod.id,t,v:band[0]+Math.floor(Math.random()*(band[1]-band[0]+1)),t11:1,tierSchema:2}; }
 function rollOneAffix(mod,best,ilvl){ const t=rollTier(best,ilvl,mod.tiers.length-1), band=mod.tiers[t]||mod.tiers[mod.tiers.length-1]; const v=band[0]+Math.floor(Math.random()*(band[1]-band[0]+1)); return {id:mod.id,t,v,t11:1,tierSchema:2}; }
 function affixCountCap(itemLevel){const l=Math.max(1,Number(itemLevel)||1);return l<12?1:l<25?2:3;}   // iLv12 unlocks Sustain; iLv25 unlocks Play.
-function rollAffixes(baseTier,itemLevel=1,base=null){const L0=Math.max(1,Number(itemLevel)||1),n=GEAR_SIMPLE?Math.min(RAR_LINES[baseTier]||0,FORGE_MAX_LINES):Math.min(AFFIX_COUNT[baseTier]||0,affixCountCap(itemLevel),L0<12?0:L0<25?1:L0<45?2:3,3),item={baseId:base&&base.id,slot:base&&base.slot||'weapon',grade:baseTier,itemLevel,affixes:[]};for(let line=0;line<n;line++){const mod=pickWeightedMod(forgePool(item,line));if(mod)item.affixes.push(Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),itemLevel),{line}));}return item.affixes;}
+function rollAffixes(baseTier,itemLevel=1,base=null){const L0=Math.max(1,Number(itemLevel)||1),n=GEAR_SIMPLE?Math.min(RAR_LINES[baseTier]||0,FORGE_MAX_LINES):Math.min(AFFIX_COUNT[baseTier]||0,affixCountCap(itemLevel),L0<12?0:L0<25?1:L0<45?2:3,3),item={baseId:base&&base.id,slot:base&&base.slot||'weapon',grade:baseTier,itemLevel,affixes:[]};for(let line=0;line<n;line++){const mod=pickWeightedMod(GEAR_SIMPLE?gearModPool(item,line):forgePool(item,line));if(mod)item.affixes.push(Object.assign(rollOneAffix(mod,affixBestTierForItem(item,mod),itemLevel),{line}));}return item.affixes;}
 // ชื่อไอเทมแบบ PoE: [prefix ดีสุด] ฐาน [suffix ดีสุด]
 function gearAffixName(baseName,affs){ return baseName;   // v7.8.94 เจ้าของ: ชื่อของ = ชื่อฐาน (mod อยู่ในรายการด้านล่างแล้ว)
   if(!affs||!affs.length)return baseName;
@@ -1034,7 +1040,7 @@ function gearBaseStats(item){
   const base=item&&GEAR_ALL.find(g=>g.id===item.baseId);if(!base||base.tier==='start')return{attackMin:0,attackMax:0,armor:0,hp:0,crit:0,critDmg:0,speed:0,dashCd:0,skillCd:0};
   const level=Math.max(1,Math.min(100,Number(item.itemLevel)||1)),quality=({common:1,rare:1.12,epic:1.24,legend:1.4,mythic:1.6,ancient:1.8,divine:2})[gearGrade(item)]||1;
   let seed=0;for(const c of base.id)seed=(seed*31+c.charCodeAt(0))>>>0;const variation=1+(seed%9)/40,el=gearEffectiveEnhance(item),enhance=1+(GEAR_SIMPLE?GEAR_LV_PCT:.12)*el;   // +12% per effective enhancement; early gear obeys its iLv cap.
-  const attack=['weapon','ring'].includes(item.slot)?(()=>{const b0=(1+level*.10)*quality*variation*(item.slot==='weapon'?1:.35);return Math.max(1,Math.round(b0*enhance));})():0;
+  const attack=['weapon','ring'].includes(item.slot)?(()=>{const b0=(1+level*.10)*quality*variation*(item.slot==='weapon'?1:.35);return GEAR_SIMPLE?Math.max(1,Math.round(b0))*enhance:Math.max(1,Math.round(b0*enhance));})():0;   /* v8.3.218 🐞 ตีบวกแล้ว ATK ปัดเศษหาย → เก็บทศนิยม */
   const armor=item.slot==='armor'?Math.max(1,Math.round((2+level*.15)*quality*variation*enhance)):0;
   // v7.8.83 เฟส 2 (เจ้าของ): แต่ละช่องมีบทบาท · ถุงมือ=คริ · เกราะ=+HP · รองเท้า=วิ่ง+Dash · สร้อย=คูลดาวน์ · iLv1→100 · คูณคุณภาพ และตีบวก +5%/ขั้น
   const f=(level-1)/99,uq=quality*(1+(GEAR_SIMPLE?GEAR_LV_PCT:.05)*el),r1=v=>Math.round(v*10)/10,role={hp:0,crit:0,critDmg:0,speed:0,dashCd:0,skillCd:0};
@@ -1042,18 +1048,19 @@ function gearBaseStats(item){
   if(item.slot==='armor')role.hp=Math.round((5+55*f)*quality*enhance);   /* 10→160 ตามตารางทำ Power +37% · 5→60 ใช้แทน Armor ที่รองเท้า/สร้อยเสียไป ≈ Power เท่าเดิม ±5% */
   if(item.slot==='boots'){role.speed=r1((3+5*f)*uq);role.dashCd=r1((2+6*f)*uq);}
   if(item.slot==='amulet')role.skillCd=r1((2+6*f)*uq);
-  const lp=attack?1+weaponLocalPct(item)/100:1,amin=attack?Math.max(1,Math.round(attack*lp)):0;
-  return{attackMin:amin,attackMax:amin?Math.max(amin+1,Math.round(attack*1.4*lp)):0,armor,...role};
+  const lp=attack?1+weaponLocalPct(item)/100:1,rA=v=>GEAR_SIMPLE?Math.round(v*100)/100:Math.round(v),amin=attack?Math.max(1,rA(attack*lp)):0;
+  return{attackMin:amin,attackMax:amin?Math.max(rA(amin+1),rA(attack*1.4*lp)):0,armor,...role};
 }
 // v6.55.78: mod Damage % บนอาวุธเป็น local แบบ PoE — คูณ ATK ของอาวุธชิ้นนั้น ×3 แทน +dmg ทั้งตัว
 const WEAPON_LOCAL_MUL=3;
 function weaponLocalMod(item,id){return !!item&&item.slot==='weapon'&&(id==='dmg'||id==='i_dmg');}
 function weaponLocalPct(item){if(!item||item.slot!=='weapon')return 0;let v=0;for(const a of gearActiveAffixes(item))if(a&&a.id==='dmg')v+=a.v||0;const im=gearImplicit(item);if(im&&im.id==='i_dmg')v+=im.v||0;return v*WEAPON_LOCAL_MUL;}
-function gearBaseStatText(item){const b=gearBaseStats(item);if(b.attackMax)return 'ATK '+b.attackMin+'-'+b.attackMax;if(b.armor)return 'Armor '+b.armor+(b.hp?' · HP +'+b.hp:'');if(b.crit)return 'Crit +'+b.crit+'% · Crit DMG +'+b.critDmg+'%';if(b.speed)return 'Speed +'+b.speed+'% · Dash CD −'+b.dashCd+'%';if(b.skillCd)return 'Cooldown −'+b.skillCd+'%';return 'Starter';}
+function gearAtkNum(v){return String(v<3?Math.round(v*100)/100:Math.round(v*10)/10);}
+function gearBaseStatText(item){const b=gearBaseStats(item);if(b.attackMax)return 'ATK '+gearAtkNum(b.attackMin)+'-'+gearAtkNum(b.attackMax);if(b.armor)return 'Armor '+b.armor+(b.hp?' · HP +'+b.hp:'');if(b.crit)return 'Crit +'+b.crit+'% · Crit DMG +'+b.critDmg+'%';if(b.speed)return 'Speed +'+b.speed+'% · Dash CD −'+b.dashCd+'%';if(b.skillCd)return 'Cooldown −'+b.skillCd+'%';return 'Starter';}
 function applyGearBaseStats(p,item){const b=gearBaseStats(item);p.gearAttackMin=(p.gearAttackMin||0)+b.attackMin;p.gearAttackMax=(p.gearAttackMax||0)+b.attackMax;p.armor=(p.armor||0)+b.armor;
   if(b.hp)p.maxhp=(p.maxhp||0)+b.hp;if(b.crit)p.critChance=(p.critChance||0)+b.crit/100;if(b.critDmg)p.critMul=(p.critMul||1.55)+b.critDmg/100;
   if(b.speed)p.baseSpeed=(p.baseSpeed||1)*(1+b.speed/100);if(b.dashCd)p.dashCdMul=(p.dashCdMul||1)*(1-b.dashCd/100);if(b.skillCd)p.cdMul=(p.cdMul||1)*(1-b.skillCd/100);}
-function gearAttackRoll(p,rng=Math.random){const hi=p.gearAttackMax||0,lo=(p.gearAttackMin||0)+Math.floor((hi-(p.gearAttackMin||0))*Math.min(.5,p.forgeMods?forgeValue(p,101)/100:0));return lo+Math.floor(rng()*Math.max(1,hi-lo+1));}
+function gearAttackRoll(p,rng=Math.random){const hi=p.gearAttackMax||0,lo=(p.gearAttackMin||0)+Math.floor((hi-(p.gearAttackMin||0))*Math.min(.5,p.forgeMods?forgeValue(p,101)/100:0));return Math.min(Math.max(lo,hi),lo+Math.floor(rng()*Math.max(1,hi-lo+1)));}
 function armorDamageMultiplier(p){return 100/(100+Math.max(0,p.armor||0));}
 // v6.16: Item Power — อาวุธ iLv สูง = ดาเมจผู้เล่นโตตาม progress (อยู่นอกเพดาน STAT_CAPS.dmgMul)
 // v6.18: Damage Effectiveness ของ flat แบบ PoE — อาวุธยิงถี่ได้ flat น้อย, ยิงหนักได้มาก
@@ -1297,7 +1304,7 @@ function gearCompareRows(equipped,selected){
   return GEAR_COMPARE_STATS.map(d=>d.range?Object.assign({},d,{from:[a.attackMin||0,a.attackMax||0],to:[b.attackMin||0,b.attackMax||0],delta:((b.attackMin||0)+(b.attackMax||0)-(a.attackMin||0)-(a.attackMax||0))/2}):Object.assign({},d,{from:a[d.key]||0,to:b[d.key]||0,delta:(b[d.key]||0)-(a[d.key]||0)}))
     .filter(r=>r.range?(r.from[1]>0||r.to[1]>0):(Math.abs(r.from)>0.001||Math.abs(r.to)>0.001)).sort((x,y)=>{const primary=k=>['attack','armor'].includes(k)?1:0;return primary(y.key)-primary(x.key)||Math.abs(y.delta)-Math.abs(x.delta);});
 }
-function gearStatText(row,value){if(row.range)return value.join('-');const n=Math.abs(value-Math.round(value))<0.05?Math.round(value):Math.round(value*10)/10;return (n>0?'+':'')+n+(row.pct?'%':'');}
+function gearStatText(row,value){if(row.range)return value.map(gearAtkNum).join('-');const n=Math.abs(value-Math.round(value))<0.05?Math.round(value):Math.round(value*10)/10;return (n>0?'+':'')+n+(row.pct?'%':'');}
 function gearSetCompareText(slot,selected){ if(!selected)return ''; const current=gearSetCounts(),next=Object.assign({},current),old=Save.equippedGearItem(slot),oldBase=old&&GEAR_ALL.find(g=>g.id===old.baseId),newBase=GEAR_ALL.find(g=>g.id===selected.baseId);
   if(oldBase&&oldBase.set)next[oldBase.set]=Math.max(0,(next[oldBase.set]||0)-1); if(newBase&&newBase.set)next[newBase.set]=(next[newBase.set]||0)+1;
   const ids=Array.from(new Set([oldBase&&oldBase.set,newBase&&newBase.set].filter(Boolean))),parts=[];
