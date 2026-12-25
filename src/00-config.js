@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.220';
+const GAME_VERSION = '8.3.221';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -167,6 +167,11 @@ const HERO_BASIC_DMG={momo:1,mint:.55,cocoa:.16,taro:.64,yuzu:.2,sesame:.32};   
 /* v8.3.182 เจ้าของ (ชุด "อีกสักด่าน"): Golden Mochi = ไม่ได้เลเวล 30 วิ มอนทองโผล่ใกล้ตัว ฆ่าแล้วได้ EXP 1 เลเวล (≤3/ด่าน) · Unique โดน ≥10 ตัวใน 3 วิ = คืนคูลดาวน์ 25% (ครั้งเดียวต่อการกด) */
 /* v8.3.203 เจ้าของ 24 ธ.ค.: Elite/มอนพิเศษใน Story ถึกขึ้นตาม Chapter (C1-1 เท่าเดิม) + BOSS_HP_PER_CARD ต่อเลเวลเหมือนบอส · ตัวที่คูณเลือดเองอยู่แล้วใช้ค่าที่มากกว่า (อย่างน้อย ELITE_BIG_MIN เท่าของ Elite) */
 const ELITE_TOUGH=[1.3,2,2.5],ELITE_BIG_MIN=1.25;
+/* v8.3.221 เจ้าของ 25 ธ.ค.: ท้ายด่านชิวเกินไป → มอนโตตามเรา (Story ตั้งแต่ C1-2 สำหรับ Elite · ตั้งแต่ Chapter 2 สำหรับที่เหลือ)
+   Elite ทั่วไป/Rare/นักล่า Hunt: เลือด C1/C2/C3 และดาเมจ (Elite ของภารกิจรอง โจร และบอสไม่เปลี่ยน) · เลือดมอนตามเวฟ · มาตรความหิว (up = วิที่เลือดเกิน hi ติดกัน · ค่าต่อขั้น) · ฮีลส่วนที่เกินครึ่งหลอด */
+const ELITE_UP={hp:[2,3,4],dmg:1.3,rareHp:6,rareDmg:1.5},HUNT_UP={hp:2,cap:4.5,dmg:2,cd:1.2};
+const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
+const HUNGER={stage:5,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
 const HERO_EARLY_DMG={mint:1.8,momo:1.5,taro:1.5},HERO_EARLY_LV=10;
 function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO_EARLY_DMG[ch])||1; return 1+(m-1)*Math.max(0,Math.min(1,(HERO_EARLY_LV-Math.max(1,lv||1))/(HERO_EARLY_LV-1))); }

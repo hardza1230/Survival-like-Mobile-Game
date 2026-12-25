@@ -1588,7 +1588,7 @@
         this.tweens.add({targets:e,alpha:0,duration:1200,onComplete:()=>{ if(e.active&&e._fleeing){ e._fleeing=false; e.setAlpha(1); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } }}); }
       return; }
     if(this._thiefDone||this.state!=='play'||!this.thiefOk())return; this._thiefClock=(this._thiefClock||0)+dt; if(this._thiefClock<EVENT_THIEF_AT)return;
-    const sf=this._sigForce; this._sigForce=true; let t=null; try{ t=this.spawnElite(true); }finally{ this._sigForce=sf; } if(!t){ this._thiefClock=EVENT_THIEF_AT-2; return; } this._thiefDone=true; /* งบมอน Story เต็ม → ลองใหม่ทุก 2 วิ */ t._thief=true; t._thiefLife=EVENT_THIEF_LIFE; t.spd=Math.round((t.spd||48)*1.35); t.tintColor=GOLD_TINT; t.setTint?.(GOLD_TINT); this._thief=t; this.specialFoeArt?.(t,'sp114_gold_thief',100,()=>t._thief);   /* v8.3.168 ใบ 114 */
+    const sf=this._sigForce; this._sigForce=true; this._noEliteUp=true; let t=null; try{ t=this.spawnElite(true); }finally{ this._sigForce=sf; this._noEliteUp=false; } if(!t){ this._thiefClock=EVENT_THIEF_AT-2; return; } this._thiefDone=true; /* งบมอน Story เต็ม → ลองใหม่ทุก 2 วิ */ t._thief=true; t._thiefLife=EVENT_THIEF_LIFE; t.spd=Math.round((t.spd||48)*1.35); t.tintColor=GOLD_TINT; t.setTint?.(GOLD_TINT); this._thief=t; this.specialFoeArt?.(t,'sp114_gold_thief',100,()=>t._thief);   /* v8.3.168 ใบ 114 */
     this.showBanner('👾 A Golden Thief sneaks in!','Catch it within '+EVENT_THIEF_LIFE+' s',1600); }
   /* v8.3.182 เจ้าของ: Golden Mochi — ไม่ได้เลเวลนาน 30 วิ (เวฟ/มินิบอส) มอนทองเลือดเท่ามอนธรรมดาโผล่ใกล้ตัว ฆ่าแล้วได้ EXP เต็ม 1 เลเวล */
   tickGoldMochi(dt){ const e=this._goldMochiE;
