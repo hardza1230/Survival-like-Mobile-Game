@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.225',date:'2026-12-25',title:'Shorts to Match',items:['10 shorts patterns that match the new shirts, for every hero','Mix a shirt and shorts, or wear a full set','Dye them for free']},
   {v:'8.3.224',date:'2026-12-25',title:'Ten Shirt Patterns',items:['10 new shirt patterns for the Everyday outfit: stripes, dots, strawberries, cow, galaxy and more','One pattern fits every hero, and you can try it on before buying','Wardrobe shows more items per page']},
   {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},
   {v:'8.3.222',date:'2026-12-25',title:'Living Floors',items:['Chapter 1 floors come alive: acid, rushing drains, lava vents, ice and sugar comets','New places to visit: jam jar piles, a sugar shrine and a guarded nest with a gear box']},

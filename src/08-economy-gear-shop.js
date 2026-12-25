@@ -220,13 +220,15 @@ const COSMETICS=[
   {id:'shirt_hearts',slot:'shirt',name:'Little Hearts',price:150,col:0xffb7ca,emoji:'💗',icon:['cos_shirt_hearts']},
   {id:'shirt_daisy',slot:'shirt',name:'Daisy Garden',price:150,col:0x7fcdb0,emoji:'🌼',icon:['cos_shirt_daisy']},
   {id:'shirt_argyle',slot:'shirt',name:'Taro Argyle',price:150,col:0xb7a6ee,emoji:'🔷',icon:['cos_shirt_argyle']}];
+/* v8.3.225 เจ้าของ: กางเกงด้วย · ลายชุดเดียวกับเสื้อ ราคาเท่ากัน จับคู่เป็นเซ็ตได้ */
+for(const c of COSMETICS.filter(q=>q.slot==='shirt'))COSMETICS.push({...c,id:c.id.replace('shirt_','shorts_'),slot:'shorts',name:c.name+' Shorts',icon:[c.icon[0].replace('shirt_','shorts_')]});
 const COS_ACC_ICONS=['trail_heart','trail_star','trail_sugar','trail_note','trail_bubble','trail_flower','trail_mint','dash_bubble','dash_confetti','dash_cream','dash_caramel','pop_heart','pop_sprinkle','pop_star','pop_berry','pet_fox'];   // v8.3.21 cos_accessories_paint cell order
 const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยายภาพเล็กเกิน ~3 เท่า → แตก · จำกัดไม่เกิน 1.6 เท่าของต้นฉบับ
 /* v8.1.70 เจ้าของ: ปีก/ฮาโล/วงใต้เท้า แปะตัวแล้วดูลอย → เลิกขายแยก (คืนด้ายเต็มราคา) · ขายเป็นสกินเต็มตัวแทน (ใบ 69) */
 /* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
 function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
-const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['cheek','Cheeks'],['neck','Neck']];
+const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
@@ -251,7 +253,7 @@ const Cos={
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
     return d.cos; },
   wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
-  wearTab(sl){ return sl==='shirt'||COS_WEAR_SLOTS.includes(sl); },
+  wearTab(sl){ return sl==='shirt'||sl==='shorts'||COS_WEAR_SLOTS.includes(sl); },
   tabs(){ return COS_SLOTS.filter(([s])=>s==='skin'||this.shop(s).length>0); },   /* ช่องที่ยังไม่มีของ = ยังไม่โชว์แท็บ */
   retired(c){ return !!c&&COS_RETIRED.includes(c.slot); },
   shop(slot){ return COSMETICS.filter(c=>c.slot===slot&&!this.retired(c)); },
@@ -362,17 +364,18 @@ const SHIRT_PAT=(()=>{ const m=(a,p)=>((a%p)+p)%p,mix=(a,b,t)=>{ t=Math.max(0,Ma
     shirt_dots:(u,v)=>{ const [x,y]=cell(u,v,.36); return Math.hypot(x,y)<.105?0xffffff:0x6fb7ee; },
     shirt_check:(u,v)=>{ const a=m(u+.13,.52)<.26,b=m(v,.52)<.26; return a&&b?0xe2506a:a||b?0xf6a5b1:0xfff7f0; },
     shirt_berry:(u,v)=>{ const [x,y]=cell(u,v,.46); if(Math.abs(y+.115)<.035+.03*Math.abs(Math.cos(x*40))&&Math.abs(x)<.095)return 0x58ad5c; const w=.125*Math.sqrt(Math.max(0,1-Math.pow((y+.01)/.14,2)))*(y>0?1-y*2.6:1); if(Math.abs(x)>=w)return 0xffe3e6; return Math.hypot(Math.abs(x)-.045,y+.03)<.012||Math.hypot(x,y-.03)<.012?0xffe9b0:0xee4a5f; },
-    shirt_cow:(u,v)=>Math.sin(8*u+1.5*Math.sin(4.7*v+.6)+.9)+Math.sin(8.4*v+1.7*Math.sin(5.6*u+1.2)-1.1)>.6?0x5b4a55:0xfffaf2,
+    shirt_cow:(u,v)=>{ const [x,y,q,r]=cell(u+.1,v+.06,.44),k=rnd(q,r),t=Math.atan2(y,x*.8); return Math.hypot((x-(k-.5)*.1)*.8,y-(rnd(r,q)-.5)*.08)<(.1+.055*k)*(1+.24*Math.sin(2*t+k*6)+.17*Math.sin(3*t+k*17))?0x5b4a55:0xfffaf2; },
     shirt_rainbow:(u,v)=>[0xff8f9c,0xffbd7a,0xffe680,0x9be3a0,0x8cc8f8,0xc3a2f2][Math.floor(m(v,1.2)/.2)%6],
     shirt_galaxy:(u,v)=>{ const [x,y,q,r]=cell(u,v,.2),k=rnd(q,r),d=Math.hypot(x-(rnd(r,q+7)-.5)*.08,y); if(k>.62&&d<(k>.88?.05:.028))return k>.88?0xfff2b0:0xffffff; return mix(mix(0x3d3a8c,0x8a4fc0,.5+.5*Math.sin(2.6*u+1.8*v+Math.sin(3*v))),0xe27ac0,Math.sin(2.1*v-2.4*u+.7)*.9-.35); },
     shirt_hearts:(u,v)=>{ const [x,y,q]=cell(u,v,.42); return heart(x,y,.12)?(m(q,2)?0xffffff:0xe94f78):0xffb7ca; },
     shirt_daisy:(u,v)=>{ const [x,y]=cell(u,v,.46),d=Math.hypot(x,y); return d<.05?0xffc93f:d<.105+.05*Math.cos(5*Math.atan2(y,x)+1.57)?0xffffff:0x7fcdb0; },
     shirt_argyle:(u,v)=>{ const a=m(u+v*.75,.6)-.3,b=m(u-v*.75,.6)-.3; if(Math.abs(a)<.018||Math.abs(b)<.018)return 0xfff3d6; return (a>0)===(b>0)?(a>0?0x7d6bd0:0xb7a6ee):0xe6dcff; }
   }; })();
-/* ลงลายในสี่เหลี่ยม 1 ช่อง: D = พิกเซลภาพ · K = หน้ากาก (แดง = เสื้อ) · a = [คอ x,y, องศา, px ต่อหน่วย] · เฉลี่ย 2×2 จุดกันขอบแตก · คูณกับผ้าขาวเดิม เงาและรอยยับจึงยังอยู่ */
-function shirtPaint(D,K,w,x0,y0,cw,ch,a,f,tint){ const t=a[2]*Math.PI/180,cs=Math.cos(t)/a[3],sn=Math.sin(t)/a[3],T=[tint>>16&255,tint>>8&255,tint&255];
-  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){ const i=((y0+y)*w+x0+x)*4; if(K[i]<=127)continue; let r=0,g=0,b=0;
+/* ลงลายในสี่เหลี่ยม 1 ช่อง: D = พิกเซลภาพ · K = หน้ากาก (ช่อง m: 0 แดง = เสื้อ · 1 เขียว = กางเกง) · a = [คอ x,y, องศา, px ต่อหน่วย] · เฉลี่ย 2×2 จุดกันขอบแตก · คูณกับผ้าขาวเดิม เงาและรอยยับจึงยังอยู่ */
+function shirtPaint(D,K,w,x0,y0,cw,ch,a,f,tint,m=0){ const t=a[2]*Math.PI/180,cs=Math.cos(t)/a[3],sn=Math.sin(t)/a[3],T=[tint>>16&255,tint>>8&255,tint&255];
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){ const i=((y0+y)*w+x0+x)*4; if(K[i+m]<=127||m&&K[i]>127)continue; let r=0,g=0,b=0;
     for(let q=0;q<4;q++){ const dx=x+(q&1?.75:.25)-a[0],dy=y+(q&2?.75:.25)-a[1],c=f(dx*cs+dy*sn,dy*cs-dx*sn); r+=c>>16&255; g+=c>>8&255; b+=c&255; }
+    if(m){ const l=(D[i]*.3+D[i+1]*.59+D[i+2]*.11)/492; D[i]=Math.min(255,r*l*T[0]/255); D[i+1]=Math.min(255,g*l*T[1]/255); D[i+2]=Math.min(255,b*l*T[2]/255); continue; }   /* ยีนส์: ถอดสีฟ้าออก เหลือแต่แสงเงา */
     D[i]=D[i]*r*T[0]/260100; D[i+1]=D[i+1]*g*T[1]/260100; D[i+2]=D[i+2]*b*T[2]/260100; } }
 const COS_WEAR_SLOTS=['neck','cheek','glasses','hat'];   /* ลำดับวาด ล่าง → บน */
 const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1}};
