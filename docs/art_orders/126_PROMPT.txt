@@ -1,0 +1,47 @@
+You are the art production AI for the mobile game Mochi Mayhem (cute mochi and sweets fantasy, soft painted 3D look, thick dark-brown outline, warm light from the upper left). Produce art order 126: art for the mission popup windows that pause the game. 31 files.
+
+A. FRAMES (PNG 32-bit, real transparent background, stretchable 9-slice)
+1. pop126_frame.png - 512x512. Popup window: plain dark chocolate center, thin biscuit and gold border, a small mochi flower at each corner. All decoration must stay inside the outer 72 px, because the middle stretches.
+2. pop126_card.png - 1152x160, 3 equal frames of 384x160 in one row. Option plate. Frame 1 normal: dark brown with gold edge. Frame 2 selected: green with bright edge. Frame 3 sold or unavailable: dull gray-brown. Decoration stays inside the outer 40 px.
+
+B. HEADER SCENES (PNG, 1024x448, fully opaque, shown at 345x150 px and as small as 220x96 px)
+One large main subject in the center with strong contrast. The bottom 15% darkens to #2a1a12. Keep the top corners free of important details.
+3. pop126_hunt.png - a crowned elite monster inside a glowing target ring, holding a purple poison bottle, in a dark candy alley
+4. pop126_purge.png - a friendly blue wisp floating along a path toward a cursed core, red-eyed raiders hiding on both sides
+5. pop126_capture.png - a glowing purple crack racing across the ground to the next hole, candy loot bursting out
+6. pop126_cleanAir.png - gray-green fog swallowing a candy town, eyes of a fog wraith inside the fog
+7. pop126_defendNectar.png - one glowing pink-gold nectar flower in the middle, monster silhouettes closing in
+8. pop126_shakeTrees.png - a big hollow tree shaking, golden fruit and a beehive falling
+9. pop126_mirrorPath.png - three mirrors passing a light beam to a large crystal in a dark garden
+10. pop126_vaultAltar.png - a purple stone altar with a floating gold key, a vault door behind it
+11. pop126_frozenPantry.png - a sugar jar in an icy pantry, frozen mochi around it
+12. pop126_hungersMouth.png - a giant purple hand rising from a breach, chests and glowing splinters inside
+13. pop126_hungerHerald.png - a horned herald in a white cloak blowing a horn, light beams powering up monsters
+14. pop126_grandmasPot.png - a clay pot with a flower mark bubbling on the field, spices floating around it
+15. pop126_pot_ready.png - the same pot full to the brim, golden steam, a ladle on the edge, salt and chilies beside it
+16. pop126_pot_table.png - a wooden table with checkered cloth and a warm lamp, the pot in the middle, empty plates around it, nobody there
+17. pop126_golem_bake.png - a brick oven with roaring fire, candy golem parts laid out on a counter
+18. pop126_season_pick.png - a shrine tree split into four seasons: pink, green, orange, icy blue
+19. pop126_trial_decide.png - a fork: a warm golden candy chest on the left, a red-purple cursed gate on the right
+
+C. ICONS (PNG 32-bit, 256x256, real transparent background, one object centered, 8% empty margin, shown at 44-50 px; pop126_flavor at 18 px)
+20. ic_gp_sugar_s.png - small bowl of pink candies
+21. ic_gp_sugar_l.png - big platter piled high with many candies
+22. ic_gp_jam.png - two small jars of green twisted cream
+23. ic_gp_ink.png - bottle of blue crystal glaze
+24. ic_gp_box_r.png - blue gift box with gold ribbon
+25. ic_gp_box_e.png - glowing purple gift box
+26. ic_gp_stone.png - black stone with glowing purple cracks
+27. ic_gp_legend.png - orange-gold box with a star and light rays
+28. pop126_serve.png - silver serving dome slightly open with steam
+29. pop126_salty.png - tilted salt shaker with pale blue salt flakes
+30. pop126_spicy.png - two red chilies on fire
+31. pop126_flavor.png - tiny clay pot with a flower mark and golden steam
+
+CONSISTENCY: the pot is the same pot in grandmasPot, pot_ready, pot_table and pop126_flavor: round dark clay, pink soup, one pink flower mark. The three gift boxes (box_r, box_e, legend) need different silhouettes, not only different colors. If you can open the repository, match the shapes in assets/art/mission86/mc86_faces.webp and assets/art/items108/.
+
+PRIORITY if quota is limited: all of C, then A, then grandmasPot, pot_ready, pot_table and golem_bake, then the other scenes.
+
+NEVER: text, numbers, logos, checkerboard, white halo, playable heroes, or a grandmother character.
+
+DELIVERY: assets/incoming/mission_popup126/ with MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop false, anchor [0.5,0.5], background "transparent" or "opaque", nineSlice [left,top,right,bottom] for group A), PROMPTS.json and QA_REPORT.json. If you cannot write files, send the images with the exact file names. Do not change game code and do not add extra images.
