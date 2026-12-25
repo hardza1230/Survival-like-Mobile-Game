@@ -8,10 +8,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      254
+      255
     ],
     "distinctFrames": 1,
-    "sha256": "357b4bb4dc4ba78de2d5d3abf90504015280fc2895d2683c2bdceba3e7ba1cba"
+    "sha256": "57fd6d5506b357ff5b67d428a4b62eb43a6847aadc0e679d9e4d46c71bfda55f"
   },
   {
     "key": "ch124_charm_herald",
@@ -25,7 +25,7 @@
       254
     ],
     "distinctFrames": 1,
-    "sha256": "8b10a49b01e99cbd3a3d7706e245a58dbf3f32696bb7d1746a03bf900fe51f4d"
+    "sha256": "a2a04efd2cff4662bb669f5bf1b3eddd2627eb207726923d1df971df34d13ec3"
   },
   {
     "key": "ch124_frag_pot",
@@ -39,7 +39,7 @@
       253
     ],
     "distinctFrames": 1,
-    "sha256": "639bb37c4722f7ba9f272b43e0aaa07436b06a6ff6bb7e20e5a98cdc671657a3"
+    "sha256": "7b8cb160e35f41e505b93fbe5d7e26a84e0bb3772b97a080fc50c3ae067a2dda"
   },
   {
     "key": "ch124_charm_pot",
@@ -53,7 +53,7 @@
       254
     ],
     "distinctFrames": 1,
-    "sha256": "dca5b2c59979cea282a6c08558e3adab3946a951ee6f436c7ede2e46b342bb0e"
+    "sha256": "b22cdd434a5f370f0c3eaa69293a8affc958260b629b27f2850eb63f2093bac6"
   },
   {
     "key": "ch124_frag_golem",
@@ -64,10 +64,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      253
+      255
     ],
     "distinctFrames": 1,
-    "sha256": "cfbae52c7c773576532787b9a48c32cfac9ac65940dd76617c40e05e472c3666"
+    "sha256": "7c6e0a23a13932c7b9b722804e711388c1eaae9978c0c70169b10a81be532af4"
   },
   {
     "key": "ch124_charm_golem",
@@ -78,10 +78,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      253
+      254
     ],
     "distinctFrames": 1,
-    "sha256": "6877e6bf918b73dd6d4eefb26db5a4849145fc1ef9d7933c458f357df06b8fff"
+    "sha256": "176175d7d3eee331912f50bbb5bc797571933de4293b9ae63eb5798f7d5d9a7e"
   },
   {
     "key": "ch124_frag_fog",
@@ -95,7 +95,7 @@
       254
     ],
     "distinctFrames": 1,
-    "sha256": "b9891774342a174aa889d7772536788515aa467e2715cd1ddc455bf8ba48b8c0"
+    "sha256": "eca654b6ed9995e00fca2499ab590767ff493e7014f6093ca7d3a34b30aace3d"
   },
   {
     "key": "ch124_charm_fog",
@@ -109,7 +109,7 @@
       254
     ],
     "distinctFrames": 1,
-    "sha256": "44257ec958a98fa223117f774ab26b81867e458a16bfafcd1ad3dbfe47293ba6"
+    "sha256": "6f840d05d88a8e5838a017788b9fb84516c02d831b15045267d476601a8c7328"
   },
   {
     "key": "ch124_frag_trees",
@@ -120,10 +120,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      254
+      255
     ],
     "distinctFrames": 1,
-    "sha256": "a438e3e13ea5fa93ef4cb4932eb269c6b2166b5bace8b487e3aa325d97844ead"
+    "sha256": "aa0fa773a99cf9afaa9b1731f408d9e17f86d00202331c329a3f03468bd7a96b"
   },
   {
     "key": "ch124_charm_trees",
@@ -134,10 +134,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      254
+      253
     ],
     "distinctFrames": 1,
-    "sha256": "4d5beb2b6623e0c1e88cffcd9ddcd3c59347fe9aba5d7620cc969f23acd33a23"
+    "sha256": "112b62bf50f256664be4523184958dda2e2a1827016034cf2ffd25f64b18b4ce"
   },
   {
     "key": "ch124_frag_mirror",
@@ -148,10 +148,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      253
+      254
     ],
     "distinctFrames": 1,
-    "sha256": "6a66357117aaa273fd82c544983398a592081000d8f44463ca7d563c1106d1d7"
+    "sha256": "94326fa170feb3ef9af0ed19738d0f01520d1621ee831628a88d3134dd284427"
   },
   {
     "key": "ch124_charm_mirror",
@@ -162,10 +162,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      254
+      253
     ],
     "distinctFrames": 1,
-    "sha256": "21a9b29c421604adcb97f3f991bd79084ff9d63fba48890dfd5be64103bec5da"
+    "sha256": "69f606f0b03ff3be1d5ab693e6d286111943631ee80acac24fd2fbba3f5de536"
   },
   {
     "key": "ch124_frag_vault",
@@ -176,10 +176,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      254
+      255
     ],
     "distinctFrames": 1,
-    "sha256": "4f8a8dde9ac0e627a643e201a7c13dfee40870a13b73844dcfc7cfdb4aae5730"
+    "sha256": "93b70fbc98673238077967607ee0129f6834612e5c643d7d14c09b00e03ac01f"
   },
   {
     "key": "ch124_charm_vault",
@@ -190,10 +190,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      253
+      254
     ],
     "distinctFrames": 1,
-    "sha256": "59f8d8960b851bf32c406ec2c79203a51bcecf343fd97b62de17298d609488cb"
+    "sha256": "be27c91a91b7f6794ef09082e5b9094d552f61acdcf78ecac076e561ccbad88a"
   },
   {
     "key": "ch124_frag_nectar",
@@ -204,10 +204,10 @@
     "rgba8": true,
     "alphaRange": [
       0,
-      253
+      255
     ],
     "distinctFrames": 1,
-    "sha256": "0488d0ab0c02ab53e4ce867354b98f2e4b69db93e6a195e71df3dbeff058dd59"
+    "sha256": "578e34a5ad9096caedce9ec45f8263e5b3b721b79e4d5a149e8f1feaf1933154"
   },
   {
     "key": "ch124_charm_nectar",
@@ -221,6 +221,6 @@
       253
     ],
     "distinctFrames": 1,
-    "sha256": "b6d651f0514525eaecec8d1071e598f1419fd9ef95d7a667c3bb47dfab10cd2b"
+    "sha256": "1653482df16f489d5711900dab419d3a6573aa18377b04f2b19fc4d5f06271b0"
   }
 ]

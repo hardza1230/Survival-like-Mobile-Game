@@ -1,0 +1,132 @@
+[
+  {
+    "key": "up125_hammer",
+    "file": "up125_hammer.png",
+    "bytes": 144952,
+    "sha256": "59660f33f47791ca21090e0f6d27371d93d24bba3f583e88226dcaccb5ff199e",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "up125_anvil",
+    "file": "up125_anvil.png",
+    "bytes": 171261,
+    "sha256": "d47fa1eb7e31cdd031eeccb8cece3a0b9ff6b045a7587c5891079b1c378340c4",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 768,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "up125_bg",
+    "file": "up125_bg.png",
+    "bytes": 1932817,
+    "sha256": "85edc556f0c37d609125f3195659436f202c0cda17a795348c0f22692f056d3b",
+    "width": 1080,
+    "height": 2340,
+    "frameWidth": 1080,
+    "frameHeight": 2340,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "opaque"
+  },
+  {
+    "key": "vfx_up125_spark",
+    "file": "vfx_up125_spark.png",
+    "bytes": 206743,
+    "sha256": "dabf7789bf41175487011acc1b72b942a1654c2cf794db4a671ca248546b0aad",
+    "width": 1024,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black",
+    "fps": 24
+  },
+  {
+    "key": "vfx_up125_absorb",
+    "file": "vfx_up125_absorb.png",
+    "bytes": 313232,
+    "sha256": "c6292bc2e4e8992f0058c30e6f0358a9c197e9887c885150816d349e6762a571",
+    "width": 1024,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black",
+    "fps": 24
+  },
+  {
+    "key": "vfx_up125_burst",
+    "file": "vfx_up125_burst.png",
+    "bytes": 848967,
+    "sha256": "2743fe8c17e7246b74fc19d1954942fa41387edc5686ccc5df5823078780b483",
+    "width": 1536,
+    "height": 1152,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black",
+    "fps": 24
+  },
+  {
+    "key": "vfx_up125_bonus",
+    "file": "vfx_up125_bonus.png",
+    "bytes": 838342,
+    "sha256": "18bec0de6065a5f37e1e9615abe61462c2403d461b6de97ad304ec980d0a3f6f",
+    "width": 1536,
+    "height": 1152,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "black",
+    "fps": 24
+  }
+]

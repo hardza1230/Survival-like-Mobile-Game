@@ -1,0 +1,200 @@
+[
+  {
+    "key": "up125_hammer",
+    "dimensions": [
+      512,
+      512
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "59660f33f47791ca21090e0f6d27371d93d24bba3f583e88226dcaccb5ff199e"
+  },
+  {
+    "key": "up125_anvil",
+    "dimensions": [
+      768,
+      384
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "d47fa1eb7e31cdd031eeccb8cece3a0b9ff6b045a7587c5891079b1c378340c4"
+  },
+  {
+    "key": "up125_bg",
+    "dimensions": [
+      1080,
+      2340
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "85edc556f0c37d609125f3195659436f202c0cda17a795348c0f22692f056d3b"
+  },
+  {
+    "key": "vfx_up125_spark",
+    "dimensions": [
+      1024,
+      512
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 8,
+    "sha256": "dabf7789bf41175487011acc1b72b942a1654c2cf794db4a671ca248546b0aad",
+    "frameBorderPeak": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frameCenterPeak": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      214,
+      2,
+      1
+    ],
+    "finalFramePeak": 14
+  },
+  {
+    "key": "vfx_up125_absorb",
+    "dimensions": [
+      1024,
+      512
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 8,
+    "sha256": "c6292bc2e4e8992f0058c30e6f0358a9c197e9887c885150816d349e6762a571",
+    "frameBorderPeak": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frameCenterPeak": [
+      51,
+      250,
+      250,
+      250,
+      250,
+      248,
+      144,
+      9
+    ],
+    "finalFramePeak": 9
+  },
+  {
+    "key": "vfx_up125_burst",
+    "dimensions": [
+      1536,
+      1152
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 12,
+    "sha256": "2743fe8c17e7246b74fc19d1954942fa41387edc5686ccc5df5823078780b483",
+    "frameBorderPeak": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frameCenterPeak": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      229,
+      106,
+      8
+    ],
+    "finalFramePeak": 8
+  },
+  {
+    "key": "vfx_up125_bonus",
+    "dimensions": [
+      1536,
+      1152
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 12,
+    "sha256": "18bec0de6065a5f37e1e9615abe61462c2403d461b6de97ad304ec980d0a3f6f",
+    "frameBorderPeak": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frameCenterPeak": [
+      250,
+      250,
+      250,
+      249,
+      250,
+      250,
+      249,
+      246,
+      181,
+      85,
+      18,
+      0
+    ],
+    "finalFramePeak": 14
+  }
+]
