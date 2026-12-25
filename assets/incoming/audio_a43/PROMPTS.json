@@ -1,0 +1,218 @@
+[
+ {
+  "key": "vo_ruby_tip_mirrorPath",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror! Your reflection will help you.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "TuEnzPLnzYTFUAAH9X2n",
+   "character-cost": "11"
+  },
+  "file": "originals/vo_ruby_tip_mirrorPath__t1.mp3",
+  "bytes": 62318,
+  "sha256": "9bee9859b9b8b11f62fae0773db3a426eccfd51991df9a8f6c71e1ec28de3205",
+  "stt": "Step into the mirror. Your reflection will help you.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_mirrorPath",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror! Your reflection will help you.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "KA07tU6iMEYSQplrOq50",
+   "character-cost": "11"
+  },
+  "file": "originals/vo_ruby_tip_mirrorPath__t2.mp3",
+  "bytes": 59811,
+  "sha256": "a997ae4d32e969dae95bb9b0348931d352a56126842056321067686670580326",
+  "stt": "Step into the mirror. Your reflection will help you.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_mirrorPath",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror! Your reflection will help you.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "zuS3rrTBdyvYSqcY6r5f",
+   "character-cost": "11"
+  },
+  "file": "originals/vo_ruby_tip_mirrorPath__t3.mp3",
+  "bytes": 62318,
+  "sha256": "5b51edaa2ee853b8777d67653a4b78fb73f7ef9dc4c8fcd8dcc7ca3a202183df",
+  "stt": "Step into the mirror. Your reflection will help you.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "y62R2eWMjoUCVhyiSGtQ",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t1.mp3",
+  "bytes": 26792,
+  "sha256": "255b3986c88da95942c0575840e5095616a79d7a7fd04c657190244fc34bf919",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "jPaGBs2NgnPzSpcKBAXi",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t2.mp3",
+  "bytes": 26792,
+  "sha256": "582fb2ad783af8f8a24040eb24be024bed3f0d659b3df5c9c2b31fcfcc9c8524",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "J83JQ3kjAfF6uF5dECYd",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t3.mp3",
+  "bytes": 26792,
+  "sha256": "c48f2d493aaf171e12fe46b02b41b1735a44f007b87af2aaf8557f1eec4284de",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 4,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.3
+   }
+  },
+  "response": {
+   "request-id": "aPMrMGqyZdcfhXOxbQLh",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t4.mp3",
+  "bytes": 28046,
+  "sha256": "500daec14f3c62044dbbb79fad752644797dd8a34ea54e05c978671b5887e8e2",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 5,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.25
+   }
+  },
+  "response": {
+   "request-id": "vO7obrHQhaS3f1H8O4VW",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t5.mp3",
+  "bytes": 29300,
+  "sha256": "15d66590aee90b9b05eaf824b2ce1f86b70412d60692612e91935b1c01103556",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_mirrorPath",
+  "take": 6,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Step into the mirror!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.35
+   }
+  },
+  "response": {
+   "request-id": "rffRkXFKiQJRcpURHGy7",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_mirrorPath__t6.mp3",
+  "bytes": 26792,
+  "sha256": "1fb822c087ad316f4fe0e9b10bb55a6e8ee18b09a722473dd3f13090aeeab615",
+  "stt": "Step into the mirror.",
+  "sttWordMatch": 1.0
+ }
+]

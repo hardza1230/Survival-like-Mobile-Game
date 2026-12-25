@@ -1,0 +1,15 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; trim, constant gain, 80 ms end fade. Loudness/true peak measured on the encoded MP3. All takes checked with scribe_v1 speech-to-text.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "vo_ruby_tip_mirrorPath",
+   "passed": true
+  },
+  {
+   "key": "vo_ruby_short_mirrorPath",
+   "passed": true
+  }
+ ]
+}

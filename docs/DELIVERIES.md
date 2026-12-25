@@ -1,6 +1,15 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.231 — Mirror World
+# Latest delivery: v8.3.232 — Ruby in the Mirror
+
+Owner request (25 Dec): make Ruby's Mirror World voice with ElevenLabs (order `docs/audio_orders/A43_RUBY_MIRROR_WORLD.md`).
+
+- **2 lines:** "Step into the mirror! Your reflection will help you." when the mission starts and "Step into the mirror!" as the short reminder.
+- **Same Ruby voice and settings as A42** (`eleven_v4`). 3 takes of the long line and 6 of the short one, kept in `assets/incoming/audio_a43/originals/`; every take was checked by speech-to-text.
+- **Packed** at 32 kbps mono over the two old charging lines, so the app does not grow. Another take: `python3 scripts/pack-audio-a43.py key=take`.
+- **Tests:** `tests/ruby-a09-voice.test.cjs` covers every mission line again, Mirror World included.
+
+# Previous delivery: v8.3.231 — Mirror World
 
 Owner request (25 Dec): "Light the Mirror" was bland. The owner picked the "world inside the mirror" plan with its proposed numbers, plus a dark Shadow of the hero that works like a Rogue Exile: random strength and random drops. The mission key stays `mirrorPath`; the in-game name is now **Mirror World**.
 
@@ -16,18 +25,3 @@ Owner request (25 Dec): "Light the Mirror" was bland. The owner picked the "worl
 - **Art:** existing mirror, shade and hero sheets. New: 3 neutral flame sheets (0.16 MB) recoloured from the Titan rage auras by `scripts/pack-mirror-shadow.py`; they load with the mission.
 - **Numbers I chose:** everything in the three Shadow lines, the 95 px radius and the glass limits. All are in `MW` / `MW_SHADOW` / `MW_KIT` / `MW_CAST` / `MW_LOOK` (src/00).
 - **Tests:** `tests/mirror-world-83231.test.cjs`; old mirror checks removed or updated in five tests.
-
-# Previous delivery: v8.3.230 — Throne Road Floors
-
-Owner request (25 Dec): start the Chapter 3 floors of the approved plan. All 15 Story stages now have a floor of their own.
-
-- **C3-1 Creeping fire:** rows of four dry patches. One end catches after a 1 s ring, burns 2.6 s, and the next patch follows. Ash grows back in 5 s. Walking into flames hurts.
-- **C3-2 Rotten windfall:** four apples fall around where the hero is at that moment, after a 1 s ring.
-- **C3-3 Singing crystals:** eight lines glow for 1 s, then glass flies along them and passes through monsters. Between the lines is safe.
-- **C3-4 Rune plates:** only the hero can arm a plate. It blows up 1 s later and recharges in 6 s. A soft glow marks a ready plate.
-- **C3-5 Runes and currents:** two plates and two currents that push the swarm.
-- **Owner numbers kept:** monsters 30% of max HP, Elite and miniboss 2%, bosses none, hero 4% with a 1 s warning. In fire the hero is hurt at most once every 3 s.
-- **Places to visit:** jar piles, the buff shrine and the guarded nest also appear in Chapter 3.
-- **Art:** 7 small files (0.07 MB) from art already in the game, coloured to each floor (`scripts/pack-floor229.py`). Explosions reuse the VFX the stage already loads.
-- **Numbers I chose:** burn, regrow and recharge times, eight shards with a reach of 300, plate blast radius 105. All are in `FLOOR` / `FLOOR_LOOK` (src/00).
-- **Tests:** `tests/floor-poi-83222.test.cjs` covers all 15 stages.
