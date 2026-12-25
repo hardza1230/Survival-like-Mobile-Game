@@ -1,6 +1,22 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.221 — The Swarm Bites Back
+# Latest delivery: v8.3.222 — Living Floors (Chapter 1)
+
+Owner request (25 Dec): the square rooms felt bland. Chapter 1 Story floors now do something and there are places worth walking to. Chapters 2 and 3 follow in later rounds.
+
+- **Floor gimmicks, 4 spots per stage (`FLOOR_KIND`, `FLOOR`, `floorTick`):**
+  - C1-1 acid pools: hurt monsters only.
+  - C1-2 rushing drains: a channel flashes for 1 s, then a surge sweeps monsters and the hero along.
+  - C1-3 lava vents: erupt every 4.6-6.2 s after a 1 s ring.
+  - C1-4 ice patches: normal monsters freeze for 1.6 s; the hero is slowed.
+  - C1-5 sugar comets: one lands every 8-11 s; standing in the ring gives a Sugar Rush.
+- **Damage:** normal monsters 30% of max HP, Elites and minibosses 2%, bosses none, hero 4% (C1-2 and C1-3 only). A monster on acid or ice is hit at most once every 3 s.
+- **Points of interest (`POI`, `poiTick`):** 3 jar piles per run (EXP, heart, field item), 1 sugar shrine (stand 2 s: +30% damage and faster attacks for 20 s) and, from C1-2, 1 nest where an Elite and 8 monsters guard one gear box. The blue arrow points to the nearest one within 1000 px when no side mission needs it.
+- **Quiet times:** gimmicks pause during side missions; everything is removed when the boss arrives.
+- **Art:** reuses the Delve biome art and one shrine icon, loaded only with Chapter 1 stages. No new files.
+- **Test:** `tests/floor-poi-83222.test.cjs`.
+
+# Previous delivery: v8.3.221 — The Swarm Bites Back
 
 Owner request (25 Dec): late waves felt too relaxed because only the player grew. Monsters now keep up; hero and card power is unchanged.
 
@@ -12,16 +28,3 @@ Owner request (25 Dec): late waves felt too relaxed because only the player grew
 - **Unchanged:** C1-1, bosses, side-mission Elites, Golden Thief, endgame modes. The meter and the healing limit pause during boss fights.
 - **Stats:** run reports carry the meter peak and average (`hg`).
 - **Test:** `tests/hunger-elite-83221.test.cjs`.
-
-# Previous delivery: v8.3.220 — Mission Popup Art
-
-Owner requests (25 Dec): art for mission popups, smaller pre-stage cards. Art orders 124, 125 and 126 (54 files) arrived and are wired.
-
-- **Mission popups (order 126):** the Start / Skip box, pot ready, Grandma's Table, Golem bake, Harvest and Take / Risk popups have a painted frame and a header scene (`popHead`, `popFrame`, `popPlate`). The scene is cropped on short screens and hidden below 90 px of free room.
-- **Popup icons:** 8 new dish icons, Serve / Salty / Spicy and the Flavor pot. Existing art replaces emoji for Golem parts, curse cards and the centre of the curse ring.
-- **Upgrade Forge (order 125):** candy forge background, anvil, cookie hammer and 4 effects (absorb, spark, burst, +5 bonus). The item sits higher (27% -> 21.5% of the screen) to rest on the anvil.
-- **Mission charms (order 124):** 8 charms and 8 pieces in the charm window, the stage page bar and the pickup log.
-- **Pre-stage cards:** 104 -> 76 px on a 360 px wide phone (`DEAL_CARD_W`); long names keep three lines inside the card.
-- **Loading:** 1.18 MB WebP. Popup art loads with the missions of that stage and is freed with them (`MISSION_TEX_FAM`, `popArtNeed`); charms and forge load on their pages. Missing art keeps the old boxes and emoji.
-- Rewards, prices, timings and buttons are unchanged.
-- Tests: `tests/art124-126-83220.test.cjs`; pack script `scripts/pack-art124-125-126.py`.

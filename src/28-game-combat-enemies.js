@@ -248,7 +248,7 @@
     let c=this.crates.getFirstDead(false);
     if(!c) c=this.crates.create(x,y,'crate'); else { c.setActive(true).setVisible(true); c.body.enable=true; c.setPosition(x,y); }
     if(!c)return;
-    c.body.setAllowGravity(false); c.body.setImmovable(true); c.setCircle(18,4,4); c._eventCache=false; c.hp=14+this.stageIndex*6; c.maxhp=c.hp; c.setScale(1.12).clearTint(); this.camWorld(c); if(this.iso)c.setDepth(c.y);
+    c.body.setAllowGravity(false); c.body.setImmovable(true); c.setCircle(18,4,4); c._eventCache=false; c._pile=null; c.hp=14+this.stageIndex*6; c.maxhp=c.hp; c.setScale(1.12).clearTint(); this.camWorld(c); if(this.iso)c.setDepth(c.y);
     this.tweens.add({targets:c,scale:{from:0.2,to:1},duration:220,ease:'Back.out'}); return c; }
   // ดาเมจใส่กล่อง (รวม flat damage) + Effect + แตก — ใช้ร่วมทั้งกระสุนและ AoE
   crateHit(c,amount){ if(!c||!c.active)return; c.hp-=amount+(this.player.flatDmg||0);
@@ -262,7 +262,7 @@
     // แกนคำสาป (purge) โดนสกิล AoE ด้วย — ไม่งั้นตัวที่ไม่ยิงกระสุน (ทาโร่ฟ้าผ่า/มินต์แช่/โกโก้/งาดำ) ทำลายไม่ได้
     if(this.waveNodes)this.waveNodes.children.iterate(n=>{ if(n&&n.active&&n._waveObjectiveNode&&!n._coreLocked&&this.dist(n.x,n.y,x,y)<r+18){ n.hp-=amount; this.popDmg(Math.round(amount),n.x,n.y,false); this.vfxHitRing(n.x,n.y,this.waveObjective?.color||0xffd166,false); if(n.hp<=0)this.destroyWaveObjectiveNode(n); } }); }
   breakCrate(c){ const x=c.x,y=c.y; this.tweens.killTweensOf(c); c.setActive(false).setVisible(false); if(c.body)c.body.enable=false;
-    if(c._eventCache)this.onWaveEventCache(c);
+    if(c._eventCache)this.onWaveEventCache(c); if(c._pile){ const P=c._pile; c._pile=null; this.poiJar?.(P,x,y); }
     this.burst(x,y,0xe59a4d); Sfx.boom(); this.screenShake(90,0.004);
     this.dropOrb(x,y, 3+Phaser.Math.Between(0,this.stageIndex*2));   // ดWaitปออร์บ
     if(Math.random()<(this.usesStoryBudget?.()?0.20:0.28)) this.dropHeal(x+Phaser.Math.Between(-12,12),y+Phaser.Math.Between(-12,12));   // โอกาสดWaitปฟื้นฟู (ลดจากครึ่งนึง ให้หัวใจหายากขึ้น)

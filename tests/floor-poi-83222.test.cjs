@@ -1,0 +1,42 @@
+// v8.3.222 owner: Chapter 1 floors have a gimmick each + jar piles, a buff shrine and a guarded nest
+const fs=require('fs'),assert=require('assert'),vm=require('vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
+const m=n=>{const i=src.indexOf('\n  '+n+'(');assert.ok(i>0,n);const r=/\n  (?:\/\*|[A-Za-z_$][\w$]*\()/g;r.lastIndex=i+4;return src.slice(i,r.exec(src).index);};
+const grab=k=>{const i=src.indexOf('\nconst '+k+'=');assert.ok(i>0,k);return src.slice(i,src.indexOf('\nconst ',i+5)).replace(/\/\*[^]*?\*\//g,'');};
+const K=grab('FLOOR_KIND')+grab('FLOOR_LOOK')+grab('POI')+grab('POI_LOOK');
+assert.ok(K.includes('n:4,mob:.3,mini:.02,player:.04,warn:1')&&K.includes('jars:3')&&K.includes('stand:2,buff:20')&&K.includes('nestFrom:1,mobs:8'),'owner numbers');
+const names=['floorOn','floorClear','floorStart','floorMake','floorSpot','floorPlace','floorHit','floorHurt','floorBlast','floorIn','floorStreamDraw','floorTick','floorWarn','floorComet','poiTick','poiMake','poiGone','poiRing','poiJar','poiShrine','poiBuffEnd','poiNest','poiTarget'];
+const T=vm.runInNewContext(K+"\nconst TAU=Math.PI*2,WORLD=4000,Sfx={},Save={data:{},save(){}};const inMapPt=(x,y,q=80)=>{const L=2000-q;return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];};\n(class{"+names.map(m).join('')+'})',{Math});
+let live=0; const obj=()=>{live++;const o=new Proxy({x:0,y:0,dead:false},{get:(t,k)=>k==='destroy'?()=>{if(!t.dead){t.dead=true;live--;}}:k in t||typeof k==='symbol'?t[k]:()=>o,set:(t,k,v)=>{t[k]=v;return true;}});return o;};
+const make=(si,o={})=>{ const list=[],g=new T(); Object.assign(g,{state:'play',mode:'wave',stageIndex:si,waveIndex:0,elapsed:0,_v83Run:true,player:{x:0,y:0,hp:1000,maxhp:1000,dmgMul:1,cdMul:1},log:[],hurt:[],add:{image:obj,graphics:obj,text:obj},tweens:{add(){},killTweensOf(){}},
+  spawnCrate:()=>null,camWorld:q=>q,realTex:()=>true,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),enemies:{getChildren:()=>list,children:{iterate:f=>list.forEach(f)}},damage(e,a){ e.hp-=a; if(e.hp<=0)e.active=false; },hurtPlayer(d){ this.hurt.push(d); },list},o); return g; };
+const mob=(g,x,y,o={})=>{ const e=Object.assign({active:true,x,y,hp:100,maxhp:100},o); g.list.push(e); return e; };
+const run=(g,s)=>{ for(let i=0;i<s*20;i++){ g.elapsed+=.05; g.floorTick(.05); } };
+// only Chapter 1 Story; four spots, away from the hero and from each other
+for(const o of [{stageIndex:5},{_v83Run:false},{recipeMode:true},{_gateRun:{}},{_inTutorial:true}]){ const g=make(1,o); run(g,1); assert.equal(g._flo,undefined); }
+for(let si=0;si<5;si++){ const g=make(si); run(g,.1); assert.equal(g._flo.z.length,4); for(const z of g._flo.z)assert.ok(Math.abs(z.x)<=1830&&Math.abs(z.y)<=1830); }
+// damage shares: mobs 30%, Elite / miniboss 2%, boss none, player 4%
+{ const g=make(2); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const a=mob(g,10,0),b=mob(g,0,10,{isElite:true}),c=mob(g,5,5,{isMini:true}),d=mob(g,1,1,{isBoss:true}),f=mob(g,400,0); g.floorBlast(z); assert.deepEqual([a.hp,b.hp,c.hp,d.hp,f.hp],[70,98,98,100,100]); assert.deepEqual(g.hurt,[40]); assert.ok(!g._rawPctHit); }
+// vent: 1 s warning ring before each blast
+{ const g=make(2); g.floorTick(.05); let warned=0,blast=0; for(const z of g._flo.z){ z.t=0; } g.floorWarn=()=>{warned++;}; g.floorBlast=()=>{blast++;}; run(g,6.3); assert.ok(blast>=4,'every vent erupts within 6.2 s'); assert.ok(Math.abs(warned/blast-20)<=2.5,'about one second of warning: '+warned/blast); }
+// acid never hurts the hero, hits each mob at most once per 3 s; ice freezes and slows
+{ const g=make(0); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const e=mob(g,0,0); run(g,2.5); assert.equal(e.hp,70); run(g,1.5); assert.equal(e.hp,40); assert.deepEqual(g.hurt,[]); }
+{ const g=make(3); g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; const e=mob(g,0,0),el=mob(g,0,0,{isElite:true}); run(g,.5); assert.equal(e.frozen,1.6); assert.ok(!el.frozen); assert.ok(g.moveSlowT>0); assert.deepEqual(g.hurt,[]); }
+// stream: one hit per surge, then pushes along the channel
+{ const g=make(1); g.floorTick(.05); const z=g._flo.z[0]; g._flo.z.length=1; Object.assign(z,{x:0,y:0,ux:1,uy:0,t:z.per-1}); const e=mob(g,-100,0),b=mob(g,-100,0,{isMini:true}); run(g,.9); assert.equal(e.x,-100,'still during the warning'); run(g,1.2); assert.equal(e.hp,70); assert.ok(e.x>40); assert.equal(b.x,-100); assert.equal(g.hurt.length,1); assert.ok(g.player.x>50); }
+// comet: buff instead of damage
+{ const g=make(4); g.sugarRush=()=>{g.rush=1;}; g.floorTick(.05); const z=g._flo.z[0]; z.x=z.y=0; g.floorBlast(z,{rush:true}); assert.equal(g.rush,1); assert.deepEqual(g.hurt,[]); }
+// pause during side missions, all cleared for the boss without leaks
+{ const g=make(2,{sideMissionPaused:()=>true}); g.floorTick(.05); for(const z of g._flo.z)z.t=z.per-.1; g.floorBlast=()=>assert.fail('paused'); run(g,3); }
+{ live=0; const g=make(2,{spawnCrate:()=>({setPosition(){}})}); run(g,8); assert.ok(live>4&&g._flo.poi.length===1); g.mode='bossWarning'; g.floorTick(.05); assert.equal(g._flo,null); assert.equal(live,0,'no leaked objects'); }
+// visits: 3 piles, 1 shrine, nest from C1-2
+{ const count=si=>{ const g=make(si),L=[]; g.poiMake=(F,k)=>{L.push(k);return null;}; for(const w of [0,1,2,3,4]){ g.waveIndex=w; g.mode=w===2?'mini':'wave'; run(g,12); } return L.sort().join(); }; assert.equal(count(0),'jar,jar,jar,shrine'); assert.equal(count(1),'jar,jar,jar,nest,shrine'); }
+// shrine: 2 s to charge, buff lasts 20 s and is removed cleanly; also when the run is cleared
+{ const g=make(1); run(g,.1); g._flo.plan=[]; const P=g.poiMake(g._flo,'shrine'); g._flo.z.length=0; g.player.x=P.x; g.player.y=P.y; run(g,1.8); assert.ok(!g._flo.buff); run(g,.4); assert.ok(Math.abs(g.player.dmgMul-1.3)<1e-9&&Math.abs(g.player.cdMul-.85)<1e-9); run(g,20.2); assert.ok(Math.abs(g.player.dmgMul-1)<1e-9&&Math.abs(g.player.cdMul-1)<1e-9);
+  g._flo.buff={p:g.player,until:1e9}; g.player.dmgMul+=.3; g.player.cdMul*=.85; g.floorClear(); assert.ok(Math.abs(g.player.dmgMul-1)<1e-9); }
+// nest: sleeps until approached, 9 guards, exactly one box, pooled sprites do not block it
+{ const g=make(1); let loot=0,elite=0; g.spawnLoot=()=>loot++; g.spawnElite=()=>{elite++;return mob(g,0,0,{isElite:true});}; g.spawnEnemy=()=>mob(g,0,0); run(g,.1); g._flo.z.length=0; g._flo.plan=[]; const P=g.poiMake(g._flo,'nest'); run(g,2); assert.equal(P.guards.length,0); g.player.x=P.x; g.player.y=P.y; run(g,2); assert.deepEqual([P.guards.length,elite,loot],[9,1,0]);
+  P.guards.slice(1).forEach(e=>e.active=false); run(g,.5); assert.equal(loot,0); P.guards[0]._nest=null; run(g,.5); assert.equal(loot,1); run(g,2); assert.equal(loot,1); assert.equal(g._flo.poi.length,0); }
+// jars: the last jar of a pile pays the bonus
+{ const g=make(1); let orbs=0; g.dropOrb=()=>orbs++; g.dropHeal=()=>null; const cr=[]; g.spawnCrate=()=>{const c={setPosition(){}};cr.push(c);return c;}; run(g,.1); const P=g.poiMake(g._flo,'jar','heart'); assert.equal(cr.filter(c=>c._pile===P).length,3); g.poiJar(P,0,0); g.poiJar(P,0,0); assert.equal(orbs,0); g.poiJar(P,0,0); assert.equal(orbs,6,'no heart allowed → EXP'); }
+assert.ok(m('resetEnemyRuntime').includes('e._nest=null')&&m('spawnElite').includes('e._nest=null')&&m('spawnCrate').includes('c._pile=null')&&m('breakCrate').includes('this.poiJar?.(P,x,y)')&&m('clearStageProps').includes('this.floorClear?.()')&&m('stageArtKeys').includes("keys.push('dv_shrine_overdrive')"));
+console.log('chapter 1 floors and points of interest ok');
