@@ -4,7 +4,7 @@ const ctx={Math,ASSET_IMAGES:{},Save:{data:{threads:500},save(){},spendThreads(n
 vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('const COSMETICS='),src.indexOf('const COS_FIT={'))+';Object.assign(this,{Cos,COSMETICS,COS_SLOTS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK});',ctx);
 const {Cos,COSMETICS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,Save}=ctx,HERO=['momo','mint','cocoa','taro','yuzu','sesame'],PRICE={hat:200,glasses:150,cheek:80,neck:150};
 // every wearable: owner price, worn point, both art sizes shipped and registered
-const items=COSMETICS.filter(c=>Cos.wear(c)); assert.ok(items.length>=2);
+const items=COSMETICS.filter(c=>COS_WEAR_SLOTS.includes(c.slot)); assert.ok(items.length>=2);
 for(const c of items){ assert.strictEqual(c.price,PRICE[c.slot],c.id); const q=COS_WEAR[c.id]; assert.ok(q&&q.p.length===2&&q.p.every(v=>v>=0&&v<=1)&&q.w>.4&&q.w<2,c.id);
   for(const k of ['cos_'+c.id,'cos_'+c.id+'_s']){ const m=src.match(new RegExp("\\b"+k+":'(assets/[^']+)'")); assert.ok(m,k); assert.strictEqual(fs.readFileSync(path.join(R,m[1])).toString('latin1',0,4),'RIFF'); } }
 // tabs: empty slots stay hidden until their art arrives

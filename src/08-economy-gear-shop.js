@@ -208,14 +208,25 @@ const COSMETICS=[
   {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:300,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]},
   /* v8.3.223 เจ้าของ 25 ธ.ค.: หมวก 200 · แว่น 150 · แก้ม 80 · คอ 150 · ใส่กับชุด Everyday · อีก 28 ชิ้นรออาร์ตใบ 127 */
   {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:200,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
-  {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']}];
+  {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']},
+  /* v8.3.224 ลายเสื้อ · วาดด้วย SHIRT_PAT */
+  {id:'shirt_stripes',slot:'shirt',name:'Candy Stripes',price:150,col:0xef6a7c,emoji:'🍬',icon:['cos_shirt_stripes']},
+  {id:'shirt_dots',slot:'shirt',name:'Polka Dots',price:150,col:0x6fb7ee,emoji:'🔵',icon:['cos_shirt_dots']},
+  {id:'shirt_check',slot:'shirt',name:'Picnic Check',price:150,col:0xf6a5b1,emoji:'🧺',icon:['cos_shirt_check']},
+  {id:'shirt_berry',slot:'shirt',name:'Strawberry Field',price:150,col:0xee4a5f,emoji:'🍓',icon:['cos_shirt_berry']},
+  {id:'shirt_cow',slot:'shirt',name:'Mochi Cow',price:150,col:0xfffaf2,emoji:'🐮',icon:['cos_shirt_cow']},
+  {id:'shirt_rainbow',slot:'shirt',name:'Rainbow Bands',price:150,col:0xffe680,emoji:'🌈',icon:['cos_shirt_rainbow']},
+  {id:'shirt_galaxy',slot:'shirt',name:'Sugar Galaxy',price:150,col:0x8a4fc0,emoji:'🌌',icon:['cos_shirt_galaxy']},
+  {id:'shirt_hearts',slot:'shirt',name:'Little Hearts',price:150,col:0xffb7ca,emoji:'💗',icon:['cos_shirt_hearts']},
+  {id:'shirt_daisy',slot:'shirt',name:'Daisy Garden',price:150,col:0x7fcdb0,emoji:'🌼',icon:['cos_shirt_daisy']},
+  {id:'shirt_argyle',slot:'shirt',name:'Taro Argyle',price:150,col:0xb7a6ee,emoji:'🔷',icon:['cos_shirt_argyle']}];
 const COS_ACC_ICONS=['trail_heart','trail_star','trail_sugar','trail_note','trail_bubble','trail_flower','trail_mint','dash_bubble','dash_confetti','dash_cream','dash_caramel','pop_heart','pop_sprinkle','pop_star','pop_berry','pet_fox'];   // v8.3.21 cos_accessories_paint cell order
 const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยายภาพเล็กเกิน ~3 เท่า → แตก · จำกัดไม่เกิน 1.6 เท่าของต้นฉบับ
 /* v8.1.70 เจ้าของ: ปีก/ฮาโล/วงใต้เท้า แปะตัวแล้วดูลอย → เลิกขายแยก (คืนด้ายเต็มราคา) · ขายเป็นสกินเต็มตัวแทน (ใบ 69) */
 /* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
 function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
-const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['cheek','Cheeks'],['neck','Neck']];
+const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
@@ -239,7 +250,8 @@ const Cos={
   data(){ const d=Save.data; if(!d.cos)d.cos={own:{},eq:{}}; if(!d.cos.dye)d.cos.dye={}; if(!d.cos.skin)d.cos.skin={}; if(!d.cos.sown)d.cos.sown={};
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
     return d.cos; },
-  wear(c){ return !!c&&COS_WEAR_SLOTS.includes(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
+  wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
+  wearTab(sl){ return sl==='shirt'||COS_WEAR_SLOTS.includes(sl); },
   tabs(){ return COS_SLOTS.filter(([s])=>s==='skin'||this.shop(s).length>0); },   /* ช่องที่ยังไม่มีของ = ยังไม่โชว์แท็บ */
   retired(c){ return !!c&&COS_RETIRED.includes(c.slot); },
   shop(slot){ return COSMETICS.filter(c=>c.slot===slot&&!this.retired(c)); },
@@ -339,6 +351,29 @@ const COS_ANCHOR={
   char_sesame_victory:[[80.1,38.4,0,0.87,77.5,63.4],[80.2,39.9,0,0.84,77.8,64.1],[81.7,39.1,2.5,0.82,78.4,62.4],[79.2,38,5,0.9,74.2,63.3],[79.7,39.7,2.5,0.92,74.9,66.9],[79.2,39.2,5,0.88,73.7,64],[79.2,39.2,5,0.88,74.4,64.2],[79.1,37.7,0,0.92,76.4,64.1]]};
 /* v8.3.223 เจ้าของ: หมวก/แว่น/แก้ม/คอ ใส่ได้กับชุด Everyday ทั้ง 6 ฮีโร่ · COS_WEAR ต่อชิ้น: p = จุดสวมในภาพ (สัดส่วน) · w = เท่าของความกว้างมาตรฐานช่องนั้น
    COS_WEAR_FIT [dx,dy,กว้าง,เอียง] จากกลางหัว (คอ = จากจุดคอ) ในเฟรม 128 · hat แยกต่อฮีโร่เพราะหัวไม่เท่ากัน · COS_WEAR_CARD [x,y,กว้าง,เอียง] บนภาพเต็มตัว 768×1024 */
+/* v8.3.224 เจ้าของ 25 ธ.ค.: ลายเสื้อ 10 ลาย ตัวละ 150 🧶 · ลายเดียวใส่ได้ 6 ฮีโร่ทุกท่า · โค้ดวาดลายลงบนเสื้อผ่านหน้ากาก PLAIN_MASK (ไม่มีไฟล์ภาพ)
+   (u,v) = หน่วยเสื้อ จุดเริ่มที่คอเสื้อ (COS_ANCHOR ช่อง 4,5 · ภาพเต็มตัว COS_WEAR_CARD.neck) · 1 หน่วย = SHIRT_UNIT.card px บนภาพเต็มตัว / .sheet px ในเฟรม 128 · คืนสี 0xRRGGBB */
+const SHIRT_UNIT={card:135,sheet:14};
+const SHIRT_PAT=(()=>{ const m=(a,p)=>((a%p)+p)%p,mix=(a,b,t)=>{ t=Math.max(0,Math.min(1,t)); let o=0; for(const s of [16,8,0])o|=Math.round((a>>s&255)*(1-t)+(b>>s&255)*t)<<s; return o; },
+  cell=(u,v,c)=>{ const r=Math.floor(v/c),x=u+(m(r,2)?c/2:0),q=Math.floor(x/c); return [x-(q+.5)*c,v-(r+.5)*c,q,r]; },   /* ช่องเรียงสลับฟันปลา: ระยะจากกลางช่อง + เลขช่อง */
+  rnd=(a,b)=>m(Math.sin(a*127.1+b*311.7)*43758.5453,1),heart=(x,y,s)=>{ x=Math.abs(x/s)*1.2; y=-y/s*1.2+.1; const q=x*x+y*y-1; return q*q*q-x*x*y*y*y<0; };
+  return {
+    shirt_stripes:(u,v)=>m(v,.36)<.17?0xef6a7c:0xfffaf0,
+    shirt_dots:(u,v)=>{ const [x,y]=cell(u,v,.36); return Math.hypot(x,y)<.105?0xffffff:0x6fb7ee; },
+    shirt_check:(u,v)=>{ const a=m(u+.13,.52)<.26,b=m(v,.52)<.26; return a&&b?0xe2506a:a||b?0xf6a5b1:0xfff7f0; },
+    shirt_berry:(u,v)=>{ const [x,y]=cell(u,v,.46); if(Math.abs(y+.115)<.035+.03*Math.abs(Math.cos(x*40))&&Math.abs(x)<.095)return 0x58ad5c; const w=.125*Math.sqrt(Math.max(0,1-Math.pow((y+.01)/.14,2)))*(y>0?1-y*2.6:1); if(Math.abs(x)>=w)return 0xffe3e6; return Math.hypot(Math.abs(x)-.045,y+.03)<.012||Math.hypot(x,y-.03)<.012?0xffe9b0:0xee4a5f; },
+    shirt_cow:(u,v)=>Math.sin(8*u+1.5*Math.sin(4.7*v+.6)+.9)+Math.sin(8.4*v+1.7*Math.sin(5.6*u+1.2)-1.1)>.6?0x5b4a55:0xfffaf2,
+    shirt_rainbow:(u,v)=>[0xff8f9c,0xffbd7a,0xffe680,0x9be3a0,0x8cc8f8,0xc3a2f2][Math.floor(m(v,1.2)/.2)%6],
+    shirt_galaxy:(u,v)=>{ const [x,y,q,r]=cell(u,v,.2),k=rnd(q,r),d=Math.hypot(x-(rnd(r,q+7)-.5)*.08,y); if(k>.62&&d<(k>.88?.05:.028))return k>.88?0xfff2b0:0xffffff; return mix(mix(0x3d3a8c,0x8a4fc0,.5+.5*Math.sin(2.6*u+1.8*v+Math.sin(3*v))),0xe27ac0,Math.sin(2.1*v-2.4*u+.7)*.9-.35); },
+    shirt_hearts:(u,v)=>{ const [x,y,q]=cell(u,v,.42); return heart(x,y,.12)?(m(q,2)?0xffffff:0xe94f78):0xffb7ca; },
+    shirt_daisy:(u,v)=>{ const [x,y]=cell(u,v,.46),d=Math.hypot(x,y); return d<.05?0xffc93f:d<.105+.05*Math.cos(5*Math.atan2(y,x)+1.57)?0xffffff:0x7fcdb0; },
+    shirt_argyle:(u,v)=>{ const a=m(u+v*.75,.6)-.3,b=m(u-v*.75,.6)-.3; if(Math.abs(a)<.018||Math.abs(b)<.018)return 0xfff3d6; return (a>0)===(b>0)?(a>0?0x7d6bd0:0xb7a6ee):0xe6dcff; }
+  }; })();
+/* ลงลายในสี่เหลี่ยม 1 ช่อง: D = พิกเซลภาพ · K = หน้ากาก (แดง = เสื้อ) · a = [คอ x,y, องศา, px ต่อหน่วย] · เฉลี่ย 2×2 จุดกันขอบแตก · คูณกับผ้าขาวเดิม เงาและรอยยับจึงยังอยู่ */
+function shirtPaint(D,K,w,x0,y0,cw,ch,a,f,tint){ const t=a[2]*Math.PI/180,cs=Math.cos(t)/a[3],sn=Math.sin(t)/a[3],T=[tint>>16&255,tint>>8&255,tint&255];
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){ const i=((y0+y)*w+x0+x)*4; if(K[i]<=127)continue; let r=0,g=0,b=0;
+    for(let q=0;q<4;q++){ const dx=x+(q&1?.75:.25)-a[0],dy=y+(q&2?.75:.25)-a[1],c=f(dx*cs+dy*sn,dy*cs-dx*sn); r+=c>>16&255; g+=c>>8&255; b+=c&255; }
+    D[i]=D[i]*r*T[0]/260100; D[i+1]=D[i+1]*g*T[1]/260100; D[i+2]=D[i+2]*b*T[2]/260100; } }
 const COS_WEAR_SLOTS=['neck','cheek','glasses','hat'];   /* ลำดับวาด ล่าง → บน */
 const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1}};
 const COS_WEAR_FIT={glasses:[1,14.5,42,0],cheek:[-1,20.5,30,0],neck:[0,0,26,0],hat:{momo:[-1,-13,62,4],mint:[-1,-5,54,4],cocoa:[-1,-6,50,4],taro:[-3,-9,60,4],yuzu:[-1,-5,51,4],sesame:[-2,-9,58,4]}};

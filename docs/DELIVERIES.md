@@ -1,6 +1,17 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.223 — Hats and Glasses
+# Latest delivery: v8.3.224 — Ten Shirt Patterns
+
+Owner request (25 Dec): one shirt that every hero can wear. A pattern is painted onto each hero's own Everyday shirt, so one design fits all six heroes in every pose.
+
+- **New Wardrobe tab, Shirts:** 10 patterns at 150 Thread each: Candy Stripes, Polka Dots, Picnic Check, Strawberry Field, Mochi Cow, Rainbow Bands, Sugar Galaxy, Little Hearts, Daisy Garden, Taro Argyle. Looks only, free dyes, saved with outfits, try on before buying.
+- **How it works (`SHIRT_PAT`, `shirtPaint`, `plainPaint`):** patterns are drawn by code through the existing shirt masks and follow the neck point of each frame. No image files, no app size. Folds and shadows of the cloth stay visible.
+- **Everyday outfit only.** Cocoa's overalls cover the chest, so the pattern shows on the sleeves and shoulders. The support hero in a run keeps the white shirt.
+- **Free shirt colours** still work without a pattern. With a pattern on, the shirt button on the Everyday card opens the Shirts tab.
+- **Wardrobe layout:** the preview box is 34 px shorter when the tabs take two rows, so tall phones show 6 cards per page again.
+- **Tests:** `tests/shirt-83224.test.cjs`.
+
+# Previous delivery: v8.3.223 — Hats and Glasses
 
 Owner request (25 Dec): many more things to wear. This release opens the system; the other 28 items wait for art order 127.
 
@@ -11,19 +22,3 @@ Owner request (25 Dec): many more things to wear. This release opens the system;
 - **Removed:** the two GM switches for the test beret and glasses.
 - **Art order 127:** 28 still images (hats 9, glasses 7, cheeks 6, neck 6).
 - **Tests:** `tests/wear-83223.test.cjs`.
-
-# Previous delivery: v8.3.222 — Living Floors (Chapter 1)
-
-Owner request (25 Dec): the square rooms felt bland. Chapter 1 Story floors now do something and there are places worth walking to. Chapters 2 and 3 follow in later rounds.
-
-- **Floor gimmicks, 4 spots per stage (`FLOOR_KIND`, `FLOOR`, `floorTick`):**
-  - C1-1 acid pools: hurt monsters only.
-  - C1-2 rushing drains: a channel flashes for 1 s, then a surge sweeps monsters and the hero along.
-  - C1-3 lava vents: erupt every 4.6-6.2 s after a 1 s ring.
-  - C1-4 ice patches: normal monsters freeze for 1.6 s; the hero is slowed.
-  - C1-5 sugar comets: one lands every 8-11 s; standing in the ring gives a Sugar Rush.
-- **Damage:** normal monsters 30% of max HP, Elites and minibosses 2%, bosses none, hero 4% (C1-2 and C1-3 only). A monster on acid or ice is hit at most once every 3 s.
-- **Points of interest (`POI`, `poiTick`):** 3 jar piles per run (EXP, heart, field item), 1 sugar shrine (stand 2 s: +30% damage and faster attacks for 20 s) and, from C1-2, 1 nest where an Elite and 8 monsters guard one gear box. The blue arrow points to the nearest one within 1000 px when no side mission needs it.
-- **Quiet times:** gimmicks pause during side missions; everything is removed when the boss arrives.
-- **Art:** reuses the Delve biome art and one shrine icon, loaded only with Chapter 1 stages. No new files.
-- **Test:** `tests/floor-poi-83222.test.cjs`.

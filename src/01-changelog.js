@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.224',date:'2026-12-25',title:'Ten Shirt Patterns',items:['10 new shirt patterns for the Everyday outfit: stripes, dots, strawberries, cow, galaxy and more','One pattern fits every hero, and you can try it on before buying','Wardrobe shows more items per page']},
   {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},
   {v:'8.3.222',date:'2026-12-25',title:'Living Floors',items:['Chapter 1 floors come alive: acid, rushing drains, lava vents, ice and sugar comets','New places to visit: jam jar piles, a sugar shrine and a guarded nest with a gear box']},
   {v:'8.3.221',date:'2026-12-25',title:'The Swarm Bites Back',items:['Chapter 2–3: monsters grow tougher every wave','New Hunger Meter: stay healthy and the swarm gets fiercer, but you earn more Sugar','Elites, Rare Elites and Hunt targets are tougher and hit harder']},
