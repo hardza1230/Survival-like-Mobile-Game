@@ -1,6 +1,15 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.233 — Snug Scarves
+# Latest delivery: v8.3.234 — Welcome Gift
+
+Owner request (25 Dec): add a Welcome Gift, a THB 19 First Purchase and more ways to earn 🧶 Thread. Numbers chosen by the owner.
+
+- **Welcome Gift (free, once):** pops in the Lobby after clearing C1-1, before Daily Login: Kitty Ears + 50 Thread + 300 Sugar. Existing players get it too. The hat goes on at once if no hat is worn. Already own it: its price (200 Thread) is given instead.
+- **First Pack THB 19 (once per person, hidden with `IAP_ENABLED=false`):** 80 Lollipops + Sugar Crown. No Gear, Sugar or Thread. Already own the crown: the next hat you do not have. Granting twice pays nothing.
+- **Thread sources:** first win of the day +30 (Story or Delve, shown with the streak) · Story clear +2 / +4 / +10 on Easy / Medium / Hard (Hard unchanged) · full Daily week +100 on top of the Gold Chest · Cookie Shop 5 → 15 per item (still 3 a week for 15 cookies each).
+- **Tests:** `tests/welcome-thread-83234.test.cjs`; `tests/owner-batch-83160.test.cjs` follows the new clear reward.
+
+# Previous delivery: v8.3.233 — Snug Scarves
 
 Owner report (25 Dec, phone screenshot): the Knit Scarf floats on Sesame. The cause was shared by all 6 neck items on all 6 heroes.
 
@@ -9,12 +18,3 @@ Owner report (25 Dec, phone screenshot): the Knit Scarf floats on Sesame. The ca
 - **No new files.** If the canvas cannot be made, the old placement stays as the fallback.
 - **In a stage:** unchanged (the item is about 10 px there).
 - **Tests:** `tests/wear-83223.test.cjs` checks chin, collar and size for every hero and neck item.
-
-# Previous delivery: v8.3.232 — Ruby in the Mirror
-
-Owner request (25 Dec): make Ruby's Mirror World voice with ElevenLabs (order `docs/audio_orders/A43_RUBY_MIRROR_WORLD.md`).
-
-- **2 lines:** "Step into the mirror! Your reflection will help you." when the mission starts and "Step into the mirror!" as the short reminder.
-- **Same Ruby voice and settings as A42** (`eleven_v4`). 3 takes of the long line and 6 of the short one, kept in `assets/incoming/audio_a43/originals/`; every take was checked by speech-to-text.
-- **Packed** at 32 kbps mono over the two old charging lines, so the app does not grow. Another take: `python3 scripts/pack-audio-a43.py key=take`.
-- **Tests:** `tests/ruby-a09-voice.test.cjs` covers every mission line again, Mirror World included.

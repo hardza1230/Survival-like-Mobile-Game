@@ -13,7 +13,7 @@ day='2026-10-07';r=L.claim();assert.equal(r.chest,'silver');
 day='2026-10-08';L.claim();day='2026-10-09';ctx.Save.data.unlockedStage=10;r=L.claim();assert.equal(r.i,5);assert.equal(sugar,150+1200,'big sugar scales by chapter');
 day='2026-10-10';r=L.claim();assert.equal(r.chest,'gold');for(let k=8;k<=30;k++){day='2026-11-'+String(k).padStart(2,'0');r=L.claim();assert.equal(r.i,k-1);}assert.equal(r.chest,'gold','day 30 gold chest');day='2026-12-01';r=L.claim();assert.equal(r.i,0,'loops after day 30');
 // game hooks
-assert(src.includes("this.time?.delayedCall(700,()=>this.loginPopup?.());"));
+assert(src.includes("this.time?.delayedCall(700,()=>{ if(this.welcomePopup?.())return;")&&src.includes("else this.loginPopup?.(); });"));
 assert(src.includes("isFree==='login'?'hub'"));
 assert(!src.includes("'🎁 Login Reward'"),'Daily page keeps quests only');
 assert(/if\(target==='daily'\)return \(typeof LoginCal!=='undefined'&&LoginCal\.ready\(\)\)/.test(src));

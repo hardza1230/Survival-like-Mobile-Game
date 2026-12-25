@@ -138,6 +138,16 @@ const MOCHI_PASS={id:'mochi_pass',price:'THB 129',instant:300,daily:60,days:30};
 const AD_SKIP={id:'ad_skip',price:'THB 149'},GSET_FREE=2,GSET_MAX=5,GSET_PRICE=60,GSET_OPEN=5;
 // v8.3.202 เจ้าของ 24 ธ.ค.: ความเร็ว ×2 ถาวร 120 🍭 · กระเป๋า +50 ช่อง 60 🍭 ซื้อได้ 2 ครั้ง (100 → 200) · ชุดที่บันทึก ฟรี 1 ช่อง เพิ่มช่องละ 40 🍭
 const SPEED2_PRICE=120,BAG_BASE=100,BAG_STEP=50,BAG_MAX=200,BAG_PRICE=60,OSET_FREE=1,OSET_MAX=5,OSET_PRICE=40;
+/* v8.3.234 เจ้าของ 25 ธ.ค.: Welcome Gift ฟรีครั้งเดียวหลังผ่าน C1-1 · First Pack THB 19 ซื้อได้ครั้งเดียวต่อคน (ซ่อนตาม IAP_ENABLED · ไม่มีพลัง ไม่มี Thread)
+   มีของชิ้นนั้นอยู่แล้ว: Welcome Gift คืน 🧶 เท่าราคา · First Pack ให้หมวกใบถัดไปที่ยังไม่มี */
+const WELCOME_GIFT={item:'hat_cat_ears',thread:50,sugar:300},FIRST_PACK={id:'first_pack',price:'THB 19',lolli:80,item:'hat_sugar_crown'};
+const DAY_WIN_THREAD=30,DQ_WEEK_THREAD=100;   /* 🧶 ชนะด่านแรกของวัน (Story/Delve) · Daily ครบ 7 ช่อง */
+function giftItem(id){ const c=Cos.item(id); Cos.data().own[id]=1; if(c&&!Cos.equipped(c.slot))Cos.data().eq[c.slot]=id; return c; }
+const Welcome={
+  ready(){ const d=typeof Save!=='undefined'&&Save.data; return !!(d&&d.tutorialDone&&!d.welcomeGift&&(d.stageMastery||{})[0]); },
+  claim(){ if(!this.ready())return null; const d=Save.data,W=WELCOME_GIFT,c=Cos.item(W.item),have=Cos.owns(W.item),thread=W.thread+(have?c.price:0),dq=typeof DailyQ!=='undefined'?DailyQ:{}; d.welcomeGift=1; if(!have)giftItem(W.item);
+    dq._mute=true; try{ Save.addSugar(W.sugar); Save.addThreads(thread); }finally{ dq._mute=false; } Save.save(); return {item:have?null:c,sugar:W.sugar,thread}; }
+};
 function adSkipOn(){ return !!(typeof Save!=='undefined'&&Save.data&&Save.data.adSkip); }
 const Iap={
   available(){ return !!(typeof window!=='undefined'&&window.MochiBilling&&window.MochiBilling.ready); },
@@ -149,7 +159,10 @@ const Iap={
   grant(id,now){ const d=Save.data; if(!d)return 0; now=now||Date.now();
     if(id===MOCHI_PASS.id){ const ps=d.mochiPass||{}; ps.until=Math.max(ps.until||0,now)+MOCHI_PASS.days*864e5; ps.left=(ps.left>0?ps.left:0)+MOCHI_PASS.days; d.mochiPass=ps;   /* v8.1.67 รับได้ไม่เกิน 30 ครั้งต่อ Pass */ Save.addLollipops(MOCHI_PASS.instant); return MOCHI_PASS.instant; }
     if(id===AD_SKIP.id){ d.adSkip=1; Save.save(); return 1; }   /* ซื้อครั้งเดียว · กู้คืนการซื้อ = เรียก grant ซ้ำได้ */
+    if(id===FIRST_PACK.id){ if(d.firstPack)return 0; const it=this.firstItem(); d.firstPack=1; if(it)giftItem(it.id); Save.addLollipops(FIRST_PACK.lolli); return FIRST_PACK.lolli; }
     const p=this.pack(id); if(!p)return 0; const first=this.firstBonus(id),n=(first?p.lolli*2:p.lolli)+p.bonus; d.iapFirst=Object.assign({},d.iapFirst,{[id]:1}); Save.addLollipops(n); return n; },
+  firstItem(){ const c=Cos.item(FIRST_PACK.item); return Cos.owns(c.id)?Cos.shop(c.slot).find(q=>!Cos.owns(q.id))||null:c; },
+  firstOffer(){ return !!(typeof Save!=='undefined'&&Save.data&&!Save.data.firstPack&&this.firstItem()); },   /* มีหมวกครบทุกใบ = ไม่เสนอ */
   claimPass(now){ if(!this.passClaimable(now))return 0; Save.data.mochiPass.day=localDayKey(); if(Save.data.mochiPass.left!=null)Save.data.mochiPass.left--; Save.addLollipops(MOCHI_PASS.daily); return MOCHI_PASS.daily; },
   buy(id,done){ if(!this.available()){ done&&done(false,'unavailable'); return; } try{ window.MochiBilling.buy(id,ok=>{ const n=ok?this.grant(id):0; done&&done(!!ok,n); }); }catch(e){ done&&done(false,'error'); } }
 };

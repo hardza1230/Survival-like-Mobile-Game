@@ -6675,3 +6675,12 @@ Owner request (25 Dec): "Light the Mirror" was bland. The owner picked the "worl
 - **Art:** existing mirror, shade and hero sheets. New: 3 neutral flame sheets (0.16 MB) recoloured from the Titan rage auras by `scripts/pack-mirror-shadow.py`; they load with the mission.
 - **Numbers I chose:** everything in the three Shadow lines, the 95 px radius and the glass limits. All are in `MW` / `MW_SHADOW` / `MW_KIT` / `MW_CAST` / `MW_LOOK` (src/00).
 - **Tests:** `tests/mirror-world-83231.test.cjs`; old mirror checks removed or updated in five tests.
+
+# Delivery: v8.3.232 — Ruby in the Mirror
+
+Owner request (25 Dec): make Ruby's Mirror World voice with ElevenLabs (order `docs/audio_orders/A43_RUBY_MIRROR_WORLD.md`).
+
+- **2 lines:** "Step into the mirror! Your reflection will help you." when the mission starts and "Step into the mirror!" as the short reminder.
+- **Same Ruby voice and settings as A42** (`eleven_v4`). 3 takes of the long line and 6 of the short one, kept in `assets/incoming/audio_a43/originals/`; every take was checked by speech-to-text.
+- **Packed** at 32 kbps mono over the two old charging lines, so the app does not grow. Another take: `python3 scripts/pack-audio-a43.py key=take`.
+- **Tests:** `tests/ruby-a09-voice.test.cjs` covers every mission line again, Mirror World included.

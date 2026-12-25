@@ -5,7 +5,7 @@ const s=fs.readFileSync('game.js','utf8');
 const has=(t,m)=>assert(s.includes(t),m||t);
 // config
 has('HM_LORD_LIGHT=50,HM_LORD_FULL=80,HM_ELITE_LIGHT=25,HM_ELITE_FULL=40,','Mouth milestones');
-has('const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;','boss bomb + legend rules');
+has('const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:2},{piles:20,gear:2,field:1,thread:4},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;','boss bomb + legend rules');
 has('HORDE_N=200,','horde 200'); has('HORDE_BATCH=50,','horde batch 50');
 has('XP_CARD_MUL=1.9','fewer level-up cards'); has('const SES_RUNE_CD_MUL=1.4;','Sesame +40% cooldown');
 has('COCOA_DASH_IFRAME_GAP=1','Cocoa i-frame gap'); has('HC_SOFT_EDGE=true','crack soft edge'); has('FP_HUD_TAG=true','Frozen Pantry tag');

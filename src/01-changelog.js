@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.234',date:'2026-12-25',title:'Welcome Gift',items:['New: a free Welcome Gift after your first stage — Kitty Ears, 50 Thread and 300 Sugar','More Thread: +30 for the first win of the day, +2 / +4 / +10 per Story clear, +100 for a full Daily week','Cookie Shop: Thread is now 15 per item']},
   {v:'8.3.233',date:'2026-12-25',title:'Snug Scarves',items:['Fixed: scarves, bells, headphones and other neck items no longer float in front of the chin']},
   {v:'8.3.232',date:'2026-12-25',title:'Ruby in the Mirror',items:['Ruby now speaks in Mirror World']},
   {v:'8.3.231',date:'2026-12-25',title:'Mirror World',items:['Light the Mirror is now Mirror World: step into the mirror and fight in a world of glass','Your reflection fights beside you, and foes shatter into their neighbours','Beware your own Shadow: it fights with your hero’s skills, and its strength and loot differ every time']},

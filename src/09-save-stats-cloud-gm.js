@@ -792,7 +792,8 @@ const Streak={
   tick(){ const s=this.data(),t=localDayKey(); if(s.last===t)return null; let froze=false;
     if(s.last===localDayKey(-1))s.n++; else if(s.last===localDayKey(-2)&&s.frz>0&&s.n>0){ s.frz--; s.n++; froze=true; } else s.n=1;
     s.last=t; s.best=Math.max(s.best||0,s.n); let ms=null; for(const m of STREAK_MILESTONES)if(s.n>=m.n&&!s.paid[m.n]){ s.paid[m.n]=1; ms=m; Save.addSugar(m.sugar); Save.data.threads=(Save.threads?.()||0)+m.thr; }
-    Save.save(); return {n:s.n,froze,ms}; }
+    const thr=typeof DAY_WIN_THREAD!=='undefined'?DAY_WIN_THREAD:0; Save.data.threads=(Save.threads?.()||Save.data.threads||0)+thr;   /* v8.3.234 🧶 ชนะด่านแรกของวัน */
+    Save.save(); return {n:s.n,froze,ms,thr}; }
 };
 
 /* v8.3.85 เจ้าของ: แจ้งเตือนบนมือถือ (Capacitor LocalNotifications · ไม่ต้องมีเซิร์ฟเวอร์) · Ruby พูดกวน ๆ ยิ่งหายนานยิ่งดราม่า
@@ -842,7 +843,7 @@ const EVENT_THIEF_AT=40, EVENT_THIEF_LIFE=20, EVENT_THIEF_COOKIE=5;   // วิ�
 const EVENT_BOTW_DIFF=2, EVENT_BOTW_TIERS=[[90,30],[150,20],[1e9,10]];   // [เวลาไม่เกิน(วิ), คุกกี้]
 const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสัปดาห์ · ไม่ขายพลังด้วยเงินจริง (คุกกี้ได้จากการเล่นเท่านั้น)
   {id:'sugar',art:'prize_sugar_bag',emoji:'🍬',name:'500 Sugar',cost:10,max:5},
-  {id:'thread',art:'prize_thread',emoji:'🧶',name:'5 Weave Thread',cost:15,max:3},
+  {id:'thread',art:'prize_thread',emoji:'🧶',name:'15 Weave Thread',cost:15,max:3},
   {id:'epic',art:'chest_silver',emoji:'🟣',name:'Epic gear',cost:40,max:2},
   {id:'legend',art:'chest_gold',emoji:'🟠',name:'Legend gear',cost:120,max:1},
   {id:'title',art:'ic_side_awards',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
@@ -868,7 +869,7 @@ const Events={
   buy(id,scene){ const it=EVENT_SHOP.find(q=>q.id===id),e=this.data(),d=Save.data; if(!it)return null; const n=e.buy[id]|0;
     if(it.once&&(d.titles||[]).includes('Cookie Collector'))return null; if(n>=it.max||this.cookies()<it.cost)return null;
     d.eventCookies=this.cookies()-it.cost; e.buy[id]=n+1;
-    if(id==='sugar')Save.addSugar(500); else if(id==='thread')Save.addThreads(5); else if(id==='epic'||id==='legend'){ try{ scene?.grantGear?.(id); }catch(x){} }
+    if(id==='sugar')Save.addSugar(500); else if(id==='thread')Save.addThreads(15); else if(id==='epic'||id==='legend'){ try{ scene?.grantGear?.(id); }catch(x){} }
     else if(id==='title'){ d.titles=d.titles||[]; d.titles.push('Cookie Collector'); }
     Save.save(); return it; },
   luckyMul(r){ const id=this.id(); return id==='lucky'&&(r==='epic'||r==='legend'||r==='mythic')?EVENT_LUCKY_MUL:1; },

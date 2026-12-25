@@ -34,7 +34,7 @@ const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_ST
 /* v8.3.227 เจ้าของ: Dash Boxer รัวไป → พุ่งถึงแล้วชาร์จ 0.15 วิก่อนทุบ · ดาเมจทุบ +20% · Phantom Rush ห่างกันคงที่ 0.30 วิ + ชาร์จ 0.08 */
 const COCOA_LEAP={glide:.2,charge:.15,slam:1.2,rushGap:.3,rushGlide:.14,rushCharge:.08};
 const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
-const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:0},{piles:20,gear:2,field:1,thread:0},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
+const BOSS_BOMB=[null,{piles:12,gear:1,field:0,thread:2},{piles:20,gear:2,field:1,thread:4},{piles:30,gear:3,field:2,thread:10,up:1}],STORY_HARD_LEGEND=.01,STORY_LEGEND_CAP=1;   /* v8.3.160 เจ้าของ: loot bomb บอสตามระดับ ง่าย/กลาง/ยาก · Story คิดเกรดของแบบเดิม (ไม่ใช้ค่าความยาก 2–3) + ยาก Legend +1% · Legend ไม่เกิน 1 ชิ้นต่อด่าน */
 const BOSS_WALL_W=70,BOSS_WALL_H=44,BOSS_WALL_DELAY={wax:.4,prison:.9};   // v8.3.164 เจ้าของ: กรงบอสต้องขังจริง (ผนังตันกว้าง/สูง px · วินาทีก่อนผนังแข็ง · Honey Prison หนีทันถ้าออกก่อน 0.9 วิ)
 const SIDE_C1_IN_C2=true;   // v8.3.164 เจ้าของ: กองภารกิจรอง C2–C3 รวมภารกิจ C1 (Herald · Mouth · Pot · Pantry) ฉบับเต็ม น้ำหนักปกติ
 const SFX_CRIT_GAP=.2,SFX_RECIPE_GAP_MS=600;   // v8.3.164 เจ้าของ: เสียงติ้งตอนตีถี่เกิน (สูตร Grandma ยิงได้ 8 ครั้ง/วิ เดิมเว้น 140ms · คริเดิมเว้น .09 วิ)
@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.233';
+const GAME_VERSION = '8.3.234';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -458,6 +458,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.234',date:'2026-12-25',title:'Welcome Gift',items:['New: a free Welcome Gift after your first stage — Kitty Ears, 50 Thread and 300 Sugar','More Thread: +30 for the first win of the day, +2 / +4 / +10 per Story clear, +100 for a full Daily week','Cookie Shop: Thread is now 15 per item']},
   {v:'8.3.233',date:'2026-12-25',title:'Snug Scarves',items:['Fixed: scarves, bells, headphones and other neck items no longer float in front of the chin']},
   {v:'8.3.232',date:'2026-12-25',title:'Ruby in the Mirror',items:['Ruby now speaks in Mirror World']},
   {v:'8.3.231',date:'2026-12-25',title:'Mirror World',items:['Light the Mirror is now Mirror World: step into the mirror and fight in a world of glass','Your reflection fights beside you, and foes shatter into their neighbours','Beware your own Shadow: it fights with your hero’s skills, and its strength and loot differ every time']},
@@ -8444,6 +8445,16 @@ const MOCHI_PASS={id:'mochi_pass',price:'THB 129',instant:300,daily:60,days:30};
 const AD_SKIP={id:'ad_skip',price:'THB 149'},GSET_FREE=2,GSET_MAX=5,GSET_PRICE=60,GSET_OPEN=5;
 // v8.3.202 เจ้าของ 24 ธ.ค.: ความเร็ว ×2 ถาวร 120 🍭 · กระเป๋า +50 ช่อง 60 🍭 ซื้อได้ 2 ครั้ง (100 → 200) · ชุดที่บันทึก ฟรี 1 ช่อง เพิ่มช่องละ 40 🍭
 const SPEED2_PRICE=120,BAG_BASE=100,BAG_STEP=50,BAG_MAX=200,BAG_PRICE=60,OSET_FREE=1,OSET_MAX=5,OSET_PRICE=40;
+/* v8.3.234 เจ้าของ 25 ธ.ค.: Welcome Gift ฟรีครั้งเดียวหลังผ่าน C1-1 · First Pack THB 19 ซื้อได้ครั้งเดียวต่อคน (ซ่อนตาม IAP_ENABLED · ไม่มีพลัง ไม่มี Thread)
+   มีของชิ้นนั้นอยู่แล้ว: Welcome Gift คืน 🧶 เท่าราคา · First Pack ให้หมวกใบถัดไปที่ยังไม่มี */
+const WELCOME_GIFT={item:'hat_cat_ears',thread:50,sugar:300},FIRST_PACK={id:'first_pack',price:'THB 19',lolli:80,item:'hat_sugar_crown'};
+const DAY_WIN_THREAD=30,DQ_WEEK_THREAD=100;   /* 🧶 ชนะด่านแรกของวัน (Story/Delve) · Daily ครบ 7 ช่อง */
+function giftItem(id){ const c=Cos.item(id); Cos.data().own[id]=1; if(c&&!Cos.equipped(c.slot))Cos.data().eq[c.slot]=id; return c; }
+const Welcome={
+  ready(){ const d=typeof Save!=='undefined'&&Save.data; return !!(d&&d.tutorialDone&&!d.welcomeGift&&(d.stageMastery||{})[0]); },
+  claim(){ if(!this.ready())return null; const d=Save.data,W=WELCOME_GIFT,c=Cos.item(W.item),have=Cos.owns(W.item),thread=W.thread+(have?c.price:0),dq=typeof DailyQ!=='undefined'?DailyQ:{}; d.welcomeGift=1; if(!have)giftItem(W.item);
+    dq._mute=true; try{ Save.addSugar(W.sugar); Save.addThreads(thread); }finally{ dq._mute=false; } Save.save(); return {item:have?null:c,sugar:W.sugar,thread}; }
+};
 function adSkipOn(){ return !!(typeof Save!=='undefined'&&Save.data&&Save.data.adSkip); }
 const Iap={
   available(){ return !!(typeof window!=='undefined'&&window.MochiBilling&&window.MochiBilling.ready); },
@@ -8455,7 +8466,10 @@ const Iap={
   grant(id,now){ const d=Save.data; if(!d)return 0; now=now||Date.now();
     if(id===MOCHI_PASS.id){ const ps=d.mochiPass||{}; ps.until=Math.max(ps.until||0,now)+MOCHI_PASS.days*864e5; ps.left=(ps.left>0?ps.left:0)+MOCHI_PASS.days; d.mochiPass=ps;   /* v8.1.67 รับได้ไม่เกิน 30 ครั้งต่อ Pass */ Save.addLollipops(MOCHI_PASS.instant); return MOCHI_PASS.instant; }
     if(id===AD_SKIP.id){ d.adSkip=1; Save.save(); return 1; }   /* ซื้อครั้งเดียว · กู้คืนการซื้อ = เรียก grant ซ้ำได้ */
+    if(id===FIRST_PACK.id){ if(d.firstPack)return 0; const it=this.firstItem(); d.firstPack=1; if(it)giftItem(it.id); Save.addLollipops(FIRST_PACK.lolli); return FIRST_PACK.lolli; }
     const p=this.pack(id); if(!p)return 0; const first=this.firstBonus(id),n=(first?p.lolli*2:p.lolli)+p.bonus; d.iapFirst=Object.assign({},d.iapFirst,{[id]:1}); Save.addLollipops(n); return n; },
+  firstItem(){ const c=Cos.item(FIRST_PACK.item); return Cos.owns(c.id)?Cos.shop(c.slot).find(q=>!Cos.owns(q.id))||null:c; },
+  firstOffer(){ return !!(typeof Save!=='undefined'&&Save.data&&!Save.data.firstPack&&this.firstItem()); },   /* มีหมวกครบทุกใบ = ไม่เสนอ */
   claimPass(now){ if(!this.passClaimable(now))return 0; Save.data.mochiPass.day=localDayKey(); if(Save.data.mochiPass.left!=null)Save.data.mochiPass.left--; Save.addLollipops(MOCHI_PASS.daily); return MOCHI_PASS.daily; },
   buy(id,done){ if(!this.available()){ done&&done(false,'unavailable'); return; } try{ window.MochiBilling.buy(id,ok=>{ const n=ok?this.grant(id):0; done&&done(!!ok,n); }); }catch(e){ done&&done(false,'error'); } }
 };
@@ -10584,7 +10598,8 @@ const Streak={
   tick(){ const s=this.data(),t=localDayKey(); if(s.last===t)return null; let froze=false;
     if(s.last===localDayKey(-1))s.n++; else if(s.last===localDayKey(-2)&&s.frz>0&&s.n>0){ s.frz--; s.n++; froze=true; } else s.n=1;
     s.last=t; s.best=Math.max(s.best||0,s.n); let ms=null; for(const m of STREAK_MILESTONES)if(s.n>=m.n&&!s.paid[m.n]){ s.paid[m.n]=1; ms=m; Save.addSugar(m.sugar); Save.data.threads=(Save.threads?.()||0)+m.thr; }
-    Save.save(); return {n:s.n,froze,ms}; }
+    const thr=typeof DAY_WIN_THREAD!=='undefined'?DAY_WIN_THREAD:0; Save.data.threads=(Save.threads?.()||Save.data.threads||0)+thr;   /* v8.3.234 🧶 ชนะด่านแรกของวัน */
+    Save.save(); return {n:s.n,froze,ms,thr}; }
 };
 
 /* v8.3.85 เจ้าของ: แจ้งเตือนบนมือถือ (Capacitor LocalNotifications · ไม่ต้องมีเซิร์ฟเวอร์) · Ruby พูดกวน ๆ ยิ่งหายนานยิ่งดราม่า
@@ -10634,7 +10649,7 @@ const EVENT_THIEF_AT=40, EVENT_THIEF_LIFE=20, EVENT_THIEF_COOKIE=5;   // วิ�
 const EVENT_BOTW_DIFF=2, EVENT_BOTW_TIERS=[[90,30],[150,20],[1e9,10]];   // [เวลาไม่เกิน(วิ), คุกกี้]
 const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสัปดาห์ · ไม่ขายพลังด้วยเงินจริง (คุกกี้ได้จากการเล่นเท่านั้น)
   {id:'sugar',art:'prize_sugar_bag',emoji:'🍬',name:'500 Sugar',cost:10,max:5},
-  {id:'thread',art:'prize_thread',emoji:'🧶',name:'5 Weave Thread',cost:15,max:3},
+  {id:'thread',art:'prize_thread',emoji:'🧶',name:'15 Weave Thread',cost:15,max:3},
   {id:'epic',art:'chest_silver',emoji:'🟣',name:'Epic gear',cost:40,max:2},
   {id:'legend',art:'chest_gold',emoji:'🟠',name:'Legend gear',cost:120,max:1},
   {id:'title',art:'ic_side_awards',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
@@ -10660,7 +10675,7 @@ const Events={
   buy(id,scene){ const it=EVENT_SHOP.find(q=>q.id===id),e=this.data(),d=Save.data; if(!it)return null; const n=e.buy[id]|0;
     if(it.once&&(d.titles||[]).includes('Cookie Collector'))return null; if(n>=it.max||this.cookies()<it.cost)return null;
     d.eventCookies=this.cookies()-it.cost; e.buy[id]=n+1;
-    if(id==='sugar')Save.addSugar(500); else if(id==='thread')Save.addThreads(5); else if(id==='epic'||id==='legend'){ try{ scene?.grantGear?.(id); }catch(x){} }
+    if(id==='sugar')Save.addSugar(500); else if(id==='thread')Save.addThreads(15); else if(id==='epic'||id==='legend'){ try{ scene?.grantGear?.(id); }catch(x){} }
     else if(id==='title'){ d.titles=d.titles||[]; d.titles.push('Cookie Collector'); }
     Save.save(); return it; },
   luckyMul(r){ const id=this.id(); return id==='lucky'&&(r==='epic'||r==='legend'||r==='mythic')?EVENT_LUCKY_MUL:1; },
@@ -15196,8 +15211,8 @@ class Game extends Phaser.Scene {
     { const wy=y2+104,ss=Math.min(22,(w-150)/DQ_WEEK-4); T(28,wy,'📆 Week',11,'#ffe08a','bold',0,.5);
       for(let k=0;k<DQ_WEEK;k++){ const cx=84+k*(ss+4)+ss/2,on=k<wk.days.length,gg=this.add.graphics(); gg.fillStyle(on?0xffcf5a:0x1d1724,1).fillRoundedRect(cx-ss/2,wy-ss/2,ss,ss,5); gg.lineStyle(1.5,on?0xffe08a:0x4a4059,1).strokeRoundedRect(cx-ss/2,wy-ss/2,ss,ss,5); this.menu.add(gg); const pip=this.menuArtIcon?.('dq_week_pip',on?1:0,cx,wy,ss,ss);if(pip)gg.clear();else if(on)T(cx,wy,'✓',11,'#2a1a08','bold'); }
       const gx=w-44,ready=DailyQ.weekReady(),gk='chest_gold',gi=this.textures.exists(gk)?this.add.image(gx,wy,gk).setDisplaySize(32,32):this.add.text(gx,wy,'🧰',{fontSize:'22px'}).setOrigin(.5); gi.setAlpha(wk.got?.4:ready?1:.55); this.menu.add(gi);
-      T(gx,wy+19,wk.got?'✓':DQ_WEEK_NEED+'/'+N+' a day',8,'#cfc1d4','normal');
-      if(ready){ this.drawBadgeDot(this.menu,gx+14,wy-14); this._zone(gx-22,wy-20,44,40,()=>{ if(!DailyQ.weekReady())return; DailyQ.week().got=1; Save.save(); this.openChest(CHESTS.find(c=>c.id==='gold')||CHESTS[CHESTS.length-1],'weekly'); }); } }
+      T(gx-20,wy+17,wk.got?'✓':DQ_WEEK_NEED+'/'+N+' a day · 7 days: Gold Chest + 🧶'+DQ_WEEK_THREAD,8,'#cfc1d4','normal',1);
+      if(ready){ this.drawBadgeDot(this.menu,gx+14,wy-14); this._zone(gx-22,wy-20,44,40,()=>{ if(!DailyQ.weekReady())return; DailyQ.week().got=1; Save.addThreads(DQ_WEEK_THREAD); Save.save(); this.menuToast?.('🧶 +'+DQ_WEEK_THREAD+' Thread · 7 full days!','#ffd6e8'); this.openChest(CHESTS.find(c=>c.id==='gold')||CHESTS[CHESTS.length-1],'weekly'); }); } }
     // 3) ภารกิจ 10 ข้อ · แถบสีซ้าย = ระดับ · 🔄 เปลี่ยนได้ฟรีวันละ 1
     const y3=y2+h2+8,rows=q.quests,gap=4,rh=Math.max(30,Math.min(46,(h-y3-26)/rows.length-gap)),fs=rh<36?11:12;
     rows.forEach((it,i)=>{ const def=dqDef(it.id),done=DailyQ.done(it),y=y3+i*(rh+gap),bd=DQ_BAND[def.b]||DQ_BAND[0],g=this.add.graphics();g.fillStyle(done?0x1f3328:0x221a2b,0.97);g.fillRoundedRect(14,y,w-28,rh,10);g.lineStyle(1.5,done?0x7fe3a8:0x4a4059,1);g.strokeRoundedRect(14,y,w-28,rh,10);g.fillStyle(bd.col,1);g.fillRoundedRect(14,y,5,rh,3);this.menu.add(g);
@@ -15686,7 +15701,7 @@ class Game extends Phaser.Scene {
   }
   // toast ที่เห็นได้ในหน้าเมนู (showBanner ผูกกล้องโลก ไม่โชว์ตอนอยู่เมนู)
   /* v8.3.85 🔥 Daily Streak + Ruby แจ้งเตือน (แนว Duolingo) */
-  streakClearCue(){ this.eventClearCue?.(1); if(typeof Streak==='undefined')return; const r=Streak.tick(); if(!r)return; this.time?.delayedCall?.(1600,()=>{ this.showBanner?.('🔥 '+r.n+'-day streak!',r.ms?'Milestone! +'+r.ms.sugar+' Sugar · +'+r.ms.thr+' Thread':(r.froze?'🧊 A Streak Freeze saved your streak':'Come back tomorrow to keep it going'),2200); }); }
+  streakClearCue(){ this.eventClearCue?.(1); if(typeof Streak==='undefined')return; const r=Streak.tick(); if(!r)return; this.time?.delayedCall?.(1600,()=>{ this.showBanner?.('🔥 '+r.n+'-day streak!',(r.thr?'🧶 +'+r.thr+' Thread for today’s first win · ':'')+(r.ms?'Milestone! +'+r.ms.sugar+' Sugar · +'+r.ms.thr+' Thread':(r.froze?'🧊 Streak saved by a Freeze':'See you tomorrow!')),2400); }); }
   lobbyStreakChip(x,y){ if(typeof Streak==='undefined'||!Save.data.tutorialDone)return; const n=Streak.current(),done=Streak.doneToday(),s=Streak.data(),w0=74,h0=22,g=this.add.graphics();
     g.fillStyle(done?0x5a2a14:0x2a2030,.92).fillRoundedRect(x,y,w0,h0,11).lineStyle(1.5,done?0xffa040:0x8d7a99,1).strokeRoundedRect(x,y,w0,h0,11); this.menu.add(g);
     this.hubText(x+w0/2,y+h0/2,'🔥 '+n+(s.frz>0?' 🧊':''),12,done?'#ffd08a':'#c9bcd6',.5); 
@@ -16176,6 +16191,21 @@ class Game extends Phaser.Scene {
       T(W/2,by-14,'Tap to continue',10,'#a89cb6'); const t1=Date.now();
       this._zone(0,0,W,H,()=>{ if(Date.now()-t1<500)return; c.destroy(); this._loginC=null; this.buildMenuScreen(); }); const z=this.tapZones[this.tapZones.length-1]; z.noBounce=true; z.tag='login_close'; });
     const z=this.tapZones[this.tapZones.length-1]; z.noBounce=true; z.tag='login_claim'; }
+  /* v8.3.234 เจ้าของ: Welcome Gift ฟรีครั้งเดียวหลังผ่าน C1-1 · รอบทสอน/ป๊อปอัปอื่นจบก่อน แล้วค่อยต่อ Daily Login · คืน true = ของขวัญกำลังรอหรือเปิดอยู่ */
+  welcomePopup(){ const d=Save.data; if(typeof Welcome==='undefined'||!Welcome.ready()||this.state!=='menu'||this.menuScreen!=='hub')return false; if(this._welcomeC?.active)return true;
+    if(this._loginC?.active||this._chestOpen||this._gachaBusy||this._rubyTalk||this._apkOv?.active||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour||this._stage1Coach||(d.gearTut>=0&&d.gearTut<=1)||this._bookCover){ if(!this._welcomeWait){ this._welcomeWait=true; this.time?.delayedCall(1500,()=>{ this._welcomeWait=false; if(!this.welcomePopup())this.loginPopup?.(); }); } return true; }
+    const ck='cos_'+WELCOME_GIFT.item; if(this.ensureGroup&&!this._welcomeTried&&(!this.tuHas?.('l30_panel')||!this.realTex?.(ck))){ this._welcomeTried=true; this.ensureGroup(k=>k===ck||/^(login_|day_reward|l30_)/.test(k),()=>{ if(!this.welcomePopup())this.loginPopup?.(); },{all:true,quiet:true}); return true; }
+    const W=this.W,H=this.H,c=this.add.container(0,0),pw=Math.min(W-32,360),ph=372,px=(W-pw)/2,py=Math.max(40,(H-ph)/2),g=this.add.graphics(),have=Cos.owns(WELCOME_GIFT.item),it=Cos.item(WELCOME_GIFT.item); c._menuBackdrop=true; this.menu.add(c); this._welcomeC=c; Sfx.menuCue?.('login_open',.32);
+    c.add(this.add.rectangle(0,0,W,H,0x07040c,.82).setOrigin(0)); g.fillStyle(0x241a30,1).fillRoundedRect(px,py,pw,ph,18).lineStyle(2.5,0xffd166,1).strokeRoundedRect(px,py,pw,ph,18); c.add(g); const paper=!!this.menuArtPanel?.('l30_panel',0,px,py,pw,ph,c); if(paper){ g.clear(); this.menuArtIcon?.('l30_header',0,W/2,py+16,300,75,c); if(W>=340)this.menuArtIcon?.('l30_ruby',0,px+pw-24,py-2,92,92,c); }
+    const T=(x,y,t,sz,col,st)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:paper?this.menuArtInk(col):col,align:'center',wordWrap:{width:pw-44}}).setOrigin(.5); c.add(q); return q; };
+    { const t=T(W/2,py+14,'Welcome Gift',19,'#ffe08a','bold'); if(paper)t.setColor('#fff4dc').setStroke('#5a2340',3); } T(W/2,py+70,'You cleared your first stage!',13,'#ffffff','bold');
+    const box=(x,y,w,h)=>{ const b=this.add.graphics(); b.fillStyle(paper?0xf3e4cc:0x1a1422,1).fillRoundedRect(x,y,w,h,12).lineStyle(2,0xffd166,1).strokeRoundedRect(x,y,w,h,12); c.add(b); },bw=pw-56,bx=W/2-bw/2,hw=(bw-10)/2,y1=py+90,y2=y1+118;
+    box(bx,y1,bw,110); if(!have){ if(this.realTex?.(ck)){ const o=this.add.image(W/2,y1+44,ck); o.setScale(Math.min(96/o.width,66/o.height)); c.add(o); this.tweens?.add({targets:o,scaleX:o.scaleX*1.07,scaleY:o.scaleY*1.07,duration:620,yoyo:true,repeat:-1,ease:'Sine.inOut'}); } else T(W/2,y1+44,it.emoji,40,'#ffffff'); T(W/2,y1+92,it.name+' · a hat for every hero',12,'#ffffff','bold'); }
+    else { if(!this.menuArtIcon?.('l30_reward',2,W/2,y1+44,60,60,c))T(W/2,y1+44,'🧶',40,'#ffffff'); T(W/2,y1+92,'You own '+it.name+' · +'+it.price+' Thread',12,'#ffffff','bold'); }
+    [[2,'🧶','+'+WELCOME_GIFT.thread+' Thread'],[0,'🍬','+'+WELCOME_GIFT.sugar+' Sugar']].forEach(([cell,em,t],i)=>{ const x=bx+i*(hw+10); box(x,y2,hw,62); if(!this.menuArtIcon?.('l30_reward',cell,x+hw/2,y2+23,38,38,c))T(x+hw/2,y2+23,em,24,'#ffffff'); T(x+hw/2,y2+50,t,12,'#ffffff','bold'); });
+    const kw=Math.min(pw-60,220),kh=46,kx=W/2-kw/2,ky=py+ph-kh-20,kg=this.add.graphics(); kg.fillStyle(0xffb020,1).fillRoundedRect(kx,ky,kw,kh,14); c.add(kg); if(paper&&this.menuArtPanel?.('l30_button',0,kx,ky,kw,kh,c))kg.clear(); T(W/2,ky+kh/2,'🎁 Claim',16,'#21131a','bold');
+    const t0=Date.now(); this.tapZones=[]; this._zone(0,0,W,H,()=>{ if(Date.now()-t0<600)return; const r=Welcome.claim(); c.destroy(); this._welcomeC=null; this.tapZones=[]; if(r){ Sfx.menuCue?.('login_claim',.45)||Sfx.progress?.('daily'); this._welcomeShow=Date.now()+3200; } this.buildMenuScreen(); if(r)this.menuToast?.('🎁 '+(r.item?r.item.name+' is in your Wardrobe · ':'')+'🧶 +'+r.thread+' · 🍬 +'+r.sugar,'#ffe08a'); });
+    const z=this.tapZones[this.tapZones.length-1]; z.noBounce=true; z.tag='welcome_claim'; return true; }
   rankTeach(){ const d=Save.data; if(!d||d.settings?.noRuby||d.rankTaught||this.state!=='menu'||this.menuScreen!=='upgrade'||!(Save.rankUnpicked?.()>0)||this._rubyTalk||this._featBusy||(this._featQ&&this._featQ.length)||this._weaveTour)return;   // v8.0.86 เจ้าของ: Rank up ครั้งแรก → สอนรับ Rank Reward
     if(!this.tapZones.some(z=>z.tag==='weave_perks'))return;
     this.rubyGuide(['Rank up! You earned a Rank Reward.','Tap Rank Rewards to pick one. It stays forever.'],()=>{d.rankTaught=true;Save.save();},{target:'weave_perks'}); }
@@ -16218,7 +16248,7 @@ class Game extends Phaser.Scene {
       miss=[sk,hk,'roster_'+c].filter(k=>!this.realTex(k)&&ASSET_IMAGES[k]); if(!miss.length||(this._lobbyLoading&&Date.now()-this._lobbyLoading<8000))return; this._lobbyLoading=Date.now();   /* v8.1.110 ภาพสำรอง (canvas) นับว่ายังไม่โหลด · ค้างเกิน 8 วิ = ลองใหม่ */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._lobbyLoading=false; this._lobbyBgIn=true; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub')return; if(this._bookCover)return this.time?.delayedCall?.(400,go); this.hubRefresh(); }; go(); },{all:true,quiet:true}); }catch(e){ this._lobbyLoading=false; } }
   buildLobby(){ if(!this._bookCover&&!this._bkFreed){ this._bkFreed=true; const free=(n)=>this.time?.delayedCall?.(n?8000:1500,()=>{ if(this._bookCover){ free(1); return; } const left=Object.keys(this.textures?.list||{}).some(k=>k.startsWith('bk_')&&this.realTex(k)); if(!left)return; this.texEvict?.(k=>k.startsWith('bk_'),null); if((n||0)<4)free((n||0)+1); }); free(0); }   /* v8.1.127 ลองซ้ำจนคืนได้ (ภาพที่เพิ่งโหลดไม่ถึง 20 วิ ถูกกันไว้) */   /* v8.1.122 อาร์ตหนังสือเปิด (~44 MB) ไม่ใช้แล้วหลังเข้า lobby */
-    this.menu.setVisible(true);if(typeof Board!=='undefined')Board.submit(false); this.menuPrefetch?.(); this.featureReveal?.(); this.newPlayerAutoTutorial?.(); this.time?.delayedCall(700,()=>this.loginPopup?.()); this.time?.delayedCall(900,()=>this.starTeach?.());   // v7.9.49 หลังจบด่าน startRun ซ่อน menu ไว้ — ทุก builder ต้องเปิดเอง (Lobby ลืม → จอค้างโลกเกม)
+    this.menu.setVisible(true);if(typeof Board!=='undefined')Board.submit(false); this.menuPrefetch?.(); this.featureReveal?.(); this.newPlayerAutoTutorial?.(); this.time?.delayedCall(700,()=>{ if(this.welcomePopup?.())return; const hold=(this._welcomeShow||0)-Date.now(); if(hold>0)this.time.delayedCall(hold,()=>this.loginPopup?.()); else this.loginPopup?.(); }); this.time?.delayedCall(900,()=>this.starTeach?.());   // v7.9.49 หลังจบด่าน startRun ซ่อน menu ไว้ — ทุก builder ต้องเปิดเอง (Lobby ลืม → จอค้างโลกเกม)
     this.stopHubMotion();this.menu.removeAll(true);this.tapZones=[];const w=this.W,h=this.H,d=Save.data,c=CHARACTERS[d.character]?d.character:'momo',ch=CHARACTERS[c],si=this.lobbyStage(),isEndgame=si>=STAGES.length,st=STAGES[Math.min(si,STAGES.length-1)]||STAGES[0];
     const sk=isEndgame?(this.realTex('chapter_endgame_cover')?'chapter_endgame_cover':'stage_card_s'+String(STAGES.length).padStart(2,'0')):'stage_card_s'+String(si+1).padStart(2,'0'),hk=this.skinKey?.('card_'+c,c)||('card_'+c);
     this.lobbyPreload();
@@ -18010,6 +18040,10 @@ class Game extends Phaser.Scene {
     this.menu.add(this.add.text(14,y,'🍭 '+(Save.lollipops?.()||0)+' Lollipops',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffc6df'}));   /* v8.2.55 ร้านเงินจริงขาย 🍭 (ใช้กับของแต่งตัวเท่านั้น) */
     this.paintedNavButton(this.menu,w-70,y+9,112,28,'Wardrobe',false,()=>{this.menuScreen='wardrobe';this.buildMenuScreen();},'wardrobe'); y+=26;
     this.menu.add(this.add.text(14,y-6,live?'Lollipops buy looks and comfort · never power':'Purchases open with the Play Store release · never power',{fontFamily:'sans-serif',fontSize:'9px',color:'#c5b5d1'})); y+=12;
+    const fp=Iap.firstOffer(); if(fp){ const it=Iap.firstItem(),fh=54,fg=this.add.graphics(),ck='cos_'+it.id; fg.fillStyle(0x4a1f3a,1).fillRoundedRect(14,y,w-28,fh,12).lineStyle(2.5,0xff9ccf,1).strokeRoundedRect(14,y,w-28,fh,12); this.menu.add(fg);   /* v8.3.234 First Pack ซื้อได้ครั้งเดียว */
+      if(this.realTex?.(ck)){ const o=this.add.image(44,y+fh/2,ck); o.setScale(Math.min(44/o.width,40/o.height)); this.menu.add(o); } else this.menu.add(this.add.text(44,y+fh/2,it.emoji||'🎁',{fontSize:'26px'}).setOrigin(.5));
+      this.menu.add([this.add.text(76,y+9,'First Pack · once only',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffd6ea'}),this.add.text(76,y+30,it.name+' + '+FIRST_PACK.lolli+' 🍭',{fontFamily:'sans-serif',fontSize:'11px',color:'#fff0f8'}),this.add.text(w-26,y+fh/2,FIRST_PACK.price,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffd166'}).setOrigin(1,.5)]);
+      this._zone(14,y,w-28,fh,()=>this.threadBuy(FIRST_PACK.id)); this.tapZones[this.tapZones.length-1].tag='first_pack'; y+=fh+8; }
     const days=Iap.passDaysLeft(),pc=Iap.passClaimable(),ph=58,pg=this.add.graphics(); pg.fillStyle(0x3a2a14,1).fillRoundedRect(14,y,w-28,ph,12).lineStyle(2,0xffd166,.95).strokeRoundedRect(14,y,w-28,ph,12); this.menu.add(pg);
     this.menu.add(this.add.text(26,y+9,'Mochi Pass · 30 days',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffe08a'}));
     this.menu.add(this.add.text(26,y+29,days?days+' days left · +'+MOCHI_PASS.daily+' 🍭 every day':'+'+MOCHI_PASS.instant+' 🍭 now · +'+MOCHI_PASS.daily+' 🍭 every day',{fontFamily:'sans-serif',fontSize:'10px',color:'#fff0dc',wordWrap:{width:w-150}}));
@@ -18023,12 +18057,12 @@ class Game extends Phaser.Scene {
         g2.fillStyle(0x2a2140,1).fillRoundedRect(x,y,cw2,ch2,12).lineStyle(2,arm?0xffd166:0xb79aff,.95).strokeRoundedRect(x,y,cw2,ch2,12); this.menu.add(g2); const pt=this.add.text(x+cw2-8,y+9,done?'✓ Owned':arm?'Buy?':'🍭 '+pr,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:done?'#a8edc6':'#ffd166'}).setOrigin(1,0);
         this.menu.add([this.add.text(x+10,y+8,nm,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#e6d8ff'}),this.add.text(x+10,y+28,ds,{fontFamily:'sans-serif',fontSize:'10px',color:'#cfc2e6'}),pt]);
         this._zone(x,y,cw2,ch2,()=>{ if(done)return; if(Save.lollipops()<pr){ Sfx.error?.(); this.menuToast?.('🍭 Need '+(pr-Save.lollipops())+' more Lollipops','#ffb3c8'); return; } if(this._qolArm!==id){ this._qolArm=id; Sfx.select?.(); this.buildBazaar(); return; } this._qolArm=null; if(buy()){ Sfx.menuCue?.('ui_cos_buy',.5); this.showBanner?.(nm,'Yours forever',1300); } this.buildBazaar(); }); this.tapZones[this.tapZones.length-1].tag='qol_'+id; }); y+=ch2+10; }
-    const cols=w>h?3:2,gap=8,cw=(w-28-gap*(cols-1))/cols,rows=Math.ceil(IAP_PACKS.length/cols),ch=Math.min(130,Math.max(84,(h-y-20)/rows-gap));
+    const cols=w>h?3:2,gap=8,cw=(w-28-gap*(cols-1))/cols,rows=Math.ceil(IAP_PACKS.length/cols),ch=Math.min(130,Math.max(fp?70:84,(h-y-20)/rows-gap));
     IAP_PACKS.forEach((p,i)=>{ const first=Iap.firstBonus(p.id),n=(first?p.lolli*2:p.lolli)+p.bonus;
       this.bazaarProductCard(14+(i%cols)*(cw+gap),y+Math.floor(i/cols)*(ch+gap),cw,ch,{art:'ic_lollipop',name:n+' 🍭',desc:first?'First purchase: double Lollipops':p.bonus?'+'+p.bonus+' bonus':'',price:p.price,color:first?0xffd166:0xffc6df,afford:live,fn:()=>this.threadBuy(p.id)}); }); }
-  threadHowTo(){ Sfx.select?.(); this.showBanner?.('🧶 Earn Thread','Salvage gear, clear stages and claim Login & Daily rewards',2200); }
+  threadHowTo(){ Sfx.select?.(); this.showBanner?.('🧶 Earn Thread','Clear stages, win once a day, finish Daily Quests and salvage gear',2200); }
   threadBuy(id){ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } if(!Iap.available()){ Sfx.menuCue?.('ui_shop_soon',.35)||Sfx.error?.(); this.showBanner?.('🍭 Coming soon','Lollipop purchases open with the Play Store release',1600); return; }
-    const first=Iap.firstBonus(id); Iap.buy(id,(ok,n)=>{ if(ok){Sfx.menuCue?.(first&&id!==MOCHI_PASS.id&&id!==AD_SKIP.id?'ui_thread_first_bonus':'ui_thread_buy',.5)||Sfx.clear?.();this.showBanner?.('🍭 Thank you!',id===AD_SKIP.id?'Ad rewards are now instant':'+'+n+' Lollipops',1600);} if(this.state==='menu'&&this.menuScreen==='bazaar')this.buildBazaar(); }); }
+    const first=Iap.firstBonus(id),fit=id===FIRST_PACK.id?Iap.firstItem():null; Iap.buy(id,(ok,n)=>{ if(ok){Sfx.menuCue?.(first&&id!==MOCHI_PASS.id&&id!==AD_SKIP.id?'ui_thread_first_bonus':'ui_thread_buy',.5)||Sfx.clear?.();this.showBanner?.('🍭 Thank you!',id===AD_SKIP.id?'Ad rewards are now instant':(fit?fit.name+' · ':'')+'+'+n+' Lollipops',1600);} if(this.state==='menu'&&this.menuScreen==='bazaar')this.buildBazaar(); }); }
   gmApply(){ if(typeof GM==='undefined'||!GM.on()||!this.player)return; if(GM.opt('dmg')){ this.player.dmgMul=(this.player.dmgMul||1)*10; this.floatText?.(this.player.x,this.player.y-70,'GM ×10 damage',0xffd166); } if(GM.opt('god'))this.floatText?.(this.player.x,this.player.y-90,'GM god mode',0x8fe8ff); }
   buildGm(){ if(typeof GM==='undefined'||!GM.on()){ this.menuScreen='settings'; this.buildMenuScreen(); return; } this.menu.removeAll(true);this.tapZones=[];this._screenBg('GM Tools','screen_settings','settings');
     const w=this.W,h=this.H,d=Save.data,done=(t,sub)=>{ GM.mark(); Save.save(); Sfx.clear?.(); this.showBanner?.('🛠 '+t,sub||'',1100); this.buildGm(); };
