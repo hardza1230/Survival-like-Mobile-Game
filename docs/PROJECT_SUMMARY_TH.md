@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **25 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.222** · `game.js` ~32.4k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.223** · `game.js` ~32.5k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -50,7 +50,7 @@
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |
 | อีเวนต์รายสัปดาห์ (v8.3.86 · อาร์ตใบ 107 v8.3.87: `EVENT_ART_KEYS` menu-lazy `loadEventArt` · `lobbyFestival` หิมะ+พวงมาลัย) | `Events` (src/09): สัปดาห์นับจาก `EVENT_EPOCH` วนครบ 6 อัน (`WEEK_EVENTS`) · เปิดหลังจบ C1 · แต้มจากเคลียร์ด่าน/โหนด Delve (`eventClearCue`) · เป้า `EVENT_GOAL` 3/8/15 รางวัล `EVENT_REWARD` · 🍪 `eventCookies` ร้าน `EVENT_SHOP` · Lucky = `luckyMul` ใน `rollCombatSituation`/`delveSitPick` · Gold Rush = `goldChance` · Deep Delve = `delveStep` + `delveSave` · Boss Rush Week เปิดหน้า `bossrush` ที่ซ่อนไว้ · Boss of the Week = `startBotw` (Boss Rush 1 ตัว Hard · `botwRecord`) · Invasion = `tickThief`/`thiefCaught` · เทศกาลหนาว `EVENT_FESTIVAL` |
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
-| ชุดเรียบ Everyday (v8.3.206) | ครบ 6 ตัว: ใบ 121 Strawberry + ใบ 122 อีก 5 ตัว · ตัวรองใส่ตาม (`supArt` ใบ 123) · ฟรีและเป็นชุดเริ่มต้น (`def`) · ชุดเดิม = Battle Outfit ฟรี (`base`) · สีเสื้อ/กางเกงฟรีใน Wardrobe (`Cos.tee` `plainDye`) · หมวก/แว่นเกาะหัวทุกเฟรม (`COS_ANCHOR`) ยังเปิดเฉพาะ GM |
+| ชุดเรียบ Everyday (v8.3.206) | ครบ 6 ตัว: ใบ 121 Strawberry + ใบ 122 อีก 5 ตัว · ตัวรองใส่ตาม (`supArt` ใบ 123) · ฟรีและเป็นชุดเริ่มต้น (`def`) · ชุดเดิม = Battle Outfit ฟรี (`base`) · สีเสื้อ/กางเกงฟรีใน Wardrobe (`Cos.tee` `plainDye`) · หมวก/แว่นเกาะหัวทุกเฟรม (`COS_ANCHOR`) เปิดขายแล้ว v8.3.223 |
 | ตัวรอง AI + คอมโบ (v8.3.207) | ตี 3 จังหวะ/1.5 วิ (`SUPPORT_CHAIN`) · ล็อกเป้า ≥ 1 วิ · หน้าที่ประจำตัว `SUPPORT_ROLE` (บอส / กลุ่ม / ใกล้ผู้เล่น / เลือดน้อย) · ดาเมจรวม 40% เท่าเดิม |
 | VFX ต่อสู้ (v8.3.208) | ตัวช่วยกลาง `fxNew`/`glowPop`/`shockPop`/`blastWarn` · 12 จุดเดิมที่เป็นวงเรียบเปลี่ยนเป็นอาร์ตย้อมสี · ปิดเองเมื่อ VFX = 0 หรือเครื่องช้า (`PERF.lvl>=2`) |
 | ความสะใจ (v8.3.209) | วงล้อ `openPrizeWheel` · `playSlam` ของดี/ฆ่ารวด (`MULTI_KILL` 15/30/50 ใน 1.5 วิ เว้น 8 วิ) · `uiShake`/`uiPunch`/`camPunch` ตามค่า Screen Shake · ไม่ขึ้นตอนสู้บอส |
@@ -61,6 +61,7 @@
 | เครื่องรางภารกิจรอง (v8.3.213) | `CHARMS` 8 แบบ · เศษ 5/7/10 ต่อครั้งตามระดับ · 20 เศษ = 1 ชิ้น · เลือกที่หน้าเลือกด่านหลังผ่าน C1-5 · ไม่มีใบไหนเพิ่มดาเมจ |
 | Mayhem Finale (v8.3.214) | `mayhemFinale` + `finaleHorde` · ฝูง 80 ตัว HP 1 (เครื่องช้า 60/40 · C1-1 ไม่มี) → ภาพช้า 0.6 วิ → ระเบิดตามธีม · ธรรมดาตายทั้งจอ Elite −30% บอส/มินิบอสไม่โดน · เฉพาะภารกิจรองใน Story |
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
+| หมวก แว่น แก้ม คอ (v8.3.223) | 4 ช่องใน `COS_SLOTS` · ใส่กับชุด Everyday เท่านั้น · จุดยึดหัว/คอต่อเฟรม `COS_ANCHOR` 58 ชีต · ขนาดต่อฮีโร่ `COS_WEAR_FIT` / `COS_WEAR_CARD` · ต่อชิ้น `COS_WEAR` · ราคา 🧶 200/150/80/150 · ขายแล้ว 2 ชิ้น อีก 28 รอใบ 127 |
 | พื้นมีลูกเล่น Chapter 1 (v8.3.222) | `floorTick` · ค่าอยู่ที่ `FLOOR_KIND` / `FLOOR` / `FLOOR_LOOK` · ด่านละ 4 จุด: บ่อกรด / น้ำพัด / ปล่องลาวา / น้ำแข็ง / ดาวตกน้ำตาล · มอน 30% ของเลือด Elite และมินิบอส 2% บอสไม่โดน เรา 4% (เฉพาะน้ำพัดกับลาวา) · หยุดระหว่างภารกิจรอง · หายเมื่อบอสมา |
 | จุดน่าแวะ Chapter 1 (v8.3.222) | `poiTick` · ค่าอยู่ที่ `POI` · กองโหล 3 กอง (EXP / หัวใจ / ไอเทมสนาม) · แท่นบัฟ 1 (ยืน 2 วิ ได้ 20 วิ) · รังสมบัติ 1 ตั้งแต่ C1-2 (Elite 1 + มอน 8 เฝ้ากล่องอุปกรณ์) · ลูกศรฟ้าชี้จุดใกล้สุด |
 | มาตรความหิว (v8.3.221) | `hungerTick` / `hungerMul` / `hungerHud` ค่าอยู่ที่ `HUNGER` · Story Chapter 2–3 · เลือดเกิน 60% ติดกัน 12 วิ = +1 ขั้น (สูงสุด 5) ต่ำกว่า 35% = −1 ขั้นทุก 5 วิ · ต่อขั้น: ดาเมจมอน +15% เร็ว +4% เกิดถี่ +10% Sugar +5% · ฮีลส่วนที่เกินครึ่งหลอดเหลือ 60% · ไม่ทำงานตอนสู้บอส |

@@ -1,0 +1,48 @@
+127 — WARDROBE ACCESSORIES · READY-TO-USE PROMPTS (28 still images)
+Full order: 127_WARDROBE_ACCESSORIES.md · deliver to assets/incoming/wear127/
+Style references: assets/art/skins121/momo/cos_hat_beret.webp, assets/art/skins121/momo/cos_glasses_round.webp
+Fit reference: assets/art/skins122/mint/card_mint__plain.webp
+Round 1: cos_hat_cat_ears, cos_glasses_heart, cos_cheek_blush, cos_neck_bow. Round 2: the other 24.
+
+BASE PROMPT (put before every item):
+Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo.
+
+=== HAT · 512x512 ===
+GROUP PROMPT: Wearable headwear only. The head opening is at the bottom centre: rim centre near (256,388), opening about 400 px wide, inside of the hat not visible.
+- cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears.
+- cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px.
+- cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band.
+- cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow.
+- cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide.
+- cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom.
+- cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks.
+- cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide.
+- cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head.
+
+=== GLASSES · 512x256 ===
+GROUP PROMPT: Wearable eyewear only, front frame without temple arms. Nose bridge near (294,114). The far (right) lens is slightly narrower.
+- cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha.
+- cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha.
+- cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe.
+- cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides.
+- cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty.
+- cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap.
+- cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine.
+
+=== CHEEK · 512x256 ===
+GROUP PROMPT: Both cheeks in one image, anchor at the image centre (256,128). Near (left) cheek full size, far (right) cheek about 75% as wide, about 200 px of empty space between them.
+- cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek.
+- cos_cheek_heart.png: one red-pink heart on each cheek.
+- cos_cheek_star.png: one yellow star on each cheek.
+- cos_cheek_whiskers.png: three thick dark-brown cat whiskers on each side, rounded ends.
+- cos_cheek_bandage.png: one slanted beige adhesive bandage on the near (left) cheek only, far cheek empty.
+- cos_cheek_glitter.png: three big four-point sparkles on each cheek, white, pink and light blue.
+
+=== NECK · 512x384 ===
+GROUP PROMPT: Wearable neck item only. Collar centre near (256,150), neck opening about 260 px wide.
+- cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor.
+- cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left.
+- cos_neck_bell.png: thin red collar with one big gold bell in the middle.
+- cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward.
+- cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers.
+- cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots.

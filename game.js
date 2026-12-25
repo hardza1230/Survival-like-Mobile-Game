@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.222';
+const GAME_VERSION = '8.3.223';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -427,6 +427,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},
   {v:'8.3.222',date:'2026-12-25',title:'Living Floors',items:['Chapter 1 floors come alive: acid, rushing drains, lava vents, ice and sugar comets','New places to visit: jam jar piles, a sugar shrine and a guarded nest with a gear box']},
   {v:'8.3.221',date:'2026-12-25',title:'The Swarm Bites Back',items:['Chapter 2–3: monsters grow tougher every wave','New Hunger Meter: stay healthy and the swarm gets fiercer, but you earn more Sugar','Elites, Rare Elites and Hunt targets are tougher and hit harder']},
   {v:'8.3.220',date:'2026-12-25',title:'Mission Popup Art',items:['Mission popups have painted frames and scenes: side missions, Grandma’s Pot and table, the Golem oven, Harvest and Vault choices','New icons for Grandma’s dishes, mission charms and their pieces','The upgrade screen is now a candy forge with an anvil, a cookie hammer and new effects','Smaller mission cards before a stage']},
@@ -8406,14 +8407,17 @@ const COSMETICS=[
   {id:'pet_chick',slot:'pet',name:'Luk Chup Chick',price:300,col:0xffa63d,emoji:'🐥',icon:['cos_icons119',11]},
   {id:'trail_lukchup',slot:'trail',name:'Tiny Fruit Trail',price:150,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',12]},
   {id:'dash_lukchup',slot:'dash',name:'Leafy Dash',price:250,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',13]},
-  {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:300,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]}];
+  {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:300,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]},
+  /* v8.3.223 เจ้าของ 25 ธ.ค.: หมวก 200 · แว่น 150 · แก้ม 80 · คอ 150 · ใส่กับชุด Everyday · อีก 28 ชิ้นรออาร์ตใบ 127 */
+  {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:200,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
+  {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']}];
 const COS_ACC_ICONS=['trail_heart','trail_star','trail_sugar','trail_note','trail_bubble','trail_flower','trail_mint','dash_bubble','dash_confetti','dash_cream','dash_caramel','pop_heart','pop_sprinkle','pop_star','pop_berry','pet_fox'];   // v8.3.21 cos_accessories_paint cell order
 const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยายภาพเล็กเกิน ~3 เท่า → แตก · จำกัดไม่เกิน 1.6 เท่าของต้นฉบับ
 /* v8.1.70 เจ้าของ: ปีก/ฮาโล/วงใต้เท้า แปะตัวแล้วดูลอย → เลิกขายแยก (คืนด้ายเต็มราคา) · ขายเป็นสกินเต็มตัวแทน (ใบ 69) */
 /* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
 function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
-const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops']];
+const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
@@ -8437,6 +8441,8 @@ const Cos={
   data(){ const d=Save.data; if(!d.cos)d.cos={own:{},eq:{}}; if(!d.cos.dye)d.cos.dye={}; if(!d.cos.skin)d.cos.skin={}; if(!d.cos.sown)d.cos.sown={};
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
     return d.cos; },
+  wear(c){ return !!c&&COS_WEAR_SLOTS.includes(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
+  tabs(){ return COS_SLOTS.filter(([s])=>s==='skin'||this.shop(s).length>0); },   /* ช่องที่ยังไม่มีของ = ยังไม่โชว์แท็บ */
   retired(c){ return !!c&&COS_RETIRED.includes(c.slot); },
   shop(slot){ return COSMETICS.filter(c=>c.slot===slot&&!this.retired(c)); },
   skinItem(id){ return SKINS.find(k=>k.id===id)||null; },
@@ -8473,19 +8479,78 @@ const Cos={
 };
 /* v8.3.202 เจ้าของ: ปีก/สัตว์เลี้ยงไม่เด่นและไม่สมส่วน → ขนาดและตำแหน่งต่อฮีโร่ (วัดจากภาพจริง) · ปีกต้องกว้างกว่าผม/ชุด ไม่งั้นโดนบังหมด
    lw = ขนาดปีกในเมนู ÷ ความสูงฮีโร่ · ly = ตำแหน่งปีก 0 หัว → 1 เท้า · lp = [x,y,ขนาด] สัตว์เลี้ยงในเมนู · sw/sy = ปีกในด่าน (เท่า, พิกเซลจากกลางตัว) · sp = [x,y] สัตว์เลี้ยงในด่าน */
-/* v8.3.204 ใบ 121 ชุดเรียบ: จุดยึดหัวต่อเฟรม [x,y,องศา,ขนาด] ในเฟรม 128 (0 = ซ่อน) · สร้างด้วย scripts/pack-plain121.py --anchors */
+/* v8.3.204 ใบ 121 ชุดเรียบ: จุดยึดต่อเฟรม [หัว x,y,องศา,ขนาด,คอ x,y] ในเฟรม 128 (0 = ซ่อน) · Strawberry จาก scripts/pack-plain121.py --anchors · อีก 5 ตัวเทียบภาพหัวทีละเฟรม + คอจากหน้ากากเสื้อ แล้วตรวจด้วยตา (v8.3.223) */
 const COS_ANCHOR={
-  char_momo_idle:[[80,50,0,1],[81,48,0,0.98],[81,50,0,1],[80,51,0,0.98],[82,50,0,1.02],[83,48,0,1],[82,50,0,1.02],[82,50,0,1.02]],
-  char_momo_run:[[87,44,0,1.02],[88,47,0,0.98],[90,45,0,1.02],[91,44,0,1.04],[92,47,2,1.02],[91,46,2,1.02],[92,46,2,1],[91,47,2,1],[91,47,0,1.02],[92,48,0,0.98],[93,47,2,1],[91,47,2,1]],
-  char_momo:[[80,45,2,1.04],[80,45,4,1.06],[75,56,0,1.12],[96,49,4,1.06],[79,45,0,0.98],[78,51,22,1.1],0,[70,44,-2,1.04]],
-  char_momo_attack:[[79,61,0,0.82],[78,61,0,0.82],[78,61,0,0.82],[78,61,0,0.82],[80,63,0,0.8],[78,63,0,0.8],[78,64,0,0.78],[78,64,0,0.78]],
-  char_momo_dash:[[81,81,4,0.78],[82,75,2,0.8],[85,74,4,0.78],[91,78,6,0.78],[95,84,6,0.8],[86,69,0,0.78],[83,80,4,0.82],[83,63,0,0.82]],
-  char_momo_hurt:[[88,51,-2,0.96],[84,53,4,0.92],[87,54,4,0.96],[91,57,14,0.98],[89,71,16,0.98],[87,66,16,0.94],[89,58,2,0.96],[89,53,0,0.98]],
-  char_momo_victory:[[83,47,0,0.94],[84,48,0,0.98],[84,45,0,0.94],[86,45,-4,0.98],[84,47,-4,0.98],[84,45,-4,0.96],[84,45,-4,0.96],[84,45,0,0.96]],
-  char_momo_sniper_run_motion823:[[85,53,0,0.94],[87,55,2,0.88],[88,54,0,0.92],[88,54,2,0.92],[88,54,0,0.94],[88,55,2,0.9],[87,55,2,0.9],[89,54,2,0.92]],
-  char_momo_sniper_charge_motion823:[[83,64,-4,0.76],[81,62,-4,0.76],[81,64,-4,0.74],[80,65,0,0.74],[80,65,-2,0.76],[83,65,-2,0.76],[84,65,-2,0.74],[85,65,-2,0.76]]};
-/* k=ภาพ · p=จุดสวมในภาพ (สัดส่วน) · f=[dx,dy,กว้าง,เอียง] จากกลางหัวในเฟรม · c=[x,y,กว้าง,เอียง] บนภาพเต็มตัว 768×1024 */
-const PLAIN_GEAR=[{opt:'glasses',k:'cos_glasses_round',p:[294/512,114/256],f:[1,14.5,42,0],c:[410,284,240,-3]},{opt:'hat',k:'cos_hat_beret',p:[.5,388/512],f:[-1,-13,62,4],c:[392,150,372,3]}];
+  char_momo:[[80,45,2,1.04,75.8,74.5],[80,45,4,1.06,74.6,74.8],[75,56,0,1.12,71,87.2],[96,49,4,1.06,85.6,79.1],[79,45,0,0.98,76.6,72.9],[78,51,22,1.1,59.2,76.4],0,[70,44,-2,1.04,68.2,73.8]],
+  char_momo_attack:[[79,61,0,0.82,75.8,82.9],[78,61,0,0.82,76.9,84.7],[78,61,0,0.82,75.8,85.1],[78,61,0,0.82,75.7,83.3],[80,63,0,0.8,77.6,85.2],[78,63,0,0.8,75.5,85.2],[78,64,0,0.78,74.7,86.1],[78,64,0,0.78,74,86.6]],
+  char_momo_dash:[[81,81,4,0.78,73,101.4],[82,75,2,0.8,72.8,97.2],[85,74,4,0.78,81.2,94.8],[91,78,6,0.78,82.4,98.4],[95,84,6,0.8,90.4,105.2],[86,69,0,0.78,83.7,90.1],[83,80,4,0.82,73.4,101.6],[83,63,0,0.82,78.6,85.9]],
+  char_momo_hurt:[[88,51,-2,0.96,82.9,78],[84,53,4,0.92,78.8,78.5],[87,54,4,0.96,80.3,80.2],[91,57,14,0.98,80.4,82.2],[89,71,16,0.98,78.5,96],[87,66,16,0.94,76.5,89.8],[89,58,2,0.96,82.9,84.7],[89,53,0,0.98,84.3,80.1]],
+  char_momo_idle:[[80,50,0,1,76,78.4],[81,48,0,0.98,76.7,75.9],[81,50,0,1,77.2,78],[80,51,0,0.98,76.2,78.5],[82,50,0,1.02,78.2,78.7],[83,48,0,1,79,76.2],[82,50,0,1.02,78.1,78.4],[82,50,0,1.02,77.8,78.7]],
+  char_momo_run:[[87,44,0,1.02,82.2,73.7],[88,47,0,0.98,83,75.7],[90,45,0,1.02,84.9,74.7],[91,44,0,1.04,85.5,74.2],[92,47,2,1.02,86.2,76.3],[91,46,2,1.02,83.2,75.3],[92,46,2,1,84.6,75],[91,47,2,1,83.4,75.8],[91,47,0,1.02,84.8,76.5],[92,48,0,0.98,86.6,76.5],[93,47,2,1,87.3,76],[91,47,2,1,85.4,75.9]],
+  char_momo_sniper_charge_motion823:[[83,64,-4,0.76,79.5,87.1],[81,62,-4,0.76,80.5,83.1],[81,64,-4,0.74,80.2,84.4],[80,65,0,0.74,77.6,85.2],[80,65,-2,0.76,78.5,86.2],[83,65,-2,0.76,81.4,85.9],[84,65,-2,0.74,82.5,85.2],[85,65,-2,0.76,83.4,85.9]],
+  char_momo_sniper_run_motion823:[[85,53,0,0.94,80.4,79],[87,55,2,0.88,81.5,79.3],[88,54,0,0.92,83.5,80],[88,54,2,0.92,82.3,79.4],[88,54,0,0.94,82.4,80.3],[88,55,2,0.9,82.2,80],[87,55,2,0.9,81.3,80.2],[89,54,2,0.92,83.2,79.6]],
+  char_momo_victory:[[83,47,0,0.94,78.9,73.6],[84,48,0,0.98,79.9,75.6],[84,45,0,0.94,81.1,71],[86,45,-4,0.98,85.1,72],[84,47,-4,0.98,82.7,73.5],[84,45,-4,0.96,82.8,71.3],[84,45,-4,0.96,83,71.4],[84,45,0,0.96,81.5,71.5]],
+  char_mint:[[70,34.9,0,0.97,68,61.9],[70,36,0,0.97,67.4,63.7],[80.8,66.2,0,1.16,74.1,101.4],[68.2,34.1,-12.5,0.93,72,62.1],[69,35,-12.5,0.96,72.4,63.8],[81,51,5,1.34,73.6,87.4],[71,51,-15,0.99,75.8,80.2],[72,49.9,0,0.97,62.2,78.3]],
+  char_mint_attack:[[69.7,41.3,2.5,0.95,66.2,67.1],[71.2,42.6,10,0.79,65.5,65.1],[74.3,43.6,10,0.85,67.9,67.9],[71.9,44.4,12.5,0.88,64.4,69.3],[68.8,44.3,12.5,0.81,60,65.8],[73.9,45.4,12.5,0.88,66.3,68.5],[73,47,12.5,0.85,66.5,70.5],[72.8,43.9,7.5,0.83,67.7,68.2]],
+  char_mint_bloom_motion823:[[65.7,41.7,2.5,0.78,61.6,65.7],[64.2,42,0,0.76,61.3,66],[62.2,42,0,0.76,59.3,66],[58.7,37.8,-2.5,0.78,57.1,62.8],[63.5,45.2,0,0.78,60.5,67.6],[63.2,42,0,0.76,59.9,65.9],[63.7,42.6,2.5,0.72,60.2,65.7],[65.7,42.6,2.5,0.72,62,65.5]],
+  char_mint_gale:[[64.5,60.1,0,0.55,63.3,77.5],[62,52.3,-2.5,0.6,61.2,71.7],[73,65,10,0.63,68.4,83.7],[64.6,48.9,-5,0.63,64.7,69.2],[76,48,-7.5,0.67,76.2,69],[75,56,-5,0.89,74.3,80.5],[76,63,10,0.81,70,84.6],[64.3,54.3,0,0.73,62.5,75.4]],
+  char_mint_hurt:[[79,47,15,0.87,70.4,71.8],[80,49,15,0.85,71.9,74],[79,52,12.5,0.8,72,75.2],[79,49,10,0.78,72,73.1],[82,48,12.5,0.84,74.9,72.5],[78,45,10,0.85,72.2,70.2],[75.2,42.2,5,0.81,70.4,67.7],[74.2,41.4,5,0.8,70.1,66.7]],
+  char_mint_impaler_charge:[[71.7,51,7.5,0.76,66.4,74.6],[71.7,49,7.5,0.76,67.2,72.8],[72.7,46.6,2.5,0.92,68.6,73.2],[72.7,48.5,7.5,0.79,67.5,72.6],[76.6,48.6,7.5,0.72,71.9,67.6],[77.1,44.3,0,0.95,74.2,69.9],[75.2,48.2,5,0.81,70.9,69.8],[74.7,49.2,7.5,0.81,69.4,70.6]],
+  char_mint_impaler_move:[[82.2,46.9,5,0.83,77.2,69],[84.2,48.2,5,0.88,79.2,72.3],[85.2,44.5,5,0.86,79.5,69.3],[86.8,45.6,7.5,0.85,81,68.2],[86.7,47.6,2.5,0.85,82.5,70.7],[87.2,48.6,5,0.85,82.4,71.8],[89.2,44.2,5,0.88,84,67.7],[86.7,48.8,2.5,0.84,82.8,71.7]],
+  char_mint_impaler_release:[[78.2,46.1,5,0.82,74.2,69.1],[81.2,49.1,5,0.75,77.3,69.5],[79.2,48.7,5,0.78,75.3,69.8],[86.2,48.4,5,0.8,82.1,70.4],[86.2,47.7,5,0.78,81.9,68.5],[81.7,47.4,2.5,0.8,78.3,68.8],[79.2,47.4,5,0.8,75.1,68.6],[80.2,46.4,5,0.8,76.1,67.9]],
+  char_mint_impaler_run_motion823:[[84.8,46.3,7.5,0.88,78.5,72.3],[86.9,47.2,7.5,0.95,80.4,75.2],[85.8,45.3,7.5,0.88,79.7,71.6],[83.8,45.6,7.5,0.85,78,71],[83.8,45.3,7.5,0.88,77.6,71.1],[84.8,46.3,7.5,0.88,78.7,72],[84.8,45.6,7.5,0.85,78.8,70.8],[85.3,44.5,5,1,79.7,72.7]],
+  char_mint_lance_charged:[[70.8,68.4,2.5,0.59,68,86.3],[70.2,69.4,5,0.59,66.9,86.6],[70.8,68.4,2.5,0.59,67.6,86.3],[71.5,63.7,7.5,0.57,67.3,81.6],[69.5,70.1,7.5,0.55,65.3,87],[69.8,71.2,2.5,0.6,67,88.9],[69.8,70,2.5,0.62,67.2,87.9],[70.5,67.1,7.5,0.55,66.8,84.4]],
+  char_mint_run:[[82,43.5,0,1,78.8,71.6],[81.6,42.5,2.5,1,77.7,70.8],[86,48.2,0,0.95,83.3,75.3],[85,41.9,0,0.97,82.2,69.6],[86.6,45.8,2.5,0.97,82.9,73.9],[87.6,43.8,2.5,0.97,83.5,71.4],[91,41,0,0.97,88,69.1],[89,41.5,0,1,86.2,70.4],[89.3,46.3,5,0.95,84.2,72.8],[88.6,45.5,2.5,1,84.2,73.5],[87.7,46.2,2.5,0.95,83.6,73.1],[89.7,51.9,2.5,0.9,86,77.5]],
+  char_mint_victory:[[80.1,45.3,0,0.95,76.4,73.2],[80.4,48.6,-2.5,1,76.3,77.6],[80,45.2,0,0.95,76.9,71.1],[80.4,45.6,-2.5,1,77.6,74.7],[79.4,45.9,-2.5,0.97,76.4,74.2],[79,45,-5,1,78.4,72.7],[83,41,-10,0.82,85.4,66.1],[82,41,-10,0.85,85.1,66.9]],
+  char_cocoa:[[74.8,36.6,0,1.2,69.5,71.4],[75,39,2.5,1.3,69,75.8],[82,50,7.5,1.6,72.4,94.1],[96,51.2,-2.5,1.23,86.2,87.6],[79,34,-5,1.16,77.6,68.6],[83.2,46.8,15,1.13,71.5,77.8],[74,73,7.5,1.51,64.2,112.8],[71.2,50,7.5,1.31,62.1,86.5]],
+  char_cocoa_attack:[[69.4,54.7,-5,0.72,69.1,76.2],[73.4,55.7,-5,0.72,72.9,77.4],[78,59.3,-7.5,0.68,76.2,80.3],[67,58,-7.5,0.7,68.4,78.5],[82.3,58,0,0.69,79.4,79.1],[81.8,60.6,-2.5,0.72,79,82.2],[77.3,59.4,-5,0.74,77.2,81.3],[68.7,58,2.5,0.69,65.8,78.5]],
+  char_cocoa_dash_jab:[[76.1,55.5,-7.5,0.67,74.9,76.2],[79.9,58.1,-2.5,0.68,78.7,76.5],[75.9,58.1,-2.5,0.68,74.7,76.5],[79.9,56.9,-2.5,0.7,76.7,80],[82.9,60.4,-2.5,0.67,79.3,82.5],[79.9,61.1,-2.5,0.68,78.7,79.5],[82.3,63.3,0,0.67,77.2,84.7],[78.9,58.9,-2.5,0.7,76.2,81.8]],
+  char_cocoa_dash_leap:[[83.3,77.3,0,0.74,81.1,97.3],[77.8,51.4,-2.5,0.74,74.2,74.6],[75.3,52.2,-5,0.75,72.1,75.8],[77.7,50.8,-2.5,0.77,74,75.1],[81.1,69.3,10,0.74,75.4,88.6],[80.7,79.2,7.5,0.81,75.4,100.6],[80.8,68.6,-2.5,0.72,76.2,91.8],[79.5,64.4,-5,0.67,77,86.7]],
+  char_cocoa_fire_fin:[[78.2,66,5,0.69,74,86.6],[79.8,67.3,2.5,0.67,76.3,86.7],[80.2,66.3,5,0.67,74.2,86],[77.6,66.3,7.5,0.67,72.6,85.7],[76.6,67.3,7.5,0.67,69.8,86.8],[82.3,67.3,0,0.67,78.4,87.6],[79.9,67.1,-2.5,0.68,76.8,88.8],[81.8,64.6,-2.5,0.72,79.6,86.5]],
+  char_cocoa_fire_jab:[[75.8,61.6,-2.5,0.72,74.5,83],[79.3,61.6,0,0.72,76.7,83.3],[71.9,61.1,-2.5,0.68,71.9,81.6],[77.8,61.6,-2.5,0.72,76.5,82.8],[78.3,62.8,0,0.7,75.3,83.9],[77.9,61.9,-2.5,0.7,76.8,82.7],[72.9,61.9,-2.5,0.7,72,82.3],[78.3,61.3,0,0.74,76,83]],
+  char_cocoa_hurt:[[81.1,46.2,0,0.88,78.4,72.3],[84.2,49.9,5,0.83,78.4,74.3],[84,51,2.5,0.88,79.7,75.7],[83,53,10,0.83,75.7,76.5],[83,50,2.5,0.93,79.1,75],[83,49,2.5,0.88,79.4,73.4],[84.7,47.6,2.5,0.85,81.1,72.5],[82,46.3,-5,0.88,80.2,72.9]],
+  char_cocoa_phantom:[[81.7,60.1,2.5,0.68,78.9,78.4],[87.6,61.3,7.5,0.67,78.6,80.8],[88.2,66.3,5,0.67,84.6,84.1],[85,65,5,0.59,81.8,80.7],[91.4,71.4,12.5,0.67,85.5,88.6],[88.3,74.6,17.5,0.67,76.5,91.7],[90.7,80.1,7.5,0.75,85.8,99.9],[90.2,83.9,10,0.77,84.3,104]],
+  char_cocoa_rocket:[[74.9,65.4,-2.5,0.67,74.1,86.1],[69.5,63,-17.5,0.67,71.9,83.2],[66,51.9,-12.5,0.73,69.5,74.8],[64.8,49.2,-12.5,0.78,68.2,72.8],[71.4,61.8,-17.5,0.68,74.8,82.6],[67.5,64,-17.5,0.67,70.6,84.5],[73.2,63.5,-12.5,0.68,74.6,84.4],[76.2,63.5,-12.5,0.68,78.1,84.2]],
+  char_cocoa_rocket_motion823:[[80.1,55.8,0,0.91,77.6,82.8],[76.5,57.6,-7.5,0.87,78,82.4],[68.2,57.8,0,0.84,65.5,82.5],[65.7,56.9,-7.5,0.78,65.4,78.7],[67.9,55.5,-17.5,0.77,72.1,76.6],[65.2,56.8,-15,0.81,68.6,79],[74.5,54.9,-2.5,0.9,72.2,81.6],[68.7,57.7,2.5,0.91,64.5,83.9]],
+  char_cocoa_run:[[82.8,40.2,0,1.16,77,74.9],[85.1,40.2,-2.5,1.16,77.4,75],[86.2,40.7,-2.5,1.13,79.5,74.2],[86.1,40.2,-2.5,1.16,81.4,74.7],[86.9,44.1,0,1.1,79.2,76.1],[87.3,47.5,-2.5,1.07,79.6,79.4],[89,49.2,0,1.02,79.9,78.6],[90.6,43,2.5,1.1,79.6,74.5],[89.8,40.8,0,1.19,80.1,75.3],[89.8,43.2,0,1.16,80.5,76.5],[88.8,40.8,0,1.19,80.5,75.5],[86.6,40.7,2.5,1.19,77.2,75.7]],
+  char_cocoa_titan_charge:[[76.8,57.1,-2.5,0.75,73.3,79.7],[78.2,57.8,0,0.77,73.6,80.7],[80.2,56.6,-5,0.79,76.7,80.4],[80.6,55,-2.5,0.83,75.8,79.7],[80.7,57.3,-2.5,0.81,75.1,81.8],[82.2,58.2,0,0.81,76,82.3],[81.2,59.5,0,0.79,74.4,83],[79.7,58.3,-2.5,0.81,74.5,82.6]],
+  char_cocoa_titan_colossus:[[77.2,81.5,0,0.79,74.8,102.8],[80,89,7.5,0.73,75.3,108.3],[78.3,48.2,0,0.74,75.9,70.4],[78.3,37.1,-10,0.77,79.1,61.7],[75,40,-12.5,0.51,76.5,53.8],[73.2,43,5,0.62,68.5,62.5],[75.4,42.5,0,0.62,72.3,61.5],[82.3,51.1,0,0.68,77.5,72],[82,58.4,10,0.67,74.9,77.9],[80.2,68.8,5,0.7,76.5,87.4],[78.6,80.3,7.5,0.67,74.2,98],[80,84,10,0.76,74.2,103.8],[76,77,7.5,0.78,69.5,100.1],[76.7,73.3,-2.5,0.81,74.2,97],[78.7,58.2,2.5,0.74,75.3,79.9],[74.7,59.2,2.5,0.74,71.1,80.8]],
+  char_cocoa_titan_hop:[[78.7,61.6,2.5,0.78,74,85],[81.2,71.6,-5,0.79,76,95.2],[83.1,46.8,-5,0.85,80.7,72.3],[78.2,36.5,-10,0.81,80.2,60],[82.7,49.5,2.5,0.79,78.3,72.5],[79.2,62.1,0,0.75,75.7,84.5],[79.7,55.9,-2.5,0.77,77.8,78.8],[75.8,58.1,-2.5,0.75,75,80]],
+  char_cocoa_titan_motion823:[[77.3,66.2,0,0.74,75,88.1],[84.3,80.4,-5,0.74,83.8,100.5],[85.2,56.2,5,0.74,78.8,77.6],[83.7,32.4,-2.5,0.8,79.8,56.6],[91,62,10,0.85,82.3,85.6],[85.7,79.9,7.5,0.83,80.3,101.8],[82.2,73.8,0,0.77,76.8,96.6],[79.2,68.4,0,0.8,76.5,91.8]],
+  char_cocoa_titan_run_motion823:[[82.9,51.7,-5,0.93,82.3,78.9],[85.9,49.4,-5,0.95,84.2,78.1],[85.9,49.7,-5,0.93,83.1,77.7],[89,48.3,-5,0.88,86.4,75.1],[87,49.5,-5,0.87,86.1,75.1],[85.1,49.8,-5,0.85,81.6,76],[84,52,-5,0.9,81,79.8],[81.9,51.4,-5,0.95,80.5,79.5]],
+  char_cocoa_titan_slam:[[83.7,82.3,2.5,0.74,80.6,102.2],[85.2,80.1,0,0.75,78.8,102.4],[80.3,50.9,-5,0.77,78.9,74],[79.2,40.6,-5,0.79,77.7,64.2],[81.7,38.8,2.5,0.77,79.6,60.7],[81.9,45.1,-2.5,0.68,78.1,66.1],[81.7,52.8,2.5,0.7,74.5,73.9],[86.7,69,2.5,0.76,83.5,89.4],[84.7,82.8,2.5,0.7,81.8,101.6],[85.2,69,5,0.76,77.5,91.7],[83.3,64.2,-5,0.75,80.7,86.5],[83.7,69.1,2.5,0.75,79.1,91.2]],
+  char_cocoa_titan_walk:[[81.5,47.9,-2.5,0.9,80,73.8],[83.9,46.7,-5,0.93,84.1,73.6],[85.1,48.2,0,0.88,80.6,74.1],[89.1,45.5,0,0.93,85.3,72.6],[86.6,47.3,-2.5,0.88,84.2,72.9],[87.5,46.9,-2.5,0.9,86.2,72.5],[90.1,44.5,0,0.93,85,72.1],[90.1,45.9,0,0.9,87.7,71.4],[89,47.2,0,0.95,84.4,74.6],[91,46.9,0,0.97,86.9,75.1],[87,47.2,0,0.95,83.1,75],[89,48.2,0,0.95,86.6,74.8]],
+  char_cocoa_victory:[[79.8,57.6,-2.5,0.72,77.2,79.3],[80,60,0,0.72,76.8,80.6],[74.4,53.6,-5,0.73,72.9,75],[77,51,-5,0.63,74.8,70.1],[79,45,-2.5,0.72,77.4,66.4],[79.7,56,2.5,0.69,76.2,76.1],[80,60,0,0.72,76.7,81],[79.3,58.8,0,0.7,76.7,79.6]],
+  char_taro:[[64.1,32.2,0,0.88,60,59.6],[66.2,30.1,5,0.75,61.2,53.8],[73.2,35.9,5,0.83,65.9,62.1],[88.7,49.5,2.5,0.86,85.1,72.6],[68.8,30.3,12.5,0.82,59.3,54.1],[70,39,15,0.81,60,62.6],[66.8,35.1,-2.5,0.76,64.6,59.7],[94,87,20,0.75,85,105.3]],
+  char_taro_attack:[[62.7,31.9,2.5,0.84,58.7,57.8],[72.8,39,12.5,0.83,63.6,62.5],[73,52,7.5,0.66,68.7,69.4],[60.3,49.4,0,0.73,58.3,71.6],[72,58,12.5,0.71,64.9,78.3],[63,50,-2.5,0.71,61.9,72],[73,36,20,0.89,63.1,61.3],[60,33.1,0,0.96,56.6,61.4]],
+  char_taro_hurt:[[76,37,5,0.87,70.8,63],[74,36,0,0.88,70.1,62.6],[71,36,2.5,0.93,66.8,62.6],[72,36,2.5,0.89,67.2,62.7],[71,36,2.5,0.9,66.3,62.4],[69,35,0,0.86,65.8,60.4],[71.1,35.6,0,0.86,67.4,61.2],[69.6,32.9,-2.5,0.84,66.3,59]],
+  char_taro_plasma_motion823:[[68.1,32.2,0,0.88,64.3,59.6],[69,32,0,0.92,65.7,60.1],[72,33,-2.5,0.88,70.2,60.6],[62.6,33.3,-2.5,0.88,60,60.5],[62.6,30.7,-2.5,0.85,60.6,57.4],[64.1,30.8,-5,0.85,63.1,57.4],[63.6,30.7,-2.5,0.85,61.2,57.1],[66.6,30.6,-2.5,0.86,64.1,57.4]],
+  char_taro_run:[[69.1,38.2,0,0.88,64.6,64.8],[74.7,37.2,2.5,0.88,69.4,64],[71.7,42.9,2.5,0.83,66.5,67.9],[72.7,43.2,2.5,0.81,67.3,67.9],[73.7,45.9,2.5,0.83,68.9,71.2],[69.7,51.2,2.5,0.81,64.5,75.8],[71.7,44.9,2.5,0.83,66.9,70.2],[72.2,42.2,5,0.88,66.3,68.1],[73.7,33.9,2.5,0.9,67.9,60.8],[72.7,42.9,2.5,0.83,67.5,67.6],[73.2,36.9,0,0.83,68.2,62.6],[76.2,41.9,5,0.83,69.3,66.7]],
+  char_taro_victory:[[67.2,39.9,5,0.83,62,65],[67.7,42.9,2.5,0.83,64.1,67.6],[67.2,39.8,5,0.77,62.9,63.4],[67.1,38.2,0,0.88,63.7,64.5],[66.7,41.2,2.5,0.81,62,65.7],[67.2,38.9,0,0.83,62.6,64.7],[66.7,39.6,2.5,0.85,61.9,65.4],[67.2,38.9,0,0.83,63.2,64.9]],
+  char_yuzu:[[73.8,38,0,1.17,69.6,72],[73,37,-2.5,1.13,69.8,70.6],[78,75,2.5,1.17,70.1,114.4],[69.8,31.2,-7.5,1.11,68.5,64.7],[70.6,38.5,-5,1.08,68.8,70.7],[77,51,10,1.06,68.1,82.7],[85,91,2.5,1.12,80.3,121.1],[70.3,41.2,-2.5,1.03,66.9,72]],
+  char_yuzu_attack:[[73.6,33,2.5,1.17,67,67],[72,30,-5,1.04,74.6,61.6],[73,58,7.5,0.94,67.4,90],[71.5,31,-5,1.11,70.8,64.4],[69,31,-10,1.03,73.9,62.8],[72,45,0,1.1,68.9,76.2],[76,51,7.5,1.07,69.5,80.7],[74.6,39.9,2.5,1.11,68.7,71.6]],
+  char_yuzu_combo_motion823:[[73.9,29.4,0,1.08,69.2,61.7],[74,31,2.5,1.11,68.7,62.8],[72,30,-5,1.11,70,62.9],[69.2,29,-2.5,1.11,65.8,61.7],[70.9,28.6,-7.5,1.08,70.4,61.7],[75,31,-2.5,1.11,76.1,64.4],[77,31,-2.5,1.11,75,61.1],[76.9,30.5,0,1.14,72.3,63.7]],
+  char_yuzu_hurt:[[78,33,0,1,76.4,62.3],[78,35,0,0.9,75.6,63.5],[79,32,0,1,76.7,61.4],[78,32,2.5,0.97,74.9,60.9],[78,34,2.5,1,74.7,63.9],[78,34,0,1,76,63.1],[75.4,34,-2.5,0.97,74.5,63],[76.4,31.6,-2.5,1,74.9,61.2]],
+  char_yuzu_run:[[77.9,33.3,0,1.08,75,65.6],[79.9,34,0,1.11,77.4,66.7],[79.9,34,0,1.11,76.4,66.9],[82.9,33.3,0,1.08,79.6,65.9],[83,40.2,0,1.02,80.4,70.8],[83.9,40.7,0,1.05,80.8,72.1],[84.9,37.8,0,1.05,81.3,69.7],[84.9,33.9,0,1.11,81.6,66.5],[84.9,34,0,1.11,82.2,66.7],[85.8,36.1,0,1.16,83.3,70.7],[83.9,33.3,0,1.08,81.9,65.4],[81.9,33.9,0,1.11,78.8,66.7]],
+  char_yuzu_victory:[[73.5,29.5,-2.5,0.94,70.9,57.7],[74.1,30.4,0,0.94,70,58.6],[73.4,27.6,-2.5,1,72.2,58.1],[73.4,26.6,-2.5,1,71,56.7],[75.1,31.4,0,0.94,72.9,59.8],[74.3,27.2,-2.5,1.03,72.7,57.9],[75,28.4,0,1.01,71.5,58.3],[75,28.9,0,0.97,71,57.9]],
+  char_sesame:[[80.2,28.8,0,0.84,77.8,52.6],[74.2,30.8,0,0.84,71.8,54.6],[83.1,30.7,0,0.92,80.4,56.6],[84.7,46.5,2.5,0.79,81,68.4],[70.8,29.2,-2.5,0.75,69.1,51.4],[68.6,29.3,-7.5,0.82,69.2,52.6],[77.1,34,-12.5,0.71,79.5,55],0],
+  char_sesame_attack:[[77.1,35.6,0,0.86,74.7,60.7],[81.2,57.6,5,0.65,77.8,75.5],[82.2,57.1,5,0.68,78.6,75.7],[80.2,60.8,5,0.63,76.9,78.3],[80.7,51.6,2.5,0.71,77.8,70.8],[77.8,54.1,-2.5,0.76,76.5,76.1],[81.6,61.4,7.5,0.66,77.6,80.2],[75,35.4,-5,0.88,74.5,61]],
+  char_sesame_hurt:[[85.7,36.3,2.5,0.87,79.2,61.4],[84.1,33.3,0,0.88,81.5,58.5],[83.5,31.1,-2.5,0.89,82.1,57],[86.3,31.7,5,1.05,80.8,60.7],[84.7,33,2.5,0.89,81.1,58.4],[83.1,29.7,0,0.92,80.5,56.7],[83,26.9,0,0.97,80.3,54.2],[79.4,26.6,-2.5,1,77.7,54.7]],
+  char_sesame_meteor_motion823:[[77.7,34.3,2.5,0.87,74,59],[70.4,27.8,-17.5,0.68,74,45.9],[64.6,28.2,-22.5,0.68,69.7,45.9],[65.6,39.3,-7.5,0.82,66.2,63.2],[67.3,41.5,-5,0.73,67.1,62.9],[66.5,38.7,-2,0.78,64.2,61.2],[65.1,37.2,-3,0.78,63.3,60.1],[66.6,36.4,-7.5,0.82,67.2,59.9]],
+  char_sesame_run:[[87,35.2,0,1.02,83.8,64.1],[87,35.2,0,1.02,83.6,64.3],[88,35.6,0,0.99,84.9,63.5],[89.3,35.3,-2.5,1.02,87.2,64.3],[90.3,36.3,-2.5,1.02,87.9,65.3],[91,37.2,0,1.02,87.6,66.3],[91.3,39.3,-2.5,1.02,88.6,68.5],[95.3,38.5,-2.5,1.07,91.8,69.2],[93.3,36.9,-2.5,1.04,89.8,67],[92.3,35.9,-2.5,1.05,89.3,65.9],[92,36.8,0,1.05,88.4,66.4],[91,37.2,0,1.02,87.6,66.1]],
+  char_sesame_victory:[[80.1,38.4,0,0.87,77.5,63.4],[80.2,39.9,0,0.84,77.8,64.1],[81.7,39.1,2.5,0.82,78.4,62.4],[79.2,38,5,0.9,74.2,63.3],[79.7,39.7,2.5,0.92,74.9,66.9],[79.2,39.2,5,0.88,73.7,64],[79.2,39.2,5,0.88,74.4,64.2],[79.1,37.7,0,0.92,76.4,64.1]]};
+/* v8.3.223 เจ้าของ: หมวก/แว่น/แก้ม/คอ ใส่ได้กับชุด Everyday ทั้ง 6 ฮีโร่ · COS_WEAR ต่อชิ้น: p = จุดสวมในภาพ (สัดส่วน) · w = เท่าของความกว้างมาตรฐานช่องนั้น
+   COS_WEAR_FIT [dx,dy,กว้าง,เอียง] จากกลางหัว (คอ = จากจุดคอ) ในเฟรม 128 · hat แยกต่อฮีโร่เพราะหัวไม่เท่ากัน · COS_WEAR_CARD [x,y,กว้าง,เอียง] บนภาพเต็มตัว 768×1024 */
+const COS_WEAR_SLOTS=['neck','cheek','glasses','hat'];   /* ลำดับวาด ล่าง → บน */
+const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1}};
+const COS_WEAR_FIT={glasses:[1,14.5,42,0],cheek:[-1,20.5,30,0],neck:[0,0,26,0],hat:{momo:[-1,-13,62,4],mint:[-1,-5,54,4],cocoa:[-1,-6,50,4],taro:[-3,-9,60,4],yuzu:[-1,-5,51,4],sesame:[-2,-9,58,4]}};
+const COS_WEAR_CARD={
+  momo:{hat:[392,150,372,3],glasses:[410,284,240,-3],cheek:[402,324,176,-5],neck:[375,372,150,0]},
+  mint:{hat:[402,150,360,3],glasses:[431,275,228,0],cheek:[423,315,176,-2],neck:[400,358,150,0]},
+  cocoa:{hat:[408,150,360,1],glasses:[422,264,256,-5],cheek:[414,304,176,-7],neck:[410,368,150,0]},
+  taro:{hat:[398,145,360,2],glasses:[413,256,220,-2],cheek:[405,296,176,-4],neck:[398,352,150,0]},
+  yuzu:{hat:[412,150,345,0],glasses:[430,256,238,-6],cheek:[422,296,176,-8],neck:[396,362,150,0]},
+  sesame:{hat:[422,155,345,2],glasses:[427,287,240,-3],cheek:[419,327,176,-5],neck:[390,370,150,0]}};
 /* หน้ากากเปลี่ยนสี: แดง = เสื้อ · เขียว = กางเกง (สีใช้ชุดเดียวกับ COS_DYES) */
 const PLAIN_MASK={
   card_momo__plain:'assets/art/skins121/momo/mask/card_momo__plain.webp',
@@ -17284,7 +17349,7 @@ class Game extends Phaser.Scene {
   outfitPopup(){ const hero=Save.data.character||'momo';
     this.slotPopup({id:'oset',title:'Outfits',sub:'Save this look with its dyes, wear it again in one tap',name:'Outfit',own:()=>Cos.setSlots(),max:OSET_MAX,price:OSET_PRICE,get:i=>Cos.set(i),worn:i=>Cos.setWorn(i),save:i=>Cos.setSave(i,hero),buy:()=>Cos.cosSetBuy(),back:()=>{ this._cosPrev=null; this._skinPrev=null; this.buildWardrobe(); },
       wear:i=>{ if(!Cos.setWear(i))return false; Sfx.menuCue?.('ui_cos_equip',.4)||Sfx.select?.(); return true; },
-      cells:set=>COS_SLOTS.map(([k])=>{ const c=k==='skin'?Cos.skinItem(set.skin):Cos.item(set.eq[k]),ic=c&&(k==='skin'?c.icon:this.cosIcon(c)); return {art:ic&&this.realTex?.(ic[0])?ic:null,emoji:c?c.emoji||'•':'—',edge:c?c.col:0x4a3f5c,tint:c&&k!=='skin'?COS_DYES[set.dye?.[c.id]|0]?.[1]:null}; })}); }
+      cells:set=>Cos.tabs().map(([k])=>{ const c=k==='skin'?Cos.skinItem(set.skin):Cos.item(set.eq[k]),ic=c&&(k==='skin'?c.icon:this.cosIcon(c)); return {art:ic&&this.realTex?.(ic[0])?ic:null,emoji:c?c.emoji||'•':'—',edge:c?c.col:0x4a3f5c,tint:c&&k!=='skin'?COS_DYES[set.dye?.[c.id]|0]?.[1]:null}; })}); }
   /* v8.3.213 เจ้าของ: เลือกเครื่องรางภารกิจก่อนเข้าด่าน (1 ใบต่อด่าน) · แตะซ้ำ = ถอด */
   /* v8.3.218 เจ้าของ: หน้าต่างกลางจอใช้ร่วมกัน (เลือก Mod เก่า/ใหม่ · โชว์ผล Merge) */
   gearBox(ph,line){ const W=this.W,H=this.H,sy=this._mScroll||0,c=this.add.container(0,0); c._menuBackdrop=true; this.menu.add(c); const pw=Math.min(W-24,380),px=(W-pw)/2,py=sy+Math.max(8,(H-ph)/2),g=this.add.graphics();
@@ -17773,8 +17838,6 @@ class Game extends Phaser.Scene {
       ['🛡️','God mode in stages: '+(GM.opt('god')?'ON':'off'),()=>{GM.toggle('god');this.buildGm();}],
       ['💥','×10 damage in stages: '+(GM.opt('dmg')?'ON':'off'),()=>{GM.toggle('dmg');this.buildGm();}],
       ['🍡','Sticky Mochi in every stage: '+(GM.opt('sticky')?'ON':'off'),()=>{GM.toggle('sticky');this.buildGm();}],
-      ['🧢','Everyday outfit beret: '+(GM.opt('hat')?'ON':'off'),()=>{GM.toggle('hat');this.buildGm();}],   /* v8.3.204 ใบ 121 */
-      ['👓','Everyday outfit glasses: '+(GM.opt('glasses')?'ON':'off'),()=>{GM.toggle('glasses');this.buildGm();}],
       ['💾','Back up this save',()=>{GM.backup();done('Save backed up');}],
       ['↩️','Restore backup'+(GM.hasBackup()?'':' (none)'),()=>{if(GM.restore())location.reload();else Sfx.error?.();}],
       [GM.testing()?'🔙':'🧪',GM.testing()?'Leave test profile (back to real save)':'Test profile (fresh save, real save kept)',()=>{if(GM.testing()?GM.endTest():GM.startTest())location.reload();}],
@@ -17800,9 +17863,9 @@ class Game extends Phaser.Scene {
   boardRename(){ let n=null; try{ n=window.prompt('Your ranking name (3–14 letters, numbers, space, _ . -)',Board.name()); }catch(e){} if(n==null)return; if(Board.setName(n)){ Sfx.menuCue?.('ui_name_saved',.45)||Sfx.clear?.(); this.showBanner?.('✏️ Name saved',Board.name(),1200); } else { Sfx.error?.(); this.showBanner?.('Name not allowed','Use 3–14 letters or numbers',1500); } this.buildRanking(); }
   /* v8.1.68 เจ้าของ: Wardrobe ใหม่ — หุ่นลองชุด (แตะการ์ด = ลองใส่ก่อนซื้อ) · แท็บแถวเดียว · การ์ดมีป้าย Wearing/Owned · แถบซื้อด้านล่าง (ด้ายไม่พอ = ปุ่มไปร้านด้าย) */
   buildWardrobe(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
-    const w=this.W,h=this.H,hs=this._hdrShift(),tab=this._cosTab=COS_SLOTS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
+    const w=this.W,h=this.H,hs=this._hdrShift(),TABS=Cos.tabs(),tab=this._cosTab=TABS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
     let prev=Cos.item(this._cosPrev); if(prev&&prev.slot!==tab)prev=null; this._cosPrev=prev?prev.id:null;
-    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo';
+    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=COS_WEAR_SLOTS.includes(tab),plainK=isWear?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ Everyday ให้ลองได้เสมอ */ this._wearPrev=isWear?prev:null;
     const top=84+hs,barH=58,barY=h-barH-10,sh=Math.round(Math.max(170,Math.min(270,h*.31))),px=14,pw=w-28;
     // ── หุ่นลองชุด
     { const g=this.add.graphics(),cx=w/2; g.fillStyle(0x000000,.35).fillRoundedRect(px+3,top+5,pw,sh,20).fillStyle(0x221630,.94).fillRoundedRect(px,top,pw,sh,20);
@@ -17810,7 +17873,7 @@ class Game extends Phaser.Scene {
       for(let i=8;i>=1;i--)g.fillStyle(0xffd88a,.07).fillEllipse(cx,top+sh-24,sh*.7*i/8,sh*.12*i/8);
       g.lineStyle(2,0xffd166,.85).strokeRoundedRect(px,top,pw,sh,20).lineStyle(1,0xffffff,.18).strokeRoundedRect(px+5,top+5,pw-10,sh-10,16); this.menu.add(g);
       const ban=isSkin&&!pSkin&&this.realTex?.('skin_banner69'); if(ban){ const bi=this.add.image(cx,top+sh/2,'skin_banner69'),sc=Math.max((pw-8)/bi.width,(sh-8)/bi.height); bi.setScale(sc).setCrop((bi.width-(pw-8)/sc)/2,(bi.height-(sh-8)/sc)/2,(pw-8)/sc,(sh-8)/sc); this.menu.add(bi); }   /* v8.1.73 ใบ 69 F */
-      const ov={}; if(prev)ov[prev.slot]=prev; if(!ban)this.cosEnsurePrev?.(prev); if(!ban)this.lobbyCos?.(cx,top+sh-24,sh*.74,ov,'wardrobe'); if(!ban)this.wardHero?.(cx,top+sh-24,sh*.74,isSkin?(pSkin?(pSkin.base?null:pSkin):Cos.skin(wHero)||null):undefined);
+      const ov={}; if(prev)ov[prev.slot]=prev; if(!ban)this.cosEnsurePrev?.(prev); if(!ban)this.lobbyCos?.(cx,top+sh-24,sh*.74,ov,'wardrobe'); if(!ban)this.wardHero?.(cx,top+sh-24,sh*.74,isSkin?(pSkin?(pSkin.base?null:pSkin):Cos.skin(wHero)||null):plainK||undefined);
       if(prev&&['dash','pop','trail'].includes(prev.slot)){ const pi=this.cosIcon(prev),ik=pi[0]; if(this.realTex?.(ik)){ const o=this.add.image(cx+sh*.42,top+sh*.42,ik,pi[1]).setDisplaySize(64,64); const t=Cos.tint(prev); if(t!=null&&Cos.owns(prev.id))o.setTint(t); this.menu.add(o); this.tweens?.add({targets:o,y:o.y-6,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'}); } T(cx+sh*.42,top+sh*.42+42,prev.slot==='pop'?'On every kill':prev.slot==='dash'?'When you dash':'While you walk',9,'#e8d8ff'); }
       // ด้าย + ปุ่มเติม
       const tw=118,tx=px+10,ty=top+10,tg=this.add.graphics(); tg.fillStyle(0x140c1c,.85).fillRoundedRect(tx,ty,tw,26,13).lineStyle(1.5,0xffb0d8,.9).strokeRoundedRect(tx,ty,tw,26,13).fillStyle(0xff7ab8,1).fillCircle(tx+tw-13,ty+13,10); this.menu.add(tg);
@@ -17820,9 +17883,9 @@ class Game extends Phaser.Scene {
       { const ow=84,ox=px+10,oy=top+42,og=this.add.graphics(); og.fillStyle(0x140c1c,.85).fillRoundedRect(ox,oy,ow,26,13).lineStyle(1.5,0xc9a0ff,.9).strokeRoundedRect(ox,oy,ow,26,13); this.menu.add(og); T(ox+ow/2,oy+13,'👗 Outfits',12,'#f0e4ff'); this._zone(ox,oy-4,ow,34,()=>this.outfitPopup()); this.tapZones[this.tapZones.length-1].tag='ward_outfits'; }   /* v8.3.202 */
       const pn=pSkin||prev,po=pSkin?Cos.skinOwns(pSkin.id):prev&&Cos.owns(prev.id); T(cx,top+sh-10,pn?(po?'':'✨ Trying on · ')+pn.name:isSkin?'Tap a skin to try it on':'Tap an item to try it on',11,pn?'#fff0b8':'#cbb8e0'); }
     // ── แท็บแถวเดียว
-    let y=top+sh+10; const n=COS_SLOTS.length,tbw=(w-28)/n;
-    COS_SLOTS.forEach(([id,label],i)=>{ const on=id==='skin'?!!Cos.data().skin[Save.data.character||'momo']:!!Cos.equipped(id); this.paintedNavButton(this.menu,14+tbw*(i+.5),y+15,tbw-3,30,label,id===tab,()=>{ this._cosTab=id; this._cosPrev=null; this._skinPrev=null; Sfx.select?.(); this.buildWardrobe(); },'cos_'+id); if(on){ const d=this.add.circle(14+tbw*(i+1)-6,y+3,3.5,0x7fe3a8,1).setStrokeStyle(1,0xffffff,.8); this.menu.add(d); } });
-    y+=40;
+    let y=top+sh+10; const n=TABS.length,per=n>6?Math.ceil(n/2):n,tbw=(w-28)/per;   /* v8.3.223 เจ้าของ: เกิน 6 ช่อง = แท็บ 2 แถว */
+    TABS.forEach(([id,label],k)=>{ const i=k%per,y0=y; y+=Math.floor(k/per)*34; const on=id==='skin'?!!Cos.data().skin[Save.data.character||'momo']:!!Cos.equipped(id); this.paintedNavButton(this.menu,14+tbw*(i+.5),y+15,tbw-3,30,label,id===tab,()=>{ this._cosTab=id; this._cosPrev=null; this._skinPrev=null; Sfx.select?.(); this.buildWardrobe(); },'cos_'+id); if(on){ const d=this.add.circle(14+tbw*(i+1)-6,y+3,3.5,0x7fe3a8,1).setStrokeStyle(1,0xffffff,.8); this.menu.add(d); } y=y0; });
+    y+=40+(n>per?34:0);
     if(isSkin){ this.wardSkins(y,barY,pSkin); this.wardSkinBar(pSkin,barY,barH); return; }
     // ── การ์ด
     const all=Cos.shop(tab),cols=3,gap=8,cw=(w-28-gap*(cols-1))/cols;
@@ -17835,8 +17898,8 @@ class Game extends Phaser.Scene {
       g.fillStyle(0x000000,.3).fillRoundedRect(x+2,yy+4,cw,ch,14).fillStyle(0x251b31,.97).fillRoundedRect(x,yy,cw,ch,14).fillStyle(col,.16).fillRoundedRect(x,yy,cw,ch-46,{tl:14,tr:14,bl:0,br:0});
       for(let k=6;k>=1;k--)g.fillStyle(col,.05).fillCircle(x+cw/2,yy+(ch-38)/2+2,cw*.36*k/6);
       g.lineStyle(sel?3:1.5,sel?0xffd166:on?0x7fe3a8:col,sel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
-      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]).setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
-      else { this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
+      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]); if(isWear)o.setScale(isz/Math.max(o.width,o.height)); else o.setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
+      else { if(isWear)this.skinLoad?.(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
       const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail)$/,''),10,'#fff0dc'); nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const lb=on?'WEARING':'OWNED',bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,lb,8,'#ffffff'); T(x+cw/2,yy+ch-14,'🎨 '+COS_DYES[Cos.dye(c.id)][0],10,'#ffd9a8'); }
       else { const pg=this.add.graphics(),aff=Save.threads()>=c.price,pw2=Math.min(cw-14,74); pg.fillStyle(aff?0x5a2a48:0x3a2a36,1).fillRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10).lineStyle(1,aff?0xff9ad0:0x8a7090,1).strokeRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10); this.menu.add(pg); T(x+cw/2,yy+ch-15,'🧶 '+c.price,11,aff?'#ffe0f0':'#b9a0b8'); }
@@ -17846,7 +17909,7 @@ class Game extends Phaser.Scene {
   wardBar(c,y,bh){ const w=this.W,x=14,bw=w-28,g=this.add.graphics(); g.fillStyle(0x000000,.4).fillRoundedRect(x+2,y+4,bw,bh,18).fillStyle(0x1c1226,.96).fillRoundedRect(x,y,bw,bh,18).lineStyle(1.5,0xffd166,.6).strokeRoundedRect(x,y,bw,bh,18); this.menu.add(g);
     const T=(tx,ty,s,fs,col)=>{ const o=this.add.text(tx,ty,s,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5); this.menu.add(o); return o; };
     const btn=(bx,by,ww,hh,fill,edge,label,fn,tag)=>{ const b=this.add.graphics(); b.fillStyle(fill,1).fillRoundedRect(bx,by,ww,hh,14).fillStyle(0xffffff,.16).fillRoundedRect(bx+3,by+3,ww-6,hh*.42,10).lineStyle(2,edge,1).strokeRoundedRect(bx,by,ww,hh,14); this.menu.add(b); T(bx+ww/2,by+hh/2,label,14,'#ffffff'); this._zone(bx,by,ww,hh,fn); this.tapZones[this.tapZones.length-1].tag=tag; return b; };
-    if(!c){ const eq=COS_SLOTS.filter(([s])=>Cos.equipped(s)).length; T(w/2,y+bh/2-8,'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+COS_SLOTS.length+' slots dressed up',10,'#b9a6cf'); return; }
+    if(!c){ const tabs=Cos.tabs(),eq=tabs.filter(([s])=>Cos.equipped(s)).length,wear=COS_WEAR_SLOTS.includes(this._cosTab); T(w/2,y+bh/2-8,wear?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
     const by=y+9,hh=bh-18;
     if(!Cos.owns(c.id)){ if(this.wardPayRow?.(x,by,bw,hh,c.price,cur=>this.cosTap(c,cur),btn,'ward_buy'))return; const aff=Save.threads()>=c.price;
       if(aff){ const b=btn(x+10,by,bw-20,hh,0xe0558f,0xffd166,'Buy & Wear  ·  🧶 '+c.price,()=>this.cosTap(c),'ward_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
@@ -17929,8 +17992,9 @@ class Game extends Phaser.Scene {
   skinKey(k,hero){ if(typeof Cos==='undefined'||!Save.data)return k; const sk=Cos.skin(hero||Save.data.character||'momo'); if(!sk)return k; const q=k+'__'+sk.tag; if(this.realTex?.(q)){ this.plainDye?.(q); return q; } this.skinLoad(q); return k; }
   skinLoad(q){ const fx=typeof ASSET_FX!=='undefined'&&!!ASSET_FX[q],has=fx||typeof ASSET_IMAGES!=='undefined'&&ASSET_IMAGES[q]||typeof ASSET_SHEETS!=='undefined'&&ASSET_SHEETS[q]; if(!has||!this.ensureGroup||(this._skinLoading||(this._skinLoading=new Set())).has(q))return false; this._skinLoading.add(q);
     try{ this.ensureGroup(k=>k===q,()=>{ this._skinLoading.delete(q); const go=()=>{ if(this.state!=='menu'||!this.realTex?.(q))return; if(this._bookCover)return this.time?.delayedCall?.(400,go); this.buildMenuScreen(); }; go(); },{all:true,quiet:true,fx}); }catch(e){ this._skinLoading.delete(q); } return true; }
-  /* v8.3.204 ใบ 121 ชุดเรียบ: เปลี่ยนสีเสื้อ/กางเกงจากหน้ากาก · หมวก/แว่นตามจุดยึดหัวต่อเฟรม (ยังเปิดเฉพาะ GM) */
-  plainGear(){ return typeof GM==='undefined'?[]:PLAIN_GEAR.filter(g=>GM.opt(g.opt)); }
+  /* v8.3.204 ใบ 121 ชุดเรียบ: เปลี่ยนสีเสื้อ/กางเกงจากหน้ากาก · หมวก/แว่นตามจุดยึดหัวต่อเฟรม */
+  /* v8.3.223 เปิดให้ทุกคน: ของที่ใส่อยู่ (หน้า Wardrobe = ชิ้นที่กำลังลองแทนช่องนั้น) → {c,k,slot,p,w} */
+  plainGear(prev){ if(typeof Cos==='undefined'||!Save.data)return []; return COS_WEAR_SLOTS.map(sl=>prev&&prev.slot===sl?prev:Cos.equipped(sl)).filter(c=>c&&COS_WEAR[c.id]).map(c=>Object.assign({c,k:'cos_'+c.id,slot:c.slot},COS_WEAR[c.id])); }
   plainCol(){ return typeof Cos==='undefined'||!Save.data?[0,0]:Cos.tee(); }
   plainMask(q){ const M=this._plainMask||(this._plainMask={}),m=M[q]; if(m)return m.ok?m.im:null; if(typeof Image==='undefined')return null; const r=M[q]={im:new Image(),ok:false}; r.im.onload=()=>{ r.ok=true; if(this.state==='menu'&&/^(?:card|roster)_/.test(q))this.buildMenuScreen(); }; r.im.src=PLAIN_MASK[q]; return null; }
   plainDye(q){ if(typeof PLAIN_MASK==='undefined'||!PLAIN_MASK[q])return false; const [a,b]=this.plainCol(),sig=a+','+b,T=this.textures,t=T.get(q); if((t._plainDye||'0,0')===sig)return !!t._plainDye; const m=this.plainMask(q); if(!m)return false;
@@ -17938,15 +18002,15 @@ class Game extends Phaser.Scene {
     const I=x.getImageData(0,0,w,h),D=I.data,K=y.getImageData(0,0,w,h).data,rgb=n=>[n>>16&255,n>>8&255,n&255],s=a?rgb(COS_DYES[a][1]):null,p=b?rgb(COS_DYES[b][1]):null;
     for(let i=0;i<D.length;i+=4){ if(s&&K[i]>127){ for(let j=0;j<3;j++)D[i+j]=D[i+j]*s[j]/255; } else if(p&&K[i+1]>127){ const l=(D[i]*.3+D[i+1]*.59+D[i+2]*.11)/123; for(let j=0;j<3;j++)D[i+j]=Math.min(255,p[j]*l); } }   /* 123 = ความสว่างของ #4A86C5 */
     x.putImageData(I,0,0); T.remove(q); const n=ASSET_SHEETS[q]?T.addSpriteSheet(q,cv,{frameWidth:128,frameHeight:128}):T.addCanvas(q,cv); if(n){ n._plainDye=sig; n._plainRaw=src; n._codeTex=true; }   /* realTex นับ canvas เป็นภาพสำรอง */ return true; }
-  plainLobby(hk,x,footY,hh){ const h=/^card_(\w+?)__plain$/.exec(hk)?.[1]; if(typeof PLAIN_GEAR==='undefined'||!h)return; if(this.plainCol().some(Boolean))for(const q in PLAIN_MASK)if(q.includes('_'+h+'_'))this.plainMask(q);   /* เตรียมหน้ากากก่อนเข้าด่าน */
-    if(h!=='momo')return; const k=hh/1024; for(const g of this.plainGear()){ if(!this.realTex?.(g.k)){ this.skinLoad?.(g.k); continue; } const o=this.add.image(x+(g.c[0]-384)*k,footY-(1024-g.c[1])*k,g.k).setOrigin(...g.p); o.setScale(g.c[2]*k/o.width).setRotation(g.c[3]*Math.PI/180); this.menu.add(o); this.cosAttach(o,footY,hh); this._cosAttach[this._cosAttach.length-1].pin=o.rotation; } }
-  plainSetup(){ this._plainG=null; if(typeof PLAIN_GEAR==='undefined'||this.character!=='momo'||Cos.skin('momo')?.tag!=='plain')return; const L=this.plainGear(); if(!L.length)return; const miss=L.map(g=>g.k+'_s').filter(k=>!this.realTex?.(k));
+  plainLobby(hk,x,footY,hh){ const h=/^card_(\w+?)__plain$/.exec(hk)?.[1]; if(typeof COS_WEAR==='undefined'||!h)return; if(this.plainCol().some(Boolean))for(const q in PLAIN_MASK)if(q.includes('_'+h+'_'))this.plainMask(q);   /* เตรียมหน้ากากก่อนเข้าด่าน */
+    const k=hh/1024; for(const g of this.plainGear(this.menuScreen==='wardrobe'?this._wearPrev:null)){ const q=COS_WEAR_CARD[h]?.[g.slot]; if(!q)continue; if(!this.realTex?.(g.k)){ this.skinLoad?.(g.k); continue; } const o=this.add.image(x+(q[0]-384)*k,footY-(1024-q[1])*k,g.k).setOrigin(...g.p),t=Cos.owns(g.c.id)?Cos.tint(g.c):null; if(t!=null)o.setTint(t); o.setScale(q[2]*g.w*k/o.width).setRotation(q[3]*Math.PI/180); this.menu.add(o); this.cosAttach(o,footY,hh); this._cosAttach[this._cosAttach.length-1].pin=o.rotation; } }
+  plainSetup(){ this._plainG=null; if(typeof COS_WEAR==='undefined'||Cos.skin(this.character)?.tag!=='plain')return; const L=this.plainGear(); if(!L.length)return; const miss=L.map(g=>g.k+'_s').filter(k=>!this.realTex?.(k));
     if(miss.length&&!this._plainTry&&this.ensureGroup){ this._plainTry=true; this.ensureGroup(k=>miss.includes(k),()=>{ if(this.state==='play')this.plainSetup(); this._plainTry=false; },{all:true,quiet:true}); return; }
-    this._plainG=L.filter(g=>this.realTex?.(g.k+'_s')).map(g=>{ const o=this.add.image(0,0,g.k+'_s').setOrigin(...g.p).setVisible(false); this.camWorld(o); this._cosObjs.push(o); return {g,o}; });
+    this._plainG=L.filter(g=>this.realTex?.(g.k+'_s')).map(g=>{ const o=this.add.image(0,0,g.k+'_s').setOrigin(...g.p).setVisible(false),t=Cos.tint(g.c),F=COS_WEAR_FIT[g.slot],q=Array.isArray(F)?F:F[this.character]||F.momo; if(t!=null)o.setTint(t); g.f=[q[0],q[1],q[2]*g.w,q[3]]; this.camWorld(o); this._cosObjs.push(o); return {g,o}; });
     if(!this._plainHook&&this.events?.on){ this._plainHook=true; this.events.on('prerender',()=>this.plainTick()); } }   /* prerender = หลังฟิสิกส์และท่าอัปเดตแล้ว หมวกไม่ตามหลังตัว */
   plainTick(){ const L=this._plainG,p=this.player; if(!L)return; const key=p?.texture?.key,A=p?.active&&p.visible&&this._skinSwapped?.some(d=>d[0]===key)?COS_ANCHOR[key]?.[p.frame?.name|0]:null;
-    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,ax=A[0]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
-      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setAlpha(p.alpha).setDepth((p.depth??5)+(g.opt==='hat'?.004:.003)); } }
+    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,nk=g.slot==='neck'&&A.length>4?4:0,ax=A[nk]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[nk+1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
+      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setAlpha(p.alpha).setDepth((p.depth??5)+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot))); } }
   // ในด่าน: สลับ texture ใต้ชื่อเดิม (char_<hero>* ↔ char_<hero>*__tag) เพื่อให้ทุกจุดที่ setTexture/setFrame/anim ใช้ภาพสกินโดยไม่ต้องแก้โค้ดต่อสู้
   skinSwap(on){ const T=this.textures; if(!T?.renameTexture)return 0; const done=this._skinSwapped||[]; this._skinSwapped=[]; let n=0;
     for(const [k,q] of done){ if(!T.exists(k+'__orig'))continue; if(T.exists(k)){ if(!T.exists(q))T.renameTexture(k,q); else T.remove(k); } T.renameTexture(k+'__orig',k); n++; }
@@ -17979,7 +18043,7 @@ class Game extends Phaser.Scene {
     this.menu.add(o); this.cosAttach(o,h.footY,h.hh,3); }
   cosTap(c,cur){ if(Cos.owns(c.id)){ Cos.toggle(c.id); Sfx.menuCue?.(Cos.equipped(c.slot)?.id===c.id?'ui_cos_equip':'ui_cos_unequip',.4)||Sfx.select?.(); this.buildWardrobe(); return; }
     if(this._cosPrev!==c.id){ this._cosPrev=c.id; Sfx.ui?.(); this.buildWardrobe(); return; }   /* v8.1.68 แตะครั้งแรก = ลองใส่ · ซื้อจากแถบล่าง */
-    if(Cos.buy(c.id,cur)){ Sfx.menuCue?.('ui_cos_buy',.5)||Sfx.clear?.(); this.showBanner?.('✨ '+c.name,'Equipped on every hero',1500); } else { Sfx.error?.(); this.showBanner?.(cur==='lolli'?'🍭 Not enough Lollipops':'🧶 Not enough Thread','Requires '+c.price+(cur==='lolli'?' Lollipops':' Thread'),1400); } this.buildWardrobe(); }
+    if(Cos.buy(c.id,cur)){ Sfx.menuCue?.('ui_cos_buy',.5)||Sfx.clear?.(); this.showBanner?.('✨ '+c.name,Cos.wear(c)?'Worn with the Everyday outfit':'Equipped on every hero',1500); } else { Sfx.error?.(); this.showBanner?.(cur==='lolli'?'🍭 Not enough Lollipops':'🧶 Not enough Thread','Requires '+c.price+(cur==='lolli'?' Lollipops':' Thread'),1400); } this.buildWardrobe(); }
   /* v8.2.55 มี 🍭 Lollipops = ปุ่มจ่าย 2 ทางคู่กัน (🧶 Thread | 🍭 Lollipops ราคาเท่ากัน) · ไม่มี 🍭 = ปุ่มเดิม (คืน false) */
   wardPayRow(x,by,bw,hh,price,buy,btn,tag){ const L=Save.lollipops?.()||0; if(L<=0)return false; const hw=(bw-30)/2,ct=Save.threads()>=price,cl=L>=price;
     btn(x+10,by,hw,hh,ct?0xe0558f:0x4a3a55,ct?0xffd166:0x7a6a88,'🧶 '+price,()=>{ if(!ct){ Sfx.error?.(); this.menuToast?.('🧶 Need '+(price-Save.threads())+' more Thread','#ffb3c8'); return; } buy('thread'); },tag);

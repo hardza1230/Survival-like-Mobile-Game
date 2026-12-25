@@ -1,0 +1,31 @@
+// v8.3.223 owner: hats, glasses, cheeks and neck items for the Everyday outfit of all six heroes
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),R=path.join(__dirname,'..'),src=fs.readFileSync(path.join(R,'game.js'),'utf8');
+const ctx={Math,ASSET_IMAGES:{},Save:{data:{threads:500},save(){},spendThreads(n){if(this.data.threads<n)return false;this.data.threads-=n;return true;}}};
+vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('const COSMETICS='),src.indexOf('const COS_FIT={'))+';Object.assign(this,{Cos,COSMETICS,COS_SLOTS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK});',ctx);
+const {Cos,COSMETICS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,Save}=ctx,HERO=['momo','mint','cocoa','taro','yuzu','sesame'],PRICE={hat:200,glasses:150,cheek:80,neck:150};
+// every wearable: owner price, worn point, both art sizes shipped and registered
+const items=COSMETICS.filter(c=>Cos.wear(c)); assert.ok(items.length>=2);
+for(const c of items){ assert.strictEqual(c.price,PRICE[c.slot],c.id); const q=COS_WEAR[c.id]; assert.ok(q&&q.p.length===2&&q.p.every(v=>v>=0&&v<=1)&&q.w>.4&&q.w<2,c.id);
+  for(const k of ['cos_'+c.id,'cos_'+c.id+'_s']){ const m=src.match(new RegExp("\\b"+k+":'(assets/[^']+)'")); assert.ok(m,k); assert.strictEqual(fs.readFileSync(path.join(R,m[1])).toString('latin1',0,4),'RIFF'); } }
+// tabs: empty slots stay hidden until their art arrives
+const T=()=>[...Cos.tabs()].map(t=>t[0]); assert.ok(T().includes('hat')&&T().includes('glasses')); for(const sl of COS_WEAR_SLOTS)assert.strictEqual(T().includes(sl),Cos.shop(sl).length>0,sl);
+// every Everyday sheet of every hero has anchors for every frame, inside the 128 cell
+const size=f=>{ const b=fs.readFileSync(path.join(R,f)),t=b.toString('latin1',12,16); return t==='VP8X'?[1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)]:t==='VP8L'?(n=>[1+(n&0x3fff),1+(n>>>14&0x3fff)])(b.readUInt32LE(21)):[b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff]; };
+let sheets=0; for(const k in PLAIN_MASK){ if(!k.startsWith('char_'))continue; sheets++; const a=COS_ANCHOR[k.replace('__plain','')],[w,h]=size(PLAIN_MASK[k]); assert.ok(a,k); assert.strictEqual(a.length,w/128*h/128,k);
+  a.forEach((q,i)=>{ if(q===0)return; assert.strictEqual(q.length,6,k+i); assert.ok(q[0]>25&&q[0]<115&&q[1]>15&&q[1]<110&&Math.abs(q[2])<=45&&q[3]>.4&&q[3]<1.7,k+i+' '+q); assert.ok(Math.hypot(q[4]-q[0],q[5]-q[1])<50*q[3],k+i+' neck'); }); }
+assert.strictEqual(sheets,58); assert.strictEqual(Object.values(COS_ANCHOR).flat().filter(q=>q===0).length,2,'only two knock-out frames hide the items');
+for(const h of HERO){ assert.ok(COS_WEAR_FIT.hat[h],h); for(const sl of COS_WEAR_SLOTS){ const c=COS_WEAR_CARD[h][sl]; assert.ok(c.length===4&&c[0]>300&&c[0]<500&&c[1]>100&&c[1]<420,h+sl); } }
+// buy, wear, take off, saved outfits
+Save.data={threads:500}; assert.ok(Cos.buy('hat_beret')&&Cos.buy('glasses_round')); assert.strictEqual(Save.data.threads,150); assert.strictEqual(Cos.equipped('hat').id,'hat_beret'); assert.deepStrictEqual({...Cos.setNow('momo').eq},{hat:'hat_beret',glasses:'glasses_round'}); Cos.toggle('hat_beret'); assert.strictEqual(Cos.equipped('hat'),null);
+// worn list: draw order and try-on
+const m=n=>{ const i=src.indexOf('\n  '+n+'('),r=/\n  (?:\/\*|\/\/|[A-Za-z_$][\w$]*\()/g; assert.ok(i>0,n); r.lastIndex=i+4; return src.slice(i,r.exec(src).index); };
+vm.runInContext('this.G=class{'+['plainGear','plainSetup','plainTick'].map(m).join('')+'}',ctx); const g=new ctx.G();
+assert.deepStrictEqual([...g.plainGear()].map(q=>q.k),['cos_glasses_round']); assert.deepStrictEqual([...g.plainGear(Cos.item('hat_beret'))].map(q=>q.k),['cos_glasses_round','cos_hat_beret']);
+// in a stage: every hero in Everyday, nothing with the battle outfit
+Cos.toggle('hat_beret'); for(const h of HERO)ctx.ASSET_IMAGES['card_'+h+'__plain']='x';
+const O=()=>{ const o={active:true,width:96}; for(const f of ['setOrigin','setTint','setScale','setRotation','setFlipX','setAlpha','setDepth'])o[f]=v=>{o['_'+f]=v;return o;}; o.setVisible=v=>{o.v=v;return o;}; o.setPosition=(x,y)=>{o.x=x;o.y=y;return o;}; return o; };
+for(const h of HERO){ const s=Object.assign(new ctx.G(),{character:h,realTex:()=>true,add:{image:O},camWorld(){},_cosObjs:[],_skinSwapped:[['char_'+h,'q']],player:{active:true,visible:true,texture:{key:'char_'+h},frame:{name:0},scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:0,y:0,alpha:1,depth:5}});
+  s.plainSetup(); assert.strictEqual(s._plainG.length,2,h); s.plainTick(); const [gl,hat]=s._plainG.map(q=>q.o); assert.ok(gl.v&&hat.v&&hat.y<gl.y&&hat._setDepth>gl._setDepth&&gl._setDepth>5,h);
+  Cos.setSkin(h,h+'_battle'); s.plainSetup(); assert.strictEqual(s._plainG,null,h+' battle outfit'); }
+assert.ok(m('buildWardrobe').includes('TABS.forEach')&&src.includes('worn with the Everyday outfit'));
+console.log('wearables ok');

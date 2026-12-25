@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},
   {v:'8.3.222',date:'2026-12-25',title:'Living Floors',items:['Chapter 1 floors come alive: acid, rushing drains, lava vents, ice and sugar comets','New places to visit: jam jar piles, a sugar shrine and a guarded nest with a gear box']},
   {v:'8.3.221',date:'2026-12-25',title:'The Swarm Bites Back',items:['Chapter 2–3: monsters grow tougher every wave','New Hunger Meter: stay healthy and the swarm gets fiercer, but you earn more Sugar','Elites, Rare Elites and Hunt targets are tougher and hit harder']},
   {v:'8.3.220',date:'2026-12-25',title:'Mission Popup Art',items:['Mission popups have painted frames and scenes: side missions, Grandma’s Pot and table, the Golem oven, Harvest and Vault choices','New icons for Grandma’s dishes, mission charms and their pieces','The upgrade screen is now a candy forge with an anvil, a cookie hammer and new effects','Smaller mission cards before a stage']},
