@@ -1,0 +1,30 @@
+[
+  {
+    "key": "up125_hammer",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Exact two-column one-row atlas on real transparency. Left half only the hammer centered, right half only the anvil centered. Generous gutters. 1. up125_hammer.png - 512x512, real transparent background. Candy forge hammer: head is a chocolate-glazed cookie block with gold trim, handle is a red and white candy stick. Head at the upper right, handle end at the lower left, 45 degrees. Shown at 150 px. 2. up125_anvil.png - 768x384, real transparent background. Candy anvil: dark chocolate block with gold edges, flat top, a little caramel dripping. Seen slightly from above. Shown at 240 px."
+  },
+  {
+    "key": "up125_anvil",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Exact two-column one-row atlas on real transparency. Left half only the hammer centered, right half only the anvil centered. Generous gutters. 1. up125_hammer.png - 512x512, real transparent background. Candy forge hammer: head is a chocolate-glazed cookie block with gold trim, handle is a red and white candy stick. Head at the upper right, handle end at the lower left, 45 degrees. Shown at 150 px. 2. up125_anvil.png - 768x384, real transparent background. Candy anvil: dark chocolate block with gold edges, flat top, a little caramel dripping. Seen slightly from above. Shown at 240 px."
+  },
+  {
+    "key": "up125_bg",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Single tall 9:19.5 vertical portrait full bleed mobile screen artwork. 3. up125_bg.png - 1080x2340, opaque. Candy smithy at night: warm orange ovens glowing at both sides, tool shelves. Keep the upper middle clear and dark for the item, and the lower half dark and plain for text and buttons. Dark upper middle and subdued bottom half."
+  },
+  {
+    "key": "vfx_up125_spark",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Create an exact rectangular animation sprite sheet of light on pure black. 4. vfx_up125_spark.png - 8 frames of 256x256, 4 columns x 2 rows (1024x512). Sugar sparks flying from a hammer strike. Do not draw a hammer. Equal square cells with no separators, centered emitter, 20% safety margins per cell, each cell distinct, consistent motion from left to right then down. First initiates the action, middle strongest, remaining frames decay, final frame faint near black. Pure #000 black background throughout."
+  },
+  {
+    "key": "vfx_up125_absorb",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Create an exact rectangular animation sprite sheet of light on pure black. 5. vfx_up125_absorb.png - 8 frames of 256x256, 4x2 (1024x512). Pink sugar dust and green cream swirling inward to the center. Equal square cells with no separators, centered emitter, 20% safety margins per cell, each cell distinct, consistent motion from left to right then down. First initiates the action, middle strongest, remaining frames decay, final frame faint near black. Pure #000 black background throughout."
+  },
+  {
+    "key": "vfx_up125_burst",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Create an exact rectangular animation sprite sheet of light on pure black. 6. vfx_up125_burst.png - 12 frames of 384x384, 4 columns x 3 rows (1536x1152). Golden light burst with a ring and sugar crystals. Equal square cells with no separators, centered emitter, 20% safety margins per cell, each cell distinct, consistent motion from left to right then down. First initiates the action, middle strongest, remaining frames decay, final frame faint near black. Pure #000 black background throughout."
+  },
+  {
+    "key": "vfx_up125_bonus",
+    "prompt": "Cute Mochi Mayhem mobile game confectionery fantasy, hand-painted soft dimensional rendering with thick dark brown outline, glossy candy highlights and soft warm light upper left, low visual noise. No letters, numbers, logos, watermark, humans, or checkerboards. Create an exact rectangular animation sprite sheet of light on pure black. 7. vfx_up125_bonus.png - 12 frames of 384x384, 4x3 (1536x1152). A big gold star breaks into small stars with light ribbons. Equal square cells with no separators, centered emitter, 20% safety margins per cell, each cell distinct, consistent motion from left to right then down. First initiates the action, middle strongest, remaining frames decay, final frame faint near black. Pure #000 black background throughout."
+  }
+]

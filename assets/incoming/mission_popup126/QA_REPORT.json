@@ -1,0 +1,436 @@
+[
+  {
+    "key": "ic_gp_sugar_s",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "491dd01240531a2433402b4e963481c0b8790e2e22f6cb3fda144f83ec4b8369"
+  },
+  {
+    "key": "ic_gp_sugar_l",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "1325050f5b2343c39859a977bfb3a7a2e2e343f8c60dd8eb5bedece547dc39cf"
+  },
+  {
+    "key": "ic_gp_jam",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "655b314fda91167535184b5feb05bc9d8faa3aad25ac25e8841fa57fbc1b6dc1"
+  },
+  {
+    "key": "ic_gp_ink",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "bd19bff661b5e07a82ebb4b6b309a08c52735c4849a92e197544bd8b1da622b0"
+  },
+  {
+    "key": "ic_gp_box_r",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "eccc1f17f9288333b4d86cd1339e02045786295c1d878e466d7dd848d806ea3e"
+  },
+  {
+    "key": "ic_gp_box_e",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "57e5bab519d8f7fae8bed3559364d7530ef22fffff91f0be8313a0c979cdaabb"
+  },
+  {
+    "key": "ic_gp_stone",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "a375c0b13516f2747c38eb2a2e1f85e419001e140a507387103c0806d2ff1147"
+  },
+  {
+    "key": "ic_gp_legend",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "9b5ce974478c50f6ea5ca94b2170ba9fb9a8e20353989a94c616d922c3dfec81"
+  },
+  {
+    "key": "pop126_serve",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "ae49e8e9db42009b8de851b62164c7f82d64a6db330d2ebd960b76803f07d4a0"
+  },
+  {
+    "key": "pop126_salty",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "08dae99c63613c187e2cae946129fb09cfaaa75b33cde894569599758a15af66"
+  },
+  {
+    "key": "pop126_spicy",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "8c9e8217cf4f94032ec0529292d739ec7be0774b9ad42551f99009739a17a206"
+  },
+  {
+    "key": "pop126_flavor",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "758c4993a24439d65688f5b29eacf96fa90f3de127448625aa8d532c54e6ae29"
+  },
+  {
+    "key": "pop126_frame",
+    "dimensions": [
+      512,
+      512
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "ab5362997af2b777fd4868d3a82650144f8e9731a1e673a6070c3e52ee7b7d3f"
+  },
+  {
+    "key": "pop126_card",
+    "dimensions": [
+      1152,
+      160
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 3,
+    "sha256": "bd7576ecf5744c65176deff0ee896ea022ab2abaa964554ba014501004059243"
+  },
+  {
+    "key": "pop126_grandmasPot",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "448c8d89e5eb6aa861726fc487deedfa747e7e22424c1f9c95269fbcdbe7ac05"
+  },
+  {
+    "key": "pop126_pot_ready",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "1efc8a30199cd77d7dad1504c6eb13d0ba1af171b7ced583b859f4fd18b8708b"
+  },
+  {
+    "key": "pop126_pot_table",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "04df2541b07d47fc4537f7d1726fc09634c981d329775c25dc706f413496fd8e"
+  },
+  {
+    "key": "pop126_golem_bake",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "afe3b40c48e2bad5fb6cd04a371e53e62283443148e860451fdd294871ce6bc6"
+  },
+  {
+    "key": "pop126_hunt",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "f658e071f98fcb41f0c646e056d0e5956d408f90212ed49b6a318f0212393839"
+  },
+  {
+    "key": "pop126_purge",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "08e3966d49dea794eba67ad95311eca0174cf048335224206c4fa98a6663800f"
+  },
+  {
+    "key": "pop126_capture",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "d079eaff6127fde339771bb153347a2a873eb23c5b3ebf909f462c8cc215ba9c"
+  },
+  {
+    "key": "pop126_cleanAir",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "225946bd8a531552e1881dfed343d372a6fb1e47cc42af429084d49db93c9b79"
+  },
+  {
+    "key": "pop126_defendNectar",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "dca563ef3eb6e9aa7bf2e48e30e653f2e59cbbbf52dd6a6d52270618f4e65ce9"
+  },
+  {
+    "key": "pop126_vaultAltar",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "f8ed9c5ccff460cba729ad81a0e25c683ab93fb13e1228df2126b0703a33a718"
+  },
+  {
+    "key": "pop126_frozenPantry",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "62c9321c153e5537937e7af50d574d27338c03a7145ab176a41bebfa5bf19e3f"
+  },
+  {
+    "key": "pop126_season_pick",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "6a3360ba3e63e32c6a87cca1892b2070987887c7526fc26e536703d21b10ea84"
+  },
+  {
+    "key": "pop126_trial_decide",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "94dd01d55377fe823d7f36f18cd295d0a1357ff2cf0b6ef6bb1429e8ef4851b4"
+  },
+  {
+    "key": "pop126_hungerHerald",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "78513b1500a3023ec2d43dde79b26cb2edff87df02d11f862f454702eaad5d5f"
+  },
+  {
+    "key": "pop126_mirrorPath",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "24740c6810936b5e743274d806cc3e1dbbe4838eeb77286842ffbb17de06432d"
+  },
+  {
+    "key": "pop126_hungersMouth",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "7a906368c20c8e83ebf349558db6db2faaad5f25dbb9b4bebc239fc7f551d76f"
+  },
+  {
+    "key": "pop126_shakeTrees",
+    "dimensions": [
+      1024,
+      448
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      255,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "50f9d10fc4569fbb1d96e7ef28df96f3c4c8e21e819e95f544a073bad04eec0e"
+  }
+]

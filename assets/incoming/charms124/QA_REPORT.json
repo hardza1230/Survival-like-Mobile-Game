@@ -1,0 +1,226 @@
+[
+  {
+    "key": "ch124_frag_herald",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "57fd6d5506b357ff5b67d428a4b62eb43a6847aadc0e679d9e4d46c71bfda55f"
+  },
+  {
+    "key": "ch124_charm_herald",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "a2a04efd2cff4662bb669f5bf1b3eddd2627eb207726923d1df971df34d13ec3"
+  },
+  {
+    "key": "ch124_frag_pot",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "7b8cb160e35f41e505b93fbe5d7e26a84e0bb3772b97a080fc50c3ae067a2dda"
+  },
+  {
+    "key": "ch124_charm_pot",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "b22cdd434a5f370f0c3eaa69293a8affc958260b629b27f2850eb63f2093bac6"
+  },
+  {
+    "key": "ch124_frag_golem",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "7c6e0a23a13932c7b9b722804e711388c1eaae9978c0c70169b10a81be532af4"
+  },
+  {
+    "key": "ch124_charm_golem",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "176175d7d3eee331912f50bbb5bc797571933de4293b9ae63eb5798f7d5d9a7e"
+  },
+  {
+    "key": "ch124_frag_fog",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "eca654b6ed9995e00fca2499ab590767ff493e7014f6093ca7d3a34b30aace3d"
+  },
+  {
+    "key": "ch124_charm_fog",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "6f840d05d88a8e5838a017788b9fb84516c02d831b15045267d476601a8c7328"
+  },
+  {
+    "key": "ch124_frag_trees",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "aa0fa773a99cf9afaa9b1731f408d9e17f86d00202331c329a3f03468bd7a96b"
+  },
+  {
+    "key": "ch124_charm_trees",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "112b62bf50f256664be4523184958dda2e2a1827016034cf2ffd25f64b18b4ce"
+  },
+  {
+    "key": "ch124_frag_mirror",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "94326fa170feb3ef9af0ed19738d0f01520d1621ee831628a88d3134dd284427"
+  },
+  {
+    "key": "ch124_charm_mirror",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "69f606f0b03ff3be1d5ab693e6d286111943631ee80acac24fd2fbba3f5de536"
+  },
+  {
+    "key": "ch124_frag_vault",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "93b70fbc98673238077967607ee0129f6834612e5c643d7d14c09b00e03ac01f"
+  },
+  {
+    "key": "ch124_charm_vault",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "distinctFrames": 1,
+    "sha256": "be27c91a91b7f6794ef09082e5b9094d552f61acdcf78ecac076e561ccbad88a"
+  },
+  {
+    "key": "ch124_frag_nectar",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "distinctFrames": 1,
+    "sha256": "578e34a5ad9096caedce9ec45f8263e5b3b721b79e4d5a149e8f1feaf1933154"
+  },
+  {
+    "key": "ch124_charm_nectar",
+    "dimensions": [
+      256,
+      256
+    ],
+    "rgba8": true,
+    "alphaRange": [
+      0,
+      253
+    ],
+    "distinctFrames": 1,
+    "sha256": "1653482df16f489d5711900dab419d3a6573aa18377b04f2b19fc4d5f06271b0"
+  }
+]
