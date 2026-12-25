@@ -1,0 +1,290 @@
+[
+  {
+    "key": "ch124_frag_herald",
+    "file": "ch124_frag_herald.png",
+    "bytes": 26314,
+    "sha256": "357b4bb4dc4ba78de2d5d3abf90504015280fc2895d2683c2bdceba3e7ba1cba",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_herald",
+    "file": "ch124_charm_herald.png",
+    "bytes": 52656,
+    "sha256": "8b10a49b01e99cbd3a3d7706e245a58dbf3f32696bb7d1746a03bf900fe51f4d",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_pot",
+    "file": "ch124_frag_pot.png",
+    "bytes": 20481,
+    "sha256": "639bb37c4722f7ba9f272b43e0aaa07436b06a6ff6bb7e20e5a98cdc671657a3",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_pot",
+    "file": "ch124_charm_pot.png",
+    "bytes": 51398,
+    "sha256": "dca5b2c59979cea282a6c08558e3adab3946a951ee6f436c7ede2e46b342bb0e",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_golem",
+    "file": "ch124_frag_golem.png",
+    "bytes": 17681,
+    "sha256": "cfbae52c7c773576532787b9a48c32cfac9ac65940dd76617c40e05e472c3666",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_golem",
+    "file": "ch124_charm_golem.png",
+    "bytes": 45037,
+    "sha256": "6877e6bf918b73dd6d4eefb26db5a4849145fc1ef9d7933c458f357df06b8fff",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_fog",
+    "file": "ch124_frag_fog.png",
+    "bytes": 25537,
+    "sha256": "b9891774342a174aa889d7772536788515aa467e2715cd1ddc455bf8ba48b8c0",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_fog",
+    "file": "ch124_charm_fog.png",
+    "bytes": 45357,
+    "sha256": "44257ec958a98fa223117f774ab26b81867e458a16bfafcd1ad3dbfe47293ba6",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_trees",
+    "file": "ch124_frag_trees.png",
+    "bytes": 16890,
+    "sha256": "a438e3e13ea5fa93ef4cb4932eb269c6b2166b5bace8b487e3aa325d97844ead",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_trees",
+    "file": "ch124_charm_trees.png",
+    "bytes": 60458,
+    "sha256": "4d5beb2b6623e0c1e88cffcd9ddcd3c59347fe9aba5d7620cc969f23acd33a23",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_mirror",
+    "file": "ch124_frag_mirror.png",
+    "bytes": 25840,
+    "sha256": "6a66357117aaa273fd82c544983398a592081000d8f44463ca7d563c1106d1d7",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_mirror",
+    "file": "ch124_charm_mirror.png",
+    "bytes": 47016,
+    "sha256": "21a9b29c421604adcb97f3f991bd79084ff9d63fba48890dfd5be64103bec5da",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_vault",
+    "file": "ch124_frag_vault.png",
+    "bytes": 20355,
+    "sha256": "4f8a8dde9ac0e627a643e201a7c13dfee40870a13b73844dcfc7cfdb4aae5730",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_vault",
+    "file": "ch124_charm_vault.png",
+    "bytes": 37171,
+    "sha256": "59f8d8960b851bf32c406ec2c79203a51bcecf343fd97b62de17298d609488cb",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_frag_nectar",
+    "file": "ch124_frag_nectar.png",
+    "bytes": 23066,
+    "sha256": "0488d0ab0c02ab53e4ce867354b98f2e4b69db93e6a195e71df3dbeff058dd59",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  },
+  {
+    "key": "ch124_charm_nectar",
+    "file": "ch124_charm_nectar.png",
+    "bytes": 53005,
+    "sha256": "b6d651f0514525eaecec8d1071e598f1419fd9ef95d7a667c3bb47dfab10cd2b",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "background": "transparent"
+  }
+]
