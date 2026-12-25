@@ -2275,7 +2275,7 @@
     if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
     const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
   /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ข้างตัวหลักตลอดบัพ 8 วิ · แรง SUPPORT_FIGHT_POW (40%) ของดาเมจต่อวินาทีจริงของตัวหลัก (เฉลี่ย ~8 วิล่าสุด) */
-  dpsNote(a){ if(this._rawPctHit)return; if(this._dpsCap!=null){ a=Math.min(a,this._dpsCap); this._dpsCap=null; } if(!(a>0))return; const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
+  dpsNote(a){ if(this._rawPctHit)return; if(this._dpsCap!=null){ a=Math.min(a,this._dpsCap); this._dpsCap=null; } if(!(a>0))return; if(this._mw)this._mw.deal+=a;   /* v8.3.231 ร่างสะท้อนตี 50% ของที่เราทำได้ */ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
   mainDps(){ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; return (this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)/T; }
   supportFightTick(dt){ const F=this._supFight; if(!F)return; const sp=F.sp,P=this.player;
     if(!sp?.active||!F.alive()){ this._supFight=null; F.out(); return; }

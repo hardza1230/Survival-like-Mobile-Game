@@ -22,7 +22,6 @@ assert(method('hungerCrackHud').includes("'Final wave '+Math.max(1,c.fwN||0)+'/'
 assert(s.includes("'Uses 1 🪨 · spent even if you fall'"),'Domain warning');
 assert(method('ultTick').includes('S.dt-=dt;if(S.dt<=0)this.ultFinish(o,S,\'take\')'),'Ultimatum auto Take');
 assert(s.includes("FP_ROLE_ICON[role])||null,mk=!cap&&k%5===2"),'Pantry role icons');
-assert(s.includes("m.t?.setAngle?.(blk?Math.sin(S.t*38)*4:0)"),'Mirror fade shake');
 assert(s.includes("kind==='hive'?[0,1].map(()=>this.sigText(q.x,q.y-40,'🐝',18))"),'hive bees');
 assert(method('ggTick').includes('this.missionEdgeMarks?.(S.carriers.filter('),'Golem edge marks');
 // edge marks: only off-screen points, max 4, the rest hidden

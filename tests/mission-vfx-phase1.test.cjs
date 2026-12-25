@@ -29,5 +29,5 @@ for (const [key, frames, home] of [['vfx_seed_rift_feed', 12, 10], ['vfx_mirror_
 }
 assert.match(game, /if\(!feedCue&&this.realTex\?\.\('vfx_seed_rift_feed'\)\)feedCue=!!this.artFx\?\./);
 assert.match(game, /if\(!feedCue\)this.vfxSpawnPoof\?\.\(e.x,e.y\);\n\s*S.seeds\+\+/);
-assert.match(game, /if\(!this.realTex\?\.\('vfx_mirror_path_lock'\)\|\|!this.artFx\?\.\('vfx_mirror_path_lock',m.x,m.y-38,128\)\)this.vfxHitRing\?\./);
+assert.match(game, /this.artFx\?\.\('vfx_mirror_path_lock',S.x,S.y-38,230\)/);
 console.log('Mission VFX phase 1: 12/8 one-shots, correct stage groups, fallback cues and host events passed');

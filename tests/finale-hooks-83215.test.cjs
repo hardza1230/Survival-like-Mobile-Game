@@ -10,11 +10,10 @@ has("if(last){ this.finaleHorde?.(this.waveObjective,this.waveObjective,0);",'cr
 has("this.finaleHorde?.(o,o,FOG_SEC-c.t)",'fog: last seconds');
 has("o.storm.passed.filter(Boolean).length>=3)this.finaleHorde",'harvest: last season');
 has("S.trees.filter(t=>!t.done).length<=1)this.finaleHorde",'trees: one left');
-has("if(lit===o.target-1)this.finaleHorde",'mirrors: one left');
 has("w._channel=0;if(o.progress>=o.target-1)this.finaleHorde",'wisp: last core');
 has("this.finaleHorde?.(o,o,o.target-o.progress)",'nectar: last seconds');
 has("if(S.r>=S.rounds)this.finaleHorde",'vault: last round only');
-// Mirror Path: ฉากจบแทนระเบิดเดิม ไม่ระเบิดซ้อน · นอกภารกิจรองยังใช้ของเดิม
-has("&&!S.blast&&this.finSide?.(o)){ S.blast=true;",'mirror finale replaces its own blast'); has("else if(lit>=o.target&&!S.blast){ S.blast=true; const R=520;",'old blast stays elsewhere');
+// v8.3.231 Mirror World: ฉากจบแทนระเบิดเดิม · นอกภารกิจรองยังใช้ระเบิดเดิม
+has("this.finaleHorde?.(o,S,o.target-S.on)",'mirror world: last seconds'); has("if(this.finSide?.(o))o._finPts=",'mirror world finale'); has("this.artFx?.('msn71_crystal_blast',P.x,P.y,1040)",'old blast stays elsewhere');
 assert(/FIN_XP=\.5\b/.test(g),'half EXP');
 console.log('Finale hooks (v8.3.215): 9 missions wired passed');

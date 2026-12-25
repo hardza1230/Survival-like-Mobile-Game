@@ -1,6 +1,21 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.230 — Throne Road Floors
+# Latest delivery: v8.3.231 — Mirror World
+
+Owner request (25 Dec): "Light the Mirror" was bland. The owner picked the "world inside the mirror" plan with its proposed numbers, plus a dark Shadow of the hero that works like a Rogue Exile: random strength and random drops. The mission key stays `mirrorPath`; the in-game name is now **Mirror World**.
+
+- **How it plays:** a mirror appears near the hero. Walk in and the stage turns to glass for 20 s (10 s when a mission runs at half length). It cannot be lost once you are inside. If you never walk in, the mission runs out as before.
+- **Glass foes:** a dying foe shatters and deals 35% of max HP to foes within 95 px (Elite and miniboss 3%, bosses none). One foe can be hit once every 0.25 s and 4 foes shatter per frame, so a chain cannot wipe the screen or stall the phone.
+- **Reflection:** copies the hero's pose and deals 50% of the damage the hero really dealt, split over up to 3 foes. The same share for every build. It does not hit bosses.
+- **3 Mirror Shades:** run out of the mirror, each drops Sugar (4 + 1.2 per stage, as the Hollow Trees).
+- **Hero Shadow:** one per mission. It rolls 1–5★ (30/30/22/13/5%), then HP ×0.7–3.2 and damage ×0.8–1.7 of that stage's Elite, HP and damage ±15%, random speed, 1–3 of three moves (shots, dash, ring) and 0–2 Elite mods. It drops 1/2/3/4/6 random items (Gear box 35%, currency 35%, Sugar 30%). 3★ and up always has a Gear box, 4★ and up at least Rare. It stays after the world breaks until it dies.
+- **End:** the world shatters and the usual mission finale and reward follow. The reward is unchanged.
+- **Voice:** Ruby's two old lines told players to charge mirrors, so they no longer play. New lines need an audio order.
+- **Art:** existing mirror, shade and hero sheets, tinted. No new files.
+- **Numbers I chose:** everything in the Hero Shadow line, the 95 px radius and the glass limits. All are in `MW` / `MW_SHADOW` (src/00).
+- **Tests:** `tests/mirror-world-83231.test.cjs`; old mirror checks removed or updated in five tests.
+
+# Previous delivery: v8.3.230 — Throne Road Floors
 
 Owner request (25 Dec): start the Chapter 3 floors of the approved plan. All 15 Story stages now have a floor of their own.
 
@@ -14,21 +29,3 @@ Owner request (25 Dec): start the Chapter 3 floors of the approved plan. All 15 
 - **Art:** 7 small files (0.07 MB) from art already in the game, coloured to each floor (`scripts/pack-floor229.py`). Explosions reuse the VFX the stage already loads.
 - **Numbers I chose:** burn, regrow and recharge times, eight shards with a reach of 300, plate blast radius 105. All are in `FLOOR` / `FLOOR_LOOK` (src/00).
 - **Tests:** `tests/floor-poi-83222.test.cjs` covers all 15 stages.
-
-# Previous delivery: v8.3.229 — Living Garden Floors
-
-Owner request (25 Dec): make the floor gimmicks of some stages blend into the stage, and start the Chapter 2 floors of the approved plan.
-
-- **Chapter 1 look:** acid, drains, lava vents, ice and comet craters are repainted in the colours of their own floor, without the thick sticker outline, with a soft edge. Spots are flipped and turned at random. The drain channel is shallow water with the tiles showing through; the yellow line appears only in the 1 s before a surge. Rules and sizes are the same.
-- **Chapter 2 floors (4 spots per stage):**
-  - C2-1 Ferment rain: a drop lands on a ring after 1 s, then the spot moves.
-  - C2-2 Spore pods: clusters of 3. Walking close lights the nearest pod and the others follow every 0.3 s. They grow back in 6 s.
-  - C2-3 Honey pools: monsters move at 50% (Elite 75%), the hero is slowed too.
-  - C2-4: one kind per wave — pods, honey, rain, ice.
-  - C2-5 Thorn roots: they tremble for 1 s, then stab upward.
-- **Owner numbers kept:** monsters 30% of max HP, Elite and miniboss 2%, bosses none, hero 4% with a 1 s warning. Acid, ice and honey never hurt the hero.
-- **Places to visit:** jar piles, the buff shrine and the guarded nest now also appear in Chapter 2.
-- **Bug fixed:** a monster that had just flashed white from a hit could be skipped by acid and ice, because both used the same timer.
-- **Art:** 11 small files (0.23 MB) made by `scripts/pack-floor229.py` from art already in the game; loaded with the stage only.
-- **Numbers I chose:** honey slow, pod distance and timing, spot sizes. All are in `FLOOR` / `FLOOR_LOOK` (src/00).
-- **Tests:** `tests/floor-poi-83222.test.cjs` covers all ten stages.

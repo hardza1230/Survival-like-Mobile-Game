@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.231',date:'2026-12-25',title:'Mirror World',items:['Light the Mirror is now Mirror World: step into the mirror and fight in a world of glass','Your reflection fights beside you, and foes shatter into their neighbours','Beware your own Shadow: its strength and its loot are different every time']},
   {v:'8.3.230',date:'2026-12-25',title:'Throne Road Floors',items:['New Chapter 3 floors: creeping fire, rotten windfall, singing crystals, rune plates and currents','Every Story stage now has its own living floor','Jar piles, buff shrines and guarded nests now appear in Chapter 3']},
   {v:'8.3.229',date:'2026-12-25',title:'Living Garden Floors',items:['Chapter 1 floor hazards now blend into each stage','New Chapter 2 floors: ferment rain, spore pods, honey pools and thorn roots','Jar piles, buff shrines and guarded nests now appear in Chapter 2']},
   {v:'8.3.228',date:'2026-12-25',title:'Steeper Upgrades',items:['Gear upgrades past +10 now cost twice the Sugar and Twist Cream. Up to +10 the price is the same.']},

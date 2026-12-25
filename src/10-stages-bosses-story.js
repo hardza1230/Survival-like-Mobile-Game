@@ -681,7 +681,7 @@ const RUBY_TIPS={
   /* v8.1.104 ภารกิจประจำด่าน/League 14 แบบ: Ruby อธิบายตอนเริ่ม (เดิมเงียบ) · เสียงใบ A13 */
   seedRift:{say:'Catch the [seed carriers] before they feed the rift!',short:'Catch the [seed carriers]!'},
   shakeTrees:{say:'Stand under each [tree] to shake it. Fruit, or a surprise!',short:'Shake every [tree]!'},
-  mirrorPath:{say:'Stand by each [mirror] to charge it. Then the crystal blasts!',short:'Charge every [mirror]!'},
+  mirrorPath:{say:'Step into the [mirror]! Your reflection will help you.',short:'Step into the [mirror]!'},
   vaultAltar:{say:'Pick a [curse], then take the loot or risk it for more!',short:'Pick a curse, then [take] or [risk]!'},
   ultimatum:{say:'Each round adds a [curse]. Take the pot, or risk it for more!',short:'Take the pot or [risk] it!'},
   lastLight:{say:'Keep one [lantern] burning! Stand close to rekindle them.',short:'Keep a [lantern] lit!'},

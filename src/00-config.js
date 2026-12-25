@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.230';
+const GAME_VERSION = '8.3.231';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -210,8 +210,12 @@ const SWEET_HEAL=.002;   /* v8.3.212 เจ้าของ: Sweet Infusion ฮ�
 /* v8.3.213 เจ้าของ 24 ธ.ค.: ของประจำภารกิจรอง 8 แบบ · เศษ CHARM_PER → เครื่องราง 1 (ใช้ก่อนเข้าด่าน Story ได้ครั้งละ 1) · เศษต่อครั้งตามระดับง่าย/กลาง/ยาก · หน้าใช้เปิดหลังผ่าน C1-5 · ไม่มีใบไหนเพิ่มดาเมจ */
 /* v8.3.214 เจ้าของ 24 ธ.ค.: Mayhem Finale ของภารกิจรองใน Story · ฝูงท้าย 80 ตัว (HP 1) → ภาพช้า → ระเบิดตามธีม · ธรรมดาตายทั้งจอ Elite −30% บอส/มินิบอสไม่โดน */
 const FIN_HORDE=80,FIN_BATCH=40,FIN_SLOW=600,FIN_ELITE=.3,FIN_MID_R=320,FIN_LAST=6,FIN_XP=.5;
+/* v8.3.231 เจ้าของ: Light the Mirror Path → "โลกในกระจก" (Mirror World) · เดินเข้ากระจก = ด่านเป็นแก้ว 20 วิ · ร่างสะท้อนช่วยสู้ 50% · มอนตายแล้วแตกใส่ข้างๆ 35% (Elite 3% · บอสไม่โดน) · เงากระจก 3 ตัว · เงาดำของฮีโร่แบบ Rogue Exile สุ่มความเก่งและของดรอป */
+const MW={sec:20,near:74,ally:.5,allyCd:.45,allyR:420,mob:.35,elite:.03,r:95,again:.25,perTick:4,shades:3,shadeAt:[1,4,7],shadowAt:2.5,col:0x7fb6ea,floor:0x4f6fd0};
+/* w = น้ำหนักสุ่มดาว · hp/dmg = เท่าของ Elite ด่านนั้น · n = ของที่ดรอป · sk = จำนวนท่า · afx = ม็อด Elite */
+const MW_SHADOW=[{w:30,hp:.7,dmg:.8,n:1,sk:1,afx:0},{w:30,hp:1.1,dmg:1,n:2,sk:1,afx:0},{w:22,hp:1.7,dmg:1.2,n:3,sk:2,afx:1},{w:13,hp:2.4,dmg:1.4,n:4,sk:2,afx:1},{w:5,hp:3.2,dmg:1.7,n:6,sk:3,afx:2}],MW_SHADOW_RND=.15,MW_SHADOW_SPD=[62,108],MW_DROP=[['gear',.35],['cur',.35],['sugar',.3]],MW_STAR_COL=[0xc9c4d8,0x8fe0a0,0x6fb6ff,0xc98cff,0xffc34d];
 const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'GOLEM SMASH'},
-  hunt:{c:0xff5a6a,slam:'THREAT DOWN'},capture:{c:0xc58bff,slam:'CRACK ERUPTED'},cleanAir:{c:0xe8f6ff,slam:'FLAVOUR BACK'},seasonCycle:{c:0xff9dc4,slam:'FOUR SEASONS'},shakeTrees:{c:0x9cff6b,slam:'FRUIT BOMB'},mirrorPath:{c:0xbfe8ff,slam:'CRYSTAL BLAST'},purge:{c:0xffe6a0,slam:'PURE LIGHT'},defendNectar:{c:0xff8fb5,slam:'FULL BLOOM'},vaultAltar:{c:0xffd166,slam:'JACKPOT'}};   /* v8.3.215 ครบทุกภารกิจรอง */
+  hunt:{c:0xff5a6a,slam:'THREAT DOWN'},capture:{c:0xc58bff,slam:'CRACK ERUPTED'},cleanAir:{c:0xe8f6ff,slam:'FLAVOUR BACK'},seasonCycle:{c:0xff9dc4,slam:'FOUR SEASONS'},shakeTrees:{c:0x9cff6b,slam:'FRUIT BOMB'},mirrorPath:{c:0xbfe8ff,slam:'WORLD SHATTERED'},purge:{c:0xffe6a0,slam:'PURE LIGHT'},defendNectar:{c:0xff8fb5,slam:'FULL BLOOM'},vaultAltar:{c:0xffd166,slam:'JACKPOT'}};   /* v8.3.215 ครบทุกภารกิจรอง */
 const CHARM_PER=20,CHARM_GAIN=[5,7,10],CHARM_OPEN=5,CHARM_FX={elite:1.5,golem:2,sugar:.3,box:1.5,heal:.3,healAt:.25};
 const CHARMS=[
   {k:'herald',m:'hungerHerald',fem:'📯',frag:'Horn Shard',em:'📯',name:'Herald’s Horn',desc:'Elites appear 50% more often'},

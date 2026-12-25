@@ -13,5 +13,5 @@ const T=vm.runInNewContext('class T{'+['enemyDeathPop','lootPopIn'].map(grab).jo
 assert(/killEnemy\(e\)\{ if\(e&&e\.active&&this\._mouthRed\?\.boss===e\)\{[^}]+this\.hmRedFinish\(true\);return;\} if\(e&&e\.active&&!e\.isBoss&&!e\.isMini&&!e\.isDummy\)this\.enemyDeathPop\?\.\(e\);/.test(src));
 assert(/nowT-\(e\._critFlashAt\|\|0\)>220\)\{ e\._critFlashAt=nowT; e\.setTintFill\(0xffffff\);/.test(src),'crit flash throttled');
 assert(src.includes("bob=!hasWalk&&state==='walk'?Math.abs(Math.sin(e.stepT))*.07:0"),'step bob');
-assert.equal((src.match(/this\.lootPopIn\?\.\(g,y\); return g; \}/g)||[]).length,2,'gear + currency drops pop in');
+assert.equal((src.match(/this\.lootPopIn\?\.\(g,y\); return g; \}/g)||[]).length,3,'gear + currency + mirror Sugar drops pop in');
 console.log('Monster/loot animation 8.2.10 passed');

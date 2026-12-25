@@ -139,7 +139,6 @@ assert(src.includes('G2_ASK=3'), 'Bake panel opens by itself at 3 parts (v8.3.18
 assert(src.includes('t.waitFoes=[]'), 'Shake Trees tracks hive/mimic foes before incrementing progress');
 assert(src.includes('HH_EMPOWER_GOAL=12')&&src.includes('S.powKills>=HH_EMPOWER_GOAL'), 'Hunger Herald early-clear at 12 empowered kills');
 assert(src.includes('👑 Speed burst!'), 'Frozen Pantry Captain paint grants speed burst');
-assert(src.includes('const dm=Math.round(12+si*2.5)'), 'Mirror Path lit-beam burn buffed');
 assert(src.includes('e._fogShade&&this.dist(e.x,e.y,w.x,w.y)<360'), 'Clear the Fog Wisp stuns fogShades');
 assert(src.includes('const h=Math.max(1,Math.round(P.maxhp*.08))'), 'Escort purifyCore heals 8% + pushback');
 
