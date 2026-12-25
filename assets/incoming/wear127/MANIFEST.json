@@ -1,0 +1,562 @@
+[
+  {
+    "key": "cos_hat_cat_ears",
+    "file": "cos_hat_cat_ears.png",
+    "bytes": 105837,
+    "sha256": "81252b13553bfb76cdc4b137c952cb4ba091035b0500b71fee0990dfec495a52",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_glasses_heart",
+    "file": "cos_glasses_heart.png",
+    "bytes": 88848,
+    "sha256": "37dd2a513072128a602ee4fae8a5de6073654c880ddde9752d1f4f76adb87b85",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 380
+  },
+  {
+    "key": "cos_cheek_blush",
+    "file": "cos_cheek_blush.png",
+    "bytes": 14770,
+    "sha256": "5d34c0414ed1824619a4928eba3efc31c4aed89249afb375127274ae453ce979",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 327
+  },
+  {
+    "key": "cos_neck_bow",
+    "file": "cos_neck_bow.png",
+    "bytes": 52105,
+    "sha256": "cf7ad2639d90baf13a4de7d194e81f895f2febc730f771d4e5f3436a331f71ad",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 191
+  },
+  {
+    "key": "cos_hat_bunny_ears",
+    "file": "cos_hat_bunny_ears.png",
+    "bytes": 105768,
+    "sha256": "79d8dc64a28d4437210968b7b3c8c0bb6292df91ff88e5e80e78fb5b4e6e72fd",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 375
+  },
+  {
+    "key": "cos_hat_chef",
+    "file": "cos_hat_chef.png",
+    "bytes": 126246,
+    "sha256": "cacc9bdd59da5c7d0e697cb337797372a5fc2902d601fc3fdd8db8c92b220825",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_hat_sugar_crown",
+    "file": "cos_hat_sugar_crown.png",
+    "bytes": 152750,
+    "sha256": "175912d54f01f134b9307aef52cb426c8624c22359e5b859f8313217f416a72b",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_hat_straw",
+    "file": "cos_hat_straw.png",
+    "bytes": 205604,
+    "sha256": "f6fa6433796f5fdeb1814e2a1b8a0d41fcbd996812ec2c55979981fba7fca6db",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 387
+  },
+  {
+    "key": "cos_hat_knit",
+    "file": "cos_hat_knit.png",
+    "bytes": 158551,
+    "sha256": "67a7666dcaad4464c4b2d316b92072d2821561cf3d353be3052d47237fc37306",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 371
+  },
+  {
+    "key": "cos_hat_frog",
+    "file": "cos_hat_frog.png",
+    "bytes": 176571,
+    "sha256": "f20ff93a33157e253c56f2060726003e5eab41be638db09a6218f3c61c5c79f4",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_hat_witch",
+    "file": "cos_hat_witch.png",
+    "bytes": 161410,
+    "sha256": "6fbc9ba5b5ec73a67c1aa0cb681ed46577533037654e182212025dc60393f4b4",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 357
+  },
+  {
+    "key": "cos_hat_donut",
+    "file": "cos_hat_donut.png",
+    "bytes": 160702,
+    "sha256": "3c84f06129c2fe90027a3691ab65adec1f0c3341dca901c0903a49e057e59f84",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      388
+    ],
+    "fitWidth": 400
+  },
+  {
+    "key": "cos_glasses_star",
+    "file": "cos_glasses_star.png",
+    "bytes": 91775,
+    "sha256": "d0dc992f79d046a03d070dd2aa1af04c8f1d3a9a934261163917ddfa2ac43b7a",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 337
+  },
+  {
+    "key": "cos_glasses_shades",
+    "file": "cos_glasses_shades.png",
+    "bytes": 98510,
+    "sha256": "d2672ea8aa2b19f0293c50fffa3321964af529f340b417b5019f98c39fd2e535",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 372
+  },
+  {
+    "key": "cos_glasses_swim",
+    "file": "cos_glasses_swim.png",
+    "bytes": 101552,
+    "sha256": "3e463e504d3d9b8659affe45de7d250b57811bb7c52d12535159a8d3d7a96225",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 392
+  },
+  {
+    "key": "cos_glasses_monocle",
+    "file": "cos_glasses_monocle.png",
+    "bytes": 50630,
+    "sha256": "80a63291dce6df87cc1d65ef26b238d30559354630c9457827904d578c15a4da",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 172
+  },
+  {
+    "key": "cos_glasses_eyepatch",
+    "file": "cos_glasses_eyepatch.png",
+    "bytes": 33925,
+    "sha256": "42cfba053c2d7bcea7bf9f60cc61bd5d15b7605edf9e78f6382ceffc56fad0bb",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 190
+  },
+  {
+    "key": "cos_glasses_pixel",
+    "file": "cos_glasses_pixel.png",
+    "bytes": 59128,
+    "sha256": "612587277f4a027ec1a9215fa8d6b56a26067ce313cf1fe366edee3b9e56d21b",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      294,
+      114
+    ],
+    "fitWidth": 392
+  },
+  {
+    "key": "cos_cheek_heart",
+    "file": "cos_cheek_heart.png",
+    "bytes": 17725,
+    "sha256": "efc64592d013ad2f3e6953c67e6b4ebb12b0f979d05ca456ac713d2c2d06936c",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 327
+  },
+  {
+    "key": "cos_cheek_star",
+    "file": "cos_cheek_star.png",
+    "bytes": 17213,
+    "sha256": "9c24ae98fac6d26d4e3c0fd194b791377c35d3f34946a4cec5f42dd87f3cd79c",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 327
+  },
+  {
+    "key": "cos_cheek_whiskers",
+    "file": "cos_cheek_whiskers.png",
+    "bytes": 20213,
+    "sha256": "6a1402ddf355d71801bae04fb49f5756cc4b63eb27b610d70fe9317c137c0202",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 325
+  },
+  {
+    "key": "cos_cheek_bandage",
+    "file": "cos_cheek_bandage.png",
+    "bytes": 10938,
+    "sha256": "3008672c21b67724d594968d1a7b544560a1d01b4dd0074493c6d9b82cecc7f2",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 76
+  },
+  {
+    "key": "cos_cheek_glitter",
+    "file": "cos_cheek_glitter.png",
+    "bytes": 18833,
+    "sha256": "cc6873698f69f1fb20b718edf0da4b5ffe7d22f872053ec7b50a6efa25f063de",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 512,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      128
+    ],
+    "fitWidth": 327
+  },
+  {
+    "key": "cos_neck_scarf",
+    "file": "cos_neck_scarf.png",
+    "bytes": 77616,
+    "sha256": "4b1a645ea320f9cff81fa56fa40ed38c9894cca6d8ed5f0c051c43d51431e801",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 203
+  },
+  {
+    "key": "cos_neck_bell",
+    "file": "cos_neck_bell.png",
+    "bytes": 62044,
+    "sha256": "de45f4c8d3b467547a569b8a92a6055545fad5b30b6d4f2551dac5d04a09b252",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 223
+  },
+  {
+    "key": "cos_neck_headphones",
+    "file": "cos_neck_headphones.png",
+    "bytes": 73097,
+    "sha256": "d60aa0910fa18d9df4028461efc854a5e510b4f636286a6c3f05207984dbff83",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 201
+  },
+  {
+    "key": "cos_neck_garland",
+    "file": "cos_neck_garland.png",
+    "bytes": 82424,
+    "sha256": "09522fa12d65740ea71674f711b64b3ceab75afc39953b8c981928ded7263fbc",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 189
+  },
+  {
+    "key": "cos_neck_bandana",
+    "file": "cos_neck_bandana.png",
+    "bytes": 63700,
+    "sha256": "31d08c18351fc49b5c57299ca495bced60ecf430fd72da15576b71d7cc55453c",
+    "width": 512,
+    "height": 384,
+    "frameWidth": 512,
+    "frameHeight": 384,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "pivot": [
+      256,
+      150
+    ],
+    "fitWidth": 213
+  }
+]

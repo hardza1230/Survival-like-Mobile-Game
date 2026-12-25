@@ -90,7 +90,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.225';
+const GAME_VERSION = '8.3.226';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -427,6 +427,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.226',date:'2026-12-25',title:'Hats, Glasses, Cheeks and Neck',items:['New: 28 accessories for the Everyday outfit: 9 hats, 7 glasses, 6 cheek pieces and 6 neck pieces for every hero.','Fixed: glasses sit on the correct eye when a hero faces left.','Fixed: hats no longer slip behind the hair while walking down.','Fixed: Mochi Bazaar tabs no longer turn into black boxes after a stage.']},
   {v:'8.3.225',date:'2026-12-25',title:'Shorts to Match',items:['10 shorts patterns that match the new shirts, for every hero','Mix a shirt and shorts, or wear a full set','Dye them for free']},
   {v:'8.3.224',date:'2026-12-25',title:'Ten Shirt Patterns',items:['10 new shirt patterns for the Everyday outfit: stripes, dots, strawberries, cow, galaxy and more','One pattern fits every hero, and you can try it on before buying','Wardrobe shows more items per page']},
   {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},
@@ -3901,6 +3902,63 @@ const ASSET_IMAGES = {
   cos_hat_beret_s:'assets/art/skins121/momo/cos_hat_beret_s.webp',
   cos_glasses_round:'assets/art/skins121/momo/cos_glasses_round.webp',
   cos_glasses_round_s:'assets/art/skins121/momo/cos_glasses_round_s.webp',
+  /* v8.3.226 ใบ 127 ของแต่งตัว 28 ชิ้น (_s = ในด่าน) */
+  cos_hat_cat_ears:'assets/art/wear127/cos_hat_cat_ears.webp',
+  cos_hat_cat_ears_s:'assets/art/wear127/cos_hat_cat_ears_s.webp',
+  cos_hat_bunny_ears:'assets/art/wear127/cos_hat_bunny_ears.webp',
+  cos_hat_bunny_ears_s:'assets/art/wear127/cos_hat_bunny_ears_s.webp',
+  cos_hat_chef:'assets/art/wear127/cos_hat_chef.webp',
+  cos_hat_chef_s:'assets/art/wear127/cos_hat_chef_s.webp',
+  cos_hat_sugar_crown:'assets/art/wear127/cos_hat_sugar_crown.webp',
+  cos_hat_sugar_crown_s:'assets/art/wear127/cos_hat_sugar_crown_s.webp',
+  cos_hat_straw:'assets/art/wear127/cos_hat_straw.webp',
+  cos_hat_straw_s:'assets/art/wear127/cos_hat_straw_s.webp',
+  cos_hat_knit:'assets/art/wear127/cos_hat_knit.webp',
+  cos_hat_knit_s:'assets/art/wear127/cos_hat_knit_s.webp',
+  cos_hat_frog:'assets/art/wear127/cos_hat_frog.webp',
+  cos_hat_frog_s:'assets/art/wear127/cos_hat_frog_s.webp',
+  cos_hat_witch:'assets/art/wear127/cos_hat_witch.webp',
+  cos_hat_witch_s:'assets/art/wear127/cos_hat_witch_s.webp',
+  cos_hat_donut:'assets/art/wear127/cos_hat_donut.webp',
+  cos_hat_donut_s:'assets/art/wear127/cos_hat_donut_s.webp',
+  cos_glasses_heart:'assets/art/wear127/cos_glasses_heart.webp',
+  cos_glasses_heart_s:'assets/art/wear127/cos_glasses_heart_s.webp',
+  cos_glasses_star:'assets/art/wear127/cos_glasses_star.webp',
+  cos_glasses_star_s:'assets/art/wear127/cos_glasses_star_s.webp',
+  cos_glasses_shades:'assets/art/wear127/cos_glasses_shades.webp',
+  cos_glasses_shades_s:'assets/art/wear127/cos_glasses_shades_s.webp',
+  cos_glasses_swim:'assets/art/wear127/cos_glasses_swim.webp',
+  cos_glasses_swim_s:'assets/art/wear127/cos_glasses_swim_s.webp',
+  cos_glasses_monocle:'assets/art/wear127/cos_glasses_monocle.webp',
+  cos_glasses_monocle_s:'assets/art/wear127/cos_glasses_monocle_s.webp',
+  cos_glasses_eyepatch:'assets/art/wear127/cos_glasses_eyepatch.webp',
+  cos_glasses_eyepatch_s:'assets/art/wear127/cos_glasses_eyepatch_s.webp',
+  cos_glasses_pixel:'assets/art/wear127/cos_glasses_pixel.webp',
+  cos_glasses_pixel_s:'assets/art/wear127/cos_glasses_pixel_s.webp',
+  cos_cheek_blush:'assets/art/wear127/cos_cheek_blush.webp',
+  cos_cheek_blush_s:'assets/art/wear127/cos_cheek_blush_s.webp',
+  cos_cheek_heart:'assets/art/wear127/cos_cheek_heart.webp',
+  cos_cheek_heart_s:'assets/art/wear127/cos_cheek_heart_s.webp',
+  cos_cheek_star:'assets/art/wear127/cos_cheek_star.webp',
+  cos_cheek_star_s:'assets/art/wear127/cos_cheek_star_s.webp',
+  cos_cheek_whiskers:'assets/art/wear127/cos_cheek_whiskers.webp',
+  cos_cheek_whiskers_s:'assets/art/wear127/cos_cheek_whiskers_s.webp',
+  cos_cheek_bandage:'assets/art/wear127/cos_cheek_bandage.webp',
+  cos_cheek_bandage_s:'assets/art/wear127/cos_cheek_bandage_s.webp',
+  cos_cheek_glitter:'assets/art/wear127/cos_cheek_glitter.webp',
+  cos_cheek_glitter_s:'assets/art/wear127/cos_cheek_glitter_s.webp',
+  cos_neck_bow:'assets/art/wear127/cos_neck_bow.webp',
+  cos_neck_bow_s:'assets/art/wear127/cos_neck_bow_s.webp',
+  cos_neck_scarf:'assets/art/wear127/cos_neck_scarf.webp',
+  cos_neck_scarf_s:'assets/art/wear127/cos_neck_scarf_s.webp',
+  cos_neck_bell:'assets/art/wear127/cos_neck_bell.webp',
+  cos_neck_bell_s:'assets/art/wear127/cos_neck_bell_s.webp',
+  cos_neck_headphones:'assets/art/wear127/cos_neck_headphones.webp',
+  cos_neck_headphones_s:'assets/art/wear127/cos_neck_headphones_s.webp',
+  cos_neck_garland:'assets/art/wear127/cos_neck_garland.webp',
+  cos_neck_garland_s:'assets/art/wear127/cos_neck_garland_s.webp',
+  cos_neck_bandana:'assets/art/wear127/cos_neck_bandana.webp',
+  cos_neck_bandana_s:'assets/art/wear127/cos_neck_bandana_s.webp',
   /* v8.1.93 ใบ 70/72–74 ภาพเมนู (menu-lazy · art/menu74, art/patrol70) */
   ic_hunger_splinter:'assets/art/menu74/ic_hunger_splinter.webp',
   ic_hunger_stone:'assets/art/menu74/ic_hunger_stone.webp',
@@ -6431,7 +6489,7 @@ function bootKeepAudio(k){return k==='bgm_main'||k.startsWith('sfx_ui_');}
 // v7.4 แผนหน่วยความจำกราฟิก: core = ถอดรหัสเข้า GPU ตอนบูต · lazy = ดาวน์โหลดเก็บเครื่องอย่างเดียว ถอดรหัสเมื่อใช้ และคืน GPU ได้
 const HERO_ART_IDS=['momo','mint','cocoa','taro','sesame','yuzu','berry'];
 function artHero(k){ if(k.startsWith('sg92_')||k==='sg_new_primary')return 'momo'; if(k.startsWith('ic_ses811_'))return 'sesame'; if(/^ses_(rune_btn|orb_[pmb]|spell_icons|cast_[pmb]{3}|talent_icons)$/.test(k))return 'sesame'; if(k.startsWith('minion_')||k.startsWith('yz_'))return 'yuzu'; if(k.startsWith('vfx_glacier_'))return 'mint'; const m=/^(?:char|bpx|hero_screen|fx)_([a-z]+)/.exec(k); return m&&HERO_ART_IDS.includes(m[1])?m[1]:null; }
-const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102|events107)\/|ui\/temple\/|character_cards\/|art\/skins(?:69|12[12])\/)/;
+const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102|events107|wear127)\/|ui\/temple\/|character_cards\/|art\/skins(?:69|12[12])\/)/;
 const LAZY_MENU_KEYS=new Set(['craft_bench_bg','ui_talent_hall','dig_bg','reveal_theater']);   // พื้นหลังหน้าเมนูใหญ่ (_screenBg โหลดเอง)
 function artUrl(k){ return ASSET_IMAGES[k]||(ASSET_SHEETS[k]&&ASSET_SHEETS[k].url)||(ASSET_FX[k]&&ASSET_FX[k].url)||''; }
 // null = core · 'hero' (ฮีโร่ตัวอื่น) · 'stage' (ภาพเฉพาะด่าน) · 'endgame' · 'menu' (หน้าเมนูย่อย)
@@ -8413,6 +8471,35 @@ const COSMETICS=[
   /* v8.3.223 เจ้าของ 25 ธ.ค.: หมวก 200 · แว่น 150 · แก้ม 80 · คอ 150 · ใส่กับชุด Everyday · อีก 28 ชิ้นรออาร์ตใบ 127 */
   {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:200,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
   {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']},
+  /* v8.3.226 ใบ 127 */
+  {id:'hat_cat_ears',slot:'hat',name:'Kitty Ears',price:200,col:0xf6d9c4,emoji:'🐱',icon:['cos_hat_cat_ears']},
+  {id:'hat_bunny_ears',slot:'hat',name:'Bunny Ears',price:200,col:0xffc4d6,emoji:'🐰',icon:['cos_hat_bunny_ears']},
+  {id:'hat_chef',slot:'hat',name:'Chef Hat',price:200,col:0xfff4e6,emoji:'👨‍🍳',icon:['cos_hat_chef']},
+  {id:'hat_sugar_crown',slot:'hat',name:'Sugar Crown',price:200,col:0xffd24a,emoji:'👑',icon:['cos_hat_sugar_crown']},
+  {id:'hat_straw',slot:'hat',name:'Picnic Straw Hat',price:200,col:0xf0c878,emoji:'👒',icon:['cos_hat_straw']},
+  {id:'hat_knit',slot:'hat',name:'Cozy Knit Hat',price:200,col:0x8cc4ee,emoji:'🧶',icon:['cos_hat_knit']},
+  {id:'hat_frog',slot:'hat',name:'Froggy Hat',price:200,col:0xa6d47a,emoji:'🐸',icon:['cos_hat_frog']},
+  {id:'hat_witch',slot:'hat',name:'Little Witch Hat',price:200,col:0xb98ae8,emoji:'🧙',icon:['cos_hat_witch']},
+  {id:'hat_donut',slot:'hat',name:'Donut Hat',price:200,col:0xff8cc0,emoji:'🍩',icon:['cos_hat_donut']},
+  {id:'glasses_heart',slot:'glasses',name:'Heart Glasses',price:150,col:0xff8cb4,emoji:'💗',icon:['cos_glasses_heart']},
+  {id:'glasses_star',slot:'glasses',name:'Star Glasses',price:150,col:0xffd24a,emoji:'⭐',icon:['cos_glasses_star']},
+  {id:'glasses_shades',slot:'glasses',name:'Cool Shades',price:150,col:0xc8c4d4,emoji:'😎',icon:['cos_glasses_shades']},
+  {id:'glasses_swim',slot:'glasses',name:'Swim Goggles',price:150,col:0xff9a3c,emoji:'🥽',icon:['cos_glasses_swim']},
+  {id:'glasses_monocle',slot:'glasses',name:'Gold Monocle',price:150,col:0xf0be46,emoji:'🧐',icon:['cos_glasses_monocle']},
+  {id:'glasses_eyepatch',slot:'glasses',name:'Heart Eyepatch',price:150,col:0xc6a4ec,emoji:'💜',icon:['cos_glasses_eyepatch']},
+  {id:'glasses_pixel',slot:'glasses',name:'Pixel Shades',price:150,col:0x8a86a0,emoji:'🕶️',icon:['cos_glasses_pixel']},
+  {id:'cheek_blush',slot:'cheek',name:'Rosy Blush',price:80,col:0xff9cae,emoji:'😊',icon:['cos_cheek_blush']},
+  {id:'cheek_heart',slot:'cheek',name:'Heart Stickers',price:80,col:0xff7a98,emoji:'💕',icon:['cos_cheek_heart']},
+  {id:'cheek_star',slot:'cheek',name:'Star Stickers',price:80,col:0xffd060,emoji:'🌟',icon:['cos_cheek_star']},
+  {id:'cheek_whiskers',slot:'cheek',name:'Kitty Whiskers',price:80,col:0xc08a6c,emoji:'🐾',icon:['cos_cheek_whiskers']},
+  {id:'cheek_bandage',slot:'cheek',name:'Little Bandage',price:80,col:0xf4b88a,emoji:'🩹',icon:['cos_cheek_bandage']},
+  {id:'cheek_glitter',slot:'cheek',name:'Candy Glitter',price:80,col:0xb4e4f4,emoji:'✨',icon:['cos_cheek_glitter']},
+  {id:'neck_bow',slot:'neck',name:'Ribbon Bow',price:150,col:0xee4a5a,emoji:'🎀',icon:['cos_neck_bow']},
+  {id:'neck_scarf',slot:'neck',name:'Knit Scarf',price:150,col:0xd85a5a,emoji:'🧣',icon:['cos_neck_scarf']},
+  {id:'neck_bell',slot:'neck',name:'Jingle Bell',price:150,col:0xf0b43c,emoji:'🔔',icon:['cos_neck_bell']},
+  {id:'neck_headphones',slot:'neck',name:'Headphones',price:150,col:0x9ad4b8,emoji:'🎧',icon:['cos_neck_headphones']},
+  {id:'neck_garland',slot:'neck',name:'Flower Garland',price:150,col:0xff9cba,emoji:'🌸',icon:['cos_neck_garland']},
+  {id:'neck_bandana',slot:'neck',name:'Dotted Bandana',price:150,col:0x86b8ec,emoji:'🔹',icon:['cos_neck_bandana']},
   /* v8.3.224 ลายเสื้อ · วาดด้วย SHIRT_PAT */
   {id:'shirt_stripes',slot:'shirt',name:'Candy Stripes',price:150,col:0xef6a7c,emoji:'🍬',icon:['cos_shirt_stripes']},
   {id:'shirt_dots',slot:'shirt',name:'Polka Dots',price:150,col:0x6fb7ee,emoji:'🔵',icon:['cos_shirt_dots']},
@@ -8582,7 +8669,36 @@ function shirtPaint(D,K,w,x0,y0,cw,ch,a,f,tint,m=0){ const t=a[2]*Math.PI/180,cs
     if(m){ const l=(D[i]*.3+D[i+1]*.59+D[i+2]*.11)/492; D[i]=Math.min(255,r*l*T[0]/255); D[i+1]=Math.min(255,g*l*T[1]/255); D[i+2]=Math.min(255,b*l*T[2]/255); continue; }   /* ยีนส์: ถอดสีฟ้าออก เหลือแต่แสงเงา */
     D[i]=D[i]*r*T[0]/260100; D[i+1]=D[i+1]*g*T[1]/260100; D[i+2]=D[i+2]*b*T[2]/260100; } }
 const COS_WEAR_SLOTS=['neck','cheek','glasses','hat'];   /* ลำดับวาด ล่าง → บน */
-const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1}};
+const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1},   /* ใบ 121 */
+  /* ใบ 127 · ค่าจาก scripts/pack-wear127.py (ภาพตัดขอบว่างแล้ว) */
+  hat_cat_ears:{p:[.500,.750],w:.856},
+  glasses_heart:{p:[.598,.523],w:.829},
+  cheek_blush:{p:[.514,.492],w:.878},
+  neck_bow:{p:[.502,.318],w:.784},
+  hat_bunny_ears:{p:[.501,.953],w:.856},
+  hat_chef:{p:[.500,.890],w:.912},
+  hat_sugar_crown:{p:[.500,.935],w:.698},
+  hat_straw:{p:[.500,.819],w:1.134},
+  hat_knit:{p:[.501,.829],w:.943},
+  hat_frog:{p:[.500,.865],w:.936},
+  hat_witch:{p:[.501,.819],w:1.065},
+  hat_donut:{p:[.500,.909],w:.809},
+  glasses_star:{p:[.601,.512],w:.804},
+  glasses_shades:{p:[.574,.512],w:.797},
+  glasses_swim:{p:[.621,.512],w:.824},
+  glasses_monocle:{p:[1.152,.512],w:.389},
+  glasses_eyepatch:{p:[.857,.547],w:.536},
+  glasses_pixel:{p:[.568,.526],w:.793},
+  cheek_heart:{p:[.514,.500],w:.859},
+  cheek_star:{p:[.514,.493],w:.859},
+  cheek_whiskers:{p:[.511,.500],w:.879},
+  cheek_bandage:{p:[1.939,.493],w:.211},
+  cheek_glitter:{p:[.514,.494],w:.859},
+  neck_scarf:{p:[.500,.396],w:.961},
+  neck_bell:{p:[.500,.286],w:.838},
+  neck_headphones:{p:[.500,.286],w:.928},
+  neck_garland:{p:[.500,.253],w:.984},
+  neck_bandana:{p:[.502,.260],w:.926}};
 const COS_WEAR_FIT={glasses:[1,14.5,42,0],cheek:[-1,20.5,30,0],neck:[0,0,26,0],hat:{momo:[-1,-13,62,4],mint:[-1,-5,54,4],cocoa:[-1,-6,50,4],taro:[-3,-9,60,4],yuzu:[-1,-5,51,4],sesame:[-2,-9,58,4]}};
 const COS_WEAR_CARD={
   momo:{hat:[392,150,372,3],glasses:[410,284,240,-3],cheek:[402,324,176,-5],neck:[375,372,150,0]},
@@ -12419,7 +12535,7 @@ class Game extends Phaser.Scene {
   // เข้าด่าน: คืนอาร์ต Lobby (hub/ปก Chapter/ปุ่มเมนู) + อาร์ตที่ด่านนี้ไม่ใช้ (stageRunSkip · Feast/Mini Jelly นอก endgame) ที่ preloadAll ถอดรหัสไว้ · โหลดกลับตอนจบด่าน (texLobbyBack) และตอนเปิด Lobby
   texFreeLobby(idx){ if(typeof TEX_LOBBY_FREE==='undefined'||!TEX_LOBBY_FREE)return 0; try{ const keep=idx==null?new Set():this.texStageKeep(idx),eg=!!this.runArtEndgame?.(),rec=this.runRecipes(),n=this.texEvict(k=>!keep.has(k)&&(lobbyArt(k,idx)||stageRunSkip(k,idx,eg||!!this.bossRush,rec)||(!eg&&(k==='mini_jelly_animated'||k==='feast_target_animated'))),null,true,{core:true}); if(n)this._texLobbyFreed=(this._texLobbyFreed||0)+n; return n; }catch(e){ return 0; } }
   runRecipes(){ return !!(this.recipeMode||this._recipeRequested||(typeof frActive==='function'&&frActive().length>0)); }
-  lobbyMissing(){ const out=[]; for(const k in ASSET_IMAGES)if(bootKeep(k)&&!this.realTex(k))out.push(k); for(const k in ASSET_SHEETS)if(bootKeep(k)&&!this.realTex(k))out.push(k); for(const k in ASSET_FX)if(bootKeep(k)&&!this.realTex(k))out.push(k); return out; }
+  lobbyMissing(){ const out=[]; for(const k in ASSET_IMAGES)if((bootKeep(k)||k==='painted_nav_button')&&!this.realTex(k))out.push(k); for(const k in ASSET_SHEETS)if(bootKeep(k)&&!this.realTex(k))out.push(k); for(const k in ASSET_FX)if(bootKeep(k)&&!this.realTex(k))out.push(k); return out; }
   texLobbyBack(done){ const miss=this.lobbyMissing(); if(!miss.length){ done?.(); return; } const ks=new Set(miss); try{ this.ensureGroup(k=>ks.has(k),()=>{ done?.(); },{all:true,fx:true,quiet:true}); }catch(e){ done?.(); } }
   // อาร์ตหน้าชนะ (sc44) โหลดตอนเข้าช่วงบอส แทนการปักตั้งแต่เข้าด่าน
   // ชีตตัวบอสของด่าน (ตัวบอส/ชีตหมึก) โหลดตอนเข้าเวฟสุดท้าย · spawnFinalBoss รอให้ครบ (สูงสุด TEX_BOSS_WAIT_MS) ไม่มีภาพสำรองตอนบอสออก
@@ -16368,10 +16484,11 @@ class Game extends Phaser.Scene {
   }
   paintedNavButton(cont,cx,cy,w,h,label,active,fn,icon){
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};
-    const texture=this.textures.get('painted_nav_button');
-    if(!texture.has('button')){const q=texture.getSourceImage().width/2172;texture.add('button',0,93*q,135*q,1985*q,425*q);}   // v7.4.1 พิกัดตามขนาดจริง
+    /* v8.3.226 เจ้าของ: แท็บ Bazaar เป็นกรอบดำขีดเขียวหลังเล่นด่าน (ภาพปุ่มถูกคืนตอนเข้าด่านแล้วไม่โหลดกลับ) → โหลดกลับ + ระหว่างรอวาดปุ่มเรียบ */
+    const ok=this.textures.exists('painted_nav_button'),texture=ok&&this.textures.get('painted_nav_button'); if(!ok)this.skinLoad?.('painted_nav_button');
+    if(ok&&!texture.has('button')){const q=texture.getSourceImage().width/2172;texture.add('button',0,93*q,135*q,1985*q,425*q);}   // v7.4.1 พิกัดตามขนาดจริง
     const halo=this.add.graphics();if(active){halo.fillStyle(chrome.edge,.10);halo.fillRoundedRect(cx-w/2-2,cy-h/2-2,w+4,h+4,12);halo.lineStyle(1.5,chrome.edge,.95);halo.strokeRoundedRect(cx-w/2,cy-h/2,w,h,10);}cont.add(halo);
-    const art=this.add.image(cx,cy,'painted_nav_button','button').setDisplaySize(w,h).setAlpha(active?1:.72);
+    const art=ok?this.add.image(cx,cy,'painted_nav_button','button').setDisplaySize(w,h).setAlpha(active?1:.72):this.add.graphics().fillStyle(chrome.surface,.95).fillRoundedRect(cx-w/2,cy-h/2,w,h,10).lineStyle(1.2,chrome.border,.95).strokeRoundedRect(cx-w/2,cy-h/2,w,h,10);
     const text=this.add.text(cx,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:w<100?'10px':'12px',color:active?chrome.text:chrome.muted,stroke:chrome.shadow,strokeThickness:1.5}).setOrigin(.5);
     if(text.width>w-14)text.setScale((w-14)/text.width);
     cont.add([art,text]);{const z=Math.min(h*.66,26),ic=icon&&this.m59Img?.(icon,cx,cy,z);if(ic){text.x+=z*.55;ic.x=text.x-text.width/2-z*.6;ic.setAlpha(active?1:.75);cont.add(ic);}}   // v8.1.28 ใบ 59 ไอคอนแท็บ (ไม่มีภาพ = ตัวหนังสือเดิม)
@@ -17933,18 +18050,21 @@ class Game extends Phaser.Scene {
     const PG=this._cosPg||(this._cosPg={}),fit=wardFit(all.length,barY-8-y,cols,gap); let list=all;
     if(fit.pages>1){ if(PG[tab]==null){ const e=prev||Cos.equipped(tab),i=e?all.findIndex(c=>c.id===e.id):0; PG[tab]=Math.floor(Math.max(0,i)/fit.per); } const pg=PG[tab]=Math.max(0,Math.min(fit.pages-1,PG[tab])); list=all.slice(pg*fit.per,(pg+1)*fit.per);
       const go=k=>{ PG[tab]=(pg+k+fit.pages)%fit.pages; this._cosPrev=null; Sfx.select?.(); this.buildWardrobe(); },py=barY-26; T(w/2,py,(pg+1)+' / '+fit.pages,12,'#ffe0a8'); this.paintedNavButton(this.menu,w/2-70,py,64,32,'‹',false,()=>go(-1),'cos_prev'); this.paintedNavButton(this.menu,w/2+70,py,64,32,'›',false,()=>go(1),'cos_next'); }
-    const ch=fit.ch;
+    const ch=fit.ch,wait=[];
     list.forEach((c,i)=>{ const own=Cos.owns(c.id),on=Cos.equipped(c.slot)?.id===c.id,sel=prev&&prev.id===c.id,x=14+(i%cols)*(cw+gap),yy=y+Math.floor(i/cols)*(ch+gap),col=Cos.col(c),g=this.add.graphics();
       g.fillStyle(0x000000,.3).fillRoundedRect(x+2,yy+4,cw,ch,14).fillStyle(0x251b31,.97).fillRoundedRect(x,yy,cw,ch,14).fillStyle(col,.16).fillRoundedRect(x,yy,cw,ch-46,{tl:14,tr:14,bl:0,br:0});
       for(let k=6;k>=1;k--)g.fillStyle(col,.05).fillCircle(x+cw/2,yy+(ch-38)/2+2,cw*.36*k/6);
       g.lineStyle(sel?3:1.5,sel?0xffd166:on?0x7fe3a8:col,sel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
       const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]); if(isWear)o.setScale(isz/Math.max(o.width,o.height)); else o.setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
-      else { if(isWear)this.skinLoad?.(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
+      else { if(isWear)wait.push(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
       const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const lb=on?'WEARING':'OWNED',bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,lb,8,'#ffffff'); T(x+cw/2,yy+ch-14,'🎨 '+COS_DYES[Cos.dye(c.id)][0],10,'#ffd9a8'); }
       else { const pg=this.add.graphics(),aff=Save.threads()>=c.price,pw2=Math.min(cw-14,74); pg.fillStyle(aff?0x5a2a48:0x3a2a36,1).fillRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10).lineStyle(1,aff?0xff9ad0:0x8a7090,1).strokeRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10); this.menu.add(pg); T(x+cw/2,yy+ch-15,'🧶 '+c.price,11,aff?'#ffe0f0':'#b9a0b8'); }
       this._zone(x,yy,cw,ch,()=>{ this._cosPrev=sel?null:c.id; Sfx.menuCue?.('ui_cos_equip',.3)||Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='cos_card_'+c.id; });
-    this.wardBar(prev,barY,barH); }
+    if(wait.length)this.wearLoad(wait); this.wardBar(prev,barY,barH); }
+  // ภาพของทั้งหน้าโหลดรอบเดียว แล้ววาดหน้าใหม่ครั้งเดียว
+  wearLoad(keys){ const L=this._skinLoading||(this._skinLoading=new Set()),K=keys.filter(k=>ASSET_IMAGES[k]&&!L.has(k)); if(!K.length||!this.ensureGroup)return; K.forEach(k=>L.add(k));
+    try{ this.ensureGroup(k=>K.includes(k),()=>{ K.forEach(k=>L.delete(k)); if(this.state==='menu'&&this.menuScreen==='wardrobe'&&K.some(k=>this.realTex?.(k)))this.buildWardrobe(); },{all:true,quiet:true}); }catch(e){ K.forEach(k=>L.delete(k)); } }
   // แถบล่าง: ซื้อ / ใส่-ถอด / ย้อมสี / ไปร้านด้าย
   wardBar(c,y,bh){ const w=this.W,x=14,bw=w-28,g=this.add.graphics(); g.fillStyle(0x000000,.4).fillRoundedRect(x+2,y+4,bw,bh,18).fillStyle(0x1c1226,.96).fillRoundedRect(x,y,bw,bh,18).lineStyle(1.5,0xffd166,.6).strokeRoundedRect(x,y,bw,bh,18); this.menu.add(g);
     const T=(tx,ty,s,fs,col)=>{ const o=this.add.text(tx,ty,s,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5); this.menu.add(o); return o; };
@@ -18056,10 +18176,12 @@ class Game extends Phaser.Scene {
   plainSetup(){ this._plainG=null; if(typeof COS_WEAR==='undefined'||Cos.skin(this.character)?.tag!=='plain')return; const L=this.plainGear(); if(!L.length)return; const miss=L.map(g=>g.k+'_s').filter(k=>!this.realTex?.(k));
     if(miss.length&&!this._plainTry&&this.ensureGroup){ this._plainTry=true; this.ensureGroup(k=>miss.includes(k),()=>{ if(this.state==='play')this.plainSetup(); this._plainTry=false; },{all:true,quiet:true}); return; }
     this._plainG=L.filter(g=>this.realTex?.(g.k+'_s')).map(g=>{ const o=this.add.image(0,0,g.k+'_s').setOrigin(...g.p).setVisible(false),t=Cos.tint(g.c),F=COS_WEAR_FIT[g.slot],q=Array.isArray(F)?F:F[this.character]||F.momo; if(t!=null)o.setTint(t); g.f=[q[0],q[1],q[2]*g.w,q[3]]; this.camWorld(o); this._cosObjs.push(o); return {g,o}; });
-    if(!this._plainHook&&this.events?.on){ this._plainHook=true; this.events.on('prerender',()=>this.plainTick()); } }   /* prerender = หลังฟิสิกส์และท่าอัปเดตแล้ว หมวกไม่ตามหลังตัว */
+    if(!this._plainHook&&this.events?.on){ this._plainHook=true; this.events.on('postupdate',()=>this.plainDepth()); this.events.on('prerender',()=>this.plainTick()); } }   /* prerender = หลังฟิสิกส์และท่าอัปเดตแล้ว หมวกไม่ตามหลังตัว */
+  // v8.3.226 ความลึกต้องตั้งก่อนฉากเรียงลำดับวาด (prerender ช้าไป 1 เฟรม → เดินลงแล้วหมวกหลุดไปหลังผม)
+  plainDepth(){ const L=this._plainG,d=this.player?.depth; if(L&&d!=null)for(const {g,o} of L){ const z=d+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot)); if(o.active&&o.depth!==z)o.setDepth(z); } }
   plainTick(){ const L=this._plainG,p=this.player; if(!L)return; const key=p?.texture?.key,A=p?.active&&p.visible&&this._skinSwapped?.some(d=>d[0]===key)?COS_ANCHOR[key]?.[p.frame?.name|0]:null;
     for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,nk=g.slot==='neck'&&A.length>4?4:0,ax=A[nk]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[nk+1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
-      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setAlpha(p.alpha).setDepth((p.depth??5)+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot))); } }
+      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1]).setAlpha(p.alpha); } }   /* flipX ของ Phaser กลับภาพรอบกลางภาพ ไม่ใช่รอบจุดยึด → กลับจุดยึดด้วย */
   // ในด่าน: สลับ texture ใต้ชื่อเดิม (char_<hero>* ↔ char_<hero>*__tag) เพื่อให้ทุกจุดที่ setTexture/setFrame/anim ใช้ภาพสกินโดยไม่ต้องแก้โค้ดต่อสู้
   skinSwap(on){ const T=this.textures; if(!T?.renameTexture)return 0; const done=this._skinSwapped||[]; this._skinSwapped=[]; let n=0;
     for(const [k,q] of done){ if(!T.exists(k+'__orig'))continue; if(T.exists(k)){ if(!T.exists(q))T.renameTexture(k,q); else T.remove(k); } T.renameTexture(k+'__orig',k); n++; }

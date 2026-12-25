@@ -2416,10 +2416,11 @@
   }
   paintedNavButton(cont,cx,cy,w,h,label,active,fn,icon){
     const chrome=this.controlTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',muted:'#cfc1d4',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f',surface:0x261e30,border:0x6d536d,edge:0xf4d9a1};
-    const texture=this.textures.get('painted_nav_button');
-    if(!texture.has('button')){const q=texture.getSourceImage().width/2172;texture.add('button',0,93*q,135*q,1985*q,425*q);}   // v7.4.1 พิกัดตามขนาดจริง
+    /* v8.3.226 เจ้าของ: แท็บ Bazaar เป็นกรอบดำขีดเขียวหลังเล่นด่าน (ภาพปุ่มถูกคืนตอนเข้าด่านแล้วไม่โหลดกลับ) → โหลดกลับ + ระหว่างรอวาดปุ่มเรียบ */
+    const ok=this.textures.exists('painted_nav_button'),texture=ok&&this.textures.get('painted_nav_button'); if(!ok)this.skinLoad?.('painted_nav_button');
+    if(ok&&!texture.has('button')){const q=texture.getSourceImage().width/2172;texture.add('button',0,93*q,135*q,1985*q,425*q);}   // v7.4.1 พิกัดตามขนาดจริง
     const halo=this.add.graphics();if(active){halo.fillStyle(chrome.edge,.10);halo.fillRoundedRect(cx-w/2-2,cy-h/2-2,w+4,h+4,12);halo.lineStyle(1.5,chrome.edge,.95);halo.strokeRoundedRect(cx-w/2,cy-h/2,w,h,10);}cont.add(halo);
-    const art=this.add.image(cx,cy,'painted_nav_button','button').setDisplaySize(w,h).setAlpha(active?1:.72);
+    const art=ok?this.add.image(cx,cy,'painted_nav_button','button').setDisplaySize(w,h).setAlpha(active?1:.72):this.add.graphics().fillStyle(chrome.surface,.95).fillRoundedRect(cx-w/2,cy-h/2,w,h,10).lineStyle(1.2,chrome.border,.95).strokeRoundedRect(cx-w/2,cy-h/2,w,h,10);
     const text=this.add.text(cx,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:w<100?'10px':'12px',color:active?chrome.text:chrome.muted,stroke:chrome.shadow,strokeThickness:1.5}).setOrigin(.5);
     if(text.width>w-14)text.setScale((w-14)/text.width);
     cont.add([art,text]);{const z=Math.min(h*.66,26),ic=icon&&this.m59Img?.(icon,cx,cy,z);if(ic){text.x+=z*.55;ic.x=text.x-text.width/2-z*.6;ic.setAlpha(active?1:.75);cont.add(ic);}}   // v8.1.28 ใบ 59 ไอคอนแท็บ (ไม่มีภาพ = ตัวหนังสือเดิม)

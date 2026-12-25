@@ -1,0 +1,294 @@
+[
+  {
+    "key": "cos_hat_cat_ears",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_glasses_heart",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_cheek_blush",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_neck_bow",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Generate ONE precisely regular transparent square 2 columns by 2 rows sprite atlas of the four accessories below. Each cell is separate with plentiful transparent gutters (minimum 12% of cell on all sides). No quadrants outlines. Row-major order from top left: - cos_hat_cat_ears.png: cat-ear headband, cream fur, pink inner ears, thin curved band, big ears, empty gap between the ears. | - cos_glasses_heart.png: heart-shaped pink frames, clear pink lenses at 55% alpha. | - cos_cheek_blush.png: soft oval pink blush at 70% alpha, NO outline, two tiny strokes on each cheek. | - cos_neck_bow.png: big red bow tied at the front of the neck, knot at the anchor. Hat ears share a deliberately thin convex curved headband, broad fitting area. Eyewear no arms, slightly right facing and right heart narrower, fill heart lens interiors with uniform vivid lime key green (only interiors, RGB approximately 25 220 45), keeping deep brown distinct pink frames. They will be keyed to translucent pink for wear. Blush is two isolated pink ovals with large perfectly transparent gap; far oval is narrower. Red bow is made of softly shaded candy cloth, larger left loop, knot near top middle. Use the style reference for wearable proportions and shading, do not reproduce its designs; never draw any part of a person.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp",
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      1
+    ]
+  },
+  {
+    "key": "cos_hat_bunny_ears",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_hat_chef",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_hat_sugar_crown",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      2,
+      0
+    ]
+  },
+  {
+    "key": "cos_hat_straw",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_hat_knit",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      1,
+      1
+    ]
+  },
+  {
+    "key": "cos_hat_frog",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      2,
+      1
+    ]
+  },
+  {
+    "key": "cos_hat_witch",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      0,
+      2
+    ]
+  },
+  {
+    "key": "cos_hat_donut",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 3 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Show only exterior and front of wearable, no hole looking up inside, centered broad band as on style reference. Hat crown is explicitly a light yellow sugar accessory tipped with five simple candy beads. Exact cell order: - cos_hat_bunny_ears.png: bunny-ear headband, white with pink inner ears, one ear folded down, total height under 360 px. | - cos_hat_chef.png: soft puffy chef hat, creamy white, plain lower band. | - cos_hat_sugar_crown.png: small golden-yellow sugar crown tipped with five round candies, no branches, no leaves, no glow. | - cos_hat_straw.png: wide-brim straw hat with a red ribbon, brim up to 490 px wide. | - cos_hat_knit.png: light-blue knitted beanie, folded cuff, white pom-pom. | - cos_hat_frog.png: light-green frog hat with two big round eyes on top and pink cheeks. | - cos_hat_witch.png: pastel-purple witch hat, bent tip, gold buckle, brim up to 490 px wide. | - cos_hat_donut.png: pink-glazed donut with sprinkles sitting on top of the head. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_hat_beret.webp"
+    ],
+    "atlasCell": [
+      1,
+      2
+    ]
+  },
+  {
+    "key": "cos_glasses_star",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_glasses_shades",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_glasses_swim",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      2,
+      0
+    ]
+  },
+  {
+    "key": "cos_glasses_monocle",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_glasses_eyepatch",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      1,
+      1
+    ]
+  },
+  {
+    "key": "cos_glasses_pixel",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Absolutely no temple arms, far right lens narrower. Fill only the lens interiors of STAR, SHADES and SWIM with vivid uniform lime green key color, using no green anywhere else. Gold monocle and heart eyepatch occupy only the near eye and have no second lens. Pixel shades solid neutral gray. Exact cell order: - cos_glasses_star.png: star-shaped yellow frames, clear blue lenses at 55% alpha. | - cos_glasses_shades.png: rounded-square sunglasses, thick frame, dark grey lenses at 80% alpha with a white shine stripe. | - cos_glasses_swim.png: swim goggles, orange rubber frame, clear blue lenses, short strap stubs on both sides. | - cos_glasses_monocle.png: gold monocle with a short chain, placed only at the near (left) lens position, right half empty. | - cos_glasses_eyepatch.png: soft pastel-purple eyepatch with a heart, covering only the near (left) eye position, short slanted strap. | - cos_glasses_pixel.png: pixel stair-step sunglasses, dark grey, blocky white shine. Leave any unused final cells entirely transparent.",
+    "references": [
+      "assets/art/skins121/momo/cos_glasses_round.webp"
+    ],
+    "atlasCell": [
+      2,
+      1
+    ]
+  },
+  {
+    "key": "cos_cheek_heart",
+    "prompt": "Make exactly a wide 3 COLUMN by 2 ROW sprite sheet of isolated chibi cheek decals. Solid vivid chroma green flat #00e600 background across the ENTIRE sheet, never checkerboard, no dividing lines. Each of six equal cells gets one cheek accessory style; keep each design far from cell boundaries. Cell 1 pink heart pair, cell 2 yellow star pair, cell 3 dark chocolate cat whiskers (three each side), cell 4 one left-side diagonal beige bandage with right side empty, cell 5 exactly three big four-point white/pink/pale blue sparkles at each cheek, cell 6 entirely solid green empty. The pair in any cell is TWO SEPARATE clusters, large left and 25% smaller right, with a blank gap. Simple cute Mochi Mayhem game art, dark cocoa outlines, soft cel shading. No characters, face, skin, text or lettering.",
+    "references": [],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_cheek_star",
+    "prompt": "Make exactly a wide 3 COLUMN by 2 ROW sprite sheet of isolated chibi cheek decals. Solid vivid chroma green flat #00e600 background across the ENTIRE sheet, never checkerboard, no dividing lines. Each of six equal cells gets one cheek accessory style; keep each design far from cell boundaries. Cell 1 pink heart pair, cell 2 yellow star pair, cell 3 dark chocolate cat whiskers (three each side), cell 4 one left-side diagonal beige bandage with right side empty, cell 5 exactly three big four-point white/pink/pale blue sparkles at each cheek, cell 6 entirely solid green empty. The pair in any cell is TWO SEPARATE clusters, large left and 25% smaller right, with a blank gap. Simple cute Mochi Mayhem game art, dark cocoa outlines, soft cel shading. No characters, face, skin, text or lettering.",
+    "references": [],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_cheek_whiskers",
+    "prompt": "Make exactly a wide 3 COLUMN by 2 ROW sprite sheet of isolated chibi cheek decals. Solid vivid chroma green flat #00e600 background across the ENTIRE sheet, never checkerboard, no dividing lines. Each of six equal cells gets one cheek accessory style; keep each design far from cell boundaries. Cell 1 pink heart pair, cell 2 yellow star pair, cell 3 dark chocolate cat whiskers (three each side), cell 4 one left-side diagonal beige bandage with right side empty, cell 5 exactly three big four-point white/pink/pale blue sparkles at each cheek, cell 6 entirely solid green empty. The pair in any cell is TWO SEPARATE clusters, large left and 25% smaller right, with a blank gap. Simple cute Mochi Mayhem game art, dark cocoa outlines, soft cel shading. No characters, face, skin, text or lettering.",
+    "references": [],
+    "atlasCell": [
+      2,
+      0
+    ]
+  },
+  {
+    "key": "cos_cheek_bandage",
+    "prompt": "Make exactly a wide 3 COLUMN by 2 ROW sprite sheet of isolated chibi cheek decals. Solid vivid chroma green flat #00e600 background across the ENTIRE sheet, never checkerboard, no dividing lines. Each of six equal cells gets one cheek accessory style; keep each design far from cell boundaries. Cell 1 pink heart pair, cell 2 yellow star pair, cell 3 dark chocolate cat whiskers (three each side), cell 4 one left-side diagonal beige bandage with right side empty, cell 5 exactly three big four-point white/pink/pale blue sparkles at each cheek, cell 6 entirely solid green empty. The pair in any cell is TWO SEPARATE clusters, large left and 25% smaller right, with a blank gap. Simple cute Mochi Mayhem game art, dark cocoa outlines, soft cel shading. No characters, face, skin, text or lettering.",
+    "references": [],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_cheek_glitter",
+    "prompt": "Make exactly a wide 3 COLUMN by 2 ROW sprite sheet of isolated chibi cheek decals. Solid vivid chroma green flat #00e600 background across the ENTIRE sheet, never checkerboard, no dividing lines. Each of six equal cells gets one cheek accessory style; keep each design far from cell boundaries. Cell 1 pink heart pair, cell 2 yellow star pair, cell 3 dark chocolate cat whiskers (three each side), cell 4 one left-side diagonal beige bandage with right side empty, cell 5 exactly three big four-point white/pink/pale blue sparkles at each cheek, cell 6 entirely solid green empty. The pair in any cell is TWO SEPARATE clusters, large left and 25% smaller right, with a blank gap. Simple cute Mochi Mayhem game art, dark cocoa outlines, soft cel shading. No characters, face, skin, text or lettering.",
+    "references": [],
+    "atlasCell": [
+      1,
+      1
+    ]
+  },
+  {
+    "key": "cos_neck_scarf",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Neck accessory laid out in front-facing-to-slight-right 3/4 perspective, shallow silhouette and no interior neck or mannequin, short modest hanging ends, knotted scarves and bow with real clothing material. Exact cell order: - cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left. | - cos_neck_bell.png: thin red collar with one big gold bell in the middle. | - cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward. | - cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers. | - cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots. Leave any unused final cells entirely transparent.",
+    "references": [],
+    "atlasCell": [
+      0,
+      0
+    ]
+  },
+  {
+    "key": "cos_neck_bell",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Neck accessory laid out in front-facing-to-slight-right 3/4 perspective, shallow silhouette and no interior neck or mannequin, short modest hanging ends, knotted scarves and bow with real clothing material. Exact cell order: - cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left. | - cos_neck_bell.png: thin red collar with one big gold bell in the middle. | - cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward. | - cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers. | - cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots. Leave any unused final cells entirely transparent.",
+    "references": [],
+    "atlasCell": [
+      1,
+      0
+    ]
+  },
+  {
+    "key": "cos_neck_headphones",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Neck accessory laid out in front-facing-to-slight-right 3/4 perspective, shallow silhouette and no interior neck or mannequin, short modest hanging ends, knotted scarves and bow with real clothing material. Exact cell order: - cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left. | - cos_neck_bell.png: thin red collar with one big gold bell in the middle. | - cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward. | - cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers. | - cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots. Leave any unused final cells entirely transparent.",
+    "references": [],
+    "atlasCell": [
+      2,
+      0
+    ]
+  },
+  {
+    "key": "cos_neck_garland",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Neck accessory laid out in front-facing-to-slight-right 3/4 perspective, shallow silhouette and no interior neck or mannequin, short modest hanging ends, knotted scarves and bow with real clothing material. Exact cell order: - cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left. | - cos_neck_bell.png: thin red collar with one big gold bell in the middle. | - cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward. | - cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers. | - cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots. Leave any unused final cells entirely transparent.",
+    "references": [],
+    "atlasCell": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "cos_neck_bandana",
+    "prompt": "Cute chibi mobile-game cosmetic item, single object, three-quarter view turned to the viewer's right, thick dark-brown outline, big simple shapes readable at 16 px, soft cel shading, light from the upper left, light to mid colours so the game can tint it, transparent background, at least 8 px of empty margin. No head, no hair, no face, no neck, no mannequin, no character, no ground shadow, no outer glow, no text, no letters, no logo. Make one TRUE transparent equal-cell sprite atlas of 3 columns × 2 rows, regular grid, 10% blank margin inside every cell, no crossover, no lines or guides, row major. Neck accessory laid out in front-facing-to-slight-right 3/4 perspective, shallow silhouette and no interior neck or mannequin, short modest hanging ends, knotted scarves and bow with real clothing material. Exact cell order: - cos_neck_scarf.png: cream and red knitted scarf wrapped once, one short end hanging on the left. | - cos_neck_bell.png: thin red collar with one big gold bell in the middle. | - cos_neck_headphones.png: white and mint over-ear headphones resting around the neck, ear cups facing forward. | - cos_neck_garland.png: flower garland, 7 to 9 big pink, white and yellow flowers. | - cos_neck_bandana.png: light-blue triangle bandana, point down, big white dots. Leave any unused final cells entirely transparent.",
+    "references": [],
+    "atlasCell": [
+      1,
+      1
+    ]
+  }
+]

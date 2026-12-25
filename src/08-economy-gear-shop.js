@@ -209,6 +209,35 @@ const COSMETICS=[
   /* v8.3.223 เจ้าของ 25 ธ.ค.: หมวก 200 · แว่น 150 · แก้ม 80 · คอ 150 · ใส่กับชุด Everyday · อีก 28 ชิ้นรออาร์ตใบ 127 */
   {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:200,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
   {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']},
+  /* v8.3.226 ใบ 127 */
+  {id:'hat_cat_ears',slot:'hat',name:'Kitty Ears',price:200,col:0xf6d9c4,emoji:'🐱',icon:['cos_hat_cat_ears']},
+  {id:'hat_bunny_ears',slot:'hat',name:'Bunny Ears',price:200,col:0xffc4d6,emoji:'🐰',icon:['cos_hat_bunny_ears']},
+  {id:'hat_chef',slot:'hat',name:'Chef Hat',price:200,col:0xfff4e6,emoji:'👨‍🍳',icon:['cos_hat_chef']},
+  {id:'hat_sugar_crown',slot:'hat',name:'Sugar Crown',price:200,col:0xffd24a,emoji:'👑',icon:['cos_hat_sugar_crown']},
+  {id:'hat_straw',slot:'hat',name:'Picnic Straw Hat',price:200,col:0xf0c878,emoji:'👒',icon:['cos_hat_straw']},
+  {id:'hat_knit',slot:'hat',name:'Cozy Knit Hat',price:200,col:0x8cc4ee,emoji:'🧶',icon:['cos_hat_knit']},
+  {id:'hat_frog',slot:'hat',name:'Froggy Hat',price:200,col:0xa6d47a,emoji:'🐸',icon:['cos_hat_frog']},
+  {id:'hat_witch',slot:'hat',name:'Little Witch Hat',price:200,col:0xb98ae8,emoji:'🧙',icon:['cos_hat_witch']},
+  {id:'hat_donut',slot:'hat',name:'Donut Hat',price:200,col:0xff8cc0,emoji:'🍩',icon:['cos_hat_donut']},
+  {id:'glasses_heart',slot:'glasses',name:'Heart Glasses',price:150,col:0xff8cb4,emoji:'💗',icon:['cos_glasses_heart']},
+  {id:'glasses_star',slot:'glasses',name:'Star Glasses',price:150,col:0xffd24a,emoji:'⭐',icon:['cos_glasses_star']},
+  {id:'glasses_shades',slot:'glasses',name:'Cool Shades',price:150,col:0xc8c4d4,emoji:'😎',icon:['cos_glasses_shades']},
+  {id:'glasses_swim',slot:'glasses',name:'Swim Goggles',price:150,col:0xff9a3c,emoji:'🥽',icon:['cos_glasses_swim']},
+  {id:'glasses_monocle',slot:'glasses',name:'Gold Monocle',price:150,col:0xf0be46,emoji:'🧐',icon:['cos_glasses_monocle']},
+  {id:'glasses_eyepatch',slot:'glasses',name:'Heart Eyepatch',price:150,col:0xc6a4ec,emoji:'💜',icon:['cos_glasses_eyepatch']},
+  {id:'glasses_pixel',slot:'glasses',name:'Pixel Shades',price:150,col:0x8a86a0,emoji:'🕶️',icon:['cos_glasses_pixel']},
+  {id:'cheek_blush',slot:'cheek',name:'Rosy Blush',price:80,col:0xff9cae,emoji:'😊',icon:['cos_cheek_blush']},
+  {id:'cheek_heart',slot:'cheek',name:'Heart Stickers',price:80,col:0xff7a98,emoji:'💕',icon:['cos_cheek_heart']},
+  {id:'cheek_star',slot:'cheek',name:'Star Stickers',price:80,col:0xffd060,emoji:'🌟',icon:['cos_cheek_star']},
+  {id:'cheek_whiskers',slot:'cheek',name:'Kitty Whiskers',price:80,col:0xc08a6c,emoji:'🐾',icon:['cos_cheek_whiskers']},
+  {id:'cheek_bandage',slot:'cheek',name:'Little Bandage',price:80,col:0xf4b88a,emoji:'🩹',icon:['cos_cheek_bandage']},
+  {id:'cheek_glitter',slot:'cheek',name:'Candy Glitter',price:80,col:0xb4e4f4,emoji:'✨',icon:['cos_cheek_glitter']},
+  {id:'neck_bow',slot:'neck',name:'Ribbon Bow',price:150,col:0xee4a5a,emoji:'🎀',icon:['cos_neck_bow']},
+  {id:'neck_scarf',slot:'neck',name:'Knit Scarf',price:150,col:0xd85a5a,emoji:'🧣',icon:['cos_neck_scarf']},
+  {id:'neck_bell',slot:'neck',name:'Jingle Bell',price:150,col:0xf0b43c,emoji:'🔔',icon:['cos_neck_bell']},
+  {id:'neck_headphones',slot:'neck',name:'Headphones',price:150,col:0x9ad4b8,emoji:'🎧',icon:['cos_neck_headphones']},
+  {id:'neck_garland',slot:'neck',name:'Flower Garland',price:150,col:0xff9cba,emoji:'🌸',icon:['cos_neck_garland']},
+  {id:'neck_bandana',slot:'neck',name:'Dotted Bandana',price:150,col:0x86b8ec,emoji:'🔹',icon:['cos_neck_bandana']},
   /* v8.3.224 ลายเสื้อ · วาดด้วย SHIRT_PAT */
   {id:'shirt_stripes',slot:'shirt',name:'Candy Stripes',price:150,col:0xef6a7c,emoji:'🍬',icon:['cos_shirt_stripes']},
   {id:'shirt_dots',slot:'shirt',name:'Polka Dots',price:150,col:0x6fb7ee,emoji:'🔵',icon:['cos_shirt_dots']},
@@ -378,7 +407,36 @@ function shirtPaint(D,K,w,x0,y0,cw,ch,a,f,tint,m=0){ const t=a[2]*Math.PI/180,cs
     if(m){ const l=(D[i]*.3+D[i+1]*.59+D[i+2]*.11)/492; D[i]=Math.min(255,r*l*T[0]/255); D[i+1]=Math.min(255,g*l*T[1]/255); D[i+2]=Math.min(255,b*l*T[2]/255); continue; }   /* ยีนส์: ถอดสีฟ้าออก เหลือแต่แสงเงา */
     D[i]=D[i]*r*T[0]/260100; D[i+1]=D[i+1]*g*T[1]/260100; D[i+2]=D[i+2]*b*T[2]/260100; } }
 const COS_WEAR_SLOTS=['neck','cheek','glasses','hat'];   /* ลำดับวาด ล่าง → บน */
-const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1}};
+const COS_WEAR={glasses_round:{p:[294/512,114/256],w:1},hat_beret:{p:[.5,388/512],w:1},   /* ใบ 121 */
+  /* ใบ 127 · ค่าจาก scripts/pack-wear127.py (ภาพตัดขอบว่างแล้ว) */
+  hat_cat_ears:{p:[.500,.750],w:.856},
+  glasses_heart:{p:[.598,.523],w:.829},
+  cheek_blush:{p:[.514,.492],w:.878},
+  neck_bow:{p:[.502,.318],w:.784},
+  hat_bunny_ears:{p:[.501,.953],w:.856},
+  hat_chef:{p:[.500,.890],w:.912},
+  hat_sugar_crown:{p:[.500,.935],w:.698},
+  hat_straw:{p:[.500,.819],w:1.134},
+  hat_knit:{p:[.501,.829],w:.943},
+  hat_frog:{p:[.500,.865],w:.936},
+  hat_witch:{p:[.501,.819],w:1.065},
+  hat_donut:{p:[.500,.909],w:.809},
+  glasses_star:{p:[.601,.512],w:.804},
+  glasses_shades:{p:[.574,.512],w:.797},
+  glasses_swim:{p:[.621,.512],w:.824},
+  glasses_monocle:{p:[1.152,.512],w:.389},
+  glasses_eyepatch:{p:[.857,.547],w:.536},
+  glasses_pixel:{p:[.568,.526],w:.793},
+  cheek_heart:{p:[.514,.500],w:.859},
+  cheek_star:{p:[.514,.493],w:.859},
+  cheek_whiskers:{p:[.511,.500],w:.879},
+  cheek_bandage:{p:[1.939,.493],w:.211},
+  cheek_glitter:{p:[.514,.494],w:.859},
+  neck_scarf:{p:[.500,.396],w:.961},
+  neck_bell:{p:[.500,.286],w:.838},
+  neck_headphones:{p:[.500,.286],w:.928},
+  neck_garland:{p:[.500,.253],w:.984},
+  neck_bandana:{p:[.502,.260],w:.926}};
 const COS_WEAR_FIT={glasses:[1,14.5,42,0],cheek:[-1,20.5,30,0],neck:[0,0,26,0],hat:{momo:[-1,-13,62,4],mint:[-1,-5,54,4],cocoa:[-1,-6,50,4],taro:[-3,-9,60,4],yuzu:[-1,-5,51,4],sesame:[-2,-9,58,4]}};
 const COS_WEAR_CARD={
   momo:{hat:[392,150,372,3],glasses:[410,284,240,-3],cheek:[402,324,176,-5],neck:[375,372,150,0]},

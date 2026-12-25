@@ -1487,18 +1487,21 @@
     const PG=this._cosPg||(this._cosPg={}),fit=wardFit(all.length,barY-8-y,cols,gap); let list=all;
     if(fit.pages>1){ if(PG[tab]==null){ const e=prev||Cos.equipped(tab),i=e?all.findIndex(c=>c.id===e.id):0; PG[tab]=Math.floor(Math.max(0,i)/fit.per); } const pg=PG[tab]=Math.max(0,Math.min(fit.pages-1,PG[tab])); list=all.slice(pg*fit.per,(pg+1)*fit.per);
       const go=k=>{ PG[tab]=(pg+k+fit.pages)%fit.pages; this._cosPrev=null; Sfx.select?.(); this.buildWardrobe(); },py=barY-26; T(w/2,py,(pg+1)+' / '+fit.pages,12,'#ffe0a8'); this.paintedNavButton(this.menu,w/2-70,py,64,32,'‹',false,()=>go(-1),'cos_prev'); this.paintedNavButton(this.menu,w/2+70,py,64,32,'›',false,()=>go(1),'cos_next'); }
-    const ch=fit.ch;
+    const ch=fit.ch,wait=[];
     list.forEach((c,i)=>{ const own=Cos.owns(c.id),on=Cos.equipped(c.slot)?.id===c.id,sel=prev&&prev.id===c.id,x=14+(i%cols)*(cw+gap),yy=y+Math.floor(i/cols)*(ch+gap),col=Cos.col(c),g=this.add.graphics();
       g.fillStyle(0x000000,.3).fillRoundedRect(x+2,yy+4,cw,ch,14).fillStyle(0x251b31,.97).fillRoundedRect(x,yy,cw,ch,14).fillStyle(col,.16).fillRoundedRect(x,yy,cw,ch-46,{tl:14,tr:14,bl:0,br:0});
       for(let k=6;k>=1;k--)g.fillStyle(col,.05).fillCircle(x+cw/2,yy+(ch-38)/2+2,cw*.36*k/6);
       g.lineStyle(sel?3:1.5,sel?0xffd166:on?0x7fe3a8:col,sel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
       const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]); if(isWear)o.setScale(isz/Math.max(o.width,o.height)); else o.setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
-      else { if(isWear)this.skinLoad?.(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
+      else { if(isWear)wait.push(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
       const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const lb=on?'WEARING':'OWNED',bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,lb,8,'#ffffff'); T(x+cw/2,yy+ch-14,'🎨 '+COS_DYES[Cos.dye(c.id)][0],10,'#ffd9a8'); }
       else { const pg=this.add.graphics(),aff=Save.threads()>=c.price,pw2=Math.min(cw-14,74); pg.fillStyle(aff?0x5a2a48:0x3a2a36,1).fillRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10).lineStyle(1,aff?0xff9ad0:0x8a7090,1).strokeRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10); this.menu.add(pg); T(x+cw/2,yy+ch-15,'🧶 '+c.price,11,aff?'#ffe0f0':'#b9a0b8'); }
       this._zone(x,yy,cw,ch,()=>{ this._cosPrev=sel?null:c.id; Sfx.menuCue?.('ui_cos_equip',.3)||Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='cos_card_'+c.id; });
-    this.wardBar(prev,barY,barH); }
+    if(wait.length)this.wearLoad(wait); this.wardBar(prev,barY,barH); }
+  // ภาพของทั้งหน้าโหลดรอบเดียว แล้ววาดหน้าใหม่ครั้งเดียว
+  wearLoad(keys){ const L=this._skinLoading||(this._skinLoading=new Set()),K=keys.filter(k=>ASSET_IMAGES[k]&&!L.has(k)); if(!K.length||!this.ensureGroup)return; K.forEach(k=>L.add(k));
+    try{ this.ensureGroup(k=>K.includes(k),()=>{ K.forEach(k=>L.delete(k)); if(this.state==='menu'&&this.menuScreen==='wardrobe'&&K.some(k=>this.realTex?.(k)))this.buildWardrobe(); },{all:true,quiet:true}); }catch(e){ K.forEach(k=>L.delete(k)); } }
   // แถบล่าง: ซื้อ / ใส่-ถอด / ย้อมสี / ไปร้านด้าย
   wardBar(c,y,bh){ const w=this.W,x=14,bw=w-28,g=this.add.graphics(); g.fillStyle(0x000000,.4).fillRoundedRect(x+2,y+4,bw,bh,18).fillStyle(0x1c1226,.96).fillRoundedRect(x,y,bw,bh,18).lineStyle(1.5,0xffd166,.6).strokeRoundedRect(x,y,bw,bh,18); this.menu.add(g);
     const T=(tx,ty,s,fs,col)=>{ const o=this.add.text(tx,ty,s,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5); this.menu.add(o); return o; };
@@ -1610,10 +1613,12 @@
   plainSetup(){ this._plainG=null; if(typeof COS_WEAR==='undefined'||Cos.skin(this.character)?.tag!=='plain')return; const L=this.plainGear(); if(!L.length)return; const miss=L.map(g=>g.k+'_s').filter(k=>!this.realTex?.(k));
     if(miss.length&&!this._plainTry&&this.ensureGroup){ this._plainTry=true; this.ensureGroup(k=>miss.includes(k),()=>{ if(this.state==='play')this.plainSetup(); this._plainTry=false; },{all:true,quiet:true}); return; }
     this._plainG=L.filter(g=>this.realTex?.(g.k+'_s')).map(g=>{ const o=this.add.image(0,0,g.k+'_s').setOrigin(...g.p).setVisible(false),t=Cos.tint(g.c),F=COS_WEAR_FIT[g.slot],q=Array.isArray(F)?F:F[this.character]||F.momo; if(t!=null)o.setTint(t); g.f=[q[0],q[1],q[2]*g.w,q[3]]; this.camWorld(o); this._cosObjs.push(o); return {g,o}; });
-    if(!this._plainHook&&this.events?.on){ this._plainHook=true; this.events.on('prerender',()=>this.plainTick()); } }   /* prerender = หลังฟิสิกส์และท่าอัปเดตแล้ว หมวกไม่ตามหลังตัว */
+    if(!this._plainHook&&this.events?.on){ this._plainHook=true; this.events.on('postupdate',()=>this.plainDepth()); this.events.on('prerender',()=>this.plainTick()); } }   /* prerender = หลังฟิสิกส์และท่าอัปเดตแล้ว หมวกไม่ตามหลังตัว */
+  // v8.3.226 ความลึกต้องตั้งก่อนฉากเรียงลำดับวาด (prerender ช้าไป 1 เฟรม → เดินลงแล้วหมวกหลุดไปหลังผม)
+  plainDepth(){ const L=this._plainG,d=this.player?.depth; if(L&&d!=null)for(const {g,o} of L){ const z=d+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot)); if(o.active&&o.depth!==z)o.setDepth(z); } }
   plainTick(){ const L=this._plainG,p=this.player; if(!L)return; const key=p?.texture?.key,A=p?.active&&p.visible&&this._skinSwapped?.some(d=>d[0]===key)?COS_ANCHOR[key]?.[p.frame?.name|0]:null;
     for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,nk=g.slot==='neck'&&A.length>4?4:0,ax=A[nk]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[nk+1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
-      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setAlpha(p.alpha).setDepth((p.depth??5)+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot))); } }
+      o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1]).setAlpha(p.alpha); } }   /* flipX ของ Phaser กลับภาพรอบกลางภาพ ไม่ใช่รอบจุดยึด → กลับจุดยึดด้วย */
   // ในด่าน: สลับ texture ใต้ชื่อเดิม (char_<hero>* ↔ char_<hero>*__tag) เพื่อให้ทุกจุดที่ setTexture/setFrame/anim ใช้ภาพสกินโดยไม่ต้องแก้โค้ดต่อสู้
   skinSwap(on){ const T=this.textures; if(!T?.renameTexture)return 0; const done=this._skinSwapped||[]; this._skinSwapped=[]; let n=0;
     for(const [k,q] of done){ if(!T.exists(k+'__orig'))continue; if(T.exists(k)){ if(!T.exists(q))T.renameTexture(k,q); else T.remove(k); } T.renameTexture(k+'__orig',k); n++; }

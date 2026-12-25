@@ -25,6 +25,9 @@ assert(g.includes("&&!(late&&(TEX_LATE_RESULT.includes(k)||(k==='result_victory'
 assert(g.includes("spawnFinalBoss(){ if(this.texBossGate?.(()=>this.spawnFinalBoss()))return;")&&/TEX_BOSS_WAIT_MS=5000/.test(g),'boss spawn waits for its art (5 s max)');
 assert(g.includes("if(!this._busy?.()){ this.time?.delayedCall?.(400,go); return; }"),'boss gate retries while paused, never drops the boss');
 assert(/const TEX_LOBBY_FREE=true,TEX_MISSION_FREE=true,TEX_MISSION_FREE_DELAY=8000,TEX_BOSS_WAIT_MS=5000,TEX_LATE_RESULT=\['sc44_background','sc44_frame'\]/.test(g),'flags');
+// v8.3.226: whatever stage entry frees for good must come back with the lobby (Bazaar tabs were black boxes after a run)
+{ const i=g.indexOf('\n  lobbyMissing(){')+3,b=g.slice(i,g.indexOf('\n',i)); const T=vm.runInNewContext('({'+b+'})',{ASSET_IMAGES:{painted_nav_button:1,hub_ui_background:1,bg3:1},ASSET_SHEETS:{},ASSET_FX:{},bootKeep:k=>k.startsWith('hub_ui_')}); T.realTex=()=>false; assert.strictEqual(T.lobbyMissing().join(),'painted_nav_button,hub_ui_background'); }
+{ const i=g.indexOf('\n  paintedNavButton(')+3,b=g.slice(i,g.indexOf('\n  }',i)+4); let asked='',img=0; const G=new Proxy({},{get:(t,k)=>()=>G}); const T=vm.runInNewContext('({'+b+'})',{Math,Sfx:{}}); Object.assign(T,{textures:{exists:()=>false,get(){throw new Error('missing texture used');}},skinLoad(k){asked=k;},add:{graphics:()=>G,image(){img++;return G;},text:()=>({width:10,setOrigin(){return this;}})},_zone(){}}); T.paintedNavButton({add(){}},50,50,90,38,'Chests',true,()=>{}); assert(asked==='painted_nav_button'&&img===0,'plain button while the art loads'); }
 // wiring
 assert(g.includes("const c=artClass(k)||(opts&&opts.core?'core':null);"),'texEvict can free core (class-less) art when asked');
 assert(g.includes('this.texFreeForRun(idx); this.texFreeLobby?.(idx); this._texLateWant=this._texLateOn=!!this.texLateSkip?.(); this._texBossWaited=false;'),'stage entry frees lobby');

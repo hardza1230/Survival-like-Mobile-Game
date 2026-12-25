@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.226',date:'2026-12-25',title:'Hats, Glasses, Cheeks and Neck',items:['New: 28 accessories for the Everyday outfit: 9 hats, 7 glasses, 6 cheek pieces and 6 neck pieces for every hero.','Fixed: glasses sit on the correct eye when a hero faces left.','Fixed: hats no longer slip behind the hair while walking down.','Fixed: Mochi Bazaar tabs no longer turn into black boxes after a stage.']},
   {v:'8.3.225',date:'2026-12-25',title:'Shorts to Match',items:['10 shorts patterns that match the new shirts, for every hero','Mix a shirt and shorts, or wear a full set','Dye them for free']},
   {v:'8.3.224',date:'2026-12-25',title:'Ten Shirt Patterns',items:['10 new shirt patterns for the Everyday outfit: stripes, dots, strawberries, cow, galaxy and more','One pattern fits every hero, and you can try it on before buying','Wardrobe shows more items per page']},
   {v:'8.3.223',date:'2026-12-25',title:'Hats and Glasses',items:['New Wardrobe slots: Hats and Glasses for the Everyday outfit','Every hero can wear the Mochi Beret and Honey Round Glasses','Dye them for free and save them with your outfits']},

@@ -6568,3 +6568,14 @@ Owner request (25 Dec): many more things to wear. This release opens the system;
 - **Removed:** the two GM switches for the test beret and glasses.
 - **Art order 127:** 28 still images (hats 9, glasses 7, cheeks 6, neck 6).
 - **Tests:** `tests/wear-83223.test.cjs`.
+
+# Delivery: v8.3.224 — Ten Shirt Patterns
+
+Owner request (25 Dec): one shirt that every hero can wear. A pattern is painted onto each hero's own Everyday shirt, so one design fits all six heroes in every pose.
+
+- **New Wardrobe tab, Shirts:** 10 patterns at 150 Thread each: Candy Stripes, Polka Dots, Picnic Check, Strawberry Field, Mochi Cow, Rainbow Bands, Sugar Galaxy, Little Hearts, Daisy Garden, Taro Argyle. Looks only, free dyes, saved with outfits, try on before buying.
+- **How it works (`SHIRT_PAT`, `shirtPaint`, `plainPaint`):** patterns are drawn by code through the existing shirt masks and follow the neck point of each frame. No image files, no app size. Folds and shadows of the cloth stay visible.
+- **Everyday outfit only.** Cocoa's overalls cover the chest, so the pattern shows on the sleeves and shoulders. The support hero in a run keeps the white shirt.
+- **Free shirt colours** still work without a pattern. With a pattern on, the shirt button on the Everyday card opens the Shirts tab.
+- **Wardrobe layout:** the preview box is 34 px shorter when the tabs take two rows, so tall phones show 6 cards per page again.
+- **Tests:** `tests/shirt-83224.test.cjs`.
