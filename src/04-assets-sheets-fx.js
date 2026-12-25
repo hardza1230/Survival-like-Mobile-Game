@@ -1255,6 +1255,11 @@ const ASSET_FX = {
   ult_curse_pads:{url:'assets/art/trial74/ult_curse_pads.webp',fw:192,fh:192,frames:6,rate:8,anchor:'center'},
   ult_choice_pads:{url:'assets/art/trial74/ult_choice_pads.webp',fw:192,fh:192,frames:2,rate:8,anchor:'center'},
   gg_oven:{url:'assets/art/mission-motion2c/gg_oven.webp',fw:256,fh:256,frames:8,rate:16,anchor:'feet',loop:true},
+  /* v8.3.220 ใบ 125 หน้าตีบวก (menu-lazy) */
+  vfx_up125_spark:{url:'assets/art/upgrade125/vfx_up125_spark.webp',fw:256,fh:256,frames:8,rate:26,anchor:'center'},
+  vfx_up125_absorb:{url:'assets/art/upgrade125/vfx_up125_absorb.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
+  vfx_up125_burst:{url:'assets/art/upgrade125/vfx_up125_burst.webp',fw:288,fh:288,frames:12,rate:20,anchor:'center'},
+  vfx_up125_bonus:{url:'assets/art/upgrade125/vfx_up125_bonus.webp',fw:288,fh:288,frames:12,rate:16,anchor:'center'},
   gg_parts:{url:'assets/art/league73/gg_parts.webp',fw:128,fh:128,frames:5,rate:8,anchor:'center'},
   gg_golem:{url:'assets/art/league73/gg_golem.webp',fw:384,fh:384,frames:6,rate:8,anchor:'feet',loop:true},
   hs_circle:{url:'assets/art/league73/hs_circle.webp',fw:256,fh:256,frames:1,rate:8,anchor:'center'},

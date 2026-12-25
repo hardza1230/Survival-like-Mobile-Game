@@ -9,5 +9,5 @@ const K=vm.runInNewContext('class K{'+method('gpCard')+'};K',{});
   const live={scene:{},setText(t){ n++; this.t=t; }}; k.gpCard({phase:'table',tribute:12,card:live}); assert.equal(n,1); assert(live.t.includes('12')); }
 // popup: card background + serving plate + emoji join the layer before the name/cost texts, so the texts sit on top
 { const p=method('gpPopup'),i=p.indexOf('_l=L.add([g,plate,em,ic].filter(Boolean))'),j=p.indexOf('nm=T(x,y+10');
-  assert(i>0&&j>i&&p.indexOf('pr=T(x,y+32')>j,'background, plate and art below name and price'); assert(!p.includes("13,'#ffe08a'); L.add([g,em])"),'no late add'); }
+  assert(i>0&&j>i&&p.indexOf('pr=T(x,y+28')>j,'background, plate and art below name and price'); assert(!p.includes("13,'#ffe08a'); L.add([g,em])"),'no late add'); }
 console.log('grandma-card-83114 ok');

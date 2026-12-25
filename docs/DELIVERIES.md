@@ -1,6 +1,19 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.219 — Upgrade Forge
+# Latest delivery: v8.3.220 — Mission Popup Art
+
+Owner requests (25 Dec): art for mission popups, smaller pre-stage cards. Art orders 124, 125 and 126 (54 files) arrived and are wired.
+
+- **Mission popups (order 126):** the Start / Skip box, pot ready, Grandma's Table, Golem bake, Harvest and Take / Risk popups have a painted frame and a header scene (`popHead`, `popFrame`, `popPlate`). The scene is cropped on short screens and hidden below 90 px of free room.
+- **Popup icons:** 8 new dish icons, Serve / Salty / Spicy and the Flavor pot. Existing art replaces emoji for Golem parts, curse cards and the centre of the curse ring.
+- **Upgrade Forge (order 125):** candy forge background, anvil, cookie hammer and 4 effects (absorb, spark, burst, +5 bonus). The item sits higher (27% -> 21.5% of the screen) to rest on the anvil.
+- **Mission charms (order 124):** 8 charms and 8 pieces in the charm window, the stage page bar and the pickup log.
+- **Pre-stage cards:** 104 -> 76 px on a 360 px wide phone (`DEAL_CARD_W`); long names keep three lines inside the card.
+- **Loading:** 1.18 MB WebP. Popup art loads with the missions of that stage and is freed with them (`MISSION_TEX_FAM`, `popArtNeed`); charms and forge load on their pages. Missing art keeps the old boxes and emoji.
+- Rewards, prices, timings and buttons are unchanged.
+- Tests: `tests/art124-126-83220.test.cjs`; pack script `scripts/pack-art124-125-126.py`.
+
+# Previous delivery: v8.3.219 — Upgrade Forge
 
 Owner request (25 Dec): upgrading gear had too little animation and too few steps. Options picked by the owner.
 
@@ -10,15 +23,3 @@ Owner request (25 Dec): upgrading gear had too little animation and too few step
 - **Safe:** cost is paid and saved before the scene. A tap skips it after 0.3 s, and buttons wait 0.26 s after the result, so a skip tap cannot buy another level. With effects off or reduced motion the result shows at once.
 - Prices, power and the no-failure rule are unchanged. Existing art and sounds only; art order 125 (7 files) is ready.
 - Tests: `tests/gear-upgrade-screen-83219.test.cjs`.
-
-# Previous delivery: v8.3.218 — Gear Polish
-
-Owner request (25 Dec): polish mods, upgrades and merging. Options picked by the owner.
-
-- **Reroll:** Twist Cream and Crystal Glaze rerolls show NOW and NEW side by side; the player keeps one. Prices unchanged. The choice is saved (`modRr`), so closing the game loses nothing.
-- **Mods:** new rolls never repeat a mod inside one item (22% of Legend and 35% of Mythic items did). Five mods that do nothing without a shield no longer roll (`MOD_NEEDS_SHIELD`: 43, 61, 62, 71, 95).
-- **Upgrades:** every +5 raises the item's weakest mod by one tier (`GEAR_MILESTONE`). Levels gained through a merge count too.
-- **Upgrade fix:** weapon and ring ATK was rounded, so a Rare ring showed no gain from +0 to +9. ATK now keeps decimals and rises every upgrade; +0 values are the same.
-- **Merge:** the new mod is still random. A result window shows the item, the new mod, raised mods and the refund. It replaces two banners that covered each other.
-- **Saves:** mods already on items are not changed; +5 bonuses are not added for levels bought before this version.
-- Tests: `tests/gear-polish-83218.test.cjs`.
