@@ -17,7 +17,7 @@ assert.strictEqual(ctx.f('nope'),null);
 // hooks
 const has=(s,m)=>assert(g.includes(s),m);
 has("art:typeof sitCardArt==='function'?sitCardArt(sit.id):null}",'deal label carries art'); has("art:typeof sitCardArt==='function'?sitCardArt(sp.id):null}",'special label carries art');
-has("sa=lab&&lab.art&&this.realTex?.(lab.art[0])&&this.add.image?lab.art:null,em=sa?this.add.image(0,-chh*.14,sa[0],sa[1]).setDisplaySize(cw*.76,cw*.76):fi>=0&&",'card face uses art, else old face/emoji');
+has("sa=lab&&lab.art&&this.realTex?.(lab.art[0])&&this.add.image?lab.art:null,em=sa?this.add.image(0,iy(),sa[0],sa[1]).setDisplaySize(is(.76),is(.76)):fi>=0&&",'card face uses art, else old face/emoji');
 has("if(!this.sitCardPrep?.(deal,show))show();",'deal waits for sheets'); has("this.sitCardFree?.(deal);",'sheets freed after the deal');
 has("art:typeof sitCardArt==='function'?sitCardArt(s.id):null,name:s.name",'Atlas info'); has("(k.startsWith('ma89_')||k.startsWith('sc117_'))",'Atlas loads sheets');
 has("if(ci.art&&this.realTex?.(ci.art[0]))this.menu.add(",'Atlas row art, else emoji');
