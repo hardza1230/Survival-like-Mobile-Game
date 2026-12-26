@@ -2,7 +2,7 @@
 
 ตรวจล่าสุด: **26 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
 ฐานโค้ด: **v8.3.234** · `game.js` ~32.8k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
-สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play 25 ธ.ค.** (แพ็กเกจ `com.oheart.mochimayhem`)
+สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
 
@@ -163,7 +163,7 @@
 1. เจ้าของ QA มือถือเพื่อเช็กสมดุลช่วงต้น–กลางเกมหลังเพิ่มระบบ v8.3 และเคลียร์รายการใน `docs/QA_PENDING.md`
 2. QA มือถืออาร์ตที่ผูกแล้ว: ใบ 111 Hunger Rift (v8.3.134) · ใบ 104 ตัวช่วย + ใบ 108 ของตก/จานคุณยาย (v8.3.135) · เสียงพากย์เดิม 28 บท Eleven v4 (v8.3.136) (`docs/STATUS.md`)
 3. รอตัดสินใจ: ปรับ Seal the Seed Rift ให้สั้นลง · ตั้งค่า Android OAuth client SHA-1 สำหรับล็อกอิน Google แบบ native
-4. Closed test 25 ธ.ค. → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
+4. Closed test (ไม่กำหนดวัน) → เก็บตัวเลข D1/D7 และหน้าที่มีคนกดจริงจาก Supabase → ทำ ECRS ขั้น C/R (`docs/ECRS.md`) → Production (`ADS_TEST=false`, `BETA_BUILD=false`, ตรวจว่า release ไม่ใช้ `server.url`)
 
 ## Build / deployment
 

@@ -2,7 +2,7 @@
 
 Read in this order: `CLAUDE.md` (rules, locked decisions) → `docs/GAME_PILLARS.md` → `docs/LAUNCH_RULES.md` → `docs/STATUS.md` (pending QA / art / owner decisions) → `docs/LESSONS.md`. Per-version QA list: `docs/QA_PENDING.md` (only when needed). System map with constants: `docs/PROJECT_SUMMARY_TH.md`. Last two releases in detail: `docs/DELIVERIES.md`.
 
-- **Goal:** Google Play Closed test on 25 Dec 2026 (package `com.oheart.mochimayhem`, `ADS_TEST=true`, `BETA_BUILD=true`). Talk to the owner in Thai; ask with options + pros/cons before changing design or numbers (exceptions in CLAUDE.md §2).
+- **Goal:** Google Play Closed test, no fixed date (owner dropped the deadline 26 Dec 2026) (package `com.oheart.mochimayhem`, `ADS_TEST=true`, `BETA_BUILD=true`). Talk to the owner in Thai; ask with options + pros/cons before changing design or numbers (exceptions in CLAUDE.md §2).
 - **Heroes:** 6 finished (Strawberry, Mint, Cocoa, Taro, Yuzu, Sesame). Basic damage is normalised to Strawberry's single-target DPS by `HERO_BASIC_DMG` (v8.3.161, measured at Lv1); crowd heroes keep their group advantage. Owner still has to feel it on the phone.
 - **Story:** 3 chapters × 5 stages, Easy/Medium/Hard per stage (v8.3.156, first clear is Easy). Level-up curve `storyXpNext` × `XP_CARD_MUL` 1.9 (~10–15 cards per C1 stage). Side missions never pause the stage timer (`SIDE_PAUSE_TIMER=false`, v8.3.161). One side mission per wave.
 - **Mid-run choices:** Build Path → Mutation → Evolution, Relics, Flavor Infusion (from C2-2), Greed cards 🍯 (from C1-3, `GREED_CARDS`), Cursed Oath ☠️ (after Chapter 2, `OATH_CARDS`). Plan: `docs/PLAN_GREED_PACT.md`.

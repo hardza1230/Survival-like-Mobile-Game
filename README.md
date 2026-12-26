@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **26 ธันวาคม 2026 · โค้ดเกม v8.3.234** · กำลังเตรียม Closed test บน Google Play (เป้า 25 ธ.ค.) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **26 ธันวาคม 2026 · โค้ดเกม v8.3.234** · กำลังเตรียม Closed test บน Google Play (ไม่กำหนดวัน) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 **ล่าสุด (v8.3.159–162 · 14–15 ธ.ค.):** ระดับง่าย/กลาง/ยาก + loot bomb บอส · การ์ดเลเวลอัพน้อยลง ~30% · Hunger’s Mouth มี Elite/มือบอสตามจำนวนฆ่า · เวลาด่านเดินเสมอ · ไอเทมสนามตั้งแต่ C1-2 · ดาเมจโจมตีพื้นฐานฮีโร่เท่า Strawberry · การ์ดโลภ 🍯 · สัญญาต้องสาป ☠️ · เสียงสหาย Yuzu · เพลงหน้าโหลดใหม่ · รายละเอียด `docs/DELIVERIES.md` · รายการรอ QA `docs/STATUS.md`
 
@@ -202,7 +202,7 @@ python3 -m http.server 8080 --directory www
 1. เจ้าของเล่นเทสบนมือถือเพื่อตรวจสมดุลช่วงต้น–กลางเกมและเคลียร์รายการใน `docs/QA_PENDING.md`
 2. QA มือถืออาร์ตที่ผูกแล้ว: ใบ 111 Hunger Rift (v8.3.134) · ใบ 104 ตัวช่วย + ใบ 108 ของตก/จานคุณยาย (v8.3.135) · เสียงพากย์เดิม 28 บท Eleven v4 (v8.3.136) (`docs/STATUS.md`)
 3. รอตัดสินใจเพิ่มเติม: Seal the Seed Rift สั้นลง · ล็อกอิน Google แบบ native (ตั้ง Android OAuth client SHA-1)
-4. Closed test 25 ธ.ค. → ดูตัวเลขผู้เล่นจาก Supabase (D1/D7/screen funnel) → ทำ ECRS ขั้น C/R → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
+4. Closed test (ไม่กำหนดวัน) → ดูตัวเลขผู้เล่นจาก Supabase (D1/D7/screen funnel) → ทำ ECRS ขั้น C/R → Production (`ADS_TEST=false` · `BETA_BUILD=false`)
 
 ## จุดเริ่มต้น
 
