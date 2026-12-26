@@ -45,7 +45,11 @@ d = d.replace('# Previous delivery', nb + '\n\n# Previous delivery');
 fs.writeFileSync('docs/DELIVERIES.md', d);
 fs.appendFileSync('docs/CLAUDE_HISTORY.md', '\n' + oldPrev.replace('# Previous delivery', '# Delivery'));
 if (qa) { const p = 'docs/QA_PENDING.md', h = '## รอ QA (AI เพิ่ม · เจ้าของเทสแล้วลบ)\n'; let l = fs.readFileSync(p, 'utf8');
-  if (l.includes(h)) { l = l.replace(h, h + `- v${next} ${qa}\n`); fs.writeFileSync(p, l); } }
+  if (l.includes(h)) { l = l.replace(h, h + `- v${next} ${qa}\n`);
+    // v8.3.235 owner: keep the pending list short → only the 5 newest version lines stay, older ones move to docs/QA_ARCHIVE.md
+    const at = l.indexOf(h) + h.length, rows = l.slice(at).split('\n'), ver = rows.filter(r => /^- v\d/.test(r)), out = ver.slice(5), A = 'docs/QA_ARCHIVE.md', ah = '## รายการเดิม\n';
+    if (out.length && fs.existsSync(A)) { const a = fs.readFileSync(A, 'utf8'); if (a.includes(ah)) { fs.writeFileSync(A, a.replace(ah, () => ah + out.join('\n') + '\n')); l = l.slice(0, at) + rows.filter(r => !out.includes(r)).join('\n'); } }
+    fs.writeFileSync(p, l); } }
 // v8.3.66 owner rule: auto-sync version & Bangkok date stamps in core docs on every version bump
 {
   const bkk = new Date(Date.now() + 7 * 3600 * 1000);

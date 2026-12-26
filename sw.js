@@ -3,11 +3,27 @@
 // หน้า/โค้ดเกม (index.html, game.js, phaser) = network-first มี timeout → ออนไลน์ได้เวอร์ชันใหม่ทันที · เน็ตช้า/ออฟไลน์ใช้ตัวในเครื่อง
 const CACHE='mochi-assets-v1', SHELL='mochi-shell-v1', SHELL_TIMEOUT=3500, FRESH_TIMEOUT=6000;
 const assetPending=new Map();
+// v8.3.235 คำขอที่ค้างเงียบ (เน็ตหลุด/สลับเสา/พับจอ) เคยอยู่ใน assetPending ตลอด → ทุกครั้งที่เกมขอไฟล์เดิมก็รอคำขอที่ตายแล้ว = ด่านโหลดไม่จบ
+// ไม่มีข้อมูลเข้าเลย 10 วิ = ตัดแล้วขอใหม่ (รวม 3 ครั้ง) · ยังมีข้อมูลไหลอยู่ = ไม่ตัด
+const ASSET_QUIET=10000, ASSET_TRIES=3;
+async function liveFetch(req){
+  for(let n=1;;n++){
+    const ctl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),ASSET_QUIET);};
+    try{
+      alive();const res=await fetch(req,{signal:ctl.signal});
+      if(!res.ok||res.status!==200||!res.body||!res.body.getReader)return res;
+      const rd=res.body.getReader(),parts=[];
+      for(;;){alive();const {done,value}=await rd.read();if(done)break;parts.push(value);}
+      return new Response(new Blob(parts),{status:200,statusText:res.statusText,headers:res.headers});
+    }catch(e){if(!ctl.signal.aborted||n>=ASSET_TRIES)throw e;}
+    finally{clearTimeout(timer);}
+  }
+}
 async function cachedAsset(req){
   const c=await caches.open(CACHE),hit=await c.match(req);
   if(hit){const h=new Headers(hit.headers);h.set('x-mochi-cache','hit');return new Response(hit.body,{status:hit.status,headers:h});}
   if(!assetPending.has(req.url))assetPending.set(req.url,(async()=>{
-    const res=await fetch(req);
+    const res=await liveFetch(req);
     if(res.ok&&res.status===200){try{await c.put(req,res.clone());}catch(e){/* Storage full: still return the downloaded file. */}}
     return res;
   })().finally(()=>assetPending.delete(req.url)));

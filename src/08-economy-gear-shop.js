@@ -1262,6 +1262,7 @@ function bannerLine(sub){ const t=String(sub||'').replace(/\s*\([^)]*\)/g,'').re
 const HH_MUT={charge:{em:'↠',name:'Curse Rush',c:0xffdb92},shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'💨',name:'Frenzy',c:0xff8a5c},bloat:{em:'💥',name:'Bloat',c:0xff5a5a},split:{em:'👯',name:'Split',c:0xffd166},orbs:{em:'🔮',name:'Hex Orbs',c:0xc28bff},leech:{em:'🔗',name:'Leech',c:0x6dffb4}};
 const HH_CHARGE={wind:.68,dash:.42,recover:.48,initial:.65,cooldown:3,gap:.45,min:90,max:212,speed:600};
 const HH_MUT_CH1=['shell','bloat','split'],HH_MUT_ALL=['shell','frenzy','bloat','split','orbs','leech'],HH_SHELL=3,HH_FRENZY_CD=3,HH_ORB_CD=3.5,HH_BLOAT_R=95,HH_BLOAT_T=800,HH_LEECH_R=170,HH_LEECH_HEAL=.08,HH_MUT_ICONS=12;
+const STAGE_RESCUE_MS=8000,STAGE_RESCUES=3,STAGE_STALL_MS=32000;   // v8.3.235 โหลดด่านเงียบ 8 วิ = ตัดคำขอที่ค้างแล้วขอใหม่ (สูงสุด 3 ครั้ง) · เงียบ 32 วิ = ขึ้นหน้าแจ้ง
 const STRICT_LOAD_PARALLEL=12;   // v8.3.125 เจ้าของ: โหลดอาร์ตด่านแบบ strict พร้อมกันสูงสุด 12 ไฟล์ (เดิม 4)
 const TAP_LOCK_MS=400;   // v8.3.127 เจ้าของ (audit 4.3): แตะซ้ำจุดเดิมภายใน 0.4 วิ = ไม่ทำงานซ้ำ (กันซื้อ/อัปเกรด/ใช้ของ 2 ครั้งจากการกดรัวหรือหน้าเปลี่ยนใต้นิ้ว)
 const C1_LATE_WAVE_HP=1.1234;   // v8.3.128 เจ้าของ (audit 3.1 ทาง ก): ด่าน 3–5 Story เดิมดัน HP มอนเฉพาะเวฟ 1–2 ×1.35 (v6.55.19) → เวฟ 2 หนักสุด เวฟ 3 ตก 20% · เกลี่ยเป็น ×1.1234 ทุกเวฟ = HP รวมทั้งด่านเท่าเดิม (6.63) ไต่ 1.12→1.21→1.31→1.43→1.55

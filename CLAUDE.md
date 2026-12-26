@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.234**. Next release:8.3.235. Fetch the deploy branch before new work.
+Current release: **8.3.235**. Next release:8.3.236. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.234 — Welcome Gift** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.235 — Smooth Loading** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -73,7 +73,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - `docs/LAUNCH_RULES.md` — กฎ 7 ข้อทางไปปล่อยเกม
 - `docs/LESSONS.md` — บทเรียนและกติกาทำงาน
 - `docs/STATUS.md` — งานรอ QA / รออาร์ต / รอตัดสินใจ
-- อื่น ๆ: `docs/PLAYTEST_CASES.md` · `docs/QA_PENDING.md` (รายการรอ QA รายเวอร์ชัน) · GDD/แผนรวมเป็น artifact เดิม (แก้ให้ publish ทับ)
+- อื่น ๆ: `docs/PLAYTEST_CASES.md` · `docs/QA_PENDING.md` (รอ QA 20 ข้อสำคัญ · ของเก่า `docs/QA_ARCHIVE.md`) · GDD/แผนรวมเป็น artifact เดิม (แก้ให้ publish ทับ)
 
 ## 7. เทส / build
 - **ก่อน publish รัน `bash scripts/ci-checks.sh` เสมอ:** เท่ากับทุกอย่างที่ CI ตรวจ ใช้เวลาประมาณ 3 นาที

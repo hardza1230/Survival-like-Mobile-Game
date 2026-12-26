@@ -1208,7 +1208,9 @@
       if(d%5===0||d===1)VT(18,L.top+d*L.RH,'D'+d,11,'#cfc2df','bold').setAlpha(0.7); }
     if(this.textures.exists('delve_fog')&&d1>L.fogD){ const fy=L.top+(Math.max(d0,L.fogD)+0.5)*L.RH; V(this.add.tileSprite(0,fy,L.MW,L.top+(d1+1)*L.RH-fy,'delve_fog').setOrigin(0,0).setAlpha(0.55)); }
     // ป้ายเขตรส (ทุก 10 ชั้น)
-    for(let d=Math.max(5,d0-(d0%10)+5);d<=d1;d+=10){ let prev=null; for(let x=-DELVE_W;x<=DELVE_W;x++){ const fl=delveFlavorAt(x,d); if(fl!==prev){ VT(L.C0+x*L.CW+40,L.top+(d-0.42)*L.RH,fl.emoji+' '+fl.name.toUpperCase(),11,'#ffffff','bold').setAlpha(d<=L.fogD?0.55:0.25); prev=fl; } } }
+    for(let d=Math.max(5,d0-(d0%10)+5);d<=d1;d+=10){ for(let x=-DELVE_W;x<=DELVE_W;){ const fl=delveFlavorAt(x,d); let e=x; while(e<DELVE_W&&delveFlavorAt(e+1,d)===fl)e++;
+      const room=(e-x+1)*L.CW-10,l=VT(0,L.top+(d-0.42)*L.RH,fl.emoji+' '+fl.name.toUpperCase(),11,'#ffffff','bold').setAlpha(d<=L.fogD?0.55:0.25),k=Math.min(1,room/l.width);
+      if(k<.75)l.destroy(); else l.setScale(k).setX(L.C0+(x-.5)*L.CW+5+l.width*k/2); x=e+1; } }   /* v8.3.235 ป้ายเขตรสอยู่ในเขตของตัวเอง ไม่ทับป้ายข้าง ๆ (เขตแคบ = ย่อ · แคบเกินไป = ไม่ขึ้น) */
     // เส้นทาง
     const lg=V(this.add.graphics()),vis=n=>n.d<=L.fogD;
     for(let d=d0;d<=d1;d++){ if(d+1>L.fogD&&d>L.fogD)break; const Lk=delveLinks(d); [...Lk.E,...Lk.H].forEach(([a,b])=>{ const A=amapNode(a),B=amapNode(b); if(!vis(A)||!vis(B))return; const pa=L.pos(A),pb=L.pos(B),ca=amapCleared(a),cb=amapCleared(b);
@@ -1223,7 +1225,7 @@
     for(let d=d0;d<=d1;d++)delveRow(d).forEach(r=>{ const n=amapNode(r.id),q=L.pos(n),open=amapOpen(n.id),t=amapClears(n.id),sel=this._amapSel===n.id,land=n.type==='city'||n.type==='boss'||n.type==='home';
       if(!open&&d>L.fogD&&!land)return; const big=land?24:n.type==='normal'?15:18,col=n.flavor.color,tk=(n.type==='trial'||n.type==='siege')&&this.textures.exists('amap_'+n.type)?'amap_'+n.type:'delve_node_'+(n.type==='home'?'home':n.type);   /* v8.1.93 ใบ 74 ไอคอนห้อง */
       if(n.type==='home'){ if(this.textures.exists('delve_home')){ V(this.add.image(q.x,q.y,'delve_home')).setDisplaySize(96,96); } else { ng.fillStyle(0x3a2a50,1); ng.fillCircle(q.x,q.y,34); ng.lineStyle(3,atlasPinnacleOpen()?0xff7ab8:0xffffff,1); ng.strokeCircle(q.x,q.y,34); VT(q.x,q.y,'🏠',28,'#ffffff'); }
-        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); VT(q.x,q.y+48,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens the Pinnacle',10,atlasPinnacleOpen()?'#ff9bd0':'#9d93aa','bold'); return; }
+        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); { const pb=V(this.add.graphics()),pt=VT(q.x,q.y+50,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens the Pinnacle',10,atlasPinnacleOpen()?'#ff9bd0':'#cfc2df','bold'),pw=pt.width+16; pb.fillStyle(0x140f1c,.94); pb.fillRoundedRect(q.x-pw/2,q.y+41,pw,18,9); }   /* v8.3.235 พื้นรองตัวหนังสือ เส้นทางไม่ขีดทับ */ return; }
       if(!open){ ng.fillStyle(0x14101a,land?0.9:0.7); ng.fillCircle(q.x,q.y,land?big:9); ng.lineStyle(2,land?0x8d7aa8:0x3a3048,land?0.8:0.5); ng.strokeCircle(q.x,q.y,land?big:9); if(land)VT(q.x,q.y,AMAP_TYPES[n.type].emoji,16,'#ffffff').setAlpha(0.55); return; }
       if(this.textures.exists(tk)){ V(this.add.image(q.x,q.y,tk)).setDisplaySize(big*2.4,big*2.4); if(sel||!t){ ng.lineStyle(sel?4:3,sel?0xffffff:col,1); ng.strokeCircle(q.x,q.y,big+3); } }
       else { if(!t){ ng.fillStyle(col,0.25); ng.fillCircle(q.x,q.y,big+7); } ng.fillStyle(t?0x3a2f12:0x1f1830,1); ng.fillCircle(q.x,q.y,big); ng.lineStyle(sel?4:3,sel?0xffffff:t?0xffd166:col,1); ng.strokeCircle(q.x,q.y,big); }

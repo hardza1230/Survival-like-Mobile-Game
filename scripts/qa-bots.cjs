@@ -66,6 +66,12 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
       if(cfg.speed>1&&s.gameSpeed!==cfg.speed&&s.setGameSpeed)s.setGameSpeed(cfg.speed);
       if(cfg.runes&&s._sesRuneMode&&typeof SES_RUNE_RECIPES!=='undefined'){const t0=s.time.now;if(t0-(s.__qaRuneAt||0)>1500){s.__qaRuneAt=t0;const K=Object.keys(SES_RUNE_RECIPES),rk=K[(s.__qaRuneI=(s.__qaRuneI||0)+1)%K.length];for(const ch of rk)s.sesRuneAdd?.(ch);s.sesRuneCast?.();(window.__qaPicks=window.__qaPicks||[]).length<40&&window.__qaPicks.push('Rune:'+rk);}}
       if(cfg.god&&P.hp<P.maxhp*.5)P.hp=P.maxhp;
+      // v8.3.235 the nightly machines are slow (60 of 80 runs timed out before the boss): past half of the time limit, go straight to the final boss
+      if(cfg.jump&&s.mode==='wave'&&!s.boss&&!s._inTutorial&&!s.bossRush){
+        if(s.recipeMode){s._hunger+=(s.recipeHungerGoal?.()||0)*.04;act='hunger-fill';}
+        else if(!s.__qaJump||s.time.now-s.__qaJump>9000){s.__qaJump=s.time.now;s.clearWaveObjective?.();if(s._stack)s.stackEnd?.(true);s.clearFoes?.();s.clearEnemies?.();s.mode='bossWarning';s.updateWaveText?.();s.scheduleStageEvent(1200,'bossWarning',()=>s.spawnFinalBoss());window.__qaJumped=Math.round(s.elapsed||0);}}
+      // …and wear the (mini)boss down so every phase, the death and the reward screens are played too (HP only: the damage tables stay honest; the last 2% must be real hits)
+      if(cfg.jump&&s.boss&&s.boss.active&&s.boss.hp>s.boss.maxhp*.02){const b=s.boss,now=s.elapsed||0;if(b.__qaAt==null)b.__qaAt=now;if(now-b.__qaAt>(s.mode==='boss'?20:4))b.hp=Math.max(b.maxhp*.02,b.hp-b.maxhp*(s.mode==='boss'?.012:.05));}
       if(cfg.persona==='gate'&&s._gateRun&&s.mode!=='boss'&&s._hunger!=null)s._hunger+=(s.recipeHungerGoal?.()||0)*.008;   // a full Rift is 8–10 min; fill the meter in about a minute, layers and boss still play out
       const t=s.time.now/1000,S=s._sig;let ob=null;try{ob=(s.mode==='wave'&&s._nearestWaveObjective)?s._nearestWaveObjective():null;}catch(e){}
       if(!ob&&S&&S.lanes){const L=S.lanes.find(L=>L.open&&(L.grow==null||L.grow>=1));if(L)ob=L.pts[0];}
@@ -87,6 +93,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
           else{s.useCharacterSkill();U.casts++;}act='unique';}}
     }
   }catch(e){act='bot-error:'+e.message;}
+  {const b=s.boss,B=window.__qaBoss;if(b&&b.active&&s.mode==='boss'){const q=B||(window.__qaBoss={at:Math.round(s.elapsed||0),jumped:window.__qaJumped!=null,min:1,down:false});q.min=Math.min(q.min,Math.max(0,b.hp/(b.maxhp||1)));}else if(B&&!B.down&&(s.mode==='reward'||['summary','win','epilogue'].includes(s.state)))B.down=true;}
   const pm=performance.memory;
   return {state:s.state,act,fps:g.loop.actualFps,heap:pm?pm.usedJSHeapSize/1048576:0,tex:s.texMB?s.texMB():0,level:s.level||0,kills:s.kills||0,foes:s.enemies?s.enemies.countActive(true):0,
     stage:s.stageIndex,elapsed:Math.round(s.elapsed||0),hp:P?Math.round(P.hp):null,boss:!!(s.boss&&s.boss.active),over:!!(s.over&&s.over.visible),obj:s.waveObjective?s.waveObjective.type:null};}
@@ -124,11 +131,13 @@ async function runPool(browser,port,job){const ctx=await browser.newContext({vie
   await page.evaluate(i=>{const s=window.__g.scene.getScene('Game');s.usesReplaySurvival=()=>false;s.startRun(i);},job.stage);
   const play=await page.waitForFunction(()=>window.__g.scene.getScene('Game').state==='play',null,{timeout:90000}).then(()=>true,()=>false);
   if(!play){res.result='stage-timeout';await ctx.close();return res;}
-  await page.waitForTimeout(3000);
+  // v8.3.235 force the mission only once wave 1 runs: forced during the opening "breather" the wave never started, so Escort had no field to finish in
+  for(let i=0;i<120;i++){const m=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');if(s.state==='cinematic'){s._finishDeal?.();s._finishStoryCutscene?.();}if(s.state==='levelup'&&s.lvlCards?.[0]){const c=s.lvlCards[0];for(let k=0;k<2;k++)s.pickCardAt((c.left+c.right)/2,(c.top+c.bottom)/2);}return s.mode+'/'+s.state;}).catch(()=>'');if(m==='wave/play')break;await page.waitForTimeout(400);}
   await page.evaluate(async t=>{const s=window.__g.scene.getScene('Game');s._finishDeal?.();await new Promise(r=>setTimeout(r,1500));s._finishDeal?.();s._finishStoryCutscene?.();s.missionRoamArt?.([t]);await new Promise(r=>setTimeout(r,1500));
     s.player.dmgMul=(s.player.dmgMul||1)*6;s.endHuntCurse?.();s.clearWaveObjective?.();s._huntUsed=false;s.setupWaveObjective(1,{forceType:t});if(t!=='survive')s.waveTimer=200;},job.type).catch(e=>errs.push('setup '+e.message));
-  let last=null,best=0;
-  for(let i=0;i<210;i++){await page.waitForTimeout(450);last=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');   // v8.2.23 Herald lasts a full 60 s → 95 s window
+  let last=null,best=0;const g0=await page.evaluate(()=>window.__g.scene.getScene('Game').elapsed||0).catch(()=>0),w0=Date.now();
+  while((Date.now()-w0)/1000<MAX&&(!last||!(last.el-g0>130))){   // v8.3.235 130 game seconds, not 95 real ones (slow machines run at a few FPS)
+    await page.waitForTimeout(450);last=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');   // v8.2.23 Herald lasts a full 60 s → 95 s window
 
     if(s.state==='levelup'&&s.lvlCards?.[0]){const c=s.lvlCards[0];s.pickCardAt((c.left+c.right)/2,(c.top+c.bottom)/2);s.pickCardAt((c.left+c.right)/2,(c.top+c.bottom)/2);}if(s._pathTeach&&s.state==='levelup')s._pathTeach.next();
     if(s.state==='cinematic'){s._finishDeal?.();s._finishStoryCutscene?.();s._msnChoice?.pick(0);s._gpPopupDone?.();s._ovenLater?.();if(s._sig?.popupOn){const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1;s.input.emit('pointerdown',{x:s.W/2*k,y:s.H*.73*k});}}   // v8.3.106 Grandma’s Table popup
@@ -141,9 +150,9 @@ async function runPool(browser,port,job){const ctx=await browser.newContext({vie
     if(!tg){let bd=1e9;s.enemies.children.iterate(e=>{if(!e||!e.active)return;const d=Math.hypot(e.x-s.player.x,e.y-s.player.y);if(d<bd){bd=d;tg=e;}});}
     s.enemies.children.iterate(e=>{if(e&&e.active&&!e.isBoss&&(e._waveObjectiveTarget||e._seedCarrier||e._herald||e._ggPart||e._golem||e._hcTag||e._fpTok))e.hp=Math.min(e.hp,5);});
     if(tg&&tg.x!=null){const dx=tg.x-s.player.x,dy=tg.y-s.player.y,d=Math.hypot(dx,dy);if(d>30){const st=Math.min(d-20,120);s.player.x+=dx/d*st;s.player.y+=dy/d*st;}}
-    return {type:o.type,prog:+(o.progress||0).toFixed(1),target:o.target,state:s.state,done:!!o.done,fin:!!(S&&S.fin),mode:s.mode,sig:S&&S.type};}).catch(e=>({err:e.message}));
+    return {el:s.elapsed||0,type:o.type,prog:+(o.progress||0).toFixed(1),target:o.target,state:s.state,done:!!o.done,fin:!!(S&&S.fin),mode:s.mode,sig:S&&S.type};}).catch(e=>({err:e.message}));
     if(last.gone||(last.type&&last.type!==job.type)){res.result='done';break;} if(last.target)best=Math.max(best,last.prog/last.target);}
-  if(!res.result){res.result='mission-stuck';res.stuck.push({bot:job.type+' did not finish in 95 s',best:Math.round(best*100)+'%',last});}
+  if(!res.result){res.result='mission-stuck';res.stuck.push({bot:job.type+' did not finish in '+Math.round((last?.el||g0)-g0)+' game s',best:Math.round(best*100)+'%',last});}
   res.sec=Math.round((Date.now()-t0)/1000);res.missions=[{type:job.type,stage:job.stage,end:res.result==='done'?'done@'+res.sec:null}];/* v8.2.38 end ต้องเป็น string (report ใช้ startsWith) */await ctx.close();return res;}
 
 async function runStage(browser,port,job){
@@ -165,6 +174,7 @@ async function runStage(browser,port,job){
   while((Date.now()-start)/1000<MAX){
     await page.waitForTimeout(400);
     if(job.rotate&&left){const el=(Date.now()-start)/1000;if(!res._rot1&&el>40){res._rot1=1;await page.setViewportSize({width:job.view.height,height:job.view.width});}else if(res._rot1===1&&el>48){res._rot1=2;await page.setViewportSize({width:job.view.width,height:job.view.height});}}
+    if(!job.jump&&job.god&&!job.replay&&(Date.now()-start)/1000>MAX*.5)job.jump=true;
     const st=await page.evaluate(botTick,job).catch(e=>({state:'eval-error',act:String(e.message).slice(0,120),elapsed:0,level:0}));
     if(st.state==='play')fps.push(st.fps);heap=Math.max(heap,st.heap||0);tex=Math.max(tex,st.tex||0);res.level=st.level;res.elapsed=st.elapsed;res.kills=st.kills;res.foesMax=Math.max(res.foesMax||0,st.foes||0);
     const sig=st.state+'|'+st.elapsed+'|'+st.level+'|'+st.obj;if(sig===last)same++;else{same=0;last=sig;}
@@ -179,8 +189,8 @@ async function runStage(browser,port,job){
   }
   res.sec=Math.round((Date.now()-start)/1000);if(!res.result)res.result='timeout';
   const tail=await page.evaluate(()=>{const s=window.__g.scene.getScene('Game');let mx=null;try{const m=s.mxSummary?.();if(m)mx={sec:m.sec,dealt:m.dealt,dBoss:m.dBoss,dMini:m.dMini,dMob:m.dMob,taken:m.taken,kills:m.kills,src:(m.src||[]).slice(0,5),bsrc:(m.bsrc||[]).slice(0,5),wv:m.wv,lv:m.lv,end:m.end};}catch(e){mx={err:e.message};}
-    return {mx,missions:window.__qaMis||[],picks:(window.__qaPicks||[]).slice(0,40),path:s.basicAttack?.path||null,uq:window.__qaUq||null,uqCd:s.uniqueCd,uqT:s._cocoaUniqueT,uqDmg:Math.round(s._mx?.src?.unique?.[0]||0),gate:window.__qaGate?{paid:(Save.data.gateClears|0)-window.__qaGate.clears,jewels:Object.values(sideWallet().jewels).flat().reduce((a,b)=>a+b,0)}:null};}).catch(()=>({}));
-  Object.assign(res,{mx:tail.mx||null,missions:tail.missions||[],picks:tail.picks||[],path:tail.path||null});
+    return {mx,boss:window.__qaBoss||null,missions:window.__qaMis||[],picks:(window.__qaPicks||[]).slice(0,40),path:s.basicAttack?.path||null,uq:window.__qaUq||null,uqCd:s.uniqueCd,uqT:s._cocoaUniqueT,uqDmg:Math.round(s._mx?.src?.unique?.[0]||0),gate:window.__qaGate?{paid:(Save.data.gateClears|0)-window.__qaGate.clears,jewels:Object.values(sideWallet().jewels).flat().reduce((a,b)=>a+b,0)}:null};}).catch(()=>({}));
+  Object.assign(res,{boss:tail.boss||null,mx:tail.mx||null,missions:tail.missions||[],picks:tail.picks||[],path:tail.path||null});
   if(tail.gate){res.gate=tail.gate;if(['summary','win'].includes(res.result)&&(tail.gate.paid!==1||tail.gate.jewels!==2))res.stuck.push({bot:'Rift payout wrong: '+JSON.stringify(tail.gate)});}
   if(job.unique){res.uq=tail.uq;res.uqDmg=tail.uqDmg;if((tail.uq?.casts||0)>=2&&!tail.uqDmg&&!['yuzu','taro'].includes(job.hero))res.stuck.push({bot:'Unique cast '+tail.uq.casts+'× but dealt 0 damage'});}
   if(fps.length){res.fpsMin=Math.round(Math.min(...fps));res.fpsAvg=Math.round(fps.reduce((a,b)=>a+b,0)/fps.length);}res.heapMaxMB=Math.round(heap);res.texMaxMB=Math.round(tex);
@@ -202,7 +212,7 @@ function runMenus(job){const out=path.resolve('qa-menus-'+SH_I+'.json');const r=
   try{const queue=J.filter(j=>j.kind!=='menus'),menus=J.filter(j=>j.kind==='menus');
     const worker=async()=>{while(queue.length){const j=queue.shift();let r;try{r=j.kind==='daily'?await runDaily(browser,port,j):j.kind==='pool'?await runPool(browser,port,j):await runStage(browser,port,j);}catch(e){r={id:j.id,persona:j.persona,result:'runner-error',errors:[String(e.message).slice(0,300)],consoleErrors:[],stuck:[]};}
       report.version=report.version||r.version;report.runs.push(r);save();
-      console.log(JSON.stringify({id:r.id,result:r.result,sec:r.sec,errors:r.errors.length,console:r.consoleErrors.length,stuck:r.stuck.length,fps:r.fpsAvg,lvl:r.level,missions:(r.missions||[]).map(m=>m.type+(m.end?'✓':'…')).join(' ')}));}};
+      console.log(JSON.stringify({id:r.id,result:r.result,sec:r.sec,errors:r.errors.length,console:r.consoleErrors.length,stuck:r.stuck.length,fps:r.fpsAvg,lvl:r.level,boss:r.boss?(r.boss.down?'down':Math.round(r.boss.min*100)+'%')+(r.boss.jumped?' (jump)':''):null,missions:(r.missions||[]).map(m=>m.type+(m.end?'✓':'…')).join(' ')}));}};
     await Promise.all(Array.from({length:PAR},worker));
     for(const j of menus){const r=runMenus(j);report.runs.push(r);save();console.log(JSON.stringify({id:r.id,result:r.result,errors:r.errors.length,console:r.consoleErrors.length}));}
   }finally{save();await browser.close();server.close();}

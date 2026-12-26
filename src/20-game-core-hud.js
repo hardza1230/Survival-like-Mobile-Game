@@ -302,22 +302,30 @@ class Game extends Phaser.Scene {
     if(opts.fx)for(const k in ASSET_FX){const fx=ASSET_FX[k];if(hit(k,fx.url))add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh}));}
     if(!need.length){done();return;}
     if(opts.strict){ if(!this._strictLoads)this._baseParallel=this.load.maxParallelDownloads; this._strictLoads=(this._strictLoads||0)+1; this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12; }   /* v8.3.126 audit 1.6: overlapping strict loads restore the real base value, not each other’s 12 */   /* v8.3.125 เจ้าของ: 4 → 12 ไฟล์พร้อมกัน (เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) */
-    let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={};
+    let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={},seen={};let lastTick=lastKick,rescues=0,lastRescue=0,rescuing=false;
     let released=false;const clean=()=>{ended=true;if(opts.strict&&!released){released=true;this._strictLoads=Math.max(0,(this._strictLoads||1)-1);if(!this._strictLoads)this.load.maxParallelDownloads=this._baseParallel??32;}this.load.off?.('loaderror',onError);this.load.off?.('fileprogress',onProgress);};
     const fail=reason=>{if(ended)return;const missing=need.filter(k=>!real(k));clean();opts.onError?.(missing,reason);};
-    const onError=file=>{if(!opts.strict||!need.includes(file?.key))return;errors[file.key]=(errors[file.key]||0)+1;if(errors[file.key]>=3)fail('request_failed');};
-    const onProgress=(file,value)=>{if(opts.strict&&need.includes(file?.key)&&value>0){lastProgress=Date.now();this._stageArtProgressAt=lastProgress;}};
+    const onError=file=>{if(rescuing||!opts.strict||!need.includes(file?.key))return;errors[file.key]=(errors[file.key]||0)+1;if(errors[file.key]>=3)fail('request_failed');};
+    const onProgress=(file,value)=>{if(file?.key)seen[file.key]=Date.now();if(opts.strict&&need.includes(file?.key)&&value>0){lastProgress=Date.now();this._stageArtProgressAt=lastProgress;}};
     this.load.on?.('loaderror',onError);this.load.on?.('fileprogress',onProgress);
+    // v8.3.235 ด่านโหลดค้าง (มือถือเจ้าของ 7 ครั้ง · reason=stalled): คำขอที่ค้างไม่ตอบ (เน็ตหลุด/พับจอ) กินช่องโหลดจนไฟล์อื่นไม่ได้เริ่ม → ตัดทิ้งแล้วขอใหม่เอง
+    const requeue=missing=>{for(const k of missing){if(real(k)||queued(k))continue;this.texSafeRemove(k);if(ASSET_IMAGES[k])this.load.image(k,verUrl(ASSET_IMAGES[k]));else if(ASSET_SHEETS[k]){const sh=ASSET_SHEETS[k];this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame});}else if(ASSET_FX[k]){const fx=ASSET_FX[k];this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh});}}this.prioritizeLoad(missing);if(!this.load.isLoading())this.load.start();};
+    const rescue=(missing,now)=>{rescues++;lastRescue=now;rescuing=true;
+      try{for(const S of [this.load.inflight,this.load.queue])for(const f of entries(S).slice()){if(now-(seen[f.key]||0)<STAGE_RESCUE_MS)continue;try{if(f.data&&'onload' in f.data)f.data.onload=f.data.onerror=null;f.xhrLoader?.abort?.();if(f.onError)f.onError();S.delete?.(f);}catch(e){}}}finally{rescuing=false;}
+      requeue(missing);};
     this.prioritizeLoad(need);if(!this.load.isLoading())this.load.start();
     const check=()=>{
       if(ended)return;if(opts.valid&&!opts.valid()){clean();return;}
-      const missing=need.filter(k=>!real(k)),left=missing.length,now=Date.now();
+      const missing=need.filter(k=>!real(k)),left=missing.length,now=Date.now(),gap=now-lastTick;lastTick=now;
+      if(gap>1500||(typeof document!=='undefined'&&document.hidden)){lastProgress+=gap;lastRescue+=gap;}   /* พับจอ/สลับแอป: ตัวโหลดหยุดตามจอ → ไม่นับเป็นเวลาค้าง */
       if(left<lastLeft){lastProgress=now;this._stageArtProgressAt=now;lastLeft=left;}
       if(window.GameLoader&&!opts.quiet){const total=opts.total||need.length,loaded=total-left;if(opts.strict&&window.GameLoader.stageProgress)window.GameLoader.stageProgress(loaded,total,opts.label);else window.GameLoader.set(loaded/total,opts.label||'Loading…');}
       if(!left){clean();this.buildDeferredAnims();done();return;}
-      if(opts.strict&&now-lastProgress>20000){fail('stalled');return;}
+      if(opts.strict)for(const S of [this.load.inflight,this.load.queue])for(const f of entries(S))if(f.key&&!seen[f.key])seen[f.key]=now;
+      if(opts.strict&&now-lastProgress>STAGE_RESCUE_MS&&now-lastRescue>STAGE_RESCUE_MS&&rescues<STAGE_RESCUES)rescue(missing,now);
+      if(opts.strict&&now-lastProgress>STAGE_STALL_MS){fail('stalled');return;}
       if(!opts.strict&&now-started>20000){clean();this.buildDeferredAnims();done();return;}
-      if(now-lastKick>600&&missing.some(k=>!queued(k))){lastKick=now;for(const k of missing){if(real(k)||queued(k))continue;this.texSafeRemove(k);if(ASSET_IMAGES[k])this.load.image(k,verUrl(ASSET_IMAGES[k]));else if(ASSET_SHEETS[k]){const sh=ASSET_SHEETS[k];this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame});}else if(ASSET_FX[k]){const fx=ASSET_FX[k];this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh});}}this.prioritizeLoad(missing);if(!this.load.isLoading())this.load.start();}
+      if(now-lastKick>600&&missing.some(k=>!queued(k))){lastKick=now;requeue(missing);}
       setTimeout(check,80);
     };setTimeout(check,60);
   }

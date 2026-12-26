@@ -18,6 +18,10 @@ P('');P('## Stuck / did not finish / too slow');
 const stuck=runs.filter(r=>slow(r)||(r.stuck||[]).length||['boot-timeout','never-started','runner-error','back-to-menu'].includes(r.result));if(!stuck.length)P('None');
 for(const r of stuck)P(`- ${r.id}: ${r.result}${slow(r)?' · only '+(r.elapsed||0)+' game s in '+r.sec+' s (FPS '+(r.fpsAvg??'-')+')':''} · ${(r.stuck||[]).map(s=>s.bot||(s.state+'@'+s.elapsed+'s '+s.act)).slice(0,3).join(' | ')}`);
 // 2. missions that started but never ended inside a run that kept going
+{const F=runs.filter(r=>r.persona!=='menus'&&r.persona!=='pool'&&r.persona!=='daily'),B=F.filter(r=>r.boss),D=B.filter(r=>r.boss.down);
+  P('');P('## Boss');P(`${B.length} of ${F.length} runs reached the final boss (${B.filter(r=>r.boss.jumped).length} by the half-time jump) · ${D.length} beat it`);
+  const no=B.filter(r=>!r.boss.down);if(no.length)P('Boss still alive: '+no.map(r=>r.id+' '+Math.round((r.boss.min??1)*100)+'%').join(', '));
+  const un=F.filter(r=>!r.boss);if(un.length)P('Never saw the boss: '+un.map(r=>r.id).join(', '));}
 P('');P('## Missions');const mis={};
 for(const r of runs)for(const m of r.missions||[]){const o=mis[m.type]||(mis[m.type]={n:0,done:0,cleared:0,open:0,stages:new Set()});o.n++;o.stages.add(m.stage);if(!m.end)o.open++;else if(m.end===true||String(m.end).startsWith('done'))o.done++;else o.cleared++;}
 P('| Mission | seen | done | ended/failed | still open at run end | stages |');P('|---|---|---|---|---|---|');

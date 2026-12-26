@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.234';
+const GAME_VERSION = '8.3.235';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -458,6 +458,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.235',date:'2026-12-26',title:'Smooth Loading',items:['Stages no longer get stuck while loading: a silent download is asked for again by itself','Leaving the game while a stage loads no longer ends in an error','Flavourless mission runs smoother in the fog','Mochi Delve map labels no longer overlap']},
   {v:'8.3.234',date:'2026-12-25',title:'Welcome Gift',items:['New: a free Welcome Gift after your first stage — Kitty Ears, 50 Thread and 300 Sugar','More Thread: +30 for the first win of the day, +2 / +4 / +10 per Story clear, +100 for a full Daily week','Cookie Shop: Thread is now 15 per item']},
   {v:'8.3.233',date:'2026-12-25',title:'Snug Scarves',items:['Fixed: scarves, bells, headphones and other neck items no longer float in front of the chin']},
   {v:'8.3.232',date:'2026-12-25',title:'Ruby in the Mirror',items:['Ruby now speaks in Mirror World']},
@@ -6475,7 +6476,7 @@ const HC_SEGS=[10,13],HC_CRAWL=[60,72],HC_FOLLOW=260,HC_TRICKLE=[2,1.5],HC_HOLE_
 /* v8.2.44 เจ้าของ: มอนในภารกิจโผล่เฉย ๆ → ค่อย ๆ ขึ้นจากพื้น/ก้าวออกจากประตู · ระหว่างเกิดไม่เดิน ไม่ตี ไม่โดนตี · เอฟเฟกต์เต็มพร้อมกันได้ ≤ 8 */
 const EMERGE_MS=520,EMERGE_FX_MAX=8;   /* v8.2.7 เจ้าของ: แบบ Abyss จริง — แตะรอยแยก → วิ่งเองเร็วไปหลุมถัดไป · หลุมแตก = มอน + ของ · หลุมสุดท้ายมอนเยอะ ฆ่าหมด = จบ */   /* v8.2.4 เจ้าของ: Capture the Zone (วงกลม+ตัวเลข) → 🕳️ Hunger Crack (แนว PoE Abyss) · รอยแยกงอกคดเคี้ยวไปทั่วแมพ เดินตามปลายรอยแยกให้มันงอกต่อ มอนคลานออกมาตลอดทาง ปลายทางคือหลุม → ปิดหลุม = รางวัลระเบิด · ไม่มีตัวเลข ไม่มีวง · false = วงเดิม */
 const CLEANAIR_V2=true;   /* v8.1.162 เจ้าของ: Clean Air ใหม่ = ป่ามืด (Viridian/Wildwood) · เดินหา Wisp ที่กระจายทั่วแมพ · ชาร์จ 1.5 วิ แล้วระเบิดแสง · false = แบบวงเดินตาม (v8.1.161) */
-const CLEANAIR_V3=true, FOG_SEC=45, FOG_HP=.25, FOG_DMG=.15, FOG_WRAITH_CD=6, FOG_WRAITH_PCT=.10, FOG_WRAITH_MAX=1, FOG_WRAITH_HP=3, FOG_WRAITH_LIVE=4, FOG_ALPHA=.30, FOG_COL=0xdfe6ee;   /* v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog = สภาพอากาศแบบ Delirium · หมอกบาง 45 วิ ไม่มืด · มอน HP +25% ดาเมจ +15% · Fog Wraith ทุก 6 วิ · รอดครบ = ผ่าน · ฆ่า Wraith ตัวละ +10% รางวัล สูงสุด +100% (Wraith HP ×3 · พร้อมกันสูงสุด 4 · ความทึบหมอก AI ตั้ง) */
+const CLEANAIR_V3=true, FOG_REDRAW_MS=66, FOG_RES=4, FOG_SEC=45, FOG_HP=.25, FOG_DMG=.15, FOG_WRAITH_CD=6, FOG_WRAITH_PCT=.10, FOG_WRAITH_MAX=1, FOG_WRAITH_HP=3, FOG_WRAITH_LIVE=4, FOG_ALPHA=.30, FOG_COL=0xdfe6ee;   /* v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog = สภาพอากาศแบบ Delirium · หมอกบาง 45 วิ ไม่มืด · มอน HP +25% ดาเมจ +15% · Fog Wraith ทุก 6 วิ · รอดครบ = ผ่าน · ฆ่า Wraith ตัวละ +10% รางวัล สูงสุด +100% (Wraith HP ×3 · พร้อมกันสูงสุด 4 · ความทึบหมอก AI ตั้ง) */
 const CLEANAIR_FOGWAR=true;   /* v8.1.159 เจ้าของ: Clean Air หมอกมืดทั้งจอ เปิดตามทาง Wisp (false = หมอกพิษลอยแบบ v8.1.154) */
 const CODE_VFX={bolt:true,aim:true,cocoa:true,xp:true,generic:true,bossWave:['b01'],lane:true,taroBurst:true,bubble:true,sparkle:true,trail:true,dust:true,heal:true};   /* v8.1.156 เจ้าของ: CODE_VS_ART รอบ 2 ข้อ 2–7 · ปิดทีละข้อได้ (false / [] = กลับเป็นภาพเดิม) */   /* v8.1.155 เจ้าของ: วงเตือนท่าบอส/hazard วาดด้วยโค้ด · false = ภาพ vfx_bXX_warn เดิม */
 Object.assign(TEMPLE_UI,{"tut_ic_welcome":[128,128,1,null],"tut_ic_move":[128,128,1,null],"tut_ic_attack":[128,128,1,null],"tut_ic_sweets":[128,128,1,null],"tut_ic_cards":[128,128,1,null],"tut_ic_dash":[128,128,1,null],"tut_ic_unique":[128,128,1,null],"tut_ic_hp":[128,128,1,null],"tut_ic_ready":[128,128,1,null],"tut_finger":[128,128,1,null],"tut_card_frame":[390,300,1,[40,75,40,40]],"vfx_tut_great":[128,128,6,null]});
@@ -9569,6 +9570,7 @@ function bannerLine(sub){ const t=String(sub||'').replace(/\s*\([^)]*\)/g,'').re
 const HH_MUT={charge:{em:'↠',name:'Curse Rush',c:0xffdb92},shell:{em:'🛡️',name:'Candy Shell',c:0x9fe4ff},frenzy:{em:'💨',name:'Frenzy',c:0xff8a5c},bloat:{em:'💥',name:'Bloat',c:0xff5a5a},split:{em:'👯',name:'Split',c:0xffd166},orbs:{em:'🔮',name:'Hex Orbs',c:0xc28bff},leech:{em:'🔗',name:'Leech',c:0x6dffb4}};
 const HH_CHARGE={wind:.68,dash:.42,recover:.48,initial:.65,cooldown:3,gap:.45,min:90,max:212,speed:600};
 const HH_MUT_CH1=['shell','bloat','split'],HH_MUT_ALL=['shell','frenzy','bloat','split','orbs','leech'],HH_SHELL=3,HH_FRENZY_CD=3,HH_ORB_CD=3.5,HH_BLOAT_R=95,HH_BLOAT_T=800,HH_LEECH_R=170,HH_LEECH_HEAL=.08,HH_MUT_ICONS=12;
+const STAGE_RESCUE_MS=8000,STAGE_RESCUES=3,STAGE_STALL_MS=32000;   // v8.3.235 โหลดด่านเงียบ 8 วิ = ตัดคำขอที่ค้างแล้วขอใหม่ (สูงสุด 3 ครั้ง) · เงียบ 32 วิ = ขึ้นหน้าแจ้ง
 const STRICT_LOAD_PARALLEL=12;   // v8.3.125 เจ้าของ: โหลดอาร์ตด่านแบบ strict พร้อมกันสูงสุด 12 ไฟล์ (เดิม 4)
 const TAP_LOCK_MS=400;   // v8.3.127 เจ้าของ (audit 4.3): แตะซ้ำจุดเดิมภายใน 0.4 วิ = ไม่ทำงานซ้ำ (กันซื้อ/อัปเกรด/ใช้ของ 2 ครั้งจากการกดรัวหรือหน้าเปลี่ยนใต้นิ้ว)
 const C1_LATE_WAVE_HP=1.1234;   // v8.3.128 เจ้าของ (audit 3.1 ทาง ก): ด่าน 3–5 Story เดิมดัน HP มอนเฉพาะเวฟ 1–2 ×1.35 (v6.55.19) → เวฟ 2 หนักสุด เวฟ 3 ตก 20% · เกลี่ยเป็น ×1.1234 ทุกเวฟ = HP รวมทั้งด่านเท่าเดิม (6.63) ไต่ 1.12→1.21→1.31→1.43→1.55
@@ -12691,22 +12693,30 @@ class Game extends Phaser.Scene {
     if(opts.fx)for(const k in ASSET_FX){const fx=ASSET_FX[k];if(hit(k,fx.url))add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh}));}
     if(!need.length){done();return;}
     if(opts.strict){ if(!this._strictLoads)this._baseParallel=this.load.maxParallelDownloads; this._strictLoads=(this._strictLoads||0)+1; this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12; }   /* v8.3.126 audit 1.6: overlapping strict loads restore the real base value, not each other’s 12 */   /* v8.3.125 เจ้าของ: 4 → 12 ไฟล์พร้อมกัน (เข้าด่าน Ch2 ครั้งแรกเร็วขึ้น ~2–3 เท่า) */
-    let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={};
+    let ended=false,lastKick=Date.now(),lastProgress=lastKick,lastLeft=need.length;const started=lastKick,errors={},seen={};let lastTick=lastKick,rescues=0,lastRescue=0,rescuing=false;
     let released=false;const clean=()=>{ended=true;if(opts.strict&&!released){released=true;this._strictLoads=Math.max(0,(this._strictLoads||1)-1);if(!this._strictLoads)this.load.maxParallelDownloads=this._baseParallel??32;}this.load.off?.('loaderror',onError);this.load.off?.('fileprogress',onProgress);};
     const fail=reason=>{if(ended)return;const missing=need.filter(k=>!real(k));clean();opts.onError?.(missing,reason);};
-    const onError=file=>{if(!opts.strict||!need.includes(file?.key))return;errors[file.key]=(errors[file.key]||0)+1;if(errors[file.key]>=3)fail('request_failed');};
-    const onProgress=(file,value)=>{if(opts.strict&&need.includes(file?.key)&&value>0){lastProgress=Date.now();this._stageArtProgressAt=lastProgress;}};
+    const onError=file=>{if(rescuing||!opts.strict||!need.includes(file?.key))return;errors[file.key]=(errors[file.key]||0)+1;if(errors[file.key]>=3)fail('request_failed');};
+    const onProgress=(file,value)=>{if(file?.key)seen[file.key]=Date.now();if(opts.strict&&need.includes(file?.key)&&value>0){lastProgress=Date.now();this._stageArtProgressAt=lastProgress;}};
     this.load.on?.('loaderror',onError);this.load.on?.('fileprogress',onProgress);
+    // v8.3.235 ด่านโหลดค้าง (มือถือเจ้าของ 7 ครั้ง · reason=stalled): คำขอที่ค้างไม่ตอบ (เน็ตหลุด/พับจอ) กินช่องโหลดจนไฟล์อื่นไม่ได้เริ่ม → ตัดทิ้งแล้วขอใหม่เอง
+    const requeue=missing=>{for(const k of missing){if(real(k)||queued(k))continue;this.texSafeRemove(k);if(ASSET_IMAGES[k])this.load.image(k,verUrl(ASSET_IMAGES[k]));else if(ASSET_SHEETS[k]){const sh=ASSET_SHEETS[k];this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame});}else if(ASSET_FX[k]){const fx=ASSET_FX[k];this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh});}}this.prioritizeLoad(missing);if(!this.load.isLoading())this.load.start();};
+    const rescue=(missing,now)=>{rescues++;lastRescue=now;rescuing=true;
+      try{for(const S of [this.load.inflight,this.load.queue])for(const f of entries(S).slice()){if(now-(seen[f.key]||0)<STAGE_RESCUE_MS)continue;try{if(f.data&&'onload' in f.data)f.data.onload=f.data.onerror=null;f.xhrLoader?.abort?.();if(f.onError)f.onError();S.delete?.(f);}catch(e){}}}finally{rescuing=false;}
+      requeue(missing);};
     this.prioritizeLoad(need);if(!this.load.isLoading())this.load.start();
     const check=()=>{
       if(ended)return;if(opts.valid&&!opts.valid()){clean();return;}
-      const missing=need.filter(k=>!real(k)),left=missing.length,now=Date.now();
+      const missing=need.filter(k=>!real(k)),left=missing.length,now=Date.now(),gap=now-lastTick;lastTick=now;
+      if(gap>1500||(typeof document!=='undefined'&&document.hidden)){lastProgress+=gap;lastRescue+=gap;}   /* พับจอ/สลับแอป: ตัวโหลดหยุดตามจอ → ไม่นับเป็นเวลาค้าง */
       if(left<lastLeft){lastProgress=now;this._stageArtProgressAt=now;lastLeft=left;}
       if(window.GameLoader&&!opts.quiet){const total=opts.total||need.length,loaded=total-left;if(opts.strict&&window.GameLoader.stageProgress)window.GameLoader.stageProgress(loaded,total,opts.label);else window.GameLoader.set(loaded/total,opts.label||'Loading…');}
       if(!left){clean();this.buildDeferredAnims();done();return;}
-      if(opts.strict&&now-lastProgress>20000){fail('stalled');return;}
+      if(opts.strict)for(const S of [this.load.inflight,this.load.queue])for(const f of entries(S))if(f.key&&!seen[f.key])seen[f.key]=now;
+      if(opts.strict&&now-lastProgress>STAGE_RESCUE_MS&&now-lastRescue>STAGE_RESCUE_MS&&rescues<STAGE_RESCUES)rescue(missing,now);
+      if(opts.strict&&now-lastProgress>STAGE_STALL_MS){fail('stalled');return;}
       if(!opts.strict&&now-started>20000){clean();this.buildDeferredAnims();done();return;}
-      if(now-lastKick>600&&missing.some(k=>!queued(k))){lastKick=now;for(const k of missing){if(real(k)||queued(k))continue;this.texSafeRemove(k);if(ASSET_IMAGES[k])this.load.image(k,verUrl(ASSET_IMAGES[k]));else if(ASSET_SHEETS[k]){const sh=ASSET_SHEETS[k];this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame});}else if(ASSET_FX[k]){const fx=ASSET_FX[k];this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh});}}this.prioritizeLoad(missing);if(!this.load.isLoading())this.load.start();}
+      if(now-lastKick>600&&missing.some(k=>!queued(k))){lastKick=now;requeue(missing);}
       setTimeout(check,80);
     };setTimeout(check,60);
   }
@@ -15345,7 +15355,9 @@ class Game extends Phaser.Scene {
       if(d%5===0||d===1)VT(18,L.top+d*L.RH,'D'+d,11,'#cfc2df','bold').setAlpha(0.7); }
     if(this.textures.exists('delve_fog')&&d1>L.fogD){ const fy=L.top+(Math.max(d0,L.fogD)+0.5)*L.RH; V(this.add.tileSprite(0,fy,L.MW,L.top+(d1+1)*L.RH-fy,'delve_fog').setOrigin(0,0).setAlpha(0.55)); }
     // ป้ายเขตรส (ทุก 10 ชั้น)
-    for(let d=Math.max(5,d0-(d0%10)+5);d<=d1;d+=10){ let prev=null; for(let x=-DELVE_W;x<=DELVE_W;x++){ const fl=delveFlavorAt(x,d); if(fl!==prev){ VT(L.C0+x*L.CW+40,L.top+(d-0.42)*L.RH,fl.emoji+' '+fl.name.toUpperCase(),11,'#ffffff','bold').setAlpha(d<=L.fogD?0.55:0.25); prev=fl; } } }
+    for(let d=Math.max(5,d0-(d0%10)+5);d<=d1;d+=10){ for(let x=-DELVE_W;x<=DELVE_W;){ const fl=delveFlavorAt(x,d); let e=x; while(e<DELVE_W&&delveFlavorAt(e+1,d)===fl)e++;
+      const room=(e-x+1)*L.CW-10,l=VT(0,L.top+(d-0.42)*L.RH,fl.emoji+' '+fl.name.toUpperCase(),11,'#ffffff','bold').setAlpha(d<=L.fogD?0.55:0.25),k=Math.min(1,room/l.width);
+      if(k<.75)l.destroy(); else l.setScale(k).setX(L.C0+(x-.5)*L.CW+5+l.width*k/2); x=e+1; } }   /* v8.3.235 ป้ายเขตรสอยู่ในเขตของตัวเอง ไม่ทับป้ายข้าง ๆ (เขตแคบ = ย่อ · แคบเกินไป = ไม่ขึ้น) */
     // เส้นทาง
     const lg=V(this.add.graphics()),vis=n=>n.d<=L.fogD;
     for(let d=d0;d<=d1;d++){ if(d+1>L.fogD&&d>L.fogD)break; const Lk=delveLinks(d); [...Lk.E,...Lk.H].forEach(([a,b])=>{ const A=amapNode(a),B=amapNode(b); if(!vis(A)||!vis(B))return; const pa=L.pos(A),pb=L.pos(B),ca=amapCleared(a),cb=amapCleared(b);
@@ -15360,7 +15372,7 @@ class Game extends Phaser.Scene {
     for(let d=d0;d<=d1;d++)delveRow(d).forEach(r=>{ const n=amapNode(r.id),q=L.pos(n),open=amapOpen(n.id),t=amapClears(n.id),sel=this._amapSel===n.id,land=n.type==='city'||n.type==='boss'||n.type==='home';
       if(!open&&d>L.fogD&&!land)return; const big=land?24:n.type==='normal'?15:18,col=n.flavor.color,tk=(n.type==='trial'||n.type==='siege')&&this.textures.exists('amap_'+n.type)?'amap_'+n.type:'delve_node_'+(n.type==='home'?'home':n.type);   /* v8.1.93 ใบ 74 ไอคอนห้อง */
       if(n.type==='home'){ if(this.textures.exists('delve_home')){ V(this.add.image(q.x,q.y,'delve_home')).setDisplaySize(96,96); } else { ng.fillStyle(0x3a2a50,1); ng.fillCircle(q.x,q.y,34); ng.lineStyle(3,atlasPinnacleOpen()?0xff7ab8:0xffffff,1); ng.strokeCircle(q.x,q.y,34); VT(q.x,q.y,'🏠',28,'#ffffff'); }
-        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); VT(q.x,q.y+48,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens the Pinnacle',10,atlasPinnacleOpen()?'#ff9bd0':'#9d93aa','bold'); return; }
+        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); { const pb=V(this.add.graphics()),pt=VT(q.x,q.y+50,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens the Pinnacle',10,atlasPinnacleOpen()?'#ff9bd0':'#cfc2df','bold'),pw=pt.width+16; pb.fillStyle(0x140f1c,.94); pb.fillRoundedRect(q.x-pw/2,q.y+41,pw,18,9); }   /* v8.3.235 พื้นรองตัวหนังสือ เส้นทางไม่ขีดทับ */ return; }
       if(!open){ ng.fillStyle(0x14101a,land?0.9:0.7); ng.fillCircle(q.x,q.y,land?big:9); ng.lineStyle(2,land?0x8d7aa8:0x3a3048,land?0.8:0.5); ng.strokeCircle(q.x,q.y,land?big:9); if(land)VT(q.x,q.y,AMAP_TYPES[n.type].emoji,16,'#ffffff').setAlpha(0.55); return; }
       if(this.textures.exists(tk)){ V(this.add.image(q.x,q.y,tk)).setDisplaySize(big*2.4,big*2.4); if(sel||!t){ ng.lineStyle(sel?4:3,sel?0xffffff:col,1); ng.strokeCircle(q.x,q.y,big+3); } }
       else { if(!t){ ng.fillStyle(col,0.25); ng.fillCircle(q.x,q.y,big+7); } ng.fillStyle(t?0x3a2f12:0x1f1830,1); ng.fillCircle(q.x,q.y,big); ng.lineStyle(sel?4:3,sel?0xffffff:t?0xffd166:col,1); ng.strokeCircle(q.x,q.y,big); }
@@ -20406,12 +20418,14 @@ class Game extends Phaser.Scene {
     c.lure=[glow,spr]; c.objs.push(glow,spr); c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); return c; }
   cleanAirV2Clear(){ const c=this._cleanAir; if(!c?.v2&&!c?.v3)return; if(c.v3)this.cleanAirV2Fog?.(c,[],0); (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(e&&e._fogDelirium){ e._fogDelirium=false; e.clearTint?.(); } if(e&&e._fogWx){ e._fogWx=false; if(Number.isFinite(e.dmg))e.dmg=Math.round(e.dmg/(1+FOG_DMG)); } if(e&&e._fogWraith){ e._fogWraith=false; e.clearTint?.(); e.tintColor=null; e.setAlpha?.(1); } }); if(c.charging)Sfx.eventLoopStop?.('event_wisp_purify_charge'); for(const q of [...c.objs,...c.wisps.map(w=>w.spr),...c.wisps.map(w=>w.glow),...c.eyes.map(e=>e.g)]){ if(q){ this.tweens?.killTweensOf?.(q); if(q.active)q.destroy(); } } c.objs=[]; c.eyes=[]; }
   cleanAirV2Fog(c,holes,alpha){ if(c)c._fogA=alpha; const cam=this.cameras?.main; if(!cam||!this.add?.renderTexture)return; const v=cam.worldView,PAD=60,VW=Math.ceil((v.width||this.W||390)+PAD*2),VH=Math.ceil((v.height||this.H||844)+PAD*2);
-    let rt=this._cleanAirFogRT; if(rt&&rt.scene&&(rt.width<VW||rt.height<VH)){ rt.destroy(); rt=null; } if(!rt||!rt.scene){ rt=this._cleanAirFogRT=this.camWorld(this.add.renderTexture(0,0,VW+80,VH+80).setOrigin(0)); rt.setDepth?.(94500); }
+    const Q=c?.v3?FOG_RES:1;   /* v8.3.235 หมอกเบลออยู่แล้ว → วาดที่ 1/4 แล้วขยาย (เฟรมตก 20 → 4 ในเครื่องทดสอบ) */
+    let rt=this._cleanAirFogRT; if(rt&&rt.scene&&((rt._q||1)!==Q||rt.width*Q<VW||rt.height*Q<VH)){ rt.destroy(); rt=null; } if(!rt||!rt.scene){ rt=this._cleanAirFogRT=this.camWorld(this.add.renderTexture(0,0,Math.ceil((VW+80)/Q),Math.ceil((VH+80)/Q)).setOrigin(0)); rt._q=Q; if(Q>1)rt.setScale?.(Q); rt.setDepth?.(94500); }
     if(!(alpha>0)){ rt.setVisible?.(false); return; } rt.setVisible?.(true);
     if(!this._fogBrush){ if(!this.textures.exists('fog_brush')&&typeof document!=='undefined'){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const x=cv.getContext('2d'),g=x.createRadialGradient(64,64,8,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.62,'rgba(255,255,255,.92)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas('fog_brush',cv); } this._fogBrush=this.make?.image?.({key:'fog_brush',add:false})?.setOrigin(.5); }
-    const ox=v.x-PAD,oy=v.y-PAD,B=this._fogBrush; rt.setPosition?.(ox,oy); rt.clear(); rt.fill(c?.v3?FOG_COL:0x1b2410,Math.min(.95,alpha)); if(!B)return;   /* v8.2.80 เจ้าของ: ลบวงขาวลอย (RT วาดแปรงไม่รับสี → ขาว) */
+    const ox=v.x-PAD,oy=v.y-PAD,B=this._fogBrush; rt.setPosition?.(ox,oy); if(c?.v3){ const nw=this.time?.now||0; if(c._fogAt&&nw>=c._fogAt&&nw-c._fogAt<FOG_REDRAW_MS)return; c._fogAt=nw; }   /* v8.3.235 หมอกลอยช้า วาดใหม่ ~15 ครั้ง/วิ พอ (เดิมทุกเฟรม 9 ก้อนเต็มจอ = เฟรมตก) */
+    rt.clear(); rt.fill(c?.v3?FOG_COL:0x1b2410,Math.min(.95,alpha)); if(!B)return;   /* v8.2.80 เจ้าของ: ลบวงขาวลอย (RT วาดแปรงไม่รับสี → ขาว) */
     const t=(this.time?.now||0)/1000;
-    if(c?.v3){ B.setAlpha?.(Math.min(1,alpha*1.3)); for(const q of c.puffs||[]){ const px=((q.x+t*q.v)%1)*VW,py=(q.y+.04*Math.sin(t*.4+q.ph))*VH,s=Math.max(VW,VH)*.55*q.s; B.setPosition(px,py).setScale(s/128); rt.draw?.(B,px,py); } B.setAlpha?.(1); return; }   /* v8.3.93 หมอกขาวลอยช้า ๆ (แปรง RT วาดเป็นสีขาว) · v8.3.163 QA เจ้าของ: หมอกขาวทึบทั้งจอ — RT.draw ไม่ใช้ค่า alpha กับ Game Object (ใช้ alpha ของภาพเอง) → ตั้ง alpha ที่แปรงก่อนวาด แล้วคืน 1 ให้การลบรู */
+    if(c?.v3){ B.setAlpha?.(Math.min(1,alpha*1.3)); for(const q of c.puffs||[]){ const px=((q.x+t*q.v)%1)*VW,py=(q.y+.04*Math.sin(t*.4+q.ph))*VH,s=Math.max(VW,VH)*.55*q.s; B.setPosition(px/Q,py/Q).setScale(s/128/Q); rt.draw?.(B,px/Q,py/Q); } B.setAlpha?.(1); return; }   /* v8.3.93 หมอกขาวลอยช้า ๆ (แปรง RT วาดเป็นสีขาว) · v8.3.163 QA เจ้าของ: หมอกขาวทึบทั้งจอ — RT.draw ไม่ใช้ค่า alpha กับ Game Object (ใช้ alpha ของภาพเอง) → ตั้ง alpha ที่แปรงก่อนวาด แล้วคืน 1 ให้การลบรู */
     if(this.realTex?.('fg94_fog_tile')&&this.make?.tileSprite){ let T=this._fogTile; if(!T||T.width!==VW+80||T.height!==VH+80){ T?.destroy?.(); T=this._fogTile=this.make.tileSprite({x:0,y:0,width:VW+80,height:VH+80,key:'fg94_fog_tile',add:false}).setOrigin(0); } T.tilePositionX=ox+t*14; T.tilePositionY=oy+t*6; rt.draw?.(T,0,0,Math.min(.95,alpha)); }   /* v8.2.86 ใบ 94 หมอกพิษจริง (เลื่อนช้า ๆ) */
     const EDGE=this.realTex?.('fg94_lantern_edge')?(this._fogEdge||(this._fogEdge=this.make?.image?.({key:'fg94_lantern_edge',add:false})?.setOrigin(.5))):null;
     for(const h of holes){ if(!(h.r>1))continue; const sx=h.x-ox,sy=h.y-oy; if(sx<-h.r||sy<-h.r||sx>VW+h.r||sy>VH+h.r)continue;

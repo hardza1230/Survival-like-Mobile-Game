@@ -5,7 +5,7 @@ function method(name){const at=src.indexOf('\n  '+name+'(');assert(at>=0,name);c
 const C=/const CLEANAIR_V3=[^\n;]*;/.exec(src)[0].replace(/^const /,"var ");const ctx=vm.createContext({Math});vm.runInContext(C,ctx);
 const K=vm.runInContext('class K{'+method('cleanAirV2Fog')+'}K',ctx);
 const draws=[],brush={alpha:1,setPosition(){return this;},setScale(){return this;},setOrigin(){return this;},setAlpha(a){this.alpha=a;return this;}};
-const rt={scene:1,width:999,height:999,setVisible(){},setPosition(){},clear(){},fill(col,a){this.fillA=a;},draw(o,x,y,a){draws.push(o.alpha);},erase(){}};
+const rt={scene:1,_q:ctx.FOG_RES,width:999,height:999,setVisible(){},setPosition(){},clear(){},fill(col,a){this.fillA=a;},draw(o,x,y,a){draws.push(o.alpha);},erase(){}};
 const s=Object.assign(new K(),{cameras:{main:{worldView:{x:0,y:0,width:390,height:844}}},add:{renderTexture:()=>rt},_cleanAirFogRT:rt,_fogBrush:brush,camWorld:o=>o,time:{now:1000},textures:{exists:()=>true}});
 const c={v3:true,puffs:Array.from({length:9},(_,i)=>({x:i/9,y:.5,s:1,v:.01,ph:i}))};
 s.cleanAirV2Fog(c,[],ctx.FOG_ALPHA);
