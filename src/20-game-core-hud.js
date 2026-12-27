@@ -450,6 +450,7 @@ class Game extends Phaser.Scene {
     this.uiCam=this.cameras.add(0,0,fw,fh);
     this.uiCam.setZoom(RENDER_DPR);
     this.uiCam.centerOn(this.W/2,this.H/2);
+    this.cameras.main.on?.('prerender',()=>{ const k=this.fogGrayK(); this.fogGrayKeep(k>0); graySet(this.game?.renderer,k); }); this.cameras.main.on?.('postrender',()=>graySet(this.game?.renderer,0));   /* v8.3.241 โลกขาวดำของ Flavourless */
     // แยกสิ่งที่แต่ละกล้องเรนเดอร์
     this._worldObjs=[this.bgTile,this.gridBg,this.arenaRim,this.shadowG,this.aura,this.player,this.enemies,this.orbs,this.bullets,this.foeBullets,this.heals,this.crates,this.chests,this.vacs,this.loots,this.gimmicks,this.portals,this.bossObjects,this.waveNodes];
     this.uiCam.ignore(this._worldObjs);
@@ -1293,10 +1294,10 @@ class Game extends Phaser.Scene {
       bottom=ty+14;
     }
     if(progress){
-      const y=objective?bottom+4:67,mw=Math.min(250,w-40);
-      this.replayProgressFrame.setPosition(w/2,y).setDisplaySize(mw,14);
-      this.replayProgressFill.setPosition(w/2-mw*.435,y).setDisplaySize(mw*.87,6);
-      bottom=y+10;
+      const y=this._progY=Math.max((this._pad||0)+HUD_ROWS.progress,bottom+14),mw=Math.min(250,(w-34)*.72);   /* v8.3.241 เจ้าของ: หลอด Hunger ทับเลือดบอส — จองแถวตามขนาดที่วาดจริง (24px) แล้วแผงบอสต่อข้างล่าง */
+      this.replayProgressFrame.setPosition(w/2,y).setDisplaySize(mw,24);
+      this.replayProgressFill.setPosition(w/2-mw*.435,y).setDisplaySize(mw*.87,11);
+      bottom=y+13;
     }
     if(this.bossName?.visible){
       const y=bottom+5,bg=this.bossBgW,pw=Math.min(w-24,440),left=(w-pw)/2;

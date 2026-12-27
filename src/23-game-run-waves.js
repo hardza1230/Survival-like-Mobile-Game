@@ -319,7 +319,7 @@
   recipeSpawnMods(){ const horde=this.recipeHas('horde'),fi=this._amapInf||{}; this.spawnInterval*=(horde?0.5:0.7)*(1-0.15*((this._pact&&this._pact.horde)||0)); this.spawnBatch+=horde?2:1; if(fi.sweet){this.spawnInterval*=1-0.08*fi.sweet; this.spawnBatch+=fi.sweet>=2?1:0;} if(fi.sour&&this.eliteEvery)this.eliteEvery*=1-0.15*fi.sour;
     this.maxLive=Math.min(this.maxLive+10,110); if(this.recipeHas('elitepack')&&this.eliteEvery){this.eliteEvery*=0.4;this.eliteAcc=Math.min(this.eliteAcc||0,this.eliteEvery);} }
   delveRoomMissionStart(R){ const was=this._sigForceFull; this._sigForceFull=true; this._recipeMission={type:R.type,done:false}; try{ this.setupWaveObjective(1,{dur:52,forceType:R.type}); }finally{ this._sigForceFull=was; }
-    const o=this.waveObjective; if(o){ if(DELVE_ROOM.sec[R.type])o.target=DELVE_ROOM.sec[R.type]; if(R.type==='cleanAir')o.desc='Survive the fog '+o.target+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward'; this.renderWaveObjectiveHUD?.(); } R.on=true; R.gap=0; }
+    const o=this.waveObjective; if(o){ if(DELVE_ROOM.sec[R.type])o.target=DELVE_ROOM.sec[R.type]; if(R.type==='cleanAir')o.desc='Survive without colour '+o.target+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward'; this.renderWaveObjectiveHUD?.(); } R.on=true; R.gap=0; }
   delveRoomFrac(R){ const o=this.waveObjective,p=R.type==='hungersMouth'||!o||o.done?0:Math.min(1,(o.progress||0)/Math.max(1,o.target||1))*(R.type==='grandmasGolem'?.6:1); return Math.max(R.t/DELVE_ROOM.span,(R.round-1+p*.95)/R.rounds); }
   /* คืน true = ห้องภารกิจคุมเวลาเอง (ไม่ใช้หลอดจากการฆ่า) */
   delveRoomTick(dt){ const R=this.delveRoom(); if(!R)return false; const goal=this.recipeHungerGoal();
@@ -617,7 +617,7 @@
     g.fillStyle(0xffffff,0.85); g.fillCircle(hx,y,Math.max(2,h*0.32)); }
   renderRecipeProgress(g){ const F=this.replayProgressFrame,L=this.replayProgressFill; if(!F||!L)return;
     if(this.mode==='boss'||this._hungerDone||this.state!=='play'&&this.state!=='levelup'){ F.setVisible(false); L.setVisible(false); return; }
-    const goal=this.recipeHungerGoal(),f=Math.max(0,Math.min(1,(this._hunger||0)/goal)),mw=Math.min(250,(this.W-34)*0.72),y=(this._pad||0)+HUD_ROWS.progress;
+    const goal=this.recipeHungerGoal(),f=Math.max(0,Math.min(1,(this._hunger||0)/goal)),mw=Math.min(250,(this.W-34)*0.72),y=this._progY??(this._pad||0)+HUD_ROWS.progress;
     F.setPosition(this.W/2,y).setDisplaySize(mw,24).setVisible(true);
     L.setPosition(this.W/2-mw*.435,y).setDisplaySize(mw*.87,11).setVisible(f>0); this._pbTarget=f;
     const marks=atlasLv('eventful')>=1?[0.3]:[0.4]; if(atlasLv('eventful')>=2)marks.push(0.7);
@@ -1682,14 +1682,19 @@
      ยืนใกล้ 1.5 วิ (ออกแล้วหยุดไว้ ไม่รีเซ็ต) → ระเบิดแสง ผลัก/ดาเมจมอนรอบ ๆ · สว่างถาวร r260 · Sugar นิดหน่อย ·
      ครบ = Wisp บินกลับหาเรา แสงวาบ หมอกสลาย 1 วิ · จบใน 45 วิ (นับจากมืด) = โบนัส Sugar ===== */
   /* ===== v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog แบบสภาพอากาศ (แนว Delirium ของ PoE) · หมอกบางทั้งจอ ไม่มืด · มอนแรงขึ้น · Fog Wraith (ภาพมอนเดิมย้อมสีหมอก · รอใบสั่งอาร์ต) · รอดครบ 45 วิ = ผ่าน · ฆ่า Wraith = รางวัลเพิ่ม ===== */
-  fogWxSpawn(o){ const c=this._cleanAir={v3:true,phase:'in',t:0,wcd:2,kills:0,objs:[],wisps:[],eyes:[],wraiths:[],puffs:[],lit:[]}; o.target=FOG_SEC; o.progress=0; o.desc='Survive the fog '+FOG_SEC+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward';
+  fogWxSpawn(o){ const c=this._cleanAir={v3:true,phase:'in',t:0,wcd:2,kills:0,objs:[],wisps:[],eyes:[],wraiths:[],puffs:[],lit:[]}; o.target=FOG_SEC; o.progress=0; o.desc='Survive without colour '+FOG_SEC+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward';
     for(let i=0;i<9;i++)c.puffs.push({x:Math.random(),y:Math.random(),s:.6+Math.random()*.9,v:.008+Math.random()*.012,ph:Math.random()*6});
     if(this.add?.graphics){ c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); } return c; }
   fogWxPct(c){ return Math.min(FOG_WRAITH_MAX,(c?.kills||0)*FOG_WRAITH_PCT); }
+  /* v8.3.241 เจ้าของ: สีหายไปทั้งโลก (0–1) แทนหมอกบังจอ · เครื่องที่ไม่มี WebGL ใช้หมอกบางเดิม */
+  fogGray(c,k){ if(this.game?.renderer?.pipelines){ c.gray=k; return; } this.cleanAirV2Fog(c,[],FOG_ALPHA*k); }
+  /* ของที่ยังมีสีในโลกขาวดำ: ฮีโร่ + ของแต่งตัว · กระสุนศัตรู (ต้องหลบทัน) */
+  fogGrayKeep(on){ if(!on&&!this._grayKept)return; this._grayKept=on; graySelf(this.player,on); for(const o of this._cosObjs||[])graySelf(o,on); for(const o of this.foeBullets?.getChildren?.()||[])if(!on||o.active)graySelf(o,on); }
+  fogGrayK(){ const c=this._cleanAir; return c?.v3&&!c.done&&this.waveObjective?._v3&&this.state!=='menu'?GRAY_MAX*(c.gray||0):0; }
   fogWxTick(dt,o){ const c=this._cleanAir,P=this.player; if(!c||!o||!P)return; c.t+=dt; const g=c.g; g?.clear?.();
-    if(c.phase==='in'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.min(1,c.t/1.5)); this.fogWxBuff(g); if(c.t>=1.5){ c.phase='fog'; c.t=0; this.floatText?.(P.x,P.y-80,'🌫️ The flavour fades · monsters grow stronger',0xe8eef6); } return; }
-    if(c.phase==='end'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.max(0,1-c.t)); if(c.t>=1&&!c.done){ c.done=true; this.cleanAirV2Fog(c,[],0); o._fogMul=1+this.fogWxPct(c); this.completeWaveObjective(); } return; }
-    this.finaleHorde?.(o,o,o.target-c.t); this.cleanAirV2Fog(c,[],FOG_ALPHA); const s=Math.min(o.target,Math.floor(c.t)); if(s!==o.progress){ o.progress=s; this.renderWaveObjectiveHUD?.(); }
+    if(c.phase==='in'){ this.fogGray(c,Math.min(1,c.t/1.5)); this.fogWxBuff(g); if(c.t>=1.5){ c.phase='fog'; c.t=0; this.floatText?.(P.x,P.y-80,'🌫️ The flavour fades · monsters grow stronger',0xe8eef6); } return; }
+    if(c.phase==='end'){ this.fogGray(c,Math.max(0,1-c.t)); if(c.t>=1&&!c.done){ c.done=true; this.fogGray(c,0); o._fogMul=1+this.fogWxPct(c); this.completeWaveObjective(); } return; }
+    this.finaleHorde?.(o,o,o.target-c.t); this.fogGray(c,1); const s=Math.min(o.target,Math.floor(c.t)); if(s!==o.progress){ o.progress=s; this.renderWaveObjectiveHUD?.(); }
     c.wcd-=dt; if(c.wcd<=0&&this.state==='play'){ c.wcd=FOG_WRAITH_CD; this.fogWraith(c); }
     this.fogWxBuff(g); for(const e of c.wraiths)if(e&&e.active&&e._fogWraith&&g){ g.lineStyle?.(3,0xe8eef6,.45+.3*Math.sin(c.t*5)); g.strokeEllipse?.(e.x,e.y+16,64,22); }
     if(c.t>=o.target){ o.progress=o.target; c.phase='end'; c.t=0; this.screenFlash?.(0xf2fbff,.3,260); this.floatText?.(P.x,P.y-80,'🌤️ The flavour returns!'+(c.kills?' · 👻 '+c.kills+' Wraiths · reward +'+Math.round(this.fogWxPct(c)*100)+'%':''),0xe8eef6); } }

@@ -751,7 +751,7 @@
     /* v8.2.40 เจ้าของ: คำอธิบายยาวกลางจอบังสนามตอนเล่น → ระหว่างเล่น ชื่อกลางจอ ~1 วิ · คำอธิบายบรรทัดเดียวใต้แถบภารกิจ ~3 วิ */
     const inPlay=this.state!=='menu'&&this.state!=='title', line=inPlay?(typeof bannerLine==='function'?bannerLine(sub):(sub||'')):(sub||'');
     this.tweens.killTweensOf?.([this.bannerT,this.bannerS]); this._bannerTok=(this._bannerTok||0)+1; const tok=this._bannerTok;
-    if(inPlay){ this.bannerS.y=(this.waveObjBg?.y||this.H*0.17)+48; this.bannerS.setWordWrapWidth?.(this.W*0.94); }
+    if(inPlay){ this.bannerS.y=Math.max((this.waveObjBg?.y||this.H*0.17)+48,(this._hudBottom||0)+30); this.bannerS.setWordWrapWidth?.(this.W*0.94); }
     else this.bannerS.setWordWrapWidth?.(this.W*0.72);
     this.bannerT.setText(title).setVisible(true).setAlpha(0).setScale(0.7);
     this.bannerS.setText(line).setVisible(!!line).setAlpha(0);

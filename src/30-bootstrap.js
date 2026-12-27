@@ -73,6 +73,7 @@ function textStyleSkipSame(P){ if(!P||P._mmSkip)return; P._mmSkip=true;
   w('setMaxLines',(s,a)=>s.maxLines===(a[0]||0)); w('setWordWrapWidth',(s,a)=>s.wordWrapWidth===a[0]&&!!s.wordWrapUseAdvanced===!!a[1]); }
 textStyleSkipSame(Phaser.GameObjects?.TextStyle?.prototype);
 if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
+grayInstall(Phaser.Renderer?.WebGL?.WebGLRenderer?.prototype);
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
   backgroundColor: '#3a3355',

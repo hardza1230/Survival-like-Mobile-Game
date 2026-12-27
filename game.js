@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.240';
+const GAME_VERSION = '8.3.241';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -457,6 +457,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.241',date:'2026-12-27',title:'World Without Colour',items:['Flavourless now drains the colour from the world instead of covering the screen with fog · you, danger warnings and enemy shots keep their colour','The Hunger Meter no longer covers the miniboss health bar']},
   {v:'8.3.240',date:'2026-12-27',title:'Three-Room Dives',items:['One Delve dive is now up to three rooms: clear a room, then choose the next door or go home with your bag','Room 3 brings the big boss with double boss loot · falling loses half the Sugar in the bag','Every room lasts at least 75 seconds and its miniboss always comes first','Situation cards in Delve now use the same pile and upgrade ranks as Story','Fixed: Sugar picked up after an ad revive is now saved']},
   {v:'8.3.239',date:'2026-12-27',title:'Jelly Split Fix',items:['Fixed: in some Delve rooms foes could split forever and slow the game down']},
   {v:'8.3.238',date:'2026-12-27',title:'Dress Up Any Outfit (part 1)',items:['Wardrobe tells you when your outfit hides an item','New button: switch to Everyday and show the item in one tap']},
@@ -6480,6 +6481,14 @@ const HC_SEGS=[10,13],HC_CRAWL=[60,72],HC_FOLLOW=260,HC_TRICKLE=[2,1.5],HC_HOLE_
 /* v8.2.44 เจ้าของ: มอนในภารกิจโผล่เฉย ๆ → ค่อย ๆ ขึ้นจากพื้น/ก้าวออกจากประตู · ระหว่างเกิดไม่เดิน ไม่ตี ไม่โดนตี · เอฟเฟกต์เต็มพร้อมกันได้ ≤ 8 */
 const EMERGE_MS=520,EMERGE_FX_MAX=8;   /* v8.2.7 เจ้าของ: แบบ Abyss จริง — แตะรอยแยก → วิ่งเองเร็วไปหลุมถัดไป · หลุมแตก = มอน + ของ · หลุมสุดท้ายมอนเยอะ ฆ่าหมด = จบ */   /* v8.2.4 เจ้าของ: Capture the Zone (วงกลม+ตัวเลข) → 🕳️ Hunger Crack (แนว PoE Abyss) · รอยแยกงอกคดเคี้ยวไปทั่วแมพ เดินตามปลายรอยแยกให้มันงอกต่อ มอนคลานออกมาตลอดทาง ปลายทางคือหลุม → ปิดหลุม = รางวัลระเบิด · ไม่มีตัวเลข ไม่มีวง · false = วงเดิม */
 const CLEANAIR_V2=true;   /* v8.1.162 เจ้าของ: Clean Air ใหม่ = ป่ามืด (Viridian/Wildwood) · เดินหา Wisp ที่กระจายทั่วแมพ · ชาร์จ 1.5 วิ แล้วระเบิดแสง · false = แบบวงเดินตาม (v8.1.161) */
+/* v8.3.241 เจ้าของ: Flavourless = โลกขาวดำ ไม่ใช่หมอกบังจอ · เติมค่า uGray ในเชเดอร์ปกติของ Phaser (ไม่มีรอบวาดเพิ่ม ไม่กินหน่วยความจำ) · เปิดเฉพาะตอนกล้องโลกวาด HUD จึงยังมีสี
+   outTintEffect 2 = รูปทรง/เส้นเตือนอันตราย (Graphics) และ 3 = ฮีโร่ (graySelf) ยังมีสี · มือถือใช้เชเดอร์ SINGLE */
+const GRAY_MAX=1;
+function grayShaderSource(src){ if(typeof src!=='string'||!/SHADER_NAME PHASER_(SINGLE|MOBILE|MULTI)_FS/.test(src)||!src.includes('gl_FragColor = color;'))return src;
+  return src.replace('varying vec2 outTexCoord;','uniform float uGray;\nvarying vec2 outTexCoord;').replace('gl_FragColor = color;','gl_FragColor = vec4(mix(color.rgb, vec3(dot(color.rgb, vec3(0.299, 0.587, 0.114))), outTintEffect > 1.5 ? 0.0 : uGray), color.a);'); }
+function grayInstall(proto){ if(!proto||proto._mmGray||typeof proto.createProgram!=='function')return false; const make=proto.createProgram; proto._mmGray=true; proto.createProgram=function(v,f){ return make.call(this,v,grayShaderSource(f)); }; return true; }
+function graySet(renderer,k){ const P=renderer?.pipelines; if(!P?.get||(renderer._mmGrayK||0)===k)return; P.flush?.(); let used=P.current?.currentShader; for(const n of ['MultiPipeline','MobilePipeline','SinglePipeline'])for(const s of P.get(n)?.shaders||[])s.set1f?.('uGray',k); if(used)renderer.setProgram?.(used.program); renderer._mmGrayK=k; }
+function graySelf(o,on){ if(!o)return; if(on){ if(!o.tintFill)o.tintFill=3; } else if(o.tintFill===3)o.tintFill=false; }
 const CLEANAIR_V3=true, FOG_REDRAW_MS=66, FOG_RES=4, FOG_SEC=45, FOG_HP=.25, FOG_DMG=.15, FOG_WRAITH_CD=6, FOG_WRAITH_PCT=.10, FOG_WRAITH_MAX=1, FOG_WRAITH_HP=3, FOG_WRAITH_LIVE=4, FOG_ALPHA=.30, FOG_COL=0xdfe6ee;   /* v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog = สภาพอากาศแบบ Delirium · หมอกบาง 45 วิ ไม่มืด · มอน HP +25% ดาเมจ +15% · Fog Wraith ทุก 6 วิ · รอดครบ = ผ่าน · ฆ่า Wraith ตัวละ +10% รางวัล สูงสุด +100% (Wraith HP ×3 · พร้อมกันสูงสุด 4 · ความทึบหมอก AI ตั้ง) */
 const CLEANAIR_FOGWAR=true;   /* v8.1.159 เจ้าของ: Clean Air หมอกมืดทั้งจอ เปิดตามทาง Wisp (false = หมอกพิษลอยแบบ v8.1.154) */
 const CODE_VFX={bolt:true,aim:true,cocoa:true,xp:true,generic:true,bossWave:['b01'],lane:true,taroBurst:true,bubble:true,sparkle:true,trail:true,dust:true,heal:true};   /* v8.1.156 เจ้าของ: CODE_VS_ART รอบ 2 ข้อ 2–7 · ปิดทีละข้อได้ (false / [] = กลับเป็นภาพเดิม) */   /* v8.1.155 เจ้าของ: วงเตือนท่าบอส/hazard วาดด้วยโค้ด · false = ภาพ vfx_bXX_warn เดิม */
@@ -11849,7 +11858,7 @@ const WAVE_OBJECTIVES = {
   defendNectar:{emoji:'🌺',name:'Defend Nectar',desc:'Protect one nectar flower. Stay close to heal it. If it falls, lose 20% of the goal and follow the marker to its replacement'},
   seasonCycle:{emoji:'🌦️',name:'Seasonal Harvest',desc:'Pick up petals from defeated monsters · choose the next season each time one is full · fill all four'},
   breakRoots:{emoji:'🐛',name:'Lure the Crown Root',desc:'A crown root burrows after you — stand by an anchor stone, then dodge so its strike smashes the stone'},
-  cleanAir:{emoji:'🫧',name:'Flavourless',desc:'Survive the fog — stronger monsters · slay Fog Wraiths for bonus loot'},
+  cleanAir:{emoji:'🫧',name:'Flavourless',desc:'Colour and flavour are gone — stronger monsters · slay Fog Wraiths for bonus loot'},
   /* v8.1.78 เจ้าของ: ภารกิจประจำด่าน Chapter 3 (แรงบันดาลใจ Breach / Strongbox / Expedition / Ritual / Delirium) */
   seedRift:{emoji:'🌀',name:'Seal the Seed Rift',desc:'The rift pulls you in — catch the seed carriers (quick, armored or splitting) before they feed it'},
   shakeTrees:{emoji:'🌳',name:'Shake the Hollow Trees',desc:'Stand under each tree to shake it — fruit, a beehive, a golden tree or a tree mimic'},
@@ -12982,6 +12991,7 @@ class Game extends Phaser.Scene {
     this.uiCam=this.cameras.add(0,0,fw,fh);
     this.uiCam.setZoom(RENDER_DPR);
     this.uiCam.centerOn(this.W/2,this.H/2);
+    this.cameras.main.on?.('prerender',()=>{ const k=this.fogGrayK(); this.fogGrayKeep(k>0); graySet(this.game?.renderer,k); }); this.cameras.main.on?.('postrender',()=>graySet(this.game?.renderer,0));   /* v8.3.241 โลกขาวดำของ Flavourless */
     // แยกสิ่งที่แต่ละกล้องเรนเดอร์
     this._worldObjs=[this.bgTile,this.gridBg,this.arenaRim,this.shadowG,this.aura,this.player,this.enemies,this.orbs,this.bullets,this.foeBullets,this.heals,this.crates,this.chests,this.vacs,this.loots,this.gimmicks,this.portals,this.bossObjects,this.waveNodes];
     this.uiCam.ignore(this._worldObjs);
@@ -13825,10 +13835,10 @@ class Game extends Phaser.Scene {
       bottom=ty+14;
     }
     if(progress){
-      const y=objective?bottom+4:67,mw=Math.min(250,w-40);
-      this.replayProgressFrame.setPosition(w/2,y).setDisplaySize(mw,14);
-      this.replayProgressFill.setPosition(w/2-mw*.435,y).setDisplaySize(mw*.87,6);
-      bottom=y+10;
+      const y=this._progY=Math.max((this._pad||0)+HUD_ROWS.progress,bottom+14),mw=Math.min(250,(w-34)*.72);   /* v8.3.241 เจ้าของ: หลอด Hunger ทับเลือดบอส — จองแถวตามขนาดที่วาดจริง (24px) แล้วแผงบอสต่อข้างล่าง */
+      this.replayProgressFrame.setPosition(w/2,y).setDisplaySize(mw,24);
+      this.replayProgressFill.setPosition(w/2-mw*.435,y).setDisplaySize(mw*.87,11);
+      bottom=y+13;
     }
     if(this.bossName?.visible){
       const y=bottom+5,bg=this.bossBgW,pw=Math.min(w-24,440),left=(w-pw)/2;
@@ -19312,7 +19322,7 @@ class Game extends Phaser.Scene {
   recipeSpawnMods(){ const horde=this.recipeHas('horde'),fi=this._amapInf||{}; this.spawnInterval*=(horde?0.5:0.7)*(1-0.15*((this._pact&&this._pact.horde)||0)); this.spawnBatch+=horde?2:1; if(fi.sweet){this.spawnInterval*=1-0.08*fi.sweet; this.spawnBatch+=fi.sweet>=2?1:0;} if(fi.sour&&this.eliteEvery)this.eliteEvery*=1-0.15*fi.sour;
     this.maxLive=Math.min(this.maxLive+10,110); if(this.recipeHas('elitepack')&&this.eliteEvery){this.eliteEvery*=0.4;this.eliteAcc=Math.min(this.eliteAcc||0,this.eliteEvery);} }
   delveRoomMissionStart(R){ const was=this._sigForceFull; this._sigForceFull=true; this._recipeMission={type:R.type,done:false}; try{ this.setupWaveObjective(1,{dur:52,forceType:R.type}); }finally{ this._sigForceFull=was; }
-    const o=this.waveObjective; if(o){ if(DELVE_ROOM.sec[R.type])o.target=DELVE_ROOM.sec[R.type]; if(R.type==='cleanAir')o.desc='Survive the fog '+o.target+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward'; this.renderWaveObjectiveHUD?.(); } R.on=true; R.gap=0; }
+    const o=this.waveObjective; if(o){ if(DELVE_ROOM.sec[R.type])o.target=DELVE_ROOM.sec[R.type]; if(R.type==='cleanAir')o.desc='Survive without colour '+o.target+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward'; this.renderWaveObjectiveHUD?.(); } R.on=true; R.gap=0; }
   delveRoomFrac(R){ const o=this.waveObjective,p=R.type==='hungersMouth'||!o||o.done?0:Math.min(1,(o.progress||0)/Math.max(1,o.target||1))*(R.type==='grandmasGolem'?.6:1); return Math.max(R.t/DELVE_ROOM.span,(R.round-1+p*.95)/R.rounds); }
   /* คืน true = ห้องภารกิจคุมเวลาเอง (ไม่ใช้หลอดจากการฆ่า) */
   delveRoomTick(dt){ const R=this.delveRoom(); if(!R)return false; const goal=this.recipeHungerGoal();
@@ -19610,7 +19620,7 @@ class Game extends Phaser.Scene {
     g.fillStyle(0xffffff,0.85); g.fillCircle(hx,y,Math.max(2,h*0.32)); }
   renderRecipeProgress(g){ const F=this.replayProgressFrame,L=this.replayProgressFill; if(!F||!L)return;
     if(this.mode==='boss'||this._hungerDone||this.state!=='play'&&this.state!=='levelup'){ F.setVisible(false); L.setVisible(false); return; }
-    const goal=this.recipeHungerGoal(),f=Math.max(0,Math.min(1,(this._hunger||0)/goal)),mw=Math.min(250,(this.W-34)*0.72),y=(this._pad||0)+HUD_ROWS.progress;
+    const goal=this.recipeHungerGoal(),f=Math.max(0,Math.min(1,(this._hunger||0)/goal)),mw=Math.min(250,(this.W-34)*0.72),y=this._progY??(this._pad||0)+HUD_ROWS.progress;
     F.setPosition(this.W/2,y).setDisplaySize(mw,24).setVisible(true);
     L.setPosition(this.W/2-mw*.435,y).setDisplaySize(mw*.87,11).setVisible(f>0); this._pbTarget=f;
     const marks=atlasLv('eventful')>=1?[0.3]:[0.4]; if(atlasLv('eventful')>=2)marks.push(0.7);
@@ -20675,14 +20685,19 @@ class Game extends Phaser.Scene {
      ยืนใกล้ 1.5 วิ (ออกแล้วหยุดไว้ ไม่รีเซ็ต) → ระเบิดแสง ผลัก/ดาเมจมอนรอบ ๆ · สว่างถาวร r260 · Sugar นิดหน่อย ·
      ครบ = Wisp บินกลับหาเรา แสงวาบ หมอกสลาย 1 วิ · จบใน 45 วิ (นับจากมืด) = โบนัส Sugar ===== */
   /* ===== v8.3.93 เจ้าของ (5 ธ.ค.): Clear the Fog แบบสภาพอากาศ (แนว Delirium ของ PoE) · หมอกบางทั้งจอ ไม่มืด · มอนแรงขึ้น · Fog Wraith (ภาพมอนเดิมย้อมสีหมอก · รอใบสั่งอาร์ต) · รอดครบ 45 วิ = ผ่าน · ฆ่า Wraith = รางวัลเพิ่ม ===== */
-  fogWxSpawn(o){ const c=this._cleanAir={v3:true,phase:'in',t:0,wcd:2,kills:0,objs:[],wisps:[],eyes:[],wraiths:[],puffs:[],lit:[]}; o.target=FOG_SEC; o.progress=0; o.desc='Survive the fog '+FOG_SEC+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward';
+  fogWxSpawn(o){ const c=this._cleanAir={v3:true,phase:'in',t:0,wcd:2,kills:0,objs:[],wisps:[],eyes:[],wraiths:[],puffs:[],lit:[]}; o.target=FOG_SEC; o.progress=0; o.desc='Survive without colour '+FOG_SEC+'s · each Fog Wraith slain = +'+Math.round(FOG_WRAITH_PCT*100)+'% reward';
     for(let i=0;i<9;i++)c.puffs.push({x:Math.random(),y:Math.random(),s:.6+Math.random()*.9,v:.008+Math.random()*.012,ph:Math.random()*6});
     if(this.add?.graphics){ c.g=this.camWorld(this.add.graphics().setDepth(94610)); c.objs.push(c.g); } return c; }
   fogWxPct(c){ return Math.min(FOG_WRAITH_MAX,(c?.kills||0)*FOG_WRAITH_PCT); }
+  /* v8.3.241 เจ้าของ: สีหายไปทั้งโลก (0–1) แทนหมอกบังจอ · เครื่องที่ไม่มี WebGL ใช้หมอกบางเดิม */
+  fogGray(c,k){ if(this.game?.renderer?.pipelines){ c.gray=k; return; } this.cleanAirV2Fog(c,[],FOG_ALPHA*k); }
+  /* ของที่ยังมีสีในโลกขาวดำ: ฮีโร่ + ของแต่งตัว · กระสุนศัตรู (ต้องหลบทัน) */
+  fogGrayKeep(on){ if(!on&&!this._grayKept)return; this._grayKept=on; graySelf(this.player,on); for(const o of this._cosObjs||[])graySelf(o,on); for(const o of this.foeBullets?.getChildren?.()||[])if(!on||o.active)graySelf(o,on); }
+  fogGrayK(){ const c=this._cleanAir; return c?.v3&&!c.done&&this.waveObjective?._v3&&this.state!=='menu'?GRAY_MAX*(c.gray||0):0; }
   fogWxTick(dt,o){ const c=this._cleanAir,P=this.player; if(!c||!o||!P)return; c.t+=dt; const g=c.g; g?.clear?.();
-    if(c.phase==='in'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.min(1,c.t/1.5)); this.fogWxBuff(g); if(c.t>=1.5){ c.phase='fog'; c.t=0; this.floatText?.(P.x,P.y-80,'🌫️ The flavour fades · monsters grow stronger',0xe8eef6); } return; }
-    if(c.phase==='end'){ this.cleanAirV2Fog(c,[],FOG_ALPHA*Math.max(0,1-c.t)); if(c.t>=1&&!c.done){ c.done=true; this.cleanAirV2Fog(c,[],0); o._fogMul=1+this.fogWxPct(c); this.completeWaveObjective(); } return; }
-    this.finaleHorde?.(o,o,o.target-c.t); this.cleanAirV2Fog(c,[],FOG_ALPHA); const s=Math.min(o.target,Math.floor(c.t)); if(s!==o.progress){ o.progress=s; this.renderWaveObjectiveHUD?.(); }
+    if(c.phase==='in'){ this.fogGray(c,Math.min(1,c.t/1.5)); this.fogWxBuff(g); if(c.t>=1.5){ c.phase='fog'; c.t=0; this.floatText?.(P.x,P.y-80,'🌫️ The flavour fades · monsters grow stronger',0xe8eef6); } return; }
+    if(c.phase==='end'){ this.fogGray(c,Math.max(0,1-c.t)); if(c.t>=1&&!c.done){ c.done=true; this.fogGray(c,0); o._fogMul=1+this.fogWxPct(c); this.completeWaveObjective(); } return; }
+    this.finaleHorde?.(o,o,o.target-c.t); this.fogGray(c,1); const s=Math.min(o.target,Math.floor(c.t)); if(s!==o.progress){ o.progress=s; this.renderWaveObjectiveHUD?.(); }
     c.wcd-=dt; if(c.wcd<=0&&this.state==='play'){ c.wcd=FOG_WRAITH_CD; this.fogWraith(c); }
     this.fogWxBuff(g); for(const e of c.wraiths)if(e&&e.active&&e._fogWraith&&g){ g.lineStyle?.(3,0xe8eef6,.45+.3*Math.sin(c.t*5)); g.strokeEllipse?.(e.x,e.y+16,64,22); }
     if(c.t>=o.target){ o.progress=o.target; c.phase='end'; c.t=0; this.screenFlash?.(0xf2fbff,.3,260); this.floatText?.(P.x,P.y-80,'🌤️ The flavour returns!'+(c.kills?' · 👻 '+c.kills+' Wraiths · reward +'+Math.round(this.fogWxPct(c)*100)+'%':''),0xe8eef6); } }
@@ -25417,7 +25432,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.2.40 เจ้าของ: คำอธิบายยาวกลางจอบังสนามตอนเล่น → ระหว่างเล่น ชื่อกลางจอ ~1 วิ · คำอธิบายบรรทัดเดียวใต้แถบภารกิจ ~3 วิ */
     const inPlay=this.state!=='menu'&&this.state!=='title', line=inPlay?(typeof bannerLine==='function'?bannerLine(sub):(sub||'')):(sub||'');
     this.tweens.killTweensOf?.([this.bannerT,this.bannerS]); this._bannerTok=(this._bannerTok||0)+1; const tok=this._bannerTok;
-    if(inPlay){ this.bannerS.y=(this.waveObjBg?.y||this.H*0.17)+48; this.bannerS.setWordWrapWidth?.(this.W*0.94); }
+    if(inPlay){ this.bannerS.y=Math.max((this.waveObjBg?.y||this.H*0.17)+48,(this._hudBottom||0)+30); this.bannerS.setWordWrapWidth?.(this.W*0.94); }
     else this.bannerS.setWordWrapWidth?.(this.W*0.72);
     this.bannerT.setText(title).setVisible(true).setAlpha(0).setScale(0.7);
     this.bannerS.setText(line).setVisible(!!line).setAlpha(0);
@@ -33098,6 +33113,7 @@ function textStyleSkipSame(P){ if(!P||P._mmSkip)return; P._mmSkip=true;
   w('setMaxLines',(s,a)=>s.maxLines===(a[0]||0)); w('setWordWrapWidth',(s,a)=>s.wordWrapWidth===a[0]&&!!s.wordWrapUseAdvanced===!!a[1]); }
 textStyleSkipSame(Phaser.GameObjects?.TextStyle?.prototype);
 if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
+grayInstall(Phaser.Renderer?.WebGL?.WebGLRenderer?.prototype);
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
   backgroundColor: '#3a3355',

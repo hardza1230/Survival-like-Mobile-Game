@@ -21,7 +21,7 @@ assert(method('cleanAirV2Fog').includes('c?.v3?FOG_COL:0x1b2410'),'pale fog, not
 // runtime
 const ctx=vm.createContext({Math,TAU:Math.PI*2,Sfx:{orderCue(){}}});
 vm.runInContext(C,ctx);
-const K=vm.runInContext('class K{'+['fogWxSpawn','fogWxPct','fogWxTick','fogWxBuff','fogWraith','fogWraithKill'].map(method).join('\n')+'}K',ctx);
+const K=vm.runInContext('class K{'+['fogWxSpawn','fogWxPct','fogGray','fogWxTick','fogWxBuff','fogWraith','fogWraithKill'].map(method).join('\n')+'}K',ctx);
 const foe=(o={})=>Object.assign({active:true,hp:100,maxhp:100,dmg:20,spd:60,scaleX:1,setTint(){},setAlpha(a){this.alpha=a;},setScale(s){this.scaleX=s;}},o);
 function scene(){const list=[foe(),foe({isBoss:true})],s=Object.assign(new K(),{state:'play',player:{x:0,y:0},waveTypes:['basic'],enemies:{getChildren:()=>list},list,fogged:[],completed:0,
   cleanAirV2Fog(c,h,a){this.fogged.push(a);},completeWaveObjective(){this.completed++;},renderWaveObjectiveHUD(){},floatText(){},screenFlash(){},vfxSpawnPoof(){},vfxHitRing(){},
