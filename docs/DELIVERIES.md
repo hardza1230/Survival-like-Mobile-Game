@@ -1,6 +1,13 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.237 — The Room Is the Mission
+# Latest delivery: v8.3.238 — Dress Up Any Outfit (part 1)
+- **เจ้าของ 27 ธ.ค.:** Outfit ใส่ของแต่งไม่ได้ และท่าโปสเตอร์ขัดกับชุด Everyday → เลือกแบบ: ภาพยืนใหม่ 12 ภาพ · เปิดหมวก/แว่น/แก้มให้ทุก Outfit · ชุดที่มีของบนหัวปิดช่องหมวก · คอ/เสื้อ/กางเกงเป็นของ Everyday
+- **ใช้ได้ทันที:** Wardrobe บอก "Everyday only" ตอนลองของที่ Outfit ซ่อน และมีปุ่ม Use Everyday / Wear + Everyday สลับชุดในแตะเดียว (`Cos.wearHidden`, `wardEveryday`)
+- **เตรียมไว้ (เปิดเองเมื่ออาร์ตใบ 128 เข้า):** `COS_ANCHOR_OUT` จุดยึดหัว 116 ชีต (Battle 58 + ชุดพิเศษ 58) · `Cos.wearOk` / `Cos.outfitArt` · `SKINS.no` = snow, chef, star, moon ปิดหมวก · summer ปิดหมวกและแว่น
+- **ใบสั่งอาร์ต 128:** `docs/art_orders/128_OUTFIT_STANDING.md` + `128_PROMPT.txt` · 12 ภาพ
+- **เทส:** `tests/wear-83223.test.cjs` · ลองในเบราว์เซอร์: หมวก/แว่นขึ้นในด่านกับ Battle Outfit และ Sakura (จำลองว่ามีอาร์ตแล้ว)
+
+# Previous delivery: v8.3.237 — The Room Is the Mission
 
 - **Owner (Delve phase 1):** the mission shown on the map is now the room itself instead of a Hunger bar. Ships together with v8.3.236.
 - **Room flow** (`DELVE_ROOM`, `delveRoom*` in src/23): 2 situation cards and one merged banner → 15 s opening with light foes → full mission → miniboss at half way (the mission and the swarm keep going) → the boss comes as soon as the mission is done. Foes grow at 35% and 70% (`delvePhaseTick`).
@@ -11,10 +18,3 @@
 - **Bugs:** Elites never spawned on a timer in the Delve, so Twin Elites and the Elite mods did nothing (now from 70% of the room). Three Depth Track passives without any effect are hidden (`ATLAS_HIDDEN`).
 - Speed bonus: 105 s from start to boss call in a room. Big Appetite: +10 s mission time per level. Ravenous Clock: −10 s per rank.
 - Test: `tests/delve-rooms-83237.test.cjs`. Browser check of every room type found no errors.
-
-# Previous delivery: v8.3.236 — No More Nectar
-
-- **Owner:** Defend Nectar was boring (a 34–47 s timer, nothing to do but stand near a flower), so it is out of the game.
-- `MISSION_CUT` now has `defendNectar`: it is never dealt, roamed, stacked, offered as a side mission, picked in the Delve or listed in the Atlas (points come back). C2-1 and C3-5 have no fixed mission and draw from the shared deck. `DELVE_MISSIONS` has 4 types.
-- **Nectar Vial** stays: its pieces now come from Seasonal Harvest (C2-4). Saved pieces and vials are kept. Storm Lantern text and bonus now name only Mirror World.
-- Code and art stay in the repo, like the earlier cuts. New test `tests/nectar-cut-83236.test.cjs` also checks that every charm comes from a live mission.

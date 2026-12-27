@@ -1,0 +1,36 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 128: standing pictures for 12 hero outfits. 12 files, each 768x1024.
+
+WHY
+The "Everyday" outfit shows each hero standing calmly with empty hands. The other outfits only have action posters with weapons and magic, so changing outfit looks like changing character. Draw every outfit in the same standing pose. Players will place hats, glasses, blush, wings and pets on top.
+
+FOR EVERY FILE
+- Use two references. POSE reference: the Everyday card. OUTFIT reference: the old action poster.
+- Copy the pose, body, head, face, eyes, hairstyle, hair volume, framing and scale from the POSE reference. Laid over it, face, eyes and fringe must match within 8 px. Soles near y=1005.
+- Take only the clothes, shoes, gloves and hair clips from the OUTFIT reference.
+- Arms relaxed beside the body, bare or gloved hands. Boxing gloves become small gloves that fit the hands.
+- Capes, coats, ribbons and skirts hang down naturally, not blowing. Total width 560 px or less, so wings stay visible behind the shoulders.
+- Same line and shading as the POSE reference: dark warm outline, soft 2-3 step shading, clean color areas.
+- Top of the head: follow the HEAD note of each file. "Clear crown" means nothing on the middle of the head, no loose strand, clips on the side only, because the player puts hats there.
+
+NEVER
+No weapon, shield, staff, floating object, light trail, sparkle, petals, splash or ground shadow. No text or logo. No extra hat, glasses, wings or pet. No change to face, eye color, hair color or proportions. The characters are child-like chibis: modest clothes, waist and belly covered, shorts under every skirt. No background, checkerboard or white halo.
+
+FILES (folder assets/incoming/stand128/)
+1. stand_momo.png - POSE assets/art/skins121/momo/card_momo__plain.webp - OUTFIT assets/character_cards/card_momo.webp - HEAD clear crown, strawberry clip on the side
+2. stand_mint.png - POSE assets/art/skins122/mint/card_mint__plain.webp - OUTFIT assets/character_cards/card_mint_frostleaf.webp - HEAD clear crown, flower and leaves on the side
+3. stand_cocoa.png - POSE assets/art/skins122/cocoa/card_cocoa__plain.webp - OUTFIT assets/character_cards/card_cocoa.webp - HEAD clear crown, bear clip on the side, no whipped cream
+4. stand_taro.png - POSE assets/art/skins122/taro/card_taro__plain.webp - OUTFIT assets/character_cards/card_taro.webp - HEAD clear crown, compass clip on the side
+5. stand_yuzu.png - POSE assets/art/skins122/yuzu/card_yuzu__plain.webp - OUTFIT assets/character_cards/card_yuzu.webp - HEAD clear crown, leaves and flower on the side
+6. stand_sesame.png - POSE assets/art/skins122/sesame/card_sesame__plain.webp - OUTFIT assets/character_cards/card_sesame.webp - HEAD clear crown, flower on the side
+7. stand_momo__sakura.png - POSE as file 1 - OUTFIT assets/art/skins69/momo/card_momo__sakura.webp - HEAD clear crown, sakura flowers on the side
+8. stand_mint__snow.png - POSE as file 2 - OUTFIT assets/art/skins69/mint/card_mint__snow.webp - HEAD keep the snowflake tiara
+9. stand_cocoa__chef.png - POSE as file 3 - OUTFIT assets/art/skins69/cocoa/card_cocoa__chef.webp - HEAD keep the chef hat
+10. stand_taro__star.png - POSE as file 4 - OUTFIT assets/art/skins69/taro/card_taro__star.webp - HEAD keep the star hat
+11. stand_yuzu__summer.png - POSE as file 5 - OUTFIT assets/art/skins69/yuzu/card_yuzu__summer.webp - HEAD keep the straw hat and the sunglasses resting on the hair
+12. stand_sesame__moon.png - POSE as file 6 - OUTFIT assets/art/skins69/sesame/card_sesame__moon.webp - HEAD keep the rabbit hood
+
+ORDER OF WORK
+First deliver files 1 and 9 only and wait for approval. Then deliver the other 10.
+
+OUTPUT
+PNG 32-bit RGBA, real transparent background, exact size, exact lowercase file names. Add MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount 1, columns 1, loop false, anchor "bottom", background "transparent", face [x, y, face width], feetY), PROMPTS.json (exact prompts) and QA_REPORT.json (face offset from the POSE reference in px, alpha check).
