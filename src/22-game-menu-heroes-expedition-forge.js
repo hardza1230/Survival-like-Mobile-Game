@@ -1862,7 +1862,7 @@
   pauseWorldTweens(){ try{ const list=this.tweens?.getTweens?.()||[]; this._pausedTw=list.filter(t=>t&&t.isPlaying?.()&&(t.targets||[]).some(o=>o&&o.body)); this._pausedTw.forEach(t=>t.pause()); }catch(e){ this._pausedTw=null; } }
   resumeWorldTweens(){ const l=this._pausedTw; this._pausedTw=null; if(l)for(const t of l){ try{ t.resume(); }catch(e){} } }
   /* v8.3.126 audit 4.1: app hidden / switched away mid-run → open the pause menu so the player is not thrown back into the swarm */
-  autoPauseHidden(){ try{ if(this.state==='play')this.togglePause(); }catch(e){} }
+  autoPauseHidden(){ try{ if(this.delveBagSave?.())Save.flushSave?.(); }catch(e){} try{ if(this.state==='play')this.togglePause(); }catch(e){} }
   bindAutoPause(){ window.__autoPauseScene=this; if(window.__autoPauseHook)return; window.__autoPauseHook=1;
     const f=()=>{ try{ window.__autoPauseScene?.autoPauseHidden?.(); }catch(e){} };
     try{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')f(); }); }catch(e){}
@@ -2009,7 +2009,7 @@
     this.boss=null; this.mode='clear'; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
     this.enemies.children.iterate(e=>{ if(e&&e.active){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearFoes(); this.clearBossObjects(); this.clearWaveObjective(true); this.clearPickups(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false); this.clearCrownRoot?.(); this.stickyEnd?.();   /* v8.2.86 */ this.waveAlive=0; if(this.pipG)this.pipG.clear();
-    this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
+    this.delveBagClear?.(); this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
     this._powerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);} this.gainCharExp(Math.floor((this.kills||0)*0.4));this._powerAfter=Save.power(this.character);this._firstMastery=false;this._dailyBonus=0;this._starRes=null;
     if(this.bossRush){ _closeStory(); this.state='dead';if(this._arenaFogCast)this.endArenaFog(this._arenaFogCast); if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead(); this.finishBossRush(false); return; }
     this._quitSummary=true;this._clearShovels=0; this._summaryDoubled=false;this._summaryPresentationShown=false; this._stageReward=null;

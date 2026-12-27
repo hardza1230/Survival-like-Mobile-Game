@@ -233,6 +233,15 @@ function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','
 /* v8.3.237 เจ้าของ: Delve เฟส 1 "ภารกิจคือตัวห้อง" · เปิดฉาก 15 วิ → ภารกิจเต็ม (มินิบอสครึ่งทาง) → บอสทันที · 1 ใน 6 ห้อง = Feast (หลอด Hunger เดิม) */
 const DELVE_MISSIONS=['hunt','purge','capture','cleanAir','mirrorPath','hungersMouth','frozenPantry','grandmasGolem'];
 const DELVE_ROOM={types:['normal','elite','glaze','city'],feast:1/6,open:15,min:75,limit:120,ravenous:10,span:90,par:105,phase:[.35,.7],mini:.5,miniMin:20,miniHp:.25,sitAt:[.2,.6],appetite:10,sec:{mirrorPath:75,cleanAir:75},rounds:{hungersMouth:3,frozenPantry:3},gap:{hungersMouth:2,frozenPantry:8}};
+/* v8.3.240 เจ้าของ: เฟส 2A — ดำ 1 ครั้ง = 3 ห้อง · ห้อง 1–2 จบที่มินิบอสแล้วเลือกประตู · ห้อง 3 = บอสใหญ่ · ชั้นที่มีบอสประจำ (Guardian / Boss Floor) = ห้องสุดท้ายเสมอ */
+const DELVE_DIVE={rooms:3,hp:[1,1.4,1.8],dmg:[1,1.2,1.4],heal:.25,bag:.15,boss:2,doors:3,doorsMin:2};
+function delveOwnBoss(n){ return !!n&&(n.type==='boss'||delveGuardianFloor(n.d)); }
+/* ประตู = ทางเชื่อมบนแผนที่ไปชั้นถัดไป · มีทางเดียว = เติมถ้ำที่ใกล้ที่สุดให้ครบ 2 บาน · ทางตัน = ไม่มีประตู */
+function delveDoors(id){ const n=amapNode(id); if(!n)return []; const out=[...new Set(delveLinks(n.d).E.filter(e=>e[0]===id).map(e=>e[1]))].slice(0,DELVE_DIVE.doors); if(!out.length)return out;
+  const dead=delveLinks(n.d+1).dead||new Set(),near=delveRow(n.d+1).filter(q=>!out.includes(q.id)).sort((a,b)=>dead.has(a.id)-dead.has(b.id)||Math.abs(a.x-n.x)-Math.abs(b.x-n.x));
+  if(out.every(q=>dead.has(q))&&near[0]&&!dead.has(near[0].id)){ if(out.length>=DELVE_DIVE.doors)out.pop(); out.push(near.shift().id); }   /* ทุกบานเป็นทางตัน = เปลี่ยนให้มีอย่างน้อย 1 บานที่ไปต่อได้ */
+  while(out.length<DELVE_DIVE.doorsMin&&near.length)out.push(near.shift().id); return out; }
+function recipePact(mods){ const p={}; (mods||[]).forEach(id=>{ const d=recipeModDef(id); if(d&&d.pact)Object.keys(d.pact).forEach(k=>{ p[k]=(p[k]||0)+d.pact[k]; }); }); return p; }
 const DELVE_TRICK={rate:.3,types:['basic','fast','tank','siege'],hint:{spicy:'Orange foes charge — dodge the red line',frosty:'Shielded foes — hit them from the side',sweet:'Honey foes split in two',sour:'Lime foes leap and leave acid',fermented:'Purple foes burst 1s after they fall'},tint:{spicy:0xff9a5a,frosty:0x9fe0ff,sweet:0xffd36b,sour:0xc8f26b,fermented:0xb07cff},shieldArc:1.05,shieldTurn:1.2,shieldMul:.3,splitHp:.4,splitXp:.5,hopR:300,hopCd:[3,5],hopSec:.55,poolR:46,poolSec:2.5,poolMax:14,burstMs:1000};
 function delveRoomKind(n){ return !!n&&DELVE_ROOM.types.includes(n.type); }
 function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='delirium')return 'cleanAir'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine'||n.type==='gauntlet'||n.type==='goldvault')return null; if(_dh(n.x*5+11,n.d+733)<DELVE_ROOM.feast)return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }

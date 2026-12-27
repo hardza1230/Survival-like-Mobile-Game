@@ -35,7 +35,7 @@ const b1=E.botwRecord(200),b2=E.botwRecord(80); assert.strictEqual(b1.tier,10); 
 // wiring
 assert(s08.includes('const FEATURE_OPEN={event:5,'),'opens after C1');
 assert(s24.includes("*(typeof Events!=='undefined'?Events.luckyMul(r):1)"),'lucky in story deck');
-assert(s23.includes("*(typeof Events!=='undefined'?Events.luckyMul(r):1)/"),'lucky in Delve deck');
+assert(s23.includes("*(typeof Events!=='undefined'?Events.luckyMul(r):1)*mul('sit:'+s.id)"),'lucky in Delve deck');
 assert((s23.match(/Events\.goldChance\(GOLD_WAVE_CHANCE\)/g)||[]).length===2,'gold rush story + Delve');
 assert(s11.includes("k*(typeof Events!=='undefined'?Events.delveStep():DELVE_STREAK_STEP)"),'deep delve step');
 assert(s23.includes('Events.delveSave()'),'death keeps streak once a day');

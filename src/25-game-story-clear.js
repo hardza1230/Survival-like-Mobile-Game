@@ -377,7 +377,7 @@
     items.forEach((o,i)=>{ const a=i/items.length*Math.PI*2+Math.random()*.4,d=(o.width>30?70:90)+Math.random()*60,tx=x+Math.cos(a)*d,ty=y+Math.sin(a)*d*.8;
       this.tweens.add({targets:o,x:tx,y:ty,duration:460,ease:'Quad.out',onComplete:()=>{ this.tweens.add({targets:o,y:ty-8,duration:300,yoyo:true,repeat:1,ease:'Sine.inOut'}); }});
       this.time.delayedCall(1500+i*Math.min(45,800/items.length),()=>{ if(!o.active)return; this.tweens.killTweensOf(o); this.tweens.add({targets:o,x:{getEnd:()=>this.player?.x??tx},y:{getEnd:()=>this.player?.y??ty},scale:o.scale*.5,duration:380,ease:'Quad.in',onComplete:()=>{ o.destroy(); if(i%3===0)Sfx.xp?.(); }}); }); });
-    if(bl)this.time.delayedCall(1900,()=>this.floatText?.(this.player?.x||x,(this.player?.y||y)-90,(bl.boxes?'🎁 +'+bl.boxes+' boss loot · ':'')+'🍬 +'+bl.sugar+(bl.thread?' · 🧶 +'+bl.thread:''),0xffd166));
+    if(bl)this.time.delayedCall(1900,()=>this.floatText?.(this.player?.x||x,(this.player?.y||y)-90,(bl.boxes?'🎁 +'+bl.boxes+' boss loot · ':'')+(bl.bag?'🎒 Bag 🍬 '+bl.bag:'🍬 +'+bl.sugar)+(bl.thread?' · 🧶 +'+bl.thread:''),0xffd166));
     return true; }
   // v6.54.9: ล้มบอส = การ์ดสุ่ม 3 ใบ (ของหลายชนิด) เลือก 1 แบบ Jackpot Event
   openBossLootCards(done){ if(this._bossLootOpen)return; this._bossLootOpen=true; const _d0=done; done=()=>{this._bossLootOpen=false;_d0&&_d0();};   // v7.8.97 เจ้าของ (แบบ A): รางวัลบอส = วงล้อทอง + ปุ่ม Double or Nothing
@@ -447,7 +447,7 @@
     }
     this._rawStones=0;Save.save();
   }
-  onStageClear(){ this.openRawStones?.();this.clearJewels?.(); try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
+  onStageClear(){ this.delveBagClear?.(); this.openRawStones?.();this.clearJewels?.(); try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
     // v5.32 ⛏️ พลั่วจากการผ่านด่าน: ปกติ 1 / ยาก 2 / นรก 3 (กฎเหล็ก) · ไม่ให้ใน tutorial
     this._clearShovels=0;   /* v8.3.20 เจ้าของ: ไม่แจก Shovels ตอนจบด่านแล้ว */
     this.boss=null; this.mode='clear'; this.bossUI.forEach(o=>o.setVisible(false));
@@ -643,7 +643,7 @@
     this.summaryHeaderDeco(box,H,hx,hy,artSize,animate);   /* v8.1.100 เจ้าของ: หัวหน้าจบด่านดูไม่เสร็จ → แผงหัว + เหรียญฮีโร่ + แสงหมุน */
     if(this.textures.exists(heroKey)){const im=this.add.image(hx,hy+artSize*.06,heroKey,/_victory$/.test(heroKey)?7:CF.cheer).setDisplaySize(artSize*1.08,artSize*1.08);box.push(im);const mk=this.make?.graphics?.({add:false});if(mk&&im.setMask){mk.fillCircle(hx,hy,artSize*.5-3);im.setMask(mk.createGeometryMask());}if(this.realTex?.('sc79_medallion'))box.push(this.add.image(hx,hy,'sc79_medallion').setDisplaySize(artSize*1.12,artSize*1.12));if(animate){const y0=im.y,tw=this.tweens.add({targets:im,y:y0-18,duration:240,yoyo:true,repeat:2,ease:'Quad.out',repeatDelay:120});   /* v8.2.9 ท่าชนะ: กระโดดดีใจ 3 ครั้ง (ฮีโร่ที่ไม่มีชีตท่าชนะ) */(this._summaryTweens||(this._summaryTweens=[])).push(tw);}}
     const tx=H.x+artSize+24,tw=H.x+H.w-tx-12;
-    this.summaryText(box,tx,H.y+H.h*.24,this._quitSummary?'RUN ENDED':'STAGE CLEAR',Math.min(28,Math.max(19,tw*.13)),this._quitSummary?'#dac7e2':'#ffe4aa',tw);
+    this.summaryText(box,tx,H.y+H.h*.24,this._quitSummary?'RUN ENDED':this.recipeMode&&this._diveHome?'HOME SAFE':'STAGE CLEAR',Math.min(28,Math.max(19,tw*.13)),this._quitSummary?'#dac7e2':'#ffe4aa',tw);
     const title=this.summaryText(box,tx,H.y+H.h*.53,st.name,15,'#fff4e1',tw);while(title.height>H.h*.36&&parseInt(title.style.fontSize)>11)title.setFontSize(parseInt(title.style.fontSize)-1);
     this.summaryText(box,tx,H.y+H.h*.83,this._firstMastery&&!this._quitSummary?'FIRST CLEAR':(CHARACTERS[this.character]?.name||this.character),11,'#bcaacb',tw);
     const sr=this._quitSummary?null:this._starRes,S=L.stars;this._summaryStarObjs=[];

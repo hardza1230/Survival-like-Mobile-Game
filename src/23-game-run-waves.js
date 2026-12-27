@@ -229,21 +229,26 @@
   pactHealMul(){ return (this._oath==='restless'?0:1)*(this.ultActive?.()?.tier?.heal??1)*(this.recipeMode&&this._pact?Math.max(0,1-0.5*(this._pact.heal||0)):1); }   // R10: T16=246 (เดิม 310) เพราะมอนอึดขึ้นตาม tier อยู่แล้ว
   startRecipeRun(st){ this._domainRun=!!this._domainRequested; this._domainRequested=false; if(this._domainRun){ if(typeof domainSpendStone==='function'?domainSpendStone():((Save.data.hungerStones|0)>0&&Save.data.hungerStones--+1)){ Save.save(); } else this._domainRun=false; }   /* v8.3.132 Domain รับหินสีได้ */
     this.gateBegin?.();   /* v8.1.92 เจ้าของ: Hunger Stone = ห้องพิเศษ Hunger's Domain */
-    this.clearDelveMods(); this._recipeMission=null; this._feastT=null; this._feastOn=null; this._waitMsgAt=0; const r=this._recipe; this._rushOn=false; const nd=r&&r.node!=null?amapNode(r.node):null; this._amapNode=nd; this._amapInf=nd?amapInfluence(nd.id):{}; { const L=amapInfLayers(this._amapInf); if(L)this.time.delayedCall(2600,()=>this.showBanner('🍽 Flavor Influence '+amapInfText(this._amapInf),AMAP_FLAVORS.filter(f=>this._amapInf[f.id]).map(f=>f.eff).join(' · ')+' · rewards +'+Math.round(15*L)+'%',2600)); } if(nd){ this.clearStageProps&&this.clearStageProps(); if(this.bgTile&&this.textures.exists('train_floor')){ this.bgTile.setTexture('train_floor'); if(this.bgTile.setTileScale)this.bgTile.setTileScale(0.9); this.bgTile.setAlpha(1); this.bgTile.setTint(Phaser.Display.Color.HSLToColor(nd.hue/360,0.45,0.74).color); } if(this.stageTxt)this.stageTxt.setText(nd.emoji+' '+nd.name+' · Depth '+nd.d); } this.setupBiome(nd); this._finalStoryShown=true; this._hunger=0; this._hungerT=0; this._hungerDone=false; this._recipeEventDone=false; this._recipeEventN=0; this.clearRecipeShrine(); this._recipeFillT=0;
+    const r=this._recipe; this._rushOn=false; const nd=r&&r.node!=null?amapNode(r.node):null; this.delveFloorSetup(nd);
     this.delveRunSetup(nd);   /* v8.3.81 Streak · Risk */
-    const pf=(this._pact&&this._pact.frail)||0; if(pf){ const p=this.player; p.maxhp=Math.max(1,Math.round(p.maxhp*(1-0.1*pf))); p.hp=Math.min(p.hp,p.maxhp); }
-    this.stageTxt.setText((nd?'⛏ Depth '+nd.d:'📜 Recipe T'+r.tier)+(this._pactHeat?' · 🔥'+this._pactHeat:'')+' · '+(nd?nd.emoji+' '+nd.name:st.name)); this.gateSetupRun?.();   /* v8.3.132 Hunger Rift: ป้ายด่าน + node สังเคราะห์ (หลังป้าย Delve) */
-    this.time.delayedCall(1200,()=>{ if(!this._busy())return; this.waveIndex=1; this.waveObjective=null; this.mode='wave'; this.startSurvivalWave(1);
-      this.recipeSpawnMods(); this.waveTimer=99999; const room=this.delveRoomSetup(nd);   /* v8.3.237 */
-      if(!room){ const ms=this._domainRun?'hungerDomain':nd&&nd.mission; this._recipeMission=ms?{type:ms,done:false}:null; if(ms){ this.setupWaveObjective(1,{dur:52,forceType:ms}); const d=WAVE_OBJECTIVES[ms]; this.showBanner('🎯 '+d.name+' + 🍽 Hunger','Fill the meter to call the boss · mission = bonus Sugar',2600); } else this.showBanner('🍽 Feed the Hunger Meter','Kill to fill it — the boss appears when it’s full',2400); }
-      this.delveRunStart(nd);   /* v8.3.81 Situation · Gold · Shrine · node พิเศษ */
+    this.delveFrail();
+    this.stageTxt.setText((nd?'⛏ Depth '+nd.d:'📜 Recipe T'+r.tier)+this.delveRoomTag()+(this._pactHeat?' · 🔥'+this._pactHeat:'')+' · '+(nd?nd.emoji+' '+nd.name:st.name)); this.gateSetupRun?.();   /* v8.3.132 Hunger Rift: ป้ายด่าน + node สังเคราะห์ (หลังป้าย Delve) */
+    this.time.delayedCall(1200,()=>{ if(!this._busy())return; const room=this.delveRoomOpen(nd);
       // v6.14 (B9): Starting Relic — เลือก relic 1 ชิ้นตอนเริ่มรัน Endgame
       const run=this._delveRun,relic=(n=0)=>this.time.delayedCall(n?500:900,()=>{ if(room&&(this._delveRun!==run||this.mode!=='wave'))return; if(room&&this.state!=='play'){ if(n<30)relic(n+1); return; } if(this._busy()&&this.state==='play'&&!(this.relics&&this.relics.length)){ if(this.offerRelic()&&!room)this.showBanner('🔮 Starting Relic','Choose one to shape this run',1800); } }); if(room)this.delveRoomIntro(nd,()=>relic()); else relic(); }); }
   /* v8.3.81 เจ้าของ 3 ธ.ค.: Delve สนุกเท่า Story — Streak (เคลียร์ node +1 ขั้น · +15%/ขั้น สูงสุด 5 · ตาย/ออกกลางทาง = 0) · Risk 0–3 · Shrine 1 ใน 3 · Situation · Gold Wave · node พิเศษ 4 แบบ · Guardian ทุก 5 ชั้น */
-  delveRunSetup(nd){ this._delveRun=null; this._delveShrine=null; if(typeof Save!=='undefined')Save._threadMul=1; if(!nd||this._pinnacleRun||!this.recipeMode||typeof Save==='undefined'||!Save.data)return null; const d=Save.data;
+  /* ตั้งพื้น รส และตัวนับของห้อง (ห้องแรก + ห้องถัดไปในการดำเดียวกัน) */
+  delveFloorSetup(nd){ this.clearDelveMods(); this._recipeMission=null; this._feastT=null; this._feastOn=null; this._waitMsgAt=0;
+    this._amapNode=nd; this._amapInf=nd?amapInfluence(nd.id):{}; { const L=amapInfLayers(this._amapInf); if(L)this.time.delayedCall(2600,()=>this.showBanner('🍽 Flavor Influence '+amapInfText(this._amapInf),AMAP_FLAVORS.filter(f=>this._amapInf[f.id]).map(f=>f.eff).join(' · ')+' · rewards +'+Math.round(15*L)+'%',2600)); } if(nd){ this.clearStageProps&&this.clearStageProps(); if(this.bgTile&&this.textures.exists('train_floor')){ this.bgTile.setTexture('train_floor'); if(this.bgTile.setTileScale)this.bgTile.setTileScale(0.9); this.bgTile.setAlpha(1); this.bgTile.setTint(Phaser.Display.Color.HSLToColor(nd.hue/360,0.45,0.74).color); } if(this.stageTxt)this.stageTxt.setText(nd.emoji+' '+nd.name+' · Depth '+nd.d); } this.setupBiome(nd); this._finalStoryShown=true; this._hunger=0; this._hungerT=0; this._hungerDone=false; this._recipeEventDone=false; this._recipeEventN=0; this.clearRecipeShrine(); this._recipeFillT=0; }
+  delveRoomOpen(nd){ this.waveIndex=1; this.waveObjective=null; this.mode='wave'; this.startSurvivalWave(1);
+      this.recipeSpawnMods(); this.waveTimer=99999; const room=this.delveRoomSetup(nd);   /* v8.3.237 */
+      if(!room){ const ms=this._domainRun?'hungerDomain':nd&&nd.mission; this._recipeMission=ms?{type:ms,done:false}:null; if(ms){ this.setupWaveObjective(1,{dur:52,forceType:ms}); const d=WAVE_OBJECTIVES[ms]; this.showBanner('🎯 '+d.name+' + 🍽 Hunger','Fill the meter to call the boss · mission = bonus Sugar',2600); } else this.showBanner('🍽 Feed the Hunger Meter','Kill to fill it — the boss appears when it’s full',2400); }
+      this.delveRunStart(nd);   /* v8.3.81 Situation · Gold · Shrine · node พิเศษ */
+    return room; }
+  delveRunSetup(nd){ this._delveRun=null; this._delveShrine=null; this._diveHome=false; this._bagLost=0; if(typeof Save!=='undefined'){ Save._threadMul=1; if(Save.data?.delveBag)this.delveBagClaim?.(); } if(!nd||this._pinnacleRun||!this.recipeMode||typeof Save==='undefined'||!Save.data)return null; const d=Save.data;
     if(d.delveLive){ if((d.delveStreak|0)>0)this.time?.delayedCall?.(3600,()=>this.showBanner?.('🔥 Delve Streak lost','Your last dive did not finish',1800)); d.delveStreak=0; }
     d.delveLive=1; const R=delveRisk(),k=delveStreak(),b=delveRunBonus(k,R);
-    const run=this._delveRun={depth:(nd&&nd.d)|0,streak:k,...b,spd:R.frenzy?1.25:1,hp:nd.type==='glaze'?DELVE_GLAZE_HP:1,twin:!!R.twin,glass:!!R.glass,risks:DELVE_RISKS.filter(r=>R[r.id])};
+    const run=this._delveRun={depth:(nd&&nd.d)|0,streak:k,...b,spd:R.frenzy?1.25:1,hp:nd.type==='glaze'?DELVE_GLAZE_HP:1,twin:!!R.twin,glass:!!R.glass,risks:DELVE_RISKS.filter(r=>R[r.id])}; if(!this._domainRun&&!this._gateRun)run.dive={n:1};
     const p=this.player; if(run.glass&&p){ p.maxhp=Math.max(1,Math.round(p.maxhp*.75)); p.hp=Math.min(p.hp,p.maxhp); p.dmgMul=(p.dmgMul||1)+.2; p.xpMul=(p.xpMul||1)*(1+b.xp); Save._threadMul=1+b.thread; }
     Save.save?.(); return run; }
   delveRunStart(nd){ const run=this._delveRun; if(!run||!nd)return;
@@ -255,7 +260,7 @@
     if(nd.type==='delirium')this.time.delayedCall(4200,()=>{ if(this._delveRun===run)this.showBanner('🌫️ Deep Delirium','The fog rolls in again · hunt marked Fog Wraiths for bonus loot',2200); });
     this.time.delayedCall(2400,()=>this.delveOfferShrine(run,0)); }
   delveOfferShrine(run,tries){ if(!run||run!==this._delveRun||run.shrineAsked||this.mode!=='wave')return; if(this.state!=='play'||this._forcedOpts){ if(tries<40)this.time.delayedCall(700,()=>this.delveOfferShrine(run,tries+1)); return; }
-    run.shrineAsked=true; this._forcedOpts=DELVE_SHRINE.map(s=>({type:'shrine',key:'shrine_'+s.id,lvl:1,max:1,kind:'Delve Shrine',color:0x7fe3d0,emoji:s.emoji,iconKey:'dv_shrine_'+s.id,title:s.name,desc:s.desc+'\n⛩️ Lasts for this node',short:s.desc,apply:()=>this.delveShrinePick(s.id)}));
+    run.shrineAsked=true; this._forcedOpts=DELVE_SHRINE.map(s=>({type:'shrine',key:'shrine_'+s.id,lvl:1,max:1,kind:'Delve Shrine',color:0x7fe3d0,emoji:s.emoji,iconKey:'dv_shrine_'+s.id,title:s.name,desc:s.desc+'\n⛩️ Lasts for this dive',short:s.desc,apply:()=>this.delveShrinePick(s.id)}));
     this._relicPick=true; this.pendingLvl=(this.pendingLvl||0)+1; this.openLevelUp(); }
   delveShrinePick(id){ this._delveShrine=id; const p=this.player,s=DELVE_SHRINE.find(q=>q.id===id); if(id==='reach'&&p){ p.atkRangeMul=(p.atkRangeMul||1)*1.45; p.baseSpeed=(p.baseSpeed||200)*1.2; } if(s)this.showBanner?.('⛩️ '+s.emoji+' '+s.name,s.desc,1700); }
   delveChainBurst(e){ const now=this.elapsed||0; if(!e||this._dvChainBusy||now-(this._dvChainAt??-9)<0.15)return; this._dvChainAt=now; this._dvChainBusy=true; try{ this.explodeAt?.(e.x,e.y,95,Math.max(1,Math.round((e.maxhp||20)*0.35))); }finally{ this._dvChainBusy=false; } }
@@ -268,20 +273,20 @@
     const room=this.delveRoom(),at=room?DELVE_ROOM.sitAt:nd.type==='goldvault'?DELVE_VAULT_SIT_AT:DELVE_SIT_AT,k=d.sitK|0; if(k>=at.length||this._hunger<this.recipeHungerGoal()*at[k])return; d.sitK=k+1;
     const def=room&&room.sits[k]||this.delveSitPick(d); this._situ=null; if(def&&def.sp){ d.sit=null; this._situ={id:def.sp.id,w:this.waveIndex,t:0,left:0,warned:false,acc:0}; this.showBanner?.(def.sp.emoji+' '+def.name,def.hint,1500); return; }   /* v8.3.240 การ์ดพิเศษ 4 ใบเหมือน Story */
     if(def)d.sit={def,wave:this.waveIndex,state:'pending',delay:1.5,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}; }
-  delveSitPick(d){ if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null; const nd=this._amapNode,vault=nd&&nd.type==='goldvault',seen=d.sitSeen||[],ok=s=>(!vault||s.pattern==='Pinata Parade'||s.pattern==='Golden Caravan');
+  delveSitPick(d){ if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null; const nd=this._amapNode,vault=!d.special&&nd&&nd.type==='goldvault',seen=d.sitSeen||[],ok=s=>(!vault||s.pattern==='Pinata Parade'||s.pattern==='Golden Caravan');
     /* v8.3.240 เจ้าของ: กองและเรทรายใบเดียวกับ Story (แต้มอัปการ์ดมีผล · การ์ดพิเศษ 4 ใบออกในห้องภารกิจ/Feast) · คง Legend/Mythic ×2 ตั้งแต่ชั้น 10 */
     let avail=SIT_POOL.filter(s=>ok(s)&&!seen.includes(s.id)); if(!avail.length)avail=SIT_POOL.filter(ok); if(!avail.length)return null;
     const deep=((d.depth??(nd&&nd.d))||0)>=DELVE_MYTHIC_DEPTH,mul=k=>typeof cardRankMul==='function'?cardRankMul(k):1,w=avail.map(s=>{ const r=s.rarity||'common'; return (CARD_RATE[r]||1)*((r==='mythic'||r==='legend')&&deep?2:1)*(typeof Events!=='undefined'?Events.luckyMul(r):1)*mul('sit:'+s.id); });
     if(d.special&&typeof SITU_SPECIAL!=='undefined')for(const s of SITU_SPECIAL)if(!seen.includes(s.id)){ avail.push({id:s.id,name:s.name,hint:s.hint,rarity:'epic',sp:s}); w.push(situRate(s.id)*100); }
     let roll=Math.random()*w.reduce((a,b)=>a+b,0),i=0; for(;i<avail.length-1;i++){ roll-=w[i]; if(roll<=0)break; } const c=avail[i]; d.sitSeen=[c.id,...seen].slice(0,6); return c; }
-  delveNodeRewards(nd,dr){ const d=Save.data,run=this._delveRun,got=[]; this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
+  delveNodeRewards(nd,dr,mid=false){ const d=Save.data,run=this._delveRun,got=[]; this.streakClearCue?.();   /* v8.3.85 🔥 Daily Streak */
     if(nd.type==='glaze'){ Save.addCurrency('glaze',2); Save.addCurrency('crown',1); got.push('🔷 💎×2 👑×1'); }
     if(nd.type==='gauntlet'){ this.grantGear('rare'); this.grantGear('epic'); got.push('⚔️ Rare + Epic gear'); }
     if(nd.type==='goldvault'){ const n=Math.round((150+nd.d*20)*dr); this.sugarStage+=n; for(const t of ['rare','rare','epic'])this.grantGear(t); got.push('🎰 🍬 +'+n+' · 3 gear'); }
     if(delveGuardianFloor(nd.d)){ Save.addCurrency('crown',1); this.grantGear(nd.d>=10?'legend':'epic'); const gd=d.delveGuard||(d.delveGuard={}),nb=!gd[nd.d]; gd[nd.d]=1; got.push('✦ Guardian 👑×1 · '+(nd.d>=10?'Legend':'Epic')+' gear'+(nb?' · 🏅 Floor '+nd.d+' badge':'')); }
-    if(run&&run.sugar>0){ const add=Math.round((this.sugarStage||0)*run.sugar); if(add>0){ this.sugarStage+=add; got.push('🍬 +'+add+' bonus'); } }
-    if(run){ const k=Math.min(DELVE_STREAK_MAX,(d.delveStreak|0)+1); d.delveStreak=k; d.delveLive=0; got.push('🔥 Streak '+k+'/'+DELVE_STREAK_MAX); } if(typeof Save!=='undefined')Save._threadMul=1;
-    Save.save(); if(got.length)this.time.delayedCall(6600,()=>this.showBanner('⛏ Delve rewards',got.join(' · '),2800)); }
+    if(run&&run.sugar>0&&!mid){ const add=Math.round((this.sugarStage||0)*run.sugar); if(add>0){ this.sugarStage+=add; got.push('🍬 +'+add+' bonus'); } }
+    if(run&&!mid){ const k=Math.min(DELVE_STREAK_MAX,(d.delveStreak|0)+1); d.delveStreak=k; d.delveLive=0; got.push('🔥 Streak '+k+'/'+DELVE_STREAK_MAX); } if(typeof Save!=='undefined'&&!mid)Save._threadMul=1;
+    Save.save(); if(got.length&&!mid)this.time.delayedCall(6600,()=>this.showBanner('⛏ Delve rewards',got.join(' · '),2800)); }
   /* ===== v8.3.237 Delve เฟส 1: ตัวคุมห้อง =====
      ห้อง (DELVE_ROOM.types) เท่านั้น · Trial/Siege/Gauntlet/Delirium/ห้องสมบัติ/บอส/Rift/Pinnacle/Domain ใช้กติกาเดิม
      _hunger ในห้องภารกิจ = ความคืบหน้าห้อง (0–99%) ให้การ์ดสถานการณ์/เหตุการณ์/คำสาปทำงานตามเดิม · ถึง 100% เมื่อภารกิจจบหรือหมดเวลา */
@@ -292,8 +297,9 @@
   /* แถบเปิดห้องเดียวแทนแบนเนอร์ที่ซ้อนกัน + การ์ดสถานการณ์ 2 ใบ */
   delveRoomIntro(nd,done){ const run=this._delveRun,R=run?.room; if(!R){ done(); return; } const seen={sitSeen:this._c1Combat?.sitSeen||[],special:true};
     for(let i=0;i<DELVE_ROOM.sitAt.length;i++){ const q=this.delveSitPick(seen); if(q)R.sits.push(q); } if(this._c1Combat)this._c1Combat.sitSeen=seen.sitSeen;
-    this.delveSitShow(R.sits,()=>{ if(this._delveRun!==run)return; const d=R.type&&WAVE_OBJECTIVES[R.type],k=nd.flavor?.id,bits=[DELVE_TRICK.hint[k]].filter(Boolean); if(run.streak)bits.push('🔥 '+run.streak+'/'+DELVE_STREAK_MAX); if(run.risks.length)bits.push(run.risks.map(r=>r.emoji).join(''));
-      this.showBanner(d?d.emoji+' '+d.name:'🍖 Feast room',bits.join(' · '),2600); done(); }); }
+    this.delveSitShow(R.sits,()=>{ if(this._delveRun!==run)return; this.delveRoomBanner(nd,R); done(); }); }
+  delveRoomBanner(nd,R){ const run=this._delveRun; { const d=R.type&&WAVE_OBJECTIVES[R.type],k=nd.flavor?.id,bits=[DELVE_TRICK.hint[k]].filter(Boolean); if(run.streak)bits.push('🔥 '+run.streak+'/'+DELVE_STREAK_MAX); if(run.risks.length)bits.push(run.risks.map(r=>r.emoji).join(''));
+      this.showBanner(d?d.emoji+' '+d.name:'🍖 Feast room',bits.join(' · '),2600); } }
   delveSitShow(defs,done){ if(!defs.length||!this.add?.container||!this.camUI||!this.W){ done(); return; } defs=defs.map(s=>({...s,art:s.art||(typeof sitCardArt==='function'?sitCardArt(s.id):null)})); const deal={labels:Object.assign({},defs)},run=this._delveRun;
     const go=()=>{ if(this._delveRun!==run||this.state==='menu'||this.state==='over')return; if(this.state!=='play'){ this.time.delayedCall(300,go); return; }
       const W=this.W,H=this.H,cw=Math.min(116,(W-52)/2),ch=Math.round(cw*1.35),cy=Math.round(H*.42),L=this.camUI(this.add.container(0,0).setDepth(119)); L.setScrollFactor?.(1); this._dealL=L; this.physics.pause(); this.state='cinematic';
@@ -326,22 +332,60 @@
     return !!R.type; }
   /* มินิบอสเดินเข้ามากลางภารกิจ · โหมดยังเป็น wave ภารกิจและฝูงไม่หยุด · เลือด = 25% ของบอสชั้นนั้น */
   delveRoomMini(R){ this.spawnMiniBoss(); this.mode='wave'; const b=this.boss; if(!b||!b.active||!b.isMini)return; const L=STAGES.length-1,ref=STAGES[L].bossHp*(2.0+L*0.13)*1.75/0.9*realStageBossMul(L,false),hp=ref*DELVE_BOSS_FLOOR*delveMul(this._amapNode?.d||1).hp*DELVE_ROOM.miniHp;
-    if(hp>b.maxhp){ if(b._rageBaseHp)b._rageBaseHp*=hp/b.maxhp; b.maxhp=b.hp=hp; } this.updateWaveText?.(); }
-  delveRoomMiniDown(){ const R=this.delveRoom(); if(!R||!R.mini||this.mode!=='wave')return false; this.boss=null; this.bossUI?.forEach?.(o=>o.setVisible(false)); Sfx.bgmIntense?.(false); Sfx.playStageBgm?.(this.stageIndex+1); return true; }
+    const to=Math.max(b.maxhp,hp)*this.delveDiveMul('hp'); if(to>b.maxhp){ if(b._rageBaseHp)b._rageBaseHp*=to/b.maxhp; b.maxhp=b.hp=to; } b.dmg=Math.round((b.dmg||0)*this.delveDiveMul('dmg')); this.updateWaveText?.(); }
+  delveRoomMiniDown(){ if(!(this.delveRoom()?.mini||this.delveDive()?.mini)||this.mode!=='wave')return false; this.boss=null; this.bossUI?.forEach?.(o=>o.setVisible(false)); Sfx.bgmIntense?.(false); Sfx.playStageBgm?.(this.stageIndex+1); return true; }
   /* ถ้ามินิบอสยังอยู่ รอล้มก่อน (ไม่ให้มีสองหลอดเลือด) · v8.3.240 เจ้าของ: ห้องยาวอย่างน้อย 75 วิ (นับจากเริ่มห้อง) และมินิบอสมาก่อนบอสเสมอ */
-  delveRoomWait(){ const R=this.delveRoom(); return R&&!R.late?Math.max(0,DELVE_ROOM.min-(this._hungerT||0)):0; }
-  delveRoomBossHold(){ const R=this.delveRoom(); if(!R)return false; const mini=!!(this.boss&&this.boss.active&&this.boss.isMini),left=this.delveRoomWait();
+  delveRoomWait(){ const R=this.delveRoom()||(this._delveRun?.gauntlet?null:this.delveDive()); return R&&!R.late?Math.max(0,DELVE_ROOM.min-(this._hungerT||0)):0; }
+  delveRoomBossHold(){ const R=this.delveRoom(),D=R?null:this.delveDive(); if(D&&!D.mini&&this.delveRoomWait()>0){ if(D.said!==D.n){ D.said=D.n; this.showBanner('🍽 Hunger Meter full!','Level up — the next fight starts in '+Math.ceil(this.delveRoomWait())+'s',2000); } return true; } if(!R)return false; const mini=!!(this.boss&&this.boss.active&&this.boss.isMini),left=this.delveRoomWait();
     if(!R.mini&&!mini&&this.state==='play'&&this._hungerT>=DELVE_ROOM.miniMin){ R.mini=true; this.delveRoomMini(R); if(this.boss&&this.boss.active)return true; }
-    if(left>0){ if(!R.waitSaid){ R.waitSaid=true; if(left>3)this.showBanner(R.type?'✅ Mission complete':'🍽 Hunger Meter full!','Level up — the boss comes in '+Math.ceil(left)+'s',2000); } return true; }
-    if(!mini)return false; if(!R.said){ R.said=true; this.showBanner('💢 Finish the miniboss','The boss comes right after',1500); } return true; }
+    if(left>0){ if(!R.waitSaid){ R.waitSaid=true; if(left>3)this.showBanner(R.type?'✅ Mission complete':'🍽 Hunger Meter full!','Level up — '+(this.delveDiveLast?.()??true?'the boss comes':'the doors open')+' in '+Math.ceil(left)+'s',2000); } return true; }
+    if(!mini)return false; if(!R.said){ R.said=true; this.showBanner('💢 Finish the miniboss',''+(this.delveDiveLast?.()??true?'The boss comes right after':'Then the doors open'),1500); } return true; }
   delveRoomMissionDone(o,outcome){ const R=this.delveRoom(); if(!R||!R.type||R.done)return false; o.done=true;
     if(R.round<R.rounds){ this.clearWaveObjective(false,outcome); R.round++; R.on=false; R.next=DELVE_ROOM.gap[R.type]||2; this.showBanner('✅ Part '+(R.round-1)+'/'+R.rounds+' done','The next one opens in a moment',1500); return true; }
     const bn=Math.round((20+((this._amapNode&&this._amapNode.d)||1)*4)*this.diffMul().reward*(this._goldWave?2:1)*(o._fogMul||1)); this.sugarStage+=bn; this.sugarRun+=bn; o._teleSugar=(o._teleSugar||0)+bn; this.missionLootBurst?.(o,bn); this.clearWaveObjective(false,outcome);
     if(this._recipeMission)this._recipeMission.done=true; R.done=true; this.runSugarTxt?.setText?.('🍬 '+this.sugarRun); this.screenFlash?.(0xffe08a,.25,240); this.screenShake?.(220,.008); if(!['capture','hunt','purge'].includes(o.type))Sfx.clear?.(); return true; }
   /* ของระเบิดตอนล้มบอส Delve: ตารางเดียวกับ Story ง่าย/กลาง/ยาก ตามชั้น 1–9 / 10–19 / 20+ · หมดเวลา = ครึ่งเดียว */
-  delveBossLoot(){ const nd=this._amapNode,run=this._delveRun; if(!nd||!run||this._pinnacleRun||this._gateRun||this._domainRun)return null; const d=nd.d||1,T=BOSS_BOMB[d<10?1:d<20?2:3],late=!!run.room?.late,half=n=>late?Math.floor(n/2+Math.random()*.999):n,n=half(T.gear),si=this.stageIndex||0,ch=Math.min(2,Math.floor(si/5));
-    if(!this._runBoxes)this._runBoxes=[]; const epic=Math.min(.6,.12+d*.02); for(let k=0;k<n;k++)this._runBoxes.push(Math.random()<epic?'epic':'rare'); const sugar=Math.max(1,Math.round([8+si*2,15+si*4,25+si*6][ch]*(this.diffMul?.().reward||1)*(late?.5:1))); this.sugarStage+=sugar; this.sugarRun+=sugar;
-    return this._bossLoot={boxes:n,sugar,piles:late?Math.round(T.piles/2):T.piles,thread:0}; }
+  delveBossLoot(){ const nd=this._amapNode,run=this._delveRun; if(!nd||!run||this._pinnacleRun||this._gateRun||this._domainRun)return null; const d=nd.d||1,T=BOSS_BOMB[d<10?1:d<20?2:3],late=!!run.room?.late,X=run.dive&&run.dive.n>=DELVE_DIVE.rooms?DELVE_DIVE.boss:1,half=n=>late?Math.floor(n/2+Math.random()*.999):n,n=half(T.gear)*X,si=this.stageIndex||0,ch=Math.min(2,Math.floor(si/5));
+    if(!this._runBoxes)this._runBoxes=[]; const epic=Math.min(.6,.12+d*.02); for(let k=0;k<n;k++)this._runBoxes.push(Math.random()<epic?'epic':'rare'); const sugar=Math.max(1,Math.round([8+si*2,15+si*4,25+si*6][ch]*(this.diffMul?.().reward||1)*(late?.5:1)*X)); this.sugarStage+=sugar; this.sugarRun+=sugar;
+    return this._bossLoot={boxes:n,sugar,piles:Math.min(30,(late?Math.round(T.piles/2):T.piles)*X),thread:0,bag:run.dive&&run.dive.n>1?this.sugarStage:0}; }
+  /* ===== v8.3.240 Delve เฟส 2A: ดำ 3 ห้อง =====
+     run.dive={n:ห้องที่, mini, doors} · ถุงรางวัล = Sugar ของรอบ (sugarStage) + กล่อง (_runBoxes) · ตาย = เสียครึ่ง Sugar ในถุง · แอปปิด = กลับบ้าน (Save.data.delveBag) */
+  delveDive(){ return this.recipeMode&&this._delveRun?.dive||null; }
+  delveDiveLast(){ const D=this.delveDive(),nd=this._amapNode; return !D||!nd||D.n>=DELVE_DIVE.rooms||delveOwnBoss(nd)||!delveDoors(nd.id).length; }
+  delveDiveMul(k){ const D=this.delveDive(); return D?DELVE_DIVE[k][Math.min(DELVE_DIVE.rooms,D.n)-1]:1; }
+  delveRoomTag(){ const D=this.delveDive(); return D&&!(D.n===1&&this.delveDiveLast())?' · 🚪 '+D.n+'/'+DELVE_DIVE.rooms:''; }
+  delveFrail(){ const p=this.player,run=this._delveRun,f=1-0.1*((this._pact&&this._pact.frail)||0),was=run?.frail||1; if(!p||f===was)return; p.maxhp=Math.max(1,Math.round(p.maxhp/was*f)); p.hp=Math.min(p.hp,p.maxhp); if(run)run.frail=f; }
+  /* ห้อง 1–2 จบแล้ว: แทนบอสด้วยประตู · ห้องพิเศษ (ไม่มีตัวคุมห้อง) เรียกมินิบอสตรงนี้ */
+  delveDoorsDue(){ if(this.delveDiveLast())return false; const D=this.delveDive(),mini=()=>!!(this.boss&&this.boss.active);
+    if(!this.delveRoom()&&!D.mini){ if(this.state!=='play')return true; D.mini=true; this.delveRoomMini(D); } if(mini())return true; this.delveRoomClear(); return true; }
+  delveRoomClear(){ const D=this.delveDive(); this._hungerDone=true; this._recipeFillT=this._hungerT; if(this._recipeMission||this.waveObjective){ this._recipeMission=null; this.clearWaveObjective?.(true); }
+    const C=this._c1Combat; this.clearChapterCombatWave?.(); C?.sitMarkG?.destroy?.(); C?.sitPill?.destroy?.(); this._c1Combat=null; this._situ=null; if(this._feastOn){ this._feastOn._feast=false; this._feastOn=null; }
+    this.mode='doors'; this.clearFoes(); this.clearEnemies(); this.clearDelveMods(); this.updateWaveText?.(); this.timeTxt?.setText?.('🚪 The doors open'); Sfx.clear?.(); this.screenFlash?.(0xffe08a,.3,300);
+    this.showBanner('✅ Room '+D.n+'/'+DELVE_DIVE.rooms+' cleared','The next doors are opening',1500); this.claimPactMilestones(); this.delveNodeClear(this._recipe,true); this.delveBagSave(); this.scheduleStageEvent(1500,'doors',()=>this.delveDoorsShow()); }
+  delveDoorList(){ const D=this.delveDive(); return D.doors||(D.doors=delveDoors(this._amapNode.id).map(id=>{ const nd=amapNode(id),sits=[]; if(delveRoomKind(nd)){ const seen={sitSeen:[],special:true,depth:nd.d}; for(let i=0;i<DELVE_ROOM.sitAt.length;i++){ const q=this.delveSitPick(seen); if(q)sits.push(q); } } return {nd,sits}; })); }
+  delveDoorCard({nd,sits}){ const md=nd.mission&&WAVE_OBJECTIVES[nd.mission],ty=AMAP_TYPES[nd.type],own=delveOwnBoss(nd),last=own||!delveDoors(nd.id).length||this.delveDive().n+1>=DELVE_DIVE.rooms,mods=(nd.mods||[]).map(recipeModDef).filter(Boolean);
+    const t2=[own?(nd.type==='boss'?'👑 Boss Floor':'✦ Pinnacle Guardian')+' · last room':last?'👹 Big boss · last room':'',mods.length?'⚠️ '+mods.map(m=>m.name).join(', '):''].filter(Boolean).join(' · ');
+    return {em:md?md.emoji:nd.type==='normal'?'🍖':ty.emoji||'🍖',name:md?md.name:nd.type==='normal'?'Feast':ty.name,txt:nd.flavor.emoji+' '+nd.flavor.name+' · Depth '+nd.d+(nd.type!=='normal'&&md?' · '+ty.name:'')+(t2?'\n'+t2:''),col:nd.flavor.color,
+      thumbs:sits.map(s=>({art:typeof sitCardArt==='function'?sitCardArt(s.id):null,em:s.sp?.emoji||(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[s.pattern])||'⚔️',name:s.name}))}; }
+  delveBagText(){ const n=(this._runBoxes||[]).length; return '🍬 '+Math.max(0,Math.round(this.sugarStage||0))+(n?' · 🎁 '+n:''); }
+  delveDoorsShow(){ const D=this.delveDive(),run=this._delveRun; if(!D||this.mode!=='doors')return; const L=this.delveDoorList(),deal={labels:{}},n=D.n; L.forEach((q,i)=>q.sits.forEach((s,k)=>{ deal.labels[i+'_'+k]={art:typeof sitCardArt==='function'?sitCardArt(s.id):null}; }));
+    const home={em:'🏠',name:'Go home',txt:'Keep the bag: '+this.delveBagText()+'\nNo boss, no boss loot',col:0xffe08a};
+    const show=()=>{ if(this._delveRun!==run||D.n!==n||this.mode!=='doors')return; const ok=this.msnChoice({title:'🚪 Choose a door',ch:100,guard:700,lines:[{t:'🎒 Bag '+this.delveBagText()+' · go on for +'+Math.round(DELVE_DIVE.bag*100)+'% Sugar'},{t:'❤️ Heal '+Math.round(DELVE_DIVE.heal*100)+'% · foes HP ×'+DELVE_DIVE.hp[n]+' · damage ×'+DELVE_DIVE.dmg[n]+' · fall = lose half the Sugar',sz:12,c:'#ffd0c0'}],cards:[...L.map(q=>this.delveDoorCard(q)),home],
+        onPick:i=>{ this.sitCardFree?.(deal); if(i<L.length)this.delveNextRoom(L[i]); else this.delveGoHome(); }}); if(!ok)this.scheduleStageEvent(300,'doors',show); };
+    if(!this.sitCardPrep?.(deal,show))show(); }
+  delveNextRoom({nd,sits}){ const D=this.delveDive(),run=this._delveRun,p=this.player,old=this._recipe||{}; if(!D||!nd||this.mode!=='doors')return; D.n++; D.mini=false; D.doors=null;
+    const add=Math.round((this.sugarStage||0)*DELVE_DIVE.bag); this.sugarStage+=add; this.sugarRun+=add; this.runSugarTxt?.setText?.('🍬 '+this.sugarRun);
+    const mods=(nd.mods||[]).slice(); this._recipe={...old,node:nd.id,theme:nd.eng,tier:nd.tier,rarity:mods.length>=3?'rare':mods.length?'magic':'normal',mods}; this._riftTier=nd.tier; this._riftMods=mods.slice(); this._pact=recipePact(mods);
+    Object.assign(run,{depth:nd.d,hp:nd.type==='glaze'?DELVE_GLAZE_HP:1,gauntlet:null,phase:0,room:null}); if(this._rushOn){ this._rushEnd=0; this.tickSugarRush(); }
+    this.screenFlash?.(0x1a1020,.8,420); this.delveFloorSetup(nd); this.delveFrail(); this.stageTxt?.setText?.('⛏ Depth '+nd.d+this.delveRoomTag()+' · '+nd.emoji+' '+nd.name);
+    const heal=Math.min(p.maxhp-p.hp,p.maxhp*DELVE_DIVE.heal); if(heal>0){ p.hp+=heal; this.popHeal?.(p.x,p.y,Math.round(heal)); this.drawBars?.(); } if(add>0)this.floatText?.(p.x,p.y-80,'🎒 +'+add+' Sugar','#ffd166');
+    if(nd.mission)this.missionTexNeed?.([nd.mission]); const R=this.delveRoomOpen(nd); if(R){ R.sits=sits; this.delveRoomBanner(nd,R); } this.delveBagSave(); }
+  delveGoHome(){ const run=this._delveRun,d=Save.data; if(!run||this.mode!=='doors')return; this.mode='reward'; this._diveHome=true; if(run.sugar>0)this.sugarStage+=Math.round((this.sugarStage||0)*run.sugar); d.delveLive=0; Save._threadMul=1; this._stageReward=null; this.onStageClear(); }
+  /* ถุงในเซฟ: เขียนตอนผ่านห้องและตอนแอปถูกพับ · รอบจบแบบใดก็ตาม = ลบ · เปิดเกมใหม่แล้วยังเจอ = แอปถูกปิดกลางทาง → แจกคืนเต็ม Streak ไม่หาย */
+  delveBagSave(){ if(!this.delveDive()||this._sugarDeposited||['clear','reward'].includes(this.mode)||['menu','dead','summary'].includes(this.state)||typeof Save==='undefined'||!Save.data)return false; Save.data.delveBag={s:Math.max(0,Math.round(this.sugarStage||0)),b:(this._runBoxes||[]).slice(0,40)}; Save.save?.(); return true; }
+  delveBagClear(){ if(typeof Save!=='undefined'&&Save.data?.delveBag){ delete Save.data.delveBag; Save.save?.(); } }
+  delveBagClaim(){ const d=typeof Save!=='undefined'&&Save.data,B=d&&d.delveBag; if(!B)return null; delete d.delveBag; d.delveLive=0; const s=Number.isFinite(+B.s)?Math.max(0,Math.floor(+B.s)):0,b=Array.isArray(B.b)?B.b.filter(t=>['common','rare','epic','legend'].includes(t)).slice(0,40):[]; if(s)Save.addSugar(s); let n=0; for(const t of b)if(this.grantGear(t))n++; Save.save?.(); return {sugar:s,gear:n}; }
+  delveBagDeath(n){ this._bagLost=0; if(!this.delveDive())return n; const keep=Math.ceil(n/2); this._bagLost=n-keep; return keep; }
   /* ===== มอนมีลูกเล่นตามรสของชั้น (~30% ของฝูงธรรมดา) ===== */
   delveTrickOn(){ return this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun?this._amapNode?.flavor?.id||null:null; }
   delveTrick(e,type){ const k=this.delveTrickOn(); if(!k||!e||e.isElite||e.isBoss||e.isMini||this._hordeSpawn||this._dvSplitting||!DELVE_TRICK.types.includes(type)||e._gold)return null; e._bloat=false; if(!(Math.random()<DELVE_TRICK.rate))return null;
@@ -365,11 +409,11 @@
   delveTrickKill(e){ const k=e._dvT; e._dvT=null; e._dvJ=null; if(k!=='sweet'||e._dvKid)return; const x=e.x,y=e.y,hp=(e.maxhp||20)*DELVE_TRICK.splitHp; this.time?.delayedCall?.(0,()=>{ if(this.state!=='play'||this.mode==='reward')return; this._dvSplitting=true;
       try{ for(let i=0;i<2;i++){ if(this.enemies.countActive(true)>=this.maxLive)break; const m=this.spawnEnemy('basic',i*Math.PI,60); if(!m)continue; m.setPosition(x+(i?22:-22),y); m.hp=m.maxhp=hp; m._xpMul=DELVE_TRICK.splitXp; m._dvKid=true; m._splitKid=true; m.tintColor=DELVE_TRICK.tint.sweet; m.setTint?.(m.tintColor); m.baseScale=(m.baseScale||m.scaleX||1)*.7; m.setScale?.(m.baseScale); m.spd=(m.spd||60)*1.25; } }finally{ this._dvSplitting=false; } }); }
   delveTrickClear(){ this._dvG?.destroy?.(); this._dvG=null; this._dvU?.destroy?.(); this._dvU=null; for(const f of this._dvPools||[])f.img?.destroy?.(); this._dvPools=null; }
-  delveRunFail(){ const d=typeof Save!=='undefined'&&Save.data; if(!d||!d.delveLive)return; d.delveLive=0; if(this.state!=='menu'&&typeof Events!=='undefined'&&(d.delveStreak|0)>0&&Events.delveSave()){ Save.save?.(); this.showBanner?.('🔥 Deep Delve Week','Your streak is safe — once per day',2000); return; } d.delveStreak=0; Save.save?.(); }
+  delveRunFail(){ this.delveBagClear(); const d=typeof Save!=='undefined'&&Save.data; if(!d||!d.delveLive)return; d.delveLive=0; if(this.state!=='menu'&&typeof Events!=='undefined'&&(d.delveStreak|0)>0&&Events.delveSave()){ Save.save?.(); this.showBanner?.('🔥 Deep Delve Week','Your streak is safe — once per day',2000); return; } d.delveStreak=0; Save.save?.(); }
   tickSugarRush(){ if(this._rushOn&&(this.elapsed||0)>=this._rushEnd){ this._rushOn=false; this.player.cdMul/=0.6; this.player.dmgMul-=0.25; } }
   tickRecipeHunger(dt){ this._hungerT+=dt; const goal=this.recipeHungerGoal(),t=Math.floor(this._hungerT);
     this.drawWavePips();
-    const _R=this.delveRoom(),_w=_R?this.delveRoomWait():0; if(_R&&(_R.type||_w>0&&this._hunger>=goal))this.timeTxt.setText(_R.done||!_R.type?(_w>0?'💪 Boss in '+Math.ceil(_w)+'s':'💢 '+(this.boss?.active?'Finish the miniboss':'Boss incoming')):!_R.on?(_R.round>1?'Part '+_R.round+'/'+_R.rounds:WAVE_OBJECTIVES[_R.type].name)+' in '+Math.max(1,Math.ceil(_R.next))+'s':(_R.rounds>1?'Part '+_R.round+'/'+_R.rounds+' · ':'')+'⏳ '+Math.max(0,Math.ceil(_R.limit-_R.t))+'s'); else this.timeTxt.setText('🍽 Hunger '+Math.min(goal,Math.floor(this._hunger))+'/'+goal+(this._recipeMission?(this._recipeMission.done?' · 🎯✓':' · 🎯'):'')+' · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'));
+    const _R=this.delveRoom(),_w=_R?this.delveRoomWait():0; if(_R&&(_R.type||_w>0&&this._hunger>=goal))this.timeTxt.setText(_R.done||!_R.type?(_w>0?(this.delveDiveLast()?'💪 Boss in ':'🚪 Doors in ')+Math.ceil(_w)+'s':'💢 '+(this.boss?.active?'Finish the miniboss':'Boss incoming')):!_R.on?(_R.round>1?'Part '+_R.round+'/'+_R.rounds:WAVE_OBJECTIVES[_R.type].name)+' in '+Math.max(1,Math.ceil(_R.next))+'s':(_R.rounds>1?'Part '+_R.round+'/'+_R.rounds+' · ':'')+'⏳ '+Math.max(0,Math.ceil(_R.limit-_R.t))+'s'); else this.timeTxt.setText('🍽 Hunger '+Math.min(goal,Math.floor(this._hunger))+'/'+goal+(this._recipeMission?(this._recipeMission.done?' · 🎯✓':' · 🎯'):'')+' · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'));
     this.tickRecipeShrine(dt); this.tickBiome(dt);
     if(this._hungerDone)return;
     this.delveGauntletTick(dt); this.delveDeliriumTick(dt); this.gateTick?.(dt,this._hunger/goal);
@@ -378,7 +422,7 @@
     const evAt=atlasLv('eventful')>=1?[0.3]:[0.4]; if(atlasLv('eventful')>=2)evAt.push(0.7); const en=this._recipeEventN|0; if(en<evAt.length&&this._hunger>=goal*evAt[en]){ this._recipeEventN=en+1; this.triggerRecipeEvent(); }
     const missionOk=true;   /* v6.80 E1: boss needs Hunger only — mission is optional bonus Sugar */ if(this._hunger>=goal&&!missionOk){ this._hunger=goal; if(!this._waitMsgAt||this._hungerT-this._waitMsgAt>10){ this._waitMsgAt=this._hungerT; this.showBanner('🍽 Meter full','Finish the 🎯 mission to call the boss',1600); } }
     const full=this._hunger>=goal&&missionOk, late=false;   // v6.2.3: บอสมาเมื่อหลอดเต็มเท่านั้น
-    if((full||late)&&!this.delveRoomBossHold()){ if(this._recipeMission&&!this._recipeMission.done){ this._recipeMission=null; this.clearWaveObjective?.(); }   // v6.80 E1: unfinished mission ends with the meter
+    if((full||late)&&!this.delveRoomBossHold()&&!this.delveDoorsDue()){ if(this._recipeMission&&!this._recipeMission.done){ this._recipeMission=null; this.clearWaveObjective?.(); }   // v6.80 E1: unfinished mission ends with the meter
       this._hungerDone=true; this._recipeFillT=this._hungerT; if(this._c1Combat?.delve)this.clearChapterCombatWave?.(); this._recipeFast=full&&!_R?.late&&this._hungerT<=(_R?DELVE_ROOM.par+atlasLv('speedster')*10:recipePar());
       if(!_R?.late)this.showBanner(full?(this._recipeFast?'⚡ Fast clear!':_R&&_R.type?'✅ Mission complete':'🍽 Hunger Meter full!'):'⏳ The boss grows impatient','The boss is coming',1800);
       this.mode='bossWarning'; this.updateWaveText(); Sfx.bossWarn(); this.scheduleStageEvent(1600,'bossWarning',()=>this.spawnFinalBoss()); } }
@@ -471,23 +515,26 @@
       else { const u=GEAR_ALL.filter(g=>g.unique); const it=Phaser.Utils.Array.GetRandom(u); if(it)Save.receiveGearInstance(it.id,{isNew:true,itemLevel:85,chapter:5}); } } });
     if(ch==='cocoa'&&pb<TITAN_RAGE4_HEAT&&heat>=TITAN_RAGE4_HEAT)got.push('🗿 Titan Rage IV unlocked');
     Save.save(); if(got.length)this.time.delayedCall(5000,()=>this.showBanner('⛏ Depth milestone · '+(heat*5),got.join(' · '),2600)); }
-  finishRecipeBoss(){ const r=this._recipe; if(!r)return; this.clearRecipeShrine(); this.claimPactMilestones(); this.gatePayout?.();
-    if(this._sugarRewardMap){ this._sugarRewardMap=false; this.sugarStage=Math.round((this.sugarStage||0)*1.5); } if((this._pactHeat||0)>(Save.data.pactBest||0)){ Save.data.pactBest=this._pactHeat; Save.save(); this.time.delayedCall(2600,()=>this.showBanner('🔥 New Pact record: Heat '+this._pactHeat,'',2000)); }
-    const at=atlasData(); at[r.theme]=Math.max(at[r.theme]||0,r.tier);
+  /* ชั้นที่ผ่าน + รางวัลของชั้น · mid = ห้อง 1–2 ของการดำ (ไม่ขึ้นแบนเนอร์ค้างไปห้องถัดไป) */
+  delveNodeClear(r,mid=false){ const later=(ms,f)=>mid?null:this.time.delayedCall(ms,f);
     if(r.node!=null&&amapNode(r.node)){ const dv=delveSave(),am=dv.clears,nd=amapNode(r.node),first=!am[r.node]; am[r.node]=(am[r.node]|0)+1; const newBest=nd.d>(dv.best||0); if(newBest)dv.best=nd.d;
       { const fi=this._amapInf||{},dr=this.diffMul().reward,got=[];
         if(fi.spicy){ this.grantCurrencyReward(fi.spicy,this.currencyTierFor(),'🌶️ Spicy influence'); }
         if(fi.frosty){ const n=Math.round(6*fi.frosty*dr); Save.addThreads(n); got.push('❄️ +'+n+' Thread'); }
         if(fi.sweet){ const n=Math.round((40+r.tier*15)*fi.sweet*dr); this.sugarStage+=n; got.push('🍯 +'+n+' Sugar'); }
         if(fi.sour){ let n=0; for(let i=0;i<fi.sour;i++)if(Math.random()<0.5&&this.grantGear(Math.random()<0.25?'epic':'rare'))n++; if(n)got.push('🍋 +'+n+' gear'); }
-        if(got.length)this.time.delayedCall(3800,()=>this.showBanner('🍽 Flavor rewards',got.join(' · '),2200)); }
-      if(first)this.time.delayedCall(5200,()=>this.showBanner('⛏ '+nd.name+' · Depth '+nd.d,(amapNodePts(nd)?'+'+amapNodePts(nd)+' Delve point'+(amapNodePts(nd)>1?'s':'')+' · ':'')+'new paths revealed'+(newBest?' · new record!':''),2600));
+        if(got.length)later(3800,()=>this.showBanner('🍽 Flavor rewards',got.join(' · '),2200)); }
+      if(first)later(5200,()=>this.showBanner('⛏ '+nd.name+' · Depth '+nd.d,(amapNodePts(nd)?'+'+amapNodePts(nd)+' Delve point'+(amapNodePts(nd)>1?'s':'')+' · ':'')+'new paths revealed'+(newBest?' · new record!':''),2600));
       const dr=this.diffMul().reward;
-      if(nd.type==='vault'){ const vb=Math.round((80+nd.d*12)*dr); this.sugarStage+=vb; this.grantGear('rare'); this.time.delayedCall(1200,()=>this.showBanner('💎 Treasure Pocket','🍬 +'+vb+' Sugar · bonus gear',1800)); }
-      if(nd.type==='elite'){ this.grantGear('epic'); this.time.delayedCall(1200,()=>this.showBanner('💀 Elite Den','Epic gear secured',1800)); }
-      if(nd.type==='city'&&first){ const cb=Math.round((300+nd.d*25)*dr); this.sugarStage+=cb; Save.data.riftKeys=(Save.data.riftKeys||0)+1; this.grantCurrencyReward(3,this.currencyTierFor(),'🏰 Candy City'); this.time.delayedCall(1200,()=>this.showBanner('🏰 Candy City','🍬 +'+cb+' Sugar · 🗝 +1 Pinnacle key',2200)); }
-      this.delveNodeRewards(nd,dr);   /* v8.3.81 */
-      if(nd.type==='boss'&&first){ this.grantCurrencyReward(4,this.currencyTierFor(),'👑 Floor '+nd.d); this.time.delayedCall(1200,()=>this.showBanner('👑 Floor '+nd.d+' conquered','Checkpoint saved'+(nd.d===30?' · ✦ The Hunger Beneath is open':''),2400)); } }
+      if(nd.type==='vault'){ const vb=Math.round((80+nd.d*12)*dr); this.sugarStage+=vb; this.grantGear('rare'); later(1200,()=>this.showBanner('💎 Treasure Pocket','🍬 +'+vb+' Sugar · bonus gear',1800)); }
+      if(nd.type==='elite'){ this.grantGear('epic'); later(1200,()=>this.showBanner('💀 Elite Den','Epic gear secured',1800)); }
+      if(nd.type==='city'&&first){ const cb=Math.round((300+nd.d*25)*dr); this.sugarStage+=cb; Save.data.riftKeys=(Save.data.riftKeys||0)+1; this.grantCurrencyReward(3,this.currencyTierFor(),'🏰 Candy City'); later(1200,()=>this.showBanner('🏰 Candy City','🍬 +'+cb+' Sugar · 🗝 +1 Pinnacle key',2200)); }
+      this.delveNodeRewards(nd,dr,mid);   /* v8.3.81 */
+      if(nd.type==='boss'&&first){ this.grantCurrencyReward(4,this.currencyTierFor(),'👑 Floor '+nd.d); later(1200,()=>this.showBanner('👑 Floor '+nd.d+' conquered','Checkpoint saved'+(nd.d===30?' · ✦ The Hunger Beneath is open':''),2400)); } } }
+  finishRecipeBoss(){ const r=this._recipe; if(!r)return; this.clearRecipeShrine(); this.claimPactMilestones(); this.gatePayout?.();
+    if(this._sugarRewardMap){ this._sugarRewardMap=false; this.sugarStage=Math.round((this.sugarStage||0)*1.5); } if((this._pactHeat||0)>(Save.data.pactBest||0)){ Save.data.pactBest=this._pactHeat; Save.save(); this.time.delayedCall(2600,()=>this.showBanner('🔥 New Pact record: Heat '+this._pactHeat,'',2000)); }
+    const at=atlasData(); at[r.theme]=Math.max(at[r.theme]||0,r.tier);
+    this.delveNodeClear(r);
     if(!Save.data.recipeBest)Save.data.recipeBest={}; const k=r.theme,prev=Save.data.recipeBest[k],fill=Math.round(this._recipeFillT);
     let best=false; if(this._hungerDone&&this._recipeFillT<RECIPE_TIME_CAP&&(!prev||fill<prev)){Save.data.recipeBest[k]=fill;best=true;}
     let bonus=0; if(this._recipeFast){ bonus=Math.round((60+r.tier*25)*this.diffMul().reward); this.sugarStage+=bonus; }
