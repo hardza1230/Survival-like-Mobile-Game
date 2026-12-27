@@ -10,3 +10,5 @@ S.start({...g,recipeMode:true,_amapNode:{d:12}});S.end(g,'win');assert.equal(S.l
 for(let i=0;i<320;i++){S.start(g);S.end(g,'quit');}assert.equal(S.load().length,300);S.clear();assert.equal(S.load().length,0);
 store.mochi_stats='{bad';assert.deepEqual(S.load(),[]);
 console.log('Play stats: tutorial skipped, one end per run, cards/cause/mode/depth, 300-run cap, clear and corrupt storage passed');
+
+{ const h={...g,recipeMode:true,_amapNode:{d:4}}; S.start(h); h._amapNode={d:7,type:'elite',flavor:{id:'sweet'},mission:'frozenPantry',mods:['restless','splitter']}; S.end(h,'win'); const r=S.load(),e=r[r.length-1]; assert.equal(e.depth,7,'the room just played, not the one before'); assert.equal(e.room,'elite sweet frozenPantry restless+splitter'); console.log('delve room stat ok'); }

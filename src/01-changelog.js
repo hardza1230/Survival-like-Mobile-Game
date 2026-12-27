@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.239',date:'2026-12-27',title:'Jelly Split Fix',items:['Fixed: in some Delve rooms foes could split forever and slow the game down']},
   {v:'8.3.238',date:'2026-12-27',title:'Dress Up Any Outfit (part 1)',items:['Wardrobe tells you when your outfit hides an item','New button: switch to Everyday and show the item in one tap']},
   {v:'8.3.237',date:'2026-12-27',title:'The Room Is the Mission',items:['Delve rooms are now full missions: finish one and the boss comes at once','8 room types plus the Feast room, with a miniboss half way','Foes use tricks from the floor’s flavor: charge, shield, split, leap or burst','Delve bosses burst into gear boxes and Sugar piles','Elites now appear in the Delve, so Twin Elites works']},
   {v:'8.3.236',date:'2026-12-27',title:'No More Nectar',items:['Defend Nectar is gone from every stage and from the Delve','Nectar Vial pieces now come from Seasonal Harvest']},
