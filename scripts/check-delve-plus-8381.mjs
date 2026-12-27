@@ -1,16 +1,13 @@
-// v8.3.81 owner (3 Dec): Delve as fun as Story — Situations/Twists/Gold Wave, Streak, 4 special nodes, Risk Modifiers, Shrine, Pinnacle Guardian every 5 floors.
+// v8.3.81 owner (3 Dec): Delve as fun as Story — Situations/Twists/Gold Wave, 4 special nodes, Shrine, Pinnacle Guardian every 5 floors.
 import fs from 'node:fs'; import assert from 'node:assert'; import vm from 'node:vm';
 const R=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
 const s11=R('11-wave-objectives.js'),s23=R('23-game-run-waves.js'),s24=R('24-game-missions.js'),s28=R('28-game-combat-enemies.js'),s29=R('29-game-bosses-vfx-update.js'),s21=R('21-game-menu-hub.js');
 
 // data + numbers the owner gave
 const ctx={Save:{data:{}}}; vm.createContext(ctx);
-const blk=s11.slice(s11.indexOf('const DELVE_STREAK_MAX'),s11.indexOf('// v6.22 Atlas Influence'));
-vm.runInContext(blk.replace(/^const /gm,'var ')+'\nthis.B=delveRunBonus;',ctx);
-assert.strictEqual(ctx.DELVE_STREAK_MAX,5); assert.strictEqual(ctx.DELVE_STREAK_STEP,0.15);
-const b5=ctx.B(5,{}); assert(Math.abs(b5.sugar-0.75)<1e-9&&Math.abs(b5.glaze-0.75)<1e-9&&Math.abs(b5.gear-0.75)<1e-9,'streak max +75%');
-const bf=ctx.B(0,{frenzy:1,twin:1,glass:1}); assert(Math.abs(bf.sugar-0.3)<1e-9&&Math.abs(bf.glaze-0.3)<1e-9&&Math.abs(bf.gear-0.4)<1e-9&&Math.abs(bf.thread-0.35)<1e-9&&Math.abs(bf.xp-0.35)<1e-9,'risk rewards');
-assert.strictEqual(ctx.DELVE_RISKS.map(r=>r.id).join(),'frenzy,twin,glass');
+const blk=s11.slice(s11.indexOf('const DELVE_GUARD_EVERY'),s11.indexOf('// v6.22 Atlas Influence'));
+vm.runInContext(blk.replace(/^const /gm,'var '),ctx);   // v8.3.242 Streak + Risk → deals on the doors (tests/delve-dive-83240.test.cjs)
+assert.strictEqual(ctx.DELVE_DEALS.map(r=>r.id).join(),'frenzy,twin,glass'); assert(!/DELVE_STREAK|DELVE_RISKS|delveStreak\(/.test(s11),'Streak and Risk are gone');
 assert.strictEqual(ctx.DELVE_SHRINE.map(r=>r.id).join(),'overdrive,chain,reach');
 assert(ctx.delveGuardianFloor(5)&&ctx.delveGuardianFloor(10)&&ctx.delveGuardianFloor(15)&&!ctx.delveGuardianFloor(7),'guardian every 5 floors');
 assert.strictEqual(ctx.DELVE_MYTHIC_DEPTH,10);
@@ -32,9 +29,9 @@ assert(s24.includes('if(this._v83Run||this._c1Combat?.delve)this.tickChapterComb
 assert(s24.includes("if(this._delveRun?.twin)this.eliteAffixRoll?.(this.spawnElite());"),'twin elites (v8.3.101 affix roll)');
 assert(s24.includes('if(this.delveGuardianBoss?.(b))return;')&&s29.includes('delveGuardianBoss(b){')&&s29.includes("b.setTexture('boss_pinnacle',0)"),'guardian uses Pinnacle art');
 assert(s29.includes("SUPPORT_CD*(this._delveShrine==='overdrive'?0.6:1)"),'overdrive -40%');
-assert(s29.includes('if(this.recipeMode)this.delveRunFail?.();'),'death resets streak');
+assert(s29.includes('if(this.recipeMode)this.delveRunFail?.();'),'death clears the bag');
 assert(s28.includes("if(this._delveShrine==='chain'&&this.recipeMode")&&s28.includes("dv&&dv.gear>0&&up"),'chain + gear bump');
-assert(s21.includes('DELVE_RISKS.forEach((q,i)=>'),'risk chips in Delve panel');
+assert(!/delveStreak|DELVE_RISKS/.test(s21),'no Streak or Risk row in the Delve panel');
 
 // mythic x2 at Floor 10+ in situation pick
 const fn=s23.slice(s23.indexOf('  delveSitPick(d){'),s23.indexOf('  delveNodeRewards('));

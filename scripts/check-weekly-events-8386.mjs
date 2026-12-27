@@ -3,7 +3,7 @@ import fs from 'node:fs'; import assert from 'node:assert'; import vm from 'node
 const R=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
 const s09=R('09-save-stats-cloud-gm.js'),s08=R('08-economy-gear-shop.js'),s11=R('11-wave-objectives.js'),s21=R('21-game-menu-hub.js'),s22=R('22-game-menu-heroes-expedition-forge.js'),s23=R('23-game-run-waves.js'),s24=R('24-game-missions.js'),s28=R('28-game-combat-enemies.js');
 const blk=s09.slice(s09.indexOf("const EVENT_EPOCH"));
-const mk=(open=true,endgame=true)=>{ const c={Math,Date,DELVE_STREAK_STEP:.15,STAGES:[{boss:'A'},{boss:'B'},{boss:'C'}],isStageReady:()=>true,localDayKey:()=>'2026-12-04',dqWeekKey:()=>'2026-11-30',featureOpen:t=>t==='event'&&open,
+const mk=(open=true,endgame=true)=>{ const c={Math,Date,DELVE_DIVE:{bag:.15},STAGES:[{boss:'A'},{boss:'B'},{boss:'C'}],isStageReady:()=>true,localDayKey:()=>'2026-12-04',dqWeekKey:()=>'2026-11-30',featureOpen:t=>t==='event'&&open,
   Save:{data:{stageMastery:{0:1,1:1}},save(){},endgameUnlocked:()=>endgame,addSugar(n){this.data.sugar=(this.data.sugar|0)+n;},addThreads(n){this.data.threads=(this.data.threads|0)+n;}}};
   vm.createContext(c); vm.runInContext(blk.replace(/^const /gm,'var ')+'\nthis.E=Events;',c); return c; };
 const c=mk(),E=c.E;
@@ -29,7 +29,7 @@ assert.strictEqual(E.claim(1,{}),null,'step 2 locked');
 c.Save.data.eventCookies=1000; for(let i=0;i<7;i++)E.buy('sugar',{}); assert.strictEqual(E.data().buy.sugar,5,'sugar max 5/week');
 assert(E.buy('title',{})&&!E.buy('title',{}),'title once'); assert(c.Save.data.titles.includes('Cookie Collector'));
 // hooks numbers
-{ const id0=E.id; E.id=()=>'lucky'; assert.strictEqual(E.luckyMul('epic'),3); assert.strictEqual(E.luckyMul('rare'),1); E.id=()=>'goldrush'; assert.strictEqual(E.goldChance(.05),.2); E.id=()=>'winter'; assert.strictEqual(E.goldChance(.05),.1); E.id=()=>'delve'; assert.strictEqual(E.delveStep(),.3); assert(E.delveSave()&&!E.delveSave(),'once per day'); E.id=()=>'lucky'; assert.strictEqual(E.delveStep(),.15); E.id=id0; }
+{ const id0=E.id; E.id=()=>'lucky'; assert.strictEqual(E.luckyMul('epic'),3); assert.strictEqual(E.luckyMul('rare'),1); E.id=()=>'goldrush'; assert.strictEqual(E.goldChance(.05),.2); E.id=()=>'winter'; assert.strictEqual(E.goldChance(.05),.1); E.id=()=>'delve'; assert.strictEqual(E.delveBag(),.3); assert(E.delveSave()&&!E.delveSave(),'once per day'); E.id=()=>'lucky'; assert.strictEqual(E.delveBag(),.15); E.id=id0; }
 // Boss of the Week tiers pay only the improvement
 const b1=E.botwRecord(200),b2=E.botwRecord(80); assert.strictEqual(b1.tier,10); assert.strictEqual(b2.tier,30); assert(E.data().botwT===80);
 // wiring
@@ -37,8 +37,8 @@ assert(s08.includes('const FEATURE_OPEN={event:5,'),'opens after C1');
 assert(s24.includes("*(typeof Events!=='undefined'?Events.luckyMul(r):1)"),'lucky in story deck');
 assert(s23.includes("*(typeof Events!=='undefined'?Events.luckyMul(r):1)*mul('sit:'+s.id)"),'lucky in Delve deck');
 assert((s23.match(/Events\.goldChance\(GOLD_WAVE_CHANCE\)/g)||[]).length===2,'gold rush story + Delve');
-assert(s11.includes("k*(typeof Events!=='undefined'?Events.delveStep():DELVE_STREAK_STEP)"),'deep delve step');
-assert(s23.includes('Events.delveSave()'),'death keeps streak once a day');
+assert(s23.includes("typeof Events!=='undefined'?Events.delveBag():DELVE_DIVE.bag"),'deep delve bag');
+assert(s23.includes('Events.delveSave()'),'first fall of the day keeps the bag');
 assert(s21.includes("this.eventClearCue?.(1);"),'points on clear');
 assert(s22.includes("this._rushList=(this._pinnacleRun||this._botwRun)?[idx]"),'botw single boss');
 assert(s21.includes("Events.is('bossrush'))this.buildBossRush()"),'boss rush week opens hidden screen');

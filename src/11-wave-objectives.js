@@ -234,7 +234,7 @@ function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','
 const DELVE_MISSIONS=['hunt','purge','capture','cleanAir','mirrorPath','hungersMouth','frozenPantry','grandmasGolem'];
 const DELVE_ROOM={types:['normal','elite','glaze','city'],feast:1/6,open:15,min:75,limit:120,ravenous:10,span:90,par:105,phase:[.35,.7],mini:.5,miniMin:20,miniHp:.25,sitAt:[.2,.6],appetite:10,sec:{mirrorPath:75,cleanAir:75},rounds:{hungersMouth:3,frozenPantry:3},gap:{hungersMouth:2,frozenPantry:8}};
 /* v8.3.240 เจ้าของ: เฟส 2A — ดำ 1 ครั้ง = 3 ห้อง · ห้อง 1–2 จบที่มินิบอสแล้วเลือกประตู · ห้อง 3 = บอสใหญ่ · ชั้นที่มีบอสประจำ (Guardian / Boss Floor) = ห้องสุดท้ายเสมอ */
-const DELVE_DIVE={rooms:3,hp:[1,1.4,1.8],dmg:[1,1.2,1.4],heal:.25,bag:.15,boss:2,doors:3,doorsMin:2};
+const DELVE_DIVE={rooms:3,hp:[1,1.4,1.8],dmg:[1,1.2,1.4],heal:.25,bag:.15,loot:[0,.15,.3],boss:2,doors:3,doorsMin:2};
 function delveOwnBoss(n){ return !!n&&(n.type==='boss'||delveGuardianFloor(n.d)); }
 /* ประตู = ทางเชื่อมบนแผนที่ไปชั้นถัดไป · มีทางเดียว = เติมถ้ำที่ใกล้ที่สุดให้ครบ 2 บาน · ทางตัน = ไม่มีประตู */
 function delveDoors(id){ const n=amapNode(id); if(!n)return []; const out=[...new Set(delveLinks(n.d).E.filter(e=>e[0]===id).map(e=>e[1]))].slice(0,DELVE_DIVE.doors); if(!out.length)return out;
@@ -427,22 +427,25 @@ function domainStones(){ return ((typeof Save!=='undefined'&&Save.data&&Save.dat
 function domainSpendStone(){ const d=Save.data; if((d.hungerStones|0)>0){ d.hungerStones--; return true; } const h=hrData(); let k=null; for(const c of ['y','r','b','g'])if(h.stone[c]>0&&(!k||h.stone[c]>h.stone[k]))k=c; if(!k)return false; h.stone[k]--; return true; }
 function delveLoot(d){d=Math.max(1,d||1);return {tier:d>=10?'legend':'epic',mul:Math.min(3,1+0.05*d)};}
 function delveMul(d){ const a=Math.min(d,20),b=Math.max(0,d-20); return {hp:Math.pow(1.08,a)*Math.pow(1.05,b),dmg:Math.pow(1.06,a)*Math.pow(1.04,b),reward:1+0.05*d}; }
-/* v8.3.81 เจ้าของ 3 ธ.ค.: Delve สนุกเท่า Story — Streak · Risk · Shrine · Situation · Guardian ทุก 5 ชั้น */
-const DELVE_STREAK_MAX=5, DELVE_STREAK_STEP=0.15, DELVE_GUARD_EVERY=5, DELVE_GUARD_HP=1.8, DELVE_GLAZE_HP=1.3;
+/* v8.3.81 เจ้าของ 3 ธ.ค.: Delve สนุกเท่า Story — Shrine · Situation · Guardian ทุก 5 ชั้น */
+const DELVE_GUARD_EVERY=5, DELVE_GUARD_HP=1.8, DELVE_GLAZE_HP=1.3;
 const DELVE_SIT_AT=[0.2,0.45,0.7], DELVE_VAULT_SIT_AT=[0.15,0.35,0.55,0.75], DELVE_MYTHIC_DEPTH=10, DELVE_GAUNTLET_N=3;
-const DELVE_RISKS=[
-  {id:'frenzy',emoji:'💨',name:'Frenzy',desc:'Enemies +25% speed',rew:'+30% Sugar & Glaze'},
-  {id:'twin',emoji:'👥',name:'Twin Elites',desc:'Elites come in pairs',rew:'+40% Epic/Legend chance'},
-  {id:'glass',emoji:'💔',name:'Glass Cannon',desc:'You: −25% HP, +20% damage',rew:'+35% Thread & EXP'}];
+/* v8.3.242 Delve เฟส 2B (เจ้าของ 27 ธ.ค.): ข้อแลกเปลี่ยนบนประตูห้อง 2–3 · มีทุกบาน ไม่ซ้ำกัน · มีผลเฉพาะห้องนั้น (แทน Streak + Risk เดิม) */
+const DELVE_DEALS=[
+  {id:'frenzy',emoji:'💨',name:'Frenzy',bad:'Foes +25% speed',good:'Sugar, Glaze +30%',spd:1.25,sugar:.3,glaze:.3},
+  {id:'twin',emoji:'👥',name:'Twin Elites',bad:'Elites in pairs',good:'Epic/Legend +40%',gear:.4},
+  {id:'glass',emoji:'💔',name:'Glass Cannon',bad:'−25% HP, +20% dmg',good:'Thread, EXP +35%',hpMul:.75,dmg:.2,thread:.35,xp:.35}];
+/* แจกข้อแลกเปลี่ยนให้ประตู: สุ่มไม่ซ้ำ · Boss Gauntlet ไม่มี Elite ปกติ จึงไม่ได้ Twin Elites */
+function delveDeals(types){ const pool=DELVE_DEALS.slice(),out=[]; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  types.map((t,i)=>[t==='gauntlet'?0:1,i]).sort((a,b)=>a[0]-b[0]).forEach(([g,i])=>{ let k=pool.findIndex(q=>g||q.id!=='twin'); if(k<0)k=0; out[i]=pool.splice(k,1)[0]||DELVE_DEALS[0]; }); return out; }
 const DELVE_SHRINE=[
   {id:'overdrive',emoji:'🤝',name:'Support Overdrive',desc:'Support hero cooldown −40%'},
   {id:'chain',emoji:'💥',name:'Chain Detonation',desc:'Slain enemies burst and hurt foes nearby'},
   {id:'reach',emoji:'🎯',name:'Hyper Reach',desc:'+45% attack range · +20% move speed'}];
-function delveStreak(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; return Math.max(0,Math.min(DELVE_STREAK_MAX,d.delveStreak|0)); }
-function delveRisk(){ const d=(typeof Save!=='undefined'&&Save.data)||{}; if(!d.delveRisk||typeof d.delveRisk!=='object')d.delveRisk={}; return d.delveRisk; }
 function delveGuardianFloor(d){ return d>0&&d%DELVE_GUARD_EVERY===0; }
 function delveGuardBadges(){ const g=((typeof Save!=='undefined'&&Save.data)||{}).delveGuard||{}; return Object.keys(g).filter(k=>g[k]).length; }
-function delveRunBonus(k,R){ R=R||{}; const st=k*(typeof Events!=='undefined'?Events.delveStep():DELVE_STREAK_STEP);   /* v8.3.86 🔥 Deep Delve week */ return {sugar:st+(R.frenzy?0.3:0),glaze:st+(R.frenzy?0.3:0),gear:st+(R.twin?0.4:0),thread:R.glass?0.35:0,xp:R.glass?0.35:0}; }
+/* โบนัสของห้องที่ n: Glaze และเกียร์ดีตามห้อง (0/15/30%) + ข้อแลกเปลี่ยนของประตูที่เลือก */
+function delveRunBonus(n,q){ q=q||{}; const st=DELVE_DIVE.loot[Math.max(1,Math.min(DELVE_DIVE.rooms,n|0))-1]; return {sugar:q.sugar||0,glaze:st+(q.glaze||0),gear:st+(q.gear||0),thread:q.thread||0,xp:q.xp||0,spd:q.spd||1,twin:q.id==='twin'}; }
 // v6.22 Atlas Influence (3A): ทุกแมพมีรสประจำตัว · เคลียร์แล้วรสซึมไปแมพที่เชื่อม (+1 ชั้น/การเคลียร์ เพดาน 3/รส) · ชั้นละ ยาก+10% รางวัล+15% (กฎเหล็ก)
 const AMAP_FLAVORS=[
   {id:'spicy',emoji:'🌶️',name:'Spicy',color:0xff6b4a,eff:'Enemies may leave fire puddles',rew:'+currency'},

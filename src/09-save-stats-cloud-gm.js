@@ -420,7 +420,7 @@ const Stats={
   end(g,result){ const c=this._cur; if(!c)return; this._cur=null; if(result==='win'&&typeof DailyQ!=='undefined'){ DailyQ.tick('clear'); if(g&&g.character)DailyQ.tick('win_'+g.character); if(g&&g._supId&&g._supId!==g.character)DailyQ.tick('win_'+g._supId); }
     if(result==='win'&&g&&g.character&&!g._inTutorial&&typeof Save!=='undefined'&&Save.data){ const hw=Save.data.heroWins||(Save.data.heroWins={}),r=hw[g.character]||(hw[g.character]={wins:0,builds:{}}); r.wins=(r.wins||0)+1; const pth=g.basicAttack&&g.basicAttack.path; if(pth)r.builds[pth]=1; if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; }   /* v8.3.90 ตัวช่วยไม่มี Build แล้ว (บัพ) → นับแค่ชนะ */ const sc=Save.data.secrets||(Save.data.secrets={}); if((g.gameSpeed||1)>=4)sc.x4=1; const pl=g.player; if(pl&&pl.maxhp>0&&pl.hp>0&&pl.hp/pl.maxhp<=.05)sc.close=1; }   // v8.0.23 Awards: ชนะด้วยฮีโร่/Build
     try{ const by=g._dmgBy||{},top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0]||null;
-      c.result=result; if(c.mode==='delve'&&g._amapNode){ const n=g._amapNode; c.depth=n.d; c.room=[n.type,n.flavor?.id,n.mission||'-',(n.mods||[]).join('+')||'-'].join(' ')+(g._delveRun?.dive?' room'+g._delveRun.dive.n+(g._diveHome?' home':''):''); } else if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d;   /* v8.3.239 เดิมเก็บชั้นของห้องก่อนหน้า (start ถูกเรียกก่อนตั้ง node) */ c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
+      c.result=result; if(c.mode==='delve'&&g._amapNode){ const n=g._amapNode; c.depth=n.d; c.room=[n.type,n.flavor?.id,n.mission||'-',(n.mods||[]).join('+')||'-'].join(' ')+(g._delveRun?.dive?' room'+g._delveRun.dive.n+(g._diveHome?' home':'')+((g._delveRun.dive.path||[]).length?' deals:'+g._delveRun.dive.path.join('>'):''):''); } else if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d;   /* v8.3.239 เดิมเก็บชั้นของห้องก่อนหน้า (start ถูกเรียกก่อนตั้ง node) */ c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
       c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top; if(result==='quit')c.ui=quitContext(g);
       try{ const tot=Object.values(by).reduce((x,y)=>x+y,0)||1; c.dmg=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,5).map(k=>k+' '+Math.round(100*by[k]/tot)+'%').join(', '); c.maxhp=Math.round((g.player&&g.player.maxhp)||0); c.pwEnd=typeof heroPower==='function'?heroPower(c.hero,g.basicAttack):null; }catch(e){}
       try{ c.mx=g.mxSummary?.(); if(g._charm)c.mx=Object.assign(c.mx||{},{charm:g._charm}); }catch(e){}
@@ -832,13 +832,13 @@ const WEEK_EVENTS=[
   {id:'lucky',emoji:'🌟',name:'Lucky Situations',desc:'Epic, Legend and Mythic Combat Situations roll 3× as often.',short:'Epic, Legend and Mythic\nSituations roll 3× as often',play:'stage'},
   {id:'goldrush',emoji:'💰',name:'Gold Rush',desc:'Gold Waves roll 20% of the time (normally 5%).',short:'Gold Waves 20% of the time\n(normally 5%)',play:'stage'},
   {id:'bossrush',emoji:'👑',name:'Boss Rush Week',desc:'Boss Rush is open! Each full Boss Rush counts as 3 event points.',short:'Boss Rush is open!\nEach full run = 3 points',play:'bossrush'},
-  {id:'delve',emoji:'🔥',name:'Deep Delve Week',desc:'Delve Streak gives +30% loot per step (normally +15%). Your first death each day keeps the streak.',short:'Delve Streak +30% loot per step\nFirst death each day keeps it',play:'recipes',needs:'endgame'},
+  {id:'delve',emoji:'🔥',name:'Deep Delve Week',desc:'Every Delve door adds +30% Sugar to your bag (normally +15%). Your first fall each day keeps the whole bag.',short:'Delve doors: +30% bag Sugar\nFirst fall each day keeps the bag',play:'recipes',needs:'endgame'},
   {id:'botw',emoji:'⚔️',name:'Boss of the Week',desc:'One boss on Hard. Beat it fast — the best time this week earns Cookies.',short:'One boss on Hard\nBest time this week earns Cookies',play:'botw'},
   {id:'invasion',emoji:'👾',name:'Invasion Week',desc:'A Golden Thief sneaks into every story stage. Catch it in 20 s for Sugar and Cookies.',short:'A Golden Thief in every stage\nCatch it in 20 s for rewards',play:'stage'}];
 const EVENT_FESTIVAL={id:'winter',emoji:'❄️',name:'Winter Mochi Festival',desc:'Cookies ×2 and Gold Waves 10% all festival long. Finish all 3 goals for the “Snow Mochi” title.',short:'Cookies ×2 · Gold Waves 10%\nAll 3 goals: “Snow Mochi” title',play:'stage',from:[12,15],to:[1,5]};
 const EVENT_GOAL=[3,8,15];   // แต้มอีเวนต์: เคลียร์ด่าน/โหนด Delve = 1 · Boss Rush ครบ = 3 · Boss of the Week ชนะ = 2
 const EVENT_REWARD=[{sugar:300,gear:'rare',cookie:10},{sugar:800,gear:'epic',cookie:20},{sugar:1500,gear:'legend',cookie:30}];
-const EVENT_COOKIE_CLEAR=2, EVENT_FEST_MUL=2, EVENT_LUCKY_MUL=3, EVENT_GOLD_CHANCE=.20, EVENT_FEST_GOLD=.10, EVENT_DELVE_STEP=.30;
+const EVENT_COOKIE_CLEAR=2, EVENT_FEST_MUL=2, EVENT_LUCKY_MUL=3, EVENT_GOLD_CHANCE=.20, EVENT_FEST_GOLD=.10, EVENT_DELVE_BAG=.30;
 const EVENT_THIEF_AT=40, EVENT_THIEF_LIFE=20, EVENT_THIEF_COOKIE=5;   // วินาทีในด่านที่โจรโผล่ · เวลาก่อนหนี · คุกกี้เมื่อจับได้
 const EVENT_BOTW_DIFF=2, EVENT_BOTW_TIERS=[[90,30],[150,20],[1e9,10]];   // [เวลาไม่เกิน(วิ), คุกกี้]
 const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสัปดาห์ · ไม่ขายพลังด้วยเงินจริง (คุกกี้ได้จากการเล่นเท่านั้น)
@@ -874,7 +874,7 @@ const Events={
     Save.save(); return it; },
   luckyMul(r){ const id=this.id(); return id==='lucky'&&(r==='epic'||r==='legend'||r==='mythic')?EVENT_LUCKY_MUL:1; },
   goldChance(base){ const id=this.id(); return id==='goldrush'?Math.max(base,EVENT_GOLD_CHANCE):id==='winter'?Math.max(base,EVENT_FEST_GOLD):base; },
-  delveStep(){ return this.id()==='delve'?EVENT_DELVE_STEP:DELVE_STREAK_STEP; },
+  delveBag(){ return this.id()==='delve'?EVENT_DELVE_BAG:DELVE_DIVE.bag; },
   delveSave(){ if(this.id()!=='delve')return false; const d=Save.data,t=localDayKey(); if(d.delveSaveDay===t)return false; d.delveSaveDay=t; return true; },
   botwBoss(){ const m=Save.data.stageMastery||{},L=[]; for(let i=0;i<STAGES.length;i++)if(m[i]&&isStageReady(i))L.push(i); return L.length?L[this.weekIndex()%L.length]:0; },
   botwRecord(t){ if(!(t>0))return {ck:0,tier:0}; const e=this.data(),k=(EVENT_BOTW_TIERS.find(q=>t<=q[0])||[0,0])[1],gain=Math.max(0,k-(e.botw|0)); if(k>(e.botw|0))e.botw=k;
