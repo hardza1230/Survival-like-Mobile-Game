@@ -289,7 +289,7 @@
       fn();
     });
   }
-  onWaveCleared(keep,fromMini){
+  onWaveCleared(keep,fromMini){ if(fromMini&&this.recipeMode&&this.delveRoomMiniDown?.())return;   /* v8.3.237 */
     if(this._v83Run){this.clearChapterCombatWave?.();this.settleStoryBudget(true);}
     else if(this.usesStoryBudget?.())this.settleStoryBudget(!!fromMini,!!(this._replayMeter&&fromMini));
     this._clearT=0;this._clearFled=false;

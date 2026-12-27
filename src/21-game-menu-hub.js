@@ -1245,7 +1245,7 @@
       const md=sn.mission?WAVE_OBJECTIVES[sn.mission]:null,colW=(cw-28)/2;
       const cell=(i,lab,val,c)=>{ const xx=cx+14+(i%2)*colW,yy=y0+66+Math.floor(i/2)*34; TL(xx,yy,lab,9,'#8d8499','bold'); const v=TL(xx,yy+15,val,12,c||'#ffffff','bold'); if(v.width>colW-8)v.setScale((colW-8)/v.width); };
       cell(0,'FLAVOR',sn.flavor.emoji+' '+sn.flavor.name); cell(1,'REWARD',rw.emoji+' '+rw.name,'#ffe08a');
-      cell(2,'MISSION',md?md.emoji+' '+md.name:'—','#9dff9d'); { const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(m=>m.heat>pb&&m.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(m=>m.heat>pb); cell(3,'NEXT MILESTONE',nm?'Depth '+nm.heat*5+' '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070'); }
+      cell(2,'MISSION',md?md.emoji+' '+md.name:delveRoomKind(sn)?'🍖 Feast':'—','#9dff9d'); { const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(m=>m.heat>pb&&m.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(m=>m.heat>pb); cell(3,'NEXT MILESTONE',nm?'Depth '+nm.heat*5+' '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070'); }
       const my=y0+142; TL(cx+14,my,'MODS',9,'#8d8499','bold');
       if(!sn.mods.length)TL(cx+56,my,'No mods — easy cave',11,'#8d8499');
       else { const n=sn.mods.length,gap=5,tw=Math.min(130,(cw-70-gap*(n-1))/n); let x=cx+56;
@@ -1268,7 +1268,7 @@
         const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=false; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); }); }
     else T(w/2,h-34,'Drag to dig through the map · pinch or ➕➖ to zoom · tap a cave',11,'#efe4f8').setStroke?.('#1d0f16',3);
   }
-  buildAtlasTree(cx,cw,y,T){ const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
+  buildAtlasTree(cx,cw,y,T){ const TRK=depthTrackShown(); const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
     T(w/2,y,'Go deeper to unlock permanent Delve bonuses and hero milestones.',11,'#e6dcf0');
     T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=38;
     if(typeof DELVE_MILESTONES!=='undefined'){
@@ -1297,8 +1297,8 @@
         y+=mh+8;
       } else { T(w/2,y+6,'✨ All Delve Floor Milestones claimed!',10.5,'#8dffb0','bold'); y+=22; }
     }
-    const per=Math.max(1,Math.floor((h-y-40)/34)),pages=Math.ceil(DEPTH_TRACK.length/per),pg=Math.max(0,Math.min(pages-1,this._dtPage==null?Math.floor(Math.max(0,DEPTH_TRACK.findIndex(t=>t.d>best))/per):this._dtPage));
-    DEPTH_TRACK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
+    const per=Math.max(1,Math.floor((h-y-40)/34)),pages=Math.ceil(TRK.length/per),pg=Math.max(0,Math.min(pages-1,this._dtPage==null?Math.floor(Math.max(0,TRK.findIndex(t=>t.d>best))/per):this._dtPage));
+    TRK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
       g.fillStyle(done?0x2a2040:0x1c1426,1);g.fillRoundedRect(cx,y,cw,30,8);g.lineStyle(1.5,done?0xffd166:0x4a4059,1);g.strokeRoundedRect(cx,y,cw,30,8);this.menu.add(g);
       const lab=t.kind==='passive'?(n.emoji+' '+n.name+' +1 · '+n.desc):(t.m.emoji+' '+t.m.name+' (per hero)');
       this.menu.add(this.add.text(cx+10,y+15,'D'+t.d,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:done?'#ffe08a':'#8d8499'}).setOrigin(0,0.5));

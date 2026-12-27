@@ -178,7 +178,7 @@ const RECIPE_MECH_MODS=[
 const RECIPE_PACT_MODS=[
   {id:'tyrant',emoji:'👑',name:'Gluttonous Boss',desc:'Boss +50% HP',hp:1,dmg:1,reward:1.30,mech:true,pact:{boss:2}},
   {id:'frail',emoji:'💔',name:'Brittle Shell',desc:'You start with −20% max HP',hp:1,dmg:1,reward:1.30,mech:true,pact:{frail:2}},
-  {id:'ravenous',emoji:'⏳',name:'Ravenous Clock',desc:'Hunger Meter needs +40% kills',hp:1,dmg:1,reward:1.25,mech:true,pact:{hunger:2}},
+  {id:'ravenous',emoji:'⏳',name:'Ravenous Clock',desc:'Hunger Meter needs +40% kills · mission rooms: 20s less time',hp:1,dmg:1,reward:1.25,mech:true,pact:{hunger:2}},
   {id:'pantry',emoji:'🥣',name:'Empty Pantry',desc:'Healing −50%',hp:1,dmg:1,reward:1.20,mech:true,pact:{heal:1}}
 ];
 const RECIPE_MODS=RIFT_MODS.concat(RECIPE_MECH_MODS,RECIPE_PACT_MODS);
@@ -230,8 +230,12 @@ function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','
     name:type==='home'?'Mochitopia':type==='boss'?'The '+fl.name+' Maw':type==='city'?'Candy City of '+pl[Math.floor(n.r2*5)]:AMAP_ADJ[Math.floor(n.r*AMAP_ADJ.length)%AMAP_ADJ.length]+' '+pl[Math.floor(n.r2*5)%5],
     emoji:ty.emoji||fl.emoji}); n.mods=delveMods(n); n.mission=delveMission(n); return n; }
 // v6.31: mod ติดมากับถ้ำ (seed) · ยิ่งลึกยิ่งหลายตัว · mod กลไกตั้งแต่ชั้น 10
-const DELVE_MISSIONS=['hunt','purge','capture','cleanAir'];
-function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='delirium')return 'cleanAir'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine'||n.type==='gauntlet'||n.type==='goldvault')return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }
+/* v8.3.237 เจ้าของ: Delve เฟส 1 "ภารกิจคือตัวห้อง" · เปิดฉาก 15 วิ → ภารกิจเต็ม (มินิบอสครึ่งทาง) → บอสทันที · 1 ใน 6 ห้อง = Feast (หลอด Hunger เดิม) */
+const DELVE_MISSIONS=['hunt','purge','capture','cleanAir','mirrorPath','hungersMouth','frozenPantry','grandmasGolem'];
+const DELVE_ROOM={types:['normal','elite','glaze','city'],feast:1/6,open:15,limit:120,ravenous:10,span:90,par:105,phase:[.35,.7],mini:.5,miniMin:20,miniHp:.25,sitAt:[.2,.6],appetite:10,sec:{mirrorPath:75,cleanAir:75},rounds:{hungersMouth:3,frozenPantry:4},gap:{hungersMouth:2,frozenPantry:8}};
+const DELVE_TRICK={rate:.3,types:['basic','fast','tank','siege'],hint:{spicy:'Orange foes charge — dodge the red line',frosty:'Shielded foes — hit them from the side',sweet:'Honey foes split in two',sour:'Lime foes leap and leave acid',fermented:'Purple foes burst 1s after they fall'},tint:{spicy:0xff9a5a,frosty:0x9fe0ff,sweet:0xffd36b,sour:0xc8f26b,fermented:0xb07cff},shieldArc:1.05,shieldTurn:1.2,shieldMul:.3,splitHp:.4,splitXp:.5,hopR:300,hopCd:[3,5],hopSec:.55,poolR:46,poolSec:2.5,poolMax:14,burstMs:1000};
+function delveRoomKind(n){ return !!n&&DELVE_ROOM.types.includes(n.type); }
+function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='delirium')return 'cleanAir'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine'||n.type==='gauntlet'||n.type==='goldvault')return null; if(_dh(n.x*5+11,n.d+733)<DELVE_ROOM.feast)return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }
 function delveModCount(n){ if(n.d<=0)return 0; let k=Math.floor(n.d/6)+(n.r2<0.35?1:0); if(n.type==='elite')k++; if(n.type==='boss')k=Math.max(2,k); if(n.type==='vault'||n.type==='shrine'||n.type==='city'||n.type==='goldvault')k--; return Math.max(0,Math.min(4,k)); }
 function delveMods(n){ const k=delveModCount(n),R=mulberry32(Math.floor(_dh(n.x,n.d+911)*1e9)),pool=RECIPE_MODS.filter(m=>m.play||!m.mech||n.d>=10).map(m=>m.id),out=[];
   if(k>0){ const pp=pool.filter(id=>RECIPE_MODS.find(q=>q.id===id).play); const id=pp[Math.floor(R()*pp.length)]; out.push(id); pool.splice(pool.indexOf(id),1); }
@@ -463,7 +467,7 @@ const PACT_TERMS=[
   {id:'boss',emoji:'👑',name:'Gluttonous Boss',desc:'Recipe boss +25% HP per rank',max:2,heat:2},
   {id:'frail',emoji:'💔',name:'Brittle Shell',desc:'You start with −10% max HP per rank',max:2,heat:2},
   {id:'heal',emoji:'🚫',name:'Empty Pantry',desc:'Healing −50% per rank (rank 2: none)',max:2,heat:2},
-  {id:'hunger',emoji:'⏳',name:'Ravenous Clock',desc:'Hunger Meter needs +20% kills per rank',max:2,heat:1}
+  {id:'hunger',emoji:'⏳',name:'Ravenous Clock',desc:'Hunger Meter needs +20% kills · mission rooms: 10s less time, per rank',max:2,heat:1}
 ];
 const PACT_REWARD_PER_HEAT=0.07;
 function egCharKey(){ return (Save.data&&Save.data.character)||'momo'; }
@@ -471,14 +475,16 @@ const ATLAS_NODES=[
   {id:'cartographer',emoji:'🧭',name:'Cartographer',max:3,desc:'+10% chance per level for dropped recipes to be one tier higher'},
   {id:'bounty',emoji:'📜',name:'Bountiful Pantry',max:3,desc:'+8% chance per level to drop a second recipe'},
   {id:'rarity',emoji:'💎',name:'Fine Ingredients',max:3,desc:'Dropped recipes are Magic/Rare more often'},
-  {id:'appetite',emoji:'🍽',name:'Big Appetite',max:3,desc:'+6% Hunger per kill per level'},
+  {id:'appetite',emoji:'🍽',name:'Big Appetite',max:3,desc:'+6% Hunger per kill in Feast rooms · +10s mission time, per level'},
   {id:'fortune',emoji:'💰',name:'Chef’s Fortune',max:3,desc:'+8% recipe run rewards per level'},
-  {id:'eventful',emoji:'⛩️',name:'Eventful Kitchen',max:2,desc:'Lv1: event at 30% Hunger · Lv2: a second event at 70%'},
+  {id:'eventful',emoji:'⛩️',name:'Eventful Kitchen',max:2,desc:'Lv1: event 30% into the room · Lv2: a second event at 70%'},
   {id:'speedster',emoji:'⚡',name:'Quick Service',max:2,desc:'+10s speed-bonus time per level'}
 ];
 /* v6.80 E3: Atlas passives + Pact milestones → one Depth Track. Passives unlock by record depth (no points/respec); milestones (per hero) sit on the same track */
 const DEPTH_TRACK=(()=>{ const seq=['appetite','cartographer','bounty','fortune','eventful','rarity','speedster','appetite','cartographer','bounty','fortune','rarity','eventful','speedster','appetite','cartographer','bounty','fortune','rarity'],ms={};
   for(const m of PACT_MILESTONES)ms[m.heat*5]=m; const out=[]; let d=5,i=0; while(i<seq.length||Object.keys(ms).some(k=>+k>=d)){ if(ms[d])out.push({d,kind:'milestone',m:ms[d]}); else if(i<seq.length)out.push({d,kind:'passive',id:seq[i++]}); d+=5; } return out; })();
+const ATLAS_HIDDEN=['cartographer','bounty','rarity'];   /* v8.3.237 ใช้กับระบบสูตรเก่า ไม่มีผลแล้ว → ซ่อนจนกว่าจะมี Atlas ใหม่ (เฟส 3) */
+function depthTrackShown(){ return DEPTH_TRACK.filter(t=>t.kind!=='passive'||!ATLAS_HIDDEN.includes(t.id)); }
 function delveBestDepth(){ return ((Save.data&&Save.data.delve)||{}).best|0; }
 function atlasLv(id){ const b=delveBestDepth(); return DEPTH_TRACK.filter(t=>t.kind==='passive'&&t.id===id&&t.d<=b).length; }
 function recipePar(){ return RECIPE_PAR+atlasLv('speedster')*10; }

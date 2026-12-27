@@ -1442,6 +1442,7 @@
         else if(e.dashState==='dash'){ if(e.body)this.physics.velocityFromRotation(e._da,spd*4.6,e.body.velocity);
           if(e.dashT<=0){ e.dashState='chase'; e.dashT=Phaser.Math.FloatBetween(0.9,1.8); } }
         return; }
+      if(e._dvT&&this.delveTrickMove(e,dt,ang,dd))return;
       e.setVelocity(Math.cos(ang)*spd,Math.sin(ang)*spd);
     });
 

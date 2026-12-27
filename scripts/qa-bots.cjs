@@ -68,7 +68,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
       if(cfg.god&&P.hp<P.maxhp*.5)P.hp=P.maxhp;
       // v8.3.235 the nightly machines are slow (60 of 80 runs timed out before the boss): past half of the time limit, go straight to the final boss
       if(cfg.jump&&s.mode==='wave'&&!s.boss&&!s._inTutorial&&!s.bossRush){
-        if(s.recipeMode){s._hunger+=(s.recipeHungerGoal?.()||0)*.04;act='hunger-fill';}
+        if(s.recipeMode){const R=s.delveRoom?.();if(R&&R.type&&R.on)R.t+=R.limit*.04;s._hunger+=(s.recipeHungerGoal?.()||0)*.04;act='hunger-fill';}
         else if(!s.__qaJump||s.time.now-s.__qaJump>9000){s.__qaJump=s.time.now;s.clearWaveObjective?.();if(s._stack)s.stackEnd?.(true);s.clearFoes?.();s.clearEnemies?.();s.mode='bossWarning';s.updateWaveText?.();s.scheduleStageEvent(1200,'bossWarning',()=>s.spawnFinalBoss());window.__qaJumped=Math.round(s.elapsed||0);}}
       // …and wear the (mini)boss down so every phase, the death and the reward screens are played too (HP only: the damage tables stay honest; the last 2% must be real hits)
       if(cfg.jump&&s.boss&&s.boss.active&&s.boss.hp>s.boss.maxhp*.02){const b=s.boss,now=s.elapsed||0;if(b.__qaAt==null)b.__qaAt=now;if(now-b.__qaAt>(s.mode==='boss'?20:4))b.hp=Math.max(b.maxhp*.02,b.hp-b.maxhp*(s.mode==='boss'?.012:.05));}

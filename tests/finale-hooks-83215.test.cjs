@@ -7,7 +7,7 @@ for(const t of T){ assert(new RegExp("T==='"+t+"'\\)").test(g),'wind-up '+t); co
 const has=(s,m)=>assert(g.includes(s),m);
 has("o.progress>=o.target-1&&e.hp<e.maxhp*.5)this.finaleHorde",'hunt: last target at half HP');
 has("if(last){ this.finaleHorde?.(this.waveObjective,this.waveObjective,0);",'crack: last hole opens');
-has("this.finaleHorde?.(o,o,FOG_SEC-c.t)",'fog: last seconds');
+has("this.finaleHorde?.(o,o,o.target-c.t)",'fog: last seconds');
 has("o.storm.passed.filter(Boolean).length>=3)this.finaleHorde",'harvest: last season');
 has("S.trees.filter(t=>!t.done).length<=1)this.finaleHorde",'trees: one left');
 has("w._channel=0;if(o.progress>=o.target-1)this.finaleHorde",'wisp: last core');
