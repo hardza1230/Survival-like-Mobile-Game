@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.236',date:'2026-12-27',title:'No More Nectar',items:['Defend Nectar is gone from every stage and from the Delve','Nectar Vial pieces now come from Seasonal Harvest']},
   {v:'8.3.235',date:'2026-12-26',title:'Smooth Loading',items:['Stages no longer get stuck while loading: a silent download is asked for again by itself','Leaving the game while a stage loads no longer ends in an error','Flavourless mission runs smoother in the fog','Mochi Delve map labels no longer overlap']},
   {v:'8.3.234',date:'2026-12-25',title:'Welcome Gift',items:['New: a free Welcome Gift after your first stage — Kitty Ears, 50 Thread and 300 Sugar','More Thread: +30 for the first win of the day, +2 / +4 / +10 per Story clear, +100 for a full Daily week','Cookie Shop: Thread is now 15 per item']},
   {v:'8.3.233',date:'2026-12-25',title:'Snug Scarves',items:['Fixed: scarves, bells, headphones and other neck items no longer float in front of the chin']},

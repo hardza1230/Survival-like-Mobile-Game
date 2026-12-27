@@ -6694,3 +6694,12 @@ Owner report (25 Dec, phone screenshot): the Knit Scarf floats on Sesame. The ca
 - **No new files.** If the canvas cannot be made, the old placement stays as the fallback.
 - **In a stage:** unchanged (the item is about 10 px there).
 - **Tests:** `tests/wear-83223.test.cjs` checks chin, collar and size for every hero and neck item.
+
+# Delivery: v8.3.234 — Welcome Gift
+
+Owner request (25 Dec): add a Welcome Gift, a THB 19 First Purchase and more ways to earn 🧶 Thread. Numbers chosen by the owner.
+
+- **Welcome Gift (free, once):** pops in the Lobby after clearing C1-1, before Daily Login: Kitty Ears + 50 Thread + 300 Sugar. Existing players get it too. The hat goes on at once if no hat is worn. Already own it: its price (200 Thread) is given instead.
+- **First Pack THB 19 (once per person, hidden with `IAP_ENABLED=false`):** 80 Lollipops + Sugar Crown. No Gear, Sugar or Thread. Already own the crown: the next hat you do not have. Granting twice pays nothing.
+- **Thread sources:** first win of the day +30 (Story or Delve, shown with the streak) · Story clear +2 / +4 / +10 on Easy / Medium / Hard (Hard unchanged) · full Daily week +100 on top of the Gold Chest · Cookie Shop 5 → 15 per item (still 3 a week for 15 cookies each).
+- **Tests:** `tests/welcome-thread-83234.test.cjs`; `tests/owner-batch-83160.test.cjs` follows the new clear reward.

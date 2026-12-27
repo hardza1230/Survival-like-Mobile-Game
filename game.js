@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.235';
+const GAME_VERSION = '8.3.236';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -237,7 +237,7 @@ const CHARMS=[
   {k:'trees',m:'shakeTrees',fem:'🌰',frag:'Golden Seed',em:'🌳',name:'Seed Pouch',desc:'Gear boxes drop 50% more often'},
   {k:'mirror',m:'mirrorPath',fem:'🔮',frag:'Mirror Shard',em:'💠',name:'Mirror Charm',desc:'Clear the stage: +1 gear box'},
   {k:'vault',m:'vaultAltar',fem:'🗝️',frag:'Key Piece',em:'🔑',name:'Vault Key',desc:'Clear the stage: +1 Epic or better box'},
-  {k:'nectar',m:'defendNectar',fem:'🌸',frag:'Nectar Drop',em:'🍯',name:'Nectar Vial',desc:'Heal 30% once when HP falls below 25%'}
+  {k:'nectar',m:'seasonCycle',fem:'🌸',frag:'Nectar Drop',em:'🍯',name:'Nectar Vial',desc:'Heal 30% once when HP falls below 25%'}
 ];
 const CHEST_HITS=3,CHEST_AUTO_MS=1200,CHEST_FLIP=.25,CHEST_FLIP_MS=800,CHEST_SIL_MS=600,CHEST_DROP_MS=620,CHEST_COL={common:0x8bd3a0,rare:0xffcf5a,epic:0xc9a3ff,legend:0xff8f3a};
 const MULTI_KILL=[[15,'GREAT!',0xffe27a],[30,'AMAZING!',0xff9ad0],[50,'MOCHI MAYHEM!',0xff7a4a]],MULTI_WIN=1.5,MULTI_CD=8,LOOT_SLAM_MS={epic:700,legend:1000},KILL_ZOOM={elite:.03,mini:.05};
@@ -286,8 +286,7 @@ const C2_SIDE_MISSIONS=[
   {mission:'capture',home:5,generic:true,key:'mo96_crack',icon:'🕳️',color:0xb48cff},
   {mission:'cleanAir',home:6,key:'mo96_fog_wisp',icon:'🫧',color:0x9fe0c0},
   {mission:'shakeTrees',home:11,key:'msn71_tree',icon:'🌳',color:0xc9e07a},
-  {mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff},
-  {mission:'defendNectar',home:14,key:'objective_nectar_flower',icon:'🌸',color:0xff8fb0}   /* v8.3.130 แทน Last Light (ยุบรวม) */
+  {mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff}   /* v8.3.236 ตัด Defend Nectar (C3-5) */
 ];
 /* v8.3.12 เจ้าของ: ภารกิจหลัก C1 = สถานการณ์การต่อสู้ทุกเวฟ (เวฟ 1,2,4,5 · เวฟ 3 = มินิบอส) · pattern = รูปแบบศัตรู · goal = เป้าโบนัส EXP
    goal 'leader' = ล้มหัวหน้า · 'pack' = ล้มทั้งกลุ่มภายใน C1_SIT_SEC · 'dodge' = ไม่โดนพื้นอันตรายจนจบ */
@@ -458,6 +457,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.236',date:'2026-12-27',title:'No More Nectar',items:['Defend Nectar is gone from every stage and from the Delve','Nectar Vial pieces now come from Seasonal Harvest']},
   {v:'8.3.235',date:'2026-12-26',title:'Smooth Loading',items:['Stages no longer get stuck while loading: a silent download is asked for again by itself','Leaving the game while a stage loads no longer ends in an error','Flavourless mission runs smoother in the fog','Mochi Delve map labels no longer overlap']},
   {v:'8.3.234',date:'2026-12-25',title:'Welcome Gift',items:['New: a free Welcome Gift after your first stage — Kitty Ears, 50 Thread and 300 Sugar','More Thread: +30 for the first win of the day, +2 / +4 / +10 per Story clear, +100 for a full Daily week','Cookie Shop: Thread is now 15 per item']},
   {v:'8.3.233',date:'2026-12-25',title:'Snug Scarves',items:['Fixed: scarves, bells, headphones and other neck items no longer float in front of the chin']},
@@ -7047,7 +7047,7 @@ const RELICS = {
   crowdcrush:{ emoji:'🍩', name:'Crowd Crusher',  headline:'+25% to close enemies', desc:'+25% damage to enemies within 160px.', for:'Shotgun · Brawler · Dash Boxer', paths:['shotgun','brawler','dashboxer'] },
   twinbake:  { emoji:'🧁', name:'Twin Bake',      headline:'Unique +40% and faster', desc:'Your Unique skill deals 40% more damage and recharges 15% faster.', for:'Unique-heavy builds', paths:['dashboxer','titan','glacier'] },
   /* v8.2.29 เจ้าของ (SCAMPER รอบ 3A): Pact Relics · ข้อเสียไปที่ด่าน แลกรางวัลดีขึ้น · ออกตั้งแต่ Chapter 2 (ch2) · ผลรวมใน RP_FX/rpMul */
-  stormlantern:{emoji:'🏮', name:'Storm Lantern', ch2:true, headline:'+30% vs shocked · shadows', desc:'+30% damage to shocked enemies', stage:'Mirror World and Last Light get twice the shadows and moths', reward:'Those missions give +1 currency', paths:['tempest','storm','smite'] },
+  stormlantern:{emoji:'🏮', name:'Storm Lantern', ch2:true, headline:'+30% vs shocked · shadows', desc:'+30% damage to shocked enemies', stage:'Mirror World gets twice the shadows', reward:'Mirror World gives +1 currency', paths:['tempest','storm','smite'] },
   goldenappetite:{emoji:'🍯', name:'Golden Appetite', ch2:true, headline:'+30% Sugar · faster foes', desc:'+30% Sugar from monsters', stage:'Monsters move 10% faster', reward:'Golden Waves 12% instead of 5%' },
   elitebait: { emoji:'🪝', name:'Elite Bait', ch2:true, headline:'+20% vs elites · 2× elites', desc:'+20% damage to elites, minibosses and bosses', stage:'Twice as many Elites', reward:'Elites drop gear 50% more' },
   cursedcrown:{emoji:'👑', name:'Cursed Crown', ch2:true, headline:'Wave curses · missions +50%', desc:'Mission rewards +50%', stage:'Every wave starts with a random curse (swarm, elites or fast monsters)', reward:'Mission Sugar and currency +50%' },
@@ -7059,7 +7059,7 @@ const RELICS = {
 };
 // คู่ synergy — ถือครบทั้งคู่ = ผลพิเศษเพิ่ม (โชว์ในการ์ดเมื่อถืออีกครึ่งอยู่แล้ว)
 /* v8.2.29 Pact Relics: ผลกับด่าน (ตัวคูณ) · id = key ของ RELICS หรือ TRADEOFFS */
-const RP_FX={t_armor:{eliteRate:1.5,eliteDrop:1.5},t_rush:{foeSpd:1.15},glass:{foeHp:1.2,lootUp:.25},stormlantern:{shade:2,cur:['mirrorPath','defendNectar']},goldenappetite:{foeSpd:1.1,gold:.12},elitebait:{eliteRate:2,eliteDrop:1.5},
+const RP_FX={t_armor:{eliteRate:1.5,eliteDrop:1.5},t_rush:{foeSpd:1.15},glass:{foeHp:1.2,lootUp:.25},stormlantern:{shade:2,cur:['mirrorPath']},goldenappetite:{foeSpd:1.1,gold:.12},elitebait:{eliteRate:2,eliteDrop:1.5},
   cursedcrown:{curse:1,msnRw:1.5},frostdebt:{pantry:1.3,rwType:{frozenPantry:1.5}},rootpact:{rootFast:1.25},hastyclock:{msnTime:.85,msnRw:1.4},glassgarden:{foeShot:1.2,starsugar:1}},
   RP_CURSES=[{id:'swarm',em:'🐜',name:'Swarm',fx:{spawn:1.35}},{id:'elite',em:'💀',name:'Elite Pack',fx:{eliteRate:1.6}},{id:'fast',em:'💨',name:'Fast Monsters',fx:{foeSpd:1.15}}];
 const RELIC_SYNERGIES = [
@@ -10834,7 +10834,7 @@ const STAGES = [
     waves:5, recommendedPower:1450, miniAt:2, mini:'Banquet Executioner', boss:'Hunger’s Mouth', bossHp:2800, bossDmg:40 },
   { name:'The Fermented Canopy', en:'The Fermented Canopy', emoji:'🌿', grid:0x143c35, tint:0x56e5bd, chapter:1, chapterStage:1, ready:true,
     lore:'The wounded root slides into the garden and starts growing the Hunger a new body from stolen memories',
-    objectives:['defendNectar','hunt','purge','capture'],lead:'defendNectar',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.236 เจ้าของ: เอา Defend Nectar ออกจากเกม (MISSION_CUT) · C2-1 สุ่มภารกิจจากกองกลาง */
     waves:6, recommendedPower:2200, miniAt:2, mini:'Sporewarden Mantis', boss:"Rootmother's Bud", bossHp:3600, bossDmg:46 },
   { name:'Mycelium Marsh', en:'Mycelium Marsh', emoji:'🍄', grid:0x20372d, tint:0x9ae66e, chapter:1, chapterStage:2, ready:true,
     lore:'A living fungal marsh breathes through one moving pocket of clean air while the colony hunts everything outside it',
@@ -10871,7 +10871,7 @@ const STAGES = [
     waves:7, recommendedPower:19800, miniAt:3, mini:'Vault Keeper', boss:'The Seedwarden', bossHp:24000, bossDmg:138 },
   { name:'Throne of the First Seed', en:'Throne of the First Seed', emoji:'👑', grid:0x160f1f, tint:0xb98cff, chapter:2, chapterStage:5, ready:true,
     lore:'At the First Tree sits the one who wears the Crown — take it off and break the curse',
-    objectives:['hunt','defendNectar','capture'],lead:'defendNectar',   /* v8.3.130 Fun Audit (เจ้าของ): ยุบ Last Light รวมกับ Defend Nectar */
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.236 เจ้าของ: เอา Defend Nectar ออก · C3-5 สุ่มภารกิจจากกองกลาง */
     waves:7, recommendedPower:24500, miniAt:3, mini:'Crown Thorn Knight', boss:'The First Planter', bossHp:30000, bossDmg:150 },
 ];
 /* v7.8.101 บทพูดบอสต่อด่าน (Story เท่านั้น) · v7.9.9 เจ้าของ: สั้น ภาษาง่าย พิมพ์ทีละตัว + พูดวนระหว่างสู้
@@ -11756,7 +11756,7 @@ const FP_ARMY=[30,45],FP_DOME=760,FP_ROLES=['captain','tank','shooter','shooter'
 const HUNT_THROW_R=300,HUNT_LOB_T=.85,HUNT_LOB_R=44,HUNT_WIND=.55,HUNT_FLEE=2.8,HUNT_THROW_CD=1.6,HUNT_STK_MAX=10,DEAL_SHOW_MS=1350,DEAL_FLIP_MS=200,DEAL_BIG=2.3,MC86_ORDER=['survive','fill','hunt','purge','capture','cleanAir','defendNectar','breakRoots','seasonCycle','seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain','miniboss','boss'],HH87_ART={heal:'hh87_healer',buff:'hh87_booster',possess:'hh87_possessor'},FP85_ROW={sugar:0,gear:1,honeydrop:2,recipeink:3,starsugar:4},STACK_ON=true,STACK_FROM=5,STACK_AT=18,STACK_MIN_LEFT=45,STACK_CHANCE=.7,STACK_POOL=['shakeTrees','mirrorPath','lastLight','hungerHerald','creepingRoots','grandmasGolem','grandmasPot'],STACK_CAT={capture:'zone',purge:'zone',cleanAir:'zone',defendNectar:'zone',lastLight:'zone',creepingRoots:'zone',grandmasPot:'zone',breakRoots:'zone',shakeTrees:'roam',mirrorPath:'roam',grandmasGolem:'roam',seedRift:'hunt',hungerHerald:'hunt',hunt:'hunt',fill:'hunt',frozenPantry:'global',hungersMouth:'global',vaultAltar:'global',ultimatum:'global',hungerSiege:'global',hungerDomain:'global',seasonCycle:'global'},ANT_SHOT_C11=[.8,1],WAVE_TIMED=true,WAVE_WRAP=8,MISSION_HALF_AT=.5,MISSION_WAVE_DUR={_:90,hunt:80,purge:80,capture:115,frozenPantry:100,grandmasGolem:100,grandmasPot:100,hungerHerald:60,seedRift:75,breakRoots:100,vaultAltar:120,ultimatum:150,hungerDomain:120,seasonCycle:120},MISSION_TIMED_GOAL=['lastLight','creepingRoots','hungerSiege'],LL_MOTH_CD=[6,4.5],LL_MOTH_STEAL=30,LL_WISP_CD=14,HS_SAPPER_CD=8,HS_SAPPER_COST=5,HS_SUPPLY=[15,30],HD_PHASE=[.66,.33],GG_GOLD=.3,GG_REASK=15,GG_ESCORT=2,CR_KINDS={fast:{em:'🌱',c:0x9cff6b,type:'fast',spawn:.65,cut:2.2,name:'Quick root'},thick:{em:'🪵',c:0xc8955a,type:'tank',spawn:1.5,cut:3.2,name:'Thick root'},split:{em:'🌿',c:0xd9a6ff,type:'basic',spawn:1,cut:2.2,split:true,name:'Splitting root'}},CR_BRANCH_LIGHT=24,SR_KINDS=[['basic',.4],['fast',.25],['armored',.2],['split',.15]],SR_LOOK={basic:{c:0x9cff6b,type:'basic'},fast:{c:0xd8ff6b,type:'fast'},armored:{c:0x4f9a2a,type:'tank',worth:2},split:{c:0x6bffd0,type:'basic',split:true}},ST_TREES=[4,5],ST_KINDS=['fruit','hive','golden','mimic','fruit'],ST_HIVE=5,HM_LORD_LIGHT=50,HM_LORD_FULL=80,HM_ELITE_LIGHT=25,HM_ELITE_FULL=40,HM_LIFE_LIGHT=16,HM_LIFE_FULL=14,HM_LIFE_MAX=25,HM_HAND_GROW=.8,HM_MIX=['basic','basic','fast','fast','shooter','tank'],HH_GATES=['swarm','brute','archer'],HH_GATE_LOOK={swarm:{em:'🐜',c:0xff9f6b,name:'Swarm'},brute:{em:'🛡️',c:0x8fb6d8,name:'Brute'},archer:{em:'🏹',c:0x9cff6b,name:'Archer'}},HH_DUR=60,HH_ORBIT=260,HH_BEAM_R=560,HH_BEAM_CD=[2.6,2],HH_POW={hp:1.6,spd:1.2,dmg:1.25},HH_MINIONS=['heal','buff','possess'],HH_MIN_LOOK={heal:{em:'💚',name:'Healer',c:0x6dffb4,type:'basic'},buff:{em:'🎺',name:'Booster',c:0xffd166,type:'basic'},possess:{em:'👻',name:'Possessor',c:0xe8e8ff,type:'fast'}},HH_MIN_MAX=4,HH_HEAL_R=170,HH_HEAL=.04,HH_BUFF_CD=6,HH_GEAR_AT=8;   // v8.2.17 ภารกิจขัดเกลารอบ 2
 const SIG_MISSIONS=['seedRift','shakeTrees','mirrorPath','vaultAltar','lastLight','ultimatum','frozenPantry','hungersMouth','creepingRoots','hungerHerald','grandmasPot','grandmasGolem','hungerSiege','hungerDomain'];
 /* v8.1.164 เจ้าของ: ภารกิจกระจุก (เจอแต่ Hunt/Capture/Escort) → ภารกิจประจำด่านที่เคยเจอ (หรือด่านนั้นผ่านแล้ว) เข้า pool กลาง แล้วสุ่มไปแทนช่อง Capture/Escort/Survive ในด่านอื่น 60% · ไม่เอา Seasonal Harvest (ผูกกับฤดูของ C2-4) · บ้านของภารกิจ = ด่านที่โหลดอาร์ตของมัน */
-const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,grandmasGolem:4,defendNectar:5,cleanAir:6,shakeTrees:11,mirrorPath:12,vaultAltar:13},MISSION_CUT=['lastLight','creepingRoots','breakRoots'],MISSION_ROAM_CHANCE=.6;
+const MISSION_HOME={hungerHerald:0,hungersMouth:1,grandmasPot:2,frozenPantry:3,grandmasGolem:4,cleanAir:6,shakeTrees:11,mirrorPath:12,vaultAltar:13},MISSION_CUT=['lastLight','creepingRoots','breakRoots','defendNectar'],MISSION_ROAM_CHANCE=.6;
 const C1_LATER_LEAGUE=['hungersMouth','grandmasPot','grandmasGolem'];
 /* v8.2.6 เจ้าของ: สำรับภารกิจ — ด่านละ 1 ใบประจำด่าน + ที่เหลือจั่วจากสำรับกลาง (ไม่ซ้ำจนกว่าจะครบรอบ) · C1-1 รอบแรกล็อกแผนสอน · แจกไพ่ก่อนเริ่มด่าน */
 const FILL_TARGET_MAX=35;
@@ -11946,7 +11946,7 @@ function amapNode(id){ if(typeof id!=='string')return null; const p=id.split(','
     name:type==='home'?'Mochitopia':type==='boss'?'The '+fl.name+' Maw':type==='city'?'Candy City of '+pl[Math.floor(n.r2*5)]:AMAP_ADJ[Math.floor(n.r*AMAP_ADJ.length)%AMAP_ADJ.length]+' '+pl[Math.floor(n.r2*5)%5],
     emoji:ty.emoji||fl.emoji}); n.mods=delveMods(n); n.mission=delveMission(n); return n; }
 // v6.31: mod ติดมากับถ้ำ (seed) · ยิ่งลึกยิ่งหลายตัว · mod กลไกตั้งแต่ชั้น 10
-const DELVE_MISSIONS=['hunt','purge','capture','cleanAir','defendNectar'];
+const DELVE_MISSIONS=['hunt','purge','capture','cleanAir'];
 function delveMission(n){ if(n.type==='trial')return 'ultimatum'; if(n.type==='siege')return 'hungerSiege'; if(n.type==='delirium')return 'cleanAir'; if(n.type==='home'||n.type==='boss'||n.type==='vault'||n.type==='shrine'||n.type==='gauntlet'||n.type==='goldvault')return null; return DELVE_MISSIONS[Math.floor(_dh(n.x*7+3,n.d+421)*DELVE_MISSIONS.length)%DELVE_MISSIONS.length]; }
 function delveModCount(n){ if(n.d<=0)return 0; let k=Math.floor(n.d/6)+(n.r2<0.35?1:0); if(n.type==='elite')k++; if(n.type==='boss')k=Math.max(2,k); if(n.type==='vault'||n.type==='shrine'||n.type==='city'||n.type==='goldvault')k--; return Math.max(0,Math.min(4,k)); }
 function delveMods(n){ const k=delveModCount(n),R=mulberry32(Math.floor(_dh(n.x,n.d+911)*1e9)),pool=RECIPE_MODS.filter(m=>m.play||!m.mech||n.d>=10).map(m=>m.id),out=[];

@@ -1,6 +1,6 @@
 # สถานะงานรออาร์ต/เสียง และรอ QA มือถือ
 
-(อัปเดต 26 ธ.ค. 2026 · เกม v8.3.235 · อัปเดตไฟล์นี้เมื่อผูกอาร์ต/เสียงหรือเจ้าของ QA แล้ว)
+(อัปเดต 27 ธ.ค. 2026 · เกม v8.3.236 · อัปเดตไฟล์นี้เมื่อผูกอาร์ต/เสียงหรือเจ้าของ QA แล้ว)
 รายการ "รอ QA" รายเวอร์ชันอยู่ที่ `docs/QA_PENDING.md` · เคสเครื่องจริงที่ต้องตรวจซ้ำ `docs/PLAYTEST_CASES.md` หมวด J · **ก่อน Closed test: ไล่ `docs/PHONE_QA_CLOSED_TEST.md` (v8.3.81–8.3.98 เรียงตามเส้นทางเล่น)**
 
 **v8.3.148 · Art Pack C** ภาพตามรายการชุด A–C ครบแล้ว รอ QA บนมือถือจริง ทดสอบทางอุ่นเมื่อเดินข้ามแถบเย็นและเปลี่ยนขนาดหน้าจอ เปิดปิดเอฟเฟกต์ก่อนเข้าด่าน ตรวจออร่าตามรสที่เลือก ขอบเขตประตู Soul Keeper และการแสดงจานเมื่อสุ่มเมนูใหม่
@@ -53,7 +53,7 @@
 
 **v8.3.216 · รอ QA มือถือ** — Sugar Chest ใช้ฉากทุบหีบเดียวกับ Silver/Gold
 
-**v8.3.215 · รอ QA มือถือ** — ฉากจบเฉพาะ + ฝูง 80 ตัวครบ 14 ภารกิจ · ดูความยากของ Escort / Nectar / Vault และ FPS เครื่องช้า
+**v8.3.215 · รอ QA มือถือ** — ฉากจบเฉพาะ + ฝูง 80 ตัวครบ 14 ภารกิจ · ดูความยากของ Escort / Vault และ FPS เครื่องช้า
 
 **v8.3.214 · รอ QA มือถือ** — Mayhem Finale 5 ภารกิจบทแรก
 
@@ -220,7 +220,8 @@
 - Overcharge (ปิด v8.1.103 · ลบ v8.2.36 + v8.2.52)
 - Kitchen ซ่อน v8.2.52 (`KITCHEN_ON=false` · ตัดสินหลัง Closed test)
 - Capture the Zone → Hunger Crack (v8.2.4 · `CAPTURE_CRACK=true`)
-- Last Light → ยุบรวม Defend Nectar (v8.3.130 · `MISSION_CUT` · C3-5 ใช้ Defend Nectar · อาร์ตตะเกียง `msn71_lantern*` / `cs105_lantern_obj` ไม่ใช้แล้ว)
+- **Defend Nectar → ตัดออก (v8.3.236 เจ้าของ)** · `MISSION_CUT` · ไม่แจกใน Story, Delve, ภารกิจรอง, Atlas · โค้ดและอาร์ตเก็บไว้ · Nectar Vial ย้ายไปได้จาก Seasonal Harvest
+- Last Light → ยุบรวม Defend Nectar (v8.3.130 · `MISSION_CUT` · C3-5 ใช้กองกลางตั้งแต่ v8.3.236 · อาร์ตตะเกียง `msn71_lantern*` / `cs105_lantern_obj` ไม่ใช้แล้ว)
 - Clear the Fog แบบ Lost Wisps (ฉากมืด + ตามหา Wisp + มอนเงา) → หมอกสภาพอากาศ (v8.3.93 · `CLEANAIR_V3=true` · โค้ด V2 และอาร์ตใบ 94/96 ของฉากมืดยังอยู่แต่ไม่ใช้)
 - Berry Jam / Honey Drop → Twist Cream (v8.2.52)
 - Boss Rush ซ่อน (v7.8.89) · Midnight Kitchen Endless เลิก (v6.80)

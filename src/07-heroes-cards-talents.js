@@ -119,7 +119,7 @@ const RELICS = {
   crowdcrush:{ emoji:'🍩', name:'Crowd Crusher',  headline:'+25% to close enemies', desc:'+25% damage to enemies within 160px.', for:'Shotgun · Brawler · Dash Boxer', paths:['shotgun','brawler','dashboxer'] },
   twinbake:  { emoji:'🧁', name:'Twin Bake',      headline:'Unique +40% and faster', desc:'Your Unique skill deals 40% more damage and recharges 15% faster.', for:'Unique-heavy builds', paths:['dashboxer','titan','glacier'] },
   /* v8.2.29 เจ้าของ (SCAMPER รอบ 3A): Pact Relics · ข้อเสียไปที่ด่าน แลกรางวัลดีขึ้น · ออกตั้งแต่ Chapter 2 (ch2) · ผลรวมใน RP_FX/rpMul */
-  stormlantern:{emoji:'🏮', name:'Storm Lantern', ch2:true, headline:'+30% vs shocked · shadows', desc:'+30% damage to shocked enemies', stage:'Mirror World and Last Light get twice the shadows and moths', reward:'Those missions give +1 currency', paths:['tempest','storm','smite'] },
+  stormlantern:{emoji:'🏮', name:'Storm Lantern', ch2:true, headline:'+30% vs shocked · shadows', desc:'+30% damage to shocked enemies', stage:'Mirror World gets twice the shadows', reward:'Mirror World gives +1 currency', paths:['tempest','storm','smite'] },
   goldenappetite:{emoji:'🍯', name:'Golden Appetite', ch2:true, headline:'+30% Sugar · faster foes', desc:'+30% Sugar from monsters', stage:'Monsters move 10% faster', reward:'Golden Waves 12% instead of 5%' },
   elitebait: { emoji:'🪝', name:'Elite Bait', ch2:true, headline:'+20% vs elites · 2× elites', desc:'+20% damage to elites, minibosses and bosses', stage:'Twice as many Elites', reward:'Elites drop gear 50% more' },
   cursedcrown:{emoji:'👑', name:'Cursed Crown', ch2:true, headline:'Wave curses · missions +50%', desc:'Mission rewards +50%', stage:'Every wave starts with a random curse (swarm, elites or fast monsters)', reward:'Mission Sugar and currency +50%' },
@@ -131,7 +131,7 @@ const RELICS = {
 };
 // คู่ synergy — ถือครบทั้งคู่ = ผลพิเศษเพิ่ม (โชว์ในการ์ดเมื่อถืออีกครึ่งอยู่แล้ว)
 /* v8.2.29 Pact Relics: ผลกับด่าน (ตัวคูณ) · id = key ของ RELICS หรือ TRADEOFFS */
-const RP_FX={t_armor:{eliteRate:1.5,eliteDrop:1.5},t_rush:{foeSpd:1.15},glass:{foeHp:1.2,lootUp:.25},stormlantern:{shade:2,cur:['mirrorPath','defendNectar']},goldenappetite:{foeSpd:1.1,gold:.12},elitebait:{eliteRate:2,eliteDrop:1.5},
+const RP_FX={t_armor:{eliteRate:1.5,eliteDrop:1.5},t_rush:{foeSpd:1.15},glass:{foeHp:1.2,lootUp:.25},stormlantern:{shade:2,cur:['mirrorPath']},goldenappetite:{foeSpd:1.1,gold:.12},elitebait:{eliteRate:2,eliteDrop:1.5},
   cursedcrown:{curse:1,msnRw:1.5},frostdebt:{pantry:1.3,rwType:{frozenPantry:1.5}},rootpact:{rootFast:1.25},hastyclock:{msnTime:.85,msnRw:1.4},glassgarden:{foeShot:1.2,starsugar:1}},
   RP_CURSES=[{id:'swarm',em:'🐜',name:'Swarm',fx:{spawn:1.35}},{id:'elite',em:'💀',name:'Elite Pack',fx:{eliteRate:1.6}},{id:'fast',em:'💨',name:'Fast Monsters',fx:{foeSpd:1.15}}];
 const RELIC_SYNERGIES = [

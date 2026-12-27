@@ -1,6 +1,13 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.235 — Smooth Loading
+# Latest delivery: v8.3.236 — No More Nectar
+
+- **Owner:** Defend Nectar was boring (a 34–47 s timer, nothing to do but stand near a flower), so it is out of the game.
+- `MISSION_CUT` now has `defendNectar`: it is never dealt, roamed, stacked, offered as a side mission, picked in the Delve or listed in the Atlas (points come back). C2-1 and C3-5 have no fixed mission and draw from the shared deck. `DELVE_MISSIONS` has 4 types.
+- **Nectar Vial** stays: its pieces now come from Seasonal Harvest (C2-4). Saved pieces and vials are kept. Storm Lantern text and bonus now name only Mirror World.
+- Code and art stay in the repo, like the earlier cuts. New test `tests/nectar-cut-83236.test.cjs` also checks that every charm comes from a live mission.
+
+# Previous delivery: v8.3.235 — Smooth Loading
 
 Owner request (26 Dec): the five fixes on the AI side from the full review. Bug fixing and clean-up only: no balance numbers and no page structure changed.
 
@@ -10,12 +17,3 @@ Owner request (26 Dec): the five fixes on the AI side from the full review. Bug 
 - **QA bots:** past half of the time limit a bot goes straight to the final boss and wears its HP down to 2%, so all phases, the death and the reward screens are played; mission runs use 130 game seconds; the nightly report has a Boss section.
 - **QA list:** `docs/QA_PENDING.md` = 20 important checks; the 363 old lines are in `docs/QA_ARCHIVE.md`; `bump-version` keeps only the 5 newest version lines.
 - **Tests:** new `tests/stall-fog-bots-83235.test.cjs`; `asset-cache`, `stage-art-ready836` and `fog-puff-alpha-83163` updated.
-
-# Previous delivery: v8.3.234 — Welcome Gift
-
-Owner request (25 Dec): add a Welcome Gift, a THB 19 First Purchase and more ways to earn 🧶 Thread. Numbers chosen by the owner.
-
-- **Welcome Gift (free, once):** pops in the Lobby after clearing C1-1, before Daily Login: Kitty Ears + 50 Thread + 300 Sugar. Existing players get it too. The hat goes on at once if no hat is worn. Already own it: its price (200 Thread) is given instead.
-- **First Pack THB 19 (once per person, hidden with `IAP_ENABLED=false`):** 80 Lollipops + Sugar Crown. No Gear, Sugar or Thread. Already own the crown: the next hat you do not have. Granting twice pays nothing.
-- **Thread sources:** first win of the day +30 (Story or Delve, shown with the streak) · Story clear +2 / +4 / +10 on Easy / Medium / Hard (Hard unchanged) · full Daily week +100 on top of the Gold Chest · Cookie Shop 5 → 15 per item (still 3 a week for 15 cookies each).
-- **Tests:** `tests/welcome-thread-83234.test.cjs`; `tests/owner-batch-83160.test.cjs` follows the new clear reward.

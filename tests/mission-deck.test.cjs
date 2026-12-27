@@ -22,7 +22,7 @@ const nxt=s.missionDeckDraw(1,[])[0];assert(pool.includes(nxt)&&!seen.slice(-4).
 // unseen missions come first
 D.missionDeck=null;D.missionLog={};for(const t of pool)D.missionLog[t]=1;delete D.missionLog.mirrorPath;assert.strictEqual(s.missionDeckDraw(1,[])[0],'mirrorPath');
 // general missions are only 5 of the pool now
-assert.strictEqual(pool.filter(t=>['fill','survive','hunt','purge','capture'].includes(t)).length,5);assert(pool.length>=15);
+assert.strictEqual(pool.filter(t=>['fill','survive','hunt','purge','capture'].includes(t)).length,5);assert(pool.length>=14&&!pool.includes('defendNectar'));   /* v8.3.236 Defend Nectar cut */
 // wiring
 assert(/this\._missionDeal=MISSION_DECK&&!this\.riftMode/.test(src)&&/missionDealShow\((?:this\._missionDeal|deal),/.test(src),'stage start deals cards');
 assert(/this\.stageIndex=idx; this\._skinTagFor=null; this\._missionDeal=null;/.test(src),'deal reset on every stage start');

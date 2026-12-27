@@ -143,7 +143,7 @@ const STAGES = [
     waves:5, recommendedPower:1450, miniAt:2, mini:'Banquet Executioner', boss:'Hunger’s Mouth', bossHp:2800, bossDmg:40 },
   { name:'The Fermented Canopy', en:'The Fermented Canopy', emoji:'🌿', grid:0x143c35, tint:0x56e5bd, chapter:1, chapterStage:1, ready:true,
     lore:'The wounded root slides into the garden and starts growing the Hunger a new body from stolen memories',
-    objectives:['defendNectar','hunt','purge','capture'],lead:'defendNectar',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.236 เจ้าของ: เอา Defend Nectar ออกจากเกม (MISSION_CUT) · C2-1 สุ่มภารกิจจากกองกลาง */
     waves:6, recommendedPower:2200, miniAt:2, mini:'Sporewarden Mantis', boss:"Rootmother's Bud", bossHp:3600, bossDmg:46 },
   { name:'Mycelium Marsh', en:'Mycelium Marsh', emoji:'🍄', grid:0x20372d, tint:0x9ae66e, chapter:1, chapterStage:2, ready:true,
     lore:'A living fungal marsh breathes through one moving pocket of clean air while the colony hunts everything outside it',
@@ -180,7 +180,7 @@ const STAGES = [
     waves:7, recommendedPower:19800, miniAt:3, mini:'Vault Keeper', boss:'The Seedwarden', bossHp:24000, bossDmg:138 },
   { name:'Throne of the First Seed', en:'Throne of the First Seed', emoji:'👑', grid:0x160f1f, tint:0xb98cff, chapter:2, chapterStage:5, ready:true,
     lore:'At the First Tree sits the one who wears the Crown — take it off and break the curse',
-    objectives:['hunt','defendNectar','capture'],lead:'defendNectar',   /* v8.3.130 Fun Audit (เจ้าของ): ยุบ Last Light รวมกับ Defend Nectar */
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.236 เจ้าของ: เอา Defend Nectar ออก · C3-5 สุ่มภารกิจจากกองกลาง */
     waves:7, recommendedPower:24500, miniAt:3, mini:'Crown Thorn Knight', boss:'The First Planter', bossHp:30000, bossDmg:150 },
 ];
 /* v7.8.101 บทพูดบอสต่อด่าน (Story เท่านั้น) · v7.9.9 เจ้าของ: สั้น ภาษาง่าย พิมพ์ทีละตัว + พูดวนระหว่างสู้

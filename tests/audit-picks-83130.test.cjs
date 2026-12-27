@@ -18,9 +18,9 @@ assert(s.includes('ULT_POPUP=true,')&&method('ultNextPick').includes("o.type==='
 // 5 Deal cards: names 11 px (were 7–8 px)
 assert(s.includes('DEAL_NAME_PX=13,')&&method('missionDealShow').includes("fontSize:(typeof DEAL_NAME_PX==='number'?DEAL_NAME_PX:13)+'px'")&&!method('missionDealShow').includes("fontSize:(cw<56?7:8)+'px'"),'deal names');
 // 6 Last Light merged: C3-5 lead is Defend Nectar, never dealt, roamed or used as a side mission; Atlas points refunded
-assert(s.includes("objectives:['hunt','defendNectar','capture'],lead:'defendNectar',")&&!/lead:'lastLight'/.test(s),'C3-5 lead');
-assert(!/lastLight:14/.test(s)&&s.includes("MISSION_CUT=['lastLight','creepingRoots','breakRoots']")&&!s.includes("{mission:'lastLight'"),'not in home/roam/side lists');
-assert(s.includes("stormlantern:{shade:2,cur:['mirrorPath','defendNectar']}"),'relic keeps a target');
+assert(!/lead:'(lastLight|defendNectar)'/.test(s),'C3-5 has no lead mission since v8.3.236');
+assert(!/lastLight:14/.test(s)&&s.includes("MISSION_CUT=['lastLight','creepingRoots','breakRoots','defendNectar']")&&!s.includes("{mission:'lastLight'"),'not in home/roam/side lists');
+assert(s.includes("stormlantern:{shade:2,cur:['mirrorPath']}"),'relic keeps a target');
 const ma=vm.runInNewContext("const MISSION_CUT=['lastLight'],MA_COST=[1,2,3],MC86_ORDER=['hunt','lastLight','defendNectar','boss'],WAVE_OBJECTIVES={hunt:1,lastLight:1,defendNectar:1};let M={pts:9,nodes:{lastLight:[1,1,0],hunt:[1,0,0]},focus:[]};function maData(){return M;}"+s.slice(s.indexOf('function maTypes('),s.indexOf('\n',s.indexOf('function maTypes(')))+'\n'+s.slice(s.indexOf('function maSpent('),s.indexOf('\n',s.indexOf('function maSpent(')))+';({types:maTypes(),spent:maSpent()})',{});
 assert.deepEqual(Array.from(ma.types),['hunt','defendNectar'],'Atlas hides Last Light');assert.equal(ma.spent,1,'Last Light points refunded');
 console.log('audit-picks-83130: ok');
