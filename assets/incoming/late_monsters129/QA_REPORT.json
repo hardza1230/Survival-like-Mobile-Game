@@ -3226,5 +3226,1085 @@
     ],
     "bodyHeightPass": true,
     "flying": false
+  },
+  {
+    "key": "c34_m_bomber",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "5611f089b74b1d3de86448044d1b56da8c2c4ac06f18e18731d49d411c3b2783",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 102,
+        "minMargin": 14,
+        "alphaCoverage": 0.654
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 140,
+        "bodyWidth": 112,
+        "minMargin": 14,
+        "alphaCoverage": 0.599
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 132,
+        "minMargin": 14,
+        "alphaCoverage": 0.521
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 130,
+        "bodyWidth": 115,
+        "minMargin": 14,
+        "alphaCoverage": 0.616
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 131,
+        "bodyWidth": 97,
+        "minMargin": 14,
+        "alphaCoverage": 0.712
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 132,
+        "bodyWidth": 102,
+        "minMargin": 14,
+        "alphaCoverage": 0.649
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 135,
+        "bodyWidth": 96,
+        "minMargin": 14,
+        "alphaCoverage": 0.676
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 104,
+        "minMargin": 14,
+        "alphaCoverage": 0.639
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 140,
+        "bodyWidth": 106,
+        "minMargin": 14,
+        "alphaCoverage": 0.638
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 132,
+        "bodyWidth": 118,
+        "minMargin": 14,
+        "alphaCoverage": 0.614
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 126,
+        "bodyWidth": 134,
+        "minMargin": 14,
+        "alphaCoverage": 0.612
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 133,
+        "bodyWidth": 156,
+        "minMargin": 14,
+        "alphaCoverage": 0.554
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 126,
+        "bodyWidth": 164,
+        "minMargin": 14,
+        "alphaCoverage": 0.566
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 129,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.61
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 134,
+        "bodyWidth": 115,
+        "minMargin": 14,
+        "alphaCoverage": 0.606
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 137,
+        "bodyWidth": 111,
+        "minMargin": 14,
+        "alphaCoverage": 0.617
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 141,
+        "bodyWidth": 129,
+        "minMargin": 14,
+        "alphaCoverage": 0.559
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 127,
+        "bodyWidth": 141,
+        "minMargin": 14,
+        "alphaCoverage": 0.611
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 92,
+        "bodyWidth": 163,
+        "minMargin": 14,
+        "alphaCoverage": 0.632
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 57,
+        "bodyWidth": 176,
+        "minMargin": 8,
+        "alphaCoverage": 0.586
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      135,
+      150
+    ],
+    "bodyHeightPass": true,
+    "flying": false
+  },
+  {
+    "key": "c34_m_fast",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "0bc846f1263584b3643b4295bc80f39b11ac93b473874b2b42706c540e8a0f03",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 143,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.513
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 143,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.483
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 141,
+        "bodyWidth": 139,
+        "minMargin": 14,
+        "alphaCoverage": 0.45
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 141,
+        "bodyWidth": 141,
+        "minMargin": 14,
+        "alphaCoverage": 0.426
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 138,
+        "minMargin": 14,
+        "alphaCoverage": 0.438
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 141,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.454
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.452
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 133,
+        "minMargin": 14,
+        "alphaCoverage": 0.505
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 144,
+        "bodyWidth": 132,
+        "minMargin": 14,
+        "alphaCoverage": 0.504
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 129,
+        "bodyWidth": 132,
+        "minMargin": 14,
+        "alphaCoverage": 0.488
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 123,
+        "bodyWidth": 135,
+        "minMargin": 14,
+        "alphaCoverage": 0.513
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 133,
+        "bodyWidth": 137,
+        "minMargin": 14,
+        "alphaCoverage": 0.482
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 125,
+        "bodyWidth": 153,
+        "minMargin": 14,
+        "alphaCoverage": 0.467
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 132,
+        "bodyWidth": 143,
+        "minMargin": 13,
+        "alphaCoverage": 0.471
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 129,
+        "bodyWidth": 134,
+        "minMargin": 14,
+        "alphaCoverage": 0.474
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 134,
+        "minMargin": 14,
+        "alphaCoverage": 0.498
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 133,
+        "bodyWidth": 130,
+        "minMargin": 14,
+        "alphaCoverage": 0.512
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 105,
+        "bodyWidth": 135,
+        "minMargin": 13,
+        "alphaCoverage": 0.576
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 84,
+        "bodyWidth": 147,
+        "minMargin": 13,
+        "alphaCoverage": 0.566
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 58,
+        "bodyWidth": 152,
+        "minMargin": 13,
+        "alphaCoverage": 0.617
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      135,
+      150
+    ],
+    "bodyHeightPass": true,
+    "flying": false
+  },
+  {
+    "key": "c34_m_shooter",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "c076f15cb6a830c1f3de4e4d75086dad9818a0aab732633f46017e8de556a9be",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 144,
+        "bodyWidth": 103,
+        "minMargin": 14,
+        "alphaCoverage": 0.658
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 101,
+        "minMargin": 14,
+        "alphaCoverage": 0.656
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 138,
+        "bodyWidth": 105,
+        "minMargin": 14,
+        "alphaCoverage": 0.65
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 134,
+        "bodyWidth": 109,
+        "minMargin": 13,
+        "alphaCoverage": 0.637
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 131,
+        "bodyWidth": 119,
+        "minMargin": 14,
+        "alphaCoverage": 0.599
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 136,
+        "bodyWidth": 108,
+        "minMargin": 14,
+        "alphaCoverage": 0.64
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 137,
+        "bodyWidth": 101,
+        "minMargin": 13,
+        "alphaCoverage": 0.659
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 102,
+        "minMargin": 14,
+        "alphaCoverage": 0.67
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 149,
+        "bodyWidth": 105,
+        "minMargin": 14,
+        "alphaCoverage": 0.657
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 146,
+        "bodyWidth": 109,
+        "minMargin": 14,
+        "alphaCoverage": 0.647
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 143,
+        "bodyWidth": 122,
+        "minMargin": 14,
+        "alphaCoverage": 0.616
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 131,
+        "bodyWidth": 150,
+        "minMargin": 13,
+        "alphaCoverage": 0.593
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 127,
+        "bodyWidth": 160,
+        "minMargin": 14,
+        "alphaCoverage": 0.556
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 138,
+        "bodyWidth": 124,
+        "minMargin": 13,
+        "alphaCoverage": 0.624
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 143,
+        "bodyWidth": 108,
+        "minMargin": 14,
+        "alphaCoverage": 0.645
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 145,
+        "bodyWidth": 117,
+        "minMargin": 14,
+        "alphaCoverage": 0.614
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 146,
+        "bodyWidth": 117,
+        "minMargin": 14,
+        "alphaCoverage": 0.604
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 135,
+        "bodyWidth": 119,
+        "minMargin": 14,
+        "alphaCoverage": 0.628
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 96,
+        "bodyWidth": 143,
+        "minMargin": 14,
+        "alphaCoverage": 0.629
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 56,
+        "bodyWidth": 140,
+        "minMargin": 14,
+        "alphaCoverage": 0.622
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      135,
+      150
+    ],
+    "bodyHeightPass": true,
+    "flying": false
+  },
+  {
+    "key": "c34_m_siege",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "2c600192679c11c9fec81c659b1c29fdf60cc07cbfac29a4c3fa8ce2d4664c1c",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 167,
+        "bodyWidth": 120,
+        "minMargin": 10,
+        "alphaCoverage": 0.687
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 164,
+        "bodyWidth": 131,
+        "minMargin": 14,
+        "alphaCoverage": 0.631
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 164,
+        "bodyWidth": 127,
+        "minMargin": 14,
+        "alphaCoverage": 0.631
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 164,
+        "bodyWidth": 124,
+        "minMargin": 14,
+        "alphaCoverage": 0.617
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 166,
+        "bodyWidth": 119,
+        "minMargin": 12,
+        "alphaCoverage": 0.592
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 166,
+        "bodyWidth": 121,
+        "minMargin": 12,
+        "alphaCoverage": 0.601
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 165,
+        "bodyWidth": 119,
+        "minMargin": 13,
+        "alphaCoverage": 0.615
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 166,
+        "bodyWidth": 120,
+        "minMargin": 12,
+        "alphaCoverage": 0.663
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 159,
+        "bodyWidth": 119,
+        "minMargin": 14,
+        "alphaCoverage": 0.68
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 160,
+        "bodyWidth": 145,
+        "minMargin": 14,
+        "alphaCoverage": 0.587
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 152,
+        "bodyWidth": 168,
+        "minMargin": 12,
+        "alphaCoverage": 0.553
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 161,
+        "bodyWidth": 168,
+        "minMargin": 12,
+        "alphaCoverage": 0.633
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 140,
+        "bodyWidth": 158,
+        "minMargin": 14,
+        "alphaCoverage": 0.657
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 126,
+        "bodyWidth": 170,
+        "minMargin": 11,
+        "alphaCoverage": 0.604
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 136,
+        "bodyWidth": 149,
+        "minMargin": 14,
+        "alphaCoverage": 0.62
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 156,
+        "bodyWidth": 119,
+        "minMargin": 14,
+        "alphaCoverage": 0.661
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 162,
+        "bodyWidth": 158,
+        "minMargin": 14,
+        "alphaCoverage": 0.612
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 147,
+        "minMargin": 14,
+        "alphaCoverage": 0.649
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 105,
+        "bodyWidth": 165,
+        "minMargin": 13,
+        "alphaCoverage": 0.675
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 82,
+        "bodyWidth": 168,
+        "minMargin": 11,
+        "alphaCoverage": 0.62
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      165,
+      172
+    ],
+    "bodyHeightPass": true,
+    "flying": false
+  },
+  {
+    "key": "c35_m_basic",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "8dec53f62fe1a5d980a318ef44371ae99578bab76523718f36546217375451a3",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 144,
+        "bodyWidth": 122,
+        "minMargin": 14,
+        "alphaCoverage": 0.581
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 145,
+        "bodyWidth": 122,
+        "minMargin": 14,
+        "alphaCoverage": 0.546
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 129,
+        "minMargin": 14,
+        "alphaCoverage": 0.514
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 133,
+        "bodyWidth": 135,
+        "minMargin": 14,
+        "alphaCoverage": 0.525
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 130,
+        "bodyWidth": 134,
+        "minMargin": 14,
+        "alphaCoverage": 0.512
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 132,
+        "bodyWidth": 130,
+        "minMargin": 14,
+        "alphaCoverage": 0.514
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 124,
+        "minMargin": 14,
+        "alphaCoverage": 0.532
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 146,
+        "bodyWidth": 123,
+        "minMargin": 14,
+        "alphaCoverage": 0.555
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 144,
+        "bodyWidth": 122,
+        "minMargin": 14,
+        "alphaCoverage": 0.572
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 139,
+        "bodyWidth": 128,
+        "minMargin": 14,
+        "alphaCoverage": 0.553
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 142,
+        "bodyWidth": 126,
+        "minMargin": 14,
+        "alphaCoverage": 0.551
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 154,
+        "bodyWidth": 120,
+        "minMargin": 14,
+        "alphaCoverage": 0.554
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 141,
+        "bodyWidth": 141,
+        "minMargin": 14,
+        "alphaCoverage": 0.474
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 131,
+        "bodyWidth": 155,
+        "minMargin": 14,
+        "alphaCoverage": 0.478
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 137,
+        "bodyWidth": 130,
+        "minMargin": 14,
+        "alphaCoverage": 0.512
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 145,
+        "bodyWidth": 125,
+        "minMargin": 14,
+        "alphaCoverage": 0.547
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 143,
+        "bodyWidth": 141,
+        "minMargin": 14,
+        "alphaCoverage": 0.52
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 129,
+        "bodyWidth": 139,
+        "minMargin": 14,
+        "alphaCoverage": 0.561
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 92,
+        "bodyWidth": 150,
+        "minMargin": 14,
+        "alphaCoverage": 0.541
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 66,
+        "bodyWidth": 155,
+        "minMargin": 13,
+        "alphaCoverage": 0.458
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      135,
+      150
+    ],
+    "bodyHeightPass": true,
+    "flying": false
+  },
+  {
+    "key": "c34_m_tank",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "c44e962e66739d6603937fd29f2b2b87058ba2dee10fa4715c48f2cd41a5d9b5",
+    "width": 768,
+    "height": 960,
+    "frames": [
+      {
+        "frame": 0,
+        "feetY": 177,
+        "bodyHeight": 160,
+        "bodyWidth": 137,
+        "minMargin": 13,
+        "alphaCoverage": 0.664
+      },
+      {
+        "frame": 1,
+        "feetY": 177,
+        "bodyHeight": 162,
+        "bodyWidth": 132,
+        "minMargin": 14,
+        "alphaCoverage": 0.68
+      },
+      {
+        "frame": 2,
+        "feetY": 177,
+        "bodyHeight": 165,
+        "bodyWidth": 127,
+        "minMargin": 10,
+        "alphaCoverage": 0.658
+      },
+      {
+        "frame": 3,
+        "feetY": 177,
+        "bodyHeight": 158,
+        "bodyWidth": 137,
+        "minMargin": 14,
+        "alphaCoverage": 0.663
+      },
+      {
+        "frame": 4,
+        "feetY": 177,
+        "bodyHeight": 159,
+        "bodyWidth": 147,
+        "minMargin": 14,
+        "alphaCoverage": 0.624
+      },
+      {
+        "frame": 5,
+        "feetY": 177,
+        "bodyHeight": 159,
+        "bodyWidth": 132,
+        "minMargin": 14,
+        "alphaCoverage": 0.672
+      },
+      {
+        "frame": 6,
+        "feetY": 177,
+        "bodyHeight": 159,
+        "bodyWidth": 127,
+        "minMargin": 14,
+        "alphaCoverage": 0.674
+      },
+      {
+        "frame": 7,
+        "feetY": 177,
+        "bodyHeight": 159,
+        "bodyWidth": 135,
+        "minMargin": 14,
+        "alphaCoverage": 0.657
+      },
+      {
+        "frame": 8,
+        "feetY": 177,
+        "bodyHeight": 152,
+        "bodyWidth": 137,
+        "minMargin": 13,
+        "alphaCoverage": 0.681
+      },
+      {
+        "frame": 9,
+        "feetY": 177,
+        "bodyHeight": 152,
+        "bodyWidth": 136,
+        "minMargin": 13,
+        "alphaCoverage": 0.693
+      },
+      {
+        "frame": 10,
+        "feetY": 177,
+        "bodyHeight": 154,
+        "bodyWidth": 144,
+        "minMargin": 14,
+        "alphaCoverage": 0.682
+      },
+      {
+        "frame": 11,
+        "feetY": 177,
+        "bodyHeight": 168,
+        "bodyWidth": 163,
+        "minMargin": 10,
+        "alphaCoverage": 0.604
+      },
+      {
+        "frame": 12,
+        "feetY": 177,
+        "bodyHeight": 137,
+        "bodyWidth": 166,
+        "minMargin": 12,
+        "alphaCoverage": 0.604
+      },
+      {
+        "frame": 13,
+        "feetY": 177,
+        "bodyHeight": 144,
+        "bodyWidth": 162,
+        "minMargin": 13,
+        "alphaCoverage": 0.616
+      },
+      {
+        "frame": 14,
+        "feetY": 177,
+        "bodyHeight": 151,
+        "bodyWidth": 144,
+        "minMargin": 14,
+        "alphaCoverage": 0.628
+      },
+      {
+        "frame": 15,
+        "feetY": 177,
+        "bodyHeight": 151,
+        "bodyWidth": 136,
+        "minMargin": 14,
+        "alphaCoverage": 0.671
+      },
+      {
+        "frame": 16,
+        "feetY": 177,
+        "bodyHeight": 165,
+        "bodyWidth": 150,
+        "minMargin": 13,
+        "alphaCoverage": 0.618
+      },
+      {
+        "frame": 17,
+        "feetY": 177,
+        "bodyHeight": 151,
+        "bodyWidth": 153,
+        "minMargin": 13,
+        "alphaCoverage": 0.68
+      },
+      {
+        "frame": 18,
+        "feetY": 177,
+        "bodyHeight": 122,
+        "bodyWidth": 164,
+        "minMargin": 13,
+        "alphaCoverage": 0.711
+      },
+      {
+        "frame": 19,
+        "feetY": 177,
+        "bodyHeight": 91,
+        "bodyWidth": 169,
+        "minMargin": 11,
+        "alphaCoverage": 0.614
+      }
+    ],
+    "uniqueFrames": 20,
+    "walkFeetVariation": 0,
+    "targetBodyHeight": [
+      155,
+      165
+    ],
+    "bodyHeightPass": true,
+    "flying": false
   }
 ]
