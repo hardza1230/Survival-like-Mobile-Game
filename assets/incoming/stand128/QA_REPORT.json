@@ -108,5 +108,325 @@
     "maxLandmarkOffsetPx": 2,
     "faceTolerancePass": true,
     "landmarkMeasurement": "Visually marked eye centers and fringe point, after canvas alignment"
+  },
+  {
+    "key": "stand_mint",
+    "width": 768,
+    "height": 1024,
+    "sha256": "dd624f654511622798c22de263736cab5fd65d8614967e902ce8a73adbc9dfdd",
+    "feetY": 1005,
+    "bodyWidth": 420,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 1,
+        "meanColorError": 15.2
+      },
+      {
+        "dx": 0,
+        "dy": 1,
+        "meanColorError": 12.1
+      },
+      {
+        "dx": 1,
+        "dy": 1,
+        "meanColorError": 14.7
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1.4,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_cocoa",
+    "width": 768,
+    "height": 1024,
+    "sha256": "d1ece7f7dcd238f1da0050bea876896f80eb6080b4b93a2cfcac99d1687c8e3a",
+    "feetY": 1005,
+    "bodyWidth": 423,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 10.6
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 8.8
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 11.2
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_taro",
+    "width": 768,
+    "height": 1024,
+    "sha256": "17484ee6e541944321eae2e3b5137be2a1441b843e4438b3d6ff8beca56af6e2",
+    "feetY": 1005,
+    "bodyWidth": 367,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": -1,
+        "dy": -1,
+        "meanColorError": 12
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 9.1
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 11.6
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1.4,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_yuzu",
+    "width": 768,
+    "height": 1024,
+    "sha256": "cfcf357a24ebc129ef8265f57f0213e7a751b60f05051db2bbbf4984fe9ee8d5",
+    "feetY": 1005,
+    "bodyWidth": 421,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 14.2
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 8.9
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 14.9
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_sesame",
+    "width": 768,
+    "height": 1024,
+    "sha256": "24801ab209e9902cf4c95587e97dc579e16e863710d94a8ac2a570369118aca2",
+    "feetY": 1005,
+    "bodyWidth": 421,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 13.3
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 11.8
+      },
+      {
+        "dx": 0,
+        "dy": 1,
+        "meanColorError": 13
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_momo__sakura",
+    "width": 768,
+    "height": 1024,
+    "sha256": "e37882317d15e81654efbf4105c9d698869aa60b0a4201b40e103aafef92bc32",
+    "feetY": 1005,
+    "bodyWidth": 446,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 13.4
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 14.4
+      },
+      {
+        "dx": -1,
+        "dy": -2,
+        "meanColorError": 7.3
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 2.2,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_mint__snow",
+    "width": 768,
+    "height": 1024,
+    "sha256": "bc65b6b010311a019edfa090c8f11ab3b0ac5062ff2fa8f881f12df6f6608a78",
+    "feetY": 1005,
+    "bodyWidth": 419,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 11.1
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 10.2
+      },
+      {
+        "dx": 1,
+        "dy": 1,
+        "meanColorError": 12.3
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1.4,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_taro__star",
+    "width": 768,
+    "height": 1024,
+    "sha256": "6afdc6b3b2b811f28ea10d3397728a8be1942f67d7d475bbf725cac0d7425784",
+    "feetY": 1005,
+    "bodyWidth": 407,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": -1,
+        "meanColorError": 9
+      },
+      {
+        "dx": 0,
+        "dy": -1,
+        "meanColorError": 9.3
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 9.2
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_yuzu__summer",
+    "width": 768,
+    "height": 1024,
+    "sha256": "a0ef9ba2686ebdb8e473cad5a4da090a330a9247ed660e3c58518b50d61a3dbf",
+    "feetY": 1005,
+    "bodyWidth": 399,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 16.1
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 8.6
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 14.8
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 0,
+    "faceTolerancePass": true
+  },
+  {
+    "key": "stand_sesame__moon",
+    "width": 768,
+    "height": 1024,
+    "sha256": "6066ecec65544013a44d8b1add9f8f4b803e08a180a39e0ad20d059963ae8c3e",
+    "feetY": 1005,
+    "bodyWidth": 433,
+    "alpha": {
+      "rgba8": true,
+      "transparent": true
+    },
+    "faceMeasurements": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 8.9
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "meanColorError": 9
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "meanColorError": 9.6
+      }
+    ],
+    "measurementMethod": "Integer alignment of three local eye and fringe patches against the Everyday card; color matching estimates geometry.",
+    "maxLandmarkOffsetPx": 1,
+    "faceTolerancePass": true
   }
 ]

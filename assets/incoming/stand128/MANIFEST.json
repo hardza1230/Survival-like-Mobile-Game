@@ -40,5 +40,215 @@
       200
     ],
     "feetY": 1005
+  },
+  {
+    "key": "stand_mint",
+    "file": "stand_mint.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      414,
+      284,
+      191
+    ],
+    "feetY": 1005,
+    "bytes": 795289,
+    "sha256": "dd624f654511622798c22de263736cab5fd65d8614967e902ce8a73adbc9dfdd"
+  },
+  {
+    "key": "stand_cocoa",
+    "file": "stand_cocoa.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      410,
+      278,
+      200
+    ],
+    "feetY": 1005,
+    "bytes": 716059,
+    "sha256": "d1ece7f7dcd238f1da0050bea876896f80eb6080b4b93a2cfcac99d1687c8e3a"
+  },
+  {
+    "key": "stand_taro",
+    "file": "stand_taro.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      400,
+      272,
+      188
+    ],
+    "feetY": 1005,
+    "bytes": 725186,
+    "sha256": "17484ee6e541944321eae2e3b5137be2a1441b843e4438b3d6ff8beca56af6e2"
+  },
+  {
+    "key": "stand_yuzu",
+    "file": "stand_yuzu.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      397,
+      269,
+      190
+    ],
+    "feetY": 1005,
+    "bytes": 839802,
+    "sha256": "cfcf357a24ebc129ef8265f57f0213e7a751b60f05051db2bbbf4984fe9ee8d5"
+  },
+  {
+    "key": "stand_sesame",
+    "file": "stand_sesame.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      410,
+      292,
+      194
+    ],
+    "feetY": 1005,
+    "bytes": 728675,
+    "sha256": "24801ab209e9902cf4c95587e97dc579e16e863710d94a8ac2a570369118aca2"
+  },
+  {
+    "key": "stand_momo__sakura",
+    "file": "stand_momo__sakura.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      403,
+      278,
+      188
+    ],
+    "feetY": 1005,
+    "bytes": 807902,
+    "sha256": "e37882317d15e81654efbf4105c9d698869aa60b0a4201b40e103aafef92bc32"
+  },
+  {
+    "key": "stand_mint__snow",
+    "file": "stand_mint__snow.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      414,
+      284,
+      191
+    ],
+    "feetY": 1005,
+    "bytes": 816385,
+    "sha256": "bc65b6b010311a019edfa090c8f11ab3b0ac5062ff2fa8f881f12df6f6608a78"
+  },
+  {
+    "key": "stand_taro__star",
+    "file": "stand_taro__star.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      400,
+      272,
+      188
+    ],
+    "feetY": 1005,
+    "bytes": 751498,
+    "sha256": "6afdc6b3b2b811f28ea10d3397728a8be1942f67d7d475bbf725cac0d7425784"
+  },
+  {
+    "key": "stand_yuzu__summer",
+    "file": "stand_yuzu__summer.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      397,
+      269,
+      190
+    ],
+    "feetY": 1005,
+    "bytes": 775932,
+    "sha256": "a0ef9ba2686ebdb8e473cad5a4da090a330a9247ed660e3c58518b50d61a3dbf"
+  },
+  {
+    "key": "stand_sesame__moon",
+    "file": "stand_sesame__moon.png",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "anchor": "bottom",
+    "loop": false,
+    "background": "transparent",
+    "face": [
+      410,
+      292,
+      194
+    ],
+    "feetY": 1005,
+    "bytes": 813406,
+    "sha256": "6066ecec65544013a44d8b1add9f8f4b803e08a180a39e0ad20d059963ae8c3e"
   }
 ]
