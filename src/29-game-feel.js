@@ -3,7 +3,7 @@
 const FEEL={
   fly:{min:140,max:260,bounce:2,cap:[12,6,0],ms:460,spin:13},
   boom:{shrink:60,push:40,pushSec:.12,chain:.45,step:.07,max:7,big:110},
-  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, wave:{ms:800,cap:[36,18,0]},
+  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520,farewell:{min:2600,max:5500,tail:550,guard:900,pan:420,zoom:1.7,bar:.09}, wave:{ms:800,cap:[36,18,0]},
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
 const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
@@ -53,7 +53,17 @@ Object.assign(Game.prototype,{
   bossCrackShow(v,at,tw,x,y){ const b=v.boss,root=v.root; if(!b)return; const sx=b.scaleX,sy=b.scaleY,H=b.displayHeight||160; this.buzz('boss'); tw({targets:b,scaleX:sx*1.22,scaleY:sy*1.22,duration:FEEL.bossHold+60,ease:'Quad.in'}); tw({targets:b,x:x+5,duration:38,yoyo:true,repeat:6});
     [0,190,370].forEach((ms,i)=>at(ms,()=>{ if(root.active)this.crackFx(root,x,y,H*(.2+.1*i),0xfff3c4,FEEL.bossHold+150-ms); this.screenShake(70,.003+.002*i); Sfx.a45?.('boss_crack',.75,.05,.85+.12*i); }));
     at(FEEL.bossHold,()=>{ this.ringFx(root,x,y,H*1.1,0xffffff,420,12); this.ringFx(root,x,y,H*.8,0xffd166,560,8); if(Save.data.settings?.flash!==false){ const f=this.add.circle(x,y,H*.45,0xffffff,.85); root.add(f); tw({targets:f,scale:2.4,alpha:0,duration:260}); } this.lootFountain(root,x,y,18); this.screenShake(340,.014); Sfx.a45?.('boss_burst',.75,.2); Sfx.a45?.('loot_fountain',.4,.3); }); },
-  bossVictorySkip(){ const v=this._bossVictory; if(!v?.started||this.state!=='cinematic')return false; if(Date.now()-(v.at0||0)>300)this.finishBossVictory(v); return true; },
+  /* v8.3.265 เจ้าของ: ตอนบอสตายมีคัตซีน + บทพูด · ทุกครั้งที่ชนะ · แตะ = ข้าม · ใช้ประโยคและเสียงเดิมของบอส */
+  bossFarewell(){ if(!this.scenesOn()||typeof BOSS_STORIES==='undefined')return null; const i=this.stageIndex,text=BOSS_STORIES[i]?.release; if(!text)return null; const key=VoiceActing.lookup?.('boss'+(i+1),text),F=FEEL.farewell; return {text,key,name:STAGES[i]?.boss||'',ms:Math.max(F.min,Math.min(F.max,(A07_CATALOG[key]?.duration||F.min)+F.tail))}; },
+  bossFarewellShow(v,say,add,tw,at,boss,red){ const W=this.W,H=this.H,x=W/2,y=H*.4,F=FEEL.farewell,T=say.ms,bar=Math.round(H*F.bar),Z=boss?Math.max(1,Math.min(F.zoom,W*.6/Math.max(1,boss.displayWidth),H*.36/Math.max(1,boss.displayHeight))):1;
+    if(this._bossSayObj?.active)this._bossSayObj.destroy(); this._bossSayObj=null;
+    const top=add(this.add.rectangle(0,red?0:-bar,W,bar,0x07040b,1).setOrigin(0)),bot=add(this.add.rectangle(0,red?H-bar:H,W,bar,0x07040b,1).setOrigin(0)); tw({targets:top,y:0,duration:F.pan,ease:'Cubic.out'}); tw({targets:bot,y:H-bar,duration:F.pan,ease:'Cubic.out'});
+    if(boss){ if(red)boss.setPosition(x,y); else { tw({targets:boss,x,y,scaleX:boss.scaleX*Z,scaleY:boss.scaleY*Z,duration:F.pan,ease:'Cubic.out'}); at(F.pan+20,()=>tw({targets:boss,x:x+3,duration:70,yoyo:true,repeat:Math.max(0,Math.floor((T-F.pan-200)/140)-1)})); } }
+    const ty=Math.min(H-bar-104,H*.66),st={fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',align:'center',stroke:'#160d18',strokeThickness:5},nm=add(this.add.text(x,ty,say.name,{...st,fontSize:'15px',color:'#ffd166'}).setOrigin(.5,0)),tx=add(this.add.text(x,ty+24,'“'+say.text+'”',{...st,fontSize:'19px',color:'#fff6ea',lineSpacing:3,wordWrap:{width:Math.min(W-48,440)}}).setOrigin(.5,0)),hint=add(this.add.text(x,H-bar/2,'Tap to skip',{...st,strokeThickness:0,fontSize:'12px',color:'#9d92a8'}).setOrigin(.5));
+    if(!red)for(const o of [nm,tx,hint]){ o.setAlpha(0); tw({targets:o,alpha:1,duration:260,delay:F.pan*.6}); }
+    VoiceActing.stop?.(); if(say.key)VoiceActing.play(this,say.key,()=>this._bossVictory===v,v);
+    at(T-(red?0:140),()=>{ if(red)for(const o of [nm,tx,hint])o.setVisible(false); else tw({targets:[nm,tx,hint],alpha:0,duration:130}); }); return {x,y}; },
+  bossVictorySkip(){ const v=this._bossVictory; if(!v?.started||this.state!=='cinematic')return false; if(Date.now()-(v.at0||0)>(v.say?FEEL.farewell.guard:300))this.finishBossVictory(v); return true; },
 
   /* v8.3.260 เจ้าของ: ฉากเต็มจอตอนใช้ Unique เอาออก · คู่หูทิ้งตัวจากฟ้า: ลำแสงชี้จุด → พุ่งลง → พื้นร้าว คลื่นแสง จอสั่น ชะงักแวบเดียว (ภาพอย่างเดียว ไม่มีดาเมจ) */
   supportDrop(sp,gx,gy,col,objs,cb){ const D=FEEL.drop,on=this.feelOn(),put=o=>{ if(o)objs.push(o); return o; }; sp.setPosition(gx,gy-D.h).setVisible(false); sp._gy=gy; sp._air=1;

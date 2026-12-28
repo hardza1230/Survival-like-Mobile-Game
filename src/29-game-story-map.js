@@ -1,5 +1,7 @@
 /* ---------- v8.3.255 STORY MAPS: ห้อง ทาง ประตู กำแพง (เมธอดเพิ่มเข้า Game หลังปิดคลาส · ผังอยู่ที่ src/13-story-map.js) ----------
    this._smap = M ของด่านนี้ · SMAP = รูปทรงที่เปิดอยู่ (inMapPt ใช้ → มอน ภารกิจ ของตก อยู่ในห้องเอง) */
+/* v8.3.265 เจ้าของ "ลดมาก": C1-1 มอนยิงไกล เวฟ 1–3 ไม่มี · เวฟ 4 10% · เวฟ 5 8% · บนจอไม่เกิน 2 (ที่เกินเป็นมอนประชิด) */
+const C11_RANGED=2,C11_WALL=[...Array(5).fill('tank'),...Array(13).fill('basic'),'acid','shooter'],C11_FINAL=['acid',...Array(2).fill('dasher'),...Array(2).fill('tank'),...Array(7).fill('basic')];
 const SMAP_LOOK={
   dirt:{bg:'#1f150d',edge:['#2c1d11','#3a2716','#4d351d'],rim:'#a08a45',face:['#7a5630','#5c3e21','#3f2a16'],lift:46},
   pipe:{bg:'#0f1a22',edge:['#1b2c37','#2b4351','#3d5b6b'],rim:'#8fc7dc',face:['#6d93a3','#4a6b7a','#2f4753'],lift:46},
@@ -69,15 +71,24 @@ Object.assign(Game.prototype,{
   smapWait(k,fn){ const M=this._smap; if(!M||M.out)return false; k=this.smapRoomOf(k); if(M.ph<k)this.smapOpen(k); if(this.smapIn(k))return false; if(M.wait>=SMAP_CFG.wait){ M.out=k; return false; } M.waiting=true; this.scheduleStageEvent(300,this.mode,fn); return true; },
   smapBossAt(k){ const M=this._smap; if(!M)return null; k=this.smapRoomOf(k); if(M.out===k){ M.out=0; M.stray=k; const q=this.smapSpawn(Math.random()*TAU); return [q.x,q.y]; } const R=M.rooms[k],p=this.player,d=Math.hypot(R.x-p.x,R.y-p.y),u=d>1?(R.x-p.x)/d:0,v=d>1?(R.y-p.y)/d:-1,far=Math.max(0,320-d)+R.r*.2; return inMapPt(R.x+u*far,R.y+v*far,90); },
   smapSeal(){ const M=this._smap; if(!M||M.S.boss||!this.smapIn(M.rooms.length-1))return; M.S=SMAP=smapShape(M,M.rooms.length-1,true); M.doors.push(this.smapDoor({...M.seal,ph:9})); },
+  /* v8.3.265 เจ้าของ: จบเวฟ = ห้องเดิมปลอดภัย · ระหว่างเดินไปห้องถัดไป เวลาเวฟ ภารกิจ และการเกิดมอนหยุดรอ แล้วเริ่มเมื่อก้าวเข้าห้อง */
+  c11Melee(type){ if(this.stageIndex!==0||(type!=='acid'&&type!=='shooter')||this.recipeMode||this.riftMode||this.bossRush||this._dream||this._inTutorial||this.mode!=='wave')return type; let n=0; if(this.waveIndex>2)this.enemies.children.iterate(e=>{ if(e?.active&&!e.isBoss&&!e.isMini&&(e.acid||e.shooter))n++; }); else n=C11_RANGED; return n>=C11_RANGED?'basic':type; },
+  smapWalking(){ const M=this._smap; return !!M&&this.mode==='wave'&&!M.S.boss&&!M.seen[M.ph]; },
+  smapWalkTick(){ const M=this._smap; if(!M)return false; if(this.smapWalking()){ if(this.state==='play')this.timeTxt?.setText?.('Next: '+M.names[M.ph]); return true; } if(M.fill){ M.fill=false; this.spawnAcc=0; this.spawnWaveRing(Math.max(0,Math.min(this.maxLive,Math.floor(this.maxLive*.55))-this.enemies.countActive(true))); } return false; },
+  /* จุดนี้อยู่นอกห้องของเวฟนี้ไหม (มอนเวฟเกิดได้เฉพาะในห้องนี้) */
+  smapRoomOut(x,y){ const M=this._smap; if(!M||this.mode!=='wave'||M.S.boss)return false; const R=M.rooms[M.ph]; return !!dreamNear({parts:[{pts:R.pts,r:R.r}]},x,y,20); },
+  smapRoomPt(ang){ if(!this._smap)return null; const q=this.smapSpawn(ang),p=this.player; return {x:q.x,y:q.y,angle:Math.atan2(q.y-p.y,q.x-p.x),distance:Math.hypot(q.x-p.x,q.y-p.y)}; },
+  /* เดินอยู่ระหว่างห้อง: มอนที่อยู่ไกลเดินตามมาเอง ไม่ย้ายมาเกิดใกล้ตัว */
+  smapNoRecycle(){ const M=this._smap; return this.mode==='wave'&&!M.S.boss&&!M.inRoom; },
   /* จุดเกิดมอนในผัง: ในพื้นที่เปิด เดินถึงกันตรง ๆ ก่อน */
-  smapSpawn(ang){ const p=this.player,S=this._smap.S; let alt=null; for(const d of [560,430,310])for(let i=0;i<12;i++){ const a=ang+(i%2?-1:1)*Math.ceil(i/2)*TAU/12,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d; if(dreamNear(S,x,y,50))continue; if(S.boss||!dreamRoute(S,p.x,p.y,x,y))return {x,y}; alt=alt||{x,y}; } if(alt)return alt; const q=inMapPt(p.x+Math.cos(ang)*300,p.y+Math.sin(ang)*300,60); return {x:q[0],y:q[1]}; },
+  smapSpawn(ang){ const p=this.player,S=this._smap.S; let alt=null; for(const d of [560,430,310])for(let i=0;i<12;i++){ const a=ang+(i%2?-1:1)*Math.ceil(i/2)*TAU/12,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d; if(dreamNear(S,x,y,50)||this.smapRoomOut?.(x,y))continue; if(S.boss||!dreamRoute(S,p.x,p.y,x,y))return {x,y}; alt=alt||{x,y}; } if(alt)return alt; if(this.mode==='wave'&&!S.boss){ const M=this._smap,R=M.rooms[M.ph],a=Math.random()*TAU,k=Math.random()*.55*R.r; return {x:R.x+Math.cos(a)*k,y:R.y+Math.sin(a)*k}; } const q=inMapPt(p.x+Math.cos(ang)*300,p.y+Math.sin(ang)*300,60); return {x:q[0],y:q[1]}; },
   smapDir(){ const M=this._smap,p=this.player; if(!M)return null; for(let i=0;i<16;i++){ const a=Math.random()*TAU; if(!dreamNear(M.S,p.x+Math.cos(a)*285,p.y+Math.sin(a)*285,70)&&!dreamNear(M.S,p.x+Math.cos(a)*140,p.y+Math.sin(a)*140,50))return a; } return null; },
   smapFoeHold(e){ const q=dreamNear(this._smap.S,e.x,e.y,e.isBoss||e.isMini?70:24); if(q)e.setPosition(q.x,q.y); },
   smapFoeSlow(e){ const M=this._smap; if(M.trick)return this.smapTrickFoe(e); return M.channel?.kind==='water'&&!M.S.boss&&!e.isBoss&&!e.isMini&&!dreamNear(M.channel,e.x,e.y)?SMAP_CFG.slow:1; },
   smapSteer(e,dt,tx,ty){ const S=this._smap.S; if(S.boss)return null; e._smT=(e._smT||0)-dt; if(e._smT<=0){ e._smT=.32+Math.random()*.1; e._smWay=dreamRoute(S,e.x,e.y,tx,ty); } const w=e._smWay; if(!w)return null; const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1; return {x:e.x+dx/d*700,y:e.y+dy/d*700}; },
   /* ลูกศรพาไปห้องของช่วงนี้ ตามทางเดินจริง จนกว่าจะเข้าไปถึง */
   smapArrow(){ const M=this._smap; if(!M||M.S.boss||M.seen[M.ph])return null; const p=this.player,R=M.rooms[M.ph],w=dreamRoute(M.S,p.x,p.y,R.x,R.y)||R,dx=w.x-p.x,dy=w.y-p.y,d=Math.hypot(dx,dy)||1; return {x:p.x+dx/d*500,y:p.y+dy/d*500}; },
-  smapTick(dt){ const M=this._smap,p=this.player; if(!M||!p)return; const q=!M.jump&&dreamNear(M.S,p.x,p.y,SMAP_CFG.margin); if(q)p.setPosition(q.x,q.y); if(!M.seen[M.ph]&&this.smapIn(M.ph))M.seen[M.ph]=true; if(M.waiting&&(this.mode==='miniWarning'||this.mode==='bossWarning'))M.wait+=dt; else M.waiting=false;
+  smapTick(dt){ const M=this._smap,p=this.player; if(!M||!p)return; const q=!M.jump&&dreamNear(M.S,p.x,p.y,SMAP_CFG.margin); if(q)p.setPosition(q.x,q.y); M.inRoom=this.smapIn(M.ph); if(!M.seen[M.ph]&&M.inRoom)M.seen[M.ph]=true; if(M.waiting&&(this.mode==='miniWarning'||this.mode==='bossWarning'))M.wait+=dt; else M.waiting=false;
     M.slow=!M.channel||M.S.boss||M.channel.kind==='ember'?1:M.channel.kind==='belt'?this.smapBeltOn():!dreamNear(M.channel,p.x,p.y)?SMAP_CFG.slow:1; if(M.trick)this.smapTrickTick(M,dt); else this.smapAmbushTick?.(M,dt);   /* v8.3.263 บท 1 มีมอนซ่อน แต่ไม่มีลูกเล่น */
     if(M.belts.length){ M.run=((M.run||0)+dt*SMAP_CFG.beltRun)%90; for(const b of M.belts)b.G.setPosition(b.ax+b.ux*M.run,b.ay+b.uy*M.run); } const v=this.cameras?.main?.worldView; if(v?.width)this.smapChunks(v,1);
     for(const s of M.sides)if(!s.done&&s.ph<=M.ph&&this.dist(p.x,p.y,s.x,s.y)<620)this.smapSide(s);

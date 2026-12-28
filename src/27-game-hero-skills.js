@@ -138,7 +138,7 @@
     const [sx,sy]=inMapPt(x+dx*distance,y+dy*distance);
     if(sx<left-epsilon||sx>right+epsilon||sy<top-epsilon||sy>bottom+epsilon)return null;
     const actualDistance=Math.hypot(sx-x,sy-y);
-    if(actualDistance<92)return null;
+    if(actualDistance<92||this.smapRoomOut?.(sx,sy))return null;
     return {x:sx,y:sy,angle:Math.atan2(sy-y,sx-x),distance:actualDistance};
   }
   edgeSpawnPt(ang){ if(this._smap){ const q=this.smapSpawn(ang); return [q.x,q.y]; } const P=this.player,z=this.viewZoom||1,cam=this.cameras?.main?.worldView,cx=cam&&cam.width?cam.centerX:P.x,cy=cam&&cam.height?cam.centerY:P.y,
@@ -149,10 +149,10 @@
     for(let i=1;i<12;i++){ const p=at(ang+i*Math.PI/6); if(!inView(p[0],p[1]))return p; }
     return best; }
   spawnEnemy(type,angOverride,radOverride,chapterArrival=false){
-    if(this.storyCanSpawn?.(false,type)===false)return null; if(this._smap)chapterArrival=true;
+    if(this.storyCanSpawn?.(false,type)===false)return null; if(this._smap)chapterArrival=true; type=this.c11Melee?.(type)||type;
     if(this.enemies&&this.enemies.countActive(true)>=(this.maxLive||100)+(this._hordeSpawn?HORDE_N:24))return null;   // v4.60: เพดานรวมกันมอนล้น (Colony Call/Mold Sac ของ C2-2 เคยสะสมถึง 209 ตัว) · ผู้เรียกทุกจุด guard null แล้ว
     const ang=angOverride!=null?angOverride:Math.random()*Math.PI*2;
-    const [x,y]=radOverride!=null?(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*radOverride,this.player.y+Math.sin(ang)*radOverride):this.edgeSpawnPt(ang);
+    let [x,y]=radOverride!=null?(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*radOverride,this.player.y+Math.sin(ang)*radOverride):this.edgeSpawnPt(ang); if(this._smap&&radOverride!=null&&this.smapRoomOut?.(x,y)){ const q=this.smapSpawn(ang); x=q.x; y=q.y; }   /* v8.3.265 ไม่เกิดในห้องที่ผ่านแล้ว */
     let e=this.enemies.getFirstDead(false);
     let key=type==='acid'?'e_acid':type==='dasher'?'e_dasher':type==='fast'?'e_fast':type==='shooter'?'e_shooter':type==='bomber'?'e_bomber':type==='siege'?'e_siege':type==='tank'?'e_tank':'e_basic';
     if(this.stageIndex===0)key=this.antArtKey(type);

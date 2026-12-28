@@ -998,6 +998,8 @@ function bossCutscene61(idx,story,beats){
     {bg:[on],fit:'portrait',zoom:[1.04,1],ms:2900,cap:onCap,voiceKey:'vo_ruby_onward_'+n,L:[]}   // v8.3.111 A34: Ruby พากย์ช็อตนี้จริง (เดิมเสียงพิมพ์ชั่วคราว)
   ]};
 }
+/* v8.3.265 บอสพูดคำสุดท้ายในฉากล้มแล้ว → คอมิกไม่พูดซ้ำ (หน้าดูย้อนหลังยังมีครบ) */
+function bossSpokeTrim(sc){ if(!sc?.v61)return sc; const i=sc.shots.findIndex(s=>String(s.cap||'').startsWith('“')); if(i<1)return sc; const s=sc.shots[i],rest=s.cap.split('\n').slice(1).join('\n'),shots=sc.shots.slice(); if(rest)shots[i]={...s,cap:rest}; else { shots.splice(i,1); shots[i-1]={...shots[i-1],L:s.L}; } return {...sc,shots}; }
 const BOSS_MOTION_TEX=['boss1','boss2','boss3','boss4','boss5_sovereign','boss6_rootmother','boss7_mycelium_behemoth','boss8_hornet_queen','boss9_chronobloom_orchid','boss10_true_rootmother','c3_boss1','c3_boss2','c3_boss3','c3_boss4','c3_boss5'];
 const CS61_CROWN=[[0.37,0.344],[0.515,0.31],[0.491,0.299],[0.505,0.297],[0.5,0.237],[0.515,0.297],[0.546,0.24],[0.528,0.219],[0.546,0.367],[0.52,0.227],[0.542,0.334],[0.584,0.263],[0.542,0.287],[0.583,0.391],[0.563,0.323]];   // v8.0.84 ใบ 61: จุดกลางมงกุฎในภาพ Fall (สัดส่วน กว้าง/สูง จาก MANIFEST crown)
 // v8.0.90 เจ้าของ: cutscene ไม่เอาเอฟเฟกต์ (ลำแสง/สีรุ้ง/ประกาย/คำเสียง) — เหลือแค่ภาพพื้นหลังกับตัวละคร

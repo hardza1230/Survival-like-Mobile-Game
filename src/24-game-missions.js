@@ -2348,7 +2348,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let leader=null;const duo=[];
     for(const p of points){
       const dx=p.x*c-p.y*s,dy=p.x*s+p.y*c;
-      const point=this.chapterVisibleSpawn(Math.atan2(dy,dx),Math.hypot(dx,dy));
+      const point=this.chapterVisibleSpawn(Math.atan2(dy,dx),Math.hypot(dx,dy))||this.smapRoomPt?.(Math.atan2(dy,dx));
       if(!point)continue;
       const enemy=p.type==='elite'?this.spawnElite(false,false,point):this.spawnEnemy(p.type,point.angle,point.distance,true);
       if(!enemy)continue;
@@ -2901,7 +2901,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const type={hm_hand:'breach',fp_jar:'frozen_pantry',gp_pot:'ritual'}[def?.key];
     return type&&this.a23Cue?.('event_'+type+'_'+action,action==='progress'?.2:.32,.4);
   }
-  sideMissionPaused(){ if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
+  sideMissionPaused(){ if(this.smapWalking?.())return true; if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
   tickStage(dt){ if(this._smap)this.smapTick(dt);
     if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._dream){this.dreamTick(dt);return;}
@@ -2909,6 +2909,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if((this.mode==='miniWarning'||this.mode==='mini')&&(this._cleanAir?.v2||this._cleanAir?.v3)&&this.waveObjective?.type==='cleanAir'&&!this.waveObjective.done){ this.tickCleanAir(dt); }
     if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); }   /* v8.3.200 เข้ามินิบอส/บอสกลางเหตุการณ์ = เก็บทันที ไม่ค้างบนจอ */
     if(this.mode==='wave'){
+      if(this.smapWalkTick?.())return;   /* v8.3.265 เจ้าของ: จบเวฟแล้วมอนไม่เกิดในห้องเดิม · เวลา/ภารกิจ/มอนรอจนเข้าห้องถัดไป */
       if(!this._v83Run&&this.tickJackpotEvent(dt))return;
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
       if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */

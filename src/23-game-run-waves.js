@@ -568,6 +568,7 @@
     }
   }
   continuousCombatWaveText(){
+    if(this.smapWalking?.())return 'Next: '+this._smap.names[this._smap.ph];
     const remaining=Math.max(0,this.waveTimer||0);
     const recovering=this.waveIndex===3&&remaining>C1_WAVE_SEC[3]-C1_RECOVERY_SEC;
     const phase=recovering?'Recovery':(['Warm-up','Pressure','Miniboss','Escalation','Swarm'][this.waveIndex]||'Combat');
@@ -679,11 +680,11 @@
       {name:'Sewer Overflow',desc:'Every kind pours in together before the sponge-demon’s chamber',dur:54,interval:0.98,batch:3,max:46,pressureCap:0.62,types:['fast','fast','dasher','shooter','bomber','tank','basic','basic']}
     ];return drain[w]||drain[drain.length-1];}
     const profiles=[
-      {name:'Opening Move',desc:'A basic melee swarm eases in — read their movement first',dur:48,interval:1.60,batch:2,max:25,pressureCap:0.18,types:si===0?['basic','basic','basic','basic','basic','basic','basic','basic','basic','acid']:['basic','basic','basic','fast']},
+      {name:'Opening Move',desc:'A basic melee swarm eases in — read their movement first',dur:48,interval:1.60,batch:2,max:25,pressureCap:0.18,types:si===0?['basic']:['basic','basic','basic','fast']},
       {name:'Lightning Swarm',desc:'Fast enemies charge in groups — don’t stand still',dur:50,interval:1.10,batch:3,max:38,pressureCap:0.30,types:['fast','fast','dasher','basic','basic']},
-      {name:'Stage Warden',desc:'A miniboss with a melee support wave',dur:0,interval:1.50,batch:2,max:30,pressureCap:0.36,types:si===0?['basic','basic','basic','basic','acid']:['basic','basic','basic','basic','fast','fast']},
-      {name:'Iron Wall',desc:'Tanks and ranged lines squeeze the field',dur:52,interval:1.35,batch:2,max:36,pressureCap:0.48,types:si<2?['tank','tank','basic','basic','basic','basic','acid','shooter']:['tank','siege','shooter','basic','basic']},
-      {name:'Final Trial',desc:'A mixed wave before the boss confrontation',dur:56,interval:0.92,batch:4,max:52,pressureCap:0.62,types:si===0?['acid','dasher','tank','basic','basic','basic']:['fast','dasher','shooter','bomber','tank','siege','basic','basic']}
+      {name:'Stage Warden',desc:'A miniboss with a melee support wave',dur:0,interval:1.50,batch:2,max:30,pressureCap:0.36,types:si===0?['basic']:['basic','basic','basic','basic','fast','fast']},
+      {name:'Iron Wall',desc:'Tanks and ranged lines squeeze the field',dur:52,interval:1.35,batch:2,max:36,pressureCap:0.48,types:si===0?C11_WALL:si<2?['tank','tank','basic','basic','basic','basic','acid','shooter']:['tank','siege','shooter','basic','basic']},
+      {name:'Final Trial',desc:'A mixed wave before the boss confrontation',dur:56,interval:0.92,batch:4,max:52,pressureCap:0.62,types:si===0?C11_FINAL:['fast','dasher','shooter','bomber','tank','siege','basic','basic']}
     ];
     return profiles[w]||profiles[profiles.length-1];
   }
@@ -696,7 +697,7 @@
   }
   /* v7.9.60 Ruby: กรอบดำขอบขาว + รูปมาสคอต (ภาพ mascot_ruby ถ้ามี ไม่งั้นวาดโมจิชั่วคราว) + ป้ายชื่อ · [คำ] = สีทอง/เขียวสลับ · คิวทีละข้อความ */
   /* v8.0.2 ใบ 45 Motion Comic: เล่นฉากเรื่องราวแบบเลเยอร์ (ฉาก far/mid/fg ขยับ zoom/pan + หุ่น + FX) บน storyLayer · โหลดภาพทีละฉาก เล่นจบลบ texture cs_ · ภาพไม่มา = คืน false ให้ใช้ของเดิม */
-  mcScene(id){const m=/^b(\d{2})$/.exec(id||'');const P=typeof mcPlain==='function'?mcPlain:x=>x;return P(m?bossMotionScene(Number(m[1]),!!(this._mc61Off&&this._mc61Off[id])):(typeof MOTION_COMICS!=='undefined'?MOTION_COMICS[id]||null:null));}
+  mcScene(id){const m=/^b(\d{2})$/.exec(id||'');const Q=typeof mcPlain==='function'?mcPlain:x=>x,P=m&&this._bossSpoke===Number(m[1])&&this.state!=='menu'&&typeof bossSpokeTrim==='function'?x=>Q(bossSpokeTrim(x)):Q;return P(m?bossMotionScene(Number(m[1]),!!(this._mc61Off&&this._mc61Off[id])):(typeof MOTION_COMICS!=='undefined'?MOTION_COMICS[id]||null:null));}
   mcKeys(sc,o={}){ if(sc.scroll&&sc.scrollLayers&&!o.noLayers){ const s=new Set(['sb_paper']); for(const p of sc.scroll){ (p.ly||[]).forEach(l=>s.add(l[0])); (p.fx||[]).forEach(f=>s.add(f[0])); } return [...s]; }   // v8.3.50 ใบ 99: ปัดอ่านแบบแยกชั้น โหลดเฉพาะชั้น (ไม่มา = โหลดชุดหนังสือ/cine)
     const s=new Set(); for(const sh of sc.shots){ (sh.bg||[]).forEach(k=>s.add(k)); (sh.L||[]).forEach(l=>s.add(l[0])); if(sh.page)s.add(sh.page); if(sh.pageB)s.add(sh.pageB); } if(sc.book)['sb_paper','sb_frame','sb_divider','sb_dropcap_bg'].forEach(k=>s.add(k)); return [...s]; }   // v8.3.46 + หน้าหนังสือ (ใบ 98)
   mcSeen(id){ return !!((Save.data||{}).mcSeen||{})[id]; }
@@ -1563,6 +1564,7 @@
         let point=this.chapterVisibleSpawn(angle,distance);
         if(!point)point=this.chapterVisibleSpawn(angle+Math.PI,distance);
         if(!point)point=this.chapterVisibleSpawn(angle+Math.PI/2,distance)||this.chapterVisibleSpawn(angle-Math.PI/2,distance);
+        if(!point)point=this.smapRoomPt?.(angle);   /* v8.3.265 อยู่ชิดขอบห้อง: เกิดในห้องของเวฟนี้แทน */
         if(point){const e=this.spawnEnemy(Phaser.Utils.Array.GetRandom(types),point.angle,point.distance,true);if(e)e._waveFoe=true;}
       }
       return;
@@ -1630,7 +1632,8 @@
       this.spawnWaveRing(burst);   // ระลอกเปิดตัวเป็นcircleล้อมWaitบแล้วบีบเข้า
       if(this.waveAllowsElite) for(let i=0;i<1+Math.floor(si/3);i++)this.eliteAffixRoll?.(this.spawnElite());
     } else {
-      const live=this.enemies.countActive(true);   // เติมให้ถึงราวครึ่งเพดานถ้ามอนเดิมเหลือน้อย
+      if(this.smapWalking?.())this._smap.fill=true;   /* v8.3.265 ชุดเปิดเวฟรอในห้องถัดไป */
+      const live=this._smap?.fill?1e9:this.enemies.countActive(true);   // เติมให้ถึงราวครึ่งเพดานถ้ามอนเดิมเหลือน้อย
       const fill=Math.max(0, Math.min(this.maxLive, Math.floor(this.maxLive*0.55))-live);
       this.spawnWaveRing(fill);
     }

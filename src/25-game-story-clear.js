@@ -207,7 +207,7 @@
   }
 
   bossVictoryValid(v){return this._bossVictory===v&&this.player===v.player&&v.player?.active!==false&&this.stageIndex===v.stage&&(this._artEpoch||0)===v.epoch&&this.state!=='menu'&&this.state!=='dead'&&(!v.started||(this.state==='cinematic'&&this.mode==='bossVictory'));}
-  clearBossVictory(){const v=this._bossVictory;if(!v)return;this._bossVictory=null;v.events.forEach(e=>e.remove(false));v.tweens.forEach(t=>t.remove());if(v.root?.active)v.root.destroy();}
+  clearBossVictory(){const v=this._bossVictory;if(!v)return;this._bossVictory=null;v.events.forEach(e=>e.remove(false));v.tweens.forEach(t=>t.remove());if(v.root?.active)v.root.destroy();if(v.say)this.voiceStop?.(v);}
   queueBossVictory(pose,x,y){
     if(this._bossVictory)return;this._storyKeyJustCollected=null;
     const v=this._bossVictory={player:this.player,stage:this.stageIndex,epoch:this._artEpoch||0,pose,x,y,events:[],tweens:[],started:false};
@@ -220,24 +220,25 @@
   renderBossVictory(v){
     if(!this.bossVictoryValid(v)||v.started)return;v.started=true;this.state='cinematic';this.mode='bossVictory';this.physics.pause();this.player.setVelocity(0,0);
     if(this.joy){this.joy.active=false;this.joy.dx=0;this.joy.dy=0;this.joyBase?.setVisible(false);this.joyKnob?.setVisible(false);}
-    Sfx.eventLoopStop?.();Sfx.duckBgm?.(2200,.16);Sfx.orderCue?.('kill_freeze',.4,.5);
+    const say=this.bossFarewell?.()||null,T=say?say.ms:0;v.say=say;Sfx.eventLoopStop?.();Sfx.duckBgm?.(2200+T,.16);Sfx.orderCue?.('kill_freeze',.4,.5);
     const W=this.W,H=this.H,red=this.hubMotionAllowed?.()===false,low=(Save.data.settings?.vfx??1)===0,speed=this.gameSpeed||1;
     const cam=this.cameras.main,view=cam.worldView||{x:0,y:0},zoom=cam.zoom||1;
     const show=!red&&!low&&!!this.bossCrackShow&&this.scenesOn(),SH=show?FEEL.bossHold:0; v.at0=Date.now();   /* v8.3.257 ฉากร้าวแล้วแตก */
-    const x=Math.max(W*.2,Math.min(W*.8,(v.x-view.x)*zoom)),y=Math.max(H*.25,Math.min(H*.65,(v.y-view.y)*zoom));
+    let x=Math.max(W*.2,Math.min(W*.8,(v.x-view.x)*zoom)),y=Math.max(H*.25,Math.min(H*.65,(v.y-view.y)*zoom));
     const root=v.root=this.camUI(this.add.container(0,0).setDepth(19500)),add=o=>{root.add(o);return o;};
     const tw=c=>{if(red)return;const t=this.tweens.add({...c,duration:(c.duration||300)*speed,delay:(c.delay||0)*speed});v.tweens.push(t);return t;};
     const at=(ms,fn)=>{v.events.push(this.time.delayedCall(ms*speed,()=>{if(this.bossVictoryValid(v))fn();else if(this._bossVictory===v)this.clearBossVictory();}));};
-    add(this.add.rectangle(0,0,W,H,0x090611,.62).setOrigin(0));
+    add(this.add.rectangle(0,0,W,H,0x090611,say?.8:.62).setOrigin(0));
     v.keyTarget=this.storyGateKeyTarget();const pose=v.pose;let boss=null;
     if(pose?.key&&this.textures.exists(pose.key)){
       boss=add(this.add.image(x,y,pose.key,pose.frame).setOrigin(pose.ox??.5,pose.oy??.5).setScale(pose.sx*zoom,pose.sy*zoom).setFlipX(pose.flip));
       const cap=Math.min(W*.66,H*.48),factor=Math.min(1,cap/Math.max(boss.displayWidth,boss.displayHeight));boss.setScale(boss.scaleX*factor,boss.scaleY*factor);
     }
+    if(say){const q=this.bossFarewellShow(v,say,add,tw,at,boss,red);x=q.x;y=q.y;}   /* v8.3.265 คำสุดท้ายก่อนแตก */
     const glow=this.textures.exists('vfx_glow')?add(this.add.image(x,y,'vfx_glow').setDisplaySize(180,180).setTint(0xcba3ff).setAlpha(red?.18:0)):null;
     const veil=add(this.add.rectangle(0,0,W,H,0x07040b,0).setOrigin(0));v.boss=boss;v.veil=veil;
-    if(show)this.bossCrackShow(v,at,tw,x,y);
-    at(red?100:show?SH:120,()=>{
+    if(show){if(T)at(T,()=>this.bossCrackShow(v,at,tw,x,y));else this.bossCrackShow(v,at,tw,x,y);}
+    at(T+(red?100:show?SH:120),()=>{
       Sfx.orderCue?.('pow_shatter',.52,.4);if(!red)this.screenShake(140,.006);
       if(glow){glow.setAlpha(.42);tw({targets:glow,alpha:0,scaleX:glow.scaleX*2,scaleY:glow.scaleY*2,duration:520});}
       if(boss){if(!red)boss.setTint(0xe9d6ff);tw({targets:boss,alpha:0,y:y-14,scaleX:boss.scaleX*.93,scaleY:boss.scaleY*1.03,duration:740});if(red)boss.setAlpha(.38);}
@@ -246,7 +247,7 @@
       // Soft local flash only; global flash preference also applies here.
       if(!red&&Save.data.settings?.flash!==false){const flash=add(this.add.circle(x,y,42,0xf3e5ff,.24));tw({targets:flash,alpha:0,scale:2,duration:180});}
     });
-    at(red?330:show?1000:700,()=>{
+    at(T+(red?330:show?1000:700),()=>{
       Sfx.rewardCue?.('sfx_event_wisp_purify_complete',.36);
       if(boss&&red)boss.setAlpha(0);
       if(!red){for(let i=0;i<(low?3:9);i++){const a=i*2.4,r=18+i*3,m=add(this.add.circle(x+Math.cos(a)*r,y+Math.sin(a)*r,low?2:2.6,0xffe4a4,.85));tw({targets:m,x:W*.5+(i-4)*8,y:H*.28-i*5,alpha:0,duration:650,delay:i*22});}}
@@ -263,7 +264,7 @@
       // Keep the final curtain above all fragments and freed-flavor motes.
       root.bringToTop(veil);tw({targets:veil,alpha:1,duration:400,delay:v.keyTarget!=null?850:480});
     });
-    const finishAt=red?(v.keyTarget!=null?1150:850):(v.keyTarget!=null?2100:1750)+(show?300:0);
+    const finishAt=T+(red?(v.keyTarget!=null?1150:850):(v.keyTarget!=null?2100:1750)+(show?300:0));
     at(finishAt-130,()=>{veil.setAlpha(1);});
     at(finishAt,()=>this.finishBossVictory(v));
   }
@@ -272,7 +273,7 @@
     // Leave the opaque curtain up while the comic loader takes ownership; no battlefield flicker.
     if(v.keyTarget!=null)this.collectStoryGateKey(v.keyTarget);
     const owner=this.ownBossComic(),next=()=>{if(!this.bossComicValid(owner))return;this._bossComicOwner=null;this.state='play';this.physics.resume();this.onBossDown(v.x,v.y);};
-    this.state='play';this.mode='reward';
+    this.state='play';this.mode='reward';this._bossSpoke=v.say?v.stage:null;
     const started=this.mcGate?.(bossMotionId(v.stage),next);
     this.clearBossVictory();
     if(!started)next();

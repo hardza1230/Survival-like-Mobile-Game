@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.264** · `game.js` ~34.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 29 ไฟล์)
+ฐานโค้ด: **v8.3.265** · `game.js` ~34.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 29 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -164,6 +164,9 @@
 | การ์ดโลภ 🍯 (v8.3.161) | `greedSlot` ใน `openLevelUp` แทนช่องสุดท้าย (ไม่แตะการ์ดพิเศษ) โอกาส `GREED_P`=25% ตั้งแต่ `GREED_FROM`=C1-3 · Story เท่านั้น · ≤ `GREED_MAX`=3/ด่าน · Juicy Foes มอน HP+15% → Sugar ด่าน +25% ตอนฆ่าบอส · Hungry Boss HP+25% dmg+10% → กล่อง Gear +1 · Elite Feast Elite ถี่ +30% (`rpMul('eliteRate')`) → ดรอปกล่อง ×2 (`eliteDrop`) · ป้าย `greedHud` |
 | สัญญาต้องสาป ☠️ (v8.3.161) | `oathOk` หลังผ่าน Ch2 (`unlockedStage`≥10) · `oathCheck` เปิดครั้งเดียวต่อด่านที่เลเวล `OATH_LV`=15 (หลังปิดการ์ด) หรือ 1.4 วิหลังฆ่ามินิบอส · 2 สัญญาสุ่ม + Refuse · Glass ดาเมจ +40% HP สูงสุด −25% · Restless คูลดาวน์ −25% ฟื้นไม่ได้ (`pactHealMul`=0) · Greedy เก็บของไกล ×2 Sugar ด่าน +30% มอนเร็ว +15% |
 | ความสะใจ (v8.3.257) | `src/29-game-feel.js` ค่าทั้งหมดใน `FEEL` · `koFly/koTick` มอนปลิว · `boomFeel` ระเบิด · `killShow` ฉากสั้นบอส · `supportDrop` คู่หูทิ้งตัวจากฟ้า (v8.3.260 · ค่าใน `FEEL.drop`) + `supportCutin` แถบเฉียงทุกครั้งที่เรียก (ฉากเต็มจอ Unique เอาออก) · `wavePop/doorBurst` จบเวฟ · `buzz` สั่น (ต้องมีสิทธิ์ VIBRATE ในแอป) · ภาพและเสียงล้วน ลดเองเมื่อเครื่องช้า ปิดเมื่อ VFX Low |
+| เวฟรอห้องถัดไป (v8.3.265) | `smapWalking` / `smapWalkTick` / `smapRoomOut` ใน `src/29-game-story-map.js` · เวลาเวฟ ภารกิจ การเกิดมอนหยุดจนเข้าห้องของเวฟ · มอนเวฟเกิดเฉพาะในห้องนั้น |
+| คำสุดท้ายของบอส (v8.3.265) | `bossFarewell` / `bossFarewellShow` ใน `src/29-game-feel.js` (เรียกจาก `renderBossVictory`) · ใช้ `BOSS_STORIES[i].release` + `vo_bNN_release` · `bossSpokeTrim` ตัดประโยคซ้ำในคอมิก |
+| มอนยิงไกล C1-1 (v8.3.265) | `C11_WALL`, `C11_FINAL`, `C11_RANGED=2`, `c11Melee` |
 | ตัวกันค้าง (v8.3.264) | `lockWatch` ใน `src/29-game-feel.js` · ฉากไม่มีเจ้าของ 3 วิ / Lobby ไม่มีปุ่ม 6 วิ = คืนการควบคุม + ส่ง `soft_lock` |
 | ประตูห้อง (v8.3.264) | `smapBake` ใน `src/29-game-story-map.js` วาดลงภาพครั้งเดียว ห้ามใช้ Graphics ค้างในฉาก (คำนวณใหม่ทุกเฟรมแม้นอกจอ) |
 | หน้าเลือกฮีโร่ครั้งแรก (v8.3.264) | `heroPickIntro` ใน `src/22-*.js` ตัวใหญ่กลางจอ แถวเลือกด้านล่าง |

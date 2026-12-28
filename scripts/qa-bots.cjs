@@ -84,6 +84,7 @@ function botTick(cfg){const s=window.__g.scene.getScene('Game'),g=window.__g,P=s
         for(const b of (s.foeBullets?.getChildren?.()||[])){if(!b.active)continue;const ex=P.x-b.x,ey=P.y-b.y,d=Math.hypot(ex,ey)||1;if(d<170){const w=1.6*(170-d)/170;dx+=ex/d*w;dy+=ey/d*w;}}
         if(ox!=null){const ex=ox-P.x,ey=oy-P.y,d=Math.hypot(ex,ey)||1;if(d>40){dx+=ex/d*.6;dy+=ey/d*.6;}}else{let n=null,nd=1e9;for(const e of (s.enemies?.getChildren?.()||[])){if(!e.active)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<nd){nd=d;n=e;}}if(n&&nd>200){dx+=(n.x-P.x)/nd*.5;dy+=(n.y-P.y)/nd*.5;}else{dx+=Math.cos(t*.5)*.3;dy+=Math.sin(t*.6)*.3;}}   // no objective: drift toward the pack so attacks land
       }else{let tx=Math.cos(t*.7)*260,ty=Math.sin(t*.9)*260;if(ox!=null){const r=cfg.move==='chase'?25:60;tx=ox+Math.cos(t)*r;ty=oy+Math.sin(t)*r;}dx=tx-P.x;dy=ty-P.y;if(Math.hypot(dx,dy)<30){dx=0;dy=0;}}
+      if(cfg.move!=='idle'){const A=s.smapArrow?.();if(A){dx=A.x-P.x;dy=A.y-P.y;}}   // v8.3.265 the wave waits until the next room is entered
       const d=Math.hypot(dx,dy),j=s.joy;if(j&&(!j.active||j.id===-77)){j.active=d>.05;j.id=d>.05?-77:-1;j.dx=d>.05?dx/d:0;j.dy=d>.05?dy/d:0;}act='move';
       if(cfg.unique){const now=s.time.now,U=window.__qaUq=window.__qaUq||{tries:0,casts:0};
         if(s._qaUq){if(now-s._qaUq.t>1600){if(s._titanHold)s.releaseTitanCharge();else if(s._snipe)s.releaseSnipe();s._qaUq=null;U.casts++;act='unique-release';}}
