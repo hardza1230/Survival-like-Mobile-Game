@@ -1435,7 +1435,7 @@
   buildWardrobe(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
     const w=this.W,h=this.H,hs=this._hdrShift(),TABS=Cos.tabs(),tab=this._cosTab=TABS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
     let prev=Cos.item(this._cosPrev); if(prev&&prev.slot!==tab)prev=null; this._cosPrev=prev?prev.id:null;
-    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ Everyday ให้ลองได้เสมอ */ this._wearPrev=isWear?prev:null;
+    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ชุดที่ใส่อยู่จริง (v8.3.248) · ชุดนั้นใส่ช่องนี้ไม่ได้ = Everyday */ this._wearPrev=isWear?prev:null;
     const top=84+hs,barH=58,barY=h-barH-10,sh=Math.round(Math.max(170,Math.min(270,h*.31))-(TABS.length>6?34:0)),px=14,pw=w-28;
     // ── หุ่นลองชุด
     { const g=this.add.graphics(),cx=w/2; g.fillStyle(0x000000,.35).fillRoundedRect(px+3,top+5,pw,sh,20).fillStyle(0x221630,.94).fillRoundedRect(px,top,pw,sh,20);
@@ -1484,7 +1484,7 @@
     const btn=(bx,by,ww,hh,fill,edge,label,fn,tag)=>{ const b=this.add.graphics(); b.fillStyle(fill,1).fillRoundedRect(bx,by,ww,hh,14).fillStyle(0xffffff,.16).fillRoundedRect(bx+3,by+3,ww-6,hh*.42,10).lineStyle(2,edge,1).strokeRoundedRect(bx,by,ww,hh,14); this.menu.add(b); T(bx+ww/2,by+hh/2,label,14,'#ffffff'); this._zone(bx,by,ww,hh,fn); this.tapZones[this.tapZones.length-1].tag=tag; return b; };
     if(!c){ const tabs=Cos.tabs(),eq=tabs.filter(([s])=>Cos.equipped(s)).length,wear=Cos.wearTab(this._cosTab),e=wear&&Cos.wearHidden(Save.data.character||'momo',this._cosTab)?Cos.equipped(this._cosTab):null;
       if(e){ T(x+bw*.27,y+bh/2-8,'Hidden by this outfit',11,'#ffd9a8'); T(x+bw*.27,y+bh/2+9,e.name,10,'#b9a6cf'); btn(x+bw*.52,y+9,bw*.48-10,bh-18,0x2f9a66,0xa8ffcf,'Use Everyday',()=>this.wardEveryday(e),'ward_everyday'); return; }
-      T(w/2,y+bh/2-8,wear?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
+      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
     const by=y+9,hh=bh-18,hid=Cos.wearHidden(Save.data.character||'momo',c.slot);
     if(!Cos.owns(c.id)){ if(this.wardPayRow?.(x,by,bw,hh,c.price,cur=>this.cosTap(c,cur),btn,'ward_buy'))return; const aff=Save.threads()>=c.price;
       if(aff){ const b=btn(x+10,by,bw-20,hh,0xe0558f,0xffd166,'Buy & Wear  ·  🧶 '+c.price,()=>this.cosTap(c),'ward_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
@@ -1590,7 +1590,7 @@
     if(P)this.plainPaint(D,K,w,h,q,P); if(P2)this.plainPaint(D,K,w,h,q,P2,1);
     x.putImageData(I,0,0); T.remove(q); const n=ASSET_SHEETS[q]?T.addSpriteSheet(q,cv,{frameWidth:128,frameHeight:128}):T.addCanvas(q,cv); if(n){ n._plainDye=sig; n._plainRaw=src; n._codeTex=true; }   /* realTex นับ canvas เป็นภาพสำรอง */ return true; }
   // v8.3.233 ของช่องคอบนภาพเต็มตัว: คางและคอบังขอบด้านหลัง + เงาใต้คาง + เงาตกบนตัว · วาดครั้งเดียวต่อฮีโร่ต่อชิ้น (230×190 เริ่มที่ 290,290 ของภาพ)
-  neckTex(h,g,hk){ const N=COS_NECK[h],F=COS_NECK_FIT[g.c.id],T=this.textures,key='neckfit_'+h+'_'+g.c.id; if(!N||!F)return null; if(T.exists(key))return key; if(typeof document==='undefined'||!T.exists(hk))return null;
+  neckTex(h,g,hk){ const N=COS_NECK[h],F=COS_NECK_FIT[g.c.id],T=this.textures,key='neckfit_'+hk+'_'+g.c.id; if(!N||!F)return null; if(T.exists(key))return key; if(typeof document==='undefined'||!T.exists(hk))return null;
     const W=230,H=190,im=T.get(g.k).getSourceImage(),card=T.get(hk).getSourceImage(),mk=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); return [c,x]; },w=COS_WEAR_CARD[h].neck[2]*g.w*F[0],ih=im.height*w/im.width,top=N[1]-290-F[1]*ih,p=N[4],n=p.length;
     const chin=(x,dy)=>{ x.beginPath(); x.moveTo(p[0]-320,-90); x.lineTo(p[0]-320,p[1]-298+dy); for(let i=0;i<n;i+=2)x.lineTo(p[i]-290,p[i+1]-290+dy); x.lineTo(p[n-2]-260,p[n-1]-298+dy); x.lineTo(p[n-2]-260,-90); x.closePath(); x.fill(); };
     const cut=x=>{ x.globalCompositeOperation='destination-out'; x.fillStyle='#000'; chin(x,0); if(F[2])x.fillRect(N[2]-292,-1,N[3]-N[2]+4,top+F[2]*ih+1); };
@@ -1607,8 +1607,10 @@
   // v8.3.226 ความลึกต้องตั้งก่อนฉากเรียงลำดับวาด (prerender ช้าไป 1 เฟรม → เดินลงแล้วหมวกหลุดไปหลังผม)
   plainDepth(){ const L=this._plainG,d=this.player?.depth; if(L&&d!=null)for(const {g,o} of L){ const z=d+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot)); if(o.active&&o.depth!==z)o.setDepth(z); } }
   plainAnchor(key){ const on=this._skinSwapped?.some(d=>d[0]===key),t=this._plainTag; return t==='plain'?(on?COS_ANCHOR[key]:null):COS_ANCHOR_OUT[key+'__'+(on?t:'base')]; }   /* ชีตของชุดยังไม่โหลด = จอแสดงชีตหลัก */
+  /* v8.3.248 จุดคอของ Outfit: จุดยึดมีแค่หัว → ใช้ระยะหัวถึงคอของ Everyday เฟรมเดียวกัน (หน้าเทียบกันทีละเฟรมอยู่แล้ว) หมุนและย่อตามหัว */
+  neckAt(key,i,A){ if(A.length>4)return [A[4],A[5]]; const L=COS_ANCHOR[key]||[],B=L[i]||L.find(q=>q)||[0,0,0,1,-4,29],k=A[3]/B[3],t=(A[2]-B[2])*Math.PI/180,c=Math.cos(t)*k,n=Math.sin(t)*k,x=B[4]-B[0],y=B[5]-B[1]; return [A[0]+x*c-y*n,A[1]+x*n+y*c]; }
   plainTick(){ const L=this._plainG,p=this.player; if(!L)return; const key=p?.texture?.key,A=p?.active&&p.visible?this.plainAnchor(key)?.[p.frame?.name|0]:null;
-    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,nk=g.slot==='neck'&&A.length>4?4:0,ax=A[nk]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[nk+1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
+    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,H=g.slot==='neck'?this.neckAt(key,p.frame?.name|0,A):A,ax=H[0]+s*(g.f[0]*cs-g.f[1]*sn),ay=H[1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
       o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1]).setAlpha(p.alpha); } }   /* flipX ของ Phaser กลับภาพรอบกลางภาพ ไม่ใช่รอบจุดยึด → กลับจุดยึดด้วย */
   // ในด่าน: สลับ texture ใต้ชื่อเดิม (char_<hero>* ↔ char_<hero>*__tag) เพื่อให้ทุกจุดที่ setTexture/setFrame/anim ใช้ภาพสกินโดยไม่ต้องแก้โค้ดต่อสู้
   skinSwap(on){ const T=this.textures; if(!T?.renameTexture)return 0; const done=this._skinSwapped||[]; this._skinSwapped=[]; let n=0;

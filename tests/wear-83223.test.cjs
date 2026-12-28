@@ -22,7 +22,7 @@ for(const h of HERO){ assert.ok(COS_WEAR_FIT.hat[h],h); for(const sl of COS_WEAR
 Save.data={threads:500}; assert.ok(Cos.buy('hat_beret')&&Cos.buy('glasses_round')); assert.strictEqual(Save.data.threads,150); assert.strictEqual(Cos.equipped('hat').id,'hat_beret'); assert.deepStrictEqual({...Cos.setNow('momo').eq},{hat:'hat_beret',glasses:'glasses_round'}); Cos.toggle('hat_beret'); assert.strictEqual(Cos.equipped('hat'),null);
 // worn list: draw order and try-on
 const m=n=>{ const i=src.indexOf('\n  '+n+'('),r=/\n  (?:\/\*|\/\/|[A-Za-z_$][\w$]*\()/g; assert.ok(i>0,n); r.lastIndex=i+4; return src.slice(i,r.exec(src).index); };
-vm.runInContext('this.G=class{'+['plainGear','plainSetup','plainDepth','plainAnchor','plainTick'].map(m).join('')+'}',ctx); const g=new ctx.G();
+vm.runInContext('this.G=class{'+['plainGear','plainSetup','plainDepth','plainAnchor','neckAt','plainTick'].map(m).join('')+'}',ctx); const g=new ctx.G();
 assert.deepStrictEqual([...g.plainGear()].map(q=>q.k),['cos_glasses_round']); assert.deepStrictEqual([...g.plainGear(Cos.item('hat_beret'))].map(q=>q.k),['cos_glasses_round','cos_hat_beret']);
 // in a stage: every hero in Everyday, nothing with the battle outfit
 Cos.toggle('hat_beret'); for(const h of HERO)ctx.ASSET_IMAGES['card_'+h+'__plain']='x';
@@ -39,15 +39,19 @@ assert.ok(src.includes('.setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1])')&&/on\('post
     for(const k in F){ const w=COS_WEAR_CARD[h].neck[2]*COS_WEAR[k].w*F[k][0]; const [iw,ih]=size('assets/art/wear127/cos_'+k+'.webp'),hh=w*ih/iw; assert.ok(cx-w/2>=290&&cx+w/2<=520&&cy+hh*(1-F[k][1])+12<=480,h+k+' fits the canvas'); } }
   const f=m('neckTex'); assert.ok(f.includes("'destination-out'")&&f.includes("'destination-in'")&&f.includes("if(T.exists(key))return key;")); assert.ok(m('plainLobby').includes("g.slot==='neck'?this.neckTex(h,g,hk):null"));
   vm.runInContext('this.H=class{'+f+'}',ctx); const s=Object.assign(new ctx.H(),{textures:{exists:()=>false}}); assert.strictEqual(s.neckTex('momo',{c:{id:'neck_bow'},w:1,k:'x'},'card'),null,'old look stays as fallback'); }
-// v8.3.238: other outfits take hat/glasses/cheek once their standing art (order 128) is in; five outfits keep their own headwear
+// v8.3.238: other outfits take hat/glasses/cheek (v8.3.248: neck too, and hats over outfits that have one) once their standing art (order 128) is in
 { const {COS_ANCHOR_OUT:A,SKINS}=ctx,shown=(k,sl)=>Cos.wearOk(Cos.skinItem(k),sl); let n=0,off=0;
   for(const k in COS_ANCHOR)for(const t of ['base',{momo:'sakura',mint:'snow',cocoa:'chef',taro:'star',yuzu:'summer',sesame:'moon'}[k.split('_')[1]]]){ const a=A[k+'__'+t]; n++; assert.strictEqual(a?.length,COS_ANCHOR[k].length,k+t); a.forEach((q,i)=>{ if(q===0){ off++; return; } assert.ok(q.length===4&&q[0]>20&&q[0]<115&&q[1]>5&&q[1]<115&&Math.abs(q[2])<=45&&q[3]>.4&&q[3]<1.7,k+t+i+' '+q); }); }
   assert.strictEqual(n,116); assert.strictEqual(Object.keys(A).length,116); assert.strictEqual(off,6,'only knock-out frames hide the items');
   for(const sl of ['hat','glasses','cheek','neck','shirt','shorts']){ assert.ok(shown('momo_plain',sl)); assert.ok(!shown('momo_battle',sl),'closed until the art lands'); }
   for(const k of SKINS)ctx.ASSET_IMAGES['stand_'+k.hero+(k.tag?'__'+k.tag:'')]='x';
-  for(const k of SKINS){ if(k.tag==='plain')continue; for(const sl of ['neck','shirt','shorts'])assert.ok(!shown(k.id,sl),k.id+sl); assert.ok(shown(k.id,'cheek')); assert.strictEqual(shown(k.id,'hat'),k.base===1,k.id); assert.strictEqual(shown(k.id,'glasses'),k.tag!=='summer',k.id); }
+  for(const k of SKINS){ if(k.tag==='plain')continue; for(const sl of ['shirt','shorts'])assert.ok(!shown(k.id,sl),k.id+sl); for(const sl of COS_WEAR_SLOTS)assert.ok(shown(k.id,sl),k.id+sl); }
+  // v8.3.248: neck point of every outfit frame sits just below the head, inside the cell; Everyday keeps its measured points
+  { const q=new ctx.G(); let c=0; for(const k in A){ const key=k.split('__')[0]; A[k].forEach((a,i)=>{ if(!a)return; const [x,y]=q.neckAt(key,i,a); c++; assert.ok(x>10&&x<122&&y>a[1]&&y<128&&Math.hypot(x-a[0],y-a[1])<50*a[3],k+i+' '+x+','+y); }); } assert.ok(c>1000); assert.deepStrictEqual([...q.neckAt('char_momo',0,COS_ANCHOR.char_momo[0])],[75.8,74.5]); }
   // in a stage the outfit's own sheet picks its own anchors; an outfit sheet that is not loaded yet uses the main sheet's
   const s=Object.assign(new ctx.G(),{_plainTag:'sakura',_skinSwapped:[['char_momo_run','q']]}); assert.strictEqual(s.plainAnchor('char_momo_run'),A.char_momo_run__sakura); assert.strictEqual(s.plainAnchor('char_momo'),A.char_momo__base); s._plainTag='plain'; assert.strictEqual(s.plainAnchor('char_momo_run'),COS_ANCHOR.char_momo_run); assert.strictEqual(s.plainAnchor('char_momo'),null);
   // buying or wearing something the outfit hides offers one tap back to Everyday
-  Save.data={threads:500,character:'momo'}; Cos.buy('neck_bow'); Cos.setSkin('momo','momo_battle'); assert.ok(Cos.wearHidden('momo','neck')&&!Cos.wearHidden('momo','wings')); ctx.Sfx={}; vm.runInContext('this.W=class{'+m('wardEveryday')+'}',ctx); const w=Object.assign(new ctx.W(),{buildWardrobe(){}}); w.wardEveryday(Cos.item('neck_bow')); assert.ok(!Cos.wearHidden('momo','neck')&&Cos.equipped('neck').id==='neck_bow'); assert.strictEqual((m('wardBar').match(/'ward_everyday'/g)||[]).length,2); }
+  Save.data={threads:500,character:'momo'}; Cos.buy('neck_bow'); Cos.setSkin('momo','momo_battle'); assert.ok(!Cos.wearHidden('momo','neck')); delete ctx.ASSET_IMAGES.stand_momo; assert.ok(Cos.wearHidden('momo','neck')&&!Cos.wearHidden('momo','wings')); ctx.Sfx={}; vm.runInContext('this.W=class{'+m('wardEveryday')+'}',ctx); const w=Object.assign(new ctx.W(),{buildWardrobe(){}}); w.wardEveryday(Cos.item('neck_bow')); assert.ok(!Cos.wearHidden('momo','neck')&&Cos.equipped('neck').id==='neck_bow'); assert.strictEqual((m('wardBar').match(/'ward_everyday'/g)||[]).length,2); }
+// v8.3.248: the wardrobe model keeps the outfit you wear; Everyday only for a slot that outfit cannot show
+assert.ok(m('buildWardrobe').includes('plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?')&&m('neckTex').includes("'neckfit_'+hk+'_'"));
 console.log('wearables ok');

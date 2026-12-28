@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.247';
+const GAME_VERSION = '8.3.248';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -485,6 +485,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.248',date:'2026-12-28',title:'Accessories for Every Outfit',items:['Hats, glasses, cheeks and neck items now work with every outfit','The Wardrobe shows your outfit while you try items on']},
   {v:'8.3.247',date:'2026-12-28',title:'Floating Dream Map',items:['The Dream Gate now has floating islands, bridges and a starry sky','Every zone has two ways to the gate and 2 or 3 dead ends with a reward','New minimap shows the islands you have visited','The sky changes colour as you go deeper']},
   {v:'8.3.246',date:'2026-12-28',title:'The Dream Gate',items:['New endgame: open the Dream Gate from the Lobby after the story','Walk the Hornet Queen’s dream to the boss. The road changes every time','Dream Levels 1 to 3, each with a first-win Thread reward','Eight dream cards add danger and a better reward']},
   {v:'8.3.245',date:'2026-12-28',title:'The Queen Gets Tired',items:['Hornet Queen (C2-3): attacks now come in sets of three, then she is tired for 2 seconds and takes +25% damage','Hornet Queen: heavier dives with afterimages and impact','24 new monsters: every stage from C3-1 to C3-4 has its own set','New standing art for 12 outfits in the Lobby and Wardrobe','Hats, glasses and cheeks can be worn with more outfits']},
@@ -8660,14 +8661,14 @@ const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Tra
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
-  {id:'momo_sakura',hero:'momo',tag:'sakura',no:['hat'],name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
+  {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
   {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1,def:1},   /* v8.3.205 เจ้าของ: ชุดเรียบ (ใบ 121) = ชุดเริ่มต้นฟรี · def = ใส่เมื่อยังไม่เลือกชุด */
   {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
-  {id:'mint_snow',hero:'mint',tag:'snow',no:['hat'],name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
-  {id:'cocoa_chef',hero:'cocoa',tag:'chef',no:['hat'],name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
-  {id:'taro_star',hero:'taro',tag:'star',no:['hat'],name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
-  {id:'yuzu_summer',hero:'yuzu',tag:'summer',no:['hat','glasses'],name:'Summer Splash',col:0xffd06a,icon:['skin_icons69',4]},
-  {id:'sesame_moon',hero:'sesame',tag:'moon',no:['hat'],name:'Moon Rabbit',col:0xfff4d8,icon:['skin_icons69',5]},
+  {id:'mint_snow',hero:'mint',tag:'snow',name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
+  {id:'cocoa_chef',hero:'cocoa',tag:'chef',name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
+  {id:'taro_star',hero:'taro',tag:'star',name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
+  {id:'yuzu_summer',hero:'yuzu',tag:'summer',name:'Summer Splash',col:0xffd06a,icon:['skin_icons69',4]},
+  {id:'sesame_moon',hero:'sesame',tag:'moon',name:'Moon Rabbit',col:0xfff4d8,icon:['skin_icons69',5]},
   /* v8.3.206 ใบ 122: ชุดเรียบของอีก 5 ตัว = ชุดเริ่มต้นฟรี · ชุดเดิมเป็นคอสตูมฟรี */
   {id:'mint_plain',hero:'mint',tag:'plain',name:'Everyday',col:0x8fe8c8,icon:['skin_icon_mint_plain'],free:1,def:1},{id:'mint_battle',hero:'mint',tag:'',name:'Battle Outfit',col:0x5fd0c0,icon:[''],free:1,base:1},
   {id:'cocoa_plain',hero:'cocoa',tag:'plain',name:'Everyday',col:0xd8a070,icon:['skin_icon_cocoa_plain'],free:1,def:1},{id:'cocoa_battle',hero:'cocoa',tag:'',name:'Battle Outfit',col:0xb87848,icon:[''],free:1,base:1},
@@ -8681,9 +8682,9 @@ const Cos={
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
     return d.cos; },
   wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
-  /* v8.3.238 ของสวมช่องนี้เห็นกับชุดนี้ไหม: Everyday = ทุกช่อง · Outfit อื่น = หมวก/แว่น/แก้ม เมื่อภาพยืน (ใบ 128) เข้าแล้ว · no = ชุดที่มีของบนหัวอยู่แล้ว */
+  /* v8.3.238 ของสวมช่องนี้เห็นกับชุดนี้ไหม: Everyday = ทุกช่อง · Outfit อื่น = หมวก/แว่น/แก้ม/คอ เมื่อภาพยืน (ใบ 128) เข้าแล้ว · v8.3.248 เจ้าของ: คอครบ 12 ชุด + หมวกใส่ทับชุดที่มีหมวกได้ */
   outfitArt(k){ return !!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['stand_'+k.hero+(k.tag?'__'+k.tag:'')]; },
-  wearOk(k,sl){ return k?.tag==='plain'||['hat','glasses','cheek'].includes(sl)&&!(k?.no||[]).includes(sl)&&this.outfitArt(k); },
+  wearOk(k,sl){ return k?.tag==='plain'||COS_WEAR_SLOTS.includes(sl)&&this.outfitArt(k); },
   wearHidden(hero,sl){ return this.wearTab(sl)&&!this.wearOk(this.skinSel(hero),sl); },
   wearTab(sl){ return sl==='shirt'||sl==='shorts'||COS_WEAR_SLOTS.includes(sl); },
   tabs(){ return COS_SLOTS.filter(([s])=>s==='skin'||this.shop(s).length>0); },   /* ช่องที่ยังไม่มีของ = ยังไม่โชว์แท็บ */
@@ -18353,7 +18354,7 @@ class Game extends Phaser.Scene {
   buildWardrobe(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
     const w=this.W,h=this.H,hs=this._hdrShift(),TABS=Cos.tabs(),tab=this._cosTab=TABS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
     let prev=Cos.item(this._cosPrev); if(prev&&prev.slot!==tab)prev=null; this._cosPrev=prev?prev.id:null;
-    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ Everyday ให้ลองได้เสมอ */ this._wearPrev=isWear?prev:null;
+    const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ชุดที่ใส่อยู่จริง (v8.3.248) · ชุดนั้นใส่ช่องนี้ไม่ได้ = Everyday */ this._wearPrev=isWear?prev:null;
     const top=84+hs,barH=58,barY=h-barH-10,sh=Math.round(Math.max(170,Math.min(270,h*.31))-(TABS.length>6?34:0)),px=14,pw=w-28;
     // ── หุ่นลองชุด
     { const g=this.add.graphics(),cx=w/2; g.fillStyle(0x000000,.35).fillRoundedRect(px+3,top+5,pw,sh,20).fillStyle(0x221630,.94).fillRoundedRect(px,top,pw,sh,20);
@@ -18402,7 +18403,7 @@ class Game extends Phaser.Scene {
     const btn=(bx,by,ww,hh,fill,edge,label,fn,tag)=>{ const b=this.add.graphics(); b.fillStyle(fill,1).fillRoundedRect(bx,by,ww,hh,14).fillStyle(0xffffff,.16).fillRoundedRect(bx+3,by+3,ww-6,hh*.42,10).lineStyle(2,edge,1).strokeRoundedRect(bx,by,ww,hh,14); this.menu.add(b); T(bx+ww/2,by+hh/2,label,14,'#ffffff'); this._zone(bx,by,ww,hh,fn); this.tapZones[this.tapZones.length-1].tag=tag; return b; };
     if(!c){ const tabs=Cos.tabs(),eq=tabs.filter(([s])=>Cos.equipped(s)).length,wear=Cos.wearTab(this._cosTab),e=wear&&Cos.wearHidden(Save.data.character||'momo',this._cosTab)?Cos.equipped(this._cosTab):null;
       if(e){ T(x+bw*.27,y+bh/2-8,'Hidden by this outfit',11,'#ffd9a8'); T(x+bw*.27,y+bh/2+9,e.name,10,'#b9a6cf'); btn(x+bw*.52,y+9,bw*.48-10,bh-18,0x2f9a66,0xa8ffcf,'Use Everyday',()=>this.wardEveryday(e),'ward_everyday'); return; }
-      T(w/2,y+bh/2-8,wear?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
+      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
     const by=y+9,hh=bh-18,hid=Cos.wearHidden(Save.data.character||'momo',c.slot);
     if(!Cos.owns(c.id)){ if(this.wardPayRow?.(x,by,bw,hh,c.price,cur=>this.cosTap(c,cur),btn,'ward_buy'))return; const aff=Save.threads()>=c.price;
       if(aff){ const b=btn(x+10,by,bw-20,hh,0xe0558f,0xffd166,'Buy & Wear  ·  🧶 '+c.price,()=>this.cosTap(c),'ward_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
@@ -18508,7 +18509,7 @@ class Game extends Phaser.Scene {
     if(P)this.plainPaint(D,K,w,h,q,P); if(P2)this.plainPaint(D,K,w,h,q,P2,1);
     x.putImageData(I,0,0); T.remove(q); const n=ASSET_SHEETS[q]?T.addSpriteSheet(q,cv,{frameWidth:128,frameHeight:128}):T.addCanvas(q,cv); if(n){ n._plainDye=sig; n._plainRaw=src; n._codeTex=true; }   /* realTex นับ canvas เป็นภาพสำรอง */ return true; }
   // v8.3.233 ของช่องคอบนภาพเต็มตัว: คางและคอบังขอบด้านหลัง + เงาใต้คาง + เงาตกบนตัว · วาดครั้งเดียวต่อฮีโร่ต่อชิ้น (230×190 เริ่มที่ 290,290 ของภาพ)
-  neckTex(h,g,hk){ const N=COS_NECK[h],F=COS_NECK_FIT[g.c.id],T=this.textures,key='neckfit_'+h+'_'+g.c.id; if(!N||!F)return null; if(T.exists(key))return key; if(typeof document==='undefined'||!T.exists(hk))return null;
+  neckTex(h,g,hk){ const N=COS_NECK[h],F=COS_NECK_FIT[g.c.id],T=this.textures,key='neckfit_'+hk+'_'+g.c.id; if(!N||!F)return null; if(T.exists(key))return key; if(typeof document==='undefined'||!T.exists(hk))return null;
     const W=230,H=190,im=T.get(g.k).getSourceImage(),card=T.get(hk).getSourceImage(),mk=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); return [c,x]; },w=COS_WEAR_CARD[h].neck[2]*g.w*F[0],ih=im.height*w/im.width,top=N[1]-290-F[1]*ih,p=N[4],n=p.length;
     const chin=(x,dy)=>{ x.beginPath(); x.moveTo(p[0]-320,-90); x.lineTo(p[0]-320,p[1]-298+dy); for(let i=0;i<n;i+=2)x.lineTo(p[i]-290,p[i+1]-290+dy); x.lineTo(p[n-2]-260,p[n-1]-298+dy); x.lineTo(p[n-2]-260,-90); x.closePath(); x.fill(); };
     const cut=x=>{ x.globalCompositeOperation='destination-out'; x.fillStyle='#000'; chin(x,0); if(F[2])x.fillRect(N[2]-292,-1,N[3]-N[2]+4,top+F[2]*ih+1); };
@@ -18525,8 +18526,10 @@ class Game extends Phaser.Scene {
   // v8.3.226 ความลึกต้องตั้งก่อนฉากเรียงลำดับวาด (prerender ช้าไป 1 เฟรม → เดินลงแล้วหมวกหลุดไปหลังผม)
   plainDepth(){ const L=this._plainG,d=this.player?.depth; if(L&&d!=null)for(const {g,o} of L){ const z=d+.001*(1+COS_WEAR_SLOTS.indexOf(g.slot)); if(o.active&&o.depth!==z)o.setDepth(z); } }
   plainAnchor(key){ const on=this._skinSwapped?.some(d=>d[0]===key),t=this._plainTag; return t==='plain'?(on?COS_ANCHOR[key]:null):COS_ANCHOR_OUT[key+'__'+(on?t:'base')]; }   /* ชีตของชุดยังไม่โหลด = จอแสดงชีตหลัก */
+  /* v8.3.248 จุดคอของ Outfit: จุดยึดมีแค่หัว → ใช้ระยะหัวถึงคอของ Everyday เฟรมเดียวกัน (หน้าเทียบกันทีละเฟรมอยู่แล้ว) หมุนและย่อตามหัว */
+  neckAt(key,i,A){ if(A.length>4)return [A[4],A[5]]; const L=COS_ANCHOR[key]||[],B=L[i]||L.find(q=>q)||[0,0,0,1,-4,29],k=A[3]/B[3],t=(A[2]-B[2])*Math.PI/180,c=Math.cos(t)*k,n=Math.sin(t)*k,x=B[4]-B[0],y=B[5]-B[1]; return [A[0]+x*c-y*n,A[1]+x*n+y*c]; }
   plainTick(){ const L=this._plainG,p=this.player; if(!L)return; const key=p?.texture?.key,A=p?.active&&p.visible?this.plainAnchor(key)?.[p.frame?.name|0]:null;
-    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,nk=g.slot==='neck'&&A.length>4?4:0,ax=A[nk]+s*(g.f[0]*cs-g.f[1]*sn),ay=A[nk+1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
+    for(const {g,o} of L){ if(!o.active)continue; o.setVisible(!!A); if(!A)continue; const r=A[2]*Math.PI/180,s=A[3],cs=Math.cos(r),sn=Math.sin(r),f=p.flipX?-1:1,H=g.slot==='neck'?this.neckAt(key,p.frame?.name|0,A):A,ax=H[0]+s*(g.f[0]*cs-g.f[1]*sn),ay=H[1]+s*(g.f[0]*sn+g.f[1]*cs),lx=(ax-64)*f*p.scaleX,ly=(ay-p.originY*128)*p.scaleY,c=Math.cos(p.rotation),n=Math.sin(p.rotation),k=s*g.f[2]/o.width;
       o.setPosition(p.x+lx*c-ly*n,p.y+lx*n+ly*c).setScale(k*p.scaleX,k*p.scaleY).setRotation(p.rotation+f*(r+g.f[3]*Math.PI/180)).setFlipX(!!p.flipX).setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1]).setAlpha(p.alpha); } }   /* flipX ของ Phaser กลับภาพรอบกลางภาพ ไม่ใช่รอบจุดยึด → กลับจุดยึดด้วย */
   // ในด่าน: สลับ texture ใต้ชื่อเดิม (char_<hero>* ↔ char_<hero>*__tag) เพื่อให้ทุกจุดที่ setTexture/setFrame/anim ใช้ภาพสกินโดยไม่ต้องแก้โค้ดต่อสู้
   skinSwap(on){ const T=this.textures; if(!T?.renameTexture)return 0; const done=this._skinSwapped||[]; this._skinSwapped=[]; let n=0;
