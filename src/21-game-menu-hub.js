@@ -555,7 +555,7 @@
     const fItems=sel.map(u=>fod.find(f=>f.uid===u)),from=gearGrade(main),to=GRADE_NEXT[from],tl=TIER_LABEL[from]||TIER_LABEL.common,tn=TIER_LABEL[to]||TIER_LABEL.common;
     const card=(cx,cy,cw,ch,it,title,col,objs)=>{const g=this.add.graphics(),b=it&&GEAR_ALL.find(q=>q.id===it.baseId),c=Phaser.Display.Color.HexStringToColor(col||tl.color).color;g.fillStyle(it?0x261e30:0x1d1726,.97).fillRoundedRect(cx,cy,cw,ch,14).lineStyle(2.4,it?c:0x5b4f6c,it?1:.7).strokeRoundedRect(cx,cy,cw,ch,14);this.menu.add(g);objs&&objs.push(g);const painted=it?this.menuRarityFrame?.(it,cx,cy,cw,ch,'rar_frame'):this.menuArtPanel?.('merge_slot_empty',0,cx,cy,cw,ch);if(painted){if(it)g.clear().fillStyle(0x2a2036,.97).fillRoundedRect(cx+3,cy+3,cw-6,ch-6,12);else g.clear();objs&&objs.push(painted);}
       const sz=Math.min(cw-20,ch-52);if(b){const k='gear_'+b.id,ic=this.textures.exists(k)?this.add.image(cx+cw/2,cy+8+sz/2,k):this.add.text(cx+cw/2,cy+8+sz/2,b.emoji||'🎁',{fontSize:Math.round(sz*.7)+'px'}).setOrigin(.5);if(ic.type==='Image')ic.setScale(sz/Math.max(ic.width,ic.height));this.menu.add(ic);objs&&objs.push(ic);
-        const q=fit(T(cx+cw/2,cy+ch-33,'iLv '+(it.itemLevel||1)+(it.enhanceLv?' · +'+it.enhanceLv:''),11,'#e9dcff',true,.5),cw-8);objs&&objs.push(q);}
+        const q=fit(T(cx+cw/2,cy+ch-33,'Item Lv '+(it.itemLevel||1)+(it.enhanceLv?' · +'+it.enhanceLv:''),11,'#e9dcff',true,.5),cw-8);objs&&objs.push(q);}
       else if(!painted){const q=T(cx+cw/2,cy+ch/2-8,'+',30,'#6f6283',true,.5);objs&&objs.push(q);}
       const q2=fit(T(cx+cw/2,cy+ch-17,title,10,it?(col||tl.color):painted?'#6b4a33':'#8f83a3',true,.5),cw-8);objs&&objs.push(q2);};
     // แถวบน: หลัก + วัตถุดิบ 2 ชิ้น
@@ -570,7 +570,7 @@
     const res={baseId:main.baseId,slot:main.slot,grade:to,itemLevel:Math.max(main.itemLevel||1,...fItems.map(f=>f.itemLevel||1)),affixes:main.affixes},ln=it=>[0,1,2,3,4,5].filter(i=>forgeLineOpen(it,i)).length,base=GEAR_ALL.find(b=>b.id===main.baseId)||{name:main.baseId};
     {const rh=58,g=this.add.graphics(),c=Phaser.Display.Color.HexStringToColor(tn.color).color;g.fillStyle(0x423039,.97).fillRoundedRect(x,y,bw,rh,14).lineStyle(1.8,c,.95).strokeRoundedRect(x,y,bw,rh,14);this.menu.add(g);
       fit(T(x+14,y+18,'RESULT · '+base.name,13,'#ffffff',true),bw-28);const r1=T(x+14,y+40,tl.name,13,tl.color,true);const ar=T(x+18+r1.width,y+40,' → ',13,'#ffffff',true);T(x+18+r1.width+ar.width,y+40,tn.name,13,tn.color,true);
-      T(x+bw-14,y+40,'iLv '+res.itemLevel+' · Mod slots '+ln(main)+' → '+ln(res),11,'#e9dcff',true,1);this._mergeRes={x,y,w:bw,h:rh};y+=rh+10;}
+      T(x+bw-14,y+40,'Item Lv '+res.itemLevel+' · Mod slots '+ln(main)+' → '+ln(res),11,'#e9dcff',true,1);this._mergeRes={x,y,w:bw,h:rh};y+=rh+10;}
     // ย้าย mod 1 อัน
     const opts=sel.length===2?Save.mergeCarryOptions(main,fItems):[];if(this._mergeCarry===undefined)this._mergeCarry=opts[0]?{uid:opts[0].uid,id:opts[0].id}:null;
     if(opts.length){{ const ki=this.pwIcon?.('merge_keep',x+10,y+6,20); T(x+(ki?24:2),y+6,'KEEP 1 MOD FROM THE MATERIALS (tap to pick)',11,'#fff1e7',true); } y+=18;const rh=30;
@@ -845,8 +845,8 @@
   /* v8.2.5 เจ้าของ: หน้า Missions — ภารกิจที่เคยเจอ ✓ / ยังไม่เจอ ??? + บอกด่านที่เจอ */
   logMission(type){ if(!type||!WAVE_OBJECTIVES[type]||typeof Save==='undefined'||!Save.data)return; const L=Save.data.missionLog=Save.data.missionLog||{}; L[type]=1; }
   buildMissionCodex(top){ if(this._missionAtlas&&typeof maUnlocked==='function'&&maUnlocked())return this.buildMissionAtlas(top); if(typeof maUnlocked==='function'&&maUnlocked()){ this.maArtLoad?.(); const m=maData(),bw=118,bx=this.W-bw-10,go=()=>{ const first=!m.seen; this._missionAtlas=true; this._maSel=null; m.seen=1; try{Save.save();}catch(e){} this.buildSkillArchive(); if(first)try{ VoiceActing?.play?.(this,'vo_ruby_tip_atlas',()=>this.state==='menu'&&!!this._missionAtlas); }catch(e){} };
-      if(this.realTex?.('ma89_button')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL){ const by=top+8; this.menu.add(this.add.nineslice(bx+bw/2,by,'ma89_button',0,bw,28,32,32,8,8)); if(this.realTex('ma89_emblem'))this.menu.add(this.add.image(bx+16,by,'ma89_emblem').setDisplaySize(22,22)); this.menu.add(this.add.text(bx+bw/2+10,by,'Atlas'+(m.seen?'':' NEW'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff1e7'}).setOrigin(.5)); this._zone(bx,by-14,bw,28,go); }
-      else this.uiPillBtn(this.menu,bx+bw/2,top+8,bw,28,0x6b4fa8,'🗺️','Atlas'+(m.seen?'':' NEW'),go); top+=22; }
+      if(this.realTex?.('ma89_button')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL){ const by=top+8; this.menu.add(this.add.nineslice(bx+bw/2,by,'ma89_button',0,bw,28,32,32,8,8)); if(this.realTex('ma89_emblem'))this.menu.add(this.add.image(bx+16,by,'ma89_emblem').setDisplaySize(22,22)); this.menu.add(this.add.text(bx+bw/2+10,by,'Cookbook'+(m.seen?'':' NEW'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#fff1e7'}).setOrigin(.5)); this._zone(bx,by-14,bw,28,go); }
+      else this.uiPillBtn(this.menu,bx+bw/2,top+8,bw,28,0x6b4fa8,'🗺️','Cookbook'+(m.seen?'':' NEW'),go); top+=22; }
     const w=this.W,h=this.H,portrait=w<=h,pages=missionCodexPages(),seen=missionSeenMap(),n=pages.reduce((a,p)=>a+p.rows.length,0),got=pages.reduce((a,p)=>a+p.rows.filter(r=>seen[r.t]).length,0);
     this._missionPage=Phaser.Math.Clamp(this._missionPage||0,0,pages.length-1); const pg=pages[this._missionPage];
     const hd=this.add.text(w/2,top+4,'Missions found: '+got+' / '+n,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#b7f08a'}).setOrigin(0.5,0);this.menu.add(hd);
@@ -861,7 +861,7 @@
   maArtLoad(){ if(this._maArt||!this.ensureGroup)return; const miss=Object.keys(ASSET_FX).filter(k=>(k.startsWith('ma89_')||k.startsWith('sc117_'))&&!this.realTex(k));   /* v8.3.169 ใบ 117 ภาพการ์ดใน Atlas */ if(!miss.length)return; this._maArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._maArt=false; if(this.state==='menu'&&this._skillArchiveTab==='missions')this.buildSkillArchive(); },{all:true,fx:true,quiet:true}); }catch(e){ this._maArt=false; } }
   buildMissionAtlas(top){ this.maArtLoad?.(); const ART=!!(this.realTex?.('ma89_nodes')&&this.realTex?.('ma89_node_frame')&&this.add.nineslice&&this.game?.renderer?.type===Phaser.WEBGL); const w=this.W,h=this.H,m=maData(),types=(typeof maCardKeys==='function'?maCardKeys():[]).concat(maTypes()),cap=maCap(),used=maSpent(),free=maFree(),fs=maFocusSlots(),T=(x,y,t,sz,c,b,o)=>{ const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:b?'bold':'normal',fontSize:sz+'px',color:c||'#ffffff',align:'center',wordWrap:{width:w-40}}).setOrigin(o??.5,0); this.menu.add(q); return q; },rebuild=()=>{ try{Save.save();}catch(e){} this.buildSkillArchive(); };
-    T(w/2,top,'🗺️ Mission Atlas  ·  ⭐ '+free+' free  ·  used '+used+' / '+cap,12,'#ffe08a',true); if(this.realTex?.('ma89_emblem'))this.menu.add(this.add.image(26,top+14,'ma89_emblem').setDisplaySize(36,36)); T(w/2,top+18,'Earned '+m.pts+(typeof maStarCap==='function'&&maStarCap()?' · Stars +'+maStarCap()+' cap':'')+' · Focus '+m.focus.length+'/'+fs+(fs<3?' (next at '+MA_FOCUS_AT[fs]+')':''),10,'#c8bcd8');
+    T(w/2,top,'🗺️ Mission Cookbook  ·  ⭐ '+free+' free  ·  used '+used+' / '+cap,12,'#ffe08a',true); if(this.realTex?.('ma89_emblem'))this.menu.add(this.add.image(26,top+14,'ma89_emblem').setDisplaySize(36,36)); T(w/2,top+18,'Earned '+m.pts+(typeof maStarCap==='function'&&maStarCap()?' · Stars +'+maStarCap()+' cap':'')+' · Focus '+m.focus.length+'/'+fs+(fs<3?' (next at '+MA_FOCUS_AT[fs]+')':''),10,'#c8bcd8');
     const back=this._maSel?'‹ Missions':'‹ Found list'; this.uiPillBtn(this.menu,70,top+48,120,28,0x4a3a60,'↩',back.replace('‹ ',''),()=>{ if(this._maSel)this._maSel=null; else this._missionAtlas=false; rebuild(); });
     if(!this._maSel){ this.uiPillBtn(this.menu,w-70,top+48,120,28,0x7a3a4a,'♻️','Reset',()=>{ maReset(); this.a12?.('a18_atlas_remove',.45,.1); rebuild(); });
       const per=8,pages=Math.ceil(types.length/per); this._maPage=Phaser.Math.Clamp(this._maPage||0,0,pages-1); const y0=top+72,rh=Math.max(34,Math.min(52,Math.floor((h-y0-70)/per)-4)),bw=Math.min(w-24,460),bx=(w-bw)/2;
@@ -874,7 +874,7 @@
         const fi=MC86_ORDER.indexOf(t); if(fi>=0&&this.realTex?.('mc86_faces'))this.menu.add(this.add.image(bx+rh/2+2,y+rh/2,'mc86_faces',fi).setDisplaySize(rh-6,rh-6)); else T(bx+rh/2+2,y+rh/2-10,o.emoji||'✨',16);
         T(bx+rh+8,y+rh/2-8,(fo?'⭐ ':'')+o.name,12,'#ffffff',true,0); if(ART)[0,1,2].forEach(k=>{ const ix=bx+bw-14-(2-k)*24,iy=y+rh/2; if(a[k])this.menu.add(this.add.image(ix,iy,'ma89_nodes',k*2+a[k]-1).setDisplaySize(20,20)); else this.menu.add(this.add.circle(ix,iy,4,0x6f6680,.8)); }); else T(bx+bw-10,y+rh/2-7,[0,1,2].map(k=>a[k]?MA_TREE[k][a[k]-1].em:'▫️').join(' '),12,'#ffffff',false,1);
         this._zone(bx,y,bw,rh,()=>{ this._maSel=t; rebuild(); }); });
-      if(pages>1)this._codexNav(this._maPage,pages,()=>{this._maPage--;rebuild();},()=>{this._maPage++;rebuild();},'Atlas · '+(this._maPage+1)+' / '+pages); return; }
+      if(pages>1)this._codexNav(this._maPage,pages,()=>{this._maPage--;rebuild();},()=>{this._maPage++;rebuild();},'Cookbook · '+(this._maPage+1)+' / '+pages); return; }
     const t=this._maSel;
     const ci=t.includes(':')&&typeof maCardInfo==='function'?maCardInfo(t):null; if(ci){ const rk=maCardRank(t),bw=Math.min(w-24,460),bx=(w-bw)/2,ch=64; let y=top+112;   /* v8.3.155 */
       const cart=ci.art&&this.realTex?.(ci.art[0]); if(cart){ this.menu.add(this.add.image(w/2-112,top+80,ci.art[0],ci.art[1]).setDisplaySize(44,44)); T(w/2+22,top+72,ci.name,15,'#ffffff',true); } else T(w/2,top+72,ci.emoji+' '+ci.name,15,'#ffffff',true); T(w/2,top+92,ci.hint+' · now '+ci.rate(rk),9.5,'#b7abc9');
@@ -1140,11 +1140,11 @@
   startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
     Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); }
   buildAtlas(){
-    this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amView=null;this._amDrag=null;this._screenBg('⛏ Mochi Delve','screen_atlas','event');
+    this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amView=null;this._amDrag=null;this._screenBg('⛏ Root Hollow','screen_atlas','event');
     const w=this.W,h=this.H,cw=Math.min(w-28,460),cx=(w-cw)/2,at=atlasData();let top=(w<=h?100:70);const th=recipeThemes(),best=Save.data.recipeBest||{};
     const T=(x,y,t,sz,c,st)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:cw-16}}).setOrigin(0.5,0);this.menu.add(q);return q;};
     const tab=this._atlasTab==='tree'?'tree':'board',tw2=(cw-10)/2;
-    [['board','⛏ Delve'],['tree','🏁 Depth Track']].forEach(([k,l],i)=>{ const x=cx+i*(tw2+10),g=this.add.graphics();g.fillStyle(tab===k?0x6b2bd9:0x241a30,1);g.fillRoundedRect(x,top-4,tw2,30,10);this.menu.add(g);
+    [['board','⛏ Root Hollow'],['tree','🏁 Floor Rewards']].forEach(([k,l],i)=>{ const x=cx+i*(tw2+10),g=this.add.graphics();g.fillStyle(tab===k?0x6b2bd9:0x241a30,1);g.fillRoundedRect(x,top-4,tw2,30,10);this.menu.add(g);
       const q=this.add.text(x+tw2/2,top+11,l,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffffff'}).setOrigin(0.5);this.menu.add(q); this._zone(x,top-4,tw2,30,()=>{this._atlasTab=k;this.buildAtlas();}); });
     if(tab==='tree'){ this.buildAtlasTree(cx,cw,top+36,T); this.menu.setVisible(true); return; }
     top+=36;
@@ -1180,13 +1180,13 @@
     const d0=Math.max(0,L.rowAt(my)-1); for(let d=d0;d<=Math.min(d0+2,L.landD);d++)delveRow(d).forEach(n=>{ const q=L.pos(n),dd=Math.hypot(mx-q.x,my-q.y); if(dd<bd){bd=dd;hit=n;} }); if(!hit)return;
     Sfx.select&&Sfx.select();
     if(hit.d===0){ if(atlasPinnacleOpen()||(Save.data.riftKeys||0)>=PINNACLE_KEY_COST)this.startPinnacle(); else this.menuToast('🏠 Mochitopia · conquer Boss Floor 30 (or find 🗝 in Candy Cities) to face The Hunger Beneath','#ff9bb5'); return; }
-    if(!amapOpen(hit.id)){ const nd=amapNode(hit.id); this.menuToast(nd&&(nd.type==='city'||nd.type==='boss')&&hit.d<=L.landD?'🌫️ '+AMAP_TYPES[nd.type].emoji+' '+AMAP_TYPES[nd.type].name+' at Depth '+hit.d+' · dig a path to reach it':'🌫️ Clear a connected cave to reveal this place','#ff9bb5'); return; }
+    if(!amapOpen(hit.id)){ const nd=amapNode(hit.id); this.menuToast(nd&&(nd.type==='city'||nd.type==='boss')&&hit.d<=L.landD?'🌫️ '+AMAP_TYPES[nd.type].emoji+' '+AMAP_TYPES[nd.type].name+' at Floor '+hit.d+' · dig a path to reach it':'🌫️ Clear a connected cave to reveal this place','#ff9bb5'); return; }
     this._amapSel=hit.id; const mt=mapTable(); mt.node=hit.id; Save.save(); this.buildAtlas(); }
   buildAtlasMap(cx,cw,top){
     const w=this.W,h=this.H; this._amLayout=null; const L=this.atlasLayout(),next=amapNext(),dv=delveSave();
-    if(Save.data.delveComp){ const N=Save.data.delveComp; delete Save.data.delveComp; Save.addSugar(40*N); Save.addCurrency('chaos',Math.ceil(N/4)); Save.save(); this.menuToast('⛏ The Atlas became Mochi Delve · '+N+' old maps refunded: 🍬'+(40*N)+' + chaos ×'+Math.ceil(N/4),'#9dff9d'); }
+    if(Save.data.delveComp){ const N=Save.data.delveComp; delete Save.data.delveComp; Save.addSugar(40*N); Save.addCurrency('chaos',Math.ceil(N/4)); Save.save(); this.menuToast('⛏ The map became Root Hollow · '+N+' old maps refunded: 🍬'+(40*N)+' + chaos ×'+Math.ceil(N/4),'#9dff9d'); }
     const T=(x,y,t,sz,c,st,o)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center'}).setOrigin(0.5,o===undefined?0.5:o);this.menu.add(q);return q;};
-    T(w/2,top+6,'⛏ Mochi Delve · Record Depth '+(dv.best||0)+' · Bosses '+delveBossesDown(),w<360?10:12,'#ffe08a','bold');
+    T(w/2,top+6,'⛏ Root Hollow · Best Floor '+(dv.best||0)+' · Bosses '+delveBossesDown(),w<360?10:12,'#ffe08a','bold');
     const selN=this._amapSel!=null?amapNode(this._amapSel):null,panel=!!(selN&&selN.d>0&&amapOpen(selN.id)),PH=panel?240:0;
     const R=this._amRect={x:cx,y:top+102,w:cw,h:h-62-(top+102)-PH};
     this.uiPillBtn(this.menu,w/2,top+77,Math.min(cw,270),32,0x754044,'🔺','Cinder Maw practice · free',()=>this.hmRedEnter('delve'));
@@ -1226,7 +1226,7 @@
     for(let d=d0;d<=d1;d++)delveRow(d).forEach(r=>{ const n=amapNode(r.id),q=L.pos(n),open=amapOpen(n.id),t=amapClears(n.id),sel=this._amapSel===n.id,land=n.type==='city'||n.type==='boss'||n.type==='home';
       if(!open&&d>L.fogD&&!land)return; const big=land?24:n.type==='normal'?15:18,col=n.flavor.color,tk=(n.type==='trial'||n.type==='siege')&&this.textures.exists('amap_'+n.type)?'amap_'+n.type:'delve_node_'+(n.type==='home'?'home':n.type);   /* v8.1.93 ใบ 74 ไอคอนห้อง */
       if(n.type==='home'){ if(this.textures.exists('delve_home')){ V(this.add.image(q.x,q.y,'delve_home')).setDisplaySize(96,96); } else { ng.fillStyle(0x3a2a50,1); ng.fillCircle(q.x,q.y,34); ng.lineStyle(3,atlasPinnacleOpen()?0xff7ab8:0xffffff,1); ng.strokeCircle(q.x,q.y,34); VT(q.x,q.y,'🏠',28,'#ffffff'); }
-        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); { const pb=V(this.add.graphics()),pt=VT(q.x,q.y+50,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens the Pinnacle',10,atlasPinnacleOpen()?'#ff9bd0':'#cfc2df','bold'),pw=pt.width+16; pb.fillStyle(0x140f1c,.94); pb.fillRoundedRect(q.x-pw/2,q.y+41,pw,18,9); }   /* v8.3.235 พื้นรองตัวหนังสือ เส้นทางไม่ขีดทับ */ return; }
+        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); { const pb=V(this.add.graphics()),pt=VT(q.x,q.y+50,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens The Last Bite',10,atlasPinnacleOpen()?'#ff9bd0':'#cfc2df','bold'),pw=pt.width+16; pb.fillStyle(0x140f1c,.94); pb.fillRoundedRect(q.x-pw/2,q.y+41,pw,18,9); }   /* v8.3.235 พื้นรองตัวหนังสือ เส้นทางไม่ขีดทับ */ return; }
       if(!open){ ng.fillStyle(0x14101a,land?0.9:0.7); ng.fillCircle(q.x,q.y,land?big:9); ng.lineStyle(2,land?0x8d7aa8:0x3a3048,land?0.8:0.5); ng.strokeCircle(q.x,q.y,land?big:9); if(land)VT(q.x,q.y,AMAP_TYPES[n.type].emoji,16,'#ffffff').setAlpha(0.55); return; }
       if(this.textures.exists(tk)){ V(this.add.image(q.x,q.y,tk)).setDisplaySize(big*2.4,big*2.4); if(sel||!t){ ng.lineStyle(sel?4:3,sel?0xffffff:col,1); ng.strokeCircle(q.x,q.y,big+3); } }
       else { if(!t){ ng.fillStyle(col,0.25); ng.fillCircle(q.x,q.y,big+7); } ng.fillStyle(t?0x3a2f12:0x1f1830,1); ng.fillCircle(q.x,q.y,big); ng.lineStyle(sel?4:3,sel?0xffffff:t?0xffd166:col,1); ng.strokeCircle(q.x,q.y,big); }
@@ -1241,12 +1241,12 @@
       // v6.35 แผงอ่านง่าย: หัว / ตาราง 2×2 / mods / ตัวคูณ / ปุ่ม
       TL(cx+14,y0+18,sn.name,16,'#ffffff','bold');
       { const bl=ty.emoji+' '+ty.name,bwid=bl.length*6.5+18; const g=this.add.graphics(); g.fillStyle(sn.flavor.color,0.28); g.fillRoundedRect(cx+cw-14-bwid,y0+8,bwid,20,10); this.menu.add(g); TL(cx+cw-14-bwid/2,y0+18,bl,10,'#ffffff','bold').setOrigin(0.5,0.5); }
-      {const lt=delveLoot(sn.d);TL(cx+14,y0+38,'⛏ Depth '+sn.d+'  ·  💠 '+(lt.tier==='legend'?'Legend':'Epic')+' loot ×'+lt.mul.toFixed(2)+(t?'  ·  ✓ ×'+t:'')+(delveGuardBadges()?'  ·  🏅'+delveGuardBadges():''),11,t?'#ffe08a':'#bfb5ca');}
+      {const lt=delveLoot(sn.d);TL(cx+14,y0+38,'⛏ Floor '+sn.d+'  ·  💠 '+(lt.tier==='legend'?'Legend':'Epic')+' loot ×'+lt.mul.toFixed(2)+(t?'  ·  ✓ ×'+t:'')+(delveGuardBadges()?'  ·  🏅'+delveGuardBadges():''),11,t?'#ffe08a':'#bfb5ca');}
       const sep=this.add.graphics(); sep.lineStyle(1,0x4a4059,1); sep.lineBetween(cx+12,y0+52,cx+cw-12,y0+52); this.menu.add(sep);
       const md=sn.mission?WAVE_OBJECTIVES[sn.mission]:null,colW=(cw-28)/2;
       const cell=(i,lab,val,c)=>{ const xx=cx+14+(i%2)*colW,yy=y0+66+Math.floor(i/2)*34; TL(xx,yy,lab,9,'#8d8499','bold'); const v=TL(xx,yy+15,val,12,c||'#ffffff','bold'); if(v.width>colW-8)v.setScale((colW-8)/v.width); };
       cell(0,'FLAVOR',sn.flavor.emoji+' '+sn.flavor.name); cell(1,'REWARD',rw.emoji+' '+rw.name,'#ffe08a');
-      cell(2,'MISSION',md?md.emoji+' '+md.name:delveRoomKind(sn)?'🍖 Feast':'—','#9dff9d'); { const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(m=>m.heat>pb&&m.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(m=>m.heat>pb); cell(3,'NEXT MILESTONE',nm?'Depth '+nm.heat*5+' '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070'); }
+      cell(2,'MISSION',md?md.emoji+' '+md.name:delveRoomKind(sn)?'🍖 Feast':'—','#9dff9d'); { const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(m=>m.heat>pb&&m.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(m=>m.heat>pb); cell(3,'NEXT MILESTONE',nm?'Floor '+nm.heat*5+' '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070'); }
       const my=y0+142; TL(cx+14,my,'MODS',9,'#8d8499','bold');
       if(!sn.mods.length)TL(cx+56,my,'No mods — easy cave',11,'#8d8499');
       else { const n=sn.mods.length,gap=5,tw=Math.min(130,(cw-70-gap*(n-1))/n); let x=cx+56;
@@ -1258,14 +1258,14 @@
       const chip=(bx,label,col,fn)=>{const g=this.add.graphics(); g.fillStyle(0x241a30,1); g.fillRoundedRect(bx,by-16,bw,32,9); g.lineStyle(2,col,0.9); g.strokeRoundedRect(bx,by-16,bw,32,9); this.menu.add(g); T(bx+bw/2,by,label,11,'#ffffff','bold'); this._zone(bx,by-16,bw,32,fn);};
       const stones=typeof domainStones==='function'?domainStones():Save.data.hungerStones|0,dom=stones>0&&!['home','boss','vault','shrine'].includes(sn.type),sw=dom?(cw-24)*.58:cw-16;   /* v8.1.92 🪨 Hunger Stone → Hunger's Domain */
       if(dom)TL(cx+cw-10,by-24,'Uses 1 🪨 · spent even if you fall',9,'#d9c2ff','bold').setOrigin(1,.5);   /* v8.3.131 Fun Audit: เตือนก่อนใช้หิน */
-      let domainReview=null; if(dom)this.uiPillBtn(this.menu,cx+cw-8-((cw-24)*.42)/2,by,(cw-24)*.42,34,0x8a4fd8,'🪨','Domain ×'+stones,()=>{ const now=this.time?.now||0;if(domainReview==null||now-domainReview>6500){domainReview=now;this.menuToast('Uses 1 Hunger Stone, no refund if you fall. Tap Domain again to enter.','#e8ccff');return;} if(now-domainReview<350)return;domainReview=null;this.a12?.('ui_domain_button',.45); const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=true; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); });
+      let domainReview=null; if(dom)this.uiPillBtn(this.menu,cx+cw-8-((cw-24)*.42)/2,by,(cw-24)*.42,34,0x8a4fd8,'🪨','Belly ×'+stones,()=>{ const now=this.time?.now||0;if(domainReview==null||now-domainReview>6500){domainReview=now;this.menuToast('Uses 1 Hunger Stone, no refund if you fall. Tap Belly again to enter.','#e8ccff');return;} if(now-domainReview<350)return;domainReview=null;this.a12?.('ui_domain_button',.45); const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=true; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); });
       this.uiPillBtn(this.menu,dom?cx+8+sw/2:cx+cw/2,by,sw,34,COLORS.pink,'▶','Start',()=>{
         const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=false; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); }); }
     else T(w/2,h-34,'Drag to dig through the map · pinch or ➕➖ to zoom · tap a cave',11,'#efe4f8').setStroke?.('#1d0f16',3);
   }
   buildAtlasTree(cx,cw,y,T){ const TRK=depthTrackShown(); const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
-    T(w/2,y,'Go deeper to unlock permanent Delve bonuses and hero milestones.',11,'#e6dcf0');
-    T(w/2,y+18,'Record depth '+best,13,'#ffe08a','bold'); y+=38;
+    T(w/2,y,'Go deeper to unlock permanent Root Hollow bonuses and hero milestones.',11,'#e6dcf0');
+    T(w/2,y+18,'Best floor '+best,13,'#ffe08a','bold'); y+=38;
     if(typeof DELVE_MILESTONES!=='undefined'){
       const got=Save.data.delveMilestones||(Save.data.delveMilestones={});
       const nxt=DELVE_MILESTONES.find(m=>!got[m.d]);
@@ -1290,7 +1290,7 @@
           this.tapZones[this.tapZones.length-1].tag='delve_milestone_'+nxt.d;
         }
         y+=mh+8;
-      } else { T(w/2,y+6,'✨ All Delve Floor Milestones claimed!',10.5,'#8dffb0','bold'); y+=22; }
+      } else { T(w/2,y+6,'✨ All Floor Rewards claimed!',10.5,'#8dffb0','bold'); y+=22; }
     }
     const per=Math.max(1,Math.floor((h-y-40)/34)),pages=Math.ceil(TRK.length/per),pg=Math.max(0,Math.min(pages-1,this._dtPage==null?Math.floor(Math.max(0,TRK.findIndex(t=>t.d>best))/per):this._dtPage));
     TRK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
@@ -1302,12 +1302,12 @@
     if(pages>1)this.uiPillBtn(this.menu,w/2,y+20,Math.min(cw,240),36,0x5a4b75,'','Page '+(pg+1)+'/'+pages+' ›',()=>{ this._dtPage=(pg+1)%pages; this.buildAtlas(); });
   }
   finishPinnacle(won){ this._pinnacleRun=false; let label='';
-    if(won){ Save.data.pinnacleKills=(Save.data.pinnacleKills||0)+1; this.sugarStage+=900; this.grantCurrencyReward(8,'legend','✦ Pinnacle defeated!');
-      const pool=GEAR_ALL.filter(g=>g.tier==='legend'&&!g.unique); const it=Phaser.Utils.Array.GetRandom(pool); if(it){ const ilv=95+Phaser.Math.Between(0,5),d=Save.receiveGearInstance(it.id,{isNew:true,itemLevel:ilv,chapter:5}); if(d)label=it.name+' (iLv '+ilv+')'; } Save.save(); }
+    if(won){ Save.data.pinnacleKills=(Save.data.pinnacleKills||0)+1; this.sugarStage+=900; this.grantCurrencyReward(8,'legend','✦ The Last Bite is won!');
+      const pool=GEAR_ALL.filter(g=>g.tier==='legend'&&!g.unique); const it=Phaser.Utils.Array.GetRandom(pool); if(it){ const ilv=95+Phaser.Math.Between(0,5),d=Save.receiveGearInstance(it.id,{isNew:true,itemLevel:ilv,chapter:5}); if(d)label=it.name+' (Item Lv '+ilv+')'; } Save.save(); }
     const sug=this.sugarStage||0; Save.addSugar(sug); this.sugarStage=0;
     this.state='rushDone'; this.physics.pause(); this.player.setVelocity(0,0); this.over.removeAll(true); this._overBtns=[];
     const w=this.W,h=this.H,box=[this.add.rectangle(0,0,w,h,0x0b0714,1).setOrigin(0,0),this.add.text(w/2,h*0.22,won?'✦':'💥',{fontSize:'64px',color:'#c9a3ff'}).setOrigin(0.5),
-      this.add.text(w/2,h*0.33,won?'Pinnacle Defeated!':'The Hunger Endures',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'26px',color:won?'#e0c3ff':'#ff8fb5'}).setOrigin(0.5),
+      this.add.text(w/2,h*0.33,won?'The Last Bite is won!':'The Hunger Endures',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'26px',color:won?'#e0c3ff':'#ff8fb5'}).setOrigin(0.5),
       this.add.text(w/2,h*0.45,(won?'🌟 '+(label||'Legendary reward')+'\n':'')+'Sugar: +'+sug,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',align:'center',lineSpacing:6,wordWrap:{width:w-50}}).setOrigin(0.5)];
     const bw=Math.min(240,w-60),by=h*0.66,g=this.add.graphics(); g.fillStyle(COLORS.grape,1); g.fillRoundedRect(w/2-bw/2,by-24,bw,48,15);
     box.push(g,this.add.text(w/2,by,'↩ Back to the Rift',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffffff'}).setOrigin(0.5));
@@ -1565,7 +1565,7 @@
   lobbyStreakChip(x,y){ if(typeof Streak==='undefined'||!Save.data.tutorialDone)return; const n=Streak.current(),done=Streak.doneToday(),s=Streak.data(),w0=74,h0=22,g=this.add.graphics();
     g.fillStyle(done?0x5a2a14:0x2a2030,.92).fillRoundedRect(x,y,w0,h0,11).lineStyle(1.5,done?0xffa040:0x8d7a99,1).strokeRoundedRect(x,y,w0,h0,11); this.menu.add(g);
     this.hubText(x+w0/2,y+h0/2,'🔥 '+n+(s.frz>0?' 🧊':''),12,done?'#ffd08a':'#c9bcd6',.5); 
-    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Delve node today')+' · 🧊 Freeze '+s.frz+'/'+STREAK_FREEZE_WEEK+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
+    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Hollow room today')+' · 🧊 Freeze '+s.frz+'/'+STREAK_FREEZE_WEEK+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
   lobbyRubyReturn(){ const d=Save.data; if(!d||!d.tutorialDone||this._rubyReturnDone)return; this._rubyReturnDone=true; const t=localDayKey(),last=d.lastOpenDay; d.lastOpenDay=t; Save.save(); if(!last||last===t)return;
     const gap=Math.round((new Date(t+'T12:00')-new Date(last+'T12:00'))/864e5),n=typeof Streak!=='undefined'?Streak.current():0;
     const lines=gap>=7?['You’re back!! I wasn’t worried. At all. …Okay, I was. 🥲','A whole week! The Hunger got cocky — let’s remind it who we are.']:gap>=2?['Hmph. '+gap+' whole days. …Welcome back. 😤','I kept the Heart Seed warm for you. Don’t do that again~']:null;
@@ -1622,7 +1622,7 @@
     text(y+252,'Alternating vents · cross through the middle',12,'#ffffff');
     text(y+274,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');
     if(gate&&Save.data.tutorialDone)this.evBtn(x,y+352,Math.min(cw-20,280),52,gate==='retry'?'Try again free':'Enter · 1 Red Hunger Stone',()=>this.hmRedEnter('event'));
-    else text(y+340,'Story breaches give Ember and Rift fragments.',12,'#ffe08a');
+    else text(y+340,'Story mouths give Ember and Rift fragments.',12,'#ffe08a');
     const keys=['mouth_red_boss','mouth_red_fragment'];if(!this._mouthMenuLoad&&keys.some(k=>!this.realTex(k))){
       this._mouthMenuLoad=true;this.ensureGroup(k=>keys.includes(k),()=>{this._mouthMenuLoad=false;if(this.state==='menu'&&this.menuScreen==='mouthEvent'&&keys.every(k=>this.realTex(k)))this.buildMenuScreen();},{all:true,quiet:true});
     }
@@ -1655,7 +1655,7 @@
       this.evText(tx,Math.min(y+ph-23,ty+ds.height+5),fest?'⏳ Until 5 Jan':'⏳ Ends in '+left+' day'+(left>1?'s':''),11,'#fff3c4',{sh:1}); y+=ph+8; }
     // เป้า 3 ขั้น
     { const ph=134,mx=EVENT_GOAL[2],bx=cx+28,bw=cw-68; this.evPanel(cx,y,cw,ph); this.evText(cx+18,y+10,'Event goal',14,'#ffe08a',{ox:0}); this.evText(cx+cw-18,y+12,Math.min(e.pts,999)+' / '+mx+' pts',12,'#ffffff',{ox:1});
-      this.evText(w/2,y+30,'Stage or Delve node 1 · Boss of the Week 2 · Boss Rush 3',10,'#cfc1d4',{fit:cw-32});
+      this.evText(w/2,y+30,'Stage or Hollow room 1 · Boss of the Week 2 · Boss Rush 3',10,'#cfc1d4',{fit:cw-32});
       const g=this.add.graphics(); g.fillStyle(0x0b0716,1).fillRoundedRect(bx,y+66,bw,10,5).lineStyle(1,0x6d536d,1).strokeRoundedRect(bx,y+66,bw,10,5); if(e.pts>0)g.fillStyle(0xffb347,1).fillRoundedRect(bx,y+66,Math.max(10,bw*Math.min(1,e.pts/mx)),10,5); this.menu.add(g);
       EVENT_GOAL.forEach((gN,i)=>{ const X=bx+bw*gN/mx-(i===2?10:0),R=EVENT_REWARD[i],ok=e.pts>=gN,got=!!e.got[i],Y=y+70,info=R.gear[0].toUpperCase()+R.gear.slice(1)+' gear · 🍬 '+R.sugar+' · 🍪 '+R.cookie;
         if(ok&&!got){ const gl=this.add.graphics(); gl.fillStyle(0xffe08a,.18).fillCircle(X,Y,30).fillStyle(0xffe08a,.25).fillCircle(X,Y,23); this.menu.add(gl); }
@@ -1666,19 +1666,19 @@
     // ปุ่มเล่น
     const play=ev.play; let lab='Play Story stages',fn=()=>{ this.menuScreen='stage'; this.buildMenuScreen(); };
     if(play==='bossrush'){ lab='Open Boss Rush'; fn=()=>{ this.menuScreen='bossrush'; this.buildMenuScreen(); }; }
-    else if(play==='recipes'){ lab='Go Delve'; fn=()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }; }
+    else if(play==='recipes'){ lab='Enter Hollow'; fn=()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }; }
     else if(play==='botw'){ const bi=Events.botwBoss(),st=STAGES[bi]; lab='Fight '+(st?.boss||st?.name||'Boss')+' (Hard)'; fn=()=>this.startBotw();
       T(y,'Best this week: '+(e.botwT?this._fmtTime(e.botwT):'—')+' · ≤1:30 = 🍪30 · ≤2:30 = 🍪20 · win = 🍪10',10,'#ffe08a'); y+=18; }
     this.evBtn(w/2,y+25,Math.min(cw,270),50,lab,fn); y+=58;
     // Hunger Rifts + Hunger’s Mouth
     { const th=116,gate=typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined'),dv=!!featureOpen('recipes'),nT=1+(gate?1:0)+(dv?1:0),tw=(cw-8*(nT-1))/nT,m=this.hmRedWallet(); let tx=cx;   /* v8.3.243 Delve อยู่แถวนี้ เปิดหลังจบเรื่อง */   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Hunts · Seeds':jewelOpen()?'4 Rifts · Hunts · Seed · Jewels':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
+      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Hunts · Seeds':jewelOpen()?'4 Rifts · Hunts · Seed · Gumdrops':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
           const g=this.add.graphics(); g.fillStyle(0x0c0716,.55).fillRect(X,Y,W,24); this.menu.add(g); const ic=this.realTex?.('hr_icons');
           HR_COLORS.forEach((C,i)=>{ const ix=X+W*(i+.5)/4,n=H.stone[C.k],nr=W<130; if(ic)this.menu.add(this.add.image(ix-(nr?5:8),Y+12,'hr_icons',4+i).setDisplaySize(nr?14:20,nr?14:20)); else this.evText(ix-8,Y+12,C.em,11,'#ffffff',{oy:.5}); this.evText(ix+3,Y+12,(nr?'':'×')+n,10,n?'#ffe08a':'#cfc1d4',{ox:0,oy:.5}); }); },
           ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0||jewelReady()); tx+=tw+8; }
       this.evTile(tx,y,tw,th,'Hunger’s Mouth','🔺 '+m.fragments+'/100 · Cinder Maw',(X,Y,W,HH)=>{ const g=this.add.graphics(); g.fillGradientStyle?.(0x8a3524,0x8a3524,0x2c0f1c,0x2c0f1c,1); g.fillRect(X,Y,W,HH); this.menu.add(g); if(!this.evIcon('mouth_red_boss',X+W/2,Y+36,76))this.evText(X+W/2,Y+34,'🔥',34,'#ffffff',{oy:.5}); },
         ()=>{ this.menuScreen='mouthEvent';this.buildMenuScreen(); },m.stones||m.retry); tx+=tw+8;
-      if(dv)this.evTile(tx,y,tw,th,'Mochi Delve','Best floor '+Math.max(0,delveBestDepth()),(X,Y,W,HH)=>{ const k='chapter_endgame_cover'; if(this.realTex?.(k)){ this.menu.add(this._coverImage(X,Y,W,HH,k)); return; } const g=this.add.graphics(); g.fillGradientStyle?.(0x3a2468,0x3a2468,0x150c28,0x150c28,1); g.fillRect(X,Y,W,HH); this.menu.add(g); this.evText(X+W/2,Y+34,'⛏',34,'#ffffff',{oy:.5}); },()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }); y+=th+8; }
+      if(dv)this.evTile(tx,y,tw,th,'Root Hollow','Best floor '+Math.max(0,delveBestDepth()),(X,Y,W,HH)=>{ const k='chapter_endgame_cover'; if(this.realTex?.(k)){ this.menu.add(this._coverImage(X,Y,W,HH,k)); return; } const g=this.add.graphics(); g.fillGradientStyle?.(0x3a2468,0x3a2468,0x150c28,0x150c28,1); g.fillRect(X,Y,W,HH); this.menu.add(g); this.evText(X+W/2,Y+34,'⛏',34,'#ffffff',{oy:.5}); },()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }); y+=th+8; }
     // ร้านคุกกี้
     this.evText(cx+4,y,'Cookie Shop',14,'#ffe08a',{ox:0,sh:1}); this.evText(cx+cw-4,y+3,'limits reset Monday',10,'#e6d8ea',{ox:1,sh:1}); y+=22; const gap=5,sw=(cw-gap*4)/5,sh=100;
     EVENT_SHOP.forEach((it,i)=>{ const n=e.buy[it.id]|0,owned=it.once&&(Save.data.titles||[]).includes('Cookie Collector'),left=owned?0:it.max-n,can=left>0&&Events.cookies()>=it.cost,x=cx+i*(sw+gap),mx=x+sw/2,off=left<=0;
@@ -1688,14 +1688,14 @@
       this._zone(x,y,sw,sh,()=>{ if(!can){ this.menuToast(it.name+' · '+(left?'need 🍪 '+it.cost+' Cookies — clear stages to earn them':owned?'already yours':'sold out this week'),'#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Jewels':this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods','event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods','event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
     if(this._seedPage||this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); if(this._seedPage)this.buildSeedPage(T,y,cw); else this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; const jw=jewelOpen(),bw0=cw/(jw?3:2); this.evBtn(cx+bw0*.5,y+20,bw0-4,40,jw?'Hunts':'Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();},'nav');
     this.evBtn(cx+bw0*1.5,y+20,bw0-4,40,jw?'Seed':'Seed · Gear',()=>{this._seedPage='seed';this.buildGate();},'nav');
-    if(jw){ this.evBtn(cx+bw0*2.5,y+20,bw0-4,40,'Jewels',()=>{this._seedPage='jewel';this.buildGate();},'nav'); if(jewelReady())this.drawBadgeDot(this.menu,cx+cw-8,y+4); }   /* v8.3.176 */
+    if(jw){ this.evBtn(cx+bw0*2.5,y+20,bw0-4,40,'Gumdrops',()=>{this._seedPage='jewel';this.buildGate();},'nav'); if(jewelReady())this.drawBadgeDot(this.menu,cx+cw-8,y+4); }   /* v8.3.176 */
     y+=48; const gw=(cw-8)/2,gh=182,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+8),yy=y+Math.floor(i/2)*(gh+8),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},mx=x+gw/2;
       this.evPanel(x,yy,gw,gh,'lb_side_btn',n>0?C.tint:0x4a4059); { const g=this.add.graphics(); g.fillStyle(C.tint,n>0?.3:.14).fillRect(x+6,yy+6,gw-12,48); this.menu.add(g); }
@@ -1727,7 +1727,7 @@
       if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
-    const tabs=[['‹ Rifts',null],['Heart Seed ›','seed'],['Enchant ›','gear'],...(jewelOpen()?[['Jewels ›','jewel']]:[])].filter(t=>t[1]!==this._seedPage);
+    const tabs=[['‹ Rifts',null],['Heart Seed ›','seed'],['Enchant ›','gear'],...(jewelOpen()?[['Gumdrops ›','jewel']]:[])].filter(t=>t[1]!==this._seedPage);
     tabs.forEach(([t,k],i)=>cell(x+(i-(tabs.length-1)/2)*w/tabs.length,y+16,w/tabs.length,39,t,false,()=>page(k)));
     if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
@@ -1783,15 +1783,15 @@
     T(x,y+337,jewelMod(k,l)[0]+' · Lv'+l+' · own '+own,14,'#ffffff','bold',w);
     const same=now&&now.k===k&&now.l===l,used=JEWEL_SLOTS.filter(s=>s!==S.slot&&W.sockets[s]?.k===k).length>=JEWEL_SAME,pow=()=>heroPower(Save.data.character||'momo',null);
     const can=same||own>0&&!used,done=(t,p0)=>{this.buildGate();const p1=pow();this.menuToast(t+(p1!==p0?' · Power '+p0+' → '+p1:''));};
-    cell(x-w/4,y+379,w/2,44,same?'Remove from '+S.label:used?'Max '+JEWEL_SAME+' of a kind':own<1?'None owned':(now?'Swap into ':'Socket in ')+S.label,can,()=>{
+    cell(x-w/4,y+379,w/2,44,same?'Remove from '+S.label:used?'Max '+JEWEL_SAME+' of a kind':own<1?'None owned':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
       const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;
-      done(same?'Removed':'Socketed · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%2-.5)*w/2,y+84+Math.floor(GEAR_SLOTS.indexOf(S)/2)*46,48,true);},0x97fff3);
+      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%2-.5)*w/2,y+84+Math.floor(GEAR_SLOTS.indexOf(S)/2)*46,48,true);},0x97fff3);
     const top=l>=JEWEL_LV.length,enough=!top&&own>=JEWEL_FUSE.n,pay=(Save.data.sugar||0)>=JEWEL_FUSE.sugar&&(Save.currency('transmute')||0)>=JEWEL_FUSE.cream;
     cell(x+w/4,y+379,w/2,44,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+' + 🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
       if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' jewels','#ff9bb5');return;}
       if(!pay){this.menuToast('Need '+JEWEL_FUSE.cream+' Twist Cream and '+JEWEL_FUSE.sugar+' Sugar','#ff9bb5');return;}
       if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+344,60,true);}},0xffdc99);
-    T(x,y+405,'Swapping is free. Jewels stay when you change gear. Find them in Hunger Cracks (1) and Rift bosses (2).',11,'#dec9ed','normal',w);
+    T(x,y+405,'Swapping is free. Gumdrops stay when you change gear. Find them in Hunger Cracks (1) and Rift bosses (2).',11,'#dec9ed','normal',w);
     this.menu.setVisible(true);
   }
   buildSideGates(T,y,w){
@@ -2196,7 +2196,7 @@
     const big=this.add.text(tcx,panY+panH*.5,lab,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.round(panH*(isEndgame?.30:.33))+'px',color:isEndgame?'#f6e8ff':'#fff3df',stroke:'#2a1a3a',strokeThickness:3}).setOrigin(.5);this.menu.add(big);
     if(isEndgame){
       const depth=Math.max(1,(typeof delveBestDepth==='function'?delveBestDepth():0)||d.atlasDepth||d.delveBest||1);
-      this.hubText(w/2,panY+panH*.78,'📜 Delve · Recipe Maps · Floor '+depth,11,'#dfc8f5',.5);
+      this.hubText(w/2,panY+panH*.78,'📜 Root Hollow · Floor '+depth,11,'#dfc8f5',.5);
     } else {
     const nm=this.hubText(tcx,panY+panH*.795,st.name||'',11,'#f3dcc0',.5),nameRoom=panW-starW*3-SM-64;fit(nm,nameRoom,10);let stageName=st.name||'';while(nm.width>nameRoom&&stageName.length>1){stageName=stageName.slice(0,-1);nm.setText(stageName+'…');}
     const stars=(d.stageStars||{})[si]||0,scx=px+panW-SM-starW*1.5;[1,2,4].forEach((b,i)=>{ const sx0=px+panW-SM-starW*(3-i)+starW/2,sy0=panY+panH*.42; if(!img('lb_star',(stars&b)?0:1,sx0,sy0,starW,starW))this.hubText(sx0,sy0,(stars&b)?'★':'☆',Math.round(starW*.9),(stars&b)?'#ffd54a':'#6d6078',.5);

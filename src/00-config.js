@@ -154,7 +154,7 @@ const GATE_ON=true,HFRAG_PER_STONE=60,GATE_LEN=3,GATE_MIN_DEPTH=5,GATE_BOSS_HP=1
   HR_COLORS=[{k:'y',em:'🟡',name:'Honey',map:'Cracked Honey Fields',boss:'The Starving Honey Queen',theme:6,tint:0xffd34d,src:'Chapter 1',rule:'honey'},
     {k:'r',em:'🔴',name:'Chili',map:'Chili Furnace',boss:'The Chili Furnace Giant',theme:2,tint:0xff7a5a,src:'Chapter 2',rule:'lava'},
     {k:'b',em:'🔵',name:'Frost',map:'Sugar Ice Cave',boss:'The Frozen Jelly Snail',theme:3,tint:0x8fd0ff,src:'Chapter 3',rule:'shards'},
-    {k:'g',em:'🟢',name:'Rot',map:'Rotting Root Woods',boss:'The Hungry Tree',theme:5,tint:0x9be36a,src:'the Delve',rule:'roots'}],
+    {k:'g',em:'🟢',name:'Rot',map:'Rotting Root Woods',boss:'The Hungry Tree',theme:5,tint:0x9be36a,src:'the Root Hollow',rule:'roots'}],
   GATE_RULE={honey:{every:5,n:2,r:80,slow:.7,dur:7,txt:'Sticky honey pools slow you down'},lava:{every:6,n:3,r:80,txt:'Lava bursts erupt around you'},shards:{every:4.5,n:4,r:56,txt:'Ice shards rain from the ceiling'},roots:{every:7,n:2,r:66,root:1.4,txt:'Roots burst up and hold you in place'}};   // v8.3.131 เจ้าของ (โน้ต 9 ธ.ค.): ป้ายนับชิดขวา · ไอคอนบทบาทรูปปั้น Frozen Pantry
 /* v8.3.108 เจ้าของ: ของตกพื้นใหม่ 4 ชิ้น (C2+ · ตุ๊กตาโกโก้ C3+) · จานคุณยายใหม่ 6 จาน (มีผลจนจบด่าน) · ของสวมใส่เปิดทันทีตอนเก็บ */
 /* v8.3.161 เจ้าของ: การ์ดโลภ (บัพมอนแลกรางวัล) ตั้งแต่ C1-3 · ~1/4 ช่องสุดท้ายของการ์ดเลเวลอัพ · ซ้อนได้ 3 ใบ/ด่าน */

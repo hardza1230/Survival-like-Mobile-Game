@@ -36,7 +36,7 @@ assert(src.includes('holes=HC_HOLES.map(f=>{ const d=Math.min(L,Math.max(80,L*f)
 { const t=new ctx.T(); t._crack={holes:[{open:true},{open:true},{open:false},{open:false}]}; assert.equal(t.hungerCrackGlyph(0),'▰▰▱▱'); assert(!/\d/.test(t.hungerCrackGlyph(.3)),'no numbers'); }
 assert(/if\(CAPTURE_CRACK\)\{o\.desc='[^']+';this\.spawnHungerCrack\(\);\}else this\.spawnCaptureZone\(\);/.test(src));
 assert(/else if\(o\.type==='capture'&&this\._crack\)\{this\.tickHungerCrack\(dt,o\);/.test(src)); assert(/capture:\{emoji:'🕳️',name:'Hunger Crack'/.test(src));
-assert(src.includes("'🎁 Abyss chest!'"),'abyss chest'); assert(/MISSION_WAVE_DUR=\{[^}]*capture:115/.test(src),'longer wave');
+assert(src.includes("'🎁 Crack chest!'"),'abyss chest'); assert(/MISSION_WAVE_DUR=\{[^}]*capture:115/.test(src),'longer wave');
 // emerge
 assert(src.includes("if(this.emergeFoe)this.emergeFoe(e,this._emergeKind||'ground');"),'sigSpawnAt emerges');
 assert(src.includes("if(e._emergeUntil){ if((this.time?.now||0)<e._emergeUntil){ e.setVelocity(0,0); return; } e._emergeUntil=0; }"),'frozen while emerging');

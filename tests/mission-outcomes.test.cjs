@@ -43,7 +43,7 @@ test('Delve trial failure retains half the pot and boxes, receives no clear bonu
   scene.ultFinish(o,trialRound(),'fail');
   scene.missionEndRun('death');
   assert.equal(scene._recipeMission,null);assert.equal(scene._hunger,23);assert.equal(scene.sugarRun,47);assert.deepEqual(loot,[47]);assert.equal(boxes,1);
-  assert.match(say(),/Trial failed/);assert.doesNotMatch(say(),/Mission complete|Hunger \+/);assert.equal(events.length,1);
+  assert.match(say(),/Dare failed/);assert.doesNotMatch(say(),/Mission complete|Hunger \+/);assert.equal(events.length,1);
   assert.deepEqual([report().ok,report().how,report().outcome,report().reason,report().src,report().sugar,report().rw],[false,'end','partial','trial_failed','delve',47,null]);
 });
 test('Delve cash-out keeps previous progression and economics, without a full-clear report',()=>{
@@ -51,14 +51,14 @@ test('Delve cash-out keeps previous progression and economics, without a full-cl
   Object.assign(scene,{recipeMode:true,_amapNode:{d:5},_recipeMission:{done:false},_hunger:0});
   scene.ultFinish(o,trialRound(),'take');
   assert.equal(scene._recipeMission.done,true);assert.equal(scene._hunger,16);assert.equal(scene.sugarRun,135);
-  assert.match(say(),/cashed out/);assert.doesNotMatch(say(),/Mission complete|Trial conquered/);
+  assert.match(say(),/cashed out/);assert.doesNotMatch(say(),/Mission complete|Dare conquered/);
   assert.deepEqual([report().ok,report().outcome,report().sugar],[false,'cash_out',135]);
 });
 test('full Trial clear still grants progression and successful outcome',()=>{
   let {scene,report,say}=fixture();let o=scene.waveObjective=objective('ultimatum',4);
   Object.assign(scene,{recipeMode:true,_amapNode:{d:5},_recipeMission:{done:false}});
   scene.ultFinish(o,trialRound(),'clear');
-  assert.equal(scene._hunger,16);assert.match(say(),/Trial conquered/);
+  assert.equal(scene._hunger,16);assert.match(say(),/Dare conquered/);
   assert.deepEqual([report().ok,report().outcome],[true,'done']);
 });
 test('stack timeout, stack success and stacked trial failure each emit exactly once',()=>{

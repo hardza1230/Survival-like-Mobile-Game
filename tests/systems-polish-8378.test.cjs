@@ -33,7 +33,7 @@ assert.ok(cfg.includes('DELVE_MILESTONES='), 'DELVE_MILESTONES defined in config
 assert.ok(hub.includes("delve_milestone_'"), 'Claimable Delve Milestones wired in buildAtlasTree');
 
 // #5 Wardrobe Thread earning guidance
-assert.ok(menu.includes('Earn 🧶 from Awards, Garden & Delve'), 'Wardrobe clarifies Thread sources for skins');
+assert.ok(menu.includes('Earn 🧶 from Awards, Garden & Root Hollow'), 'Wardrobe clarifies Thread sources for skins');
 
 // #4 Mochi Garden Bloom Level & Lucky Harvest
 assert.ok(cfg.includes('GARDEN_MAX_LV=5') && cfg.includes('GARDEN_LUCKY_P=.20'), 'Garden Bloom & Lucky Harvest constants defined');

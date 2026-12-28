@@ -102,6 +102,8 @@
 - **รายงาน Closed test** พร้อมใช้ · เจ้าของพิมพ์ "ดูรายงาน Closed test" → รัน `docs/telemetry/closed_test_report.sql` (วิธีอ่าน `docs/telemetry/CLOSED_TEST_REPORT.md`)
 - **Rankings** ซ่อน (`RANKING_ON=false`) · v8.3.192 ไม่ส่งคะแนนแล้ว · จะเปิดต้องสร้างตาราง `docs/sql/leaderboard.sql` + ระบบตรวจคะแนนฝั่งเซิร์ฟเวอร์
 - **Delete Account** v8.3.191 · 🟢 ติดตั้ง `docs/sql/delete_my_account.sql` ใน Supabase แล้ว 23 ธ.ค. · รอเจ้าของลองบนมือถือ · ภาพหน้าจอเก่าในรายงาน (`kind=delete_shot`) เจ้าของลบไฟล์เองใน Storage
+- **ชื่อใหม่ทั้งเกม (v8.3.243)** โค้ดเสร็จ รอปล่อย · ตาราง `docs/NAMES.md` · ตรวจ: หน้า Event, Root Hollow, อุปกรณ์ (Item Lv / Heirloom / Gumdrop), Mission Cookbook ไม่มีคำล้นกรอบ
+- **เสียง Ruby A44** 6 ประโยคชื่อใหม่ (`docs/audio_orders/A44_RUBY_NEW_NAMES.md`) · 🟢 ผูกแล้ว v8.3.243 · รอเจ้าของฟัง
 - **เสียง Ruby A42** 3 ประโยค (`docs/audio_orders/A42_RUBY_POT_MOUTH.md`) · 🟢 ผูกแล้ว v8.3.190 · รอเจ้าของฟังบนมือถือ
 - **เสียง Ruby A43** 2 ประโยคของ Mirror World (`docs/audio_orders/A43_RUBY_MIRROR_WORLD.md`) · 🟢 ผูกแล้ว v8.3.232 · รอเจ้าของฟังบนมือถือ
 - **ของแต่งช่องคอ (v8.3.233)** 6 ชิ้น × 6 ฮีโร่: แก้ลอยหน้าคางใน Lobby และตู้เสื้อผ้า · ในด่านยังวาดแบบเดิม · รอเจ้าของดูบนมือถือ

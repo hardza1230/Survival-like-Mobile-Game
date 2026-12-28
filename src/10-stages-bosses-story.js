@@ -70,9 +70,9 @@ function computeHeroStats(cid,basic){
     { const cpl=Save.cp(cid).lvl||1; if(cid==='cocoa'){ p.lowHpGuard=(p.lowHpGuard||0)+0.15*charPassiveScale(cpl); } }
     for(const k in UPGRADES){ const tot=Save.talTotal(k); if(tot>0&&UPGRADES[k].apply){UPGRADES[k].apply(p,tot);mark('Weave · '+UPGRADES[k].name+' Lv'+tot);} }
     applySpecialCores(p); mark('Special Cores');
-    for(const slot of GEAR_SLOTS){ const inst=Save.equippedGearItem(slot.slot); if(!inst)continue; const it=GEAR_ALL.find(g=>g.id===inst.baseId),el=Save.gearLv(inst.uid),nm=(it?it.name:slot.slot)+(it&&it.tier!=='start'?' iLv'+(inst.itemLevel||1):'')+(el?' +'+el:'');
+    for(const slot of GEAR_SLOTS){ const inst=Save.equippedGearItem(slot.slot); if(!inst)continue; const it=GEAR_ALL.find(g=>g.id===inst.baseId),el=Save.gearLv(inst.uid),nm=(it?it.name:slot.slot)+(it&&it.tier!=='start'?' Item Lv'+(inst.itemLevel||1):'')+(el?' +'+el:'');
       if(it&&it.apply){if(inst.grudge){sideMod(p,grudgeMod(inst.grudge));mark('Grudge · '+nm);}if(it.tier==='start')it.apply(p,el);else applyScaledGear(p,it,el,inst.itemLevel,inst);mark('Gear · '+nm+(it.tier==='start'?'':' ('+Math.round(gearBaseScale(inst.itemLevel)*100)+'%)'));}
-      applyItemLevelBonus(p,inst);mark('Gear · '+nm+' iLv bonus');if(slot.slot==='weapon'&&it&&it.tier!=='start')p.powerMul=itemPowerMul(inst.itemLevel);
+      applyItemLevelBonus(p,inst);mark('Gear · '+nm+' Item Lv bonus');if(slot.slot==='weapon'&&it&&it.tier!=='start')p.powerMul=itemPowerMul(inst.itemLevel);
       for(const a of gearActiveAffixes(inst)){ const d=affixDef(a.id); if(d&&d.apply&&!weaponLocalMod(inst,a.id)){d.apply(p,a.v);mark('Mod · '+(d.label||a.id)+' T'+(a.t!=null?a.t:'?')+' ('+(it?it.name:slot.slot)+')');} } }
     if(typeof applyGearJewels==='function')applyGearJewels(p,mark);   /* v8.3.176 Gear Jewel */
     { const sc=gearSetCounts(); for(const sid in sc){ const def=GEAR_SETS[sid]; if(!def)continue; for(const need in def.bonuses){ if(sc[sid]>=+need&&def.bonuses[need].apply){def.bonuses[need].apply(p);mark('Set · '+def.name+' '+need+'pc');} } } }
@@ -279,7 +279,7 @@ const BOSS_KITS={
   // Pinnacle · The Hunger Beneath
   pin:{c:0xb46cff,base:['devour','abyssFan','crownRain'],p2:['echoCharge','rootCage'],p3:['eclipse'],moves:{
     devour:{n:'🕳️ Devour',h:'A dark shockwave expands — step back and cross the ring!',pose:4,run:({s,b,hd,inkCast})=>{s.bossSig?.('pin_maw',b.x,b.y,340,{life:1.8});s.bossNovaWave(b.x,b.y,300,hd,600,b,inkCast);return 2.8;}},
-    abyssFan:{n:'🌑 Abyss Fan',h:'Two fans cross — stand in the middle gap.',pose:3,run:({fan,aim,T,b,inkCast})=>{fan(aim-.5,6,.09,380);T(320,()=>fan(aim+.5,6,.09,380));return 2.4;}},
+    abyssFan:{n:'🌑 Dark Fan',h:'Two fans cross — stand in the middle gap.',pose:3,run:({fan,aim,T,b,inkCast})=>{fan(aim-.5,6,.09,380);T(320,()=>fan(aim+.5,6,.09,380));return 2.4;}},
     crownRain:{n:'👑 Crown Rain',h:'Crowns fall everywhere — watch the shadows.',pose:4,run:({s,haz,T,b,inkCast})=>{for(let i=0;i<8;i++)T(i*130,()=>haz(s.player.x+Phaser.Math.Between(-160,160),s.player.y+Phaser.Math.Between(-160,160),58));return 2.7;}},
     echoCharge:{n:'⚡ Echo Charge',h:'It charges, then its echo charges again!',pose:2,run:({s,b,inkCast})=>{s.chargeTelegraph(b,600,800,34);s.time.delayedCall(900,()=>{if(b.active)s.chargeTelegraph(b,440,860,30);});return 3;}},
     rootCage:{n:'🌳 Root Cage',h:'Roots trap you — leave through the gap fast!',pose:4,run:({px,py,haz,s,hd,T,b,inkCast})=>{const n=12,g=Phaser.Math.Between(0,n-1);for(let i=0;i<n;i++){if(i===g||i===(g+1)%n)continue;const a=i*TAU/n;haz(px+Math.cos(a)*165,py+Math.sin(a)*165,50);}s.rootCageArt?.(px,py,165,(g+.5)*TAU/n,1);T(950,()=>s.bossNovaWave(px,py,180,hd,undefined,b,inkCast));return 3;}},
@@ -653,7 +653,7 @@ const STAGE_EPILOGUE = [
     why:'Climb the root to the Throne of the First Seed and meet the Planter.' },
   { title:'The Cycle Ends With a Choice',
     body:'The First Planter lifts the Crown from the First Tree. Together, the Seedbearers plant the Heart Seed in its place, and a new tree sends every stolen flavor home. The curse breaks — all across Mochitopia, mochi become people again. Grandma laughs, Ruby cries, and the Hunger sinks, sleeping, beneath the roots.',
-    why:'The story is complete. Each night the Hunger stirs below — the Delve and the Pinnacle await.' },
+    why:'The story is complete. Each night the Hunger stirs below — the Root Hollow awaits.' },
 ];
 const STORY_REACTIONS = {
   momo:["I'll follow the curse's scent myself","These voices don't want to fight... I must hurry","A warden is coming — stay focused, Strawberry","The source is close — no retreat","End this and take back everyone's flavor"],
@@ -686,13 +686,13 @@ const RUBY_TIPS={
   ultimatum:{say:'Each round adds a [curse]. Take the pot, or risk it for more!',short:'Take the pot or [risk] it!'},
   lastLight:{say:'Keep one [lantern] burning! Stand close to rekindle them.',short:'Keep a [lantern] lit!'},
   frozenPantry:{say:'Open the [sugar jar], then walk through the frozen army and crates!',short:'Walk through the [frozen army]!'},
-  hungersMouth:{say:'The [Hunger’s hand] opens a breach! Kills inside keep it open.',short:'Keep fighting [inside the breach]!'},
+  hungersMouth:{say:'The [Hunger’s hand] opens a mouth! Kills inside keep it open.',short:'Keep fighting [inside the mouth]!'},
   creepingRoots:{say:'Roots crawl to the [flower]! Stand on each [root mother] to cut it.',short:'Cut the [root mothers]!'},
   hungerHerald:{say:'The [Herald] can’t be hurt — beat the monsters it powers up!',short:'Beat the [powered-up] ones!'},
   grandmasPot:{say:'Grandma’s [pot] follows you! Beat monsters to fill it, then serve or cook on.',short:'Beat monsters to fill the [pot]!'},
   grandmasGolem:{say:'Collect [golem parts], bake them in the [oven], then beat the golem!',short:'Bake the [golem parts]!'},
   hungerSiege:{say:'Hold the [circle]! Every kill inside fills the pot.',short:'Hold the [circle]!'},
-  hungerDomain:{say:'The whole cave is a breach! Survive, then beat the [Breachlord]!',short:'Survive, then the [Breachlord]!'},
+  hungerDomain:{say:'We’re inside the Hunger’s belly! Survive, then beat the [Grabber]!',short:'Survive, then the [Grabber]!'},
   yuzuAim:{say:'Yuzu’s seeds fly where you [walk]. Your buddy hits the [marked target] first!',short:'Walk toward an enemy to [mark] it!'},
   survive:{say:'Stay alive until the [timer] ends. Keep moving!',short:'Hang on until the [timer] ends!'},
   fill:{say:'Beat monsters to fill the [Meter]!',short:'Fill the [meter]!'},
@@ -901,17 +901,17 @@ const MOTION_COMICS={
   s17:{title:'THE DELVE',cineFull:true,scrollLayers:true,   /* v8.3.59 ใบ 101/102 cinematic แยกชั้น (ไม่มีภาพ = คอมิกเดิมด้านล่าง) */
     scroll:[
       {tone:0xb48cff,focus:[359,336,1.25],ly:[['cf_s17_p1_bg',.05],['cf_s17_p1_eye_closed',0.15,'grow'],['cf_s17_p1_eye_open',0.15,'swap']],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.'},
-      {tone:0xb48cff,focus:[318,596,1.25],ly:[['cf_s17_p2_bg',.05],['cf_s17_p2_team',0.16,'rise']],cap:'The way down is open. Together, the Seedbearers step into the Delve.'}],
+      {tone:0xb48cff,focus:[318,596,1.25],ly:[['cf_s17_p2_bg',.05],['cf_s17_p2_team',0.16,'rise']],cap:'The way down is open. Together, the Seedbearers step into the Root Hollow.'}],
     shots:[
     {bg:['cs_s16_far_hunger_sleep'],zoom:[1.04,1.1],shake:[1700,500,.01],cap:'In the dark beneath Mochitopia, the Hunger opens one eye.',L:[['cs_s17_prop_eyes_half',180,330,300,62,{at:400,out:1700,fade:500}],['cs_s17_prop_eyes_open',180,330,320,85,{at:1700,fade:300,glow:1}]]},
-    {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the Seedbearers step into the Delve.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
+    {bg:['cs_s17_far_delve'],zoom:[1,1.12],cap:'The way down is open. Together, the Seedbearers step into the Root Hollow.',L:[['cs_s17_chr_team_back',180,470,345,265]]}]}
 };
 /* v8.3.50 ใบ 99: กรอบเนื้อภาพของชั้นโปร่งใส [x,y,w,h] บนผ้าใบ 720×960 (pack-scrollstory99.py) */
 const SS99_BOX={"ss_p01_mid":[0,146,720,443],"ss_p01_chr":[38,483,647,171],"ss_p01_fg":[0,614,720,117],"ss_p02_mid":[0,471,150,73],"ss_p02_chr":[51,201,578,525],"ss_p03_people":[76,347,571,344],"ss_p03_mochi":[50,346,619,345],"ss_p05_mid":[87,492,532,235],"ss_p05_crown":[313,121,151,147],"ss_p06_hunger":[8,22,694,818],"ss_p06_eyes":[136,114,477,534],"ss_p07_mid":[0,0,720,570],"ss_p07_roots":[0,245,720,526],"ss_p08_seed_sleep":[276,382,112,175],"ss_p08_seed_wake":[244,382,173,211],"ss_p08_ruby":[536,432,139,114],"ss_p09_seed":[293,246,153,251],"ss_p10_mochi":[109,611,499,66],"ss_p10_silhouettes":[119,574,478,101],"ss_p11_ruby_wave":[100,211,520,447],"ss_p11_ruby_smile":[100,211,520,447]};
 const CF_BOX={"cf_s02_p1_mid":[0,471,720,489],"cf_s02_p1_ruby":[410,293,305,258],"cf_s02_p2_grandma":[11,253,426,419],"cf_s02_p2_jar":[434,442,125,125],"cf_s02_p3_jar":[143,416,222,229],"cf_s02_p3_jar_open":[124,250,260,395],"cf_s02_p3_ruby":[349,430,232,215],"cf_s03_p1_mid":[0,267,720,617],"cf_s03_p2_jars":[76,300,644,210],"cf_s03_p2_ruby":[35,536,267,283],"cf_s03_p3_jars_dim":[79,538,608,175],"cf_s03_p3_jars_free":[80,524,605,188],"cf_s04_p1_mid":[11,0,709,924],"cf_s04_p1_fg":[0,0,720,960],"cf_s04_p2_grandma":[12,282,437,534],"cf_s04_p2_ruby":[368,483,305,321],"cf_s04_p3_crown":[263,119,313,203],"cf_s05_p1_root":[28,257,681,550],"cf_s05_p2_ruby_scared":[125,251,466,450],"cf_s05_p2_ruby_brave":[128,254,462,448],"cf_s05_p3_team":[129,405,456,352],"cf_s11_p1_root":[0,198,720,527],"cf_s11_p2_root":[78,9,561,793],"cf_s12_p1_mid":[0,0,720,709],"cf_s12_p1_root":[0,0,709,386],"cf_s12_p2_body":[96,134,520,572],"cf_s13_p1_throne":[0,279,718,412],"cf_s13_p2_ruby_seed":[60,385,466,405],"cf_s14_p1_mid":[0,158,720,657],"cf_s14_p2_roots":[12,249,700,435],"cf_s15_p1_mirrors":[60,75,605,591],"cf_s15_p2_mirror":[32,33,377,676],"cf_s15_p2_ruby":[367,322,321,314],"cf_s16_p1_planter":[16,233,482,556],"cf_s16_p2_crown":[205,179,289,237],"cf_s16_p2_crown_cracked":[206,181,288,233],"cf_s16_p3_hands":[6,301,707,325],"cf_s16_p3_seed":[381,508,120,202],"cf_s16_p4_sprout":[214,484,283,319],"cf_s16_p4_tree":[10,7,689,796],"cf_s16_p5_mochi":[15,418,690,169],"cf_s16_p5_people":[88,391,544,221],"cf_s16_p6_hug":[100,135,584,645],"cf_s16_p7_hunger":[198,489,315,235],"cf_s16_p8_table":[39,540,653,237],"cf_s16_p8_people":[0,336,713,309],"cf_s17_p1_eye_closed":[93,172,533,329],"cf_s17_p1_eye_open":[92,172,534,328],"cf_s17_p2_team":[49,335,539,522]};   /* v8.3.59 ใบ 101/102 offset ชั้นที่ตัดขอบ */
 const MC_HERO_SCENE={mint:'s06',cocoa:'s07',taro:'s08',yuzu:'s09',sesame:'s10'},MC_STAGE_STORY=[['s00'],['s02'],['s03'],['s04'],['s05']],MC_AFTER_STAGE={4:'s11',9:'s13',14:'s16'};
 // v8.0.4 คลังเรื่อง (Lobby แท็ก 📖 Story): ลำดับตามเนื้อเรื่อง · [id, อีโมจิ, ชื่อ, ด่านที่ต้องผ่าน (stageMastery) ถึงดูได้ · −1 = หลังบทสอน] · เคยดูแล้ว (mcSeen) ดูได้เสมอ
-const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Delve',14]];
+const MC_GALLERY=[['s00','🏰','Long Ago',-1],['s02','🫙','Grandma’s Jam Jar',0],['s03','🔥','The Stolen Flavor',1],['s04','🧊','A Voice in the Ice',2],['s05','👑','The Crown Oven',3],['s11','🕳️','Chapter 1 Complete',4],['s12','🍄','Chapter 2',4],['s13','✨','Chapter 2 Complete',9],['s14','🌾','Chapter 3',9],['s15','🪞','Memories in Glass',11],['s16','🌳','The First Tree',14],['s17','🌑','The Root Hollow',14]];
 const BOSS_MOTION_BEATS=[
   [
     "The Empress once bargained with the Crown to keep her eggs alive.",

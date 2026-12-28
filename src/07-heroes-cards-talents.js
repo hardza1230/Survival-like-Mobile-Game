@@ -299,7 +299,7 @@ const MINT_EVOLUTIONS={
 };
 const BERRY_EVOLUTIONS={
   sniper:{name:'Heart Railgun',desc:'Full Basic charges gain +30% power and pierce 10 targets. Full-charge manual Unique beam gains +40% damage. Extra seeds still convert to power.'},
-  shotgun:{name:'Petal Breacher',desc:'Basic pellets gain +35% power, +20% damage within 120px, and a heavy center pellet. +2 pellets; overflow above 12 converts to power. No automatic piercing.'},
+  shotgun:{name:'Petal Burster',desc:'Basic pellets gain +35% power, +20% damage within 120px, and a heavy center pellet. +2 pellets; overflow above 12 converts to power. No automatic piercing.'},
   ricochet:{name:'Heart Pinball',desc:'Basic seeds gain +2 bounces, up to 8; last impact splashes ordinary enemies at 25% power. Each seed splashes a target once; bosses take direct hits, with a bounded return only when hit first and isolated.'}
 };
 function berryUpgradeGroup(path,id){
@@ -1350,7 +1350,7 @@ const SCROLL_THREADS=15, ANCIENT_THREAD_COST=60;   // v7.8.88 Scroll รวม�
 /* ---- v5.30 Ancient Perks: Perk ลับจากใต้วิหาร (ปลดด้วยคัมภีร์ · RP ใช้ไม่ได้) ---- */
 const ANCIENT_PERKS=[
   { id:'echoDash',      emoji:'🌀', name:'Echo Dash',      desc:'3 dashes within 2.5s release a shockwave' },
-  { id:'treasureSense', emoji:'⛏️', name:'Treasure Sense', desc:'Kills can drop Expedition Crumbs (max 3 per stage)' },
+  { id:'treasureSense', emoji:'⛏️', name:'Treasure Sense', desc:'Kills can drop Patrol Crumbs (max 3 per stage)' },
   { id:'secondWeave',   emoji:'🃏', name:'Second Weave',   desc:'Your first level-up each stage gives an extra card pick' },
   { id:'ancientGuard',  emoji:'🗿', name:'Ancient Guard',  desc:'Survive your first lethal hit each stage at 1 HP (3s immune)' },
   { id:'sugarVein',     emoji:'🍬', name:'Sugar Vein',     desc:'+20% Sugar from kills' },

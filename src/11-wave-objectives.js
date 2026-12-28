@@ -13,17 +13,17 @@ const WAVE_OBJECTIVES = {
   shakeTrees:{emoji:'🌳',name:'Shake the Hollow Trees',desc:'Stand under each tree to shake it — fruit, a beehive, a golden tree or a tree mimic'},
   mirrorPath:{emoji:'🔮',name:'Mirror World',desc:'Step into the mirror — your reflection fights beside you and foes shatter like glass. Beware your own Shadow!'},
   vaultAltar:{emoji:'🗝️',name:'Vault Altar',desc:'A 2-round trial: pick a curse each round, then take the loot or risk it for more'},
-  ultimatum:{emoji:'⚖️',name:'Sugar Crown Trial',desc:'4 rounds of stacking curses — take the pot, or risk it for more (losing costs half)'},
+  ultimatum:{emoji:'⚖️',name:'Sugar Crown Dare',desc:'4 rounds of stacking curses — take the pot, or risk it for more (losing costs half)'},
   lastLight:{emoji:'🏮',name:'Hold the Last Light',desc:'Keep at least one lantern burning — stand close to rekindle them, stop the light-stealing moths and grab ✨ wisps'},
   /* v8.1.81 เจ้าของ: League แบบ PoE ปรับเข้า lore · Legion → รูปปั้นโมจิแช่แข็ง เดินเข้าใกล้ = เติมสี → ตื่นมาสู้ */
   frozenPantry:{emoji:'🧊',name:'Frozen Pantry',desc:'Open the sugar jar, then walk near the frozen mochi to paint them back to life — beat them before they refreeze'},
   /* v8.1.82 League phase 2: Breach → Hunger’s Mouth · Blight → Creeping Roots */
-  hungersMouth:{emoji:'🖐️',name:'Hunger’s Mouth',desc:'Touch the Hunger’s hand to open a breach — kills inside keep it open, splinters and chests wait inside until it closes'},
+  hungersMouth:{emoji:'🖐️',name:'Hunger’s Mouth',desc:'Touch the Hunger’s hand to open a mouth — kills inside keep it open, crumbs and chests wait inside until it closes'},
   creepingRoots:{emoji:'🌱',name:'Creeping Roots',desc:'Quick, thick and splitting roots crawl toward the nectar flower — stand on each root mother to cut its path'},
   /* v8.1.83 League phase 3: Harbinger → Hunger Herald · Ritual (แนว ก.) → Grandma’s Pot */
   hungerHerald:{emoji:'📯',name:'Hunger Herald',desc:'An untouchable herald beams power into monsters while its gates stay open — beat the empowered ones and its healers, boosters and possessors until it retreats'},
   grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'The pot follows you — defeat monsters to fill it, then serve or cook on for more Flavor'},
-  hungerDomain:{emoji:'🪨',name:'Hunger’s Domain',desc:'A Hunger Stone tears the whole cave into the breach — survive the flood, then face the Breachlord'},
+  hungerDomain:{emoji:'🪨',name:'Hunger’s Belly',desc:'A Hunger Stone drops you into the Hunger’s belly — survive the flood, then face the Grabber'},
   hungerSiege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Hold the circle while five gates pour monsters in — every kill inside fills the pot; stop the 💣 sappers and grab 📦 supplies'},
   grandmasGolem:{emoji:'🗿',name:'Grandma’s Golem',desc:'Grandma’s Kitchen — collect parts, add optional flavors for more Sugar and defeat your golem'}
 };
@@ -63,7 +63,7 @@ function missionStageTag(i){ return 'C'+(Math.floor(i/5)+1)+'-'+(i%5+1); }
 function missionCodexPages(){ const lead=i=>(STAGES[i]&&STAGES[i].lead)||null,ch=c=>{const rows=[];for(let i=c*5;i<c*5+5&&i<STAGES.length;i++){const t=lead(i);if(t&&WAVE_OBJECTIVES[t])rows.push({t,where:missionStageTag(i)});}return rows;};
   return [{title:'Every stage',rows:['fill','survive','hunt','purge','capture'].map(t=>({t,hint:'Shows up in any stage — keep playing'}))},
     {title:'Chapter 1',rows:ch(0)},{title:'Chapter 2',rows:ch(1)},{title:'Chapter 3',rows:ch(2)},
-    {title:'Mochi Delve',rows:[{t:'ultimatum',where:'Delve',hint:'Find a Trial room in the Delve'},{t:'hungerSiege',where:'Delve',hint:'Find a Siege room in the Delve'},{t:'hungerDomain',where:'Delve',hint:'Use a Hunger Stone in the Delve'}]}]; }
+    {title:'Root Hollow',rows:[{t:'ultimatum',where:'Root Hollow',hint:'Find a Dare room in the Root Hollow'},{t:'hungerSiege',where:'Root Hollow',hint:'Find a Siege room in the Root Hollow'},{t:'hungerDomain',where:'Root Hollow',hint:'Use a Hunger Stone in the Root Hollow'}]}]; }
 function missionSeenMap(){ const d=(typeof Save!=='undefined'&&Save.data)||{},o=Object.assign({},d.seenMissions||{},d.missionLog||{}),ss=d.stageStars||{};
   if(ss[0]>0){o.fill=1;o.survive=1;o.hunt=1;} if(ss[1]>0)o.purge=1; if(ss[2]>0)o.capture=1;   // ข้อมูลเก่าก่อน v8.2.5: แผนสอน C1-1..C1-3 รับประกันว่าเจอแล้ว
   return o; }   // v8.1.114 ไม่โผล่ใน Chapter 1 รอบแรก
@@ -199,7 +199,7 @@ const AMAP_ADJ=['Sticky','Crumbling','Frosted','Silent','Bubbling','Hollow','Gil
 // v6.30 Mochi Delve (แบบ Delve ของ PoE) · Mochitopia บนสุด ลงล่างไม่รู้จบ · ลึก = ยาก (ไม่มีเพดาน) · ซ้าย/ขวา = เขตรส 5 แบบ (noise)
 // แถวสร้างจาก seed ต่อความลึก (กลับมาดูก็เหมือนเดิม) · ทุก 10 ชั้น = ชั้นบอส node เดียว (คอขวด) · ปลายทางตัน = 💎/⛩️ · 🏰 Candy City หายาก
 const DELVE_W=12, DELVE_SEG=10, _DROWS=new Map(), _DLINKS=new Map();
-const AMAP_TYPES={home:{emoji:'🏠',name:'Mochitopia'},normal:{emoji:'',name:'Cave'},vault:{emoji:'💎',name:'Treasure Pocket',desc:'Dead end · Sugar + extra gear'},shrine:{emoji:'⛩️',name:'Shrine',desc:'First clear: +1 Delve point'},elite:{emoji:'💀',name:'Elite Den',desc:'Boss +50% HP · guaranteed epic gear'},city:{emoji:'🏰',name:'Candy City',desc:'Rare landmark · big Sugar + Pinnacle key'},boss:{emoji:'👑',name:'Boss Floor',desc:'Boss HP ×2 · checkpoint · +3 Delve points'},trial:{emoji:'⚖️',name:'Sugar Crown Trial',desc:'Ultimatum · 4 rounds of stacking curses · take the pot or risk it'},siege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Legion · hold the circle against 5 gates · the pot bursts at the end'},glaze:{emoji:'🔷',name:'Glaze Vein',desc:'Foes +30% HP · guaranteed 💎 Crystal Glaze + 👑 Crown Icing'},gauntlet:{emoji:'⚔️',name:'Boss Gauntlet',desc:'No swarms · 3 champions, then the boss · guaranteed Rare + Epic gear'},delirium:{emoji:'🌫️',name:'Deep Delirium',desc:'Survive recurring fog and hunt Fog Wraiths for bonus loot'},goldvault:{emoji:'🎰',name:'Golden Vault',desc:'Very rare · golden foes, Piñata and Caravan · big Sugar + 3 gear'}};   /* v8.3.81 เจ้าของ: 4 node พิเศษ */
+const AMAP_TYPES={home:{emoji:'🏠',name:'Mochitopia'},normal:{emoji:'',name:'Cave'},vault:{emoji:'💎',name:'Treasure Pocket',desc:'Dead end · Sugar + extra gear'},shrine:{emoji:'⛩️',name:'Shrine',desc:'First clear: +1 Hollow point'},elite:{emoji:'💀',name:'Elite Den',desc:'Boss +50% HP · guaranteed epic gear'},city:{emoji:'🏰',name:'Candy City',desc:'Rare landmark · big Sugar + Hunger Key'},boss:{emoji:'👑',name:'Boss Floor',desc:'Boss HP ×2 · checkpoint · +3 Hollow points'},trial:{emoji:'⚖️',name:'Sugar Crown Dare',desc:'Dare · 4 rounds of stacking curses · take the pot or risk it'},siege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Gate Rush · hold the circle against 5 gates · the pot bursts at the end'},glaze:{emoji:'🔷',name:'Glaze Vein',desc:'Foes +30% HP · guaranteed 💎 Crystal Glaze + 👑 Crown Icing'},gauntlet:{emoji:'⚔️',name:'Boss Gauntlet',desc:'No swarms · 3 champions, then the boss · guaranteed Rare + Epic gear'},delirium:{emoji:'🌫️',name:'Deep Fog',desc:'Survive recurring fog and hunt Fog Wraiths for bonus loot'},goldvault:{emoji:'🎰',name:'Golden Vault',desc:'Very rare · golden foes, Piñata and Caravan · big Sugar + 3 gear'}};   /* v8.3.81 เจ้าของ: 4 node พิเศษ */
 const DELVE_PLACES={spicy:['Ember Tunnels','Chili Vents','Pepper Mine','Cinder Hollow','Salsa Falls'],frosty:['Ice Caves','Frost Vault','Sherbet Hollow','Snowdrop Mine','Glacier Pass'],sweet:['Candy Grotto','Frosting Halls','Syrup Pools','Sprinkle Mine','Marzipan Cave'],sour:['Citrus Seep','Lemon Galleries','Tart Springs','Lime Hollows','Zest Mine'],fermented:['Spore Caverns','Mold Depths','Brew Cellar','Mushroom Hollow','Yeast Pits']};
 const DELVE_HUE={spicy:10,frosty:200,sweet:330,sour:75,fermented:280};
 function _dh(a,b){ let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+62300)|0; h=Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0)/4294967296; }
@@ -352,7 +352,7 @@ function jewelReady(){
 }
 function applyGearJewels(p,mark){
   const w=sideWallet();
-  for(const s of JEWEL_SLOTS){const j=w.sockets[s],m=j&&jewelMod(j.k,j.l);if(m){sideMod(p,m);mark?.('Jewel · '+m[0]+' ('+s+')');}}
+  for(const s of JEWEL_SLOTS){const j=w.sockets[s],m=j&&jewelMod(j.k,j.l);if(m){sideMod(p,m);mark?.('Gumdrop · '+m[0]+' ('+s+')');}}
 }
 function rollSeedGem(){
   let roll=Math.random()*100;
@@ -452,14 +452,14 @@ const AMAP_FLAVORS=[
   {id:'frosty',emoji:'❄️',name:'Frosty',color:0x7fd4ff,eff:'Enemies slower but tougher',rew:'+Weave Thread'},
   {id:'sweet',emoji:'🍯',name:'Sweet',color:0xffd166,eff:'Bigger swarms',rew:'+Sugar'},
   {id:'sour',emoji:'🍋',name:'Sour',color:0xc8f26b,eff:'Elites appear more often',rew:'+gear drops'},
-  {id:'fermented',emoji:'🍄',name:'Fermented',color:0xc9a3ff,eff:'Enemies hit harder',rew:'+unique chance'}];
+  {id:'fermented',emoji:'🍄',name:'Fermented',color:0xc9a3ff,eff:'Enemies hit harder',rew:'+heirloom chance'}];
 const AMAP_INF_CAP=3;
 // v6.29: แต่ละ node บอกรางวัลหลักไว้ล่วงหน้า (แบบ Last Epoch) → แทน Farming target
 const AMAP_REWARDS=[{id:'weapon',emoji:'⚔️',name:'Weapons',desc:'Gear drops are weapons'},{id:'armor',emoji:'🛡️',name:'Armor',desc:'Gear drops are armor, gloves or boots'},{id:'materials',emoji:'💠',name:'Materials',desc:'Gear drops become crafting currency'},{id:'sugar',emoji:'🍬',name:'Sugar',desc:'Boss Sugar ×1.5'}];
 const DELVE_REWARD_BIAS={spicy:'weapon',frosty:'armor',sour:'materials',sweet:'sugar'};
 function amapRewardOf(id){ const n=amapNode(id); if(!n)return AMAP_REWARDS[0]; const R=mulberry32(81300+Math.floor(_dh(n.x,n.d)*1e9)),b=DELVE_REWARD_BIAS[n.flavor.id]; if(b&&R()<0.6)return AMAP_REWARDS.find(r=>r.id===b); return AMAP_REWARDS[Math.floor(R()*AMAP_REWARDS.length)]; }
 // v6.29: Pact milestone ปลดครั้งเดียวต่อตัวละคร ตาม Heat สูงสุดที่ผ่าน
-const PACT_MILESTONES=[{heat:2,emoji:'🍬',name:'500 Sugar'},{heat:4,emoji:'💠',name:'5 epic currency'},{heat:6,emoji:'🗝️',name:'Pinnacle key'},{heat:8,emoji:'🌟',name:'Legendary gear'},{heat:12,emoji:'✨',name:'Unique gear'}];
+const PACT_MILESTONES=[{heat:2,emoji:'🍬',name:'500 Sugar'},{heat:4,emoji:'💠',name:'5 epic currency'},{heat:6,emoji:'🗝️',name:'Hunger Key'},{heat:8,emoji:'🌟',name:'Legendary gear'},{heat:12,emoji:'✨',name:'Heirloom gear'}];
 function pactBestChar(ch){ const m=Save.data.pactBestChar||{}; return m[ch]||0; }
 const TITAN_RAGE4_HEAT=3;   // v7.7.6 Rage IV = Cocoa เคลียร์บอส Delve ที่ Depth 15 (heat 3)
 function titanRage4Unlocked(){ try{ return typeof Save!=='undefined'&&!!Save.data&&pactBestChar('cocoa')>=TITAN_RAGE4_HEAT; }catch(e){ return false; } }
@@ -530,7 +530,7 @@ function awardList(){ const L=[],H=(typeof CHARACTERS!=='undefined'?CHARACTERS:{
     A('story','stars'+(c+1),'⭐','Chapter '+(c+1)+' Stars','Earn stage stars in Chapter '+(c+1),[3,6,9,12,15],d=>awStars(d,c*5,c*5+4),['Star of the Nest','Star of the Garden','Star of the Throne'][c]); });
   L.push({cat:'story',id:'starsAll',emoji:'🌟',name:'Star Keeper',desc:'Earn stars on any stage',tiers:STAR_MILESTONES,val:d=>awStars(d,0,14),title:'Star Keeper',rew:STAR_MILESTONE_REW});   /* v8.3.158 เจ้าของ 14 ธ.ค.: ดาวรวม = ทรัพยากร · รางวัลทุก 5 ดวง */
   A('story','rank','🎖','Weaver','Reach a higher Weave Rank',[1,2,3,4,5],d=>d.rank||0,'Master Weaver');
-  A('story','pinnacle','🦷','Pinnacle Breaker','Defeat the Pinnacle boss',[1,3,5,10,20],d=>d.pinnacleKills||0,'Hunger Tamer');
+  A('story','pinnacle','🦷','Last Bite Breaker','Defeat The Hunger Beneath',[1,3,5,10,20],d=>d.pinnacleKills||0,'Hunger Tamer');
   for(const h of awHeroList()){ const n=(H[h]&&H[h].name)||h,e=(H[h]&&H[h].emoji)||'🍡';
     A('heroes','hw_'+h,e,n+' Champion','Clear stages with '+n,[1,5,15,30,60],d=>((d.heroWins||{})[h]||{}).wins||0,n+' Champion');
     A('heroes','hb_'+h,e,n+' Builds','Clear a stage with each of '+n+'’s 3 Builds',[1,2,3],d=>Object.keys(((d.heroWins||{})[h]||{}).builds||{}).length,n+' Master'); }
@@ -547,7 +547,7 @@ function awardList(){ const L=[],H=(typeof CHARACTERS!=='undefined'?CHARACTERS:{
   // v8.0.28 เจ้าของ: รางวัลลับ ซ่อนชื่อจนกว่าจะทำได้ (ขั้นเดียว = ฉายาเลย)
   const S=(cat,id,emoji,name,desc,val,title)=>L.push({cat,id,emoji,name,desc,tiers:[1],val,title,secret:true}),X=d=>d.secrets||{};
   S('story','sec_week','📅','Creature of Habit','Claim all 7 days of the login calendar',d=>((d.loginCal||{}).n||0)>=7?1:0,'Regular');
-  S('story','sec_deep','🕳️','Into the Abyss','Reach floor 20 of the Temple Depths',d=>((d.dig||{}).best||0)>=20?1:0,'Deep Digger');
+  S('story','sec_deep','🕳️','Into the Dark','Reach floor 20 of the Temple Depths',d=>((d.dig||{}).best||0)>=20?1:0,'Deep Digger');
   S('combat','sec_close','💓','By a Hair','Win a stage with 5% HP or less',d=>X(d).close?1:0,'Lucky Survivor');
   S('combat','sec_x4','⏩','Fast Forward','Win a stage at x4 speed',d=>X(d).x4?1:0,'Speedrunner');
   S('collect','sec_sugar','🍬','Sugar Hoard','Hold 100,000 Sugar at once',d=>(d.sugar||0)>=100000?1:0,'Sugar Baron');
@@ -570,7 +570,7 @@ const ACHIEVEMENTS=[
   {id:'stage4',emoji:'🧊',name:'Prison Break',desc:'Clear Stage 4 — Sugar Frost Prison',reward:140,test:d=>!!(d.stageMastery||{})[3]},
   {id:'hunger',emoji:'🌑',name:'Hunger Ender',desc:'Defeat the Hunger’s Mouth',reward:300,test:d=>!!(d.stageMastery||{})[4]},
   {id:'master',emoji:'🏆',name:'Lord of the Under-Kitchen',desc:'Mastery on all 5 stages',reward:250,test:d=>[0,1,2,3,4].every(i=>(d.stageMastery||{})[i])},
-  {id:'hell',emoji:'🔥',name:'Pinnacle Breaker',desc:'Defeat the Pinnacle boss',reward:220,test:d=>(d.pinnacleKills||0)>=1||(d.diffBest||[]).some(v=>v>=3)},   // v7.8.93 Story ระดับเดียว → เป้าใหม่ (diffBest เก่าเก็บไว้นับให้เซฟเดิม)
+  {id:'hell',emoji:'🔥',name:'Last Bite Breaker',desc:'Defeat The Hunger Beneath',reward:220,test:d=>(d.pinnacleKills||0)>=1||(d.diffBest||[]).some(v=>v>=3)},   // v7.8.93 Story ระดับเดียว → เป้าใหม่ (diffBest เก่าเก็บไว้นับให้เซฟเดิม)
   {id:'gear3',emoji:'🎒',name:'Kitted Out',desc:'Collect 3 pieces of equipment',reward:70,test:d=>(d.ownedGear||[]).length>=3},
   {id:'legend',emoji:'👑',name:'Legend Hunter',desc:'Find a Legendary item',reward:150,test:d=>(d.ownedGear||[]).some(id=>String(id).startsWith('lg_'))},
   {id:'collector',emoji:'💎',name:'Charm Collector',desc:'Collect at least 12 items',reward:160,test:d=>(d.ownedGear||[]).length>=12},

@@ -7,6 +7,7 @@ let n=0;for(const [b,out,cnt] of [['relics88','relics88',8],['atlas89','atlas89'
 assert.equal(n,20);
 const A=JSON.parse(fs.readFileSync(path.join(root,'assets/incoming/audio_a18/MANIFEST.json')));assert.equal(A.length,18);
 for(const r of A){const vo=r.key.startsWith('vo_'),dst=path.join(root,vo?'assets/audio/acting':'assets/audio/sfx/a18',r.key+'.mp3');assert(fs.existsSync(dst),dst);
+  if(r.key==='vo_ruby_tip_atlas')continue; /* v8.3.243 A44 re-voiced */
   if(vo){const ck=r.key.startsWith('vo_ruby_react_')?r.key+'_1':r.key;assert(src.includes('"'+ck+'":{"url":"assets/audio/acting/'+r.key+'.mp3","text":'+JSON.stringify(r.text)),'catalog '+ck);}else assert(src.includes(r.key+": 'assets/audio/sfx/a18/"+r.key+".mp3'"),'audio '+r.key);}
 // loading class: relics88 + ev90 stage · ma89 menu-lazy · never boot
 assert(src.includes("if(/assets\\/art\\/relics8[18]\\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu';"));assert(src.includes('patrol70|atlas89'));

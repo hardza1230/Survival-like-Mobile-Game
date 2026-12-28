@@ -324,7 +324,7 @@
     if(pick==='thornFan'){
       this.chapter2Pose(b,2,900);const a=Math.atan2(py-b.y,px-b.x),line=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,.5).setRotation(a).setScale(Math.max(430,this.dist(b.x,b.y,px,py)+100)/256,.58).setTint(0x56e5bd).setDepth(4).setAlpha(.78));this.kitLane(line);this.showBanner('🌿 Vine Scythe','Dodge the green line before the thorns fan out!',760);this.tweens.add({targets:line,alpha:{from:.2,to:1},duration:120,yoyo:true,repeat:3,onComplete:()=>line.destroy()});this.time.delayedCall(540,()=>{if(!b.active)return;for(let i=-3;i<=3;i++)(this.bossInkRelease?.(b,inkCast),this.foeShot(b.x,b.y,a+i*.14,390,bd,i%2?0xd95cff:0x56e5bd,1.08));this.screenShake(220,.008);});b.atkCd=2.35*fast;
     }else if(pick==='rootLattice'){
-      this.chapter2Pose(b,3,1100);this.showBanner('🌱 Root Breach','Leave the intersection before the roots erupt!',840);this.time.delayedCall(700,()=>{if(b.active)this.bossSig('06_root_breach',px,py,380,{depth:py+3});});for(const off of [-150,0,150]){this.spawnHazard(px+off,py,52,bd,0x56e5bd,b,inkCast);this.spawnHazard(px,py+off,52,bd,0x56e5bd,b,inkCast);}b.atkCd=2.75*fast;
+      this.chapter2Pose(b,3,1100);this.showBanner('🌱 Root Burst','Leave the intersection before the roots erupt!',840);this.time.delayedCall(700,()=>{if(b.active)this.bossSig('06_root_breach',px,py,380,{depth:py+3});});for(const off of [-150,0,150]){this.spawnHazard(px+off,py,52,bd,0x56e5bd,b,inkCast);this.spawnHazard(px,py+off,52,bd,0x56e5bd,b,inkCast);}b.atkCd=2.75*fast;
     }else if(pick==='blossomRain'){
       this.chapter2Pose(b,4,1150);this.showBanner('🌺 Poison Bloom Rain','Purple rings chase your path — keep changing direction!',880);const n=b.phase3?9:b.phase2?7:5;for(let i=0;i<n;i++)this.time.delayedCall(i*145,()=>{if(b.active&&this.state==='play')this.spawnHazard(this.player.x+Phaser.Math.Between(-110,110),this.player.y+Phaser.Math.Between(-110,110),58,bd,0xd95cff,b,inkCast);});b.atkCd=2.95*fast;
     }else if(pick==='seedArmy'){
@@ -435,7 +435,7 @@
   delveGuardianBoss(b){ const nd=this._amapNode; if(!this.recipeMode||!nd||this._pinnacleRun||nd.type==='boss'||typeof delveGuardianFloor!=='function'||!delveGuardianFloor(nd.d))return false;
     b.hp*=DELVE_GUARD_HP; b.maxhp=b.hp; b.dmg=Math.round(b.dmg*1.15); b._delveGuard=true;
     if(this.textures.exists('boss_pinnacle')){ if(b.anims)b.anims.stop(); b.setTexture('boss_pinnacle',0); b._pinnacleArt=true; b.tintColor=null; b.clearTint(); b.setScale((b.baseScale||1.55)*1.25); b.baseScale=(b.baseScale||1.55)*1.25; b._baseScale=b.baseScale; } else { b.tintColor=0x8a4dff; b.setTint(0x8a4dff); }
-    if(this.bossName)this.bossName.setText('👹 Pinnacle Guardian · Floor '+nd.d); this.applyBossInk?.(b); this.bossIntro(b,'✦ PINNACLE GUARDIAN · Floor '+nd.d); return true; }
+    if(this.bossName)this.bossName.setText('👹 Hollow Guardian · Floor '+nd.d); this.applyBossInk?.(b); this.bossIntro(b,'✦ HOLLOW GUARDIAN · Floor '+nd.d); return true; }
   setupDelveBoss(b){
     const nd=this._amapNode; if(!this.recipeMode||!nd||nd.type!=='boss'||this._pinnacleRun)return null;
     const kind=(nd.d%20===10)?'warden':'candle', key=kind==='warden'?'boss_delve10':'boss_delve20';
@@ -594,9 +594,9 @@
       if(b.isMini&&this.stageIndex===8){this.seasonKeeperPose(b,3,1550);for(const t of ['tank','shooter']){const e=this.spawnEnemy(t);if(e)e.setPosition(b.x+Phaser.Math.Between(-135,135),b.y+Phaser.Math.Between(-95,95));}}
       if(b.isMini&&this.stageIndex===7){this.royalStingerPose(b,3,1500);for(const t of ['tank','shooter']){const e=this.spawnEnemy(t);if(e)e.setPosition(b.x+Phaser.Math.Between(-130,130),b.y+Phaser.Math.Between(-90,90));}}
       if(b.isMini&&this.stageIndex===6){this.juggernautPose(b,3,1450);for(const t of ['tank','shooter']){const e=this.spawnEnemy(t);if(e)e.setPosition(b.x+Phaser.Math.Between(-130,130),b.y+Phaser.Math.Between(-90,90));}}
-      this.showBanner(this.stageIndex===1?'🫧 Phase 2 · Pressure Surge':this.stageIndex===2?'🔥 Phase 2 · Overheat':this.stageIndex===3?'❄️ Phase 2 · Seal Broken':this.stageIndex===5?'🌱 Phase 2 · Root Breach':'🔥 Boss Enraged!',this.stageIndex===1?'The valve opens — suction and trapping bubbles activate!':this.stageIndex===2?'The conveyors speed up and the furnace unleashes fire waves!':this.stageIndex===3?'The ice cage starts closing in faster!':this.stageIndex===5?'The Rootmother opens toxic sap channels and forces the whole garden’s seasons!':'Phase 2 — attacks grow fiercer!',1500); if(b.isBoss&&this.stageIndex===0)this.bossPose(b,6,1000); this.screenShake(420,0.014); this.screenFlash(this.stageIndex===1?0x62e5cf:this.stageIndex===3?0x9fe0ff:this.stageIndex===5?0x56e5bd:0xff4d5a,0.3,420);
+      this.showBanner(this.stageIndex===1?'🫧 Phase 2 · Pressure Surge':this.stageIndex===2?'🔥 Phase 2 · Overheat':this.stageIndex===3?'❄️ Phase 2 · Seal Broken':this.stageIndex===5?'🌱 Phase 2 · Root Burst':'🔥 Boss Enraged!',this.stageIndex===1?'The valve opens — suction and trapping bubbles activate!':this.stageIndex===2?'The conveyors speed up and the furnace unleashes fire waves!':this.stageIndex===3?'The ice cage starts closing in faster!':this.stageIndex===5?'The Rootmother opens toxic sap channels and forces the whole garden’s seasons!':'Phase 2 — attacks grow fiercer!',1500); if(b.isBoss&&this.stageIndex===0)this.bossPose(b,6,1000); this.screenShake(420,0.014); this.screenFlash(this.stageIndex===1?0x62e5cf:this.stageIndex===3?0x9fe0ff:this.stageIndex===5?0x56e5bd:0xff4d5a,0.3,420);
       if(!b.atks.includes('nova'))b.atks.push('nova');
-      if(b.isBoss&&this.stageIndex===0){this.showBanner('💚 Phase 2 · Nest Breach','The Queen summons a swarm of acid ants!',1700);for(let i=0;i<3;i++)this.spawnEnemy(i%2?'acid':'fast');}   // เลิกเรียกเสาผลึก → เรียกลูกน้องแทน
+      if(b.isBoss&&this.stageIndex===0){this.showBanner('💚 Phase 2 · Nest Burst','The Queen summons a swarm of acid ants!',1700);for(let i=0;i<3;i++)this.spawnEnemy(i%2?'acid':'fast');}   // เลิกเรียกเสาผลึก → เรียกลูกน้องแทน
       if(!b._aura&&this.anims.exists('fx_enrage')){ b._aura=this.camWorld(this.add.sprite(b.x,b.y,'fx_enrage',0).setDepth(3).setAlpha(0.72).setBlendMode(Phaser.BlendModes.ADD)); b._aura.play('fx_enrage'); b._auraIsFx=true; }
       for(let i=0;i<2;i++){ const r=this.camWorld(this.add.circle(b.x,b.y,20,0xff5a4d,0).setDepth(6).setStrokeStyle(4,0xff7a5a,0.9));
         this.tweens.add({targets:r,radius:150,alpha:{from:0.9,to:0},duration:500,delay:i*100,onComplete:()=>r.destroy()}); } }
@@ -1204,7 +1204,7 @@
     const t=this.add.text(w/2,py+ph*.194,'🫠 Your mochi melted!',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(19,pw*.049)+'px',color:'#ffd0dc',align:'center',wordWrap:{width:pw*.62}}).setOrigin(.5);
     const mm=Math.floor(this.elapsed/60),ss=Math.floor(this.elapsed%60),st=STAGES[this.stageIndex]||STAGES[0],diff=DIFFS[(this.stageDiff||1)-1]||DIFFS[0];
     // v6.51.2: สรุปกระชับ — ด่าน/ความยากใต้หัว · 3 ตัวเลขหลักตัวใหญ่ · สาเหตุตาย 1 บรรทัด
-    const box=[bg,panel,t],stName=this.recipeMode&&this._recipe&&this._recipe.node?'Delve depth '+(this._recipe.node.d||'?'):st.name,TS='#2a0f1e';
+    const box=[bg,panel,t],stName=this.recipeMode&&this._recipe&&this._recipe.node?'Root Hollow · Floor '+(this._recipe.node.d||'?'):st.name,TS='#2a0f1e';
     box.push(this.add.text(w/2,py+ph*.262,stName+' · '+diff.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(15,pw*.04)+'px',color:'#f3dceb',align:'center',wordWrap:{width:pw*.72}}).setOrigin(.5));
     const big=Math.min(26,pw*.07),lab=Math.min(12,pw*.032),cols=[['⏱ TIME',mm+':'+ss.toString().padStart(2,'0'),'#ffffff'],['☠ KILLS',String(this.kills),'#ffffff'],['LV',String(this.level),'#ffffff']];
     cols.forEach((c,i)=>{const x=px+pw*(.27+i*.23),y0=py+ph*.335;box.push(this.add.text(x,y0,c[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:lab+'px',color:'#c9a9cf'}).setOrigin(.5),this.add.text(x,y0+big*.95,c[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:big+'px',color:c[2],stroke:TS,strokeThickness:4}).setOrigin(.5));});
@@ -1216,7 +1216,7 @@
     { const nm=this.deathNear?.(); if(nm)box.push(this.add.text(w/2,py+ph*.665,nm,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(17,pw*.046)+'px',color:'#ffd76a',stroke:TS,strokeThickness:4,align:'center'}).setOrigin(.5)); }   /* v8.3.182 เจ้าของ: เกือบชนะแค่ไหน */
     let y=py+ph+8;
     if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=58;}
-    const zl=this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}),bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Delve':'🏠 Back to Hub');
+    const zl=this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}),bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
     this._overBtns.push({...zl,fn:()=>{window.__pendingRun=this.stageIndex;this.scene.restart();}});
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;

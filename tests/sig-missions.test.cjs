@@ -152,7 +152,7 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   for(const n of ['hdSetup','hdTick','hdLord','hdDown'])m(n);
   assert.ok(/this\._domainRun=!!this\._domainRequested;/.test(src)&&/Save\.data\.hungerStones--/.test(src),'stone is spent when the domain starts');
   assert.ok(src.includes("const ms=this._domainRun?'hungerDomain':nd&&nd.mission;"),'domain replaces the room mission');
-  assert.ok(src.includes("'Domain ×'+stones")&&src.includes('Uses 1 Hunger Stone, no refund if you fall.')&&src.includes('now-domainReview<350'),'Delve panel confirms the stone cost before entering');
+  assert.ok(src.includes("'Belly ×'+stones")&&src.includes('Uses 1 Hunger Stone, no refund if you fall.')&&src.includes('now-domainReview<350'),'Delve panel confirms the stone cost before entering');
   const vm=require('vm');const ctx={Math,TAU:Math.PI*2,console,Save:{data:{}}};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setText(){return o},setVisible(){return o},setOrigin(){return o},setPosition(){return o}};return o;};
   vm.runInContext('class S{'+['hdSetup','hdTick','hdLord','hdDown','hmSplinters','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);

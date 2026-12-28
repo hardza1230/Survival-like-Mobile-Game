@@ -14,6 +14,6 @@ const K=vm.runInNewContext('const SUPPORT_FIGHT_POW=.4,SUPPORT_FIGHT_EVERY=.5,SU
   assert(calls.slice(1).some(Boolean),'walking while following the hero'); for(let i=0;i<60;i++)k.supportBotTick(F,.033); assert.equal(calls[calls.length-1],false,'idle when still'); }
 // 3. loading tips current and identical in index.html and game.js
 const T=JSON.parse(s.match(/const LOAD_TIPS=(\[[^\n]*\]);/)[1].replace(/'/g,'"')),H=JSON.parse(html.match(/TIPS:(\[[^\n]*?\]),/)[1].replace(/'/g,'"'));
-assert.deepEqual(H,T,'same tips'); assert(T.length>=12&&T.some(t=>/Support/.test(t))&&T.some(t=>/Delve/.test(t))&&!T.some(t=>/Temple|Higher difficulty/.test(t)),'current content');
+assert.deepEqual(H,T,'same tips'); assert(T.length>=12&&T.some(t=>/Support/.test(t))&&T.some(t=>/Root Hollow/.test(t))&&!T.some(t=>/Temple|Higher difficulty/.test(t)),'current content');
 assert(s.includes('const TIPS=LOAD_TIPS;'),'loader uses shared list');
 console.log('owner-fixes-83120 ok');

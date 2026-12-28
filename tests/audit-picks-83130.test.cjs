@@ -14,7 +14,7 @@ assert.deepEqual([d.type,d.ok,d.how,d.outcome,d.sec,d.wave,d.src,d.sugar,d.rw,d.
 t._inTutorial=true;assert.equal(t.missionTele({type:'hunt'},'end'),false,'no telemetry in the tutorial');
 assert(method('clearWaveObjective').includes('this.missionTele?.(this.waveObjective,outcome)')&&method('die').includes("this.missionEndRun?.('death')")&&s.includes('_teleT:this.elapsed||0,_teleW:w,_teleStage:this.stageIndex'),'hooks');
 // 4 Ultimatum uses the Vault Altar freeze popup for curses
-assert(s.includes('ULT_POPUP=true,')&&method('ultNextPick').includes("o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)")&&method('ultCursePopup').includes("(o.type==='ultimatum'?'Trial':'Vault Altar')+' · Round '"),'ultimatum popup');
+assert(s.includes('ULT_POPUP=true,')&&method('ultNextPick').includes("o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)")&&method('ultCursePopup').includes("(o.type==='ultimatum'?'Dare':'Vault Altar')+' · Round '"),'ultimatum popup');
 // 5 Deal cards: names 11 px (were 7–8 px)
 assert(s.includes('DEAL_NAME_PX=13,')&&method('missionDealShow').includes("fontSize:(typeof DEAL_NAME_PX==='number'?DEAL_NAME_PX:13)+'px'")&&!method('missionDealShow').includes("fontSize:(cw<56?7:8)+'px'"),'deal names');
 // 6 Last Light merged: C3-5 lead is Defend Nectar, never dealt, roamed or used as a side mission; Atlas points refunded

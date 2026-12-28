@@ -32,5 +32,5 @@ assert.equal(e._edgeMarks[0].x,34);assert.equal(e._edgeMarks[1].y,630);e.mission
 // Atlas badge
 const A=vm.runInNewContext('const MA_TREE=[[{em:"⏳"},{em:"💠"}],[{em:"🔥"},{em:"🎁"}],[{em:"🎰"},{em:"👑"}]];function maData(){return {nodes:{hunt:[1,1,2]}}};class K{maActive(){return true;}'+method('maBadge')+'};K',{});
 assert.equal(new A().maBadge('hunt'),'⏳🔥👑');assert.equal(new A().maBadge('fill'),'');
-assert(method('missionIntro').includes("{t:'🌳 Atlas '+this.maBadge(o.type)"),'intro card badge');
+assert(method('missionIntro').includes("{t:'🌳 Cookbook '+this.maBadge(o.type)"),'intro card badge');
 console.log('clarity-83131 ok');

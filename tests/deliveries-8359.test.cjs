@@ -1,7 +1,7 @@
 // v8.3.59 wire A24 / A26 / A27 audio + art 97 / 101 / 102 / 103
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');const s=fs.readFileSync('game.js','utf8');
 const chk=(b,n)=>{ const m=JSON.parse(fs.readFileSync('assets/incoming/'+b+'/MANIFEST.json','utf8')); assert.equal(m.length,n,b); for(const r of m){ const d=fs.readFileSync('assets/incoming/'+b+'/'+r.file); assert.equal(d.length,r.bytes,r.key); assert.equal(crypto.createHash('sha256').update(d).digest('hex'),r.sha256,r.key); } return m; };
-for(const r of chk('audio_story4',26))assert(s.includes('"'+r.key+'":{"url":"assets/audio/acting/'+r.key+'.mp3","text":'+JSON.stringify(r.text)),'A24 '+r.key);
+for(const r of chk('audio_story4',26))if(r.key!=='vo_story_s17_2')/* v8.3.243 A44 */assert(s.includes('"'+r.key+'":{"url":"assets/audio/acting/'+r.key+'.mp3","text":'+JSON.stringify(r.text)),'A24 '+r.key);
 for(const r of chk('audio_a27',24)){ const u=r.key.startsWith('vo_')?'assets/audio/acting/':'assets/audio/sfx/a27/'; assert(fs.existsSync(u+r.key+'.mp3'),r.key); assert(s.includes(u+r.key+'.mp3'),r.key); }
 for(const r of chk('audio_a26',6))assert(s.includes("'assets/audio/sfx/a26/"+r.key+".mp3'"),r.key);
 for(const r of chk('cinestory101',40).concat(chk('cinestory102',48))){ const b=r.key.startsWith('cf_s0')||r.key.startsWith('cf_s11')||['cfx_ember_sparks','cfx_ice_glint','cfx_jar_pop'].includes(r.key)?'cinestory101':'cinestory102',u='assets/art/'+b+'/'+r.key+'.webp'; assert(fs.existsSync(u),u); assert(s.includes("'"+u+"'"),u); }

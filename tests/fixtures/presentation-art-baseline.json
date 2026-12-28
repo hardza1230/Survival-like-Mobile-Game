@@ -74,7 +74,7 @@
     {
       "title": "The Cycle Ends With a Choice",
       "body": "The First Planter lifts the Crown from the First Tree. Together, the Seedbearers plant the Heart Seed in its place, and a new tree sends every stolen flavor home. The curse breaks — all across Mochitopia, mochi become people again. Grandma laughs, Ruby cries, and the Hunger sinks, sleeping, beneath the roots.",
-      "why": "The story is complete. Each night the Hunger stirs below — the Delve and the Pinnacle await."
+      "why": "The story is complete. Each night the Hunger stirs below — the Root Hollow awaits."
     }
   ],
   "uniqueUpgrade": "  checkUniqueAutoUpgrade(){\n    let target=1;for(let lv=2;lv<=UNIQUE_MAX_LV;lv++)if(this.level>=uniqueAt[lv])target=lv;if(target<=(this.uniqueLevel||1))return;\n    const u=this.uniqueInfo();this.uniqueLevel=target;this.uniqueCd=0;this.refreshUniqueSkillUI();this.showBanner('✨ Unique auto-upgraded to Lv'+target,u.name+' · '+UNIQUE_TIERS[(CHARACTERS[this.character]||CHARACTERS.momo).unique][target],1900);Sfx.clear();\n  }\n",

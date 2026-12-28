@@ -1,0 +1,578 @@
+[
+ {
+  "key": "vo_story_s17_2",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The way down is open. Together, the Seedbearers step into the Root Hollow.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "9X4NqcNy7EIbWGLmwy8X",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_story_s17_2__t1.mp3",
+  "bytes": 93247,
+  "sha256": "f373dd77ad5221cda66b47eaf1e06fd3d29fd6ce75b6a8de0b817139f0186b44",
+  "stt": "The way down is open. Together, the seed bearers step into the root hollow.",
+  "sttWordMatch": 0.923
+ },
+ {
+  "key": "vo_story_s17_2",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The way down is open. Together, the Seedbearers step into the Root Hollow.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "0AA5bAebdcWRqMkXAdVC",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_story_s17_2__t2.mp3",
+  "bytes": 91994,
+  "sha256": "a2d01d84c4f422eda6334787e01870adeadf929e07496b9ba27423881ae04a31",
+  "stt": "The way down is open. Together, the Seed Bearers step into the Root Hollow.",
+  "sttWordMatch": 0.923
+ },
+ {
+  "key": "vo_story_s17_2",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The way down is open. Together, the Seedbearers step into the Root Hollow.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "9Cp3DuduY7Aliy8FezPE",
+   "character-cost": "16"
+  },
+  "file": "originals/vo_story_s17_2__t3.mp3",
+  "bytes": 93247,
+  "sha256": "58f6f22296c6b52db94068f70088e7c319c7d776820d28e023d09dd4da5a7279",
+  "stt": "The way down is open. Together, the seed bearers step into the root hollow.",
+  "sttWordMatch": 0.923
+ },
+ {
+  "key": "vo_ruby_tip_hungerDomain",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "We’re inside the Hunger’s belly! Survive, then beat the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "bRjq0klsRE78YZ3ghj73",
+   "character-cost": "14"
+  },
+  "file": "originals/vo_ruby_tip_hungerDomain__t1.mp3",
+  "bytes": 82798,
+  "sha256": "a9981ca879e16335b585ea68a09759e5be7010c5ed077d75288e9d049e41f6da",
+  "stt": "We're inside the hunger's belly. Survive, then beat the Grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungerDomain",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "We’re inside the Hunger’s belly! Survive, then beat the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "eOoMz1Iz2r2jtTDX8Lh8",
+   "character-cost": "14"
+  },
+  "file": "originals/vo_ruby_tip_hungerDomain__t2.mp3",
+  "bytes": 81545,
+  "sha256": "7389739ce504fc9be067a3edb490fbe0058e7220b843ec5a70198a248f1f6e45",
+  "stt": "We're inside the Hunger's belly. Survive, then beat the Grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungerDomain",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "We’re inside the Hunger’s belly! Survive, then beat the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "gQweZ89orwZ33Oc7YqOs",
+   "character-cost": "14"
+  },
+  "file": "originals/vo_ruby_tip_hungerDomain__t3.mp3",
+  "bytes": 81545,
+  "sha256": "9a88873c7d0f3ef135e2e86ccaa2ad7e9e5194aca784fd7bde046b66845c0ffc",
+  "stt": "We're inside the Hunger's belly. Survive, then beat the Grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "M7gja2EQX5zmQojzJ82H",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t1.mp3",
+  "bytes": 39331,
+  "sha256": "0d965a1a62cd7ddd7c4d4b24f4be5c20ba02d9e5e2b4d779c955d430b19faafa",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "HyuaftIZbb69nFfJ7TD3",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t2.mp3",
+  "bytes": 41838,
+  "sha256": "30fd4fe86e2e0ca3e3e883839ca3a23b81d0b0e2297e80f074dc0ac9a5be7c85",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "hp8TQBQCUEuRQJvGXeWa",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t3.mp3",
+  "bytes": 43510,
+  "sha256": "e361eba1daecb33218b610b1f595043b01715aa62550ec3b737d8c8ba9570a1e",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 4,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.3
+   }
+  },
+  "response": {
+   "request-id": "FEuuOBl9Y0gQEcFYK0Td",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t4.mp3",
+  "bytes": 43510,
+  "sha256": "f086c8641efe8f395a87e79c9f9831f5a812cac2ba2e0f233c0911751e71c1e1",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 5,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.25
+   }
+  },
+  "response": {
+   "request-id": "kmqgmikLiC9Klj7LmXLf",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t5.mp3",
+  "bytes": 40585,
+  "sha256": "367b94228e36db9a25f07e82b0885cf4b5ae7f1839f34b5d2b153602403b6323",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungerDomain",
+  "take": 6,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Survive, then the Grabber!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.35
+   }
+  },
+  "response": {
+   "request-id": "WkfoImMLHSMGrdv3riX3",
+   "character-cost": "6"
+  },
+  "file": "originals/vo_ruby_short_hungerDomain__t6.mp3",
+  "bytes": 39331,
+  "sha256": "d8c21502a169a9f8fbf270a0c956d243c350c350542eac52ce519c39c6f9e8d8",
+  "stt": "Survive, then the grabber.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a mouth! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "QUrDRxMCq7mVdSLqTKWr",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t1.mp3",
+  "bytes": 77783,
+  "sha256": "fad8f7c85a1834972ac13dc92fe1452cda7c9a33dd2febb84ab5e11f198dcaba",
+  "stt": "The hunger's hand opens a mouth. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a mouth! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "BtWvG18oEY1vNuPKIDOX",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t2.mp3",
+  "bytes": 76529,
+  "sha256": "69e536ddf9c9557e58fb7086bb21d9e2b3b192089c184ca4d200670c7d63b970",
+  "stt": "The hunger's hand opens a mouth. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_hungersMouth",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "The Hunger’s hand opens a mouth! Kills inside keep it open.",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "KxSUm1T9X6KIPXq4c4rN",
+   "character-cost": "13"
+  },
+  "file": "originals/vo_ruby_tip_hungersMouth__t3.mp3",
+  "bytes": 79037,
+  "sha256": "f4a8ffc74ab797d9bd6df1ae1ebc515428a0fdc76a8363005f92d6da1e699927",
+  "stt": "The hunger's hand opens a mouth. Kills inside keep it open.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "JhmistdfmzgpB5cA7Wa1",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t1.mp3",
+  "bytes": 36823,
+  "sha256": "8e7bf8bf7f8b2d56702f7ed4e51f794e7be7d107705aec71517c44afc922889e",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "xyY8aZFjFLndNMP9OSeV",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t2.mp3",
+  "bytes": 35569,
+  "sha256": "d74e0e5771f956278655050f27b8910a000fcba29dc6a8db2267eef15d6e3a29",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "cCNQQruDZOY0EyGNnV1v",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t3.mp3",
+  "bytes": 36823,
+  "sha256": "bd749c17c6cf15bf935818aacb047d8d033693370c4d2c54c876f352bc9a7538",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 4,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.3
+   }
+  },
+  "response": {
+   "request-id": "lq6hXqYTsMCmM0OPQOIE",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t4.mp3",
+  "bytes": 36823,
+  "sha256": "ac99a3715f2e825332535261ea6ce88c26d7bafd0c77810f2b35697f7424004b",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 5,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.25
+   }
+  },
+  "response": {
+   "request-id": "qYJxKghRpfm6RB9GdLHn",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t5.mp3",
+  "bytes": 35569,
+  "sha256": "9e9e5c85bdf223f5fe4037427c42ccf1ea7619dfe2d36bcaaebeafec7ed7b751",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_hungersMouth",
+  "take": 6,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Keep fighting inside the mouth!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.35
+   }
+  },
+  "response": {
+   "request-id": "ToHy9xQYUUrzQQdz4IHZ",
+   "character-cost": "7"
+  },
+  "file": "originals/vo_ruby_short_hungersMouth__t6.mp3",
+  "bytes": 36823,
+  "sha256": "4b7826334dd410f3ae3db341ef9615acfda92e6e1774451bf304333a634d3ec6",
+  "stt": "Keep fighting inside the mouth.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_atlas",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Spend Cook Stars to upgrade the missions you love. You can’t have them all, so choose!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "CQONJEUzKxECrUvhXzOg",
+   "character-cost": "19"
+  },
+  "file": "originals/vo_ruby_tip_atlas__t1.mp3",
+  "bytes": 94501,
+  "sha256": "4da45692a804af38519ee25b597914963c0ea790d0da6ce96fef07494f36623f",
+  "stt": "Spend Cook Stars to upgrade the missions you love. You can't have them all, so choose.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_atlas",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Spend Cook Stars to upgrade the missions you love. You can’t have them all, so choose!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "bDEgdaMHX9djj1dOuWwk",
+   "character-cost": "19"
+  },
+  "file": "originals/vo_ruby_tip_atlas__t2.mp3",
+  "bytes": 93247,
+  "sha256": "e07f706accefdd93f45d997fcb316ea98d3abeb2b71c58f70721af9fd9969f56",
+  "stt": "Spend Cookstars to upgrade the missions you love. You can't have them all, so choose.",
+  "sttWordMatch": 0.875
+ },
+ {
+  "key": "vo_ruby_tip_atlas",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Spend Cook Stars to upgrade the missions you love. You can’t have them all, so choose!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "0Jq6nAmXY6RNZuBPymBG",
+   "character-cost": "19"
+  },
+  "file": "originals/vo_ruby_tip_atlas__t3.mp3",
+  "bytes": 95755,
+  "sha256": "76757463ff1b88adfd6906365e878f118753bd7cc64c765a2b9b24cc6c0e90d7",
+  "stt": "Spend Cook Stars to upgrade the missions you love. You can't have them all, so choose.",
+  "sttWordMatch": 1.0
+ }
+]

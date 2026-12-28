@@ -33,7 +33,7 @@ for(const[W,H]of screens)for(const itemLevel of [1,30]){const s=scene(W,H,{modCo
 for(const[W,H]of screens){const s=scene(W,H,{modCount:0,grade:'divine'});s._buildCraftBenchRaw();for(let i=0;i<6;i++)assert(T(s,'add_'+i),'divine row '+i);const R=s._forgeRowRects;assert(R[5].y+R[5].h<=s._forgeLayout.mods.y+s._forgeLayout.mods.h);const l=scene(W,H,{modCount:0,grade:'legend'});l._buildCraftBenchRaw();assert(T(l,'merge_3'));assert(has(l,/^Needs Mythic\+$/));}
 {const s=scene(390,844,{modCount:0,grade:'rare',itemLevel:1});s._buildCraftBenchRaw();assert(T(s,'add_0')&&T(s,'add_1')&&T(s,'merge_2'),'rare iLv1 opens 2 rows');}
 // Star cap: the Upgrade pill becomes the reason
-{const s=scene(390,844,{itemLevel:1,grade:'rare',modCount:1});items[0].affixes[0].t=10;s._buildCraftBenchRaw();assert(!T(s,'up_0'));assert(T(s,'cap_0'));assert(has(s,/^Max Lv \d at iLv 1( · next at iLv \d+)?$/));}
+{const s=scene(390,844,{itemLevel:1,grade:'rare',modCount:1});items[0].affixes[0].t=10;s._buildCraftBenchRaw();assert(!T(s,'up_0'));assert(T(s,'cap_0'));assert(has(s,/^Max Lv \d at Item Lv 1( · next at Item Lv \d+)?$/));}
 // Remove = double tap
 {const s=scene(390,844);s._buildCraftBenchRaw();T(s,'row_2').fn();assert.equal(s._forgeSel.line,2,'tap a row selects it');T(s,'rm_2').fn();assert(api().forgeLines(items[0])[2]);assert(has(s,/^Tap 🗑 again · 🟢1$/));T(s,'rm_2').fn();assert.equal(api().forgeLines(items[0])[2],null);assert(T(s,'add_2'));assert.equal(wallet.transmute,39,'v8.0.87 remove costs the craft price');}
 // Bad mod row: 💀 BAD label, no Upgrade, remove hint
