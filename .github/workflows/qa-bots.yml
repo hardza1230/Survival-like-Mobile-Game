@@ -1,6 +1,6 @@
 # v8.1.165 owner: QA bot suite — many bot personas (heroes × builds, card picks, mission chaser, idle, mortal,
 # tablet/landscape/small screens, Low quality ×3 speed, Delve/Pinnacle, menu monkey) run in parallel shards.
-# Bug finding: errors, stuck runs, missions, FPS/memory. Build table = comparison only (GM ×10 damage, fresh save).
+# Bug finding: errors, stuck runs, missions, FPS/memory. Build table = comparison only (×10 damage, fresh save).
 # Run: Actions → "QA Bots" → Run workflow (or every night at 19:40 UTC = 02:40 Thailand).
 name: QA Bots
 on:

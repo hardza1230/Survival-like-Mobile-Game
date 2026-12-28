@@ -1,6 +1,6 @@
 // QA bot suite (v8.1.165, owner 17 Nov): many bot "personas" that play in different ways so bugs show up from several angles.
 // Bug finding first (page errors, console errors, stuck states, missions that never end, FPS/memory). Each run also keeps the
-// in-game Combat Meter summary (mxSummary) so build-vs-build tables can be printed. Bots use a fresh save + GM ×10 damage (no gear/talents),
+// in-game Combat Meter summary (mxSummary) so build-vs-build tables can be printed. Bots use a fresh save + ×10 damage (no gear/talents),
 // so damage numbers are only good for comparing builds with each other — the owner decides balance on the phone.
 // Usage:
 //   node scripts/build-www.mjs
@@ -8,7 +8,7 @@
 // Personas: unique (every hero/path casts its Unique) · replay (lose → Replay → HUD check) · daily (calendar claim checks) · build (every hero × build path) · cards (first/random/relic/modifier picks) · missions (walks onto every objective) · pool (v8.2.14: forces every mission of the deck pool off its home stage and plays it to the end — follows questFocusTargets, presses Frozen Pantry's jar, walks Vault Altar pads)
 //           idle (never moves) · mortal (no god mode, kites and dodges) · screens (tablet / landscape / small phone)
 //           gate (all 10 Rifts from the Event page) · stress (Low quality + ×3 speed) · endgame (Delve rooms + Pinnacle) · menus (taps every menu screen, scripts/qa-menus.cjs)
-const fs=require('fs'),http=require('http'),path=require('path'),{spawnSync}=require('child_process'),{chromium}=require('playwright');
+const cheat=require('./qa-bot-cheat.cjs'),fs=require('fs'),http=require('http'),path=require('path'),{spawnSync}=require('child_process'),{chromium}=require('playwright');
 const A=Object.fromEntries(process.argv.slice(2).map(a=>{const m=a.match(/^--([^=]+)(?:=(.*))?$/);return m?[m[1],m[2]??'1']:[a,'1'];}));
 const MAX=+(A.max||240),PAR=Math.max(1,+(A.par||2)),OUT=A.out||'qa-bots.json',ONLY=A.only?A.only.split(','):null;
 const [SH_I,SH_N]=(A.shard||'1/1').split('/').map(Number);
@@ -114,6 +114,7 @@ async function runDaily(browser,port,job){const ctx=await browser.newContext({vi
   await page.goto(`http://localhost:${port}/index.html`);const res={id:job.id,persona:'daily',result:'done',errors:errs,consoleErrors:[],stuck:[],sec:0};
   const ok=await page.waitForFunction(()=>{const s=window.__g?.scene?.getScene('Game');return s&&s.sys.isActive()&&s.state==='menu';},null,{timeout:120000}).then(()=>true,()=>false);
   if(!ok){res.result='boot-timeout';await ctx.close();return res;}
+  await cheat(page,{god:job.god!==false,dmg:job.dmg!==false});
   res.version=await page.evaluate(()=>typeof GAME_VERSION!=='undefined'?GAME_VERSION:null);
   const r=await page.evaluate(()=>{const out=[];const c=LoginCal.data();c.last=localDayKey(-1);const i0=c.i;
     if(!LoginCal.ready())out.push('Login not ready the day after a claim');const a=LoginCal.claim();if(!a)out.push('Login claim failed');if(LoginCal.ready())out.push('Login ready twice on one day');if(LoginCal.claim())out.push('Login claimed twice on one day');if(LoginCal.data().i!==(i0+1)%LOGIN_DAYS)out.push('Login day index did not advance');
@@ -123,10 +124,11 @@ async function runDaily(browser,port,job){const ctx=await browser.newContext({vi
   for(const m of r)res.stuck.push({bot:m});if(r.length)res.result='calendar-bug';await ctx.close();return res;}
 
 async function runPool(browser,port,job){const ctx=await browser.newContext({viewport:{width:390,height:844}}),page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(String(e.message).slice(0,300)));
-  await page.addInitScript(()=>{try{window.__qaBot=true;localStorage.clear();localStorage.setItem('mochi_gm','1');const sm={};for(let i=0;i<15;i++)sm[i]=1;localStorage.setItem('mochi_save',JSON.stringify({tutorialDone:true,unlockedStage:14,stageMastery:sm,character:'momo',chars:['momo'],gmOpt:{god:true,dmg:true},gmUsed:true,settings:{music:0,sfx:0}}));}catch(e){}});
+  await page.addInitScript(()=>{try{window.__qaBot=true;localStorage.clear();const sm={};for(let i=0;i<15;i++)sm[i]=1;localStorage.setItem('mochi_save',JSON.stringify({tutorialDone:true,unlockedStage:14,stageMastery:sm,character:'momo',chars:['momo'],settings:{music:0,sfx:0}}));}catch(e){}});
   await page.goto(`http://localhost:${port}/index.html`);const res={id:job.id,persona:'pool',result:null,errors:errs,consoleErrors:[],stuck:[],sec:0};const t0=Date.now();
   const ok=await page.waitForFunction(()=>{const s=window.__g?.scene?.getScene('Game');return s&&s.sys.isActive()&&s.state==='menu';},null,{timeout:120000}).then(()=>true,()=>false);
   if(!ok){res.result='boot-timeout';await ctx.close();return res;}
+  await cheat(page,{god:job.god!==false,dmg:job.dmg!==false});
   res.version=await page.evaluate(()=>typeof GAME_VERSION!=='undefined'?GAME_VERSION:null);
   await page.evaluate(i=>{const s=window.__g.scene.getScene('Game');s.usesReplaySurvival=()=>false;s.startRun(i);},job.stage);
   const play=await page.waitForFunction(()=>window.__g.scene.getScene('Game').state==='play',null,{timeout:90000}).then(()=>true,()=>false);
@@ -160,14 +162,15 @@ async function runStage(browser,port,job){
   const page=await ctx.newPage(),errs=[],cerr=[];
   page.on('pageerror',e=>errs.push(String(e.message).slice(0,300)));
   page.on('console',m=>{if(m.type()==='error'){const t=m.text();if(!/Failed to load resource|404|net::ERR/.test(t))cerr.push(t.slice(0,300));}});
-  await page.addInitScript(j=>{try{window.__qaBot=true;localStorage.clear();localStorage.setItem('mochi_gm','1');
-    const s={tutorialDone:true,unlockedStage:14,character:j.hero,chars:['momo','mint','cocoa','taro','yuzu','sesame'],gmOpt:{god:j.god,dmg:j.dmg},gmUsed:true,settings:{music:0,sfx:0,quality:j.quality},settingsAuto74:!!j.quality};
+  await page.addInitScript(j=>{try{window.__qaBot=true;localStorage.clear();
+    const s={tutorialDone:true,unlockedStage:14,character:j.hero,chars:['momo','mint','cocoa','taro','yuzu','sesame'],settings:{music:0,sfx:0,quality:j.quality},settingsAuto74:!!j.quality};
     localStorage.setItem('mochi_save',JSON.stringify(s));}catch(e){}},job);
   const res={id:job.id,persona:job.persona,hero:job.hero,card:job.card,move:job.move,view:job.view.width+'x'+job.view.height,result:null,sec:0,errors:errs,consoleErrors:cerr,stuck:[],missions:[],picks:[],fpsMin:null,fpsAvg:null,heapMaxMB:null,texMaxMB:null,level:0};
   const t0=Date.now();await page.goto(`http://localhost:${port}/index.html`);
   const ready=await page.waitForFunction(()=>{const g=window.__g,s=g&&g.scene&&g.scene.getScene('Game');return s&&s.sys.isActive()&&s.state==='menu';},null,{timeout:120000}).then(()=>true,()=>false);
   res.bootSec=Math.round((Date.now()-t0)/1000);
   if(!ready){res.result='boot-timeout';await ctx.close();return res;}
+  await cheat(page,{god:job.god!==false,dmg:job.dmg!==false});
   res.version=await page.evaluate(()=>typeof GAME_VERSION!=='undefined'?GAME_VERSION:null);
   res.start=await page.evaluate(startRun,job.stage).catch(e=>'start-error '+e.message);
   const fps=[];let heap=0,tex=0,last='',same=0,left=false;const start=Date.now();

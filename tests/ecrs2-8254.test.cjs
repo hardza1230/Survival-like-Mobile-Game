@@ -16,7 +16,7 @@ assert.ok(m('expKill').includes('*(1+.1*Math.min(5,e.mb||0))'),'Expedition crumb
 assert.ok(src.includes("expDailyReady(){ if(typeof EXP_DAILY_ON!=='undefined'&&!EXP_DAILY_ON)return false;"),'no daily chest / red dot');
 assert.ok(src.includes("{id:'m_dig',k:'dig'"),'Expedition still in Daily Quests');
 // E4/E5
-assert.ok(m('buildSettings').includes("...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON&&!(typeof GM!=='undefined'&&GM.on()))?[]:[{k:'stats'"),'Play Stats only for GM');
+assert.ok(m('buildSettings').includes("...((typeof DEV_STATS_ON!=='undefined'&&!DEV_STATS_ON)?[]:[{k:'stats'"),'Play Stats hidden');
 assert.ok(m('rewardsTabs').includes("...((typeof RANKING_ON==='undefined'||RANKING_ON)?[['ranking','👑 Ranks',false]]:[])")&&m('rewardsTabs').includes('nT=(typeof RANKING_ON'),'Ranking tab hidden, 3 tabs fill the row');
 // S1: chests cost Sugar
 { const ctx={Math,GACHA_LEVELS:[{cost:150},{cost:320}],gachaMaxBand:()=>1};vm.createContext(ctx);vm.runInContext(src.match(/function chestSugarCost\(c\)\{[^\n]*\}/)[0]+';this.f=chestSugarCost;',ctx);

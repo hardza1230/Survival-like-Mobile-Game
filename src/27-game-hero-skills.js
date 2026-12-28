@@ -32,7 +32,7 @@
     e.tintColor=null;e.clearTint();this.resetEnemyPresentation(e);return true;
   }
   /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
-  resetEnemyRuntime(e){ if(!e)return; e._dvT=null; e._dvJ=null; e._dvKid=false; e._splitKid=false; e._goldMochi=false; e._nest=null; e._flAt=0; e._floorAt=0; e._honeyT=0; e._syrT=0; this.hhChargeRelease?.(e,true); e._hhBasic=false;
+  resetEnemyRuntime(e){ if(!e)return; e._dmPack=null; e._dmSleep=false; e._dvT=null; e._dvJ=null; e._dvKid=false; e._splitKid=false; e._goldMochi=false; e._nest=null; e._flAt=0; e._floorAt=0; e._honeyT=0; e._syrT=0; this.hhChargeRelease?.(e,true); e._hhBasic=false;
     e._hunter=e._hunterOwner=e._hcTag=e._kitchenOwner=null;e._hcBrute=false;e._soulBoss=false;e._ggPart=null;e._golem=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;
     for(const k of ['_hhMi','_hhAu','_hhIc']){if(e[k]?.active)e[k].destroy();e[k]=null;}e._goTo=null;e._lanePath=null;e._laneI=0;e._hhTo=null;e._decoyT=0;e._huntFlee=false;e._fleeing=false;e._wispRaider=false;e._phaseGateLocked=false;e._phaseInvuln=0;e._bigHold=false;e._hideOk=false;e._xpMul=null;e._horde=false;e._frenzy=false; }   /* v8.3.153 บั๊ก: _xpMul (Herald ¼ · รังผึ้ง ½) ค้างใน sprite ที่ pool นำกลับมาใช้ */
   stopEnemyPresentation(e){
@@ -224,6 +224,7 @@
     if(e.tintColor)e.setTint(e.tintColor); else e.clearTint();
     e._bloat=false; e._feast=false; if(this._biome==='fermented'&&!e.isBoss&&!e.isMini&&Math.random()<0.18){ e._bloat=true; e.tintColor=0xb07cff; e.setTint(0xb07cff); } e._ember=false; if(this._biome==='spicy'&&!e.isBoss&&!e.isMini&&Math.random()<0.15){ e._ember=true; e._emberT=Math.random(); e.tintColor=0xff7a3d; e.setTint(0xff7a3d); }
     e._gold=false; if(this._goldWave&&!e.tintColor&&!e.isElite&&!e.isMini){ e.tintColor=GOLD_TINT; e.setTint?.(GOLD_TINT); e._gold=true; if(this.realTex?.('ev90_gold_shimmer')&&(this._goldShimN=(this._goldShimN||0)+1)%2===0)this.goldShimAdd?.(e); }   /* v8.2.31 ใบ 90 ประกาย (ครึ่งหนึ่งของมอน กันหนัก) */   /* v8.2.28 เวฟทอง */
+    if(this._dream)this.dreamFoeSetup(e,type);
     if(this._delveRun)this.delveTrick?.(e,type);   /* v8.3.237 */
     this.camWorld(e);
     this.vfxSpawnPoof(x,y);this.spawnRise?.(e,x,y,chapterArrival);this.storySpawned?.();this.enemyAudio?.(e,'spawn');this.hardMobAffix?.(e);return e;

@@ -40,7 +40,7 @@ assert(src.includes('if(!this._sugarDeposited){this._sugarDeposited=true;Save.ad
 assert(src.includes('if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}'), 'die() guarded by _sugarDeposited');
 assert(src.includes('if(!this._sugarDeposited&&(this.sugarStage||0)>0){this._sugarDeposited=true;Save.addSugar(this.sugarStage);}'), 'exitStage() guarded by _sugarDeposited');
 
-// 4) Lobby defaults to Endgame after clearing C3-5 (only while ENDGAME_SLOT_ON · v8.3.243 slot is off, Delve lives on the Event page)
+// 4) Lobby defaults to Endgame after clearing C3-5 (only while ENDGAME_SLOT_ON · v8.3.243 off · v8.3.246 on again for the Dream Gate)
 const ctx4 = {
   ENDGAME_SLOT_ON: true,
   STAGES: Array.from({ length: 15 }, (_, i) => ({ id: i })),
@@ -59,7 +59,7 @@ ctx4.ENDGAME_SLOT_ON = true;
 ctx4.Save.endgameUnlocked = () => false;
 g4._lobbyStage = null;
 assert.equal(g4.lobbyStage(), 14, 'Before clearing C3-5, Lobby stays on C3-5');
-assert(src.includes("if(isEndgame){ Sfx.select?.(); this.menuScreen='recipes'; this.buildMenuScreen(); return; }"), 'Lobby ENDGAME button opens Recipe Maps directly');
+assert(src.includes("if(isEndgame){ Sfx.select?.(); this.menuScreen='dream'; this.buildMenuScreen(); return; }"), 'Lobby ENDGAME button opens the Dream Gate (v8.3.246)');
 
 // 5) Boss HP bar liquidTube recreates Graphics when stale/destroyed after scene.restart()
 assert(src.includes('this.hudLiqG=null; this.hudBossLiqG=null;'), 'create() resets hudLiqG and hudBossLiqG');

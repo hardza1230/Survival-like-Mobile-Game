@@ -1,8 +1,8 @@
-// QA autoplay (headless bug finding — NOT balance): boots the built www/, enables GM god+×10 dmg on a throwaway save,
+// QA autoplay (headless bug finding — NOT balance): boots the built www/, enables no-damage + ×10 dmg on a throwaway save,
 // plays each story stage with a simple bot (wander, auto-pick cards, skip dialogs) and records:
 // page errors, console errors, stuck states, stage result/time, FPS, JS heap and texture MB.
 // Usage: node scripts/build-www.mjs && NODE_PATH=/opt/node22/lib/node_modules node scripts/qa-autoplay.cjs [stages=0-14] [maxSec=240] [out=qa-report.json]
-const fs=require('fs'),http=require('http'),path=require('path'),{chromium}=require('playwright');
+const cheat=require('./qa-bot-cheat.cjs'),fs=require('fs'),http=require('http'),path=require('path'),{chromium}=require('playwright');
 const arg=process.argv.slice(2),stages=[];
 // Endgame targets (v8.1.142): "endgame" = one run in each Delve room type + Pinnacle · or a comma list like "d:boss,d:siege,pinnacle"
 if(/^(endgame|d:|pinnacle)/.test(arg[0]||''))stages.push(...(arg[0]==='endgame'?['d:normal','d:elite','d:vault','d:shrine','d:trial','d:siege','d:boss','d:city','pinnacle']:arg[0].split(',')));
@@ -19,12 +19,13 @@ const mime={'.js':'text/javascript','.html':'text/html','.webp':'image/webp','.p
       const page=await browser.newPage({viewport:{width:390,height:844}}),errs=[],cerr=[];
       page.on('pageerror',e=>errs.push(String(e.message).slice(0,300)));
       page.on('console',m=>{if(m.type()==='error'){const t=m.text();if(!/Failed to load resource|404/.test(t))cerr.push(t.slice(0,300));}});
-      await page.addInitScript(({idx})=>{try{window.__qaBot=true;window.__qaShotWanted=true;localStorage.clear();localStorage.setItem('mochi_gm','1');
-        const s={tutorialDone:true,unlockedStage:14,character:'momo',gmOpt:{god:true,dmg:true},gmUsed:true,settings:{music:0,sfx:0}};localStorage.setItem('mochi_save',JSON.stringify(s));}catch(e){}},{idx});
+      await page.addInitScript(({idx})=>{try{window.__qaBot=true;window.__qaShotWanted=true;localStorage.clear();
+        const s={tutorialDone:true,unlockedStage:14,character:'momo',settings:{music:0,sfx:0}};localStorage.setItem('mochi_save',JSON.stringify(s));}catch(e){}},{idx});
       const t0=Date.now();await page.goto(`http://localhost:${port}/index.html`);
       const sceneReady=await page.waitForFunction(()=>{const g=window.__g,s=g&&g.scene&&g.scene.getScene('Game');return s&&s.sys.isActive()&&s.state==='menu';},null,{timeout:120000}).then(()=>true,()=>false);
       const res={stage:idx,boot:sceneReady,bootSec:(Date.now()-t0)/1000,result:null,sec:0,states:{},stuck:[],errors:errs,consoleErrors:cerr,fpsMin:null,fpsAvg:null,heapMaxMB:null,texMaxMB:null,level:0};
       if(!sceneReady){res.result='boot-timeout';report.stages.push(res);await page.close();continue;}
+      await cheat(page,{god:true,dmg:true});
       report.version=await page.evaluate(()=>typeof GAME_VERSION!=='undefined'?GAME_VERSION:null);
       const startInfo=await page.evaluate(i=>{const s=window.__g.scene.getScene('Game');const d=Save.data;d.tutorialDone=true;d.unlockedStage=Math.max(d.unlockedStage||0,14);d.stageMastery=d.stageMastery||{};for(let k=0;k<15;k++)d.stageMastery[k]=d.stageMastery[k]||1;
         if(typeof i==='number'){s.startRun(i);return 'story '+i;}

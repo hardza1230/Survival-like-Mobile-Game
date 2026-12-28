@@ -52,10 +52,10 @@ const ELITE_AFFIXES=[
   {id:'warden',emoji:'🔰',name:'Warden',color:0x6fb6ff},
   {id:'toxic',emoji:'☠️',name:'Toxic',color:0x7dff6a}
 ];   // v8.3.100 ฉากเรื่อง: แตะข้ามได้หลังหน้าค้าง 1.2 วิ (กันกดรัวแล้วข้ามทั้งเรื่อง)
-// v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น (เปิดเฉพาะ GM)
+// v8.3.98 เจ้าของ: ปุ่ม x1–x4 สร้างไว้ทดสอบ → ผู้เล่นไม่เห็น
 // v8.3.202 เจ้าของ: ผู้เล่นได้ปุ่มเร่งเฉพาะด่าน Story ที่เคยผ่านแล้ว · ×1.5 ฟรี · ×2 = ซื้อถาวร (SPEED2_PRICE)
-function speedRunOk(g){ return !!(g&&g._spdOk&&!g._inTutorial&&!g.recipeMode&&!g.riftMode&&!g.bossRush&&!g._gateRun&&!g._mouthRed); }
-function speedSteps(g){ return typeof GM!=='undefined'&&GM.on?.()?[1,2,3,4]:speedRunOk(g)?(Save.data.speed2?[1,1.5,2]:[1,1.5]):[1]; }
+function speedRunOk(g){ return !!(g&&g._spdOk&&!g._inTutorial&&!g.recipeMode&&!g.riftMode&&!g.bossRush&&!g._gateRun&&!g._mouthRed&&!g._dream); }
+function speedSteps(g){ return speedRunOk(g)?(Save.data.speed2?[1,1.5,2]:[1,1.5]):[1]; }
 function speedNext(g){ const L=speedSteps(g); return L.find(v=>v>(g?.gameSpeed||1))||L[0]; }
 function speedBtnOn(g){ return speedSteps(g).length>1; }
 let FPS_CAP_SET=60;
@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.245';
+const GAME_VERSION = '8.3.246';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -263,7 +263,7 @@ const STORY_BOSS_AGGRO=1;
 const DELVE_AGGRO_STEP=.05,DELVE_AGGRO_MAX=1.6;
 /* v8.3.34 เจ้าของ 27 พ.ย. (แผน E+B อนุมัติ): Mochi Garden แทน Expedition · ส่งฮีโร่ 1–3 ตัวเดินเก็บของ 1/4/8 ชม. (ออฟไลน์ก็เดิน) · 3 เขต (ฉาก Patrol ใบ 70)
    ฮีโร่ +15%/ตัว · ทริป 8 ชม.+ +10% · กล่อง Gear 8%/ชม. · โปสการ์ด 15%/ชม. · โมจิผู้ช่วย 15 ตัว (ผ่านด่าน Story ละตัว) ช่อง 2 ต่อเขต · แคมป์ 5 เลเวล */
-const ENDGAME_SLOT_ON=false;   /* v8.3.243 เจ้าของ: ย้าย Delve ไปหน้า Event · ช่อง ENDGAME (Lobby + การ์ดหน้า Chapter) ปิดไว้รอ Endgame ใหม่ docs/NIGHTMARE_DESIGN.md */
+const ENDGAME_SLOT_ON=true;   /* v8.3.243 เจ้าของ: ย้าย Delve ไปหน้า Event · ช่อง ENDGAME (Lobby + การ์ดหน้า Chapter) ปิดไว้รอ Endgame ใหม่ docs/NIGHTMARE_DESIGN.md */
 const GARDEN_ON=true;
 const GARDEN_ZONES=[{id:'pantry',name:'Pantry Path',em:'🍓',ch:0,open:5,sugar:60,cream:.5},{id:'ferment',name:'Ferment Garden',em:'🌺',ch:1,open:10,sugar:100,cream:1},{id:'grove',name:'Seed Grove',em:'🌟',ch:2,open:15,sugar:150,cream:1.5}];
 const GARDEN_TRIP_H=[1,4,8],GARDEN_HERO_BONUS=.15,GARDEN_LONG_BONUS=.1,GARDEN_BOX_P=.08,GARDEN_CARD_P=.15,GARDEN_SLOTS=2;

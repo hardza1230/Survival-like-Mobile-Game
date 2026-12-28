@@ -122,10 +122,10 @@
       const art=this.textures.exists('chapter_endgame_cover')?this._coverImage(x+2,y+2,cw-4,ch-4,'chapter_endgame_cover'):null;if(art)this.menu.add(art);
       const g=this.add.graphics();g.fillStyle(open?0x1a1030:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xc58bff:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xc58bff,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}
-      const icon=this.add.text(x+30,y+ch/2,open?'📜':'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,'Endgame',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#f3e4ff':'#98909f'}).setOrigin(0,0);
-      const desc=this.add.text(x+57,y+40,'Heirlooms and big bosses',{fontFamily:'sans-serif',fontSize:'9px',color:open?'#d4c2e6':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
+      const icon=this.add.text(x+30,y+ch/2,open?'🌙':'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,'Endgame',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#f3e4ff':'#98909f'}).setOrigin(0,0);
+      const desc=this.add.text(x+57,y+40,'Dream Gate · step into the Hunger’s nightmares',{fontFamily:'sans-serif',fontSize:'9px',color:open?'#d4c2e6':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
       const state=this.add.text(x+cw-13,y+ch/2,open?'Enter  ▶':'Finish Chapter 3',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#e2b8ff':'#756d7e'}).setOrigin(1,0.5);
-      this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.menuScreen='recipes';this.buildMenuScreen();}:()=>this.showBanner('🔒 Endgame','Finish the story (Chapter 3) to unlock the Endgame',1200));
+      this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.menuScreen='dream';this.buildMenuScreen();}:()=>this.showBanner('🔒 Endgame','Finish the story (Chapter 3) to unlock the Endgame',1200));
     }
     this.menu.setVisible(true);
   }
@@ -1416,34 +1416,6 @@
   threadHowTo(){ Sfx.select?.(); this.showBanner?.('🧶 Earn Thread','Clear stages, win once a day, finish Daily Quests and salvage gear',2200); }
   threadBuy(id){ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } if(!Iap.available()){ Sfx.menuCue?.('ui_shop_soon',.35)||Sfx.error?.(); this.showBanner?.('🍭 Coming soon','Lollipop purchases open with the Play Store release',1600); return; }
     const first=Iap.firstBonus(id),fit=id===FIRST_PACK.id?Iap.firstItem():null; Iap.buy(id,(ok,n)=>{ if(ok){Sfx.menuCue?.(first&&id!==MOCHI_PASS.id&&id!==AD_SKIP.id?'ui_thread_first_bonus':'ui_thread_buy',.5)||Sfx.clear?.();this.showBanner?.('🍭 Thank you!',id===AD_SKIP.id?'Ad rewards are now instant':(fit?fit.name+' · ':'')+'+'+n+' Lollipops',1600);} if(this.state==='menu'&&this.menuScreen==='bazaar')this.buildBazaar(); }); }
-  gmApply(){ if(typeof GM==='undefined'||!GM.on()||!this.player)return; if(GM.opt('dmg')){ this.player.dmgMul=(this.player.dmgMul||1)*10; this.floatText?.(this.player.x,this.player.y-70,'GM ×10 damage',0xffd166); } if(GM.opt('god'))this.floatText?.(this.player.x,this.player.y-90,'GM god mode',0x8fe8ff); }
-  buildGm(){ if(typeof GM==='undefined'||!GM.on()){ this.menuScreen='settings'; this.buildMenuScreen(); return; } this.menu.removeAll(true);this.tapZones=[];this._screenBg('GM Tools','screen_settings','settings');
-    const w=this.W,h=this.H,d=Save.data,done=(t,sub)=>{ GM.mark(); Save.save(); Sfx.clear?.(); this.showBanner?.('🛠 '+t,sub||'',1100); this.buildGm(); };
-    const A=[
-      ['🍬','+10,000 Sugar',()=>{Save.addSugar(10000);done('Sugar added');}],
-      ['🧶','+1,000 Thread',()=>{Save.addThreads(1000);done('Thread added');}],
-      ['🍭','+1,000 Lollipops',()=>{Save.addLollipops(1000);done('Lollipops added');}],   /* v8.2.55 ทดสอบสกุลเงินจริง */
-      ['🧪','+50 every material',()=>{for(const c of (typeof CURRENCY!=='undefined'?CURRENCY:[]))Save.addCurrency(c.key,50);done('Materials added');}],
-      ['🗺️','Unlock all stages',()=>{d.unlockedStage=Math.max(d.unlockedStage||0,STAGES.length-1);d.stageMastery=d.stageMastery||{};for(let i=0;i<STAGES.length;i++)d.stageMastery[i]=d.stageMastery[i]||1;d.tutorialDone=true;Save.unlockCoreCharacters?.(false);done('All stages open');}],
-      ['🦸','Unlock all heroes',()=>{d.chars=Array.isArray(d.chars)?d.chars:['momo'];for(const c of ['momo',...Object.keys(CORE_UNLOCK_STAGE)])if(!d.chars.includes(c))d.chars.push(c);done('All heroes unlocked');}],
-      ['⭐','All heroes +10 levels',()=>{for(const c of (d.chars||[])){const cp=Save.cp(c);if(cp){cp.lvl=(cp.lvl||1)+10;cp.tp=(cp.tp||0)+10;}}done('Hero levels +10');}],
-      ['🏅','Rank +5',()=>{d.rank=(d.rank||0)+5;done('Rank +5');}],
-      ['📅','Reset Daily Login (claim again)',()=>{const c=LoginCal.data();c.last='';done('Daily Login ready');}],
-      ['📋','Reset Daily Quests',()=>{d.dailyQ=null;done('Daily Quests reset');}],
-      ['🎟️','Start Mochi Pass (test)',()=>{Iap.grant(MOCHI_PASS.id);done('Mochi Pass active');}],
-      ['⏩','Ad Skip (test): '+(adSkipOn()?'ON':'off'),()=>{d.adSkip=adSkipOn()?0:1;done('Ad Skip '+(d.adSkip?'on':'off'));}],
-      ['👗','Unlock all cosmetics',()=>{const cd=Cos.data();for(const c of COSMETICS)cd.own[c.id]=1;done('All cosmetics owned');}],
-      ['🛡️','God mode in stages: '+(GM.opt('god')?'ON':'off'),()=>{GM.toggle('god');this.buildGm();}],
-      ['💥','×10 damage in stages: '+(GM.opt('dmg')?'ON':'off'),()=>{GM.toggle('dmg');this.buildGm();}],
-      ['🍡','Sticky Mochi in every stage: '+(GM.opt('sticky')?'ON':'off'),()=>{GM.toggle('sticky');this.buildGm();}],
-      ['💾','Back up this save',()=>{GM.backup();done('Save backed up');}],
-      ['↩️','Restore backup'+(GM.hasBackup()?'':' (none)'),()=>{if(GM.restore())location.reload();else Sfx.error?.();}],
-      [GM.testing()?'🔙':'🧪',GM.testing()?'Leave test profile (back to real save)':'Test profile (fresh save, real save kept)',()=>{if(GM.testing()?GM.endTest():GM.startTest())location.reload();}],
-      ['🚪','Turn GM Tools off',()=>{GM.off();this.menuScreen='settings';this.buildMenuScreen();}]];
-    const top=this._hdrShift?.()+84||84,cols=2,gap=6,bw=(w-28-gap)/cols,rows=Math.ceil(A.length/cols),bh=Math.max(30,Math.min(48,(h-top-30)/rows-gap));
-    A.forEach(([e,lab,fn],i)=>{ const x=14+(i%cols)*(bw+gap),y=top+Math.floor(i/cols)*(bh+gap),g=this.add.graphics(); g.fillStyle(0x261e30,.95).fillRoundedRect(x,y,bw,bh,10).lineStyle(1.5,0x6d536d,1).strokeRoundedRect(x,y,bw,bh,10); this.menu.add(g);
-      const t=this.add.text(x+10,y+bh/2,e+' '+lab,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#fff1e7',wordWrap:{width:bw-16}}).setOrigin(0,.5); this.menu.add(t); this._zone(x,y,bw,bh,fn); });
-    this.menu.add(this.add.text(w/2,h-14,'GM saves are marked and never sent to Rankings'+(GM.testing()?' · TEST PROFILE (cloud sync off)':''),{fontFamily:'sans-serif',fontSize:'9px',color:'#a89cb6'}).setOrigin(.5)); }
   buildRanking(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Rankings','screen_bazaar','hub'); this.rewardsTabs?.('ranking');
     const w=this.W,h=this.H,hs=this._hdrShift(),cat=this._boardCat=BOARD_CATS.some(c=>c.id===this._boardCat)?this._boardCat:'sugar',C=BOARD_CATS.find(c=>c.id===cat); let y=124+hs;
     const tw=(w-28)/4; BOARD_CATS.forEach((c,i)=>this.paintedNavButton(this.menu,14+tw*((i%4)+.5),y+14+Math.floor(i/4)*34,tw-6,28,c.name,c.id===cat,()=>{this._boardCat=c.id;this.buildRanking();},'board_'+c.id)); y+=76;
@@ -1838,7 +1810,7 @@
     if(sp&&sp!==this.character){ const scp=Save.cp(sp),sh=typeof SUPPORT_EXP_SHARE!=='undefined'?SUPPORT_EXP_SHARE:.25,sg=Math.max(1,Math.round(n*sh)); scp.exp=(scp.exp||0)+sg; let sups=0; while(scp.exp>=charExpNeed(scp.lvl)){ scp.exp-=charExpNeed(scp.lvl); scp.lvl++; scp.tp=(scp.tp||0)+1; sups++; } const spg=this._supExpGain&&this._supExpGain.id===sp?this._supExpGain:null; this._supExpGain={id:sp,gain:(spg?spg.gain:0)+sg,lvl:scp.lvl,ups:(spg?spg.ups:0)+sups}; }
     Save.save(); this._lastExpGain=Math.round(n);const pg=this._charExpGain&&this._charExpGain.character===this.character?this._charExpGain:null;this._charExpGain={character:this.character,before:pg?pg.before:before,after:{lvl:cp.lvl,exp:cp.exp},gain:(pg?pg.gain:0)+this._lastExpGain}; this._lastLvlUps=ups; return ups;
   }
-  showMenu(){ this.clearJewels?.();if(this._gateRun)this.gateTele?.(false); this._mouthRed=null;this.cancelMissionEntry();try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.supportClear?.(); this.physSpeedClear?.(); this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
+  showMenu(){ this.clearJewels?.();if(this._gateRun)this.gateTele?.(false); this._mouthRed=null;this._dream=null;this.cancelMissionEntry();try{ Tele.flush(); }catch(e){} if(typeof Save!=='undefined')Save._threadMul=1; if(window.__pendingRun==null)this.stageDiff=1; this.eliteAffixClear?.(); this.lvlUp?.setVisible(false); this.cancelSnipe();this.clearArtVfx(); this.state='menu'; this.supportClear?.(); this.physSpeedClear?.(); this.clearYuzuCrew(); this.clearCharSignature(); Sfx.bgmIntense(false); Sfx.playMainBgm(); this.time?.delayedCall?.(1500,()=>{ if(this.state==='menu')this.evictOtherBgm?.([]); });   /* v8.3.126 audit 1.1: drop stage/boss tracks after the fade back to the hub */ const _title=!window.__titleShown&&!window.__pendingMenu&&window.__pendingRun==null; window.__titleShown=true;   // v7.9.64 หน้าเปิดเกมครั้งแรกที่เข้าเมนูหลังเปิดแอป
     this.menuScreen=_title?'title':(window.__pendingMenu||'hub'); window.__pendingMenu=null; if(this.pauseUI)this.pauseUI.setVisible(false); this.buildMenuScreen(); this.hudVisible(false);
     const rp=window.__pendingRun; window.__pendingRun=null; if(rp!=null){ this.time.delayedCall(60,()=>{ if(this.state==='menu')this.startRun(rp); }); return; }   // v7.9.45 Replay ตอนแพ้ = รีสตาร์ทฉากแล้วเริ่มด่านเดิมใหม่ (เดิมเรียก startRun ตรง ๆ ศัตรู/บอสเดิมค้างในสนาม)
     if(this._isStoreApp)this.time?.delayedCall?.(800,()=>this.storeUpdateTick?.());   /* v8.3.14 กลับ Hub = เช็กอัปเดตแอป Store อีกครั้ง */
@@ -2002,6 +1974,7 @@
   }
   // กด Quit = สรุปด่านทันที (เปิดกล่อง + โชว์ currency) แล้วรีเซ็ตด่านให้สะอาด (แก้บั๊กด่านไม่ reset ตอนออกกลางคัน)
   quitStage(){
+    if(this._dream&&!this._dream.finished){this.physics.resume();this.time.paused=false;this.resumeWorldTweens?.();if(this.pauseTxt)this.pauseTxt.setText('⏸');this.dreamFinish(false,'quit');return;}
     if(this._mouthRed&&!this._mouthRed.finished){this.hmRedFinish(false,'quit');return;}
     this.missionEndRun?.();
     const bagCost=!!this.delveQuitCost?.();   /* v8.3.242 ก่อน mode ถูกเปลี่ยนเป็น clear */ this._bagLost=0; this._bagSafe=false;

@@ -43,7 +43,7 @@ const norm=()=>[{kind:'Basic Attack'},{kind:'Basic Attack'},{kind:'Basic Attack'
   k.oathTake({id:'glass',dmg:.4,hp:-.25});assert(Math.abs(k.player.dmgMul-1.4)<1e-9);assert.equal(k.player.maxhp,75);assert.equal(k._oath,'glass');
 }
 { const K2=vm.runInNewContext(CF+'\nclass K{'+['oathOk'].map(method).join('\n')+'};K',{Math,Save:{data:{unlockedStage:9}}});assert.equal(new K2().oathOk(),false,'locked before Chapter 2 is cleared'); }
-has("pactHealMul(){ return (this._oath==='restless'?0:1)*",'restless: no healing');
+has("pactHealMul(){ return (this._dream&&this.recipeHas('pantry')?.5:1)*(this._oath==='restless'?0:1)*",'restless: no healing');
 has("if(this._oath==='greedy')e.spd=(e.spd||50)*1.15;",'greedy: faster foes');
 has("this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false;",'reset per run');
 has("(r=>this.greedSlot?.(r)||r)(this.rollUpgrades(",'greed slot in level-up');

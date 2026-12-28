@@ -1,5 +1,5 @@
   // ฉากปรากฏตัวบอส: WARNING → แพนfind → ปรากฏตัว/คำราม → แพนกลับ
-  storyVoice(){ return !this.recipeMode&&!this.bossRush&&!this.riftMode&&!this._inTutorial&&!this._pinnacleRun&&!!STAGES[this.stageIndex]; }
+  storyVoice(){ return !this._dream&&!this.recipeMode&&!this.bossRush&&!this.riftMode&&!this._inTutorial&&!this._pinnacleRun&&!!STAGES[this.stageIndex]; }
   /* v8.3.243 เจ้าของ: บอส/มินิบอสใน Delve พูดด้วยบทและเสียงเดียวกับ Story (Hunger Rift · Pinnacle · Boss Rush ยังเงียบ เพราะไม่ใช่บอสประจำด่าน) */
   bossTalks(){ return !!this.storyVoice()||(!!this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this.bossRush&&!this._pinnacleRun&&!!STAGES[this.stageIndex]); }
   /* v7.8.102 กรอบคำพูดติดจอ (UI) — เดิมลอยเหนือบอสในโลก พอกล้องแพนกลับบอสหลุดจอเลยไม่เห็น */
@@ -361,6 +361,7 @@
     // 🧪 ล้มบอส = การันตี currency ก้อนใหญ่ (ยิ่งด่าน/ยากสูง ยิ่งเยอะ+ดี — กฎเหล็ก)
     this.grantCurrencyReward(4+(this.stageIndex||0)+((this.stageDiff||1)-1)*2,this.currencyTierFor(),'🏆 Boss Down! Currency gained');
     if(this.bossRush){ this.screenFlash(0xffd166,0.42,420);this.burst(x,y,0xffd166);Sfx.chest(); this.mode='breather'; this.bossRushBossDown(); return; }
+    if(this._dream){this.dreamWin();return;}
     if(this.recipeMode)this.finishRecipeBoss();
     if(this.riftMode&&!this.recipeMode){ const t=this._riftTier||1,keys=1+(t>=5?1:0)+(t>=10?1:0); Save.data.riftKeys=(Save.data.riftKeys||0)+keys; Save.data.riftBest=Math.max(Save.data.riftBest||1,t+1); Save.save(); this.showBanner('🌀 Rift Tier '+t+' cleared!','+'+keys+' 🗝️ Rift Key · Tier '+(t+1)+' unlocked',2600); }
     const next=this.stageIndex+1,progressUnlock=next<STAGES.length&&(Save.data.unlockedStage||0)<next&&(!this.storyVoice?.()||!!Save.data.storyGateKeys?.[next]),canUnlock=(progressUnlock||this._storyKeyJustCollected===next)&&isStageReady(next);
@@ -726,7 +727,7 @@
     if(this.showBanner)this.showBanner('🍬 Sugar x2!','Get an extra +'+bonus+' from an ad',1700);
     if(this.state==='summary')this.showStageSummary(this._summaryLast);if(bonus>0)Sfx.result('double'); }
   /* v8.3.182 ด่านต่อไปที่กดเล่นได้ทันที · null = ใช้ปุ่ม Lobby เดิม (แพ้/ออก · Delve/Event · ด่านสุดท้าย · Lobby ยังมีบทสอนรออยู่) */
-  summaryNextStage(){ const d=typeof Save!=='undefined'&&Save.data,i=this.stageIndex|0,n=i+1; if(!d||!d.tutorialDone||this._quitSummary||this._inTutorial||this.recipeMode||this.riftMode||this.bossRush||this._gateRun||this._mouthRed)return null;
+  summaryNextStage(){ const d=typeof Save!=='undefined'&&Save.data,i=this.stageIndex|0,n=i+1; if(!d||!d.tutorialDone||this._quitSummary||this._inTutorial||this._dream||this.recipeMode||this.riftMode||this.bossRush||this._gateRun||this._mouthRed)return null;
     if(n>=STAGES.length||!isStageReady(n)||(d.unlockedStage||0)<n)return null;
     if(i<3&&d.gearTut!==-1)return null; if(this.supportJourneyGoal?.()==='setup')return null; return n; }
   continueFromSummary(focus,next=null){
@@ -993,14 +994,14 @@
   rollRunTrait(){ if(this._inTutorial||this.recipeMode||this.bossRush||this._pinnacleRun||this.riftMode||(this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5))return;   /* v8.2.54 ECRS2 S4: Run trait เริ่ม Chapter 2 (เดิมด่าน 3) */ const T=Phaser.Utils.Array.GetRandom(RUN_TRAITS); this._runTrait=T;Sfx.orderCue?.('run_trait',.35,1); this.traitTxt?.setText(T.emoji+' '+T.name).setVisible(true);
     if(T.player&&this.player)T.player(this.player); this.time.delayedCall(4600,()=>{ if(this._runTrait===T&&(this.state==='play'||this.state==='levelup'))this.showBanner(T.emoji+' Run trait: '+T.name,T.desc,2600); }); }   /* v7.8.102 เลื่อน 2.3→4.6s ให้พ้นแบนเนอร์เริ่มด่าน/Replay */
   launchStageLoadout(extraSkillKey=null){const sw=this.signatureWeaponInfo(),basic=this.basicAttackInfo(),extra=extraSkillKey&&SKILLDEFS[extraSkillKey];
-    const begin=()=>{this.physics.resume();this.state='play';this._runTrait=null;this.traitTxt?.setVisible(false);this.startStage(this.stageIndex);if(this._mouthRed)return;this.rollRunTrait?.();if(!this._v83Run)this.showBanner(sw.emoji+' '+(basic?basic.name:sw.name)+(extra?' + '+extra.emoji+' '+extra.name:''),basic?'Signature Basic Attack · '+this.uniqueInfo().emoji+' Unique ready':'Signature + secondary weapon ready · '+this.uniqueInfo().emoji+' Unique ready',1900);};
-    const launch=()=>{if(this._mouthRedRequest){begin();return;}if(this.mcStory?.()){ if(this.stageIndex===5&&!Save.data.storyCh2Seen&&this.mcGate('s12',ok=>{ if(!ok){launch();return;} Save.data.storyCh2Seen=true;Save.save();begin(); }))return; if(this.stageIndex===10&&this.mcGate('s14',()=>begin()))return; }   // v8.0.2 Motion Comic เปิดบท 2/3
+    const begin=()=>{this.physics.resume();this.state='play';this._runTrait=null;this.traitTxt?.setVisible(false);this.startStage(this.stageIndex);if(this._mouthRed||this._dream)return;this.rollRunTrait?.();if(!this._v83Run)this.showBanner(sw.emoji+' '+(basic?basic.name:sw.name)+(extra?' + '+extra.emoji+' '+extra.name:''),basic?'Signature Basic Attack · '+this.uniqueInfo().emoji+' Unique ready':'Signature + secondary weapon ready · '+this.uniqueInfo().emoji+' Unique ready',1900);};
+    const launch=()=>{if(this._mouthRedRequest||this._dreamRequested){begin();return;}if(this.mcStory?.()){ if(this.stageIndex===5&&!Save.data.storyCh2Seen&&this.mcGate('s12',ok=>{ if(!ok){launch();return;} Save.data.storyCh2Seen=true;Save.save();begin(); }))return; if(this.stageIndex===10&&this.mcGate('s14',()=>begin()))return; }   // v8.0.2 Motion Comic เปิดบท 2/3
       if(this.stageIndex===0&&!Save.data.storyIntroSeen){Save.data.storyIntroSeen=true;Save.save();begin();}   /* v8.3.59 ฉากเก่า Strawberry ตกครัวเลิกใช้ (บทเปิด s00 แทน) */
       else if(this.stageIndex===5&&!Save.data.storyCh2Seen){Save.data.storyCh2Seen=true;Save.save();this.playStoryPanel('chapter2_cover','CHAPTER 2 · PROLOGUE','The Root Goes Deeper','The wounded root fled into the garden — now it grows the Hunger a new body from stolen memories',begin);}else begin();};
     // ผู้เล่นใหม่: เข้าเล่นจริงเลย แล้วครูBerryสอนแบบ "Talk + try it + pass to continue"
     // ผู้เล่นใหม่ → เข้า Training Ground (พื้นที่เปล่า) ให้ครูBerryสอนก่อน · ไม่แตะ story intro (เก็บไว้เล่นตอนลงด่าน 1 จริง)
     if(this._forceCoachTutorial||!Save.data.tutorialDone){ this._rubyEntry?.destroy();this._forceCoachTutorial=false; this._inTutorial=true; begin(); this.startCoach(); return; }
-    if(this._rubyEntry&&!this._mouthRedRequest){this.rubyEnterStage(launch);return;}launch();
+    if(this._rubyEntry&&!this._mouthRedRequest&&!this._dreamRequested){this.rubyEnterStage(launch);return;}launch();
   }
   /* ---- 🍓 ครูBerryสอนเล่นแบบ interactive (พูด → ลองทำ → ผ่าน → ถัดไป) ---- */
   coachSteps(){ return [   // v7.9.66 เจ้าของ: สอนช้า ๆ เข้าใจง่าย → ทุกขั้นมีหน้าอธิบาย (เกมหยุด, แตะเพื่อไปต่อ) ก่อนให้ลองทำ · ทำได้แล้วชม 1.5 วิค่อยไปขั้นถัดไป

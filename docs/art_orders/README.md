@@ -82,6 +82,7 @@
 | 121 | `121_PLAIN_OUTFIT_STRAWBERRY.md` | ชุดเรียบ Strawberry (ตัวทดลองก่อนทำครบ 6 ฮีโร่) card/roster/ไอคอน 3 + ชีตในด่าน 9 + หมวก/แว่นทดลองจุดยึด 2 · prompt: `121_PROMPT.txt` | 14 | สูง | 🟢 ผูกแล้ว v8.3.204 · เปิดทุกคน v8.3.205 (หมวก/แว่น GM) |
 | 122 | `122_PLAIN_OUTFIT_FIVE_HEROES.md` | ชุดเรียบ Everyday ของ Mint/Cocoa/Taro/Yuzu/Sesame: card/roster/ไอคอน 15 + ชีตในด่าน 49 · prompt: `122_PROMPT.txt` | 64 | สูง | 🟢 ผูกแล้ว v8.3.206 |
 | 123 | `123_SUPPORT_PLAIN.md` | ตัวช่วยในชุดเรียบ 6 ฮีโร่: cut-in 6 + ท่าร่าย 6 + ไอคอนหน้า 6 · prompt: `123_PROMPT.txt` | 18 | กลาง | 🟢 ผูกแล้ว v8.3.206 |
+| 131 | `131_DREAM_GATE_NEW_DREAMS.md` | ฝันใหม่ 3 แห่งของ Dream Gate: The Endless Banquet / The Lullaby Garden / The Hollow Crown (พื้น ของตกแต่ง บอส 18 เฟรม ท่าโจมตี) + กรอบประตู | 21 | สูง | 🟡 รออาร์ต (หน้าเปิดฝันมีแล้ว v8.3.246) |
 | 130 | `130_PLAYSTYLE_ICONS_2.md` | ไอคอนการ์ด Playstyle ชุด 2 (18) + ของในสนาม (6) · ภาพนิ่ง | 24 | กลาง | 🟡 รออาร์ต (ใช้อีโมจิชั่วคราว v8.3.244) |
 | 128 | `128_OUTFIT_STANDING.md` | ภาพยืนของ Outfit 12 ชุด (Battle 6 + ชุดพิเศษ 6) ท่าเดียวกับ Everyday สำหรับ Lobby/Wardrobe · prompt: `128_PROMPT.txt` | 12 | สูง | ✅ ผูกแล้ว v8.3.245 (12/12) · รอ QA มือถือ |
 | 129 | `129_LATE_STAGE_MONSTERS.md` | มอนด่านหลังแบบเท่/น่ากลัว: Chapter 3 แยกชุดทุกด่าน 30 + แทนตัวน่ารักใน C2-3/C2-4 11 · prompt: `129_PROMPT.txt` | 41 | สูง | 🟠 ได้ 26/41 · ผูก C3-1–C3-4 (24) v8.3.245 · ขาด C3-5 อีก 4 (fast, shooter, bomber, tank) + กลุ่ม B 11 |

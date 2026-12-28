@@ -363,6 +363,7 @@ class Game extends Phaser.Scene {
   stageRequiredKeys(idx){
     const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),keys=new Set([...this.stageArtKeys(idx),...this.runArtKeys()]);
     if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent','mouth_red_boss_anim'])if(ASSET_IMAGES[k]||ASSET_FX[k])keys.add(k);
+    if(this._dreamRequested)for(const k of ['ch124_frag_nectar','objective_nectar_flower','floor_c23'])if(ASSET_IMAGES[k])keys.add(k);
     if(idx===1&&ASSET_IMAGES.mouth_red_fragment)keys.add('mouth_red_fragment');
     const common=(k,u)=>!bootKeep(k)&&!MENU_ONLY_RE.test(u||'')&&artClass(k,u)===null&&stageCritical(k,u,ch,eg)&&(!Save.data.tutorialDone||!/training_floor/.test(u||''));
     for(const k in ASSET_IMAGES)if(!k.startsWith('screen_')&&!deferredImage(k)&&common(k,ASSET_IMAGES[k]))keys.add(k);
@@ -375,7 +376,7 @@ class Game extends Phaser.Scene {
   }
   battleArtReady(idx){return this.stageRequiredKeys(idx).every(k=>this.realTex(k));}
   cancelMissionEntry(){
-    this._mouthRedRequest=null;
+    this._mouthRedRequest=null;this._dreamRequested=null;
     this._gateRequested=null;
     if(this._recipeRequested?.uid==='gate'){
       this._recipeRequested=null;
@@ -1677,6 +1678,7 @@ class Game extends Phaser.Scene {
     if(this.state==='startskill')this.openStartingSkillChoice();
     if(this.state==='dead') this.buildOver();
     if(viewChanged&&this.state==='levelup'&&this._inTutorial)this.relayoutTutorialCards?.();
+    if(this.state==='rushDone'&&this._dream?.result)this.dreamDrawResult();
     if(this.state==='rushDone'&&this._mouthRed?.resultReady)this.hmRedDrawResult(this._mouthRed);
   }
 

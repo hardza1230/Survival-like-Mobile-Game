@@ -55,6 +55,7 @@
 | เวอร์ชัน | ตัว | อะไร |
 |---|---|---|
 | v8.3.15 | E | ตัด Ancient Perks ออกจาก Rank Rewards (`Save.ancientHas()` คืน `false`) |
+| v8.3.246 | E | ตัดโหมด GM ออกจากเกมและ Settings (เจ้าของ 28 ธ.ค.) · เซฟที่ค้างใน GM test save กู้คืนด้วย `gmRetire` · บอทใช้ `scripts/qa-bot-cheat.cjs` |
 | v8.3.20 | E | ลบ Shovels ออกจากทุกแหล่งดรอป/รางวัลในเกมทั้งหมด |
 | v8.3.31 | E | ปิด Boss Rage (`BOSS_RAGE_ON=false`) และปิดเสียง Stage/Boss Ambience (`STAGE_AMBIENT_ON=false`) |
 | v8.3.33 | S/C | ปิดหน้า Affix Forge (`GEAR_SIMPLE=true`) → รวมเข้าหน้า Gear แบบ Archero 2 (มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod + คืนทรัพยากร 100% · แปลง Star Sugar / Recipe Ink เป็น Twist Cream) |

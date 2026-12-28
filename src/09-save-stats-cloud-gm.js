@@ -79,7 +79,7 @@ const Save = {
     for(const [id,stage] of Object.entries(CORE_UNLOCK_STAGE)){if(((this.data.stageMastery&&this.data.stageMastery[stage])||(this.data.unlockedStage||0)>stage)&&!this.data.chars.includes(id))   /* v8.2.15 เจ้าของ: ถึง C2-1 แล้วยังไม่ได้ Yuzu — เซฟเก่า/เซฟคลาวด์มี unlockedStage แต่ไม่มี stageMastery ของด่านนั้น → ผ่านด่านไปแล้ว (unlockedStage > ด่าน) ก็ปลดฮีโร่ (เดิมมีแค่ Sesame) */{this.data.chars.push(id);changed=true;if(notify)(this.data.charUnlockNew||(this.data.charUnlockNew={}))[id]=true;}}
     return changed;},
   // ---- Cloud sync (Supabase) ----
-  async syncCloud(){ if(typeof Cloud==='undefined'||(typeof GM!=='undefined'&&GM.testing()))return; const ok=await Cloud.init(); if(!ok)return;
+  async syncCloud(){ if(typeof Cloud==='undefined')return; const ok=await Cloud.init(); if(!ok)return;
     const remote=await Cloud.pull();
     try{ if(Array.isArray(Cloud._remoteStats))Stats.merge(Cloud._remoteStats); Cloud.queueStats(); }catch(e){}   // v7.8.103 Play Stats ขึ้นคลาวด์ (รวมสองฝั่ง)
     if(remote&&typeof remote==='object'){
@@ -406,7 +406,7 @@ const Stats={
   _cur:null,
   load(){ try{ const a=JSON.parse(localStorage.getItem('mochi_stats')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } },
   saveAll(a){ try{ localStorage.setItem('mochi_stats',JSON.stringify(a.slice(-STATS_MAX))); }catch(e){} },
-  modeOf(g){ return g._pinnacleRun?'pinnacle':g.bossRush?'bossrush':g.recipeMode?'delve':g.riftMode?'rift':'story'; },
+  modeOf(g){ return g._dream||g._dreamRequested?'dream':g._pinnacleRun?'pinnacle':g.bossRush?'bossrush':g.recipeMode?'delve':g.riftMode?'rift':'story'; },
   start(g){ try{ g.mxReset?.(); if(g._inTutorial){ this._cur=null; return; } this._cur={ t:Date.now(), mode:this.modeOf(g), stage:g.stageIndex|0, diff:g.stageDiff||1, depth:g._amapNode?g._amapNode.d:null, hero:g.character, cards:[] }; try{ this._cur.kit=this.kit(g.character,g.basicAttack); }catch(e){} }catch(e){ this._cur=null; } },
   // v7.6.6 เจ้าของ: copy ได้ละเอียดขึ้น — เลเวลตัวละคร/Unique/พลัง/สแตต/Weave/Talent/ของสวมใส่ ตอนเริ่มรัน
   kit(hero,basic){ const k={}; try{ const cp=Save.cp(hero)||{}; k.clv=cp.lvl||1; k.tp=cp.tp||0; k.tal=Object.entries(cp.tal||{}).filter(e=>e[1]>0).map(e=>e[0].replace(/^pt_/,'')+':'+e[1]).join(' '); }catch(e){}
@@ -482,7 +482,7 @@ const BETA_BUILD=true;
 /* v8.3.95 เจ้าของ: เอาระบบส่งบั๊กออกจากผู้เล่น (ปุ่ม 🐞 + ส่ง error/ภาพหน้าจออัตโนมัติ) · เหลือเฉพาะ GM (เว็บ dev) และบอท QA ทุกคืน · สถิติจบด่าน/เหตุการณ์ (Tele) ยังเก็บถึงจบ Closed test */
 const QA_PLAYER_ON=false;
 const QA={ Q:'mochi_qa_q', errs:[], sentKeys:{}, autoN:0, AUTO_MAX:5,
-  on(){ return QA_PLAYER_ON||(typeof GM!=='undefined'&&GM.on()); },
+  on(){ return QA_PLAYER_ON||(typeof window!=='undefined'&&!!window.__qaBot); },
   init(){ if(this._init)return; this._init=true; const push=(m,src)=>{ try{ m=String(m||'').slice(0,400); if(!m)return; this.errs.push({t:Math.round(performance.now()/1000),m,src}); if(this.errs.length>20)this.errs.shift(); this.auto(m); }catch(e){} };
     try{ window.addEventListener('error',e=>push((e.message||'error')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno+':'+e.colno:'')+(e.error&&e.error.stack?' | '+String(e.error.stack).split('\n').slice(1,4).join(' ').slice(0,300):''),'error'));
       window.addEventListener('unhandledrejection',e=>push('promise: '+((e.reason&&(e.reason.stack||e.reason.message))||(e.reason&&typeof e.reason==='object'?(()=>{ try{ return JSON.stringify(e.reason).slice(0,300); }catch(_){ return String(e.reason); } })():e.reason)),'promise'));
@@ -494,7 +494,7 @@ const QA={ Q:'mochi_qa_q', errs:[], sentKeys:{}, autoN:0, AUTO_MAX:5,
       data:{ level:s&&s.level, elapsed:s&&Math.round(s.elapsed||0), hp:P?Math.round(P.hp):null, maxhp:P?Math.round(P.maxhp):null, mission:s&&s.waveObjective&&s.waveObjective.type||null, boss:!!(s&&s.boss&&s.boss.active),
         cards:b&&b.lv?Object.keys(b.lv).filter(k=>b.lv[k]>0).map(k=>k+':'+b.lv[k]).slice(0,40):null, mutation:b&&b.mutation||null, evolved:!!(b&&b.evolved), relics:s&&s._rel?Object.keys(s._rel).slice(0,20):null,
         fps:(window.__g&&Math.round(window.__g.loop.actualFps))||null, texMB:tex, heapMB:(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null),
-        device:{ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1,mem:navigator.deviceMemory||null}, errors:this.errs.slice(-20), gm:typeof GM!=='undefined'&&GM.on() } }; },
+        device:{ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1,mem:navigator.deviceMemory||null}, errors:this.errs.slice(-20), bot:typeof window!=='undefined'&&!!window.__qaBot } }; },
   shot(cb){ const g=window.__g; let done=false; const fin=v=>{ if(!done){ done=true; cb(v); } }; setTimeout(()=>fin(null),4000);
     try{ g.renderer.snapshot(img=>{ try{ const W=Math.min(480,img.width),H=Math.round(img.height*W/img.width),c=document.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(img,0,0,W,H); c.toBlob(bl=>fin(bl),'image/jpeg',.6); }catch(e){ fin(null); } }); }catch(e){ fin(null); } },
   report(kind,note,source,cb){ if(!this.on()&&source!=='bot')return; const snap=this.snapshot(),row={install_id:Tele.id(),v:GAME_VERSION,source:source||'player',kind:kind||'bug',note:note?String(note).slice(0,2000):null,stage:snap.stage,hero:snap.hero,path:snap.path,state:snap.state,data:snap.data,shot:null};
@@ -571,10 +571,10 @@ const Cloud = {
   base(){ try{ const b=JSON.parse(localStorage.getItem('mochi_cloud_base')||'null'); return b&&this.user&&b.uid===this.user.id?b.rev:null; }catch(e){ return null; } },
   setBase(rev){ try{ if(this.user)localStorage.setItem('mochi_cloud_base',JSON.stringify({uid:this.user.id,rev})); }catch(e){} },
   async pull(){ if(!this.ready)return null; this._remoteStats=null; try{ const {data,error}=await this.sb.from('game_saves').select('data,stats').eq('user_id',this.user.id).maybeSingle(); if(error){console.warn('[cloud] pull',error.message);return null;} if(data)this._remoteStats=data.stats; return data?data.data:null; }catch(e){ return null; } },   /* v8.2.60 query เดียว (เดิม 2 ครั้ง) */
-  async push(data){ if(!this.ready||this.hold||(typeof GM!=='undefined'&&GM.testing()))return; try{ const rev=data.rev||0,{error}=await this.sb.from('game_saves').upsert({user_id:this.user.id,data,updated_at:new Date().toISOString()}); if(!error)this.setBase(rev); else console.warn('[cloud] push',error.message); }catch(e){ console.warn('[cloud] push',e); } },
+  async push(data){ if(!this.ready||this.hold)return; try{ const rev=data.rev||0,{error}=await this.sb.from('game_saves').upsert({user_id:this.user.id,data,updated_at:new Date().toISOString()}); if(!error)this.setBase(rev); else console.warn('[cloud] push',error.message); }catch(e){ console.warn('[cloud] push',e); } },
   /* v7.8.103 Play Stats ขึ้นคลาวด์ (คอลัมน์ stats แยก · ส่งตอนจบรัน ไม่ใช่ทุกเซฟ · เก็บ 150 รันล่าสุด) */
   queueStats(){ if(!this.ready)return; clearTimeout(this._statT); this._statT=setTimeout(async()=>{ try{ const a=Stats.load().slice(-150); await this.sb.from('game_saves').update({stats:a}).eq('user_id',this.user.id); }catch(e){ console.warn('[cloud] stats',e); } },3000); },
-  queuePush(data){ if(!this.ready||this.hold||(typeof GM!=='undefined'&&GM.testing()))return; clearTimeout(this._pushT); this._pushT=setTimeout(()=>this.push(data),1500); },
+  queuePush(data){ if(!this.ready||this.hold)return; clearTimeout(this._pushT); this._pushT=setTimeout(()=>this.push(data),1500); },
   // ---- Google login (บัญชีถาวร ข้ามเครื่อง) ----
   isGoogle(){ try{ return !!(this.user&&this.user.app_metadata&&this.user.app_metadata.provider==='google'); }catch(e){ return false; } },
   accountLabel(){ try{ if(this.isGoogle())return this.user.email||'Google account'; return this.user?'Temporary account (this device)':'Not connected'; }catch(e){ return 'Not connected'; } },
@@ -611,7 +611,7 @@ const Cloud = {
     document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible'||!this._loginT0)return; const t0=this._loginT0; setTimeout(()=>{ if(this._loginT0!==t0||document.visibilityState!=='visible')return; this.loginTele('tab',t0,'no_return'); try{ this._onLoginFail&&this._onLoginFail(); }catch(e){} },5000); }); },
   loginTele(way,t0,res){ try{ if(typeof Tele!=='undefined')Tele.ev('login',{way,ms:Date.now()-t0,res}); }catch(e){} },
   /* v8.3.191 ปุ่ม Delete Account (กฎ Google Play · docs/sql/delete_my_account.sql): เซิร์ฟเวอร์ลบบัญชี+เซฟ+สถิติของเครื่องนี้ก่อน สำเร็จแล้วค่อยล้างในเครื่อง · ล้มเหลว = ไม่แตะอะไรเลย */
-  async deleteAccount(){ if(typeof GM!=='undefined'&&GM.testing())return {ok:false,msg:'End the test profile first'}; if(!(await this.ensureClient()))return {ok:false,msg:'No connection. Nothing was deleted.'};
+  async deleteAccount(){ if(!(await this.ensureClient()))return {ok:false,msg:'No connection. Nothing was deleted.'};
     const hold=this.hold,on=Tele.on,google=this.isGoogle(); this.hold=true; clearTimeout(this._pushT); clearTimeout(this._statT); Tele.on=()=>false;
     const fail=msg=>{ this.hold=hold; Tele.on=on; return {ok:false,msg}; };
     try{ for(let i=0;i<20&&Tele._busy;i++)await new Promise(r=>setTimeout(r,150));
@@ -622,23 +622,10 @@ const Cloud = {
   async signOut(){ try{ if(this.sb)await this.sb.auth.signOut(); }catch(e){} this.user=null;this.ready=false; },
 };
 
-/* v8.1.57 เจ้าของ: โหมด GM สำหรับทดสอบ · Settings แตะมุมขวาล่าง 7 ครั้ง → รหัส · จำในเครื่อง (localStorage) · ต้องปิดก่อนขึ้น Play Store (GM_ENABLED=false) */
-const GM_ENABLED=(()=>{ try{ const h=location.hostname; return /\.github\.io$/.test(h)||(!!location.port&&/^(localhost|127\.)/.test(h)); }catch(e){ return false; } })(),GM_CODE='1234';   /* v8.3.163 QA: เช็กโดเมนพัง = ปิด GM (เดิมเปิดให้) · v8.1.67 เปิดเฉพาะเว็บทดสอบ (github.io / localhost:port) · แอปที่แพ็กไฟล์เอง (https://localhost) ปิดอัตโนมัติ */
-const GM={
-  ls(k,v){ try{ if(v===undefined)return localStorage.getItem(k); if(v===null)localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } },
-  on(){ return GM_ENABLED&&this.ls('mochi_gm')==='1'; },
-  unlock(code){ if(!GM_ENABLED||String(code||'').trim()!==GM_CODE)return false; this.ls('mochi_gm','1'); return true; },
-  off(){ this.ls('mochi_gm',null); },
-  testing(){ return GM_ENABLED&&this.ls('mochi_gm_test')==='1'; },
-  mark(){ if(Save.data){ Save.data.gmUsed=true; } },
-  opt(k){ return !!(this.on()&&Save.data&&Save.data.gmOpt&&Save.data.gmOpt[k]); },
-  toggle(k){ const d=Save.data; d.gmOpt=d.gmOpt||{}; d.gmOpt[k]=!d.gmOpt[k]; this.mark(); Save.save(); return d.gmOpt[k]; },
-  backup(){ this.ls('mochi_save_gm_backup',JSON.stringify(Save.data)); },
-  hasBackup(){ return !!this.ls('mochi_save_gm_backup'); },
-  restore(){ const b=this.ls('mochi_save_gm_backup'); if(!b)return false; Save.cancelSave?.(); this.ls('mochi_save',b); return true; },
-  startTest(){ if(this.testing())return false; Save.flushSave?.(); this.ls('mochi_save_real',this.ls('mochi_save')||''); this.ls('mochi_gm_test','1'); this.ls('mochi_save',null); return true; },
-  endTest(){ if(!this.testing())return false; Save.cancelSave?.(); const r=this.ls('mochi_save_real'); if(r)this.ls('mochi_save',r); else this.ls('mochi_save',null); this.ls('mochi_save_real',null); this.ls('mochi_gm_test',null); return true; }
-};
+/* v8.3.246 เจ้าของ: เอาโหมด GM ออก · เครื่องที่ค้างอยู่ในโปรไฟล์ทดสอบได้เซฟจริงคืนครั้งเดียวก่อนโหลดเซฟ */
+function gmRetire(L){ try{ if(L.getItem('mochi_gm_test')==='1'){ const r=L.getItem('mochi_save_real'); if(r)L.setItem('mochi_save',r); }
+    for(const k of ['mochi_gm','mochi_gm_test','mochi_save_real'])if(L.getItem(k)!==null)L.removeItem(k); }catch(e){} }
+if(typeof localStorage!=='undefined')gmRetire(localStorage);
 /* v8.1.55 เจ้าของ: ทำเนียบหลายหมวด (คนชอบแข่ง) · ตาราง leaderboard ใน Supabase (docs/sql/leaderboard.sql) · โปรเจกต์ยังพักอยู่ → แสดง Offline */
 const BOARD_CATS=[
   {id:'sugar',col:'s_sugar',emoji:'🍬',name:'Richest',unit:'Sugar',get:d=>Math.floor(d.sugar||0)},
@@ -657,7 +644,7 @@ const Board={ _at:0, _cache:{},
   scores(d){ const o={}; for(const c of BOARD_CATS)o[c.col]=Math.max(0,Math.floor(c.get(d||{})||0)); return o; },
   online(){ return !!(typeof Cloud!=='undefined'&&Cloud.ready&&Cloud.sb&&Cloud.user); },
   async submit(force){ if(typeof RANKING_ON!=='undefined'&&!RANKING_ON)return false;   /* v8.3.192 ซ่อน Rankings = ไม่ส่งชื่อ/คะแนนขึ้นคลาวด์ (ตารางยังไม่ได้สร้าง) */
-    if(!this.online()||!Save.data||Save.data.gmUsed||(typeof GM!=='undefined'&&GM.testing()))return false; const now=Date.now(); if(!force&&now-this._at<120000)return false; this._at=now;
+    if(!this.online()||!Save.data||Save.data.gmUsed)return false; const now=Date.now(); if(!force&&now-this._at<120000)return false; this._at=now;
     try{ const row=Object.assign({user_id:Cloud.user.id,name:this.name(),hero:Save.data.character||'momo',updated_at:new Date().toISOString()},this.scores(Save.data)); const {error}=await Cloud.sb.from('leaderboard').upsert(row); if(error){ this._err=error.message; return false; } this._err=null; return true; }catch(e){ this._err=String(e&&e.message||e); return false; } },
   async top(cat,limit=50){ if(!this.online())return null; const c=BOARD_CATS.find(x=>x.id===cat)||BOARD_CATS[0];
     try{ const {data,error}=await Cloud.sb.from('leaderboard').select('user_id,name,hero,'+c.col).order(c.col,{ascending:false}).limit(limit); if(error){ this._err=error.message; return null; }

@@ -18,8 +18,7 @@ d.own={};assert.ok(Cos.buy('pet_x'));assert.strictEqual(ctx.Save.data.threads,20
 d.own={};assert.ok(!Cos.buy('pet_x','lolli'),'not enough Lollipops');
 // 3) power sinks still use Thread / Sugar only
 for(const k of ['promote(){','unlockAncient(id){','  openChest(c,isFree){'])assert.ok(!src.slice(src.indexOf(k),src.indexOf('\n',src.indexOf(k))).includes('ollipop'),'no Lollipops in '+k);
-// 4) UI: dual buttons only when the player has Lollipops; GM tool; lobby pill only when >0
+// 4) UI: dual buttons only when the player has Lollipops; lobby pill only when >0
 assert.ok(src.includes("wardPayRow(x,by,bw,hh,price,buy,btn,tag){ const L=Save.lollipops?.()||0; if(L<=0)return false;"),'no Lollipops = old buttons');
-assert.ok(src.includes("['🍭','+1,000 Lollipops',()=>{Save.addLollipops(1000);"),'GM');
 assert.ok(src.includes("const lp=Save.lollipops?.()||0; if(lp>0){"),'lobby pill only when owned');
 console.log('Lollipops 8.2.55: money → Lollipops → looks only; Thread untouched by money; dual pay in Wardrobe passed');

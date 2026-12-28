@@ -29,9 +29,9 @@ for(const [t,o] of Object.entries(mis).sort((a,b)=>b[1].n-a[1].n))P(`| ${t} | ${
 // 3. all runs
 P('');P('## Runs');P('| Run | result | game s | lvl | kills | FPS avg/min | heap MB | tex MB | errors |');P('|---|---|---|---|---|---|---|---|---|');
 for(const r of runs)P(`| ${bad(r)?'⚠️ ':''}${r.id} | ${r.result} | ${r.elapsed??'-'} | ${r.level??'-'} | ${r.kills??'-'} | ${r.fpsAvg??'-'}/${r.fpsMin??'-'} | ${r.heapMaxMB??'-'} | ${r.texMaxMB??'-'} | ${(r.errors||[]).length+(r.consoleErrors||[]).length} |`);
-// 4. build comparison (bots use GM ×10 damage on a fresh save: compare builds with each other only)
+// 4. build comparison (bots use ×10 damage on a fresh save: compare builds with each other only)
 const B=runs.filter(r=>r.persona==='build'&&r.mx);
-if(B.length){P('');P('## Build comparison (for comparison only — GM ×10 damage, fresh save; the owner decides balance)');
+if(B.length){P('');P('## Build comparison (for comparison only — ×10 damage, fresh save; the owner decides balance)');
   P('| Build | path taken | game s | dmg/s all | dmg/s boss+mini | kills/min | taken | top sources |');P('|---|---|---|---|---|---|---|---|');
   const rows=B.map(r=>{const m=r.mx,s=Math.max(1,m.sec||r.elapsed||1);return {r,s,all:(m.dealt||0)/s,big:((m.dBoss||0)+(m.dMini||0))/s,kpm:(m.kills||0)/s*60};}).sort((a,b)=>b.all-a.all);
   const avg=rows.reduce((a,x)=>a+x.all,0)/rows.length||1;

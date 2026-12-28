@@ -26,9 +26,10 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 06-boot-scenes | `Boot` and `Opening` scenes |
 | 07-heroes-cards-talents | skills, heroes, Build Paths, cards, talents, ranks, Expedition helpers |
 | 08-economy-gear-shop | Flavor Recipes, IAP/Cosmetics, hub groups, Gear/affixes, ads, store, daily/login |
-| 09-save-stats-cloud-gm | `Save`, `Stats`, `Cloud`, `GM` |
+| 09-save-stats-cloud-gm | `Save`, `Stats`, `Cloud` (GM mode removed v8.3.246, `gmRetire` restores an old test save) |
 | 10-stages-bosses-story | `STAGES`, props, `BOSS_KITS`, Ruby tips, story reactions, motion comics |
 | 11-wave-objectives | `WAVE_OBJECTIVES` (missions) |
+| 12-dream | Dream Gate numbers, dream list, dream cards, route geometry, `dreamData` (v8.3.246) |
 | 20-game-core-hud | `class Game` start: constructor, create, camera, HUD, bars |
 | 21-game-menu-hub | lobby/menu navigation, hub, archive, tutorial, rank screens |
 | 22-game-menu-heroes-expedition-forge | heroes, Expedition, Gear/Forge, shop screens |
@@ -39,4 +40,5 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 27-game-hero-skills | hero uniques/skills (Yuzu, Cocoa, Taro, Sesame, …) |
 | 28-game-combat-enemies | damage, kills, enemy behaviour, loot / field items, mini-boss wheel |
 | 29-game-bosses-vfx-update | boss AI, VFX helpers, `update()`, end of `class Game` |
+| 29-game-dream | Dream Gate page and run; methods added to `Game.prototype` after the class closes, so this file is valid JS on its own |
 | 30-bootstrap | canvas sizing, Phaser config, `new Phaser.Game` |
