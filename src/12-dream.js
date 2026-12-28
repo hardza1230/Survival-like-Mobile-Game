@@ -1,6 +1,9 @@
 /* ---------- v8.3.246 DREAM GATE (docs/NIGHTMARE_DESIGN.md §12–14) — โหมดหลักหลังจบ Story ---------- */
 const DREAM_LV_MAX=8,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70,100,130,160,200,250],DREAM_HEIR=[.08,.12,.18,.20,.22,.24,.27,.30];   // v8.3.252 เจ้าของ: เปิด Dream Level 1–8
-const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
+const DREAM_HP=lv=>Math.pow(1.12,lv-1),DREAM_DMG=lv=>Math.pow(1.15,lv-1);   // v8.3.253 เจ้าของ: เลือด +12% ดาเมจ +15% ต่อระดับ (เดิม +20% / +10% บอสกลายเป็นถังเลือดก่อนจะน่ากลัว)
+/* v8.3.253 เจ้าของ: ท่าบอสในฝันกินเลือดอย่างน้อย 12% (ท่าหนัก/ชนตัว 25%) ของเลือดสูงสุด ไม่ว่าเกราะ/Weave สูงแค่ไหน
+   base = ดาเมจดิบขั้นต่ำของท่าบอส เทียบ b.dmg (ท่าที่ใช้เลขคงที่จะโตตาม Dream Level ด้วย) · แอ่งพื้น (ix ≤ tick) ไม่นับเป็นท่า */
+const DREAM_HIT={light:.12,heavy:.25,base:.48,heavyAt:.8,tick:.35};
 /* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่านที่ยืมมา (C2-1…C2-5) · ทุกฝันยากเท่ากัน */
 const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
 const DREAM_BASE=st=>{ const c=DREAM_CURVE[st]||DREAM_CURVE[7]; return {hp:45.172/c[0],dmg:3.433/c[1],boss:159/c[2]}; };

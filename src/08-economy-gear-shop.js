@@ -1053,7 +1053,7 @@ function forgeDamage(s,e,amount){const p=s.player,r=forgeState(s),v=n=>forgeValu
   return amount*(1+Math.min(FORGE_DMG_CAP,bonus));}
 function forgeHurt(s,amount){const p=s.player,r=forgeState(s),v=n=>forgeValue(p,n)/100,now=s.elapsed||0;let reduction=0;if(amount>0)r.barHitAt=now;   /* v8.2.78 โดนตี (แม้โล่รับไว้) = หยุดเติมโล่ */
   reduction+=s.mode==='boss'||s.mode==='mini'?v(64):v(65);if(now<(r.dashUntil||0))reduction+=v(21);if(now<(r.brokenUntil||0))reduction+=v(71);
-  if(v(66)&&amount>p.maxhp*.2&&now>=(r.cushionAt||0)){reduction+=v(66);r.cushionAt=now+6;}if(now-r.lastHurt>=5)reduction+=v(114);amount*=1-Math.min(FORGE_DR_CAP,reduction);
+  if(v(66)&&amount>p.maxhp*.2&&now>=(r.cushionAt||0)){reduction+=v(66);r.cushionAt=now+6;}if(now-r.lastHurt>=5)reduction+=v(114);amount*=1-Math.min(FORGE_DR_CAP,reduction);if(s._hitMin>0)amount=Math.max(amount,s._hitMin);   /* v8.3.253 ขั้นต่ำท่าบอสในฝัน (ก่อนโล่) */
   if(r.barrierUntil<now)r.barrier=0;if(r.barrier>0){const absorbed=Math.min(amount,r.barrier);amount-=absorbed;r.barrier-=absorbed;if(r.barrier<=0){r.brokenUntil=now+2;r.breakHasteUntil=now+3;r.barLockUntil=now+FORGE_BARRIER_LOCK;}}
   if(amount>0){r.lastHurt=now;r.revenge=Math.min(.5,(r.revenge||0)+v(44)*amount/(p.maxhp*.1));if(amount>=p.hp&&v(115)&&!r.lastCrumbUsed){r.lastCrumbUsed=true;amount=Math.max(0,p.hp-1);}}return amount;}
 function forgeCrit(s){const p=s.player,r=forgeState(s),now=s.elapsed||0;if(forgeValue(p,18)&&now>=(r.critBarrierAt||0)){r.critBarrierAt=now+.8;forgeBarrier(s,p.maxhp*forgeValue(p,18)/100);}}

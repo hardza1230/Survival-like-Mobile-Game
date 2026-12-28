@@ -1,18 +1,18 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.252 — Deeper Dreams
+# Latest delivery: v8.3.253 — Bosses Bite Back
+Owner (28 ธ.ค.): "never died again after upgrading Weave". Choices: boss damage floor, Dream Level growth, 0.2 s of safety after a hit in Nightmare and Story.
+- **Boss bite (`DREAM_HIT`, Nightmare only):** a boss move takes at least 12% of max HP, a heavy move or body contact at least 25%, after armor and reductions and before barriers. Puddles, foes and Story bosses have no floor.
+- **Fixed-number moves:** raw damage of boss moves in dreams is at least 0.48 × boss damage (0.8 × for heavy), so patterns with fixed numbers grow with Dream Level.
+- **Dream Level growth:** HP +12% and damage +15% per level (was +20% / +10%). Level 8 = ×2.21 HP, ×2.66 damage.
+- **Safety after a hit (`HURT_SAFE`):** 0.2 s in Story and Nightmare (was 0.4 s for moves, 0.48 s for foe contact). Body contact with a boss or miniboss keeps 1 s and the push. Other modes are unchanged.
+- **Heavy rule picked by the AI:** raw damage ≥ 0.8 × boss damage, whole-arena blasts and the scythe cut.
+- **Measured (bot, Rank 6 stats, circling without dodging):** the first death came 16–20 s into the boss fight.
+
+# Previous delivery: v8.3.252 — Deeper Dreams
 Owner (28 ธ.ค.): open Dream Level 4–8. Choices: steady rewards, and only the two extra card slots as new content.
 - **Dream Level 1–8** (`DREAM_LV_MAX`): foes and boss +20% HP and +10% damage per level, compounding (Level 8 = ×3.58 HP, ×1.95 damage).
 - **Rewards for 4–8:** first-win Thread 100/130/160/200/250 · Heirloom chance 20/22/24/27/30%.
 - **Cards:** slot 2 at Level 4, slot 3 at Level 8.
 - **Saves:** a player who already cleared Level 3 gets Level 4 at once.
 - **Stats:** a dream run now records its level, zone, cards and filling.
-
-# Previous delivery: v8.3.251 — Thicker Dreams
-Owner (28 ธ.ค.): levels come too fast with too few foes; wants juice for nightmares paid with existing currencies. Choices: about 400 foes a run, random mod rows, self-sustaining drops, a loss keeps half.
-- **Density** (`DREAM_CROWD`): packs of 16/18/20 (was 5–7), three packs of 6 on bridges per zone, followers 5 per 6 s, pack foes at 60% HP. Spawns are queued (5 per frame), 60 on screen, up to 80 when the pack is close. Far sleeping packs are put away and come back. Awake foes now keep about 46 px apart (`dreamSpread`, dreams only); before, a whole pack stacked on one spot.
-- **EXP:** zone budget 530/700/900 (was 740/980/1250), aimed at about Lv 22 at the boss.
-- **Dream Filling** (`DREAM_FILL`): up to 3 rows for one run. 20 Twist Cream adds a random row, 1 Crystal Glaze rerolls it, 1 Crown Icing raises it one tier. Rows: Crowded, Parade, Heavy Hands, Thick Skin, Swift Feet.
-- **Loss or quit with filling:** half of Sugar, Hero EXP, gear boxes and picked-up currency. Without filling nothing changes.
-- **Every win:** 1 Crystal Glaze, 15 Twist Cream, Crown Icing 10% × Dream Level.
-- **Numbers picked by the AI:** tier odds 60/30/10% · per-kill loot, Sugar and Hero EXP of normal foes ×0.3 so a run pays about the same as before · nectar per kill 70% → 23% · light per kill 30 → 10 px · darkness starts at 40 s and moves at 32 px/s · side rooms 8–14 foes · bosses ignore Heavy Hands and Thick Skin.

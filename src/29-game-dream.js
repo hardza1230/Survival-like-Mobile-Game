@@ -199,6 +199,9 @@ Object.assign(Game.prototype,{
     L.N.forEach((n,i)=>{ if(!seen(i))return; const R=n.dead?r.rooms.find(q=>q.at===i):null; g.fillStyle(i===L.gt?0xffd750:R?(R.got?0x6a86a0:0x78c8ff):0xc98a34,1); g.fillCircle?.(X(n.x),Y(n.y),i===L.gt?7:6); });
     g.fillStyle(0xffffff,1); g.fillCircle?.(X(p.x),Y(p.y),4.6); g.fillStyle(0xff5f9e,1); g.fillCircle?.(X(p.x),Y(p.y),3.4); },
   /* ===== บอส + จบ ===== */
+  /* v8.3.253 ท่าบอสในฝัน: ดาเมจดิบขั้นต่ำตาม b.dmg + ขั้นต่ำเป็น % เลือดสูงสุด · null = ไม่ใช่ท่าบอส (มอน/แอ่งพื้น) */
+  dreamBossHit(dmg,ix){ const b=this.boss,H=DREAM_HIT; if(!this._dream?.boss||!b?.active||this._mobHit||!(dmg>0)||ix<=H.tick)return null; const heavy=dmg>=(b.dmg||20)*H.heavyAt||ix>=.8||dmg===Math.round(this.arenaDmg(b)*1.4);
+    return {heavy,dmg:Math.max(dmg,(b.dmg||20)*(heavy?H.heavyAt:H.base)),min:(this.player.maxhp||100)*(heavy?H.heavy:H.light)}; },
   dreamBossSetup(b){ const r=this._dream; r.boss=true; b.hp*=DREAM_BASE(r.def.stage).boss*DREAM_BOSS_LV*DREAM_HP(r.lv)*(r.cards.includes('tyrant')?1.5:1); b.maxhp=b.hp; b.dmg=Math.round(b.dmg*DREAM_BASE(7).dmg*STAGES[7].bossDmg/STAGES[r.def.stage].bossDmg*DREAM_DMG(r.lv)); b.setPosition(0,-230); b.body?.reset?.(0,-230); },
   dreamWin(){ const r=this._dream; if(r.finished||r.won)return; r.won=true; this.mode='reward'; this.player.iframe=99; this.time.delayedCall(1500,()=>{ if(this._dream===r)this.dreamFinish(true); }); },
   dreamFinish(win,why='dead'){ const r=this._dream; if(!r||r.finished)return; if(r.won)win=true; r.finished=true; this.dreamSweep(); const q=dreamData(),C=r.cards,got=[],F=r.fill||[],lost=!win&&F.length>0,half=lost?.5:1,P={win,lv:r.lv,time:Math.round(r.t),lost},pan=(C.includes('pantry')?1.5:1)*(1+dreamFillV(F,'swift',1)),crowd=1+dreamFillV(F,'crowd');

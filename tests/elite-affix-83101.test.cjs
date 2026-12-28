@@ -23,11 +23,11 @@ const a=mk();const s={active:true,isElite:true,x:0,y:0,spd:48,hp:100,maxhp:100};
 const mob={_afxShield:20};assert.equal(a.eliteAffixAbsorb(mob,30),10,'Warden shield absorbs first');assert.equal(mob._afxShield,0);
 const v={active:true,hp:50,maxhp:100,_afx:['vampiric'],x:0,y:0};a.floatText=()=>{};a.eliteAffixOnHit(v);assert.equal(v.hp,65,'Vampiric heals 15%');
 // frost aura slows; toxic pool hurts; tick cleans tags when the elite dies
-const t=mk();const fr={active:true,isElite:true,x:50,y:0,spd:48,hp:1,maxhp:1,dmg:20};t.eliteAffixApply(fr,['frost','toxic']);let hurt=0;t.hurtPlayer=(dmg)=>{hurt+=dmg;};
+const t=mk();const fr={active:true,isElite:true,x:50,y:0,spd:48,hp:1,maxhp:1,dmg:20};t.eliteAffixApply(fr,['frost','toxic']);let hurt=0;t.mobHurt=(dmg)=>{hurt+=dmg;};
 t.eliteAffixTick(1.01);assert(t._afxSlowT>0,'Frost slows inside 120 px');t.player.x=50;t.player.y=fr.y+Math.max(24,60*.4)*.4;t.eliteAffixTick(.01);assert(hurt>0,'standing in poison hurts');
 fr.active=false;t.eliteAffixTick(.01);assert.equal(t._afxList.length,0,'dead elite tag removed');t.eliteAffixClear();assert.equal(t._afxPools.length,0,'pools cleared');
 // volatile: telegraph then explode 15% max HP if close; splitter spawns 2
-const x=mk();let calls=[];x.time={delayedCall(ms,f){calls.push(ms);f();}};x.tweens={add(){}};x.codeShock=()=>{};x.screenShake=()=>{};let hp=0;x.hurtPlayer=d=>{hp+=d;};let spawned=0;x.spawnEnemy=()=>{spawned++;return{setPosition(){},xp:4};};
+const x=mk();let calls=[];x.time={delayedCall(ms,f){calls.push(ms);f();}};x.tweens={add(){}};x.codeShock=()=>{};x.screenShake=()=>{};let hp=0;x.mobHurt=d=>{hp+=d;};let spawned=0;x.spawnEnemy=()=>{spawned++;return{setPosition(){},xp:4};};
 x.eliteAffixDeath({_afx:['volatile','splitter'],x:10,y:0});assert(calls.includes(800),'0.8 s warning');assert.equal(hp,30,'boom = 15% of 200');assert.equal(spawned,2,'splits into 2');
 // wiring
 assert(method('killEnemy').includes('this.eliteAffixDeath?.(e)'),'death hook');assert(method('killEnemy').includes('xv*(1+ELITE_AFX_XP*e._afx.length)'),'XP +50% per affix');assert(method('killEnemy').includes('0.06*(1+(e._afx?e._afx.length:0))'),'drop chance up');

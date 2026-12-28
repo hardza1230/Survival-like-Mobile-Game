@@ -4,7 +4,7 @@ const m=n=>{const i=src.indexOf('\n  '+n+'(');assert.ok(i>0,n);const r=/\n  [A-Z
 const K=src.match(/const [A-Z][A-Z0-9_]*=[^\n]*?GG_GOLD=[^\n]*?;(?=   \/\/)/)[0].replace(/^const /,'var ');
 const ctx={Math,console,Sfx:{}};vm.createContext(ctx);vm.runInContext(K,ctx);vm.runInContext('class S{'+['huntThrowAI','huntCurseHit','tickHuntCurse','endHuntCurse','hitByFoe'].map(m).join('')+'};this.K=S;',ctx);
 const shots=[];const sc=new ctx.K();Object.assign(sc,{stageIndex:2,player:{x:0,y:0,hp:100,maxhp:100,setTint(){},clearTint(){}},dist:(a,b,c,d)=>Math.hypot(a-c,b-d),floatText(){},showBanner(){},tweens:{add(){}},add:{circle:()=>({setDepth(){return this}})},camWorld:x=>x,
-  foeShot(x,y,a,sp,dmg){const b={active:true,dmg};shots.push(b);return b;},killFoe(b){b.active=false;},hurtPlayer(d){sc.hurt=(sc.hurt||0)+d;},huntTargetActive:()=>true,die(){sc.dead=true;}});
+  foeShot(x,y,a,sp,dmg){const b={active:true,dmg};shots.push(b);return b;},killFoe(b){b.active=false;},hurtPlayer(d){sc.hurt=(sc.hurt||0)+d;},mobHurt(d){sc.hurt=(sc.hurt||0)+d;},huntTargetActive:()=>true,die(){sc.dead=true;}});
 const e={x:250,y:0,scaleX:1,scaleY:1,setVelocity(){}};
 for(let k=0;k<20;k++)sc.huntThrowAI(e,.1);assert.ok(e._hnPh==='wind'||e._hnPh==='flee','walks up and winds up');for(let k=0;k<8;k++)sc.huntThrowAI(e,.1);assert.strictEqual(shots.length,1,'throws one bottle');assert.ok(shots[0]._huntCurse);assert.strictEqual(e._hnPh,'flee','then runs away');
 for(let k=0;k<29;k++)sc.huntThrowAI(e,.1);assert.strictEqual(e._hnPh,'approach','comes back after fleeing');

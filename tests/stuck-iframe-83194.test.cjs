@@ -10,8 +10,8 @@ for(const bad of [1500,-900,Math.PI,-1.2,0,NaN,Infinity,undefined]){const g=mk()
 for(const ok of [.15,.28,.6,.8]){const g=mk();g.hurtPlayer(7,ok);assert(Math.abs(g.player.iframe-ok*.8)<1e-9,'kept '+ok);}
 // callers: second argument must be a plain number (seconds), never a position or an angle
 const src=fs.readdirSync('src').filter(f=>/^\d\d-.*\.js$/.test(f)).map(f=>fs.readFileSync('src/'+f,'utf8')).join('\n');let n=0;
-for(const m of src.matchAll(/this\.hurtPlayer(?:\?\.)?\(/g)){let i=m.index+m[0].length,d=1,arg='',args=[];for(;d;i++){const c=src[i];if('([{'.includes(c))d++;if(')]}'.includes(c))d--;if(d===0)break;if(c===','&&d===1){args.push(arg);arg='';}else arg+=c;}args.push(arg);n++;
-  assert(args.length<=2,'hurtPlayer takes (dmg, seconds): '+args);if(args[1]!==undefined)assert(/^\s*0?\.\d+\s*$/.test(args[1]),'i-frame must be seconds: '+args);}
+for(const m of src.matchAll(/this\.(?:hurtPlayer|mobHurt)(?:\?\.)?\(/g)){let i=m.index+m[0].length,d=1,arg='',args=[];for(;d;i++){const c=src[i];if('([{'.includes(c))d++;if(')]}'.includes(c))d--;if(d===0)break;if(c===','&&d===1){args.push(arg);arg='';}else arg+=c;}args.push(arg);n++;
+  assert(args.length<=2,'hurtPlayer takes (dmg, seconds): '+args);if(args[1]!==undefined&&args[1]!=='ix')assert(/^\s*0?\.\d+\s*$/.test(args[1]),'i-frame must be seconds: '+args);}
 assert(n>25,'callers found '+n);
 // a stage always starts without leftover immunity
 const at=s.indexOf('this.passives={}; this.resetRelics(); this._clearT=0;');assert(at>0&&s.slice(at-260,at).includes('this.player.iframe=0'),'reset at stage start');

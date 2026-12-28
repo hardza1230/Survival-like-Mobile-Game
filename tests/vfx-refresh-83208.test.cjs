@@ -19,7 +19,7 @@ const mk=()=>{ const o=new cls(),log=[]; const obj=k=>{ const q={key:k,active:tr
 // warning ring cleans up everything it made
 { const o=mk(),off=o.blastWarn(0,0,90,800,1); assert.equal(typeof off,'function'); off(); assert(o.log.every(q=>!q.active)); }
 // numbers untouched, fallbacks kept
-for(const [n,re] of [['eliteAffixDeath',/<R\)this\.hurtPlayer\(Math\.max\(1,Math\.round\(\(pl\.maxhp\|\|100\)\*ELITE_AFX\.volatileHp\)\),\.6\)/],['eliteAffixDeath',/fillCircle/],['hhMutDeath',/hurtPlayer\?\.\(Math\.round\(8\+si\*1\.5\)\)/],['bossBigMove',/<R\)this\.hurtPlayer\(Math\.max\(15,Math\.round\(\(b\.dmg\|\|20\)\*\.9\)\)\)/],['bossBigMove',/add\.circle/],['bossStun',/add\.circle/],['consumeShell',/add\.circle/],['spawnRise',/add\.ellipse/],['supportBuff',/add\.ellipse/],['bossDefeat',/add\.circle/]])assert(re.test(line(n)),n+' '+re);
+for(const [n,re] of [['eliteAffixDeath',/<R\)this\.mobHurt\(Math\.max\(1,Math\.round\(\(pl\.maxhp\|\|100\)\*ELITE_AFX\.volatileHp\)\),\.6\)/],['eliteAffixDeath',/fillCircle/],['hhMutDeath',/hurtPlayer\?\.\(Math\.round\(8\+si\*1\.5\)\)/],['bossBigMove',/<R\)this\.hurtPlayer\(Math\.max\(15,Math\.round\(\(b\.dmg\|\|20\)\*\.9\)\)\)/],['bossBigMove',/add\.circle/],['bossStun',/add\.circle/],['consumeShell',/add\.circle/],['spawnRise',/add\.ellipse/],['supportBuff',/add\.ellipse/],['bossDefeat',/add\.circle/]])assert(re.test(line(n)),n+' '+re);
 assert(/scale:p\._jam\?0:0\.1/.test(src),'jam blobs shrink, not grow');
 for(const k of ['vfx_body_shockwave','st_stun','st_fx_apply','st_fx_barrier_break','hn92_poison_puddle','sup100_call','sup104_dust','vfx_relic_jam','vfx_shell_bubble','vfx_shotgun_muzzle','vfx_unique_crescendo','fx_boom'])assert(new RegExp('\\b'+k+' *:').test(src),k);
 console.log('vfx-refresh-83208 ok');
