@@ -76,7 +76,7 @@ Object.assign(Game.prototype,{
   /* ลูกศรพาไปห้องของช่วงนี้ ตามทางเดินจริง จนกว่าจะเข้าไปถึง */
   smapArrow(){ const M=this._smap; if(!M||M.S.boss||M.seen[M.ph])return null; const p=this.player,R=M.rooms[M.ph],w=dreamRoute(M.S,p.x,p.y,R.x,R.y)||R,dx=w.x-p.x,dy=w.y-p.y,d=Math.hypot(dx,dy)||1; return {x:p.x+dx/d*500,y:p.y+dy/d*500}; },
   smapTick(dt){ const M=this._smap,p=this.player; if(!M||!p)return; const q=!M.jump&&dreamNear(M.S,p.x,p.y,SMAP_CFG.margin); if(q)p.setPosition(q.x,q.y); if(!M.seen[M.ph]&&this.smapIn(M.ph))M.seen[M.ph]=true; if(M.waiting&&(this.mode==='miniWarning'||this.mode==='bossWarning'))M.wait+=dt; else M.waiting=false;
-    M.slow=!M.channel||M.S.boss||M.channel.kind==='ember'?1:M.channel.kind==='belt'?this.smapBeltOn():!dreamNear(M.channel,p.x,p.y)?SMAP_CFG.slow:1; if(M.trick)this.smapTrickTick(M,dt);
+    M.slow=!M.channel||M.S.boss||M.channel.kind==='ember'?1:M.channel.kind==='belt'?this.smapBeltOn():!dreamNear(M.channel,p.x,p.y)?SMAP_CFG.slow:1; if(M.trick)this.smapTrickTick(M,dt); else this.smapAmbushTick?.(M,dt);   /* v8.3.263 บท 1 มีมอนซ่อน แต่ไม่มีลูกเล่น */
     if(M.belts.length){ M.run=((M.run||0)+dt*SMAP_CFG.beltRun)%90; for(const b of M.belts)b.G.setPosition(b.ax+b.ux*M.run,b.ay+b.uy*M.run); } const v=this.cameras?.main?.worldView; if(v?.width)this.smapChunks(v,1);
     for(const s of M.sides)if(!s.done&&s.ph<=M.ph&&this.dist(p.x,p.y,s.x,s.y)<620)this.smapSide(s);
     if(M.pools.length&&(M.acid-=dt)<=0){ M.acid=SMAP_CFG.acidEvery; const now=this.elapsed||0; for(const e of this.enemies.getChildren().slice())if(e.active&&!((e._floorAt||0)>now)&&M.pools.some(k=>this.dist(e.x,e.y,k.x,k.y)<SMAP_CFG.acidR)&&this.floorHit(e))e._floorAt=now+FLOOR.again; }

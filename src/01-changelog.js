@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.263',date:'2026-12-28',title:'Something in the Nest',items:['Chapter 1 stages now hide foes under burrows, drain covers, furnaces, ice cages and seals — watch for the shake']},
   {v:'8.3.262',date:'2026-12-28',title:'The First Seedfields',items:['All five Chapter 3 stages now have their own map — every story stage has one','New Chapter 3 tricks: scarecrows, linked holes, glass shields, golden keys and seeds of light']},
   {v:'8.3.261',date:'2026-12-28',title:'Into the Garden',items:['All five Chapter 2 stages now have their own map: one room per wave, then the boss','Every Chapter 2 stage has a new trick: bounce caps, glow caps, friendly bees, season houses and memory torches','Watch your step — some scenery hides foes']},
   {v:'8.3.260',date:'2026-12-28',title:'Partners Drop In',items:['Your partner now drops from the sky and cracks the ground on landing.','Calling a partner shows their art on a slanted strip.','The full-screen scene on Unique skills is gone.']},

@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.262';
+const GAME_VERSION = '8.3.263';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.263',date:'2026-12-28',title:'Something in the Nest',items:['Chapter 1 stages now hide foes under burrows, drain covers, furnaces, ice cages and seals — watch for the shake']},
   {v:'8.3.262',date:'2026-12-28',title:'The First Seedfields',items:['All five Chapter 3 stages now have their own map — every story stage has one','New Chapter 3 tricks: scarecrows, linked holes, glass shields, golden keys and seeds of light']},
   {v:'8.3.261',date:'2026-12-28',title:'Into the Garden',items:['All five Chapter 2 stages now have their own map: one room per wave, then the boss','Every Chapter 2 stage has a new trick: bounce caps, glow caps, friendly bees, season houses and memory torches','Watch your step — some scenery hides foes']},
   {v:'8.3.260',date:'2026-12-28',title:'Partners Drop In',items:['Your partner now drops from the sky and cracks the ground on landing.','Calling a partner shows their art on a slanted strip.','The full-screen scene on Unique skills is gone.']},
@@ -12906,7 +12907,7 @@ const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun
    cap เห็ดเด้ง 260 หน่วย ไม่โดนดาเมจตอนลอย พักจุดละ 3 วิ · lamp แตะแล้วน้ำแห้ง 10 วิ · hive ผึ้ง 3 ตัว 8 วิ ผลัดกันต่อยวินาทีละครั้ง ครั้งละ 30% ของดาเมจต่อวินาทีของฮีโร่
    season ใบไม้ผลิฟื้น 3% ต่อดอก / ร้อนดาเมจ +15% / ใบไม้ร่วงวิ่ง +15% / หนาวมอนช้า 15% · torch จุดได้อันละ -5% เลือดบอส */
 /* v8.3.261 เจ้าของ: เดินผ่านของในฉากแล้วมีมอนโผล่ · 3 ตัวเท่ามอนเฝ้าห้องแยก (SMAP_CFG.foes) · สั่นเตือน .6 วิ · จุดละครั้ง ห้องละ 1 ยกเว้นห้องแรกกับห้องบอส */
-const SMAP_AMBUSH={5:'dec_c21_root',6:'dec_c22_bone_twig',7:'dec_c23_dead_bee_shell',8:'dec_c24_broken_pot',9:'dec_c25_skull_nut',10:'dec_c31_ash_pile',11:'dec_c32_hollow_apple',12:'dec_c33_pot_shard',13:'dec_c34_sealed_jar',14:'dec_c35_banner_scrap',r:125,warn:.6,w:112};
+const SMAP_AMBUSH={0:'nest_hole',1:'drain_grate',2:'stove_furnace',3:'ice_cage',4:'hunger_seal',5:'dec_c21_root',6:'dec_c22_bone_twig',7:'dec_c23_dead_bee_shell',8:'dec_c24_broken_pot',9:'dec_c25_skull_nut',10:'dec_c31_ash_pile',11:'dec_c32_hollow_apple',12:'dec_c33_pot_shard',13:'dec_c34_sealed_jar',14:'dec_c35_banner_scrap',r:125,warn:.6,w:112};
 const SMAP_TRICK={cap:{n:2,r:54,jump:260,air:.55,cd:3,hit:140,push:150},lamp:{r:62,sec:10},hive:{r:64,bees:3,sec:8,every:1,pow:.3,reach:420},season:{heal:.03,flowers:3,pow:1.15,spd:1.15,foe:.85},torch:{rooms:[3,4,5],r:82,sec:1.5,cut:.05},
   /* v8.3.262 บท 3 (เจ้าของอนุมัติ 28 ธ.ค.): scare หุ่นไล่กาล่อมอนรอบ 400 นาน 5 วิ · hole โพรงคู่ พัก 4 วิ · glass โล่กัน 1 ครั้ง มีได้ไม่เกิน 1 · key กุญแจ 3 ดอก (ห้อง 2 5 6) เปิดกล่องในห้อง 7 · seed เมล็ดแสง 3 เม็ด (ห้อง 5–7) ฟื้น 10% ตอนเลือดต่ำกว่า 30% ในห้องบอส เว้นเม็ดละ 2 วิ */
   scare:{r:66,sec:5,reach:400},hole:{r:44,cd:4},glass:{r:62},key:{rooms:[1,4,5],box:6,r:62},safe:{r:78},seed:{rooms:[4,5,6],r:62,heal:.1,low:.3,gap:2}};
@@ -33928,7 +33929,7 @@ Object.assign(Game.prototype,{
   /* ลูกศรพาไปห้องของช่วงนี้ ตามทางเดินจริง จนกว่าจะเข้าไปถึง */
   smapArrow(){ const M=this._smap; if(!M||M.S.boss||M.seen[M.ph])return null; const p=this.player,R=M.rooms[M.ph],w=dreamRoute(M.S,p.x,p.y,R.x,R.y)||R,dx=w.x-p.x,dy=w.y-p.y,d=Math.hypot(dx,dy)||1; return {x:p.x+dx/d*500,y:p.y+dy/d*500}; },
   smapTick(dt){ const M=this._smap,p=this.player; if(!M||!p)return; const q=!M.jump&&dreamNear(M.S,p.x,p.y,SMAP_CFG.margin); if(q)p.setPosition(q.x,q.y); if(!M.seen[M.ph]&&this.smapIn(M.ph))M.seen[M.ph]=true; if(M.waiting&&(this.mode==='miniWarning'||this.mode==='bossWarning'))M.wait+=dt; else M.waiting=false;
-    M.slow=!M.channel||M.S.boss||M.channel.kind==='ember'?1:M.channel.kind==='belt'?this.smapBeltOn():!dreamNear(M.channel,p.x,p.y)?SMAP_CFG.slow:1; if(M.trick)this.smapTrickTick(M,dt);
+    M.slow=!M.channel||M.S.boss||M.channel.kind==='ember'?1:M.channel.kind==='belt'?this.smapBeltOn():!dreamNear(M.channel,p.x,p.y)?SMAP_CFG.slow:1; if(M.trick)this.smapTrickTick(M,dt); else this.smapAmbushTick?.(M,dt);   /* v8.3.263 บท 1 มีมอนซ่อน แต่ไม่มีลูกเล่น */
     if(M.belts.length){ M.run=((M.run||0)+dt*SMAP_CFG.beltRun)%90; for(const b of M.belts)b.G.setPosition(b.ax+b.ux*M.run,b.ay+b.uy*M.run); } const v=this.cameras?.main?.worldView; if(v?.width)this.smapChunks(v,1);
     for(const s of M.sides)if(!s.done&&s.ph<=M.ph&&this.dist(p.x,p.y,s.x,s.y)<620)this.smapSide(s);
     if(M.pools.length&&(M.acid-=dt)<=0){ M.acid=SMAP_CFG.acidEvery; const now=this.elapsed||0; for(const e of this.enemies.getChildren().slice())if(e.active&&!((e._floorAt||0)>now)&&M.pools.some(k=>this.dist(e.x,e.y,k.x,k.y)<SMAP_CFG.acidR)&&this.floorHit(e))e._floorAt=now+FLOOR.again; }
