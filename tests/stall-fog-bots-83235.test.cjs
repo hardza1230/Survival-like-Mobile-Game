@@ -25,8 +25,8 @@ f=fixture();f.load.take();f.run(500);f.sleep(300000);f.run(500);assert.equal(f.f
   const c={v3:true,puffs:[{x:.5,y:.5,s:1,v:.01,ph:0}]};s.cleanAirV2Fog(c,[],.3);assert(made.width<150&&made.scale===ctx.FOG_RES&&made.width*made.scale>=510,'small picture covers the screen');
   s.time.now+=16;s.cleanAirV2Fog(c,[],.3);assert.equal(draws,1);assert.equal(pos,2);s.time.now+=ctx.FOG_REDRAW_MS;s.cleanAirV2Fog(c,[],.3);assert.equal(draws,2);
   const small=made;s.cleanAirV2Fog({v2:true},[],.3);assert(!small.scene&&made!==small&&made._q===1,'the old fog mode never reuses the small picture');}
-// 5. Delve labels stay inside their own flavour zone
-{const a=src.indexOf('// ป้ายเขตรส'),b=src.slice(a,src.indexOf('// เส้นทาง',a));assert(b.includes("room=(e-x+1)*L.CW-10")&&b.includes('l.destroy()')&&b.includes('l.setScale(k)'));}
+// 5. Root Hollow map labels never leave the screen (v8.3.243 new map)
+{const b=method('rootMapDraw');assert(b.includes('X=Math.max(m,Math.min(W-m,X))')&&b.includes('measureText(t)'));}
 // 6. bots: jump to the boss at half time, honest damage, game-time limit for missions
 {const q=fs.readFileSync('scripts/qa-bots.cjs','utf8'),r=fs.readFileSync('scripts/qa-bots-report.cjs','utf8');assert(q.includes('MAX*.5)job.jump=true')&&q.includes('s.spawnFinalBoss()')&&q.includes("m==='wave/play'")&&q.includes('last.el-g0>130'));assert(r.includes('## Boss'));}
 // 7. owner: 20 important phone checks, the rest archived

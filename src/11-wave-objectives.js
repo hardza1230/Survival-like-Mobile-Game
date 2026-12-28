@@ -198,24 +198,24 @@ function atlasNodeOpen(si){ if(!STAGES[si]||STAGES[si].ready===false)return fals
 const AMAP_ADJ=['Sticky','Crumbling','Frosted','Silent','Bubbling','Hollow','Gilded','Sour','Burnt','Misty','Sunken','Whispering','Candied','Bitter','Glowing','Tangled','Forgotten','Drowsy','Shattered','Velvet'];
 // v6.30 Mochi Delve (แบบ Delve ของ PoE) · Mochitopia บนสุด ลงล่างไม่รู้จบ · ลึก = ยาก (ไม่มีเพดาน) · ซ้าย/ขวา = เขตรส 5 แบบ (noise)
 // แถวสร้างจาก seed ต่อความลึก (กลับมาดูก็เหมือนเดิม) · ทุก 10 ชั้น = ชั้นบอส node เดียว (คอขวด) · ปลายทางตัน = 💎/⛩️ · 🏰 Candy City หายาก
-const DELVE_W=12, DELVE_SEG=10, _DROWS=new Map(), _DLINKS=new Map();
+const DELVE_W=1, DELVE_SEG=10, _DROWS=new Map(), _DLINKS=new Map();
 const AMAP_TYPES={home:{emoji:'🏠',name:'Mochitopia'},normal:{emoji:'',name:'Cave'},vault:{emoji:'💎',name:'Treasure Pocket',desc:'Dead end · Sugar + extra gear'},shrine:{emoji:'⛩️',name:'Shrine',desc:'First clear: +1 Hollow point'},elite:{emoji:'💀',name:'Elite Den',desc:'Boss +50% HP · guaranteed epic gear'},city:{emoji:'🏰',name:'Candy City',desc:'Rare landmark · big Sugar + Hunger Key'},boss:{emoji:'👑',name:'Boss Floor',desc:'Boss HP ×2 · checkpoint · +3 Hollow points'},trial:{emoji:'⚖️',name:'Sugar Crown Dare',desc:'Dare · 4 rounds of stacking curses · take the pot or risk it'},siege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Gate Rush · hold the circle against 5 gates · the pot bursts at the end'},glaze:{emoji:'🔷',name:'Glaze Vein',desc:'Foes +30% HP · guaranteed 💎 Crystal Glaze + 👑 Crown Icing'},gauntlet:{emoji:'⚔️',name:'Boss Gauntlet',desc:'No swarms · 3 champions, then the boss · guaranteed Rare + Epic gear'},delirium:{emoji:'🌫️',name:'Deep Fog',desc:'Survive recurring fog and hunt Fog Wraiths for bonus loot'},goldvault:{emoji:'🎰',name:'Golden Vault',desc:'Very rare · golden foes, Piñata and Caravan · big Sugar + 3 gear'}};   /* v8.3.81 เจ้าของ: 4 node พิเศษ */
 const DELVE_PLACES={spicy:['Ember Tunnels','Chili Vents','Pepper Mine','Cinder Hollow','Salsa Falls'],frosty:['Ice Caves','Frost Vault','Sherbet Hollow','Snowdrop Mine','Glacier Pass'],sweet:['Candy Grotto','Frosting Halls','Syrup Pools','Sprinkle Mine','Marzipan Cave'],sour:['Citrus Seep','Lemon Galleries','Tart Springs','Lime Hollows','Zest Mine'],fermented:['Spore Caverns','Mold Depths','Brew Cellar','Mushroom Hollow','Yeast Pits']};
 const DELVE_HUE={spicy:10,frosty:200,sweet:330,sour:75,fermented:280};
 function _dh(a,b){ let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+62300)|0; h=Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0)/4294967296; }
-function delveHW(d){ if(d<=0)return 0; const k=d%DELVE_SEG; return k===0?0:Math.min(DELVE_W,2*Math.min(k,DELVE_SEG-k)); }
-function delveFlavorAt(x,d){ const t=x*0.17+d*0.035+7.3,i=Math.floor(t),f=t-i,s=f*f*(3-2*f),v=_dh(i,9)*(1-s)+_dh(i+1,9)*s; return AMAP_FLAVORS[Math.max(0,Math.min(4,Math.floor(v*5)))]; }
+function delveHW(d){ if(d<=0)return 0; const k=d%DELVE_SEG; return k===0?0:DELVE_W; }   /* v8.3.243 เจ้าของ: 2–3 ห้องต่อชั้น (เดิมกว้างสุด 25 ช่อง) */
+function delveFlavorAt(x,d){ const t=x*0.75+d*0.23+3.3,i=Math.floor(t),f=t-i,s=f*f*(3-2*f),v=_dh(i,9)*(1-s)+_dh(i+1,9)*s; return AMAP_FLAVORS[Math.max(0,Math.min(4,Math.floor(v*5)))]; }
 function delveRow(d){ if(_DROWS.has(d))return _DROWS.get(d); let nodes;
   if(d<=0)nodes=[{x:0,d:0,id:'0,0',jx:0,jy:0,r:1,r2:1}];
   else { const hw=delveHW(d),R=mulberry32(Math.floor(_dh(d,77)*1e9)),xs=[];
-    if(hw===0)xs.push(0); else { for(let x=-hw;x<=hw;x++)if(R()<0.5)xs.push(x); while(xs.length<2){ const x=-hw+Math.floor(R()*(2*hw+1)); if(!xs.includes(x))xs.push(x); } }
+    if(hw===0)xs.push(0); else { for(let x=-hw;x<=hw;x++)if(R()<0.75)xs.push(x); while(xs.length<2){ const x=-hw+Math.floor(R()*(2*hw+1)); if(!xs.includes(x))xs.push(x); } }
     xs.sort((a,b)=>a-b); nodes=xs.map(x=>({x,d,id:x+','+d,jx:hw?(R()-0.5)*0.6:0,jy:hw?(R()-0.5)*0.5:0,r:R(),r2:R()})); }
   _DROWS.set(d,nodes); return nodes; }
 // เส้นจากแถว d → d+1 (E) + เส้นแนวนอนในแถว d (H) + ทางตัน (dead)
 function delveLinks(d){ if(_DLINKS.has(d))return _DLINKS.get(d); const A=delveRow(d),B=delveRow(d+1),R=mulberry32(Math.floor(_dh(d,131)*1e9)),E=[],H=[],dead=new Set();
   if(A.length===1||B.length===1)A.forEach(a=>B.forEach(b=>E.push([a.id,b.id])));
   else { const near=(n,L)=>L.slice().sort((p,q)=>Math.abs(p.x-n.x)-Math.abs(q.x-n.x));
-    A.forEach(a=>{ if(A.length>2&&dead.size<A.length-2&&R()<0.14){dead.add(a.id);return;} const s=near(a,B); E.push([a.id,s[0].id]); if(s[1]&&Math.abs(s[1].x-a.x)<=2&&R()<0.35)E.push([a.id,s[1].id]); });
+    A.forEach(a=>{ if(A.length>2&&dead.size<A.length-2&&R()<0.3){dead.add(a.id);return;} const s=near(a,B); E.push([a.id,s[0].id]); if(s[1]&&Math.abs(s[1].x-a.x)<=1&&R()<0.6&&!E.some(e=>{ const ax=+e[0].split(',')[0],bx=+e[1].split(',')[0]; return (ax-a.x)*(bx-s[1].x)<0; }))E.push([a.id,s[1].id]); });
     const live=A.filter(a=>!dead.has(a.id)); B.forEach(b=>{ if(!E.some(e=>e[1]===b.id))E.push([near(b,live)[0].id,b.id]); }); }
   for(let i=0;i+1<A.length;i++)if(A[i].x+2>=A[i+1].x&&R()<0.15)H.push([A[i].id,A[i+1].id]);
   const o={E,H,dead}; _DLINKS.set(d,o); return o; }
@@ -254,7 +254,11 @@ function amapAdj(id){ const n=amapNode(id); if(!n)return []; const d=n.d,out=[];
   const L=delveLinks(d); L.E.forEach(e=>{ if(e[0]===id)out.push(e[1]); }); L.H.forEach(e=>{ if(e[0]===id)out.push(e[1]); else if(e[1]===id)out.push(e[0]); });
   return out; }
 function delveSave(){ const s=Save.data; if(s.atlasMapVer!==3){ const old=Object.keys(s.atlasMap||{}).filter(k=>(s.atlasMap[k]|0)>0).length; s.delve={clears:{},best:0}; if(old)s.delveComp=old; delete s.atlasMap; delete s.atlasClears; s.atlasMapVer=3; }
-  if(!s.delve||typeof s.delve!=='object')s.delve={clears:{},best:0}; if(!s.delve.clears)s.delve.clears={}; return s.delve; }
+  if(!s.delve||typeof s.delve!=='object')s.delve={clears:{},best:0}; if(!s.delve.clears)s.delve.clears={}; if(s.delve.v!==2)delveMapV2(s.delve); return s.delve; }
+/* v8.3.243 แผนที่ใหม่: ห้องเดิมไม่ตรงกับผังใหม่ → เปิดทางหนึ่งเส้นจากเมืองถึงชั้นลึกสุดเดิม · ชั้นสูงสุด/รางวัล/แต้มไม่แตะ */
+function delveMapV2(dv){ let m=dv.best|0; for(const k of Object.keys(dv.clears))if((dv.clears[k]|0)>0)m=Math.max(m,+k.split(',')[1]||0); dv.v=2; dv.clears={}; if(m<=0)return;
+  let reach=[['0,0']]; for(let d=0;d<m;d++){ const E=delveLinks(d).E,nx=new Map(); for(const p of reach)for(const e of E)if(e[0]===p[p.length-1]&&!nx.has(e[1]))nx.set(e[1],p.concat(e[1])); const live=[...nx.values()].filter(p=>d+1>=m||!delveLinks(d+1).dead.has(p[p.length-1])); if(!live.length)break; reach=live; }
+  reach[0].slice(1).forEach(id=>{ dv.clears[id]=1; }); }
 function amapData(){ return delveSave().clears; }
 function amapCleared(id){ return id==='0,0'||(amapData()[id]|0)>0; }
 function amapOpen(id){ return !!amapNode(id)&&(amapCleared(id)||amapAdj(id).some(amapCleared)); }

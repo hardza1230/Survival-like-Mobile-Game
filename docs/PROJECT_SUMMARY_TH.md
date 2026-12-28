@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.242** · `game.js` ~33.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.243** · `game.js` ~33.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -38,6 +38,7 @@
 | Flavourless (เดิม Clear the Fog · v8.3.93 · เปลี่ยนชื่อ v8.3.164) | `CLEANAIR_V3` สภาพอากาศแบบ Delirium แทน Lost Wisps (มืด/ตามหา Wisp): `fogWxSpawn`/`fogWxTick` หมอกสีอ่อน `FOG_COL` ความทึบ `FOG_ALPHA` 0.30 + ก้อนหมอกลอย · ทุกมอน (ไม่รวมบอส) HP +25% ดาเมจ +15% (`fogWxBuff` · ถอดดาเมจคืนตอนจบ) · `fogWraith` ทุก 6 วิ (มอนเดิมย้อมสีหมอก HP ×3 · พร้อมกันสูงสุด 4 · รอใบสั่งอาร์ต) · รอด `FOG_SEC` 45 วิ = ผ่าน · ฆ่า Wraith ตัวละ +10% รางวัลภารกิจ (`o._fogMul` คูณ Sugar + จำนวน Currency · สูงสุด +100%) · ไม่มีมอนเงาและฉากมืดตอนเริ่มแล้ว · โบนัสดาว = โดนไม่เกิน 8 ครั้ง · Delve โหนด Delirium ใช้ระบบนี้ · Ruby เงียบจนกว่าเสียง A30 มา |
 | Flavourless ขาวดำ (v8.3.241) | `grayInstall` เติม `uGray` ในเชเดอร์ SINGLE/MOBILE/MULTI ของ Phaser (src/05 · เรียกก่อนสร้างเกม src/30) · `graySet` เปิดตอนกล้องโลกวาด ปิดก่อน HUD · `fogGray` / `fogGrayK` / `fogGrayKeep` (src/23) · Graphics และฮีโร่/กระสุนศัตรู (`tintFill=3`) ยังมีสี · ไม่มีรอบวาดเพิ่ม · เครื่องไม่มี WebGL ใช้หมอกบางเดิม |
 | เศษกระจก Flavourless (v8.3.242) | `FOG_SHARD` (src/05) · `fogShardSpot/fogShard/fogShardTick/fogShardBreak/fogShardFoes` (src/23) · ภาพ `dec_c24_glass_shard` คงสีด้วย `graySelf` · มอนธรรมดาไม่เกิน `maxLive` · Wraith ของกระจกไม่ติดเพดาน 4 ตัว · ลูกศรชี้กระจกเมื่อไม่มี Wraith |
+| แผนที่ Root Hollow ใหม่ (v8.3.243) | `DELVE_W=1` · `delveLinks` ไม่ให้เส้นตัดกัน · `delveFlavorAt` รสหลากขึ้นในแนวแคบ · `delveMapV2` ย้ายเซฟ · `buildAtlasMap` / `atlasBand` (canvas ก้อนเดียว) / `rootMapDraw` / `atlasPanel` / `atlasRing` (src/21) · เทส `tests/root-hollow-map-83243.test.cjs` |
 | Ruby สอนครั้งเดียว (v8.3.243) | `rubyTip` นับ `rubySeen` เมื่อได้พูดจริง (ติดหน้าการ์ด = ลองใหม่) · `questFocus` เช็ก `questFocusSeen` ตลอดเซฟ (เดิมทุกด่าน) · `counterTeach` 1 ครั้ง (เดิม 2) · เตือนทุก ~24 วิ เฉพาะ `_tipNew` ของด่านนั้น |
 | บอสพูดใน Delve (v8.3.243) | `bossTalks()` = Story หรือ `_delveRun` (ไม่รวม Rift/Pinnacle/Boss Rush) · ใช้ใน `bossLine`, `tickBossSay`, `voiceBossSlip` · เดิมจำกัดด้วย `storyVoice()` |
 | ชุดเจ้าของ v8.3.164 | Mint พลังตีปกติ .38→.55 · กรงบอส Wax Cage/Honey Prison เป็นกำแพงทึบจริง (`bossWall` · `BOSS_WALL_*`) · กองภารกิจรอง C2–C3 รวมภารกิจ C1 ฉบับเต็ม (`SIDE_C1_IN_C2`) · เอาปุ่ม ⚡ Auto หน้า Equipment ออก (`GEAR_AUTO_BTN=false`) · เสียงติ้งถี่: สูตร Grandma เว้น 600ms เบาลง · คริเว้น .2 วิ (`SFX_CRIT_GAP`) ตัดโทนจากโค้ด · หมอกวาดตามกล้องตอนสอนส่องมอนไกล |

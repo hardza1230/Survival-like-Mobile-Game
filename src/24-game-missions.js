@@ -730,7 +730,7 @@
     this.hmRedHud(r);
   }
   hmRedSetupFailed(kind){
-    window.__pendingMenu=kind==='delve'?'atlas':'mouthEvent';window.GameLoader?.hide?.();
+    window.__pendingMenu='mouthEvent';window.GameLoader?.hide?.();
     this.scene.restart();
   }
   hmRedFloor(r){
@@ -831,8 +831,8 @@
     const {win,sub}=r.result,items=[this.add.rectangle(w/2,h/2,w,h,0x180f1f,.94)];
     items.push(this.add.text(w/2,h/2-87,win?'Cinder Maw defeated':'Cinder Maw', {fontFamily:'sans-serif',fontStyle:'bold',fontSize:'25px',color:'#ffd99a',align:'center',wordWrap:{width:w-36}}).setOrigin(.5));
     items.push(this.add.text(w/2,h/2-25,sub,{fontFamily:'sans-serif',fontSize:'15px',color:'#fff0e5',align:'center',wordWrap:{width:w-40}}).setOrigin(.5));
-    const z=this._endBtn(items,w/2,h/2+64,Math.min(290,w-40),48,0x834758,r.kind==='delve'?'Back to Hollow':'Back to Hunger’s Mouth',{primary:true});
-    this._overBtns.push({...z,fn:()=>{window.__pendingMenu=r.kind==='delve'?'atlas':'mouthEvent';this.scene.restart();}});
+    const z=this._endBtn(items,w/2,h/2+64,Math.min(290,w-40),48,0x834758,'Back to Hunger’s Mouth',{primary:true});
+    this._overBtns.push({...z,fn:()=>{window.__pendingMenu='mouthEvent';this.scene.restart();}});
     out.add(items).setVisible(true);
   }
   hmUpdateRedTag(S){

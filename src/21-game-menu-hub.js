@@ -1140,131 +1140,113 @@
   startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
     Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); }
   buildAtlas(){
-    this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amView=null;this._amDrag=null;this._screenBg('⛏ Root Hollow','screen_atlas','event');
+    this._amBand=null;this._amView=null;this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amDrag=null;
+    if(this._atlasTab!=='tree'){ this.menu.add(this.add.rectangle(0,0,this.W,this.H,0x28122a,1).setOrigin(0)); this.buildAtlasMap(); this.menu.setVisible(true); return; }
+    this._screenBg('Floor Rewards','screen_atlas','event'); this.tapZones=[];
     const w=this.W,h=this.H,cw=Math.min(w-28,460),cx=(w-cw)/2,at=atlasData();let top=(w<=h?100:70);const th=recipeThemes(),best=Save.data.recipeBest||{};
     const T=(x,y,t,sz,c,st)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:cw-16}}).setOrigin(0.5,0);this.menu.add(q);return q;};
-    const tab=this._atlasTab==='tree'?'tree':'board',tw2=(cw-10)/2;
-    [['board','⛏ Root Hollow'],['tree','🏁 Floor Rewards']].forEach(([k,l],i)=>{ const x=cx+i*(tw2+10),g=this.add.graphics();g.fillStyle(tab===k?0x6b2bd9:0x241a30,1);g.fillRoundedRect(x,top-4,tw2,30,10);this.menu.add(g);
-      const q=this.add.text(x+tw2/2,top+11,l,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffffff'}).setOrigin(0.5);this.menu.add(q); this._zone(x,top-4,tw2,30,()=>{this._atlasTab=k;this.buildAtlas();}); });
-    if(tab==='tree'){ this.buildAtlasTree(cx,cw,top+36,T); this.menu.setVisible(true); return; }
-    top+=36;
-    this.buildAtlasMap(cx,cw,top); this.menu.setVisible(true);
+    this._zone(0,0,110,78,()=>{ Sfx.back(); this._atlasTab='board'; this.buildAtlas(); }); this.tapZones[this.tapZones.length-1].back=true;   // Floor Rewards → กลับแผนที่
+    this.buildAtlasTree(cx,cw,top,T); this.menu.setVisible(true);
   }
-  // v6.3.0: หน้าเตรียมรัน Recipe หน้าเดียว — แผนที่ · Build · Pact · เป้าดรอป · ตัวคูณรวม · Run
-  // v6.19: แผนที่ Atlas แบบเดินทาง — วาดด้วยโค้ด (ถ้ามีอาร์ต atlas_map_bg / atlas_node_* / atlas_hub / atlas_pinnacle จะใช้แทน)
-  // v6.21: Atlas ทั้ง 100 แมพบนผืนเดียว · ลากเพื่อ pan · หยิก/ปุ่ม +− เพื่อซูม · แตะแมพ = ดูข้อมูล แตะซ้ำ = วางแผนรัน
-  // v6.30 Mochi Delve: ผืนแผนที่สูงไม่จำกัด · วาดเฉพาะแถวรอบมุมมอง (band) แล้ว rebuild เมื่อเลื่อนออกนอก band
-  atlasLayout(){ if(this._amLayout)return this._amLayout; const CW=64,RH=96,C0=(DELVE_W+1.5)*CW,top=90,maxD=delveDeepest()+1;
-    const pos=n=>({x:C0+(n.x+n.jx)*CW,y:top+(n.d+n.jy)*RH});
-    return (this._amLayout={CW,RH,C0,top,MW:C0*2,H:top+(maxD+10)*RH,maxD,fogD:maxD+3,landD:maxD+8,pos,rowAt:y=>Math.floor((y-top)/RH)}); }
-  atlasViewClamp(){ const v=this._amv,R=this._amRect,L=this.atlasLayout(); if(!v||!R)return; v.s=Math.max(v.min,Math.min(2.4,v.s));
-    const w=L.MW*v.s,h=L.H*v.s; v.x=w<=R.w?(R.w-w)/2:Math.min(0,Math.max(R.w-w,v.x)); v.y=h<=R.h?(R.h-h)/2:Math.min(0,Math.max(R.h-h,v.y));
-    if(this._amView)this._amView.setPosition(R.x+v.x,R.y+v.y).setScale(v.s); }
-  atlasViewFocus(mx,my,s){ const v=this._amv,R=this._amRect; if(s)v.s=s; v.x=R.w/2-mx*v.s; v.y=R.h/2-my*v.s; this.atlasViewClamp(); this.atlasBandCheck(); }
-  atlasZoomAt(sx,sy,ns){ const v=this._amv,R=this._amRect,mx=(sx-R.x-v.x)/v.s,my=(sy-R.y-v.y)/v.s; v.s=Math.max(v.min,Math.min(2.4,ns)); v.x=sx-R.x-mx*v.s; v.y=sy-R.y-my*v.s; this.atlasViewClamp(); this.atlasBandCheck(); }
-  atlasVisRows(){ const v=this._amv,R=this._amRect,L=this.atlasLayout(); return [L.rowAt(-v.y/v.s)-1,L.rowAt((R.h-v.y)/v.s)+1]; }
-  atlasBandCheck(){ const b=this._amBand; if(!b||!this._amView)return; const [a,z]=this.atlasVisRows(); if(a<b[0]||z>b[1])this.buildAtlas(); }
-  atlasPointerDown(p){ const R=this._amRect; if(!R||p.x<R.x||p.x>R.x+R.w||p.y<R.y||p.y>R.y+R.h)return false;
-    const d=this._amDrag||(this._amDrag={pts:{}}); d.pts[p.id]={x:p.x,y:p.y,sx:p.x,sy:p.y}; const ids=Object.keys(d.pts);
-    if(ids.length===1){ d.moved=false; d.ox=this._amv.x; d.oy=this._amv.y; d.id=p.id; }
-    else if(ids.length===2){ const [a,b]=ids.map(k=>d.pts[k]); d.pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:this._amv.s}; d.moved=true; }
-    return true; }
-  atlasPointerMove(p){ const d=this._amDrag; if(!d||!d.pts[p.id])return false; const q=d.pts[p.id]; q.x=p.x; q.y=p.y; const ids=Object.keys(d.pts);
-    if(ids.length>=2&&d.pinch){ const [a,b]=ids.slice(0,2).map(k=>d.pts[k]); const v=this._amv,R=this._amRect,ns=Math.max(v.min,Math.min(2.4,d.pinch.s0*Math.hypot(a.x-b.x,a.y-b.y)/d.pinch.d0)),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,mx=(cx-R.x-v.x)/v.s,my=(cy-R.y-v.y)/v.s; v.s=ns; v.x=cx-R.x-mx*v.s; v.y=cy-R.y-my*v.s; this.atlasViewClamp(); return true; }
-    if(p.id===d.id){ if(Math.hypot(p.x-q.sx,p.y-q.sy)>8)d.moved=true; if(d.moved){ this._amv.x=d.ox+(p.x-q.sx); this._amv.y=d.oy+(p.y-q.sy); this.atlasViewClamp(); } }
-    return true; }
-  atlasPointerUp(p){ const d=this._amDrag; if(!d||!d.pts[p.id])return false; const tap=!d.moved&&Object.keys(d.pts).length===1; delete d.pts[p.id];
-    if(!Object.keys(d.pts).length){ this._amDrag=null; if(!tap){ this.atlasBandCheck(); } } else { d.pinch=null; const k=Object.keys(d.pts)[0],q=d.pts[k]; q.sx=q.x; q.sy=q.y; d.id=+k; d.ox=this._amv.x; d.oy=this._amv.y; d.moved=true; }
-    if(tap)this.atlasTapAt(p.x,p.y); return true; }
-  atlasTapAt(sx,sy){ const v=this._amv,R=this._amRect,L=this.atlasLayout(),mx=(sx-R.x-v.x)/v.s,my=(sy-R.y-v.y)/v.s; let hit=null,bd=26+14/v.s;
-    const d0=Math.max(0,L.rowAt(my)-1); for(let d=d0;d<=Math.min(d0+2,L.landD);d++)delveRow(d).forEach(n=>{ const q=L.pos(n),dd=Math.hypot(mx-q.x,my-q.y); if(dd<bd){bd=dd;hit=n;} }); if(!hit)return;
+  /* v8.3.243 เจ้าของ: แผนที่ Root Hollow ใหม่ทั้งหน้า (คอนเซปต์เดิม ขุดลงไปเลือกทางเอง) — ชั้นดินแบบเค้กสีตามรส · อุโมงค์โค้ง · 2–3 ห้องต่อชั้น · เต็มจอ เลื่อนขึ้นลงอย่างเดียว
+     พื้น+อุโมงค์+ป้าย วาดลง canvas ก้อนเดียว (_rhmapN) เฉพาะช่วงรอบจอ แล้ววาดซ้ำเมื่อเลื่อนเกินขอบ → ไม่มี Graphics วาดใหม่ทุกเฟรม · ไอคอนห้องเป็นภาพเดิม delve_node_* */
+  atlasLayout(){ if(this._amLayout)return this._amLayout; const w=this.W,h=this.H,cw=w,RH=104,top=(w<=h?92:58)+84,deep=delveDeepest(),fogD=deep+3,landD=deep+8,CW=Math.min(124,(cw-116)/2.36);
+    return (this._amLayout={cw,RH,CW,top,deep,fogD,landD,H:top+(landD+.6)*RH,pos:n=>({x:cw/2+14+(n.x+(n.jx||0)*.55)*CW,y:top+(n.d+(n.jy||0)*.45)*RH}),rowAt:y=>Math.floor((y-top)/RH+.5)}); }
+  atlasPanelH(){ return this._amMore?292:150; }
+  atlasViewH(){ return this.H-(this._amPanelOn?this.atlasPanelH()+10:0); }
+  atlasViewClamp(){ const v=this._amv,L=this.atlasLayout(); if(!v)return; v.y=Math.max(0,Math.min(Math.max(0,L.H-this.atlasViewH()),v.y)); if(this._amView)this._amView.y=-v.y; if(this._amBand&&(v.y<this._amBand[0]||v.y+this.H>this._amBand[1]))this.atlasBand(); }
+  atlasViewFocus(y){ this._amv=this._amv||{y:0}; const hd=this.W<=this.H?92:58; this._amv.y=y-(hd+(this.atlasViewH()-hd)*.52); this.atlasViewClamp(); }
+  atlasPointerDown(p){ const R=this._amRect; if(!R||p.x<R.x||p.x>R.x+R.w||p.y<R.y||p.y>R.y+R.h)return false; if(this._amDrag)return true;
+    this._amFling?.stop?.(); this._amFling=null; this._amDrag={id:p.id,x:p.x,y:p.y,o:this._amv.y,moved:false,ly:p.y,lt:performance.now(),vel:0}; return true; }
+  atlasPointerMove(p){ const d=this._amDrag; if(!d||p.id!==d.id)return false; if(!d.moved&&Math.hypot(p.x-d.x,p.y-d.y)>8)d.moved=true;
+    if(d.moved){ const t=performance.now(),dt=Math.max(1,t-d.lt); d.vel=d.vel*.6+.4*(d.ly-p.y)/dt*1000; d.ly=p.y; d.lt=t; this._amv.y=d.o-(p.y-d.y); this.atlasViewClamp(); } return true; }
+  atlasPointerUp(p){ const d=this._amDrag; if(!d||p.id!==d.id)return false; this._amDrag=null; if(!d.moved){ this.atlasTapAt(p.x,p.y); return true; }
+    if(Math.abs(d.vel)>120&&performance.now()-d.lt<90)this._amFling=this.tweens.add({targets:this._amv,y:this._amv.y+Math.max(-900,Math.min(900,d.vel*.32)),duration:520,ease:'Cubic.easeOut',onUpdate:()=>{ if(this._amView?.active)this.atlasViewClamp(); }}); return true; }
+  atlasTapAt(sx,sy){ const L=this.atlasLayout(),my=sy+this._amv.y; let hit=null,bd=46;
+    const d0=Math.max(0,L.rowAt(my)-1); for(let d=d0;d<=Math.min(d0+2,L.landD);d++)delveRow(d).forEach(n=>{ const q=L.pos(n),dd=Math.hypot(sx-q.x,my-q.y)-(d===0?20:0); if(dd<bd){bd=dd;hit=n;} }); if(!hit)return;
     Sfx.select&&Sfx.select();
     if(hit.d===0){ if(atlasPinnacleOpen()||(Save.data.riftKeys||0)>=PINNACLE_KEY_COST)this.startPinnacle(); else this.menuToast('🏠 Mochitopia · conquer Boss Floor 30 (or find 🗝 in Candy Cities) to face The Hunger Beneath','#ff9bb5'); return; }
-    if(!amapOpen(hit.id)){ const nd=amapNode(hit.id); this.menuToast(nd&&(nd.type==='city'||nd.type==='boss')&&hit.d<=L.landD?'🌫️ '+AMAP_TYPES[nd.type].emoji+' '+AMAP_TYPES[nd.type].name+' at Floor '+hit.d+' · dig a path to reach it':'🌫️ Clear a connected cave to reveal this place','#ff9bb5'); return; }
-    this._amapSel=hit.id; const mt=mapTable(); mt.node=hit.id; Save.save(); this.buildAtlas(); }
-  buildAtlasMap(cx,cw,top){
-    const w=this.W,h=this.H; this._amLayout=null; const L=this.atlasLayout(),next=amapNext(),dv=delveSave();
+    if(!amapOpen(hit.id)){ const nd=amapNode(hit.id); this.menuToast(nd&&(nd.type==='city'||nd.type==='boss')?AMAP_TYPES[nd.type].emoji+' '+AMAP_TYPES[nd.type].name+' at Floor '+hit.d+' · dig a path to reach it':'🌫️ Clear a connected room to open this one','#ff9bb5'); return; }
+    this.atlasSelect(hit.id); }
+  atlasSelect(id){ this._amapSel=id; const mt=mapTable(); if(mt.node!==id){ mt.node=id; Save.save(); } this.atlasRing(); this.atlasPanel(); }
+  loadRootMapArt(){ if(this._rhArt)return; const miss=['delve_node_normal','delve_node_vault','delve_node_shrine','delve_node_elite','delve_node_city','delve_node_boss','delve_home','delve_cleared_mark','amap_trial','amap_siege'].filter(k=>ASSET_IMAGES[k]&&!this.realTex(k)); if(!miss.length)return; this._rhArt=true;
+    try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._rhArt=false; if(this.state==='menu'&&this.menuScreen==='atlas'&&this._amView?.active){ this.atlasBand(); this.atlasPanel(); } },{all:true,quiet:true}); }catch(e){ this._rhArt=false; } }
+  buildAtlasMap(){
+    const w=this.W,h=this.H; this._amLayout=null; this._amMore=false; this._amFling?.stop?.(); const L=this.atlasLayout(),dv=delveSave(),next=amapNext();
     if(Save.data.delveComp){ const N=Save.data.delveComp; delete Save.data.delveComp; Save.addSugar(40*N); Save.addCurrency('chaos',Math.ceil(N/4)); Save.save(); this.menuToast('⛏ The map became Root Hollow · '+N+' old maps refunded: 🍬'+(40*N)+' + chaos ×'+Math.ceil(N/4),'#9dff9d'); }
-    const T=(x,y,t,sz,c,st,o)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center'}).setOrigin(0.5,o===undefined?0.5:o);this.menu.add(q);return q;};
-    T(w/2,top+6,'⛏ Root Hollow · Best Floor '+(dv.best||0)+' · Bosses '+delveBossesDown(),w<360?10:12,'#ffe08a','bold');
-    const selN=this._amapSel!=null?amapNode(this._amapSel):null,panel=!!(selN&&selN.d>0&&amapOpen(selN.id)),PH=panel?240:0;
-    const R=this._amRect={x:cx,y:top+102,w:cw,h:h-62-(top+102)-PH};
-    this.uiPillBtn(this.menu,w/2,top+77,Math.min(cw,270),32,0x754044,'🔺','Cinder Maw practice · free',()=>this.hmRedEnter('delve'));
-    const fit=R.w/L.MW; if(!this._amv){ this._amv={x:0,y:0,s:0.8,min:fit}; const nn=next&&amapNode(next),q=nn?L.pos(nn):{x:L.C0,y:L.top}; this._amv.x=R.w/2-q.x*0.8; this._amv.y=R.h/2-q.y*0.8; } this._amv.min=fit;
-    const tb=(cw-3*8)/4; [{e:'🏠',lbl:'Mochitopia',fn:()=>this.atlasViewFocus(L.C0,L.top,Math.max(this._amv.s,0.8))},
-      {e:'⬇',lbl:'frontier',fn:()=>{ const nn=next&&amapNode(next); if(nn){const q=L.pos(nn); this._amapSel=next; this.atlasViewFocus(q.x,q.y,Math.max(this._amv.s,0.8)); this.buildAtlas();} }},
-      {e:'➕',lbl:'zoom in',fn:()=>this.atlasZoomAt(R.x+R.w/2,R.y+R.h/2,this._amv.s*1.35)},
-      {e:'➖',lbl:'zoom out',fn:()=>this.atlasZoomAt(R.x+R.w/2,R.y+R.h/2,this._amv.s/1.35)}].forEach((t,k)=>{ const x=cx+k*(tb+8),y=top+20,g=this.add.graphics();
-      g.fillStyle(0x241a30,1); g.fillRoundedRect(x,y,tb,36,8); g.lineStyle(2,0x8d8499,0.8); g.strokeRoundedRect(x,y,tb,36,8); this.menu.add(g); T(x+tb/2,y+12,t.e,13,'#ffffff'); T(x+tb/2,y+28,t.lbl,8,'#cfc2df','bold'); this._zone(x,y,tb,36,t.fn); });
-    const bgG=this.add.graphics(); bgG.fillStyle(0x0d0913,1); bgG.fillRoundedRect(R.x,R.y,R.w,R.h,14); this.menu.add(bgG);
-    const view=this._amView=this.add.container(0,0); this.menu.add(view);
-    const mk=this.make.graphics({x:0,y:0},false); mk.fillStyle(0xffffff); mk.fillRoundedRect(R.x,R.y,R.w,R.h,14); view.setMask(mk.createGeometryMask());
-    const V=(o)=>{view.add(o);return o;}, VT=(x,y,t,sz,c,st)=>V(this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center'}).setOrigin(0.5));
-    this.atlasViewClamp(); const [va,vz]=this.atlasVisRows(),d0=Math.max(0,va-12),d1=Math.min(L.landD,vz+12); this._amBand=[d0,d1];
-    // เขตรส (พื้น) · แถบสีต่อช่อง (placeholder ของ delve_bg_<flavor>)
-    // v6.34.1: เลิกปูพื้นรสเป็น tileSprite ต่อช่วง (158 ชิ้น → มือถือค้าง/แอปปิด) · ใช้แถบสีเดิม
-    const bg=V(this.add.graphics());
-    for(let d=Math.max(1,d0);d<=d1;d++){ const fogA=d>L.fogD?0.35:1; for(let x=-DELVE_W-1;x<=DELVE_W+1;x++){ const fl=delveFlavorAt(x,d); bg.fillStyle(fl.color,0.10*fogA); bg.fillRect(L.C0+(x-0.5)*L.CW,L.top+(d-0.5)*L.RH,L.CW+1,L.RH+1); }
-      if(d%DELVE_SEG===0){ bg.lineStyle(2,0xffd166,0.35); bg.lineBetween(0,L.top+d*L.RH,L.MW,L.top+d*L.RH); }
-      if(d%5===0||d===1)VT(18,L.top+d*L.RH,'D'+d,11,'#cfc2df','bold').setAlpha(0.7); }
-    if(this.textures.exists('delve_fog')&&d1>L.fogD){ const fy=L.top+(Math.max(d0,L.fogD)+0.5)*L.RH; V(this.add.tileSprite(0,fy,L.MW,L.top+(d1+1)*L.RH-fy,'delve_fog').setOrigin(0,0).setAlpha(0.55)); }
-    // ป้ายเขตรส (ทุก 10 ชั้น)
-    for(let d=Math.max(5,d0-(d0%10)+5);d<=d1;d+=10){ for(let x=-DELVE_W;x<=DELVE_W;){ const fl=delveFlavorAt(x,d); let e=x; while(e<DELVE_W&&delveFlavorAt(e+1,d)===fl)e++;
-      const room=(e-x+1)*L.CW-10,l=VT(0,L.top+(d-0.42)*L.RH,fl.emoji+' '+fl.name.toUpperCase(),11,'#ffffff','bold').setAlpha(d<=L.fogD?0.55:0.25),k=Math.min(1,room/l.width);
-      if(k<.75)l.destroy(); else l.setScale(k).setX(L.C0+(x-.5)*L.CW+5+l.width*k/2); x=e+1; } }   /* v8.3.235 ป้ายเขตรสอยู่ในเขตของตัวเอง ไม่ทับป้ายข้าง ๆ (เขตแคบ = ย่อ · แคบเกินไป = ไม่ขึ้น) */
-    // เส้นทาง
-    const lg=V(this.add.graphics()),vis=n=>n.d<=L.fogD;
-    for(let d=d0;d<=d1;d++){ if(d+1>L.fogD&&d>L.fogD)break; const Lk=delveLinks(d); [...Lk.E,...Lk.H].forEach(([a,b])=>{ const A=amapNode(a),B=amapNode(b); if(!vis(A)||!vis(B))return; const pa=L.pos(A),pb=L.pos(B),ca=amapCleared(a),cb=amapCleared(b);
-      const w=ca&&cb?7:ca||cb?5:3,col=ca&&cb?0xffd166:ca||cb?0xe6dcf0:0x5a4d6a,al=ca&&cb?0.95:ca||cb?0.75:0.45;
-      // v6.32 ทางแบบอุโมงค์ Delve: ลง → เลี้ยว → ลง (มุมฉาก) · จุดเลี้ยวขยับตาม seed
-      const path=A.d===B.d?[pa,pb]:(()=>{ const my=pa.y+(pb.y-pa.y)*(0.3+0.4*_dh(A.x*31+B.x,A.d+977)); return [pa,{x:pa.x,y:my},{x:pb.x,y:my},pb]; })();
-      lg.lineStyle(w+4,0x0a0710,al*0.8); for(let i=0;i+1<path.length;i++)lg.lineBetween(path[i].x,path[i].y,path[i+1].x,path[i+1].y);
-      lg.lineStyle(w,col,al); for(let i=0;i+1<path.length;i++)lg.lineBetween(path[i].x,path[i].y,path[i+1].x,path[i+1].y);
-      lg.fillStyle(col,al); for(let i=1;i+1<path.length;i++)lg.fillCircle(path[i].x,path[i].y,w/2); }); }
-    // node
-    const ng=V(this.add.graphics());
-    for(let d=d0;d<=d1;d++)delveRow(d).forEach(r=>{ const n=amapNode(r.id),q=L.pos(n),open=amapOpen(n.id),t=amapClears(n.id),sel=this._amapSel===n.id,land=n.type==='city'||n.type==='boss'||n.type==='home';
-      if(!open&&d>L.fogD&&!land)return; const big=land?24:n.type==='normal'?15:18,col=n.flavor.color,tk=(n.type==='trial'||n.type==='siege')&&this.textures.exists('amap_'+n.type)?'amap_'+n.type:'delve_node_'+(n.type==='home'?'home':n.type);   /* v8.1.93 ใบ 74 ไอคอนห้อง */
-      if(n.type==='home'){ if(this.textures.exists('delve_home')){ V(this.add.image(q.x,q.y,'delve_home')).setDisplaySize(96,96); } else { ng.fillStyle(0x3a2a50,1); ng.fillCircle(q.x,q.y,34); ng.lineStyle(3,atlasPinnacleOpen()?0xff7ab8:0xffffff,1); ng.strokeCircle(q.x,q.y,34); VT(q.x,q.y,'🏠',28,'#ffffff'); }
-        VT(q.x,q.y-50,'MOCHITOPIA',13,'#ffffff','bold'); { const pb=V(this.add.graphics()),pt=VT(q.x,q.y+50,atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens The Last Bite',10,atlasPinnacleOpen()?'#ff9bd0':'#cfc2df','bold'),pw=pt.width+16; pb.fillStyle(0x140f1c,.94); pb.fillRoundedRect(q.x-pw/2,q.y+41,pw,18,9); }   /* v8.3.235 พื้นรองตัวหนังสือ เส้นทางไม่ขีดทับ */ return; }
-      if(!open){ ng.fillStyle(0x14101a,land?0.9:0.7); ng.fillCircle(q.x,q.y,land?big:9); ng.lineStyle(2,land?0x8d7aa8:0x3a3048,land?0.8:0.5); ng.strokeCircle(q.x,q.y,land?big:9); if(land)VT(q.x,q.y,AMAP_TYPES[n.type].emoji,16,'#ffffff').setAlpha(0.55); return; }
-      if(this.textures.exists(tk)){ V(this.add.image(q.x,q.y,tk)).setDisplaySize(big*2.4,big*2.4); if(sel||!t){ ng.lineStyle(sel?4:3,sel?0xffffff:col,1); ng.strokeCircle(q.x,q.y,big+3); } }
-      else { if(!t){ ng.fillStyle(col,0.25); ng.fillCircle(q.x,q.y,big+7); } ng.fillStyle(t?0x3a2f12:0x1f1830,1); ng.fillCircle(q.x,q.y,big); ng.lineStyle(sel?4:3,sel?0xffffff:t?0xffd166:col,1); ng.strokeCircle(q.x,q.y,big); }
-      if(!this.textures.exists(tk))VT(q.x,q.y-1,AMAP_TYPES[n.type].emoji,land?20:13,'#ffffff'); // v6.35: ไอคอนข้อมูลย้ายไปแผง
-      if(t){ if(this.textures.exists('delve_cleared_mark'))V(this.add.image(q.x+big-2,q.y+big-4,'delve_cleared_mark')).setDisplaySize(20,20); else VT(q.x,q.y+big+8,'✓',10,'#ffe08a','bold'); }
-      if(n.id===next){ const a=VT(q.x,q.y-big-13,'▼',13,'#9dff9d','bold'); this.tweens.add({targets:a,y:a.y-5,yoyo:true,repeat:-1,duration:420}); } });
-    // v6.31 แผงถ้ำที่เลือก: ข้อมูล + mod ประจำถ้ำ + Build/Heat + Start (แทนหน้า Map Table)
-    if(panel){ const sn=selN,ty=AMAP_TYPES[sn.type],t=amapClears(sn.id),r=mapTableRecipe(),m=recipeMul(r),inf=amapInfluence(sn.id),IL=amapInfLayers(inf),rw=amapRewardOf(sn.id),y0=h-PH+6;
-      const pg=this.add.graphics(); pg.fillStyle(0x1c1426,0.97); pg.fillRoundedRect(cx,y0,cw,PH-12,12); pg.lineStyle(2,sn.flavor.color,1); pg.strokeRoundedRect(cx,y0,cw,PH-12,12); this.menu.add(pg);
-      { const bk='delve_bossfloor_'+sn.flavor.id; if(sn.type==='boss'&&this.textures.exists(bk)){ const im=this.add.image(cx+cw/2,y0+(PH-12)/2,bk); im.setScale(Math.max(cw/752,(PH-12)/416)); im.setCrop((752-cw/im.scaleX)/2,(416-(PH-12)/im.scaleY)/2,cw/im.scaleX,(PH-12)/im.scaleY); im.setAlpha(0.32); this.menu.add(im); } }
-      const TL=(x,y,txt,sz,c,st)=>{const q=this.add.text(x,y,txt,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c}).setOrigin(0,0.5);this.menu.add(q);return q;};
-      // v6.35 แผงอ่านง่าย: หัว / ตาราง 2×2 / mods / ตัวคูณ / ปุ่ม
-      TL(cx+14,y0+18,sn.name,16,'#ffffff','bold');
-      { const bl=ty.emoji+' '+ty.name,bwid=bl.length*6.5+18; const g=this.add.graphics(); g.fillStyle(sn.flavor.color,0.28); g.fillRoundedRect(cx+cw-14-bwid,y0+8,bwid,20,10); this.menu.add(g); TL(cx+cw-14-bwid/2,y0+18,bl,10,'#ffffff','bold').setOrigin(0.5,0.5); }
-      {const lt=delveLoot(sn.d);TL(cx+14,y0+38,'⛏ Floor '+sn.d+'  ·  💠 '+(lt.tier==='legend'?'Legend':'Epic')+' loot ×'+lt.mul.toFixed(2)+(t?'  ·  ✓ ×'+t:'')+(delveGuardBadges()?'  ·  🏅'+delveGuardBadges():''),11,t?'#ffe08a':'#bfb5ca');}
-      const sep=this.add.graphics(); sep.lineStyle(1,0x4a4059,1); sep.lineBetween(cx+12,y0+52,cx+cw-12,y0+52); this.menu.add(sep);
-      const md=sn.mission?WAVE_OBJECTIVES[sn.mission]:null,colW=(cw-28)/2;
-      const cell=(i,lab,val,c)=>{ const xx=cx+14+(i%2)*colW,yy=y0+66+Math.floor(i/2)*34; TL(xx,yy,lab,9,'#8d8499','bold'); const v=TL(xx,yy+15,val,12,c||'#ffffff','bold'); if(v.width>colW-8)v.setScale((colW-8)/v.width); };
-      cell(0,'FLAVOR',sn.flavor.emoji+' '+sn.flavor.name); cell(1,'REWARD',rw.emoji+' '+rw.name,'#ffe08a');
-      cell(2,'MISSION',md?md.emoji+' '+md.name:delveRoomKind(sn)?'🍖 Feast':'—','#9dff9d'); { const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(m=>m.heat>pb&&m.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(m=>m.heat>pb); cell(3,'NEXT MILESTONE',nm?'Floor '+nm.heat*5+' '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070'); }
-      const my=y0+142; TL(cx+14,my,'MODS',9,'#8d8499','bold');
-      if(!sn.mods.length)TL(cx+56,my,'No mods — easy cave',11,'#8d8499');
-      else { const n=sn.mods.length,gap=5,tw=Math.min(130,(cw-70-gap*(n-1))/n); let x=cx+56;
-        sn.mods.forEach(id=>{ const d=recipeModDef(id); if(!d)return; const g=this.add.graphics(); g.fillStyle(d.mech?0x5a2340:0x3a2a50,1); g.fillRoundedRect(x,my-12,tw,24,8); this.menu.add(g);
-          const l=TL(x+6,my,d.emoji+' '+d.name,10,'#ffffff'); if(l.width>tw-10)l.setScale((tw-10)/l.width); this._zone(x,my-12,tw,24,()=>this.menuToast(d.emoji+' '+d.name+': '+d.desc+' · rewards ×'+d.reward.toFixed(2),'#e6dcf0')); x+=tw+gap; }); }
-      const heat=0;
-      TL(cx+14,y0+166,'❤ Enemy HP ×'+(m.hp*(1+0.1*IL)).toFixed(1)+'      🎁 Rewards ×'+(m.reward*(1+0.15*IL)*(1+PACT_REWARD_PER_HEAT*heat)).toFixed(2),11,'#ffe08a','bold');
-      const by=y0+PH-30,bw=(cw-24)/3;
-      const chip=(bx,label,col,fn)=>{const g=this.add.graphics(); g.fillStyle(0x241a30,1); g.fillRoundedRect(bx,by-16,bw,32,9); g.lineStyle(2,col,0.9); g.strokeRoundedRect(bx,by-16,bw,32,9); this.menu.add(g); T(bx+bw/2,by,label,11,'#ffffff','bold'); this._zone(bx,by-16,bw,32,fn);};
-      const stones=typeof domainStones==='function'?domainStones():Save.data.hungerStones|0,dom=stones>0&&!['home','boss','vault','shrine'].includes(sn.type),sw=dom?(cw-24)*.58:cw-16;   /* v8.1.92 🪨 Hunger Stone → Hunger's Domain */
-      if(dom)TL(cx+cw-10,by-24,'Uses 1 🪨 · spent even if you fall',9,'#d9c2ff','bold').setOrigin(1,.5);   /* v8.3.131 Fun Audit: เตือนก่อนใช้หิน */
-      let domainReview=null; if(dom)this.uiPillBtn(this.menu,cx+cw-8-((cw-24)*.42)/2,by,(cw-24)*.42,34,0x8a4fd8,'🪨','Belly ×'+stones,()=>{ const now=this.time?.now||0;if(domainReview==null||now-domainReview>6500){domainReview=now;this.menuToast('Uses 1 Hunger Stone, no refund if you fall. Tap Belly again to enter.','#e8ccff');return;} if(now-domainReview<350)return;domainReview=null;this.a12?.('ui_domain_button',.45); const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=true; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); });
-      this.uiPillBtn(this.menu,dom?cx+8+sw/2:cx+cw/2,by,sw,34,COLORS.pink,'▶','Start',()=>{
-        const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=false; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); }); }
-    else T(w/2,h-34,'Drag to dig through the map · pinch or ➕➖ to zoom · tap a cave',11,'#efe4f8').setStroke?.('#1d0f16',3);
+    const sig=Object.keys(dv.clears).length+'|'+dv.best,fresh=this._amSig!==sig; this._amSig=sig;   // เคลียร์ห้องใหม่ = เลือกและเลื่อนไปห้องถัดไป
+    if(fresh||this._amapSel==null||!amapNode(this._amapSel)||!amapOpen(this._amapSel))this._amapSel=next||null;
+    this._amPanelOn=!!this._amapSel; this._amv={y:fresh||!this._amv?0:this._amv.y||0}; this._amBand=null; this._amView=this.add.container(0,0); this.menu.add(this._amView);
+    this._amTop=this.add.container(0,0); this._amPanelC=this.add.container(0,0); this.menu.add([this._amTop,this._amPanelC]);
+    if(fresh&&this._amapSel)this.atlasViewFocus(L.pos(amapNode(this._amapSel)).y); else this.atlasViewClamp(); if(!this._amBand)this.atlasBand();
+    // หัวจอ: เงาไล่ลง + ชั้นลึกสุด + Rewards
+    const hd=w<=h?92:58,hy=w<=h?55:26,hg=this.add.graphics(); hg.fillStyle(0x28122a,.96).fillRect(0,0,w,hd-14); hg.fillGradientStyle?.(0x28122a,0x28122a,0x28122a,0x28122a,.96,.96,0,0); hg.fillRect(0,hd-14,w,28); this._amTop.add(hg);
+    const T=(x,y,t,sz,c)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c}).setOrigin(.5); this._amTop.add(q); return q; };
+    T(w/2,hy-8,'Root Hollow',w<=h?19:16,'#fff1e7'); T(w/2,hy+12,'Best Floor '+(dv.best||0)+(delveBossesDown()?' · 👑 '+delveBossesDown():''),11,'#ffd98a');
+    const pill=(x,pw,t,fn,back)=>{ const g=this.add.graphics(); g.fillStyle(0x291733,.95).fillRoundedRect(x,hy-17,pw,34,17).lineStyle(1.5,0xe5bb6b,.9).strokeRoundedRect(x,hy-17,pw,34,17); this._amTop.add(g); T(x+pw/2,hy,t,back?13:11.5,'#fff1e7'); this._zone(back?0:x-6,Math.max(0,hy-33),pw+(back?28:18),62,fn); if(back)this.tapZones[this.tapZones.length-1].back=true; };
+    pill(12,82,'‹ Back',()=>{ Sfx.back(); const N=this._navStack; if(N&&N[N.length-1]==='event')N.pop(); this._curMenu='event'; this.menuScreen='event'; this.buildMenuScreen(); },true);
+    pill(w-98,86,'🏁 Rewards',()=>{ this._atlasTab='tree'; this.buildAtlas(); });
+    this.atlasPanel(); this.loadRootMapArt();
+  }
+  /* วาดช่วงรอบจอใหม่: canvas + ไอคอน */
+  atlasBand(){ const V=this._amView,L=this.atlasLayout(); if(!V)return; const h=this.H,k=Math.min(2,Math.max(1,typeof RENDER_DPR==='undefined'?1:RENDER_DPR),4096/L.cw,4096/(h+4*L.RH)),y0=Math.floor(this._amv.y-2*L.RH),bh=h+4*L.RH; this._amBand=[y0,y0+bh];
+    V.removeAll(true); const key='_rhmap'+(this._rhN=(this._rhN||0)+1),t=this.textures.createCanvas(key,Math.ceil(L.cw*k),Math.ceil(bh*k)); if(t){ const c=t.getContext(); c.save(); c.scale(k,k); c.translate(0,-y0); this.rootMapDraw(c,L,y0,bh); c.restore(); t.refresh();
+      const im=this.add.image(0,y0,key).setOrigin(0).setDisplaySize(L.cw,bh); im.once?.('destroy',()=>{ try{ this.textures.exists(key)&&this.textures.remove(key); }catch(e){} }); V.add(im); }
+    this._amRingC=this.add.container(0,0); V.add(this._amRingC);
+    const d0=Math.max(0,L.rowAt(y0)),d1=Math.min(L.landD,L.rowAt(y0+bh)+1),img=(tk,x,y,s,a=1)=>{ if(!this.textures.exists(tk))return false; V.add(this.add.image(x,y,tk).setDisplaySize(s,s).setAlpha(a)); return true; };
+    for(let d=d0;d<=d1;d++)delveRow(d).forEach(r=>{ const n=amapNode(r.id),q=L.pos(n),open=amapOpen(n.id),land=n.type==='boss'||n.type==='city'; if(d>L.fogD&&!land)return;
+      if(n.type==='home'){ if(!img('delve_home',q.x,q.y-6,120))V.add(this.add.text(q.x,q.y,'🏠',{fontSize:'40px'}).setOrigin(.5)); return; }
+      const own=n.type==='trial'||n.type==='siege'?'amap_'+n.type:'delve_node_'+n.type,s=(land?88:58)*(open?1:.74),a=open?(amapCleared(n.id)?.85:1):land?.6:.4,ok=img(own,q.x,q.y-4,s,a)||img('delve_node_normal',q.x,q.y-4,s,a);
+      if(AMAP_TYPES[n.type].emoji&&(!ok||!this.textures.exists(own)))V.add(this.add.text(q.x,q.y-6,AMAP_TYPES[n.type].emoji,{fontSize:(open?22:16)+'px'}).setOrigin(.5).setAlpha(a));
+      if(amapCleared(n.id)&&!img('delve_cleared_mark',q.x+24,q.y+16,24))V.add(this.add.text(q.x+22,q.y+14,'✓',{fontSize:'16px',color:'#ffe08a'}).setOrigin(.5)); });
+    this.atlasRing(); V.y=-this._amv.y; }
+  /* แสงรอบห้องที่เลือก + ลูกศรชี้ห้องถัดไป */
+  atlasRing(){ const C=this._amRingC,L=this.atlasLayout(); if(!C?.active)return; C.removeAll(true); const n=this._amapSel!=null?amapNode(this._amapSel):null; if(!n||n.d<=0)return; const q=L.pos(n),big=n.type==='boss'||n.type==='city'?46:36,g=this.add.graphics();
+    for(let i=5;i>0;i--)g.fillStyle(0xfff0aa,.13).fillEllipse(q.x,q.y,(big+i*7)*2.2,(big+i*7)*1.8); g.lineStyle(4,0xffffff,1).strokeEllipse(q.x,q.y,big*2.2,big*1.8); C.add(g); this.tweens.add({targets:g,alpha:.55,yoyo:true,repeat:-1,duration:720}); }
+  /* canvas 2D: ชั้นดิน · ราก · อุโมงค์ · ป้าย (พิกัดแผนที่) */
+  rootMapDraw(x,L,y0,bh){ const W=L.cw,RH=L.RH,PAL={spicy:['#6e2f2a','#823a30'],frosty:['#2f4663','#3a567a'],sweet:['#74394f','#8a4760'],sour:['#56582c','#686b36'],fermented:['#4a3365','#5b407a']},yEnd=y0+bh,rgba=(c,a)=>'rgba('+(c>>16)+','+((c>>8)&255)+','+(c&255)+','+a+')',wv=(X,p)=>Math.sin(X/46+p)*7+Math.sin(X/19+p*2)*2.1;
+    x.fillStyle='#8a5a44'; x.fillRect(0,y0,W,bh); const da=Math.max(0,L.rowAt(y0)-1),dz=L.rowAt(yEnd)+1;
+    for(let d=da;d<=dz;d++){ const n0=amapNode(delveRow(Math.max(1,d))[0].id),pp=PAL[n0.flavor.id]||PAL.sweet,y=L.top+(d-.5)*RH;
+      for(let j=0;j<2;j++){ const yy=y+j*RH/2,p=d*1.7+j; x.beginPath(); x.moveTo(0,yy+wv(0,p)); for(let X=12;X<W+12;X+=12)x.lineTo(X,yy+wv(X,p)); x.strokeStyle='rgba(255,235,215,'+(j?.07:.22)+')'; x.lineWidth=j?2:4; x.stroke(); x.lineTo(W+12,yy+RH); x.lineTo(0,yy+RH); x.closePath(); x.fillStyle=pp[j]; x.fill(); }
+      for(let i=0;i<16;i++){ const z=2+_dh(d*31+i,3)*5; x.fillStyle=i%3?'rgba(20,6,14,.28)':'rgba(255,235,220,.16)'; x.beginPath(); x.ellipse(_dh(d*31+i,1)*W,y+_dh(d*31+i,2)*RH,z*1.4,z,_dh(i,d)*3,0,7); x.fill(); } }
+    x.fillStyle='rgba(30,10,26,.20)'; x.fillRect(0,y0,W,bh); x.lineCap='round'; x.lineJoin='round';
+    for(let d=da;d<=dz;d++){ const r=d%2,sx=r?W+12:-12,D=r?-1:1,sy=L.top+(d+.45)*RH+_dh(d,3)*26,ln=22+_dh(d,5)*34; [[15,'#1a0c12'],[11,'#5b3524'],[4,'#7d4c31']].forEach(([lw,c])=>{ x.strokeStyle=c; x.lineWidth=lw; x.beginPath(); x.moveTo(sx,sy); x.bezierCurveTo(sx+D*ln*.4,sy-20,sx+D*ln*.7,sy+30,sx+D*ln,sy+12+_dh(d,8)*28); x.stroke(); }); }
+    const N=[],E=[]; for(let d=da;d<=Math.min(dz,L.fogD);d++){ delveRow(d).forEach(r=>N.push(amapNode(r.id))); const K=delveLinks(d); [...K.E,...K.H].forEach(([a,b])=>{ const A=amapNode(a),B=amapNode(b); if(B.d>L.fogD)return; const ca=amapCleared(a),cb=amapCleared(b); E.push({a:L.pos(A),b:L.pos(B),flat:A.d===B.d,both:ca&&cb,one:ca||cb}); }); }
+    const lay=(w,col,f)=>{ x.lineWidth=w; E.forEach(e=>{ if(f&&!f(e))return; const {a,b}=e; x.strokeStyle=col(e); x.beginPath(); x.moveTo(a.x,a.y); if(e.flat)x.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+14,b.x,b.y); else x.bezierCurveTo(a.x,a.y+RH*.55,b.x,b.y-RH*.55,b.x,b.y); x.stroke(); }); },
+      blob=(n,r,col)=>{ const q=L.pos(n),p=n.x*2+n.d; x.fillStyle=col; x.beginPath(); for(let i=0;i<=40;i++){ const a=i/40*6.2832,z=r*(1+.055*Math.sin(a*3+p)+.03*Math.cos(a*5+p*2)); x[i?'lineTo':'moveTo'](q.x+Math.cos(a)*z*1.18,q.y+Math.sin(a)*z*.92); } x.closePath(); x.fill(); },
+      R=n=>n.type==='home'?48:n.type==='boss'||n.type==='city'?40:amapOpen(n.id)?33:26;
+    E.sort((a,b)=>(a.both-b.both)||(a.one-b.one));   // ทางที่เดินแล้วอยู่บนสุด
+    lay(30,()=>'#2a1018'); N.forEach(n=>blob(n,R(n)+5,'#2a1018')); lay(23,e=>e.one?'#a87352':'#4d2f38'); N.forEach(n=>blob(n,R(n),amapOpen(n.id)?'#a87352':'#4d2f38')); lay(15,e=>e.both?'#ecc083':e.one?'#c99a76':'#5a3a42'); N.forEach(n=>{ if(amapOpen(n.id))blob(n,R(n)-6,amapCleared(n.id)?'#ecc083':'#d6a985'); });
+    x.setLineDash?.([1,12]); lay(5,()=>'#b5652f',e=>e.both); lay(4,()=>'rgba(255,240,220,.65)',e=>e.one&&!e.both); x.setLineDash?.([]);
+    const T=(t,X,Y,s,c)=>{ x.font='bold '+s+'px NunitoUI, sans-serif'; x.textAlign='center'; x.textBaseline='middle'; const m=(x.measureText(t)?.width||0)/2+4; X=Math.max(m,Math.min(W-m,X)); x.lineWidth=4; x.strokeStyle='rgba(20,8,16,.85)'; x.strokeText(t,X,Y); x.fillStyle=c; x.fillText(t,X,Y); };
+    N.forEach(n=>{ if(n.type==='home'||!amapOpen(n.id)||amapCleared(n.id))return; const q=L.pos(n),r=R(n)+3; x.strokeStyle=rgba(n.flavor.color,.95); x.lineWidth=3; x.beginPath(); x.ellipse(q.x,q.y,r*1.12,r*.92,0,0,7); x.stroke(); T(this.rootRoomLabel(n),q.x,q.y+r*.92+11,10.5,'#fff1e0'); });
+    { const n=amapNode('0,0'),q=L.pos(n); if(q.y+70>y0)T(atlasPinnacleOpen()?'✦ The Hunger Beneath is open':'✦ Floor 30 opens The Last Bite',q.x,q.y-70,10,atlasPinnacleOpen()?'#ff9bd0':'#ffe8c8'); }
+    const fy=L.top+(L.fogD+.4)*RH,g=x.createLinearGradient(0,fy-60,0,fy+50); g.addColorStop(0,'rgba(26,12,32,0)'); g.addColorStop(1,'rgba(26,12,32,.94)'); if(yEnd>fy-60){ x.fillStyle=g; x.fillRect(0,fy-60,W,yEnd-fy+60); }
+    for(let d=Math.max(1,da);d<=Math.min(dz,L.landD);d++){ if(d>L.fogD&&d%DELVE_SEG)continue; const y=L.top+d*RH; x.fillStyle=d%DELVE_SEG?'#4a2c2a':'#8a3b52'; x.strokeStyle='#1a0c12'; x.lineWidth=2; x.beginPath(); if(x.roundRect)x.roundRect(4,y-11,30,20,6); else x.rect(4,y-11,30,20); x.fill(); x.stroke(); T(String(d),19,y,11,'#ffe8c0'); } }
+  rootRoomLabel(n){ const m=n.mission&&WAVE_OBJECTIVES[n.mission],ty=AMAP_TYPES[n.type]; return m&&(n.type==='normal'||n.type==='elite')?m.emoji+' '+m.name:n.type==='normal'?'🍖 Feast':(ty.emoji+' '+ty.name).trim(); }
+  /* แผงห้องที่เลือก: ชื่อ · ภารกิจ · รางวัล · Enter · More = รายละเอียด */
+  atlasPanel(){ const C=this._amPanelC,w=this.W,h=this.H; if(!C?.active)return; C.removeAll(true); this.tapZones=this.tapZones.filter(z=>!z.amp); const sn=this._amapSel!=null?amapNode(this._amapSel):null,on=!!(sn&&sn.d>0&&amapOpen(sn.id)); this._amPanelOn=on;
+    const hd=w<=h?92:58,PH=on?this.atlasPanelH():0,cx=10,cw=w-20,y0=h-PH-10; this._amRect={x:0,y:hd,w,h:h-(on?PH+10:0)-hd}; this.atlasViewClamp(); if(!on)return;
+    const Z=(x,y,zw,zh,fn)=>{ this._zone(x,y,zw,zh,fn); this.tapZones[this.tapZones.length-1].amp=true; },T=(x,y,t,sz,c,ox=0,fit=0)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c}).setOrigin(ox,.5); if(fit&&q.width>fit)q.setScale(fit/q.width); C.add(q); return q; };
+    const pg=this.add.graphics(); pg.fillStyle(0x26142c,.97).fillRoundedRect(cx,y0,cw,PH,16).lineStyle(2.5,sn.flavor.color,1).strokeRoundedRect(cx,y0,cw,PH,16); C.add(pg);
+    const ty=AMAP_TYPES[sn.type],r=mapTableRecipe(),m=recipeMul(r),rw=amapRewardOf(sn.id),t=amapClears(sn.id),own=sn.type==='trial'||sn.type==='siege'?'amap_'+sn.type:'delve_node_'+sn.type,ik=this.textures.exists(own)?own:'delve_node_normal';
+    if(this.textures.exists(ik))C.add(this.add.image(cx+38,y0+40,ik).setDisplaySize(58,58)); if(ik!==own||!this.textures.exists(ik))T(cx+38,y0+38,ty.emoji||'🍖',22,'#ffffff',.5);
+    T(cx+74,y0+22,sn.name,16,'#ffffff',0,cw-74-70); T(cx+74,y0+43,'Floor '+sn.d+'  ·  '+sn.flavor.emoji+' '+sn.flavor.name+(t?'  ·  ✓ ×'+t:''),11.5,'#d9c8dc',0,cw-90);
+    T(cx+74,y0+63,this.rootRoomLabel(sn),12.5,'#a5f0a5',0,(cw-90)*.56); T(cx+cw-14,y0+63,'🎁 '+rw.emoji+' '+rw.name,12.5,'#ffe08a',1,(cw-90)*.42);
+    T(cx+cw-14,y0+22,this._amMore?'Less ⌄':'More ›',11.5,'#e2cfe8',1); Z(cx+cw-72,y0-4,76,48,()=>{ this._amMore=!this._amMore; this.atlasPanel(); });
+    if(this._amMore){ const lt=delveLoot(sn.d),sep=this.add.graphics(); sep.lineStyle(1,0x5a4668,1).lineBetween(cx+14,y0+82,cx+cw-14,y0+82); C.add(sep); const row=(i,a,b,c)=>{ T(cx+16,y0+98+i*20,a,10.5,'#a998b4'); T(cx+cw-16,y0+98+i*20,b,12,c,1,cw*.62); };
+      const pb=pactBestChar(egCharKey()),nm=(egCharKey()==='cocoa'&&pb<TITAN_RAGE4_HEAT&&!PACT_MILESTONES.some(q=>q.heat>pb&&q.heat<TITAN_RAGE4_HEAT))?{heat:TITAN_RAGE4_HEAT,emoji:'🗿',name:'Titan Rage IV'}:PACT_MILESTONES.find(q=>q.heat>pb);
+      row(0,'Enemy HP','❤ ×'+m.hp.toFixed(1),'#ffb0b0'); row(1,'Rewards','🎁 ×'+m.reward.toFixed(2),'#ffe08a'); row(2,'Loot','💠 '+(lt.tier==='legend'?'Legend':'Epic')+' ×'+lt.mul.toFixed(2)+(delveGuardBadges()?'  ·  🏅 '+delveGuardBadges():''),'#e6dcf0'); row(3,'Next milestone',nm?'Floor '+nm.heat*5+' · '+nm.emoji+' '+nm.name:'All claimed ✓','#ffb070');
+      if(ty.desc)T(cx+16,y0+180,ty.desc,10.5,'#cfe9ff',0,cw-32);
+      if(!sn.mods.length)T(cx+16,y0+206,'No extra rules in this room',11,'#a998b4'); else { const k=sn.mods.length,gap=5,tw=(cw-32-gap*(k-1))/k; sn.mods.forEach((id,i)=>{ const d=recipeModDef(id); if(!d)return; const x=cx+16+i*(tw+gap),g=this.add.graphics(); g.fillStyle(d.mech?0x5a2340:0x3a2a50,1).fillRoundedRect(x,y0+193,tw,26,9); C.add(g); T(x+tw/2,y0+206,d.emoji+' '+d.name,10.5,'#ffffff',.5,tw-10); Z(x,y0+190,tw,32,()=>this.menuToast(d.emoji+' '+d.name+': '+d.desc+' · rewards ×'+d.reward.toFixed(2),'#e6dcf0')); }); } }
+    const by=y0+PH-31,stones=typeof domainStones==='function'?domainStones():Save.data.hungerStones|0,dom=stones>0&&!['home','boss','vault','shrine'].includes(sn.type),bw=cw-24,sw=dom?bw*.6:bw,n0=this.tapZones.length;   /* v8.1.92 🪨 Hunger Stone → Hunger's Domain */
+    if(dom)T(cx+cw-14,y0+PH-60,'Uses 1 🪨 · spent even if you fall',9,'#d9c2ff',1);   /* v8.3.131 Fun Audit: เตือนก่อนใช้หิน */
+    const run=belly=>{ const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=belly; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); };
+    let domainReview=null; if(dom)this.uiPillBtn(C,cx+12+sw+8+(bw-sw-8)/2,by,bw-sw-8,42,0x8a4fd8,'🪨','Belly ×'+stones,()=>{ const now=this.time?.now||0;if(domainReview==null||now-domainReview>6500){domainReview=now;this.menuToast('Uses 1 Hunger Stone, no refund if you fall. Tap Belly again to enter.','#e8ccff');return;} if(now-domainReview<350)return;domainReview=null;this.a12?.('ui_domain_button',.45); run(true); });
+    this.uiPillBtn(C,cx+12+sw/2,by,sw,42,COLORS.pink,'▶','Enter',()=>run(false)); for(let i=n0;i<this.tapZones.length;i++)this.tapZones[i].amp=true;
   }
   buildAtlasTree(cx,cw,y,T){ const TRK=depthTrackShown(); const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
-    T(w/2,y,'Go deeper to unlock permanent Root Hollow bonuses and hero milestones.',11,'#e6dcf0');
+    T(w/2,y,'Go deeper for permanent bonuses and hero milestones',11,'#e6dcf0');
     T(w/2,y+18,'Best floor '+best,13,'#ffe08a','bold'); y+=38;
     if(typeof DELVE_MILESTONES!=='undefined'){
       const got=Save.data.delveMilestones||(Save.data.delveMilestones={});
@@ -1296,7 +1278,7 @@
     TRK.slice(pg*per,pg*per+per).forEach(t=>{ const n=t.kind==='passive'?ATLAS_NODES.find(x=>x.id===t.id):null,done=t.kind==='passive'?t.d<=best:t.d<=pb,g=this.add.graphics();
       g.fillStyle(done?0x2a2040:0x1c1426,1);g.fillRoundedRect(cx,y,cw,30,8);g.lineStyle(1.5,done?0xffd166:0x4a4059,1);g.strokeRoundedRect(cx,y,cw,30,8);this.menu.add(g);
       const lab=t.kind==='passive'?(n.emoji+' '+n.name+' +1 · '+n.desc):(t.m.emoji+' '+t.m.name+' (per hero)');
-      this.menu.add(this.add.text(cx+10,y+15,'D'+t.d,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:done?'#ffe08a':'#8d8499'}).setOrigin(0,0.5));
+      this.menu.add(this.add.text(cx+10,y+15,'F'+t.d,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:done?'#ffe08a':'#8d8499'}).setOrigin(0,0.5));
       this.menu.add(this.add.text(cx+48,y+15,lab,{fontFamily:'sans-serif',fontSize:'9.5px',color:done?'#ffffff':'#a99fb8',fixedWidth:cw-80}).setOrigin(0,0.5));
       this.menu.add(this.add.text(cx+cw-10,y+15,done?'✓':'🔒',{fontFamily:'sans-serif',fontSize:'12px',color:'#9dff9d'}).setOrigin(1,0.5)); y+=34; });
     if(pages>1)this.uiPillBtn(this.menu,w/2,y+20,Math.min(cw,240),36,0x5a4b75,'','Page '+(pg+1)+'/'+pages+' ›',()=>{ this._dtPage=(pg+1)%pages; this.buildAtlas(); });
@@ -1623,6 +1605,7 @@
     text(y+274,'Clear reward: Rare gear. Leaving a started fight spends the entry.',11,'#f4ccd0');
     if(gate&&Save.data.tutorialDone)this.evBtn(x,y+352,Math.min(cw-20,280),52,gate==='retry'?'Try again free':'Enter · 1 Red Hunger Stone',()=>this.hmRedEnter('event'));
     else text(y+340,'Story mouths give Ember and Rift fragments.',12,'#ffe08a');
+    if(Save.endgameUnlocked?.()&&Save.data.tutorialDone)this.uiPillBtn(this.menu,x,y+404+30,Math.min(cw,270),36,0x754044,'🔺','Cinder Maw practice · free',()=>this.hmRedEnter('delve'));   /* v8.3.243 ย้ายมาจากหน้าแผนที่ */
     const keys=['mouth_red_boss','mouth_red_fragment'];if(!this._mouthMenuLoad&&keys.some(k=>!this.realTex(k))){
       this._mouthMenuLoad=true;this.ensureGroup(k=>keys.includes(k),()=>{this._mouthMenuLoad=false;if(this.state==='menu'&&this.menuScreen==='mouthEvent'&&keys.every(k=>this.realTex(k)))this.buildMenuScreen();},{all:true,quiet:true});
     }

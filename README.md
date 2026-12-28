@@ -4,7 +4,7 @@
 
 > ผู้เล่นคือ Keeper ผู้นำเหล่า Seedbearers ทวงคืนรสชาติและความทรงจำจาก The Great Hunger
 >
-> สถานะเอกสาร: **28 ธันวาคม 2026 · โค้ดเกม v8.3.242** · กำลังเตรียม Closed test บน Google Play (ไม่กำหนดวัน) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
+> สถานะเอกสาร: **28 ธันวาคม 2026 · โค้ดเกม v8.3.243** · กำลังเตรียม Closed test บน Google Play (ไม่กำหนดวัน) · เวอร์ชันล่าสุดและรายละเอียดดู `CLAUDE.md` บรรทัด Latest delivery
 
 **ล่าสุด (v8.3.159–162 · 14–15 ธ.ค.):** ระดับง่าย/กลาง/ยาก + loot bomb บอส · การ์ดเลเวลอัพน้อยลง ~30% · Hunger’s Mouth มี Elite/มือบอสตามจำนวนฆ่า · เวลาด่านเดินเสมอ · ไอเทมสนามตั้งแต่ C1-2 · ดาเมจโจมตีพื้นฐานฮีโร่เท่า Strawberry · การ์ดโลภ 🍯 · สัญญาต้องสาป ☠️ · เสียงสหาย Yuzu · เพลงหน้าโหลดใหม่ · รายละเอียด `docs/DELIVERIES.md` · รายการรอ QA `docs/STATUS.md`
 
@@ -19,6 +19,7 @@
 - **ภารกิจและกิจกรรมในสนาม:** ภารกิจที่ยังใช้ใน `WAVE_OBJECTIVES` (ตัดแล้ว 4: Last Light, Creeping Roots, Break Roots, Defend Nectar v8.3.236 · C2-1 กับ C3-5 สุ่มภารกิจจากกองกลาง) (เช่น Hunger Crack, Escort the Wisp, Flavourless (v8.3.93 สภาพอากาศแบบ Delirium: หมอกบางทั้งจอ 45 วิ ไม่มืด · มอน HP +25% ดาเมจ +15% · Fog Wraith ทุก 6 วิ ฆ่าได้รางวัล +10%/ตัว สูงสุด +100% · รอดครบ = ผ่าน), Grandma’s Pot, Frozen Pantry, Vault Altar) · เหตุการณ์สุ่มในด่าน Seed Rift และ Crown Root (v8.3.200) · Pact Relics · Mission Atlas
 - **Endgame:** Root Hollow (บอสดุขึ้นตามความลึก) · Rift (60 เศษสีเดียว = หิน 1 ก้อน) · Gumdrop ถาวร 6 ช่อง หลังจบ Chapter 2 · Pinnacle Boss · ยิ่งลึกยิ่งยาก ยิ่งได้ของดี (Boss Rush ซ่อนไว้)
   - **ชื่อใหม่ทั้งเกม v8.3.243 (เจ้าของ 28 ธ.ค.):** เลิกใช้ชื่อจาก Path of Exile ในข้อความและเสียงพูดทั้งหมด (Delve → **Root Hollow** · Atlas → Mission Cookbook · Pinnacle → The Last Bite …) · ตารางเต็ม `docs/NAMES.md` · ชื่อในโค้ดและเซฟคงเดิม · Ruby พูดใหม่ 6 ประโยค (A44)
+  - **แผนที่ Root Hollow ใหม่ v8.3.243 (เจ้าของ 28 ธ.ค.):** ชั้นดินแบบเค้กสีตามรส · อุโมงค์โค้งไม่ตัดกัน · 2–3 ห้องต่อชั้น (เดิมกว้างสุด 25 ช่อง) ชั้นที่หาร 10 ลงตัว = บอสห้องเดียว · เต็มจอ เลื่อนขึ้นลงอย่างเดียว ไม่มีซูม · แผงห้องเตี้ยลง ปุ่ม More ดูรายละเอียด · เซฟเดิมเก็บชั้นสูงสุดและเปิดทางถึงชั้นนั้น (`delveMapV2`) · ปุ่มฝึก Cinder Maw ย้ายไปหน้า Hunger’s Mouth
   - **Delve ย้ายไปหน้า Event v8.3.243 (เจ้าของ 28 ธ.ค.):** ช่องที่ 3 ข้าง Hunger’s Mouth (เห็นหลังจบเรื่อง) · ปุ่ม ENDGAME ใน Lobby และการ์ด Endgame หน้า Chapter ปิดด้วย `ENDGAME_SLOT_ON=false` · Endgame ใหม่: `docs/NIGHTMARE_DESIGN.md`
   - **Delve v8.3.81:** Combat Situation ตามหลอด Hunger 20/45/70% (Floor 10+ Mythic ×2) · Boss Twist · Gold Wave 5%/node · 🚪 ข้อแลกเปลี่ยนบนประตู 3 แบบ (v8.3.242 แทน Streak + Risk · `DELVE_DEALS` · `docs/DELVE_PHASE2.md`): 💨 Frenzy / 👥 Twin Elites / 💔 Glass Cannon · ⛩️ Shrine เลือก 1 ใน 3 ทุก node · node พิเศษ 🔷 Glaze Vein / ⚔️ Boss Gauntlet / 🌫️ Deep Delirium / 🎰 Golden Vault · ✦ Pinnacle Guardian ทุก 5 ชั้น + เหรียญ 🏅
   - **Delve เฟส 1 · ภารกิจคือตัวห้อง v8.3.237 (เจ้าของ 27 ธ.ค.):** การ์ดสถานการณ์ 2 ใบ + เปิดฉาก 15 วิ → ภารกิจเต็ม (มินิบอสครึ่งทาง) → บอสทันที · ห้อง 8 แบบ (Hunt · Escort · Hunger Crack · Flavourless · Mirror World · Hunger’s Mouth · Frozen Pantry · Grandma’s Golem) + ห้อง Feast 1 ใน 6 (หลอด Hunger เดิม) · เกิน 120 วิ บอสมาแต่ของเหลือครึ่ง · มอน 30% มีลูกเล่นตามรสชั้น · loot boom บอส 1+12 / 2+20 / 3+30 (ชั้น 1–9 / 10–19 / 20+) · Elite เกิดใน Delve แล้ว
