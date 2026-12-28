@@ -12,7 +12,7 @@ assert.deepEqual(rows.map(row=>row.key).sort(),species.flatMap(sp=>['walk','deat
 
 const a=source.indexOf('const STAGE_DECOR={'),b=source.indexOf('\n};',a)+3;
 const ctx={navigator:{},localStorage:{getItem:()=>null},console,location:{search:'',href:'http://x/'},document:{},
-  Phaser:{Math:{Clamp:(x,l,h)=>Math.max(l,Math.min(h,x))}},Save:{data:{}},TAU:2*Math.PI,WORLD:4000};
+  Phaser:{Math:{Clamp:(x,l,h)=>Math.max(l,Math.min(h,x))}},Save:{data:{}},TAU:2*Math.PI,WORLD:4000,inMapPt:(x,y,m=80)=>{const L=2000-m;return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];}};
 ctx.window=ctx;
 vm.createContext(ctx);
 vm.runInContext(source.match(/const [A-Z][A-Z0-9_]*=[^\n]*?GG_GOLD=[^\n]*?;(?=   \/\/)/)[0].replace(/^const /,'var '),ctx);   // v8.2.17 mission constants used by extracted methods

@@ -2,9 +2,9 @@
 
   /* ---------- STAGES / WAVES (Archero-style) ---------- */
   getPowerGuide(stageIndex){
-    const st=STAGES[stageIndex]||STAGES[0],rating=Save.power(this.character),recommended=stageRecommendedPower(STAGES.indexOf(st)),ratio=rating/recommended;
+    const st=STAGES[stageIndex]||STAGES[0],rating=Save.power(this.character),recommended=stageRecommendedPower(STAGES.indexOf(st),this.recipeMode?1:this.stageDiff),ratio=rating/recommended;
     // v6.55.17: ช่วยเฉพาะด่าน 1-2 · ด่าน 3+ = ของจริง ไม่ผ่อน และพลังเกินแนะนำ → ศัตรูถึกขึ้น (มีเพดาน)
-    const gap=stageIndex<2?Phaser.Math.Clamp(1-ratio,0,0.60):0,assist=gap*0.32,over=stageIndex>=2&&!this._v83Run?Math.max(0,ratio-1):0;   /* v8.3.12 เจ้าของ: C1 ต่อเนื่อง ไม่เพิ่มเลือด/ดาเมจศัตรูเพราะพลังผู้เล่นเกินแนะนำ */
+    const gap=stageIndex<2?Phaser.Math.Clamp(1-rating/(stageIndex?160:130),0,0.60):0/* v8.3.255 โบนัสน้ำตาลช่วยผู้เล่นใหม่คิดจากค่าเดิม 130/160 */,assist=gap*0.32,over=stageIndex>=2&&!this._v83Run?Math.max(0,ratio-1):0;   /* v8.3.12 เจ้าของ: C1 ต่อเนื่อง ไม่เพิ่มเลือด/ดาเมจศัตรูเพราะพลังผู้เล่นเกินแนะนำ */
     /* v8.3.114 เจ้าของ: พลังผู้เล่นไม่มีผลกับความยากอีก (เลิกทั้งผ่อนมอน C1-1/C1-2 และมอนถึกเมื่อพลังเกิน) · POWER_SCALES_ENEMY=false */
     const k=typeof POWER_SCALES_ENEMY!=='undefined'&&POWER_SCALES_ENEMY;
     return{rating,recommended,ratio,enemyHp:k?(1-assist)*(1+Math.min(0.35,over*0.25)):1,enemyDmg:k?(1-assist*0.78)*(1+Math.min(0.20,over*0.15)):1,reward:1+gap*0.50,label:ratio>=1.15?'Above recommended':ratio>=0.90?'Ready':ratio>=0.70?'Challenging':'Underpowered'};
@@ -99,7 +99,7 @@
     const V=this.cameras?.main?.worldView;   /* v8.3.199 ของตกแต่งนอกจอไม่ต้องวาด (C2-4 ~210 ชิ้น) · ขอบ 220 px เผื่อเดิน/Dash ระหว่างรอบตรวจ 0.2 วิ */
     if(V&&V.width)for(const arr of d.chunks.values())for(const o of arr){ const off=o.x<V.x-220||o.x>V.right+220||o.y<V.y-220||o.y>V.bottom+220; if(o.visible===off)o.setVisible(!off); }
   }
-  clearStageProps(){ this.clearBiome&&this.clearBiome(); this.floorClear?.(); this.mwShadowClear?.(); this.clearDecor(); this.clearChapterDepth();if(this.decoProps)this.decoProps.clear(true,true); if(this.solidProps)this.solidProps.clear(true,true); }
+  clearStageProps(){ this.smapEnd?.(); this.clearBiome&&this.clearBiome(); this.floorClear?.(); this.mwShadowClear?.(); this.clearDecor(); this.clearChapterDepth();if(this.decoProps)this.decoProps.clear(true,true); if(this.solidProps)this.solidProps.clear(true,true); }
   // จัดวาง props เป็น "Room" Waitบจุดเกิด (0,0) — เดินเรื่องด้วยเลย์เอาต์ที่ตั้งใจ ไม่ใช่พื้นลอย ๆ
   buildStageProps(i){
     this.clearStageProps();
@@ -120,7 +120,7 @@
   startStage(i){this._rubyOnce=null;this._rubyEpoch=(this._rubyEpoch|0)+1;this.rubyHide?.(true);this._rubyQ=[];this._qfRun={};this._tipNew={};this.clearJewels?.();this._rawStones=0;this._seedLoot=null;this._gateSpd=1;if(this._gateRun?.seed)this.gateTele?.(false);this._gateRun?.aisles?.destroy?.();if(!this.recipeMode)this._gateRun=null;this._firstMoveAt=null;this._lastBanner=null;this._bnSeen=null;this._bnMoveT=-1;this._a23AudioAt=0;this._holdFire=false;this.time?.delayedCall?.(0,()=>this.stageMood?.(this.recipeMode||this.riftMode?null:i));this.voiceStop?.();this._popN=0;this._huntUsed=false;this.time?.delayedCall?.(0,()=>{this.skinSwap?.(true);this.cosSetup?.();});if(typeof VoiceActing!=='undefined')VoiceActing.preloadUnique?.(this);this.storyMusicStop?.();this._voiceSlipSeen=false;this._voiceLowHp=false;this._rubyLowHp=false;this._voiceLevelPending=this._voiceEvolvePending=false;this.time?.delayedCall?.(1600,()=>{if(this.state==='play'&&this.stageIndex===i)this.voiceBark?.('start');});this.stopHubMotion?.(); this._pathTeach=null; this._newSpecies=[]; try{ this._bestW=new Set(BESTIARY.filter(m=>bestiaryLv(m.id)>=BEST_MAX_TIER).map(m=>m.id)); }catch(e){ this._bestW=null; } if(!this._dreamRequested)this.rubyStoryAt?.(i);this._bossSayObj?.destroy();this._bossSayObj=null;this._lvlQueued=false;this._minHpPct=1;this._starRes=null;
     this.clearChapterCombatWave(true);
     this._c1Combat=null;this._situ=null;this._hgr=null;this.floorClear?.();this.mwShadowClear?.();if(this._rushOn){this._rushEnd=0;this.tickSugarRush();}
-    this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;
+    this._v83Run=false;this._storyReplay=false;this._replayEvT=0;this._v83Mission=null;this.seasonEnvEnd?.();this._seasonEnv=null;this.smapEnd?.();
     this._a22Said={};
     this._forgeState=null;this._forgeLoot=Object.assign({},this.player&&this.player.forgeMods||{});this.clearCocoaCombat();const st=STAGES[i]; this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearExitPortal(); this.clearBossObjects();this.clearWaveObjective(); this.clearPickups(true); this.clearOrbs(); this.stageIndex=i; this._fieldDrops=null;this._storyKillHeal=null;this._lifeOnKillCd=0;this._storyBudget=null;this._replayMeter=null;this._leadUsed=false;this._bountyLead=false;if(this.pipG)this.pipG.setVisible(true); this._seasonState=null; this._rootThrone=null; this.stageElapsed=0; this.boss=null; this.mode='breather'; this.waveIndex=0; this.waveAlive=0;this.moveSlowT=0;this.drainPull=null;
     this._runBoxes=[]; this._legendN=0; this.greedClear?.(); this._greed=null; this._greedSeen=false; this._oath=null; this._oathDone=false; this._oathWant=false; this._runCurrency={}; this._preOpened=[]; this._gpLootMul=1; this._gpTeaT=0; this._charm=null; this._finEp=(this._finEp||0)+1; this.fieldItemClear?.();   // เคลียร์ไอเทม/กล่องค้างจากรอบก่อน + รีเซ็ตสะสมกล่อง/currency ของด่านนี้
@@ -148,7 +148,7 @@
       if(i>=5&&i<10&&this.textures.exists(bgKey)){ const src=this.textures.get(bgKey).getSourceImage(),cover=Math.min(2,Math.max(WORLD/(src.width||WORLD),WORLD/(src.height||WORLD))); this.bgTile.tileScaleX=this.bgTile.tileScaleY=cover; }
       else this.bgTile.tileScaleX=this.bgTile.tileScaleY=1.12;
       const fk=FLOOR_KEYS[i]; if(fk&&this.textures.exists(fk)){ this.bgTile.setTexture(fk); this.bgTile.tileScaleX=this.bgTile.tileScaleY=0.8; } }   // v5.54 พื้น seamless จริงแทน bg (bg ยังใช้เป็นภาพ story panel)   // พื้นหลังโซนตามด่าน + คืน tileScale (เผื่อมาจาก Training Ground)
-    this.buildStageProps(i);this.buildChapterDepth(i);this.buildDecor(i);   // props หลัก + parallax 2.5D เฉพาะ Chapter 2
+    this.buildStageProps(i);this.buildChapterDepth(i);this.smapStart?.(i);this.buildDecor(i);   // props หลัก + parallax 2.5D เฉพาะ Chapter 2
     this._powerGuide=this.getPowerGuide(i);const pg=this._powerGuide;
     const stageNo=st.chapterStage?('C'+(st.chapter+1)+'-'+st.chapterStage):(i+1),_d=this.diffMul();this._stageTxtAt=this.elapsed||0;this.stageTxt.setText(`Stage ${stageNo} · ${st.name} · ${_d.emoji}${_d.name} · Zone ${this.zoneLevel()}`);
     this.showBanner(`${st.emoji} Stage ${stageNo}: ${st.name}`, st.lore+' · ⚡ '+pg.rating+'/'+pg.recommended+' '+pg.label, 3000);
@@ -1159,7 +1159,7 @@
   }
   beginWave(w,seamless,beat){
     const st=STAGES[this.stageIndex],p=this.waveProfile(w); this._waveTimed=false; this._goldWave=false; this._crownCurse=null;
-    if(this._v83Run&&w!==st.miniAt){
+    if(this._v83Run&&w!==st.miniAt){ if(w>st.miniAt)this.smapOpen?.(2);   /* v8.3.255 เปิดทางผังด่าน */
       const d=this._c1Combat;
       if(d){d.delay=3;d.phase=null;d.patterns=[];}
       this.mode='wave';this.clearWaveObjective();this.startSurvivalWave(w,!!seamless);
@@ -1167,7 +1167,7 @@
       this.startChapterSituationWave?.(w);   /* v8.3.12 ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ */
       this.updateWaveText();return;
     }
-    if(w===st.miniAt){this.mode='miniWarning';this.setupSpawnRates(w);this.updateWaveText();
+    if(w===st.miniAt){this.mode='miniWarning';this.smapOpen?.(1);this.setupSpawnRates(w);this.updateWaveText();
       this.showBanner('⚠️ '+(beat?beat.title:st.mini),beat?beat.sub:(st.mini+' — get ready to find space to dodge'),2600);Sfx.bossWarn();this.screenFlash(0xff4d8f,0.18,500);
       this.scheduleStageEvent(2800,'miniWarning',()=>this.spawnMiniBoss());
     }else{this.mode='wave';this._goldWave=this.goldWaveRoll?.(w)||false;this.rpWaveCurse?.();this.startSurvivalWave(w,false);this.setupWaveObjective(w,p);const o=this.waveObjective; if(o&&this._goldWave)o._gold=true; this.waveTimedSetup?.(o); this.missionIntroExtra?.(o);
@@ -1565,7 +1565,7 @@
   spawnWaveRing(n){
     if(n<=0)return; const types=this.waveTypes&&this.waveTypes.length?this.waveTypes:['basic'];
     if(this._v83Run&&this.mode==='wave'){
-      const direction=Math.random()*Math.PI*2;
+      const direction=this.smapDir?.()??Math.random()*Math.PI*2;
       for(let i=0;i<n;i++){
         // Adjacent enemies approach as a pack, leaving an escape lane on the opposite side.
         const angle=direction+(i-(n-1)/2)*Math.min(.24,1.4/n);
@@ -1615,7 +1615,7 @@
   }
   spawnElite(allowRecycle=true,objective=false,arrival=null){
     if(this.storyCanSpawn?.(objective)===false)return null;
-    const ang=Math.random()*Math.PI*2, rad=Math.max(this.W,this.H)/this.viewZoom*0.6+40;
+    const ang=Math.random()*Math.PI*2, rad=Math.max(this.W,this.H)/this.viewZoom*0.6+40; if(this._smap&&!arrival)arrival=this.smapSpawn(ang);
     const [x,y]=arrival?[arrival.x,arrival.y]:(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*rad,this.player.y+Math.sin(ang)*rad);
     let e=this.enemies.getFirstDead(false); const eliteKey=this.stageIndex===0?this.antArtKey('elite'):(this.stageIndex===1?this.drainArtKey('elite'):this.stageIndex===2?this.fireArtKey('elite'):this.stageIndex===3?this.iceArtKey('elite'):this.stageIndex===4?this.stage5ArtKey('elite'):this.stageIndex===5?'ch2_enemy_atlas':this.stageIndex===8?'ch2_seasons_enemy_atlas':'e_tank'),eliteFrame=this.stageIndex===5?6:this.stageIndex===8?5:0;
     if(!e) e=this.enemies.create(x,y,eliteKey,eliteFrame); else { e.setTexture(eliteKey,eliteFrame); e.setActive(true).setVisible(true); if(e.body)e.body.enable=true; e.setPosition(x,y); }
@@ -2348,7 +2348,7 @@
     const lim=WORLD/2-130;let pos={x:this.player.x,y:this.player.y};
     if(n>1){ minR=Math.round(minR*1.6); maxR=Math.round(maxR*2.2); }   /* v8.1.105 เจ้าของ: ภารกิจหลายจุด (แกน Escort the Wisp ฯลฯ) กระจุกกลางแมพ → กระจายไกลขึ้นทั่วแมพ · ภารกิจจุดเดียวคงระยะเดิม */
     const base=Math.random()*TAU;   /* v8.1.77 เจ้าของ: Clean Air เดินไปขวาตลอด → จุดเดียวเคยเริ่มที่มุม 0 (ขวา) เสมอ */
-    for(let tryN=0;tryN<8;tryN++){const a=base+(i/n)*TAU+Phaser.Math.FloatBetween(-.38,.38)+tryN*.72,r=Phaser.Math.Between(minR,maxR);pos={x:Phaser.Math.Clamp(this.player.x+Math.cos(a)*r,-lim,lim),y:Phaser.Math.Clamp(this.player.y+Math.sin(a)*r,-lim,lim)};let blocked=false;
+    for(let tryN=0;tryN<8;tryN++){const a=base+(i/n)*TAU+Phaser.Math.FloatBetween(-.38,.38)+tryN*.72,r=Phaser.Math.Between(minR,maxR);pos={x:Phaser.Math.Clamp(this.player.x+Math.cos(a)*r,-lim,lim),y:Phaser.Math.Clamp(this.player.y+Math.sin(a)*r,-lim,lim)};let blocked=false;if(this._smap){const q=inMapPt(pos.x,pos.y,130);pos={x:q[0],y:q[1]};if(this.dist(pos.x,pos.y,this.player.x,this.player.y)<minR*.6)blocked=true;}
       if(this.solidProps)this.solidProps.children.iterate(s=>{if(s&&s.active&&this.dist(pos.x,pos.y,s.x,s.y)<135)blocked=true;});if(!blocked)break;}
     return pos;
   }
@@ -2581,7 +2581,7 @@
   spawnPurifyWisp(){
     const o=this.waveObjective;if(!o||o.type!=='purge')return;
     this.killPurifyWisp(false);
-    const a=Phaser.Math.FloatBetween(0,TAU),x=Phaser.Math.Clamp(this.player.x+Math.cos(a)*70,-WORLD/2+90,WORLD/2-90),y=Phaser.Math.Clamp(this.player.y+Math.sin(a)*70,-WORLD/2+90,WORLD/2-90);
+    const a=Phaser.Math.FloatBetween(0,TAU),[x,y]=inMapPt(this.player.x+Math.cos(a)*70,this.player.y+Math.sin(a)*70,90);
     const painted=this.textures.exists('objective_wisp');
     const wisp=this.camWorld((painted?this.add.image(x,y,'objective_wisp').setScale(.36):this.add.circle(x,y,14,0xfff2b8,1).setStrokeStyle(3,o.color,0.9)).setDepth(y+2));
     wisp._light=1;wisp._state='travel';wisp._channel=0;

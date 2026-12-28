@@ -85,7 +85,7 @@ console.log('hunger-rift-83132 ok');
 // Phase 2. Exercise the actual save, entry, combat and reward methods together.
 {
   const state={Save:{data:{hungerStones:2,sideGates:{shards:47,marks:{r:-9}}},save(){}},
-    GATE_ON:true,GATE_BOSS_HP:1.5,GATE_REWARD:{cur:3,box:1,sugar:2},WORLD:4000,HUNT_THROW_CD:1,
+    GATE_ON:true,GATE_BOSS_HP:1.5,GATE_REWARD:{cur:3,box:1,sugar:2},WORLD:4000,inMapPt:(x,y,m=80)=>{const L=2000-m;return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];},HUNT_THROW_CD:1,
     Phaser:{Utils:{Array:{Shuffle:a=>a}}},GATE_RULE:{shards:{},lava:{}},Math};
   const methods=['startGate','cancelMissionEntry','gateBegin','gateBossSetup','gatePayout','pantryShard',
     'hunterAssign','hunterReward','hunterAttack','crackSoul','kitchenApply','ggDown','hhShellBlock','sideBossTick','frostRow'];

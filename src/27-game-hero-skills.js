@@ -141,7 +141,7 @@
     if(actualDistance<92)return null;
     return {x:sx,y:sy,angle:Math.atan2(sy-y,sx-x),distance:actualDistance};
   }
-  edgeSpawnPt(ang){ const P=this.player,z=this.viewZoom||1,cam=this.cameras?.main?.worldView,cx=cam&&cam.width?cam.centerX:P.x,cy=cam&&cam.height?cam.centerY:P.y,
+  edgeSpawnPt(ang){ if(this._smap){ const q=this.smapSpawn(ang); return [q.x,q.y]; } const P=this.player,z=this.viewZoom||1,cam=this.cameras?.main?.worldView,cx=cam&&cam.width?cam.centerX:P.x,cy=cam&&cam.height?cam.centerY:P.y,
       hw=(cam&&cam.width?cam.width:this.W/z)/2+42,hh=(cam&&cam.height?cam.height:this.H/z)/2+42,clamp=typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y];
     const at=a=>{ const c=Math.cos(a),s=Math.sin(a),t=Math.min(Math.abs(c)>1e-4?hw/Math.abs(c):1e9,Math.abs(s)>1e-4?hh/Math.abs(s):1e9); return clamp(cx+c*t,cy+s*t); },
       inView=(x,y)=>Math.abs(x-cx)<hw-30&&Math.abs(y-cy)<hh-30;
@@ -149,7 +149,7 @@
     for(let i=1;i<12;i++){ const p=at(ang+i*Math.PI/6); if(!inView(p[0],p[1]))return p; }
     return best; }
   spawnEnemy(type,angOverride,radOverride,chapterArrival=false){
-    if(this.storyCanSpawn?.(false,type)===false)return null;
+    if(this.storyCanSpawn?.(false,type)===false)return null; if(this._smap)chapterArrival=true;
     if(this.enemies&&this.enemies.countActive(true)>=(this.maxLive||100)+(this._hordeSpawn?HORDE_N:24))return null;   // v4.60: เพดานรวมกันมอนล้น (Colony Call/Mold Sac ของ C2-2 เคยสะสมถึง 209 ตัว) · ผู้เรียกทุกจุด guard null แล้ว
     const ang=angOverride!=null?angOverride:Math.random()*Math.PI*2;
     const [x,y]=radOverride!=null?(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*radOverride,this.player.y+Math.sin(ang)*radOverride):this.edgeSpawnPt(ang);

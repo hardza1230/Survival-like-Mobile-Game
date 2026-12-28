@@ -5,6 +5,7 @@ class Game extends Phaser.Scene {
     this.loopGuard?.();
     this._sesRuneButtons=null;
     this.bindAutoPause?.();   /* v8.3.126 audit 4.1 */
+    this._smap=null; SMAP=null;
     try{ makeCodeFx(this); }catch(e){} try{ if(typeof QA!=='undefined'){ QA.button(); QA.flush(); } }catch(e){} try{ if(typeof AdManager!=='undefined')AdManager.init(); }catch(e){} try{ if(!window.__swPruned&&ASSET_FILE_VERSIONS&&navigator.serviceWorker?.controller){ window.__swPruned=1; setTimeout(()=>{ try{ navigator.serviceWorker?.controller?.postMessage?.({type:'prune-assets',versions:ASSET_FILE_VERSIONS}); }catch(_){} },6000); } }catch(e){}   /* v8.3.66 ล้างไฟล์ asset hash รุ่นเก่าที่ค้างใน SW cache หลังเปิดเกมนิ่งแล้ว */   /* v8.1.139 ปุ่ม 🐞 + ส่งรายงานที่ค้าง */this._sesRuneUI=null;this._sesRuneLabel=null;this._bossInkActors=null;this._supBusy=false;this._cleanAirPath=null;if(typeof Save!=='undefined')Save._threadMul=1;   // v8.1.23 scene.restart (Back to Hub) เก็บ instance เดิม: ล้างอ้างอิงปุ่ม/บอสของรอบก่อนที่ถูกทำลายแล้ว
     this.renderDPR=RENDER_DPR;
     this.W=this.scale.width/RENDER_DPR; this.H=this.scale.height/RENDER_DPR; // layout เป็น CSS px; canvas เป็น physical px
@@ -1723,7 +1724,7 @@ class Game extends Phaser.Scene {
   }
   // การ์ดบทแบบภาพประกอบ — ภาพฉากจริง + overlay อ่านง่าย + status ที่เป็นส่วนหนึ่งของกWaitบ
   // v4.61: สถานะพลังเทียบค่าแนะนำของด่าน — ใช้ทั้งการ์ดด่านและหน้าเลือกความยาก
-  powerStatus(idx){ const st=STAGES[idx]||STAGES[0],cur=Save.power(Save.data.character),rec=stageRecommendedPower(STAGES.indexOf(st)),ratio=cur/rec;
+  powerStatus(idx,diff=1){ const st=STAGES[idx]||STAGES[0],cur=Save.power(Save.data.character),rec=stageRecommendedPower(STAGES.indexOf(st),diff),ratio=cur/rec;
     const t=ratio>=1.15?{label:'💪 Strong',color:0x66e0a0}:ratio>=0.9?{label:'✅ Ready',color:0x8fe3d0}:ratio>=0.7?{label:'⚠️ Tough',color:0xffc857}:{label:'⛔ Underpowered',color:0xff6b7d};
     return {cur,rec,ratio,...t,hex:'#'+t.color.toString(16).padStart(6,'0')}; }
   // คำแนะนำ "ทำอะไรให้เก่งขึ้น" + หน้าที่จะพาไป

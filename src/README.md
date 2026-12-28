@@ -30,6 +30,7 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 10-stages-bosses-story | `STAGES`, props, `BOSS_KITS`, Ruby tips, story reactions, motion comics |
 | 11-wave-objectives | `WAVE_OBJECTIVES` (missions) |
 | 12-dream | Dream Gate numbers, dream list, dream cards, route geometry, `dreamData` (v8.3.246) |
+| 13-story-map | Story stage maps: rooms, tunnels, gates, `smapBuild`/`smapShape` (v8.3.255) |
 | 20-game-core-hud | `class Game` start: constructor, create, camera, HUD, bars |
 | 21-game-menu-hub | lobby/menu navigation, hub, archive, tutorial, rank screens |
 | 22-game-menu-heroes-expedition-forge | heroes, Expedition, Gear/Forge, shop screens |
@@ -41,4 +42,5 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 28-game-combat-enemies | damage, kills, enemy behaviour, loot / field items, mini-boss wheel |
 | 29-game-bosses-vfx-update | boss AI, VFX helpers, `update()`, end of `class Game` |
 | 29-game-dream | Dream Gate page and run; methods added to `Game.prototype` after the class closes, so this file is valid JS on its own |
+| 29-game-story-map | Story maps in the run: doors, walls, spawn points, arrow, side rooms (`Game.prototype`, valid JS on its own) |
 | 30-bootstrap | canvas sizing, Phaser config, `new Phaser.Game` |
