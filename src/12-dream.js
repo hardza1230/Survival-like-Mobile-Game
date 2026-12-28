@@ -11,6 +11,14 @@ const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:9,n:2,cap:14};
 const DREAM_MAP={hw:180,room:370,dead:300,gateUp:400,arena:760,cover:5600,tex:1280};
 /* สีท้องฟ้าความฝัน: ต้นโซน 1 ม่วง → โซน 2 ฟ้า → โซน 3 ชมพู → บอส ส้มทอง → (ปลายห้องบอส) แดงกุหลาบ */
 const DREAM_SKY=[[150,72,255],[44,144,255],[255,76,172],[255,132,56],[232,56,104]];
+/* v8.3.250 หน้าตาแมพต่อฝัน จากอาร์ตเดิมของด่าน: wall = ผนังลาน (บน→ล่าง) · rim/edge/hi = ขอบ · hang = ของห้อยใต้ลาน · decor = ของแต่งขอบ [ใหญ่ 3, เล็ก 3] · sky = สีฟ้าต่อโซน */
+const DREAM_LOOK={
+  7:{wall:[[96,54,30],[36,20,50]],rim:'#c9862f',edge:'#4a2712',hi:'255,226,150',hang:'drip',base:'#6a4a1c',decor:['flower_bud','comb_chunk','jelly_blob','honey_drip','wax_puddle','petal'],pre:'dec_c23_',sky:DREAM_SKY},
+  5:{wall:[[84,66,42],[24,34,36]],rim:'#6f9a3c',edge:'#2c3a1a',hi:'214,240,150',hang:'root',base:'#3c4a24',decor:['mushroom','jar','flower','leaf','moss','puddle'],pre:'dec_c21_',sky:[[40,150,120],[70,190,90],[180,200,70],[240,170,70],[120,90,220]]},
+  6:{wall:[[58,62,78],[26,18,56]],rim:'#4fa39a',edge:'#17343c',hi:'170,255,230',hang:'root',base:'#24383a',decor:['mushroom_cluster','glow_cap','reed','lilypad','bog_puddle','mycel_web'],pre:'dec_c22_',sky:[[30,90,170],[20,160,160],[110,70,220],[60,220,170],[190,60,200]]},
+  8:{wall:[[112,92,104],[44,34,72]],rim:'#d9a7b8',edge:'#543548',hi:'255,240,246',hang:'vine',base:'#6c5a5e',decor:['broken_pot','lamp','vine','spring_petals','autumn_leaves','summer_grass'],pre:'dec_c24_',sky:[[255,130,190],[70,200,150],[255,140,50],[110,170,255],[190,110,255]]},
+  9:{wall:[[86,48,92],[26,12,44]],rim:'#9a5cc4',edge:'#341a4c',hi:'240,200,255',hang:'root',base:'#40284e',decor:['purple_crystal','rune_stone','crown_thorn','glow_bulb','skull_nut','root_knot'],pre:'dec_c25_',sky:[[130,50,210],[220,50,130],[60,60,210],[230,120,40],[170,20,60]]}
+};
 const DREAM_LIST=[
   {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rule:'Starving',ruleText:'Your HP drains. Pick up nectar to heal.'},
   {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',rule:'Served Hot',ruleText:'A dish lands. Eat it first, or a foe will.',soon:true},
