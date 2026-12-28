@@ -25,6 +25,11 @@ const STORY_MAPS={
 };
 const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,gateMs:480,texK:.75,margin:26};
 function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
+/* v8.3.259 เจ้าของ: สิ่งกีดขวางปิดไม่เต็มช่อง → วัดพื้นจริงสองข้างประตู ถ้ากว้างกว่าอุโมงค์ (ทางโค้งตรงปากห้อง) ให้หามุม/จุดใกล้ปากทางที่แคบสุด แล้ววางกลางช่อง hw = ครึ่งความกว้างจริง */
+function smapGate(M,pts,m,hw){ const S={parts:M.parts},side=(x,y,a,s)=>{ let d=0; while(d<900&&!dreamNear(S,x-Math.sin(a)*s*d,y+Math.cos(a)*s*d))d+=8; return d; },fit=(x,y,a)=>{ const l=side(x,y,a,-1),r=side(x,y,a,1),o=(r-l)/2; return {x:x-Math.sin(a)*o,y:y+Math.cos(a)*o,a,hw:(l+r)/2}; };
+  const b0=fit(m.x,m.y,m.a); if(b0.hw<=hw+12)return {...m,hw}; let best=b0,bc=b0.hw*2,skip=true,go=0;
+  for(let i=1;i<pts.length;i++){ const p=pts[i-1],q=pts[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/l,uy=(q[1]-p[1])/l; for(let d=0;d<l&&go<=280;d+=20){ const x=p[0]+ux*d,y=p[1]+uy*d; if(skip&&Math.hypot(x-m.x,y-m.y)>22)continue; skip=false; for(let t=-60;t<=60;t+=6){ const g=fit(x,y,Math.atan2(uy,ux)+t*Math.PI/180),c=g.hw*2+go*.9+Math.abs(t)*.6; if(c<bc){ bc=c; best=g; } } go+=20; } }
+  return best; }
 /* parts = พื้นเดินได้ ติดเลขช่วง ph · N/E = จุดและเส้นทางเดิน · gates[k] = ปากทางที่ปิดไว้จนถึงช่วง k · seal = ประตูที่ปิดตอนบอสมา */
 function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   const D=STORY_MAPS[stage],s=mirror?-1:1,X=p=>[p[0]*s,p[1]],rooms=D.rooms.map(R=>({pts:R.pts.map(X),r:R.r})),parts=[],N=[],E=[],node=(p,ph)=>N.push({x:p[0],y:p[1],ph})-1;
@@ -34,7 +39,7 @@ function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   D.sides.forEach((q,i)=>{ const c=X(q.slots[alt[i]?1:0]),A=rooms[q.from],n=node(c,q.ph); E.push([A.node,n,q.ph]); parts.push({pts:[c],r:SMAP_CFG.side,ph:q.ph},{pts:[[A.x,A.y],c],r:SMAP_CFG.sideHw,ph:q.ph}); M.sides.push({kind:alt[i]&&q.swap||q.kind,x:c[0],y:c[1],ph:q.ph}); });
   /* ปากทาง: เดินตามเส้นจนพ้นห้อง */
   const mouth=(pts,room)=>{ const S={parts:[{pts:room.pts,r:room.r}]}; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l; for(let d=0;d<l;d+=6)if(dreamNear(S,a[0]+ux*d,a[1]+uy*d))return {x:a[0]+ux*(d+34),y:a[1]+uy*(d+34),a:Math.atan2(uy,ux)}; } return null; };
-  M.links.forEach((L,k)=>{ M.gates[k+1]={...mouth(L.pts,rooms[k]),hw:D.hw,ph:k+1}; }); { const L=M.links[M.links.length-1]; M.seal={...mouth(L.pts.slice().reverse(),rooms[rooms.length-1]),hw:D.hw}; }
+  M.links.forEach((L,k)=>{ M.gates[k+1]={...smapGate(M,L.pts,mouth(L.pts,rooms[k]),D.hw),ph:k+1}; }); { const L=M.links[M.links.length-1],q=L.pts.slice().reverse(); M.seal=smapGate(M,q,mouth(q,rooms[rooms.length-1]),D.hw); }
   if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={kind:D.channel,parts:[{pts:c,r:D.channel==='ember'?9:SMAP_CFG.chan}]};
     if(D.channel==='belt'){ const a=M.gates[1],b=mouth(M.links[3].pts.slice().reverse(),rooms[4]); M.channel.parts=[{pts:[[a.x,a.y],...rooms.slice(1,4).map(R=>[R.x,R.y]),[b.x,b.y]],r:SMAP_CFG.belt}]; } }
   M.bumps=D.kind==='dirt'?smapBumps(M,rnd):[]; return M; }

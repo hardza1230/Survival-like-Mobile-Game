@@ -854,6 +854,7 @@
     /* v8.0.19 เจ้าของ: ของดรอป/กล่องท้ายด่านไม่มี mod จนกว่าจะสอน Forge (ร้าน/หีบ Bazaar ยังมี mod ได้) */ if(!opts.gacha&&!opts.tradeLv&&!opts.shop&&!this.recipeMode&&typeof Save!=='undefined'&&Save.data&&!Save.data._craftTutGift&&(typeof storyCleared!=='function'||storyCleared()<3)){ extra.affixes=[]; extra.craftState='common'; }
     // v4.32: gacha สุ่ม 0-1 mod เสมอ (50/50) · 0 mod = common (พื้นขาว) · 1 mod = magic
     if(opts.gacha){ const cnt=Math.random()<0.5?0:1, affs=cnt?rollAffixes(it.tier,itemLevel,it).slice(0,1):[]; extra.affixes=affs; extra.craftState=affs.length?'magic':'common'; }
+    if(typeof curseAffixes==='function'&&!opts.gacha&&!opts.tradeLv&&!opts.shop&&this.state!=='menu'&&!extra.affixes&&Save.modRerollOpen?.()){ const cu=rollAffixes(it.tier,itemLevel,it); curseAffixes(cu,it.slot); extra.affixes=cu; }   /* v8.3.259 */
     const delivery=Save.receiveGearInstance(it.id,extra); if(delivery&&!this._inTutorial)(typeof DailyQ!=='undefined')&&DailyQ.tick('gear');   // v7.5
     return delivery?Object.assign({},it,{instance:delivery.item,delivery:delivery.destination,shards:delivery.shards||0}):null; }
   // v4.31: gacha ลดเกรด — ส่วนใหญ่ common/rare, epic หายาก, ไม่มี legend (legend ได้จาก forge/ดรอปนรกเท่านั้น) · v4.32 รับ itemLevel ที่ผู้เล่นเลือก

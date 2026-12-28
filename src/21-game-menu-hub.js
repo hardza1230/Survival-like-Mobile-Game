@@ -5,7 +5,7 @@
   navWrapBuild(f,a){ if(this._inMenuBuild||this.state!=='menu'||!this.menu)return f.apply(this,a); const s=this.menuScreen||'hub',nav=this.navBarOn(s),H0=this.H; if(nav)this.H=H0-NAV_H; this._navOn=nav; this._spotBuild=false; this._inMenuBuild=true; let r;
     try{ r=f.apply(this,a); }finally{ this.H=H0; this._inMenuBuild=false; } if(this.state==='menu'){ this.menu.setVisible(true); if(nav&&!this._spotBuild)this.drawNavBar(s,H0); this.setupMenuScroll(s); } return r; }
   navTabOf(s){ if(s==='hub')return 'hub'; if(['char','stats','talents'].includes(s))return 'char'; if(['chapter','stage'].includes(s))return 'hub'; if(['bazaar','tradein'].includes(s))return 'bazaar';   // v7.9.68 เจ้าของ: เลือกด่านจากกล่องด่านใน Lobby · Bazaar ได้แท็บของตัวเอง
-    if(s==='dig')return this._expFrom==='upgrade'?'gLoadout':'gActivity'; if(['gLoadout','upgrade','perks','gear','gearInbox','craft','merge'].includes(s))return 'gLoadout'; if(['gActivity','daily','achievements','kitchen','playstats'].includes(s))return 'gActivity'; return null; }
+    if(s==='dig')return this._expFrom==='upgrade'?'gLoadout':'gActivity'; if(['gLoadout','upgrade','perks','gear','gearInbox','craft','merge'].includes(s)||(s==='gate'&&this._seedPage))return 'gLoadout'; if(['gActivity','daily','achievements','kitchen','playstats'].includes(s))return 'gActivity'; return null; }
   drawNavBar(s,H0){ const W=this.W,y0=H0-NAV_H,act=this.navTabOf(s),fix=o=>{o._menuBackdrop=true;o._menuFixedY=o.y;this.menu.add(o);return o;}; this.loadLobbyArt?.();
     const g=fix(this.add.graphics()),bgArt=this.tuHas('lb_nav_bg'); g.fillStyle(0x000000,.35).fillRect(0,y0-6,W,6);
     if(bgArt){ const p=this.tuPanel('lb_nav_bg',0,0,y0,W,NAV_H); p._menuBackdrop=true;p._menuFixedY=y0;this.menu.add(p); }   // v7.9.51 ใบ 33 พื้นแถบ C1
@@ -694,17 +694,24 @@
     this.menu.setVisible(true);
   }
   // 🍳 สมุดสูตร — โชว์สูตร (COMBOS) แยกตามตัวละคร · ค้นพบแล้ว (Save.cookbook) / ยังไม่พบ / Signature Recipe ⭐
+  /* v8.3.259 เจ้าของ: Gumdrops · Enchant · Heart Seed ย้ายจากหน้า Hunger Rift มาอยู่หน้า Upgrade · แท็บขึ้นเมื่อเคยได้ของระบบนั้นแล้ว (จำไว้ ไม่หายเมื่อใช้หมด) */
+  upgradeTabs(){ const out=[]; if(typeof sideWallet!=='function')return out; const W=sideWallet(),S=W.seen&&typeof W.seen==='object'?W.seen:(W.seen={});
+    if(jewelOpen())out.push(['jewel','Gumdrops']);
+    if(S.mark||RIFT_HUNTERS.some(h=>W.marks[h.k]>0)||(Save.data.gearItems||[]).some(it=>it?.grudge)){ S.mark=1; out.push(['ench','Enchant']); }
+    if(S.gem||SEED_GEMS.some(g=>W.gems[g.name]>0)||W.seedBoard.some(Boolean)){ S.gem=1; out.push(['seed','Heart Seed']); }
+    return out; }
   drawUpgradeTabs(active){
-    const w=this.W,y=54+(this._hdrShift?.()||0),bw=Math.min(w-28,360),x0=(w-bw)/2,tw=bw/2,F='NunitoUI, sans-serif';
-    [['gear','⚔ Equipment'],['upgrade','✦ Weave & Rank']].forEach(([id,lbl],i)=>{
+    const more=this.upgradeTabs?.()||[],n=2+more.length,w=this.W,y=54+(this._hdrShift?.()||0),bw=Math.min(w-(n>2?16:28),n>2?440:360),x0=(w-bw)/2,tw=bw/n,F='NunitoUI, sans-serif';
+    [['gear',n>2?'Equipment':'⚔ Equipment'],['upgrade',n>3?'Weave':n>2?'Weave & Rank':'✦ Weave & Rank'],...more].forEach(([id,lbl],i)=>{
       const tx=x0+i*tw,on=id===active,g=this.add.graphics();
       g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,30,15);
       g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,30,15);
       this.menu.add(g);
-      this.menu.add(this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      const t=this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5); if(t.width>tw-10)t.setScale?.((tw-10)/t.width); this.menu.add(t);
+      if(id==='jewel'&&jewelReady())this.drawBadgeDot(this.menu,tx+tw-8,y+5);
       if(id==='upgrade'&&this.hasTargetBadge?.('upgrade'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
       if(id==='gear'&&this.hasTargetBadge?.('gear'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
-      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); if(i<2)this.menuScreen=id; else { this._sideGatePage=false; this._seedPage=id==='ench'?'gear':id; this.menuScreen='gate'; } this.buildMenuScreen(); });
       this.tapZones[this.tapZones.length-1].tag='upg_tab_'+id;
     });
   }
@@ -1656,10 +1663,10 @@
     this.evBtn(w/2,y+25,Math.min(cw,270),50,lab,fn); y+=58;
     // Hunger Rifts + Hunger’s Mouth
     { const th=116,gate=typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined'),dv=!!featureOpen('recipes'),nT=1+(gate?1:0)+(dv?1:0),tw=(cw-8*(nT-1))/nT,m=this.hmRedWallet(); let tx=cx;   /* v8.3.243 Delve อยู่แถวนี้ เปิดหลังจบเรื่อง */   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Hunts · Seeds':jewelOpen()?'4 Rifts · Hunts · Seed · Gumdrops':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
+      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Pantry · Hunts':'4 Rifts · Pantry · Hunt',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
           const g=this.add.graphics(); g.fillStyle(0x0c0716,.55).fillRect(X,Y,W,24); this.menu.add(g); const ic=this.realTex?.('hr_icons');
           HR_COLORS.forEach((C,i)=>{ const ix=X+W*(i+.5)/4,n=H.stone[C.k],nr=W<130; if(ic)this.menu.add(this.add.image(ix-(nr?5:8),Y+12,'hr_icons',4+i).setDisplaySize(nr?14:20,nr?14:20)); else this.evText(ix-8,Y+12,C.em,11,'#ffffff',{oy:.5}); this.evText(ix+3,Y+12,(nr?'':'×')+n,10,n?'#ffe08a':'#cfc1d4',{ox:0,oy:.5}); }); },
-          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0||jewelReady()); tx+=tw+8; }
+          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0); tx+=tw+8; }
       this.evTile(tx,y,tw,th,'Hunger’s Mouth','🔺 '+m.fragments+'/100 · Cinder Maw',(X,Y,W,HH)=>{ const g=this.add.graphics(); g.fillGradientStyle?.(0x8a3524,0x8a3524,0x2c0f1c,0x2c0f1c,1); g.fillRect(X,Y,W,HH); this.menu.add(g); if(!this.evIcon('mouth_red_boss',X+W/2,Y+36,76))this.evText(X+W/2,Y+34,'🔥',34,'#ffffff',{oy:.5}); },
         ()=>{ this.menuScreen='mouthEvent';this.buildMenuScreen(); },m.stones||m.retry); tx+=tw+8;
       if(dv)this.evTile(tx,y,tw,th,'Root Hollow','Best floor '+Math.max(0,delveBestDepth()),(X,Y,W,HH)=>{ const k='chapter_endgame_cover'; if(this.realTex?.(k)){ this.menu.add(this._coverImage(X,Y,W,HH,k)); return; } const g=this.add.graphics(); g.fillGradientStyle?.(0x3a2468,0x3a2468,0x150c28,0x150c28,1); g.fillRect(X,Y,W,HH); this.menu.add(g); this.evText(X+W/2,Y+34,'⛏',34,'#ffffff',{oy:.5}); },()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }); y+=th+8; }
@@ -1672,14 +1679,13 @@
       this._zone(x,y,sw,sh,()=>{ if(!can){ this.menuToast(it.name+' · '+(left?'need 🍪 '+it.cost+' Cookies — clear stages to earn them':owned?'already yours':'sold out this week'),'#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods','event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
-    if(this._seedPage||this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); if(this._seedPage)this.buildSeedPage(T,y,cw); else this.buildSideGates(T,y,cw); return; }
+    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,418); this.buildSeedPage(T,y,cw); return; }
+    if(this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
-    T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; const jw=jewelOpen(),bw0=cw/(jw?3:2); this.evBtn(cx+bw0*.5,y+20,bw0-4,40,jw?'Hunts':'Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();},'nav');
-    this.evBtn(cx+bw0*1.5,y+20,bw0-4,40,jw?'Seed':'Seed · Gear',()=>{this._seedPage='seed';this.buildGate();},'nav');
-    if(jw){ this.evBtn(cx+bw0*2.5,y+20,bw0-4,40,'Gumdrops',()=>{this._seedPage='jewel';this.buildGate();},'nav'); if(jewelReady())this.drawBadgeDot(this.menu,cx+cw-8,y+4); }   /* v8.3.176 */
+    T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; this.evBtn(w/2,y+20,cw-4,40,'Frozen Pantry · Hunts',()=>{this._sideGatePage=true;this.buildGate();},'nav');   /* v8.3.259 Seed · Enchant · Gumdrops ย้ายไปหน้า Upgrade */
     y+=48; const gw=(cw-8)/2,gh=182,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+8),yy=y+Math.floor(i/2)*(gh+8),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},mx=x+gw/2;
       this.evPanel(x,yy,gw,gh,'lb_side_btn',n>0?C.tint:0x4a4059); { const g=this.add.graphics(); g.fillStyle(C.tint,n>0?.3:.14).fillRect(x+6,yy+6,gw-12,48); this.menu.add(g); }
@@ -1696,7 +1702,6 @@
     const wallet=sideWallet(),x=this.W/2,gear=this._seedPage==='gear';
     const icons=this.realTex?.('side_a_icons'),board=this.realTex?.('side_a_board')&&icons;
     const icon=(i,X,Y,size)=>this.menu.add(this.add.image(X,Y,'side_a_icons',i).setDisplaySize(size,size));
-    const page=k=>{this._seedPage=k;this.buildGate();};
     const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99,frame=null)=>{
       const g=this.add.graphics(),l=cx-width/2,t=cy-height/2;
       g.fillStyle(0x0c0716,.6).fillRoundedRect(l+2,t+4,width-4,height-4,9);
@@ -1711,8 +1716,6 @@
       if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
-    const tabs=[['‹ Rifts',null],['Heart Seed ›','seed'],['Enchant ›','gear'],...(jewelOpen()?[['Gumdrops ›','jewel']]:[])].filter(t=>t[1]!==this._seedPage);
-    tabs.forEach(([t,k],i)=>cell(x+(i-(tabs.length-1)/2)*w/tabs.length,y+16,w/tabs.length,39,t,false,()=>page(k)));
     if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
       T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
@@ -1873,7 +1876,7 @@
     return false;}
   navBadge(t){const d=Save.data||{},C=k=>this.hasClaimableTarget?.(k);
     if(t==='char')return Object.values(d.charUnlockNew||{}).some(Boolean);
-    if(t==='gLoadout')return C('gearInbox')||!!this.hasTargetBadge?.('perks');
+    if(t==='gLoadout')return C('gearInbox')||!!this.hasTargetBadge?.('perks')||(typeof jewelReady==='function'&&jewelReady());
     if(t==='gActivity')return C('daily')||C('achievements')||C('dig');
     return false;}
   hasGroupBadge(key){const grp=HUB_GROUPS[key];return !!grp&&grp.rows.some(row=>this.hasTargetBadge(row[0]));}

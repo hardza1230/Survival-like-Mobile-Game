@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.258';
+const GAME_VERSION = '8.3.259';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.259',date:'2026-12-28',title:'Cursed Mods and One Upgrade Page',items:['Some dropped Equipment now carries a cursed mod. Reroll it into a good one.','Gumdrops, Enchant and Heart Seed are now tabs on the Upgrade page.','Stage barriers now close the whole path.']},
   {v:'8.3.258',date:'2026-12-28',title:'New Walls and Chest Sounds',items:['Chests sound bigger with every smash and every rarity','Each Chapter 1 stage has its own sound when the next room opens','The Sour Ant Nest has painted walls, gates and props','New Playstyle icons and a painted Dream Gate']},
   {v:'8.3.257',date:'2026-12-28',title:'Satisfying Hits',items:['Foes killed by crits, explosions and Uniques fly, bounce off walls and burst','Bigger explosions that push small foes','Short scenes for boss kills and your first Unique of a stage (tap to skip)','Leftover foes pop when a wave ends','New Settings: Vibration and Short Scenes']},
   {v:'8.3.256',date:'2026-12-28',title:'One Room per Wave',items:['Chapter 1 maps: C1-3 factory, C1-4 ice prison and C1-5 oven path, with one room for every wave','New monsters in C2-3, C2-4 and C3-5','Taro’s sparks bounce off the walls of the stage','Side missions come from one shared pile with equal odds. A new stage always deals its own mission first','Sugar Shrine and Shrine Blessing are gone']},
@@ -9566,7 +9567,11 @@ AFFIX_POOL.forEach(expandAffixTiers); SPECIAL_AFFIX_POOL.forEach(expandAffixTier
 AFFIX_POOL.concat(SPECIAL_AFFIX_POOL).forEach(m=>{m.kind='mod';});
 function affixTierForValue(mod,v){ if(!mod||!mod.tiers)return 5; for(let t=0;t<mod.tiers.length;t++){ if(v>=mod.tiers[t][0])return t; } return mod.tiers.length-1; }
 // v8.0.87 เจ้าของ: mod ไม่ดีปนใน pool ตอน Add (~20%) · ค่าติดลบ ใช้ผลเดียวกับ mod ดีเลขเดียวกัน · อัปไม่ได้ · ลบต้องจ่าย Twist Cream
-const FORGE_BAD_CHANCE=.2,FORGE_BAD_DEFS=[['b_dull','Dull',1,[-6,-4],'{v} all damage'],['b_frail','Frail',13,[-40,-25],'{v} Max HP'],['b_soft','Soft Shell',14,[-8,-5],'{v} armor'],['b_shaky','Shaky Aim',3,[-3,-2],'{v} crit chance'],['b_slow_prep','Slow Prep',57,[-10,-6],'{v} Unique cooldown speed'],['b_sour_cure','Sour Cure',63,[-15,-10],'{v} healing']].map(([id,label,number,band,eff])=>({id,label,number,bad:true,kind:'mod',row:'curse',group:'curse',category:'curse',emoji:'💀',pre:label,slots:['weapon','gloves','armor','boots','amulet','ring'],enabled:true,description:'A bad mod. Remove it in the Forge.',effect:eff,fmt:v=>(number===13||number===14?'−'+Math.abs(v):'−'+Math.abs(v)+'%'),tiers:[band.slice().sort((a,b)=>a-b)],apply:(p,v)=>forgeApply(p,number,v)}));
+const FORGE_BAD_CHANCE=.2,FORGE_BAD_DEFS=[['b_dull','Dull',1,[-6,-4],'{v} all damage'],['b_frail','Frail',13,[-40,-25],'{v} Max HP'],['b_soft','Soft Shell',14,[-8,-5],'{v} armor'],['b_shaky','Shaky Aim',3,[-3,-2],'{v} crit chance'],['b_slow_prep','Slow Prep',57,[-10,-6],'{v} Unique cooldown speed'],['b_sour_cure','Sour Cure',63,[-15,-10],'{v} healing']].map(([id,label,number,band,eff])=>({id,label,number,bad:true,kind:'mod',row:'curse',group:'curse',category:'curse',emoji:'💀',pre:label,slots:['weapon','gloves','armor','boots','amulet','ring'],enabled:true,description:'A cursed mod. Tap it to reroll it into a good one.',effect:eff,fmt:v=>(number===13||number===14?'−'+Math.abs(v):'−'+Math.abs(v)+'%'),tiers:[band.slice().sort((a,b)=>a-b)],apply:(p,v)=>forgeApply(p,number,v)}));
+/* v8.3.259 เจ้าของ 28 ธ.ค.: ของที่ดรอปในด่าน 35% ติดคำสาป = Mod ดี 1 แถวกลายเป็น Mod เสีย (ไม่ใช่แถวเพิ่ม) · เริ่มเมื่อปุ่ม Reroll เปิด · ล้างด้วย Reroll เดิม · ของ 1 แถวไม่โดน (จะเหลือแต่ของเสีย) */
+const CURSE_DROP=.35;
+function curseAffixes(affs,slot,rnd=Math.random){ if(!Array.isArray(affs)||affs.length<2||rnd()>=CURSE_DROP)return false; const L=FORGE_BAD_DEFS.filter(m=>m.slots.includes(slot)); if(!L.length)return false; const m=L[Math.floor(rnd()*L.length)],i=Math.floor(rnd()*affs.length),b=m.tiers[0]; affs[i]={id:m.id,t:0,v:b[0]+Math.floor(rnd()*(b[1]-b[0]+1)),t11:1,tierSchema:2,line:affs[i].line??i}; return true; }
+function gearCursed(it){ return !!(it&&it.affixes&&it.affixes.some(a=>a&&FORGE_BAD_DEFS.some(d=>d.id===a.id))); }
 function allAffixDefs(){return AFFIX_POOL.concat(SPECIAL_AFFIX_POOL,FORGE_DEFS,FORGE_BAD_DEFS);}
 function affixDef(id){return allAffixDefs().find(a=>a.id===id);}
 // v7.8.67 เจ้าของ: หน้า Equipment บอกว่าแต่ละ mod ทำอะไร (Forge mod มี description ในแคตตาล็อกอยู่แล้ว)
@@ -12851,6 +12856,11 @@ const STORY_MAPS={
 };
 const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,gateMs:480,texK:.75,margin:26};
 function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
+/* v8.3.259 เจ้าของ: สิ่งกีดขวางปิดไม่เต็มช่อง → วัดพื้นจริงสองข้างประตู ถ้ากว้างกว่าอุโมงค์ (ทางโค้งตรงปากห้อง) ให้หามุม/จุดใกล้ปากทางที่แคบสุด แล้ววางกลางช่อง hw = ครึ่งความกว้างจริง */
+function smapGate(M,pts,m,hw){ const S={parts:M.parts},side=(x,y,a,s)=>{ let d=0; while(d<900&&!dreamNear(S,x-Math.sin(a)*s*d,y+Math.cos(a)*s*d))d+=8; return d; },fit=(x,y,a)=>{ const l=side(x,y,a,-1),r=side(x,y,a,1),o=(r-l)/2; return {x:x-Math.sin(a)*o,y:y+Math.cos(a)*o,a,hw:(l+r)/2}; };
+  const b0=fit(m.x,m.y,m.a); if(b0.hw<=hw+12)return {...m,hw}; let best=b0,bc=b0.hw*2,skip=true,go=0;
+  for(let i=1;i<pts.length;i++){ const p=pts[i-1],q=pts[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/l,uy=(q[1]-p[1])/l; for(let d=0;d<l&&go<=280;d+=20){ const x=p[0]+ux*d,y=p[1]+uy*d; if(skip&&Math.hypot(x-m.x,y-m.y)>22)continue; skip=false; for(let t=-60;t<=60;t+=6){ const g=fit(x,y,Math.atan2(uy,ux)+t*Math.PI/180),c=g.hw*2+go*.9+Math.abs(t)*.6; if(c<bc){ bc=c; best=g; } } go+=20; } }
+  return best; }
 /* parts = พื้นเดินได้ ติดเลขช่วง ph · N/E = จุดและเส้นทางเดิน · gates[k] = ปากทางที่ปิดไว้จนถึงช่วง k · seal = ประตูที่ปิดตอนบอสมา */
 function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   const D=STORY_MAPS[stage],s=mirror?-1:1,X=p=>[p[0]*s,p[1]],rooms=D.rooms.map(R=>({pts:R.pts.map(X),r:R.r})),parts=[],N=[],E=[],node=(p,ph)=>N.push({x:p[0],y:p[1],ph})-1;
@@ -12860,7 +12870,7 @@ function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   D.sides.forEach((q,i)=>{ const c=X(q.slots[alt[i]?1:0]),A=rooms[q.from],n=node(c,q.ph); E.push([A.node,n,q.ph]); parts.push({pts:[c],r:SMAP_CFG.side,ph:q.ph},{pts:[[A.x,A.y],c],r:SMAP_CFG.sideHw,ph:q.ph}); M.sides.push({kind:alt[i]&&q.swap||q.kind,x:c[0],y:c[1],ph:q.ph}); });
   /* ปากทาง: เดินตามเส้นจนพ้นห้อง */
   const mouth=(pts,room)=>{ const S={parts:[{pts:room.pts,r:room.r}]}; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l; for(let d=0;d<l;d+=6)if(dreamNear(S,a[0]+ux*d,a[1]+uy*d))return {x:a[0]+ux*(d+34),y:a[1]+uy*(d+34),a:Math.atan2(uy,ux)}; } return null; };
-  M.links.forEach((L,k)=>{ M.gates[k+1]={...mouth(L.pts,rooms[k]),hw:D.hw,ph:k+1}; }); { const L=M.links[M.links.length-1]; M.seal={...mouth(L.pts.slice().reverse(),rooms[rooms.length-1]),hw:D.hw}; }
+  M.links.forEach((L,k)=>{ M.gates[k+1]={...smapGate(M,L.pts,mouth(L.pts,rooms[k]),D.hw),ph:k+1}; }); { const L=M.links[M.links.length-1],q=L.pts.slice().reverse(); M.seal=smapGate(M,q,mouth(q,rooms[rooms.length-1]),D.hw); }
   if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={kind:D.channel,parts:[{pts:c,r:D.channel==='ember'?9:SMAP_CFG.chan}]};
     if(D.channel==='belt'){ const a=M.gates[1],b=mouth(M.links[3].pts.slice().reverse(),rooms[4]); M.channel.parts=[{pts:[[a.x,a.y],...rooms.slice(1,4).map(R=>[R.x,R.y]),[b.x,b.y]],r:SMAP_CFG.belt}]; } }
   M.bumps=D.kind==='dirt'?smapBumps(M,rnd):[]; return M; }
@@ -14641,7 +14651,7 @@ class Game extends Phaser.Scene {
   navWrapBuild(f,a){ if(this._inMenuBuild||this.state!=='menu'||!this.menu)return f.apply(this,a); const s=this.menuScreen||'hub',nav=this.navBarOn(s),H0=this.H; if(nav)this.H=H0-NAV_H; this._navOn=nav; this._spotBuild=false; this._inMenuBuild=true; let r;
     try{ r=f.apply(this,a); }finally{ this.H=H0; this._inMenuBuild=false; } if(this.state==='menu'){ this.menu.setVisible(true); if(nav&&!this._spotBuild)this.drawNavBar(s,H0); this.setupMenuScroll(s); } return r; }
   navTabOf(s){ if(s==='hub')return 'hub'; if(['char','stats','talents'].includes(s))return 'char'; if(['chapter','stage'].includes(s))return 'hub'; if(['bazaar','tradein'].includes(s))return 'bazaar';   // v7.9.68 เจ้าของ: เลือกด่านจากกล่องด่านใน Lobby · Bazaar ได้แท็บของตัวเอง
-    if(s==='dig')return this._expFrom==='upgrade'?'gLoadout':'gActivity'; if(['gLoadout','upgrade','perks','gear','gearInbox','craft','merge'].includes(s))return 'gLoadout'; if(['gActivity','daily','achievements','kitchen','playstats'].includes(s))return 'gActivity'; return null; }
+    if(s==='dig')return this._expFrom==='upgrade'?'gLoadout':'gActivity'; if(['gLoadout','upgrade','perks','gear','gearInbox','craft','merge'].includes(s)||(s==='gate'&&this._seedPage))return 'gLoadout'; if(['gActivity','daily','achievements','kitchen','playstats'].includes(s))return 'gActivity'; return null; }
   drawNavBar(s,H0){ const W=this.W,y0=H0-NAV_H,act=this.navTabOf(s),fix=o=>{o._menuBackdrop=true;o._menuFixedY=o.y;this.menu.add(o);return o;}; this.loadLobbyArt?.();
     const g=fix(this.add.graphics()),bgArt=this.tuHas('lb_nav_bg'); g.fillStyle(0x000000,.35).fillRect(0,y0-6,W,6);
     if(bgArt){ const p=this.tuPanel('lb_nav_bg',0,0,y0,W,NAV_H); p._menuBackdrop=true;p._menuFixedY=y0;this.menu.add(p); }   // v7.9.51 ใบ 33 พื้นแถบ C1
@@ -15330,17 +15340,24 @@ class Game extends Phaser.Scene {
     this.menu.setVisible(true);
   }
   // 🍳 สมุดสูตร — โชว์สูตร (COMBOS) แยกตามตัวละคร · ค้นพบแล้ว (Save.cookbook) / ยังไม่พบ / Signature Recipe ⭐
+  /* v8.3.259 เจ้าของ: Gumdrops · Enchant · Heart Seed ย้ายจากหน้า Hunger Rift มาอยู่หน้า Upgrade · แท็บขึ้นเมื่อเคยได้ของระบบนั้นแล้ว (จำไว้ ไม่หายเมื่อใช้หมด) */
+  upgradeTabs(){ const out=[]; if(typeof sideWallet!=='function')return out; const W=sideWallet(),S=W.seen&&typeof W.seen==='object'?W.seen:(W.seen={});
+    if(jewelOpen())out.push(['jewel','Gumdrops']);
+    if(S.mark||RIFT_HUNTERS.some(h=>W.marks[h.k]>0)||(Save.data.gearItems||[]).some(it=>it?.grudge)){ S.mark=1; out.push(['ench','Enchant']); }
+    if(S.gem||SEED_GEMS.some(g=>W.gems[g.name]>0)||W.seedBoard.some(Boolean)){ S.gem=1; out.push(['seed','Heart Seed']); }
+    return out; }
   drawUpgradeTabs(active){
-    const w=this.W,y=54+(this._hdrShift?.()||0),bw=Math.min(w-28,360),x0=(w-bw)/2,tw=bw/2,F='NunitoUI, sans-serif';
-    [['gear','⚔ Equipment'],['upgrade','✦ Weave & Rank']].forEach(([id,lbl],i)=>{
+    const more=this.upgradeTabs?.()||[],n=2+more.length,w=this.W,y=54+(this._hdrShift?.()||0),bw=Math.min(w-(n>2?16:28),n>2?440:360),x0=(w-bw)/2,tw=bw/n,F='NunitoUI, sans-serif';
+    [['gear',n>2?'Equipment':'⚔ Equipment'],['upgrade',n>3?'Weave':n>2?'Weave & Rank':'✦ Weave & Rank'],...more].forEach(([id,lbl],i)=>{
       const tx=x0+i*tw,on=id===active,g=this.add.graphics();
       g.fillStyle(on?0x583c78:0x241a2e,.96).fillRoundedRect(tx+2,y,tw-4,30,15);
       g.lineStyle(1.5,on?0xffd166:0x5b4f6b,.9).strokeRoundedRect(tx+2,y,tw-4,30,15);
       this.menu.add(g);
-      this.menu.add(this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5));
+      const t=this.add.text(tx+tw/2,y+15,lbl,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:on?'#fff0c2':'#cbb6d1'}).setOrigin(.5); if(t.width>tw-10)t.setScale?.((tw-10)/t.width); this.menu.add(t);
+      if(id==='jewel'&&jewelReady())this.drawBadgeDot(this.menu,tx+tw-8,y+5);
       if(id==='upgrade'&&this.hasTargetBadge?.('upgrade'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
       if(id==='gear'&&this.hasTargetBadge?.('gear'))this.drawBadgeDot(this.menu,tx+tw-8,y+5);
-      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); this.menuScreen=id; this.buildMenuScreen(); });
+      this._zone(tx+2,y,tw-4,30,()=>{ if(on)return; Sfx.select?.(); if(i<2)this.menuScreen=id; else { this._sideGatePage=false; this._seedPage=id==='ench'?'gear':id; this.menuScreen='gate'; } this.buildMenuScreen(); });
       this.tapZones[this.tapZones.length-1].tag='upg_tab_'+id;
     });
   }
@@ -16292,10 +16309,10 @@ class Game extends Phaser.Scene {
     this.evBtn(w/2,y+25,Math.min(cw,270),50,lab,fn); y+=58;
     // Hunger Rifts + Hunger’s Mouth
     { const th=116,gate=typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined'),dv=!!featureOpen('recipes'),nT=1+(gate?1:0)+(dv?1:0),tw=(cw-8*(nT-1))/nT,m=this.hmRedWallet(); let tx=cx;   /* v8.3.243 Delve อยู่แถวนี้ เปิดหลังจบเรื่อง */   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Hunts · Seeds':jewelOpen()?'4 Rifts · Hunts · Seed · Gumdrops':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
+      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Pantry · Hunts':'4 Rifts · Pantry · Hunt',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
           const g=this.add.graphics(); g.fillStyle(0x0c0716,.55).fillRect(X,Y,W,24); this.menu.add(g); const ic=this.realTex?.('hr_icons');
           HR_COLORS.forEach((C,i)=>{ const ix=X+W*(i+.5)/4,n=H.stone[C.k],nr=W<130; if(ic)this.menu.add(this.add.image(ix-(nr?5:8),Y+12,'hr_icons',4+i).setDisplaySize(nr?14:20,nr?14:20)); else this.evText(ix-8,Y+12,C.em,11,'#ffffff',{oy:.5}); this.evText(ix+3,Y+12,(nr?'':'×')+n,10,n?'#ffe08a':'#cfc1d4',{ox:0,oy:.5}); }); },
-          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0||jewelReady()); tx+=tw+8; }
+          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0); tx+=tw+8; }
       this.evTile(tx,y,tw,th,'Hunger’s Mouth','🔺 '+m.fragments+'/100 · Cinder Maw',(X,Y,W,HH)=>{ const g=this.add.graphics(); g.fillGradientStyle?.(0x8a3524,0x8a3524,0x2c0f1c,0x2c0f1c,1); g.fillRect(X,Y,W,HH); this.menu.add(g); if(!this.evIcon('mouth_red_boss',X+W/2,Y+36,76))this.evText(X+W/2,Y+34,'🔥',34,'#ffffff',{oy:.5}); },
         ()=>{ this.menuScreen='mouthEvent';this.buildMenuScreen(); },m.stones||m.retry); tx+=tw+8;
       if(dv)this.evTile(tx,y,tw,th,'Root Hollow','Best floor '+Math.max(0,delveBestDepth()),(X,Y,W,HH)=>{ const k='chapter_endgame_cover'; if(this.realTex?.(k)){ this.menu.add(this._coverImage(X,Y,W,HH,k)); return; } const g=this.add.graphics(); g.fillGradientStyle?.(0x3a2468,0x3a2468,0x150c28,0x150c28,1); g.fillRect(X,Y,W,HH); this.menu.add(g); this.evText(X+W/2,Y+34,'⛏',34,'#ffffff',{oy:.5}); },()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }); y+=th+8; }
@@ -16308,14 +16325,13 @@ class Game extends Phaser.Scene {
       this._zone(x,y,sw,sh,()=>{ if(!can){ this.menuToast(it.name+' · '+(left?'need 🍪 '+it.cost+' Cookies — clear stages to earn them':owned?'already yours':'sold out this week'),'#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage?'Seed & Gear':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods','event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
-    if(this._seedPage||this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); if(this._seedPage)this.buildSeedPage(T,y,cw); else this.buildSideGates(T,y,cw); return; }
+    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,418); this.buildSeedPage(T,y,cw); return; }
+    if(this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
-    T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; const jw=jewelOpen(),bw0=cw/(jw?3:2); this.evBtn(cx+bw0*.5,y+20,bw0-4,40,jw?'Hunts':'Frost · Hunt',()=>{this._sideGatePage=true;this.buildGate();},'nav');
-    this.evBtn(cx+bw0*1.5,y+20,bw0-4,40,jw?'Seed':'Seed · Gear',()=>{this._seedPage='seed';this.buildGate();},'nav');
-    if(jw){ this.evBtn(cx+bw0*2.5,y+20,bw0-4,40,'Gumdrops',()=>{this._seedPage='jewel';this.buildGate();},'nav'); if(jewelReady())this.drawBadgeDot(this.menu,cx+cw-8,y+4); }   /* v8.3.176 */
+    T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; this.evBtn(w/2,y+20,cw-4,40,'Frozen Pantry · Hunts',()=>{this._sideGatePage=true;this.buildGate();},'nav');   /* v8.3.259 Seed · Enchant · Gumdrops ย้ายไปหน้า Upgrade */
     y+=48; const gw=(cw-8)/2,gh=182,lt=delveLoot(d);
     HR_COLORS.forEach((C,i)=>{ const x=cx+(i%2)*(gw+8),yy=y+Math.floor(i/2)*(gh+8),n=H.stone[C.k],f=H.frag[C.k],R=GATE_RULE[C.rule]||{},mx=x+gw/2;
       this.evPanel(x,yy,gw,gh,'lb_side_btn',n>0?C.tint:0x4a4059); { const g=this.add.graphics(); g.fillStyle(C.tint,n>0?.3:.14).fillRect(x+6,yy+6,gw-12,48); this.menu.add(g); }
@@ -16332,7 +16348,6 @@ class Game extends Phaser.Scene {
     const wallet=sideWallet(),x=this.W/2,gear=this._seedPage==='gear';
     const icons=this.realTex?.('side_a_icons'),board=this.realTex?.('side_a_board')&&icons;
     const icon=(i,X,Y,size)=>this.menu.add(this.add.image(X,Y,'side_a_icons',i).setDisplaySize(size,size));
-    const page=k=>{this._seedPage=k;this.buildGate();};
     const cell=(cx,cy,width,height,title,on,fn,tint=0xffdc99,frame=null)=>{
       const g=this.add.graphics(),l=cx-width/2,t=cy-height/2;
       g.fillStyle(0x0c0716,.6).fillRoundedRect(l+2,t+4,width-4,height-4,9);
@@ -16347,8 +16362,6 @@ class Game extends Phaser.Scene {
       if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
-    const tabs=[['‹ Rifts',null],['Heart Seed ›','seed'],['Enchant ›','gear'],...(jewelOpen()?[['Gumdrops ›','jewel']]:[])].filter(t=>t[1]!==this._seedPage);
-    tabs.forEach(([t,k],i)=>cell(x+(i-(tabs.length-1)/2)*w/tabs.length,y+16,w/tabs.length,39,t,false,()=>page(k)));
     if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
       T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
@@ -16509,7 +16522,7 @@ class Game extends Phaser.Scene {
     return false;}
   navBadge(t){const d=Save.data||{},C=k=>this.hasClaimableTarget?.(k);
     if(t==='char')return Object.values(d.charUnlockNew||{}).some(Boolean);
-    if(t==='gLoadout')return C('gearInbox')||!!this.hasTargetBadge?.('perks');
+    if(t==='gLoadout')return C('gearInbox')||!!this.hasTargetBadge?.('perks')||(typeof jewelReady==='function'&&jewelReady());
     if(t==='gActivity')return C('daily')||C('achievements')||C('dig');
     return false;}
   hasGroupBadge(key){const grp=HUB_GROUPS[key];return !!grp&&grp.rows.some(row=>this.hasTargetBadge(row[0]));}
@@ -17987,6 +18000,7 @@ class Game extends Phaser.Scene {
       const lt=this.add.text(x+cw-3,iy+3,'Lv'+(item.itemLevel||1),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:'#ffffff',backgroundColor:'#2e2140',padding:{x:3,y:1}}).setOrigin(1,0);
       this.menu.add(g);this.gearRarityFx?.(item,x,iy,cw,ch);this.menu.add([em,lt]);
       if(item.isNew){const nd=this.add.circle(x+6,iy+6,4,0xff5689,1);this.menu.add(nd);}
+      if(typeof gearCursed==='function'&&gearCursed(item))this.menu.add(this.add.text(x+cw-3,iy+ch-2,'💀',{fontSize:'12px'}).setOrigin(1,1));   /* v8.3.259 ติดคำสาป */
       if(eq&&!J){const ck=this.add.text(x+4,iy+ch-3,'✓',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:'#8bd3a0'}).setOrigin(0,1);this.menu.add(ck);}   /* สมุด: ช่องใส่อยู่มี ✓ ในภาพแล้ว */
       if(!eq&&item.grade!=='start'){const sc=gearCompareScore(item,this._adBase||(this._adBase=heroAD(Save.data.character||'momo',null))),up=sc.sum;   /* v7.8.78 เจ้าของ: ลูกศรบอกว่าดีกว่าชิ้นที่ใส่อยู่ไหม (ATK+DEF รวม) · v7.8.84 รองเท้านับวิ่ง/Dash ด้วย */
         if(sc.any&&up){const both=sc.mixed,col=both?(up>0?'#ffd166':'#ffb27a'):(up>0?'#5df08a':'#ff6b81'),ar=this.add.text(x+5,iy+ch-3,up>0?'▲':'▼',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:Math.round(Math.max(13,cw*.2))+'px',color:col,stroke:'#1a1022',strokeThickness:3}).setOrigin(0,1);ar._jrKeep=true;this.menu.add(ar);}}
@@ -30128,9 +30142,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   _clampFonts(min){ const add=this.add,f=add.text; add.text=function(x,y,t,st){ if(st&&st.fontSize){const n=parseFloat(st.fontSize);if(n<min)st=Object.assign({},st,{fontSize:min+'px'});} return f.call(add,x,y,t,st); }; return ()=>{ delete add.text; if(add.text!==f)add.text=f; }; }
   drawModCompare(eqIt,selIt,isEq,y,w,maxY){ if(!selIt)return y;
     // v7.8.67 เจ้าของ: เลิกตารางเทียบ — บอกว่าชิ้นนี้มี mod อะไร + แต่ละตัวทำอะไร
-    const lines=[],ib=GEAR_ALL.find(g=>g.id===selIt.baseId),im=gearImplicit(selIt),idf=im&&implicitDef(im.id),active=gearActiveAffixes(selIt),mods=(selIt.affixes||[]).map(a=>({a,d:affixDef(a.id)})).filter(x=>x.d);
+    const lines=[],ib=GEAR_ALL.find(g=>g.id===selIt.baseId),im=gearImplicit(selIt),idf=im&&implicitDef(im.id),active=gearActiveAffixes(selIt),mods=(selIt.affixes||[]).map(a=>({a,d:affixDef(a.id)})).filter(x=>x.d); if(mods.some(x=>x.d.bad))mods.sort((x,y)=>(y.d.bad?1:0)-(x.d.bad?1:0));   /* v8.3.259 แถวคำสาปขึ้นก่อน */
     if(idf)lines.push({t:'◇ '+idf.emoji+' '+modLine(idf,im.v),c:IMPLICIT_COLOR[idf.rank],d:MOD_EFFECT[idf.id]?'':modDesc(idf)});else if(ib&&ib.unique)lines.push({t:'★ Heirloom',c:'#ff8f3a',d:ib.desc||''});
-    for(let {a,d} of mods){const live=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),open=!!live;if(live)a=live;   /* v8.3.36 🐞 ค่าที่โตตามเลเวลเป็นสำเนา → เทียบด้วย id+แถว */ const fit=open&&forgeModFits(d),tc=open?(MOD_TIER_COLOR[tierStars(d,a.t)]||MOD_TIER_COLOR[1]):'#8a809a';const cat=AFFIX_CATEGORY[{power:'offense',sustain:'defense',play:'play'}[d.row]||d.category]; lines.push({ln:open?a.line:null,bar:open&&cat?cat.color:null,t:(open?'':'🔒 Inactive · ')+d.emoji+' '+modLine(d,a.v)+(fit?'  ✓':''),c:tc,r:tierStarText(d,a.t),rc:tc,d:open?(MOD_EFFECT[d.id]?'':(fit?'✓ Fits your hero · ':'')+modDesc(d)):'Saved mod · requires higher item level'});}   // v7.8.95 สีตามขั้น mod
+    for(let {a,d} of mods){const live=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),open=!!live;if(live)a=live;   /* v8.3.36 🐞 ค่าที่โตตามเลเวลเป็นสำเนา → เทียบด้วย id+แถว */ const fit=open&&forgeModFits(d),tc=!open?'#8a809a':d.bad?'#ff7a85':(MOD_TIER_COLOR[tierStars(d,a.t)]||MOD_TIER_COLOR[1]);const cat=AFFIX_CATEGORY[{power:'offense',sustain:'defense',play:'play'}[d.row]||d.category]; lines.push({ln:open?a.line:null,bar:open&&d.bad?0xff4a5e:open&&cat?cat.color:null,t:(open?'':'🔒 Inactive · ')+d.emoji+' '+modLine(d,a.v)+(fit?'  ✓':''),c:tc,r:d.bad?'Cursed':tierStarText(d,a.t),rc:tc,d:open?(MOD_EFFECT[d.id]?'':(fit?'✓ Fits your hero · ':'')+modDesc(d)):'Saved mod · requires higher item level'});}   // v7.8.95 สีตามขั้น mod
     if(!mods.length)lines.push({t:(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?'No mods yet · merge to a higher rarity for more':'No mods yet · tap Craft to add some',c:'#8a809a'});
     /* v8.3.67: fit up to 7 compact rows (20-24px) before paginating so Mythic/Ancient/Divine rows 5-6 remain visible and craftable */
     if(this._modPageUid!==selIt.uid){this._modPageUid=selIt.uid;this._modPage=0;}
@@ -31408,6 +31422,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.0.19 เจ้าของ: ของดรอป/กล่องท้ายด่านไม่มี mod จนกว่าจะสอน Forge (ร้าน/หีบ Bazaar ยังมี mod ได้) */ if(!opts.gacha&&!opts.tradeLv&&!opts.shop&&!this.recipeMode&&typeof Save!=='undefined'&&Save.data&&!Save.data._craftTutGift&&(typeof storyCleared!=='function'||storyCleared()<3)){ extra.affixes=[]; extra.craftState='common'; }
     // v4.32: gacha สุ่ม 0-1 mod เสมอ (50/50) · 0 mod = common (พื้นขาว) · 1 mod = magic
     if(opts.gacha){ const cnt=Math.random()<0.5?0:1, affs=cnt?rollAffixes(it.tier,itemLevel,it).slice(0,1):[]; extra.affixes=affs; extra.craftState=affs.length?'magic':'common'; }
+    if(typeof curseAffixes==='function'&&!opts.gacha&&!opts.tradeLv&&!opts.shop&&this.state!=='menu'&&!extra.affixes&&Save.modRerollOpen?.()){ const cu=rollAffixes(it.tier,itemLevel,it); curseAffixes(cu,it.slot); extra.affixes=cu; }   /* v8.3.259 */
     const delivery=Save.receiveGearInstance(it.id,extra); if(delivery&&!this._inTutorial)(typeof DailyQ!=='undefined')&&DailyQ.tick('gear');   // v7.5
     return delivery?Object.assign({},it,{instance:delivery.item,delivery:delivery.destination,shards:delivery.shards||0}):null; }
   // v4.31: gacha ลดเกรด — ส่วนใหญ่ common/rare, epic หายาก, ไม่มี legend (legend ได้จาก forge/ดรอปนรกเท่านั้น) · v4.32 รับ itemLevel ที่ผู้เล่นเลือก
@@ -33818,7 +33833,7 @@ Object.assign(Game.prototype,{
   /* ประตู: ก้อนดินอุดทาง (รังมด) / ตะแกรงเหล็ก (ท่อน้ำ โรงงาน เตา) / กำแพงน้ำแข็ง (คุก) · แกน x = ตามทาง แกน y = ขวางทาง */
   /* v8.3.258 ใบ 132: ภาพจริงของด่าน (ตัดเฟรมเอง) · ไม่มีภาพ = วาดด้วยโค้ดแบบเดิม */
   smapArt(p,kind=this._smap?.kind,cols=0,rows=0){ const k='sm_'+kind+'_'+p; if(!this.realTex?.(k))return null; const t=this.textures.get(k); if(cols&&!t.has(0)){ const s=t.getSourceImage(),w=s.width/cols,h=s.height/rows; for(let i=0;i<cols*rows;i++)t.add(i,0,(i%cols)*w,Math.floor(i/cols)*h,w,h); } return k; },
-  smapDoor(g){ const art=this.smapArt('gate',undefined,2,4); if(art){ const W=(g.hw+26)*2; return this.camWorld(this.add.image(g.x,g.y,art,0).setDisplaySize(W,W/4).setRotation(g.a+Math.PI/2).setDepth(-99050)); }
+  smapDoor(g){ const art=this.smapArt('gate',undefined,2,4); if(art){ const W=(g.hw+(this._smap.kind==='dirt'?46:26))*2;   /* v8.3.259 รังมด: ขอบดินโค้งยื่นออกไปอีก */ return this.camWorld(this.add.image(g.x,g.y,art,0).setDisplaySize(W,W/4).setRotation(g.a+Math.PI/2).setDepth(-99050)); }
     const G=this.add.graphics(),kd=this._smap.kind,dirt=kd==='dirt',H=g.hw+24,[dk,bar,post]=SMAP_LOOK[kd].door||[0x10202a,0x8fb3c1,0x5f8494]; if(dirt){ const r=mulberry32(90+g.ph*7|0),L=[]; for(let y=-H;y<=H;y+=44)for(let x=-30;x<=30;x+=60)L.push([x+(r()-.5)*26,y+(r()-.5)*20,38+r()*16]); for(const [x,y,q] of L)G.fillStyle(0x1c110a,1).fillCircle(x,y+8,q+7); for(const [x,y,q] of L){ G.fillStyle(0x7a5630,1).fillCircle(x,y,q); G.fillStyle(0x94704a,1).fillCircle(x-q*.2,y-q*.25,q*.6); } }
     else if(kd==='ice'){ const r=mulberry32(40+g.ph*11|0); G.fillStyle(0x1b3c58,1).fillRoundedRect(-42,-H-4,84,H*2+8,16); for(let y=-H;y<H-10;y+=52){ const h=Math.min(48,H-y); G.fillStyle(0x7fbfe6,1).fillRoundedRect(-36,y+2,72,h,10); G.fillStyle(0xbfeaff,1).fillRoundedRect(-30,y+5,34+r()*20,h*.42,8); G.fillStyle(0xf2fdff,.9).fillTriangle(-24,y+10,-4,y+10,-24,y+24); G.lineStyle?.(3,0x3f7fae,.6); G.beginPath?.(); G.moveTo?.(-20+r()*30,y+8); G.lineTo?.(-8+r()*24,y+h*.55); G.lineTo?.(-16+r()*36,y+h-4); G.strokePath?.(); } }
     else { G.fillStyle(0x0b151b,.75).fillRect(-26,-H,52,H*2); for(let y=-H+16;y<H;y+=38){ G.fillStyle(dk,1).fillRoundedRect(-34,y-3,68,20,8); G.fillStyle(bar,1).fillRoundedRect(-32,y-1,64,13,6); } for(const x of [-36,24]){ G.fillStyle(dk,1).fillRoundedRect(x-3,-H-4,18,H*2+8,7); G.fillStyle(post,1).fillRoundedRect(x,-H,12,H*2,6); } }
