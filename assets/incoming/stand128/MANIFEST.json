@@ -1,0 +1,44 @@
+[
+  {
+    "key": "stand_momo",
+    "file": "stand_momo.png",
+    "bytes": 779289,
+    "sha256": "916b62ab8ba137de12eb28035543d193841389e6fa016b9d5fe10cd8c20da6a2",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "face": [
+      403,
+      278,
+      188
+    ],
+    "feetY": 1005
+  },
+  {
+    "key": "stand_cocoa__chef",
+    "file": "stand_cocoa__chef.png",
+    "bytes": 759825,
+    "sha256": "6ebf47bc3aacd6a360c3bbce0ad995c7411203a15bb0eab09f437cae86f9e17f",
+    "width": 768,
+    "height": 1024,
+    "frameWidth": 768,
+    "frameHeight": 1024,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "face": [
+      410,
+      278,
+      200
+    ],
+    "feetY": 1005
+  }
+]

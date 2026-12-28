@@ -1,0 +1,18 @@
+[
+  {
+    "key": "stand_momo",
+    "prompt": "Precisely edit the FIRST image, an original Mochi Mayhem Everyday character card. Output one transparent full-body chibi game sprite 768 by 1024, same canvas and same framing as FIRST image. Change only the outfit and allowed head accessory using SECOND image. Preserve identical facial geometry, eyes, iris colors, expression, fringe, hair silhouette and exact standing position. Keep arms down in the same posture with empty hands. Feet in identical positions and same proportions, shoes at y1005. Fit narrow below 560px width. Soft hand painted cel shading with dark warm outlines and the same upper-left lighting. Modest child-like chibi clothing with belly and waist fully covered. No weapons, props, particles, shadows, backgrounds, checkerboards, text or watermarks. Momo Strawberry. Red battle clothes, shoes, small fitted gloves as applicable from second ref. Strawberry clip off-center.",
+    "references": [
+      "assets/art/skins121/momo/card_momo__plain.webp",
+      "assets/character_cards/card_momo.webp"
+    ]
+  },
+  {
+    "key": "stand_cocoa__chef",
+    "prompt": "Precisely edit the FIRST image, an original Mochi Mayhem Everyday character card. Output one transparent full-body chibi game sprite 768 by 1024, same canvas and same framing as FIRST image. Change only the outfit and allowed head accessory using SECOND image. Preserve identical facial geometry, eyes, iris colors, expression, fringe, hair silhouette and exact standing position. Keep arms down in the same posture with empty hands. Feet in identical positions and same proportions, shoes at y1005. Fit narrow below 560px width. Soft hand painted cel shading with dark warm outlines and the same upper-left lighting. Modest child-like chibi clothing with belly and waist fully covered. No weapons, props, particles, shadows, backgrounds, checkerboards, text or watermarks. Cocoa. Red-haired chibi as in first ref. Sweet chef costume and chef hat from second ref. No goggles, cream drops, cooking utensils or floating objects.",
+    "references": [
+      "assets/art/skins122/cocoa/card_cocoa__plain.webp",
+      "assets/art/skins69/cocoa/card_cocoa__chef.webp"
+    ]
+  }
+]

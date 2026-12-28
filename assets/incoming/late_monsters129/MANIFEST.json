@@ -1,0 +1,36 @@
+[
+  {
+    "key": "c31_m_basic",
+    "file": "c31_m_basic.png",
+    "bytes": 685529,
+    "sha256": "d1e1a8fc5504aa614976dd1fb3703b4477714df59849960581efa51e5bd01d6e",
+    "width": 768,
+    "height": 960,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": true,
+    "anchor": "bottom",
+    "background": "transparent",
+    "feetY": 177,
+    "bodyHeight": 143
+  },
+  {
+    "key": "c35_m_siege",
+    "file": "c35_m_siege.png",
+    "bytes": 1107117,
+    "sha256": "17ccc858707228d5f291d281c2e82c6a6e44a8459fb639be7fb04bc04b982060",
+    "width": 768,
+    "height": 960,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": true,
+    "anchor": "bottom",
+    "background": "transparent",
+    "feetY": 177,
+    "bodyHeight": 167
+  }
+]

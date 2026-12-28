@@ -1,0 +1,112 @@
+[
+  {
+    "key": "stand_momo",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "916b62ab8ba137de12eb28035543d193841389e6fa016b9d5fe10cd8c20da6a2",
+    "width": 768,
+    "height": 1024,
+    "sourceFaceLandmarksPx": [
+      [
+        362,
+        281
+      ],
+      [
+        457,
+        268
+      ],
+      [
+        436,
+        268
+      ]
+    ],
+    "referenceFaceLandmarksPx": [
+      [
+        362,
+        283
+      ],
+      [
+        456,
+        270
+      ],
+      [
+        436,
+        270
+      ]
+    ],
+    "landmarkDeltaPx": [
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "maxLandmarkOffsetPx": 2.2,
+    "faceTolerancePass": true,
+    "landmarkMeasurement": "Visually marked eye centers and fringe point, after canvas alignment"
+  },
+  {
+    "key": "stand_cocoa__chef",
+    "alpha": {
+      "transparent": true,
+      "rgba8": true
+    },
+    "sha256": "6ebf47bc3aacd6a360c3bbce0ad995c7411203a15bb0eab09f437cae86f9e17f",
+    "width": 768,
+    "height": 1024,
+    "sourceFaceLandmarksPx": [
+      [
+        368,
+        272
+      ],
+      [
+        473,
+        259
+      ],
+      [
+        431,
+        248
+      ]
+    ],
+    "referenceFaceLandmarksPx": [
+      [
+        367,
+        272
+      ],
+      [
+        471,
+        259
+      ],
+      [
+        431,
+        248
+      ]
+    ],
+    "landmarkDeltaPx": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "maxLandmarkOffsetPx": 2,
+    "faceTolerancePass": true,
+    "landmarkMeasurement": "Visually marked eye centers and fringe point, after canvas alignment"
+  }
+]
