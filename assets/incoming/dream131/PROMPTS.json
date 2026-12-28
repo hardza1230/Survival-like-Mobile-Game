@@ -1,0 +1,77 @@
+[
+  {
+    "key": "dr_banquet_floor",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. One single asset centered, ratios 1024:1024. Opaque dark seamless terrain surface. No text, logo, border, grid lines, heroes, gore or detached background scenery. Dark wine-red worn banquet cloth, subtle woven texture, soft shallow folds and faint candle stains, flat overhead. Low contrast for gameplay. No objects, perfectly tileable four sides.",
+    "references": []
+  },
+  {
+    "key": "dr_banquet_decor",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 3 columns x 2 rows, 6 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Six separate props in reading order: large empty plate, knife lying flat, fork lying flat, melted candlestick, toppled dark wine goblet, pile of withered fruit. Straight-down overhead or slightly raised, aged pewter and warm red accents.",
+    "references": []
+  },
+  {
+    "key": "dr_boss_guest",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 6 columns x 3 rows, 18 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. The Guest, a heavy faceless creature in funeral-black old tailcoat and dirty apron, absolutely blank white plate instead of face with no markings. Huge fork held in its own left hand, oversize cutlery knife in its own right. Front view, imposing, bedtime fairytale, no blood. First six frames breathing idle. Next six raise fork to stab. Last six drive fork downward, recoil and recover.",
+    "references": []
+  },
+  {
+    "key": "dr_guest_knife",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 3 columns x 4 rows, 12 isolated poses or objects in equally sized regular cells with about 512:128 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Absolute solid pure black #000000 background behind the entire sheet, additive light only. No text, logo, border, grid lines, heroes, gore or detached background scenery. Long horizontal bright silver cutting arc with dark wine-red edge. Single huge horizontal slashing slash line per wide frame. Begins fine, flares across width, fades to black.",
+    "references": []
+  },
+  {
+    "key": "dr_dish",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 3 columns x 1 rows, 3 isolated poses or objects in equally sized regular cells with about 128:128 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Three sprites from left to right: silver covered steaming dish, same dish opened with a golden meal and lid shifted, same round dish empty.",
+    "references": []
+  },
+  {
+    "key": "dr_gate_frame",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. One single asset centered, ratios 520:600. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Front elevation door surround ONLY, slender narrow old-gold arch hugging the outline, purple roots coiled around thin side posts and one small closed sleeping eye on the arch. Huge EMPTY transparent center and bottom, no door panel. Center opening as wide as 85% and 85% as tall as the canvas, truly transparent inside.",
+    "references": []
+  },
+  {
+    "key": "dr_lullaby_floor",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. One single asset centered, ratios 1024:1024. Opaque dark seamless terrain surface. No text, logo, border, grid lines, heroes, gore or detached background scenery. Dark midnight-blue soft grass with very subtle quilting seams and sparse tiny closed flowers woven into the texture. Opaque straight-down overhead, exact repetition four sides, no obvious strong motifs.",
+    "references": []
+  },
+  {
+    "key": "dr_lullaby_decor",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 3 columns x 2 rows, 6 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Six props reading order: giant velvet pillow, wilted sleeping flower, crescent moon lantern, antique tiny music box, blue quilt draped over rock, fallen old dangling star mobile. Night blue silvers and violets.",
+    "references": []
+  },
+  {
+    "key": "dr_boss_moth",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 6 columns x 3 rows, 18 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Giant front-facing haunting moth, large wings with lunar phases markings, a silver ruff, conductor baton feel of the tapering antennae, half-closed eyes and enveloping silhouette. Six breathing flap poses, six clear spread wing wind-up poses, six swoop and recovery poses. Dark midnight blue and moonlit pale silver.",
+    "references": []
+  },
+  {
+    "key": "dr_moth_ring",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 4 columns x 3 rows, 12 isolated poses or objects in equally sized regular cells with about 384:384 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Absolute solid pure black #000000 background behind the entire sheet, additive light only. No text, logo, border, grid lines, heroes, gore or detached background scenery. Full thin continuous circular ice-blue-violet sound wave ring on pure black, grows radially across 12 frames and fades to near black. Circle fully closed without breaks.",
+    "references": []
+  },
+  {
+    "key": "dr_moth_dust",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 5 columns x 2 rows, 10 isolated poses or objects in equally sized regular cells with about 192:192 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Overhead low floating swirls of sleepy purple-silver powder with little fine dust glints, 10 distinct evenly phased frames with a smooth loop. No face.",
+    "references": []
+  },
+  {
+    "key": "dr_moth_swoop",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 2 columns x 4 rows, 8 isolated poses or objects in equally sized regular cells with about 384:128 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Absolute solid pure black #000000 background behind the entire sheet, additive light only. No text, logo, border, grid lines, heroes, gore or detached background scenery. Wide horizontal crescent motion slash of silvery moonlight, with soft stardust following the edge, 8 frames rapid swoop and fade on pure black.",
+    "references": []
+  },
+  {
+    "key": "dr_guest_fork",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 6 columns x 2 rows, 12 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Giant silver fork thrusting straight down through a compact scrap of wine-red tablecloth seen from above; visual anticipation, enters, pierces and folds cloth, withdraws and fades. No scene, only the fork/rag effect.",
+    "references": []
+  },
+  {
+    "key": "dr_guest_bite",
+    "prompt": "Mochi Mayhem Nightmare Dream Gate, painterly 2D dark bedtime fairytale. Original artwork. Exact 6 columns x 2 rows, 12 isolated poses or objects in equally sized regular cells with about 256:256 aspect each and generous empty gutters. Read left to right down the rows. Each frame fully inside its cell. Real transparent background, no ground shadow, no checkerboard or visible background. No text, logo, border, grid lines, heroes, gore or detached background scenery. Overhead circular bitten-away hole of darkness with jagged tooth-shaped cloth edges, dark violet interior, enlarges through 12 incremental frames. The final frame is a stable black-purple pit ringed with torn red fibers. No teeth separate from hole.",
+    "references": []
+  },
+  {
+    "key": "dr_zone_gate",
+    "prompt": "Original dark fairy-tale game sprite animation for Mochi Mayhem. EXACT complete 2 frame sprite sheet, one column and TWO equal-height rows, each horizontal cell 640:200. Seen straight down from above. Row 1 closed state: interlocking thorny purple WOOD VINES and a single tarnished antique gold chain, stretched horizontally across a walkway. At both ends short root knots. Pure transparent backdrop. Row 2 open state: only the same 2 tight little coils of the thorn vines at outermost 7 percent on either side, enormous completely transparent EMPTY center. No curtains, drapery, fabric, eye, stars, doorway facade, wall, banners, floor, frame guides or detached glow. Painted materials and soft flat light, no text, checkerboard or backdrop.",
+    "references": []
+  }
+]
