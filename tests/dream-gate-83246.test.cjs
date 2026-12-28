@@ -5,7 +5,7 @@ const cfg=src('12-dream.js'),mode=src('29-game-dream.js');
 const names=['DREAM_LV_MAX','DREAM_ZONES','DREAM_THREAD','DREAM_HEIR','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_LIST','DREAM_CARDS','DREAM_XP','DREAM_STARVE','DREAM_NECTAR','dreamCard','dreamSlots','dreamData','dreamLayout','DREAM_LAY','dreamShape','dreamNear','dreamPacks','dreamRooms','dreamRoute','dreamXpWeight','DREAM_ROOMS','DREAM_CROWD','DREAM_WIN_CUR','dreamFillV'];
 const ctx={Save:{data:{}},Math,Array}; vm.createContext(ctx); vm.runInContext(cfg+';this.D={'+names.join(',')+'}',ctx); const D=ctx.D,J=x=>JSON.parse(JSON.stringify(x));
 // numbers the owner approved
-assert.strictEqual(D.DREAM_LV_MAX,3); assert.deepStrictEqual(J(D.DREAM_THREAD),[20,40,70]); assert(Math.abs(D.DREAM_HP(3)-1.44)<1e-9&&Math.abs(D.DREAM_DMG(3)-1.21)<1e-9);
+assert.strictEqual(D.DREAM_LV_MAX,8); assert.deepStrictEqual(J(D.DREAM_THREAD),[20,40,70,100,130,160,200,250]); assert.deepStrictEqual(J(D.DREAM_HEIR),[.08,.12,.18,.2,.22,.24,.27,.3]); assert(Math.abs(D.DREAM_HP(3)-1.44)<1e-9&&Math.abs(D.DREAM_DMG(3)-1.21)<1e-9);
 assert.strictEqual(D.DREAM_STARVE,.01); assert.strictEqual(D.DREAM_NECTAR.heal,.03); assert.deepStrictEqual([1,3,4,8].map(D.dreamSlots),[1,1,2,3]);
 // geometry: every zone fits the 4000 px world, packs and side rooms stand on the floor, clamping lands inside
 // v8.3.247 random branching layouts: 600 seeds. Two ways to the gate, 2-3 dead ends, nothing outside the world, no walls crossed
@@ -28,7 +28,7 @@ assert(seen.size>150,'layouts differ '+seen.size); lens.sort((a,b)=>a-b); consol
 assert(D.dreamShape(3).boss); assert.strictEqual(D.dreamNear(D.dreamShape(3),0,500,70),null); assert(Math.abs(Math.hypot(...(q=>[q.x,q.y])(D.dreamNear(D.dreamShape(3),3000,0,60)))-700)<1e-6);
 assert.deepStrictEqual([D.dreamRooms(0,[],1)[0],D.dreamRooms(0,['elitepack'],1)[0],D.dreamRooms(1,['elitepack'],1)[0]],['nectar','elite','chest']);
 // save data heals itself
-ctx.Save.data={dream:{max:9,lv:7,cards:['haste','haste','nope','tyrant'],at:99}}; let q=D.dreamData(); assert.strictEqual(q.max,3); assert.strictEqual(q.lv,3); assert.deepStrictEqual(J(q.cards),['haste']); assert.strictEqual(q.at,D.DREAM_LIST.length-1);
+ctx.Save.data={dream:{max:12,lv:12,cards:['haste','haste','nope','tyrant'],at:99}}; let q=D.dreamData(); assert.strictEqual(q.max,8); assert.strictEqual(q.lv,8); assert.deepStrictEqual(J(q.cards),['haste','tyrant']); ctx.Save.data={dream:{max:3,first:{1:1,2:1,3:1}}}; assert.deepStrictEqual([D.dreamData().max,D.dreamData().max],[4,4],'a cleared Level 3 opens 4 once'); ctx.Save.data={dream:{at:99}}; q=D.dreamData(); assert.strictEqual(q.at,D.DREAM_LIST.length-1);
 ctx.Save.data={}; q=D.dreamData(); assert.deepStrictEqual([q.max,q.lv,q.at],[1,1,0]);
 assert.strictEqual(D.DREAM_LIST.filter(d=>!d.soon).length,5); assert.strictEqual(new Set(D.DREAM_CARDS.map(c=>c.gain)).size,D.DREAM_CARDS.length,'no two cards pay the same reward');
 // every card has a real effect in code

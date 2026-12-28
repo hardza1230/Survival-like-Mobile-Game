@@ -1,5 +1,5 @@
 /* ---------- v8.3.246 DREAM GATE (docs/NIGHTMARE_DESIGN.md §12–14) — โหมดหลักหลังจบ Story ---------- */
-const DREAM_LV_MAX=3,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70],DREAM_HEIR=[.08,.12,.18];   // ตัวอย่างเปิด Dream Level 1–3
+const DREAM_LV_MAX=8,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70,100,130,160,200,250],DREAM_HEIR=[.08,.12,.18,.20,.22,.24,.27,.30];   // v8.3.252 เจ้าของ: เปิด Dream Level 1–8
 const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
 /* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่านที่ยืมมา (C2-1…C2-5) · ทุกฝันยากเท่ากัน */
 const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
@@ -68,7 +68,7 @@ function dreamFillPay(q,act,i=0,rnd=Math.random){ const r=q.fill[i]; if(act==='a
 function dreamCard(id){ return DREAM_CARDS.find(c=>c.id===id)||null; }
 function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 /* เซฟ: max = ชั้นสูงสุดที่เปิด · lv/cards/at = ชุดล่าสุด · wins = ชนะต่อความฝัน · first = ชั้นที่รับ Thread ครั้งแรกแล้ว */
-function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
+function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); if(q.first&&q.first[q.max]&&q.max<DREAM_LV_MAX)q.max++;   /* ชนะระดับสุดเดิมไว้แล้ว → เปิดระดับถัดไปให้ */ q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
   q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
 /* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง

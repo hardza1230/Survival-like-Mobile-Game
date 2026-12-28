@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.251';
+const GAME_VERSION = '8.3.252';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -485,6 +485,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.252',date:'2026-12-28',title:'Deeper Dreams',items:['Dream Gate now goes to Dream Level 8, with better Heirloom chances and more Thread for each first win','The second Dream Card slot opens at Dream Level 4 and the third at Dream Level 8','Already beat Dream Level 3? Dream Level 4 is open for you right away']},
   {v:'8.3.251',date:'2026-12-28',title:'Thicker Dreams',items:['Dream Gate packs are about 3 times bigger, and small packs wait on the bridges','New Dream Filling: spend Twist Cream, Crystal Glaze and Crown Icing to make your next dream harder and richer','Winning a dream now gives Crystal Glaze and Twist Cream, with a chance of Crown Icing','If you fall in a filled dream, you keep half of what you found']},
   {v:'8.3.250',date:'2026-12-28',title:'Five Dreams',items:['🌙 Dream Gate: 4 new dreams with their own maps and rules','👑 New rules: Regrowth, Fading Light, Echo and All at Once','⚔️ Dream bosses attack in sets of 3, then rest: hit them for +25% damage']},
   {v:'8.3.249',date:'2026-12-28',title:'Boss Music Pool',items:['15 new boss battle tracks','Bosses and minibosses now pick a random track, old and new, without quick repeats']},
@@ -10463,7 +10464,7 @@ const Stats={
   end(g,result){ const c=this._cur; if(!c)return; this._cur=null; if(result==='win'&&typeof DailyQ!=='undefined'){ DailyQ.tick('clear'); if(g&&g.character)DailyQ.tick('win_'+g.character); if(g&&g._supId&&g._supId!==g.character)DailyQ.tick('win_'+g._supId); }
     if(result==='win'&&g&&g.character&&!g._inTutorial&&typeof Save!=='undefined'&&Save.data){ const hw=Save.data.heroWins||(Save.data.heroWins={}),r=hw[g.character]||(hw[g.character]={wins:0,builds:{}}); r.wins=(r.wins||0)+1; const pth=g.basicAttack&&g.basicAttack.path; if(pth)r.builds[pth]=1; if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1; }   /* v8.3.90 ตัวช่วยไม่มี Build แล้ว (บัพ) → นับแค่ชนะ */ const sc=Save.data.secrets||(Save.data.secrets={}); if((g.gameSpeed||1)>=4)sc.x4=1; const pl=g.player; if(pl&&pl.maxhp>0&&pl.hp>0&&pl.hp/pl.maxhp<=.05)sc.close=1; }   // v8.0.23 Awards: ชนะด้วยฮีโร่/Build
     try{ const by=g._dmgBy||{},top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0]||null;
-      c.result=result; if(c.mode==='delve'&&g._amapNode){ const n=g._amapNode; c.depth=n.d; c.room=[n.type,n.flavor?.id,n.mission||'-',(n.mods||[]).join('+')||'-'].join(' ')+(g._delveRun?.dive?' room'+g._delveRun.dive.n+(g._diveHome?' home':'')+((g._delveRun.dive.path||[]).length?' deals:'+g._delveRun.dive.path.join('>'):''):''); } else if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d;   /* v8.3.239 เดิมเก็บชั้นของห้องก่อนหน้า (start ถูกเรียกก่อนตั้ง node) */ c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
+      c.result=result; if(c.mode==='dream'&&g._dream){ const r=g._dream; c.depth=r.lv; c.room=[r.id,'zone'+(r.z+1),(r.cards||[]).join('+')||'-',(r.fill||[]).map(q=>q.id+q.t).join('+')||'-'].join(' '); }   /* v8.3.252 ระดับฝัน การ์ด ม็อด */ if(c.mode==='delve'&&g._amapNode){ const n=g._amapNode; c.depth=n.d; c.room=[n.type,n.flavor?.id,n.mission||'-',(n.mods||[]).join('+')||'-'].join(' ')+(g._delveRun?.dive?' room'+g._delveRun.dive.n+(g._diveHome?' home':'')+((g._delveRun.dive.path||[]).length?' deals:'+g._delveRun.dive.path.join('>'):''):''); } else if(c.depth==null&&g._amapNode)c.depth=g._amapNode.d;   /* v8.3.239 เดิมเก็บชั้นของห้องก่อนหน้า (start ถูกเรียกก่อนตั้ง node) */ c.sec=Math.round(g.elapsed||0); c.level=g.level||1; c.kills=g.kills||0; c.wave=(g.waveIndex|0)+1; c.boss=g.mode==='boss'||!!g.boss;
       c.path=(g.basicAttack&&g.basicAttack.path)||null; c.cause=result==='dead'?(g._lastHitSrc||top||'?'):null; c.topDmg=top; if(result==='quit')c.ui=quitContext(g);
       try{ const tot=Object.values(by).reduce((x,y)=>x+y,0)||1; c.dmg=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,5).map(k=>k+' '+Math.round(100*by[k]/tot)+'%').join(', '); c.maxhp=Math.round((g.player&&g.player.maxhp)||0); c.pwEnd=typeof heroPower==='function'?heroPower(c.hero,g.basicAttack):null; }catch(e){}
       try{ c.mx=g.mxSummary?.(); if(g._charm)c.mx=Object.assign(c.mx||{},{charm:g._charm}); }catch(e){}
@@ -12634,7 +12635,7 @@ function heroTalentSpendable(id){ try{ const cp=Save.cp(id)||{},tp=cp.tp||0; if(
   const c=P.clear; if(c)P.clear=function(...a){ this._bb=null; return c.apply(this,a); };
 })();
 /* ---------- v8.3.246 DREAM GATE (docs/NIGHTMARE_DESIGN.md §12–14) — โหมดหลักหลังจบ Story ---------- */
-const DREAM_LV_MAX=3,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70],DREAM_HEIR=[.08,.12,.18];   // ตัวอย่างเปิด Dream Level 1–3
+const DREAM_LV_MAX=8,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70,100,130,160,200,250],DREAM_HEIR=[.08,.12,.18,.20,.22,.24,.27,.30];   // v8.3.252 เจ้าของ: เปิด Dream Level 1–8
 const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
 /* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่านที่ยืมมา (C2-1…C2-5) · ทุกฝันยากเท่ากัน */
 const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
@@ -12703,7 +12704,7 @@ function dreamFillPay(q,act,i=0,rnd=Math.random){ const r=q.fill[i]; if(act==='a
 function dreamCard(id){ return DREAM_CARDS.find(c=>c.id===id)||null; }
 function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 /* เซฟ: max = ชั้นสูงสุดที่เปิด · lv/cards/at = ชุดล่าสุด · wins = ชนะต่อความฝัน · first = ชั้นที่รับ Thread ครั้งแรกแล้ว */
-function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
+function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); if(q.first&&q.first[q.max]&&q.max<DREAM_LV_MAX)q.max++;   /* ชนะระดับสุดเดิมไว้แล้ว → เปิดระดับถัดไปให้ */ q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
   q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
 /* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง
