@@ -6805,3 +6805,10 @@ Owner (28 ธ.ค.): forks and dead ends like PoE (layout A, minimap + arrow, ev
 - **Dead ends:** nectar, chest or two Elites, never the same twice in a zone.
 - **Foes** follow the road (`dreamRoute`, `dreamSteer`). **Minimap** (`dreamMapDraw`) shows visited islands only; the arrow points at the gate.
 - **Numbers:** darkness starts at 25 s, 40 px/s. EXP per zone unchanged: a shortcut gives a little less, a full clear a little more.
+
+# Delivery: v8.3.248 — Accessories for Every Outfit
+Owner (28 ธ.ค.): hats, cheeks, glasses and neck items must work with outfits. Choices: neck on all 12 outfits, hats go over outfits that already have headwear.
+- **Cause:** the Wardrobe model switched to Everyday on every accessory tab, so outfits looked locked. It now keeps the worn outfit; Everyday is used only for shirts and shorts.
+- **Neck slot** opened: `wearOk` allows all of `COS_WEAR_SLOTS`. Full-body art reuses `COS_NECK` (faces line up across outfits); the neck texture is cached per outfit.
+- **In a stage:** `neckAt` takes the head-to-neck distance of the matching Everyday frame, turned and scaled with the head. No new art.
+- **Hats over headwear:** `SKINS.no` removed (Sakura, Snowflake, Pastry Chef, Starlight, Summer, Moon Rabbit). Summer Splash also takes glasses, its sunglasses sit on the hat.

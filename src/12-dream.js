@@ -1,12 +1,16 @@
 /* ---------- v8.3.246 DREAM GATE (docs/NIGHTMARE_DESIGN.md §12–14) — โหมดหลักหลังจบ Story ---------- */
 const DREAM_LV_MAX=3,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70],DREAM_HEIR=[.08,.12,.18];   // ตัวอย่างเปิด Dream Level 1–3
 const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
-/* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่าน C2-3 */
-const DREAM_BASE={hp:45.172/5.945,dmg:3.433/1.736,boss:159/13.73};
+/* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่านที่ยืมมา (C2-1…C2-5) · ทุกฝันยากเท่ากัน */
+const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
+const DREAM_BASE=st=>{ const c=DREAM_CURVE[st]||DREAM_CURVE[7]; return {hp:45.172/c[0],dmg:3.433/c[1],boss:159/c[2]}; };
 const DREAM_BOSS_LV=.55;   // เลือดบอสเทียบ C3-5: ผู้เล่นมาถึงที่ Lv ~22–25 (Story มาถึง ~28)
 const DREAM_XP=[740,980,1250];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22–25
 const DREAM_DARK_ON=true,DREAM_DARK={wait:25,speed:40,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
-const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.7,elite:3,cap:40,bossEvery:4};
+const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.7,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
+/* v8.3.250 กติกาฝัน (เจ้าของอนุมัติ 28 ธ.ค.) · light.kill/elite/nectar, seed.xp, echo.hitCd = ค่าที่ AI เลือกเอง */
+const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:30,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
+const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'}};
 const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:9,n:2,cap:14};
 const DREAM_MAP={hw:180,room:370,dead:300,gateUp:400,arena:760,cover:5600,tex:1280};
 /* สีท้องฟ้าความฝัน: ต้นโซน 1 ม่วง → โซน 2 ฟ้า → โซน 3 ชมพู → บอส ส้มทอง → (ปลายห้องบอส) แดงกุหลาบ */
@@ -20,11 +24,17 @@ const DREAM_LOOK={
   9:{wall:[[86,48,92],[26,12,44]],rim:'#9a5cc4',edge:'#341a4c',hi:'240,200,255',hang:'root',base:'#40284e',decor:['purple_crystal','rune_stone','crown_thorn','glow_bulb','skull_nut','root_knot'],pre:'dec_c25_',sky:[[130,50,210],[220,50,130],[60,60,210],[230,120,40],[170,20,60]]}
 };
 const DREAM_LIST=[
-  {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rule:'Starving',ruleText:'Your HP drains. Pick up nectar to heal.'},
+  {id:'bud',stage:5,boss:'Rootmother’s Bud',place:'The Rootbound Grove',art:'boss_ink816_boss6_rootmother',floor:'floor_c21',rules:['regrow']},
+  {id:'behemoth',stage:6,boss:'Mycelium Behemoth',place:'The Fungal Marsh',art:'boss_ink816_boss7_mycelium_behemoth',floor:'floor_c22',rules:['light']},
+  {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rules:['starve']},
+  {id:'orchid',stage:8,boss:'Chronobloom Orchid',place:'The Broken Greenhouse',art:'boss_ink816_boss9_chronobloom_orchid',floor:'floor_c24',rules:['echo']},
+  {id:'rootmother',stage:9,boss:'The True Rootmother',place:'The Root Throne',art:'boss_ink816_boss10_true_rootmother',floor:'floor_c25',rules:['regrow','light','echo','starve'],rule:'All at Once',ruleText:'Every zone borrows a rule from another dream.'},
   {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',rule:'Served Hot',ruleText:'A dish lands. Eat it first, or a foe will.',soon:true},
   {id:'lullaby',boss:'The Lullaby Moth',place:'The Lullaby Garden',rule:'Hush',ruleText:'Slow lullaby waves. Dash through one to run fast.',soon:true},
   {id:'hollow',boss:'The First Wish',place:'The Hollow Crown',rule:'Leftovers',ruleText:'EXP left on the floor feeds the boss.',soon:true}
 ];
+for(const d of DREAM_LIST)if(d.rules&&!d.rule){ d.rule=DREAM_RULES[d.rules[0]].name; d.ruleText=DREAM_RULES[d.rules[0]].text; }
+function dreamRuleAt(d,z){ return d.rules?d.rules[Math.min(z,d.rules.length-1)]:'starve'; }   // กติกาของโซน z (3 = ห้องบอส)
 /* room = ห้องแยกที่การ์ดใบนี้พาไปเจอ */
 const DREAM_CARDS=[
   {id:'elitepack',name:'Elite Parade',art:'elite_duo',desc:'Every pack brings an Elite',gain:'Epic/Legend +40%',room:'elite'},

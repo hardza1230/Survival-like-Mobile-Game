@@ -1282,10 +1282,10 @@
     for(let i=0;i<4;i++){const ring=this.camWorld(this.add.image(b.x,b.y,'hunger_seal').setTint(i%2?color:0x86f5ff).setScale(.3+i*.14).setAlpha(.78).setDepth(b.y+3));this.tweens.add({targets:ring,scale:phase===3?3.2+i*.28:2.35+i*.22,rotation:(i%2?1:-1)*TAU,alpha:0,duration:900+i*130,onComplete:()=>ring.destroy()});}
     this.screenFlash(color,phase===3?.52:.34,phase===3?720:520);this.screenShake(phase===3?760:520,phase===3?.022:.014);Sfx.bossWarn();
   }
-  myceliumBehemothAttack(b){const inkCast=this.bossInkBegin?.(b);
-    if(true&&this.arenaMechDue(b)){this.arenaMech(b);return;}   // v7.9.15 กลไกสนาม
+  myceliumBehemothAttack(b){const mv=this.comboMove?.(b);if(mv===true)return;const inkCast=this.bossInkBegin?.(b);
+    if(!mv&&this.arenaMechDue(b)){this.arenaMech(b);return;}   // v7.9.15 กลไกสนาม
     const fast=b.phase3?.68:b.phase2?.82:1,pool=b.phase3?['heartstorm','rootReaper','lattice','sporeCrown','colonyRise','heartstorm']:b.phase2?['rootReaper','mireQuake','sporeCrown','lattice','colonyRise']:['rootReaper','mireQuake','sporeCrown'];
-    const pick=Phaser.Utils.Array.GetRandom(pool),px=this.player.x,py=this.player.y,bd=Math.max(20,Math.round((b.dmg||46)*.46));
+    const pick=mv||Phaser.Utils.Array.GetRandom(pool),px=this.player.x,py=this.player.y,bd=Math.max(20,Math.round((b.dmg||46)*.46));
     if(pick==='rootReaper'){
       this.behemothPose(b,2,1050);const a=Math.atan2(py-b.y,px-b.x),line=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,.5).setRotation(a).setScale(Math.max(480,this.dist(b.x,b.y,px,py)+130)/256,.82).setTint(0x56e5bd).setAlpha(.82).setDepth(4));this.kitLane(line);
       this.showBanner('🌿 Root Reaper','Step off the green line before the claw fans outward!',820);this.tweens.add({targets:line,alpha:{from:.25,to:1},duration:130,yoyo:true,repeat:4,onComplete:()=>line.destroy()});
