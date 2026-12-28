@@ -263,6 +263,7 @@ const STORY_BOSS_AGGRO=1;
 const DELVE_AGGRO_STEP=.05,DELVE_AGGRO_MAX=1.6;
 /* v8.3.34 เจ้าของ 27 พ.ย. (แผน E+B อนุมัติ): Mochi Garden แทน Expedition · ส่งฮีโร่ 1–3 ตัวเดินเก็บของ 1/4/8 ชม. (ออฟไลน์ก็เดิน) · 3 เขต (ฉาก Patrol ใบ 70)
    ฮีโร่ +15%/ตัว · ทริป 8 ชม.+ +10% · กล่อง Gear 8%/ชม. · โปสการ์ด 15%/ชม. · โมจิผู้ช่วย 15 ตัว (ผ่านด่าน Story ละตัว) ช่อง 2 ต่อเขต · แคมป์ 5 เลเวล */
+const ENDGAME_SLOT_ON=false;   /* v8.3.243 เจ้าของ: ย้าย Delve ไปหน้า Event · ช่อง ENDGAME (Lobby + การ์ดหน้า Chapter) ปิดไว้รอ Endgame ใหม่ docs/NIGHTMARE_DESIGN.md */
 const GARDEN_ON=true;
 const GARDEN_ZONES=[{id:'pantry',name:'Pantry Path',em:'🍓',ch:0,open:5,sugar:60,cream:.5},{id:'ferment',name:'Ferment Garden',em:'🌺',ch:1,open:10,sugar:100,cream:1},{id:'grove',name:'Seed Grove',em:'🌟',ch:2,open:15,sugar:150,cream:1.5}];
 const GARDEN_TRIP_H=[1,4,8],GARDEN_HERO_BONUS=.15,GARDEN_LONG_BONUS=.1,GARDEN_BOX_P=.08,GARDEN_CARD_P=.15,GARDEN_SLOTS=2;

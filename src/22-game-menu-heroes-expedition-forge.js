@@ -118,7 +118,7 @@
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.selectedChapter=i;this.menuScreen='stage';this.buildMenuScreen();}:()=>this.showBanner('🔒 '+c.name,i===0&&!tutorialPassed?'Clear the Tutorial card above to unlock Chapter 1':c.ready?'Defeat The Great Hunger and clear Chapter 1 first':'This Chapter is in development',1200));
     });
     // การ์ด Endgame ต่อท้าย Chapter 3 → เข้า Recipe Maps
-    { const slot=CHAPTERS.length+1,col=slot%cols,row=Math.floor(slot/cols),x=side+col*(cw+gap),y=top+row*(ch+gap),open=Save.endgameUnlocked();
+    if(typeof ENDGAME_SLOT_ON!=='undefined'&&ENDGAME_SLOT_ON){ const slot=CHAPTERS.length+1,col=slot%cols,row=Math.floor(slot/cols),x=side+col*(cw+gap),y=top+row*(ch+gap),open=Save.endgameUnlocked();
       const art=this.textures.exists('chapter_endgame_cover')?this._coverImage(x+2,y+2,cw-4,ch-4,'chapter_endgame_cover'):null;if(art)this.menu.add(art);
       const g=this.add.graphics();g.fillStyle(open?0x1a1030:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xc58bff:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xc58bff,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}

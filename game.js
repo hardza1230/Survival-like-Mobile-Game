@@ -263,6 +263,7 @@ const STORY_BOSS_AGGRO=1;
 const DELVE_AGGRO_STEP=.05,DELVE_AGGRO_MAX=1.6;
 /* v8.3.34 เจ้าของ 27 พ.ย. (แผน E+B อนุมัติ): Mochi Garden แทน Expedition · ส่งฮีโร่ 1–3 ตัวเดินเก็บของ 1/4/8 ชม. (ออฟไลน์ก็เดิน) · 3 เขต (ฉาก Patrol ใบ 70)
    ฮีโร่ +15%/ตัว · ทริป 8 ชม.+ +10% · กล่อง Gear 8%/ชม. · โปสการ์ด 15%/ชม. · โมจิผู้ช่วย 15 ตัว (ผ่านด่าน Story ละตัว) ช่อง 2 ต่อเขต · แคมป์ 5 เลเวล */
+const ENDGAME_SLOT_ON=false;   /* v8.3.243 เจ้าของ: ย้าย Delve ไปหน้า Event · ช่อง ENDGAME (Lobby + การ์ดหน้า Chapter) ปิดไว้รอ Endgame ใหม่ docs/NIGHTMARE_DESIGN.md */
 const GARDEN_ON=true;
 const GARDEN_ZONES=[{id:'pantry',name:'Pantry Path',em:'🍓',ch:0,open:5,sugar:60,cream:.5},{id:'ferment',name:'Ferment Garden',em:'🌺',ch:1,open:10,sugar:100,cream:1},{id:'grove',name:'Seed Grove',em:'🌟',ch:2,open:15,sugar:150,cream:1.5}];
 const GARDEN_TRIP_H=[1,4,8],GARDEN_HERO_BONUS=.15,GARDEN_LONG_BONUS=.1,GARDEN_BOX_P=.08,GARDEN_CARD_P=.15,GARDEN_SLOTS=2;
@@ -15442,7 +15443,7 @@ class Game extends Phaser.Scene {
   startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
     Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); }
   buildAtlas(){
-    this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amView=null;this._amDrag=null;this._screenBg('⛏ Mochi Delve','screen_atlas');
+    this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amView=null;this._amDrag=null;this._screenBg('⛏ Mochi Delve','screen_atlas','event');
     const w=this.W,h=this.H,cw=Math.min(w-28,460),cx=(w-cw)/2,at=atlasData();let top=(w<=h?100:70);const th=recipeThemes(),best=Save.data.recipeBest||{};
     const T=(x,y,t,sz,c,st)=>{const q=this.add.text(x,y,t,{fontFamily:'sans-serif',fontStyle:st||'normal',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:cw-16}}).setOrigin(0.5,0);this.menu.add(q);return q;};
     const tab=this._atlasTab==='tree'?'tree':'board',tw2=(cw-10)/2;
@@ -15973,13 +15974,14 @@ class Game extends Phaser.Scene {
       T(y,'Best this week: '+(e.botwT?this._fmtTime(e.botwT):'—')+' · ≤1:30 = 🍪30 · ≤2:30 = 🍪20 · win = 🍪10',10,'#ffe08a'); y+=18; }
     this.evBtn(w/2,y+25,Math.min(cw,270),50,lab,fn); y+=58;
     // Hunger Rifts + Hunger’s Mouth
-    { const th=116,gate=typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined'),tw=gate?(cw-8)/2:cw,m=this.hmRedWallet();   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
-      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',jewelOpen()?'4 Rifts · Hunts · Seed · Jewels':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
+    { const th=116,gate=typeof GATE_ON!=='undefined'&&GATE_ON&&typeof hrSeen==='function'&&(hrSeen()||typeof SIDE_GATES!=='undefined'),dv=!!featureOpen('recipes'),nT=1+(gate?1:0)+(dv?1:0),tw=(cw-8*(nT-1))/nT,m=this.hmRedWallet(); let tx=cx;   /* v8.3.243 Delve อยู่แถวนี้ เปิดหลังจบเรื่อง */   /* v8.3.132 เจ้าของ: ทางเข้า Hunger Rift ที่หน้า Event */
+      if(gate){ const H=hrData(); this.evTile(cx,y,tw,th,'Hunger Rifts',dv?'Rifts · Hunts · Seeds':jewelOpen()?'4 Rifts · Hunts · Seed · Jewels':'4 Rifts · Pantry · Hunt · Seed',(X,Y,W,HH)=>{ if(this.realTex?.('hr_gate_header'))this.menu.add(this._coverImage(X,Y,W,HH,'hr_gate_header'));
           const g=this.add.graphics(); g.fillStyle(0x0c0716,.55).fillRect(X,Y,W,24); this.menu.add(g); const ic=this.realTex?.('hr_icons');
-          HR_COLORS.forEach((C,i)=>{ const ix=X+W*(i+.5)/4,n=H.stone[C.k]; if(ic)this.menu.add(this.add.image(ix-8,Y+12,'hr_icons',4+i).setDisplaySize(20,20)); else this.evText(ix-8,Y+12,C.em,11,'#ffffff',{oy:.5}); this.evText(ix+3,Y+12,'×'+n,10,n?'#ffe08a':'#cfc1d4',{ox:0,oy:.5}); }); },
-          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0||jewelReady()); }
-      this.evTile(gate?cx+tw+8:cx,y,tw,th,'Hunger’s Mouth','🔺 '+m.fragments+'/100 · Cinder Maw',(X,Y,W,HH)=>{ const g=this.add.graphics(); g.fillGradientStyle?.(0x8a3524,0x8a3524,0x2c0f1c,0x2c0f1c,1); g.fillRect(X,Y,W,HH); this.menu.add(g); if(!this.evIcon('mouth_red_boss',X+W/2,Y+36,76))this.evText(X+W/2,Y+34,'🔥',34,'#ffffff',{oy:.5}); },
-        ()=>{ this.menuScreen='mouthEvent';this.buildMenuScreen(); },m.stones||m.retry); y+=th+8; }
+          HR_COLORS.forEach((C,i)=>{ const ix=X+W*(i+.5)/4,n=H.stone[C.k],nr=W<130; if(ic)this.menu.add(this.add.image(ix-(nr?5:8),Y+12,'hr_icons',4+i).setDisplaySize(nr?14:20,nr?14:20)); else this.evText(ix-8,Y+12,C.em,11,'#ffffff',{oy:.5}); this.evText(ix+3,Y+12,(nr?'':'×')+n,10,n?'#ffe08a':'#cfc1d4',{ox:0,oy:.5}); }); },
+          ()=>{ this._seedPage=null;this._sideGatePage=false; this.menuScreen='gate'; this.buildMenuScreen(); },hrStonesAll()>0||jewelReady()); tx+=tw+8; }
+      this.evTile(tx,y,tw,th,'Hunger’s Mouth','🔺 '+m.fragments+'/100 · Cinder Maw',(X,Y,W,HH)=>{ const g=this.add.graphics(); g.fillGradientStyle?.(0x8a3524,0x8a3524,0x2c0f1c,0x2c0f1c,1); g.fillRect(X,Y,W,HH); this.menu.add(g); if(!this.evIcon('mouth_red_boss',X+W/2,Y+36,76))this.evText(X+W/2,Y+34,'🔥',34,'#ffffff',{oy:.5}); },
+        ()=>{ this.menuScreen='mouthEvent';this.buildMenuScreen(); },m.stones||m.retry); tx+=tw+8;
+      if(dv)this.evTile(tx,y,tw,th,'Mochi Delve','Best floor '+Math.max(0,delveBestDepth()),(X,Y,W,HH)=>{ const k='chapter_endgame_cover'; if(this.realTex?.(k)){ this.menu.add(this._coverImage(X,Y,W,HH,k)); return; } const g=this.add.graphics(); g.fillGradientStyle?.(0x3a2468,0x3a2468,0x150c28,0x150c28,1); g.fillRect(X,Y,W,HH); this.menu.add(g); this.evText(X+W/2,Y+34,'⛏',34,'#ffffff',{oy:.5}); },()=>{ this.menuScreen='recipes'; this.buildMenuScreen(); }); y+=th+8; }
     // ร้านคุกกี้
     this.evText(cx+4,y,'Cookie Shop',14,'#ffe08a',{ox:0,sh:1}); this.evText(cx+cw-4,y+3,'limits reset Monday',10,'#e6d8ea',{ox:1,sh:1}); y+=22; const gap=5,sw=(cw-gap*4)/5,sh=100;
     EVENT_SHOP.forEach((it,i)=>{ const n=e.buy[it.id]|0,owned=it.once&&(Save.data.titles||[]).includes('Cookie Collector'),left=owned?0:it.max-n,can=left>0&&Events.cookies()>=it.cost,x=cx+i*(sw+gap),mx=x+sw/2,off=left<=0;
@@ -16297,7 +16299,7 @@ class Game extends Phaser.Scene {
     return {portrait,side,gap,menuTop,boxes:[{x:left,y:menuTop,w:width,h:playH},{x:left,y:menuTop+playH+gap,w:half,h:rowH},{x:left+half+gap,y:menuTop+playH+gap,w:half,h:rowH},{x:left,y:menuTop+playH+rowH+gap*2,w:half,h:rowH},{x:left+half+gap,y:menuTop+playH+rowH+gap*2,w:half,h:rowH}]};
   }
   // v7.9.48 เจ้าของ (อ้างอิงเกมอื่น ข้อ 1–4): Lobby = ฮีโร่ยืนในฉากด่านถัดไป + ป้ายด่านใหญ่ (กดเข้าด่าน) + ปุ่มทางลัดข้างจอ + ป้ายโปรไฟล์ · เมนูอื่นอยู่แถบล่าง
-  lobbyStage(){ const eg=!!Save.endgameUnlocked?.(),us=eg?STAGES.length:Math.min(STAGES.length-1,Save.data.unlockedStage||0); let i=this._lobbyStage; if(i==null||i>us||i<0){ if(eg)return STAGES.length; i=us; const m=Save.data.stageMastery||{}; while(i>0&&!isStageReady(i))i--; if(m[i]&&i<us)i++; } return i; }
+  lobbyStage(){ const eg=typeof ENDGAME_SLOT_ON!=='undefined'&&ENDGAME_SLOT_ON&&!!Save.endgameUnlocked?.(),us=eg?STAGES.length:Math.min(STAGES.length-1,Save.data.unlockedStage||0); let i=this._lobbyStage; if(i==null||i>us||i<0){ if(eg)return STAGES.length; i=us; const m=Save.data.stageMastery||{}; while(i>0&&!isStageReady(i))i--; if(m[i]&&i<us)i++; } return i; }
   // v7.9.76 ระบบใหม่ที่เพิ่งปลด → แจ้งครั้งเดียว (เซฟเก่า: นับของที่เปิดอยู่แล้วว่าเห็นแล้ว ไม่แจ้งย้อนหลัง)
   /* v8.3.96 เจ้าของ (User Journey ③): ผู้เล่นใหม่ที่หลุดมาอยู่ Lobby ก่อนจบบทสอน (ย้อนออกจากฉากเปิด ฯลฯ) → พาเข้าบทสอนเอง ครั้งเดียวต่อการเปิดแอป */
   newPlayerAutoTutorial(){ const d=Save.data; if(!d||d.tutorialDone||this._autoTutDone||this.state!=='menu'||this.menuScreen!=='hub'||this._titleGo)return; this._autoTutDone=true;
@@ -16557,7 +16559,7 @@ class Game extends Phaser.Scene {
       if(ps.ratio<.7&&!(this._lbWarnAt&&Date.now()-this._lbWarnAt<4000&&this._lbWarnSi===si)){ this._lbWarnAt=Date.now(); this._lbWarnSi=si; this.menuToast('⚡ Recommended '+Math.round(ps.rec)+' — tap BATTLE again to go','#ffc58a'); return; }
       this._lbWarnAt=0; this.startStoryStage(si); });this.tapZones[this.tapZones.length-1].tag='lobby_play';
     // ‹ › เลือกด่านที่ปลดแล้ว + Endgame (A3)
-    const egOpen=!!Save.endgameUnlocked?.(),us=egOpen?STAGES.length:Math.min(STAGES.length-1,d.unlockedStage||0),arH=Math.round(arW*60/48),arrow=(x,dir,ok)=>{ const ay=panY+panH/2;
+    const egOpen=typeof ENDGAME_SLOT_ON!=='undefined'&&ENDGAME_SLOT_ON&&!!Save.endgameUnlocked?.(),us=egOpen?STAGES.length:Math.min(STAGES.length-1,d.unlockedStage||0),arH=Math.round(arW*60/48),arrow=(x,dir,ok)=>{ const ay=panY+panH/2;
       const a=img('lb_arrow_btn',0,x+arW/2,ay,arW,arH); if(a){ if(dir>0)a.setFlipX(true); a.setAlpha(ok?1:.4); } else { this.hubPanel(x,ay-22,arW,44);this.hubText(x+arW/2,ay,dir<0?'‹':'›',28,ok?'#fff0df':'#6d6078',.5); }
       this._zone(x-4,ay-arH/2-4,arW+8,arH+8,()=>{ if(!ok)return; Sfx.menuCue?.('ui_stage_swipe',.35); this._lobbyStage=si+dir; this.buildMenuScreen(); }); };
     arrow(px-arW-6,-1,si>0); arrow(px+panW+6,1,si<us&&(si+1===STAGES.length||isStageReady(si+1)));
@@ -16927,7 +16929,7 @@ class Game extends Phaser.Scene {
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.selectedChapter=i;this.menuScreen='stage';this.buildMenuScreen();}:()=>this.showBanner('🔒 '+c.name,i===0&&!tutorialPassed?'Clear the Tutorial card above to unlock Chapter 1':c.ready?'Defeat The Great Hunger and clear Chapter 1 first':'This Chapter is in development',1200));
     });
     // การ์ด Endgame ต่อท้าย Chapter 3 → เข้า Recipe Maps
-    { const slot=CHAPTERS.length+1,col=slot%cols,row=Math.floor(slot/cols),x=side+col*(cw+gap),y=top+row*(ch+gap),open=Save.endgameUnlocked();
+    if(typeof ENDGAME_SLOT_ON!=='undefined'&&ENDGAME_SLOT_ON){ const slot=CHAPTERS.length+1,col=slot%cols,row=Math.floor(slot/cols),x=side+col*(cw+gap),y=top+row*(ch+gap),open=Save.endgameUnlocked();
       const art=this.textures.exists('chapter_endgame_cover')?this._coverImage(x+2,y+2,cw-4,ch-4,'chapter_endgame_cover'):null;if(art)this.menu.add(art);
       const g=this.add.graphics();g.fillStyle(open?0x1a1030:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xc58bff:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xc58bff,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}

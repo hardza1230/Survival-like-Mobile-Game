@@ -20,6 +20,8 @@
 
 **v8.3.141 · รอ QA มือถือ** — ยกเลิกโหลด Hunger Rift หรือ Ember Chambers แล้วกลับเข้าเกมปกติได้โดยไม่พกคำขอเดิมไปด้วย ป้าย Story แยกยอด Ember และ Rift โดยใช้รางวัลเดิม
 
+**v8.3.243 · Delve ย้ายไปหน้า Event** — เปิดหลังจบเรื่อง ช่อง ENDGAME ใน Lobby ปิดไว้รอ Endgame ใหม่ (`docs/NIGHTMARE_DESIGN.md`)
+
 **v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
 
 ## ขอบเขตปัจจุบัน

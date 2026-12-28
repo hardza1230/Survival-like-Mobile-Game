@@ -40,8 +40,9 @@ assert(src.includes('if(!this._sugarDeposited){this._sugarDeposited=true;Save.ad
 assert(src.includes('if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}'), 'die() guarded by _sugarDeposited');
 assert(src.includes('if(!this._sugarDeposited&&(this.sugarStage||0)>0){this._sugarDeposited=true;Save.addSugar(this.sugarStage);}'), 'exitStage() guarded by _sugarDeposited');
 
-// 4) Lobby defaults to Endgame after clearing C3-5
+// 4) Lobby defaults to Endgame after clearing C3-5 (only while ENDGAME_SLOT_ON · v8.3.243 slot is off, Delve lives on the Event page)
 const ctx4 = {
+  ENDGAME_SLOT_ON: true,
   STAGES: Array.from({ length: 15 }, (_, i) => ({ id: i })),
   isStageReady: () => true,
   Save: { data: { unlockedStage: 14, stageMastery: { 14: true } }, endgameUnlocked: () => true }
@@ -52,6 +53,9 @@ const g4 = new ctx4.G();
 assert.equal(g4.lobbyStage(), 15, 'Lobby defaults to Endgame (STAGES.length) when C3-5 is cleared');
 g4._lobbyStage = 14;
 assert.equal(g4.lobbyStage(), 14, 'Player can still swipe back to C3-5');
+ctx4.ENDGAME_SLOT_ON = false; g4._lobbyStage = null;
+assert.equal(g4.lobbyStage(), 14, 'Slot off: Lobby stays on C3-5');
+ctx4.ENDGAME_SLOT_ON = true;
 ctx4.Save.endgameUnlocked = () => false;
 g4._lobbyStage = null;
 assert.equal(g4.lobbyStage(), 14, 'Before clearing C3-5, Lobby stays on C3-5');
