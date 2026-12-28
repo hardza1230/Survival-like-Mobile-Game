@@ -1464,6 +1464,8 @@
       {k:'notify',e:'⏰',n:'Reminders',sub:'Garden, quests and Ruby notes',value:()=>!Save.data.notifyOk?'Allow':(st.notify===false?'Off':'On'),toggle:()=>{ if(typeof Notify==='undefined')return; if(!Notify.P()){this.menuToast('Reminders work in the Android app','#ffd9b0');return;} if(!Save.data.notifyOk){ Notify.ask().then(ok=>{ if(!ok)this.menuToast('Allow notifications for Mochi Mayhem in your phone settings','#ffd9b0'); if(this.menuScreen==='settings')this.buildMenuScreen(); }); return; } st.notify=st.notify===false; Save.data.settings=st; if(st.notify===false)Notify.cancel(); else Notify.schedule(); }},   /* v8.3.85 */
       {k:'shake',e:'📳',n:'Screen Shake',sub:'Camera shake strength',value:()=>['Off','Light','Normal'][st.shake||0],toggle:()=>{st.shake=((st.shake||0)+1)%3;}},
       {k:'flash',e:'✨',n:'Screen Flash',sub:'Flashes on big moves',value:()=>st.flash?'On':'Off',toggle:()=>{st.flash=!st.flash;}},
+      {k:'haptic',e:'📱',n:'Vibration',sub:'Short buzz on big hits and boss kills',value:()=>st.haptic!==false?'On':'Off',toggle:()=>{st.haptic=st.haptic===false;if(st.haptic){Save.data.settings=st;this.buzz?.('mini');}}},
+      {k:'scenes',e:'🎬',n:'Short Scenes',sub:'Boss finish and first Unique shot',value:()=>st.scenes!==false?'On':'Off',toggle:()=>{st.scenes=st.scenes===false;}},
       {k:'damageNumbers',e:'💥',n:'Damage Numbers',sub:'Show damage and criticals',value:()=>st.damageNumbers?'On':'Off',toggle:()=>{st.damageNumbers=!st.damageNumbers;}},
       {k:'ctrlSize',e:'🎮',n:'Button Size',sub:'Dash & Unique button size',value:()=>['Normal','Large','Extra Large'][st.ctrlSize||0],toggle:()=>{st.ctrlSize=((st.ctrlSize||0)+1)%3;}},
       {k:'ctrlLeft',e:'✋',n:'Button Side',sub:'Left-handed? Move buttons left',value:()=>st.ctrlLeft?'Left':'Right',toggle:()=>{st.ctrlLeft=!st.ctrlLeft;}},
@@ -1481,7 +1483,7 @@
     /* v8.3.191 กฎ Google Play: ลบบัญชีได้ในแอป · กด 3 ครั้งแบบ Reset · ยังไม่ล็อกอิน = ลบสถิติของเครื่องนี้ */
     const dc=this._delTaps||0,del={k:'delete',e:'🗑️',n:isG?'Delete Account':'Delete My Data',sub:dc?'This can’t be undone':(isG?'Account, cloud save and play stats':'Progress and play stats of this device'),value:()=>dc?'Tap '+(3-dc)+' more':'Delete',col:'#ff8fb5',
       fn:()=>{ clearTimeout(this._delTapTimer); this._delTaps=(this._delTaps||0)+1; if(this._delTaps>=3){ this._delTaps=0; Sfx.select(); this.deleteAccount(); return; } Sfx.select(); this.buildSettings(); this._delTapTimer=setTimeout(()=>{ this._delTaps=0; if(this.state==='menu'&&this.menuScreen==='settings')this.buildSettings(); },4000); }};
-    const SND=['sound','musicVol','sfxVol','voices'],PLAY=['ctrlSize','ctrlLeft','shake','flash','damageNumbers','vfx','quality','fps','mx'],pick=ks=>ks.map(k=>rows.find(q=>q.k===k)).filter(Boolean);
+    const SND=['sound','musicVol','sfxVol','voices'],PLAY=['ctrlSize','ctrlLeft','shake','flash','haptic','scenes','damageNumbers','vfx','quality','fps','mx'],pick=ks=>ks.map(k=>rows.find(q=>q.k===k)).filter(Boolean);
     const groups=[['Sound',pick(SND)],['Gameplay',pick(PLAY)],['Account',[cloud,...rows.filter(q=>!SND.includes(q.k)&&!PLAY.includes(q.k)),del]]];
     const rowH=52,gap=6,rw=Math.min(w-30,520),rx=(w-rw)/2; let y=portrait?92:66;
     for(const [name,list] of groups){

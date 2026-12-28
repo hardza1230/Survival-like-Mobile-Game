@@ -1,0 +1,743 @@
+[
+ {
+  "key": "sfx_a45_ko_launch",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A chubby mochi monster gets smacked away: one fat rubbery slap with a short fast whoosh flying off. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_launch__t1.mp3",
+  "bytes": 10492,
+  "sha256": "1d49794fabca09b063cda9c58351966621cca5dea9504ef1cf4c383e1987e529"
+ },
+ {
+  "key": "sfx_a45_ko_launch",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A chubby mochi monster gets smacked away: one fat rubbery slap with a short fast whoosh flying off. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_launch__t2.mp3",
+  "bytes": 10492,
+  "sha256": "501f97a22c960d8819551d60999ea5d4642146d0fe1728d7f25e18bec2847e7d"
+ },
+ {
+  "key": "sfx_a45_ko_launch",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A chubby mochi monster gets smacked away: one fat rubbery slap with a short fast whoosh flying off. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_launch__t3.mp3",
+  "bytes": 10492,
+  "sha256": "1183389d1c94d616799ae2ba286c3114c73ff54ff32ee46eab4a382dc65e0d19"
+ },
+ {
+  "key": "sfx_a45_wall_bonk",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A soft rubbery mochi ball bounces hard off a stone wall: one bouncy hollow bonk with a tiny springy wobble. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wall_bonk__t1.mp3",
+  "bytes": 8820,
+  "sha256": "f022c7f031ea12f1b9b5c23463827d910e40bd7d7fd970717de83f79c9073552"
+ },
+ {
+  "key": "sfx_a45_wall_bonk",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A soft rubbery mochi ball bounces hard off a stone wall: one bouncy hollow bonk with a tiny springy wobble. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wall_bonk__t2.mp3",
+  "bytes": 8820,
+  "sha256": "944f1a38df1a1a340f907a992536bcb09685c7852c28f163445492ea6d308749"
+ },
+ {
+  "key": "sfx_a45_wall_bonk",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A soft rubbery mochi ball bounces hard off a stone wall: one bouncy hollow bonk with a tiny springy wobble. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wall_bonk__t3.mp3",
+  "bytes": 8820,
+  "sha256": "0d68105e4dd859c8f9322bacf7eb1a08efb3b9e6633ac281348bfa1d3f79438e"
+ },
+ {
+  "key": "sfx_a45_ko_splat",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Sticky rice dough splats and bursts into small soft chunks: one juicy wet pop with light bits scattering. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_splat__t1.mp3",
+  "bytes": 10492,
+  "sha256": "a1b8f51beae634a8f1eaac3d14f20b9f88ae8beef478b97e1aee1b525006403f"
+ },
+ {
+  "key": "sfx_a45_ko_splat",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Sticky rice dough splats and bursts into small soft chunks: one juicy wet pop with light bits scattering. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_splat__t2.mp3",
+  "bytes": 10492,
+  "sha256": "7dcd1f6dbd628ec42b05cd72c7441a69cc97c9b89fa0cfb4171aa07f231e12ba"
+ },
+ {
+  "key": "sfx_a45_ko_splat",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Sticky rice dough splats and bursts into small soft chunks: one juicy wet pop with light bits scattering. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_ko_splat__t3.mp3",
+  "bytes": 10492,
+  "sha256": "82365cbdb55d0c1187e8b05bb764ab5ca0153a0a593b054162a4e1f6aa26d30d"
+ },
+ {
+  "key": "sfx_a45_boom_big",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A big candy explosion: a very short inward suck of air, then a deep heavy round boom with strong low punch, then sugar crumbs raining down. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_boom_big__t1.mp3",
+  "bytes": 24702,
+  "sha256": "fdba3e585719711aec25ffd3bdd55ffd346b8621dfc2d07a05cca11484222cce"
+ },
+ {
+  "key": "sfx_a45_boom_big",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A big candy explosion: a very short inward suck of air, then a deep heavy round boom with strong low punch, then sugar crumbs raining down. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_boom_big__t2.mp3",
+  "bytes": 24702,
+  "sha256": "421c2b2d03bf20211e4878f92e35ac5709f14f0abbc31726edac7cdb36d88592"
+ },
+ {
+  "key": "sfx_a45_boom_big",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A big candy explosion: a very short inward suck of air, then a deep heavy round boom with strong low punch, then sugar crumbs raining down. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_boom_big__t3.mp3",
+  "bytes": 24702,
+  "sha256": "1bab5ec854d33da8d5cdb77e3b8b6bc8ea6d808ba67533f803e0dd0fd99c07eb"
+ },
+ {
+  "key": "sfx_a45_boom_chain",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One short tight round explosion pop with a punchy low thump and a crisp sugar crackle on top, quick tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boom_chain__t1.mp3",
+  "bytes": 13835,
+  "sha256": "02541b33a912127ad0df091ff3fc095bc1ee23a9e96a49aabbde6a7dcc1c2d0d"
+ },
+ {
+  "key": "sfx_a45_boom_chain",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One short tight round explosion pop with a punchy low thump and a crisp sugar crackle on top, quick tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boom_chain__t2.mp3",
+  "bytes": 13835,
+  "sha256": "7ca00d6c48e3f679fb34be74d21a2253cbcf208d82eb992b384e95595dd6942f"
+ },
+ {
+  "key": "sfx_a45_boom_chain",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One short tight round explosion pop with a punchy low thump and a crisp sugar crackle on top, quick tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.8,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boom_chain__t3.mp3",
+  "bytes": 13835,
+  "sha256": "2f6e77278efb642e0fad3dcf1e21edb1dbb670f9ad24b804e4f048940d92237c"
+ },
+ {
+  "key": "sfx_a45_boss_crack",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant hard caramel shell cracks deeply: one sharp heavy crack with small splinters. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boss_crack__t1.mp3",
+  "bytes": 12163,
+  "sha256": "1a44fb54cdecb544b91b8fab7ba554b4e90885fbaf1409229435e34cde1b28fe"
+ },
+ {
+  "key": "sfx_a45_boss_crack",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant hard caramel shell cracks deeply: one sharp heavy crack with small splinters. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boss_crack__t2.mp3",
+  "bytes": 12163,
+  "sha256": "84215762136e7624e2937cb808ffb9abca380455fd30b4eefe031a9bea4e153e"
+ },
+ {
+  "key": "sfx_a45_boss_crack",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant hard caramel shell cracks deeply: one sharp heavy crack with small splinters. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a45_boss_crack__t3.mp3",
+  "bytes": 12163,
+  "sha256": "9b1d39dff5ca06f852da6f735e7cd5239af307118fe931383b9bd86cd3d1a8e4"
+ },
+ {
+  "key": "sfx_a45_boss_burst",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant candy monster finally bursts: a half-second rising pressure, then a huge deep satisfying explosion, then a long glittering shower of candies and coins landing. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 2.6,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "14"
+  },
+  "file": "originals/sfx_a45_boss_burst__t1.mp3",
+  "bytes": 41838,
+  "sha256": "ae87d58acd6304a39f22bdf6f792ef96a70cc3d06e3928008771b5b33ea994d4"
+ },
+ {
+  "key": "sfx_a45_boss_burst",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant candy monster finally bursts: a half-second rising pressure, then a huge deep satisfying explosion, then a long glittering shower of candies and coins landing. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 2.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "14"
+  },
+  "file": "originals/sfx_a45_boss_burst__t2.mp3",
+  "bytes": 41838,
+  "sha256": "cc97355dd6dc1f5d5cee5bee8da3b2c5469f69178134b99b9f4bb14a4a492414"
+ },
+ {
+  "key": "sfx_a45_boss_burst",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A giant candy monster finally bursts: a half-second rising pressure, then a huge deep satisfying explosion, then a long glittering shower of candies and coins landing. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 2.6,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "14"
+  },
+  "file": "originals/sfx_a45_boss_burst__t3.mp3",
+  "bytes": 41838,
+  "sha256": "61852c82782bf82cad8e23268c1dc32100919106887d4809e4fcfa488db20b44"
+ },
+ {
+  "key": "sfx_a45_mini_burst",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A large candy monster bursts apart: one heavy deep pop explosion with crunchy shell pieces and a short shower of candies. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_mini_burst__t1.mp3",
+  "bytes": 24702,
+  "sha256": "7491f90247c94c0b93ea0981ef7b991dad0e4853f371d3b4a871d13e787dd44f"
+ },
+ {
+  "key": "sfx_a45_mini_burst",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A large candy monster bursts apart: one heavy deep pop explosion with crunchy shell pieces and a short shower of candies. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_mini_burst__t2.mp3",
+  "bytes": 24702,
+  "sha256": "4561ca2bd160d5159091e0a6dc99ebaee5d5f8a2677437af7c92911975062ddf"
+ },
+ {
+  "key": "sfx_a45_mini_burst",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A large candy monster bursts apart: one heavy deep pop explosion with crunchy shell pieces and a short shower of candies. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_mini_burst__t3.mp3",
+  "bytes": 24702,
+  "sha256": "7d16801dbed5540872e32b166feeecc0705de0d41990b242974b5101102a142b"
+ },
+ {
+  "key": "sfx_a45_unique_show",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heroic power-up entrance: a fast airy whoosh sweeping in, ending in one strong deep impact with a bright magical shimmer. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a45_unique_show__t1.mp3",
+  "bytes": 20105,
+  "sha256": "66bdd64dce12168a60d2abfbcd35fce42f4530a99f217b40d9e9282286d9fe54"
+ },
+ {
+  "key": "sfx_a45_unique_show",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heroic power-up entrance: a fast airy whoosh sweeping in, ending in one strong deep impact with a bright magical shimmer. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a45_unique_show__t2.mp3",
+  "bytes": 20105,
+  "sha256": "3fe3303e32e1aee177bb0e1f29187638fd15d443c0a38683ff9353f32be2c702"
+ },
+ {
+  "key": "sfx_a45_unique_show",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A heroic power-up entrance: a fast airy whoosh sweeping in, ending in one strong deep impact with a bright magical shimmer. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.2,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "7"
+  },
+  "file": "originals/sfx_a45_unique_show__t3.mp3",
+  "bytes": 20105,
+  "sha256": "9e324daece6e2a2a6ad05017aa01b6ddd6eb2774e7de171967fb59bda09eb4c2"
+ },
+ {
+  "key": "sfx_a45_wave_pop",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One very short bright bubble pop with a soft round low thump. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wave_pop__t1.mp3",
+  "bytes": 8820,
+  "sha256": "78a82aca6b14b0fbba01071c1276681351c9704ad769d470bef736f1efba5d1e"
+ },
+ {
+  "key": "sfx_a45_wave_pop",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One very short bright bubble pop with a soft round low thump. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wave_pop__t2.mp3",
+  "bytes": 8820,
+  "sha256": "6ab1b360db93e74b7375a7b7d877b51c2b5787ae9dd85d76e1b99c34f0de1e45"
+ },
+ {
+  "key": "sfx_a45_wave_pop",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "One very short bright bubble pop with a soft round low thump. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a45_wave_pop__t3.mp3",
+  "bytes": 8820,
+  "sha256": "ff919f896c04f2ffa34c87f3eb1242f4302af9395a379442c7f9b294235bd5e4"
+ },
+ {
+  "key": "sfx_a45_wave_end",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A victory shockwave rolls outward: a quick rising sweep, then a wide warm deep thump that spreads away with soft sparkles. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a45_wave_end__t1.mp3",
+  "bytes": 26792,
+  "sha256": "8e207eed9636e44c1d8c9925c85675566aa93cb893b71344b620ec334adf2017"
+ },
+ {
+  "key": "sfx_a45_wave_end",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A victory shockwave rolls outward: a quick rising sweep, then a wide warm deep thump that spreads away with soft sparkles. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a45_wave_end__t2.mp3",
+  "bytes": 26792,
+  "sha256": "d9d6ab743ed8a4636d229854fca7751b871bb30ea585069c36b7416a7ecb0fea"
+ },
+ {
+  "key": "sfx_a45_wave_end",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A victory shockwave rolls outward: a quick rising sweep, then a wide warm deep thump that spreads away with soft sparkles. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a45_wave_end__t3.mp3",
+  "bytes": 26792,
+  "sha256": "e46a7fc3f2b71bccc9b4602d4e3c68ba4285cf3490278eb0945d226cc22f67e7"
+ },
+ {
+  "key": "sfx_a45_door_break",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A thick barricade breaks open: a heavy crash with chunks of rock and wood tumbling away, dusty tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.4,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_door_break__t1.mp3",
+  "bytes": 23030,
+  "sha256": "c39e855088cdcac36cdf526b7fee348eda311b7e655efd7c2e55e8e9970f5696"
+ },
+ {
+  "key": "sfx_a45_door_break",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A thick barricade breaks open: a heavy crash with chunks of rock and wood tumbling away, dusty tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.4,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_door_break__t2.mp3",
+  "bytes": 23030,
+  "sha256": "162cf46778702532bc913c85e5a6531a8665b086cafa148400c9a69363bd7d77"
+ },
+ {
+  "key": "sfx_a45_door_break",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A thick barricade breaks open: a heavy crash with chunks of rock and wood tumbling away, dusty tail. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.4,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a45_door_break__t3.mp3",
+  "bytes": 23030,
+  "sha256": "ebfb469c176e8a32e6c5883da547cf3dab677c3a0c5dce67a724afcccfd986d7"
+ },
+ {
+  "key": "sfx_a45_loot_fountain",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Many candies and golden coins shoot up like a fountain and land bouncing one after another, bright, rich and rewarding. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.35,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a45_loot_fountain__t1.mp3",
+  "bytes": 29300,
+  "sha256": "f9d3998a9a7d0d009bd3bdb4ed0a8f2974678bed3b00a86e03e6ce6bc5a023ff"
+ },
+ {
+  "key": "sfx_a45_loot_fountain",
+  "take": 2,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Many candies and golden coins shoot up like a fountain and land bouncing one after another, bright, rich and rewarding. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a45_loot_fountain__t2.mp3",
+  "bytes": 29300,
+  "sha256": "0a454c55fce9253e5f8854710e8add9872fa506410ad4cdb7e8fef0845869aa3"
+ },
+ {
+  "key": "sfx_a45_loot_fountain",
+  "take": 3,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "Many candies and golden coins shoot up like a fountain and land bouncing one after another, bright, rich and rewarding. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.7,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a45_loot_fountain__t3.mp3",
+  "bytes": 29300,
+  "sha256": "5eff3ff3995080117dedcedd443a3bff0dadd33f487477ce26947bbf44390a6c"
+ }
+]

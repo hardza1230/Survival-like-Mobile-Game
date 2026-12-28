@@ -1,0 +1,59 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; trim, constant gain and short fades only. Loudness/true peak measured on the encoded MP3.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "sfx_a45_ko_launch",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_wall_bonk",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_ko_splat",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_boom_big",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_boom_chain",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_boss_crack",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_boss_burst",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_mini_burst",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_unique_show",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_wave_pop",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_wave_end",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_door_break",
+   "passed": true
+  },
+  {
+   "key": "sfx_a45_loot_fountain",
+   "passed": true
+  }
+ ]
+}

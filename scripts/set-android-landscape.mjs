@@ -35,6 +35,11 @@ if (!/android\.hardware\.screen\.portrait/.test(xml)) {
   xml = xml.replace(/<application\b/, '<uses-feature android:name="android.hardware.screen.portrait" android:required="false" />\n    <application');
 }
 
+// v8.3.257 สั่นเครื่องตอนคริหนัก/ล้มบอส (navigator.vibrate ใน WebView)
+if (!/android\.permission\.VIBRATE/.test(xml)) {
+  xml = xml.replace(/<application\b/, '<uses-permission android:name="android.permission.VIBRATE" />\n    <application');
+}
+
 // Deep-link intent filter สำหรับ Google OAuth callback (<appId>://login-callback · appId จาก capacitor.config.json · v8.1.166 com.oheart.mochimayhem)
 // เพื่อให้หลังล็อกอิน Google ใน Custom Tab เด้งกลับเข้าแอปได้ (Capacitor App plugin จับ appUrlOpen)
 const APP_ID = JSON.parse(fs.readFileSync('capacitor.config.json','utf8')).appId;

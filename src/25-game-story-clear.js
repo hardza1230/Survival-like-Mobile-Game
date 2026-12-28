@@ -186,7 +186,7 @@
     let k=-1; for(let i=0;i<MULTI_KILL.length;i++)if(L.length>=MULTI_KILL[i][0])k=i; if(k<0)return; const at=this._mkAt??-99,fresh=t-at>=MULTI_CD||t<at; if(!fresh&&(k<=this._mkK||t-this._mkLast>MULTI_WIN))return; const [,title,col]=MULTI_KILL[k];
     if(this.playSlam({kind:'kill',title,col,tier:k,big:k===2,ms:k===2?1000:750,rate:1+k*.12})){ this._mkAt=this._mkLast=t; this._mkK=k; } }
   // ฉากบอสตาย: สโลว์โมชัน + จอวาบ + ระเบิดเป็นชุด + คลื่นกระแทก
-  bossDefeat(x,y){ const _db=this.boss; if(_db&&_db.delveBoss){ this.clearDelveBoss(); const gh=this.camWorld(this.add.image(x,y,_db.texture.key,7).setScale(_db.scaleX).setDepth(y+1)); this.tweens.add({targets:gh,alpha:0,delay:900,duration:900,onComplete:()=>gh.destroy()}); }
+  bossDefeat(x,y){ const _db=this.boss; if(_db&&_db.delveBoss){ this.clearDelveBoss(); if(!this._killShow){ const gh=this.camWorld(this.add.image(x,y,_db.texture.key,7).setScale(_db.scaleX).setDepth(y+1)); this.tweens.add({targets:gh,alpha:0,delay:900,duration:900,onComplete:()=>gh.destroy()}); } }
     const grand=this.stageIndex===4||this.stageIndex===6||this.stageIndex===7||this.stageIndex===8||this.stageIndex===9;if(grand)this.showBanner(this.stageIndex===9?'🌳 The Root Throne Falls':this.stageIndex===8?'⏳ The Broken Equinox Blooms':this.stageIndex===7?'👑 The Ferment Crown Shatters':this.stageIndex===6?'✨ The Marsh Heart Falls':'✨ The Hunger Crumbles',this.stageIndex===9?'Every stolen memory returns to its owner — Chapter 2 is complete!':this.stageIndex===8?'The greenhouse clock releases every season back into its rightful path!':this.stageIndex===7?'Royal honey rains as harmless golden light — the Nectar Hive is free!':this.stageIndex===6?'The fungal network releases every trapped memory into the clean air!':'All flavor is returning to the world!',2200);
     Sfx.clear(); this.hitStop(grand?140:90); this.screenFlash(0xffffff,grand?0.92:0.7,grand?680:420); this.screenShake(grand?900:600,grand?0.024:0.016);
     for(let i=0;i<(grand?11:5);i++) this.time.delayedCall(60+i*(grand?70:80),()=>{
@@ -223,6 +223,7 @@
     Sfx.eventLoopStop?.();Sfx.duckBgm?.(2200,.16);Sfx.orderCue?.('kill_freeze',.4,.5);
     const W=this.W,H=this.H,red=this.hubMotionAllowed?.()===false,low=(Save.data.settings?.vfx??1)===0,speed=this.gameSpeed||1;
     const cam=this.cameras.main,view=cam.worldView||{x:0,y:0},zoom=cam.zoom||1;
+    const show=!red&&!low&&!!this.bossCrackShow&&this.scenesOn(),SH=show?FEEL.bossHold:0; v.at0=Date.now();   /* v8.3.257 ฉากร้าวแล้วแตก */
     const x=Math.max(W*.2,Math.min(W*.8,(v.x-view.x)*zoom)),y=Math.max(H*.25,Math.min(H*.65,(v.y-view.y)*zoom));
     const root=v.root=this.camUI(this.add.container(0,0).setDepth(19500)),add=o=>{root.add(o);return o;};
     const tw=c=>{if(red)return;const t=this.tweens.add({...c,duration:(c.duration||300)*speed,delay:(c.delay||0)*speed});v.tweens.push(t);return t;};
@@ -235,7 +236,8 @@
     }
     const glow=this.textures.exists('vfx_glow')?add(this.add.image(x,y,'vfx_glow').setDisplaySize(180,180).setTint(0xcba3ff).setAlpha(red?.18:0)):null;
     const veil=add(this.add.rectangle(0,0,W,H,0x07040b,0).setOrigin(0));v.boss=boss;v.veil=veil;
-    at(red?100:120,()=>{
+    if(show)this.bossCrackShow(v,at,tw,x,y);
+    at(red?100:show?SH:120,()=>{
       Sfx.orderCue?.('pow_shatter',.52,.4);if(!red)this.screenShake(140,.006);
       if(glow){glow.setAlpha(.42);tw({targets:glow,alpha:0,scaleX:glow.scaleX*2,scaleY:glow.scaleY*2,duration:520});}
       if(boss){if(!red)boss.setTint(0xe9d6ff);tw({targets:boss,alpha:0,y:y-14,scaleX:boss.scaleX*.93,scaleY:boss.scaleY*1.03,duration:740});if(red)boss.setAlpha(.38);}
@@ -244,7 +246,7 @@
       // Soft local flash only; global flash preference also applies here.
       if(!red&&Save.data.settings?.flash!==false){const flash=add(this.add.circle(x,y,42,0xf3e5ff,.24));tw({targets:flash,alpha:0,scale:2,duration:180});}
     });
-    at(red?330:700,()=>{
+    at(red?330:show?1000:700,()=>{
       Sfx.rewardCue?.('sfx_event_wisp_purify_complete',.36);
       if(boss&&red)boss.setAlpha(0);
       if(!red){for(let i=0;i<(low?3:9);i++){const a=i*2.4,r=18+i*3,m=add(this.add.circle(x+Math.cos(a)*r,y+Math.sin(a)*r,low?2:2.6,0xffe4a4,.85));tw({targets:m,x:W*.5+(i-4)*8,y:H*.28-i*5,alpha:0,duration:650,delay:i*22});}}
@@ -261,7 +263,7 @@
       // Keep the final curtain above all fragments and freed-flavor motes.
       root.bringToTop(veil);tw({targets:veil,alpha:1,duration:400,delay:v.keyTarget!=null?850:480});
     });
-    const finishAt=red?(v.keyTarget!=null?1150:850):(v.keyTarget!=null?2100:1750);
+    const finishAt=red?(v.keyTarget!=null?1150:850):(v.keyTarget!=null?2100:1750)+(show?300:0);
     at(finishAt-130,()=>{veil.setAlpha(1);});
     at(finishAt,()=>this.finishBossVictory(v));
   }
@@ -292,6 +294,7 @@
     });
   }
   onWaveCleared(keep,fromMini){ if(fromMini&&this.recipeMode&&this.delveRoomMiniDown?.())return;   /* v8.3.237 */
+    if(!fromMini&&this._v83Run)this.wavePop?.();   /* v8.3.257 ปิดเวฟ */
     if(this._v83Run){this.clearChapterCombatWave?.();this.settleStoryBudget(true);}
     else if(this.usesStoryBudget?.())this.settleStoryBudget(!!fromMini,!!(this._replayMeter&&fromMini));
     this._clearT=0;this._clearFled=false;

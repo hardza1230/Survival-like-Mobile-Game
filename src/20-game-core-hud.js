@@ -495,6 +495,7 @@ class Game extends Phaser.Scene {
       if(this.state==='epilogue'){ for(const z of (this._epilogueBtns||[])){const q=10;if(p.x>=z.x-q&&p.x<=z.x+z.w+q&&p.y>=z.y-q&&p.y<=z.y+z.h+q){ Sfx.uiAction('click',()=>z.fn()); return; } } return; }   // หน้าสรุปเรื่องราว — ไปต่อได้เฉพาะกดปุ่ม
       if(this.state==='summary'){ for(const z of (this._summaryBtns||[])){const q=0;if(p.x>=z.x-q&&p.x<=z.x+z.w+q&&p.y>=z.y-q&&p.y<=z.y+z.h+q){ Sfx.uiAction('click',()=>z.fn()); return; } } this.finishSummaryPresentation?.();return; }   // Empty taps reveal rewards, never dismiss results.
       if(this.state==='rewardChoice'){for(const z of (this._rewardBtns||[])){if(p.x>=z.x&&p.x<=z.x+z.w&&p.y>=z.y&&p.y<=z.y+z.h){Sfx.uiAction('click',()=>z.fn());return;}}return;}
+      if(this.feelTap?.())return;   /* v8.3.257 แตะ = ข้ามฉากสั้น */
       if(this.state==='cinematic'&&this._finishStoryCutscene){ this._finishStoryCutscene(p); return; }
       if(this.state==='startskill'){ this.pickStartingSkillAt(p.x,p.y); return; }
       if(this.state==='levelup'){ this.pickCardAt(p.x,p.y); return; }
@@ -721,7 +722,7 @@ class Game extends Phaser.Scene {
     for(let d=off;d<len-18;d+=seg+gap){ const e=Math.min(len-18,d+seg); g.lineStyle(2,0xffffff,.35+.45*c).lineBetween(x0+ca*d,y0+sa*d,x0+ca*e,y0+sa*e); n++; }
     const hx=x1,hy=y1,w=8+c*6,bx=hx-ca*(14+c*6),by=hy-sa*(14+c*6); g.fillStyle(cc,.7+.3*c).fillTriangle(hx,hy,bx-sa*w,by+ca*w,bx+sa*w,by-ca*w);
     return n; }
-  releaseSnipe(){ this.heroScreenEffect?.(1.2); const s=this._snipe;if(!s)return; const c=this.snipeCharge(),ang=s.ang; this.cancelSnipe(); if(this.state!=='play'||this.uniqueCd>0)return;
+  releaseSnipe(held){ this.heroScreenEffect?.(1.2); const s=held?.s||this._snipe;if(!s)return; const c=held?held.c:this.snipeCharge(),ang=s.ang; this.cancelSnipe(); if(this.state!=='play'||this.uniqueCd>0)return; if(this.uqShow?.(()=>this.releaseSnipe({s,c})))return;
     if(s.kind==='yuzu'){this._yzCmdPt=this.yuzuCmdPoint?.(s)||null;return this.useCharacterSkill(true);}
     if(s.blast)return this.releaseBerryBlast(ang,c);
     if(s.kind==='bloom')return this.releaseGlacierBloom(c);
@@ -932,6 +933,7 @@ class Game extends Phaser.Scene {
     if(this.isSesRune?.())return this.sesRuneCast();
     if(this.state!=='play'||this.uniqueCd>0||this._uqWind||(this.character==='cocoa'&&this._cocoaUniqueT>0))return;
     if(this.character==='cocoa'&&this.basicAttack?.path==='dashboxer'&&this._dpCh!=null&&this._dpCh<1){ this.floatText?.(this.player.x,this.player.y-60,'Need a Dash',0xc9a3ff); return; }   /* v8.2.63 */
+    if(this.uqShow?.(()=>this.useCharacterSkill(noWind)))return;
     if(!noWind&&!(this.character==='momo'&&this.basicAttack?.path==='sniper')&&this.uniqueWindup?.(()=>this.useCharacterSkillNow()))return;
     return this.useCharacterSkillNow(); }
   uniqueWindup(go,ms=170){ const p=this.player; if(!p||!this.time?.delayedCall)return false; this._uqWind=true; const col=(this.uniqueInfo?.()||{}).color||0xffd166;

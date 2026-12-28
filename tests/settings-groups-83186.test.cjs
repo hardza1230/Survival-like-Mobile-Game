@@ -11,7 +11,7 @@ const run=(W=360,H=668)=>{ const texts=[],rows=[];
 for(const [w,h] of [[320,496],[360,668],[412,843]]){ const {s,texts,rows}=run(w,h),g=n=>texts.find(t=>t.t===n).y;
   assert(g('Sound')<g('Gameplay')&&g('Gameplay')<g('Account'));
   const names=rows.map(r=>r.n);assert.equal(new Set(names).size,names.length,'no row twice');
-  assert.equal(rows.length,17,'every setting is on the page');
+  assert.equal(rows.length,19,'every setting is on the page');
   const sec=n=>{const y=rows.find(r=>r.n===n).y;return y>g('Account')?'A':y>g('Gameplay')?'G':'S';};
   assert.equal(['Music Volume','Button Size','Frame Rate','Cloud Save Account','Reminders','Share Play Stats','Ad Privacy','Delete My Data'].map(sec).join(''),'SGGAAAAA');
   const z=s.tapZones.filter(q=>/^set_/.test(q.tag||''));assert.equal(z.length,rows.length);assert(rows.every(r=>r.h>=44),'easy to tap');

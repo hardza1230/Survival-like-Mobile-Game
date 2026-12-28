@@ -288,7 +288,7 @@
   }
 
   chapter2DeathGhost(e){
-    if(!e||!['boss6_rootmother','mb6_sporewarden','mb7_fungal_juggernaut','boss7_mycelium_behemoth','mb8_royal_stinger','boss8_hornet_queen','mb9_season_keeper','boss9_chronobloom_orchid','mb10_ancient_root_knight','boss10_true_rootmother'].includes(e.texture.key))return;const boss=e.isBoss,deathFrame=e.texture.key==='mb10_ancient_root_knight'?15:(e.texture.key==='mb8_royal_stinger'||e.texture.key==='mb9_season_keeper')?3:7;
+    if(this._killShow===e)return;if(!e||!['boss6_rootmother','mb6_sporewarden','mb7_fungal_juggernaut','boss7_mycelium_behemoth','mb8_royal_stinger','boss8_hornet_queen','mb9_season_keeper','boss9_chronobloom_orchid','mb10_ancient_root_knight','boss10_true_rootmother'].includes(e.texture.key))return;const boss=e.isBoss,deathFrame=e.texture.key==='mb10_ancient_root_knight'?15:(e.texture.key==='mb8_royal_stinger'||e.texture.key==='mb9_season_keeper')?3:7;
     const ghost=this.camWorld(this.add.image(e.x,e.y,e.texture.key,deathFrame).setScale(e.baseScale||e.scaleX||1).setFlipX(e.flipX).setDepth(e.y+9).setAlpha(1));
     for(let i=0;i<(boss?10:6);i++){const seed=this.camWorld(this.fxImg(e.x,e.y,'vfx_glow').setTint(i%3?0x56e5bd:0xffd166).setScale(.08).setDepth(e.y+10).setAlpha(.8));this.tweens.add({targets:seed,x:e.x+Phaser.Math.Between(-150,150),y:e.y-Phaser.Math.Between(50,190),scale:.32,alpha:0,duration:700+i*70,onComplete:()=>this.fxFree(seed)});}
     this.tweens.add({targets:ghost,y:ghost.y+24,scaleX:ghost.scaleX*1.08,scaleY:ghost.scaleY*.78,alpha:0,duration:boss?1500:880,ease:'Cubic.in',onComplete:()=>ghost.destroy()});
@@ -863,7 +863,7 @@
   }
   // --- VFX: death poof (smoke cloud) ---
   /* v8.2.10 มอนตาย: ร่างขาววาบ บีบแบนแล้วพองหาย ~140 ms (สำเนาภาพ · ไม่เกิน 14 ชิ้นพร้อมกัน) */
-  enemyDeathPop(e){ const pose=e._fpTok&&e._artOv?.active?e._artOv:e;
+  enemyDeathPop(e){ if(this._koNow&&(this._koL?.length||0)<6)return; const pose=e._fpTok&&e._artOv?.active?e._artOv:e;
     if(!this.add?.image||(this._deathGhosts||0)>=14||!pose.texture?.key||!e.visible)return; try{ const g=this.camWorld(this.add.image(pose.x,pose.y,pose.texture.key,pose.frame?.name).setOrigin(pose.originX,pose.originY).setScale(pose.scaleX,pose.scaleY).setFlipX(!!pose.flipX).setRotation(pose.rotation||0).setDepth((pose.depth||0)+1)); g.setTintFill?.(0xffffff); this._deathGhosts=(this._deathGhosts||0)+1;
     this.tweens.add({targets:g,scaleX:e.scaleX*1.35,scaleY:e.scaleY*.55,alpha:0,duration:140,ease:'Quad.out',onComplete:()=>{ g.destroy(); this._deathGhosts=Math.max(0,(this._deathGhosts||1)-1); }}); }catch(err){} }
   vfxDeathPoof(x,y,color,big){
@@ -916,7 +916,7 @@
     this.crates.children.iterate(c=>{ if(c&&c.active) g.fillEllipse(c.x, c.y+16, 30, 11); });
     this.heals.children.iterate(h=>{ if(h&&h.active) g.fillEllipse(h.x, h.y+11, 20, 8); });
     { const s=this._supSp; if(s?.active&&s.visible!==false&&(s.alpha??1)>.05){ const k=1-.45*(s._air||0),w=(this._chapter25D?50:44)*k,gy=s._gy??s.y; g.fillStyle(this._chapter25D?0x041711:0x0a0510,(this._chapter25D?0.40:0.28)*(s.alpha??1)*(.55+.45*k)); g.fillEllipse(s.x,gy-3,w,w*.33); } }   /* v8.3.149 บั๊ก (เจ้าของ): เงาใต้เท้าตัวช่วย · ลอยกระโดด = เงาเล็กลงอยู่ที่พื้น */
-    this.drawFoeShadows?.(); this.playerStepDust?.(1/60); this.tickStageAmbient?.();
+    this.drawFoeShadows?.(); this.playerStepDust?.(1/60); this.tickStageAmbient?.(); this.koTick?.(Math.min(.05,(this.game.loop.delta||16)/1000)*(this.gameSpeed||1));
   }
   /* v8.1.118 เจ้าของ: มอนกลืนไปกับฉาก → เงานุ่มใต้เท้าทุกตัว · ใช้รูปเดียว (canvas ไล่สี) เป็น image pool ไม่ใช่ ellipse ใน Graphics (เคยเป็นแท่งดำบน Android WebView) · ภาพเดียวกัน depth เดียวกัน = batch เดียว */
   /* v8.1.120 เจ้าของ: แสงนุ่มรอบตัวผู้เล่น (พื้นรอบตัวสว่างกว่าขอบจอ) · รูป canvas ไล่สีครั้งเดียว · ADD จาง ๆ ใต้ทุกตัว */
