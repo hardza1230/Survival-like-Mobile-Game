@@ -5,133 +5,133 @@
       "transparent": true,
       "rgba8": true
     },
-    "sha256": "d1e1a8fc5504aa614976dd1fb3703b4477714df59849960581efa51e5bd01d6e",
+    "sha256": "7059b4da8724c8a867c71af2075c4afef4b9f6f4f1343699dd3fc70bf99be9fd",
     "width": 768,
     "height": 960,
     "frames": [
       {
         "frame": 0,
         "feetY": 177,
-        "bodyHeight": 143,
+        "bodyHeight": 144,
         "minMargin": 14
       },
       {
         "frame": 1,
         "feetY": 177,
-        "bodyHeight": 141,
+        "bodyHeight": 145,
         "minMargin": 14
       },
       {
         "frame": 2,
         "feetY": 177,
-        "bodyHeight": 133,
+        "bodyHeight": 143,
         "minMargin": 14
       },
       {
         "frame": 3,
-        "feetY": 176,
-        "bodyHeight": 129,
+        "feetY": 177,
+        "bodyHeight": 143,
         "minMargin": 14
       },
       {
         "frame": 4,
         "feetY": 177,
-        "bodyHeight": 127,
+        "bodyHeight": 144,
         "minMargin": 14
       },
       {
         "frame": 5,
         "feetY": 177,
-        "bodyHeight": 125,
+        "bodyHeight": 143,
         "minMargin": 14
       },
       {
         "frame": 6,
         "feetY": 177,
-        "bodyHeight": 128,
+        "bodyHeight": 143,
         "minMargin": 14
       },
       {
         "frame": 7,
         "feetY": 177,
-        "bodyHeight": 136,
+        "bodyHeight": 142,
         "minMargin": 14
       },
       {
         "frame": 8,
         "feetY": 177,
-        "bodyHeight": 135,
+        "bodyHeight": 142,
         "minMargin": 14
       },
       {
         "frame": 9,
-        "feetY": 177,
-        "bodyHeight": 130,
+        "feetY": 176,
+        "bodyHeight": 144,
         "minMargin": 14
       },
       {
         "frame": 10,
-        "feetY": 177,
-        "bodyHeight": 128,
+        "feetY": 176,
+        "bodyHeight": 148,
         "minMargin": 14
       },
       {
         "frame": 11,
         "feetY": 177,
-        "bodyHeight": 142,
+        "bodyHeight": 154,
         "minMargin": 14
       },
       {
         "frame": 12,
         "feetY": 177,
-        "bodyHeight": 122,
+        "bodyHeight": 139,
         "minMargin": 14
       },
       {
         "frame": 13,
         "feetY": 177,
-        "bodyHeight": 120,
+        "bodyHeight": 142,
         "minMargin": 14
       },
       {
         "frame": 14,
         "feetY": 177,
-        "bodyHeight": 128,
+        "bodyHeight": 144,
         "minMargin": 14
       },
       {
         "frame": 15,
-        "feetY": 176,
-        "bodyHeight": 137,
+        "feetY": 177,
+        "bodyHeight": 145,
         "minMargin": 14
       },
       {
         "frame": 16,
         "feetY": 177,
-        "bodyHeight": 135,
+        "bodyHeight": 142,
         "minMargin": 14
       },
       {
         "frame": 17,
         "feetY": 177,
-        "bodyHeight": 119,
+        "bodyHeight": 124,
         "minMargin": 14
       },
       {
         "frame": 18,
         "feetY": 177,
-        "bodyHeight": 79,
+        "bodyHeight": 74,
         "minMargin": 14
       },
       {
         "frame": 19,
         "feetY": 177,
-        "bodyHeight": 42,
+        "bodyHeight": 46,
         "minMargin": 14
       }
     ],
     "uniqueFrames": 20,
-    "walkFeetVariation": 1
+    "walkFeetVariation": 0
   },
   {
     "key": "c35_m_siege",
@@ -139,132 +139,132 @@
       "transparent": true,
       "rgba8": true
     },
-    "sha256": "17ccc858707228d5f291d281c2e82c6a6e44a8459fb639be7fb04bc04b982060",
+    "sha256": "ac7a82ec61dffba7b6c805d1221544c878fa409caced518927f32e8f02820ece",
     "width": 768,
     "height": 960,
     "frames": [
       {
         "frame": 0,
         "feetY": 177,
-        "bodyHeight": 167,
+        "bodyHeight": 168,
         "minMargin": 10
       },
       {
         "frame": 1,
         "feetY": 177,
-        "bodyHeight": 172,
-        "minMargin": 6
+        "bodyHeight": 169,
+        "minMargin": 9
       },
       {
         "frame": 2,
-        "feetY": 176,
-        "bodyHeight": 170,
-        "minMargin": 7
+        "feetY": 177,
+        "bodyHeight": 168,
+        "minMargin": 10
       },
       {
         "frame": 3,
-        "feetY": 176,
-        "bodyHeight": 171,
-        "minMargin": 6
+        "feetY": 177,
+        "bodyHeight": 167,
+        "minMargin": 11
       },
       {
         "frame": 4,
         "feetY": 177,
-        "bodyHeight": 172,
-        "minMargin": 6
+        "bodyHeight": 167,
+        "minMargin": 11
       },
       {
         "frame": 5,
         "feetY": 177,
-        "bodyHeight": 172,
-        "minMargin": 6
+        "bodyHeight": 166,
+        "minMargin": 12
       },
       {
         "frame": 6,
         "feetY": 177,
-        "bodyHeight": 171,
-        "minMargin": 7
+        "bodyHeight": 167,
+        "minMargin": 11
       },
       {
         "frame": 7,
         "feetY": 177,
-        "bodyHeight": 171,
-        "minMargin": 7
+        "bodyHeight": 170,
+        "minMargin": 8
       },
       {
         "frame": 8,
         "feetY": 177,
-        "bodyHeight": 170,
-        "minMargin": 7
+        "bodyHeight": 168,
+        "minMargin": 10
       },
       {
         "frame": 9,
         "feetY": 177,
-        "bodyHeight": 160,
-        "minMargin": 14
+        "bodyHeight": 166,
+        "minMargin": 11
       },
       {
         "frame": 10,
         "feetY": 177,
-        "bodyHeight": 165,
-        "minMargin": 10
+        "bodyHeight": 166,
+        "minMargin": 12
       },
       {
         "frame": 11,
         "feetY": 177,
-        "bodyHeight": 167,
-        "minMargin": 10
+        "bodyHeight": 116,
+        "minMargin": 14
       },
       {
         "frame": 12,
-        "feetY": 176,
-        "bodyHeight": 160,
-        "minMargin": 7
+        "feetY": 177,
+        "bodyHeight": 146,
+        "minMargin": 14
       },
       {
         "frame": 13,
-        "feetY": 175,
-        "bodyHeight": 162,
-        "minMargin": 12
+        "feetY": 176,
+        "bodyHeight": 150,
+        "minMargin": 14
       },
       {
         "frame": 14,
-        "feetY": 176,
-        "bodyHeight": 169,
-        "minMargin": 8
+        "feetY": 177,
+        "bodyHeight": 155,
+        "minMargin": 14
       },
       {
         "frame": 15,
-        "feetY": 176,
-        "bodyHeight": 171,
-        "minMargin": 6
+        "feetY": 177,
+        "bodyHeight": 166,
+        "minMargin": 12
       },
       {
         "frame": 16,
         "feetY": 177,
-        "bodyHeight": 170,
-        "minMargin": 6
+        "bodyHeight": 165,
+        "minMargin": 13
       },
       {
         "frame": 17,
-        "feetY": 177,
-        "bodyHeight": 155,
-        "minMargin": 7
+        "feetY": 176,
+        "bodyHeight": 153,
+        "minMargin": 14
       },
       {
         "frame": 18,
-        "feetY": 175,
-        "bodyHeight": 112,
-        "minMargin": 7
+        "feetY": 176,
+        "bodyHeight": 102,
+        "minMargin": 14
       },
       {
         "frame": 19,
-        "feetY": 177,
-        "bodyHeight": 65,
-        "minMargin": 8
+        "feetY": 176,
+        "bodyHeight": 54,
+        "minMargin": 14
       }
     ],
     "uniqueFrames": 20,
-    "walkFeetVariation": 1
+    "walkFeetVariation": 0
   }
 ]
