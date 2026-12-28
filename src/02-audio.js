@@ -53,7 +53,7 @@ const Sfx = {
     if(ms<1000&&this._bgmIntense)return;   // v5.70.2 ระหว่างสู้บอส/มินิ ไม่ duck เสียงสั้น ๆ (โดนตี/ท่าบอส) กันเพลงติด ๆ หาย ๆ
     if(ms<1000)amount=Math.max(amount,0.75);   // duck เบาลง
     const activeVoice=typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying?VoiceActing.active:null;if(activeVoice){amount=Math.min(amount,.7);ms=Math.max(ms,Math.max(0,activeVoice.end-performance.now())+200);}
-    const normal=this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):this._bgmIntense?0.34:(this._currentBgmKey==='bgm_main'?0.28:0.30);bg.setVolume(normal*amount*this.mv);clearTimeout(this._duckTimer);
+    const normal=this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):this._bgmIntense?this._fightVol():(this._currentBgmKey==='bgm_main'?0.28:0.30);bg.setVolume(normal*amount*this.mv);clearTimeout(this._duckTimer);
     this._duckTimer=setTimeout(()=>{if(bg===this._currentBgm&&bg.isPlaying)bg.setVolume(this.muted?0:normal*this.mv);},ms);
   },
   tone(freq,dur,type='sine',vol=0.3,slideTo=0,delay=0){
@@ -216,9 +216,11 @@ const Sfx = {
     }catch(e){return false;}
   },
   playStageBgm(stageNum=1){const key=bgmKeyFor('stage',stageNum);this._bgmIntense=false;this._wantTrack=null;if(!this._playTrack(key,0.30)){this.stopBgm();this.startBgm();}},
-  playBossBgm(stageNum=1){const key=bgmKeyFor('boss',stageNum);this._bgmIntense=true;if(!this._playTrack(key,0.34)){this.bgmIntense(true);this._lateTrack(key,0.34);}},
+  playBossBgm(){this._fightBgm('boss');},
   playMissionBgm(key,vol=.30){ if(!key||!ASSET_AUDIO[key])return false; this._bgmIntense=false; if(!this._playTrack(key,vol))this._lateTrack(key,vol); return true; },   // v8.2.25 A17
-  playMiniBgm(stageNum=1){const key=bgmKeyFor('mini',stageNum);this._bgmIntense=true;if(!key||!this._playTrack(key,0.33)){this.bgmIntense(true);this._lateTrack(key,0.33);}},
+  playMiniBgm(){this._fightBgm('mini');},
+  _fightVol(){return .34*(typeof BossBgm!=='undefined'&&this._currentBgmKey?BossBgm.g(this._currentBgmKey):1);},
+  _fightBgm(kind){const key=BossBgm.fight(kind,this._currentBgmKey,this._wantTrack),vol=.34*(key?BossBgm.g(key):1);this._bgmIntense=true;if(!key||!this._playTrack(key,vol)){this.bgmIntense(true);this._lateTrack(key,vol);}},
   /* v7.9.81 เจ้าของ: เพลงบอส/มินิบอสด่านแรกไม่ขึ้น (ยังโหลดไม่เสร็จตอนบอสมา → ไม่เคยสลับ) · โหลดทันทีแล้วเล่นถ้ายังสู้อยู่ */
   _lateTrack(key,vol){ this._wantTrack=key; if(!key||!ASSET_AUDIO[key])return; try{ const sc=window.__g?.scene?.scenes?.find(x=>x.sys.settings.key==='Game'); if(!sc||!sc.load)return; const go=()=>{ if(this._wantTrack===key&&sc.state!=='menu'&&(sc.boss?.active||sc.mini?.active||sc._miniFight||sc.state==='cinematic'||sc.state==='play'))this._playTrack(key,vol); };
     if(sc.cache.audio.exists(key)){go();return;} sc.load.once('filecomplete-audio-'+key,go); sc.load.audio(key,verUrl(ASSET_AUDIO[key])); if(!sc.load.isLoading())sc.load.start(); }catch(e){} },
@@ -240,7 +242,7 @@ const Sfx = {
     if(this._currentBgm){ try{ this._currentBgm.stop(); this._currentBgm.destroy(); }catch(e){} this._currentBgm=null; this._currentBgmKey=''; }
     if(this._bgmTimer){ clearTimeout(this._bgmTimer); this._bgmTimer=null; }
   },
-  bgmIntense(on){this._bgmIntense=!!on;if(this._currentBgm&&this._currentBgm.isPlaying)this._currentBgm.setVolume(this.muted?0:(this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):on?0.34:(this._currentBgmKey==='bgm_main'?0.28:0.30))*this.mv);},
+  bgmIntense(on){this._bgmIntense=!!on;if(this._currentBgm&&this._currentBgm.isPlaying)this._currentBgm.setVolume(this.muted?0:(this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):on?this._fightVol():(this._currentBgmKey==='bgm_main'?0.28:0.30))*this.mv);},
   _bgmLoop(){
     const roots=[130.81,110.00,174.61,196.00];
     const root=roots[this._bgmStep%roots.length];

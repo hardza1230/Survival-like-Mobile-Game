@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.248';
+const GAME_VERSION = '8.3.249';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -485,6 +485,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.249',date:'2026-12-28',title:'Boss Music Pool',items:['15 new boss battle tracks','Bosses and minibosses now pick a random track, old and new, without quick repeats']},
   {v:'8.3.248',date:'2026-12-28',title:'Accessories for Every Outfit',items:['Hats, glasses, cheeks and neck items now work with every outfit','The Wardrobe shows your outfit while you try items on']},
   {v:'8.3.247',date:'2026-12-28',title:'Floating Dream Map',items:['The Dream Gate now has floating islands, bridges and a starry sky','Every zone has two ways to the gate and 2 or 3 dead ends with a reward','New minimap shows the islands you have visited','The sky changes colour as you go deeper']},
   {v:'8.3.246',date:'2026-12-28',title:'The Dream Gate',items:['New endgame: open the Dream Gate from the Lobby after the story','Walk the Hornet Queen’s dream to the boss. The road changes every time','Dream Levels 1 to 3, each with a first-win Thread reward','Eight dream cards add danger and a better reward']},
@@ -2364,7 +2365,7 @@ const Sfx = {
     if(ms<1000&&this._bgmIntense)return;   // v5.70.2 ระหว่างสู้บอส/มินิ ไม่ duck เสียงสั้น ๆ (โดนตี/ท่าบอส) กันเพลงติด ๆ หาย ๆ
     if(ms<1000)amount=Math.max(amount,0.75);   // duck เบาลง
     const activeVoice=typeof VoiceActing!=='undefined'&&VoiceActing.active?.sound?.isPlaying?VoiceActing.active:null;if(activeVoice){amount=Math.min(amount,.7);ms=Math.max(ms,Math.max(0,activeVoice.end-performance.now())+200);}
-    const normal=this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):this._bgmIntense?0.34:(this._currentBgmKey==='bgm_main'?0.28:0.30);bg.setVolume(normal*amount*this.mv);clearTimeout(this._duckTimer);
+    const normal=this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):this._bgmIntense?this._fightVol():(this._currentBgmKey==='bgm_main'?0.28:0.30);bg.setVolume(normal*amount*this.mv);clearTimeout(this._duckTimer);
     this._duckTimer=setTimeout(()=>{if(bg===this._currentBgm&&bg.isPlaying)bg.setVolume(this.muted?0:normal*this.mv);},ms);
   },
   tone(freq,dur,type='sine',vol=0.3,slideTo=0,delay=0){
@@ -2527,9 +2528,11 @@ const Sfx = {
     }catch(e){return false;}
   },
   playStageBgm(stageNum=1){const key=bgmKeyFor('stage',stageNum);this._bgmIntense=false;this._wantTrack=null;if(!this._playTrack(key,0.30)){this.stopBgm();this.startBgm();}},
-  playBossBgm(stageNum=1){const key=bgmKeyFor('boss',stageNum);this._bgmIntense=true;if(!this._playTrack(key,0.34)){this.bgmIntense(true);this._lateTrack(key,0.34);}},
+  playBossBgm(){this._fightBgm('boss');},
   playMissionBgm(key,vol=.30){ if(!key||!ASSET_AUDIO[key])return false; this._bgmIntense=false; if(!this._playTrack(key,vol))this._lateTrack(key,vol); return true; },   // v8.2.25 A17
-  playMiniBgm(stageNum=1){const key=bgmKeyFor('mini',stageNum);this._bgmIntense=true;if(!key||!this._playTrack(key,0.33)){this.bgmIntense(true);this._lateTrack(key,0.33);}},
+  playMiniBgm(){this._fightBgm('mini');},
+  _fightVol(){return .34*(typeof BossBgm!=='undefined'&&this._currentBgmKey?BossBgm.g(this._currentBgmKey):1);},
+  _fightBgm(kind){const key=BossBgm.fight(kind,this._currentBgmKey,this._wantTrack),vol=.34*(key?BossBgm.g(key):1);this._bgmIntense=true;if(!key||!this._playTrack(key,vol)){this.bgmIntense(true);this._lateTrack(key,vol);}},
   /* v7.9.81 เจ้าของ: เพลงบอส/มินิบอสด่านแรกไม่ขึ้น (ยังโหลดไม่เสร็จตอนบอสมา → ไม่เคยสลับ) · โหลดทันทีแล้วเล่นถ้ายังสู้อยู่ */
   _lateTrack(key,vol){ this._wantTrack=key; if(!key||!ASSET_AUDIO[key])return; try{ const sc=window.__g?.scene?.scenes?.find(x=>x.sys.settings.key==='Game'); if(!sc||!sc.load)return; const go=()=>{ if(this._wantTrack===key&&sc.state!=='menu'&&(sc.boss?.active||sc.mini?.active||sc._miniFight||sc.state==='cinematic'||sc.state==='play'))this._playTrack(key,vol); };
     if(sc.cache.audio.exists(key)){go();return;} sc.load.once('filecomplete-audio-'+key,go); sc.load.audio(key,verUrl(ASSET_AUDIO[key])); if(!sc.load.isLoading())sc.load.start(); }catch(e){} },
@@ -2551,7 +2554,7 @@ const Sfx = {
     if(this._currentBgm){ try{ this._currentBgm.stop(); this._currentBgm.destroy(); }catch(e){} this._currentBgm=null; this._currentBgmKey=''; }
     if(this._bgmTimer){ clearTimeout(this._bgmTimer); this._bgmTimer=null; }
   },
-  bgmIntense(on){this._bgmIntense=!!on;if(this._currentBgm&&this._currentBgm.isPlaying)this._currentBgm.setVolume(this.muted?0:(this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):on?0.34:(this._currentBgmKey==='bgm_main'?0.28:0.30))*this.mv);},
+  bgmIntense(on){this._bgmIntense=!!on;if(this._currentBgm&&this._currentBgm.isPlaying)this._currentBgm.setVolume(this.muted?0:(this._currentBgmKey?.startsWith('bgm_a04_')?(this._currentBgmVol??.24):on?this._fightVol():(this._currentBgmKey==='bgm_main'?0.28:0.30))*this.mv);},
   _bgmLoop(){
     const roots=[130.81,110.00,174.61,196.00];
     const root=roots[this._bgmStep%roots.length];
@@ -6058,6 +6061,22 @@ const ASSET_AUDIO = {
   // v6.81 บอสรายด่าน (ElevenLabs campaign)
   bgm_b01: 'assets/audio/bgm/elevenlabs_campaign/c1/bgm_b01.mp3',
   bgm_endgame:      'assets/audio/bgm/bgm_endgame.mp3',        // v5.3 Recipe Maps (แจ๊ซ+ชิปทูน กลางดึก)
+  /* v8.3.249 เจ้าของ 28 ธ.ค.: เพลงบอสที่ส่งมา 15 เพลง (scripts/pack-boss-pool.py · ต้นฉบับ assets/incoming/boss_pool_dec28) */
+  bgm_b21: 'assets/audio/bgm/boss_pool/boss_battle.mp3',
+  bgm_b22: 'assets/audio/bgm/boss_pool/gamers_wrath.mp3',
+  bgm_b23: 'assets/audio/bgm/boss_pool/cybernetic_onslaught.mp3',
+  bgm_b24: 'assets/audio/bgm/boss_pool/chiptune_boss.mp3',
+  bgm_b25: 'assets/audio/bgm/boss_pool/thrash_metal.mp3',
+  bgm_b26: 'assets/audio/bgm/boss_pool/japanese_boss.mp3',
+  bgm_b27: 'assets/audio/bgm/boss_pool/acid_prophet.mp3',
+  bgm_b28: 'assets/audio/bgm/boss_pool/bitstream_warrior.mp3',
+  bgm_b29: 'assets/audio/bgm/boss_pool/chromatic_vanguard.mp3',
+  bgm_b30: 'assets/audio/bgm/boss_pool/crystal_hunter.mp3',
+  bgm_b31: 'assets/audio/bgm/boss_pool/dimensional_nexus.mp3',
+  bgm_b32: 'assets/audio/bgm/boss_pool/fight_or_fall.mp3',
+  bgm_b33: 'assets/audio/bgm/boss_pool/neo_harmonic.mp3',
+  bgm_b34: 'assets/audio/bgm/boss_pool/one_life_left.mp3',
+  bgm_b35: 'assets/audio/bgm/boss_pool/wingblade_shadow.mp3',
   bgm_endgame_boss: 'assets/audio/bgm/bgm_endgame_boss.mp3',   // v5.3 บอส Recipe + Pinnacle
   // v7.1 event SFX refresh (assets/audio/sfx/event_refresh, new event identities)
   sfx_event_ui_panel_open: 'assets/audio/sfx/event_refresh/ui_panel_open.mp3',
@@ -6405,15 +6424,26 @@ const StoryMusic={serial:0,
   stop(){this.serial++;}
 };
 
+/* v8.3.249 เจ้าของ: เพลงใหม่ + เพลงเก่ารวมเป็น pool เดียว สุ่มทั้งบอสและ Miniboss · ในด่านเดียวกันไม่ซ้ำ และเว้นเพลงที่เพิ่งได้ 12 เพลงล่าสุด
+   g = ปรับความดังให้เท่ากัน (เพลงเดิมบางเพลงเบากว่าราว 4 dB) */
+const BOSS_BGM=[...Array.from({length:15},(_,i)=>'bgm_b'+(21+i)),'bgm_c11_boss','bgm_c2_boss','bgm_c3_boss','bgm_b01','bgm_endgame_boss','bgm_ex_boss',...Array.from({length:15},(_,i)=>'bgm_m'+String(i+1).padStart(2,'0'))];
+const BossBgm={ pick:{},used:{},skip:12,
+  g(k){ return /^bgm_(m\d|b01|ex_boss)/.test(k)?1.45:/^bgm_(c11|c2|endgame)_boss/.test(k)?.85:1; },
+  recent(){ if(!this._r){ try{ this._r=JSON.parse(localStorage.getItem('mochi_boss_bgm')||'[]'); }catch(e){} if(!Array.isArray(this._r))this._r=[]; } return this._r; },
+  choose(kind){ const other=this.pick[kind==='boss'?'mini':'boss'],R=this.recent(),L=BOSS_BGM.filter(k=>ASSET_AUDIO[k]&&k!==other),F=L.filter(k=>!R.includes(k)),P=F.length?F:L; if(!P.length)return null;
+    const k=P[Math.floor(Math.random()*P.length)]; this.pick[kind]=k; this.used[kind]=false; R.push(k); while(R.length>this.skip)R.shift(); try{ localStorage.setItem('mochi_boss_bgm',JSON.stringify(R)); }catch(e){} return k; },
+  key(kind){ const k=this.pick[kind]; return k&&ASSET_AUDIO[k]?k:this.choose(kind); },
+  roll(){ this.pick={}; this.used={}; },   // เข้าด่านใหม่ = สุ่มใหม่ทั้งคู่
+  /* เริ่มสู้: ตัวที่สองในด่านเดียวกันได้เพลงใหม่ · เรียกซ้ำระหว่างไฟต์เดิม (หรือยังโหลดอยู่) ได้เพลงเดิม */
+  fight(kind,now,want){ const k=this.key(kind); if(this.used[kind]&&now!==k&&want!==k)this.choose(kind); this.used[kind]=true; return this.pick[kind]||null; }
+};
 function bgmKeyFor(kind,stageNum){
+  if(kind==='boss'||kind==='mini'){ const k=BossBgm.key(kind); if(k)return k; }
   /* v8.1.142 owner 🐞: C1-1 and the tutorial shared one track → real C1-1 runs use the owner's "Clockmaker's Tea Break" + boss "Gates of the Calamity" */
-  if(kind==='boss'&&stageNum>=2&&stageNum<=5&&BGM_MODE!=='endgame'&&ASSET_AUDIO.bgm_c11_boss)return 'bgm_c11_boss';
-  if(kind==='boss'&&BGM_MODE!=='endgame'){ if(stageNum>=6&&stageNum<=10&&ASSET_AUDIO.bgm_c2_boss)return 'bgm_c2_boss'; if(stageNum>=11&&stageNum<=15&&ASSET_AUDIO.bgm_c3_boss)return 'bgm_c3_boss'; }   /* v8.1.153 owner: Ch2 / Ch3 boss themes */   /* v8.1.144 owner: Gates of the Calamity = boss theme for all of Chapter 1 (Ch2–3 tracks coming from the owner) */
-  if(stageNum===1&&BGM_MODE!=='endgame'&&(kind==='stage'||kind==='boss')){ let tut=true; try{ const g=window.__g&&window.__g.scene.getScene('Game'); tut=!(typeof Save!=='undefined'&&Save.data&&Save.data.tutorialDone)||!!(g&&(g._inTutorial||g._forceCoachTutorial)); }catch(e){} const k=kind==='stage'?'bgm_c11_stage':'bgm_c11_boss'; if(!tut&&ASSET_AUDIO[k])return k; }
+  if(stageNum===1&&BGM_MODE!=='endgame'&&kind==='stage'){ let tut=true; try{ const g=window.__g&&window.__g.scene.getScene('Game'); tut=!(typeof Save!=='undefined'&&Save.data&&Save.data.tutorialDone)||!!(g&&(g._inTutorial||g._forceCoachTutorial)); }catch(e){} if(!tut&&ASSET_AUDIO.bgm_c11_stage)return 'bgm_c11_stage'; }
   if(BGM_MODE==='endgame'){const k='bgm_endgame'+(kind==='boss'?'_boss':'');if(ASSET_AUDIO[k])return k;}
-  if(kind==='mini'){const k='bgm_m'+String(stageNum).padStart(2,'0');return ASSET_AUDIO[k]?k:null;}
+  if(kind==='mini')return null;
   if(kind==='stage'){const k='bgm_s'+String(stageNum).padStart(2,'0');if(ASSET_AUDIO[k])return k;}
-  if(kind==='boss'){const k='bgm_b'+String(stageNum).padStart(2,'0');if(ASSET_AUDIO[k])return k;}   // v6.81 per-stage boss   // เพลงประจำด่าน (ใหม่)
   const n=String(Math.max(1,Math.min(15,stageNum|0||1))).padStart(2,'0');return (kind==='boss'?'bgm_b':'bgm_s')+n;   // v8.1.139 เพลงสำรองเก่าถูกลบ → ใช้เพลงประจำด่านที่ใกล้สุด
 }
 
@@ -13016,7 +13046,7 @@ class Game extends Phaser.Scene {
     for(const k in ASSET_IMAGES){ const u=ASSET_IMAGES[k]; if(!k.startsWith('screen_')&&!deferredImage(k)&&want(u))add(k,()=>this.load.image(k,verUrl(u))); }
     for(const k in ASSET_SHEETS){ const sh=ASSET_SHEETS[k]; if(!STAGE_SHEET_KEYS.has(k)&&want(sh.url))add(k,()=>this.load.spritesheet(k,verUrl(sh.url),{frameWidth:sh.frame,frameHeight:sh.frame})); }
     if(tier===1){ for(const k in ASSET_FX){ if(k==='mouth_red_boss_anim')continue;const fx=ASSET_FX[k]; add(k,()=>this.load.spritesheet(k,verUrl(fx.url),{frameWidth:fx.fw,frameHeight:fx.fh})); }
-      for(const k in ASSET_AUDIO){ if(k.startsWith('sfx_a22_'))continue;if(k.startsWith('sfx_a23_'))continue; if(k.startsWith('sfx_yz_')&&(this.character||Save.data.character||'momo')!=='yuzu')continue; if(bootKeepAudio(k)||k.startsWith('bgm_a04_')||k.startsWith('bgm_stage')||k.startsWith('bgm_boss')||k.startsWith('bgm_ch')||k.startsWith('bgm_endgame')||/^bgm_[smb]\d/.test(k)||k.startsWith('bgm_menu_'))continue; if(this.cache.audio.exists(k))continue; this.load.audio(k,verUrl(ASSET_AUDIO[k])); n++; } }
+      for(const k in ASSET_AUDIO){ if(BOSS_BGM.includes(k))continue; if(k.startsWith('sfx_a22_'))continue;if(k.startsWith('sfx_a23_'))continue; if(k.startsWith('sfx_yz_')&&(this.character||Save.data.character||'momo')!=='yuzu')continue; if(bootKeepAudio(k)||k.startsWith('bgm_a04_')||k.startsWith('bgm_stage')||k.startsWith('bgm_boss')||k.startsWith('bgm_ch')||k.startsWith('bgm_endgame')||/^bgm_[smb]\d/.test(k)||k.startsWith('bgm_menu_'))continue; if(this.cache.audio.exists(k))continue; this.load.audio(k,verUrl(ASSET_AUDIO[k])); n++; } }
     const fin=()=>{ this.buildDeferredAnims();
       T.done=true; if(tier===1)this._deferDone=true; const cbs=T.q; T.q=[]; setTimeout(()=>{ cbs.forEach(cb=>cb()); if(tier===1&&!D[2].started)this.ensureDeferred(null,2); },0); }; // เรียกหลัง loader จบรอบ
     if(!n){fin();return;}
@@ -18944,7 +18974,7 @@ class Game extends Phaser.Scene {
   evictOtherBgm(keep){ try{ const ks=new Set((keep||[]).filter(Boolean)),cur=Sfx._currentBgmKey,ca=this.cache.audio; const all=ca.entries&&ca.entries.keys?ca.entries.keys():[];
       for(const k of [...all]){ if(!k.startsWith('bgm_')||ks.has(k)||k===cur||bootKeepAudio(k))continue; let busy=false; try{ busy=!!this.sound.getAll?.(k)?.some(o=>o.isPlaying); }catch(e){} if(busy)continue; try{ this.sound.removeByKey?.(k); }catch(e){} ca.remove(k); } }catch(e){} }   /* v8.3.126 audit 1.1: whitelist — keep only current + wanted + bgm_main (boss HQ / story / menu tracks used to stay decoded all session) */
   ensureStageAudio(idx,done){
-    const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
+    BossBgm.roll(); const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
     this.evictOtherBgm?.([...keys,bgmKeyFor('mini',stage),bgmKeyFor('boss',stage)]);
     if((this.character||Save.data.character)==='yuzu')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_yz_')));
     if((this.character||Save.data.character)==='taro')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a26_')));   /* v8.3.59 A26 */
@@ -25101,7 +25131,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         if(this._v83Run&&run===this._lootTok)this.startWave(next,true);
       });return;
     }
-    this.boss=null;Sfx.bgmIntense(false);if(String(Sfx._currentBgmKey||'').startsWith('bgm_m'))Sfx.playStageBgm(this.stageIndex+1);this.bossUI.forEach(o=>o.setVisible(false));this.clearWaveObjective();this.clearFoes();this.clearEnemies();
+    this.boss=null;Sfx.bgmIntense(false);if(/^bgm_m|^bgm_b\d|_boss$/.test(String(Sfx._currentBgmKey||'')))Sfx.playStageBgm(this.stageIndex+1);this.bossUI.forEach(o=>o.setVisible(false));this.clearWaveObjective();this.clearFoes();this.clearEnemies();
     if(fromMini&&this._replayMeter){this._replayMeter.miniDone=true;this.mode='breather';this.clearPickups(false);this.scheduleStageEvent(900,'breather',()=>this.startWave(this.waveIndex+1,false));return;}
     const st=STAGES[this.stageIndex],next=this.waveIndex+1;this.mode='breather';this.clearPickups(false);this.updateWaveText();this.poseFlash(CF.cheer,600);
     if(next>=st.waves){this.mode='bossWarning';this.updateWaveText();

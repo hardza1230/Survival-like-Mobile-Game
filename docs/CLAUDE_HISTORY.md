@@ -6796,3 +6796,12 @@ Owner (28 ธ.ค.): build the Hornet Queen sample of the new endgame, ship it w
 - **Rewards:** first win per level 20/40/70 Thread, 8/12/18% Heirloom of the boss, 2 gear, Sugar, Hero EXP.
 - **GM mode removed** from the game and settings; `gmRetire` restores a save stuck in the GM test save. QA bots use `scripts/qa-bot-cheat.cjs`.
 - Art order 131: three new dreams (21 files). Test: `tests/dream-gate-83246.test.cjs`.
+
+# Delivery: v8.3.247 — Floating Dream Map
+Owner (28 ธ.ค.): forks and dead ends like PoE (layout A, minimap + arrow, every dead end pays, 3 zones), then a real map instead of a painted-over floor, dreamy sky with constellations and colours that change on the way. Ship with code-drawn blocks.
+- **Layout** (`dreamLayout`, `DREAM_LAY`): 3×4 grid of islands, two ways to the gate that split and meet, 2–3 dead ends. 600 seeds tested.
+- **Blocks:** `dreamIsle` (thick floating island) and `dreamPlank` (bridge slab) are drawn once from the stage floor and reused. Bridges are 360 px wide.
+- **Sky:** `dreamSky`/`dreamStars`: nebula, stars, constellations and far islands move slower than the ground; `DREAM_SKY` colours blend along the way and across zones.
+- **Dead ends:** nectar, chest or two Elites, never the same twice in a zone.
+- **Foes** follow the road (`dreamRoute`, `dreamSteer`). **Minimap** (`dreamMapDraw`) shows visited islands only; the arrow points at the gate.
+- **Numbers:** darkness starts at 25 s, 40 px/s. EXP per zone unchanged: a shortcut gives a little less, a full clear a little more.

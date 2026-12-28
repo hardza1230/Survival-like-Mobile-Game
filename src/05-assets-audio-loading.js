@@ -672,6 +672,22 @@ const ASSET_AUDIO = {
   // v6.81 บอสรายด่าน (ElevenLabs campaign)
   bgm_b01: 'assets/audio/bgm/elevenlabs_campaign/c1/bgm_b01.mp3',
   bgm_endgame:      'assets/audio/bgm/bgm_endgame.mp3',        // v5.3 Recipe Maps (แจ๊ซ+ชิปทูน กลางดึก)
+  /* v8.3.249 เจ้าของ 28 ธ.ค.: เพลงบอสที่ส่งมา 15 เพลง (scripts/pack-boss-pool.py · ต้นฉบับ assets/incoming/boss_pool_dec28) */
+  bgm_b21: 'assets/audio/bgm/boss_pool/boss_battle.mp3',
+  bgm_b22: 'assets/audio/bgm/boss_pool/gamers_wrath.mp3',
+  bgm_b23: 'assets/audio/bgm/boss_pool/cybernetic_onslaught.mp3',
+  bgm_b24: 'assets/audio/bgm/boss_pool/chiptune_boss.mp3',
+  bgm_b25: 'assets/audio/bgm/boss_pool/thrash_metal.mp3',
+  bgm_b26: 'assets/audio/bgm/boss_pool/japanese_boss.mp3',
+  bgm_b27: 'assets/audio/bgm/boss_pool/acid_prophet.mp3',
+  bgm_b28: 'assets/audio/bgm/boss_pool/bitstream_warrior.mp3',
+  bgm_b29: 'assets/audio/bgm/boss_pool/chromatic_vanguard.mp3',
+  bgm_b30: 'assets/audio/bgm/boss_pool/crystal_hunter.mp3',
+  bgm_b31: 'assets/audio/bgm/boss_pool/dimensional_nexus.mp3',
+  bgm_b32: 'assets/audio/bgm/boss_pool/fight_or_fall.mp3',
+  bgm_b33: 'assets/audio/bgm/boss_pool/neo_harmonic.mp3',
+  bgm_b34: 'assets/audio/bgm/boss_pool/one_life_left.mp3',
+  bgm_b35: 'assets/audio/bgm/boss_pool/wingblade_shadow.mp3',
   bgm_endgame_boss: 'assets/audio/bgm/bgm_endgame_boss.mp3',   // v5.3 บอส Recipe + Pinnacle
   // v7.1 event SFX refresh (assets/audio/sfx/event_refresh, new event identities)
   sfx_event_ui_panel_open: 'assets/audio/sfx/event_refresh/ui_panel_open.mp3',
@@ -1019,15 +1035,26 @@ const StoryMusic={serial:0,
   stop(){this.serial++;}
 };
 
+/* v8.3.249 เจ้าของ: เพลงใหม่ + เพลงเก่ารวมเป็น pool เดียว สุ่มทั้งบอสและ Miniboss · ในด่านเดียวกันไม่ซ้ำ และเว้นเพลงที่เพิ่งได้ 12 เพลงล่าสุด
+   g = ปรับความดังให้เท่ากัน (เพลงเดิมบางเพลงเบากว่าราว 4 dB) */
+const BOSS_BGM=[...Array.from({length:15},(_,i)=>'bgm_b'+(21+i)),'bgm_c11_boss','bgm_c2_boss','bgm_c3_boss','bgm_b01','bgm_endgame_boss','bgm_ex_boss',...Array.from({length:15},(_,i)=>'bgm_m'+String(i+1).padStart(2,'0'))];
+const BossBgm={ pick:{},used:{},skip:12,
+  g(k){ return /^bgm_(m\d|b01|ex_boss)/.test(k)?1.45:/^bgm_(c11|c2|endgame)_boss/.test(k)?.85:1; },
+  recent(){ if(!this._r){ try{ this._r=JSON.parse(localStorage.getItem('mochi_boss_bgm')||'[]'); }catch(e){} if(!Array.isArray(this._r))this._r=[]; } return this._r; },
+  choose(kind){ const other=this.pick[kind==='boss'?'mini':'boss'],R=this.recent(),L=BOSS_BGM.filter(k=>ASSET_AUDIO[k]&&k!==other),F=L.filter(k=>!R.includes(k)),P=F.length?F:L; if(!P.length)return null;
+    const k=P[Math.floor(Math.random()*P.length)]; this.pick[kind]=k; this.used[kind]=false; R.push(k); while(R.length>this.skip)R.shift(); try{ localStorage.setItem('mochi_boss_bgm',JSON.stringify(R)); }catch(e){} return k; },
+  key(kind){ const k=this.pick[kind]; return k&&ASSET_AUDIO[k]?k:this.choose(kind); },
+  roll(){ this.pick={}; this.used={}; },   // เข้าด่านใหม่ = สุ่มใหม่ทั้งคู่
+  /* เริ่มสู้: ตัวที่สองในด่านเดียวกันได้เพลงใหม่ · เรียกซ้ำระหว่างไฟต์เดิม (หรือยังโหลดอยู่) ได้เพลงเดิม */
+  fight(kind,now,want){ const k=this.key(kind); if(this.used[kind]&&now!==k&&want!==k)this.choose(kind); this.used[kind]=true; return this.pick[kind]||null; }
+};
 function bgmKeyFor(kind,stageNum){
+  if(kind==='boss'||kind==='mini'){ const k=BossBgm.key(kind); if(k)return k; }
   /* v8.1.142 owner 🐞: C1-1 and the tutorial shared one track → real C1-1 runs use the owner's "Clockmaker's Tea Break" + boss "Gates of the Calamity" */
-  if(kind==='boss'&&stageNum>=2&&stageNum<=5&&BGM_MODE!=='endgame'&&ASSET_AUDIO.bgm_c11_boss)return 'bgm_c11_boss';
-  if(kind==='boss'&&BGM_MODE!=='endgame'){ if(stageNum>=6&&stageNum<=10&&ASSET_AUDIO.bgm_c2_boss)return 'bgm_c2_boss'; if(stageNum>=11&&stageNum<=15&&ASSET_AUDIO.bgm_c3_boss)return 'bgm_c3_boss'; }   /* v8.1.153 owner: Ch2 / Ch3 boss themes */   /* v8.1.144 owner: Gates of the Calamity = boss theme for all of Chapter 1 (Ch2–3 tracks coming from the owner) */
-  if(stageNum===1&&BGM_MODE!=='endgame'&&(kind==='stage'||kind==='boss')){ let tut=true; try{ const g=window.__g&&window.__g.scene.getScene('Game'); tut=!(typeof Save!=='undefined'&&Save.data&&Save.data.tutorialDone)||!!(g&&(g._inTutorial||g._forceCoachTutorial)); }catch(e){} const k=kind==='stage'?'bgm_c11_stage':'bgm_c11_boss'; if(!tut&&ASSET_AUDIO[k])return k; }
+  if(stageNum===1&&BGM_MODE!=='endgame'&&kind==='stage'){ let tut=true; try{ const g=window.__g&&window.__g.scene.getScene('Game'); tut=!(typeof Save!=='undefined'&&Save.data&&Save.data.tutorialDone)||!!(g&&(g._inTutorial||g._forceCoachTutorial)); }catch(e){} if(!tut&&ASSET_AUDIO.bgm_c11_stage)return 'bgm_c11_stage'; }
   if(BGM_MODE==='endgame'){const k='bgm_endgame'+(kind==='boss'?'_boss':'');if(ASSET_AUDIO[k])return k;}
-  if(kind==='mini'){const k='bgm_m'+String(stageNum).padStart(2,'0');return ASSET_AUDIO[k]?k:null;}
+  if(kind==='mini')return null;
   if(kind==='stage'){const k='bgm_s'+String(stageNum).padStart(2,'0');if(ASSET_AUDIO[k])return k;}
-  if(kind==='boss'){const k='bgm_b'+String(stageNum).padStart(2,'0');if(ASSET_AUDIO[k])return k;}   // v6.81 per-stage boss   // เพลงประจำด่าน (ใหม่)
   const n=String(Math.max(1,Math.min(15,stageNum|0||1))).padStart(2,'0');return (kind==='boss'?'bgm_b':'bgm_s')+n;   // v8.1.139 เพลงสำรองเก่าถูกลบ → ใช้เพลงประจำด่านที่ใกล้สุด
 }
 

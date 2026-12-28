@@ -27,6 +27,7 @@ def webp(f):
 KEEP_HQ={'assets/audio/bgm/gates_of_the_calamity.mp3','assets/audio/bgm/skyfall_sprint.mp3','assets/audio/bgm/skyfire_pursuit.mp3','assets/audio/bgm/bgm_endgame_boss.mp3','assets/audio/bgm/expedition_a19/bgm_ex_boss.mp3'}
 def mp3(f):
     a=os.path.getsize(f); low=f.lower()
+    if '/boss_pool/' in f: return f,a,a
     if f in KEEP_HQ: return f,a,a
     if any(k in low for k in ('/acting/','/voices/','vo_')): args=['-ac','1','-ar','24000','-b:a','32k']
     elif any(k in low for k in ('/bgm/','/story_music/','bgm_')): args=['-b:a','80k']   # v8.3.105 owner 6 Dec: 48k sounded squashed -> 80k from the original delivery

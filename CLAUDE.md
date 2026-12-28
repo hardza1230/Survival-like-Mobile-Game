@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.248**. Next release:8.3.249. Fetch the deploy branch before new work.
+Current release: **8.3.249**. Next release:8.3.250. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.248 — Accessories for Every Outfit** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.249 — Boss Music Pool** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -40,8 +40,8 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
   - URL ต้องเขียนเป็น literal `'assets/…'` เพราะ build-www คัดลอกเฉพาะที่เจอ
   - อาร์ตใหม่: `assets/incoming/<batch>/` → `scripts/pack-*.py` → `assets/art/<batch>/` (skill wire-art)
 - **โหลดอาร์ตใหม่แบบ lazy เสมอ (stage/menu/hero) ห้าม boot:** งบ GPU ตอนบูตเต็มแล้ว (~300 MB)
-- **ขนาดแอป < 190 MB (ไฟล์หลัก Play ≤ 200 MB):**
-  - มาตรฐานแพ็ก (wire-art §2b): WebP q80 (q75 ถ้า > 150 KB · ≥ 60 KB ใช้ q65) · ความละเอียด ≤ 2× ขนาดบนจอ · เพลง 80k (v8.3.105 เจ้าของ · เพลงบอส 5 เพลงคงไฟล์ต้นฉบับ `KEEP_HQ` · v8.3.100) · เสียงพูด 32k โมโน 24 kHz · SFX 64k โมโน
+- **ขนาดแอปไม่มีเพดานแล้ว (เจ้าของ 28 ธ.ค. · v8.3.249):** `check-app-size.mjs` แค่รายงานขนาด · ยังแพ็กตามมาตรฐานด้านล่าง · ก่อนส่ง AAB ต้องเช็กขนาดที่ Play Console รับ
+  - มาตรฐานแพ็ก (wire-art §2b): WebP q80 (q75 ถ้า > 150 KB · ≥ 60 KB ใช้ q65) · ความละเอียด ≤ 2× ขนาดบนจอ · เพลง 80k (v8.3.105 เจ้าของ · เพลงบอส 5 เพลงคงไฟล์ต้นฉบับ `KEEP_HQ` · v8.3.100 · pool เพลงบอส 128k `scripts/pack-boss-pool.py`) · เสียงพูด 32k โมโน 24 kHz · SFX 64k โมโน
   - ตรวจด้วย `python3 scripts/compress-assets.py --dry` · หน้า `*-review.*` ไม่ใส่ในแอป
 - **build และ deploy:**
   - `scripts/build-www.mjs` → `www/` (esbuild minify)

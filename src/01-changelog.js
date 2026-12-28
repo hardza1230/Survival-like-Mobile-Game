@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.249',date:'2026-12-28',title:'Boss Music Pool',items:['15 new boss battle tracks','Bosses and minibosses now pick a random track, old and new, without quick repeats']},
   {v:'8.3.248',date:'2026-12-28',title:'Accessories for Every Outfit',items:['Hats, glasses, cheeks and neck items now work with every outfit','The Wardrobe shows your outfit while you try items on']},
   {v:'8.3.247',date:'2026-12-28',title:'Floating Dream Map',items:['The Dream Gate now has floating islands, bridges and a starry sky','Every zone has two ways to the gate and 2 or 3 dead ends with a reward','New minimap shows the islands you have visited','The sky changes colour as you go deeper']},
   {v:'8.3.246',date:'2026-12-28',title:'The Dream Gate',items:['New endgame: open the Dream Gate from the Lobby after the story','Walk the Hornet Queen’s dream to the boss. The road changes every time','Dream Levels 1 to 3, each with a first-win Thread reward','Eight dream cards add danger and a better reward']},

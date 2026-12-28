@@ -2025,7 +2025,7 @@
   evictOtherBgm(keep){ try{ const ks=new Set((keep||[]).filter(Boolean)),cur=Sfx._currentBgmKey,ca=this.cache.audio; const all=ca.entries&&ca.entries.keys?ca.entries.keys():[];
       for(const k of [...all]){ if(!k.startsWith('bgm_')||ks.has(k)||k===cur||bootKeepAudio(k))continue; let busy=false; try{ busy=!!this.sound.getAll?.(k)?.some(o=>o.isPlaying); }catch(e){} if(busy)continue; try{ this.sound.removeByKey?.(k); }catch(e){} ca.remove(k); } }catch(e){} }   /* v8.3.126 audit 1.1: whitelist — keep only current + wanted + bgm_main (boss HQ / story / menu tracks used to stay decoded all session) */
   ensureStageAudio(idx,done){
-    const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
+    BossBgm.roll(); const stage=(idx||0)+1,keys=[bgmKeyFor('stage',stage)].filter(Boolean);
     this.evictOtherBgm?.([...keys,bgmKeyFor('mini',stage),bgmKeyFor('boss',stage)]);
     if((this.character||Save.data.character)==='yuzu')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_yz_')));
     if((this.character||Save.data.character)==='taro')keys.push(...Object.keys(ASSET_AUDIO).filter(k=>k.startsWith('sfx_a26_')));   /* v8.3.59 A26 */

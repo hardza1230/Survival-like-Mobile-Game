@@ -62,7 +62,7 @@ The pack step decides the shipped size, so every pack script follows these numbe
 | New PNG/JPG in the game | avoid — pack to WebP. |
 
 - Print the shipped total of the batch and the decoded size; keep one batch ≲ 2–3 MB WebP unless the order says otherwise.
-- After packing run `python3 scripts/compress-assets.py --dry` to see the whole game total; the shipped app (www/ without `*-review.*`) must stay **< 190 MB** (10 MB headroom).
+- After packing run `python3 scripts/compress-assets.py --dry` to see the whole game total; the shipped app (www/ without `*-review.*`) has no cap since v8.3.249 (owner), but keep batches small and report the total.
 - `scripts/compress-assets.py` re-applies the WebP/MP3 rules in place to everything game.js references (keeps a file only if ≥ 10% smaller).
 
 ## 3. Register keys in game.js

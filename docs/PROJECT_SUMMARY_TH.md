@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.248** · `game.js` ~33.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 25 ไฟล์)
+ฐานโค้ด: **v8.3.249** · `game.js` ~33.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 25 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -107,6 +107,7 @@
 | ล็อกอิน Google ในแอป (v8.3.193) | Custom Tab → `LOGIN_RETURN_URL` (สคริปต์บนสุดของ `index.html`) → `intent://` เปิดแอป + ปุ่มสำรอง · ไม่สำเร็จ = แจ้งผู้เล่น + บันทึก event `login` |
 | รายงาน Closed test | `docs/telemetry/closed_test_report.sql` อ่าน `run_stats` อย่างเดียว · นับเฉพาะแอปบนมือถือ |
 | ลบบัญชีในแอป (v8.3.191) | Settings → Account → Delete Account / Delete My Data (ยังไม่ล็อกอิน) กด 3 ครั้ง · `Cloud.deleteAccount` → ฟังก์ชัน Supabase `delete_my_account` (`docs/sql/delete_my_account.sql`) ลบบัญชี เซฟ สถิติ · ล้มเหลว = ไม่แตะข้อมูลในเครื่อง |
+| Pool เพลงบอส (v8.3.249) | `BOSS_BGM` 36 เพลง (ใหม่ 15 + เดิม 21) · `BossBgm` (src/05) สุ่มให้บอสและ Miniboss ทุกโหมดในด่าน ไม่ซ้ำ 12 เพลงล่าสุด · ปรับความดัง `BossBgm.g` · แพ็ก `scripts/pack-boss-pool.py` |
 | เสียง Ruby A42 (v8.3.190) | `vo_ruby_tip_grandmasPot` · `vo_ruby_short_grandmasPot` · `vo_ruby_tip_hungersMouth` อัดใหม่ตรงข้อความ v8.3.187 (ElevenLabs `eleven_v4`) |
 | แผงอบ Golem ขึ้นเอง (v8.3.189) | ชิ้นส่วนสะสม `g2parts` ครบ `G2_ASK` 3 → `g2OvenOpen` ขึ้นเอง 1 ครั้งต่อด่าน (หลังวินาทีที่ 20 · ไม่ทับภารกิจอื่น) · ไม่มีเตา/เสาแสง/ป้าย/ลูกศรในแมพ |
 | ทางเลือกเป็น popup (v8.3.188) | Golem: ชิ้นส่วนพอ → `ggAsk` Bake now / Keep gathering + เครื่องเทศ 3 ใบแตะเปิดปิด (ถามใหม่เมื่อได้ชิ้นใหม่หรือครบ `GG_REASK` 15 วิ · เตาย้ายมาใกล้ผู้เล่น) · Vault Altar / Trial รอบแรกขึ้นเอง .6 วิ · Seasonal Harvest `seasonAskTick` เลือกฤดูถัดไปเมื่อกลีบเต็ม (ไม่มีแท่น · ฤดูยังหมุนทุก 10 วิ) |
@@ -190,7 +191,7 @@
 
 - แก้โค้ดใน `src/NN-*.js` แล้วรัน `npm run build:game` · ปล่อยเวอร์ชันด้วย skill `release` (`scripts/bump-version.mjs` ซิงก์เลขเวอร์ชันและวันที่ในเอกสารหลักให้อัตโนมัติ)
 - ตรวจ run **Deploy Web (GitHub Pages)** + **Build Android APK** ทุกครั้ง
-- Debug APK โหลดเกมจาก Pages (`server.url`) · Store-like APK (`store-apk-latest`) และ release AAB (`release-aab.yml`) ลบ `server.url` แล้วฝังไฟล์ในแอป · ขนาดแอปต้อง < 190 MB (`scripts/check-app-size.mjs` · v8.3.94 = 159.7 MB)
+- Debug APK โหลดเกมจาก Pages (`server.url`) · Store-like APK (`store-apk-latest`) และ release AAB (`release-aab.yml`) ลบ `server.url` แล้วฝังไฟล์ในแอป · ขนาดแอปไม่มีเพดานแล้ว v8.3.249 รายงานอย่างเดียว (`scripts/check-app-size.mjs` · v8.3.94 = 159.7 MB)
 - Store listing ฉบับใช้จริง: `STORE_LISTING.md` · ภาพ `store/screenshots_v8_1/`
 
 ## ประวัติย่อ
