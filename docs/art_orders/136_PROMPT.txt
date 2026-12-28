@@ -1,0 +1,97 @@
+136 - WARDROBE · READY-TO-USE PROMPTS (6 sheets, 72 still items)
+Full order: 136_WARDROBE_SHEETS.md · deliver to assets/incoming/wardrobe136/
+Style references: assets/art/wardrobe_motion/cos_wing_matcha_motion.webp (back), assets/art/skins121/momo/cos_hat_beret.webp (hat angle), assets/art/skins121/momo/cos_glasses_round.webp (glasses angle)
+Generate one sheet per prompt. If the grid is not exact, generate the items separately and assemble them into the exact grid.
+
+BASE PROMPT (put before every sheet):
+A sprite sheet of 12 separate cute chibi mobile-game cosmetic items in an exact 4 columns x 3 rows grid of equal square cells, no gaps, no grid lines, no labels. One item per cell with at least 5% empty margin, nothing crosses into another cell. Thick dark-brown outline, big simple shapes, soft cel shading, candy colours, light from the upper left. Every item has a different silhouette. Transparent background, no floor shadow, no outer glow, no text, no logo. Order: left to right, top to bottom.
+
+=== cos136_back1.png · 1536x1152 · cells 384x384 ===
+GROUP PROMPT: Items worn on the back of a chibi hero who faces the viewer. The body will cover the middle 35% of the cell (oval 135x230 px), so the recognisable parts must stick out at the sides or above. Centre of the back = cell centre. No front straps, no person, no mannequin.
+1. Strawberry Backpack: plump strawberry backpack, green leaves as the flap
+2. Bento Pack: big wooden bento box wrapped in dotted cloth, two cloth ears sticking up
+3. Postman Bag: leather messenger bag hanging to the right side, letters peeking out
+4. Bear Backpack: bear-faced backpack, round ears above the shoulders, little arms at both sides
+5. Cookie Jar Pack: clear glass cookie jar worn on the back, red lid
+6. Camper Pack: hiking pack, rolled blanket across the top, small pot hanging at the side
+7. Bread Basket: wicker basket with baguettes fanned out above
+8. Cinnamon Snail Shell: cinnamon-roll snail shell with icing
+9. Candy Guitar: candy guitar slung diagonally, neck above the left shoulder
+10. Parasol Pack: open candy parasol behind the back like a round fan
+11. Soda Rocket: twin soda-bottle rockets with orange fins on both sides
+12. Recipe Stack: stack of recipe books tied with string, bookmarks flying out both sides
+
+=== cos136_back2.png · 1536x1152 · cells 384x384 ===
+GROUP PROMPT: Same rules as sheet A. Capes flare past the body on both sides; wings are mirror-symmetric with an empty middle. No person, no mannequin.
+1. Picnic Cape: red-white picnic-check cape flaring wide on both sides
+2. Starry Cape: navy cape with golden stars, scalloped hem
+3. Leaf Cloak: cloak of layered green leaves
+4. Giant Ribbon: giant pink bow on the back with two long tails
+5. Fluffy Fox Tail: big fluffy fox tail curling up on the right
+6. Gummy Dragon: small gummy dragon wings with a thick tail
+7. Dewdrop Fairy Wings: four clear dragonfly wings with dew drops
+8. Choco Bat Wings: rounded chocolate bat wings
+9. Autumn Leaf Wings: orange-red maple-leaf wings
+10. Balloon Bunch: five balloons tied to the back, floating above both shoulders
+11. Festival Flags: colourful festival pennants fanned out
+12. Sunflower Back: giant sunflower behind the body, petals showing all around
+
+=== cos136_hats.png · 1536x1152 · cells 384x384 ===
+GROUP PROMPT: Hats only, three-quarter view turned to the viewer's right. Head opening at the bottom centre near (192,291), about 300 px wide, inside not visible. No head, no hair. Light to mid colours (tinted in game).
+1. Ringmaster Hat: red top hat with a gold band
+2. Party Cone: striped party cone with a pom-pom
+3. Bear Ears: round brown bear-ear headband
+4. Little Pirate Hat: purple pirate hat with crossed spoon and fork
+5. Mushroom Cap: red mushroom cap with white dots
+6. Cherry Topper: giant cherry on a swirl of cream
+7. Sprout Band: headband with a two-leaf sprout
+8. Winter Cap: red cap with white fur, drooping pom-pom tip
+9. Teacup Hat: tilted floral teacup worn as a hat
+10. Flower Crown: pink and white flower crown
+11. Pot Helmet: metal cooking pot helmet with two handles
+12. Pancake Stack: three pancakes with honey and a butter cube
+
+=== cos136_face_neck.png · 1536x1152 · cells 384x384 ===
+GROUP PROMPT: Items 1-6 are front-only glasses without temple arms, three-quarter view to the viewer's right, nose bridge near (220,192), about 330 px wide, far (right) lens slightly narrower. Items 7-12 are neckwear, collar centre near (192,150), neck opening about 195 px wide. No head, no face, no neck.
+1. Daisy Glasses: white daisy frames, clear yellow lenses
+2. Sky Aviators: gold aviator frames, pink-orange gradient lenses
+3. Donut Glasses: two pink glazed donuts as frames
+4. Masquerade Mask: purple-gold half mask with a feather
+5. Tinker Goggles: brass tinker goggles with green lenses
+6. Swirl Specs: thick round glasses with spiral lenses
+7. Little Necktie: short red striped necktie
+8. Candy Pearls: necklace of round candy pearls
+9. Picnic Bib: white bib with an embroidered strawberry
+10. Chef Medal: gold spoon medal on a blue ribbon
+11. Snowy Collar: fluffy white fur collar with a blue brooch
+12. Leaf Necklace: green leaf necklace with berries
+
+=== cos136_pets.png · 1024x768 · cells 256x256 ===
+GROUP PROMPT: Tiny companion pets, one calm pose each, facing right, big head, round body, readable at 38 px.
+1. Mochi Hamster: chubby-cheeked hamster hugging a seed
+2. Marshmallow Cat: white marshmallow cat with a curled tail
+3. Matcha Frog: round matcha frog with a milk-foam cap
+4. Honey Bee: fat bee with clear wings carrying a honey pail
+5. Gummy Dragon Pup: red gummy baby dragon with tiny wings
+6. Sugar Ghost: smiling icing-sugar ghost
+7. Takoyaki Octopus: takoyaki octopus with a pick on its head
+8. Choco Hedgehog: chocolate-chip hedgehog with rounded spines
+9. Toast Corgi: corgi with a toast-shaped rump
+10. Oat Owl: oat owl with big eyes
+11. Berry Axolotl: pink axolotl with berry gills
+12. Tin Timer: kitchen-timer robot with spring legs
+
+=== cos136_trails.png · 512x384 · cells 128x128 ===
+GROUP PROMPT: Single small trail particles, one big simple shape per cell, readable at 17 px.
+1. Paw Trail: pink cat paw print
+2. Cookie Crumb Trail: bitten cookie
+3. Butterfly Trail: single blue butterfly
+4. Feather Trail: curved white feather
+5. Little Flame Trail: round orange flame
+6. Moon Trail: yellow crescent moon
+7. Maple Trail: orange maple leaf
+8. Candy Gem Trail: purple candy gem
+9. Cloud Puff Trail: white-blue cloud puff
+10. Clover Trail: four-leaf clover
+11. Tiny Ghost Trail: tiny smiling ghost
+12. Popcorn Trail: single popcorn

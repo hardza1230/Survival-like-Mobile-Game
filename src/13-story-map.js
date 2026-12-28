@@ -23,7 +23,7 @@ const STORY_MAPS={
     links:[[[-640,1620]],[[860,1560]],[[1660,60]],[[1140,-1300]],[[-800,-1620],[-1420,-1200],[-1560,-300],[-1200,60]]],sides:[],channel:'ember',
     names:['','The tasting table','The banquet hall','The oven balcony','The candle hall','The oven mouth']}
 };
-const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,texK:.75,margin:26};
+const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,gateMs:480,texK:.75,margin:26};
 function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
 /* parts = พื้นเดินได้ ติดเลขช่วง ph · N/E = จุดและเส้นทางเดิน · gates[k] = ปากทางที่ปิดไว้จนถึงช่วง k · seal = ประตูที่ปิดตอนบอสมา */
 function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){

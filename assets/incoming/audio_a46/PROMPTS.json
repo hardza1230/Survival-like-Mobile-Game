@@ -1,0 +1,287 @@
+[
+ {
+  "key": "sfx_a46_box_smash1",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A fist smacks a closed wooden treasure chest: one solid wooden knock with a small metal latch rattle. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "3"
+  },
+  "file": "originals/sfx_a46_box_smash1__t1.mp3",
+  "bytes": 10492,
+  "sha256": "6949b573ecdde8998f4d3c4d131b4e6f1da45b8dd41c0c66d699cdab21bd44a2"
+ },
+ {
+  "key": "sfx_a46_box_smash2",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A second harder smack on a treasure chest: one heavy wooden thud, wood starts to crack, coins jingle inside. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.7,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "4"
+  },
+  "file": "originals/sfx_a46_box_smash2__t1.mp3",
+  "bytes": 12163,
+  "sha256": "87205e2e089b2caf667fbcc1de2d0085cdc6ea7759aeb4d70c9a1b7715c21c91"
+ },
+ {
+  "key": "sfx_a46_box_smash3",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "The last huge smack on a treasure chest: one massive deep thud, planks splinter, the lock snaps, pressure starts to hiss out. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a46_box_smash3__t1.mp3",
+  "bytes": 15089,
+  "sha256": "47a3cce56fbc8bca52599d58546bc8bf57a1eb4a021f179c044f347ee35cc4b6"
+ },
+ {
+  "key": "sfx_a46_box_up1",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A treasure chest starts to glow: a quick warm rising shimmer with one bright golden ping on top. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 0.9,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a46_box_up1__t1.mp3",
+  "bytes": 15089,
+  "sha256": "f51ea96514e23a98eb9e66ad34d1d57c3d5a6a4caf3275f3077221911ef8d44b"
+ },
+ {
+  "key": "sfx_a46_box_up2",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A treasure chest surges with magic: a faster rising energy sweep with two bright pings and a low rumble under it. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.1,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "6"
+  },
+  "file": "originals/sfx_a46_box_up2__t1.mp3",
+  "bytes": 18433,
+  "sha256": "b427e92f806cc7c297c430c7a2bda8fb63bc0914db76077767805346d073e392"
+ },
+ {
+  "key": "sfx_a46_box_up3",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A legendary treasure awakens: a powerful rising roar of golden energy with a deep sub rumble, ending in one brilliant bell strike. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.5,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "8"
+  },
+  "file": "originals/sfx_a46_box_up3__t1.mp3",
+  "bytes": 24702,
+  "sha256": "bc9cfc7d7818e49e585cbd439e3a8101a53062dd2a8be84538ac83b0ffdab810"
+ },
+ {
+  "key": "sfx_a46_box_open_common",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A small wooden chest pops open: one neat lid pop with a light puff of air and a few soft coins. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "5"
+  },
+  "file": "originals/sfx_a46_box_open_common__t1.mp3",
+  "bytes": 17179,
+  "sha256": "545ae960f8470357b171c53cd51019c93489a5a5a63eac8e81a1d1e9dd63e339"
+ },
+ {
+  "key": "sfx_a46_box_open_rare",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A silver treasure chest bursts open: a punchy lid blast, then a bright spray of coins and gems. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.6,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a46_box_open_rare__t1.mp3",
+  "bytes": 26792,
+  "sha256": "d8bd4b1841af5fff457a33ecee32b05ae911b41417eb0a6783160571a065b922"
+ },
+ {
+  "key": "sfx_a46_box_open_epic",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A magical treasure chest explodes open: a deep heavy blast with a wide magical bloom, then a long shower of gems. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 2.4,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "13"
+  },
+  "file": "originals/sfx_a46_box_open_epic__t1.mp3",
+  "bytes": 39331,
+  "sha256": "b5fdbd0128d093e14afeca14efd6416ca037c1d38477f73255320db883a4b020"
+ },
+ {
+  "key": "sfx_a46_box_open_legend",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A legendary golden chest opens: a tiny breath of silence, then a gigantic deep blast, a radiant golden bloom and a long rich rain of coins and sparkling gems settling. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 3.8,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "21"
+  },
+  "file": "originals/sfx_a46_box_open_legend__t1.mp3",
+  "bytes": 61065,
+  "sha256": "2113696a72489d39f82e8550df2b7a01561065ad658d3da37605cfdc90ad5750"
+ },
+ {
+  "key": "sfx_a46_door_dirt",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A packed earth wall inside an ant tunnel collapses: a deep crumble, big clods of dirt and pebbles tumble down, then a dusty trickle. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.9,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a46_door_dirt__t1.mp3",
+  "bytes": 30972,
+  "sha256": "00fe688f97438012195fabaf40918315c21f7e9aec3ace172021469374ea1513"
+ },
+ {
+  "key": "sfx_a46_door_pipe",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A rusty round sewer grate unlocks and swings open: a metal clank and creak, then trapped water gushes through a big pipe. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.9,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a46_door_pipe__t1.mp3",
+  "bytes": 30972,
+  "sha256": "86295e6eea764f372f83f142f4e3217820fa1b5d88aae49bd92d617200456625"
+ },
+ {
+  "key": "sfx_a46_door_belt",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A factory roller shutter slams up: a heavy clunk, fast rattling metal slats, then a conveyor belt motor kicks in. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.8,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "10"
+  },
+  "file": "originals/sfx_a46_door_belt__t1.mp3",
+  "bytes": 29300,
+  "sha256": "f524c654b24736e75f9d30667facf31fa96e54c57e54cbbdc710e651fe11d657"
+ },
+ {
+  "key": "sfx_a46_door_ice",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A thick wall of ice shatters: one sharp deep crack, then big ice slabs and glassy shards crash onto a frozen floor. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 1.7,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "9"
+  },
+  "file": "originals/sfx_a46_door_ice__t1.mp3",
+  "bytes": 28046,
+  "sha256": "5dc4b332d3c52b691b1a59db2408e6f4a5120d03b3a72569e341b7fb06e8747e"
+ },
+ {
+  "key": "sfx_a46_door_oven",
+  "take": 1,
+  "provider": "ElevenLabs Sound Effects",
+  "endpoint": "/v1/sound-generation",
+  "parameters": {
+   "text": "A huge iron oven door is thrown open: a heavy iron clang and hinge groan, then a hot roaring whoosh of flames. Original cute candy fantasy action game sound effect, very punchy and satisfying, clean immediate onset, close dry recording, no speech, no music, no gun, no laser.",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "prompt_influence": 0.5,
+   "model_id": "eleven_text_to_sound_v3"
+  },
+  "response": {
+   "character-cost": "11"
+  },
+  "file": "originals/sfx_a46_door_oven__t1.mp3",
+  "bytes": 33061,
+  "sha256": "9a9512d74fb63955c48546fb7ca2a8e1fcd5e99359c32764d914fed4ef68e7d1"
+ }
+]

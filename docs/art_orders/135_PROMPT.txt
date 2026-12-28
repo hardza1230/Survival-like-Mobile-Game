@@ -1,0 +1,97 @@
+135 - EQUIPMENT · READY-TO-USE PROMPTS (5 sheets, 80 items)
+Full order: 135_EQUIPMENT_SHEETS.md · deliver to assets/incoming/equipment135/
+Style references: assets/gear/gloves/gl_iron.webp, assets/gear/boots/bo_wind.webp, assets/gear/rings/ri_gold.webp
+Generate one sheet per prompt. If the grid is not exact, generate the items separately and assemble them into the exact grid.
+
+BASE PROMPT (put before every sheet):
+A single 1024x1024 sprite sheet of 16 separate game item icons in an exact 4 columns x 4 rows grid, each cell 256x256, no gaps, no grid lines, no frames, no labels. One item per cell, centred, about 210 px, at least 16 px of empty margin inside its own cell, nothing crosses into another cell. Cute candy-fantasy mobile game equipment, thick dark outline, glossy painted shading, light from the upper left, rich colour, clear silhouette readable at 42 px. Every item has a different silhouette, never a recolour. Common = one plain material; Rare = one metal or gem accent; Epic = two materials with inner glow; Legend = gold with an aura that stays inside the cell. Transparent background, no floor shadow, no text, no numbers, no characters, no hands, no feet. Order: left to right, top to bottom.
+
+=== eq135_gloves.png · pairs of gloves, angled ===
+1. Biscuit Grips (Common): chunky gloves shaped from biscuits, kitchen string at the wrists
+2. Jam Jar Gauntlets (Rare): gauntlets made of jam-jar lids, strawberry jam oozing between the knuckles
+3. Honeycomb Fists (Epic): golden honeycomb fists, glowing honey in the hexagons
+4. Rubber Scrubbers (Common): sea-green rubber dish gloves with soap bubbles
+5. Valve Grips (Rare): leather work gloves with a brass valve wheel on the back of each hand
+6. Pressure Knuckles (Epic): steel pipe knuckles with a pressure gauge, blue steam from the wrists
+7. Char Mitts (Common): thick quilted pot mitts with charred edges
+8. Chili Claws (Rare): red gloves whose fingertips are chilli peppers
+9. Magma Kneaders (Epic): cracked black stone gloves with molten caramel glowing inside
+10. Snowball Mittens (Common): fluffy white-blue mittens with snowball charms
+11. Icicle Fingers (Rare): silver gauntlets with icicle claws
+12. Glacier Hands (Epic): huge ice-crystal hands with a glowing blue core
+13. Hollow Wraps (Common): purple-black cloth hand wraps, frayed ends turning to smoke
+14. Thorn Clutches (Rare): gloves woven from thorny purple roots
+15. Maw Gauntlets (Epic): black-gold gauntlets with a candy-toothed mouth in the palm
+16. Sugar Titan Hands (Legend): giant pink-gold sugar-glass fists with tiny stars circling the wrists
+
+=== eq135_armor.png · body armor, full front view ===
+1. Flour Sack Vest (Common): patched flour-sack vest tied with string
+2. Waffle Plate (Rare): breastplate with waffle pattern and melting butter edge
+3. Caramel Cuirass (Epic): glossy caramel cuirass with golden sugar studs
+4. Raincoat (Common): yellow hooded raincoat with water drops
+5. Grate Mail (Rare): metal drain-grate mail over green cloth
+6. Boiler Suit (Epic): round brass boiler armor with a blue water window
+7. Soot Jacket (Common): sooty leather jacket with copper buttons
+8. Griddle Guard (Rare): hot griddle-plate armor with glowing orange rims
+9. Ember Mantle (Epic): ember-red mantle whose hem is flame
+10. Puffy Parka (Common): puffy light-blue parka with a fur collar
+11. Sleet Mail (Rare): silver ice-scale mail
+12. Aurora Plate (Epic): clear crystal plate reflecting green and violet aurora light
+13. Tattered Feast Coat (Common): torn purple banquet coat with a napkin at the neck
+14. Root Carapace (Rare): hard black root shell with purple thorns
+15. Crownless Regalia (Epic): black-gold royal armor with an empty, purple-glowing crown shape on the chest
+16. Heart Seed Aegis (Legend): green-gold seed armor, glowing heart-shaped seed in the chest, young leaves on the shoulders
+
+=== eq135_boots.png · pairs of footwear, angled ===
+1. Cookie Clogs (Common): wooden clogs covered in chocolate-chip cookie
+2. Licorice Laces (Rare): sneakers with red and black licorice laces
+3. Butter Skates (Epic): ice skates with golden blades on butter blocks
+4. Puddle Galoshes (Common): green rubber rain boots with water splashes
+5. Pipe Stompers (Rare): boots made of steel pipe with flanged toes
+6. Bubble Jets (Epic): boots with blue soda-bubble jets at the heels
+7. Ash Sandals (Common): leather sandals with glowing charcoal edges
+8. Pepper Kicks (Rare): red sneakers with twin chilli heels
+9. Furnace Greaves (Epic): iron furnace greaves with fire in the side vents
+10. Woolly Boots (Common): white woolly boots with a snowflake pattern
+11. Frostbite Cleats (Rare): boots with ice spikes under the soles
+12. Blizzard Striders (Epic): blue crystal boots with snow wind swirling at the ankles
+13. Sleepwalker Slippers (Common): purple cloth slippers with sleeping eyes on the toes
+14. Bramble Walkers (Rare): woven thorn boots with roots at the toes
+15. Nightfall Heels (Epic): black-gold heels with dark purple void soles
+16. Rainbow Road Runners (Legend): white-gold running shoes with rainbow jelly heels
+
+=== eq135_amulet.png · pendants hanging down ===
+1. Pretzel Charm (Common): salted pretzel pendant on a red cord
+2. Cherry Twins (Rare): two glass-glazed cherries with golden stems
+3. Royal Icing Locket (Epic): white royal-icing lace locket, half open on a golden heart
+4. Bottle Cap Tag (Common): green bottle-cap pendant on a steel chain
+5. Pearl Drop (Rare): blue pearl water drop in a brass cage
+6. Tide Compass (Epic): compass with swirling blue water, golden rim
+7. Match Bundle (Common): bundle of matches tied with red thread
+8. Pepper Pendant (Rare): ruby chilli pendant with a spark at the tip
+9. Sunforge Core (Epic): forge-sun pendant with a glowing orange core
+10. Snowflake Tag (Common): silver snowflake pendant
+11. Frozen Berry (Rare): berry frozen in an ice cube
+12. Polar Lantern (Epic): tiny polar-light lantern in a silver frame
+13. Loose Tooth (Common): purple candy tooth on a black cord
+14. Sleeping Eye (Rare): closed sleeping eye in old gold with long lashes
+15. Eclipse Bite (Epic): bitten black moon with glowing purple-gold edge
+16. First Sprout (Legend): two-leaf sprout inside a green-gold glass drop, roots of light
+
+=== eq135_ring.png · finger rings, tilted so the head of the ring is visible ===
+1. Doughnut Ring (Common): pink-glazed doughnut ring with sprinkles
+2. Butterscotch Band (Rare): yellow caramel band topped with a wrapped candy
+3. Honey Seal (Epic): golden honeycomb signet
+4. Washer Ring (Common): polished steel washer ring
+5. Bubble Ring (Rare): rainbow soap-bubble gem on a brass band
+6. Whirlpool Band (Epic): silver band holding a blue whirlpool
+7. Copper Coil (Common): red-hot stove coil ring
+8. Paprika Signet (Rare): signet ring with a red paprika crest
+9. Cinder Crown (Epic): small crown-shaped ring with a flame as its gem
+10. Ice Pop Ring (Common): ring topped with a tiny ice pop
+11. Frosted Twin (Rare): two crossed silver bands joined by ice
+12. Star of Winter (Epic): six-point blue-white crystal star ring
+13. Crumb Ring (Common): ring of dark cookie crumbs
+14. Briar Band (Rare): braided thorn band with one purple flower
+15. Empty Setting (Epic): black-gold ring whose setting is a swirling dark hole
+16. Wishing Star Ring (Legend): white-gold shooting-star ring, tail wrapping the band

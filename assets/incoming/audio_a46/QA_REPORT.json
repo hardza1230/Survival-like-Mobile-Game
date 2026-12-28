@@ -1,0 +1,67 @@
+{
+ "provider": "ElevenLabs",
+ "method": "Retained API output; trim, constant gain and short fades only. Loudness/true peak measured on the encoded MP3.",
+ "phoneReview": "pending owner listening",
+ "files": [
+  {
+   "key": "sfx_a46_box_smash1",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_smash2",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_smash3",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_up1",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_up2",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_up3",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_open_common",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_open_rare",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_open_epic",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_box_open_legend",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_door_dirt",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_door_pipe",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_door_belt",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_door_ice",
+   "passed": true
+  },
+  {
+   "key": "sfx_a46_door_oven",
+   "passed": true
+  }
+ ]
+}

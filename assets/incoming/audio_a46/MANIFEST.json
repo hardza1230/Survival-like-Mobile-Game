@@ -1,0 +1,167 @@
+[
+ {
+  "key": "sfx_a46_box_smash1",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_smash1.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 596,
+  "bytes": 5268,
+  "sha256": "79fa02928562cbef23774350a6bc67b718d7dda7c9f5003b43d2f1e109d09f4d",
+  "lufs": -21.5,
+  "peakDbtp": -1.0
+ },
+ {
+  "key": "sfx_a46_box_smash2",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_smash2.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 680,
+  "bytes": 6104,
+  "sha256": "d7c84ea2e7688cc702722251912d6a4e5c8c5791dcce86bf01e8a180eb6b705f",
+  "lufs": -23.0,
+  "peakDbtp": -1.1
+ },
+ {
+  "key": "sfx_a46_box_smash3",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_smash3.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 880,
+  "bytes": 7567,
+  "sha256": "46e98b73fb238581f88b56ca656c8a83212ab6cbc18d34bedfe205c65e54ba86",
+  "lufs": -22.4,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_box_up1",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_up1.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 875,
+  "bytes": 7567,
+  "sha256": "4789c3b1fddfef5d4137aa6e7f115fbf9b6cfdba19b27f1b9e8ba245b90e6890",
+  "lufs": -22.9,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_box_up2",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_up2.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1080,
+  "bytes": 9239,
+  "sha256": "d51e11e49c4eb465a17904d57ae4914903eb3e91b82d767f4b6bf7a39ff90572",
+  "lufs": -18.7,
+  "peakDbtp": -1.1
+ },
+ {
+  "key": "sfx_a46_box_up3",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_up3.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1480,
+  "bytes": 12373,
+  "sha256": "7148af783241f8f18948b982a516548ad23fc32335068780f65b3ee78a7f755e",
+  "lufs": -16.0,
+  "peakDbtp": -2.4
+ },
+ {
+  "key": "sfx_a46_box_open_common",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_open_common.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 993,
+  "bytes": 8612,
+  "sha256": "238dc4a49e27b68cf5a9181b8117c6351a29af9d37bac89dd493cc016af77fae",
+  "lufs": -24.9,
+  "peakDbtp": -1.5
+ },
+ {
+  "key": "sfx_a46_box_open_rare",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_open_rare.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1592,
+  "bytes": 13209,
+  "sha256": "9e05bf048da5d44507811019e7f06006c9b88f1a02dfb6bb3a3ee62a5b8b76f5",
+  "lufs": -24.2,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_box_open_epic",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_open_epic.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 2400,
+  "bytes": 19688,
+  "sha256": "9ffcfdce79ea4af3adfd13f82352c3d0007b430ce97c2eecf16c53cd1c773e76",
+  "lufs": -18.6,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_box_open_legend",
+  "file": "assets/audio/sfx/a46/sfx_a46_box_open_legend.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 3707,
+  "bytes": 30137,
+  "sha256": "08f9b74a702c542f3d3b17052b338edac4cf63322c9bce90411490b3a4fbb8f7",
+  "lufs": -20.1,
+  "peakDbtp": -1.4
+ },
+ {
+  "key": "sfx_a46_door_dirt",
+  "file": "assets/audio/sfx/a46/sfx_a46_door_dirt.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1879,
+  "bytes": 15508,
+  "sha256": "b0dd2ccfce1bde2d909318b6c5c983b2b573234b03aef5ec6a9c72782fded120",
+  "lufs": -24.9,
+  "peakDbtp": -1.0
+ },
+ {
+  "key": "sfx_a46_door_pipe",
+  "file": "assets/audio/sfx/a46/sfx_a46_door_pipe.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1854,
+  "bytes": 15299,
+  "sha256": "92e09040f89a0c545c3e43d86eb7ee34b1c09f3bd9a47edb03e97e8e4fef89d1",
+  "lufs": -21.5,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_door_belt",
+  "file": "assets/audio/sfx/a46/sfx_a46_door_belt.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1753,
+  "bytes": 14672,
+  "sha256": "7bc318a54682144ce98e9baeb634425266e48405660596ab65813e9999d2c74d",
+  "lufs": -19.1,
+  "peakDbtp": -1.5
+ },
+ {
+  "key": "sfx_a46_door_ice",
+  "file": "assets/audio/sfx/a46/sfx_a46_door_ice.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1680,
+  "bytes": 14045,
+  "sha256": "e6f6a40aa03d2c8edf83b34ca36e0109344769f02a7f296516ba9333d7fe0b17",
+  "lufs": -23.5,
+  "peakDbtp": -1.2
+ },
+ {
+  "key": "sfx_a46_door_oven",
+  "file": "assets/audio/sfx/a46/sfx_a46_door_oven.mp3",
+  "role": "sfx",
+  "selectedTake": 1,
+  "durationMs": 1880,
+  "bytes": 15508,
+  "sha256": "d07386abf44ad2551da77f6e7976ad6ad8870e4132075b75d4d661a52f3f6f22",
+  "lufs": -21.2,
+  "peakDbtp": -1.2
+ }
+]
