@@ -1,0 +1,56 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 132: walls, edges, gates and props for the five Chapter 1 stage maps. 23 files. Start with C1-1 only (4 files) and wait for approval, then do the rest.
+
+CONTEXT
+Top-down action game. Rooms are open floor areas surrounded by thick walls. The code shapes the rooms, so do not draw rooms, corners, curves or floors. Walls must be clearly darker than the walkable floor.
+
+STYLE
+Dark fairy tale, painted 2D mobile game art, dark warm outline on objects, 2-3 step shading. Everything is food, kitchen, garden or toy material touched by the Hunger. Follow docs/art_orders/00_STYLE_GUIDE.md.
+
+NEVER
+No text, letters, numbers, logo, characters, skull, blood, ground shadow, checkerboard or white halo.
+
+FILE TYPES (PNG 32-bit RGBA, exact size)
+- _wall: 512x512, seen straight from above, seamless on all 4 sides, dark and low contrast. Opaque.
+- _edge: 512x192, two rows, each seamless left to right. Top row 512x64 = wall lip seen from above. Bottom row 512x128 = front face of the wall, lighter at the top, dark at the bottom. No unique object that would show as a repeat; the code cuts it into narrow slices and bends it along curves. Opaque.
+- _gate: 1024x512, 8 frames of 512x128, 2 columns x 4 rows, plays once. A barrier lying across the whole frame, seen straight from above, no one-sided shadow because the code rotates it. Frame 0 fully closed, frames 1-7 opening, frame 7 leaves the middle 400 px empty and transparent. Transparent background.
+- _set: 768x512, 6 frames of 256x256, 3 columns x 2 rows, six separate still props. 3/4 top-down view, base at bottom center, at least 8 px margin. Transparent background.
+
+STAGES
+
+C1-1 The Sour Ant Nest (wall base #1f150d, lip #a08a45)
+- sm_dirt_wall: packed dark soil with pebbles, fine roots and ant digging marks
+- sm_dirt_edge: moist soil lip with grit; front face shows soil layers and poking roots
+- sm_dirt_gate: a plug of soil lumps that cracks and crumbles into heaps at both ends
+- sm_dirt_set, frames 0-5: faintly glowing ant egg pile; cluster of sour mushrooms; bundled leaf supplies; air vent hole with soil collar; sour juice pot half buried; queen’s soil throne
+
+C1-2 The Rotting Drain (wall base #0f1a22, lip #8fc7dc)
+- sm_pipe_wall: old blue-grey bricks with algae in the joints
+- sm_pipe_edge: riveted metal lip; front face is wet brick with drip stains
+- sm_pipe_gate: a rusty iron grate that splits and slides into both ends
+- sm_pipe_set, frames 0-5: big valve wheel; dripping outlet pipe; stack of rotten candy drums; green tunnel lamp; pressure gauge; giant manhole cover
+
+C1-3 Chili Engine Room (wall base #160c08, lip #e08a4e)
+- sm_belt_wall: red-brown riveted steel plates with soot
+- sm_belt_edge: hot copper lip; front face is steel with glowing orange vents
+- sm_belt_gate: a steel shutter with warning stripes (no letters) that folds away to both ends
+- sm_belt_set, frames 0-5: boiling chili boiler; crates of dried chili; chili grinder; furnace with fire slot; lever panel; smoke stack
+
+C1-4 Sugar Frost Prison (wall base #0a1622, lip #dff6ff)
+- sm_ice_wall: ice block masonry with bubbles and cracks
+- sm_ice_edge: sugar frost lip; front face is clear ice with short icicles
+- sm_ice_gate: a wall of ice blocks that cracks, then shatters outward
+- sm_ice_set, frames 0-5: broken cell bars; frozen shackles; ice pop stuck in snow; blue ice lantern; pile of sugar cubes; ice warden statue
+
+C1-5 The Crown Oven of Hunger (wall base #12061a, lip #ff9a3c)
+- sm_oven_wall: purple-black oven bricks, a few mortar lines glowing orange
+- sm_oven_edge: scorched gold lip; front face is brick with ember cracks
+- sm_oven_gate: double iron oven doors that swing open to both ends, orange light leaking
+- sm_oven_set, frames 0-5: burnt banquet table; three-arm candelabra; pile of broken gold plates; tray of burnt pastries; torn crown banner; small lit fireplace
+
+EXTRA FILES
+- sm_belt_strip: 256x128 still, seamless left to right, opaque. Rubber conveyor surface with ribs and raised arrows pointing right, seen straight from above.
+- sm_pipe_water: 512x512, 8 frames of 256x128, 2 columns x 4 rows, seamless loop, seamless left to right. Green sewage flowing to the right with small bubbles.
+- sm_oven_ember: 512x256, 8 frames of 256x64, 2 columns x 4 rows, seamless loop, seamless left to right, solid black background. A line of glowing red-orange coals, soft flicker.
+
+DELIVERY
+assets/incoming/story_maps132/ with one PNG per key, MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background), PROMPTS.json and QA_REPORT.json (sizes, alpha, seam check).

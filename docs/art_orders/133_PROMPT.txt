@@ -1,0 +1,83 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 133: walls, edges, gates and large props for the Chapter 2 and Chapter 3 stage maps. 40 files in two batches: A = Chapter 2 (20), B = Chapter 3 (20). Match the approved C1-1 set of order 132 in line weight, scale and darkness.
+
+CONTEXT
+Top-down action game. Rooms are open floor areas surrounded by thick walls. The code shapes the rooms, so do not draw rooms, corners, curves or floors. Walls must be clearly darker than the walkable floor. Use the small floor props in assets/art/decor_c21 to decor_c35 as the color reference of each stage, but do not repeat those objects. Chapter 3 is darker and more menacing than Chapter 2.
+
+STYLE
+Dark fairy tale, painted 2D mobile game art, dark warm outline on objects, 2-3 step shading. Everything is food, kitchen, garden or toy material touched by the Hunger. Follow docs/art_orders/00_STYLE_GUIDE.md.
+
+NEVER
+No text, letters, numbers, logo, characters, skull, blood, ground shadow, checkerboard or white halo.
+
+FILE TYPES (PNG 32-bit RGBA, exact size)
+- _wall: 512x512, seen straight from above, seamless on all 4 sides, dark and low contrast. Opaque.
+- _edge: 512x192, two rows, each seamless left to right. Top row 512x64 = wall lip seen from above. Bottom row 512x128 = front face of the wall, lighter at the top, dark at the bottom. No unique object that would show as a repeat; the code cuts it into narrow slices and bends it along curves. Opaque.
+- _gate: 1024x512, 8 frames of 512x128, 2 columns x 4 rows, plays once. A barrier lying across the whole frame, seen straight from above, no one-sided shadow because the code rotates it. Frame 0 fully closed, frames 1-7 opening, frame 7 leaves the middle 400 px empty and transparent. Transparent background.
+- _set: 768x512, 6 frames of 256x256, 3 columns x 2 rows, six separate still props. 3/4 top-down view, base at bottom center, at least 8 px margin. Transparent background.
+
+BATCH A
+
+C2-1 The Fermented Canopy
+- sm_c21_wall: dense layered bushes, dull green leaves
+- sm_c21_edge: mossy lip with twisted roots; front face of woven thick roots
+- sm_c21_gate: a curtain of vines that unwinds to both ends
+- sm_c21_set, frames 0-5: big wooden fermenting vat; stump filled with syrup; fermented fruit on a branch; spore lantern; stair-step mushrooms; root arch
+
+C2-2 Mycelium Marsh
+- sm_c22_wall: deep green-black water with floating mycelium threads
+- sm_c22_edge: muddy bank lip with grass; front face of wet mud
+- sm_c22_gate: a thick mycelium web that tears to both ends
+- sm_c22_set, frames 0-5: tall glowing mushroom; sunken wooden boat; stump wrapped in mycelium; reed clump; spore nest; half-sunken ancient stone post
+
+C2-3 Nectar Hive
+- sm_c23_wall: dark hexagon honeycomb, some cells filled with honey
+- sm_c23_edge: thick wax lip; front face of wax with honey drips
+- sm_c23_gate: a wax seal that melts apart to both ends
+- sm_c23_set, frames 0-5: giant honey jar; wax cocoon; honeycomb pillar; dried flower set in wax; honey lantern; empty queen throne
+
+C2-4 Four-Season Conservatory
+- sm_c24_wall: iron frame with frosted glass, leaves behind it
+- sm_c24_edge: old white iron beam lip; front face of cracked glass panes
+- sm_c24_gate: double greenhouse doors sliding to both ends
+- sm_c24_set, frames 0-5: potted cherry tree; sundial; autumn leaves with wheelbarrow; frozen fountain; iron rose arch; four-season clock without numbers
+
+C2-5 Root Throne
+- sm_c25_wall: giant purple-black roots packed together
+- sm_c25_edge: curved thorny root lip; front face of roots with violet glowing veins
+- sm_c25_gate: crossed roots that pull back to both ends
+- sm_c25_set, frames 0-5: rune stone pillar wrapped in roots; giant closed black flower; large violet crystal cluster; glowing root egg; faceless gardener statue; throne steps
+
+BATCH B
+
+C3-1 Ashen Seedfields
+- sm_c31_wall: burnt cracked soil with ash and smouldering seeds
+- sm_c31_edge: low charred fence lip; front face of layered burnt earth
+- sm_c31_gate: a charred fence with briars that snaps and falls to both ends
+- sm_c31_set, frames 0-5: burnt scarecrow without a face; broken plough; ruined seed barn piece; smouldering hay pile; broken windmill; dry water barrel
+
+C3-2 Hollow Orchard
+- sm_c32_wall: packed old bark with dark hollows
+- sm_c32_edge: peeling bark lip; front face of hollow trunks with rings
+- sm_c32_gate: woven dead branches that snap apart to both ends
+- sm_c32_set, frames 0-5: hollow apple tree; broken orchard ladder; giant tipped basket; huge rotten apple with a hole; empty nest; old cider press
+
+C3-3 Glass Greenhouse Ruins
+- sm_c33_wall: piled teal glass shards with faint reflections
+- sm_c33_edge: bent metal lip; front face of broken sharp glass
+- sm_c33_gate: a glass panel that shatters to both ends
+- sm_c33_set, frames 0-5: collapsed dome frame; standing mirror broken in half; giant mossy gear; crystal planter; broken sprinkler pipe; abandoned seedling cabinet
+
+C3-4 The Seed Vault
+- sm_c34_wall: grey-gold vault slabs carved with seed patterns
+- sm_c34_edge: old gold lip; front face of carved stone with lock bands
+- sm_c34_gate: double vault doors that unlock and slide to both ends
+- sm_c34_set, frames 0-5: shelf of seed jars; open safe chest; giant key pedestal; rune seal pillar; golden scales; guardian statue holding a seed
+
+C3-5 Throne of the First Seed
+- sm_c35_wall: violet cliff rock with embedded golden roots
+- sm_c35_edge: golden root lip; front face of tall cliff with gold light leaking
+- sm_c35_gate: a wall of golden roots that withdraws to both ends with gold light
+- sm_c35_set, frames 0-5: torn throne banner pole; giant unlit candle; giant crown fragment; light seed on a pedestal; broken halo ring; golden root steps
+
+DELIVERY
+assets/incoming/story_maps133/ with one PNG per key, MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background), PROMPTS.json and QA_REPORT.json (sizes, alpha, seam check).

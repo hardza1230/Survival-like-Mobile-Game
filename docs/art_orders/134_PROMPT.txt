@@ -1,0 +1,23 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 134: unique boss materials. 8 files.
+
+CONTEXT
+Each Nightmare boss drops one unique material used to upgrade one equipment slot. The player must recognise each material at 28 px by its silhouette alone. Look at the boss sprites already in the game and match their colors.
+
+STYLE
+Dark fairy tale, painted 2D game item icon, dark warm outline, 2-3 step shading, one strong highlight, soft inner glow. Precious and slightly menacing. Follow docs/art_orders/00_STYLE_GUIDE.md.
+
+NEVER
+No text, numbers, whole boss, face, eye, blood, real organs, square frame, ground shadow or white halo.
+
+FILES (PNG 32-bit RGBA)
+- bm_hornet: 256x256 still, transparent, 12 px margin. From Hornet Queen: a long curved golden stinger, amber honey glowing at the tip.
+- bm_bud: 256x256 still, transparent, 12 px margin. From Rootmother’s Bud: thick hard petals layered like armor plates, dull green with a glowing pink rim.
+- bm_behemoth: 256x256 still, transparent, 12 px margin. From Mycelium Behemoth: a fist-shaped knot of tight mycelium with teal glowing spores.
+- bm_orchid: 256x256 still, transparent, 12 px margin. From Chronobloom Orchid: an orchid stamen curled into a spiral with four-color time dust.
+- bm_rootmother: 256x256 still, transparent, 12 px margin. From True Rootmother: a heart-shaped purple-black root core with golden veins inside.
+- bm_slot_badges: 384x256, 6 frames of 128x128, 3 columns x 2 rows, transparent. Six small badges with the same old gold rim and a simple shape inside: weapon, armor, gloves, boots, amulet, ring.
+- bm_drop_glow: 1024x768, 12 frames of 256x256, 4 columns x 3 rows, solid black background, seamless loop. Slowly turning silver-white glow, seen from above.
+- bm_forge: 1024x768, 12 frames of 256x256, 4 columns x 3 rows, solid black background, plays once. Dust is pulled to the center, bursts into petals of light, then fades out. Silver-white.
+
+DELIVERY
+assets/incoming/boss_materials134/ with one PNG per key, MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background), PROMPTS.json and QA_REPORT.json.
