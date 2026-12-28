@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.246';
+const GAME_VERSION = '8.3.247';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -485,6 +485,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.247',date:'2026-12-28',title:'Floating Dream Map',items:['The Dream Gate now has floating islands, bridges and a starry sky','Every zone has two ways to the gate and 2 or 3 dead ends with a reward','New minimap shows the islands you have visited','The sky changes colour as you go deeper']},
   {v:'8.3.246',date:'2026-12-28',title:'The Dream Gate',items:['New endgame: open the Dream Gate from the Lobby after the story','Walk the Hornet Queen’s dream to the boss. The road changes every time','Dream Levels 1 to 3, each with a first-win Thread reward','Eight dream cards add danger and a better reward']},
   {v:'8.3.245',date:'2026-12-28',title:'The Queen Gets Tired',items:['Hornet Queen (C2-3): attacks now come in sets of three, then she is tired for 2 seconds and takes +25% damage','Hornet Queen: heavier dives with afterimages and impact','24 new monsters: every stage from C3-1 to C3-4 has its own set','New standing art for 12 outfits in the Lobby and Wardrobe','Hats, glasses and cheeks can be worn with more outfits']},
   {v:'8.3.244',date:'2026-12-28',title:'Pick Your Playstyle',items:['18 new Playstyle cards from Chapter 2: circle foes with salt, drag a noodle, hatch a chick and more','Not in the mood? Tap No Playstyle and get a normal card instead','You can now hold up to 2 Relics per stage']},

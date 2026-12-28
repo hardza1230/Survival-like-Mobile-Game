@@ -62,7 +62,7 @@
 ทุกแถวมี `key`, `file`, `bytes`, `sha256`, `width`, `height`, `frameWidth`, `frameHeight`, `frameCount`, `columns`, `loop`, `anchor` (บอส = bottom · อื่น = center), `background` (`transparent`/`black`)
 
 ## โน้ตฝั่งโค้ด
-- ฝันอยู่ใน `DREAM_LIST` (`src/12-dream.js`): เอา `soon` ออก ใส่ `stage`, `art`, `floor` · ผังทางแยกสุ่มใช้ร่วมกันทุกฝัน (`dreamLayout`)
+- ฝันอยู่ใน `DREAM_LIST` (`src/12-dream.js`): เอา `soon` ออก ใส่ `stage`, `art`, `floor` · ผังทางแยกสุ่มใช้ร่วมกันทุกฝัน (`dreamLayout`) · ลานและสะพานวาดด้วยโค้ดจากพื้นของฝันนั้น (`dreamIsle`, `dreamPlank`)
 - โหลดตอนเข้าฝันนั้นเท่านั้น (คีย์ใน `stageRequiredKeys` ที่เงื่อนไข `_dreamRequested`) ห้าม boot · กรอบประตูและภาพบอสบนหน้าเปิด = เมนู (`loadDreamArt`)
 - ไม่มีภาพ = ฝันยังล็อก "?" · `dr_gate_frame` แทนกรอบวาดด้วยโค้ดใน `buildDream` · `dr_zone_gate` แทนแท่งขี้ผึ้งใน `dreamGateDraw`
 - มอนในฝันใช้ตัวเดิมที่เข้าธีมก่อน ยังไม่สั่งมอนใหม่
