@@ -1,0 +1,162 @@
+[
+  {
+    "key": "sm_dirt_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "e2b17564f2500510c75de28ef7aa307edcfb971c481c8b55406ce3f16454b6ce",
+    "background": "opaque",
+    "checks": [
+      {
+        "leftRight": 0,
+        "topBottom": 0
+      }
+    ]
+  },
+  {
+    "key": "sm_dirt_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "f60266e4ef2b1a465e3bf45bfa540a468775350e536a615df41bbd2af2fcd22d",
+    "background": "opaque",
+    "checks": [
+      {
+        "leftRight": 0
+      }
+    ]
+  },
+  {
+    "key": "sm_dirt_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "sha256": "6b9363e4e2c5acadc6e6acc38aa570fcd590c157b19269f0a85c3bdc0e6b1215",
+    "background": "transparent",
+    "checks": [
+      {
+        "midPath": 35581
+      },
+      {
+        "midPath": 35802
+      },
+      {
+        "midPath": 35463
+      },
+      {
+        "midPath": 29516
+      },
+      {
+        "midPath": 20487
+      },
+      {
+        "midPath": 6576
+      },
+      {
+        "midPath": 734
+      },
+      {
+        "midPath": 0,
+        "fullyOpen": true
+      }
+    ]
+  },
+  {
+    "key": "sm_dirt_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "sha256": "e8ca30752dcb474ad40e9d3871868343fa9cef1d0a5dffc700ba9b083ce7524f",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 8,
+          "top": 81,
+          "width": 240,
+          "height": 167
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 25,
+          "width": 240,
+          "height": 223
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 54,
+          "width": 240,
+          "height": 194
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 37,
+          "width": 240,
+          "height": 211
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 41,
+          "width": 240,
+          "height": 207
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 16,
+          "top": 8,
+          "width": 223,
+          "height": 240
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]
