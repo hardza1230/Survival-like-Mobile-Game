@@ -12,7 +12,14 @@
         "leftRight": 0,
         "topBottom": 0
       }
-    ]
+    ],
+    "floorContrast": {
+      "wallMeanLuminance": 17.1,
+      "floorMeanLuminance": 57.2,
+      "reference": "assets/art/floors/floor_c11.webp",
+      "scale": "0..255",
+      "method": "mean RGB weighted luminance; static visual mock-up only"
+    }
   },
   {
     "key": "sm_dirt_edge",
