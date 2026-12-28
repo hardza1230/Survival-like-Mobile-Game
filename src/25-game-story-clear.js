@@ -634,7 +634,7 @@
     const generation=this._summaryView;const z={...r,tag,fn:()=>{if(this.state==='summary'&&generation===this._summaryView&&this._summaryBtns.includes(z))fn();}};this._summaryBtns.push(z);return[g,t];
   }
   showStageSummary(last){
-    this.texLobbyBack?.();
+    this.texLobbyBack?.();this.lobbyPreload?.();
     this.stopSummaryPresentation();this.loadBook?.();
     if(this.state!=='dead'&&!this._quitSummary&&typeof Stats!=='undefined')Stats.end(this,'win');
     this.state='summary';this.physics.pause();this.player.setVelocity(0,0);this._summaryLast=last;
@@ -1143,6 +1143,7 @@
     if(first)this.time?.delayedCall?.(150,()=>{ if(ok())Sfx.orderCue?.('a20_steps',.35,.3); });
     if(vo&&typeof VoiceActing!=='undefined'&&A07_CATALOG[vo]&&!Save.data?.settings?.noRuby)this.time?.delayedCall?.(first?650:380,()=>{ if(ok())VoiceActing.play?.(this,vo,ok); }); }
   rubyEnterStage(done){const c=this._rubyEntry;if(!c?.active){done();return;}let ended=false;
+    c.once?.('destroy',()=>{if(!ended&&this.state==='loading'&&this.sys?.isActive?.()!==false){ended=true;done();}});   /* v8.3.264 ม่านถูกเก็บก่อนจบ = เข้าด่านต่อ ไม่ค้างที่ loading */
     const finish=()=>{if(ended||!c.active)return;ended=true;c._skip=null;c.destroy();done();if(this.hubMotionAllowed())this.cameras.main.fadeIn(650,9,7,12);};
     if(!this.hubMotionAllowed()){finish();return;}
     let leaving=false;const leave=ms=>{if(leaving)return;leaving=true;try{Sfx.orderCue?.('a20_curtain_out',.45,.3);}catch(e){}if(c._ct)c._ct.out(ms,finish);else finish();};   /* v8.2.84 A20 */

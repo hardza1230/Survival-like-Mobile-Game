@@ -211,28 +211,32 @@
   heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }
     const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),rkeys=own.map(c=>'roster_'+c),miss=keys.concat(rkeys).filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);   /* v8.3.56 เจ้าของ: ใช้ภาพแบนเนอร์หน้า Heroes (roster_) · v8.3.205 ใช้แบนเนอร์หลักทุกตัว ไม่ตามสกิน ให้ 6 ใบเข้าชุดกัน */
     if(miss.length&&!this._heroPickWait){ this._heroPickWait=true; let done=false; const go=()=>{ if(done)return; done=true; this._heroPickWait=false; this.heroPickIntro(cont); }; try{ this.ensureGroup(k=>miss.includes(k),go,{all:true,quiet:true}); }catch(e){ go(); } this.time?.delayedCall?.(6000,go); return; }
-    this.a27Ensure?.('sfx_a27_pick_'); this.state='menu'; this.menuScreen='heroPick'; this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
+    this.a27Ensure?.('sfx_a27_pick_'); this.state='menu'; this.menuScreen='heroPick'; this.stopHubMotion?.(); this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
     const w=this.W,h=this.H,portrait=w<=h,d=Save.data; if(!own.includes(this._heroPickSel))this._heroPickSel=own.includes(d.character)?d.character:own[0]; const sel=this._heroPickSel;
     this.menu.add(this.add.rectangle(0,0,w,h,0x140a1e,1).setOrigin(0));
     const T=(x,y,t,sz,col,o=.5)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center'}).setOrigin(o,.5); this.menu.add(q); return q; };
     T(w/2,portrait?46:26,'Choose your first Seedbearer',portrait?22:18,'#ffe9b0');
     { const q=T(w/2,portrait?74:48,'Choose wisely — your Main Hero is locked. Others join as Support!',12,'#cbb8e0'); if(q.width>w-20)q.setScale((w-20)/q.width); }
-    const cols=portrait?2:own.length,rows=Math.ceil(own.length/cols),gap=10,top=portrait?96:64,bottom=portrait?96:60,cw=Math.min(portrait?(w-28-gap)/2:(w-28-gap*(cols-1))/cols,190),ch=Math.min((h-top-bottom-gap*(rows-1))/rows,portrait?190:h-top-bottom),x0=(w-(cw*cols+gap*(cols-1)))/2;
-    own.forEach((c,i)=>{ const col=i%cols,row=Math.floor(i/cols),x=x0+col*(cw+gap),y=top+row*(ch+gap),on=c===sel,hero=CHARACTERS[c]||{},g=this.add.graphics();
-      g.fillStyle(on?0x4a2a60:0x241733,1).fillRoundedRect(x,y,cw,ch,14); g.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,y,cw,ch,14); this.menu.add(g);
-      const fs=Math.min(cw-20,ch-62),fy=y+8+fs/2,hk=keys[i],fc=typeof lobbyFace==='function'?lobbyFace(c):null;
-      const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
-      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
-      else T(x+cw/2,fy,hero.emoji||'🍡',Math.round(fs*.5),'#fff');
-      if(c===own[0]&&typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+6,y+6,58,16,8); this.menu.add(bg); T(x+35,y+14,'EASIEST',8,'#ffffff'); }
-      const nm=T(x+cw/2,y+ch-46,(hero.emoji||'')+' '+(hero.name||c),13,on?'#ffe9b0':'#f3e4ff'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
-      const tg=T(x+cw/2,y+ch-28,typeof heroTagLine==='function'?heroTagLine(c):'',9.5,'#cbb8e0'); if(tg.width>cw-8)tg.setScale((cw-8)/tg.width);
-      const df=T(x+cw/2,y+ch-12,typeof heroDiffLine==='function'?heroDiffLine(c):'',9.5,'#ffd166'); if(df.width>cw-8)df.setScale((cw-8)/df.width);
-      this._zone(x,y,cw,ch,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; Sfx.playFile?.('sfx_a27_pick_card',.5,1)||Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
-    const bw=Math.min(w-60,300),bh=48,by=h-(portrait?48:30),btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
-    T(w/2,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
-    this._zone(w/2-bw/2,by-bh/2,bw,bh,()=>{ d.character=sel; this.character=sel; d.heroPicked=1; d.mainHeroLocked=1; Save.save(); Sfx.playFile?.('sfx_a27_pick_confirm',.55,1)||Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; if(this.heroPickReveal)this.heroPickReveal(sel,cont); else cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
+    /* v8.3.264 เจ้าของ (แบบ A): ตัวละครเต็มตัวกลางจอ ขยับหายใจแบบ Lobby · ฉากหลัง = แบนเนอร์ของตัวนั้นเบลอ · แตะรูปหน้าแถวล่าง = เปลี่ยนตัว · แนวนอน = ตัวละครซ้าย ข้อมูลขวา */
+    const si=own.indexOf(sel),hero=CHARACTERS[sel]||{},col=hero.color||0xffc6e0,face=c=>typeof lobbyFace==='function'?lobbyFace(c):null,pw=portrait?w:w*.5,cx=portrait?w/2:w*.72,hx=portrait?w/2:w*.25,bw=Math.min(pw-60,300),bh=48,by=h-(portrait?48:34),gap=6,ts=Math.min(portrait?56:48,(pw-26-gap*(own.length-1))/own.length),ty=by-bh/2-(portrait?34:26)-ts,ny=ty-(portrait?84:72),foot=portrait?ny-26:h-16,top=portrait?92:62;
+    { const k=this.heroPickBlur(rkeys[si]); if(k){ const im=this.add.image(hx,(portrait?foot:h)*.52,k),s=Math.max((portrait?w:w*.7)/im.width,(portrait?foot*1.1:h)/im.height); im.setScale(s).setAlpha(.6); this.menu.addAt(im,1); const v=this.add.graphics(),D=0x140a1e; v.fillGradientStyle(D,D,D,D,.85,.85,0,0).fillRect(0,0,w,top+50); if(portrait){ v.fillGradientStyle(D,D,D,D,0,0,1,1).fillRect(0,foot-150,w,150); v.fillStyle(D,1).fillRect(0,foot-1,w,h-foot+1); } else { v.fillGradientStyle(D,D,D,D,0,1,0,1).fillRect(w*.3,0,w*.2,h); v.fillStyle(D,1).fillRect(w*.5-1,0,w*.5+1,h); } this.menu.addAt(v,2); } }
+    for(let i=0;i<4;i++)this.menu.add(this.add.ellipse(hx,foot-2,(portrait?w:w*.5)*(.72-i*.14),34-i*7,col,.16));
+    { const hk=keys[si],fc=face(sel),ff=fc?.[3]||.98,H=Math.min((foot-top)/ff,(portrait?w*.96:w*.46)/.75),n=this.tapZones.length; this._cosAttach=[]; this._lhShadow=null;
+      if(this.textures.exists(hk)&&this.lobbyHeroWarp?.(hk,hx,foot+H*(1-ff),H)){ this.tapZones.length=n; const W=this._lhWarp,hop=()=>{ if(W.c.active&&!W.st.busy)this.lobbyHeroAct?.(W.st,'hop'); }; W.c.setAlpha(0); this.tweens.add({targets:W.c,alpha:1,duration:220}); if(this._heroPickPop){ this._heroPickPop=false; hop(); } this._zone(hx-H*.3,foot-H*.9,H*.6,H*.9,hop); const z=this.tapZones[this.tapZones.length-1]; if(z){ z.tag='heropick_model'; z.noBounce=true; } }
+      else if(this.textures.exists(hk)){ const im=this.add.image(hx,foot+H*(1-ff),hk).setOrigin(.5,1); this.menu.add(im.setScale(H/im.height)); }
+      else T(hx,(top+foot)/2,hero.emoji||'🍡',110,'#fff'); }
+    { const fit=(q,m)=>{ if(q.width>m)q.setScale(m/q.width); }; fit(T(cx,ny,(hero.emoji||'')+' '+(hero.name||sel),portrait?26:22,'#ffe9b0'),pw-24); fit(T(cx,ny+27,typeof heroTagLine==='function'?heroTagLine(sel):'',14,'#e2d4f2'),pw-24); fit(T(cx,ny+48,typeof heroDiffLine==='function'?heroDiffLine(sel):'',13,'#ffd166'),pw-24); }
+    own.forEach((c,i)=>{ const x=cx-(ts*own.length+gap*(own.length-1))/2+i*(ts+gap),on=c===sel,hk=keys[i],fc=face(c),q0=this.add.graphics(); q0.fillStyle(on?0x4a2a60:0x2a1b3c,1).fillRoundedRect(x,ty,ts,ts,12); this.menu.add(q0);
+      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),q=fc[2]*av.height,px=fc[0]*av.width-q/2,py=fc[1]*av.height-q/2,k=(ts-6)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+ts/2-(px+q/2)*k,ty+ts/2-(py+q/2)*k).setAlpha(on?1:.7); this.menu.add(av); } else T(x+ts/2,ty+ts/2,(CHARACTERS[c]||{}).emoji||'🍡',Math.round(ts*.5),'#fff');
+      const g=this.add.graphics(); g.lineStyle(on?4:2,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,ty,ts,ts,10); this.menu.add(g);
+      if(typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+ts/2-26,ty+ts+4,52,14,7); this.menu.add(bg); T(x+ts/2,ty+ts+11,'EASIEST',8,'#ffffff'); }
+      this._zone(x-gap/2,ty-8,ts+gap,ts+20,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; this._heroPickPop=true; Sfx.playFile?.('sfx_a27_pick_card',.5,1)||Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
+    const btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(cx-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(cx-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
+    T(cx,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
+    this._zone(cx-bw/2,by-bh/2,bw,bh,()=>{ this.stopHubMotion?.(); d.character=sel; this.character=sel; d.heroPicked=1; d.mainHeroLocked=1; Save.save(); Sfx.playFile?.('sfx_a27_pick_confirm',.55,1)||Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; if(this.heroPickReveal)this.heroPickReveal(sel,cont); else cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
   }
+  /* ภาพเบลอ = ย่อแบนเนอร์เหลือ 24×14 แล้วยืดกลับ (กล้องกรองภาพให้นุ่มเอง · 1 KB ต่อตัว) */
+  heroPickBlur(rk){ if(!this.textures.exists(rk)||!this.textures.createCanvas)return null; const k='_hpblur_'+rk; if(!this.textures.exists(k)){ const t=this.textures.createCanvas(k,24,14),c=t?.getContext?.(); if(!c)return null; c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(this.textures.get(rk).getSourceImage(),0,0,24,14); t.refresh(); } return k; }
   /* v8.3.49 เจ้าของ (ข้อ 5): ช่องสุดท้ายเป็นของผู้เล่น · เงาย้อนแสงเรืองสีประจำฮีโร่ที่เลือก + ชื่อ + Ruby พูดชื่อ (ไม่วาดฮีโร่) · สั่น · แตะ/2.8 วิ ไปบทสอน */
   heroPickReveal(id,cont){ const w=this.W,h=this.H,ch=CHARACTERS[id]||{},col=ch.color||0xffd6e8,hex='#'+col.toString(16).padStart(6,'0'),F='NunitoUI, sans-serif'; let gone=false; this.menuScreen='heroReveal';
     this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true); this.menu.add(this.add.rectangle(0,0,w,h,0x120a18,1).setOrigin(0));
@@ -309,10 +313,10 @@
   // ภาพทั้งช่อง (ไม่ยืดแบบ 9 ส่วน) · h ไม่ใส่ = ตามสัดส่วนช่อง
   tuImg(key,cell,x,y,w,h){ if(!this.tuHas(key))return null; this.tuFrames(key); const [cw,ch]=TEMPLE_UI[key]; return this.add.image(x,y,key,'cell'+cell).setDisplaySize(w,h??w*ch/cw); }
   // กรอบ 9 ส่วน มุมบนซ้ายที่ (x,y) · มุมย่อตามความสูง (k=h/cellH) ไม่ยืด · คืน container
-  tuPanel(key,cell,x,y,w,h,cap){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
+  tuPanel(key,cell,x,y,w,h,cap,wide){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
     const c=this.add.container(x,y); if(!ns){ c.add(this.add.image(0,0,key,'cell'+cell).setOrigin(0).setDisplaySize(w,h)); return c; }
     const [l,t,r,b]=ns; let k=h/ch; if(cap)k=Math.min(k,cap); if((l+r)*k>w)k=w/(l+r);
-    const xs=[0,l*k,w-r*k,w],ys=[0,t*k,h-b*k,h];
+    const e=wide?Math.max(1,Math.min(wide,w*.2/(Math.max(l,r)*k))):1,xs=[0,l*k*e,w-r*k*e,w],ys=[0,t*k,h-b*k,h];   /* v8.3.264 wide = คลายปลายซ้าย/ขวาที่อาร์ตวาดมาแบน */
     for(let j=0;j<9;j++){ const cx=j%3,cy=Math.floor(j/3),f='c'+cell+'_'+j,dw=xs[cx+1]-xs[cx],dh=ys[cy+1]-ys[cy]; if(dw<=0.01||dh<=0.01||!this.textures.get(key).has(f))continue;
       c.add(this.add.image(xs[cx],ys[cy],key,f).setOrigin(0).setDisplaySize(dw+(cx<2?.5:0),dh+(cy<2?.5:0))); }   // +.5 กันรอยต่อ
     c._tuK=k; return c; }

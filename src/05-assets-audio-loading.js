@@ -1002,6 +1002,8 @@ Object.assign(A07_CATALOG,{
   vo_ruby_hm_red_fragment:{url:'assets/audio/acting/vo_ruby_hm_red_fragment.mp3',text:'A red fragment! Collect one hundred to open Cinder Maw in Events.',role:'ruby',duration:4992},
   vo_ruby_hm_vent_warning:{url:'assets/audio/acting/vo_ruby_hm_vent_warning.mp3',text:'Watch the vents! Cross to the safe side!',role:'ruby',duration:2760},
 }); // Hunger's Mouth red pilot · Ruby's existing Eleven v4 voice
+/* v8.3.264 เจ้าของ: บทเปิดช็อต 3–4 พากย์ไม่ตรงข้อความ → เสียงเดิมตัดเป็น 2 ท่อน (scripts/level-story-voice-83264.py) */
+Object.assign(A07_CATALOG,{vo_story_s00_3a:{url:'assets/audio/acting/vo_story_s00_3a.mp3',text:'The Crown granted the wish the wrong way.',role:'ruby',duration:2928},vo_story_s00_3b:{url:'assets/audio/acting/vo_story_s00_3b.mp3',text:'In one night, everyone became mochi — and mochi never need to eat.',role:'ruby',duration:5328}});
 const VoiceActing={active:null,pending:null,serial:0,lastBark:-Infinity,history:{},recentBarks:[],
   lookup(role,text){return A07_BY_TEXT.get(role+'|'+String(text||'').replace(/\s+·\s+\d+\/\d+$/,'').replace(/[\[\]]/g,''))||null;},   /* v8.1.43 ตัด ' · 3/10' ก่อนหาเสียง */
   caption(role,text){const exact=this.lookup(role,text);if(exact)return exact;for(const [k,v] of Object.entries(A07_CATALOG))if(v.role===role&&v.text.length>12&&String(text||'').includes(v.text))return k;return null;},

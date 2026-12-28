@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.263**. Next release:8.3.264. Fetch the deploy branch before new work.
+Current release: **8.3.264**. Next release:8.3.265. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.263 — Something in the Nest** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.264 — Smooth Drains** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -57,6 +57,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - pool เต็ม → `getFirstDead` คืน null → ต้อง guard ทุกครั้ง
 - `physics.world.timeScale` กลับด้าน (มาก = ช้า): gameSpeed ใช้ `1/s`, hitStop ใช้ค่ามาก
 - `fps.limit` ของ Phaser ข้ามเฟรมผิด (จอ 90Hz เหลือ 45 · 60Hz แกว่งเหลือ 30) → ใช้ `fpsCapStep` ใน src/30 · เอฟเฟกต์ใน pool (`fxAnimFree`/`fxFree`) ห้ามถือ reference ต่อหลังเล่นจบ
+- Graphics ที่ค้างในฉากถูกคำนวณรูปทรงใหม่ทุกเฟรมแม้อยู่นอกจอ (C1-2 กระตุก v8.3.264) → ของนิ่งวาดลงภาพครั้งเดียว (`smapBake`)
 - Graphics ใน vm test stub อาจไม่มี `fillRect`/`setVisible`/`once` → ใช้ optional call หรือ property
 
 ## 5. ก่อนขึ้น Google Play

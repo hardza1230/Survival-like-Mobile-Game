@@ -6,6 +6,7 @@ const FEEL={
   drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, wave:{ms:800,cap:[36,18,0]},
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
+const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
 const FEEL_KEEP=['isBoss','isMini','isElite','isDummy','_waveObjectiveTarget','_wispRaider','_mimic','_hcTag','_hcBrute','_huntFlee','_hunter','_huntCaptain','_fogShade','_fogWraith','_gpFoe','_golem','_c1Pinata','_c1Miner','_missionDeathArt','_fleeing'];
 Object.assign(Game.prototype,{
   feelOn(){ return (Save.data?.settings?.vfx??1)!==0&&PERF.lvl<2&&!!this.tweens&&!!this.add?.image; },
@@ -61,6 +62,15 @@ Object.assign(Game.prototype,{
     const o={t:0}; let n=0; this.tweens.add({targets:o,t:1,delay:D.aim,duration:D.fall,ease:'Quad.in',onUpdate:()=>{ if(!sp.active)return; sp.setVisible(true); sp.y=gy-D.h*(1-o.t); sp._air=1-o.t; sp.setDepth(gy+2); if(sp._act)sp.setFrame?.(2);
         if(on&&sp.type==='Sprite'&&o.t>=n*.24&&n<4){ n++; const g=put(this.camWorld(this.add.image(sp.x,sp.y,sp.texture.key,sp.frame?.name).setOrigin(sp.originX,sp.originY).setScale(sp.scaleX*.92,sp.scaleY*1.2).setFlipX(!!sp.flipX).setTint(col).setAlpha(.5).setDepth(gy+1))); this.tweens.add({targets:g,alpha:0,duration:240,onComplete:()=>g.destroy()}); } },
       onComplete:()=>{ if(sp.active){ sp.setPosition(gx,gy).setVisible(true); } sp._gy=null; sp._air=0; if(on&&sp.active&&this.state==='play'){ this.shockPop?.(gx,gy,150,col,gy-1); this.mochiChunks?.(gx,gy-6,col,true); const c=put(this.camWorld(this.add.container(gx,gy-2).setScale(1,.55).setDepth(-99040))); this.crackFx?.(c,0,0,64,col,900); this.time.delayedCall(1000,()=>c.active&&c.destroy(true)); this.screenShake?.(180,.007); this.hitStop?.(D.stop); } cb(); }}); },
+  /* v8.3.264 🐞 เจ้าของ: หลังสอน กดอะไรไม่ได้แต่ภาพยังขยับ → ตัวกันค้าง: ฉากหยุดเกมที่ไม่มีเจ้าของ หรือ Lobby ที่ไม่มีปุ่มเลย = คืนการควบคุมเอง + ส่งเหตุการณ์ soft_lock (รู้ต้นเหตุครั้งหน้า) */
+  lockWatch(){ const now=Date.now(),n=this.input?.listenerCount?.('pointerdown')||0; if(this.state==='play'){ this._lkBase=n; this._lkAt=0; return; }
+    const over=this._mc||this._rubyTalk?.active||this._rubyEntry?.active||this.storyLayer?.visible||this._adBusy;
+    const run=this.state==='cinematic'&&!over&&!this._finishStoryCutscene&&!this._msnChoice&&!this._dealL?.active&&!this._jewelClose&&!['bossIntro','bossVictory'].includes(this.mode)&&!this.time?.paused&&n<=(this._lkBase??0);
+    const hub=this.state==='menu'&&!over&&['hub','char'].includes(this.menuScreen||'hub')&&!!this.menu?.visible&&!(this.tapZones||[]).length&&!this._enteringStageArt&&!this._chestOpen&&!this._gachaBusy&&!this._craftRolling;
+    if(!run&&!hub){ this._lkAt=0; return; } if(!this._lkAt||now-(this._lkSeen||now)>1500)this._lkAt=now; this._lkSeen=now; if(now-this._lkAt<(run?LOCK_RUN_MS:LOCK_HUB_MS))return; this._lkAt=0;
+    try{ Tele.ev('soft_lock',{at:run?'run':'menu',scr:this.menuScreen||'',mode:this.mode||'',feat:!!this._featC?.active,fly:!!this._featFly,sup:this._supTeach|0}); }catch(e){}
+    if(run){ this.state='play'; this.physics?.resume?.(); if(this.player?.active)this.cameras?.main?.startFollow?.(this.player,false,.2,.2); }
+    else { this._featC?.destroy?.(); this._featC=null; this._featFly=false; this._featBusy=false; this._featQ=null; this.buildMenuScreen(); } },
   feelTap(){ if(this.bossVictorySkip())return true; this.killShowSkip(); return false; },
 
   /* D ปิดเวฟ: มอนธรรมดาที่เหลือกลายเป็นภาพแล้วแตกจากใกล้ไปไกลใน 0.8 วิ · ไม่นับเป็นฆ่า ไม่ให้ EXP/ของเพิ่ม · เม็ดบนพื้นกระเด้งออก (จำนวนเท่าเดิม) */

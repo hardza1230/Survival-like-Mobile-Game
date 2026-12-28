@@ -543,7 +543,7 @@
       this.screenFlash(p.color,p.jackpot?0.6:0.35,320);if(p.jackpot){this.screenShake(400,0.012);}
       { const bt=!p.mimic&&opts.bonusText?opts.bonusText(upTier||tier):''; if(bt){const bl=this.add.text(cx,Math.min(cy+R+92,h-30),'Chest bonus  '+bt,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffe08a',stroke:'#1a0f24',strokeThickness:4}).setOrigin(0.5);cont.add(bl);} }   // v7.8.97 โบนัสหีบแสดงในหน้าวงล้อ (เดิมเป็นป้ายแยก)
       const finish=(dn)=>{ this._rollBtns=[]; this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{ cont.destroy(true);
-        this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume();
+        this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume();
         if(p.mimic){ opts.onMimic&&opts.onMimic(); return; }
         if(dn){ this.openDoubleOrNothing(p,()=>done&&done(upTier||tier,p)); return; }
         p.give(); done&&done(upTier||tier,p); if(this._prizeLevelUp){this._prizeLevelUp=false;if(this.state==='play')this.openLevelUp();} }}); };
@@ -738,7 +738,7 @@
       later(420,()=>{ this.screenFlash(p.color,p.jackpot?0.6:0.3,300);if(p.jackpot){this.screenShake(360,0.012);if(Sfx.legend)Sfx.legend();hint.setText('JACKPOT!').setColor('#ffd166').setFontSize('20px');}else{if(Sfx.clear)Sfx.clear();hint.setText('You got '+p.name+' '+p.sub);}
         cards.forEach((o,j)=>{if(o!==cd)later(350+j*160,()=>flip(o,false));}); });
       const close=(times,after)=>{ if(closing||!active())return;closing=true;this._rollBtns=[];this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{ if(!active())return;this.clearMysteryCards();
-        if(!after){ this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume(); }
+        if(!after){ this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume(); }
         for(let k=0;k<times;k++)p.give(); if(after)after(); else done&&done(); }}); };
       if(!opt.choice){ later(2300,()=>close(1)); return; }
       // v6.55: Double or Nothing / Reroll (Ad)
@@ -831,7 +831,7 @@
     for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2,sp=this.add.circle(cx,cy,4,col,1).setScrollFactor(1);this.camUI(sp);cont.add(sp);this.tweens.add({targets:sp,x:cx+Math.cos(a)*(90+Math.random()*40),y:cy+Math.sin(a)*(90+Math.random()*40),alpha:0,scale:0.3,duration:520,ease:'Cubic.out'});}
     this.time.delayedCall(1050,()=>{
       this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{cont.destroy(true);
-        this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play'); if(this.state!=='paused')this.physics.resume();
+        this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play'); if(this.state!=='paused')this.physics.resume();
         if(onDone)onDone();
       }});
     });

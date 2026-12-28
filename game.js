@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.263';
+const GAME_VERSION = '8.3.264';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.264',date:'2026-12-28',title:'Smooth Drains',items:['The drains stage runs much smoother: room doors no longer slow the game down','Fixed cases where the game stopped taking taps after a lesson','Choosing your first hero now shows the hero big and alive on the page','The opening story voice now matches its captions, and the quiet lines are louder','The Power page no longer suggests Talents before you unlock them','The lobby shows the outfit you are wearing during lessons','Choice cards in mission popups are no longer squeezed']},
   {v:'8.3.263',date:'2026-12-28',title:'Something in the Nest',items:['Chapter 1 stages now hide foes under burrows, drain covers, furnaces, ice cages and seals — watch for the shake']},
   {v:'8.3.262',date:'2026-12-28',title:'The First Seedfields',items:['All five Chapter 3 stages now have their own map — every story stage has one','New Chapter 3 tricks: scarecrows, linked holes, glass shields, golden keys and seeds of light']},
   {v:'8.3.261',date:'2026-12-28',title:'Into the Garden',items:['All five Chapter 2 stages now have their own map: one room per wave, then the boss','Every Chapter 2 stage has a new trick: bounce caps, glow caps, friendly bees, season houses and memory torches','Watch your step — some scenery hides foes']},
@@ -6446,6 +6447,8 @@ Object.assign(A07_CATALOG,{
   vo_ruby_hm_red_fragment:{url:'assets/audio/acting/vo_ruby_hm_red_fragment.mp3',text:'A red fragment! Collect one hundred to open Cinder Maw in Events.',role:'ruby',duration:4992},
   vo_ruby_hm_vent_warning:{url:'assets/audio/acting/vo_ruby_hm_vent_warning.mp3',text:'Watch the vents! Cross to the safe side!',role:'ruby',duration:2760},
 }); // Hunger's Mouth red pilot · Ruby's existing Eleven v4 voice
+/* v8.3.264 เจ้าของ: บทเปิดช็อต 3–4 พากย์ไม่ตรงข้อความ → เสียงเดิมตัดเป็น 2 ท่อน (scripts/level-story-voice-83264.py) */
+Object.assign(A07_CATALOG,{vo_story_s00_3a:{url:'assets/audio/acting/vo_story_s00_3a.mp3',text:'The Crown granted the wish the wrong way.',role:'ruby',duration:2928},vo_story_s00_3b:{url:'assets/audio/acting/vo_story_s00_3b.mp3',text:'In one night, everyone became mochi — and mochi never need to eat.',role:'ruby',duration:5328}});
 const VoiceActing={active:null,pending:null,serial:0,lastBark:-Infinity,history:{},recentBarks:[],
   lookup(role,text){return A07_BY_TEXT.get(role+'|'+String(text||'').replace(/\s+·\s+\d+\/\d+$/,'').replace(/[\[\]]/g,''))||null;},   /* v8.1.43 ตัด ' · 3/10' ก่อนหาเสียง */
   caption(role,text){const exact=this.lookup(role,text);if(exact)return exact;for(const [k,v] of Object.entries(A07_CATALOG))if(v.role===role&&v.text.length>12&&String(text||'').includes(v.text))return k;return null;},
@@ -11774,8 +11777,8 @@ const MOTION_COMICS={
     scroll:[
       {img:'sb_p01',vo:'vo_story_s00_1',r:.72,tone:0xffe2a8,focus:[360,560,1.22],ly:[['ss_p01_bg',.05],['ss_p01_mid',.1,'fade'],['ss_p01_chr',.16,'rise'],['ss_p01_fg',.24,'rise']],cap:'Long ago, Mochitopia was a kingdom of people.'},
       {img:'sb_p02',vo:'vo_story_s00_2',r:1.05,tone:0xe8f0ff,focus:[430,330,1.32],ly:[['ss_p02_bg',.05],['ss_p02_mid',.1,'fade'],['ss_p02_chr',.16,'rise']],fx:[['cs_fx_seed_glow',440,250,1.1,'show',900,true]],cap:'One hungry winter, the First Planter made a wish.',bub:[['The First Planter','Let no one ever be hungry again.','r',.62]]},
-      {img:'sb_p03a',vo:'vo_story_s00_3',imgB:'sb_p03b',r:.9,tone:0xb48cff,focus:[330,500,1.2],ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted it… the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
-      {img:'sb_p03b',r:.5,tone:0xb48cff,focus:[330,500,1.1],ly:[['ss_p03_bg',.05],['ss_p03_mochi',.14,'grow']],cap:'In one night, everyone became mochi.',capB:true},
+      {img:'sb_p03a',vo:'vo_story_s00_3a',imgB:'sb_p03b',r:.9,tone:0xb48cff,focus:[330,500,1.2],ly:[['ss_p03_bg',.05],['ss_p03_people',.14,'rise'],['ss_p03_mochi',.14,'swap']],fx:[['ssfx_curse_mist',330,500,2.2,'pair',0]],cap:'The Crown granted the wish the wrong way.',sfx:['FWOOSH!',.68,.3,'#d9b8ff'],buzz:40},
+      {img:'sb_p03b',vo:'vo_story_s00_3b',r:.5,tone:0xb48cff,focus:[330,500,1.1],ly:[['ss_p03_bg',.05],['ss_p03_mochi',.14,'grow']],cap:'In one night, everyone became mochi — and mochi never need to eat.',capB:true},
       {img:'sb_p04',vo:'vo_story_s00_4',r:1,tone:0xffb6e1,focus:[390,260,1.35],ly:[['ss_p05_bg',.05],['ss_p05_mid',.12,'rise'],['ss_p05_crown',.18,'grow']],fx:[['ssfx_flavor_stream',380,360,1.5,'show',700,true]],cap:'Then the Crown ate their flavor — their memories, their names.'},
       {img:'sb_p05a',vo:'vo_story_s00_5',imgB:'sb_p05b',r:1.1,tone:0xff4d7a,focus:[370,380,1.18],ly:[['ss_p06_bg',.04],['ss_p06_hunger',.12,'grow'],['ss_p06_eyes',.12,'over']],fx:[['ssfx_hunger_smoke',360,440,2.8,'show',500,true]],cap:'The more it ate, the hungrier it grew…',sfx:['THRUMM',.5,.78,'#ff6a8a'],buzz:[40,60,90]},
       {img:'sb_p06',vo:'vo_story_s00_6',r:.72,tone:0xd8d0e8,focus:[360,560,1.15],ly:[['ss_p07_bg',.05],['ss_p07_mid',.1,'fade'],['ss_p07_roots',.2,'creep']],fx:[['ssfx_root_creep',360,640,2.4,'show',1100]],cap:'Centuries later, its roots reached the First Tree.',capB:true},
@@ -15147,7 +15150,7 @@ class Game extends Phaser.Scene {
       if(best&&best.g>0)out.push({k:'weave',icon:UPGRADES[best.k].emoji,title:'Weave '+UPGRADES[best.k].name+(best.n>1?' ×'+best.n:''),sub:'Your Sugar buys '+best.n+' level'+(best.n>1?'s':'')+' · 🍬 '+best.cost,gain:best.g,go:'upgrade'});
       else if(Save.talAllMax?.()&&thr>=Save.promoteThreadCost())wait.push({k:'rank',icon:'🎖',label:'Weave Rank up',go:'upgrade'}); }catch(e){}
     // Talent แกนหลัก: จุดที่ลงได้และคุ้มสุด (Talent สาย Build ไม่นับใน Power → แถบรออยู่)
-    try{ const cp=Save.cp(cid)||{},tp=cp.tp||0; if(tp>0){ const tal=cp.tal||(cp.tal={}),core=charTalents(cid)||[]; let best=null;
+    try{ const cp=Save.cp(cid)||{},tp=typeof talentsOpen!=='function'||talentsOpen()?cp.tp||0:0; if(tp>0){ const tal=cp.tal||(cp.tal={}),core=charTalents(cid)||[]; let best=null;
         if(core.length){ const root=core[0],par={},ch=[[],[],[]]; core.slice(1).forEach((n,i)=>ch[i%3].push(n)); ch.forEach(c=>c.forEach((n,i)=>par[n.id]=i===0?root.id:c[i-1].id));
           for(const n of core){ const r=tal[n.id]||0,ok=n===root||n.free||(tal[par[n.id]]||0)>0,c=n.costs?n.costs[r]:talCost(r); if(!ok||r>=n.max||c==null||tp<c)continue;
             tal[n.id]=r+1; let g=0; try{ g=heroPower(cid,null)-base; }finally{ if(r)tal[n.id]=r; else delete tal[n.id]; } if(g>0&&(!best||g>best.g))best={n,g}; } }
@@ -16765,7 +16768,7 @@ class Game extends Phaser.Scene {
   revealBackdrop(cont,W,H){const bg=this.add.rectangle(0,0,W,H,0x170c20,1).setOrigin(0);cont.add(bg);if(this.realTex('reveal_theater'))cont.add(this._coverImage(0,0,W,H,'reveal_theater'));else if(this.ensureGroup)this.ensureGroup(k=>k==='reveal_theater',()=>{if(bg.active&&cont.active&&this.realTex('reveal_theater'))cont.addAt(this._coverImage(0,0,W,H,'reveal_theater'),cont.getIndex(bg)+1);},{all:true,quiet:true});return bg;}
   loadRevealTheater(done){if(this.realTex('reveal_theater')||this._revealArtTried||!this.ensureGroup)return false;if(this._revealArtLoading)return true;this._revealArtLoading=true;const zones=this.tapZones;this.ensureGroup(k=>k==='reveal_theater',()=>{this._revealArtLoading=false;this._revealArtTried=true;if(this.state==='menu'&&this.tapZones===zones)done();},{all:true,quiet:true});return true;}
   featRevealNext(){ const q=this._featQ||[]; if(!q.length){ this._featQ=null; this._featBusy=false; this._featHid=null; this._featZones=null; this._featRebuild=false; if(this.state==='menu')this.buildMenuScreen(); return; }
-    if(this.state!=='menu'||this.menuScreen!=='hub'){ this._featBusy=false; return; }
+    if(this.state!=='menu'||this.menuScreen!=='hub'){ this._featBusy=false; this._featFly=false; return; }   /* v8.3.264 เดิม _featFly ค้าง = Lobby ไม่ถูกวาดใหม่ กดไม่ได้ */
     if(this._bookCover||this._bookSkip){ this.time.delayedCall(400,()=>this.featRevealNext()); return; }
     if(q[0]==='dig')(typeof Sfx!=='undefined'&&Sfx.orderCue?.('dig_unlock',.45,1));   // v8.0.91
     if(this.loadRevealTheater(()=>this.featRevealNext()))return;
@@ -16795,13 +16798,15 @@ class Game extends Phaser.Scene {
   hubRefresh(){ const now=Date.now(); if(this._hubRefreshAt&&now-this._hubRefreshAt<2000)return; this._hubRefreshAt=now;
     const go=()=>{ this._hubRefreshAt=0; if(this.state!=='menu'||this.menuScreen!=='hub')return; if(this._featBusy||this._bookCover){ this._hubRefreshAt=Date.now(); this.time?.delayedCall?.(500,go); return; } this.buildMenuScreen(); };
     if(this.time?.delayedCall)this.time.delayedCall(700,go); else go(); }
-  lobbyPreload(){ const d=Save.data||{},c=CHARACTERS[d.character]?d.character:'momo',si=this.lobbyStage?.()||0,sk=si>=STAGES.length?'chapter_endgame_cover':'stage_card_s'+String(si+1).padStart(2,'0'),hk=this.lobbyKey?.(c)||this.skinKey?.('card_'+c,c)||('card_'+c),
+  /* v8.3.264 เจ้าของ: Lobby โผล่ชุดอื่นตอนมีบทสอน — ชุดที่ใส่ยังโหลดไม่เสร็จแล้วใช้ Battle Outfit แทนไปก่อน → รอภาพของชุดที่ใส่จริงเท่านั้น */
+  lobbyHeroKey(c){ const k=this.lobbyKey?.(c),b='card_'+c; if(k)return k; const q=this.skinKey?.(b,c)||b; if(q!==b)return q; const sk=typeof Cos!=='undefined'&&Save.data?Cos.skin(c):null; return sk&&ASSET_IMAGES[b+'__'+sk.tag]?b+'__'+sk.tag:b; }
+  lobbyPreload(){ const d=Save.data||{},c=CHARACTERS[d.character]?d.character:'momo',si=this.lobbyStage?.()||0,sk=si>=STAGES.length?'chapter_endgame_cover':'stage_card_s'+String(si+1).padStart(2,'0'),hk=this.lobbyHeroKey(c),
       miss=[sk,hk,'roster_'+c].filter(k=>!this.realTex(k)&&ASSET_IMAGES[k]); if(!miss.length||(this._lobbyLoading&&Date.now()-this._lobbyLoading<8000))return; this._lobbyLoading=Date.now();   /* v8.1.110 ภาพสำรอง (canvas) นับว่ายังไม่โหลด · ค้างเกิน 8 วิ = ลองใหม่ */
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._lobbyLoading=false; this._lobbyBgIn=true; const go=()=>{ if(this.state!=='menu'||this.menuScreen!=='hub')return; if(this._bookCover)return this.time?.delayedCall?.(400,go); this.hubRefresh(); }; go(); },{all:true,quiet:true}); }catch(e){ this._lobbyLoading=false; } }
   buildLobby(){ if(!this._bookCover&&!this._bkFreed){ this._bkFreed=true; const free=(n)=>this.time?.delayedCall?.(n?8000:1500,()=>{ if(this._bookCover){ free(1); return; } const left=Object.keys(this.textures?.list||{}).some(k=>k.startsWith('bk_')&&this.realTex(k)); if(!left)return; this.texEvict?.(k=>k.startsWith('bk_'),null); if((n||0)<4)free((n||0)+1); }); free(0); }   /* v8.1.127 ลองซ้ำจนคืนได้ (ภาพที่เพิ่งโหลดไม่ถึง 20 วิ ถูกกันไว้) */   /* v8.1.122 อาร์ตหนังสือเปิด (~44 MB) ไม่ใช้แล้วหลังเข้า lobby */
     this.menu.setVisible(true);if(typeof Board!=='undefined')Board.submit(false); this.menuPrefetch?.(); this.featureReveal?.(); this.newPlayerAutoTutorial?.(); this.time?.delayedCall(700,()=>{ if(this.welcomePopup?.())return; const hold=(this._welcomeShow||0)-Date.now(); if(hold>0)this.time.delayedCall(hold,()=>this.loginPopup?.()); else this.loginPopup?.(); }); this.time?.delayedCall(900,()=>this.starTeach?.());   // v7.9.49 หลังจบด่าน startRun ซ่อน menu ไว้ — ทุก builder ต้องเปิดเอง (Lobby ลืม → จอค้างโลกเกม)
     this.stopHubMotion();this.menu.removeAll(true);this.tapZones=[];const w=this.W,h=this.H,d=Save.data,c=CHARACTERS[d.character]?d.character:'momo',ch=CHARACTERS[c],si=this.lobbyStage(),isEndgame=si>=STAGES.length,st=STAGES[Math.min(si,STAGES.length-1)]||STAGES[0];
-    const sk=isEndgame?(this.realTex('chapter_endgame_cover')?'chapter_endgame_cover':'stage_card_s'+String(STAGES.length).padStart(2,'0')):'stage_card_s'+String(si+1).padStart(2,'0'),hk=this.lobbyKey?.(c)||this.skinKey?.('card_'+c,c)||('card_'+c);
+    const sk=isEndgame?(this.realTex('chapter_endgame_cover')?'chapter_endgame_cover':'stage_card_s'+String(STAGES.length).padStart(2,'0')):'stage_card_s'+String(si+1).padStart(2,'0'),hk=this.lobbyHeroKey(c);
     this.lobbyPreload();
     /* v8.1.141 owner 🐞: Strawberry stayed a placeholder in the Lobby after the tutorial → keep retrying the hero card every 3 s (max 10) and rebuild once it is real */
     if(!this.realTex(hk)&&ASSET_IMAGES[hk]&&Date.now()-(this._lobbyHeroRetryAt||0)>4000){ let n=0; const retry=()=>{ this._lobbyHeroRetryAt=Date.now(); if(this.state!=='menu'||this.menuScreen!=='hub'){ if(++n<=10)this.time?.delayedCall?.(3000,retry); return; }   /* v8.3.13 เจ้าของ: หลังบทสอนยังเห็นภาพสำรอง → ระหว่างมีหน้าต่าง Ruby ทับก็ลองต่อ */ if(this.realTex(hk)){ this.hubRefresh(); return; } if(++n>10)return; this._lobbyLoading=false; this.lobbyPreload(); this.time?.delayedCall?.(3000,retry); }; this._lobbyHeroRetryAt=Date.now(); this.time?.delayedCall?.(3000,retry); }
@@ -17408,28 +17413,32 @@ class Game extends Phaser.Scene {
   heroPickIntro(cont){ this._heroPickCont=cont; const own=CHAR_ORDER.filter(c=>typeof heroRevealed==='function'?heroRevealed(c):true); if(own.length<2){ Save.data.heroPicked=1; Save.save(); cont?.(); return; }
     const keys=own.map(c=>this.skinKey?.('card_'+c,c)||('card_'+c)),rkeys=own.map(c=>'roster_'+c),miss=keys.concat(rkeys).filter(k=>!this.realTex?.(k)&&ASSET_IMAGES[k]);   /* v8.3.56 เจ้าของ: ใช้ภาพแบนเนอร์หน้า Heroes (roster_) · v8.3.205 ใช้แบนเนอร์หลักทุกตัว ไม่ตามสกิน ให้ 6 ใบเข้าชุดกัน */
     if(miss.length&&!this._heroPickWait){ this._heroPickWait=true; let done=false; const go=()=>{ if(done)return; done=true; this._heroPickWait=false; this.heroPickIntro(cont); }; try{ this.ensureGroup(k=>miss.includes(k),go,{all:true,quiet:true}); }catch(e){ go(); } this.time?.delayedCall?.(6000,go); return; }
-    this.a27Ensure?.('sfx_a27_pick_'); this.state='menu'; this.menuScreen='heroPick'; this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
+    this.a27Ensure?.('sfx_a27_pick_'); this.state='menu'; this.menuScreen='heroPick'; this.stopHubMotion?.(); this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true);
     const w=this.W,h=this.H,portrait=w<=h,d=Save.data; if(!own.includes(this._heroPickSel))this._heroPickSel=own.includes(d.character)?d.character:own[0]; const sel=this._heroPickSel;
     this.menu.add(this.add.rectangle(0,0,w,h,0x140a1e,1).setOrigin(0));
     const T=(x,y,t,sz,col,o=.5)=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:col,align:'center'}).setOrigin(o,.5); this.menu.add(q); return q; };
     T(w/2,portrait?46:26,'Choose your first Seedbearer',portrait?22:18,'#ffe9b0');
     { const q=T(w/2,portrait?74:48,'Choose wisely — your Main Hero is locked. Others join as Support!',12,'#cbb8e0'); if(q.width>w-20)q.setScale((w-20)/q.width); }
-    const cols=portrait?2:own.length,rows=Math.ceil(own.length/cols),gap=10,top=portrait?96:64,bottom=portrait?96:60,cw=Math.min(portrait?(w-28-gap)/2:(w-28-gap*(cols-1))/cols,190),ch=Math.min((h-top-bottom-gap*(rows-1))/rows,portrait?190:h-top-bottom),x0=(w-(cw*cols+gap*(cols-1)))/2;
-    own.forEach((c,i)=>{ const col=i%cols,row=Math.floor(i/cols),x=x0+col*(cw+gap),y=top+row*(ch+gap),on=c===sel,hero=CHARACTERS[c]||{},g=this.add.graphics();
-      g.fillStyle(on?0x4a2a60:0x241733,1).fillRoundedRect(x,y,cw,ch,14); g.lineStyle(on?3:1.5,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,y,cw,ch,14); this.menu.add(g);
-      const fs=Math.min(cw-20,ch-62),fy=y+8+fs/2,hk=keys[i],fc=typeof lobbyFace==='function'?lobbyFace(c):null;
-      const rk=rkeys[i]; if(this.textures.exists(rk)){ const bw2=cw-12,bh2=Math.min(bw2*.6,ch-60); this.menu.add(this.add.image(x+cw/2,y+6+bh2/2,rk).setDisplaySize(bw2,bh2).setAlpha(on?1:.7)); }
-      else if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),iw=av.width,ih=av.height,q=fc[2]*ih,px=fc[0]*iw-q/2,py=fc[1]*ih-q/2,k=fs/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+cw/2-(px+q/2)*k,fy-(py+q/2)*k).setAlpha(on?1:.75); this.menu.add(av); }
-      else T(x+cw/2,fy,hero.emoji||'🍡',Math.round(fs*.5),'#fff');
-      if(c===own[0]&&typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+6,y+6,58,16,8); this.menu.add(bg); T(x+35,y+14,'EASIEST',8,'#ffffff'); }
-      const nm=T(x+cw/2,y+ch-46,(hero.emoji||'')+' '+(hero.name||c),13,on?'#ffe9b0':'#f3e4ff'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
-      const tg=T(x+cw/2,y+ch-28,typeof heroTagLine==='function'?heroTagLine(c):'',9.5,'#cbb8e0'); if(tg.width>cw-8)tg.setScale((cw-8)/tg.width);
-      const df=T(x+cw/2,y+ch-12,typeof heroDiffLine==='function'?heroDiffLine(c):'',9.5,'#ffd166'); if(df.width>cw-8)df.setScale((cw-8)/df.width);
-      this._zone(x,y,cw,ch,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; Sfx.playFile?.('sfx_a27_pick_card',.5,1)||Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
-    const bw=Math.min(w-60,300),bh=48,by=h-(portrait?48:30),btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(w/2-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
-    T(w/2,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
-    this._zone(w/2-bw/2,by-bh/2,bw,bh,()=>{ d.character=sel; this.character=sel; d.heroPicked=1; d.mainHeroLocked=1; Save.save(); Sfx.playFile?.('sfx_a27_pick_confirm',.55,1)||Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; if(this.heroPickReveal)this.heroPickReveal(sel,cont); else cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
+    /* v8.3.264 เจ้าของ (แบบ A): ตัวละครเต็มตัวกลางจอ ขยับหายใจแบบ Lobby · ฉากหลัง = แบนเนอร์ของตัวนั้นเบลอ · แตะรูปหน้าแถวล่าง = เปลี่ยนตัว · แนวนอน = ตัวละครซ้าย ข้อมูลขวา */
+    const si=own.indexOf(sel),hero=CHARACTERS[sel]||{},col=hero.color||0xffc6e0,face=c=>typeof lobbyFace==='function'?lobbyFace(c):null,pw=portrait?w:w*.5,cx=portrait?w/2:w*.72,hx=portrait?w/2:w*.25,bw=Math.min(pw-60,300),bh=48,by=h-(portrait?48:34),gap=6,ts=Math.min(portrait?56:48,(pw-26-gap*(own.length-1))/own.length),ty=by-bh/2-(portrait?34:26)-ts,ny=ty-(portrait?84:72),foot=portrait?ny-26:h-16,top=portrait?92:62;
+    { const k=this.heroPickBlur(rkeys[si]); if(k){ const im=this.add.image(hx,(portrait?foot:h)*.52,k),s=Math.max((portrait?w:w*.7)/im.width,(portrait?foot*1.1:h)/im.height); im.setScale(s).setAlpha(.6); this.menu.addAt(im,1); const v=this.add.graphics(),D=0x140a1e; v.fillGradientStyle(D,D,D,D,.85,.85,0,0).fillRect(0,0,w,top+50); if(portrait){ v.fillGradientStyle(D,D,D,D,0,0,1,1).fillRect(0,foot-150,w,150); v.fillStyle(D,1).fillRect(0,foot-1,w,h-foot+1); } else { v.fillGradientStyle(D,D,D,D,0,1,0,1).fillRect(w*.3,0,w*.2,h); v.fillStyle(D,1).fillRect(w*.5-1,0,w*.5+1,h); } this.menu.addAt(v,2); } }
+    for(let i=0;i<4;i++)this.menu.add(this.add.ellipse(hx,foot-2,(portrait?w:w*.5)*(.72-i*.14),34-i*7,col,.16));
+    { const hk=keys[si],fc=face(sel),ff=fc?.[3]||.98,H=Math.min((foot-top)/ff,(portrait?w*.96:w*.46)/.75),n=this.tapZones.length; this._cosAttach=[]; this._lhShadow=null;
+      if(this.textures.exists(hk)&&this.lobbyHeroWarp?.(hk,hx,foot+H*(1-ff),H)){ this.tapZones.length=n; const W=this._lhWarp,hop=()=>{ if(W.c.active&&!W.st.busy)this.lobbyHeroAct?.(W.st,'hop'); }; W.c.setAlpha(0); this.tweens.add({targets:W.c,alpha:1,duration:220}); if(this._heroPickPop){ this._heroPickPop=false; hop(); } this._zone(hx-H*.3,foot-H*.9,H*.6,H*.9,hop); const z=this.tapZones[this.tapZones.length-1]; if(z){ z.tag='heropick_model'; z.noBounce=true; } }
+      else if(this.textures.exists(hk)){ const im=this.add.image(hx,foot+H*(1-ff),hk).setOrigin(.5,1); this.menu.add(im.setScale(H/im.height)); }
+      else T(hx,(top+foot)/2,hero.emoji||'🍡',110,'#fff'); }
+    { const fit=(q,m)=>{ if(q.width>m)q.setScale(m/q.width); }; fit(T(cx,ny,(hero.emoji||'')+' '+(hero.name||sel),portrait?26:22,'#ffe9b0'),pw-24); fit(T(cx,ny+27,typeof heroTagLine==='function'?heroTagLine(sel):'',14,'#e2d4f2'),pw-24); fit(T(cx,ny+48,typeof heroDiffLine==='function'?heroDiffLine(sel):'',13,'#ffd166'),pw-24); }
+    own.forEach((c,i)=>{ const x=cx-(ts*own.length+gap*(own.length-1))/2+i*(ts+gap),on=c===sel,hk=keys[i],fc=face(c),q0=this.add.graphics(); q0.fillStyle(on?0x4a2a60:0x2a1b3c,1).fillRoundedRect(x,ty,ts,ts,12); this.menu.add(q0);
+      if(fc&&this.textures.exists(hk)){ const av=this.add.image(0,0,hk).setOrigin(0),q=fc[2]*av.height,px=fc[0]*av.width-q/2,py=fc[1]*av.height-q/2,k=(ts-6)/q; av.setCrop(px,py,q,q).setScale(k).setPosition(x+ts/2-(px+q/2)*k,ty+ts/2-(py+q/2)*k).setAlpha(on?1:.7); this.menu.add(av); } else T(x+ts/2,ty+ts/2,(CHARACTERS[c]||{}).emoji||'🍡',Math.round(ts*.5),'#fff');
+      const g=this.add.graphics(); g.lineStyle(on?4:2,on?0xffd36e:0x6a5a86,1).strokeRoundedRect(x,ty,ts,ts,10); this.menu.add(g);
+      if(typeof HERO_TAGS!=='undefined'&&HERO_TAGS[c]?.diff===1){ const bg=this.add.graphics(); bg.fillStyle(0x3fbf7f,1).fillRoundedRect(x+ts/2-26,ty+ts+4,52,14,7); this.menu.add(bg); T(x+ts/2,ty+ts+11,'EASIEST',8,'#ffffff'); }
+      this._zone(x-gap/2,ty-8,ts+gap,ts+20,()=>{ if(this._heroPickSel===c)return; this._heroPickSel=c; this._heroPickPop=true; Sfx.playFile?.('sfx_a27_pick_card',.5,1)||Sfx.select?.(); this.heroPickIntro(cont); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_'+c; });
+    const btn=this.add.graphics(); btn.fillStyle(0xff8fb5,1).fillRoundedRect(cx-bw/2,by-bh/2,bw,bh,20); btn.lineStyle(3,0xffe6f0,1).strokeRoundedRect(cx-bw/2,by-bh/2,bw,bh,20); this.menu.add(btn);
+    T(cx,by,'▶  Start training as '+((CHARACTERS[sel]||{}).name||sel),15,'#3a1530');
+    this._zone(cx-bw/2,by-bh/2,bw,bh,()=>{ this.stopHubMotion?.(); d.character=sel; this.character=sel; d.heroPicked=1; d.mainHeroLocked=1; Save.save(); Sfx.playFile?.('sfx_a27_pick_confirm',.55,1)||Sfx.select?.(); this.menu.removeAll(true); this.tapZones=[]; this.menuScreen='hub'; if(this.heroPickReveal)this.heroPickReveal(sel,cont); else cont?.(); }); const z=this.tapZones[this.tapZones.length-1]; if(z)z.tag='heropick_start';
   }
+  /* ภาพเบลอ = ย่อแบนเนอร์เหลือ 24×14 แล้วยืดกลับ (กล้องกรองภาพให้นุ่มเอง · 1 KB ต่อตัว) */
+  heroPickBlur(rk){ if(!this.textures.exists(rk)||!this.textures.createCanvas)return null; const k='_hpblur_'+rk; if(!this.textures.exists(k)){ const t=this.textures.createCanvas(k,24,14),c=t?.getContext?.(); if(!c)return null; c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(this.textures.get(rk).getSourceImage(),0,0,24,14); t.refresh(); } return k; }
   /* v8.3.49 เจ้าของ (ข้อ 5): ช่องสุดท้ายเป็นของผู้เล่น · เงาย้อนแสงเรืองสีประจำฮีโร่ที่เลือก + ชื่อ + Ruby พูดชื่อ (ไม่วาดฮีโร่) · สั่น · แตะ/2.8 วิ ไปบทสอน */
   heroPickReveal(id,cont){ const w=this.W,h=this.H,ch=CHARACTERS[id]||{},col=ch.color||0xffd6e8,hex='#'+col.toString(16).padStart(6,'0'),F='NunitoUI, sans-serif'; let gone=false; this.menuScreen='heroReveal';
     this.menu.removeAll(true); this.tapZones=[]; this.menu.setVisible(true); this.menu.add(this.add.rectangle(0,0,w,h,0x120a18,1).setOrigin(0));
@@ -17506,10 +17515,10 @@ class Game extends Phaser.Scene {
   // ภาพทั้งช่อง (ไม่ยืดแบบ 9 ส่วน) · h ไม่ใส่ = ตามสัดส่วนช่อง
   tuImg(key,cell,x,y,w,h){ if(!this.tuHas(key))return null; this.tuFrames(key); const [cw,ch]=TEMPLE_UI[key]; return this.add.image(x,y,key,'cell'+cell).setDisplaySize(w,h??w*ch/cw); }
   // กรอบ 9 ส่วน มุมบนซ้ายที่ (x,y) · มุมย่อตามความสูง (k=h/cellH) ไม่ยืด · คืน container
-  tuPanel(key,cell,x,y,w,h,cap){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
+  tuPanel(key,cell,x,y,w,h,cap,wide){ if(!this.tuHas(key))return null; const [cw,ch,,ns]=TEMPLE_UI[key]; this.tuFrames(key);
     const c=this.add.container(x,y); if(!ns){ c.add(this.add.image(0,0,key,'cell'+cell).setOrigin(0).setDisplaySize(w,h)); return c; }
     const [l,t,r,b]=ns; let k=h/ch; if(cap)k=Math.min(k,cap); if((l+r)*k>w)k=w/(l+r);
-    const xs=[0,l*k,w-r*k,w],ys=[0,t*k,h-b*k,h];
+    const e=wide?Math.max(1,Math.min(wide,w*.2/(Math.max(l,r)*k))):1,xs=[0,l*k*e,w-r*k*e,w],ys=[0,t*k,h-b*k,h];   /* v8.3.264 wide = คลายปลายซ้าย/ขวาที่อาร์ตวาดมาแบน */
     for(let j=0;j<9;j++){ const cx=j%3,cy=Math.floor(j/3),f='c'+cell+'_'+j,dw=xs[cx+1]-xs[cx],dh=ys[cy+1]-ys[cy]; if(dw<=0.01||dh<=0.01||!this.textures.get(key).has(f))continue;
       c.add(this.add.image(xs[cx],ys[cy],key,f).setOrigin(0).setDisplaySize(dw+(cx<2?.5:0),dh+(cy<2?.5:0))); }   // +.5 กันรอยต่อ
     c._tuK=k; return c; }
@@ -22076,7 +22085,7 @@ class Game extends Phaser.Scene {
       g.clear(); if(!cur)return; const R=spot.r; g.lineStyle(3000,0x080410,.62*spot.a).strokeCircle(cur.x,cur.y,R+1500); g.lineStyle(4,0xfff1a8,.9*spot.a).strokeCircle(cur.x,cur.y,R); };
     const tw=this.tweens.addCounter({from:0,to:1,duration:1e9,onUpdate:draw});
     const finish=()=>{ if(done)return; done=true; timers.forEach(t=>t.remove?.()); pointTick?.remove(); ruby.destroy(); tw.remove(); g.destroy(); lab.destroy(); hint.destroy(); this._finishStoryCutscene=null;
-      cam.pan(this.player.x,this.player.y,380,'Sine.easeInOut',true,(c,k)=>{ if(k<1)return; cam.startFollow(this.player,false,.2,.2); if(this.state==='cinematic'){ this.state='play'; this.physics.resume(); } }); };
+      let back=false; const home=()=>{ if(back)return; back=true; cam.startFollow(this.player,false,.2,.2); if(this.state==='cinematic'&&!this._finishStoryCutscene&&!this._msnChoice&&!this._mc){ this.state='play'; this.physics.resume(); } }; cam.pan(this.player.x,this.player.y,380,'Sine.easeInOut',true,(c,k)=>{ if(k>=1)home(); }); if(typeof setTimeout==='function')setTimeout(()=>{ if(!back&&this.player?.active&&this.state==='cinematic')home(); },1600); };   /* v8.3.264 🐞 เจ้าของ (C1-3 กดอะไรไม่ได้): กลับสู่เกมไม่พึ่งกล้องอย่างเดียว */
     this._finishStoryCutscene=()=>{}; let t=0;
     tg.forEach((q,i)=>{ timers.push(this.time.delayedCall(t,()=>{ if(done)return; cur=q; cam.pan(q.x,q.y,i?420:520,'Sine.easeInOut',true); spot.r=Math.max(420,q.r*4); spot.a=0;
       this.tweens.add({targets:spot,r:q.r,a:1,duration:520,delay:i?260:360,ease:'Cubic.out'}); lab.setText(q.l).setAlpha(0); this.tweens.add({targets:lab,alpha:1,duration:220,delay:i?300:420}); Sfx.ui?.(); })); t+=i?1350:1550; });
@@ -23616,7 +23625,7 @@ class Game extends Phaser.Scene {
       S.cancelCurse=null; S.popupOn=false; done=true;
       this.input?.off?.('pointerdown',onTap); this.events?.off?.('shutdown',shutdown);
       delay?.remove?.(false); L.destroy();
-      if(resume&&this.state==='cinematic'){this.state=prev;this.physics?.resume?.();}
+      if(resume&&this.state==='cinematic'){this.state=prev==='cinematic'?'play':prev;this.physics?.resume?.();}
     };
     const t0=this.time?.now||0,onTap=p0=>{ if(done||!p0||this.state!=='cinematic')return; if((this.time?.now||0)-t0<450)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,px=p0.x/k,py=p0.y/k; const z=zones.find(z=>Math.abs(px-z.x)<=cw/2+6&&Math.abs(py-z.y)<=ch/2+6); if(!z)return; done=true; this.input?.off?.('pointerdown',onTap);
       this.tweens.add({targets:z.card,scale:1.18,duration:160,yoyo:true}); this.screenFlash?.(0xff8fb0,.18,220);
@@ -24723,13 +24732,13 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   popHeadH(key,w,room){ if(!key||!this.realTex?.(key))return 0; const full=Math.round(w*315/720); return room>=full?full:room>=90?Math.floor(room):0; }
   popHead(L,key,x,y,w,h){ const s=w/720,vis=Math.min(315,h/s),cy=(315-vis)*.45,im=this.add.image(x,y-cy*s,key).setOrigin(0).setDisplaySize(w,315*s).setCrop(0,cy,720,vis); L.add(im); return im; }
   popFrame(L,x,y,w,h,cell=0){ const p=typeof TEMPLE_UI!=='undefined'&&TEMPLE_UI.pop126_frame&&this.realTex?.('pop126_frame')?this.tuPanel?.('pop126_frame',cell,x,y,w,h,.75):null; if(p)L.add(p); return p; }
-  popPlate(L,cell,x,y,w,h){ const p=typeof TEMPLE_UI!=='undefined'&&TEMPLE_UI.pop126_card&&this.realTex?.('pop126_card')?this.tuPanel?.('pop126_card',cell,x,y,w,h):null; if(p)L.add(p); return p; }
+  popPlate(L,cell,x,y,w,h){ const p=typeof TEMPLE_UI!=='undefined'&&TEMPLE_UI.pop126_card&&this.realTex?.('pop126_card')?this.tuPanel?.('pop126_card',cell,x,y,w,h,0,1.55):null; if(p)L.add(p); return p; }
   msnChoice(P){ if(this.state!=='play'||this._msnChoice||!this.add?.container||!this.camUI||!this.input?.on)return false; const W=this.W,H=this.H,F='NunitoUI, sans-serif',L=this.camUI(this.add.container(0,0).setDepth(131)); L.setScrollFactor?.(1); this.physics?.pause?.(); this.state='cinematic';
     const pw=Math.min(W-28,360),items=[],T=(s,sz,col)=>this.add.text(W/2,0,s,{fontFamily:F,fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',wordWrap:{width:pw-36}}).setOrigin(.5,0); let h=16;
     const put=(t,gap)=>{ items.push([t,h]); h+=(t.height||18)+gap; }; if(P.kind)put(T(P.kind,12,'#d8c4b0'),2); put(T(P.titleArt&&this.realTex?.(P.banner)?P.titleArt:P.title,20,'#ffe08a'),8); if(P.strip&&this.realTex?.(P.strip.key)){ const c=this.add.container(0,0),n=P.strip.f.length; P.strip.f.forEach(([f,on],i)=>c.add(this.add.image(W/2+(i-(n-1)/2)*42,18,P.strip.key,f).setDisplaySize(36,36).setAlpha(on?1:.25))); items.push([c,h]); h+=44; } for(const l of P.lines||[])if(l.t)put(T(l.t,l.sz||13,l.c||'#ffffff'),8);
     const zones=[],toggles=[],CH=P.ch||66,cards=P.cards||[],btn=P.buttons||[]; h+=4; const y0=h; h+=cards.length*(CH+8)+(btn.length?52:0); h+=10; const bh=this.popHeadH?.(P.banner,pw-20,H-28-h)||0,fr=bh?bh+4:0; h+=fr; const top=Math.round((H-h)/2),px=(W-pw)/2;
     L.add(this.add.rectangle(0,0,W,H,0x120a06,.72).setOrigin(0)); const bg=this.add.graphics(),fp=this.popFrame?.(L,px-6,top-6,pw+12,h+12); if(!fp)bg.fillStyle(0x2a1a12,.98).fillRoundedRect(px,top,pw,h,16).lineStyle(3,0xffd166,1).strokeRoundedRect(px,top,pw,h,16); if(bh){ this.popHead(L,P.banner,px+10,top+10,pw-20,bh); if(fp)this.popFrame(L,px-6,top-6,pw+12,h+12,1); } L.add(bg); for(const [t,y] of items){ t.y=top+fr+y; L.add(t); }
-    cards.forEach((c,i)=>{ const y=top+fr+y0+i*(CH+8),x=px+14,w=pw-28; if(c.door){ this.delveDoorDraw(L,c,x,y,w,CH); zones.push({x,y,w,h:CH}); return; } const pl=[0,1].map(n=>this.popPlate?.(L,n,x,y,w,CH)),ix=x+(pl[0]?46:30),tx=x+(pl[0]?76:58),tr=pl[0]?26:10,ty=pl[0]?5:0; const cg=this.add.graphics(),draw=()=>{ const on=c.q?.on; if(pl[0]&&pl[1]){ pl[0].setVisible(!on); pl[1].setVisible(!!on); return; } cg.clear().fillStyle(on?0x42744f:0x3a2618,1).fillRoundedRect(x,y,w,CH,12).lineStyle(on?3:2,on?0x99ffc3:c.col,1).strokeRoundedRect(x,y,w,CH,12); }; draw(); L.add(cg); L.add(c.art&&this.realTex?.(c.art[0])?this.add.image(ix,y+CH/2,c.art[0],c.art[1]).setDisplaySize(50,50):this.add.text(ix,y+CH/2,c.em,{fontSize:'28px'}).setOrigin(.5)); const n=this.add.text(tx,y+12+ty,c.name,{fontFamily:F,fontStyle:'bold',fontSize:'15px',color:'#fff4dc'}),s=this.add.text(tx,y+34+ty/2,c.txt,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#e8d8c8'}); for(const q of [n,s])if(q.width>w-(tx-x)-tr)q.setScale((w-(tx-x)-tr)/q.width); L.add([n,s]); if(c.thumbs?.length){ const tw=(w-(tx-x)-tr)/c.thumbs.length; c.thumbs.forEach((q,k)=>{ const qx=tx+k*tw,qy=y+CH-(pl[0]?21:15); L.add(q.art&&this.realTex?.(q.art[0])?this.add.image(qx+11,qy,q.art[0],q.art[1]).setDisplaySize(22,22):this.add.text(qx+11,qy,q.em,{fontSize:'15px'}).setOrigin(.5)); const m=this.add.text(qx+25,qy,q.name,{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#ffe9a8'}).setOrigin(0,.5); if(m.width>tw-30)m.setScale((tw-30)/m.width); L.add(m); }); } (btn.length?toggles:zones).push({x,y,w,h:CH,flip:()=>{ c.q.on=!c.q.on; draw(); }}); });
+    cards.forEach((c,i)=>{ const y=top+fr+y0+i*(CH+8),x=px+14,w=pw-28; if(c.door){ this.delveDoorDraw(L,c,x,y,w,CH); zones.push({x,y,w,h:CH}); return; } const pl=[0,1].map(n=>this.popPlate?.(L,n,x,y,w,CH)),ix=x+(pl[0]?58:30),tx=x+(pl[0]?87:58),tr=pl[0]?36:10,ty=pl[0]?5:0; const cg=this.add.graphics(),draw=()=>{ const on=c.q?.on; if(pl[0]&&pl[1]){ pl[0].setVisible(!on); pl[1].setVisible(!!on); return; } cg.clear().fillStyle(on?0x42744f:0x3a2618,1).fillRoundedRect(x,y,w,CH,12).lineStyle(on?3:2,on?0x99ffc3:c.col,1).strokeRoundedRect(x,y,w,CH,12); }; draw(); L.add(cg); L.add(c.art&&this.realTex?.(c.art[0])?this.add.image(ix,y+CH/2,c.art[0],c.art[1]).setDisplaySize(50,50):this.add.text(ix,y+CH/2,c.em,{fontSize:'28px'}).setOrigin(.5)); const n=this.add.text(tx,y+12+ty,c.name,{fontFamily:F,fontStyle:'bold',fontSize:'15px',color:'#fff4dc'}),s=this.add.text(tx,y+34+ty/2,c.txt,{fontFamily:F,fontStyle:'bold',fontSize:'12px',color:'#e8d8c8'}); for(const q of [n,s])if(q.width>w-(tx-x)-tr)q.setScale((w-(tx-x)-tr)/q.width); L.add([n,s]); if(c.thumbs?.length){ const tw=(w-(tx-x)-tr)/c.thumbs.length; c.thumbs.forEach((q,k)=>{ const qx=tx+k*tw,qy=y+CH-(pl[0]?21:15); L.add(q.art&&this.realTex?.(q.art[0])?this.add.image(qx+11,qy,q.art[0],q.art[1]).setDisplaySize(22,22):this.add.text(qx+11,qy,q.em,{fontSize:'15px'}).setOrigin(.5)); const m=this.add.text(qx+25,qy,q.name,{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:'#ffe9a8'}).setOrigin(0,.5); if(m.width>tw-30)m.setScale((tw-30)/m.width); L.add(m); }); } (btn.length?toggles:zones).push({x,y,w,h:CH,flip:()=>{ c.q.on=!c.q.on; draw(); }}); });
     btn.forEach((c,i)=>{ const gap=10,w=(pw-28-gap*(btn.length-1))/btn.length,x=px+14+i*(w+gap),y=top+fr+y0+cards.length*(CH+8); bg.fillStyle(c.col,1).fillRoundedRect(x,y,w,46,13).lineStyle(2,0xfff0c8,.55).strokeRoundedRect(x,y,w,46,13); L.add(this.add.text(x+w/2,y+23,c.name,{fontFamily:F,fontStyle:'bold',fontSize:(c.sz||17)+'px',color:'#ffffff'}).setOrigin(.5)); zones.push({x,y,w,h:46}); });
     const t0=this.time?.now||0,C={}; let done=false;
     const cancel=()=>{ if(done)return; done=true; this.input?.off?.('pointerdown',onTap); this.events?.off?.('shutdown',cancel); if(L.active!==false)L.destroy(); if(this._msnChoice===C)this._msnChoice=null; if(this.state==='cinematic'){ this.state='play'; this.physics?.resume?.(); } };
@@ -25695,7 +25704,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const generation=this._summaryView;const z={...r,tag,fn:()=>{if(this.state==='summary'&&generation===this._summaryView&&this._summaryBtns.includes(z))fn();}};this._summaryBtns.push(z);return[g,t];
   }
   showStageSummary(last){
-    this.texLobbyBack?.();
+    this.texLobbyBack?.();this.lobbyPreload?.();
     this.stopSummaryPresentation();this.loadBook?.();
     if(this.state!=='dead'&&!this._quitSummary&&typeof Stats!=='undefined')Stats.end(this,'win');
     this.state='summary';this.physics.pause();this.player.setVelocity(0,0);this._summaryLast=last;
@@ -26204,6 +26213,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(first)this.time?.delayedCall?.(150,()=>{ if(ok())Sfx.orderCue?.('a20_steps',.35,.3); });
     if(vo&&typeof VoiceActing!=='undefined'&&A07_CATALOG[vo]&&!Save.data?.settings?.noRuby)this.time?.delayedCall?.(first?650:380,()=>{ if(ok())VoiceActing.play?.(this,vo,ok); }); }
   rubyEnterStage(done){const c=this._rubyEntry;if(!c?.active){done();return;}let ended=false;
+    c.once?.('destroy',()=>{if(!ended&&this.state==='loading'&&this.sys?.isActive?.()!==false){ended=true;done();}});   /* v8.3.264 ม่านถูกเก็บก่อนจบ = เข้าด่านต่อ ไม่ค้างที่ loading */
     const finish=()=>{if(ended||!c.active)return;ended=true;c._skip=null;c.destroy();done();if(this.hubMotionAllowed())this.cameras.main.fadeIn(650,9,7,12);};
     if(!this.hubMotionAllowed()){finish();return;}
     let leaving=false;const leave=ms=>{if(leaving)return;leaving=true;try{Sfx.orderCue?.('a20_curtain_out',.45,.3);}catch(e){}if(c._ct)c._ct.out(ms,finish);else finish();};   /* v8.2.84 A20 */
@@ -31169,7 +31179,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       this.screenFlash(p.color,p.jackpot?0.6:0.35,320);if(p.jackpot){this.screenShake(400,0.012);}
       { const bt=!p.mimic&&opts.bonusText?opts.bonusText(upTier||tier):''; if(bt){const bl=this.add.text(cx,Math.min(cy+R+92,h-30),'Chest bonus  '+bt,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffe08a',stroke:'#1a0f24',strokeThickness:4}).setOrigin(0.5);cont.add(bl);} }   // v7.8.97 โบนัสหีบแสดงในหน้าวงล้อ (เดิมเป็นป้ายแยก)
       const finish=(dn)=>{ this._rollBtns=[]; this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{ cont.destroy(true);
-        this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume();
+        this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume();
         if(p.mimic){ opts.onMimic&&opts.onMimic(); return; }
         if(dn){ this.openDoubleOrNothing(p,()=>done&&done(upTier||tier,p)); return; }
         p.give(); done&&done(upTier||tier,p); if(this._prizeLevelUp){this._prizeLevelUp=false;if(this.state==='play')this.openLevelUp();} }}); };
@@ -31364,7 +31374,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       later(420,()=>{ this.screenFlash(p.color,p.jackpot?0.6:0.3,300);if(p.jackpot){this.screenShake(360,0.012);if(Sfx.legend)Sfx.legend();hint.setText('JACKPOT!').setColor('#ffd166').setFontSize('20px');}else{if(Sfx.clear)Sfx.clear();hint.setText('You got '+p.name+' '+p.sub);}
         cards.forEach((o,j)=>{if(o!==cd)later(350+j*160,()=>flip(o,false));}); });
       const close=(times,after)=>{ if(closing||!active())return;closing=true;this._rollBtns=[];this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{ if(!active())return;this.clearMysteryCards();
-        if(!after){ this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume(); }
+        if(!after){ this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play');if(this.state!=='paused')this.physics.resume(); }
         for(let k=0;k<times;k++)p.give(); if(after)after(); else done&&done(); }}); };
       if(!opt.choice){ later(2300,()=>close(1)); return; }
       // v6.55: Double or Nothing / Reroll (Ad)
@@ -31457,7 +31467,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2,sp=this.add.circle(cx,cy,4,col,1).setScrollFactor(1);this.camUI(sp);cont.add(sp);this.tweens.add({targets:sp,x:cx+Math.cos(a)*(90+Math.random()*40),y:cy+Math.sin(a)*(90+Math.random()*40),alpha:0,scale:0.3,duration:520,ease:'Cubic.out'});}
     this.time.delayedCall(1050,()=>{
       this.tweens.add({targets:cont,alpha:0,duration:220,onComplete:()=>{cont.destroy(true);
-        this.state=this._prevRollState==='rolling'?'play':(this._prevRollState||'play'); if(this.state!=='paused')this.physics.resume();
+        this.state=['rolling','cinematic'].includes(this._prevRollState)?'play':(this._prevRollState||'play'); if(this.state!=='paused')this.physics.resume();
         if(onDone)onDone();
       }});
     });
@@ -33364,6 +33374,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(time>(this._genTexAt||0)){ this._genTexAt=time+1000; this.codeGenericTex?.(); }   /* v8.1.156 */
     if(this._shockG?.active&&(!this._taro?.enabled||this.state!=='play'))this._shockG.clear();   /* v8.1.157 */
     let dt=delta/1000; if(this.state!==this._stSeen){ if(this.state!=='play'){this.voiceStop?.(this.player);Save.flushSave?.();}this._stSeen=this.state; this._stAt=Date.now(); }   // v7.9.45 เวลาเริ่มของแต่ละ state (ล็อกหน้าจบด่านนับจากตอนเปิด) · v8.3.66 ออกจาก play = เขียนเซฟที่ค้างทันที
+    this.lockWatch?.();   /* v8.3.264 */
     this.texRunTick?.(dt);   /* v8.3.166 เจ้าของ: graphic ran out of memory ระหว่างเล่น */
     if(this.state==='play')this.physSpeedTick?.(delta); this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.hungerTick?.(dt);this.floorTick?.(dt);this.mwShadowTick?.(dt);this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode||this._dream)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
     this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
@@ -33783,6 +33794,7 @@ const FEEL={
   drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, wave:{ms:800,cap:[36,18,0]},
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
+const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
 const FEEL_KEEP=['isBoss','isMini','isElite','isDummy','_waveObjectiveTarget','_wispRaider','_mimic','_hcTag','_hcBrute','_huntFlee','_hunter','_huntCaptain','_fogShade','_fogWraith','_gpFoe','_golem','_c1Pinata','_c1Miner','_missionDeathArt','_fleeing'];
 Object.assign(Game.prototype,{
   feelOn(){ return (Save.data?.settings?.vfx??1)!==0&&PERF.lvl<2&&!!this.tweens&&!!this.add?.image; },
@@ -33838,6 +33850,15 @@ Object.assign(Game.prototype,{
     const o={t:0}; let n=0; this.tweens.add({targets:o,t:1,delay:D.aim,duration:D.fall,ease:'Quad.in',onUpdate:()=>{ if(!sp.active)return; sp.setVisible(true); sp.y=gy-D.h*(1-o.t); sp._air=1-o.t; sp.setDepth(gy+2); if(sp._act)sp.setFrame?.(2);
         if(on&&sp.type==='Sprite'&&o.t>=n*.24&&n<4){ n++; const g=put(this.camWorld(this.add.image(sp.x,sp.y,sp.texture.key,sp.frame?.name).setOrigin(sp.originX,sp.originY).setScale(sp.scaleX*.92,sp.scaleY*1.2).setFlipX(!!sp.flipX).setTint(col).setAlpha(.5).setDepth(gy+1))); this.tweens.add({targets:g,alpha:0,duration:240,onComplete:()=>g.destroy()}); } },
       onComplete:()=>{ if(sp.active){ sp.setPosition(gx,gy).setVisible(true); } sp._gy=null; sp._air=0; if(on&&sp.active&&this.state==='play'){ this.shockPop?.(gx,gy,150,col,gy-1); this.mochiChunks?.(gx,gy-6,col,true); const c=put(this.camWorld(this.add.container(gx,gy-2).setScale(1,.55).setDepth(-99040))); this.crackFx?.(c,0,0,64,col,900); this.time.delayedCall(1000,()=>c.active&&c.destroy(true)); this.screenShake?.(180,.007); this.hitStop?.(D.stop); } cb(); }}); },
+  /* v8.3.264 🐞 เจ้าของ: หลังสอน กดอะไรไม่ได้แต่ภาพยังขยับ → ตัวกันค้าง: ฉากหยุดเกมที่ไม่มีเจ้าของ หรือ Lobby ที่ไม่มีปุ่มเลย = คืนการควบคุมเอง + ส่งเหตุการณ์ soft_lock (รู้ต้นเหตุครั้งหน้า) */
+  lockWatch(){ const now=Date.now(),n=this.input?.listenerCount?.('pointerdown')||0; if(this.state==='play'){ this._lkBase=n; this._lkAt=0; return; }
+    const over=this._mc||this._rubyTalk?.active||this._rubyEntry?.active||this.storyLayer?.visible||this._adBusy;
+    const run=this.state==='cinematic'&&!over&&!this._finishStoryCutscene&&!this._msnChoice&&!this._dealL?.active&&!this._jewelClose&&!['bossIntro','bossVictory'].includes(this.mode)&&!this.time?.paused&&n<=(this._lkBase??0);
+    const hub=this.state==='menu'&&!over&&['hub','char'].includes(this.menuScreen||'hub')&&!!this.menu?.visible&&!(this.tapZones||[]).length&&!this._enteringStageArt&&!this._chestOpen&&!this._gachaBusy&&!this._craftRolling;
+    if(!run&&!hub){ this._lkAt=0; return; } if(!this._lkAt||now-(this._lkSeen||now)>1500)this._lkAt=now; this._lkSeen=now; if(now-this._lkAt<(run?LOCK_RUN_MS:LOCK_HUB_MS))return; this._lkAt=0;
+    try{ Tele.ev('soft_lock',{at:run?'run':'menu',scr:this.menuScreen||'',mode:this.mode||'',feat:!!this._featC?.active,fly:!!this._featFly,sup:this._supTeach|0}); }catch(e){}
+    if(run){ this.state='play'; this.physics?.resume?.(); if(this.player?.active)this.cameras?.main?.startFollow?.(this.player,false,.2,.2); }
+    else { this._featC?.destroy?.(); this._featC=null; this._featFly=false; this._featBusy=false; this._featQ=null; this.buildMenuScreen(); } },
   feelTap(){ if(this.bossVictorySkip())return true; this.killShowSkip(); return false; },
 
   /* D ปิดเวฟ: มอนธรรมดาที่เหลือกลายเป็นภาพแล้วแตกจากใกล้ไปไกลใน 0.8 วิ · ไม่นับเป็นฆ่า ไม่ให้ EXP/ของเพิ่ม · เม็ดบนพื้นกระเด้งออก (จำนวนเท่าเดิม) */
@@ -33912,7 +33933,9 @@ Object.assign(Game.prototype,{
     const G=this.add.graphics(),kd=this._smap.kind,dirt=kd==='dirt',H=g.hw+(this._smap.organic?46:24),[dk,bar,post]=SMAP_LOOK[kd].door||[0x10202a,0x8fb3c1,0x5f8494]; if(dirt){ const r=mulberry32(90+g.ph*7|0),L=[]; for(let y=-H;y<=H;y+=44)for(let x=-30;x<=30;x+=60)L.push([x+(r()-.5)*26,y+(r()-.5)*20,38+r()*16]); for(const [x,y,q] of L)G.fillStyle(0x1c110a,1).fillCircle(x,y+8,q+7); for(const [x,y,q] of L){ G.fillStyle(0x7a5630,1).fillCircle(x,y,q); G.fillStyle(0x94704a,1).fillCircle(x-q*.2,y-q*.25,q*.6); } }
     else if(kd==='ice'){ const r=mulberry32(40+g.ph*11|0); G.fillStyle(0x1b3c58,1).fillRoundedRect(-42,-H-4,84,H*2+8,16); for(let y=-H;y<H-10;y+=52){ const h=Math.min(48,H-y); G.fillStyle(0x7fbfe6,1).fillRoundedRect(-36,y+2,72,h,10); G.fillStyle(0xbfeaff,1).fillRoundedRect(-30,y+5,34+r()*20,h*.42,8); G.fillStyle(0xf2fdff,.9).fillTriangle(-24,y+10,-4,y+10,-24,y+24); G.lineStyle?.(3,0x3f7fae,.6); G.beginPath?.(); G.moveTo?.(-20+r()*30,y+8); G.lineTo?.(-8+r()*24,y+h*.55); G.lineTo?.(-16+r()*36,y+h-4); G.strokePath?.(); } }
     else if(this.smapDoorC2(G,kd,H,[dk,bar,post],g)){} else { G.fillStyle(0x0b151b,.75).fillRect(-26,-H,52,H*2); for(let y=-H+16;y<H;y+=38){ G.fillStyle(dk,1).fillRoundedRect(-34,y-3,68,20,8); G.fillStyle(bar,1).fillRoundedRect(-32,y-1,64,13,6); } for(const x of [-36,24]){ G.fillStyle(dk,1).fillRoundedRect(x-3,-H-4,18,H*2+8,7); G.fillStyle(post,1).fillRoundedRect(x,-H,12,H*2,6); } }
-    return this.camWorld(G.setPosition(g.x,g.y).setRotation(g.a).setDepth(-99050)); },
+    return this.camWorld(this.smapBake(G,'smdoor_'+g.ph,130,H+40).setPosition(g.x,g.y).setRotation(g.a).setDepth(-99050)); },
+  /* v8.3.264 🐞 เจ้าของ (C1-2 กระตุก): ประตูที่วาดด้วยโค้ดถูกคำนวณรูปทรงใหม่ทุกเฟรมแม้อยู่นอกจอ (5 บาน = 23 ms/เฟรม) → วาดลงภาพครั้งเดียว · วาดไม่ได้ = ใช้แบบเดิม */
+  smapBake(G,key,hw,hh,k=2){ if(!G.generateTexture||!this.textures?.exists)return G; try{ if(this.textures.exists(key))this.textures.remove(key); G.setScrollFactor(0).setPosition(hw*k,hh*k).setScale(k).generateTexture(key,Math.ceil(hw*2*k),Math.ceil(hh*2*k)); if(!this.textures.exists(key))throw 0; const im=this.add.image(0,0,key).setScale(1/k); im.once('destroy',()=>{ if(this.textures?.exists?.(key))this.textures.remove(key); }); G.destroy(); return im; }catch(e){ return G.setScrollFactor(1).setScale(1); } },
   smapOpen(k){ const M=this._smap; if(!M||k<=M.ph)return; for(let i=M.ph+1;i<=k;i++){ const o=M.doors[i],wait=o?this.doorBurst?.(M.gates[i],M.kind)||0:0; M.doors[i]=null; if(o&&M.kind==='ice'){ const g=M.gates[i]; for(let n=-2;n<=2;n++)this.burst?.(g.x-Math.sin(g.a)*n*85,g.y+Math.cos(g.a)*n*85,n%2?0xffffff:0x9fe6ff); } if(o?.frame&&o.texture?.key==='sm_'+M.kind+'_gate'){ const f={v:0}; this.tweens.add({targets:f,v:7.99,delay:wait,duration:SMAP_CFG.gateMs,onUpdate:()=>{ if(o.active)o.setFrame(Math.floor(f.v)); },onComplete:()=>o.destroy()}); } else if(o)this.tweens.add({targets:o,alpha:0,scaleX:M.organic?1.5:M.kind==='ice'?1.35:.2,scaleY:M.organic?.8:1,delay:wait,duration:M.kind==='ice'?260:320,ease:'Cubic.in',onComplete:()=>o.destroy()}); } M.ph=k; M.wait=0; M.S=SMAP=smapShape(M,k); const p=this.player; this.time?.delayedCall?.(500,()=>{ if(this._smap===M)this.floatText?.(p.x,p.y-90,M.names[k]+' is open',0xffe08a); }); },
   smapIn(k){ const M=this._smap,R=M.rooms[k],p=this.player; return !dreamNear({parts:[{pts:R.pts,r:R.r}]},p.x,p.y,60); },
   /* บอสรอในห้องจนกว่าเราจะเดินเข้าไป · ครบ SMAP_CFG.wait วิ = บอสออกมาหาเอง */
