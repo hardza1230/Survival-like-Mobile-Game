@@ -1,0 +1,86 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 129: late-stage monsters that look cool and menacing. 41 sprite sheets.
+
+WHY
+All five Chapter 3 stages share the same five small round monsters, and two Chapter 2 stages look too cute. Late stages must feel dangerous. Every monster needs its own silhouette.
+
+STYLE
+Dark fairy tale, painted 2D game sprite, dark warm outline, 2-3 step shading, glossy highlights. View: 3/4 top-down, the monster faces RIGHT.
+Match the quality and mood of these existing files: assets/art/ch3_bosses/c3_mini1.webp to c3_mini5.webp and assets/art/ch2_root/ (Root Throne monsters).
+- Sharp, uneven silhouettes. Read clearly as a black shape at 70 px. No ball with a face.
+- Small sharp glowing eyes. No pink cheeks, no big shiny eyes, no smile.
+- Muted body colors (80 percent) plus one glowing accent color of the stage. Never brighter than the player hero.
+- Everything is food, fruit, kitchen or garden material taken over by the Hunger (violet smoke, dry roots, glowing cracks).
+
+NEVER
+No skull, skeleton, blood, guts, demon horns, crown, clown. No text, logo, ground shadow, background, checkerboard or white halo. No projectile or effect detached from the body.
+
+SHEET (every file)
+PNG 32-bit RGBA, real transparency, 768x960, 20 frames, 4 columns x 5 rows, each frame exactly 192x192, no gaps, left to right, top to bottom.
+- Frames 0-7: walk loop, frame 7 flows back into frame 0.
+- Frames 8-15: attack, starts and ends in the pose of frame 0, clear wind-up in frames 9-11.
+- Frames 16-19: death: flinch, break, collapse, fading scraps.
+Centered, feet at y=177 in every frame (flying monsters: lowest point about y=150). Body height in frame 0: basic, fast, shooter, bomber 135-150 px, tank 155-165 px, siege 165-172 px. Keep 6 px free on every side, also in the attack. Same size, colors and details in all frames; only limbs, cloth and tail move.
+
+GROUP A - CHAPTER 3 (30 files)
+
+C3-1 Ashen Seedfields - burnt fields; black straw, orange embers, rusty plough iron. Reference: assets/art/ch3_bosses/c3_mini1.webp
+c31_m_basic.png - Straw Reaperling: thin hunched scarecrow of burnt straw, one hand is a hay hook, ember eyes, torn sack hood; attack: hook slash
+c31_m_fast.png - Cinder Locust: long flat locust made of wheat husks, burning hind legs, blade-like wings; attack: leaping bite
+c31_m_shooter.png - Husk Crow: straw crow perched on one pole leg, open beak glowing like a furnace; attack: spits a burning seed
+c31_m_bomber.png - Bursting Grain Sack: overfilled grain sack with stitched mouth, seams splitting with orange light; attack: swells and shakes
+c31_m_tank.png - Plough Boar: boar of scorched soil, tusks are plough blades, furrowed back with embers; attack: head swing
+c31_m_siege.png - Haystack Hulk: giant walking haystack, rake arms, hollow burning mouth; attack: slow two-arm slam
+
+C3-2 Hollow Orchard - hollow orchard; wine red, pale cream, grey bark. Reference: assets/art/ch3_bosses/c3_mini2.webp
+c32_m_basic.png - Core Gnawer: gnawed apple core standing on root legs, jagged jaw with seed teeth, hollow eyes; attack: bite
+c32_m_fast.png - Peel Serpent: snake made of one long curling apple peel, razor edge, violet inside; attack: spring strike
+c32_m_shooter.png - Cherry Slinger: two scowling withered cherries sharing one body, stems used as a sling; attack: whips a cherry stone
+c32_m_bomber.png - Rotting Fig: bruised fig splitting open like petals, violet glow and seeds inside; attack: swells and cracks wider
+c32_m_tank.png - Stump Gnasher: tree stump with a saw-toothed mouth across the top, thick root legs, bark plates; attack: chomp
+c32_m_siege.png - Harvest Husk: dead fruit tree walking, empty baskets on its back, very long branch arms, hollow chest; attack: branch sweep
+
+C3-3 Glass Greenhouse Ruins - broken sugar-glass greenhouse; steel blue, pearl, violet, dark lead frames. Reference: assets/art/ch3_bosses/c3_mini3.webp
+c33_m_basic.png - Shardling: small humanoid of broken stained sugar glass, one arm a sharp shard, cracks glow violet; attack: stab
+c33_m_fast.png - Razor Dragonfly: dragonfly with sharp glass wings and needle body, low hover; attack: dart forward
+c33_m_shooter.png - Lens Bloom: iron flower on creeping roots, one big lens eye in the center; attack: lens flashes and fires
+c33_m_bomber.png - Smoke Cloche: cracked glass cloche on iron feet, hunger smoke with violet eyes trapped inside; attack: smoke pushes, cracks spread
+c33_m_tank.png - Framework Crab: crab carrying a broken greenhouse window frame as shell, heavy lead claws; attack: claw crush
+c33_m_siege.png - Chandelier Walker: tall spider-like glass chandelier walking on long arms, violet flames; attack: stabs down with two legs
+
+C3-4 The Seed Vault - seed vault; black iron, dull gold, dark chocolate. Reference: assets/art/ch3_bosses/c3_mini4.webp
+c34_m_basic.png - Lock Imp: living padlock with thin iron limbs, glowing keyhole mouth, chain tail; attack: chain whip
+c34_m_fast.png - Key Hound: lean iron hound, tail is a big key, teeth cut like key bits; attack: lunge bite
+c34_m_shooter.png - Drawer Archer: small walking seed cabinet, its top drawer opens as a crossbow; attack: drawer snaps open and shoots
+c34_m_bomber.png - Sealed Jar: wax-sealed seed jar on clawed feet, cracks glow gold and violet; attack: lid rattles, seal melts
+c34_m_tank.png - Strongbox Guard: two-legged safe-box armour, shield is a round vault door; attack: shield bash
+c34_m_siege.png - Bronze Owl Sentinel: heavy clockwork owl statue, open chest with gears, one eye missing; attack: wing slam
+
+C3-5 Throne of the First Seed - throne of roots; near-black purple, cracked gold, strong violet light. Reference: assets/art/ch3_bosses/c3_mini5.webp
+c35_m_basic.png - Hollow Acolyte: hooded cloak of roots with empty darkness inside, two violet eyes, thorn sickle; attack: sickle cut
+c35_m_fast.png - Thorn Panther: sleek panther of black thorns, long bramble tail, violet eyes; attack: claw pounce
+c35_m_shooter.png - Watching Bloom: black flower with one great violet eye, cracked gold petals, crawling vines; attack: eye narrows and fires
+c35_m_bomber.png - Cursed Seed: cracked gold seed walking on roots, violet light beating inside; attack: shell opens, light grows
+c35_m_tank.png - Root Paladin: broad knight in root armour, closed helmet without any crown, huge thorn shield; attack: shield slam
+c35_m_siege.png - Hand of the Throne: giant hand woven from roots walking on its fingers, violet eye in the palm; attack: rises and slams
+
+GROUP B - CHAPTER 2 REPLACEMENTS (11 files)
+C2-3 Nectar Hive (c23): cursed wax hive, dark amber and burnt wax. C2-4 Four-Season Conservatory (c24): each monster keeps its season color, darkened.
+c23_drone.png - Hive Husk Drone (basic): worker bee with cracked wax shell, hollow amber eyes, torn wings
+c23_dartwing.png - Needle Wasp (fast/dasher): slim wasp, sting as long as a spear; dash pose: body straight like an arrow
+c23_pollen_sniper.png - Stinger Marksman (shooter): wasp aiming a stinger crossbow, single glowing eye
+c23_honey_bomb.png - Boiling Honey Sac (bomber): wasp with swollen boiling honey belly, dark shapes inside
+c23_wax_guard.png - Comb Knight (tank): beetle in honeycomb plate armour, broken comb shield
+c23_choir_moth.png - Dirge Moth (siege): pale moth with eye-pattern wings, ragged cloak
+c23_grub.png - Hungry Grub (grub): grub with a round toothed mouth, amber glow; very simple shape
+c24_budling.png - Thornbud Stalker (basic): thorny bud on four stem legs, petals open as a jaw
+c24_frostbell.png - Frozen Bellwraith (shooter): frozen bellflower spirit, dark inside with ice-blue eyes, icicle hands
+c24_stormfruit.png - Thunder Husk (bomber): charred fruit with lightning trapped inside, cracks glow yellow
+c24_season_wisp.png - Four-Faced Wisp (siege): four leaf masks of the seasons orbiting a dark core
+
+ORDER OF WORK
+1. Deliver only c31_m_basic.png and c35_m_siege.png and wait for approval.
+2. Group A, one full stage at a time, C3-1 to C3-5.
+3. Group B.
+
+OUTPUT
+Folder assets/incoming/late_monsters129/. Exact lowercase file names. Add MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth 192, frameHeight 192, frameCount 20, columns 4, loop true, anchor "bottom", background "transparent", bodyHeight, feetY), PROMPTS.json (exact prompts) and QA_REPORT.json (nothing touches the frame edge, feet move less than 2 px during the walk).

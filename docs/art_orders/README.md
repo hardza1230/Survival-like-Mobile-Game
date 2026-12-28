@@ -83,6 +83,7 @@
 | 122 | `122_PLAIN_OUTFIT_FIVE_HEROES.md` | ชุดเรียบ Everyday ของ Mint/Cocoa/Taro/Yuzu/Sesame: card/roster/ไอคอน 15 + ชีตในด่าน 49 · prompt: `122_PROMPT.txt` | 64 | สูง | 🟢 ผูกแล้ว v8.3.206 |
 | 123 | `123_SUPPORT_PLAIN.md` | ตัวช่วยในชุดเรียบ 6 ฮีโร่: cut-in 6 + ท่าร่าย 6 + ไอคอนหน้า 6 · prompt: `123_PROMPT.txt` | 18 | กลาง | 🟢 ผูกแล้ว v8.3.206 |
 | 128 | `128_OUTFIT_STANDING.md` | ภาพยืนของ Outfit 12 ชุด (Battle 6 + ชุดพิเศษ 6) ท่าเดียวกับ Everyday สำหรับ Lobby/Wardrobe · prompt: `128_PROMPT.txt` | 12 | สูง | 🟡 รออาร์ต · โค้ดเตรียมแล้ว v8.3.238 |
+| 129 | `129_LATE_STAGE_MONSTERS.md` | มอนด่านหลังแบบเท่/น่ากลัว: Chapter 3 แยกชุดทุกด่าน 30 + แทนตัวน่ารักใน C2-3/C2-4 11 · prompt: `129_PROMPT.txt` | 41 | สูง | 🟡 รออาร์ต (ส่งตัวอย่าง 2 ไฟล์ก่อน) |
 | 127 | `127_WARDROBE_ACCESSORIES.md` | ของแต่งตัวชุด Everyday ใช้ได้ 6 ฮีโร่: หมวก 9 · แว่น 7 · แก้ม 6 · คอ 6 (ภาพนิ่ง) · prompt: `127_PROMPT.txt` | 28 | กลาง | 🟢 ผูกแล้ว v8.3.226 · รอ QA มือถือ |
 | 126 | `126_MISSION_POPUPS.md` | หน้าต่าง popup ภารกิจ: กรอบ 2 · ภาพหัว 17 (12 ภารกิจรอง + Pot/Golem/ฤดู/Trial) · ไอคอนจานและปุ่ม 12 · prompt: `126_PROMPT.txt` | 31 | กลาง | 🟢 ผูกแล้ว v8.3.220 · รอ QA มือถือ |
 | 125 | `125_UPGRADE_FORGE.md` | หน้าตีบวก: ค้อนขนม ทั่ง ฉากหลัง + VFX 4 · prompt: `125_PROMPT.txt` | 7 | กลาง | 🟢 ผูกแล้ว v8.3.220 · รอ QA มือถือ |

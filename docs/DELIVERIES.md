@@ -1,15 +1,13 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.241 — World Without Colour
+# Latest delivery: v8.3.242 — Doors & Mirror Shards
+- **เจ้าของ 27 ธ.ค. · Delve เฟส 2B:** ประตูทุกบานมีข้อแลกเปลี่ยน (Frenzy · Twin · Glass) แทน Streak/Risk · โบนัสของดี ห้อง 2 +15% ห้อง 3 +30% · กดออกกลางห้อง = เสียครึ่งถุงเหมือนตาย · สัปดาห์ Deep Delve ถุงโต +30% ต่อประตู และตายครั้งแรกของวันไม่เสียถุง (`DELVE_DEALS`, `delveDealSet`, `delveQuitCost`)
+- **หน้าเลือกประตูใหม่:** การ์ดใหญ่ มีภาพถ้ำของห้อง แถบแดง = ข้อเสีย แถบเขียว = ของที่ได้ (`delveDoorDraw`)
+- **Flavourless · เศษกระจกแบบ Delirium:** เหยียบแล้วกระจกแตก (ไม่ทำดาเมจใคร) 0.4 วิต่อมามอน 4 + Fog Wraith 1 โผล่ล้อม · เริ่ม 4 จุด +1 ทุก 6 วิ ไม่เกิน 6 · Wraith ที่มาเองช้าลง 6 → 12 วิ · ใช้ทั้ง Story และ Delve (`FOG_SHARD`, `fogShard*`)
+- **เทส:** `tests/fog-weather-8393.test.cjs`, `tests/delve-dive-83240.test.cjs` · ดูภาพในเบราว์เซอร์
+
+# Previous delivery: v8.3.241 — World Without Colour
 - **เจ้าของ 27 ธ.ค. · Flavourless:** หมอกขาวบังจอมองไม่เห็น → ทั้งโลกเป็นภาพขาวดำ เหลือสีที่ฮีโร่ ของแต่งตัว วงเตือนอันตราย กระสุนศัตรู และ HUD (`grayInstall`, `graySet`, `fogGray*`) · กติกาและรางวัลเดิม
 - **เบาเครื่อง:** ใส่ในเชเดอร์ปกติ ไม่มีภาพเต็มจอเพิ่ม (หมอกเดิมวาดภาพใหม่ราว 15 ครั้ง/วิ)
 - **หลอด Hunger ทับเลือดบอส:** หลอดจองแถวของตัวเอง แผงบอสต่อข้างล่าง · คำใบ้ท่าบอสเลื่อนลงมาไม่โดนหลอดบัง
 - **เทส:** `tests/fog-gray-83241.test.cjs`, `tests/fog-weather-8393.test.cjs` · ดูภาพในเบราว์เซอร์ทั้งโหมดเดสก์ท็อปและจำลอง Android
-
-# Previous delivery: v8.3.240 — Three-Room Dives
-- **เจ้าของ 27 ธ.ค. · Delve เฟส 2A:** ดำ 1 ครั้ง = 3 ห้อง · ห้อง 1–2 จบที่ภารกิจ + มินิบอส แล้วเลือกประตูหรือกลับบ้าน · ห้อง 3 บอสใหญ่ ของบอส ×2 · ชั้น Guardian/Boss Floor = ห้องสุดท้าย (`DELVE_DIVE`, `delveDoors*`, `delveNextRoom`)
-- **ถุงรางวัล:** ไปต่อ = Sugar ในถุง +15% และฟื้น 25% · ตาย = เสียครึ่ง Sugar (เกียร์และชั้นไม่หาย · Revive ได้คืน) · แอปปิด = กลับบ้าน ได้ถุงตอนเปิดเกม (`Save.data.delveBag`)
-- **ปรับห้อง:** อย่างน้อย 75 วิทุกห้อง · มินิบอสมาก่อนเสมอ · Frozen Pantry 3 ช่วง
-- **การ์ดสถานการณ์:** กองและเรทเดียวกับ Story แต้มอัปการ์ดมีผล การ์ดพิเศษ 4 ใบออกได้ · ห้อง 2–3 โชว์บนประตู · การ์ดเปิดห้องใช้ภาพใบ 117 แล้ว (เดิมขึ้นอีโมจิ)
-- **บั๊กที่เจอระหว่างทำ:** Sugar ที่เก็บหลัง Revive ด้วยโฆษณาไม่เคยถูกฝากเมื่อจบด่าน (ทุกโหมด) → ฝากแล้ว · มอน Horde Rush ไม่แตกตัวจากม็อด Splitting Jelly
-- **เทส:** `tests/delve-dive-83240.test.cjs`, `tests/delve-rooms-83237.test.cjs` · บอทเบราว์เซอร์ดำครบ 3 ห้อง 2 รอบ กลับบ้าน และปิดแอปกลางทาง
