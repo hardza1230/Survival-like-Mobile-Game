@@ -7,6 +7,8 @@
    · ASSET_IMAGES = รูปนิ่งเฟรมเดียว · ASSET_SHEETS = สไปรต์สตริปหลายเฟรม (frame=ขนาดเฟรม px)
      เฟรมเรียง [0 idle, 1 squash(ย่อกว้าง), 2 stretch(ยืดสูง), 3 blink(หลับตา)] */
 const ASSET_IMAGES = {
+  /* v8.3.245 ใบ 128 ภาพยืนของ Outfit (Lobby + หุ่นลองชุด · menu-lazy) */
+  stand_momo:'assets/art/stand128/stand_momo.webp',stand_mint:'assets/art/stand128/stand_mint.webp',stand_cocoa:'assets/art/stand128/stand_cocoa.webp',stand_taro:'assets/art/stand128/stand_taro.webp',stand_yuzu:'assets/art/stand128/stand_yuzu.webp',stand_sesame:'assets/art/stand128/stand_sesame.webp',stand_momo__sakura:'assets/art/stand128/stand_momo__sakura.webp',stand_mint__snow:'assets/art/stand128/stand_mint__snow.webp',stand_cocoa__chef:'assets/art/stand128/stand_cocoa__chef.webp',stand_taro__star:'assets/art/stand128/stand_taro__star.webp',stand_yuzu__summer:'assets/art/stand128/stand_yuzu__summer.webp',stand_sesame__moon:'assets/art/stand128/stand_sesame__moon.webp',
   mouth_red_boss:'assets/art/mouth_red/mouth_red_boss.webp',
   mouth_red_fragment:'assets/art/mouth_red/mouth_red_fragment.webp',
   mouth_red_vent:'assets/art/mouth_red/mouth_red_vent.webp',

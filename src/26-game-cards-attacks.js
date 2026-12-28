@@ -1751,6 +1751,7 @@
     return this.textures.exists(base+'_animated')?base+'_animated':base;
   }
   chapter3ArtKey(type){
+    const own='c3'+(this.stageIndex-9)+'_m_'+(type==='dasher'?'fast':['fast','shooter','bomber','tank','siege'].includes(type)?type:'basic'); if(ASSET_SHEETS[own]&&(this.realTex?.(own)??this.textures.exists(own)))return own;   /* v8.3.245 ใบ 129 */
     const base='c3_e_'+(type==='fast'||type==='dasher'?'fast':type==='shooter'?'shooter':type==='bomber'?'bomber':type==='tank'||type==='siege'?'tank':'basic');
     return this.textures.exists(base+'_animated')?base+'_animated':base;
   }

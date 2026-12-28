@@ -274,7 +274,7 @@ const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Tra
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
-  {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
+  {id:'momo_sakura',hero:'momo',tag:'sakura',no:['hat'],name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
   {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1,def:1},   /* v8.3.205 เจ้าของ: ชุดเรียบ (ใบ 121) = ชุดเริ่มต้นฟรี · def = ใส่เมื่อยังไม่เลือกชุด */
   {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
   {id:'mint_snow',hero:'mint',tag:'snow',no:['hat'],name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
@@ -307,6 +307,8 @@ const Cos={
   skinsFor(hero){ return SKINS.filter(k=>k.hero===hero); },
   skinReady(k){ return !!k?.base||!!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['card_'+k.hero+'__'+k.tag]; },
   skinOwns(id){ return !!this.skinItem(id)?.free||!!this.data().sown[id]; },
+  /* v8.3.245 ใบ 128: คีย์ภาพยืนของชุดนี้ · Everyday / ไม่มีภาพ = null */
+  standKey(hero,k){ if(k===undefined)k=this.skinSel(hero); const q={hero,tag:k?.tag||''}; return q.tag!=='plain'&&this.outfitArt(q)?'stand_'+hero+(q.tag?'__'+q.tag:''):null; },
   skinSel(hero){ const id=this.data().skin[hero],k=this.skinItem(id); return k&&k.hero===hero&&this.skinOwns(id)&&this.skinReady(k)?k:SKINS.find(q=>q.def&&q.hero===hero&&this.skinReady(q))||null; },   /* แถวที่ใส่อยู่ รวมชุดเริ่มต้น */
   skin(hero){ const k=this.skinSel(hero); return k&&!k.base?k:null; },   /* null = ใช้ภาพหลัก */
   tee(){ const t=this.data().tee; return Array.isArray(t)?[(t[0]|0)%COS_DYES.length,(t[1]|0)%COS_DYES.length]:[0,0]; },   /* สีเสื้อ/กางเกงของ Everyday */

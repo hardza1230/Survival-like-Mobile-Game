@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.244';
+const GAME_VERSION = '8.3.245';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -382,6 +382,8 @@ const ARENA_DARK={inS:2,outS:.5,alpha:.7,reach:2400,depth:89900};   // v8.3.217 
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
 /* v8.3.198 เจ้าของ: การ์ด Playstyle เปลี่ยนวิธีเล่น · ด่านละ 1 ครั้งที่ Lv 9 เลือก 1 จาก 3 · ตั้งแต่ Chapter 2 · ไอคอนอีโมจิชั่วคราว (ใบสั่ง 118) */
+/* v8.3.245 เจ้าของ: Hornet Queen (C2-3) นำร่องท่าเป็นชุด · ชุดแรกของแต่ละเฟสคงที่ ต่อไปสุ่มชุดอื่น · rush = Hive Rush · big = ท่าวงแดง */
+const QUEEN_TIRED=2,QUEEN_TIRED_DMG=1.25,QUEEN_HITSTOP=60,QUEEN_SETS={1:[['fan','dive','rush'],['prison','fan','big'],['dive','prison','fan']],2:[['swarm','fan','rush'],['prison','spiral','big'],['dive','spiral','dive']],3:[['prison','spiral','decree'],['dive','swarm','rush'],['spiral','decree','big']]};
 const PLAYSTYLE_LV=9,PLAYSTYLE_FROM=5,PS_NUM={stillSec:1,still:1.5,move:.85,runPx:400,runR:120,runMul:1.6,pullR:220,pullSec:.25,plateKills:4,plateMax:5,plateSec:6,plateNeed:3,plateWin:5,haste:1.4,hasteSec:4,slow:2,bigR:90,bigFoes:3,bombEvery:8,bombFuse:3,bombR:150,bombMul:4,
   /* v8.3.244 เจ้าของอนุมัติตาราง 18 ใบ (28 ธ.ค.) · % ในการ์ด = ×relicDmg */
   spillStep:.01,spillMax:60,sliceSec:1,sliceMul:3,sliceR:52,pickEvery:6,pickHaste:1.5,pickSec:4,boilLow:8,boilHigh:5,boilLowMul:.8,boilHighMul:1.8,jarNeed:30,jarMul:5,jarR:150,jarThrow:240,tabMove:12,tabMul:1.6,tabR:110,

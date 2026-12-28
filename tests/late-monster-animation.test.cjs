@@ -42,7 +42,7 @@ const stageSheets=vm.runInNewContext(source.slice(stageStart,stageEnd)+'\nSTAGE_
 const packing=JSON.parse(fs.readFileSync('assets/incoming/monster_batch6/PACKING.json','utf8'));
 for(const key of textures){
  const id=key.startsWith('c3_')?key.replace('c3_e_','c3_').replace('_animated',''):key.replace(/^e_/,'s5_').replace('_animated','');
- for(const stage of key.startsWith('c3_')?[10,11,12,13,14]:[4])assert(stageSheets[stage].includes(key));
+ for(const stage of key.startsWith('c3_')?[14]:[4])assert(stageSheets[stage].includes(key));
  const png=fs.readFileSync('assets/incoming/monster_batch6/'+id+'_sheet.png');assert.equal(png.readUInt32BE(16),1024);assert.equal(png.readUInt32BE(20),1024);assert.equal(png[25],6);
  const b=fs.readFileSync(defs[key].url);assert(['VP8L','VP8X','VP8 '].includes(b.toString('ascii',12,16)));const packed=P.vp8l(b),dim=defs[key].frame*4;assert(packed&(1<<28));assert.equal((packed&0x3fff)+1,dim);assert.equal(((packed>>>14)&0x3fff)+1,dim);
  assert.equal(packing[id].bounds.length,16);for(const [x,y,w,h] of packing[id].bounds){assert(x>=10&&y>=10);assert.equal(y+h,packing[id].baseline);assert(x+w<=246);assert(Math.abs(x+w/2-128)<=.5);}

@@ -181,10 +181,30 @@
     for(let i=0;i<(phase===3?18:12);i++){const a=i*TAU/(phase===3?18:12),ray=this.camWorld(this.add.image(b.x,b.y,'vfx_line').setOrigin(0,.5).setRotation(a).setTint(i%3?color:0xffffff).setScale(.08,.46).setAlpha(.9).setDepth(b.y+3));this.tweens.add({targets:ray,scaleX:phase===3?2.3:1.7,alpha:0,duration:850+i*30,onComplete:()=>ray.destroy()});}
     this.screenFlash(color,phase===3?.66:.42,phase===3?850:600);this.screenShake(phase===3?900:580,phase===3?.026:.017);Sfx.bossWarn();
   }
+  /* v8.3.245 เจ้าของ (นำร่อง C2-3): ท่ามาเป็นชุด 3 ท่า → เหนื่อย 2 วิ รับดาเมจ +25% · ไม่ซ้ำชุดเดิมติดกัน · เปลี่ยนเฟส = เริ่มชุดแรกของเฟสใหม่ */
+  queenCombo(b){ return !!b&&b.isBoss&&this.stageIndex===7&&!b.delveBoss&&!b._pinnacleArt&&!this._pinnacleRun; }
+  queenNext(b){ if(!this.queenCombo(b))return null; const ph=b.phase3?3:b.phase2?2:1,S=QUEEN_SETS[ph]; let q=b._hq;
+    if(!q||q.boss!==this._bossEpoch||q.ph!==ph){ q=b._hq={ph,set:0,i:0,boss:this._bossEpoch}; }
+    if(q.i>=S[q.set].length){ const o=S.map((_,n)=>n).filter(n=>n!==q.set); q.set=o[Math.floor(Math.random()*o.length)]; q.i=0; return 'tired'; }
+    return S[q.set][q.i++]; }
+  queenTired(b){ const q=b._hq; if(q&&q.i>=QUEEN_SETS[q.ph][q.set].length)this.queenNext(b);   /* จบด้วยท่าใหญ่ = เลื่อนไปชุดถัดไปเลย */
+    b._big={t:QUEEN_TIRED,stage:'rest',boss:this._bossEpoch}; b._bigHold=true; b._tired=true; b.setVelocity?.(0,0); this.bossInkIdle?.(b); this.hornetQueenPose?.(b,5,QUEEN_TIRED*1000,'recover'); this.queenSq(b,1.05,.93,260);
+    this.time.delayedCall(QUEEN_TIRED*1000,()=>{ if(b.active)this.queenSq(b,1,1,180); });
+    this.floatText?.(b.x,b.y-(b.displayHeight||120)*.6,'💫 Tired! +25% damage',0xffe08a); if(!b._hqTold){ b._hqTold=this._bossEpoch; this.showBanner?.('💫 The Queen is tired!','Hit her now: +25% damage',1300); }
+    if(this.add?.ellipse){ const w=(b.displayWidth||120)*1.05,r=this.camWorld(this.add.ellipse(b.x,b.y+(b.displayHeight||120)*.34,w,w*.42,0xffd166,.16).setStrokeStyle(4,0xffe08a,.95).setDepth(3)); this.arenaFx?.(r); this.tweens.add({targets:r,scaleX:.15,scaleY:.15,duration:QUEEN_TIRED*1000,onUpdate:()=>{ if(!b.active||!b._tired)r.setVisible(false); else r.setPosition(b.x,b.y+(b.displayHeight||120)*.34); },onComplete:()=>r.destroy()}); } }
+  queenSq(b,x,y,ms){ const q=b._sq2||(b._sq2={x:1,y:1}); this.tweens?.killTweensOf?.(q); this.tweens?.add({targets:q,x,y,duration:ms,ease:'Quad.out'}); }
+  /* ย่อตัวตอนเล็ง → ยืดตอนพุ่ง + เงาตาม → กระแทก (หยุดภาพ 60 ms) */
+  queenDash(b,windMs,dashMs,land){ if(!this.queenCombo(b))return; const ep=this._bossEpoch,ok=()=>b.active&&this._bossEpoch===ep&&(this.state==='play'); this.queenSq(b,1.12,.86,windMs*.8);
+    this.time.delayedCall(windMs,()=>{ if(!ok())return; this.queenSq(b,1.14,.9,70); const n=Save.data?.settings?.vfx===0||(typeof PERF!=='undefined'&&PERF.lvl>=2)?0:5;
+      for(let i=0;i<n;i++)this.time.delayedCall(i*dashMs/n,()=>{ if(ok())this.queenGhost(b); });
+      this.time.delayedCall(dashMs,()=>{ if(!ok())return; if(land){ this.queenSq(b,1.12,.88,50); this.hitStop?.(QUEEN_HITSTOP); this.screenShake?.(140,.007); this.vfxHitRing?.(b.x,b.y+(b.displayHeight||120)*.3,0xffc95c,true); for(let i=0;i<4;i++)this.spawnDust?.(b.x+(i-1.5)*22,b.y+(b.displayHeight||120)*.32); } this.time.delayedCall(70,()=>{ if(b.active&&!b._tired)this.queenSq(b,1,1,200); }); }); }); }
+  queenGhost(b){ const g=this.camWorld(this.add.image(b.x,b.y,b.texture.key,b.frame?.name??0).setOrigin(b.originX??.5,b.originY??.5).setScale(b.scaleX,b.scaleY).setFlipX(!!b.flipX).setDepth(b.depth-1).setAlpha(.5).setTint(b.phase3?0xd95cff:0xffc95c)); this.arenaFx?.(g); this.tweens.add({targets:g,alpha:0,duration:260,onComplete:()=>g.destroy()}); }
   hornetQueenAttack(b){const inkCast=this.bossInkBegin?.(b);
-    if(this.arenaMechDue(b)){this.hiveRush(b);return;}   // v7.9.13 กลไกสนาม
-    const fast=b.phase3?.62:b.phase2?.78:1,pool=b.phase3?['decree','spiral','swarm','dive','prison','decree']:b.phase2?['dive','fan','prison','swarm','spiral']:['dive','fan','prison'],pick=Phaser.Utils.Array.GetRandom(pool),px=this.player.x,py=this.player.y,bd=Math.max(18,Math.round(b.dmg*.48));
-    if(pick==='dive'){this.hornetQueenPose(b,2,1250);this.showBanner('🐝 Royal Dive','Three crimson lanes — keep moving across their angle!',850);for(let i=0;i<(b.phase3?3:2);i++)this.time.delayedCall(i*460,()=>{if(b.active)this.chargeTelegraph(b,620-i*70,650+i*45,30);});b.atkCd=3.1*fast;}
+    if(b._hqWait>0){ b._hqWait-=.25; if(this.dist(b.x,b.y,this.player.x,this.player.y)<=200)b._hqWait=0; if(b._hqWait>0)b.atkCd=.25; else { b._hqWait=0; this.queenTired(b); } return; }   /* เดินเข้ามาใกล้ก่อนค่อยเหนื่อย (หลัง Hive Rush อยู่ขอบจอ) · รอไม่เกิน 2.5 วิ */
+    const mv=this.queenNext?.(b); if(mv==='tired'){ if(this.dist(b.x,b.y,this.player.x,this.player.y)>200){ b._hqWait=2.5; b.atkCd=.05; } else this.queenTired(b); return; } if(mv==='big'){b._hqBig=true;b.atkCd=.6;return;}
+    if(mv?mv==='rush':this.arenaMechDue(b)){this.hiveRush(b);return;}   // v7.9.13 กลไกสนาม
+    const fast=b.phase3?.62:b.phase2?.78:1,pool=b.phase3?['decree','spiral','swarm','dive','prison','decree']:b.phase2?['dive','fan','prison','swarm','spiral']:['dive','fan','prison'],pick=mv||Phaser.Utils.Array.GetRandom(pool),px=this.player.x,py=this.player.y,bd=Math.max(18,Math.round(b.dmg*.48));
+    if(pick==='dive'){this.hornetQueenPose(b,2,1250);this.showBanner('🐝 Royal Dive','Three crimson lanes — keep moving across their angle!',850);for(let i=0;i<(b.phase3?3:2);i++)this.time.delayedCall(i*460,()=>{if(b.active){this.queenDash?.(b,this.teleMs?.(620-i*70)??620-i*70,460,true);this.chargeTelegraph(b,620-i*70,650+i*45,30);}});b.atkCd=3.1*fast;}
     else if(pick==='fan'){this.hornetQueenPose(b,3,980);this.showBanner('🌼 Pollen Fan','The center shot tracks ahead; dodge late through a side gap!',800);let a=Math.atan2(py-b.y,px-b.x);if(this.player.body)a=Math.atan2(py+this.player.body.velocity.y*.38-b.y,px+this.player.body.velocity.x*.38-b.x);for(let i=-5;i<=5;i++)if(i!==0)(this.bossInkRelease?.(b,inkCast),this.foeShot(b.x,b.y,a+i*.105,300+(Math.abs(i)%2)*35,bd,0xffc95c,1.08));b.atkCd=2.35*fast;}
     else if(pick==='prison'){this.hornetQueenPose(b,4,1150);this.showBanner('🍯 Honey Prison','Amber walls form around your last position — leave before they harden!',850);for(let i=0;i<8;i++){const a=i*TAU/8,wx=px+Math.cos(a)*118,wy=py+Math.sin(a)*118;(this.bossInkRelease?.(b,inkCast),this.spawnBossObject('acid',wx,wy,6.2));this.bossWall?.(wx,wy,4.8,BOSS_WALL_DELAY.prison);this.bossSigHold('08_honey_wall',wx,wy-30,64,96,4,4.8,{depth:wy+2});}this.spawnHazard(px,py,62,bd,0xffc95c,b,inkCast);b.atkCd=2.75*fast;}
     else if(pick==='swarm'){this.hornetQueenPose(b,5,1350);this.showBanner('👑 Swarm Coronation','Break formation before the royal guards close in!',900);for(const t of ['tank','shooter','dasher','bomber']){const e=(this.bossInkRelease?.(b,inkCast),this.spawnEnemy(t));if(e)e.setPosition(b.x+Phaser.Math.Between(-155,155),b.y+Phaser.Math.Between(-110,110));}b.atkCd=3.25*fast;}
@@ -514,7 +534,7 @@
     if(this._dvDark){ const cam=this.cameras.main,wv=cam.worldView,D=this._dvDark; D.rect.setPosition(wv.x-40,wv.y-40).setSize(wv.width+80,wv.height+80); D.mg.clear(); D.mg.fillStyle(0xffffff); D.mg.fillCircle(p.x,p.y,150); L.forEach(o=>{ if(o.kind==='candle'&&o.lit)D.mg.fillCircle(o.x,o.y-30,105); }); D.mg.fillCircle(b.x,b.y,70); }
   }
   bossThink(b,dt){ if(this.holdArenaFogBoss(b))return;if(b.delveBoss){ this.delveBossThink(b,dt); return; } if(this.bossBigMove?.(b,dt)){ b.atkCd=Math.max(b.atkCd||0,1); this._bossThinkCore(b,dt); b.atkCd=Math.max(b.atkCd,.6); return; } const before=b.atkCd; this._bossThinkCore(b,dt);this.rootKnightMotion(b);
-    if(b.active&&before!==undefined&&before<=0.05&&b.atkCd>0.4&&!b._comboLock){ const ch=b.hp<b.maxhp*0.3?0.6:b.phase2?0.45:0.3; if(Math.random()<ch){ b._comboLock=true; this.time.delayedCall(Phaser.Math.Between(520,780),()=>{ b._comboLock=false; this.bossFollowUp(b); }); } } }
+    if(b.active&&before!==undefined&&before<=0.05&&b.atkCd>0.4&&!b._comboLock&&!this.queenCombo?.(b)){ const ch=b.hp<b.maxhp*0.3?0.6:b.phase2?0.45:0.3; if(Math.random()<ch){ b._comboLock=true; this.time.delayedCall(Phaser.Math.Between(520,780),()=>{ b._comboLock=false; this.bossFollowUp(b); }); } } }
   /* v8.1.124 เจ้าของ: บอสต้องมีจังหวะหยุดยืนนิ่ง แล้วปล่อยท่าใหญ่ → ทุก 14 วิ (เฟส 2: 11 · เฟส 3+: 9) บอสหยุด ชาร์จ 1.4 วิ (วงแดงค่อย ๆ เต็ม) → กระแทกในวง + กระสุน 2 วง → ยืนพัก 1.1 วิให้ตีสวน */
   /* v8.2.47 Ice Cage Sealing: ซี่กรงน้ำแข็งกระแทกทั้งแนวตั้งตามเส้นเตือน · ยืนในแนว (ห่างกลางแนว ≤ ICE_CAGE_HW) = โดน 1 ครั้ง · ช่องว่างที่เว้นไว้ 1 ช่องคือทางรอด */
   iceCageSlam(x,py,d){ const p=this.player; if(!p?.active)return; const HW=typeof ICE_CAGE_HW!=='undefined'?ICE_CAGE_HW:30,L=490;
@@ -522,7 +542,7 @@
     if(Math.abs(p.x-x)<=HW&&Math.abs(p.y-py)<=L&&!this._iceCageHit){ this._iceCageHit=true; this.time.delayedCall(80,()=>{ this._iceCageHit=false; }); this.hurtPlayer(d,.5); this.moveSlowT=Math.max(this.moveSlowT||0,.6); } }
   bossBigMove(b,dt){ if(!b||!b.isBoss||!b.active||this._inTutorial||this.state!=='play')return false; const B=b._big,R=280,col=0xff4d6d;
     if(B&&B.boss!==this._bossEpoch){ b._big=null; b._bigHold=false; b._bigT=0; return false; }   /* บอสตัวใหม่จาก pool: ล้างสถานะเก่า */
-    if(!B){ if((b._phaseInvuln||0)>0||b.frozen>0)return false; b._bigT=(b._bigT||0)+dt; if(b._bigT<(b.phase3?9:b.phase2?11:14))return false; b._bigT=0;
+    if(!B){ if((b._phaseInvuln||0)>0||b.frozen>0)return false; if(this.queenCombo?.(b)){ if(!b._hqBig)return false; b._hqBig=false; b._bigT=99; } b._bigT=(b._bigT||0)+dt; if(b._bigT<(b.phase3?9:b.phase2?11:14))return false; b._bigT=0;
       /* v8.3.208 วงเตือนเต็มขึ้นตามเวลา + พลังดูดเข้าตัวบอส */
       const cw=this.supFxOn?.()?this.codeTelegraph?.(0,0,R,1400,col):null;
       if(cw){ const mo=this.camWorld(this.add.graphics().setDepth((b.depth||b.y)+2)),gl=this.supGlow(b.x,b.y,120,120,col,(b.depth||b.y)+1),objs=[cw.fill,cw.rim,mo,gl].filter(Boolean); for(const o of objs)o.setPosition(b.x,b.y); mo._in=Array.from({length:18},(_,i)=>({a:i/18*TAU+Math.random()*.3,o:Math.random()})); b._big={t:1.4,stage:'charge',objs,mo,gl,boss:this._bossEpoch}; b._bigHold=true; b.setVelocity?.(0,0); this.time.delayedCall(3200,()=>{ for(const o of objs)if(o.active)o.destroy(); }); }
@@ -539,8 +559,9 @@
       if(this.supFxOn?.()){ this.shockPop(b.x,b.y,R,0xff7a90,90004); this.codeShock?.(b.x,b.y,R,col,{depth:90005,flat:1,rings:2,dust:14,dur:520}); }
       else for(let w=0;w<2;w++){ const sw=this.camWorld(this.add.circle(b.x,b.y,30,col,0).setStrokeStyle(w?4:10,w?0xffffff:col,.95).setDepth(90005)); this.tweens.add({targets:sw,scale:R/30,alpha:{from:1,to:0},duration:420+w*160,delay:w*70,ease:'Cubic.easeOut',onComplete:()=>sw.destroy()}); }
       this.screenShake?.(320,.014); this.screenFlash?.(col,.18,240); if(typeof Sfx!=='undefined')Sfx.zap?.();
+      if(this.queenCombo?.(b)){ this.hitStop?.(QUEEN_HITSTOP); this.queenTired(b); return true; }
       B.stage='rest'; B.t=1.1; this.floatText?.(b.x,b.y-(b.displayHeight||120)*.6,'💫 Opening!',0xffe08a); return true; }
-    if(B.t>0)return true; b._bigHold=false; b._big=null; b.atkCd=Math.min(b.atkCd||1,.8); return false; }
+    if(B.t>0)return true; b._tired=false; b._bigHold=false; b._big=null; b.atkCd=Math.min(b.atkCd||1,.8); return false; }
   _bossThinkCore(b,dt){
     if(!b.visible)b.setVisible(true); if(b.alpha<1)b.setAlpha(1);   // safety: บอสต้องมองเห็นเสมอตอนสู้ (กันค้างล่องหนจาก tween คัตซีน)
     if(!Number.isFinite(b.spd))b.spd=94;   // safety: กัน spd หลุด (undefined→NaN velocity→Position NaN→บอสล่องหน)
@@ -553,7 +574,7 @@
       const pulse=Math.sin(b._breathe),s=b._baseScale*(1+kick);
       b.setScale(s*(1+pulse*0.055),s*(1-pulse*0.045));
       b.setRotation(Math.sin(b._breathe*0.55)*(b._drainMotionKind==='boss'?0.045:0.065)+(b._drainLean||0)*kick*0.12);
-    }else b.setScale(b._baseScale*(1+Math.sin(b._breathe)*(b.phase2?0.06:0.035)));
+    }else{ const q=b._sq2,s=b._baseScale*(1+Math.sin(b._breathe)*(b.phase2?0.06:0.035)); if(q)b.setScale(s*q.x,s*q.y); else b.setScale(s); }
     if(b._aura){ b._aura.setPosition(b.x,b.y);   // ออร่าEnraged
       if(b._auraIsFx) b._aura.setScale((b._baseScale||1)*2.4*(1+Math.sin(b._breathe*1.5)*0.06));
       else b._aura.setScale(1+Math.sin(b._breathe*1.5)*0.12).setAlpha(0.12+Math.abs(Math.sin(b._breathe))*0.1); }

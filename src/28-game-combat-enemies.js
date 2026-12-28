@@ -1367,7 +1367,7 @@
         const c=this.spawnCounter(b,this.player.x+Phaser.Math.Between(-90,90),this.player.y+Phaser.Math.Between(-70,70),{emoji:'🍯',tint:0xffc23a,onHit:bb=>{this.bossPctHit(bb,.03);this.bossStun(bb,COUNTER_STUN_SEC,'Sticky!');if(!bb._sticky){bb._sticky=true;bb.spd*=.6;this.time.delayedCall(3200,()=>{if(bb.active){bb.spd/=.6;bb._sticky=false;}});}}});
         if(c)this.showBanner('🍯 Royal Jelly','Dash into the jelly to kick it back at the Queen!',1000); return; }
       const py=this.player.y,tx=this.player.x+side*off; b.knock=9; b.setVelocity(0,0);
-      this.tweens.add({targets:b,x:tx,y:py,duration:360,ease:'Sine.inOut',onUpdate:()=>b.body?.reset(b.x,b.y),onComplete:()=>{ if(!b.active)return;
+      this.tweens.add({targets:b,x:tx,y:py,duration:360,ease:'Sine.inOut',onUpdate:()=>b.body?.reset(b.x,b.y),onComplete:()=>{ if(!b.active)return; this.queenDash?.(b,warn,Math.round((off*2/sp+.05)*1000));
         const ln=this.arenaFx(this.camWorld(this.add.rectangle(this.player.x,py,vw*1.6,Math.max(46,(b.displayHeight||100)*.55),0xff3a4a,.24).setStrokeStyle(3,0xff6b6b,.95).setDepth(9000)));
         this.tweens.add({targets:ln,alpha:{from:.35,to:1},duration:110,yoyo:true,repeat:Math.round(warn/220)}); Sfx.bossWarn?.();
         this.time.delayedCall(warn,()=>{ ln.destroy(); if(!b.active)return; const dir=-side; b.knock=off*2/sp+.05; b.setVelocity(dir*sp,0); Sfx.dash?.(); this.screenFlash?.(0xffc95c,.12,120);

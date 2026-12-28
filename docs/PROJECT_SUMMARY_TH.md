@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.244** · `game.js` ~33.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
+ฐานโค้ด: **v8.3.245** · `game.js` ~33.3k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 23 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -38,6 +38,8 @@
 | Flavourless (เดิม Clear the Fog · v8.3.93 · เปลี่ยนชื่อ v8.3.164) | `CLEANAIR_V3` สภาพอากาศแบบ Delirium แทน Lost Wisps (มืด/ตามหา Wisp): `fogWxSpawn`/`fogWxTick` หมอกสีอ่อน `FOG_COL` ความทึบ `FOG_ALPHA` 0.30 + ก้อนหมอกลอย · ทุกมอน (ไม่รวมบอส) HP +25% ดาเมจ +15% (`fogWxBuff` · ถอดดาเมจคืนตอนจบ) · `fogWraith` ทุก 6 วิ (มอนเดิมย้อมสีหมอก HP ×3 · พร้อมกันสูงสุด 4 · รอใบสั่งอาร์ต) · รอด `FOG_SEC` 45 วิ = ผ่าน · ฆ่า Wraith ตัวละ +10% รางวัลภารกิจ (`o._fogMul` คูณ Sugar + จำนวน Currency · สูงสุด +100%) · ไม่มีมอนเงาและฉากมืดตอนเริ่มแล้ว · โบนัสดาว = โดนไม่เกิน 8 ครั้ง · Delve โหนด Delirium ใช้ระบบนี้ · Ruby เงียบจนกว่าเสียง A30 มา |
 | Flavourless ขาวดำ (v8.3.241) | `grayInstall` เติม `uGray` ในเชเดอร์ SINGLE/MOBILE/MULTI ของ Phaser (src/05 · เรียกก่อนสร้างเกม src/30) · `graySet` เปิดตอนกล้องโลกวาด ปิดก่อน HUD · `fogGray` / `fogGrayK` / `fogGrayKeep` (src/23) · Graphics และฮีโร่/กระสุนศัตรู (`tintFill=3`) ยังมีสี · ไม่มีรอบวาดเพิ่ม · เครื่องไม่มี WebGL ใช้หมอกบางเดิม |
 | เศษกระจก Flavourless (v8.3.242) | `FOG_SHARD` (src/05) · `fogShardSpot/fogShard/fogShardTick/fogShardBreak/fogShardFoes` (src/23) · ภาพ `dec_c24_glass_shard` คงสีด้วย `graySelf` · มอนธรรมดาไม่เกิน `maxLive` · Wraith ของกระจกไม่ติดเพดาน 4 ตัว · ลูกศรชี้กระจกเมื่อไม่มี Wraith |
+| Hornet Queen ท่าเป็นชุด (v8.3.245) | `QUEEN_SETS` 3 ชุดต่อเฟส ไม่ซ้ำติดกัน · `queenTired` 2 วิ ดาเมจ ×1.25 · `queenDash` ย่อ/ยืด เงาตาม หยุดภาพ 60 ms · เฉพาะ stageIndex 7 |
+| มอน Chapter 3 แยกด่าน (v8.3.245) | `c3N_m_<role>` C3-1–C3-4 · `chapter3ArtKey`, `C3_MOB` · C3-5 ใช้ `c3_e_*` เดิม |
 | Relic สูงสุด 2 ชิ้น/ด่าน (v8.3.244) | `RELIC_CAP=2` (เดิม 5) รวม Modifier/Trade-off · เต็มแล้วไม่มีหน้าเลือก Relic อีก วงล้อไม่มีช่อง Relic พ่อค้าจ่าย currency แทน |
 | แผนที่ Root Hollow ใหม่ (v8.3.243) | `DELVE_W=1` · `delveLinks` ไม่ให้เส้นตัดกัน · `delveFlavorAt` รสหลากขึ้นในแนวแคบ · `delveMapV2` ย้ายเซฟ · `buildAtlasMap` / `atlasBand` (canvas ก้อนเดียว) / `rootMapDraw` / `atlasPanel` / `atlasRing` (src/21) · เทส `tests/root-hollow-map-83243.test.cjs` |
 | Ruby สอนครั้งเดียว (v8.3.243) | `rubyTip` นับ `rubySeen` เมื่อได้พูดจริง (ติดหน้าการ์ด = ลองใหม่) · `questFocus` เช็ก `questFocusSeen` ตลอดเซฟ (เดิมทุกด่าน) · `counterTeach` 1 ครั้ง (เดิม 2) · เตือนทุก ~24 วิ เฉพาะ `_tipNew` ของด่านนั้น |
@@ -74,7 +76,7 @@
 | Mayhem Finale (v8.3.214) | `mayhemFinale` + `finaleHorde` · ฝูง 80 ตัว HP 1 (เครื่องช้า 60/40 · C1-1 ไม่มี) → ภาพช้า 0.6 วิ → ระเบิดตามธีม · ธรรมดาตายทั้งจอ Elite −30% บอส/มินิบอสไม่โดน · เฉพาะภารกิจรองใน Story |
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
 | ลายเสื้อ/กางเกง (v8.3.224–225) | อย่างละ 10 ลาย ตัวละ 150 🧶 (กางเกงใช้สูตรลายเดียวกับเสื้อ) · `SHIRT_PAT` (สูตรลาย) + `shirtPaint` ลงผ่านหน้ากากเสื้อ `PLAIN_MASK` ตามจุดคอ `COS_ANCHOR` · ชุด Everyday เท่านั้น · เพิ่มลาย = เพิ่ม 1 สูตร + 1 แถว `COSMETICS` |
-| ของแต่งบน Outfit อื่น (v8.3.238) | Battle และชุดพิเศษใส่หมวก/แว่น/แก้มได้เมื่อมีภาพ `stand_*` (ใบ 128 รออาร์ต) · จุดยึด `COS_ANCHOR_OUT` · ชุดที่มีของบนหัวปิดหมวก (`SKINS.no`) · คอ/เสื้อ/กางเกงใช้กับ Everyday เท่านั้น · Wardrobe มีปุ่ม Use Everyday เมื่อชุดซ่อนของ |
+| ของแต่งบน Outfit อื่น (v8.3.238 · ภาพยืน v8.3.245) | Battle และชุดพิเศษใส่หมวก/แว่น/แก้มได้เมื่อมีภาพ `stand_*` (ใบ 128 ผูกแล้ว · `Cos.standKey`) · จุดยึด `COS_ANCHOR_OUT` · ชุดที่มีของบนหัวปิดหมวก (`SKINS.no`) · คอ/เสื้อ/กางเกงใช้กับ Everyday เท่านั้น · Wardrobe มีปุ่ม Use Everyday เมื่อชุดซ่อนของ |
 | หมวก แว่น แก้ม คอ (v8.3.223) | 4 ช่องใน `COS_SLOTS` · ใส่กับชุด Everyday เท่านั้น · จุดยึดหัว/คอต่อเฟรม `COS_ANCHOR` 58 ชีต · ขนาดต่อฮีโร่ `COS_WEAR_FIT` / `COS_WEAR_CARD` · ต่อชิ้น `COS_WEAR` · ราคา 🧶 200/150/80/150 · ขายครบ 30 ชิ้น (ใบ 127 ผูก v8.3.226 · `assets/art/wear127/`) |
 | พื้นมีลูกเล่น Chapter 3 (v8.3.230) | C3-1 ไฟลาม (`floorFire` · แถวละ 4 แผ่น เตือน 1 วิ ไหม้ 2.6 วิ แล้วลามต่อ · เราโดนไม่ถี่กว่า 3 วิ) · C3-2 ผลไม้หล่นรอบตัวเรา · C3-3 คริสตัล (`floorShoot` / `floorShards` · เส้นเตือน 8 ทิศ แล้วเศษแก้ววิ่งไกล 300) · C3-4 แผ่นรูน (`floorRune` · เราเหยียบเท่านั้น ระเบิดใน 1 วิ รัศมี 105 ชาร์จ 6 วิ) · C3-5 `'seal+flow'` แผ่นรูน 2 + กระแสพลัง 2 |
 | Mirror World (v8.3.231 · แทน Light the Mirror · คีย์ `mirrorPath`) | `mwTick` · ค่าอยู่ที่ `MW` / `MW_SHADOW` · เดินเข้ากระจก = โลกแก้ว 20 วิ · มอนตายแตกใส่ข้าง ๆ 35% (Elite 3% · บอสไม่โดน) · ร่างสะท้อนตี 50% ของดาเมจจริงเรา · เงากระจก 3 ตัว · เงาดำของฮีโร่สุ่ม 1–5★ (HP ×0.7–3.2 ดาเมจ ×0.8–1.7 ของ Elite · ถมดำทั้งตัว ออร่าแรงขึ้นตามดาว · ใช้สกิลฮีโร่ 1–3 ท่า `MW_KIT` เตือนก่อนทุกท่า · ดรอป 1–6 ชิ้น) อยู่จนกว่าจะถูกฆ่า · รางวัลภารกิจเดิม |

@@ -45,7 +45,7 @@ assert.ok(src.includes('.setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1])')&&/on\('post
   assert.strictEqual(n,116); assert.strictEqual(Object.keys(A).length,116); assert.strictEqual(off,6,'only knock-out frames hide the items');
   for(const sl of ['hat','glasses','cheek','neck','shirt','shorts']){ assert.ok(shown('momo_plain',sl)); assert.ok(!shown('momo_battle',sl),'closed until the art lands'); }
   for(const k of SKINS)ctx.ASSET_IMAGES['stand_'+k.hero+(k.tag?'__'+k.tag:'')]='x';
-  for(const k of SKINS){ if(k.tag==='plain')continue; for(const sl of ['neck','shirt','shorts'])assert.ok(!shown(k.id,sl),k.id+sl); assert.ok(shown(k.id,'cheek')); assert.strictEqual(shown(k.id,'hat'),k.base===1||k.tag==='sakura',k.id); assert.strictEqual(shown(k.id,'glasses'),k.tag!=='summer',k.id); }
+  for(const k of SKINS){ if(k.tag==='plain')continue; for(const sl of ['neck','shirt','shorts'])assert.ok(!shown(k.id,sl),k.id+sl); assert.ok(shown(k.id,'cheek')); assert.strictEqual(shown(k.id,'hat'),k.base===1,k.id); assert.strictEqual(shown(k.id,'glasses'),k.tag!=='summer',k.id); }
   // in a stage the outfit's own sheet picks its own anchors; an outfit sheet that is not loaded yet uses the main sheet's
   const s=Object.assign(new ctx.G(),{_plainTag:'sakura',_skinSwapped:[['char_momo_run','q']]}); assert.strictEqual(s.plainAnchor('char_momo_run'),A.char_momo_run__sakura); assert.strictEqual(s.plainAnchor('char_momo'),A.char_momo__base); s._plainTag='plain'; assert.strictEqual(s.plainAnchor('char_momo_run'),COS_ANCHOR.char_momo_run); assert.strictEqual(s.plainAnchor('char_momo'),null);
   // buying or wearing something the outfit hides offers one tap back to Everyday
