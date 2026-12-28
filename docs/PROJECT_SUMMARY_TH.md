@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.259** · `game.js` ~34.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 28 ไฟล์)
+ฐานโค้ด: **v8.3.260** · `game.js` ~34.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 28 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -163,7 +163,7 @@
 | ดาเมจโจมตีพื้นฐาน (v8.3.161 · v8.3.173) | `HERO_BASIC_DMG` × `heroBasicMul(ch,lv)` คูณใน `castSkill` (dm ของ basic) · `taroProfile` (skillPower) · `yuzuHit` (ทุกการตีของ Yuzu) · `glacierHitPower` · ค่า: Strawberry 1 · Mint .55 · Cocoa .16 · Taro .64 · Yuzu .2 · Sesame .32 · **ช่วงต้นด่าน (v8.3.173):** `HERO_EARLY_DMG` Mint ×1.8 · Strawberry ×1.5 · Taro ×1.5 ที่ Lv1 ลดเป็นเส้นตรงจนเท่าเดิมที่ Lv10 (`HERO_EARLY_LV` · ใช้ทั้ง Story และ Delve) |
 | การ์ดโลภ 🍯 (v8.3.161) | `greedSlot` ใน `openLevelUp` แทนช่องสุดท้าย (ไม่แตะการ์ดพิเศษ) โอกาส `GREED_P`=25% ตั้งแต่ `GREED_FROM`=C1-3 · Story เท่านั้น · ≤ `GREED_MAX`=3/ด่าน · Juicy Foes มอน HP+15% → Sugar ด่าน +25% ตอนฆ่าบอส · Hungry Boss HP+25% dmg+10% → กล่อง Gear +1 · Elite Feast Elite ถี่ +30% (`rpMul('eliteRate')`) → ดรอปกล่อง ×2 (`eliteDrop`) · ป้าย `greedHud` |
 | สัญญาต้องสาป ☠️ (v8.3.161) | `oathOk` หลังผ่าน Ch2 (`unlockedStage`≥10) · `oathCheck` เปิดครั้งเดียวต่อด่านที่เลเวล `OATH_LV`=15 (หลังปิดการ์ด) หรือ 1.4 วิหลังฆ่ามินิบอส · 2 สัญญาสุ่ม + Refuse · Glass ดาเมจ +40% HP สูงสุด −25% · Restless คูลดาวน์ −25% ฟื้นไม่ได้ (`pactHealMul`=0) · Greedy เก็บของไกล ×2 Sugar ด่าน +30% มอนเร็ว +15% |
-| ความสะใจ (v8.3.257) | `src/29-game-feel.js` ค่าทั้งหมดใน `FEEL` · `koFly/koTick` มอนปลิว · `boomFeel` ระเบิด · `killShow/uqShow` ฉากสั้น · `wavePop/doorBurst` จบเวฟ · `buzz` สั่น (ต้องมีสิทธิ์ VIBRATE ในแอป) · ภาพและเสียงล้วน ลดเองเมื่อเครื่องช้า ปิดเมื่อ VFX Low |
+| ความสะใจ (v8.3.257) | `src/29-game-feel.js` ค่าทั้งหมดใน `FEEL` · `koFly/koTick` มอนปลิว · `boomFeel` ระเบิด · `killShow` ฉากสั้นบอส · `supportDrop` คู่หูทิ้งตัวจากฟ้า (v8.3.260 · ค่าใน `FEEL.drop`) + `supportCutin` แถบเฉียงทุกครั้งที่เรียก (ฉากเต็มจอ Unique เอาออก) · `wavePop/doorBurst` จบเวฟ · `buzz` สั่น (ต้องมีสิทธิ์ VIBRATE ในแอป) · ภาพและเสียงล้วน ลดเองเมื่อเครื่องช้า ปิดเมื่อ VFX Low |
 | ผังด่านตามธีม (v8.3.255–256) | `src/13-story-map.js` (`STORY_MAPS`, `smapBuild`, `smapShape`) + `src/29-game-story-map.js` (`smapStart/Open/Wait/Seal/Tick/Chunk`) · C1-1 ถึง C1-5 · 1 เวฟต่อ 1 ห้อง (6 ห้อง · `smapOpen(w)`) · `SMAP` = พื้นที่เปิดอยู่ ใช้ผ่าน `inMapPt` · บอสรอในห้อง (ครบ 40 วิออกมาหาเอง) · กำแพงวาดเป็นแผ่น 800 หน่วยรอบกล้อง |
 | ภาพผังด่าน + เสียงกล่อง/ประตู (v8.3.258) | `smapArt(p,kind)` หา `sm_<kind>_{wall,edge,gate,set}` (โหลดเฉพาะด่านนั้นใน `stageRequiredKeys`) · ไม่มีภาพ = วาดด้วยโค้ดเดิม (ตอนนี้มีแค่ dirt) · `smapEdgeArt` แปะหน้าผาตามขอบบนของห้อง · ชุดใหม่แค่ลงทะเบียนคีย์และแก้ `SMAP_PROPS` · เสียง `Sfx.a46` |
 | พลังแนะนำ (v8.3.255) | `STAGE_POWER` + `STAGE_POWER_DIFF` [1, 1.45, 2] · `stageRecommendedPower(i,diff)` · ไม่มีผลกับมอน/รางวัล (โบนัสน้ำตาล C1-1/C1-2 ยังคิดจาก 130/160) |

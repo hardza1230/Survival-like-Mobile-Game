@@ -124,5 +124,5 @@ test('first landed support emits the stage-tagged event once; no telemetry for t
   assert.equal(y.d.supFirstCalled,undefined);
 
   const source=fs.readFileSync(path.join(__dirname,'../src',files.skills),'utf8');
-  assert.match(source,/arc\(sp\.x,sp\.y,gx,gy,SUPPORT_JUMP_MS,90,\(\)=>\{ if\(!alive\(\)\)\{ done\(true\); return; \}\s+if\(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL\)this\.recordFirstSupportCall\(id\)/);
+  assert.match(source,/const land=\(\)=>\{ if\(!alive\(\)\)\{ done\(true\); return; \}\s+if\(typeof SUPPORT_MANUAL!=='undefined'&&SUPPORT_MANUAL\)this\.recordFirstSupportCall\(id\)/);
 });

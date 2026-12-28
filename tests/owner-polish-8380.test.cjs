@@ -15,7 +15,7 @@ const missions = read('src/24-game-missions.js');
 const skills = read('src/27-game-hero-skills.js');
 
 // 1. Support Cut-in moved to slim non-blocking top ribbon
-assert.ok(skills.includes('const bh=Math.min(48,H*.06),by=118'), 'Support Cut-in positioned as slim top ribbon');
+assert.ok(skills.includes('const bh=Math.min(H*.115,W*.25,110),by=H*.25'), 'Support Cut-in v8.3.260 owner: slanted strip above the hero, at most 11.5% of the screen');
 
 // 2. C2 stages = 6 waves, C3 stages = 7 waves
 assert.ok(cfg.includes('C1_WAVE_SEC=[48,60,0,60,60,60,60]'), 'C1_WAVE_SEC supports 7 waves');

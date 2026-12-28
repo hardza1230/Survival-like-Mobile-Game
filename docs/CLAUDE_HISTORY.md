@@ -6894,3 +6894,13 @@ Owner (28 ธ.ค.): make hits, explosions and boss kills feel satisfying (A to 
 - **Vibration:** critical hits on Elites, minibosses and bosses 15 ms, miniboss kill 40 ms, boss kill pattern. Settings › Vibration. The installed app needs a new APK for the permission.
 - **Sounds:** order A45, 13 files, `eleven_text_to_sound_v3`.
 - **Numbers picked by the AI:** flight time, slow-phone caps, chain window 0.45 s, 0.25 s gap between crit vibrations, volumes.
+
+# Delivery: v8.3.258 — New Walls and Chest Sounds
+Owner (28 ธ.ค.): tiered chest sounds, a next-room sound for each stage, and the delivered art of orders 130 to 134.
+- **Chests:** each smash is louder than the last, a colour jump has its own rising sound, and the opening has four levels (Common to Legendary). Order A46, 15 files, one take each.
+- **Next room:** C1-1 dirt collapse, C1-2 pipe, C1-3 conveyor, C1-4 ice, C1-5 oven. The old break sound stays as fallback.
+- **C1-1 painted walls (order 132):** wall tile, ridge and cliff face, an 8-frame collapsing dirt gate and six props. Loaded only for C1-1. Collision and layout are unchanged.
+- **Playstyle icons (order 130):** 18 card icons and 6 field objects replace the emoji.
+- **Dream Gate (order 131 group D):** painted arch on the page and a thorn gate between zones.
+- **Not wired yet:** the three new dreams of order 131 and the boss materials of order 134 have no approved design. Order 132 still misses C1-2 to C1-5 (19 files) and order 133 has no files.
+- **New art orders:** 135 Equipment (5 sheets, 80 items) and 136 Wardrobe (6 sheets, 72 items).
