@@ -1,5 +1,7 @@
   // ฉากปรากฏตัวบอส: WARNING → แพนfind → ปรากฏตัว/คำราม → แพนกลับ
   storyVoice(){ return !this.recipeMode&&!this.bossRush&&!this.riftMode&&!this._inTutorial&&!this._pinnacleRun&&!!STAGES[this.stageIndex]; }
+  /* v8.3.243 เจ้าของ: บอส/มินิบอสใน Delve พูดด้วยบทและเสียงเดียวกับ Story (Hunger Rift · Pinnacle · Boss Rush ยังเงียบ เพราะไม่ใช่บอสประจำด่าน) */
+  bossTalks(){ return !!this.storyVoice()||(!!this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this.bossRush&&!this._pinnacleRun&&!!STAGES[this.stageIndex]); }
   /* v7.8.102 กรอบคำพูดติดจอ (UI) — เดิมลอยเหนือบอสในโลก พอกล้องแพนกลับบอสหลุดจอเลยไม่เห็น */
   bossSay(text,who,ms,src0){ if(!text)return;if(this._bossSayObj)this.voiceStop?.(this._bossSayObj); this._bossSayObj?.destroy(); this._bossSayEv?.remove(false);
     const src=src0&&src0.active!==false?src0:(this.boss?.active?this.boss:null),over=!!src&&!!this.camWorld,full='“'+text+'”',head=who&&!over?who+'\n':'',hold=Math.max(ms||Math.max(3300,1800+text.length*70),(this.voiceDuration?.('boss'+((this.stageIndex||0)+1),text)||0)+300);   /* v7.9.9 พิมพ์ทีละตัว · ค้างนานตามความยาว */
@@ -16,11 +18,11 @@
     let n=1; this._bossSayEv=this.time.addEvent({delay:38,repeat:full.length-2,callback:()=>{ if(t.active){t.setText(head+full.slice(0,++n));if(n%2===0)Sfx.voiceBlip?.('boss_c'+Math.min(3,1+Math.floor((this.stageIndex||0)/5)))||Sfx.orderCue?.('type_tick',.05,.08);} }});
     this._bossSayEnd=this.time.now+full.length*38+hold;
     this.time.delayedCall(full.length*38+hold,()=>{ if(this._bossSayObj===t)this._bossSayObj=null; if(t.active)this.tweens.add({targets:t,alpha:0,duration:300,onComplete:()=>t.destroy()}); }); }
-  bossLine(i){ const L=this.storyVoice()&&BOSS_LINES[this.stageIndex];if(!L)return null;const story=typeof BOSS_STORIES!=='undefined'&&BOSS_STORIES[this.stageIndex];return story?(i===0?story.reply:i===1?story.release:i===3?story.fight:L[i]):L[i]; }
+  bossLine(i){ const L=(this.bossTalks?this.bossTalks():this.storyVoice())&&BOSS_LINES[this.stageIndex];if(!L)return null;const story=typeof BOSS_STORIES!=='undefined'&&BOSS_STORIES[this.stageIndex];return story?(i===0?story.reply:i===1?story.release:i===3?story.fight:L[i]):L[i]; }
   tickBossSay(){ const b=this.boss; if(!b||!b.active||!(b.isBoss||b.isMini))return; const st=STAGES[this.stageIndex];
     if(!b._said){ b._said=true; this.bossSay(this.bossLine(b.isMini?2:0),b.isMini?st?.mini:st?.boss,0,b); return; }if(this.voiceBossSlip?.(b,st))return;
     /* v7.9.9 พูดวนระหว่างสู้: รอให้ข้อความเดิมหายก่อน แล้วเว้น ~6–9 วิ */
-    let loop=this.bossLine(b.isMini?4:3);if(!b.isMini&&loop?.length&&this.storyVoice?.()){const extra=BOSS_LINES[this.stageIndex]?.[3]?.[2];if(extra&&!loop.includes(extra))loop=[...loop,extra];} if(!loop||!loop.length)return; const now=this.time.now;
+    let loop=this.bossLine(b.isMini?4:3);if(!b.isMini&&loop?.length&&this.bossTalks()){const extra=BOSS_LINES[this.stageIndex]?.[3]?.[2];if(extra&&!loop.includes(extra))loop=[...loop,extra];} if(!loop||!loop.length)return; const now=this.time.now;
     if(!b._sayAt){ b._sayAt=Math.max(now,this._bossSayEnd||0)+6000+Math.random()*3000; return; }
     if(now<b._sayAt||(this._bossSayObj&&this._bossSayObj.active))return;
     b._sayI=((b._sayI??-1)+1)%loop.length; this.bossSay(loop[b._sayI],b.isMini?st?.mini:st?.boss,0,b); b._sayAt=this._bossSayEnd+6000+Math.random()*3000; }
