@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.251',date:'2026-12-28',title:'Thicker Dreams',items:['Dream Gate packs are about 3 times bigger, and small packs wait on the bridges','New Dream Filling: spend Twist Cream, Crystal Glaze and Crown Icing to make your next dream harder and richer','Winning a dream now gives Crystal Glaze and Twist Cream, with a chance of Crown Icing','If you fall in a filled dream, you keep half of what you found']},
   {v:'8.3.250',date:'2026-12-28',title:'Five Dreams',items:['🌙 Dream Gate: 4 new dreams with their own maps and rules','👑 New rules: Regrowth, Fading Light, Echo and All at Once','⚔️ Dream bosses attack in sets of 3, then rest: hit them for +25% damage']},
   {v:'8.3.249',date:'2026-12-28',title:'Boss Music Pool',items:['15 new boss battle tracks','Bosses and minibosses now pick a random track, old and new, without quick repeats']},
   {v:'8.3.248',date:'2026-12-28',title:'Accessories for Every Outfit',items:['Hats, glasses, cheeks and neck items now work with every outfit','The Wardrobe shows your outfit while you try items on']},

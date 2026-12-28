@@ -996,7 +996,7 @@ function gearUpTotal(lv){let s=0,c=0;for(let L=0;L<Math.max(0,lv|0);L++){const u
 function gearImplicit(item){const im=ensureImplicit(item);if(!im||!GEAR_SIMPLE)return im;const m=1+GEAR_LV_PCT*gearEffectiveEnhance(item);return m===1?im:Object.assign({},im,{v:Math.round((im.v||0)*m*10)/10});}   /* v8.3.36 Implicit โตตามเลเวลด้วย */
 /* v8.3.37 เจ้าของ: สกุล Delve 2 ตัว (asset เดิม) · 💎 Crystal Glaze = สุ่ม Mod 1 แถวใหม่ · 👑 Crown Icing = ดัน tier แถวนั้นขึ้น 1 ขั้น (สูงสุด T1)
    ดรอปเฉพาะ Delve: บอส 2 Glaze · อีลิท 25% 1 Glaze · บอสชั้น 10+ 1 Crown · ใช้ได้หลังเปิด Delve */
-const DELVE_CUR={glaze:{emoji:'💎',asset:'currency_crystal_glaze',name:'Crystal Glaze',desc:'Reroll one mod row (found in Root Hollow)'},crown:{emoji:'👑',asset:'currency_crown_icing',name:'Crown Icing',desc:'Raise one mod row by one tier, up to T1 (deep Root Hollow)'}},DELVE_GLAZE_BOSS=2,DELVE_GLAZE_ELITE=.25,DELVE_CROWN_DEPTH=10;
+const DELVE_CUR={glaze:{emoji:'💎',asset:'currency_crystal_glaze',name:'Crystal Glaze',desc:'Reroll one mod row (found in Root Hollow and Dream Gate)'},crown:{emoji:'👑',asset:'currency_crown_icing',name:'Crown Icing',desc:'Raise one mod row by one tier, up to T1 (deep Root Hollow and Dream Gate)'}},DELVE_GLAZE_BOSS=2,DELVE_GLAZE_ELITE=.25,DELVE_CROWN_DEPTH=10;
 /* v8.3.218 เจ้าของ: Mod ใหม่ไม่ซ้ำกับแถวอื่นในชิ้นเดียวกัน · ตัด Mod ที่ไม่มีผลถ้าไม่มีโล่ (ของเดิมที่มีอยู่ยังทำงาน) */
 const MOD_NEEDS_SHIELD=new Set([43,61,62,71,95]),GEAR_MILESTONE=5;
 function gearModPool(item,line){const all=forgePool(item,line).filter(m=>!MOD_NEEDS_SHIELD.has(m.number)),used=new Set(((item&&item.affixes)||[]).filter(a=>a&&a.line!==line).map(a=>a.id)),free=all.filter(m=>!used.has(m.id));return free.length?free:all;}

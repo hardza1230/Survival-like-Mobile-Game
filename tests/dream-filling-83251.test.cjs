@@ -1,0 +1,30 @@
+// v8.3.251 Dream density (about 400 foes a run) + Dream Filling (currency juice)
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
+const names=['DREAM_LIST','DREAM_CROWD','DREAM_FILL','DREAM_FILL_COST','DREAM_WIN_CUR','DREAM_HEIR','DREAM_THREAD','DREAM_LV_MAX','DREAM_BASE','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_MIX','dreamData','dreamLayout','dreamPacks','dreamShape','dreamNear','dreamFillV','dreamFillText','dreamFillPay','dreamFillDef'];
+const bag={transmute:0,glaze:0,crown:0},gain={};
+const Save={data:{},save(){},currency:k=>bag[k]||0,addCurrency(k,n){bag[k]=(bag[k]||0)+n;},spendCurrency(k,n){if((bag[k]||0)<n)return false;bag[k]-=n;return true;},addSugar(n){gain.s=n;},addThreads(n){gain.t=n;},receiveGearInstance:()=>({})};
+const cx={Save,Math:Object.create(Math),Array,Set,Object,JSON}; vm.createContext(cx); vm.runInContext(src('12-dream.js')+';this.D={'+names.join(',')+'}',cx); const D=cx.D;
+// density: close to the 400 the owner picked, and Crowded adds foes
+const run=(fill)=>{ let t=0; for(let i=0;i<300;i++)for(let z=0;z<3;z++)t+=D.dreamPacks(z,[],D.dreamLayout(),Math.random,fill).reduce((a,k)=>a+k.n+k.elite,0); return t/300; };
+const base=run([]),crowd=run([{id:'crowd',t:1}]); assert(base>370&&base<480,'foes '+base); assert(crowd/base>1.4&&crowd/base<1.55); assert.strictEqual(D.DREAM_CROWD.live,60); assert.strictEqual(D.DREAM_CROWD.hp,.6);
+{ const L=D.dreamLayout(),e=f=>D.dreamPacks(0,[],L,Math.random,f).reduce((a,k)=>a+k.elite,0); assert.strictEqual(e([{id:'parade',t:1}])-e([]),3); const S=D.dreamShape(0,L); for(const k of D.dreamPacks(0,[],L))assert.strictEqual(D.dreamNear(S,k.x,k.y,40),null); }
+// currency: 20 Twist Cream adds, 1 Glaze rerolls to another row, 1 Crown raises a tier; nothing is charged on failure
+const q=D.dreamData(Save.data); assert.strictEqual(D.dreamFillPay(q,'add'),'poor'); bag.transmute=100; bag.glaze=2; bag.crown=5;
+for(let i=0;i<3;i++)assert.strictEqual(D.dreamFillPay(q,'add'),''); assert.strictEqual(bag.transmute,40); assert.strictEqual(D.dreamFillPay(q,'add'),'full'); assert.strictEqual(bag.transmute,40); assert.strictEqual(new Set(q.fill.map(r=>r.id)).size,3);
+{ const was=q.fill[1].id; assert.strictEqual(D.dreamFillPay(q,'roll',1),''); assert.notStrictEqual(q.fill[1].id,was); assert.strictEqual(bag.glaze,1); assert.strictEqual(new Set(q.fill.map(r=>r.id)).size,3); }
+q.fill[0].t=2; assert.strictEqual(D.dreamFillPay(q,'up',0),''); assert.strictEqual(q.fill[0].t,1); assert.strictEqual(D.dreamFillPay(q,'up',0),'best'); assert.strictEqual(bag.crown,4);
+Save.data.dream.fill=[{id:'crowd',t:9},{id:'nope',t:1},{id:'thick',t:2},{id:'thick',t:1}]; assert.deepStrictEqual(JSON.parse(JSON.stringify(D.dreamData(Save.data).fill)),[{id:'thick',t:2}]);
+for(const d of D.DREAM_FILL)for(const t of [1,2,3]){ const x=D.dreamFillText({id:d.id,t}); assert(!/[{}]|NaN|undefined/.test(x.bad+x.gain),x.bad); }
+// run: half of everything on a filled loss, nothing lost without filling, currency on a win
+const fx={...Object.fromEntries(names.map(n=>[n,D[n]])),Object,Math:Object.create(Math),JSON,Game:function(){},Save,Stats:{end(){}},Sfx:{},storyComplete:()=>true,uniqueForTheme:()=>[],rollEndgameItemLevel:()=>1}; vm.createContext(fx); vm.runInContext(src('29-game-dream.js'),fx); Save.data={};
+const mk=(fill,won)=>Object.assign(Object.create(fx.Game.prototype),{_dream:{id:'hornet',def:D.DREAM_LIST[2],lv:1,cards:[],fill,z:2,t:100,nectar:[],objs:[],q:[],S:{},won},player:{setVelocity(){}},kills:100,sugarStage:100,_runBoxes:['rare','rare','rare','rare'],_runCurrency:{transmute:10},time:{},physics:{pause(){}},dreamSweep(){},dreamClear(){},dreamDrawResult(){},hudVisible(){},gainCharExp(n){this.gx=n;},openRunBoxes(){return this._runBoxes.slice();}});
+bag.transmute=10; let g=mk([{id:'heavy',t:3}],false); g.dreamFinish(false); assert.strictEqual(gain.s,50); assert.strictEqual(g._runBoxes.length,2); assert.strictEqual(bag.transmute,5); assert.strictEqual(g.gx,45); assert(g._dream.result.lost);
+g=mk([],false); g.dreamFinish(false); assert.strictEqual(gain.s,100); assert.strictEqual(g._runBoxes.length,4); assert.strictEqual(g.gx,90); assert(!g._dream.result.lost);
+bag.transmute=bag.glaze=bag.crown=0; g=mk([{id:'crowd',t:1},{id:'swift',t:1}],true); g.dreamFinish(true); assert.strictEqual(gain.s,Math.round(210*1.5)); assert.strictEqual(gain.t,Math.round(23*1.5)); assert.deepStrictEqual([bag.transmute,bag.glaze],[15,1]); assert(bag.crown<=1);
+// spawn queue: 60 live cap for far packs, 80 for a near one; far sleeping packs are put away and come back
+const live=[]; g=mk([],false); Object.assign(g,{player:{x:0,y:0},dist:(a,b,c,d)=>Math.hypot(a-c,b-d),enemies:{countActive:()=>live.filter(e=>e.active).length},dreamPut(){ const e={active:true}; live.push(e); return e; },dreamFoeDrop(e){ e.active=false; }});
+const P=(x)=>({x,y:0,n:40,elite:1,mix:['basic']}),A=P(900),B=P(950),C=P(300); g._dream.packs=[A,B,C]; g.dreamPackSpawn(A); g.dreamPackSpawn(B); g.dreamFillTick(.016); assert.strictEqual(live.length,5); for(let i=0;i<30;i++)g.dreamFillTick(.016); assert.strictEqual(live.length,60); g.dreamPackSpawn(C); for(let i=0;i<30;i++)g.dreamFillTick(.016); assert.strictEqual(live.length,80);
+g.player.x=-900; g.dreamFillTick(1.1); assert.strictEqual(A.up,false); assert.strictEqual(B.up,false); assert(C.up); for(let i=0;i<40;i++)g.dreamFillTick(.016); assert.strictEqual(C.i,41);
+// awake foes keep their distance instead of stacking on one spot; sleeping foes and bosses stay put
+{ const E=Array.from({length:20},()=>({active:true,x:5,y:5})),sl={active:true,_dmSleep:true,x:5,y:5},h=Object.create(fx.Game.prototype); h.enemies={children:{iterate:f=>[...E,sl].forEach(f)}}; for(let i=0;i<240;i++)h.dreamSpread(1/60); let m=1e9; E.forEach((a,i)=>E.forEach((b,k)=>{ if(k>i)m=Math.min(m,Math.hypot(a.x-b.x,a.y-b.y)); })); assert(m>25,'gap '+m); assert.deepStrictEqual([sl.x,sl.y],[5,5]); }
+console.log('ok dream filling · foes a run',Math.round(base),'· Crowded',Math.round(crowd));

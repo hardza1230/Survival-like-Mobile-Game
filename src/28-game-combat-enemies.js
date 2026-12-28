@@ -63,7 +63,7 @@
     if(isMini) this.grantCurrencyReward(2+Math.floor(Math.random()*2),this.currencyTierFor(),'🧪 Miniboss Down!');
     else if(isElite && Math.random()<0.75) this.grantCurrencyReward(1,this.currencyTierFor(),null);
     // 🧪 มอนธรรมดามีโอกาสดรอป currency เป็นชิ้นในสนาม (เก็บ → สะสมในสรุปด่าน)
-    else if(!big && Math.random()<CREAM_KILL_P*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
+    else if(!big && Math.random()<CREAM_KILL_P*(this._dream?DREAM_CROWD.drop:1)*(1+forgeLootValue(this,118))){ const ck=forgeCurrency(this.currencyTierFor(),this._forgeLoot); if(ck)this.spawnCurrencyDrop(e.x,e.y,ck); }
     if((isElite||isMini)&&Math.random()<forgeLootValue(this,121))this.grantCurrencyReward(1,this.currencyTierFor(),null);
     if(isBoss&&Math.random()<forgeLootValue(this,122))this.grantCurrencyReward(2,this.currencyTierFor(),null);
     if(this._forgeLoot){const r=forgeState(this);if(!isBoss&&this.player.hp<this.player.maxhp*.4&&(this.elapsed||0)>=(r.medicAt||0)&&Math.random()<forgeLootValue(this,142)){if(this.dropHeal(e.x,e.y,'elite'))r.medicAt=(this.elapsed||0)+25;}}
@@ -93,8 +93,8 @@
     if(this.usesStoryBudget?.())this.storyFieldDrops(e);
     else if(isMini||(isElite&&Math.random()<0.18)) this.dropHeal(e.x+Phaser.Math.Between(-10,10),e.y+Phaser.Math.Between(-10,10));  // หัวใจเป็นรางวัลตัวอันตรายเท่านั้น · มอนสเตอร์ธรรมดาไม่ดWaitป
     // กล่องสูตรลับ (เลือกเอง 1 ใบ) — RNG จากการฆ่ามอนสเตอร์: elite 5% · ธรรมดา 0.6% (บอส/มินิมีกล่องของตัวเองแล้ว)
-    if(!isBoss&&!isMini&&this.chests&&this.chests.countActive(true)<3){ const rate=(isElite?0.05:0.006)*(this._boxLuckMul||1)*(this.player.boxFindMul||1); if(Math.random()<rate)this.spawnChest(e.x,e.y,'pick'); }
-    if(!this.usesStoryBudget?.()&&(isMini||(isElite&&Math.random()<0.08)||(!big&&Math.random()<0.005))) this.spawnVac(e.x,e.y);   // ไอเทมMagnet (สุ่มน้อย · มินิแน่นอน)
+    if(!isBoss&&!isMini&&this.chests&&this.chests.countActive(true)<3){ const rate=(isElite?0.05:0.006*(this._dream?DREAM_CROWD.drop:1))*(this._boxLuckMul||1)*(this.player.boxFindMul||1); if(Math.random()<rate)this.spawnChest(e.x,e.y,'pick'); }
+    if(!this.usesStoryBudget?.()&&(isMini||(isElite&&Math.random()<0.08)||(!big&&Math.random()<0.005*(this._dream?DREAM_CROWD.drop:1)))) this.spawnVac(e.x,e.y);   // ไอเทมMagnet (สุ่มน้อย · มินิแน่นอน)
     if(isMini&&!this.bossRush){ this.bigFoeLoot(e.x,e.y,'mini'); if(this.oathOk?.()){ this._oathWant=true; this.time?.delayedCall?.(1400,()=>{ if(this._oathWant&&this.state==='play')this.oathCheck?.('mini'); }); } }   /* v8.3.161 สัญญาต้องสาปหลังมินิบอส */ else if((isMini&&Math.random()<0.25*this.earlyLootMul()*(1+forgeLootValue(this,117)))||(isElite&&Math.random()<0.06*(1+(e._afx?e._afx.length:0))*this.earlyLootMul()*(1+forgeLootValue(this,117))*(this.rpMul?.('eliteDrop')||1))) this.spawnLoot(e.x,e.y,isMini?2:1); // ตัวใหญ่เพิ่มโอกาส Rare/Epic · v8.1.75 มินิ = น้ำพุของ
     if(this.stageIndex===6&&e.mycoRole==='drifter')this.spawnBossObject('acid',e.x,e.y,4.2);
     if(this.stageIndex===6&&e.mycoRole==='moldSac'){const sx=e.x,sy=e.y;for(let i=0;i<2;i++)this.time.delayedCall(80+i*90,()=>{if(!this._busy())return;const child=this.spawnEnemy('sporeling');if(child)child.setPosition(sx+Phaser.Math.Between(-34,34),sy+Phaser.Math.Between(-34,34));});}
@@ -105,7 +105,7 @@
       this.burst(bx,by,0xff8b6b); Sfx.boom();
       if(this.dist(this.player.x,this.player.y,bx,by)<r) this.hurtPlayer(Math.round(12+this.stageIndex*4),0.5); }
     // เก็บ Sugar (สกุลเงินเมต้า ใช้Waitบหน้า)
-    const sugRaw=(isBoss?40:isMini?18:isElite?4:1)*this.diffMul().reward*(this.player.sugarFindMul||1)*(Save.ancientHas('sugarVein')?1.2:1),sug=Math.max(1,Math.floor(sugRaw)+(Math.random()<sugRaw%1?1:0)); this.sugarStage+=sug; this.sugarRun+=sug; this.ancientTreasure(e);   // v4.93 Sugar Find (ปัดแบบสุ่ม) · ยิ่งยาก Sugar ยิ่งเยอะ
+    const drS=this._dream&&!isBoss&&!isMini&&!isElite,sugRaw=(isBoss?40:isMini?18:isElite?4:drS?DREAM_CROWD.drop:1)*this.diffMul().reward*(this.player.sugarFindMul||1)*(Save.ancientHas('sugarVein')?1.2:1),sug=Math.max(drS?0:1,Math.floor(sugRaw)+(Math.random()<sugRaw%1?1:0)); this.sugarStage+=sug; this.sugarRun+=sug; this.ancientTreasure(e);   // v4.93 Sugar Find (ปัดแบบสุ่ม) · ยิ่งยาก Sugar ยิ่งเยอะ
     if(this.runSugarTxt)this.runSugarTxt.setText('🍬 '+this.sugarRun);   // UpdatesเงินWaitบนี้แบบ realtime
     this.clearObjectiveTargetFx(e);if(wasWaveTarget)this.onWaveObjectiveTargetDown(e);
     if(e._dashTel){this.tweens.killTweensOf(e._dashTel);e._dashTel.destroy();e._dashTel=null;}

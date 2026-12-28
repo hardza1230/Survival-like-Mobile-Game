@@ -5,13 +5,15 @@ const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
 const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
 const DREAM_BASE=st=>{ const c=DREAM_CURVE[st]||DREAM_CURVE[7]; return {hp:45.172/c[0],dmg:3.433/c[1],boss:159/c[2]}; };
 const DREAM_BOSS_LV=.55;   // เลือดบอสเทียบ C3-5: ผู้เล่นมาถึงที่ Lv ~22–25 (Story มาถึง ~28)
-const DREAM_XP=[740,980,1250];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22–25
-const DREAM_DARK_ON=true,DREAM_DARK={wait:25,speed:40,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
-const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.7,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
+const DREAM_XP=[530,700,900];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22 (v8.3.251 เจ้าของ · เดิม 740/980/1250 ถึง Lv 24–26)
+const DREAM_DARK_ON=true,DREAM_DARK={wait:40,speed:32,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
+const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.23,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
 /* v8.3.250 กติกาฝัน (เจ้าของอนุมัติ 28 ธ.ค.) · light.kill/elite/nectar, seed.xp, echo.hitCd = ค่าที่ AI เลือกเอง */
-const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:30,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
+const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:10,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
 const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'}};
-const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:9,n:2,cap:14};
+const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:6,n:5,cap:20};
+/* v8.3.251 ความหนาแน่น (เจ้าของ 28 ธ.ค.: ราว 400 ตัว/รอบ · บนจอไม่เกิน 60 · มอนฝูงเลือด 60%) · near = เพดานเมื่อฝูงอยู่ใกล้ · perTick = เกิดต่อเฟรม กันกระตุก · drop = ชดเชยของต่อการฆ่า ให้ได้ต่อรอบเท่าเดิม */
+const DREAM_CROWD={n:[16,18,20],bridge:6,bridges:3,hp:.6,live:60,near:80,perTick:5,recycle:1500,drop:.3,gap:46,push:240};   // gap = ระยะห่างระหว่างมอนที่ตื่นแล้ว (px) · push = แรงดันออกสูงสุด px/วิ (เดิมมอนซ้อนกันเป็นจุดเดียว)
 const DREAM_MAP={hw:180,room:370,dead:300,gateUp:400,arena:760,cover:5600,tex:1280};
 /* สีท้องฟ้าความฝัน: ต้นโซน 1 ม่วง → โซน 2 ฟ้า → โซน 3 ชมพู → บอส ส้มทอง → (ปลายห้องบอส) แดงกุหลาบ */
 const DREAM_SKY=[[150,72,255],[44,144,255],[255,76,172],[255,132,56],[232,56,104]];
@@ -47,11 +49,27 @@ const DREAM_CARDS=[
   {id:'tyrant',name:'Glutton Boss',art:'fortress',desc:'Boss HP +50%',gain:'Item Lv +5',room:'elite'}
 ];
 const DREAM_ROOMS=['nectar','chest','elite'];
+/* v8.3.251 Dream Filling (เจ้าของเลือก 28 ธ.ค.): juice ฝันด้วยสกุลเงินที่มี · ไม่เกิน 3 แถว ไม่ซ้ำกัน · ใช้ได้ 1 รอบ · แพ้/ออก = เสียครึ่งของที่ได้ทั้งหมด · v = ค่าของขั้น 1/2/3 · roll = โอกาสได้ขั้น 1/2/3 (AI เลือก) */
+const DREAM_FILL=[
+  {id:'crowd',name:'Crowded',v:[.5,.35,.2],bad:'{} more foes',gain:'Sugar & Hero EXP +{}'},
+  {id:'parade',name:'Parade',v:[3,2,1],g:[.5,.35,.2],bad:'+{} Elite in every zone',gain:'Epic/Legend +{}'},
+  {id:'heavy',name:'Heavy Hands',v:[.4,.25,.15],bad:'Foes hit {} harder',gain:'Heirloom chance +{}'},
+  {id:'thick',name:'Thick Skin',v:[.5,.35,.2],bad:'Foes have {} more HP',gain:'{} chance of +1 Crystal Glaze'},
+  {id:'swift',name:'Swift Feet',v:[.2,.15,.1],g:[.5,.35,.2],bad:'Foes move {} faster',gain:'Thread +{}'}
+];
+const DREAM_FILL_MAX=3,DREAM_FILL_ROLL=[.1,.3,.6],DREAM_FILL_COST={add:['transmute',20],roll:['glaze',1],up:['crown',1]},DREAM_WIN_CUR={glaze:1,cream:15,crown:.1};
+function dreamFillDef(id){ return DREAM_FILL.find(f=>f.id===id)||null; }
+function dreamFillV(fill,id,gain){ const r=(fill||[]).find(q=>q.id===id),d=r&&dreamFillDef(id); return d?((gain&&d.g)||d.v)[r.t-1]:0; }
+function dreamFillText(r){ const d=dreamFillDef(r.id),p=v=>v>=1?String(v):Math.round(v*100)+'%'; return {name:d.name,bad:d.bad.replace('{}',p(d.v[r.t-1])),gain:d.gain.replace('{}',p((d.g||d.v)[r.t-1]))}; }
+function dreamFillRow(q,skip,rnd=Math.random){ const pool=DREAM_FILL.filter(d=>d.id!==skip&&!q.fill.some(r=>r.id===d.id)),x=rnd(); return {id:pool[Math.floor(rnd()*pool.length)].id,t:x<DREAM_FILL_ROLL[0]?1:x<DREAM_FILL_ROLL[0]+DREAM_FILL_ROLL[1]?2:3}; }
+/* act: add / roll / up · คืนข้อความผิดพลาด หรือ '' เมื่อสำเร็จ (จ่ายแล้ว) */
+function dreamFillPay(q,act,i=0,rnd=Math.random){ const r=q.fill[i]; if(act==='add'?q.fill.length>=DREAM_FILL_MAX:!r)return 'full'; if(act==='up'&&r.t<=1)return 'best'; const [k,n]=DREAM_FILL_COST[act]; if(!Save.spendCurrency(k,n))return 'poor';
+  if(act==='add')q.fill.push(dreamFillRow(q,null,rnd)); else if(act==='roll')q.fill[i]=dreamFillRow(q,r.id,rnd); else r.t--; return ''; }
 function dreamCard(id){ return DREAM_CARDS.find(c=>c.id===id)||null; }
 function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 /* เซฟ: max = ชั้นสูงสุดที่เปิด · lv/cards/at = ชุดล่าสุด · wins = ชนะต่อความฝัน · first = ชั้นที่รับ Thread ครั้งแรกแล้ว */
 function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
-  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
+  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
 /* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง
    L={N:[{x,y,c,r,dead}],E:[[a,b]],st,gt,dead:[i],D:ระยะจริงระหว่างลานทุกคู่,X:ลานถัดไปตามทางสั้นสุด} */
@@ -78,8 +96,10 @@ function dreamRoute(S,x,y,tx,ty){ const d=Math.hypot(tx-x,ty-y),n=Math.ceil(d/11
   let t=best.p; if(Math.hypot(L.N[t].x-x,L.N[t].y-y)<170){ if(t===best.q)return null; t=L.X[t][best.q]; } return {x:L.N[t].x,y:L.N[t].y}; }
 function dreamNear(S,x,y,m=0){ let best=null; for(const q of S.parts){ const P=q.pts,r=q.r-m; for(let i=0;i<Math.max(1,P.length-1);i++){ const a=P[i],b=P[i+1]||a,vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/L)):0,px=a[0]+vx*t,py=a[1]+vy*t,d=Math.hypot(x-px,y-py),o=d-r; if(o<=0)return null; if(!best||o<best.o)best={o,x:px+(x-px)/d*r,y:py+(y-py)/d*r}; } } return best; }   // null = อยู่ในพื้นแล้ว
 /* ฝูงมอนต่อโซน: ลานละ 1 ฝูง (เว้นลานเริ่มกับทางตัน) + ฝูงเฝ้าประตู (ตัวสุดท้าย) */
-const DREAM_MIX=[['basic','basic','fast','basic','fast'],['basic','shooter','fast','basic','tank','shooter'],['tank','shooter','bomber','fast','basic','dasher']];
-function dreamPacks(z,cards=[],L,rnd=Math.random){ const el=cards.includes('elitepack')?1:0,n=5+Math.min(2,z),out=[]; L.N.forEach((q,i)=>{ if(i===L.st||i===L.gt||q.dead)return; out.push({x:q.x+Math.round((rnd()-.5)*180),y:q.y+Math.round((rnd()-.5)*180),at:i,guard:false,n,elite:el,mix:DREAM_MIX[z]}); }); const g=L.N[L.gt]; out.push({x:g.x,y:g.y+20,at:L.gt,guard:true,n:5+Math.min(2,z+1),elite:1,mix:DREAM_MIX[z]}); return out; }
+const DREAM_MIX=[['basic','basic','fast','basic','fast'],['basic','shooter','fast','basic','tank','fast','basic','basic','fast'],['tank','shooter','fast','basic','bomber','fast','basic','dasher','basic','fast']];   // v8.3.251 ฝูงใหญ่ขึ้น แต่ตัวยิง/ตัวถึกต่อฝูงไม่เกิน 2
+function dreamPacks(z,cards=[],L,rnd=Math.random,fill=[]){ const el=cards.includes('elitepack')?1:0,cr=1+dreamFillV(fill,'crowd'),n=Math.round(DREAM_CROWD.n[Math.min(2,z)]*cr),out=[]; L.N.forEach((q,i)=>{ if(i===L.st||i===L.gt||q.dead)return; out.push({x:q.x+Math.round((rnd()-.5)*180),y:q.y+Math.round((rnd()-.5)*180),at:i,guard:false,n,elite:el,mix:DREAM_MIX[z]}); }); for(let k=dreamFillV(fill,'parade'),i=0;k>0&&out.length;k--,i++)out[i%out.length].elite++;
+  { const E=L.E.filter(e=>!e.includes(L.st)).sort(()=>rnd()-.5).slice(0,DREAM_CROWD.bridges); for(const [a,b] of E){ const A=L.N[a],B=L.N[b]; out.push({x:Math.round((A.x+B.x)/2),y:Math.round((A.y+B.y)/2),at:L.D[L.st][a]>L.D[L.st][b]?a:b,guard:false,bridge:true,n:Math.round(DREAM_CROWD.bridge*cr),elite:el,mix:DREAM_MIX[0]}); } }   // ฝูงเล็กบนสะพาน
+  const g=L.N[L.gt]; out.push({x:g.x,y:g.y+20,at:L.gt,guard:true,n,elite:1,mix:DREAM_MIX[z]}); return out; }
 /* น้ำหนัก EXP: เฉลี่ยระหว่าง "ทางสั้นสุด" กับ "เก็บทุกลาน" → ลัดทาง = เลเวลต่ำกว่านิด เก็บครบ = สูงกว่านิด */
 function dreamXpWeight(L,packs){ const w=k=>k.n+k.elite*5,on=new Set(); let q=L.st; for(let i=0;i<12&&q!==L.gt;i++){ q=L.X[q][L.gt]; on.add(q); } let a=0,b=0; for(const k of packs){ b+=w(k); if(on.has(k.at))a+=w(k); } return (a*2+b)/3; }
 /* ของในทางตัน: ห้องแรกตามการ์ดของโซน · ที่เหลือไม่ซ้ำชนิด (หีบจึงไม่เกิน 1 ต่อโซน) */

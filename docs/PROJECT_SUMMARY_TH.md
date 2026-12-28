@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.250** · `game.js` ~33.6k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 25 ไฟล์)
+ฐานโค้ด: **v8.3.251** · `game.js` ~33.7k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 25 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -27,6 +27,8 @@
 **v8.3.246 · Dream Gate = Endgame หลัก** — ฝันของ Hornet Queen เดิน 3 โซนไปหาบอส · Dream Level 1–3 · การ์ดฝัน 8 ใบ · ถอดโหมด GM ออกจากเกม
 
 **v8.3.250 · Dream Gate ครบ 5 ฝัน** — บอส Chapter 2 ครบ 5 ตัว แมพลานลอยจากอาร์ตเดิมคนละธีม (`DREAM_LOOK`) · กติกาคนละแบบ: Regrowth, Fading Light, Starving, Echo, All at Once (`DREAM_RULES`) · บอสออกท่าเป็นชุดแล้วเหนื่อย (`BOSS_SETS`, `comboMove`) เฉพาะในฝัน
+
+**v8.3.251 · Dream หนาแน่นขึ้น + Dream Filling** — ราว 400 ตัว/รอบ (`DREAM_CROWD`: คิวเกิด บนจอไม่เกิน 60) · ม็อดสุ่ม 3 แถวจ่ายด้วย 🟢 20 / 💎 1 / 👑 1 ใช้ 1 รอบ (`DREAM_FILL`, `dreamFillPay`, `buildDreamFill`) · แพ้หลังใส่ = เสียครึ่งของที่ได้ · ชนะได้ 💎 1 + 🟢 15 (`DREAM_WIN_CUR`)
 
 **v8.3.140 · รอ QA มือถือ** — Herald แสดงจำนวนและเวลาในป้ายเดียว ภารกิจ Mouth ใน Story ให้เศษสีของ Rift ตามเดิมพร้อมเศษแดงแยก 100 ชิ้นต่อหิน 1 ก้อน เข้า Event → Hunger’s Mouth เพื่อสู้ Cinder Maw หรือซ้อมฟรีใน Delve
 
