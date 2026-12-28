@@ -392,7 +392,7 @@
   }
   taroAfterDirect(ticket,e){
     if(!ticket||ticket.used||ticket.owner!==this._taro||ticket.run!==this._taro.run||ticket.pathEpoch!==this._taro.pathEpoch||this.state!=='play'||!e.active||e.hp>0||e.isDummy||ticket.token?.enemy!==e||ticket.token.id!==e._taroSpawnId)return;
-    ticket.used=true;{const gr=this.basicAttack?.path==='storm'?(this.basicAttack.lv?.p_arc_ground||0):0;if(gr&&(this.elapsed||0)>=(this._groundAt||0)){this._groundAt=(this.elapsed||0)+.25;const p=this.player,h=p.maxhp*.004*gr;p.hp=Math.min(p.maxhp,p.hp+h);}}   // v7.9.23 Grounding
+    ticket.used=true;{const gr=this.basicAttack?.path==='storm'?(this.basicAttack.lv?.p_arc_ground||0):0;if(gr&&(this.elapsed||0)>=(this._groundAt||0)){this._groundAt=(this.elapsed||0)+.25;const p=this.player,h=p.maxhp*.004*gr;p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(h)??(h)));}}   // v7.9.23 Grounding
     const ss=this.basicAttack?.path==='storm'?Math.min(3,this.basicAttack.lv?.p_static||0):0,origin={x:e.x,y:e.y},damage=.3*ticket.unitD*(1+ss*.33),dead=ticket.token;   // v7.9.21 Static Shards
     const job=this.taroSchedule('shrapnel',.08,()=>{
       const hit=new Set([dead.id]),candidates=this.taroCandidates(origin,130).filter(token=>token.enemy!==dead.enemy),targets=[];
@@ -556,7 +556,7 @@
     if(r.m==='fire')this.applyBurn(e,dmg*0.25,dmg*0.25);
     if(r.m==='ice'&&!e.isBoss&&!e.isMini&&(this.elapsed||0)>=(e._frIceAt||0)){ e._frIceAt=(this.elapsed||0)+3; this.applyFreeze(e,0.6); }
     if(r.m==='sour')e._sourT=Math.max(e._sourT||0,3);
-    if(r.m==='sweet'){ const p=this.player,now=this.elapsed||0; if(now-(this._frSweetWin||-9)>=1){ this._frSweetWin=now; this._frSweetSum=0; } if(this._frSweetSum<p.maxhp*0.05){ const n=Math.max(1,Math.round(p.maxhp*0.01)); this._frSweetSum+=n; p.hp=Math.min(p.maxhp,p.hp+n); } } }
+    if(r.m==='sweet'){ const p=this.player,now=this.elapsed||0; if(now-(this._frSweetWin||-9)>=1){ this._frSweetWin=now; this._frSweetSum=0; } if(this._frSweetSum<p.maxhp*0.05){ const n=Math.max(1,Math.round(p.maxhp*0.01)); this._frSweetSum+=n; p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(n)??(n))); } } }
   frRing(x,y,R,col,key='vfx_recipe_shock'){
     if(this.textures.exists(key)){
       const g=this.trackArtVfx(this.camWorld(this.add.image(x,y,key).setDisplaySize(R*2.5,R*2.5).setDepth(90000).setAlpha(0.75))),sx=g.scaleX,sy=g.scaleY;
@@ -1402,7 +1402,7 @@
         this.tweens.add({targets:ln,alpha:0,duration:180,onComplete:()=>ln.destroy()}); o._splinterHit=this.elapsed; this.damage(o,amount*0.4,o.x,o.y); } }
       finally{ this._inSplinter=false; } }
     if(R.leech&&this.elapsed>=(this._leechT||0)){ this._leechT=this.elapsed+0.25; const p=this.player,big=e.isBoss||e.isMini;
-      const heal=p.maxhp*0.01*((big&&this.relicSyn('leech','crown'))?3:1); p.hp=Math.min(p.maxhp,p.hp+heal); }
+      const heal=p.maxhp*0.01*((big&&this.relicSyn('leech','crown'))?3:1); p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(heal)??(heal))); }
   }
   relicOnKill(e){ const R=this._rel;
     if(R.harvest&&++this._harvestKills>=20){this._harvestKills=0;const heal=this.player.maxhp*0.05;this.player.hp=Math.min(this.player.maxhp,this.player.hp+heal);this.popHeal(this.player.x,this.player.y,Math.round(heal));if(this.relicSyn('harvest','shell')&&(this._shield||0)<(this.relicSyn('shell','lastbreath')?2:1)){this._shield=(this._shield||0)+1;this.floatText(this.player.x,this.player.y-44,'🫧 Full Belly',0x9fe8ff);}}

@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.253';
+const GAME_VERSION = '8.3.254';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -486,6 +486,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.254',date:'2026-12-28',title:'Armor Counts Again',items:['Nightmare bosses hit with real damage again, so armor and max HP protect you.','Boss hits always hurt a little: at least 5% of your HP, or 10% for heavy moves. Not in C1-1.','Steady healing in Story and Nightmare boss fights is capped at 1.5% of max HP per second. Nectar, hearts and Unique heals are not capped.']},
   {v:'8.3.253',date:'2026-12-28',title:'Bosses Bite Back',items:['Nightmare bosses now hit for a real share of your HP. Heavy moves hurt the most, so dodge them.','Dream Levels: bosses gain less HP and more damage per level.','Story and Nightmare: you stay safe for 0.2s after a hit. Touching a boss still gives 1s.']},
   {v:'8.3.252',date:'2026-12-28',title:'Deeper Dreams',items:['Dream Gate now goes to Dream Level 8, with better Heirloom chances and more Thread for each first win','The second Dream Card slot opens at Dream Level 4 and the third at Dream Level 8','Already beat Dream Level 3? Dream Level 4 is open for you right away']},
   {v:'8.3.251',date:'2026-12-28',title:'Thicker Dreams',items:['Dream Gate packs are about 3 times bigger, and small packs wait on the bridges','New Dream Filling: spend Twist Cream, Crystal Glaze and Crown Icing to make your next dream harder and richer','Winning a dream now gives Crystal Glaze and Twist Cream, with a chance of Crown Icing','If you fall in a filled dream, you keep half of what you found']},
@@ -9455,7 +9456,7 @@ function forgeState(s){return s._forgeState||(s._forgeState={barrier:0,barrierUn
 /* v8.2.77 เจ้าของ: โล่ Forge โกง (เติมเร็วกว่ามอนตี) → เพดาน 15% (สูงสุด 30% กับ Barrier Capacity) · เติมรวมได้ ≤4% HP/วิ · แตกแล้วรอ 3 วิ */
 const FORGE_BARRIER_BASE=.15,FORGE_BARRIER_MAX=.30,FORGE_BARRIER_RATE=.02,FORGE_BARRIER_LOCK=3,FORGE_BARRIER_PAUSE=2;   /* v8.2.78 เจ้าของ: ยังไม่แตก → 2%/วิ · โดนตีแล้วหยุดเติม 2 วิ (แบบ Energy Shield) */
 function forgeBarrier(s,amount){const p=s.player,r=forgeState(s),now=s.elapsed||0;if(now<(r.barLockUntil||0)||now-(r.barHitAt??-Infinity)<FORGE_BARRIER_PAUSE)return;const cap=p.maxhp*Math.min(FORGE_BARRIER_MAX,FORGE_BARRIER_BASE+.6*forgeValue(p,61)/100);if(now-(r.barWinAt??-Infinity)>=1){r.barWinAt=now;r.barWin=0;}const room=Math.max(0,p.maxhp*FORGE_BARRIER_RATE-(r.barWin||0)),add=Math.min(Math.max(0,amount),room);if(add<=0)return;r.barWin=(r.barWin||0)+add;r.barrier=Math.min(cap,r.barrier+add);r.barrierUntil=(s.elapsed||0)+4*(1+forgeValue(p,62)/100);}
-function forgeHeal(s,amount,overflow=true){const p=s.player;if(s.recipeHas?.('noheal')||p._uqNoRegen)return;amount=Math.max(0,amount)*(s.pactHealMul?.()??1);if(s.usesStoryBudget?.()){const r=forgeState(s),now=s.elapsed||0;if(now-(r.healWindowAt??-Infinity)>=1){r.healWindowAt=now;r.healSum=0;}amount=Math.min(amount,Math.max(0,p.maxhp*.03-(r.healSum||0)));r.healSum=(r.healSum||0)+amount;}const healed=Math.min(p.maxhp-p.hp,amount);p.hp+=Math.max(0,healed);if(overflow&&forgeValue(p,24))forgeBarrier(s,(amount-healed)*forgeValue(p,24)/100);}
+function forgeHeal(s,amount,overflow=true){const p=s.player;if(s.recipeHas?.('noheal')||p._uqNoRegen)return;amount=Math.max(0,amount)*(s.pactHealMul?.()??1);if(s.usesStoryBudget?.()){const r=forgeState(s),now=s.elapsed||0;if(now-(r.healWindowAt??-Infinity)>=1){r.healWindowAt=now;r.healSum=0;}amount=Math.min(amount,Math.max(0,p.maxhp*.03-(r.healSum||0)));r.healSum=(r.healSum||0)+amount;}if(s.healCap)amount=s.healCap(amount);const healed=Math.min(p.maxhp-p.hp,amount);p.hp+=Math.max(0,healed);if(overflow&&forgeValue(p,24))forgeBarrier(s,(amount-healed)*forgeValue(p,24)/100);}
 function forgeStatuses(e){return[(e.frozen||0)>0||(e._chill||0)>0,(e._burnT||0)>0,(e._sourT||0)>0].filter(Boolean).length;}
 function forgeDamage(s,e,amount){const p=s.player,r=forgeState(s),v=n=>forgeValue(p,n)/100,now=s.elapsed||0,direct=!s._infTick&&!s._frDmg&&!s._gmTick&&!s._uqBursting,terminal=s.character==='taro'&&s._taroDamageContext?.terminal===true,dist=Math.hypot(e.x-p.x,e.y-p.y);let bonus=0;
   if(s._infTick)bonus+=v(7);if(e.hp/e.maxhp<.3)bonus+=v(10);if(e.hp/e.maxhp>.9)bonus+=v(11);if(e.isBoss||e.isMini||e.isElite)bonus+=v(12);
@@ -12639,9 +12640,11 @@ function heroTalentSpendable(id){ try{ const cp=Save.cp(id)||{},tp=cp.tp||0; if(
 /* ---------- v8.3.246 DREAM GATE (docs/NIGHTMARE_DESIGN.md §12–14) — โหมดหลักหลังจบ Story ---------- */
 const DREAM_LV_MAX=8,DREAM_ZONES=3,DREAM_SLOT_AT=[1,4,8],DREAM_THREAD=[20,40,70,100,130,160,200,250],DREAM_HEIR=[.08,.12,.18,.20,.22,.24,.27,.30];   // v8.3.252 เจ้าของ: เปิด Dream Level 1–8
 const DREAM_HP=lv=>Math.pow(1.12,lv-1),DREAM_DMG=lv=>Math.pow(1.15,lv-1);   // v8.3.253 เจ้าของ: เลือด +12% ดาเมจ +15% ต่อระดับ (เดิม +20% / +10% บอสกลายเป็นถังเลือดก่อนจะน่ากลัว)
-/* v8.3.253 เจ้าของ: ท่าบอสในฝันกินเลือดอย่างน้อย 12% (ท่าหนัก/ชนตัว 25%) ของเลือดสูงสุด ไม่ว่าเกราะ/Weave สูงแค่ไหน
-   base = ดาเมจดิบขั้นต่ำของท่าบอส เทียบ b.dmg (ท่าที่ใช้เลขคงที่จะโตตาม Dream Level ด้วย) · แอ่งพื้น (ix ≤ tick) ไม่นับเป็นท่า */
-const DREAM_HIT={light:.12,heavy:.25,base:.48,heavyAt:.8,tick:.35};
+/* v8.3.254 เจ้าของ: ท่าบอสเป็นดาเมจจริงที่เกราะ/เลือดลดได้ (เดิม v8.3.253 บังคับ 12/25% ของเลือด เกราะ Weave ไม่มีผล)
+   base/heavyRaw = ดาเมจดิบขั้นต่ำของท่าปกติ/ท่าหนัก เทียบ b.dmg (เฉพาะฝัน) · light/heavy = ขั้นต่ำ 5%/10% ของเลือดสูงสุด (ฝัน + Story ยกเว้น C1-1)
+   heavyAt = ท่าที่ดาเมจเดิม ≥ 80% ของ b.dmg นับเป็นท่าหนัก · แอ่งพื้น (ix ≤ tick) ไม่นับ */
+const DREAM_HIT={light:.05,heavy:.10,base:1.05,heavyRaw:2.2,heavyAt:.8,tick:.35};
+const BOSS_HEAL_CAP=.015;   // v8.3.254 เจ้าของ: ช่วงสู้บอส Story + ฝัน ฮีลต่อเนื่องทุกแหล่งรวมกัน ≤1.5% ต่อวินาที (น้ำหวาน/หัวใจ/Unique/การ์ดฮีลทันที ไม่นับ)
 /* ฐาน Dream Level 1 = มอน/บอส C3-5 Easy → แปลงจากเส้นโค้งของด่านที่ยืมมา (C2-1…C2-5) · ทุกฝันยากเท่ากัน */
 const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.73],8:[7.669,1.879,19.96],9:[9.893,2.033,29.02]};
 const DREAM_BASE=st=>{ const c=DREAM_CURVE[st]||DREAM_CURVE[7]; return {hp:45.172/c[0],dmg:3.433/c[1],boss:159/c[2]}; };
@@ -26623,7 +26626,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   }
   taroAfterDirect(ticket,e){
     if(!ticket||ticket.used||ticket.owner!==this._taro||ticket.run!==this._taro.run||ticket.pathEpoch!==this._taro.pathEpoch||this.state!=='play'||!e.active||e.hp>0||e.isDummy||ticket.token?.enemy!==e||ticket.token.id!==e._taroSpawnId)return;
-    ticket.used=true;{const gr=this.basicAttack?.path==='storm'?(this.basicAttack.lv?.p_arc_ground||0):0;if(gr&&(this.elapsed||0)>=(this._groundAt||0)){this._groundAt=(this.elapsed||0)+.25;const p=this.player,h=p.maxhp*.004*gr;p.hp=Math.min(p.maxhp,p.hp+h);}}   // v7.9.23 Grounding
+    ticket.used=true;{const gr=this.basicAttack?.path==='storm'?(this.basicAttack.lv?.p_arc_ground||0):0;if(gr&&(this.elapsed||0)>=(this._groundAt||0)){this._groundAt=(this.elapsed||0)+.25;const p=this.player,h=p.maxhp*.004*gr;p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(h)??(h)));}}   // v7.9.23 Grounding
     const ss=this.basicAttack?.path==='storm'?Math.min(3,this.basicAttack.lv?.p_static||0):0,origin={x:e.x,y:e.y},damage=.3*ticket.unitD*(1+ss*.33),dead=ticket.token;   // v7.9.21 Static Shards
     const job=this.taroSchedule('shrapnel',.08,()=>{
       const hit=new Set([dead.id]),candidates=this.taroCandidates(origin,130).filter(token=>token.enemy!==dead.enemy),targets=[];
@@ -26787,7 +26790,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(r.m==='fire')this.applyBurn(e,dmg*0.25,dmg*0.25);
     if(r.m==='ice'&&!e.isBoss&&!e.isMini&&(this.elapsed||0)>=(e._frIceAt||0)){ e._frIceAt=(this.elapsed||0)+3; this.applyFreeze(e,0.6); }
     if(r.m==='sour')e._sourT=Math.max(e._sourT||0,3);
-    if(r.m==='sweet'){ const p=this.player,now=this.elapsed||0; if(now-(this._frSweetWin||-9)>=1){ this._frSweetWin=now; this._frSweetSum=0; } if(this._frSweetSum<p.maxhp*0.05){ const n=Math.max(1,Math.round(p.maxhp*0.01)); this._frSweetSum+=n; p.hp=Math.min(p.maxhp,p.hp+n); } } }
+    if(r.m==='sweet'){ const p=this.player,now=this.elapsed||0; if(now-(this._frSweetWin||-9)>=1){ this._frSweetWin=now; this._frSweetSum=0; } if(this._frSweetSum<p.maxhp*0.05){ const n=Math.max(1,Math.round(p.maxhp*0.01)); this._frSweetSum+=n; p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(n)??(n))); } } }
   frRing(x,y,R,col,key='vfx_recipe_shock'){
     if(this.textures.exists(key)){
       const g=this.trackArtVfx(this.camWorld(this.add.image(x,y,key).setDisplaySize(R*2.5,R*2.5).setDepth(90000).setAlpha(0.75))),sx=g.scaleX,sy=g.scaleY;
@@ -27633,7 +27636,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         this.tweens.add({targets:ln,alpha:0,duration:180,onComplete:()=>ln.destroy()}); o._splinterHit=this.elapsed; this.damage(o,amount*0.4,o.x,o.y); } }
       finally{ this._inSplinter=false; } }
     if(R.leech&&this.elapsed>=(this._leechT||0)){ this._leechT=this.elapsed+0.25; const p=this.player,big=e.isBoss||e.isMini;
-      const heal=p.maxhp*0.01*((big&&this.relicSyn('leech','crown'))?3:1); p.hp=Math.min(p.maxhp,p.hp+heal); }
+      const heal=p.maxhp*0.01*((big&&this.relicSyn('leech','crown'))?3:1); p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(heal)??(heal))); }
   }
   relicOnKill(e){ const R=this._rel;
     if(R.harvest&&++this._harvestKills>=20){this._harvestKills=0;const heal=this.player.maxhp*0.05;this.player.hp=Math.min(this.player.maxhp,this.player.hp+heal);this.popHeal(this.player.x,this.player.y,Math.round(heal));if(this.relicSyn('harvest','shell')&&(this._shield||0)<(this.relicSyn('shell','lastbreath')?2:1)){this._shield=(this._shield||0)+1;this.floatText(this.player.x,this.player.y-44,'🫧 Full Belly',0x9fe8ff);}}
@@ -28635,7 +28638,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.uniqueBtn){const k=this._titanHold?.86:1;if(this.uniqueBtn.scaleX!==k){this.uniqueBtn.setScale(k);this.uniqueTxt?.setScale(k);}}
     if(this._titanHold){const M=this.titanMaxLv();r=Math.min(M,r+dt*(1+.2*(b.lv?.p_fastrage||0)+this.ptv('trSpeed'))/TITAN_RAGE_SEC);const cost=p.maxhp*.025*(1+Math.floor(r)*.5)*(1-.2*iron)*(b.mutation==='bloodpact'?1.5:1)*(this.cocoaHasInf('sweet')?.7:1)*Math.max(.3,1-this.ptv('trCost'))*dt;p.hp=Math.max(1,p.hp-cost);if(!this._rageCharging)Sfx.bp?.('cocoa_rage_charge',.42,.4);this._rageCharging=true;Sfx.bpLoopStart?.('uq_titan_charge',.26);Sfx.bpLoopRate?.(.9+.08*r);}
     else{r=0;this._rageCharging=false;Sfx.bpLoopStop?.('uq_titan_charge');
-      if(!this.recipeHas('noheal')&&!p._uqNoRegen&&p.hp<p.maxhp)p.hp=Math.min(p.maxhp,p.hp+p.maxhp*(.012+.004*iron+this.ptv('trRegen'))*this.pactHealMul()*dt);}
+      if(!this.recipeHas('noheal')&&!p._uqNoRegen&&p.hp<p.maxhp)p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(p.maxhp*(.012+.004*iron+this.ptv('trRegen'))*this.pactHealMul()*dt)??(p.maxhp*(.012+.004*iron+this.ptv('trRegen'))*this.pactHealMul()*dt)));}
     this._titanRage=r;const lv=Math.floor(r);if(lv>prev){if(lv>=this.titanMaxLv())Sfx.bp?.('uq_titan_full',.65,.5);else Sfx.bp?.('cocoa_rage_level',.6,.1,0.92+0.08*lv);this.screenShake(60+lv*30,.002+lv*.0012);}
     {const base=r>0.02&&!(typeof CODE_VFX!=='undefined'&&CODE_VFX.cocoa)?'bpx_cocoa_rage'+Math.min(3,Math.max(1,lv||1)):null,want=base?(this.battleOutlineKey?.(base)||base):null,au=this._rageAura;if(au&&(!au.active||au.texture.key!==want)){if(au.active)au.destroy();this._rageAura=null;}if(want&&!this._rageAura)this._rageAura=this.bpLoop?.(want,p.x,p.y,120,p.depth-1)||null;if(this._rageAura)this._rageAura.setPosition(p.x,p.y-10).setDepth(p.y-1).setScale((120+r*24)/256);}   /* v8.1.66 คืนออร่ารอบตัวตามเดิม (v8.1.61 ย่อผิดชิ้น) */
     const G=this._rageG;G.clear();if(r<=0.02){this.titanRageArtOff?.();return;}
@@ -29059,7 +29062,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   newbieGuard(){ return (this.stageIndex===0&&(this.stageDiff||1)<=1&&!this.bossRush&&!this.riftMode)?0.6:1; }   // v5.71 ด่านแรกโดนตีเบาลง 40%
   cocoaGuard(){ const nb=this.newbieGuard(); if(this.character!=='cocoa')return nb; const n=this._cc?this._cc.n:0, b=this.basicAttack; return nb*(n>=25?0.65:n>=10?0.8:1)*(this._dashBuffT>0&&b&&b.mutation==='counter'?0.7:1); }
   cocoaBossLeech(){ const P=this.player,now=this.elapsed||0; if(!this._ccLeech||now-this._ccLeech.t>1)this._ccLeech={t:now,v:0};
-    const cap=P.maxhp*0.04, amt=Math.min(P.maxhp*0.005,cap-this._ccLeech.v); if(amt<=0)return; this._ccLeech.v+=amt; P.hp=Math.min(P.maxhp,P.hp+amt); }
+    const cap=P.maxhp*0.04, amt=Math.min(P.maxhp*0.005,cap-this._ccLeech.v); if(amt<=0)return; this._ccLeech.v+=amt; P.hp=Math.min(P.maxhp,P.hp+(this.healCap?.(amt)??(amt))); }
   // หลอดเติมเอง 30 วิ · ต่อยโดน/โดนตีลดเวลา · ใช้เร็วสุดทุก 15 วิ
   cocoaBeatCharge(sec){if(this.character!=='cocoa'||!(this.uniqueCd>0))return;sec*=1+.15*(this.basicAttack?.lv?.drum||0);const floor=Math.max(0,(this._cocoaMinGap||0)-((this.elapsed||0)-(this._cocoaUsedAt??-99)));this.uniqueCd=Math.max(floor,this.uniqueCd-sec);}
 
@@ -30000,7 +30003,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.killBullet(bullet); }
   ptOnBounce(b,enemy){ {const hs=this.basicAttack?.path==='ricochet'?(this.basicAttack.lv?.r_spark||0):0;if(hs&&enemy&&Math.random()<.15*hs){let t=null,td=170;this.enemies.children.iterate(o=>{if(o&&o.active&&o!==enemy&&o.hp>0){const d=this.dist(o.x,o.y,enemy.x,enemy.y);if(d<td){td=d;t=o;}}});if(t){this.chainBolt?.(enemy.x,enemy.y,t.x,t.y);this.damage(t,(b.dmg||8)*.4,t.x,t.y);}}}   // v7.9.23 Heart Spark
     const PT=(this.player&&this.player._pt)||{};
-    if(PT.sip){this._ptBounces=(this._ptBounces||0)+1;if(this._ptBounces>=20){this._ptBounces=0;const P=this.player;P.hp=Math.min(P.maxhp,P.hp+P.maxhp*0.01*PT.sip);}}
+    if(PT.sip){this._ptBounces=(this._ptBounces||0)+1;if(this._ptBounces>=20){this._ptBounces=0;const P=this.player;P.hp=Math.min(P.maxhp,P.hp+(this.healCap?.(P.maxhp*0.01*PT.sip)??(P.maxhp*0.01*PT.sip)));}}
     if(b.loopT&&this.dist(b.x,b.y,this.player.x,this.player.y)<120&&(this.elapsed||0)>=(this._ptLoopAt||0)){this._ptLoopAt=(this.elapsed||0)+6;this._shield=Math.min(2,(this._shield||0)+1);this.popDmg('🍬 SHIELD',this.player.x,this.player.y-30,false);}
     if(b.splitCh&&!b._split&&Math.random()<b.splitCh){const c=b.berrySeed?this.berryBullet(b.x,b.y,b.scaleX||.13,b.berrySeed.basic):this.getBullet(b.x,b.y,0xffffff,b.scaleX||.13);if(c){b._split=true;c.setTexture('proj_sprinkle').setTint(0xff7bd5);c.faceVel=true;c.dmg=b.dmg*0.6;c.life=1.2;c.pierce=false;c.hitGapV=0.16;c.bounce=1;c.homing=0;c._split=true;c.headshot=0;c.bigMul=0;c.closeMul=0;c.bounceGain=0;c.seedPierce=false;c.penGain=0;c.forceHs=false;c.cqMul=0;c.dragon=false;c.lastMul=0;c.seekMul=1;c.splitCh=0;c.boomer2=false;c.loopT=false;if(c.berrySeed)Object.assign(c.berrySeed,{path:b.berrySeed.path,evolved:false,base:c.dmg,visited:new Map(b.berrySeed.visited),splashed:b.berrySeed.splashed});const t=this.nearestEnemy(400);const a=t&&t!==enemy?Math.atan2(t.y-b.y,t.x-b.x):Math.random()*Math.PI*2;this.physics.velocityFromRotation(a,700,c.body.velocity);}} }
   // v6.55.44: ตารางจับคู่ mod ชิ้นที่ใส่ ↔ ชิ้นที่เลือก + สรุปบรรทัดเดียว
@@ -30109,7 +30112,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   infusionOnHit(e,amount,inf){ const pw=this.infusionPow();
     if(inf==='spicy'){ const bm=this.character==='cocoa'&&this.basicAttack?.path==='brawler'?1.5:1; this.applyBurn(e,amount*0.30*pw*bm/2,amount*0.6*pw*bm); }
     else if(inf==='sour'){ e._sourT=3; e._sourPow=pw; }
-    else if(inf==='sweet'){ const now=this.elapsed||0; if(now>=(this._sweetCd||0)){ this._sweetCd=now+0.3; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+p.maxhp*SWEET_HEAL*pw); } }
+    else if(inf==='sweet'){ const now=this.elapsed||0; if(now>=(this._sweetCd||0)){ this._sweetCd=now+0.3; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(p.maxhp*SWEET_HEAL*pw)??(p.maxhp*SWEET_HEAL*pw))); } }
     else if(inf==='minty'){ if(Math.random()<0.30)this.applyFreeze(e,0.35*pw,false); } }
   tickInfusion(dt){ const b=this.basicAttack; if(!b)return; this._infAcc=(this._infAcc||0)+dt; if(this._infAcc<0.25)return; const step=this._infAcc; this._infAcc=0;
     this.enemies.children.iterate(e=>{ if(!e||!e.active)return;
@@ -30267,7 +30270,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._supAura=null; this._supFight=null; this._supSp=null; this._supObjs=null; this._supBusy=false; }
   supportBuffEnd(){ const b=this._supBuff; if(!b)return; this._supBuff=null; for(const f of b.undo||[]){ try{ f(); }catch(e){} } const au=this._supAura; this._supAura=null; if(au){ this.tweens.killTweensOf(au); au.destroy(); } this.refreshCombatStats?.(); }
   supportBuffTick(dt){ const b=this._supBuff; if(!b)return; const P=this.player; if(!P?.active||(this.elapsed||0)>=b.until){ this.supportBuffEnd(); return; }
-    if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+P.maxhp*b.regen*dt);
+    if(b.regen&&P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+(this.healCap?.(P.maxhp*b.regen*dt)??(P.maxhp*b.regen*dt)));
     const au=this._supAura; if(au?.active){ au.setPosition(P.x,P.y+14); au.setDepth((P.depth||P.y)-1); au.setAlpha((b.until-(this.elapsed||0))<1.5?.4+.6*Math.abs(Math.sin((this.elapsed||0)*8)):1); } }
   /* v8.3.115 เจ้าของ: ตัวรองอยู่ช่วยสู้ข้างตัวหลักตลอดบัพ 8 วิ · แรง SUPPORT_FIGHT_POW (40%) ของดาเมจต่อวินาทีจริงของตัวหลัก (เฉลี่ย ~8 วิล่าสุด) */
   dpsNote(a){ if(this._rawPctHit)return; if(this._dpsCap!=null){ a=Math.min(a,this._dpsCap); this._dpsCap=null; } if(!(a>0))return; if(this._mw)this._mw.deal+=a;   /* v8.3.231 ร่างสะท้อนตี 50% ของที่เราทำได้ */ const t=this.elapsed||0,T=typeof SUPPORT_DPS_TAU!=='undefined'?SUPPORT_DPS_TAU:8; this._dpsW=(this._dpsW||0)*Math.exp(-Math.max(0,t-(this._dpsT||0))/T)+a; this._dpsT=t; }
@@ -30403,7 +30406,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!e.isDummy&&this.player.forgeMods)amount=forgeDamage(this,e,amount);
     let crit=false; if(this._supHitAmt!=null)amount=this._supHitAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1);   /* v8.3.115 ตัวรองตี: ดาเมจคิดไว้แล้ว ไม่คูณซ้ำ ไม่คริ */ else if(_rawAmt!=null)amount=_rawAmt*(((e.isBoss||e.isMini)&&this._bossShield)?.45:1)*(e._podShield>0?.3:1); else if(!this._frDmg&&(this.player.critChance||this.player.forgeMods&&forgeValue(this.player,96))&&Math.random()<Math.min(STAT_CAPS.critChance,(this.player.critChance||0)+(this.player.forgeMods&&forgeState(this).barrier>0&&(this.elapsed||0)-forgeState(this).lastHurt>=3?forgeValue(this.player,96)/100:0))){ amount*=(this.player.critMul||1.55); crit=true; } if(crit&&!this._infTick){Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
     if(this._supHitAmt==null&&_rawAmt==null&&this.character==='yuzu'&&this._yzForceCrit===e&&!crit){amount*=(this.player.critMul||1.55);crit=true;Sfx.crit();if(this.player.forgeMods)forgeCrit(this);}
-    if(crit&&CP&&CP.id==='momo'&&(this.elapsed||0)>=(CP.cd||0)){ CP.cd=(this.elapsed||0)+0.35; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+Math.max(1,p.maxhp*0.006*CP.s)); }   // 🍓 Lucky Seeds
+    if(crit&&CP&&CP.id==='momo'&&(this.elapsed||0)>=(CP.cd||0)){ CP.cd=(this.elapsed||0)+0.35; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(Math.max(1,p.maxhp*0.006*CP.s))??(Math.max(1,p.maxhp*0.006*CP.s)))); }   // 🍓 Lucky Seeds
     if(crit&&RL&&(RL.splinter||RL.leech))this.relicOnCrit(e,amount,x,y);
     if(crit&&!this.taroIsSecondary?.()&&this.player.gearCritArc&&!this._gmTick&&!this._infTick&&!e.isDummy)this.gearCritArc(e,amount);
     if(crit&&!this.taroIsSecondary?.()&&this.player._uqCritBurst&&!this._uqBursting){ this._uqBursting=true; const bx=e.x,by=e.y,bd=amount*this.player._uqCritBurst; this.burst(bx,by,0xc9a3ff);
@@ -30652,7 +30655,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let raw=p.lifesteal||0;if(p.lifeOnKill&&!(this._lifeOnKillCd>0)){raw+=p.lifeOnKill*(p.healEffect>0?p.healEffect:1);this._lifeOnKillCd=.45;}
     if(raw<=0)return;const now=this.elapsed||0;
     if(!this._storyKillHeal||now-this._storyKillHeal.at>=1)this._storyKillHeal={at:now,sum:0};
-    const w=this._storyKillHeal,amount=Math.max(0,Math.min(raw*power,p.maxhp*.03-w.sum,p.maxhp-p.hp));
+    const w=this._storyKillHeal,want=Math.max(0,Math.min(raw*power,p.maxhp*.03-w.sum,p.maxhp-p.hp)),amount=this.healCap?.(want)??want;
     p.hp+=amount;w.sum+=amount;
   }
   dropHeal(x,y,source='crate'){ if(this._sig?.noHeal)return null; if(this.ultActive?.()?.noHeal)return null;
@@ -31298,7 +31301,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(e.frostbite)this.moveSlowT=Math.max(this.moveSlowT||0,0.75);
     if(this.consumeShell()){ const a=Math.atan2(this.player.y-e.y,this.player.x-e.x); if(!this.titanChanneling?.())this.player.setVelocity(Math.cos(a)*220,Math.sin(a)*220); return; }   // v4.89.2: ชนมอนก็ใช้โล่ Candy Shell (เดิมบล็อกแค่กระสุน)
     this._noteHit(e.isBoss?'boss':e.isMini?'mini':e.isElite?'elite':'swarm',Number.isFinite(e.dmg)?e.dmg:10);
-    const bigTouch=!!(e.isBoss||e.isMini); this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL; if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=HURT_SAFE; this._hitMin=this._dream&&e.isBoss?this.player.maxhp*DREAM_HIT.heavy:0; const wardMul=this.player.wardGuardT>0?0.70:1,crisisMul=this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1; const edmg=Number.isFinite(e.dmg)?e.dmg:10; let taken=edmg*armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*wardMul*crisisMul*this.cocoaGuard()*this.condTakenMul()*(this.uqGuardMul?.()||1)*(this.sentryWardMul?.()||1);if(this.player.forgeMods){if(this.player.body&&this.player.body.velocity&&Math.hypot(this.player.body.velocity.x,this.player.body.velocity.y)<25)taken*=(100+Math.max(0,this.player.armor||0))/(100+Math.max(0,this.player.armor||0)+forgeValue(this.player,67));taken=forgeHurt(this,taken);}else if(this._hitMin>0)taken=Math.max(taken,this._hitMin); this._hitMin=0; this.player.hp-=taken; this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(120,0.008);   // guard e.dmg NaN (กัน HP กลายเป็น NaN)
+    const bigTouch=!!(e.isBoss||e.isMini); this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL; if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=HURT_SAFE; const _bt=!!(e.isBoss&&this.bossBite?.()); this._hitMin=_bt?this.player.maxhp*DREAM_HIT.heavy:0; const wardMul=this.player.wardGuardT>0?0.70:1,crisisMul=this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1; const edmg=(Number.isFinite(e.dmg)?e.dmg:10)*(_bt&&this._dream?DREAM_HIT.heavyRaw:1); let taken=edmg*armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*wardMul*crisisMul*this.cocoaGuard()*this.condTakenMul()*(this.uqGuardMul?.()||1)*(this.sentryWardMul?.()||1);if(this.player.forgeMods){if(this.player.body&&this.player.body.velocity&&Math.hypot(this.player.body.velocity.x,this.player.body.velocity.y)<25)taken*=(100+Math.max(0,this.player.armor||0))/(100+Math.max(0,this.player.armor||0)+forgeValue(this.player,67));taken=forgeHurt(this,taken);}else if(this._hitMin>0)taken=Math.max(taken,this._hitMin); this._hitMin=0; this.player.hp-=taken; this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(120,0.008);   // guard e.dmg NaN (กัน HP กลายเป็น NaN)
     this.player.setTintFill(0xff8080); this.time.delayedCall(90,()=>this.player.clearTint());
     this._sqX=0.7; this._sqY=1.3; this.poseFlash(CF.hurt,260);   // โดนตี = หน้าเจ็บ (เจลลี่แบน)
     const ang=Math.atan2(this.player.y-e.y,this.player.x-e.x); if(!this.titanChanneling?.()){const kb=bigTouch?BIG_TOUCH_PUSH:260;this.player.setVelocity(Math.cos(ang)*kb,Math.sin(ang)*kb); this.dashTime=0.12;}
@@ -31366,7 +31369,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.consumeShell())return;   // 🔮 Candy Shell
     if(this._inTutorial)return;
     this.objBonusHit?.();   // ระหว่างสอน = Invincible (freeze safe zone) ผู้เล่นใหม่จะได้ไม่ตายตอนเรียน
-    if(!Number.isFinite(dmg))dmg=10; const _dh=this._dream?this.dreamBossHit(dmg,ix):null; if(_dh)dmg=_dh.dmg; this._hitMin=_dh?_dh.min:0; dmg*=(this.hungerMul?.('dmg')||1); dmg*=this.ultActive?.()?.tier?.damage??1;
+    if(!Number.isFinite(dmg))dmg=10; const _dh=this._dream||this._v83Run?this.bossHit?.(dmg,ix):null; if(_dh)dmg=_dh.dmg; this._hitMin=_dh?_dh.min:0; dmg*=(this.hungerMul?.('dmg')||1); dmg*=this.ultActive?.()?.tier?.damage??1;
     if(this.character==='yuzu'){dmg=this.yuzuAbsorb(dmg*this.yuzuGuard());if(dmg<=0)return;}   // guard NaN
     const _raw=dmg; dmg*=armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*this.cocoaGuard()*this.condTakenMul()*(this.player.wardGuardT>0?0.70:1)*(this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1);   // เกราะ + เขตคำสัตย์ + emergency guard
     if(this.player.forgeMods){const p=this.player;if(p.body&&p.body.velocity&&Math.hypot(p.body.velocity.x,p.body.velocity.y)<25)dmg*=(100+Math.max(0,p.armor||0))/(100+Math.max(0,p.armor||0)+forgeValue(p,67));} if(typeof DMG_TAKEN_FLOOR==='number')dmg=Math.max(dmg,_raw*DMG_TAKEN_FLOOR);   /* v8.3.38 🐞 เกราะ/ทาเลนต์/เกียร์รวมกันลดดาเมจได้ไม่เกิน 70% (ก่อน Forge DR และโล่) */ if(this.player.forgeMods){dmg=forgeHurt(this,dmg);}else if(this._hitMin>0)dmg=Math.max(dmg,this._hitMin); this._hitMin=0;
@@ -32175,7 +32178,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.character==='yuzu'&&this.state==='play'&&this.player)this.yuzuRush();   // v7.9.41 Dash = ฝูงพุ่งตาม
     const CP=this._cpas; if(!CP||CP.id!=='taro'||this.state!=='play')return; const px=this.player.x,py=this.player.y,d=(10+(this.stageIndex||0)*4)*(this.player.dmgMul||1)*CP.s;
     if(!this.heroFx?.('bpx_taro_rift_step',px,py,120,{must:true,depth:this.player.depth-1}))this.burst(px,py,0xc9a2ff); this.enemies.children.iterate(e=>{ if(e&&e.active&&this.dist(e.x,e.y,px,py)<95)this.damage(e,d,e.x,e.y); }); }
-  charPassiveOnKill(e){ if(this._titanHold&&this.ptv('trLust')){const p=this.player;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*.01);} const CP=this._cpas; if(!CP||CP.id!=='berry'||Math.random()>0.06)return; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.02*CP.s); }
+  charPassiveOnKill(e){ if(this._titanHold&&this.ptv('trLust')){const p=this.player;p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(p.maxhp*.01)??(p.maxhp*.01)));} const CP=this._cpas; if(!CP||CP.id!=='berry'||Math.random()>0.06)return; const p=this.player; p.hp=Math.min(p.maxhp,p.hp+(this.healCap?.(p.maxhp*0.02*CP.s)??(p.maxhp*0.02*CP.s))); }
   // v4.88: หน้า Talent ประจำตัวละคร — ใช้ TP จากเลเวลตัวละคร (Save.cp) + โชว์ passive ประจำตัว
   talentIcon(hero,node,x,y,size,open=true){
     if(hero==='sesame'&&String(node.id||'').startsWith('pt_sesRune_')&&this.textures.exists('ses_talent_icons')){const f=TAL_SLOTS.indexOf(node.slot);if(f>=0){const im=this.add.image(x,y,'ses_talent_icons',f).setDisplaySize(size,size).setAlpha(open?1:.35);this.menu.add(im);return im;}}   /* v8.1.65 ใบ 68 */
@@ -33191,7 +33194,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!Number.isFinite(this.player.maxhp)||this.player.maxhp<=0)this.player.maxhp=90;
     if(!Number.isFinite(this.player.hp))this.player.hp=this.player.maxhp;this.charmTick?.();if(!this._voiceLowHp&&this.player.hp>0&&this.player.hp/this.player.maxhp<.25){if(this.voiceBark?.('lowhp'))this._voiceLowHp=true;if(!this._rubyLowHp){this._rubyLowHp=true;this.rubyVoiceReact?.('lowhp',4000);}}   // safety net: กัน HP ค้าง NaN
     const regenPerSec=(this.recipeHas('noheal')||this.player._uqNoRegen?0:1)*this.pactHealMul()*Math.min(this.player.maxhp*0.03,(this.player.regen||0)+(this.player.regenFlat||0)+this.player.maxhp*((this.player.regenPct||0)+(this.isSesRune?.()?this.sesRuneStats().regen:0)));
-    if(regenPerSec>0){if(this.player.forgeMods&&forgeValue(this.player,24))forgeHeal(this,regenPerSec*dt,false);   /* v8.3.90 เจ้าของ: Overflow Cream ไม่นับฟื้นเลือดต่อวิ */else if(this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+regenPerSec*dt);}
+    if(regenPerSec>0){if(this.player.forgeMods&&forgeValue(this.player,24))forgeHeal(this,regenPerSec*dt,false);   /* v8.3.90 เจ้าของ: Overflow Cream ไม่นับฟื้นเลือดต่อวิ */else if(this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+(this.healCap?.(regenPerSec*dt)??(regenPerSec*dt)));}
     if(this._cocoaRegenT>0){ this._cocoaRegenT-=dt; if(!this.recipeHas('noheal')&&this.player.hp<this.player.maxhp)this.player.hp=Math.min(this.player.maxhp,this.player.hp+this.player.maxhp*(this._cocoaRegenPct||0)*this.pactHealMul()*dt); }   // v7.6.7 Cocoa Unique regen (นอกเพดาน 3%)
     this.tickStatusArt?.();this.tickTitanRage(dt);this.tickImpaleMarks?.();
     this.tickNearDeath(dt);
@@ -33546,9 +33549,13 @@ Object.assign(Game.prototype,{
     L.N.forEach((n,i)=>{ if(!seen(i))return; const R=n.dead?r.rooms.find(q=>q.at===i):null; g.fillStyle(i===L.gt?0xffd750:R?(R.got?0x6a86a0:0x78c8ff):0xc98a34,1); g.fillCircle?.(X(n.x),Y(n.y),i===L.gt?7:6); });
     g.fillStyle(0xffffff,1); g.fillCircle?.(X(p.x),Y(p.y),4.6); g.fillStyle(0xff5f9e,1); g.fillCircle?.(X(p.x),Y(p.y),3.4); },
   /* ===== บอส + จบ ===== */
-  /* v8.3.253 ท่าบอสในฝัน: ดาเมจดิบขั้นต่ำตาม b.dmg + ขั้นต่ำเป็น % เลือดสูงสุด · null = ไม่ใช่ท่าบอส (มอน/แอ่งพื้น) */
-  dreamBossHit(dmg,ix){ const b=this.boss,H=DREAM_HIT; if(!this._dream?.boss||!b?.active||this._mobHit||!(dmg>0)||ix<=H.tick)return null; const heavy=dmg>=(b.dmg||20)*H.heavyAt||ix>=.8||dmg===Math.round(this.arenaDmg(b)*1.4);
-    return {heavy,dmg:Math.max(dmg,(b.dmg||20)*(heavy?H.heavyAt:H.base)),min:(this.player.maxhp||100)*(heavy?H.heavy:H.light)}; },
+  /* v8.3.254 ท่าบอส: ฝัน = ดาเมจดิบขั้นต่ำตาม b.dmg · ฝัน + Story = ขั้นต่ำ % เลือดสูงสุด · null = ไม่ใช่ท่าบอส (มอน/แอ่งพื้น) */
+  bossBite(){ return !!this.boss?.active&&(this._dream?!!this._dream.boss:!!this._v83Run&&this.mode==='boss'&&(this.stageIndex|0)>0); },
+  bossHit(dmg,ix){ const b=this.boss,H=DREAM_HIT; if(this._mobHit||!(dmg>0)||ix<=H.tick||!this.bossBite())return null; const heavy=dmg>=(b.dmg||20)*H.heavyAt||ix>=.8||dmg===Math.round(this.arenaDmg(b)*1.4);
+    return {heavy,dmg:this._dream?Math.max(dmg,(b.dmg||20)*(heavy?H.heavyRaw:H.base)):dmg,min:(this.player.maxhp||100)*(heavy?H.heavy:H.light)}; },
+  /* ฮีลต่อเนื่องช่วงบอส: คืนจำนวนที่ฮีลได้จริง (หน้าต่าง 1 วิ) */
+  healCap(a){ if(this.mode!=='boss'||!this.boss?.active||!(this._dream||this._v83Run)||!(a>0))return a; const p=this.player,now=this.elapsed||0; let w=this._bossHeal; if(!w||now-w.at>=1||now<w.at)w=this._bossHeal={at:now,sum:0};
+    const r=Math.max(0,Math.min(a,p.maxhp*BOSS_HEAL_CAP-w.sum)); w.sum+=Math.min(r,Math.max(0,p.maxhp-p.hp)); return r; },
   dreamBossSetup(b){ const r=this._dream; r.boss=true; b.hp*=DREAM_BASE(r.def.stage).boss*DREAM_BOSS_LV*DREAM_HP(r.lv)*(r.cards.includes('tyrant')?1.5:1); b.maxhp=b.hp; b.dmg=Math.round(b.dmg*DREAM_BASE(7).dmg*STAGES[7].bossDmg/STAGES[r.def.stage].bossDmg*DREAM_DMG(r.lv)); b.setPosition(0,-230); b.body?.reset?.(0,-230); },
   dreamWin(){ const r=this._dream; if(r.finished||r.won)return; r.won=true; this.mode='reward'; this.player.iframe=99; this.time.delayedCall(1500,()=>{ if(this._dream===r)this.dreamFinish(true); }); },
   dreamFinish(win,why='dead'){ const r=this._dream; if(!r||r.finished)return; if(r.won)win=true; r.finished=true; this.dreamSweep(); const q=dreamData(),C=r.cards,got=[],F=r.fill||[],lost=!win&&F.length>0,half=lost?.5:1,P={win,lv:r.lv,time:Math.round(r.t),lost},pan=(C.includes('pantry')?1.5:1)*(1+dreamFillV(F,'swift',1)),crowd=1+dreamFillV(F,'crowd');

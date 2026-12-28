@@ -219,7 +219,7 @@
     let raw=p.lifesteal||0;if(p.lifeOnKill&&!(this._lifeOnKillCd>0)){raw+=p.lifeOnKill*(p.healEffect>0?p.healEffect:1);this._lifeOnKillCd=.45;}
     if(raw<=0)return;const now=this.elapsed||0;
     if(!this._storyKillHeal||now-this._storyKillHeal.at>=1)this._storyKillHeal={at:now,sum:0};
-    const w=this._storyKillHeal,amount=Math.max(0,Math.min(raw*power,p.maxhp*.03-w.sum,p.maxhp-p.hp));
+    const w=this._storyKillHeal,want=Math.max(0,Math.min(raw*power,p.maxhp*.03-w.sum,p.maxhp-p.hp)),amount=this.healCap?.(want)??want;
     p.hp+=amount;w.sum+=amount;
   }
   dropHeal(x,y,source='crate'){ if(this._sig?.noHeal)return null; if(this.ultActive?.()?.noHeal)return null;
@@ -865,7 +865,7 @@
     if(e.frostbite)this.moveSlowT=Math.max(this.moveSlowT||0,0.75);
     if(this.consumeShell()){ const a=Math.atan2(this.player.y-e.y,this.player.x-e.x); if(!this.titanChanneling?.())this.player.setVelocity(Math.cos(a)*220,Math.sin(a)*220); return; }   // v4.89.2: ชนมอนก็ใช้โล่ Candy Shell (เดิมบล็อกแค่กระสุน)
     this._noteHit(e.isBoss?'boss':e.isMini?'mini':e.isElite?'elite':'swarm',Number.isFinite(e.dmg)?e.dmg:10);
-    const bigTouch=!!(e.isBoss||e.isMini); this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL; if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=HURT_SAFE; this._hitMin=this._dream&&e.isBoss?this.player.maxhp*DREAM_HIT.heavy:0; const wardMul=this.player.wardGuardT>0?0.70:1,crisisMul=this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1; const edmg=Number.isFinite(e.dmg)?e.dmg:10; let taken=edmg*armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*wardMul*crisisMul*this.cocoaGuard()*this.condTakenMul()*(this.uqGuardMul?.()||1)*(this.sentryWardMul?.()||1);if(this.player.forgeMods){if(this.player.body&&this.player.body.velocity&&Math.hypot(this.player.body.velocity.x,this.player.body.velocity.y)<25)taken*=(100+Math.max(0,this.player.armor||0))/(100+Math.max(0,this.player.armor||0)+forgeValue(this.player,67));taken=forgeHurt(this,taken);}else if(this._hitMin>0)taken=Math.max(taken,this._hitMin); this._hitMin=0; this.player.hp-=taken; this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(120,0.008);   // guard e.dmg NaN (กัน HP กลายเป็น NaN)
+    const bigTouch=!!(e.isBoss||e.isMini); this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL; if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=HURT_SAFE; const _bt=!!(e.isBoss&&this.bossBite?.()); this._hitMin=_bt?this.player.maxhp*DREAM_HIT.heavy:0; const wardMul=this.player.wardGuardT>0?0.70:1,crisisMul=this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1; const edmg=(Number.isFinite(e.dmg)?e.dmg:10)*(_bt&&this._dream?DREAM_HIT.heavyRaw:1); let taken=edmg*armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*wardMul*crisisMul*this.cocoaGuard()*this.condTakenMul()*(this.uqGuardMul?.()||1)*(this.sentryWardMul?.()||1);if(this.player.forgeMods){if(this.player.body&&this.player.body.velocity&&Math.hypot(this.player.body.velocity.x,this.player.body.velocity.y)<25)taken*=(100+Math.max(0,this.player.armor||0))/(100+Math.max(0,this.player.armor||0)+forgeValue(this.player,67));taken=forgeHurt(this,taken);}else if(this._hitMin>0)taken=Math.max(taken,this._hitMin); this._hitMin=0; this.player.hp-=taken; this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(120,0.008);   // guard e.dmg NaN (กัน HP กลายเป็น NaN)
     this.player.setTintFill(0xff8080); this.time.delayedCall(90,()=>this.player.clearTint());
     this._sqX=0.7; this._sqY=1.3; this.poseFlash(CF.hurt,260);   // โดนตี = หน้าเจ็บ (เจลลี่แบน)
     const ang=Math.atan2(this.player.y-e.y,this.player.x-e.x); if(!this.titanChanneling?.()){const kb=bigTouch?BIG_TOUCH_PUSH:260;this.player.setVelocity(Math.cos(ang)*kb,Math.sin(ang)*kb); this.dashTime=0.12;}
@@ -933,7 +933,7 @@
     if(this.consumeShell())return;   // 🔮 Candy Shell
     if(this._inTutorial)return;
     this.objBonusHit?.();   // ระหว่างสอน = Invincible (freeze safe zone) ผู้เล่นใหม่จะได้ไม่ตายตอนเรียน
-    if(!Number.isFinite(dmg))dmg=10; const _dh=this._dream?this.dreamBossHit(dmg,ix):null; if(_dh)dmg=_dh.dmg; this._hitMin=_dh?_dh.min:0; dmg*=(this.hungerMul?.('dmg')||1); dmg*=this.ultActive?.()?.tier?.damage??1;
+    if(!Number.isFinite(dmg))dmg=10; const _dh=this._dream||this._v83Run?this.bossHit?.(dmg,ix):null; if(_dh)dmg=_dh.dmg; this._hitMin=_dh?_dh.min:0; dmg*=(this.hungerMul?.('dmg')||1); dmg*=this.ultActive?.()?.tier?.damage??1;
     if(this.character==='yuzu'){dmg=this.yuzuAbsorb(dmg*this.yuzuGuard());if(dmg<=0)return;}   // guard NaN
     const _raw=dmg; dmg*=armorDamageMultiplier(this.player)*(this.player.dmgTakenMul||1)*this.cocoaGuard()*this.condTakenMul()*(this.player.wardGuardT>0?0.70:1)*(this.player.hp/this.player.maxhp<0.40?1-(this.player.lowHpGuard||0):1);   // เกราะ + เขตคำสัตย์ + emergency guard
     if(this.player.forgeMods){const p=this.player;if(p.body&&p.body.velocity&&Math.hypot(p.body.velocity.x,p.body.velocity.y)<25)dmg*=(100+Math.max(0,p.armor||0))/(100+Math.max(0,p.armor||0)+forgeValue(p,67));} if(typeof DMG_TAKEN_FLOOR==='number')dmg=Math.max(dmg,_raw*DMG_TAKEN_FLOOR);   /* v8.3.38 🐞 เกราะ/ทาเลนต์/เกียร์รวมกันลดดาเมจได้ไม่เกิน 70% (ก่อน Forge DR และโล่) */ if(this.player.forgeMods){dmg=forgeHurt(this,dmg);}else if(this._hitMin>0)dmg=Math.max(dmg,this._hitMin); this._hitMin=0;
