@@ -1,0 +1,62 @@
+[
+  {
+    "key": "sm_dirt_wall",
+    "file": "sm_dirt_wall.png",
+    "bytes": 221463,
+    "sha256": "e2b17564f2500510c75de28ef7aa307edcfb971c481c8b55406ce3f16454b6ce",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "opaque"
+  },
+  {
+    "key": "sm_dirt_edge",
+    "file": "sm_dirt_edge.png",
+    "bytes": 175076,
+    "sha256": "f60266e4ef2b1a465e3bf45bfa540a468775350e536a615df41bbd2af2fcd22d",
+    "width": 512,
+    "height": 192,
+    "frameWidth": 512,
+    "frameHeight": 192,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "opaque"
+  },
+  {
+    "key": "sm_dirt_gate",
+    "file": "sm_dirt_gate.png",
+    "bytes": 622680,
+    "sha256": "6b9363e4e2c5acadc6e6acc38aa570fcd590c157b19269f0a85c3bdc0e6b1215",
+    "width": 1024,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 128,
+    "frameCount": 8,
+    "columns": 2,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "sm_dirt_set",
+    "file": "sm_dirt_set.png",
+    "bytes": 626484,
+    "sha256": "e8ca30752dcb474ad40e9d3871868343fa9cef1d0a5dffc700ba9b083ce7524f",
+    "width": 768,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 6,
+    "columns": 3,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent"
+  }
+]

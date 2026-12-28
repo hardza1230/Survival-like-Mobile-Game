@@ -1,0 +1,52 @@
+[
+  {
+    "key": "bm_hornet",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. five precious monster material items in a 3 columns by 2 rows atlas, sixth cell blank. Cell 1 curved golden Hornet Queen stinger beaded with amber honey at the tip, Cell 2 Rootmother’s Bud thick armored moss green petals layered with pink rim light, Cell 3 knotted fist-shaped Mycelium Behemoth mycelium and teal spores, Cell 4 curled Chronobloom Orchid spiral pollen stamen with four tiny colors of dust, Cell 5 heart-shaped True Rootmother purple-black root core with interior golden veins. No boss body, no faces. Color palette inspired by the respective boss references.",
+    "references": [
+      "assets/art/boss_body818/"
+    ]
+  },
+  {
+    "key": "bm_bud",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. five precious monster material items in a 3 columns by 2 rows atlas, sixth cell blank. Cell 1 curved golden Hornet Queen stinger beaded with amber honey at the tip, Cell 2 Rootmother’s Bud thick armored moss green petals layered with pink rim light, Cell 3 knotted fist-shaped Mycelium Behemoth mycelium and teal spores, Cell 4 curled Chronobloom Orchid spiral pollen stamen with four tiny colors of dust, Cell 5 heart-shaped True Rootmother purple-black root core with interior golden veins. No boss body, no faces. Color palette inspired by the respective boss references.",
+    "references": [
+      "assets/art/boss_body818/"
+    ]
+  },
+  {
+    "key": "bm_behemoth",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. five precious monster material items in a 3 columns by 2 rows atlas, sixth cell blank. Cell 1 curved golden Hornet Queen stinger beaded with amber honey at the tip, Cell 2 Rootmother’s Bud thick armored moss green petals layered with pink rim light, Cell 3 knotted fist-shaped Mycelium Behemoth mycelium and teal spores, Cell 4 curled Chronobloom Orchid spiral pollen stamen with four tiny colors of dust, Cell 5 heart-shaped True Rootmother purple-black root core with interior golden veins. No boss body, no faces. Color palette inspired by the respective boss references.",
+    "references": [
+      "assets/art/boss_body818/"
+    ]
+  },
+  {
+    "key": "bm_orchid",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. five precious monster material items in a 3 columns by 2 rows atlas, sixth cell blank. Cell 1 curved golden Hornet Queen stinger beaded with amber honey at the tip, Cell 2 Rootmother’s Bud thick armored moss green petals layered with pink rim light, Cell 3 knotted fist-shaped Mycelium Behemoth mycelium and teal spores, Cell 4 curled Chronobloom Orchid spiral pollen stamen with four tiny colors of dust, Cell 5 heart-shaped True Rootmother purple-black root core with interior golden veins. No boss body, no faces. Color palette inspired by the respective boss references.",
+    "references": [
+      "assets/art/boss_body818/"
+    ]
+  },
+  {
+    "key": "bm_rootmother",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. five precious monster material items in a 3 columns by 2 rows atlas, sixth cell blank. Cell 1 curved golden Hornet Queen stinger beaded with amber honey at the tip, Cell 2 Rootmother’s Bud thick armored moss green petals layered with pink rim light, Cell 3 knotted fist-shaped Mycelium Behemoth mycelium and teal spores, Cell 4 curled Chronobloom Orchid spiral pollen stamen with four tiny colors of dust, Cell 5 heart-shaped True Rootmother purple-black root core with interior golden veins. No boss body, no faces. Color palette inspired by the respective boss references.",
+    "references": [
+      "assets/art/boss_body818/"
+    ]
+  },
+  {
+    "key": "bm_slot_badges",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, real RGBA transparency. exact 3 columns × 2 rows of six 128px icons, shape small round aged gold badge of identical outline and dark interior. Left-to-right: whimsical kitchen weapon spatula, armor chest plate, clenched gardening glove, boot, necklace amulet, ring. Legible at 24px, six isolated sprites well inside cells with clear gutters.",
+    "references": []
+  },
+  {
+    "key": "bm_drop_glow",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, on completely pure #000000 black. exact 4 columns × 3 rows of twelve unique evenly arranged square animation frames on pure black background. Slowly turning faint silver-white additive glow from directly above, two wisps of light revolving continuously around an empty center. Sequential twelve equally spaced rotation angles and seamless loop. No object above the plate, no full solid center.",
+    "references": []
+  },
+  {
+    "key": "bm_forge",
+    "prompt": "Original Mochi Mayhem dark fairytale 2D item icons or effect paintings, warm strong outline, glossy highlights, generous blank gutters, no text, letters, digits, brand, organs, whole character, face, checkerboard, ground shadow, halo or UI, on completely pure #000000 black. exact 4 columns ×3 rows of twelve unique square frames laid out on pure solid black background; silver-white material upgrade animation. The sparks orbit inward then burst gracefully into luminous petal-shaped rays around a hollow center, then dissipate to nearly pure black. Readable low detail, mobile game additive VFX.",
+    "references": []
+  }
+]

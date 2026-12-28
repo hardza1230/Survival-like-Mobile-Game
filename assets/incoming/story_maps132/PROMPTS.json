@@ -1,0 +1,22 @@
+[
+  {
+    "key": "sm_dirt_wall",
+    "prompt": "Original Mochi Mayhem assets, painterly 2D confectionery dark fairy tale, dark warm outline, upper-left soft lighting, clean silhouette, simple 2–3 step shading. No text, letters, numbers, logos or watermark. One square truly seamless 4-way repeatable top-down dark dirt material for a garden ant nest wall. Opaque 2D granular compressed earth base near #1f150d, fine subtle roots and scattered dim grit, marks barely perceptible. Extremely dark and low contrast. Even lighting, no isolated large rocks, no paths, edges, perspective or grid.",
+    "references": []
+  },
+  {
+    "key": "sm_dirt_edge",
+    "prompt": "Original Mochi Mayhem assets, painterly 2D confectionery dark fairy tale, dark warm outline, upper-left soft lighting, clean silhouette, simple 2–3 step shading. No text, letters, numbers, logos or watermark. One very wide horizontal opaque material strip of an underground ant nest soil wall lip and front face, aspect 8:3. Top ONE THIRD of height is a lighter damp earthy ochre lip near #a08a45, gritty tiny pebbles, viewed from overhead. Bottom TWO THIRDS is the cross section front face: dirt strata, fine roots, smooth fade to darker packed soil on bottom. Same edge height across width. Map side-to-side seamless, repeatable fine detail. Straight horizontal uninterrupted strip, no edge caps or soil silhouette. No large individual objects.",
+    "references": []
+  },
+  {
+    "key": "sm_dirt_gate",
+    "prompt": "Original Mochi Mayhem assets, painterly 2D confectionery dark fairy tale, dark warm outline, upper-left soft lighting, clean silhouette, simple 2–3 step shading. No text, letters, numbers, logos or watermark. A true transparency tile atlas of exactly 8 frames in 2 columns × 4 rows, each cell explicitly 4:1 wide horizontal strip. View straight down overhead. Only a compressed dark brown ant-nest earthy plug lies horizontally across a room passage, fine pebbles and old roots. Top-left fully closed across entire horizontal span. Frame by frame center cracks and erodes outward, falling crumbs remain attached to rubble, progressively smaller two disconnected rubble piles remain against the outer left and right edges. In F7 only the very left and right 10 percent can contain rubble, central 80 percent completely blank transparent. Entire sheet 2:1 aspect. No shadow, no room, no checkerboard, no separators.",
+    "references": []
+  },
+  {
+    "key": "sm_dirt_set",
+    "prompt": "Original Mochi Mayhem assets, painterly 2D confectionery dark fairy tale, dark warm outline, upper-left soft lighting, clean silhouette, simple 2–3 step shading. No text, letters, numbers, logos or watermark. Transparent asset atlas EXACTLY 3 columns × 2 rows of 6 evenly spaced isolated props, overhead ¾ angle, isolated with generous gutters. Row 1: a cluster of faint glowing ivory ant eggs, clustered sour green mushrooms, bundle of leaf rations tied with a vine. Row 2: a soil vent entrance edged with stones, clay jar of sour yellow water half embedded in dirt, small rough brown earthen ant-queen throne with branch arms. No characters, no ground shadow or floor. No checkerboard.",
+    "references": []
+  }
+]
