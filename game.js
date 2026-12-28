@@ -12606,10 +12606,12 @@ const DREAM_HP=lv=>Math.pow(1.2,lv-1),DREAM_DMG=lv=>Math.pow(1.1,lv-1);
 const DREAM_BASE={hp:45.172/5.945,dmg:3.433/1.736,boss:159/13.73};
 const DREAM_BOSS_LV=.55;   // เลือดบอสเทียบ C3-5: ผู้เล่นมาถึงที่ Lv ~22–25 (Story มาถึง ~28)
 const DREAM_XP=[740,980,1250];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22–25
-const DREAM_DARK_ON=true,DREAM_DARK={wait:20,speed:60,drain:.06};   // ความมืด: เริ่มวินาทีที่ 20 · px/วิ · เลือดหายต่อวิเมื่ออยู่ในนั้น
+const DREAM_DARK_ON=true,DREAM_DARK={wait:25,speed:40,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
 const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.7,elite:3,cap:40,bossEvery:4};
 const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:9,n:2,cap:14};
-const DREAM_MAP={hw:430,r:320,pass:120,start:1460,gate:-1430,guard:-1070,arena:760,cover:5600,tex:1280};
+const DREAM_MAP={hw:180,room:370,dead:300,gateUp:400,arena:760,cover:5600,tex:1280};
+/* สีท้องฟ้าความฝัน: ต้นโซน 1 ม่วง → โซน 2 ฟ้า → โซน 3 ชมพู → บอส ส้มทอง → (ปลายห้องบอส) แดงกุหลาบ */
+const DREAM_SKY=[[150,72,255],[44,144,255],[255,76,172],[255,132,56],[232,56,104]];
 const DREAM_LIST=[
   {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rule:'Starving',ruleText:'Your HP drains. Pick up nectar to heal.'},
   {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',rule:'Served Hot',ruleText:'A dish lands. Eat it first, or a foe will.',soon:true},
@@ -12634,25 +12636,37 @@ function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
   q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
-/* v8.3.246 ผังสุ่มทุกโซนทุกครั้งที่เข้า (เจ้าของ: "สุ่ม layout เหมือน poe") · L={ys,xs,sy,dir,packs} · ทางขึ้นเสมอ ไม่ตัดกัน ความยาวคุมไว้ใกล้กันทุกผัง
-   ช่วงเริ่มกับช่วงประตูเป็นทางตรงเสมอ · ผังที่ห้องแยกทับทางหรือยาว/สั้นเกิน ถูกทิ้งแล้วสุ่มใหม่ */
-const DREAM_LAY={ys:[1520,1180,420,-380,-1120,-1560],step:[380,1250],xMax:1150,len:[3350,4150],room:740,tries:80};
-function dreamCx(L,y){ const Y=L.ys,X=L.xs,n=Y.length-1; if(y>=Y[0])return X[0]; if(y<=Y[n])return X[n]; let i=0; while(i<n-1&&y<Y[i+1])i++; const t=(Y[i]-y)/(Y[i]-Y[i+1]); return X[i]+(X[i+1]-X[i])*(1-Math.cos(t*Math.PI))/2; }
-function dreamLine(L){ const pts=[]; for(let y=DREAM_MAP.start+60;y>=-1560;y-=70)pts.push([dreamCx(L,y),y]); return pts; }
-function dreamLayout(rnd=Math.random){ const A=DREAM_LAY,M=DREAM_MAP,n=A.ys.length; let L=null;
-  for(let k=0;k<A.tries;k++){ const xs=[Math.round((rnd()-.5)*1800)]; xs.push(xs[0]); while(xs.length<n-1){ const x=xs[xs.length-1],d=A.step[0]+rnd()*(A.step[1]-A.step[0]),g=rnd()<.5?-1:1; xs.push(Math.round(Math.max(-A.xMax,Math.min(A.xMax,Math.abs(x+g*d)<=A.xMax?x+g*d:x-g*d)))); } xs.push(xs[n-2]);
-    L={ys:A.ys,xs,sy:Math.round(620-rnd()*1240),dir:rnd()<.5?-1:1,packs:Array.from({length:5},()=>[Math.round((rnd()-.5)*140),Math.round((rnd()-.5)*320)])};
-    const pts=dreamLine(L); let len=0; for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); if(len<A.len[0]||len>A.len[1])continue;
-    const ok=d=>{ const rx=dreamCx(L,L.sy)+d*(M.hw+M.r+90); return Math.abs(rx)+M.r<=1950&&pts.every(q=>Math.hypot(q[0]-rx,q[1]-L.sy)>=A.room); }; if(ok(L.dir))return L; if(ok(-L.dir)){ L.dir=-L.dir; return L; } }
-  return {ys:A.ys,xs:[-300,-300,300,-300,300,300],sy:420,dir:1,packs:[[0,-110],[0,110],[0,-110],[0,110],[0,-110]]}; }   // กันพลาด: ผังสำรองตายตัว
+/* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง
+   L={N:[{x,y,c,r,dead}],E:[[a,b]],st,gt,dead:[i],D:ระยะจริงระหว่างลานทุกคู่,X:ลานถัดไปตามทางสั้นสุด} */
+const DREAM_LAY={xs:[-1350,0,1350],ys:[1440,520,-400,-1330],jx:120,jy:45,min:4,max:7,split:4,dead:[2,3],tries:4000};
+function dreamGraph(N,E){ const n=N.length,D=N.map((_,i)=>N.map((_,j)=>i===j?0:Infinity)),X=N.map((_,i)=>N.map(()=>i)); for(const [a,b] of E){ D[a][b]=D[b][a]=Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y); X[a][b]=b; X[b][a]=a; }
+  for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(D[i][k]+D[k][j]<D[i][j]-1e-6){ D[i][j]=D[i][k]+D[k][j]; X[i][j]=X[i][k]; } return {D,X}; }
+function dreamLayout(rnd=Math.random){ const A=DREAM_LAY,id=(c,r)=>c+r*3,ri=n=>Math.floor(rnd()*n);
+  const make=(edges,st,gt,dead)=>{ const used=[...new Set(edges.flat())].sort((a,b)=>a-b),at=q=>used.indexOf(q),N=used.map(q=>({c:q%3,r:q/3|0,x:Math.round(A.xs[q%3]+(rnd()*2-1)*A.jx),y:Math.round(A.ys[q/3|0]+(rnd()*2-1)*A.jy),dead:dead.includes(q)})),E=edges.map(([a,b])=>[at(a),at(b)]); return {N,E,st:at(st),gt:at(gt),dead:dead.map(at),...dreamGraph(N,E)}; };
+  const walk=(sc,gc)=>{ let c=sc,r=0; const p=[id(c,r)]; while(!(c===gc&&r===3)){ let d=0; if(r===3||(rnd()<.45&&c!==gc))d=gc>c?1:-1; else if(rnd()<.3)d=rnd()<.5?-1:1; if(d&&c+d>=0&&c+d<3)c+=d; else if(r<3)r++; else return null; if(p.includes(id(c,r)))return null; p.push(id(c,r)); } return p; };
+  const key=(a,b)=>Math.min(a,b)*12+Math.max(a,b),pairs=p=>p.slice(1).map((q,i)=>key(p[i],q));
+  for(let k=0;k<A.tries;k++){ const sc=ri(3),gc=ri(3),a=walk(sc,gc),b=a&&walk(sc,gc); if(!b||[a,b].some(p=>p.length-1<A.min||p.length-1>A.max))continue;
+    const ea=pairs(a),eb=pairs(b),diff=ea.filter(x=>!eb.includes(x)).length+eb.filter(x=>!ea.includes(x)).length; if(diff<A.split)continue;
+    const st=id(sc,0),gt=id(gc,3),all=[...new Set([...ea,...eb])].map(x=>[x/12|0,x%12]),used=new Set([...a,...b]),dead=[]; const free=[...Array(12).keys()].filter(q=>!used.has(q)).sort(()=>rnd()-.5);
+    for(const q of free){ if(dead.length>=A.dead[1])break; const c=q%3,r=q/3|0,nb=[[c-1,r],[c+1,r],[c,r-1]].filter(([x,y])=>x>=0&&x<3&&y>=0&&used.has(id(x,y))&&id(x,y)!==gt).map(([x,y])=>id(x,y)); if(!nb.length)continue; all.push([nb[ri(nb.length)],q]); dead.push(q); }
+    if(dead.length<A.dead[0])continue; const L=make(all,st,gt,dead),hops=(()=>{ let n=0,q=L.st; while(q!==L.gt&&n<12){ q=L.X[q][L.gt]; n++; } return n; })(); if(hops<A.min)continue; return L; }
+  return make([[1,0],[0,3],[1,2],[2,5],[3,6],[5,8],[6,7],[8,7],[7,10],[3,4],[8,11]],1,10,[4,11]); }   // กันพลาด: ผังสำรองตายตัว
 function dreamShape(z,L){ const M=DREAM_MAP; if(z>=DREAM_ZONES)return {boss:true,parts:[{pts:[[0,0]],r:M.arena}]};
-  L=L||dreamLayout(); const pts=dreamLine(L),sy=L.sy,cx=dreamCx(L,sy),rx=cx+L.dir*(M.hw+M.r+90);
-  return {L,pts,side:{x:rx,y:sy},parts:[{pts,r:M.hw},{pts:[[cx,sy],[rx,sy]],r:M.pass},{pts:[[rx,sy]],r:M.r}]}; }
+  L=L||dreamLayout(); const g=L.N[L.gt],a=L.N[L.st],P=n=>[n.x,n.y]; return {L,start:{x:a.x,y:a.y},gate:{x:g.x,y:g.y-M.gateUp},parts:[...L.N.map(n=>({pts:[P(n)],r:n.dead?M.dead:M.room})),...L.E.map(([x,y])=>({pts:[P(L.N[x]),P(L.N[y])],r:M.hw})),{pts:[P(g),[g.x,g.y-M.gateUp-150]],r:200}]}; }
+/* อยู่บนเส้นทางไหน: เส้นที่ใกล้สุด + ระยะไปปลายสองข้าง */
+function dreamSpot(L,x,y){ let b=null; for(const [i,j] of L.E){ const A=L.N[i],B=L.N[j],vx=B.x-A.x,vy=B.y-A.y,l=Math.hypot(vx,vy),t=Math.max(0,Math.min(1,((x-A.x)*vx+(y-A.y)*vy)/(l*l))),d=Math.hypot(x-A.x-vx*t,y-A.y-vy*t); if(!b||d<b.d)b={d,i,j,ei:t*l,ej:(1-t)*l}; } return b; }
+/* จุดที่ต้องเดินไปต่อ เพื่อจาก (x,y) ไปหา (tx,ty) ตามทาง · null = เห็นกันตรง ๆ */
+function dreamRoute(S,x,y,tx,ty){ const d=Math.hypot(tx-x,ty-y),n=Math.ceil(d/110); let clear=true; for(let i=1;i<n;i++)if(dreamNear(S,x+(tx-x)*i/n,y+(ty-y)*i/n,20)){ clear=false; break; } if(clear)return null;
+  const L=S.L,a=dreamSpot(L,x,y),b=dreamSpot(L,tx,ty); let best=null; for(const [p,dp] of [[a.i,a.ei],[a.j,a.ej]])for(const [q,dq] of [[b.i,b.ei],[b.j,b.ej]]){ const w=dp+L.D[p][q]+dq; if(!best||w<best.w)best={w,p,q}; }
+  let t=best.p; if(Math.hypot(L.N[t].x-x,L.N[t].y-y)<170){ if(t===best.q)return null; t=L.X[t][best.q]; } return {x:L.N[t].x,y:L.N[t].y}; }
 function dreamNear(S,x,y,m=0){ let best=null; for(const q of S.parts){ const P=q.pts,r=q.r-m; for(let i=0;i<Math.max(1,P.length-1);i++){ const a=P[i],b=P[i+1]||a,vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/L)):0,px=a[0]+vx*t,py=a[1]+vy*t,d=Math.hypot(x-px,y-py),o=d-r; if(o<=0)return null; if(!best||o<best.o)best={o,x:px+(x-px)/d*r,y:py+(y-py)/d*r}; } } return best; }   // null = อยู่ในพื้นแล้ว
-/* ฝูงมอนต่อโซน: 5 ฝูงตามทาง + ฝูงเฝ้าประตู (ตัวสุดท้าย) */
+/* ฝูงมอนต่อโซน: ลานละ 1 ฝูง (เว้นลานเริ่มกับทางตัน) + ฝูงเฝ้าประตู (ตัวสุดท้าย) */
 const DREAM_MIX=[['basic','basic','fast','basic','fast'],['basic','shooter','fast','basic','tank','shooter'],['tank','shooter','bomber','fast','basic','dasher']];
-function dreamPacks(z,cards=[],L){ const M=DREAM_MAP,out=[]; for(let i=0;i<6;i++){ const g=i===5,[jy,jx]=L.packs[i]||[0,0],y=g?M.guard:930-i*400+jy,n=5+Math.min(2,z+(g?1:0)); out.push({x:dreamCx(L,y)+(g?0:jx),y,guard:g,n,elite:g||cards.includes('elitepack')?1:0,mix:DREAM_MIX[z]}); } return out; }
-function dreamRoom(z,cards=[]){ const c=dreamCard(cards[z]); return c?c.room:DREAM_ROOMS[z]; }
+function dreamPacks(z,cards=[],L,rnd=Math.random){ const el=cards.includes('elitepack')?1:0,n=5+Math.min(2,z),out=[]; L.N.forEach((q,i)=>{ if(i===L.st||i===L.gt||q.dead)return; out.push({x:q.x+Math.round((rnd()-.5)*180),y:q.y+Math.round((rnd()-.5)*180),at:i,guard:false,n,elite:el,mix:DREAM_MIX[z]}); }); const g=L.N[L.gt]; out.push({x:g.x,y:g.y+20,at:L.gt,guard:true,n:5+Math.min(2,z+1),elite:1,mix:DREAM_MIX[z]}); return out; }
+/* น้ำหนัก EXP: เฉลี่ยระหว่าง "ทางสั้นสุด" กับ "เก็บทุกลาน" → ลัดทาง = เลเวลต่ำกว่านิด เก็บครบ = สูงกว่านิด */
+function dreamXpWeight(L,packs){ const w=k=>k.n+k.elite*5,on=new Set(); let q=L.st; for(let i=0;i<12&&q!==L.gt;i++){ q=L.X[q][L.gt]; on.add(q); } let a=0,b=0; for(const k of packs){ b+=w(k); if(on.has(k.at))a+=w(k); } return (a*2+b)/3; }
+/* ของในทางตัน: ห้องแรกตามการ์ดของโซน · ที่เหลือไม่ซ้ำชนิด (หีบจึงไม่เกิน 1 ต่อโซน) */
+function dreamRooms(z,cards=[],n=1,rnd=Math.random){ const c=dreamCard(cards[z]),a=c?c.room:DREAM_ROOMS[z],rest=DREAM_ROOMS.filter(k=>k!==a); if(rnd()<.5)rest.reverse(); return [a,...rest].slice(0,n); }
 class Game extends Phaser.Scene {
   constructor(){ super('Game'); }
 
@@ -33143,7 +33157,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         if(fd2>view*view*0.5&&!e.isBoss&&!e.isMini){ e._aiSlot=e._aiSlot??((Math.random()*4)|0); if((this.game.loop.frame+e._aiSlot)&3)return; }
       }
       if(e._decoyT>0)e._decoyT-=dt;
-      let tx=e._decoyT>0?e._decoyX:this.player.x,ty=e._decoyT>0?e._decoyY:this.player.y;if(e._fleeing||e._huntFlee){tx=e.x*2-this.player.x;ty=e.y*2-this.player.y;}if(e._wispRaider&&this._wisp&&this._wisp.active){tx=this._wisp.x;ty=this._wisp.y;}if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}
+      let tx=e._decoyT>0?e._decoyX:this.player.x,ty=e._decoyT>0?e._decoyY:this.player.y;if(e._fleeing||e._huntFlee){tx=e.x*2-this.player.x;ty=e.y*2-this.player.y;}if(e._wispRaider&&this._wisp&&this._wisp.active){tx=this._wisp.x;ty=this._wisp.y;}if(e._goTo){tx=e._goTo.x;ty=e._goTo.y;}if(this._dream&&!(e._decoyT>0)){const w=this.dreamSteer(e,dt);if(w){tx=w.x;ty=w.y;}}
       if(this._mouthRed?.boss===e&&e.x*tx<0&&Math.abs(e.y)>65){tx=e.x;ty=0;}
       if(this.stageIndex===7&&this.waveObjective&&this.waveObjective.type==='defendNectar'&&NECTAR_SEEK_ROLES.has(e.nectarRole)&&this._nectarFlowers){let target=null,bd=Infinity;for(const f of this._nectarFlowers){if(!f.alive)continue;const d=this.dist(e.x,e.y,f.x,f.y);if(d<bd){bd=d;target=f;}}if(target){tx=target.x;ty=target.y;}}
       if(this.character==='yuzu'){const friend=this.yuzuTaunt(e);if(friend){tx=friend.x;ty=friend.y;}}
@@ -33246,6 +33260,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   }
 }
 /* ---------- v8.3.246 DREAM GATE: หน้าเปิดประตู + การเล่น (เมธอดเพิ่มเข้า Game หลังปิดคลาส) ---------- */
+const rndIn=(a,b)=>a+Math.random()*(b-a);
 Object.assign(Game.prototype,{
   /* ===== หน้า Dream Gate ===== */
   dreamGateOpen(){ return !!Save.endgameUnlocked?.(); },
@@ -33293,37 +33308,70 @@ Object.assign(Game.prototype,{
     const r=this._dream={id:D.id,def:D,lv:R.lv,cards:R.cards,z:0,t:0,zt:0,packs:[],nectar:[],objs:[],finished:false,followT:DREAM_FOLLOW.every,bossT:0};
     this.clearStageProps?.(); this._powerGuide=this.getPowerGuide(D.stage); this._finalStoryShown=true; this._farmFocus='all'; this._v83Run=false; this.recipeMode=false; this.gridBg.fillColor=STAGES[D.stage].grid;
     if(this.bgTile){ this.bgTile.setVisible?.(true); this.bgTile.clearTint?.(); if(this.textures.exists(D.floor))this.bgTile.setTexture(D.floor); this.bgTile.tileScaleX=this.bgTile.tileScaleY=.8; }
-    Sfx.playStageBgm(D.stage+1); this.buildDecor(D.stage); this.setupSpawnRates?.(0); this.maxLive=70;
+    Sfx.playStageBgm(D.stage+1); this.setupSpawnRates?.(0); this.maxLive=70;
     this.stageTxt.setText(D.boss+' · Dream Level '+r.lv); this.pipG?.setVisible?.(false); this.expSupplyApply?.(); this.charmApply?.();
     this.dreamZone(0); this.showBanner?.(D.rule,D.ruleText,3000); },
   dreamZone(z){ const r=this._dream,p=this.player,M=DREAM_MAP,S=dreamShape(z); if(z>0){ this.dreamSweep(); this.screenFlash?.(0x2a0f52,.8,420); }
     this.enemies.children.iterate(e=>{ if(e?.active){ if(e._aura){ e._aura.destroy(); e._aura=null; } e._dmPack=null; e._dmSleep=false; this.stopEnemyPresentation?.(e); e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearFoes?.(); this.clearBossObjects?.(); this.clearDelveMods?.(); this.eliteAffixClear?.(); r.objs.forEach(o=>o?.destroy?.()); r.objs=[]; r.nectar.forEach(n=>n.o.destroy()); r.nectar=[];
-    r.z=z; r.S=S; r.zt=0; r.gate=S.boss?null:{open:false,y:M.gate}; r.packs=S.boss?[]:dreamPacks(z,r.cards,S.L); r.room=S.boss?null:{kind:dreamRoom(z,r.cards),...S.side,done:false}; r.dark=M.start+700; r.followT=DREAM_FOLLOW.every; r.guardT=0;
-    { let W=0; for(const k of r.packs)W+=k.n+k.elite*5; r.xp=S.boss?0:(DREAM_XP[z]||0)/Math.max(1,W); }
-    this.waveIndex=Math.min(6,z*2); this.mode=S.boss?'breather':'wave'; const y=S.boss?M.arena-190:M.start,x=S.boss?0:dreamCx(S.L,y); p.setPosition(x,y).setVelocity(0,0); p.body?.reset?.(x,y); p.iframe=Math.max(p.iframe||0,1); this.cameras?.main?.centerOn?.(x,y);
+    r.z=z; r.S=S; r.zt=0; r.gate=S.boss?null:{open:false,...S.gate}; r.packs=S.boss?[]:dreamPacks(z,r.cards,S.L); r.seen=S.boss?null:new Set([S.L.st]); { const D=S.boss?[]:S.L.dead,K=D.length?dreamRooms(z,r.cards,D.length):[]; r.rooms=D.map((q,i)=>({kind:K[i],at:q,x:S.L.N[q].x,y:S.L.N[q].y,done:false})); } r.dark=2200; r.followT=DREAM_FOLLOW.every; r.guardT=0;
+    r.xp=S.boss?0:(DREAM_XP[z]||0)/Math.max(1,dreamXpWeight(S.L,r.packs));
+    this.waveIndex=Math.min(6,z*2); this.mode=S.boss?'breather':'wave'; const y=S.boss?M.arena-190:S.start.y,x=S.boss?0:S.start.x; p.setPosition(x,y).setVelocity(0,0); p.body?.reset?.(x,y); p.iframe=Math.max(p.iframe||0,1); this.cameras?.main?.centerOn?.(x,y);
     this.dreamPaint(S,z); this.dreamGateDraw(); this.dreamHud(true);
     if(S.boss){ r.bossT=1.2; this.showBanner?.('👑 '+r.def.boss,'Her combo ends with a rest. Strike then.',2400); } else if(z>0)this.showBanner?.('Zone '+(z+1)+' / '+DREAM_ZONES,'Deeper into the dream',1500); },
   /* ของที่ค้างในโซนเก่า: EXP เข้าทันที · กล่องของเก็บเข้ากระเป๋า */
   dreamSweep(){ let xp=0; this.orbs?.children?.iterate?.(o=>{ if(o?.active)xp+=o.value||1; }); this.loots?.children?.iterate?.(g=>{ if(g?.active&&g.dropType==='gear'&&g.lootTier)(this._runBoxes||(this._runBoxes=[])).push(g.lootTier); }); this.clearOrbs?.(); this.clearPickups?.(true); if(xp>0)this.gainXp(xp); },
-  dreamPaint(S,z){ const M=DREAM_MAP,T=M.tex,k=T/M.cover,r=this._dream,key='dream_void'; let t=this.textures.exists(key)?this.textures.get(key):this.textures.createCanvas?.(key,T,T); if(!t?.getContext)return; const c=t.getContext(),V=v=>(v+M.cover/2)*k;
-    const run=(extra)=>{ for(const q of S.parts){ c.lineWidth=(q.r*2+extra)*k; c.beginPath(); c.moveTo(V(q.pts[0][0]),V(q.pts[0][1])); if(q.pts.length<2)c.lineTo(V(q.pts[0][0])+.01,V(q.pts[0][1])); else for(let i=1;i<q.pts.length;i++)c.lineTo(V(q.pts[i][0]),V(q.pts[i][1])); c.stroke(); } };
-    c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.clearRect(0,0,T,T); c.fillStyle='#150a24'; c.fillRect(0,0,T,T); c.lineCap=c.lineJoin='round';
-    const R=typeof mulberry32==='function'?mulberry32(70+z):Math.random; for(let i=0;i<150;i++){ c.fillStyle=i%3?'rgba(122,70,190,.16)':'rgba(226,184,255,.55)'; c.beginPath(); c.arc(R()*T,R()*T,i%3?8+R()*22:.8+R()*1.2,0,Math.PI*2); c.fill(); }
-    c.strokeStyle='rgba(150,80,220,.25)'; run(150); c.strokeStyle='#3b2013'; run(64); c.strokeStyle='#a8672a'; run(46); c.strokeStyle='#e0a04a'; run(16);
-    c.globalCompositeOperation='destination-out'; c.strokeStyle='#000'; run(0); c.globalCompositeOperation='source-over';
-    if(!S.boss){ c.strokeStyle='rgba(255,233,160,.6)'; c.lineWidth=30*k; c.setLineDash?.([1,120*k]); c.beginPath(); S.pts.forEach((q,i)=>i?c.lineTo(V(q[0]),V(q[1])):c.moveTo(V(q[0]),V(q[1]))); c.stroke(); c.setLineDash?.([]); }
-    t.refresh?.(); if(!r.void?.active)r.void=this.camWorld(this.add.image(0,0,key).setDepth(-99000)); r.void.setPosition(0,0).setDisplaySize(M.cover,M.cover);
+  /* v8.3.247 แมพเป็นชิ้น (เจ้าของ 28 ธ.ค.: "อยากให้ดูเป็น map จริง ๆ"): ลานลอย + แผ่นสะพาน + ท้องฟ้าเลื่อนช้ากว่าพื้น · วาดชิ้นละครั้งแล้วใช้ซ้ำทุกลาน
+     มีอาร์ตใบ 132 เมื่อไร ใช้คีย์ dr_<ฝัน>_isle… แทนภาพวาดด้วยโค้ดได้ทันที */
+  dreamTile(key,w,h,k,draw){ if(this.textures.exists(key))return key; const t=this.textures.createCanvas(key,Math.ceil(w*k),Math.ceil(h*k)); if(!t?.getContext)return key; const c=t.getContext(); c.save(); c.scale(k,k); draw(c); c.restore(); t.refresh?.(); return key; },
+  dreamSlabDraw(c,path,D,seed){ const rnd=mulberry32(seed),src=this.textures.get(this._dream.def.floor)?.getSourceImage?.(),P=(d,f)=>{ c.beginPath(); path(c,d,f); c.closePath(); };
+    for(let d=D;d>=0;d-=2){ const t=d/D,v=[96-60*t,54-34*t,30+20*t]; if(d%22<4&&t<.8)v[0]+=38,v[1]+=22; c.fillStyle=`rgb(${v.map(Math.round)})`; P(d,t); c.fill(); }   // ผนังหนาเห็นความลึก ไล่จากน้ำผึ้งเป็นม่วง
+    c.save(); P(0,0); c.clip(); c.fillStyle='#6a4a1c'; c.fillRect(-1000,-1000,4000,4000); if(src){ const q=c.createPattern(src,'repeat'); q?.setTransform?.(new DOMMatrix().scale(.8)); if(q){ c.fillStyle=q; c.fillRect(-1000,-1000,4000,4000); } }
+    c.lineJoin='round'; for(const [w,a] of [[150,.10],[96,.14],[54,.2]]){ c.strokeStyle=`rgba(20,8,30,${a})`; c.lineWidth=w; P(0,0); c.stroke(); } c.restore();
+    c.lineJoin='round'; c.strokeStyle='#4a2712'; c.lineWidth=20; P(0,0); c.stroke(); c.strokeStyle='#c9862f'; c.lineWidth=13; P(0,0); c.stroke(); c.strokeStyle='rgba(255,226,150,.85)'; c.lineWidth=4; c.save(); c.translate(0,-3); P(0,0); c.stroke(); c.restore(); return rnd; },
+  dreamIsle(R,v,k){ const pad=90,D=R>500?210:130,w=2*(R+pad),h=w+D+20,key='dream_isle_'+R+'_'+v; this.dreamTile(key,w,h,k,c=>{ const cx=w/2,cy=w/2,rad=a=>(R+38)*(1+.045*Math.cos(6*a+v)+.028*Math.sin(3*a+v*2.1)+.012*Math.sin(11*a+v)),N=110;
+      const path=(g,d,t)=>{ for(let i=0;i<=N;i++){ const a=i/N*Math.PI*2,q=rad(a)*(1-Math.pow(t,1.5)*(.2+.09*Math.sin(9*a+v)+.05*Math.sin(17*a))),x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q+d; i?g.lineTo(x,y):g.moveTo(x,y); } };
+      const rnd=this.dreamSlabDraw(c,path,D,90+v*7+R); for(let i=0;i<(R>500?22:13);i++){ const a=.55+rnd()*2.04,q=rad(a),x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q,W=12+rnd()*18,L=(22+rnd()*58)*Math.sin(a); c.fillStyle='#c9862f'; c.beginPath(); c.moveTo(x-W,y-2); c.quadraticCurveTo(x-W*.5,y+L*.5,x-W*.42,y+L); c.arc(x,y+L,W*.42,Math.PI,0,true); c.quadraticCurveTo(x+W*.5,y+L*.5,x+W,y-2); c.fill(); c.fillStyle='rgba(255,232,160,.7)'; c.beginPath(); c.ellipse(x-W*.12,y+L*.8,W*.12,W*.28,0,0,7); c.fill(); } });   // น้ำผึ้งย้อยหน้าลาน
+    return {key,w,h,oy:(w/2)/h}; },
+  dreamPlank(dir,v,k){ const L=104,B=DREAM_MAP.hw*2+34,D=46,w=(dir?L:B)+40,h=(dir?B:L)+D+40,key='dream_plank_'+dir+v; this.dreamTile(key,w,h,k,c=>{ const W=w-40,H=h-D-40,r=mulberry32(300+v*13+dir),o=Array.from({length:8},()=>(r()-.5)*16); const path=(g,d,t)=>{ const s=t*9,x=20+s,y=20+d,X=20+W-s,Y=20+H+d,q=22; g.moveTo(x+q,y+o[0]*.4); g.lineTo(X-q,y+o[1]*.4); g.quadraticCurveTo(X,y,X+o[2]*.3,y+q); g.lineTo(X+o[3]*.3,Y-q); g.quadraticCurveTo(X,Y,X-q,Y+o[4]*.4); g.lineTo(x+q,Y+o[5]*.4); g.quadraticCurveTo(x,Y,x+o[6]*.3,Y-q); g.lineTo(x+o[7]*.3,y+q); g.quadraticCurveTo(x,y,x+q,y+o[0]*.4); }; this.dreamSlabDraw(c,path,D,500+v); }); return {key,w,h,oy:(20+(dir?B:L)/2)/h}; },
+  dreamPaint(S,z){ const M=DREAM_MAP,r=this._dream,base=-99000,put=(t,x,y,o)=>this.dreamAdd(this.add.image(x,y,t.key).setDisplaySize(t.w,t.h).setOrigin(.5,t.oy).setDepth(base+(o??y)*.01)); r.land=[]; if(!this.textures.createCanvas)return; this.bgTile?.setVisible?.(false); this.dreamStarTex();
+    if(!r.void?.active)r.void=this.camWorld(this.add.image(0,0,'dream_sky').setDepth(-99200).setDisplaySize(3400,3400));
+    if(S.boss){ r.land.push(put(this.dreamIsle(M.arena,1,.6),0,0)); this.dreamDecor(0,0,M.arena,20); }
+    else { const L=S.L; L.N.forEach((n,i)=>{ r.land.push(put(this.dreamIsle(n.dead?M.dead:M.room,n.dead?i%2:i%3,.85),n.x,n.y)); this.dreamDecor(n.x,n.y,n.dead?M.dead:M.room,n.dead?5:8); });
+      const bridge=(ax,ay,bx,by,ra,rb)=>{ const d=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/d,uy=(by-ay)/d,flat=Math.abs(ux)>Math.abs(uy)?1:0,a=ra+62,b=d-rb-(rb?62:0),n=Math.max(1,Math.round((b-a)/116)+1); for(let i=0;i<n;i++){ const t=n>1?a+(b-a)*i/(n-1):(a+b)/2,x=ax+ux*t,y=ay+uy*t,rot=flat?Math.atan2(uy*Math.sign(ux),Math.abs(ux)):-Math.atan2(ux*Math.sign(uy),Math.abs(uy)); r.land.push(put(this.dreamPlank(flat,(i+Math.round(Math.abs(ax)))%3,.85),x,y,flat?y-600:y).setRotation(rot+Math.sin(i*2.3+ax)*.025)); } };
+      for(const [a,b] of L.E){ const A=L.N[a],B=L.N[b]; bridge(A.x,A.y,B.x,B.y,A.dead?M.dead:M.room,B.dead?M.dead:M.room); } const g=L.N[L.gt]; bridge(g.x,g.y,g.x,g.y-M.gateUp-330,M.room,0); }
+    r.sky=[]; r.skyC=null; this.dreamStars(S); this.dreamSky(0);
     if(!DREAM_DARK_ON||S.boss){ r.darkA?.setVisible(false); r.darkB?.setVisible(false); return; }
     if(!this.textures.exists('dream_dark')){ const d=this.textures.createCanvas('dream_dark',4,64),g=d.getContext(),l=g.createLinearGradient(0,0,0,64); l.addColorStop(0,'rgba(12,3,26,0)'); l.addColorStop(1,'rgba(12,3,26,.93)'); g.fillStyle=l; g.fillRect(0,0,4,64); d.refresh(); }
     if(!r.darkA?.active){ r.darkA=this.camWorld(this.add.image(0,0,'dream_dark').setOrigin(.5,1).setDepth(89000)); r.darkB=this.camWorld(this.add.rectangle(0,0,M.cover,2600,0x0c031a,.93).setOrigin(.5,0).setDepth(89000)); } r.darkA.setDisplaySize(M.cover,260); r.darkA.setVisible(false); r.darkB.setVisible(false); },
+  dreamStarTex(){ const mk=(key,w,f)=>{ if(this.textures.exists(key))return; const t=this.textures.createCanvas(key,w,w); f(t.getContext(),w); t.refresh(); }, glow=(c,x,y,d,a)=>{ const g=c.createRadialGradient(x,y,0,x,y,d); g.addColorStop(0,`rgba(255,255,255,${a})`); g.addColorStop(.25,`rgba(255,255,255,${a*.35})`); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.fillRect(x-d,y-d,d*2,d*2); };
+    mk('dream_sky',512,(c,w)=>{ const g=c.createLinearGradient(0,0,w*.4,w); g.addColorStop(0,'#a2a2a2'); g.addColorStop(.5,'#686868'); g.addColorStop(1,'#3a3a3a'); c.fillStyle=g; c.fillRect(0,0,w,w); for(let i=0;i<60;i++){ const x=Math.random()*w,y=Math.random()*w,d=30+Math.random()*95,q=c.createRadialGradient(x,y,0,x,y,d),v=i%3?'205,205,205':'0,0,0'; q.addColorStop(0,`rgba(${v},${.1+Math.random()*.16})`); q.addColorStop(1,`rgba(${v},0)`); c.fillStyle=q; c.fillRect(x-d,y-d,d*2,d*2); } });
+    mk('dream_mist',128,(c,w)=>glow(c,w/2,w/2,w/2,.8));
+    mk('dream_star',48,(c,w)=>{ glow(c,24,24,20,1); c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.moveTo(24,2); c.quadraticCurveTo(24,24,46,24); c.quadraticCurveTo(24,24,24,46); c.quadraticCurveTo(24,24,2,24); c.quadraticCurveTo(24,24,24,2); c.fill(); });
+    /* กลุ่มดาว 3 รูป: รังผึ้ง · มงกุฎ · ผึ้งบิน */
+    const P=[[[[60,70],[128,34],[196,70],[196,146],[128,186],[60,146]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]],[[[40,170],[52,80],[96,128],[128,56],[162,128],[206,78],[216,170]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]],[[[36,150],[90,120],[140,132],[196,104],[222,64],[104,52],[158,48]],[[0,1],[1,2],[2,3],[3,4],[1,5],[2,6]]]];
+    P.forEach(([p,e],i)=>mk('dream_con'+i,256,c=>{ c.strokeStyle='rgba(255,255,255,.38)'; c.lineWidth=2; for(const [a,b] of e){ c.beginPath(); c.moveTo(...p[a]); c.lineTo(...p[b]); c.stroke(); } p.forEach(([x,y],n)=>{ glow(c,x,y,n%3?15:24,1); }); })); },
+  /* ของตกแต่งตามขอบลาน: ชิ้นใหญ่อยู่ขอบบน ไม่บังตัวละคร */
+  dreamDecor(x,y,R,n){ const st=this._dream.def.stage,K=['flower_bud','comb_chunk','jelly_blob','honey_drip','wax_puddle','petal'].map(k=>'dec_c23_'+k).filter(k=>this.realTex?.(k)); if(!K.length||st!==7)return; for(let i=0;i<n;i++){ const big=i<n*.45,a=big?Math.PI+.35+Math.random()*(Math.PI-.7):Math.random()*6.283,d=big?R+rndIn(-20,14):R*rndIn(.35,.98),k=K[big?i%3:2+i%(K.length-2)]||K[0],X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d,im=this.dreamAdd(this.add.image(X,Y,k)),q=(big?rndIn(96,140):rndIn(50,80))/Math.max(im.width,im.height); im.setScale(q).setFlipX(Math.random()<.5).setDepth(big?Y-40:-98900); } },
+  /* ท้องฟ้า: ดาวและเกาะไกลเลื่อนช้ากว่าพื้น (f = ส่วนที่ตามกล้อง) */
+  dreamStars(S){ const r=this._dream,calm=typeof Save!=='undefined'&&Save.data.settings?.vfx===0,rnd=rndIn; r.skyT=0;
+    const put=(key,x,y,sz,a,dep,o)=>{ const im=this.dreamAdd(this.add.image(x,y,key).setDepth(dep).setAlpha(a)); im.setDisplaySize(sz,sz*im.height/im.width); if(!o.far)im.setBlendMode('ADD'); r.sky.push({im,x,y,a,p:Math.random()*6.28,s:rnd(.5,1.6),f:0,...o}); return im; };
+    for(let i=0;i<14;i++){ const c=i%4,w=i/4|0; put('dream_con'+i%3,-1500+c*1000+rnd(-260,260),-1500+w*1000+rnd(-260,260),rnd(260,420),.9,-99150,{con:true,f:.62}).setRotation(rnd(-.5,.5)); }
+    for(let i=0;i<(calm?40:150);i++)put('dream_star',rnd(-1800,1800),rnd(-1800,1800),Math.pow(Math.random(),2)*46+15,1,-99140,{star:true,f:i%2?.7:.5});
+    const T=S.boss?null:this.dreamIsle(DREAM_MAP.dead,0,.85); if(T)for(let i=0;i<9;i++)put(T.key,-1300+i%3*1300+rnd(-400,400),-1300+(i/3|0)*1300+rnd(-400,400),rnd(110,230),.5,-99120,{far:true,f:.45});
+    if(!calm)for(const o of (r.land||[]))if(Math.random()<(S.boss?1:.3))for(let i=0;i<(S.boss?8:1);i++)put('dream_mist',o.x+rnd(-300,300)*(S.boss?2.6:1),o.y+(S.boss?rnd(500,860):rnd(180,420)),rnd(420,700),.2,-98995+o.y*.01-60,{mist:true}); },
+  /* สีของความฝัน: ไล่ตามระยะที่เดินขึ้นในโซน ปลายโซนหนึ่ง = ต้นโซนถัดไป · ซ้าย-ขวาเหลื่อมสีกัน */
+  dreamSky(dt){ const r=this._dream,v=r?.void; if(!v?.active||!r.S)return; r.skyT=(r.skyT||0)+dt; const C=DREAM_SKY,mix=(a,b,t)=>a.map((q,i)=>q+(b[i]-q)*t),hex=a=>(Math.round(a[0])<<16)|(Math.round(a[1])<<8)|Math.round(a[2]),p=this.player,z=r.z;
+    const up=r.S.boss?.5+.5*Math.sin(r.skyT*.25):Math.max(0,Math.min(1,(r.S.start.y-p.y)/(r.S.start.y-r.S.gate.y))),side=r.S.boss?0:p.x/1800,want=mix(mix(C[z],C[z+1],up),side<0?C[(z+2)%C.length]:C[(z+3)%C.length],Math.min(.16,Math.abs(side)*.16)); r.skyC=r.skyC?mix(r.skyC,want,Math.min(1,dt*1.6)):want; const N=r.skyC,W=[255,255,255];
+    v.setTint(hex(mix(N,C[(z+1)%C.length],.3)),hex(N),hex(N),hex(mix(N,[30,14,60],.55))); { const h=hex(mix(W,N,.2)); for(const o of r.land||[])if(o.active)o.setTint(h); } const cam=this.cameras?.main?.midPoint||p,cx=cam.x,cy=cam.y; v.setPosition(cx*.8,cy*.8);
+    for(const q of r.sky||[]){ if(!q.im.active)continue; const w=.5+.5*Math.sin(r.skyT*q.s+q.p); q.im.setAlpha(q.far?q.a:q.mist?q.a*(.6+.4*w):q.con?q.a*(.55+.45*w):q.a*(.25+.75*w)); q.im.setTint(hex(mix(N,W,q.far?.05:q.mist?.25:q.con?.5:.75))); if(q.f)q.im.setPosition(q.x+cx*q.f,q.y+cy*q.f+(q.far?Math.sin(r.skyT*.4+q.p)*14:0)); else if(q.mist)q.im.setPosition(q.x+Math.sin(r.skyT*.22+q.p)*60,q.y+Math.cos(r.skyT*.18+q.p)*40); } },
   dreamAdd(o){ this.camWorld(o); this._dream.objs.push(o); return o; },
-  dreamGateDraw(){ const r=this._dream,G=r.gate; if(!G)return; const x=dreamCx(r.S.L,G.y),w=DREAM_MAP.hw*2+120; G.x=x;
-    G.bar=this.dreamAdd(this.add.rectangle(x,G.y,w,34,0xd9902a,.95).setStrokeStyle(5,0x5a2f12,1).setDepth(G.y)); G.nodes=[]; for(let i=-3;i<=3;i++)G.nodes.push(this.dreamAdd(this.add.circle(x+i*w/7.4,G.y,21,0xffd27a,1).setStrokeStyle(4,0x5a2f12,1).setDepth(G.y+1)));
+  dreamGateDraw(){ const r=this._dream,G=r.gate; if(!G)return; const x=G.x,w=430;
+    G.bar=this.dreamAdd(this.add.rectangle(x,G.y,w,34,0xd9902a,.95).setStrokeStyle(5,0x5a2f12,1).setDepth(G.y)); G.nodes=[]; for(let i=-2;i<=2;i++)G.nodes.push(this.dreamAdd(this.add.circle(x+i*w/5.2,G.y,21,0xffd27a,1).setStrokeStyle(4,0x5a2f12,1).setDepth(G.y+1)));
     G.txt=this.dreamAdd(this.add.text(x,G.y-52,(r.z===DREAM_ZONES-1?'Boss Gate':'Gate '+(r.z+1))+' · Beat the guards',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'26px',color:'#ffe9b0',stroke:'#1a0b26',strokeThickness:6}).setOrigin(.5).setDepth(99980)); },
   dreamGateOpenNow(){ const r=this._dream,G=r.gate; if(!G||G.open)return; G.open=true; Sfx.chest?.(); this.tweens.add({targets:[G.bar,...G.nodes],alpha:0,scaleX:.2,duration:520,ease:'Cubic.in'}); G.txt?.setText(r.z===DREAM_ZONES-1?'▲ The boss is ahead':'▲ Next zone'); this.showBanner?.('Gate open',r.z===DREAM_ZONES-1?'The boss is ahead':'Go deeper',1300); },
   /* ===== มอน ===== */
-  dreamFoeSetup(e,type){ const r=this._dream; if(!r||!e)return; const m=DREAM_BASE.hp*DREAM_HP(r.lv); e.hp*=m; e.maxhp=e.hp; e.dmg=Math.max(1,Math.round(e.dmg*DREAM_BASE.dmg*DREAM_DMG(r.lv))); if(r.cards.includes('haste'))e.spd*=1.3; e._dmPack=null; e._dmSleep=false; e._dmBorn=true; e.xp=this._dvSplitting?0:this.dreamXp(type==='elite'?5:1); },
+  dreamFoeSetup(e,type){ const r=this._dream; if(!r||!e)return; const m=DREAM_BASE.hp*DREAM_HP(r.lv); e.hp*=m; e.maxhp=e.hp; e.dmg=Math.max(1,Math.round(e.dmg*DREAM_BASE.dmg*DREAM_DMG(r.lv))); if(r.cards.includes('haste'))e.spd*=1.3; e._dmPack=null; e._dmSleep=false; e._dmWay=null; e._dmWayT=Math.random()*.25; e._dmBorn=true; e.xp=this._dvSplitting?0:this.dreamXp(type==='elite'?5:1); },
   dreamXp(w){ const r=this._dream; return (r.xp||0)*w*(r.cards.includes('haste')?1.3:1); },
   dreamPut(type,x,y){ const p=this.player,[X,Y]=(q=>q?[q.x,q.y]:[x,y])(dreamNear(this._dream.S,x,y,40)); let e; if(type==='elite'){ e=this.spawnElite(false,false,{x:X,y:Y}); if(e)this.eliteAffixRoll?.(e); } else e=this.spawnEnemy(type,Math.atan2(Y-p.y,X-p.x),Math.hypot(X-p.x,Y-p.y)); if(e){ e.setPosition(X,Y); e.body?.reset?.(X,Y); } return e; },
   dreamPackSpawn(k){ k.up=true; k.foes=[]; const n=k.n+k.elite; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2,R=i===n-1&&k.elite?0:95+(i%2)*38,e=this.dreamPut(i===n-1&&k.elite?'elite':k.mix[i%k.mix.length],k.x+Math.cos(a)*R,k.y+Math.sin(a)*R*.75); if(!e)continue; e._dmPack=k; e._dmSleep=!k.awake; k.foes.push(e); } },
@@ -33331,27 +33379,36 @@ Object.assign(Game.prototype,{
   /* ในลูปศัตรู: true = ยังหลับ ข้าม AI · เดินชนขอบทาง = ดันกลับเข้าพื้น */
   dreamFoeHold(e){ const r=this._dream; if(e._dmSleep){ const k=e._dmPack; if(e.hp<e.maxhp||(k&&k.awake)||this.dist(e.x,e.y,this.player.x,this.player.y)<DREAM_WAKE){ if(k)this.dreamWake(k); e._dmSleep=false; } else { e.setVelocity(0,0); return true; } }
     const q=dreamNear(r.S,e.x,e.y,e.isBoss?70:24); if(q)e.setPosition(q.x,q.y); return false; },
+  /* มอนเดินตามทาง ไม่ชนกำแพง: คิดใหม่ทุก ~.35 วิ · คืนทิศเป็นจุดไกล 700 px เพื่อไม่ให้มอนยิง/พุ่งใส่มุมทาง */
+  dreamSteer(e,dt){ const r=this._dream,p=this.player; if(!r?.S||r.S.boss||e.isBoss)return null; e._dmWayT=(e._dmWayT||0)-dt; if(e._dmWayT<=0){ e._dmWayT=.32+Math.random()*.1; e._dmWay=dreamRoute(r.S,e.x,e.y,p.x,p.y); } const w=e._dmWay; if(!w)return null; const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1; return {x:e.x+dx/d*700,y:e.y+dy/d*700}; },
   dreamFoeKilled(e){ const r=this._dream; if(!r||r.finished||e.isBoss||e.isDummy)return; const n=e.isElite?DREAM_NECTAR.elite:Math.random()<DREAM_NECTAR.rate?1:0; for(let i=0;i<n;i++)this.dreamNectar(e.x+(i-(n-1)/2)*34,e.y+12); e._dmPack=null; },
   dreamNectar(x,y){ const r=this._dream,q=dreamNear(r.S,x,y,30); if(q){ x=q.x; y=q.y; } if(r.nectar.length>=DREAM_NECTAR.cap)r.nectar.shift().o.destroy(); const has=this.realTex?.('ch124_frag_nectar'),o=this.camWorld(has?this.add.image(x,y,'ch124_frag_nectar').setDisplaySize(44,44):this.add.circle(x,y,13,0xffb84d,1).setStrokeStyle(3,0xffffff,.9)); o.setDepth(y+6); r.nectar.push({o,t:0}); },
   dreamNectarTick(dt){ const r=this._dream,p=this.player,mag=Math.max(130,p.pickup||0); for(let i=r.nectar.length-1;i>=0;i--){ const n=r.nectar[i],dx=p.x-n.o.x,dy=p.y-n.o.y,d=Math.hypot(dx,dy); if(d<44){ n.o.destroy(); r.nectar.splice(i,1); this.dreamHeal(DREAM_NECTAR.heal); continue; } if(n.on||d<mag){ n.on=true; const v=Math.min(d,620*dt); n.o.x+=dx/d*v; n.o.y+=dy/d*v; } } },
   dreamHeal(f){ const p=this.player,a=p.maxhp*f*(this.pactHealMul?.()??1),b=p.hp; p.hp=Math.min(p.maxhp,p.hp+a); if(p.hp-b>=1)this.popHeal?.(p.x,p.y,Math.round(p.hp-b)); },
   dreamDrain(f){ const p=this.player; if(p.hp>1)p.hp=Math.max(1,p.hp-p.maxhp*f); },
-  dreamRoomFill(){ const r=this._dream,R=r.room; R.done=true; if(R.kind==='nectar'){ if(this.realTex?.('objective_nectar_flower'))this.dreamAdd(this.add.image(R.x,R.y,'objective_nectar_flower').setDisplaySize(170,170).setDepth(R.y)); for(let i=0;i<8;i++){ const a=i*Math.PI/4; this.dreamNectar(R.x+Math.cos(a)*125,R.y+Math.sin(a)*95); } }
+  dreamRoomFill(R){ const r=this._dream; R.done=true; if(R.kind==='nectar'){ if(this.realTex?.('objective_nectar_flower'))this.dreamAdd(this.add.image(R.x,R.y,'objective_nectar_flower').setDisplaySize(170,170).setDepth(R.y)); for(let i=0;i<8;i++){ const a=i*Math.PI/4; this.dreamNectar(R.x+Math.cos(a)*125,R.y+Math.sin(a)*95); } }
     else { const el=R.kind==='elite'; this.dreamPackSpawn({x:R.x,y:R.y,n:el?1:5,elite:el?2:0,mix:DREAM_MIX[r.z],side:true}); if(!el){ const g=this.spawnLoot?.(R.x,R.y,1); if(g)g._mag=false; } } },
   /* ===== ทุกเฟรม (แทนเวฟของ Story) ===== */
-  dreamTick(dt){ const r=this._dream,p=this.player,M=DREAM_MAP; if(!r||r.finished||this.state!=='play')return; r.t+=dt; r.zt+=dt;
+  dreamTick(dt){ const r=this._dream,p=this.player,M=DREAM_MAP; if(!r||r.finished||this.state!=='play')return; r.t+=dt; r.zt+=dt; this.dreamSky(dt);
     if(!r.won)this.dreamDrain(DREAM_STARVE*dt); this.dreamNectarTick(dt);
-    { const q=dreamNear(r.S,p.x,p.y,26); if(q)p.setPosition(q.x,q.y); if(r.gate&&!r.gate.open&&p.y<M.gate+62)p.y=M.gate+62; }
+    { const q=dreamNear(r.S,p.x,p.y,26); if(q)p.setPosition(q.x,q.y); if(r.gate&&!r.gate.open&&Math.abs(p.x-r.gate.x)<450&&p.y<r.gate.y+62)p.y=r.gate.y+62; }
     if(r.S.boss){ if(r.won)return; if(!this.boss&&!r.boss){ r.bossT-=dt; if(r.bossT<=0){ r.bossT=8; this.spawnFinalBoss(); } } else if(this.boss){ r.necT=(r.necT||0)+dt; if(r.necT>=DREAM_NECTAR.bossEvery){ r.necT=0; const a=Math.random()*Math.PI*2,d=160+Math.random()*460; this.dreamNectar(Math.cos(a)*d,Math.sin(a)*d); } } this.dreamHud(); return; }
     for(const k of r.packs)if(!k.up&&this.dist(p.x,p.y,k.x,k.y)<DREAM_SPAWN)this.dreamPackSpawn(k);
-    if(r.room&&!r.room.done&&this.dist(p.x,p.y,r.room.x,r.room.y)<DREAM_SPAWN)this.dreamRoomFill();
+    for(const R of r.rooms){ if(!R.done&&this.dist(p.x,p.y,R.x,R.y)<DREAM_SPAWN)this.dreamRoomFill(R); if(!R.got&&this.dist(p.x,p.y,R.x,R.y)<DREAM_MAP.dead)R.got=true; }
+    r.S.L.N.forEach((n,i)=>{ if(!r.seen.has(i)&&this.dist(p.x,p.y,n.x,n.y)<DREAM_MAP.room+60)r.seen.add(i); });
     r.guardT+=dt; if(r.guardT>=.3){ r.guardT=0; const k=r.packs[r.packs.length-1]; if(k?.up&&!k.foes.some(e=>e.active&&e._dmPack===k))this.dreamGateOpenNow(); }
-    r.followT-=dt; if(r.followT<=0){ r.followT=DREAM_FOLLOW.every; let awake=0; this.enemies.children.iterate(e=>{ if(e?.active&&!e._dmSleep)awake++; }); if(awake<DREAM_FOLLOW.cap)for(let i=0;i<DREAM_FOLLOW.n;i++){ const y=Math.min(M.start,p.y+880),e=this.dreamPut('fast',dreamCx(r.S.L,y)+(i?70:-70),y); if(e)e.xp*=.5; } }
-    if(DREAM_DARK_ON&&r.zt>DREAM_DARK.wait){ r.dark=Math.max(M.guard+460,Math.min(r.dark,M.start+260)-DREAM_DARK.speed*dt); if(!r.warn){ r.warn=true; this.showBanner?.('The dream is fading','Darkness follows you. Keep moving.',2000); } r.darkA?.setPosition(0,r.dark+2).setVisible(true); r.darkB?.setPosition(0,r.dark).setVisible(true); r.darkA?.setDisplaySize(M.cover,260);
+    r.followT-=dt; if(r.followT<=0){ r.followT=DREAM_FOLLOW.every; let awake=0; this.enemies.children.iterate(e=>{ if(e?.active&&!e._dmSleep)awake++; }); const B=[...r.seen].map(i=>r.S.L.N[i]).filter(n=>{ const d=this.dist(p.x,p.y,n.x,n.y); return d>880&&d<1900; }).sort((a,b)=>this.dist(p.x,p.y,a.x,a.y)-this.dist(p.x,p.y,b.x,b.y))[0]; if(B&&awake<DREAM_FOLLOW.cap)for(let i=0;i<DREAM_FOLLOW.n;i++){ const e=this.dreamPut('fast',B.x+(i?70:-70),B.y); if(e)e.xp*=.5; } }   // ตามมาจากลานที่เดินผ่านแล้ว
+    if(DREAM_DARK_ON&&r.zt>DREAM_DARK.wait){ r.dark=Math.max(r.S.L.N[r.S.L.gt].y+DREAM_MAP.room+130,Math.min(r.dark,1720)-DREAM_DARK.speed*dt); if(!r.warn){ r.warn=true; this.showBanner?.('The dream is fading','Darkness follows you. Keep moving.',2000); } r.darkA?.setPosition(0,r.dark+2).setVisible(true); r.darkB?.setPosition(0,r.dark).setVisible(true); r.darkA?.setDisplaySize(M.cover,260);
       if(p.y>r.dark){ this.dreamDrain(DREAM_DARK.drain*dt); if(r.t-(r.darkAt||-9)>2.5){ r.darkAt=r.t; this.floatText?.(p.x,p.y-60,'Too dark! Go up',0xd9a6ff); } } }
-    if(r.gate?.open&&p.y<M.gate-40){ this.dreamZone(r.z+1); return; } this.dreamHud(); },
-  dreamHud(force){ const r=this._dream; if(!force&&r.hudT&&r.t-r.hudT<.25)return; r.hudT=r.t||.01; const s=r.S.boss?'👹 Boss':'Zone '+(r.z+1)+'/'+DREAM_ZONES+(r.gate?.open?' · Gate open':''); if(this.timeTxt?.text!==s)this.timeTxt?.setText(s); const b=[0,1,2].map(i=>i<=r.z?'◆':'◇').join(' ─ ')+' ─ 👑'; if(this.waveObjTxt){ if(this.waveObjTxt.text!==b)this.waveObjTxt.setText(b).setColor?.('#ffe9a0'); this.waveObjTxt.setVisible(true); this.waveObjBg?.setVisible(false); this.waveObjBar?.setVisible(false); } },
-  dreamArrow(){ const r=this._dream,p=this.player; if(r.S.boss)return null; const G=r.gate; if(G.open)return {x:G.x,y:G.y-90}; const y=Math.max(DREAM_MAP.guard,p.y-620); return {x:dreamCx(r.S.L,y),y}; },
+    if(r.gate?.open&&Math.abs(p.x-r.gate.x)<450&&p.y<r.gate.y-40){ this.dreamZone(r.z+1); return; } this.dreamHud(); },
+  dreamHud(force){ const r=this._dream; if(!force&&r.hudT&&r.t-r.hudT<.25)return; r.hudT=r.t||.01; this.dreamMapDraw(); const s=r.S.boss?'👹 Boss':'Zone '+(r.z+1)+'/'+DREAM_ZONES+(r.gate?.open?' · Gate open':''); if(this.timeTxt?.text!==s)this.timeTxt?.setText(s); const b=[0,1,2].map(i=>i<=r.z?'◆':'◇').join(' ─ ')+' ─ 👑'; if(this.waveObjTxt){ if(this.waveObjTxt.text!==b)this.waveObjTxt.setText(b).setColor?.('#ffe9a0'); this.waveObjTxt.setVisible(true); this.waveObjBg?.setVisible(false); this.waveObjBar?.setVisible(false); } },
+  dreamArrow(){ const r=this._dream,p=this.player; if(r.S.boss)return null; const G=r.gate; return {x:G.x,y:G.y-(G.open?90:0)}; },   // ชี้ทิศประตูเท่านั้น ไม่บอกทาง (เจ้าของ 28 ธ.ค.)
+  /* แผนที่ย่อ: เปิดเฉพาะลานที่เดินถึง + เส้นทางที่ออกจากลานนั้น */
+  dreamMapDraw(){ const r=this._dream; let g=this._dreamMapG; if(!g?.active){ if(!r?.S||r.S.boss||!this.add?.graphics)return; g=this._dreamMapG=this.camUI(this.add.graphics().setScrollFactor(1).setDepth(52)); this.hudList?.push(g); } g.clear(); if(!r?.S||r.S.boss||r.finished||r.zt<(r.z?1.6:3))return;   // รอแบนเนอร์จบก่อน กันทับกัน
+    const L=r.S.L,W=104,H=112,x0=8,y0=(this.waveObjTxt?.y||69)+26,k=W/4000*.92,X=x=>x0+W/2+x*k,Y=y=>y0+H/2+y*k,p=this.player; g.fillStyle(0x150a24,.62); g.fillRoundedRect?.(x0,y0,W,H,10); g.lineStyle(1.5,0xa8672a,.8); g.strokeRoundedRect?.(x0,y0,W,H,10);
+    const seen=i=>r.seen.has(i); for(const [a,b] of L.E){ if(!seen(a)&&!seen(b))continue; let A=L.N[a],B=L.N[b],full=seen(a)&&seen(b); if(!full&&!seen(a))[A,B]=[B,A]; const t=full?1:.55; g.lineStyle(full?5:3,full?0xc98a34:0x8a6a4a,full?1:.8); g.lineBetween?.(X(A.x),Y(A.y),X(A.x+(B.x-A.x)*t),Y(A.y+(B.y-A.y)*t)); }
+    L.N.forEach((n,i)=>{ if(!seen(i))return; const R=n.dead?r.rooms.find(q=>q.at===i):null; g.fillStyle(i===L.gt?0xffd750:R?(R.got?0x6a86a0:0x78c8ff):0xc98a34,1); g.fillCircle?.(X(n.x),Y(n.y),i===L.gt?7:6); });
+    g.fillStyle(0xffffff,1); g.fillCircle?.(X(p.x),Y(p.y),4.6); g.fillStyle(0xff5f9e,1); g.fillCircle?.(X(p.x),Y(p.y),3.4); },
   /* ===== บอส + จบ ===== */
   dreamBossSetup(b){ const r=this._dream; r.boss=true; b.hp*=DREAM_BASE.boss*DREAM_BOSS_LV*DREAM_HP(r.lv)*(r.cards.includes('tyrant')?1.5:1); b.maxhp=b.hp; b.dmg=Math.round(b.dmg*DREAM_BASE.dmg*DREAM_DMG(r.lv)); b.setPosition(0,-230); b.body?.reset?.(0,-230); },
   dreamWin(){ const r=this._dream; if(r.finished||r.won)return; r.won=true; this.mode='reward'; this.player.iframe=99; this.time.delayedCall(1500,()=>{ if(this._dream===r)this.dreamFinish(true); }); },
@@ -33364,7 +33421,7 @@ Object.assign(Game.prototype,{
     if(win){ q.wins[r.id]=(q.wins[r.id]||0)+1; let th=2+r.lv; if(!q.first[r.lv]){ q.first[r.lv]=1; th+=DREAM_THREAD[r.lv-1]||0; } P.thread=Math.round(th*pan); Save.addThreads(P.thread); if(r.lv===q.max&&q.max<DREAM_LV_MAX){ q.max++; q.lv=q.max; P.open=q.max; }
       if(Math.random()<this.dreamHeirRate(r.lv,C)){ const pool=uniqueForTheme(r.def.stage),u=pool[Math.floor(Math.random()*pool.length)],lv=rollEndgameItemLevel(1,this.endgameDepth()); if(u&&Save.receiveGearInstance(u.id,{isNew:true,itemLevel:lv,chapter:5})){ Save.data.uniqueFound=Save.data.uniqueFound||{}; Save.data.uniqueFound[u.id]=(Save.data.uniqueFound[u.id]||0)+1; P.heir=u; } } }
     P.got=got; r.result=P; Save.save(true); this.dreamClear(); this.time.paused=false; this.physics.pause(); this.player.setVelocity(0,0); this.bossUI?.forEach?.(o=>o.setVisible(false)); this.hudVisible(false); this.pauseUI?.setVisible(false); this.endLock?.(700); this.dreamDrawResult(); },
-  dreamClear(){ const r=this._dream; if(!r)return; this.clearDelveMods?.(); this.clearFoes?.(); this.clearBossObjects?.(); r.nectar.forEach(n=>n.o.destroy()); r.nectar=[]; r.objs.forEach(o=>o?.destroy?.()); r.objs=[]; for(const k of ['void','darkA','darkB']){ r[k]?.destroy?.(); r[k]=null; } if(this.textures?.exists?.('dream_void'))this.textures.remove('dream_void'); },
+  dreamClear(){ const r=this._dream; if(!r)return; this._dreamMapG?.clear?.(); r.sky=[]; r.land=[]; this.bgTile?.setVisible?.(true); this.clearDelveMods?.(); this.clearFoes?.(); this.clearBossObjects?.(); r.nectar.forEach(n=>n.o.destroy()); r.nectar=[]; r.objs.forEach(o=>o?.destroy?.()); r.objs=[]; for(const k of ['void','darkA','darkB']){ r[k]?.destroy?.(); r[k]=null; } for(const k of Object.keys(this.textures?.list||{}))if(/^dream_(isle|plank|sky)/.test(k))this.textures.remove(k); },
   dreamDrawResult(){ const r=this._dream,P=r?.result,out=this.over; if(!P||!out)return; const w=this.W,h=this.H,pw=Math.min(340,w-24),x=w/2,items=[]; out.removeAll(true); this._overBtns=[];
     items.push(this.resultBackdrop(P.win?'result_victory':'result_defeat'),this.add.rectangle(0,0,w,h,0x12081f,.72).setOrigin(0)); const g=this.add.graphics(); items.push(g);
     const T=(y,t,sz,c,o={})=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:pw-28}}).setOrigin(.5,0); if(o.fit&&q.width>pw-28)q.setScale((pw-28)/q.width); items.push(q); return q; };
