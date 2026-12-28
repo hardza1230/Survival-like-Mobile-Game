@@ -1,0 +1,340 @@
+[
+  {
+    "key": "bm_hornet",
+    "width": 256,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "9c85d6fb47805d0eff108cc45bc111104d46da7db1276c3774cca0920f507486",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 30,
+          "top": 12,
+          "width": 196,
+          "height": 232
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_bud",
+    "width": 256,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "2dadfcb620b754a710046b3376bf29046ce09c5b85c458a7becb84a3c705fcc4",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 12,
+          "top": 12,
+          "width": 232,
+          "height": 231
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_behemoth",
+    "width": 256,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "d6694599c4ba09db3c8d1fe96f590bfdd56d615adcc340d2304e80adbfd790e7",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 22,
+          "top": 12,
+          "width": 212,
+          "height": 232
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_orchid",
+    "width": 256,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "ae3fb3815272093ff1e57840846b2cf5db7957c0196886208a5472524c5db488",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 12,
+          "top": 15,
+          "width": 232,
+          "height": 226
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_rootmother",
+    "width": 256,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "sha256": "24e20c0eee90fab0a6b284602a8820947028dc7f89d099c6eb18db6bec47a831",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 14,
+          "top": 12,
+          "width": 228,
+          "height": 232
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_slot_badges",
+    "width": 384,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "sha256": "bd5490b7db92b48337885cec284759cb0487b6272e2dd4fd7b49009e9db25460",
+    "background": "transparent",
+    "checks": [
+      {
+        "bounds": {
+          "left": 8,
+          "top": 8,
+          "width": 111,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 8,
+          "width": 112,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 8,
+          "width": 112,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 8,
+          "width": 111,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 9,
+          "top": 8,
+          "width": 110,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": {
+          "left": 8,
+          "top": 8,
+          "width": 111,
+          "height": 112
+        },
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bm_drop_glow",
+    "width": 1024,
+    "height": 768,
+    "rgba8": true,
+    "distinctFrames": 12,
+    "sha256": "1aa3cb60ad6a82d81ee7ed8951dc06ac7487ec1f0ea2bc1400a30fe569492139",
+    "background": "black",
+    "checks": [
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      }
+    ]
+  },
+  {
+    "key": "bm_forge",
+    "width": 1024,
+    "height": 768,
+    "rgba8": true,
+    "distinctFrames": 12,
+    "sha256": "ddc2687e11e3faae29437e070c1a35177bc278dfba89a5f7c198f06eee7e6383",
+    "background": "black",
+    "checks": [
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 249
+      },
+      {
+        "borderRGB": 0,
+        "peak": 233
+      },
+      {
+        "borderRGB": 0,
+        "peak": 16
+      }
+    ]
+  }
+]
