@@ -3098,5 +3098,5 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.delveGuardianBoss?.(b))return;   /* v8.3.81 Pinnacle Guardian ทุก 5 ชั้น */
     const _dvb=this.setupDelveBoss(b); if(_dvb){ if(this.bossName)this.bossName.setText('👹 '+(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick')+' · Floor '+this._amapNode.d); this.bossIntro(b,_dvb); return; }
     if(this._dream)this.dreamBossSetup(b);
-    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ THE LAST BITE · The Hunger Beneath':st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);
+    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ THE LAST BITE · The Hunger Beneath':st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);this.smapTorchBoss?.(b);
   }

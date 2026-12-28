@@ -16,6 +16,6 @@ assert(!/this\._seedPage='(seed|jewel)';this\.buildGate/.test(hub),'moved out of
 /* gates cover the real opening on every map, both mirrors */
 const g={Math,TAU:Math.PI*2};vm.createContext(g);const dr=R('src/12-dream.js');
 vm.runInContext(dr.split('\n').filter(l=>l.startsWith('function dreamNear')).join('\n')+'\n'+R('src/13-story-map.js')+';this.B=smapBuild;this.N=dreamNear',g);
-for(let i=0;i<5;i++)for(const mir of [false,true])for(const alt of [0,1]){const M=g.B(i,mir,[alt,alt,alt,alt]),U={parts:M.parts};
+for(let i=0;i<10;i++)for(const mir of [false,true])for(const alt of [0,1]){const M=g.B(i,mir,[alt,alt,alt,alt]),U={parts:M.parts};
   for(const q of [...M.gates.filter(Boolean),M.seal])for(const s of [-1,1]){const e=q.hw+26;assert(g.N(U,q.x-Math.sin(q.a)*s*e,q.y+Math.cos(q.a)*s*e),'C1-'+(i+1)+' gate end is inside the wall');assert(q.hw<=260);}}
 console.log('curse-upgrade-83259 ok');

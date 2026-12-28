@@ -43,5 +43,6 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 29-game-bosses-vfx-update | boss AI, VFX helpers, `update()`, end of `class Game` |
 | 29-game-dream | Dream Gate page and run; methods added to `Game.prototype` after the class closes, so this file is valid JS on its own |
 | 29-game-feel | Hit feel: foes knocked flying, explosions, short boss/Unique scenes, wave-end pops, vibration (`FEEL` numbers, `Game.prototype`) |
+| 29-game-story-tricks | Chapter 2 map tricks (bounce caps, glow caps, bees, season houses, torches) and hidden ambushes (`Game.prototype`, valid JS on its own) |
 | 29-game-story-map | Story maps in the run: doors, walls, spawn points, arrow, side rooms (`Game.prototype`, valid JS on its own) |
 | 30-bootstrap | canvas sizing, Phaser config, `new Phaser.Game` |

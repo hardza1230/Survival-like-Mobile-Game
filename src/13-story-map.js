@@ -1,10 +1,12 @@
-/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ · C1-3 โรงงาน · C1-4 คุกน้ำแข็ง · C1-5 เตามงกุฎ (v8.3.256) ----------
+/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ · C1-3 โรงงาน · C1-4 คุกน้ำแข็ง · C1-5 เตามงกุฎ (v8.3.256) · C2-1 ถึง C2-5 (v8.3.261) ----------
    v8.3.256 เจ้าของ: 1 เวฟต่อ 1 ห้อง · ห้อง k = เวฟ k+1 (ห้อง 2 = มินิบอส) · ห้องสุดท้าย = บอส · จบช่วง = ทางถัดไปเปิด (ที่ผ่านมาแล้วเดินกลับได้ จนกว่าบอสจะมา)
    ห้อง = เส้นแกน pts + รัศมี r · links[k] = ทางจากห้อง k ไป k+1 (จุดหักเลี้ยวระหว่างทาง) · sides = ห้องแยกสั้น slots[0] = ที่ปกติ [1] = ที่สลับตอนเล่นซ้ำ
    ขนาดห้อง/ทาง ความเร็วในร่องน้ำ ของในห้องแยก = ค่าที่ AI เลือกเอง */
 const STORY_MAP_ON=true;
 /* ห้องเหลี่ยม: แถวเส้นแกนซ้อนกัน (ws = ครึ่งความกว้างของแต่ละแถว) ห่างกัน ≤ 180 → inMapPt ขอบ 130 ยังเต็มห้อง */
 function smapRows(cx,cy,h,ws){ const P=[],n=ws.length-1; ws.forEach((w,i)=>{ const y=cy-h+2*h*i/n,s=i%2?1:-1; P.push([cx+s*w,y],[cx-s*w,y]); }); return {pts:P,r:230}; }
+/* ห้องหกเหลี่ยม: เดินเส้นตามขอบและเส้นทแยงของหกเหลี่ยมรัศมี q */
+function smapHex(cx,cy,q){ const v=[0,1,2,3,4,5].map(i=>[Math.round(cx+Math.cos(i*TAU/6)*q),Math.round(cy+Math.sin(i*TAU/6)*q)]); return {pts:[0,1,2,3,4,5,0,3,1,4,2,5].map(i=>v[i]),r:q>400?230:150}; }
 const STORY_MAPS={
   0:{kind:'dirt',hw:190,rooms:[{pts:[[-1420,1440]],r:470},{pts:[[-20,1300]],r:470},{pts:[[1380,1410]],r:500},{pts:[[1390,130]],r:480},{pts:[[-330,-30]],r:500},{pts:[[330,-1290]],r:660}],
     links:[[[-900,1560],[-560,1220]],[[430,1160],[800,1440]],[[1250,760]],[[900,-20],[560,240]],[[-700,-480],[-480,-960]]],
@@ -21,9 +23,36 @@ const STORY_MAPS={
     names:['','The cell block','The guard hall','The deep freeze','The last cells','The golem yard']},
   4:{kind:'oven',hw:200,rooms:[{pts:[[-1440,1440]],r:450},{pts:[[130,1500]],r:440},{pts:[[1480,760]],r:460},{pts:[[1470,-660]],r:450},{pts:[[90,-1490]],r:450},{pts:[[70,0],[190,0]],r:620}],
     links:[[[-640,1620]],[[860,1560]],[[1660,60]],[[1140,-1300]],[[-800,-1620],[-1420,-1200],[-1560,-300],[-1200,60]]],sides:[],channel:'ember',
-    names:['','The tasting table','The banquet hall','The oven balcony','The candle hall','The oven mouth']}
+    names:['','The tasting table','The banquet hall','The oven balcony','The candle hall','The oven mouth']},
+  /* v8.3.261 บท 2 = 6 เวฟ → 7 ห้อง (ห้อง 7 = บอส) */
+  5:{kind:'c21',hw:190,organic:true,trick:'cap',rooms:[{pts:[[-1480,1480]],r:430},{pts:[[-60,1420],[60,1480]],r:410},{pts:[[1450,1420]],r:480},{pts:[[1460,170],[1500,290]],r:420},{pts:[[260,240]],r:430},{pts:[[-1120,-60],[-1010,20]],r:420},{pts:[[60,-1270]],r:660}],
+    links:[[[-960,1700],[-560,1240]],[[560,1660],[880,1240]],[[1660,780]],[[880,40]],[[-260,460],[-560,160]],[[-1300,-660],[-880,-1120]]],
+    sides:[{kind:'chest',from:5,ph:5,slots:[[-1680,560],[-1700,520]]},{kind:'jars',swap:'foes',from:3,ph:3,slots:[[1660,-560],[1660,-560]]}],
+    names:['','The mossy glade','The mantis den','The spore grove','The old vat','The root arch','The bud’s hollow']},
+  6:{kind:'c22',hw:200,organic:true,trick:'lamp',rooms:[{pts:[[1380,1560],[1540,1440]],r:390},{pts:[[260,1500],[420,1420]],r:390},{pts:[[-1020,1360],[-860,1460]],r:450},{pts:[[-1500,240],[-1400,140]],r:400},{pts:[[-240,220],[-80,300]],r:410},{pts:[[1300,60],[1440,160]],r:420},{pts:[[240,-1240],[420,-1300]],r:640}],
+    links:[[[900,1640]],[[-280,1560]],[[-1560,840]],[[-820,60]],[[620,440]],[[1560,-520],[1240,-1120]]],
+    sides:[{kind:'chest',from:3,ph:3,slots:[[-1480,-720],[-1480,-720]]},{kind:'foes',swap:'jars',from:4,ph:4,slots:[[-560,-500],[-560,-500]]}],channel:'shallow',
+    names:['','The reed islet','The sunken mound','The spore nest','The drowned pillars','The last islet','The breathing marsh']},
+  7:{kind:'c23',hw:180,trick:'hive',rooms:[[-760,1490,300],[760,1490,300],[1500,330,300],[0,330,300],[-1500,330,300],[-1120,-900,300],[620,-1190,540]].map(q=>smapHex(...q)),
+    links:[[],[],[],[],[],[]],
+    sides:[{kind:'jars',swap:'chest',from:2,ph:2,slots:[[1640,-540],[1640,-540]]},{kind:'chest',swap:'foes',from:4,ph:4,slots:[[-1640,1230],[-1640,1230]]}],
+    names:['','The wax hall','The stinger cell','The nectar store','The cocoon cells','The royal walk','The queen’s comb']},
+  8:{kind:'c24',hw:190,trick:'season',floors:['rain','pod','honey','pod','rain','ice'],rooms:[smapRows(0,1600,130,[230,230,230]),smapRows(-1440,1260,240,[270,270,270,270]),smapRows(-1440,-560,260,[290,290,290,290]),smapRows(0,-1590,130,[330,330,330]),smapRows(1440,-560,240,[270,270,270,270]),smapRows(1440,1000,240,[270,270,270,270]),smapRows(0,0,390,[400,400,400,400,400,400])],
+    links:[[],[],[[-1440,-1480]],[[1440,-1480]],[],[[200,1000]]],sides:[],
+    seasons:[null,0xff9ec4,0x8fe36a,null,0xff9a4a,0x9fdcff,null],
+    names:['','The spring house','The summer house','The clock gallery','The autumn house','The winter house','The four-season heart']},
+  9:{kind:'c25',hw:200,organic:true,trick:'torch',rooms:[{pts:[[1500,-1220]],r:420},{pts:[[1500,20]],r:410},{pts:[[1440,1430]],r:470},{pts:[[-60,1540],[60,1540]],r:400},smapRows(0,610,170,[170,170,170]),smapRows(0,-290,150,[170,170,170]),{pts:[[-60,-1360],[60,-1360]],r:600}],
+    links:[[],[],[],[],[],[]],
+    sides:[{kind:'foes',swap:'chest',from:4,ph:4,slots:[[-960,610],[-960,610]]},{kind:'chest',swap:'foes',from:5,ph:5,slots:[[-960,-290],[-960,-290]]}],
+    names:['','The thorn walk','The knight’s post','The root gate','The lower steps','The upper steps','The living throne']}
 };
 const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,gateMs:480,texK:.75,margin:26};
+/* v8.3.261 ลูกเล่นประจำด่านบท 2 (เจ้าของอนุมัติ 28 ธ.ค.) · ช่วยผู้เล่นอย่างเดียว ไม่มีอันไหนทำร้ายเรา
+   cap เห็ดเด้ง 260 หน่วย ไม่โดนดาเมจตอนลอย พักจุดละ 3 วิ · lamp แตะแล้วน้ำแห้ง 10 วิ · hive ผึ้ง 3 ตัว 8 วิ ผลัดกันต่อยวินาทีละครั้ง ครั้งละ 30% ของดาเมจต่อวินาทีของฮีโร่
+   season ใบไม้ผลิฟื้น 3% ต่อดอก / ร้อนดาเมจ +15% / ใบไม้ร่วงวิ่ง +15% / หนาวมอนช้า 15% · torch จุดได้อันละ -5% เลือดบอส */
+/* v8.3.261 เจ้าของ: เดินผ่านของในฉากแล้วมีมอนโผล่ · 3 ตัวเท่ามอนเฝ้าห้องแยก (SMAP_CFG.foes) · สั่นเตือน .6 วิ · จุดละครั้ง ห้องละ 1 ยกเว้นห้องแรกกับห้องบอส */
+const SMAP_AMBUSH={5:'dec_c21_root',6:'dec_c22_bone_twig',7:'dec_c23_dead_bee_shell',8:'dec_c24_broken_pot',9:'dec_c25_skull_nut',r:125,warn:.6,w:112};
+const SMAP_TRICK={cap:{n:2,r:54,jump:260,air:.55,cd:3,hit:140,push:150},lamp:{r:62,sec:10},hive:{r:64,bees:3,sec:8,every:1,pow:.3,reach:420},season:{heal:.03,flowers:3,pow:1.15,spd:1.15,foe:.85},torch:{rooms:[3,4,5],r:82,sec:1.5,cut:.05}};
 function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
 /* v8.3.259 เจ้าของ: สิ่งกีดขวางปิดไม่เต็มช่อง → วัดพื้นจริงสองข้างประตู ถ้ากว้างกว่าอุโมงค์ (ทางโค้งตรงปากห้อง) ให้หามุม/จุดใกล้ปากทางที่แคบสุด แล้ววางกลางช่อง hw = ครึ่งความกว้างจริง */
 function smapGate(M,pts,m,hw){ const S={parts:M.parts},side=(x,y,a,s)=>{ let d=0; while(d<900&&!dreamNear(S,x-Math.sin(a)*s*d,y+Math.cos(a)*s*d))d+=8; return d; },fit=(x,y,a)=>{ const l=side(x,y,a,-1),r=side(x,y,a,1),o=(r-l)/2; return {x:x-Math.sin(a)*o,y:y+Math.cos(a)*o,a,hw:(l+r)/2}; };
@@ -40,9 +69,11 @@ function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   /* ปากทาง: เดินตามเส้นจนพ้นห้อง */
   const mouth=(pts,room)=>{ const S={parts:[{pts:room.pts,r:room.r}]}; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l; for(let d=0;d<l;d+=6)if(dreamNear(S,a[0]+ux*d,a[1]+uy*d))return {x:a[0]+ux*(d+34),y:a[1]+uy*(d+34),a:Math.atan2(uy,ux)}; } return null; };
   M.links.forEach((L,k)=>{ M.gates[k+1]={...smapGate(M,L.pts,mouth(L.pts,rooms[k]),D.hw),ph:k+1}; }); { const L=M.links[M.links.length-1],q=L.pts.slice().reverse(); M.seal=smapGate(M,q,mouth(q,rooms[rooms.length-1]),D.hw); }
-  if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={kind:D.channel,parts:[{pts:c,r:D.channel==='ember'?9:SMAP_CFG.chan}]};
+  /* น้ำตื้น: เฉพาะช่วงทางที่พ้นห้อง เต็มความกว้างทาง */
+  if(D.channel==='shallow'){ const out=(p,k)=>[rooms[k],rooms[k+1]].every(R=>dreamNear({parts:[{pts:R.pts,r:R.r}]},p[0],p[1])); M.water=M.links.map((L,k)=>{ const w=[]; for(let i=1;i<L.pts.length;i++){ const a=L.pts[i-1],b=L.pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]); for(let d=0;d<l;d+=20){ const p=[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]; if(out(p,k))w.push(p); } } const n=w.length,cut=Math.min(5,Math.floor((n-1)/2)); return {pts:w.slice(cut,n-cut),r:D.hw,ph:k+1,dry:0}; }); }
+  else if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={kind:D.channel,parts:[{pts:c,r:D.channel==='ember'?9:SMAP_CFG.chan}]};
     if(D.channel==='belt'){ const a=M.gates[1],b=mouth(M.links[3].pts.slice().reverse(),rooms[4]); M.channel.parts=[{pts:[[a.x,a.y],...rooms.slice(1,4).map(R=>[R.x,R.y]),[b.x,b.y]],r:SMAP_CFG.belt}]; } }
-  M.bumps=D.kind==='dirt'?smapBumps(M,rnd):[]; return M; }
+  M.organic=D.kind==='dirt'||!!D.organic; M.trick=D.trick||null; M.floors=D.floors||null; M.bumps=M.organic?smapBumps(M,rnd):[]; return M; }
 /* พื้นที่เปิดถึงช่วง ph · boss = เหลือห้องบอสห้องเดียว */
 function smapShape(M,ph,boss=false){ if(boss){ const k=M.rooms.length-1; return {boss:true,parts:[M.parts[k]]}; }
   const idx=[],N=[]; M.N.forEach((n,i)=>{ if(n.ph<=ph)idx[i]=N.push(n)-1; }); const E=M.E.filter(e=>e[2]<=ph).map(e=>[idx[e[0]],idx[e[1]]]); return {parts:M.parts.filter(p=>p.ph<=ph),L:{N,E,...dreamGraph(N,E)}}; }

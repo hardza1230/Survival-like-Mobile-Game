@@ -1869,7 +1869,7 @@
      มอนธรรมดา 30% ของเลือด · Elite/มินิบอส 2% · บอสไม่โดน · เรา 4% มีวงเตือน 1 วิ · หยุดระหว่างภารกิจรอง · เก็บหมดตอนบอสมา */
   floorOn(){ const si=this.stageIndex|0; return !!FLOOR_KIND[si]&&!!this._v83Run&&!this._inTutorial&&!this.recipeMode&&!this._gateRun&&!this._mouthRed&&!this._dream; }
   /* v8.3.229 ชนิดของพื้นตอนนี้ (C2-4 สลับตามเวฟ) */
-  floorKind(){ const k=FLOOR_KIND[this.stageIndex|0]; return Array.isArray(k)?k[(this.waveIndex|0)%k.length]:k; }
+  floorKind(){ const mf=this._smap?.floors; if(mf)return mf[(this.waveIndex|0)%mf.length]; const k=FLOOR_KIND[this.stageIndex|0]; return Array.isArray(k)?k[(this.waveIndex|0)%k.length]:k; }
   floorArtKeys(idx){ const k=FLOOR_KIND[idx]; return k?[...(Array.isArray(k)?k:k.split('+')).flatMap(q=>{ const D=FLOOR_LOOK[q]; return [D.key,D.bed,D.pod,D.fx,D.drop,D.flame,D.shard].filter(Boolean); })]:[]; }
   floorDrop(z){ for(const o of [z.img,z.bed,z.ring,z.g,z.bomb,...(z.shots||[]),...(z.pods||[]).flatMap(q=>[q.img,q.ring,...(q.fl||[])])])if(o){ this.tweens?.killTweensOf?.(o); o.destroy?.(); } }
   /* กลับสู่สถานะสงบ (ตอนหยุดให้ภารกิจรอง / ย้ายจุด) */
