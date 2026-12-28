@@ -6,7 +6,7 @@ const dream=R('src/12-dream.js');
 vm.runInContext('var SMAP=null;\n'+inMap+'\n'+dream+'\n'+R('src/13-story-map.js')+'\nthis.api={smapBuild,smapShape,smapMid,STORY_MAPS,SMAP_CFG,inMapPt,dreamNear,dreamRoute,set:v=>{SMAP=v;}};',box);
 const A=box.api,pd=(p,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)));return Math.hypot(p[0]-a[0]-x*t,p[1]-a[1]-y*t);},cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),seg=(p,q,a,b)=>cr(p,q,a)*cr(p,q,b)<0&&cr(a,b,p)*cr(a,b,q)<0?0:Math.min(pd(p,a,b),pd(q,a,b),pd(a,p,q),pd(b,p,q));
 const segs=P=>P.length>1?P.slice(1).map((q,i)=>[P[i],q]):[[P[0],P[0]]],gap=(P,Q)=>{let m=1e9;for(const a of segs(P))for(const b of segs(Q))m=Math.min(m,seg(...a,...b));return m;};
-for(const st of [0,1,2,3,4,5,6,7,8,9])for(const mir of [false,true])for(const alt of [[],[1,1],[0,1]]){
+for(const st of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14])for(const mir of [false,true])for(const alt of [[],[1,1],[0,1]]){
   const M=A.smapBuild(st,mir,alt),tag=st+'/'+mir+'/'+alt;
   // ทุกส่วนอยู่ในโลก
   for(const p of M.parts)for(const [x,y] of p.pts)assert(Math.abs(x)+p.r<=1990&&Math.abs(y)+p.r<=1990,tag+' in world '+x+','+y+','+p.r);
@@ -16,7 +16,7 @@ for(const st of [0,1,2,3,4,5,6,7,8,9])for(const mir of [false,true])for(const al
   // ทางของช่วงหลังไม่ทะลุห้องที่ไม่ได้ต่อกัน
   M.links.forEach((L,k)=>M.rooms.forEach((r,j)=>{ if(j===k||j===k+1)return; assert(gap(L.pts,r.pts)>r.r+M.hw+20,tag+' link '+k+' clear of room '+j); }));
   // ช่วง k: เดินถึงห้อง k และห้องถัดไปยังปิด
-  const N=M.rooms.length; assert.equal(N,st<5?6:7,'one room per wave + boss');
+  const N=M.rooms.length; assert.equal(N,st<5?6:st<10?7:8,'one room per wave + boss');
   for(let k=0;k<N;k++){ const S=A.smapShape(M,k); assert(S.L.D.flat().every(Number.isFinite),tag+' connected '+k); assert(!A.dreamNear(S,M.rooms[k].x,M.rooms[k].y,60)); if(k<N-1)assert(A.dreamNear(S,M.rooms[k+1].x,M.rooms[k+1].y),tag+' next room closed');
     // เดินตามลูกศรจากห้องแรกถึงห้อง k ได้จริง
     if(mir&&alt.length)continue; // กระจกซ้าย–ขวา = ทางเดินเดียวกัน เดินเต็มแค่ชุดเดียว

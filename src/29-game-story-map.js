@@ -10,7 +10,12 @@ const SMAP_LOOK={
   c22:{bg:'#081a18',edge:['#0e2a24','#1a443b','#2c6153'],rim:'#a9d6b4',face:['#5f8a7c','#426a5f','#294a42'],lift:46,door:[0x0c201d,0x8f7fc4,0xd6c8ff]},
   c23:{bg:'#241404',edge:['#3a2208','#5d3a0e','#8a5a17'],rim:'#ffd064',face:['#d19433','#a56d20','#744912'],lift:46,door:[0x3a2208,0xe8a93c,0xffdc86]},
   c24:{bg:'#101c26',edge:['#1c2c3a','#2f4757','#4c6b7a'],rim:'#e6f3f2',face:['#a9c4c4','#7d9c9c','#54716f'],lift:46,door:[0x1c2c3a,0xcfe4ee,0x7fa86a]},
-  c25:{bg:'#12071a',edge:['#1d0f26','#331a42','#4c2a5e'],rim:'#c08ae0',face:['#6d4a7a','#4d325a','#321f3d'],lift:46,door:[0x160a1c,0x5e4150,0xb074dc]}
+  c25:{bg:'#12071a',edge:['#1d0f26','#331a42','#4c2a5e'],rim:'#c08ae0',face:['#6d4a7a','#4d325a','#321f3d'],lift:46,door:[0x160a1c,0x5e4150,0xb074dc]},
+  c31:{bg:'#120d0b',edge:['#1c1614','#33241d','#54362a'],rim:'#d9824a',face:['#6d5347','#4d3a32','#322520'],lift:46,door:[0x140d0a,0x5a4032,0xe07a3a]},
+  c32:{bg:'#170d08',edge:['#24160f','#3b2417','#5c3a22'],rim:'#c98a55',face:['#8a6240','#64452c','#41301f'],lift:46,door:[0x1a0f08,0x7d5636,0xc94f48]},
+  c33:{bg:'#0a1a22',edge:['#0f2630','#1c404c','#33626c'],rim:'#c4fbf5',face:['#86bdbd','#5a8c90','#365c62'],lift:46,door:[0x12303a,0x9fe8e4,0x6f7f5a]},
+  c34:{bg:'#101211',edge:['#1a1c1a','#2d302b','#4a4a3a'],rim:'#e5bd55',face:['#7d7a68','#5a584b','#3b3a33'],lift:46,door:[0x141614,0x565a52,0xe5bd55]},
+  c35:{bg:'#10091a',edge:['#1a0f28','#2f1d46','#4c3366'],rim:'#f0c860',face:['#7a6192','#56426c','#392b4a'],lift:46,door:[0x1c1024,0xb98a34,0xffe08a]}
 };
 /* ของแต่งห้อง [key, ห้อง, มุม (องศา), ระยะจากขอบ, ขนาด] · ไม่มีการชน */
 const SMAP_PROPS={
@@ -23,10 +28,15 @@ const SMAP_PROPS={
   6:smapDress('dec_c22_',['reed','mushroom_cluster','bone_twig','reed'],['mushroom_cluster','reed','mycel_web','mushroom_cluster']),
   7:smapDress('dec_c23_',['comb_chunk','flower_bud','honey_drip','jelly_blob'],['comb_chunk','honey_drip','flower_bud','comb_chunk']),
   8:smapDress('dec_c24_',['lamp','broken_pot','vine','glass_shard'],['lamp','vine','broken_pot','lamp']),
-  9:smapDress('dec_c25_',['purple_crystal','root_knot','rune_stone','skull_nut'],['rune_stone','purple_crystal','crown_thorn','rune_stone'])
+  9:smapDress('dec_c25_',['purple_crystal','root_knot','rune_stone','skull_nut'],['rune_stone','purple_crystal','crown_thorn','rune_stone']),
+  10:smapDress('dec_c31_',['burnt_stalk','stone','ember_seed','burnt_stalk'],['stone','burnt_stalk','ember_seed','stone'],8),
+  11:smapDress('dec_c32_',['basket','dead_branch','twig_bundle','core_seed'],['dead_branch','basket','twig_bundle','dead_branch'],8),
+  12:smapDress('dec_c33_',['frame_piece','gear','glass_shard','pipe'],['frame_piece','glass_shard','gear','frame_piece'],8),
+  13:smapDress('dec_c34_',['pillar_stub','gold_rune','seed_pod','chain'],['pillar_stub','gold_rune','gold_rune','pillar_stub'],8),
+  14:smapDress('dec_c35_',['violet_crystal','candle','gold_root','crown_shard'],['gold_root','violet_crystal','crown_shard','gold_root'],8)
 };
 /* บท 2: ของแต่งริมห้อง 4 มุมต่อห้อง (สลับลำดับทุกห้อง) · ห้องบอส 4 ชิ้นใหญ่ */
-function smapDress(pre,L,B){ const out=[]; for(let r=0;r<7;r++)[222,318,196,344].forEach((d,i)=>out.push([pre+(r===6?B[i]:L[(i+r)%4]),r,d,r===6?95:84,r===6?1:.76])); return out; }
+function smapDress(pre,L,B,n=7){ const out=[]; for(let r=0;r<n;r++)[222,318,196,344].forEach((d,i)=>out.push([pre+(r===n-1?B[i]:L[(i+r)%4]),r,d,r===n-1?95:84,r===n-1?1:.76])); return out; }
 function smapStroke(c,parts,bumps,grow,dy){ for(const p of parts){ c.lineWidth=2*(p.r+grow); c.beginPath(); c.moveTo(p.pts[0][0],p.pts[0][1]+dy); for(const q of p.pts.length>1?p.pts.slice(1):[[p.pts[0][0]+.01,p.pts[0][1]]])c.lineTo(q[0],q[1]+dy); c.stroke(); } if(bumps.length){ c.beginPath(); for(const [x,y,r] of bumps){ c.moveTo(x+r+grow,y+dy); c.arc(x,y+dy,r+grow,0,7); } c.fill(); } }
 Object.assign(Game.prototype,{
   smapStart(i){ this.smapEnd(); const D=STORY_MAPS[i]; if(!STORY_MAP_ON||!D||this._inTutorial||this.recipeMode||this.riftMode||this.bossRush||this._gateRun||this.usesReplaySurvival()||(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('combat83')==='0'))return false;

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **28 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.261** · `game.js` ~34.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 28 ไฟล์)
+ฐานโค้ด: **v8.3.262** · `game.js` ~34.2k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 28 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -164,6 +164,7 @@
 | การ์ดโลภ 🍯 (v8.3.161) | `greedSlot` ใน `openLevelUp` แทนช่องสุดท้าย (ไม่แตะการ์ดพิเศษ) โอกาส `GREED_P`=25% ตั้งแต่ `GREED_FROM`=C1-3 · Story เท่านั้น · ≤ `GREED_MAX`=3/ด่าน · Juicy Foes มอน HP+15% → Sugar ด่าน +25% ตอนฆ่าบอส · Hungry Boss HP+25% dmg+10% → กล่อง Gear +1 · Elite Feast Elite ถี่ +30% (`rpMul('eliteRate')`) → ดรอปกล่อง ×2 (`eliteDrop`) · ป้าย `greedHud` |
 | สัญญาต้องสาป ☠️ (v8.3.161) | `oathOk` หลังผ่าน Ch2 (`unlockedStage`≥10) · `oathCheck` เปิดครั้งเดียวต่อด่านที่เลเวล `OATH_LV`=15 (หลังปิดการ์ด) หรือ 1.4 วิหลังฆ่ามินิบอส · 2 สัญญาสุ่ม + Refuse · Glass ดาเมจ +40% HP สูงสุด −25% · Restless คูลดาวน์ −25% ฟื้นไม่ได้ (`pactHealMul`=0) · Greedy เก็บของไกล ×2 Sugar ด่าน +30% มอนเร็ว +15% |
 | ความสะใจ (v8.3.257) | `src/29-game-feel.js` ค่าทั้งหมดใน `FEEL` · `koFly/koTick` มอนปลิว · `boomFeel` ระเบิด · `killShow` ฉากสั้นบอส · `supportDrop` คู่หูทิ้งตัวจากฟ้า (v8.3.260 · ค่าใน `FEEL.drop`) + `supportCutin` แถบเฉียงทุกครั้งที่เรียก (ฉากเต็มจอ Unique เอาออก) · `wavePop/doorBurst` จบเวฟ · `buzz` สั่น (ต้องมีสิทธิ์ VIBRATE ในแอป) · ภาพและเสียงล้วน ลดเองเมื่อเครื่องช้า ปิดเมื่อ VFX Low |
+| ผังด่านบท 3 + ลูกเล่น (v8.3.262) | `STORY_MAPS[10–14]`, `SMAP_TRICK.scare/hole/glass/key/safe/seed` + `smapLureTick`, `smapHole`, `smapSeedTick` ใน `src/29-game-story-tricks.js` · ครบ 15 ด่าน |
 | ผังด่านบท 2 + ลูกเล่น (v8.3.261) | `STORY_MAPS[5–9]`, `SMAP_TRICK`, `SMAP_AMBUSH` ใน `src/13-story-map.js` + `src/29-game-story-tricks.js` (`smapTrickStart/Tick/End`, `smapJump`, `smapWet`, `smapBees`, `smapHouse`, `smapTorchBoss`, `smapAmbushTick`) · ประตู/กำแพงวาดด้วยโค้ดจนกว่าใบ 133 มา |
 | ผังด่านตามธีม (v8.3.255–256) | `src/13-story-map.js` (`STORY_MAPS`, `smapBuild`, `smapShape`) + `src/29-game-story-map.js` (`smapStart/Open/Wait/Seal/Tick/Chunk`) · C1-1 ถึง C1-5 · 1 เวฟต่อ 1 ห้อง (6 ห้อง · `smapOpen(w)`) · `SMAP` = พื้นที่เปิดอยู่ ใช้ผ่าน `inMapPt` · บอสรอในห้อง (ครบ 40 วิออกมาหาเอง) · กำแพงวาดเป็นแผ่น 800 หน่วยรอบกล้อง |
 | ภาพผังด่าน + เสียงกล่อง/ประตู (v8.3.258) | `smapArt(p,kind)` หา `sm_<kind>_{wall,edge,gate,set}` (โหลดเฉพาะด่านนั้นใน `stageRequiredKeys`) · ไม่มีภาพ = วาดด้วยโค้ดเดิม (ตอนนี้มีแค่ dirt) · `smapEdgeArt` แปะหน้าผาตามขอบบนของห้อง · ชุดใหม่แค่ลงทะเบียนคีย์และแก้ `SMAP_PROPS` · เสียง `Sfx.a46` |

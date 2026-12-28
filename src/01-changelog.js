@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.262',date:'2026-12-28',title:'The First Seedfields',items:['All five Chapter 3 stages now have their own map — every story stage has one','New Chapter 3 tricks: scarecrows, linked holes, glass shields, golden keys and seeds of light']},
   {v:'8.3.261',date:'2026-12-28',title:'Into the Garden',items:['All five Chapter 2 stages now have their own map: one room per wave, then the boss','Every Chapter 2 stage has a new trick: bounce caps, glow caps, friendly bees, season houses and memory torches','Watch your step — some scenery hides foes']},
   {v:'8.3.260',date:'2026-12-28',title:'Partners Drop In',items:['Your partner now drops from the sky and cracks the ground on landing.','Calling a partner shows their art on a slanted strip.','The full-screen scene on Unique skills is gone.']},
   {v:'8.3.259',date:'2026-12-28',title:'Cursed Mods and One Upgrade Page',items:['Some dropped Equipment now carries a cursed mod. Reroll it into a good one.','Gumdrops, Enchant and Heart Seed are now tabs on the Upgrade page.','Stage barriers now close the whole path.']},

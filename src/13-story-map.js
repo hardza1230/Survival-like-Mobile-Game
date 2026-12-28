@@ -1,4 +1,4 @@
-/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ · C1-3 โรงงาน · C1-4 คุกน้ำแข็ง · C1-5 เตามงกุฎ (v8.3.256) · C2-1 ถึง C2-5 (v8.3.261) ----------
+/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ · C1-3 โรงงาน · C1-4 คุกน้ำแข็ง · C1-5 เตามงกุฎ (v8.3.256) · C2-1 ถึง C2-5 (v8.3.261) · C3-1 ถึง C3-5 (v8.3.262) ----------
    v8.3.256 เจ้าของ: 1 เวฟต่อ 1 ห้อง · ห้อง k = เวฟ k+1 (ห้อง 2 = มินิบอส) · ห้องสุดท้าย = บอส · จบช่วง = ทางถัดไปเปิด (ที่ผ่านมาแล้วเดินกลับได้ จนกว่าบอสจะมา)
    ห้อง = เส้นแกน pts + รัศมี r · links[k] = ทางจากห้อง k ไป k+1 (จุดหักเลี้ยวระหว่างทาง) · sides = ห้องแยกสั้น slots[0] = ที่ปกติ [1] = ที่สลับตอนเล่นซ้ำ
    ขนาดห้อง/ทาง ความเร็วในร่องน้ำ ของในห้องแยก = ค่าที่ AI เลือกเอง */
@@ -44,15 +44,38 @@ const STORY_MAPS={
   9:{kind:'c25',hw:200,organic:true,trick:'torch',rooms:[{pts:[[1500,-1220]],r:420},{pts:[[1500,20]],r:410},{pts:[[1440,1430]],r:470},{pts:[[-60,1540],[60,1540]],r:400},smapRows(0,610,170,[170,170,170]),smapRows(0,-290,150,[170,170,170]),{pts:[[-60,-1360],[60,-1360]],r:600}],
     links:[[],[],[],[],[],[]],
     sides:[{kind:'foes',swap:'chest',from:4,ph:4,slots:[[-960,610],[-960,610]]},{kind:'chest',swap:'foes',from:5,ph:5,slots:[[-960,-290],[-960,-290]]}],
-    names:['','The thorn walk','The knight’s post','The root gate','The lower steps','The upper steps','The living throne']}
+    names:['','The thorn walk','The knight’s post','The root gate','The lower steps','The upper steps','The living throne']},
+  /* บท 3 = 7 เวฟ → 8 ห้อง (มินิบอส = ห้อง 4 · ห้อง 8 = บอส) */
+  10:{kind:'c31',trick:'scare',hw:180,organic:true,rooms:[{pts:[[-1400,1660],[-700,1660]],r:250},{pts:[[700,1660],[1400,1660]],r:250},{pts:[[700,950],[1400,950]],r:250},{pts:[[-1400,930],[-650,930]],r:270},{pts:[[-1400,200],[-700,200]],r:250},{pts:[[700,200],[1400,200]],r:250},{pts:[[700,-520],[1400,-520]],r:250},{pts:[[-60,-1370],[60,-1370]],r:570}],
+    links:[[],[],[],[],[],[],[[1330,-1080]]],
+    sides:[{kind:'chest',from:4,ph:4,slots:[[-1050,-520],[-1050,-520]]}],
+    names:['','The second furrow','The burnt barn','The scarecrow row','The seed rows','The dry well','The last furrow','The harvest ground']},
+  11:{kind:'c32',trick:'hole',hw:180,organic:true,rooms:[{pts:[[-1450,1520]],r:400},{pts:[[0,1540]],r:390},{pts:[[1450,1500]],r:410},{pts:[[820,430]],r:450},{pts:[[-560,460]],r:400},{pts:[[-1500,-340]],r:390},{pts:[[-1330,-1520]],r:400},{pts:[[640,-1160]],r:680}],
+    links:[[[-720,1660]],[[720,1420]],[[1500,820]],[[150,560]],[[-1130,220]],[[-1600,-920]],[[-600,-1640]]],
+    sides:[{kind:'jars',swap:'foes',from:3,ph:3,slots:[[1700,-120],[1700,-120]]},{kind:'chest',swap:'foes',from:4,ph:4,slots:[[-560,-420],[-560,-420]]}],
+    names:['','The picking path','The windfall yard','The old stump','The basket row','The worm hollow','The high branch','The hollow heart']},
+  12:{kind:'c33',trick:'glass',hw:180,rooms:[smapRows(-1400,1520,170,[200,200,200]),smapRows(0,1520,170,[200,200,200]),smapRows(1400,1520,170,[200,200,200]),smapRows(1400,400,190,[230,230,230,230]),smapRows(0,400,170,[200,200,200]),smapRows(-1400,400,190,[230,230,230,230]),smapRows(-1400,-740,170,[200,200,200]),smapRows(0,-1230,420,[240,420,500,500,420,240])],
+    links:[[],[],[],[],[],[],[[-1180,-1230]]],
+    sides:[{kind:'chest',swap:'foes',from:3,ph:3,slots:[[1400,-740],[1400,-740]]}],
+    names:['','The potting hall','The east wing','The sentinel dome','The fountain court','The west wing','The mirror hall','The shattered dome']},
+  13:{kind:'c34',trick:'key',hw:170,rooms:[{pts:[[-1500,1740],[-620,1740]],r:235},{pts:[[420,1740],[1260,1740]],r:235},{pts:[[1740,1130],[1740,300]],r:235},{pts:[[1690,-640],[1690,-1560]],r:290},{pts:[[820,-1740],[-820,-1740]],r:235},{pts:[[-1740,-1540],[-1740,-560]],r:235},{pts:[[-1740,280],[-1740,1130]],r:235},smapRows(0,0,400,[560,560,560,560,560,560])],
+    links:[[],[[1740,1740]],[],[[1690,-1740]],[[-1740,-1740]],[],[]],
+    sides:[{kind:'chest',swap:'foes',from:1,ph:1,slots:[[620,1050],[620,1050]]},{kind:'foes',swap:'chest',from:4,ph:4,slots:[[0,-1060],[0,-1060]]}],
+    names:['','The second lock','The east archive','The keeper’s post','The rune gallery','The west archive','The last lock','The seed vault']},
+  14:{kind:'c35',trick:'seed',hw:190,organic:true,rooms:[{pts:[[-1500,1640],[-1300,1640]],r:320},{pts:[[-90,1640],[90,1640]],r:320},{pts:[[1300,1640],[1500,1640]],r:320},{pts:[[720,740],[880,740]],r:380},{pts:[[-880,740],[-720,740]],r:360},{pts:[[-640,-170]],r:360},{pts:[[640,-170]],r:360},{pts:[[-70,-1270],[70,-1270]],r:640}],
+    links:[[],[],[[1500,1060]],[],[],[],[[1180,-760]]],
+    sides:[{kind:'chest',swap:'foes',from:3,ph:3,slots:[[1700,300],[1700,300]]},{kind:'foes',swap:'chest',from:4,ph:4,slots:[[-1700,300],[-1700,300]]}],
+    names:['','The fallen banners','The candle steps','The crown guard','The golden roots','The west terrace','The east terrace','The First Tree']}
 };
 const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,gateMs:480,texK:.75,margin:26};
 /* v8.3.261 ลูกเล่นประจำด่านบท 2 (เจ้าของอนุมัติ 28 ธ.ค.) · ช่วยผู้เล่นอย่างเดียว ไม่มีอันไหนทำร้ายเรา
    cap เห็ดเด้ง 260 หน่วย ไม่โดนดาเมจตอนลอย พักจุดละ 3 วิ · lamp แตะแล้วน้ำแห้ง 10 วิ · hive ผึ้ง 3 ตัว 8 วิ ผลัดกันต่อยวินาทีละครั้ง ครั้งละ 30% ของดาเมจต่อวินาทีของฮีโร่
    season ใบไม้ผลิฟื้น 3% ต่อดอก / ร้อนดาเมจ +15% / ใบไม้ร่วงวิ่ง +15% / หนาวมอนช้า 15% · torch จุดได้อันละ -5% เลือดบอส */
 /* v8.3.261 เจ้าของ: เดินผ่านของในฉากแล้วมีมอนโผล่ · 3 ตัวเท่ามอนเฝ้าห้องแยก (SMAP_CFG.foes) · สั่นเตือน .6 วิ · จุดละครั้ง ห้องละ 1 ยกเว้นห้องแรกกับห้องบอส */
-const SMAP_AMBUSH={5:'dec_c21_root',6:'dec_c22_bone_twig',7:'dec_c23_dead_bee_shell',8:'dec_c24_broken_pot',9:'dec_c25_skull_nut',r:125,warn:.6,w:112};
-const SMAP_TRICK={cap:{n:2,r:54,jump:260,air:.55,cd:3,hit:140,push:150},lamp:{r:62,sec:10},hive:{r:64,bees:3,sec:8,every:1,pow:.3,reach:420},season:{heal:.03,flowers:3,pow:1.15,spd:1.15,foe:.85},torch:{rooms:[3,4,5],r:82,sec:1.5,cut:.05}};
+const SMAP_AMBUSH={5:'dec_c21_root',6:'dec_c22_bone_twig',7:'dec_c23_dead_bee_shell',8:'dec_c24_broken_pot',9:'dec_c25_skull_nut',10:'dec_c31_ash_pile',11:'dec_c32_hollow_apple',12:'dec_c33_pot_shard',13:'dec_c34_sealed_jar',14:'dec_c35_banner_scrap',r:125,warn:.6,w:112};
+const SMAP_TRICK={cap:{n:2,r:54,jump:260,air:.55,cd:3,hit:140,push:150},lamp:{r:62,sec:10},hive:{r:64,bees:3,sec:8,every:1,pow:.3,reach:420},season:{heal:.03,flowers:3,pow:1.15,spd:1.15,foe:.85},torch:{rooms:[3,4,5],r:82,sec:1.5,cut:.05},
+  /* v8.3.262 บท 3 (เจ้าของอนุมัติ 28 ธ.ค.): scare หุ่นไล่กาล่อมอนรอบ 400 นาน 5 วิ · hole โพรงคู่ พัก 4 วิ · glass โล่กัน 1 ครั้ง มีได้ไม่เกิน 1 · key กุญแจ 3 ดอก (ห้อง 2 5 6) เปิดกล่องในห้อง 7 · seed เมล็ดแสง 3 เม็ด (ห้อง 5–7) ฟื้น 10% ตอนเลือดต่ำกว่า 30% ในห้องบอส เว้นเม็ดละ 2 วิ */
+  scare:{r:66,sec:5,reach:400},hole:{r:44,cd:4},glass:{r:62},key:{rooms:[1,4,5],box:6,r:62},safe:{r:78},seed:{rooms:[4,5,6],r:62,heal:.1,low:.3,gap:2}};
 function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
 /* v8.3.259 เจ้าของ: สิ่งกีดขวางปิดไม่เต็มช่อง → วัดพื้นจริงสองข้างประตู ถ้ากว้างกว่าอุโมงค์ (ทางโค้งตรงปากห้อง) ให้หามุม/จุดใกล้ปากทางที่แคบสุด แล้ววางกลางช่อง hw = ครึ่งความกว้างจริง */
 function smapGate(M,pts,m,hw){ const S={parts:M.parts},side=(x,y,a,s)=>{ let d=0; while(d<900&&!dreamNear(S,x-Math.sin(a)*s*d,y+Math.cos(a)*s*d))d+=8; return d; },fit=(x,y,a)=>{ const l=side(x,y,a,-1),r=side(x,y,a,1),o=(r-l)/2; return {x:x-Math.sin(a)*o,y:y+Math.cos(a)*o,a,hw:(l+r)/2}; };
