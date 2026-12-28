@@ -85,7 +85,7 @@
 | 131 | `131_DREAM_GATE_NEW_DREAMS.md` | ฝันใหม่ 3 แห่งของ Dream Gate: The Endless Banquet / The Lullaby Garden / The Hollow Crown (พื้น ของตกแต่ง บอส 18 เฟรม ท่าโจมตี) + กรอบประตู | 21 | สูง | 🟡 รออาร์ต (หน้าเปิดฝันมีแล้ว v8.3.246) |
 | 130 | `130_PLAYSTYLE_ICONS_2.md` | ไอคอนการ์ด Playstyle ชุด 2 (18) + ของในสนาม (6) · ภาพนิ่ง | 24 | กลาง | 🟡 รออาร์ต (ใช้อีโมจิชั่วคราว v8.3.244) |
 | 128 | `128_OUTFIT_STANDING.md` | ภาพยืนของ Outfit 12 ชุด (Battle 6 + ชุดพิเศษ 6) ท่าเดียวกับ Everyday สำหรับ Lobby/Wardrobe · prompt: `128_PROMPT.txt` | 12 | สูง | ✅ ผูกแล้ว v8.3.245 (12/12) · รอ QA มือถือ |
-| 129 | `129_LATE_STAGE_MONSTERS.md` | มอนด่านหลังแบบเท่/น่ากลัว: Chapter 3 แยกชุดทุกด่าน 30 + แทนตัวน่ารักใน C2-3/C2-4 11 · prompt: `129_PROMPT.txt` | 41 | สูง | 🟠 ได้ 26/41 · ผูก C3-1–C3-4 (24) v8.3.245 · ขาด C3-5 อีก 4 (fast, shooter, bomber, tank) + กลุ่ม B 11 |
+| 129 | `129_LATE_STAGE_MONSTERS.md` | มอนด่านหลังแบบเท่/น่ากลัว: Chapter 3 แยกชุดทุกด่าน 30 + แทนตัวน่ารักใน C2-3/C2-4 11 · prompt: `129_PROMPT.txt` | 41 | สูง | ✅ ครบ 41/41 · ผูกแล้ว v8.3.245 + v8.3.256 · รอ QA มือถือ |
 | 127 | `127_WARDROBE_ACCESSORIES.md` | ของแต่งตัวชุด Everyday ใช้ได้ 6 ฮีโร่: หมวก 9 · แว่น 7 · แก้ม 6 · คอ 6 (ภาพนิ่ง) · prompt: `127_PROMPT.txt` | 28 | กลาง | 🟢 ผูกแล้ว v8.3.226 · รอ QA มือถือ |
 | 126 | `126_MISSION_POPUPS.md` | หน้าต่าง popup ภารกิจ: กรอบ 2 · ภาพหัว 17 (12 ภารกิจรอง + Pot/Golem/ฤดู/Trial) · ไอคอนจานและปุ่ม 12 · prompt: `126_PROMPT.txt` | 31 | กลาง | 🟢 ผูกแล้ว v8.3.220 · รอ QA มือถือ |
 | 125 | `125_UPGRADE_FORGE.md` | หน้าตีบวก: ค้อนขนม ทั่ง ฉากหลัง + VFX 4 · prompt: `125_PROMPT.txt` | 7 | กลาง | 🟢 ผูกแล้ว v8.3.220 · รอ QA มือถือ |

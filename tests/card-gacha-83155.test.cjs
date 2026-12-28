@@ -6,10 +6,10 @@ const src=fs.readFileSync(require('path').join(__dirname,'..','game.js'),'utf8')
 function method(n){const at=src.indexOf('  '+n+'('),tail=src.slice(at+1),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,n);return src.slice(at,at+1+next.index);}
 function fn(n){const at=src.indexOf('function '+n+'(');assert(at>=0,n);let end=src.indexOf('\nfunction ',at+1);const e2=src.indexOf('\nconst ',at+1);if(e2>0&&e2<end)end=e2;return src.slice(at,end);}
 function cst(name){const at=src.indexOf('const '+name+'=');assert(at>=0,name);let i=src.indexOf('=',at)+1,dep=0;for(;i<src.length;i++){const c=src[i];if('[{('.includes(c))dep++;else if(']})'.includes(c))dep--;else if((c===';'||c==='\n')&&dep===0)break;}return 'var '+src.slice(at+6,i)+';';}
-assert(src.includes('const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3];'));
+assert(src.includes('const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,CARD_RANK_MUL=[1,1.5,2,3];'));
 const ctx={Math,Save:{data:{matlas:{pts:10,nodes:{},focus:[],situ:{horde:1}}}},storyCleared:()=>10,MISSION_CUT:[],WAVE_OBJECTIVES:{}};
 vm.createContext(ctx);
-vm.runInContext(['CARD_RATE','SITU_SPECIAL','SIT_POOL','SIT_STAGE_THEME','SIT_RARITY_META','C1_SIT_EMOJI','C1_SIDE_EVENTS','C2_SIDE_MISSIONS'].map(cst).join('\n')+'\nvar SIDE_DEAL_N=3,SIT_STORY_REPEAT=true,sideDealN=i=>(i|0)===0?2:3,MA_COST=[1,2,3],SITU_RANK_COST=[1,2,3],SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID="ambush",HORDE_FROM=2;\n'+
+vm.runInContext(['CARD_RATE','SITU_SPECIAL','SIT_POOL','SIT_STAGE_THEME','SIT_RARITY_META','C1_SIT_EMOJI','C1_SIDE_EVENTS','C2_SIDE_MISSIONS'].map(cst).join('\n')+'\nvar SIDE_DEAL_N=3,SIT_STORY_REPEAT=true,sideDealN=i=>(i|0)===0?2:3,MA_COST=[1,2,3],SITU_RANK_COST=[1,2,3],SITU_SPECIAL_RATE=10,SIDE_RATE=1,CARD_RANK_MUL=[1,1.5,2,3],MA_CAP0=15,MA_CAP_CH3=15,MA_CAP_DELVE=2,MA_CAP_MAX=90,SIT_STAGE_THEME_MUL=2,SIT_C1_HIGH_MUL=.5,SIT_FIRST_ID="ambush",HORDE_FROM=2;\n'+
   ['maData','maUnlocked','maCap','maSpent','maFree','maReset','maCardRank','maCardCost','maCardSet','cardRankMul','situRate','sideKey','cardPct','maCardKeys','maCardInfo'].map(fn).join('\n'),ctx);
 // base pile 58.75 + 4 specials x 10
 const base=ctx.SIT_POOL.reduce((a,s)=>a+ctx.CARD_RATE[s.rarity||'common'],0);
@@ -38,8 +38,8 @@ assert.equal(g.rollCombatSituation({},2,true),null,'no card on mini wave');
 assert(method('c1PreviewDeal').includes('this.rollCombatSituation(d,w,true):null,sp=got?.special;'));
 assert(!src.includes('situSpecialRoll('),'old separate special roll removed');
 // side events: rank multiplies draw weight
-const S=vm.runInContext('(class{'+['c1SideDeck','c1SideDeckC1','sideRollDeck'].map(method).join('\n')+'})',ctx);const s=new S();
-{ctx.Save.data.matlas.card={'side:hungerHerald':3};let hh=0;const N=30000;for(let i=0;i<N;i++)hh+=s.c1SideDeck(3).filter(e=>e.mission==='hungerHerald').length;
-  // with repeats: per slot weight herald 3 / (home 2 + herald 3 + 1 + 1) = 3/7
-  assert(Math.abs(hh/N/3-3/7)<.02,hh/N/3+' vs '+3/7);ctx.Save.data.matlas.card={};}
+const S=vm.runInContext('(class{'+['c1SideDeck','sideRollDeck'].map(method).join('\n')+'})',ctx);const s=new S();
+{ctx.Save.data.stageMastery={3:1};ctx.Save.data.matlas.card={'side:hungerHerald':3};let hh=0;const N=30000;for(let i=0;i<N;i++)hh+=s.c1SideDeck(3).filter(e=>e.mission==='hungerHerald').length;
+  // with repeats: per slot weight herald 3 / (herald 3 + 1 + 1 + 1) = 1/2
+  assert(Math.abs(hh/N/3-.5)<.02,hh/N/3+' vs 0.5');ctx.Save.data.matlas.card={};}
 console.log('card-gacha-83155 ok');

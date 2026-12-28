@@ -5,6 +5,7 @@ const ctx={Save,Math,Object,Set,String,RegExp};vm.createContext(ctx);
 const a=src.indexOf('const BESTIARY_THRESHOLDS'),b=src.indexOf('\n/* ---- STAGES:');vm.runInContext(src.slice(a,b)+';this.X={BESTIARY,bestiaryTiers,bestiaryLv,BESTIARY_IDS,BEST_TIER_SUGAR,BEST_WEAK_MUL};',ctx);
 const X=ctx.X;assert.equal(X.bestiaryTiers('basic').join(),'1,100,1000');assert.equal(X.bestiaryTiers('boss3').join(),'1,5,25');
 for(const id of ['f5_ferment_sprout','f6_sporeling','f7_choir_moth','f8_seasonal_wisp','f9_root_choir_leech','f1_rotten_foam_spawn','f4_crown_oven_guard'])assert(X.BESTIARY_IDS.has(id),'C1-2..C2-5 field monsters: '+id);
+for(const id of ['f7_nectar_drone','f7_dartwing','f7_pollen_sniper','f7_honey_bomb','f7_wax_shieldbearer','f7_tiny_grub','f8_spring_budling','f8_winter_frostbell','f8_stormcloud_fruit'])assert(X.BESTIARY_IDS.has(id),'v8.3.256 renamed monsters keep their saved kills: '+id);assert(X.BESTIARY.some(m=>m.id==='f7_choir_moth'&&m.name==='Dirge Moth'));
 assert(X.BESTIARY.every(m=>m.lore&&m.stage!=null),'every entry has a note and a stage');
 data.bestiary.basic=1000;assert.equal(X.bestiaryLv('basic'),3);data.bestiary.boss0=4;assert.equal(X.bestiaryLv('boss0'),1);
 // addKill pays per tier

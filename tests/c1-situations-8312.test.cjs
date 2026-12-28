@@ -5,9 +5,9 @@ const s=fs.readFileSync('game.js','utf8');
 function method(name){const at=s.indexOf('  '+name+'(');assert(at>=0,name);const tail=s.slice(at+1),next=/\n  (?:async )?[A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);return s.slice(at,at+1+next.index);}
 const consts=s.slice(s.indexOf('const C1_COMBAT_PATTERNS='),s.indexOf('// v7.9.50 Card types unlock'));
 const ctx={Math,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},STAGES:[{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2}],
-  Save:{power:()=>9999},stageRecommendedPower:()=>100,SIDE_RATE:1,SIDE_HOME_MUL:2,SIDE_DEAL_N:3,sideDealN:i=>(i|0)===0?2:3,sideKey:m=>(m&&(m.mission||m.key))||''};
+  Save:{power:()=>9999,data:{stageMastery:Object.fromEntries([...Array(15).keys()].map(i=>[i,1]))}},stageRecommendedPower:()=>100,WAVE_OBJECTIVES:{},SIDE_RATE:1,SIDE_DEAL_N:3,sideDealN:i=>(i|0)===0?2:3,sideKey:m=>(m&&(m.mission||m.key))||''};
 vm.createContext(ctx);
-vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','c1SideDeckC1','sideRollDeck','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
+vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','sideRollDeck','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
 const {SIT_POOL,SIT_STAGE_THEME,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
 // every C1 stage: 4 situations (waves 1,2,4,5), valid patterns + goals, readable hint
 const formation=method('chapterCombatFormation');
@@ -16,14 +16,17 @@ const old=SIT_POOL.filter(x=>SIT_STAGE_THEME.some(r=>r.includes(x.pattern)));ass
 for(const x of old){assert(['pack','leader','dodge','lure'].includes(x.goal),x.name);if(x.goal==='lure')continue;assert(x.hint.length>12&&!/[฀-๿]/.test(x.hint+x.name));
   assert(x.pattern==='Last Stand'||formation.includes("'"+x.pattern+"'"),x.pattern);if(x.goal==='leader')assert(['Commander','Shield Carrier'].includes(x.pattern),x.pattern);if(x.goal==='dodge')assert.equal(x.pattern,'Hazard Shift');}
 const g=new ctx.G();g.stageIndex=0;
-// v8.3.156 side events = gacha: 3 draws WITH repeats from unlocked events (home <= stage), home stage x2, Golem at most once · v8.3.157 C1-1 deals 2
+// v8.3.156 side events = gacha: 3 draws WITH repeats from unlocked events (home <= stage), v8.3.256 owner: equal weights, Golem at most once · v8.3.157 C1-1 deals 2
 let deck=g.c1SideDeck(0);assert.equal(JSON.stringify(deck.map(e=>e.name)),'["Hunger Herald","Hunger Herald"]');
 for(let i=0;i<5;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert.equal(dk.length,i?3:2);assert(dk.every(e=>e.home<=i),'only events met before');assert(dk.filter(e=>e.g2).length<=1,'golem once');}
-{let own=0;const N=30000;for(let n=0;n<N;n++)own+=g.c1SideDeck(3).filter(e=>e.home===3).length;assert(Math.abs(own/N/3-.4)<.02,'home x2 -> 2/5 per slot at C1-4: '+own/N/3);}
+{let own=0;const N=30000;for(let n=0;n<N;n++)own+=g.c1SideDeck(3).filter(e=>e.home===3).length;assert(Math.abs(own/N/3-.25)<.02,'one pile, equal odds: 1/4 per slot at C1-4: '+own/N/3);}
+// v8.3.256 owner: a stage not cleared yet always deals its own new missions, then they join the shared pile
+{const keep=ctx.Save.data.stageMastery;ctx.Save.data.stageMastery={};const own=i=>{for(let n=0;n<60;n++){const d=g.c1SideDeck(i);assert.equal(d.length,i?3:2);const L=d.filter(e=>e.home===i&&!e.g2).map(e=>e.mission);if(i===5)assert.equal([...new Set(L)].sort().join(),'capture,hunt,purge');else if(i===4)assert.equal(d.filter(e=>e.g2).length,1);else if([0,1,2,3,6,11,12,13].includes(i))assert(L.length>=1,'first time at '+i);}};for(let i=0;i<15;i++)own(i);ctx.Save.data.stageMastery=keep;
+  const seen=new Set();for(let n=0;n<900;n++)for(const m of g.c1SideDeck(14))seen.add(m.mission||'golem');assert.equal(seen.size,12,'every mission is in the late pile: '+[...seen]);}
 if(typeof ctx.C2_SIDE_MISSIONS!=='undefined'||/C2_SIDE_MISSIONS/.test(consts)){ ctx.WAVE_OBJECTIVES=ctx.WAVE_OBJECTIVES||{};
   for(let n=0;n<200;n++){const d5=g.c1SideDeck(5);assert.equal(d5.length,3);assert(d5.every(m=>m.home===5||(m.home<5&&m.mission&&m.half===false&&!m.g2)),'v8.3.164 C2: own missions + full C1 side missions');assert(d5.filter(m=>m.g2).length<=1);}
   { const c1m=new Set(); for(let n=0;n<600;n++)for(const m of g.c1SideDeck(8))if(m.home<5)c1m.add(m.mission); assert.deepEqual([...c1m].sort(),['frozenPantry','grandmasPot','hungerHerald','hungersMouth'],'v8.3.164 owner: C1 side missions appear in C2-C3'); }
-  for(let i=6;i<15;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert(dk.every(m=>(m.mission||m.g2)&&m.mission!=='purge'&&(!m.only||m.home===i)),'Escort only in C2-1');}
+  for(let i=6;i<15;i++)for(let n=0;n<50;n++){const dk=g.c1SideDeck(i);assert(dk.every(m=>(m.mission||m.g2)&&m.home<=i),'only unlocked missions');}
   let seen=new Set();for(let n=0;n<500;n++)for(const m of g.c1SideDeck(6))seen.add(m.mission||'golem');assert(seen.has('cleanAir')&&seen.has('hunt')&&seen.has('golem'),[...seen].join()); }
 // Director: identity weight wins on an even field; full field avoids heavy patterns; last 2 never repeat
 Object.assign(g,{maxLive:40,storyLiveCap:()=>40,waveDur:35,waveTimer:30});
@@ -47,7 +50,7 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
 { const src=require('fs').readFileSync('game.js','utf8');
   require('assert').ok(src.includes("if(o.type==='vaultAltar'||(o.type==='ultimatum'&&typeof ULT_POPUP!=='undefined'&&ULT_POPUP)){ S.offer=pick;")&&src.includes('  ultCursePopup(o,S){')&&src.includes("this.physics?.pause?.(); this.state='cinematic';"),'Vault Altar curse popup freezes time');
   require('assert').ok(/const C1_POT_R=95;/.test(src)&&src.includes('<C1_POT_R)e.hold='),'Pot ring radius 95');
-  require('assert').ok(src.includes("{mission:'vaultAltar',home:13,only:true"),'Vault Altar is the C3-4 stage mission'); }
+  require('assert').ok(src.includes("{mission:'vaultAltar',home:13"),'Vault Altar is the C3-4 stage mission'); }
 // v8.3.26 Seasonal Harvest environment event
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/const SEASON_ENV_FROM=9,SEASON_ENV_CHANCE=1,SEASON_ENV_EVERY=10;/.test(src)&&src.includes('  seasonEnvPick(i){')&&src.includes('this.seasonEnvPick?.(i);'),'season environment picked per continuous stage');

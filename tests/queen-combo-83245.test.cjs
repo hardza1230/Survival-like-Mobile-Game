@@ -22,10 +22,10 @@ g.stageIndex=6;assert.equal(g.queenNext(b),null,'other bosses unchanged');assert
 assert(src.includes('if(e._tired&&e.isBoss&&!this._rawPctHit)amount*=QUEEN_TIRED_DMG;'));
 // art 128 / 129
 const H=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-for(const d of ['stand128','late_monsters129']){const m=JSON.parse(fs.readFileSync('assets/incoming/'+d+'/MANIFEST.json'));for(const r of (Array.isArray(m)?m:m.assets)){assert.equal(H('assets/incoming/'+d+'/'+r.file),r.sha256,r.key);if(r.key.startsWith('c35_'))continue;const f='assets/art/'+d+'/'+r.key+'.webp';assert.equal(fs.readFileSync(f).toString('ascii',0,4),'RIFF');assert(src.includes("'"+f+"'"),f);}}
+for(const d of ['stand128','late_monsters129']){const m=JSON.parse(fs.readFileSync('assets/incoming/'+d+'/MANIFEST.json'));for(const r of (Array.isArray(m)?m:m.assets)){assert.equal(H('assets/incoming/'+d+'/'+r.file),r.sha256,r.key);const f='assets/art/'+d+'/'+r.key+'.webp';assert.equal(fs.readFileSync(f).toString('ascii',0,4),'RIFF');assert(src.includes("'"+f+"'"),f);}}
 assert(/LAZY_MENU_ART_RE=.*stand128/.test(src));
 const mob=vm.runInNewContext(/const C3_MOB_ROLES=[^\n]+\n[^\n]+/.exec(src)[0]+'\n({C3_MOB,C3_MOB_NAMES})',{});
 const OLD={basic:26*.82,fast:22*.86,shooter:25*.82,bomber:27*.84,tank:38*.66,siege:38*.72};
 for(const r in OLD)assert(Math.abs(mob.C3_MOB[r][0]*mob.C3_MOB[r][1]-OLD[r])<.6,'hitbox unchanged: '+r);
-assert.equal(mob.C3_MOB_NAMES.length,4);for(const n of mob.C3_MOB_NAMES)assert.equal(n.length,6);
+assert.equal(mob.C3_MOB_NAMES.length,5);for(const n of mob.C3_MOB_NAMES)assert.equal(n.length,6);
 console.log('queen-combo-83245 PASS');

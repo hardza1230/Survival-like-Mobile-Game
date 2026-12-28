@@ -2173,17 +2173,17 @@
     return points;
   }
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
-  /* v8.3.155 เจ้าของ: ภารกิจรองแบบกาชา · สุ่ม 2 ช่องจากใบที่ปลดล็อกแล้ว (home ≤ ด่านนี้ · ใบ only = เฉพาะด่านของมัน) · น้ำหนัก SIDE_RATE × ใบประจำด่าน SIDE_HOME_MUL × อัป Atlas · ไม่ซ้ำในด่านเดียวกัน */
-  c1SideDeck(i){ if(i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'){ const mk=m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]}),
-      c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[],   /* v8.3.164 เจ้าของ: ภารกิจรอง C1 ออกใน C2–C3 ด้วย (ฉบับเต็ม · น้ำหนักปกติ) · Golem มีในกอง C2 อยู่แล้ว */
-      deck=this.sideRollDeck(C2_SIDE_MISSIONS.filter(m=>m.home<=i&&(!m.only||m.home===i)).map(mk).concat(c1),i,sideDealN(i));
-    const roam=[...new Set(deck.filter(m=>m.home<5&&m.mission).map(m=>m.mission))]; if(roam.length)try{ this.missionRoamArt?.(roam); }catch(e){}   /* โหลดอาร์ตภารกิจ C1 ที่จั่วได้ (stage-lazy) */
-    return deck; }   /* v8.3.24 C2–C3 */
-    return this.c1SideDeckC1(i); }
+  /* v8.3.256 เจ้าของ: ภารกิจรอง = กองกลางกองเดียว (ทุกใบที่ปลดแล้ว home ≤ ด่านนี้) น้ำหนักเท่ากัน × อัป Atlas · ด่านที่ยังไม่เคยผ่าน: ใบใหม่ของด่านนั้นออกแน่นอน ช่องที่เหลือสุ่มจากกอง */
+  c1SideDeck(i){ const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
+    if(!late)pool=C1_SIDE_EVENTS.filter(e=>e.home<=i);
+    else { const c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[];
+      pool=C2_SIDE_MISSIONS.filter(m=>m.home<=i).map(m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]})).concat(c1); }
+    const first=!((Save.data||{}).stageMastery||{})[i],sure=first?pool.filter(m=>m.home===i&&!(late&&m.g2)).slice(0,n):[],deck=sure.concat(this.sideRollDeck(sure.some(m=>m.g2)?pool.filter(m=>!m.g2):pool,n-sure.length));
+    if(late){ const roam=[...new Set(deck.filter(m=>m.home!==i&&m.mission).map(m=>m.mission))]; if(roam.length)try{ this.missionRoamArt?.(roam); }catch(e){} }   /* โหลดอาร์ตภารกิจของด่านอื่นที่จั่วได้ (stage-lazy) */
+    return deck; }
   /* v8.3.171 เจ้าของ 20 ธ.ค.: ภารกิจรองไม่กระจุกช่วงต้น · เกลี่ยเท่า ๆ กันบนเวฟต่อสู้ (ไม่ใช้เวฟแรก/มินิบอส) · คืนเวฟที่ภารกิจถัดไปเริ่มได้ (ถึงแล้วหรือเลยแล้ว) */
   sidePlanWave(d){ if(typeof SIDE_SPREAD==='undefined'||!SIDE_SPREAD||!d)return null; if(d._sidePlan===undefined)d._sidePlan=sideSpreadWaves(STAGES?.[this.stageIndex],(d.deck||[]).filter(m=>!m.g2).length); const P=d._sidePlan; return P?(P[d._autoN|0]??null):null; }
-  c1SideDeckC1(i){ return this.sideRollDeck(C1_SIDE_EVENTS.filter(e=>e.home<=i),i,sideDealN(i)); }
-  sideRollDeck(pool,i,n){ let items=pool.slice();const out=[]; while(out.length<n&&items.length){ const wt=items.map(m=>SIDE_RATE*(m.home===i&&!m.generic?SIDE_HOME_MUL:1)*(typeof cardRankMul==='function'?cardRankMul('side:'+sideKey(m)):1));
+  sideRollDeck(pool,n){ let items=pool.slice();const out=[]; while(out.length<n&&items.length){ const wt=items.map(m=>SIDE_RATE*(typeof cardRankMul==='function'?cardRankMul('side:'+sideKey(m)):1));
       let r=Math.random()*wt.reduce((x,y)=>x+y,0),k=0; for(;k<items.length-1;k++){ r-=wt[k]; if(r<=0)break; } const m=items[k]; out.push(m); if(m.g2)items=items.filter(q=>!q.g2); } return out; }   /* v8.3.156 เจ้าของ: ออกซ้ำได้ (สุ่มคืนกอง) · Golem (g2) ได้ครั้งเดียวต่อด่าน */
   /* v8.3.10 เจ้าของ: แจกไพ่ก่อนด่าน C1 แบบใหม่ = บอกเฉย ๆ ว่าแต่ละเวฟเจออะไร (ไม่มี Reroll) · ภารกิจแทรกโผล่ในเวฟ 2 และ 4 */
   /* v8.3.12 เจ้าของ: การ์ดก่อนด่าน = ชื่อสถานการณ์ของแต่ละเวฟ + ภารกิจรองที่มีในแมพ (ไม่มี Reroll) */
@@ -2987,7 +2987,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const st=STAGES[this.stageIndex];this.bossName.setText((b.isBoss?'👹 ':'💢 ')+(b.isBoss?(b.delveBoss?(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick'):b._gateBoss&&typeof hrDef==='function'?hrDef(b._gateBoss).boss:b._delveGuard?'Hollow Guardian':this._pinnacleRun?'The Hunger Beneath':st.boss):st.mini)+(BOSS_RAGE_ON?' · '+r.emoji+' '+r.name:'')).setColor('#'+r.color.toString(16).padStart(6,'0'));
     if(announce&&r.tier>old.tier){this.showBanner(r.emoji+' Boss '+r.name,'Minions killed '+r.kills+' · reward x'+r.reward.toFixed(2),1500);this.screenFlash(r.color,0.14,300);Sfx.bossWarn();}
   }
-  spawnMiniBoss(){ if(this.smapWait?.(1,()=>this.spawnMiniBoss()))return; if(!this.recipeMode&&!this.bossRush)this.rubyTip?.('mini',3200);
+  spawnMiniBoss(){ if(this.smapWait?.('mini',()=>this.spawnMiniBoss()))return; if(!this.recipeMode&&!this.bossRush)this.rubyTip?.('mini',3200);
     if(this.state==='levelup'){this._queuedBossIntro='mini';return;}
     if(this.state!=='play')return;
     this._miniFight={t0:this.elapsed||0,hits:0}; Sfx.ev?.('miniboss_arrival',.6,2);   // v5.13 วัดผลงานสู้มินิบอส → ระดับกล่อง
@@ -2997,7 +2997,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     for(let i=0;i<adds;i++) this.spawnEnemy(Math.random()<0.5?'fast':'basic');
     const ang=Math.random()*Math.PI*2, rad=Math.max(this.W,this.H)/this.viewZoom*0.55;
     const mkey=this.stageIndex>=10?'c3_mini'+(this.stageIndex-9):this.stageIndex===4?'mb5_banquet_executioner':this.stageIndex===5?'mb6_sporewarden':this.stageIndex===6?'mb7_fungal_juggernaut':this.stageIndex===7?'mb8_royal_stinger':this.stageIndex===8?'mb9_season_keeper':this.stageIndex===9?'mb10_ancient_root_knight':'mb'+(this.stageIndex+1), mArt=this.textures.exists(mkey);
-    const [mx0,my0]=this.smapBossAt?.(1)||(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*rad,this.player.y+Math.sin(ang)*rad),b=this.enemies.create(mx0,my0, mArt?mkey:'e_brute');
+    const [mx0,my0]=this.smapBossAt?.('mini')||(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*rad,this.player.y+Math.sin(ang)*rad),b=this.enemies.create(mx0,my0, mArt?mkey:'e_brute');
     this.tagTaroEnemy?.(b);
     let mScale=this.stageIndex===4?0.78:(this.stageIndex===5?0.72:(this.stageIndex===6?0.82:(this.stageIndex===7?0.78:(this.stageIndex===1?0.88:(mArt?1.15:1.7)))));if(this.stageIndex===8)mScale=.82;if(this.stageIndex===9)mScale=1.19; b.baseScale=mScale; b._sqX=1; b._sqY=1;
     let mRadius=this.stageIndex===4?57:(this.stageIndex===5?54:(this.stageIndex===6?58:(this.stageIndex===7?55:(this.stageIndex===1?48:(mArt?52:26))))),mOff=this.stageIndex===4?71:(this.stageIndex===5?74:(this.stageIndex===6?70:(this.stageIndex===7?73:(this.stageIndex===1?48:(mArt?18:5)))));
@@ -3049,7 +3049,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const z=this._shz,r=Math.max(360,950-(now-z.t0)*6.5); z.r=r; const g=this._shzG; g.clear(); g.lineStyle(6,0xff4d6d,0.75); g.strokeCircle(z.x,z.y,r); g.lineStyle(2,0xffffff,0.35); g.strokeCircle(z.x,z.y,r-8);
       if(this.dist(p.x,p.y,z.x,z.y)>r){ this._shAcc=(this._shAcc||0)+dt; if(this._shAcc>=0.25){ this._shAcc=0; if(!(p.iframe>0)){ p.hp=Math.max(1,p.hp-p.maxhp*0.015); this.drawBars&&this.drawBars(); } if(now-(this._shMsgAt||0)>3){ this._shMsgAt=now; this.floatText?.(p.x,p.y-60,'⭕ Back inside!',0xff4d6d); } } } } }
   clearDelveMods(){ if(this._shzG){ this._shzG.destroy(); this._shzG=null; } this._shz=null; this._stillT=0; }
-  spawnFinalBoss(){ if(this.texBossGate?.(()=>this.spawnFinalBoss()))return; if(this.smapWait?.(3,()=>this.spawnFinalBoss()))return; if(this._dream&&(this.boss||this._dream.boss||this._dream.finished))return;   /* v8.3.167 รออาร์ตบอสที่โหลดตอนใกล้ใช้ */
+  spawnFinalBoss(){ if(this.texBossGate?.(()=>this.spawnFinalBoss()))return; if(this.smapWait?.('boss',()=>this.spawnFinalBoss()))return; if(this._dream&&(this.boss||this._dream.boss||this._dream.finished))return;   /* v8.3.167 รออาร์ตบอสที่โหลดตอนใกล้ใช้ */
     if(this.state==='play'&&this.stageIndex===12&&this.mcStory?.()&&this.mcGate?.('s15',()=>this.spawnFinalBoss()))return;if(this.state==='play')this.voiceBark?.('boss');   // v8.0.2 กระจกความทรงจำก่อนบอส C3-3
     if(!this.bossRush)this.rubyTip?.('boss',4200);
     if(this.state==='levelup'){this._queuedBossIntro='final';return;}
@@ -3068,7 +3068,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.stageIndex===14&&!this._finalStoryShown){this._finalStoryShown=true;this.playStoryPanel('bg15','FINAL CHAPTER · THE FIRST SEED','THE FIRST PLANTER','The throne turns. The one who wears the Crown finally looks at the Heart Seed',()=>this.spawnFinalBoss());return;}
     const st=STAGES[this.stageIndex]; this.mode='boss'; this.smapSeal?.();
     const ang=Math.random()*Math.PI*2, rad=Math.max(this.W,this.H)/this.viewZoom*0.55;
-    const [bx,by]=this.smapBossAt?.(3)||(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*rad,this.player.y+Math.sin(ang)*rad);
+    const [bx,by]=this.smapBossAt?.('boss')||(typeof inMapPt==='function'?inMapPt:(x,y)=>[x,y])(this.player.x+Math.cos(ang)*rad,this.player.y+Math.sin(ang)*rad);
     const bkey=this.stageIndex>=10?'c3_boss'+(this.stageIndex-9):this.stageIndex===4?'boss5_sovereign':this.stageIndex===5?'boss6_rootmother':this.stageIndex===6?'boss7_mycelium_behemoth':this.stageIndex===7?'boss8_hornet_queen':this.stageIndex===8?'boss9_chronobloom_orchid':this.stageIndex===9?'boss10_true_rootmother':'boss'+(this.stageIndex+1);
     let b=this.enemies.create(bx,by,this.textures.exists(bkey)?bkey:'e_brute');
     if(!b){ b=this.enemies.getFirstAlive(); if(!b){ this.clearEnemies(); b=this.enemies.create(bx,by,this.textures.exists(bkey)?bkey:'e_brute'); } if(b){ b.setTexture(this.textures.exists(bkey)?bkey:'e_brute'); b.setActive(true).setVisible(true); if(b.body)b.body.enable=true; b.setPosition(bx,by); } }   // pool Full → รีไซเคิล/Cleared กันบอสเป็น null

@@ -534,9 +534,9 @@ const STAGE_STORY_BEATS = [
   ],
   [
     {title:'The First Nectar Bell Rings',sub:'Round Drones abandon their harvest and descend through the honey light'},
-    {title:'Dartwings Cut the Flower Lanes',sub:'Fast fliers and Pollen Snipers attack from opposite paths'},
+    {title:'Needle Wasps Cut the Flower Lanes',sub:'Fast fliers and Stinger Marksmen attack from opposite paths'},
     {title:'The Royal Stinger Descends',sub:'The hive champion seals the garden beneath a wall of golden wings'},
-    {title:'The Flowers Call for Help',sub:'Shieldbearers and Choir Moths cover the assault on the nectar beds'},
+    {title:'The Flowers Call for Help',sub:'Comb Knights and Dirge Moths cover the assault on the nectar beds'},
     {title:'The Ferment Crown Opens',sub:'Purple crystal spreads through the royal honey as the Queen awakens'}
   ],
   [   // v8.3.48 เจ้าของ: เติมเรื่องรายเวฟ C2-4 (เดิม null)

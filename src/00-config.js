@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.255';
+const GAME_VERSION = '8.3.256';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -193,8 +193,8 @@ const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 
   seal:{as:'rune',key:'fl_seal',fx:'vfx815_b15_impact',r:105,col:0xe2a0ff,warn:0xffd76a,txt:'✨ Blasted'},
   flow:{as:'stream',key:'dec_c35_gold_root',bed:'fl_flow',r:60,col:0xffe0a0,warn:0xffe27a,txt:'🌊 Swept'},
   'seal+flow':{title:'👑 Runes and currents',desc:'Let a surge carry the swarm onto a plate, then arm it'}};
-const POI={plan:{0:[['jar','xp']],1:[['jar','heart'],['shrine']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,stand:2,buff:20,dmg:.3,cd:.85,nestFrom:1,mobs:8,wake:300,arrow:1000};
-const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},shrine:{r:90,col:0xffd166,call:'⛩️ A sugar shrine appeared'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
+const POI={plan:{0:[['jar','xp']],1:[['jar','heart']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,nestFrom:1,mobs:8,wake:300,arrow:1000};
+const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
 const HUNGER={stage:5,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
@@ -282,8 +282,8 @@ const G2_KINDS=[{k:'acid',em:'🧪',name:'Acid Gland',boss:'Sour Ant Queen',skil
 const G2_TIERS=['','Common','Rare','Epic'],G2_DROP_MOB=.03,G2_SLOTS=3,G2_MAX_INV=12,G2_PICK_R=40,G2_PICK_LIFE=30,G2_ASK=3;
 const C2_SIDE_MISSIONS=[
   {g2:true,home:5,generic:true,mission:'',key:'gg_oven',icon:'🗿',color:0xf2b06b,name:'Grandma’s Golem'},
-  {mission:'vaultAltar',home:13,only:true,key:'ult_altar',icon:'🗝️',color:0xff8fb0},
-  {mission:'purge',home:5,only:true,key:'mo96_escort',icon:'🕯️',color:0xffe08a},
+  {mission:'vaultAltar',home:13,key:'ult_altar',icon:'🗝️',color:0xff8fb0},
+  {mission:'purge',home:5,key:'mo96_escort',icon:'🕯️',color:0xffe08a},
   {mission:'hunt',home:5,generic:true,key:'mo96_hunt',icon:'🎯',color:0xff8a5a},
   {mission:'capture',home:5,generic:true,key:'mo96_crack',icon:'🕳️',color:0xb48cff},
   {mission:'cleanAir',home:6,key:'mo96_fog_wisp',icon:'🫧',color:0x9fe0c0},

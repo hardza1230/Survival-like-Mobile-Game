@@ -16,7 +16,7 @@
       "dasher": false,
       "siege": false,
       "shootCd": 0,
-      "roleName": "Spring Budling",
+      "roleName": "Thornbud Stalker",
       "seasonRole": "budling",
       "rootRole": null,
       "aura": null
@@ -88,7 +88,7 @@
       "dasher": false,
       "siege": false,
       "shootCd": 1.1,
-      "roleName": "Winter Frostbell",
+      "roleName": "Frozen Bellwraith",
       "seasonRole": "frostbell",
       "rootRole": null,
       "aura": null
@@ -112,7 +112,7 @@
       "dasher": false,
       "siege": false,
       "shootCd": 0,
-      "roleName": "Stormcloud Fruit",
+      "roleName": "Thunder Husk",
       "seasonRole": "stormfruit",
       "rootRole": null,
       "aura": null
@@ -167,7 +167,7 @@
       "dasher": false,
       "siege": true,
       "shootCd": 1.35,
-      "roleName": "Seasonal Wisp",
+      "roleName": "Four-Faced Wisp",
       "seasonRole": "seasonWisp",
       "rootRole": null,
       "aura": null

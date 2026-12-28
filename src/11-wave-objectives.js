@@ -52,10 +52,10 @@ const SIT_CARD_ART=(()=>{ const o={}; for(const [k,ids] of [['sc117_common',['am
 function sitCardArt(id){ return (id&&SIT_CARD_ART[id])||null; }
 const SITU_RATE=.10,SITU_RANK_COST=[1,2,3],SITU_AT=10,FRENZY_SPD=1.5,FRENZY_HP=.8,AMBUSH_N=12,AMBUSH_R=260,SQUAD_N=4,SQUAD_R=280;
 /* v8.3.155 เจ้าของ: การ์ดแบบกาชา = ทุกใบมีเรทของตัวเองในกองเดียว · Combat: การ์ดพิเศษใบละ 10% + การ์ดปกติตามเทียร์ (รวม 100%) · ตัวคูณเดิม: ธีมด่าน ×2 · C1 Epic+ ×0.5 · ไม่ซ้ำ 6 ใบล่าสุด
-   ภารกิจรอง: ทุกใบน้ำหนักเท่ากัน · ใบประจำด่าน ×2 · สุ่มทั้ง 2 ช่อง · อัปเรทรายใบใน Atlas 3 ขั้น (⭐ 1/2/3) = ×1.5/×2/×3 · โชว์ % เฉพาะหน้า Atlas */
+   ภารกิจรอง (v8.3.256 เจ้าของ): กองกลางกองเดียว ทุกใบน้ำหนักเท่ากัน · ด่านที่เจอครั้งแรกออกแน่นอน แล้วจึงเข้ากอง · อัปเรทรายใบใน Atlas 3 ขั้น (⭐ 1/2/3) = ×1.5/×2/×3 · โชว์ % เฉพาะหน้า Atlas */
 const FP_HUD_TAG=true,SIDE_ONE_PER_WAVE=true,SIDE_DEAL_N=3,SIDE_DEAL_N_FIRST=2,SIT_STORY_REPEAT=true;   /* v8.3.156 เจ้าของ: ภารกิจรอง 3 ใบ/ด่าน · การ์ดทั้ง 2 กองออกซ้ำได้ · v8.3.157 ด่าน 1 (C1-1) แจก 2 ใบ */
 function sideDealN(i){ return (i|0)===0?SIDE_DEAL_N_FIRST:SIDE_DEAL_N; }
-const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,SIDE_HOME_MUL=2,CARD_RANK_MUL=[1,1.5,2,3];
+const CARD_RATE={common:1.5,rare:1.25,epic:1.2,legend:.8,mythic:.3},SITU_SPECIAL_RATE=10,SIDE_RATE=1,CARD_RANK_MUL=[1,1.5,2,3];
 const HORDE_FROM=2,HORDE_N=200,HORDE_XP=.25,HORDE_AT=10,HORDE_WARN=2,HORDE_BATCH=50,HORDE_STEP=1,HORDE_DMG=.5,HORDE_SCALE=.85;
 const MISSION_DECK=true,MISSION_DECK_BASE=['fill','survive','hunt','purge','capture'],MISSION_DECK_SKIP=['seasonCycle','seedRift'];
 /* v8.2.5 หน้า Missions: เรียงตามด่าน · ภารกิจทั่วไป · Delve */
@@ -116,7 +116,7 @@ function maCardKeys(){ const o=[]; if(typeof SITU_SPECIAL!=='undefined')for(cons
 function maCardInfo(k){ const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='sp'){ const s=(typeof SITU_SPECIAL!=='undefined'?SITU_SPECIAL:[]).find(q=>q.id===id); return s&&{emoji:s.emoji,art:typeof sitCardArt==='function'?sitCardArt(s.id):null,name:s.name,hint:s.hint,kind:'Special situation',col:0xc9a3ff,rate:r=>cardPct(SITU_SPECIAL_RATE*CARD_RANK_MUL[r])+' per wave'}; }
   if(p==='sit'){ const s=(typeof SIT_POOL!=='undefined'?SIT_POOL:[]).find(q=>q.id===id); if(!s)return null; const r=s.rarity||'common',M=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[r])||{}; return {emoji:(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[s.pattern])||'⚔️',art:typeof sitCardArt==='function'?sitCardArt(s.id):null,name:s.name,hint:s.hint,kind:(M.label||'Common')+' situation',col:M.bar||0xffd166,rate:q=>cardPct((CARD_RATE[r]||1)*CARD_RANK_MUL[q])+' per wave'}; }
-  if(p==='side'){ const m=[...(typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS:[]),...(typeof C2_SIDE_MISSIONS!=='undefined'?C2_SIDE_MISSIONS:[])].find(q=>sideKey(q)===id); if(!m)return null; const o=(typeof WAVE_OBJECTIVES!=='undefined'&&WAVE_OBJECTIVES[m.mission])||{}; return {emoji:m.icon||o.emoji||'✨',name:m.name||o.name||id,hint:o.desc||'Side event in Story stages',kind:'Side event',col:0x8ee04b,rate:q=>'draw weight ×'+CARD_RANK_MUL[q]+' (home stage ×'+SIDE_HOME_MUL+')'}; }
+  if(p==='side'){ const m=[...(typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS:[]),...(typeof C2_SIDE_MISSIONS!=='undefined'?C2_SIDE_MISSIONS:[])].find(q=>sideKey(q)===id); if(!m)return null; const o=(typeof WAVE_OBJECTIVES!=='undefined'&&WAVE_OBJECTIVES[m.mission])||{}; return {emoji:m.icon||o.emoji||'✨',name:m.name||o.name||id,hint:o.desc||'Side event in Story stages',kind:'Side event',col:0x8ee04b,rate:q=>'draw weight ×'+CARD_RANK_MUL[q]}; }
   return null; }
 function maToggleFocus(type){ const m=maData(),i=m.focus.indexOf(type); if(i>=0){ m.focus.splice(i,1); return true; } if(m.focus.length>=maFocusSlots())return false; m.focus.push(type); return true; }
 const FLOAT_MAX=5,MISSION_JUICE_STOP=90,MISSION_PULL_MS=600;
@@ -671,8 +671,8 @@ const TARO_SPARK_TURN=5,TARO_SPARK_BOSS_GAP=.2,TARO_SPARK_GENS=2,TARO_SPARK_SPLI
 function taroBeaconProfile(dm,level,echo){const n=Math.max(1,Math.min(4,level||1));return {strike:(8+4*n)*dm*(1+(n-1)*.22),life:4+n+(echo?2:0),interval:1.02-n*.07,range:520+(echo?40:0),damage:(9+n*7)*dm*(1+(n-1)*.22)*.35,orbRadius:95,orbLife:4.2,speed:TARO_BL_SPEED};}
 // v7.8.24 Lightning damage swings wide (owner): uniform 0.2–1.8, mean 1.0, for Spark/Sentry/Beacon hits.
 function taroLightningRoll(){return .2+Math.random()*1.6;}
-// v7.8.23 Spark bounces off the visible screen edge (camera follows Taro, so sparks keep flying around the player).
-function taroBounceView(p,v){if(p.x<v.left){p.x=v.left;p.angle=Math.PI-p.angle;}else if(p.x>v.right){p.x=v.right;p.angle=Math.PI-p.angle;}if(p.y<v.top){p.y=v.top;p.angle=-p.angle;}else if(p.y>v.bottom){p.y=v.bottom;p.angle=-p.angle;}return p;}
+// v8.3.256 เจ้าของ: Spark เด้งกับผนังของฉาก (ห้อง/ทางในด่านที่มีผังและ Dream Gate) ไม่ใช่ขอบจอ · ลานเปิด = ขอบแมพใน taroProjectileStep
+function taroBounceShape(p,S,m=12){const q=dreamNear(S,p.x,p.y,m);if(!q)return false;const l=Math.hypot(q.x-p.x,q.y-p.y)||1,nx=(q.x-p.x)/l,ny=(q.y-p.y)/l,vx=Math.cos(p.angle),vy=Math.sin(p.angle),d=vx*nx+vy*ny;p.x=q.x;p.y=q.y;if(d<0)p.angle=Math.atan2(vy-2*d*ny,vx-2*d*nx);return true;}
 // Swept first-contact reflection: thin solid props cannot be tunnelled through.
 function taroProjectileStep(p,dt,limit,boxes=[]){let x=p.x+Math.cos(p.angle)*p.speed*dt,y=p.y+Math.sin(p.angle)*p.speed*dt,angle=p.angle;const dx=x-p.x,dy=y-p.y;let first=null;
   for(const box of boxes){let near=0,far=1,axis=null;for(const [v,d,lo,hi,key] of [[p.x,dx,box.left-3,box.right+3,'x'],[p.y,dy,box.top-3,box.bottom+3,'y']]){if(Math.abs(d)<1e-8){if(v<lo||v>hi){far=-1;break;}}else{let a=(lo-v)/d,b=(hi-v)/d;if(a>b)[a,b]=[b,a];if(a>near){near=a;axis=key;}far=Math.min(far,b);}}if(axis&&near>=0&&near<=far&&near<=1&&(!first||near<first.at))first={at:near,axis};}

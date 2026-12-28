@@ -1,30 +1,42 @@
-/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ ----------
-   ช่วงของด่านคงเดิม: ลาน 0 = เวฟ 1–2 · ลาน 1 = มินิบอส · ลาน 2 = เวฟ 4–5 · ลาน 3 = บอส · จบช่วง = ทางถัดไปเปิด (ที่ผ่านมาแล้วเดินกลับได้ จนกว่าบอสจะมา)
+/* ---------- v8.3.255 STORY MAPS (docs/STORY_ROUTE_OUTLINE.md) — ผังด่านตามธีม: C1-1 รังมด · C1-2 ท่อน้ำ · C1-3 โรงงาน · C1-4 คุกน้ำแข็ง · C1-5 เตามงกุฎ (v8.3.256) ----------
+   v8.3.256 เจ้าของ: 1 เวฟต่อ 1 ห้อง · ห้อง k = เวฟ k+1 (ห้อง 2 = มินิบอส) · ห้องสุดท้าย = บอส · จบช่วง = ทางถัดไปเปิด (ที่ผ่านมาแล้วเดินกลับได้ จนกว่าบอสจะมา)
    ห้อง = เส้นแกน pts + รัศมี r · links[k] = ทางจากห้อง k ไป k+1 (จุดหักเลี้ยวระหว่างทาง) · sides = ห้องแยกสั้น slots[0] = ที่ปกติ [1] = ที่สลับตอนเล่นซ้ำ
    ขนาดห้อง/ทาง ความเร็วในร่องน้ำ ของในห้องแยก = ค่าที่ AI เลือกเอง */
 const STORY_MAP_ON=true;
+/* ห้องเหลี่ยม: แถวเส้นแกนซ้อนกัน (ws = ครึ่งความกว้างของแต่ละแถว) ห่างกัน ≤ 180 → inMapPt ขอบ 130 ยังเต็มห้อง */
+function smapRows(cx,cy,h,ws){ const P=[],n=ws.length-1; ws.forEach((w,i)=>{ const y=cy-h+2*h*i/n,s=i%2?1:-1; P.push([cx+s*w,y],[cx-s*w,y]); }); return {pts:P,r:230}; }
 const STORY_MAPS={
-  0:{kind:'dirt',hw:190,rooms:[{pts:[[-720,1196]],r:520},{pts:[[680,364]],r:540},{pts:[[-760,-390]],r:540},{pts:[[560,-1180]],r:760}],
-    links:[[[-96,906],[56,653]],[[107,-15],[-187,-11]],[[-171,-696]]],
-    sides:[{kind:'chest',from:0,ph:0,slots:[[330,1290],[-1600,1250]]},{kind:'acid',from:2,ph:2,slots:[[-1690,-250],[-1250,400]]}],
-    names:['','The egg chamber','The food store','The Queen’s chamber']},
-  1:{kind:'pipe',hw:220,rooms:[{pts:[[-900,1220],[-620,1220]],r:460},{pts:[[620,390],[900,390]],r:460},{pts:[[-900,-440],[-620,-440]],r:460},{pts:[[370,-1180],[630,-1180]],r:700}],
-    links:[[[760,1220]],[[-760,390]],[[-760,-1180]]],sides:[],channel:true,
-    names:['','The settling basin','The valve room','The great pit']}
+  0:{kind:'dirt',hw:190,rooms:[{pts:[[-1420,1440]],r:470},{pts:[[-20,1300]],r:470},{pts:[[1380,1410]],r:500},{pts:[[1390,130]],r:480},{pts:[[-330,-30]],r:500},{pts:[[330,-1290]],r:660}],
+    links:[[[-900,1560],[-560,1220]],[[430,1160],[800,1440]],[[1250,760]],[[900,-20],[560,240]],[[-700,-480],[-480,-960]]],
+    sides:[{kind:'chest',from:0,ph:0,slots:[[-1500,640],[-1690,640]]},{kind:'acid',from:4,ph:4,slots:[[-1180,-140],[-1180,60]]}],
+    names:['','The digging hall','The egg chamber','The food store','The nursery','The Queen’s chamber']},
+  1:{kind:'pipe',hw:210,rooms:[{pts:[[-1240,1480],[-1000,1480]],r:430},{pts:[[1000,1480],[1240,1480]],r:430},{pts:[[1000,410],[1240,410]],r:450},{pts:[[-1240,410],[-1000,410]],r:430},{pts:[[-1240,-660],[-1000,-660]],r:430},{pts:[[540,-1190],[800,-1190]],r:690}],
+    links:[[],[],[],[],[[-1120,-1480]]],sides:[],channel:'water',
+    names:['','The long drain','The settling basin','The valve room','The pump room','The great pit']},
+  2:{kind:'belt',hw:210,rooms:[smapRows(-1380,1420,200,[230,230,230]),smapRows(0,1420,200,[250,250,250]),smapRows(1380,1420,220,[250,250,250,250]),smapRows(1380,410,180,[230,230,230]),smapRows(1380,-560,200,[230,230,230]),smapRows(-190,-1230,330,[670,670,670,670,670])],
+    links:[[],[],[],[],[[1380,-1230]]],sides:[{kind:'chili',from:3,ph:3,slots:[[300,410],[-100,410]]}],channel:'belt',
+    names:['','The packing line','The belt yard','The stove row','The spice loft','The great griddle']},
+  3:{kind:'ice',hw:200,rooms:[{pts:[[-570,1685],[570,1685]],r:235},{pts:[[-570,1135],[570,1135]],r:235},{pts:[[-570,550],[570,550]],r:270},{pts:[[-570,-35],[570,-35]],r:235},{pts:[[-570,-585],[570,-585]],r:235},smapRows(0,-1420,290,[420,640,780,640,420])],
+    links:[[],[],[],[],[]],sides:[{kind:'chest',from:1,ph:1,slots:[[1230,1135],[1230,1135]]},{kind:'foes',from:1,ph:1,slots:[[-1230,1135],[-1230,1135]]},{kind:'foes',swap:'chest',from:3,ph:3,slots:[[-1230,-35],[-1230,-35]]},{kind:'jars',swap:'foes',from:4,ph:4,slots:[[1230,-585],[1230,-585]]}],
+    names:['','The cell block','The guard hall','The deep freeze','The last cells','The golem yard']},
+  4:{kind:'oven',hw:200,rooms:[{pts:[[-1440,1440]],r:450},{pts:[[130,1500]],r:440},{pts:[[1480,760]],r:460},{pts:[[1470,-660]],r:450},{pts:[[90,-1490]],r:450},{pts:[[70,0],[190,0]],r:620}],
+    links:[[[-640,1620]],[[860,1560]],[[1660,60]],[[1140,-1300]],[[-800,-1620],[-1420,-1200],[-1560,-300],[-1200,60]]],sides:[],channel:'ember',
+    names:['','The tasting table','The banquet hall','The oven balcony','The candle hall','The oven mouth']}
 };
-const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,wait:40,crates:4,acidR:70,acidEvery:.6,chunk:800,texK:.75,margin:26};
-function smapMid(R){ const p=R.pts,a=p[0],b=p[p.length-1]; return [(a[0]+b[0])/2,(a[1]+b[1])/2]; }
+const SMAP_CFG={side:215,sideHw:130,chan:55,slow:.8,belt:62,beltFast:1.3,beltRun:120,wait:40,crates:4,foes:3,acidR:70,acidEvery:.6,chunk:800,texK:.75,margin:26};
+function smapMid(R){ const xs=R.pts.map(p=>p[0]),ys=R.pts.map(p=>p[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
 /* parts = พื้นเดินได้ ติดเลขช่วง ph · N/E = จุดและเส้นทางเดิน · gates[k] = ปากทางที่ปิดไว้จนถึงช่วง k · seal = ประตูที่ปิดตอนบอสมา */
 function smapBuild(stage,mirror=false,alt=[],rnd=Math.random){
   const D=STORY_MAPS[stage],s=mirror?-1:1,X=p=>[p[0]*s,p[1]],rooms=D.rooms.map(R=>({pts:R.pts.map(X),r:R.r})),parts=[],N=[],E=[],node=(p,ph)=>N.push({x:p[0],y:p[1],ph})-1;
   const M={stage,kind:D.kind,hw:D.hw,names:D.names,rooms,parts,N,E,links:[],sides:[],gates:[],mirror};
   rooms.forEach((R,k)=>{ const [x,y]=smapMid(R); R.x=x; R.y=y; R.node=node([x,y],k); parts.push({pts:R.pts,r:R.r,ph:k,room:k}); });
   D.links.forEach((w,k)=>{ const ph=k+1,A=rooms[k],B=rooms[k+1],mid=w.map(X),pts=[[A.x,A.y],...mid,[B.x,B.y]],ids=[A.node,...mid.map(p=>node(p,ph)),B.node]; for(let i=1;i<ids.length;i++)E.push([ids[i-1],ids[i],ph]); parts.push({pts,r:D.hw,ph}); M.links.push({pts,ph}); });
-  D.sides.forEach((q,i)=>{ const c=X(q.slots[alt[i]?1:0]),A=rooms[q.from],n=node(c,q.ph); E.push([A.node,n,q.ph]); parts.push({pts:[c],r:SMAP_CFG.side,ph:q.ph},{pts:[[A.x,A.y],c],r:SMAP_CFG.sideHw,ph:q.ph}); M.sides.push({kind:q.kind,x:c[0],y:c[1],ph:q.ph}); });
+  D.sides.forEach((q,i)=>{ const c=X(q.slots[alt[i]?1:0]),A=rooms[q.from],n=node(c,q.ph); E.push([A.node,n,q.ph]); parts.push({pts:[c],r:SMAP_CFG.side,ph:q.ph},{pts:[[A.x,A.y],c],r:SMAP_CFG.sideHw,ph:q.ph}); M.sides.push({kind:alt[i]&&q.swap||q.kind,x:c[0],y:c[1],ph:q.ph}); });
   /* ปากทาง: เดินตามเส้นจนพ้นห้อง */
   const mouth=(pts,room)=>{ const S={parts:[{pts:room.pts,r:room.r}]}; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l; for(let d=0;d<l;d+=6)if(dreamNear(S,a[0]+ux*d,a[1]+uy*d))return {x:a[0]+ux*(d+34),y:a[1]+uy*(d+34),a:Math.atan2(uy,ux)}; } return null; };
   M.links.forEach((L,k)=>{ M.gates[k+1]={...mouth(L.pts,rooms[k]),hw:D.hw,ph:k+1}; }); { const L=M.links[M.links.length-1]; M.seal={...mouth(L.pts.slice().reverse(),rooms[rooms.length-1]),hw:D.hw}; }
-  if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={parts:[{pts:c,r:SMAP_CFG.chan}]}; }
+  if(D.channel){ const c=[]; for(const L of M.links)for(const p of L.pts){ const q=c[c.length-1]; if(!q||q[0]!==p[0]||q[1]!==p[1])c.push(p); } c[c.length-1]=[M.seal.x,M.seal.y]; M.channel={kind:D.channel,parts:[{pts:c,r:D.channel==='ember'?9:SMAP_CFG.chan}]};
+    if(D.channel==='belt'){ const a=M.gates[1],b=mouth(M.links[3].pts.slice().reverse(),rooms[4]); M.channel.parts=[{pts:[[a.x,a.y],...rooms.slice(1,4).map(R=>[R.x,R.y]),[b.x,b.y]],r:SMAP_CFG.belt}]; } }
   M.bumps=D.kind==='dirt'?smapBumps(M,rnd):[]; return M; }
 /* พื้นที่เปิดถึงช่วง ph · boss = เหลือห้องบอสห้องเดียว */
 function smapShape(M,ph,boss=false){ if(boss){ const k=M.rooms.length-1; return {boss:true,parts:[M.parts[k]]}; }

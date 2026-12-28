@@ -1,6 +1,7 @@
 // v8.2.75: animation phase 4 (45 enemy attack/windup/flee/walk clips) + phase 5B boss body clips (6).
 // New 8/12-frame clips are appended after each atlas's old frames, so idle/walk/hurt/death indices stay valid.
-const fs=require('fs'),assert=require('assert'),crypto=require('crypto'),vm=require('vm');const root=__dirname+'/../',src=fs.readFileSync(root+'game.js','utf8');
+const fs=require('fs'),assert=require('assert'),crypto=require('crypto'),vm=require('vm');const root=__dirname+'/../',src=require('./lib/art129-legacy.json').reduce((s,[now,old])=>s.split(now).join(old),fs.readFileSync(root+'game.js','utf8'));   // v8.3.256 order 129 replaced some of these sheets
+
 const M=JSON.parse(fs.readFileSync(root+'scripts/motion-phase4.json','utf8'));let clips=0;
 const webpSize=b=>{const t=b.toString('latin1',12,16);if(t==='VP8X')return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];if(t==='VP8 ')return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];if(t==='VP8L'){const n=b.readUInt32LE(21);return [1+(n&0x3fff),1+((n>>14)&0x3fff)];}};
 for(const [old,v] of Object.entries(M)){

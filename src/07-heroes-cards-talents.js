@@ -510,7 +510,7 @@ const BASIC_PATHS={
                 {id:'p_arc_shock',iconKey:'ic_path_p_arc_shock',name:'Static Shock',emoji:'⚡',max:3,fx:{},headline:'Arc hits shock',desc:'Enemies hit by Arc take 4% more damage per rank from everything for 2s.'},
                 {id:'p_arc_twin',iconKey:'ic_path_p_arc_twin',name:'Double Arc',emoji:'🔁',max:2,fx:{},headline:'Every few casts fire twice',desc:'Every 4th Arc cast (every 3rd at rank 2) fires a second Arc.'},
                 {id:'p_arc_ground',iconKey:'ic_path_p_arc_ground',name:'Grounding',emoji:'💚',max:3,fx:{},headline:'Arc kills heal',desc:'Arc kills heal 0.4% max HP per rank.'}]},
-    {id:'smite',iconKey:'ic_path_smite_spark',name:'Spark Build',emoji:'✨',base:{dmg:1.8,cd:1.35},headline:'Release splitting sparks',desc:'Sparks burst out all around Taro, bounce off the screen edges, pass through enemies and split into smaller sparks. They keep zapping until their timer runs out.',
+    {id:'smite',iconKey:'ic_path_smite_spark',name:'Spark Build',emoji:'✨',base:{dmg:1.8,cd:1.35},headline:'Release splitting sparks',desc:'Sparks burst out all around Taro, bounce off the walls of the stage, pass through enemies and split into smaller sparks. They keep zapping until their timer runs out.',
       upgrades:[{id:'p_judge',iconKey:'ic_path_p_judge',name:'Giant Hunter',emoji:'🎯',max:3,fx:{big:0.15},headline:'+15% vs Bosses & elites',desc:'+15% Spark damage to elites and bosses per rank'},
                 
                 {id:'p_spark_life',iconKey:'ic_taro_live_current',name:'Live Current',emoji:'⏳',max:3,fx:{},headline:'Sparks last longer',desc:'+15% Spark lifetime per rank; max 5 seconds'},

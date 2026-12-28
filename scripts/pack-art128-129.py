@@ -31,6 +31,12 @@ def fix(key,C):
         for f in(7,10,11):
             ys=rows(C[f]);g=[ys[i+1] for i in range(len(ys)-1) if ys[i]>150 and ys[i+1]-ys[i]>3]
             if g:C[f].paste((0,0,0,0),(0,g[0],192,192))
+    if key[:3] in('c35','c23','c24'):   # เศษปลายอาวุธของเฟรมก่อนหน้าล้ำมาที่ขอบซ้าย → ลบถ้ามีช่องว่างคั่นจากตัว
+        for f in range(20):
+            if f%4==0:continue
+            al=C[f].getchannel('A').point(lambda v:255 if v>8 else 0);X=[x for x in range(60) if al.crop((x,0,x+1,192)).getbbox()]
+            g=next((a for a,b in zip(X,X[1:]) if b-a>3),None)
+            if g is not None and al.crop((0,0,g+1,192)).histogram()[255]<260:C[f].paste((0,0,0,0),(0,0,g+2,192));print('trim',key,f,g)
     return C
 out=os.path.join(R,'assets/art/stand128');os.makedirs(out,exist_ok=True)
 s=sum(save(im,os.path.join(out,k+'.webp')) for k,im in load('stand128'));print('stand128',round(s/1e6,2),'MB');tot+=s
@@ -42,4 +48,9 @@ for st in range(1,6):
         F=192 if k.endswith(('tank','siege')) else 160;o=Image.new('RGBA',(F*4,F*5))
         for f,c in enumerate(fix(k,cells(A[k]))):o.paste(c if F==192 else c.resize((F,F),Image.LANCZOS),(f%4*F,f//4*F))
         s+=save(o,os.path.join(out,k+'.webp'))
+# กลุ่ม B: แทนมอน C2-3/C2-4 · เฟรม 256 เท่าชีตเดิม → ขนาดบนจอ วงชน และจุดเท้าในโค้ดไม่ต้องเปลี่ยน
+for k in ['c23_drone','c23_dartwing','c23_pollen_sniper','c23_honey_bomb','c23_wax_guard','c23_choir_moth','c23_grub','c24_budling','c24_frostbell','c24_stormfruit','c24_season_wisp']:
+    o=Image.new('RGBA',(1024,1280))
+    for f,c in enumerate(fix(k,cells(A[k]))):o.paste(c.resize((256,256),Image.LANCZOS),(f%4*256,f//4*256))
+    s+=save(o,os.path.join(out,k+'.webp'))
 print('late_monsters129',round(s/1e6,2),'MB');tot+=s;print('total',round(tot/1e6,2),'MB')
