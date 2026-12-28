@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.243';
+const GAME_VERSION = '8.3.244';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -382,16 +382,41 @@ const ARENA_DARK={inS:2,outS:.5,alpha:.7,reach:2400,depth:89900};   // v8.3.217 
 const STORY_HP_MUL=1.2;   // v7.9.85 เจ้าของ: ตัวละครตีแรงไป → มอน/Elite/มินิ/บอสใน Story ถึกขึ้น 20%
 const CARD_UNLOCK={path:0,relic:2,unique:3,mod:4,mutation:5,evolution:5,infusion:6,trade:7,playstyle:5};
 /* v8.3.198 เจ้าของ: การ์ด Playstyle เปลี่ยนวิธีเล่น · ด่านละ 1 ครั้งที่ Lv 9 เลือก 1 จาก 3 · ตั้งแต่ Chapter 2 · ไอคอนอีโมจิชั่วคราว (ใบสั่ง 118) */
-const PLAYSTYLE_LV=9,PLAYSTYLE_FROM=5,PS_NUM={stillSec:1,still:1.5,move:.85,runPx:400,runR:120,runMul:1.6,pullR:220,pullSec:.25,plateKills:4,plateMax:5,plateSec:6,plateNeed:3,plateWin:5,haste:1.4,hasteSec:4,slow:2,bigR:90,bigFoes:3,bombEvery:8,bombFuse:3,bombR:150,bombMul:4};
+const PLAYSTYLE_LV=9,PLAYSTYLE_FROM=5,PS_NUM={stillSec:1,still:1.5,move:.85,runPx:400,runR:120,runMul:1.6,pullR:220,pullSec:.25,plateKills:4,plateMax:5,plateSec:6,plateNeed:3,plateWin:5,haste:1.4,hasteSec:4,slow:2,bigR:90,bigFoes:3,bombEvery:8,bombFuse:3,bombR:150,bombMul:4,
+  /* v8.3.244 เจ้าของอนุมัติตาราง 18 ใบ (28 ธ.ค.) · % ในการ์ด = ×relicDmg */
+  spillStep:.01,spillMax:60,sliceSec:1,sliceMul:3,sliceR:52,pickEvery:6,pickHaste:1.5,pickSec:4,boilLow:8,boilHigh:5,boilLowMul:.8,boilHighMul:1.8,jarNeed:30,jarMul:5,jarR:150,jarThrow:240,tabMove:12,tabMul:1.6,tabR:110,
+  saltMul:4,saltLife:4,saltCd:2.5,saltArea:9000,saltGap:22,syrSec:3,syrSlow:.6,syrMul:1.25,syrGap:44,syrR:40,syrMax:14,backAway:1.4,backIn:.85,delEvery:15,delSec:8,delMul:2,delDist:380,
+  popMul:.8,popR:95,popBasic:.8,popMax:24,crowdR:200,crowdStep:.03,crowdMax:.6,nooEvery:8,nooSec:5,nooDps:1.2,nooW:26,chefEvery:12,chefSec:4,chefR:320,chefBoomR:150,chefMul:3,
+  eggNeed:15,eggR:190,eggSec:15,eggMul:1.5,eggHit:.8,gameHp:1.3,gameStep:.05,gameMax:.4,crashCd:.5,crashHp:.03,crashCocoaCd:.67,crashCocoaHp:.015,menuEvery:10,menuSec:4,menuHaste:1.4,menuDmg:1.5,menuFreezeR:220,menuFreeze:1.5,menuHeal:.05};
+const PS_TICK2=new Set(['spill','slice','picky','boil','jar','table','salt','syrup','back','deliver','popcorn','crowd','noodle','chef','egg','game','menu']);
 const PLAYSTYLES=[
   {id:'steady',emoji:'🧘',name:'Steady Hands',headline:'Stand still 1s: +50% damage',desc:'Plant your feet to hit hard. While you move you deal 15% less damage.'},
   {id:'runner',emoji:'👟',name:'Hot Laps',headline:'Run far enough: boom!',desc:'Every short run (about 2 seconds) sets off a blast around you. Keep moving!'},
   {id:'gather',emoji:'🌀',name:'Dough Whirl',headline:'Dash pulls foes together',desc:'Foes near you are pulled to the spot you dashed from. Bosses are not moved.'},
-  {id:'plates',emoji:'🍽️',name:'Clean Plates',headline:'3 plates in 5s: +40% attack speed',desc:'Beaten foes drop plates. Step on 3 within 5 seconds to attack faster for 4 seconds.'},
+  {id:'plates',emoji:'🍽️',name:'Clean Plates',headline:'3 plates: +40% attack speed',desc:'Beaten foes drop plates. Step on 3 within 5 seconds to attack faster for 4 seconds.'},
   {id:'big',emoji:'🥞',name:'Big Portions',headline:'Half attack speed, double area',desc:'Your attack is half as fast, but every hit also lands on up to 3 foes beside the target.'},
-  {id:'bomb',emoji:'💣',name:'Sticky Bomb',headline:'A bomb sticks to you every 8s',desc:'It blows up 3 seconds later and never hurts you. Carry it into the crowd!'}
+  {id:'bomb',emoji:'💣',name:'Sticky Bomb',headline:'A bomb sticks to you every 8s',desc:'It blows up 3 seconds later and never hurts you. Carry it into the crowd!'},
+  /* v8.3.244 18 ใบใหม่ */
+  {id:'spill',emoji:'🥛',name:'No Spill',headline:'No hits taken: +60% damage',desc:'Each kill adds +1% damage, up to +60%. Getting hit spills it all.'},
+  {id:'slice',emoji:'🔪',name:'Dash Slice',headline:'Dash through foes: 300%',desc:'Foes you dash through take 300% damage one second later.'},
+  {id:'picky',emoji:'🎯',name:'Picky Eater',headline:'Marked foe: +50% speed',desc:'A foe near you is marked every 6 seconds. Beat it before the next mark to attack faster for 4 seconds.'},
+  {id:'boil',emoji:'🍲',name:'Rolling Boil',headline:'Every 8s: +80% damage',desc:'You deal 20% less damage while it simmers. Save your best moves for the boil!'},
+  {id:'jar',emoji:'🫙',name:'Crumb Jar',headline:'Fill it, dash, boom!',desc:'Pick up 30 EXP sweets to fill the jar. Your next dash throws it for a 500% blast.'},
+  {id:'table',emoji:'🍽️',name:'Reserved Table',headline:'At your table: +60% damage',desc:'The table moves to a new spot every 12 seconds. Follow it!'},
+  {id:'salt',emoji:'🧂',name:'Salt Circle',headline:'Circle foes: 400% damage',desc:'Close a loop with your trail and everything inside takes 400% damage.'},
+  {id:'syrup',emoji:'🍯',name:'Syrup Steps',headline:'Sticky trail slows foes',desc:'Foes on your syrup are 40% slower and take 25% more damage. Bosses are not slowed.'},
+  {id:'back',emoji:'🔙',name:'Back Burner',headline:'Back away: +40% damage',desc:'You deal 15% less damage to foes you run toward.'},
+  {id:'deliver',emoji:'🛵',name:'Delivery Run',headline:'Deliver: hit every foe',desc:'A dish appears every 15 seconds. Deliver it within 8 seconds to hit every foe on screen for 200%.'},
+  {id:'popcorn',emoji:'🍿',name:'Popcorn',headline:'Beaten foes pop!',desc:'Each beaten foe hits foes beside it for 80% damage, and pops can chain. Your own attacks deal 20% less.'},
+  {id:'crowd',emoji:'🎪',name:'Crowd Pleaser',headline:'Near a crowd: +60% damage',desc:'+3% damage for each foe close to you, up to +60%.'},
+  {id:'noodle',emoji:'🍜',name:'Noodle String',headline:'Drag a noodle into foes',desc:'Every 8 seconds a noodle ties you to a far foe for 5 seconds. Foes it touches take 120% damage each second.'},
+  {id:'chef',emoji:'🧍',name:'Cardboard Chef',headline:'Decoy lures, then bursts',desc:'Every 12 seconds a cardboard chef lures foes for 4 seconds and blows up for 300%. Bosses are not fooled.'},
+  {id:'egg',emoji:'🥚',name:'Egg Timer',headline:'Hatch a chick helper',desc:'Beat 15 foes near the egg. It hatches into a chick that fights beside you for 15 seconds.'},
+  {id:'game',emoji:'🍖',name:'Big Game Menu',headline:'Each Elite: +5% damage',desc:'Lasts all stage, up to +40%. New Elites have 30% more HP.'},
+  {id:'crash',emoji:'⚡',name:'Sugar Crash',headline:'Dash twice as often',desc:'Each dash costs 3% of your max HP. It can never defeat you.'},
+  {id:'menu',emoji:'🎲',name:'Mystery Menu',headline:'A surprise every 10 seconds',desc:'Faster attacks, stronger attacks, frozen foes or a 5% heal. You never know!'}
 ];
-const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes was tucked in your Heart Seed! Pick 1 of 3 fighting styles for this stage. Your next cards follow that style.'],relic:['🔮','Relic','A strong passive bonus that lasts the whole stage. You can hold a few.'],unique:['⭐','Unique Upgrade','You used your Unique 3 times — now you can power it up.'],mod:['🧩','Modifier','Adds a new trick to your attack, like an explosion or chain hit.'],mutation:['⭐','Mutation','Change how your attack works. Pick 1, the other locks.'],evolution:['✨','Evolution','Your attack is maxed — evolve it into its final form!'],infusion:['🍯','Flavor Infusion','Give your attack a flavor: burn, freeze, poison or heal.'],playstyle:['🎭','Playstyle','Changes how you play this stage. You pick one, once per stage.'],trade:['⚖️','Trade-off','Big bonus with a cost. Read both sides before you take it.']};
+const CARD_INTRO={path:['📖','Battle Recipe','A page of Grandma’s recipes was tucked in your Heart Seed! Pick 1 of 3 fighting styles for this stage. Your next cards follow that style.'],relic:['🔮','Relic','A strong passive bonus that lasts the whole stage. You can hold 2.'],unique:['⭐','Unique Upgrade','You used your Unique 3 times — now you can power it up.'],mod:['🧩','Modifier','Adds a new trick to your attack, like an explosion or chain hit.'],mutation:['⭐','Mutation','Change how your attack works. Pick 1, the other locks.'],evolution:['✨','Evolution','Your attack is maxed — evolve it into its final form!'],infusion:['🍯','Flavor Infusion','Give your attack a flavor: burn, freeze, poison or heal.'],playstyle:['🎭','Playstyle','Changes how you play this stage. You pick one, once per stage, or skip.'],trade:['⚖️','Trade-off','Big bonus with a cost. Read both sides before you take it.']};
 function cardTypeOf(o){ if(!o)return null; const k=o.kind; return k==='Build Path'?'path':k==='Relic'?'relic':(o.uniqueCard||k==='⭐ Unique'||k==='⭐ Unique Mutation')?'unique':k==='Modifier'?'mod':o.mutation?'mutation':o.evolution?'evolution':k==='Flavor Infusion'?'infusion':k==='Trade-off'?'trade':k==='Playstyle'?'playstyle':null; }
 function storyXpNext(level,noMul){const L=Math.max(1,level);return Math.round((!noMul&&typeof XP_CARD_MUL!=='undefined'?XP_CARD_MUL:1)*(12+6*(L-1))*(1+XP_LATE_GROW*Math.max(0,L-(typeof XP_LATE_FROM!=='undefined'?XP_LATE_FROM:10))));}   // v8.3.154 เจ้าของ: เลเวลสูงขึ้นยาก +4%/เลเวลหลัง Lv5 (Lv10 79 · Lv20 202 · Lv30 372)   // v8.3.13 เจ้าของ: Lv 10+ ขึ้นช้าลง (+2%/เลเวล → Lv 20 ≈ +20%)
 const XP_LATE_GROW=.04,XP_LATE_FROM=5,XP_CARD_MUL=1.9;   /* v8.3.160 เจ้าของ: การ์ดเลเวลอัพน้อยลง ~30% (จบด่าน C1 ~10–15 ใบ แทน 14–21) */

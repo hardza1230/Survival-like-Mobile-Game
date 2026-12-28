@@ -1327,25 +1327,27 @@
     const opts=resizeTutorial?this._lvlOpts:(this._forcedOpts||(r=>this.greedSlot?.(r)||r)(this.rollUpgrades(this.usesBasicAttackBuild()?3:4)));   /* v8.3.161 การ์ดโลภแทรกช่องสุดท้าย */
     if(!resizeTutorial){ this._forcedOpts=null; this._lvlOpts=opts; }
     const portrait=w<=h,cols=portrait?1:2,gap=portrait?12:10,side=portrait?14:10,startY=heldBot+33;
-    const rows=Math.ceil(opts.length/cols),cardW=Math.min(portrait?190:178,(w-side*2-gap*(cols-1))/cols);
+    const skipBar=portrait&&opts.length>1&&opts[opts.length-1]?.key==='ps_skip',shown=skipBar?opts.slice(0,-1):opts,rows=Math.ceil(shown.length/cols),cardW=Math.min(portrait?190:178,(w-side*2-gap*(cols-1))/cols);
     const finalCardW=portrait?(w-side*2):cardW;
-    const _nt=resizeTutorial?null:this.newCardIntro(opts),_nH=_nt?78:0;   // v7.9.50 first time a card type shows up → short explainer under the cards
+    const _nt=resizeTutorial||(h<720&&opts[opts.length-1]?.key==='ps_skip')?null:this.newCardIntro(opts),_nH=_nt?78:0;   // v7.9.50 first time a card type shows up → short explainer under the cards
     /* v8.1.122 เจ้าของ: Relic / Evolution ไม่ใช่การ์ด → ห้องสมบัติ (ของลอยบนแท่น) / เตาหลอม · ใช้ระบบแตะ 2 ครั้งเดิม (lvlCards + onFocus) */
     const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,evoPick=!vault&&opts.length===1&&!!opts[0]?.evolution,mutPick=!vault&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation);   /* v8.3.181 เจ้าของ: Mutation / Evolution ใช้การ์ดธีมเกม (เอาสมุดสูตรกับเตาหลอมออก) */
-    const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
+    const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-(skipBar?58:0)-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
     const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
     const pcards=false&&!vault&&!evoPick&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 การ์ด Build Path */
     if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else
-    opts.forEach((o,i)=>{
+    shown.forEach((o,i)=>{
       const col=i%cols,row=Math.floor(i/cols),x=lx+col*(finalCardW+gap), y=startY+row*(ch+gap);
       this.drawReadableChoiceCard(this.lvlUp,o,x,y,finalCardW,ch,{index:i});
       this.lvlCards.push({left:x,right:x+finalCardW,top:y,bottom:y+ch,apply:o.apply,title:o.title,opt:o});
     });
+    if(skipBar){ const o=opts[opts.length-1],y=startY+rows*(ch+gap),bh=46,g=this.add.graphics(); g.fillStyle(0x3a2b4c,1).fillRoundedRect(side,y,w-side*2,bh,14).lineStyle(2,0xb9a9d6,.9).strokeRoundedRect(side,y,w-side*2,bh,14); this.lvlUp.add(g);   /* v8.3.244 เจ้าของ: ไม่เลือก Playstyle ก็ได้ */
+      const a=this.add.text(w/2,y+15,o.emoji+' '+o.title,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#fff3df'}).setOrigin(.5),b=this.add.text(w/2,y+33,'Get a normal card instead',{fontFamily:'sans-serif',fontSize:'11px',color:'#cbbfda'}).setOrigin(.5); this.lvlUp.add(a); this.lvlUp.add(b); this.lvlCards.push({left:side,right:w-side,top:y,bottom:y+bh,apply:o.apply,title:o.title,opt:o}); }
     const pathPick=opts[0]&&(opts[0].kind==='Build Path'||opts[0].kind==='Flavor Infusion'); if(pathPick)t.setText(opts[0].kind==='Build Path'?'🛤 CHOOSE YOUR BUILD PATH · tap twice':'🍯 INFUSION — pick 1 · tap again to confirm');
-    else if(opts[0]?.kind==='Playstyle')t.setText('🎭 PLAYSTYLE · pick one · tap twice');
+    else if(opts[0]?.kind==='Playstyle')t.setText('🎭 PLAYSTYLE · pick one or skip · tap twice');
     else if(mutPick)t.setText('🧬 MUTATION · pick one · tap twice'); else if(evoPick)t.setText('✨ EVOLUTION · tap twice to evolve');
     this.lvlTitleArt?.(t,this._chestReward?1:this._relicPick?2:pathPick?3:0,!_wasLvl);
-    if(_nt)this.drawCardIntro(_nt,side,startY+rows*(ch+gap)+4,w-side*2,_nH-10);
+    if(_nt)this.drawCardIntro(_nt,side,startY+rows*(ch+gap)+4+(skipBar?58:0),w-side*2,_nH-10);
     if(resizeTutorial&&prior){
       const pick=this.lvlCards.find(c=>c.opt===prior);
       if(pick){ this._pendingCardConfirm=pick; this.highlightCard(pick); if(!pick.onFocus)t.setText('Tap again to confirm'); }

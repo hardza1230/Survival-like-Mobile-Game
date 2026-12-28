@@ -266,7 +266,7 @@ class Game extends Phaser.Scene {
     keys.push(...Object.keys(ASSET_FX).filter(k=>k.startsWith('st_')),'st_icons');   // v8.0.85 ใบ 62 สถานะติดตัว ทุกด่านใช้ร่วม (≈3.8 MiB)
     if(idx>=5)keys.push('floor_c'+(idx<10?'2'+(idx-4):'3'+(idx-9)));
     if(typeof GREED_FROM!=='undefined'&&idx>=GREED_FROM)keys.push('gr115_juicy','gr115_boss','gr115_feast','gr115_hud_greed','gr115_fx_greed_take');   /* v8.3.168 ใบ 115 ไอคอนต้องพร้อมก่อนเลเวลอัปแรก */
-    if(typeof UNIQUE_ICONS!=='undefined')keys.push(...Object.values(UNIQUE_ICONS[this.character||Save.data?.character||'momo']||{})); if(typeof PLAYSTYLES!=='undefined'&&idx>=PLAYSTYLE_FROM)keys.push(...PLAYSTYLES.map(p=>'ps118_'+p.id),'ps118_field_plate','ps118_field_bomb');   /* v8.3.201 ใบ 118/120 */
+    if(typeof UNIQUE_ICONS!=='undefined')keys.push(...Object.values(UNIQUE_ICONS[this.character||Save.data?.character||'momo']||{})); if(typeof PLAYSTYLES!=='undefined'&&idx>=PLAYSTYLE_FROM)keys.push(...PLAYSTYLES.map(p=>'ps118_'+p.id).filter(k=>ASSET_IMAGES[k]),'gr115_oath_refuse','ps118_field_plate','ps118_field_bomb');   /* v8.3.201 ใบ 118/120 */
     if(this.runArtEndgame?.())keys.push(...Object.keys(ASSET_IMAGES).filter(k=>k.startsWith('dv_shrine_')||k.startsWith('gear_uq_')));
     if(typeof OATH_UNLOCK!=='undefined'&&(Save.data?.unlockedStage||0)>=OATH_UNLOCK)keys.push('gr115_oath_glass','gr115_oath_restless','gr115_oath_greedy','gr115_oath_refuse','gr115_fx_oath_seal','gr115_fx_oath_aura');
     if(idx>=0&&idx<15&&typeof C1_SIDE_EVENTS!=='undefined')keys.push(...C1_SIDE_EVENTS.map(e=>e.key));
@@ -574,7 +574,7 @@ class Game extends Phaser.Scene {
     else if(!this.dashReady||this.state!=='play'||(this.character==='taro'&&this.basicAttack?.path==='tempest'&&this.dashTime>0)) return;
     if(this._impalerCharge)this.releaseImpalerCharge(false);if(this._berryCharge)this.releaseBerryCharge(false);
     if(this.player&&this.player._pt&&this.player._pt.hsDash)this._ptHsNext=true;
-    this.charPassiveOnDash(); this.ancientEchoDash(); this.fireRecipes('dash'); if(!coc){ this.dashReady=false; this.dashCdMax=1.1*(this.player.dashCdMul||1)*(this.character==='taro'&&this.basicAttack?.path==='tempest'?taroGaleCooldown(this.basicAttack):1);this.dashCd=this.dashCdMax; } this.dashTime=0.16; this.cocoaDashBuff(); if(coc)this.cocoaOnDash(); this._coachDash=(this._coachDash||0)+1;   // v5.69 dash ตัดคอมโบ · v5.70.1 แก้ตัวนับ tutorial ที่หลุดเข้า comment
+    this.charPassiveOnDash(); this.ancientEchoDash(); this.fireRecipes('dash'); if(!coc){ this.dashReady=false; this.dashCdMax=1.1*(this.player.dashCdMul||1)*(this.psDashCd?.()||1)*(this.character==='taro'&&this.basicAttack?.path==='tempest'?taroGaleCooldown(this.basicAttack):1);this.dashCd=this.dashCdMax; } this.dashTime=0.16; this.cocoaDashBuff(); if(coc)this.cocoaOnDash(); this._coachDash=(this._coachDash||0)+1;   // v5.69 dash ตัดคอมโบ · v5.70.1 แก้ตัวนับ tutorial ที่หลุดเข้า comment
     const d=this.moveDir.clone().normalize();
     this.dashTime=0.2; this._lastDashAt=this.elapsed||0;if(this.player.forgeMods){const r=forgeState(this);r.dashUntil=(this.elapsed||0)+1.5;r.dashPrimed=true;}
     if(this.character==='momo'){this._attackPoseTime=0;this._poseHold=0;this._momoDashT=0;}

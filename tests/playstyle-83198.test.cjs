@@ -2,8 +2,8 @@
 const fs=require('fs'),assert=require('assert');
 const cfg=fs.readFileSync('src/00-config.js','utf8'),src=fs.readFileSync('src/26-game-cards-attacks.js','utf8');
 const a=cfg.indexOf('const PLAYSTYLE_LV='),b=cfg.indexOf('\n];',a)+3,m0=src.indexOf('  psTake(id){'),m1=src.indexOf('  greedClear(){',m0);assert(a>0&&m0>0&&m1>m0);
-const {C,N,L,LV,FROM}=new Function(cfg.slice(a,b)+';return{C:class{'+src.slice(m0,m1)+'},N:PS_NUM,L:PLAYSTYLES,LV:PLAYSTYLE_LV,FROM:PLAYSTYLE_FROM}')();
-assert.strictEqual(LV,9);assert.strictEqual(FROM,5);assert.strictEqual(L.length,6);for(const c of L)assert(!/[\u0E00-\u0E7F]/.test(c.name+c.headline+c.desc));
+const {C,N,L,LV,FROM}=new Function('const inMapPt=(x,y)=>[x,y];'+cfg.slice(a,b)+';return{C:class{'+src.slice(m0,m1)+'},N:PS_NUM,L:PLAYSTYLES,LV:PLAYSTYLE_LV,FROM:PLAYSTYLE_FROM}')();
+assert.strictEqual(LV,9);assert.strictEqual(FROM,5);assert.strictEqual(L.length,24);for(const c of L)assert(!/[\u0E00-\u0E7F]/.test(c.name+c.headline+c.desc));
 const obj=()=>{const o={alive:true};for(const k of ['setOrigin','setDepth','setTint','setDisplaySize','setPosition','setAlpha','setScale','setStrokeStyle'])o[k]=()=>o;o.destroy=()=>{o.alive=false;};return o;};
 const foe=(x,y,o={})=>({active:true,hp:100,maxhp:100,x,y,setPosition(X,Y){this.x=X;this.y=Y;},...o});
 const mk=(id,foes=[])=>{const s=new C();Object.assign(s,{state:'play',elapsed:0,player:{x:0,y:0},made:[],booms:[],hits:[],dist:(x,y,u,v)=>Math.hypot(x-u,y-v),relicDmg:m=>m*10,camWorld:o=>o,basicAttackInfo:()=>({skill:'sprinkle'}),
