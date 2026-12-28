@@ -94,7 +94,7 @@ const PASSIVES = {
 };
 /* ---- 🔮 RELICS (v4.57): ของวิเศษในรัน — เปลี่ยน "กลไก" ไม่ใช่แค่ +ตัวเลข · ถือได้ RELIC_CAP ชิ้น/ด่าน (รีเซ็ตพร้อม loadout)
    ได้จาก: เลเวล 6 (การันตี) · กล่องมินิบอส · กล่องลับในแมพ 30% · hook อยู่ที่ damage/killEnemy/hurtPlayer/die/doDash (ดู relicOn*) */
-const RELIC_CAP = 5;   // v6.72: Relic + Modifier + Trade-off รวมช่องเดียว (เดิม Relic 3 + Mod 3 + Trade 2)
+const RELIC_CAP = 2;   // v8.3.244 เจ้าของ 28 ธ.ค.: 5 → 2 ชิ้น/ด่าน · v6.72: Relic + Modifier + Trade-off รวมช่องเดียว (เดิม Relic 3 + Mod 3 + Trade 2)
 const RELICS = {
   splinter:  { emoji:'💥', name:'Crit Splinter',  headline:'Crits shoot 2 shards', desc:'Crits splinter into 2 shards that hit nearby enemies for 40% damage' },
   leech:     { emoji:'🩸', name:'Berry Leech',    headline:'Crits heal you', desc:'Crits heal 1% max HP (0.25s cooldown)' },
