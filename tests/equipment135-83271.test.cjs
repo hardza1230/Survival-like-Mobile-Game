@@ -1,0 +1,25 @@
+// v8.3.271 order 135: 80 new gear pieces, theme line, half/half drops, icons loaded per owned piece
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),crypto=require('crypto'),R=path.join(__dirname,'..'),s=fs.readFileSync(path.join(R,'game.js'),'utf8'),D='assets/incoming/equipment135/';
+let M=JSON.parse(fs.readFileSync(path.join(R,D+'MANIFEST.json'),'utf8'));M=Array.isArray(M)?M:M.files||M.assets;assert.strictEqual(M.length,5);const ids=[];
+for(const r of M){const b=fs.readFileSync(path.join(R,D+r.file));assert.strictEqual(crypto.createHash('sha256').update(b).digest('hex'),r.sha256,r.key);r.cells.forEach(c=>ids.push(c.key||c));}
+assert.strictEqual(new Set(ids).size,80);let sum=0;for(const id of ids){const f='assets/gear/eq135/'+id+'.webp';assert.ok(s.includes(`gear_${id}:'${f}'`),id);const b=fs.readFileSync(path.join(R,f));assert.strictEqual(b.toString('latin1',0,4),'RIFF');sum+=b.length;}assert.ok(sum<1.5e6,'shipped '+sum);
+const re=eval(s.match(/const LAZY_MENU_ART_RE=(\/[^\n]*?\/);/)[1]);assert.ok(re.test('assets/gear/eq135/ri_empty_setting.webp')&&!re.test('assets/gear/rings/ri_gold.webp'),'new icons never boot');
+const ctx={Math,STAT_CAPS:{cdMulMin:0},GEAR_SIMPLE:true,Save:{data:{unlockedStage:15}}};vm.createContext(ctx);const cut=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+vm.runInContext(cut('const GEAR = {','/* ---- GEAR SETS')+cut('const UNIQUE_GEAR','function uniqueForTheme')+cut('const GEAR_ALL=[]','\n')+';'+cut('function clampItemChapter','\n')+';'+cut('const IMPLICIT_TIER=','\n')+';'+cut('const IMPLICIT_POOL=[','// ไอเทมเก่า')+'function currentItemChapter(){return 1;}'+cut('function gearPool(','// v4.33')+';Object.assign(this,{GEAR,GEAR_ALL,GEAR_THEME,IMPLICIT_POOL,rollImplicit,gearPool,gearHalf,gearPick});',ctx);
+const {GEAR_ALL,GEAR_THEME,IMPLICIT_POOL,rollImplicit,gearPool,gearPick}=ctx,SL=['gloves','armor','boots','amulet','ring'],N=GEAR_ALL.filter(g=>g.eq135);
+assert.deepStrictEqual([...N.map(g=>g.id)].sort(),[...ids].sort());assert.strictEqual(new Set(GEAR_ALL.map(g=>g.id)).size,GEAR_ALL.length);assert.strictEqual(new Set(GEAR_ALL.filter(g=>g.tier!=='start').map(g=>g.name)).size,GEAR_ALL.filter(g=>g.tier!=='start').length,'no duplicate names');
+for(const sl of SL){for(let c=1;c<=5;c++)assert.deepStrictEqual([...N.filter(g=>g.slot===sl&&g.th===c).map(g=>g.tier)],['common','rare','epic'],sl+c);assert.strictEqual(N.filter(g=>g.slot===sl&&g.tier==='legend'&&!g.th).length,1);}
+// themed piece: one line from its theme, inside the normal range, at every item level
+for(let c=1;c<=5;c++)for(const sl of SL){const L=GEAR_THEME[c][sl];assert.ok(L.length&&L.every(i=>IMPLICIT_POOL.some(x=>x.id===i)),c+sl);for(const lv of [1,15,40,60,100])for(let k=0;k<30;k++){const r=rollImplicit(sl,lv,'epic',null,c),d=IMPLICIT_POOL.find(x=>x.id===r.id);assert.ok(L.includes(r.id)&&r.v>=d.r[0]-.05&&r.v<=d.r[1]+.05,c+sl+lv);}}
+for(let k=0;k<200;k++){const id=rollImplicit('boots',60,'rare').id,d=IMPLICIT_POOL.find(x=>x.id===id);assert.ok(!d.slots||d.slots.includes('boots'),'old gear keeps its own pool');}
+// drops: only this chapter's theme, weapon share unchanged, old and new half each
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(const t of ['common','rare','epic','legend'])for(let c=1;c<=5;c++){const p=gearPool(t,c),old=p.filter(g=>!g.eq135),W=old.filter(g=>g.slot==='weapon').length/old.length;assert.ok(p.every(g=>!g.th||g.th===c));assert.strictEqual(p.filter(g=>g.eq135).length,5);let w=0,o=0,n=0;for(let k=0;k<20000;k++){const g=gearPick(p,rnd);if(g.slot==='weapon')w++;else if(g.eq135)n++;else o++;}assert.ok(Math.abs(w/20000-W)<.02,t+c+' weapon share');assert.ok(Math.abs(n/(n+o)-.5)<.02,t+c+' half');}
+// icons: only owned pieces and what the Bazaar sells
+const m=n=>{const i=s.indexOf('\n  '+n+'('),r=/\n  (?:\/\*|\/\/|[A-Za-z_$][\w$]*\()/g;r.lastIndex=i+4;return s.slice(i,r.exec(s).index);};
+ctx.ASSET_IMAGES=Object.fromEntries(ids.map(i=>['gear_'+i,'assets/gear/eq135/'+i+'.webp']));ctx.ASSET_IMAGES.gear_ri_gold='assets/gear/rings/ri_gold.webp';ctx.Date=Date;ctx.Save.data={gearItems:[{baseId:'ri_washer_ring'},{baseId:'ri_gold'}]};
+vm.runInContext('this.G=class{'+m('eqArtIds')+m('eqArtNeed')+m('eqArt')+'}',ctx);const g=new ctx.G(),got=[];Object.assign(g,{state:'menu',menuScreen:'gear',built:0,realTex:k=>got.includes(k),buildMenuScreen(){this.built++;},bazaarStock:()=>({gear:[{id:'bo_pepper_kicks'}]}),ensureGroup(f,done){for(const k in ctx.ASSET_IMAGES)if(f(k))got.push(k);done();}});
+g.eqArt(null,'hub');assert.strictEqual(got.length,0);g.eqArt(null,'gear');assert.deepStrictEqual(got,['gear_ri_washer_ring']);assert.strictEqual(g.built,1);g.eqArt(null,'gear');assert.strictEqual(g.built,1,'no rebuild loop');g.eqArt(['bo_ash_sandals']);assert.strictEqual(got.length,2);
+assert.ok(g.eqArtNeed('gear_bo_pepper_kicks',ctx.ASSET_IMAGES.gear_bo_pepper_kicks,'bazaar')&&!g.eqArtNeed('gear_bo_pepper_kicks',ctx.ASSET_IMAGES.gear_bo_pepper_kicks,'gear')&&g.eqArtNeed('gear_ri_gold','assets/gear/rings/ri_gold.webp','gear'));
+assert.ok(s.includes("['wings','Back']"));
+console.log('equipment 135 ok');

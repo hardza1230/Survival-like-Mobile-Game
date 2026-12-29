@@ -1788,8 +1788,8 @@
       if(typeof Save!=='undefined')Save.addCurrency?.('transmute',jCream);
       let jGear='';
       if(tier>=3&&typeof GEAR_ALL!=='undefined'&&typeof Save!=='undefined'){
-        const gTier=tier>=4?'epic':'rare',pool=GEAR_ALL.filter(b=>b.tier===gTier&&!b.unique),pick=pool[Math.floor(Math.random()*pool.length)];
-        if(pick&&typeof rollItemLevel==='function'){ const il=rollItemLevel(this.stageIndex||0,1); Save.receiveGearInstance?.(pick.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); jGear=' · 🎁 '+gTier.toUpperCase()+' Gear!'; }
+        const gTier=tier>=4?'epic':'rare',il=typeof rollItemLevel==='function'?rollItemLevel(this.stageIndex||0,1):0,pool=GEAR_ALL.filter(b=>b.tier===gTier&&!b.unique&&(!b.th||b.th===itemChapterFromLevel(il))),pick=typeof gearPick==='function'?gearPick(pool):pool[Math.floor(Math.random()*pool.length)];
+        if(pick&&il){ this.eqArt?.([pick.id]); Save.receiveGearInstance?.(pick.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); jGear=' · 🎁 '+gTier.toUpperCase()+' Gear!'; }
       }
       this.showBanner?.('🌫️ DELIRIUM CLEAR · T'+tier,'🍬 +'+jSugar+'  ·  🟢 +'+jCream+jGear,2400);
       this.time?.delayedCall?.(650,()=>{ if(this._cleanAir!==c)return; this.screenFlash?.(0xffffff,.8,420); c.phase='end'; c.t=0; }); } }

@@ -241,6 +241,11 @@ class Game extends Phaser.Scene {
 
   texFreeStages(idx){ try{ const keep=this.texStageKeep(idx),n=this.texEvict((k,c)=>c==='stage'&&!keep.has(k),null); if(n)this._texFreedStages=(this._texFreedStages||0)+n; return n; }catch(e){ return 0; } }
   // หน้าเมนูย่อย: ภาพ lazy ของกลุ่มหน้านี้ที่ยังไม่ถอดรหัส
+  /* v8.3.271 ไอคอนใบ 135 (80 ชิ้น) โหลดเฉพาะชิ้นที่มีอยู่ หรือชิ้นที่ Bazaar วางขาย · eqArt = โหลดชิ้นที่ขาดแล้ววาดหน้าเดิมใหม่ */
+  eqArtIds(s){ const ids=new Set((Save.data.gearItems||[]).concat(Save.data.gearInbox||[]).map(it=>it?.baseId)); if(s==='bazaar')try{ this.bazaarStock().gear.forEach(it=>ids.add(it.id)); }catch(e){} return ids; }
+  eqArtNeed(k,u,s){ return !(u||'').includes('/gear/eq135/')||this.eqArtIds(s).has(k.slice(5)); }
+  eqArt(ids,s){ if(!this.ensureGroup||!ids&&!/^(gear|craft|merge|gLoadout|stats|tradein|gearInbox|bazaar)$/.test(s||''))return; const T=this._eqTry||(this._eqTry={}),now=Date.now(),need=[...(ids||this.eqArtIds(s))].map(id=>'gear_'+id).filter(k=>(ASSET_IMAGES[k]||'').includes('/gear/eq135/')&&!this.realTex(k)&&now-(T[k]||0)>15000);
+    if(!need.length)return; need.forEach(k=>T[k]=now); const S=new Set(need); this.ensureGroup(k=>S.has(k),()=>{ need.forEach(k=>{ if(this.realTex(k))delete T[k]; }); if(s&&this.state==='menu'&&this.menuScreen===s&&!this._bazBusy)this.buildMenuScreen(); },{all:true,quiet:true}); }
   equipmentAssetNeeded(k,u){
     if(u.includes('/character_cards/'))return k==='card_'+(this.character||Save.data.character||'momo');
     if(u.includes('/hero_roster_ui/'))return ['hr_ui_back','hr_ui_currency','hr_ui_tab_on','hr_ui_tab_off','hr_ic_back','hr_ic_candy','hr_ic_melee','hr_ic_control','hr_ic_precision'].includes(k);
@@ -258,7 +263,7 @@ class Game extends Phaser.Scene {
       try{ const urls=miss.map(k=>ASSET_IMAGES[k]||ASSET_SHEETS[k]?.url).filter(Boolean); let i=0; const step=()=>{ if(this.state!=='menu'){ this._prefetchOn=false; return; } const b=urls.slice(i,i+4); i+=4; if(!b.length){ setTimeout(next,400); return; } Promise.all(b.map(u=>fetch(verUrl(u)).then(r=>r.ok&&r.blob()).catch(()=>null))).then(()=>setTimeout(step,120)); }; if(typeof fetch==='function')step(); else next(); }catch(e){ this._prefetchOn=false; } };
     setTimeout(next,1500); }
   menuLazyMissing(s){ const re=menuGroupRe(s),ch=this.character||Save.data.character||'momo',out=[];
-    const chk=(k,u)=>{ if(re.test(u||'')&&(!['gear','craft'].includes(s)||this.equipmentAssetNeeded(k,u||''))&&lazyArt(k,u,ch)&&artClass(k,u)!=='hero'&&!k.startsWith('screen_')&&!this.realTex(k))out.push(k); };
+    const chk=(k,u)=>{ if(re.test(u||'')&&(!this.eqArtNeed||this.eqArtNeed(k,u||'',s))&&(!['gear','craft'].includes(s)||this.equipmentAssetNeeded(k,u||''))&&lazyArt(k,u,ch)&&artClass(k,u)!=='hero'&&!k.startsWith('screen_')&&!this.realTex(k))out.push(k); };
     for(const k in ASSET_IMAGES)chk(k,ASSET_IMAGES[k]); for(const k in ASSET_SHEETS)chk(k,ASSET_SHEETS[k].url); return out; }
   stageArtKeys(idx){
     const keys=['side_a_icons','bg'+(idx+1),...(STAGE_SHEETS[idx]||[]),'result_victory','result_defeat','sc44_background','sc44_frame','bv46_key','sc79_header_plate','sc79_medallion','sc79_medallion_back','sc79_rays','sc79_star_socket',...RUBY_STAGE_KEYS];

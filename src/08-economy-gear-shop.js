@@ -343,7 +343,7 @@ const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยาย�
 /* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
 function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
-const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
+const COS_SLOTS=[['skin','Skins'],['wings','Back'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
@@ -1422,6 +1422,23 @@ const UNIQUE_GEAR={
   armor2:{ slot:'armor', id:'uq_rage_apron', chapter:5, tier:'legend', unique:true, themes:[0,7,14], emoji:'😤', name:'Rage Apron', cost:0, enh:true, desc:'HEIRLOOM · up to ×2 damage as HP drops · but -15% max HP', apply:(p,lv)=>{p._tdBerserk=true;p._uqGlass=0.85;} },
   gloves2:{ slot:'gloves', id:'uq_giant_gloves', chapter:5, tier:'legend', unique:true, themes:[3,6,12], emoji:'🥊', name:'Bossbreaker Gloves', cost:0, enh:true, desc:'HEIRLOOM · +45% damage vs elites & bosses · but -10% move speed', apply:(p,lv)=>{p._cond=p._cond||{};p._cond.c_boss=(p._cond.c_boss||0)+3;p.baseSpeed*=0.90;} }
 };
+/* v8.3.271 ใบ 135 (เจ้าของ 29 ธ.ค.): Equipment ใหม่ 80 ชิ้น · ช่องละ 16 = 5 ธีม × Common/Rare/Epic + Legend 1
+   พลังเท่าของเดิม (ค่าประจำช่อง + ค่าติดตัว 1 บรรทัด + mod) · ค่าติดตัวสุ่มจากกลุ่มของธีม (GEAR_THEME) · Legend สุ่มจากทุกแบบเหมือนเดิม
+   ดรอปเฉพาะ Chapter ของธีม · ช่องที่ไม่ใช่อาวุธ: ของเดิม/ของใหม่ อย่างละครึ่ง (gearHalf) */
+const GEAR135={
+  gloves:[['gl_biscuit_grips','Biscuit Grips'],['gl_jam_jar_gauntlets','Jam Jar Gauntlets'],['gl_honeycomb_fists','Honeycomb Fists'],['gl_rubber_scrubbers','Rubber Scrubbers'],['gl_valve_grips','Valve Grips'],['gl_pressure_knuckles','Pressure Knuckles'],['gl_char_mitts','Char Mitts'],['gl_chili_claws','Chili Claws'],['gl_magma_kneaders','Magma Kneaders'],['gl_snowball_mittens','Snowball Mittens'],['gl_icicle_fingers','Icicle Fingers'],['gl_glacier_hands','Glacier Hands'],['gl_hollow_wraps','Hollow Wraps'],['gl_thorn_clutches','Thorn Clutches'],['gl_maw_gauntlets','Maw Gauntlets'],['lg_sugar_titan_hands','Sugar Titan Hands']],
+  armor:[['ar_flour_sack_vest','Flour Sack Vest'],['ar_waffle_plate','Waffle Plate'],['ar_caramel_cuirass','Caramel Cuirass'],['ar_raincoat','Raincoat'],['ar_grate_mail','Grate Mail'],['ar_boiler_suit','Boiler Suit'],['ar_soot_jacket','Soot Jacket'],['ar_griddle_guard','Griddle Guard'],['ar_ember_mantle','Ember Mantle'],['ar_puffy_parka','Puffy Parka'],['ar_sleet_mail','Sleet Mail'],['ar_aurora_plate','Aurora Plate'],['ar_tattered_feast_coat','Tattered Feast Coat'],['ar_root_carapace','Root Carapace'],['ar_crownless_regalia','Crownless Regalia'],['lg_heart_seed_aegis','Heart Seed Aegis']],
+  boots:[['bo_cookie_clogs','Cookie Clogs'],['bo_licorice_laces','Licorice Laces'],['bo_butter_skates','Butter Skates'],['bo_puddle_galoshes','Puddle Galoshes'],['bo_pipe_stompers','Pipe Stompers'],['bo_bubble_jets','Bubble Jets'],['bo_ash_sandals','Ash Sandals'],['bo_pepper_kicks','Pepper Kicks'],['bo_furnace_greaves','Furnace Greaves'],['bo_woolly_boots','Woolly Boots'],['bo_frostbite_cleats','Frostbite Cleats'],['bo_blizzard_striders','Blizzard Striders'],['bo_sleepwalker_slippers','Sleepwalker Slippers'],['bo_bramble_walkers','Bramble Walkers'],['bo_nightfall_heels','Nightfall Heels'],['lg_rainbow_road_runners','Rainbow Road Runners']],
+  amulet:[['am_pretzel_charm','Pretzel Charm'],['am_cherry_twins','Cherry Twins'],['am_royal_icing_locket','Royal Icing Locket'],['am_bottle_cap_tag','Bottle Cap Tag'],['am_pearl_drop','Pearl Drop'],['am_tide_compass','Tide Compass'],['am_match_bundle','Match Bundle'],['am_pepper_pendant','Pepper Pendant'],['am_sunforge_core','Sunforge Core'],['am_snowflake_tag','Snowflake Tag'],['am_frozen_berry','Frozen Berry'],['am_polar_lantern','Polar Lantern'],['am_loose_tooth','Loose Tooth'],['am_sleeping_eye','Sleeping Eye'],['am_eclipse_bite','Eclipse Bite'],['lg_first_sprout','First Sprout']],
+  ring:[['ri_doughnut_ring','Doughnut Ring'],['ri_butterscotch_band','Butterscotch Band'],['ri_honey_seal','Honey Seal'],['ri_washer_ring','Washer Ring'],['ri_bubble_ring','Bubble Ring'],['ri_whirlpool_band','Whirlpool Band'],['ri_copper_coil','Copper Coil'],['ri_paprika_signet','Paprika Signet'],['ri_cinder_crown','Cinder Crown'],['ri_ice_pop_ring','Ice Pop Ring'],['ri_frosted_twin','Frosted Twin'],['ri_star_of_winter','Star of Winter'],['ri_crumb_ring','Crumb Ring'],['ri_briar_band','Briar Band'],['ri_empty_setting','Empty Setting'],['lg_wishing_star_ring','Wishing Star Ring']]};
+const GEAR_THEME={
+  1:{name:'Pantry',gloves:['i_hp','i_dmg'],armor:['i_regen','i_lifekill'],boots:['i_hp','i_pick'],amulet:['i_hp','i_regen','i_dmg'],ring:['i_dmg','i_regen']},
+  2:{name:'Drain',gloves:['i_cd'],armor:['i_cd'],boots:['i_cd'],amulet:['i_uniq','i_xp'],ring:['i_cd']},
+  3:{name:'Stove',gloves:['i_dmg','i_area'],armor:['i_dmg'],boots:['i_dmg'],amulet:['i_dmg','i_critdmg'],ring:['i_dmg','i_critdmg']},
+  4:{name:'Frost',gloves:['i_def'],armor:['i_def'],boots:['i_def','i_crit'],amulet:['i_crit','i_def'],ring:['i_crit']},
+  5:{name:'Hunger',gloves:['i_exec'],armor:['i_exec','i_lifekill'],boots:['i_exec'],amulet:['i_exec','i_boss'],ring:['i_exec','i_boss']}};
+{ const em={gloves:'🧤',armor:'🛡️',boots:'👢',amulet:'📿',ring:'💍'},T=['common','rare','epic'],cost={common:140,rare:320,epic:660,legend:0};
+  for(const sl in GEAR135)GEAR135[sl].forEach(([id,name],i)=>{ const lg=i===15,tier=lg?'legend':T[i%3],it={id,eq135:1,tier,emoji:em[sl],name,cost:cost[tier],enh:true,desc:'',apply:()=>{}}; if(!lg)it.th=it.chapter=Math.floor(i/3)+1; GEAR[sl].push(it); }); }
 for(const _s in UNIQUE_GEAR){const _u=UNIQUE_GEAR[_s],_k=_u.slot||_s;if(GEAR[_k])GEAR[_k].push(_u);}
 function uniqueForTheme(t){ return Object.values(UNIQUE_GEAR).filter(u=>u.themes.includes(t)); }
 const GEAR_ALL=[];for(const _s in GEAR)for(const _it of GEAR[_s])GEAR_ALL.push(Object.assign({slot:_s,craftTags:[_s,'chapter_'+(_it.chapter||1),_it.tier]},_it));
@@ -1527,13 +1544,14 @@ const IMPLICIT_POOL=[
 ];
 function implicitDef(id){return IMPLICIT_POOL.find(x=>x.id===id);}
 function _uidSeed(s){let h=2166136261;s=String(s||'x');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function rollImplicit(slot,ilvl,grade,rnd){rnd=rnd||Math.random;const l=Math.max(1,ilvl||1),pool=IMPLICIT_POOL.filter(x=>x.min<=l&&(!x.slots||x.slots.includes(slot)));if(!pool.length)return null;
+function rollImplicit(slot,ilvl,grade,rnd,th){rnd=rnd||Math.random;const l=Math.max(1,ilvl||1),tl=th&&typeof GEAR_THEME!=='undefined'&&GEAR_THEME[th]?.[slot];let pool=IMPLICIT_POOL.filter(x=>x.min<=l&&(tl?tl.includes(x.id):!x.slots||x.slots.includes(slot)));
+  if(tl&&!pool.length){const x=implicitDef(tl[0]);return {id:x.id,v:x.r[0]};}   /* v8.3.271 ของธีมที่เลเวลยังไม่ถึง = ได้ค่าต่ำสุดของธีม */ if(!pool.length)return null;
   const boost=grade==='legend'?2:grade==='epic'?1.4:1,wt=x=>IMPLICIT_RANK_W[x.rank]*(x.rank>=3?boost:1);let tot=0;for(const x of pool)tot+=wt(x);let r=rnd()*tot,pick=pool[pool.length-1];for(const x of pool){r-=wt(x);if(r<=0){pick=x;break;}}
   const v=pick.r[0]+(pick.r[1]-pick.r[0])*rnd();return {id:pick.id,v:Math.round(v*10)/10};}
 // ไอเทมเก่า/ไอเทมใหม่ที่ยังไม่มี implicit → สุ่มแบบ seed จาก uid (ผลคงที่ทุกครั้ง)
 function ensureImplicit(item){if(!item)return null;const base=GEAR_ALL.find(g=>g.id===item.baseId);if(!base||base.tier==='start'||base.unique)return null;
   if(item.implicit&&implicitDef(item.implicit.id))return item.implicit;let s=_uidSeed(item.uid);const rnd=()=>{s=(Math.imul(s^(s>>>15),2246822507)+0x9e3779b9)>>>0;return (s%100000)/100000;};
-  item.implicit=rollImplicit(item.slot||base.slot,item.itemLevel,base.tier,rnd);return item.implicit;}
+  item.implicit=rollImplicit(item.slot||base.slot,item.itemLevel,base.tier,rnd,base.th);return item.implicit;}
 function implicitText(item){const im=gearImplicit(item),d=im&&implicitDef(im.id);return d?d.emoji+' '+d.label+' '+d.fmt(im.v):'';}
 function applyScaledGear(p,it,lv,ilvl,inst){if(it&&!it.unique&&inst){const im=gearImplicit(inst),d=im&&implicitDef(im.id);if(d&&!weaponLocalMod(inst,im.id))d.apply(p,im.v);return;}
   const f=gearBaseScale(ilvl),add=['dmgMul','critChance','critMul','maxhp','regen','regenFlat','pickup','lifeOnKill','lowHpDmg','bossDmg','lowHpGuard','flatDmg','lifesteal'],mul=['cdMul','dmgTakenMul','baseSpeed','xpMul','dashCdMul'],b={};
@@ -1543,7 +1561,10 @@ function applyItemLevelBonus(p,item){const bse=item&&GEAR_ALL.find(g=>g.id===ite
   applyGearBaseStats(p,item);const q=Math.max(0,Math.min(1,((Number(item&&item.itemLevel)||1)-1)/99)),slot=item&&item.slot;
   void q;void slot;   // v6.55.32: per-slot iLv bonus removed (implicit scales with iLv instead)
 }
-function gearPool(tier,chapter=currentItemChapter()){const ch=clampItemChapter(chapter),currentWeapons=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot==='weapon'&&((it.chapter||1)===ch||(it.set&&(it.chapter||1)<=ch))),support=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot!=='weapon'&&(it.chapter||1)<=ch);return currentWeapons.concat(support).length?currentWeapons.concat(support):GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&(it.chapter||1)<=ch);}
+function gearPool(tier,chapter=currentItemChapter()){const ch=clampItemChapter(chapter),currentWeapons=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot==='weapon'&&((it.chapter||1)===ch||(it.set&&(it.chapter||1)<=ch))),support=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot!=='weapon'&&(it.th?it.th===ch:(it.chapter||1)<=ch));return currentWeapons.concat(support).length?currentWeapons.concat(support):GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&(it.chapter||1)<=ch);}
+/* v8.3.271 น้ำหนักสุ่ม: น้ำหนักรวมของช่องที่ไม่ใช่อาวุธเท่าเดิม แล้วแบ่งของเดิม/ของใบ 135 อย่างละครึ่ง */
+function gearHalf(pool,w=()=>1){let o=0,n=0;for(const it of pool)if(it.slot!=='weapon'){if(it.eq135)n+=w(it);else o+=w(it);}const nw=o&&n?.5*o/n:1,ow=o&&n?.5:1;return it=>it.slot==='weapon'?1:it.eq135?nw:ow;}
+function gearPick(pool,rnd=Math.random){const w=gearHalf(pool);let t=0;for(const it of pool)t+=w(it);let r=rnd()*t;for(const it of pool){r-=w(it);if(r<=0)return it;}return pool[pool.length-1];}
 // v4.33: gacha เลือก "ช่วง" base item level เป็นชั้นละ 10 (สุ่ม iLv ในช่วง) · ยิ่งช่วงสูง = ของแรงกว่า = แพงขึ้น · เพดาน 60 (iLv 61-100 หาได้จาก drop เท่านั้น) · mod ยังสุ่ม 0-1 เสมอ
 // v6.55.19: เปิดได้ถึงช่วง iLv ที่ความคืบหน้าเนื้อเรื่องถึง (+4) · กัน account ใหม่ซื้ออาวุธ iLv60 (Item Power ×4) ตั้งแต่ต้น
 const SUGAR_CHEST_TINT=0xffb8de,SUGAR_CHEST_ODDS=[['common',.68],['rare',.29],['epic',.03]];

@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.270';
+const GAME_VERSION = '8.3.271';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.271',date:'2026-12-29',title:'Eighty Fresh Finds',items:['80 new Equipment pieces: gloves, armor, boots, amulets and rings','Each Chapter has its own look, and its pieces carry a matching passive line','New pieces drop in stages, chests and the Bazaar next to the old ones','Wardrobe: the Wings tab is now called Back']},
   {v:'8.3.270',date:'2026-12-29',title:'Seventy-Two Little Things',items:['72 new Wardrobe items: 24 back items, 12 hats, 6 glasses, 6 neck items, 12 pets and 12 trails','Bags, capes and tails now share the Wings tab']},
   {v:'8.3.269',date:'2026-12-29',title:'Fifteen Painted Stages',items:['New walls, gates and scenery in every stage from C1-2 to C3-5','Hunt the Threat: 7 hunters, 7 tricks. Break the trick for double damage','Hollow Trees: shake up to 3 times for more fruit, then beat the Great Tree','Seasonal Harvest is now a surprise event from Chapter 2']},
   {v:'8.3.268',date:'2026-12-29',title:'Lanterns and Eight Dishes',items:['Grandma’s Table now offers 8 dishes, with 6 new ones','Escort the Wisp is new: light 3 lanterns by fighting in their glow','Red raiders steal light, but you no longer bleed outside','New Ruby line for Escort the Wisp']},
@@ -3348,6 +3349,86 @@ const ASSET_IMAGES = {
   gear_ri_gold:'assets/gear/rings/ri_gold.webp',
   gear_ri_diamond:'assets/gear/rings/ri_diamond.webp',
   gear_ri_chef:'assets/gear/rings/ri_chef.webp',
+gear_gl_biscuit_grips:'assets/gear/eq135/gl_biscuit_grips.webp',
+  gear_gl_jam_jar_gauntlets:'assets/gear/eq135/gl_jam_jar_gauntlets.webp',
+  gear_gl_honeycomb_fists:'assets/gear/eq135/gl_honeycomb_fists.webp',
+  gear_gl_rubber_scrubbers:'assets/gear/eq135/gl_rubber_scrubbers.webp',
+  gear_gl_valve_grips:'assets/gear/eq135/gl_valve_grips.webp',
+  gear_gl_pressure_knuckles:'assets/gear/eq135/gl_pressure_knuckles.webp',
+  gear_gl_char_mitts:'assets/gear/eq135/gl_char_mitts.webp',
+  gear_gl_chili_claws:'assets/gear/eq135/gl_chili_claws.webp',
+  gear_gl_magma_kneaders:'assets/gear/eq135/gl_magma_kneaders.webp',
+  gear_gl_snowball_mittens:'assets/gear/eq135/gl_snowball_mittens.webp',
+  gear_gl_icicle_fingers:'assets/gear/eq135/gl_icicle_fingers.webp',
+  gear_gl_glacier_hands:'assets/gear/eq135/gl_glacier_hands.webp',
+  gear_gl_hollow_wraps:'assets/gear/eq135/gl_hollow_wraps.webp',
+  gear_gl_thorn_clutches:'assets/gear/eq135/gl_thorn_clutches.webp',
+  gear_gl_maw_gauntlets:'assets/gear/eq135/gl_maw_gauntlets.webp',
+  gear_lg_sugar_titan_hands:'assets/gear/eq135/lg_sugar_titan_hands.webp',
+  gear_ar_flour_sack_vest:'assets/gear/eq135/ar_flour_sack_vest.webp',
+  gear_ar_waffle_plate:'assets/gear/eq135/ar_waffle_plate.webp',
+  gear_ar_caramel_cuirass:'assets/gear/eq135/ar_caramel_cuirass.webp',
+  gear_ar_raincoat:'assets/gear/eq135/ar_raincoat.webp',
+  gear_ar_grate_mail:'assets/gear/eq135/ar_grate_mail.webp',
+  gear_ar_boiler_suit:'assets/gear/eq135/ar_boiler_suit.webp',
+  gear_ar_soot_jacket:'assets/gear/eq135/ar_soot_jacket.webp',
+  gear_ar_griddle_guard:'assets/gear/eq135/ar_griddle_guard.webp',
+  gear_ar_ember_mantle:'assets/gear/eq135/ar_ember_mantle.webp',
+  gear_ar_puffy_parka:'assets/gear/eq135/ar_puffy_parka.webp',
+  gear_ar_sleet_mail:'assets/gear/eq135/ar_sleet_mail.webp',
+  gear_ar_aurora_plate:'assets/gear/eq135/ar_aurora_plate.webp',
+  gear_ar_tattered_feast_coat:'assets/gear/eq135/ar_tattered_feast_coat.webp',
+  gear_ar_root_carapace:'assets/gear/eq135/ar_root_carapace.webp',
+  gear_ar_crownless_regalia:'assets/gear/eq135/ar_crownless_regalia.webp',
+  gear_lg_heart_seed_aegis:'assets/gear/eq135/lg_heart_seed_aegis.webp',
+  gear_bo_cookie_clogs:'assets/gear/eq135/bo_cookie_clogs.webp',
+  gear_bo_licorice_laces:'assets/gear/eq135/bo_licorice_laces.webp',
+  gear_bo_butter_skates:'assets/gear/eq135/bo_butter_skates.webp',
+  gear_bo_puddle_galoshes:'assets/gear/eq135/bo_puddle_galoshes.webp',
+  gear_bo_pipe_stompers:'assets/gear/eq135/bo_pipe_stompers.webp',
+  gear_bo_bubble_jets:'assets/gear/eq135/bo_bubble_jets.webp',
+  gear_bo_ash_sandals:'assets/gear/eq135/bo_ash_sandals.webp',
+  gear_bo_pepper_kicks:'assets/gear/eq135/bo_pepper_kicks.webp',
+  gear_bo_furnace_greaves:'assets/gear/eq135/bo_furnace_greaves.webp',
+  gear_bo_woolly_boots:'assets/gear/eq135/bo_woolly_boots.webp',
+  gear_bo_frostbite_cleats:'assets/gear/eq135/bo_frostbite_cleats.webp',
+  gear_bo_blizzard_striders:'assets/gear/eq135/bo_blizzard_striders.webp',
+  gear_bo_sleepwalker_slippers:'assets/gear/eq135/bo_sleepwalker_slippers.webp',
+  gear_bo_bramble_walkers:'assets/gear/eq135/bo_bramble_walkers.webp',
+  gear_bo_nightfall_heels:'assets/gear/eq135/bo_nightfall_heels.webp',
+  gear_lg_rainbow_road_runners:'assets/gear/eq135/lg_rainbow_road_runners.webp',
+  gear_am_pretzel_charm:'assets/gear/eq135/am_pretzel_charm.webp',
+  gear_am_cherry_twins:'assets/gear/eq135/am_cherry_twins.webp',
+  gear_am_royal_icing_locket:'assets/gear/eq135/am_royal_icing_locket.webp',
+  gear_am_bottle_cap_tag:'assets/gear/eq135/am_bottle_cap_tag.webp',
+  gear_am_pearl_drop:'assets/gear/eq135/am_pearl_drop.webp',
+  gear_am_tide_compass:'assets/gear/eq135/am_tide_compass.webp',
+  gear_am_match_bundle:'assets/gear/eq135/am_match_bundle.webp',
+  gear_am_pepper_pendant:'assets/gear/eq135/am_pepper_pendant.webp',
+  gear_am_sunforge_core:'assets/gear/eq135/am_sunforge_core.webp',
+  gear_am_snowflake_tag:'assets/gear/eq135/am_snowflake_tag.webp',
+  gear_am_frozen_berry:'assets/gear/eq135/am_frozen_berry.webp',
+  gear_am_polar_lantern:'assets/gear/eq135/am_polar_lantern.webp',
+  gear_am_loose_tooth:'assets/gear/eq135/am_loose_tooth.webp',
+  gear_am_sleeping_eye:'assets/gear/eq135/am_sleeping_eye.webp',
+  gear_am_eclipse_bite:'assets/gear/eq135/am_eclipse_bite.webp',
+  gear_lg_first_sprout:'assets/gear/eq135/lg_first_sprout.webp',
+  gear_ri_doughnut_ring:'assets/gear/eq135/ri_doughnut_ring.webp',
+  gear_ri_butterscotch_band:'assets/gear/eq135/ri_butterscotch_band.webp',
+  gear_ri_honey_seal:'assets/gear/eq135/ri_honey_seal.webp',
+  gear_ri_washer_ring:'assets/gear/eq135/ri_washer_ring.webp',
+  gear_ri_bubble_ring:'assets/gear/eq135/ri_bubble_ring.webp',
+  gear_ri_whirlpool_band:'assets/gear/eq135/ri_whirlpool_band.webp',
+  gear_ri_copper_coil:'assets/gear/eq135/ri_copper_coil.webp',
+  gear_ri_paprika_signet:'assets/gear/eq135/ri_paprika_signet.webp',
+  gear_ri_cinder_crown:'assets/gear/eq135/ri_cinder_crown.webp',
+  gear_ri_ice_pop_ring:'assets/gear/eq135/ri_ice_pop_ring.webp',
+  gear_ri_frosted_twin:'assets/gear/eq135/ri_frosted_twin.webp',
+  gear_ri_star_of_winter:'assets/gear/eq135/ri_star_of_winter.webp',
+  gear_ri_crumb_ring:'assets/gear/eq135/ri_crumb_ring.webp',
+  gear_ri_briar_band:'assets/gear/eq135/ri_briar_band.webp',
+  gear_ri_empty_setting:'assets/gear/eq135/ri_empty_setting.webp',
+  gear_lg_wishing_star_ring:'assets/gear/eq135/lg_wishing_star_ring.webp',
   /* v8.3.59 story_intro_fall (Strawberry ตกครัว) เลิกใช้ */ story_final_hunger:'assets/story/final_hunger.webp',
   mui_stat_frame_attack:'assets/art/mobile_ui_789/stat_frame_attack.webp',
   mui_stat_frame_crit:'assets/art/mobile_ui_789/stat_frame_crit.webp',
@@ -6892,7 +6973,7 @@ function bootKeepAudio(k){return k==='bgm_main'||k.startsWith('sfx_ui_');}
 // v7.4 แผนหน่วยความจำกราฟิก: core = ถอดรหัสเข้า GPU ตอนบูต · lazy = ดาวน์โหลดเก็บเครื่องอย่างเดียว ถอดรหัสเมื่อใช้ และคืน GPU ได้
 const HERO_ART_IDS=['momo','mint','cocoa','taro','sesame','yuzu','berry'];
 function artHero(k){ if(k.startsWith('sg92_')||k==='sg_new_primary')return 'momo'; if(k.startsWith('ic_ses811_'))return 'sesame'; if(/^ses_(rune_btn|orb_[pmb]|spell_icons|cast_[pmb]{3}|talent_icons)$/.test(k))return 'sesame'; if(k.startsWith('minion_')||k.startsWith('yz_'))return 'yuzu'; if(k.startsWith('vfx_glacier_'))return 'mint'; const m=/^(?:char|bpx|hero_screen|fx)_([a-z]+)/.exec(k); return m&&HERO_ART_IDS.includes(m[1])?m[1]:null; }
-const LAZY_MENU_ART_RE=/assets\/(?:art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102|events107|wear127|stand128|wardrobe136)\/|ui\/temple\/|character_cards\/|art\/skins(?:69|12[12])\/)/;
+const LAZY_MENU_ART_RE=/assets\/(?:gear\/eq135\/|art\/(?:menu74|patrol70|atlas89|expedition91)\/|art\/menu_(?:screens|stage_cards)\/|incoming\/|art\/(?:menu_orders|login30|cosmetics|wardrobe_wings|wardrobe_motion|chest|journal|book|lobby|tutorial|temple|delve|talents|hero_roster(?:_ui)?|forge_ui|mobile_ui_789|story|storybook98|scrollstory99|garden97|cinestory101|cinestory102|events107|wear127|stand128|wardrobe136)\/|ui\/temple\/|character_cards\/|art\/skins(?:69|12[12])\/)/;
 const LAZY_MENU_KEYS=new Set(['craft_bench_bg','ui_talent_hall','dig_bg','reveal_theater']);   // พื้นหลังหน้าเมนูใหญ่ (_screenBg โหลดเอง)
 function artUrl(k){ return ASSET_IMAGES[k]||(ASSET_SHEETS[k]&&ASSET_SHEETS[k].url)||(ASSET_FX[k]&&ASSET_FX[k].url)||''; }
 // null = core · 'hero' (ฮีโร่ตัวอื่น) · 'stage' (ภาพเฉพาะด่าน) · 'endgame' · 'menu' (หน้าเมนูย่อย)
@@ -9008,7 +9089,7 @@ const COS_LOBBY_MAX=1.6;   // v8.1.58 เจ้าของ: Lobby ขยาย�
 /* ช่องการ์ด Wardrobe: พอดีหน้าเดียว = ไม่มีปุ่มหน้า · ไม่พอ = เว้น 44px ให้ปุ่ม ‹ › */
 function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ceil(n/cols)); if(H/rows-gap>=min)return {per:n,pages:1,ch:Math.min(max,H/rows-gap)}; const h=H-44,r=Math.max(1,Math.floor(h/(min+gap))),per=r*cols; return {per,pages:Math.ceil(n/per),ch:Math.min(max,Math.max(min,h/r-gap))}; }
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
-const COS_SLOTS=[['skin','Skins'],['wings','Wings'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
+const COS_SLOTS=[['skin','Skins'],['wings','Back'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
 const SKIN_PRICE=1200;
 const SKINS=[
@@ -10087,6 +10168,23 @@ const UNIQUE_GEAR={
   armor2:{ slot:'armor', id:'uq_rage_apron', chapter:5, tier:'legend', unique:true, themes:[0,7,14], emoji:'😤', name:'Rage Apron', cost:0, enh:true, desc:'HEIRLOOM · up to ×2 damage as HP drops · but -15% max HP', apply:(p,lv)=>{p._tdBerserk=true;p._uqGlass=0.85;} },
   gloves2:{ slot:'gloves', id:'uq_giant_gloves', chapter:5, tier:'legend', unique:true, themes:[3,6,12], emoji:'🥊', name:'Bossbreaker Gloves', cost:0, enh:true, desc:'HEIRLOOM · +45% damage vs elites & bosses · but -10% move speed', apply:(p,lv)=>{p._cond=p._cond||{};p._cond.c_boss=(p._cond.c_boss||0)+3;p.baseSpeed*=0.90;} }
 };
+/* v8.3.271 ใบ 135 (เจ้าของ 29 ธ.ค.): Equipment ใหม่ 80 ชิ้น · ช่องละ 16 = 5 ธีม × Common/Rare/Epic + Legend 1
+   พลังเท่าของเดิม (ค่าประจำช่อง + ค่าติดตัว 1 บรรทัด + mod) · ค่าติดตัวสุ่มจากกลุ่มของธีม (GEAR_THEME) · Legend สุ่มจากทุกแบบเหมือนเดิม
+   ดรอปเฉพาะ Chapter ของธีม · ช่องที่ไม่ใช่อาวุธ: ของเดิม/ของใหม่ อย่างละครึ่ง (gearHalf) */
+const GEAR135={
+  gloves:[['gl_biscuit_grips','Biscuit Grips'],['gl_jam_jar_gauntlets','Jam Jar Gauntlets'],['gl_honeycomb_fists','Honeycomb Fists'],['gl_rubber_scrubbers','Rubber Scrubbers'],['gl_valve_grips','Valve Grips'],['gl_pressure_knuckles','Pressure Knuckles'],['gl_char_mitts','Char Mitts'],['gl_chili_claws','Chili Claws'],['gl_magma_kneaders','Magma Kneaders'],['gl_snowball_mittens','Snowball Mittens'],['gl_icicle_fingers','Icicle Fingers'],['gl_glacier_hands','Glacier Hands'],['gl_hollow_wraps','Hollow Wraps'],['gl_thorn_clutches','Thorn Clutches'],['gl_maw_gauntlets','Maw Gauntlets'],['lg_sugar_titan_hands','Sugar Titan Hands']],
+  armor:[['ar_flour_sack_vest','Flour Sack Vest'],['ar_waffle_plate','Waffle Plate'],['ar_caramel_cuirass','Caramel Cuirass'],['ar_raincoat','Raincoat'],['ar_grate_mail','Grate Mail'],['ar_boiler_suit','Boiler Suit'],['ar_soot_jacket','Soot Jacket'],['ar_griddle_guard','Griddle Guard'],['ar_ember_mantle','Ember Mantle'],['ar_puffy_parka','Puffy Parka'],['ar_sleet_mail','Sleet Mail'],['ar_aurora_plate','Aurora Plate'],['ar_tattered_feast_coat','Tattered Feast Coat'],['ar_root_carapace','Root Carapace'],['ar_crownless_regalia','Crownless Regalia'],['lg_heart_seed_aegis','Heart Seed Aegis']],
+  boots:[['bo_cookie_clogs','Cookie Clogs'],['bo_licorice_laces','Licorice Laces'],['bo_butter_skates','Butter Skates'],['bo_puddle_galoshes','Puddle Galoshes'],['bo_pipe_stompers','Pipe Stompers'],['bo_bubble_jets','Bubble Jets'],['bo_ash_sandals','Ash Sandals'],['bo_pepper_kicks','Pepper Kicks'],['bo_furnace_greaves','Furnace Greaves'],['bo_woolly_boots','Woolly Boots'],['bo_frostbite_cleats','Frostbite Cleats'],['bo_blizzard_striders','Blizzard Striders'],['bo_sleepwalker_slippers','Sleepwalker Slippers'],['bo_bramble_walkers','Bramble Walkers'],['bo_nightfall_heels','Nightfall Heels'],['lg_rainbow_road_runners','Rainbow Road Runners']],
+  amulet:[['am_pretzel_charm','Pretzel Charm'],['am_cherry_twins','Cherry Twins'],['am_royal_icing_locket','Royal Icing Locket'],['am_bottle_cap_tag','Bottle Cap Tag'],['am_pearl_drop','Pearl Drop'],['am_tide_compass','Tide Compass'],['am_match_bundle','Match Bundle'],['am_pepper_pendant','Pepper Pendant'],['am_sunforge_core','Sunforge Core'],['am_snowflake_tag','Snowflake Tag'],['am_frozen_berry','Frozen Berry'],['am_polar_lantern','Polar Lantern'],['am_loose_tooth','Loose Tooth'],['am_sleeping_eye','Sleeping Eye'],['am_eclipse_bite','Eclipse Bite'],['lg_first_sprout','First Sprout']],
+  ring:[['ri_doughnut_ring','Doughnut Ring'],['ri_butterscotch_band','Butterscotch Band'],['ri_honey_seal','Honey Seal'],['ri_washer_ring','Washer Ring'],['ri_bubble_ring','Bubble Ring'],['ri_whirlpool_band','Whirlpool Band'],['ri_copper_coil','Copper Coil'],['ri_paprika_signet','Paprika Signet'],['ri_cinder_crown','Cinder Crown'],['ri_ice_pop_ring','Ice Pop Ring'],['ri_frosted_twin','Frosted Twin'],['ri_star_of_winter','Star of Winter'],['ri_crumb_ring','Crumb Ring'],['ri_briar_band','Briar Band'],['ri_empty_setting','Empty Setting'],['lg_wishing_star_ring','Wishing Star Ring']]};
+const GEAR_THEME={
+  1:{name:'Pantry',gloves:['i_hp','i_dmg'],armor:['i_regen','i_lifekill'],boots:['i_hp','i_pick'],amulet:['i_hp','i_regen','i_dmg'],ring:['i_dmg','i_regen']},
+  2:{name:'Drain',gloves:['i_cd'],armor:['i_cd'],boots:['i_cd'],amulet:['i_uniq','i_xp'],ring:['i_cd']},
+  3:{name:'Stove',gloves:['i_dmg','i_area'],armor:['i_dmg'],boots:['i_dmg'],amulet:['i_dmg','i_critdmg'],ring:['i_dmg','i_critdmg']},
+  4:{name:'Frost',gloves:['i_def'],armor:['i_def'],boots:['i_def','i_crit'],amulet:['i_crit','i_def'],ring:['i_crit']},
+  5:{name:'Hunger',gloves:['i_exec'],armor:['i_exec','i_lifekill'],boots:['i_exec'],amulet:['i_exec','i_boss'],ring:['i_exec','i_boss']}};
+{ const em={gloves:'🧤',armor:'🛡️',boots:'👢',amulet:'📿',ring:'💍'},T=['common','rare','epic'],cost={common:140,rare:320,epic:660,legend:0};
+  for(const sl in GEAR135)GEAR135[sl].forEach(([id,name],i)=>{ const lg=i===15,tier=lg?'legend':T[i%3],it={id,eq135:1,tier,emoji:em[sl],name,cost:cost[tier],enh:true,desc:'',apply:()=>{}}; if(!lg)it.th=it.chapter=Math.floor(i/3)+1; GEAR[sl].push(it); }); }
 for(const _s in UNIQUE_GEAR){const _u=UNIQUE_GEAR[_s],_k=_u.slot||_s;if(GEAR[_k])GEAR[_k].push(_u);}
 function uniqueForTheme(t){ return Object.values(UNIQUE_GEAR).filter(u=>u.themes.includes(t)); }
 const GEAR_ALL=[];for(const _s in GEAR)for(const _it of GEAR[_s])GEAR_ALL.push(Object.assign({slot:_s,craftTags:[_s,'chapter_'+(_it.chapter||1),_it.tier]},_it));
@@ -10192,13 +10290,14 @@ const IMPLICIT_POOL=[
 ];
 function implicitDef(id){return IMPLICIT_POOL.find(x=>x.id===id);}
 function _uidSeed(s){let h=2166136261;s=String(s||'x');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function rollImplicit(slot,ilvl,grade,rnd){rnd=rnd||Math.random;const l=Math.max(1,ilvl||1),pool=IMPLICIT_POOL.filter(x=>x.min<=l&&(!x.slots||x.slots.includes(slot)));if(!pool.length)return null;
+function rollImplicit(slot,ilvl,grade,rnd,th){rnd=rnd||Math.random;const l=Math.max(1,ilvl||1),tl=th&&typeof GEAR_THEME!=='undefined'&&GEAR_THEME[th]?.[slot];let pool=IMPLICIT_POOL.filter(x=>x.min<=l&&(tl?tl.includes(x.id):!x.slots||x.slots.includes(slot)));
+  if(tl&&!pool.length){const x=implicitDef(tl[0]);return {id:x.id,v:x.r[0]};}   /* v8.3.271 ของธีมที่เลเวลยังไม่ถึง = ได้ค่าต่ำสุดของธีม */ if(!pool.length)return null;
   const boost=grade==='legend'?2:grade==='epic'?1.4:1,wt=x=>IMPLICIT_RANK_W[x.rank]*(x.rank>=3?boost:1);let tot=0;for(const x of pool)tot+=wt(x);let r=rnd()*tot,pick=pool[pool.length-1];for(const x of pool){r-=wt(x);if(r<=0){pick=x;break;}}
   const v=pick.r[0]+(pick.r[1]-pick.r[0])*rnd();return {id:pick.id,v:Math.round(v*10)/10};}
 // ไอเทมเก่า/ไอเทมใหม่ที่ยังไม่มี implicit → สุ่มแบบ seed จาก uid (ผลคงที่ทุกครั้ง)
 function ensureImplicit(item){if(!item)return null;const base=GEAR_ALL.find(g=>g.id===item.baseId);if(!base||base.tier==='start'||base.unique)return null;
   if(item.implicit&&implicitDef(item.implicit.id))return item.implicit;let s=_uidSeed(item.uid);const rnd=()=>{s=(Math.imul(s^(s>>>15),2246822507)+0x9e3779b9)>>>0;return (s%100000)/100000;};
-  item.implicit=rollImplicit(item.slot||base.slot,item.itemLevel,base.tier,rnd);return item.implicit;}
+  item.implicit=rollImplicit(item.slot||base.slot,item.itemLevel,base.tier,rnd,base.th);return item.implicit;}
 function implicitText(item){const im=gearImplicit(item),d=im&&implicitDef(im.id);return d?d.emoji+' '+d.label+' '+d.fmt(im.v):'';}
 function applyScaledGear(p,it,lv,ilvl,inst){if(it&&!it.unique&&inst){const im=gearImplicit(inst),d=im&&implicitDef(im.id);if(d&&!weaponLocalMod(inst,im.id))d.apply(p,im.v);return;}
   const f=gearBaseScale(ilvl),add=['dmgMul','critChance','critMul','maxhp','regen','regenFlat','pickup','lifeOnKill','lowHpDmg','bossDmg','lowHpGuard','flatDmg','lifesteal'],mul=['cdMul','dmgTakenMul','baseSpeed','xpMul','dashCdMul'],b={};
@@ -10208,7 +10307,10 @@ function applyItemLevelBonus(p,item){const bse=item&&GEAR_ALL.find(g=>g.id===ite
   applyGearBaseStats(p,item);const q=Math.max(0,Math.min(1,((Number(item&&item.itemLevel)||1)-1)/99)),slot=item&&item.slot;
   void q;void slot;   // v6.55.32: per-slot iLv bonus removed (implicit scales with iLv instead)
 }
-function gearPool(tier,chapter=currentItemChapter()){const ch=clampItemChapter(chapter),currentWeapons=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot==='weapon'&&((it.chapter||1)===ch||(it.set&&(it.chapter||1)<=ch))),support=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot!=='weapon'&&(it.chapter||1)<=ch);return currentWeapons.concat(support).length?currentWeapons.concat(support):GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&(it.chapter||1)<=ch);}
+function gearPool(tier,chapter=currentItemChapter()){const ch=clampItemChapter(chapter),currentWeapons=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot==='weapon'&&((it.chapter||1)===ch||(it.set&&(it.chapter||1)<=ch))),support=GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&it.slot!=='weapon'&&(it.th?it.th===ch:(it.chapter||1)<=ch));return currentWeapons.concat(support).length?currentWeapons.concat(support):GEAR_ALL.filter(it=>!it.unique&&it.tier===tier&&(it.chapter||1)<=ch);}
+/* v8.3.271 น้ำหนักสุ่ม: น้ำหนักรวมของช่องที่ไม่ใช่อาวุธเท่าเดิม แล้วแบ่งของเดิม/ของใบ 135 อย่างละครึ่ง */
+function gearHalf(pool,w=()=>1){let o=0,n=0;for(const it of pool)if(it.slot!=='weapon'){if(it.eq135)n+=w(it);else o+=w(it);}const nw=o&&n?.5*o/n:1,ow=o&&n?.5:1;return it=>it.slot==='weapon'?1:it.eq135?nw:ow;}
+function gearPick(pool,rnd=Math.random){const w=gearHalf(pool);let t=0;for(const it of pool)t+=w(it);let r=rnd()*t;for(const it of pool){r-=w(it);if(r<=0)return it;}return pool[pool.length-1];}
 // v4.33: gacha เลือก "ช่วง" base item level เป็นชั้นละ 10 (สุ่ม iLv ในช่วง) · ยิ่งช่วงสูง = ของแรงกว่า = แพงขึ้น · เพดาน 60 (iLv 61-100 หาได้จาก drop เท่านั้น) · mod ยังสุ่ม 0-1 เสมอ
 // v6.55.19: เปิดได้ถึงช่วง iLv ที่ความคืบหน้าเนื้อเรื่องถึง (+4) · กัน account ใหม่ซื้ออาวุธ iLv60 (Item Power ×4) ตั้งแต่ต้น
 const SUGAR_CHEST_TINT=0xffb8de,SUGAR_CHEST_ODDS=[['common',.68],['rare',.29],['epic',.03]];
@@ -13453,6 +13555,11 @@ class Game extends Phaser.Scene {
 
   texFreeStages(idx){ try{ const keep=this.texStageKeep(idx),n=this.texEvict((k,c)=>c==='stage'&&!keep.has(k),null); if(n)this._texFreedStages=(this._texFreedStages||0)+n; return n; }catch(e){ return 0; } }
   // หน้าเมนูย่อย: ภาพ lazy ของกลุ่มหน้านี้ที่ยังไม่ถอดรหัส
+  /* v8.3.271 ไอคอนใบ 135 (80 ชิ้น) โหลดเฉพาะชิ้นที่มีอยู่ หรือชิ้นที่ Bazaar วางขาย · eqArt = โหลดชิ้นที่ขาดแล้ววาดหน้าเดิมใหม่ */
+  eqArtIds(s){ const ids=new Set((Save.data.gearItems||[]).concat(Save.data.gearInbox||[]).map(it=>it?.baseId)); if(s==='bazaar')try{ this.bazaarStock().gear.forEach(it=>ids.add(it.id)); }catch(e){} return ids; }
+  eqArtNeed(k,u,s){ return !(u||'').includes('/gear/eq135/')||this.eqArtIds(s).has(k.slice(5)); }
+  eqArt(ids,s){ if(!this.ensureGroup||!ids&&!/^(gear|craft|merge|gLoadout|stats|tradein|gearInbox|bazaar)$/.test(s||''))return; const T=this._eqTry||(this._eqTry={}),now=Date.now(),need=[...(ids||this.eqArtIds(s))].map(id=>'gear_'+id).filter(k=>(ASSET_IMAGES[k]||'').includes('/gear/eq135/')&&!this.realTex(k)&&now-(T[k]||0)>15000);
+    if(!need.length)return; need.forEach(k=>T[k]=now); const S=new Set(need); this.ensureGroup(k=>S.has(k),()=>{ need.forEach(k=>{ if(this.realTex(k))delete T[k]; }); if(s&&this.state==='menu'&&this.menuScreen===s&&!this._bazBusy)this.buildMenuScreen(); },{all:true,quiet:true}); }
   equipmentAssetNeeded(k,u){
     if(u.includes('/character_cards/'))return k==='card_'+(this.character||Save.data.character||'momo');
     if(u.includes('/hero_roster_ui/'))return ['hr_ui_back','hr_ui_currency','hr_ui_tab_on','hr_ui_tab_off','hr_ic_back','hr_ic_candy','hr_ic_melee','hr_ic_control','hr_ic_precision'].includes(k);
@@ -13470,7 +13577,7 @@ class Game extends Phaser.Scene {
       try{ const urls=miss.map(k=>ASSET_IMAGES[k]||ASSET_SHEETS[k]?.url).filter(Boolean); let i=0; const step=()=>{ if(this.state!=='menu'){ this._prefetchOn=false; return; } const b=urls.slice(i,i+4); i+=4; if(!b.length){ setTimeout(next,400); return; } Promise.all(b.map(u=>fetch(verUrl(u)).then(r=>r.ok&&r.blob()).catch(()=>null))).then(()=>setTimeout(step,120)); }; if(typeof fetch==='function')step(); else next(); }catch(e){ this._prefetchOn=false; } };
     setTimeout(next,1500); }
   menuLazyMissing(s){ const re=menuGroupRe(s),ch=this.character||Save.data.character||'momo',out=[];
-    const chk=(k,u)=>{ if(re.test(u||'')&&(!['gear','craft'].includes(s)||this.equipmentAssetNeeded(k,u||''))&&lazyArt(k,u,ch)&&artClass(k,u)!=='hero'&&!k.startsWith('screen_')&&!this.realTex(k))out.push(k); };
+    const chk=(k,u)=>{ if(re.test(u||'')&&(!this.eqArtNeed||this.eqArtNeed(k,u||'',s))&&(!['gear','craft'].includes(s)||this.equipmentAssetNeeded(k,u||''))&&lazyArt(k,u,ch)&&artClass(k,u)!=='hero'&&!k.startsWith('screen_')&&!this.realTex(k))out.push(k); };
     for(const k in ASSET_IMAGES)chk(k,ASSET_IMAGES[k]); for(const k in ASSET_SHEETS)chk(k,ASSET_SHEETS[k].url); return out; }
   stageArtKeys(idx){
     const keys=['side_a_icons','bg'+(idx+1),...(STAGE_SHEETS[idx]||[]),'result_victory','result_defeat','sc44_background','sc44_frame','bv46_key','sc79_header_plate','sc79_medallion','sc79_medallion_back','sc79_rays','sc79_star_socket',...RUBY_STAGE_KEYS];
@@ -15273,12 +15380,12 @@ class Game extends Phaser.Scene {
     if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }   /* v8.3.178 กำลังโหลดเข้าด่าน: ไม่วาด/โหลดภาพเมนูซ้อน */ if((this._diffC?.active||(this._gearUpC?.active&&this._gearUpC._wh===this.W+'x'+this.H))&&this.state==='menu')return;   /* v8.3.182 ภาพเมนูโหลดเสร็จทีหลังห้ามลบหน้าต่างเลือกความยาก (ปิดหน้าต่าง = วาดใหม่เอง) */
     if(this.menuScreen!=='dig'&&this._gardenAmb)this.gardenAmbient?.(false); if(this.menuScreen==='heroReveal')return; if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
     if(this._chestOpen||this._rubyTalk?.active)return; this.cancelMenuMotion(); const s=((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&this.menuScreen==='craft')?(this.menuScreen='gear'):(this.menuScreen||'hub'); this._jrSkin=false; if(Save._cloudConflict){ this.stopHubMotion?.(); this.buildCloudConflict(); return; }if(s==='atlas'&&this.state==='menu'&&this.mcGate?.('s17',()=>this.buildMenuScreen()))return;   // v8.0.2 Motion Comic ก่อน Delve ครั้งแรก
-    if(s!=='hub')this.stopHubMotion?.(); this._gearPinned=null;
+    if(s!=='hub')this.stopHubMotion?.(); this._gearPinned=null; this.eqArt?.(null,s);
     let fullCached=false; try{ fullCached=localStorage.getItem('mochi_full_cached')==='1'; }catch(e){}
     // v6.49.5: เคยโหลดครบแล้ว (หรือกำลังโหลดเบื้องหลัง) = ไม่บล็อกหน้าเมนู · preloadAll จบแล้ว rebuild เอง
     /* v7.9.59 เจ้าของ: เปลี่ยนหน้าแล้วขึ้นจอ Loading = ติดขัด → ไม่บังจอแล้ว: รอเงียบ ๆ ≤300ms ถ้ายังไม่เสร็จก็วาดหน้าด้วยภาพสำรองก่อน แล้ววาดใหม่เมื่อภาพมาครบ */
     if(s!=='hub'&&this._menuNoWait!==s&&!(this._grpOk&&this._grpOk[s])&&!fullCached&&!this._allComplete){ this._grpOk=this._grpOk||{};
-      const pred=['gear','craft'].includes(s)?((k,u)=>menuGroupRe(s).test(u||'')&&this.equipmentAssetNeeded(k,u||'')):menuGroupRe(s);
+      const pred=['gear','craft'].includes(s)?((k,u)=>menuGroupRe(s).test(u||'')&&this.equipmentAssetNeeded(k,u||'')):((k,u)=>menuGroupRe(s).test(u||'')&&this.eqArtNeed(k,u,s));
       this.menuLoadSoft(s,(go)=>this.ensureGroup(pred,go,{quiet:true}),()=>{ this._grpOk[s]=true; },true); return; }
     // v7.4 ภาพของหน้าย่อยถอดรหัสตอนเปิดหน้า (ไม่ได้ถอดรหัสตอนบูตแล้ว) · ลองครั้งเดียวต่อ 15 วิ กันวนถ้าไฟล์เสีย
     if(s==='hub'&&this._menuNoWait!=='hub'&&Date.now()-(this._lobbyTry||0)>15000&&this.lobbyMissing?.().length){ this._lobbyTry=Date.now(); this.menuLoadSoft('hub',(go)=>this.texLobbyBack(go),null,true); return; }   /* v8.3.167 อาร์ต Lobby ถูกคืนตอนเข้าด่าน → โหลดกลับก่อนวาด (≤300ms แล้ววาดด้วยภาพสำรองก่อน) */
@@ -16267,7 +16374,7 @@ class Game extends Phaser.Scene {
   }
   finishPinnacle(won){ this._pinnacleRun=false; let label='';
     if(won){ Save.data.pinnacleKills=(Save.data.pinnacleKills||0)+1; this.sugarStage+=900; this.grantCurrencyReward(8,'legend','✦ The Last Bite is won!');
-      const pool=GEAR_ALL.filter(g=>g.tier==='legend'&&!g.unique); const it=Phaser.Utils.Array.GetRandom(pool); if(it){ const ilv=95+Phaser.Math.Between(0,5),d=Save.receiveGearInstance(it.id,{isNew:true,itemLevel:ilv,chapter:5}); if(d)label=it.name+' (Item Lv '+ilv+')'; } Save.save(); }
+      const pool=GEAR_ALL.filter(g=>g.tier==='legend'&&!g.unique); const it=gearPick(pool); if(it){ const ilv=95+Phaser.Math.Between(0,5),d=Save.receiveGearInstance(it.id,{isNew:true,itemLevel:ilv,chapter:5}); if(d)label=it.name+' (Item Lv '+ilv+')'; } Save.save(); }
     const sug=this.sugarStage||0; Save.addSugar(sug); this.sugarStage=0;
     this.state='rushDone'; this.physics.pause(); this.player.setVelocity(0,0); this.over.removeAll(true); this._overBtns=[];
     const w=this.W,h=this.H,box=[this.add.rectangle(0,0,w,h,0x0b0714,1).setOrigin(0,0),this.add.text(w/2,h*0.22,won?'✦':'💥',{fontSize:'64px',color:'#c9a3ff'}).setOrigin(0.5),
@@ -18104,7 +18211,7 @@ class Game extends Phaser.Scene {
   gardenStart(z,heroes,h){ const g=Save.garden(); if(g.trips[z.id]||!heroes.length)return false; g.trips[z.id]={start:Date.now(),h,heroes:heroes.slice(0,3),help:this.gardenAssigned(z.id)}; this.advanceDaily?.('dig',1); Save.save(); if(typeof Notify!=='undefined')Notify.schedule();   /* v8.3.85 */ Sfx.playFile?.('sfx_a27_garden_send',.5,1)||Sfx.menuCue?.('miners_collect',.3)||Sfx.select?.(); this.showBanner?.(z.em+' '+z.name,heroes.length+' hero'+(heroes.length>1?'es':'')+' set off for '+h+'h',1500); return true; }
   gardenCollect(z){ const g=Save.garden(),t=g.trips[z.id]; if(!t||Save.gardenTripLeft(z.id)>0)return null; const e=this.gardenEstimate(z,t.heroes,t.help,t.h);
     let cream=Math.floor(e.cream); if(Math.random()<e.cream-cream)cream++; const lucky=Math.random()<(typeof GARDEN_LUCKY_P!=='undefined'?GARDEN_LUCKY_P:.2); if(lucky){ cream++; Save.addThreads?.(5); } const got=['🍬 +'+e.sugar]; Save.addSugar(e.sugar); if(cream>0){ Save.addCurrency('transmute',cream); got.push('🟢 +'+cream); } if(lucky)got.push('✨ Lucky +5🧶');
-    let boxes=0; for(let i=0;i<t.h;i++)if(Math.random()<e.box)boxes++; for(let i=0;i<boxes;i++){ const r=Math.random(),tier=r<.6?'common':r<.9?'rare':'epic',pool=GEAR_ALL.filter(b=>b.tier===tier&&!b.unique),b=pool[Math.floor(Math.random()*pool.length)]; if(b){ const il=rollItemLevel(Math.min(STAGES.length-1,z.ch*5+4),1); Save.receiveGearInstance(b.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); } } if(boxes)got.push('🎁 ×'+boxes);
+    let boxes=0; for(let i=0;i<t.h;i++)if(Math.random()<e.box)boxes++; for(let i=0;i<boxes;i++){ const r=Math.random(),tier=r<.6?'common':r<.9?'rare':'epic',il=rollItemLevel(Math.min(STAGES.length-1,z.ch*5+4),1),pool=GEAR_ALL.filter(b=>b.tier===tier&&!b.unique&&(!b.th||b.th===itemChapterFromLevel(il))),b=typeof gearPick==='function'?gearPick(pool):pool[Math.floor(Math.random()*pool.length)]; if(b){ Save.receiveGearInstance(b.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); } } if(boxes)got.push('🎁 ×'+boxes);
     let card=null; for(let i=0;i<t.h&&!card;i++)if(Math.random()<e.card){ const left=GARDEN_CARDS.filter(c=>!g.cards.includes(c.id)); if(left.length){ card=left[Math.floor(Math.random()*left.length)]; g.cards.push(card.id); } } if(card)got.push('💌 '+card.t);
     for(const id of t.help||[])g.help[id]=(g.help[id]||0)+t.h; delete g.trips[z.id]; this.advanceDaily?.('dig',1); Save.save(); Sfx.playFile?.('sfx_a27_garden_collect',.5,1)||Sfx.menuCue?.('miners_collect',.4)||Sfx.clear?.(); this.showBanner?.('🌸 Back from '+z.name,got.join('  ·  '),2600); if(card&&this.tuHas('gd97_cards')){ const i=GARDEN_CARDS.indexOf(card),W=this.W,H=this.H,im=this.tuImg('gd97_cards',i,W/2,H*.5,Math.min(300,W-40)); if(im){ this.camUI?.(im); im.setDepth(9700).setScale(im.scaleX*.2,im.scaleY*.2).setAngle(-8); const sx=im.scaleX*5,sy=im.scaleY*5; this.tweens.add({targets:im,scaleX:sx,scaleY:sy,angle:0,duration:420,ease:'Back.out'}); this.tweens.add({targets:im,alpha:0,y:H*.42,delay:2300,duration:400,onComplete:()=>im.destroy()}); } }   /* v8.3.59 ใบ 97 โปสการ์ดเด้งขึ้น */ return got; }
   gardenCampUp(z){ const c=this.gardenCampInfo(z); if(!c.next)return; if(!Save.spend(c.next.cost)){ Sfx.error?.(); this.menuToast?.('Need 🍬'+c.next.cost+' Sugar','#ff9bb5'); return; } Save.garden().camp[z.id]=c.lv+1; Save.save(); Sfx.playFile?.('sfx_a27_garden_levelup',.5,1)||Sfx.select?.(); this.showBanner?.('⛺ Camp Lv '+(c.lv+1),z.name+' rewards +'+Math.round(c.next.bonus*100)+'%'+(c.next.slots?' · 3 helper slots':'')+(c.next.long?' · 12h trips':''),1600); this.buildMenuScreen(); }
@@ -18727,9 +18834,9 @@ class Game extends Phaser.Scene {
   bazaarWeakSlot(){ const TB={start:-12,common:0,rare:5,epic:10,legend:15,mythic:20,ancient:25,divine:30}; let best=null,bs=1e9;
     for(const g of GEAR_SLOTS){ const it=Save.equippedGearItem?.(g.slot),sc=it?(it.itemLevel||1)+(TB[it.grade||it.tier]||0)+(it.enhanceLv||0):-99; if(sc<bs){bs=sc;best=g.slot;} } return best; }
   bazaarStock(){ const seed=(Save.data.bazaarSeed||0),zone=Math.max(1,Math.min(18,Save.data.bazaarZone||1)),rng=mulberry32(((seed*2654435761)>>>0)^0x9e37);
-    const chapter=Math.max(1,Math.min(5,Math.floor((zone-1)/3)+1)); const bases=GEAR_ALL.filter(it=>it.tier!=='start'&&it.tier!=='legend'&&(it.chapter||1)<=chapter);
-    const tierW=t=>({common:zone<6?5:2,rare:4,epic:zone>=7?4:zone>=4?2:1})[t]||1;
-    const pick=(avail)=>{ let tot=0; avail.forEach(it=>tot+=tierW(it.tier)); let r=rng()*tot,p=avail[0]; for(const it of avail){ r-=tierW(it.tier); if(r<=0){p=it;break;} } return p; };
+    const chapter=Math.max(1,Math.min(5,Math.floor((zone-1)/3)+1)); const bases=GEAR_ALL.filter(it=>it.tier!=='start'&&it.tier!=='legend'&&(it.th?it.th===chapter:(it.chapter||1)<=chapter));
+    const tierW=t=>({common:zone<6?5:2,rare:4,epic:zone>=7?4:zone>=4?2:1})[t]||1,half=typeof gearHalf==='function'?gearHalf(bases,it=>tierW(it.tier)):()=>1,wt=it=>tierW(it.tier)*half(it);
+    const pick=(avail)=>{ let tot=0; avail.forEach(it=>tot+=wt(it)); let r=rng()*tot,p=avail[0]; for(const it of avail){ r-=wt(it); if(r<=0){p=it;break;} } return p; };
     const gear=[],used=new Set(),weak=this.bazaarWeakSlot?.(); let rec=-1;
     { const ws=bases.filter(it=>it.slot===weak); if(ws.length){ const p=pick(ws); used.add(p.id); gear.push(p); rec=0; } }
     for(let i=gear.length;i<4&&bases.length;i++){ const avail=bases.filter(it=>!used.has(it.id)); if(!avail.length)break; const p=pick(avail); used.add(p.id); gear.push(p); }
@@ -21433,8 +21540,8 @@ class Game extends Phaser.Scene {
       if(typeof Save!=='undefined')Save.addCurrency?.('transmute',jCream);
       let jGear='';
       if(tier>=3&&typeof GEAR_ALL!=='undefined'&&typeof Save!=='undefined'){
-        const gTier=tier>=4?'epic':'rare',pool=GEAR_ALL.filter(b=>b.tier===gTier&&!b.unique),pick=pool[Math.floor(Math.random()*pool.length)];
-        if(pick&&typeof rollItemLevel==='function'){ const il=rollItemLevel(this.stageIndex||0,1); Save.receiveGearInstance?.(pick.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); jGear=' · 🎁 '+gTier.toUpperCase()+' Gear!'; }
+        const gTier=tier>=4?'epic':'rare',il=typeof rollItemLevel==='function'?rollItemLevel(this.stageIndex||0,1):0,pool=GEAR_ALL.filter(b=>b.tier===gTier&&!b.unique&&(!b.th||b.th===itemChapterFromLevel(il))),pick=typeof gearPick==='function'?gearPick(pool):pool[Math.floor(Math.random()*pool.length)];
+        if(pick&&il){ this.eqArt?.([pick.id]); Save.receiveGearInstance?.(pick.id,{isNew:true,itemLevel:il,chapter:itemChapterFromLevel(il)}); jGear=' · 🎁 '+gTier.toUpperCase()+' Gear!'; }
       }
       this.showBanner?.('🌫️ DELIRIUM CLEAR · T'+tier,'🍬 +'+jSugar+'  ·  🟢 +'+jCream+jGear,2400);
       this.time?.delayedCall?.(650,()=>{ if(this._cleanAir!==c)return; this.screenFlash?.(0xffffff,.8,420); c.phase='end'; c.t=0; }); } }
@@ -31823,14 +31930,14 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(eg&&!opts.gacha){if(this._farmFocus==='materials'){this.grantCurrencyReward(2,tier,'Crafting materials');return null;}pool=this.focusGearPool(pool);}
     if(!pool.length)return null;
     // v4.29: ของนอกด่าน (forge/menu) ตั้ง floor iLv 12 → ได้ 2 mod · in-play ใช้ค่าจริง
-    const it=Phaser.Utils.Array.GetRandom(pool),
+    const it=typeof gearPick==='function'?gearPick(pool):Phaser.Utils.Array.GetRandom(pool),
       itemLevel=inPlay?(this.endgameDropActive()?rollEndgameItemLevel(this.stageDiff||1,this.endgameDepth()):rollItemLevel(sourceStage,this.stageDiff||1)):((opts.gacha||opts.tradeLv)?gachaLv:Math.max(12,rollItemLevel(sourceStage,1))),
       extra={isNew:true,itemLevel,chapter};
     /* v8.0.19 เจ้าของ: ของดรอป/กล่องท้ายด่านไม่มี mod จนกว่าจะสอน Forge (ร้าน/หีบ Bazaar ยังมี mod ได้) */ if(!opts.gacha&&!opts.tradeLv&&!opts.shop&&!this.recipeMode&&typeof Save!=='undefined'&&Save.data&&!Save.data._craftTutGift&&(typeof storyCleared!=='function'||storyCleared()<3)){ extra.affixes=[]; extra.craftState='common'; }
     // v4.32: gacha สุ่ม 0-1 mod เสมอ (50/50) · 0 mod = common (พื้นขาว) · 1 mod = magic
     if(opts.gacha){ const cnt=Math.random()<0.5?0:1, affs=cnt?rollAffixes(it.tier,itemLevel,it).slice(0,1):[]; extra.affixes=affs; extra.craftState=affs.length?'magic':'common'; }
     if(typeof curseAffixes==='function'&&!opts.gacha&&!opts.tradeLv&&!opts.shop&&this.state!=='menu'&&!extra.affixes&&Save.modRerollOpen?.()){ const cu=rollAffixes(it.tier,itemLevel,it); curseAffixes(cu,it.slot); extra.affixes=cu; }   /* v8.3.259 */
-    const delivery=Save.receiveGearInstance(it.id,extra); if(delivery&&!this._inTutorial)(typeof DailyQ!=='undefined')&&DailyQ.tick('gear');   // v7.5
+    const delivery=Save.receiveGearInstance(it.id,extra); if(delivery)this.eqArt?.([it.id]); if(delivery&&!this._inTutorial)(typeof DailyQ!=='undefined')&&DailyQ.tick('gear');   // v7.5
     return delivery?Object.assign({},it,{instance:delivery.item,delivery:delivery.destination,shards:delivery.shards||0}):null; }
   // v4.31: gacha ลดเกรด — ส่วนใหญ่ common/rare, epic หายาก, ไม่มี legend (legend ได้จาก forge/ดรอปนรกเท่านั้น) · v4.32 รับ itemLevel ที่ผู้เล่นเลือก
   gachaRoll(itemLevel=1,force=null){ const r=Math.random(), roll=force||(r<0.68?'common':r<0.97?'rare':'epic');   // 68% common · 29% rare · 3% epic
