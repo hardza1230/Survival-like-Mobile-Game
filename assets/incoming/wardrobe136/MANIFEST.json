@@ -1,0 +1,684 @@
+{
+  "order": 136,
+  "sourceCommit": "5bd837e0fd3bef7c6637a27115423ec82fe6fe79",
+  "files": [
+    {
+      "key": "cos136_back1",
+      "file": "cos136_back1.png",
+      "bytes": 1736172,
+      "sha256": "a3039a02069c7448b2502726f64bf0580fe38a6e370da69701294a897823a0c2",
+      "width": 1536,
+      "height": 1152,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "back-center",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "back_strawpack",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_bento",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_messenger",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_bearpack",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_jar",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_camper",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_basket",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_snail",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_guitar",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_umbrella",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_rocket",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_books",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        }
+      ]
+    },
+    {
+      "key": "cos136_back2",
+      "file": "cos136_back2.png",
+      "bytes": 1424415,
+      "sha256": "9a1b412e1a5d0827c53c3da253094402f59015689e4ebd91323d3c0a1a128e80",
+      "width": 1536,
+      "height": 1152,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "back-center",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "back_cape_picnic",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_cape_star",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_cape_leaf",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_bow",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_tail_fox",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_tail_dragon",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_fairy",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_bat",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_leafwing",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_balloons",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_flags",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "back_sunflower",
+          "pivot": [
+            192,
+            192
+          ],
+          "fitWidth": null
+        }
+      ]
+    },
+    {
+      "key": "cos136_hats",
+      "file": "cos136_hats.png",
+      "bytes": 990155,
+      "sha256": "89d69142ccd2df34f37e5c202b69b08bd94ee4217e0a86ff681f9c4d61f25856",
+      "width": 1536,
+      "height": 1152,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "wear-pivot",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "hat_tophat",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_party",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_bear",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_pirate",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_mushroom",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_cherry",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_sprout",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_santa",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_teacup",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_flower",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_helmet",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        },
+        {
+          "key": "hat_pancake",
+          "pivot": [
+            192,
+            291
+          ],
+          "fitWidth": 300
+        }
+      ]
+    },
+    {
+      "key": "cos136_face_neck",
+      "file": "cos136_face_neck.png",
+      "bytes": 950398,
+      "sha256": "0aceff69763c9864fd8edbe51a1030750bdb8664a08cbdec747df6a95f6f7932",
+      "width": 1536,
+      "height": 1152,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "wear-pivot",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "glasses_flower",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "glasses_aviator",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "glasses_donut",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "glasses_mask",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "glasses_goggles",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "glasses_swirl",
+          "pivot": [
+            220,
+            192
+          ],
+          "fitWidth": 330
+        },
+        {
+          "key": "neck_tie",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        },
+        {
+          "key": "neck_pearls",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        },
+        {
+          "key": "neck_bib",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        },
+        {
+          "key": "neck_medal",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        },
+        {
+          "key": "neck_fur",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        },
+        {
+          "key": "neck_leaf",
+          "pivot": [
+            192,
+            150
+          ],
+          "fitWidth": 195
+        }
+      ]
+    },
+    {
+      "key": "cos136_pets",
+      "file": "cos136_pets.png",
+      "bytes": 796457,
+      "sha256": "be3932f159c11e593e181f4be56743fcb59686c9e0b23e3f1583b7dd64c33c85",
+      "width": 1024,
+      "height": 768,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "pet_hamster",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_cat",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_frog",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_bee",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_dragon",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_ghost",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_octo",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_hedgehog",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_corgi",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_owl",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_axolotl",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "pet_robot",
+          "pivot": [
+            128,
+            128
+          ],
+          "fitWidth": null
+        }
+      ]
+    },
+    {
+      "key": "cos136_trails",
+      "file": "cos136_trails.png",
+      "bytes": 195704,
+      "sha256": "24a7dfea3abf48374adfca457c86198f5b826c3a3f3053fc22e6b544ecfc4efb",
+      "width": 512,
+      "height": 384,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 12,
+      "columns": 4,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "cells": [
+        {
+          "key": "trail_paw",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_cookie",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_butterfly",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_feather",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_flame",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_moon",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_maple",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_gem",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_cloud",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_clover",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_ghost",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        },
+        {
+          "key": "trail_popcorn",
+          "pivot": [
+            64,
+            64
+          ],
+          "fitWidth": null
+        }
+      ]
+    }
+  ]
+}
