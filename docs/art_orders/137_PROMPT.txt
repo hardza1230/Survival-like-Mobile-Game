@@ -34,7 +34,7 @@ GROUP B: 6 DISH ICONS (256x256, transparent, 12 px margin, shown at 40-54 px, sa
 - ic_gp_part: checkered cloth bundle tied in a knot, an ant pincer and an icicle sticking out.
 - ic_gp_crumbs: small cloth pouch of glowing golden cookie crumbs.
 - ic_gp_shield: rice ball shaped like a shield with a seaweed band.
-- ic_gp_honey: large glossy honey drop on a wooden spoon.
+- ic_gp_soda: clear glass of soda with an ice-cream float on top, glowing bubbles.
 - ic_gp_bun: fluffy steamed bun with star sparkles rising from the top.
 
 GROUP C: 3 TREES (512x320, 2 cells of 256x320, transparent, trunk base at bottom center, same line and shape language as st87_tree_golden)

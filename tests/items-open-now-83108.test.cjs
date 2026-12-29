@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 function method(name){const at=s.indexOf('  '+name+'('),tail=s.slice(at+1),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at,at+1+next.index);}
 const cfg=['FIELD_ITEM_FROM','FIELD_ITEMS','FIELD_ITEM_DROP','GP_DISH_FX'].map(k=>{const m=new RegExp('const '+k+'=[^\\n]*').exec(s);assert(m,k);return m[0];}).join('\n');
 assert(s.includes('const FIELD_ITEM_DROP={crate:.1,elite:.3,gap:25},FIELD_ITEM_FX={dangoPct:1,dangoElite:.5,dangoMini:.25,dangoBoss:.1,freeze:3,freezeBoss:.8,tornadoT:8,tornadoR:260,decoyT:6,decoyR:400};'),'field numbers');
-assert(s.includes('const GP_DISH_FX={teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2},GEAR_OPEN_NOW=true;'),'dish numbers');
+assert(s.includes('const GP_DISH_FX={teaSpd:1.2,teaT:20,lootMul:1.5,stewHp:.15,threads:2,curryDmg:.2,brothHeal:.4,shield:3,crumbs:5},GEAR_OPEN_NOW=true;'),'dish numbers');
 const K=vm.runInNewContext(cfg.replace(/,GEAR_OPEN_NOW=true;/,';')+'\nconst GP_LEGEND={cost:35,p:.08};const GEAR_SLOTS=[{slot:"hat",emoji:"🎩"}];class K{'+['fieldItemPool','fieldItemRoll','fieldItemUse','gpDishFx','gpMenu','openOneBox','openRunBoxes','gearOpenNow'].map(method).join('\n')+'\n};K',{Math,Save:{data:{},addThreads(n){this.t=(this.t||0)+n;}}});
 // unlock by chapter
 { const k=new K(); k.stageIndex=0; assert.equal(k.fieldItemPool().length,0,'C1-1 none'); k.stageIndex=1; assert.equal(k.fieldItemPool().length,4,'v8.3.161 all 4 from C1-2'); k.stageIndex=10; assert.equal(k.fieldItemPool().length,4); }

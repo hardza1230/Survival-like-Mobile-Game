@@ -12,8 +12,6 @@ assert(/playFile\('sfx_strawberry_soft_shot',0\.62\)/.test(src),'Momo shot volum
   t.menuMusic('wardrobe'); assert.deepEqual(calls[0],['bgm_a04_bgm_bazaar',true]); t.menuScreen='tradein'; assert.equal(calls[0][0],'bgm_a04_bgm_bazaar'); }
 // C6 spore blast stronger + rings
 assert(/dmg=dmg\?\?Math\.round\(this\.arenaDmg\(b\)\*2\.4\)/.test(src)); assert(/this\.arenaFogBlastRings\?\.\(b,color,q\.pocket\)/.test(src)); grab('arenaFogBlastRings');
-// C4 shadows strike while bleeding outside the Wisp ring
-assert(/w\._bleedT=0; this\.escortShadowStrike\?\.\(P,w,stk\);/.test(src)); grab('escortShadowStrike');
 // Combat Meter: delayed Cocoa jobs keep their source
 { const T=vm.runInNewContext('class T{'+grab('cocoaLater')+'}; T',{}); const t=new T(); t.basicAttack={path:'titan'}; t._mxSrc='unique'; t.cocoaLater(.3,()=>{}); assert.equal(t._cocoaJobs[0].src,'unique'); }
 assert(/this\._mxSrc=j\.src\?\?ps;try\{j\.fn\(\);\}finally\{this\._mxSrc=ps;\}/.test(src));

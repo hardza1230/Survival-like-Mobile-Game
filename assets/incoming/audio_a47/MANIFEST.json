@@ -1,0 +1,16 @@
+[
+ {
+  "key": "vo_ruby_tip_purge",
+  "file": "vo_ruby_tip_purge.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Fight in the lantern light! Keep raiders off the Wisp!",
+  "sttWordMatch": 1.0,
+  "duration_ms": 3869,
+  "bytes": 15981,
+  "sha256": "5707930ea27772a8f8cc081876b144645a91337568a149ec04b4266c85a9a732",
+  "lufs": -20.3,
+  "peakDbtp": -5.0
+ }
+]

@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.268',date:'2026-12-29',title:'Lanterns and Eight Dishes',items:['Grandma’s Table now offers 8 dishes, with 6 new ones','Escort the Wisp is new: light 3 lanterns by fighting in their glow','Red raiders steal light, but you no longer bleed outside','New Ruby line for Escort the Wisp']},
   {v:'8.3.267',date:'2026-12-29',title:'Grandma’s New Table',items:['Grandma’s Table is redrawn and every dish now says what it gives','Grandma’s Golem stands in the oven: see which parts you have and which are missing','New buttons with press effects on mission pages']},
   {v:'8.3.266',date:'2026-12-28',title:'One Pot, Two Choices',items:['Grandma’s Pot now asks one clear question: stop here or cook on','The buttons show exactly how much Flavor you keep, win or lose','New buttons with a press effect']},
   {v:'8.3.265',date:'2026-12-28',title:'Last Words',items:['C1-1 has far fewer ranged enemies, and never more than 2 at once during waves','After a wave, the old room stays safe. The next wave and its timer start when you enter the next room','Story bosses now say their last words, with voice, before they fall. Tap to skip']},

@@ -1662,7 +1662,7 @@
     else if(type==='hunt'){
       o.target=2+(w>=4&&this.stageIndex>0?1:0)+(this.stageIndex>=3?1:0);o.desc='Find and defeat '+o.target+' marked Elite targets';if(this.usesStoryBudget?.())this.startStoryHuntRound(o);else this.spawnObjectiveElite();
     }else if(type==='purge'){
-      o.target=3+(w>=4?1:0);o.desc='Protect the wisp as it purifies '+o.target+' cores — clear raiders near it';for(let i=0;i<o.target;i++)this.spawnWaveObjectiveNode(i,o.target);this.spawnPurifyWisp();
+      o.target=WISP_LAN.n;o.desc='Defeat '+WISP_LAN.kills+' monsters at each lantern to light it · stop red raiders from reaching the Wisp';this.spawnPurifyWisp();
     }else if(type==='cleanAir'){
       o.target=Math.max(20,Math.round((p.dur||52)*0.45));if(typeof CLEANAIR_V3!=='undefined'&&CLEANAIR_V3){ o._v3=true; this.fogWxSpawn(o); } else if(typeof CLEANAIR_V2!=='undefined'&&CLEANAIR_V2){ o._v2=true; o.target=(this.stageIndex||0)>=10?5:4; o.desc='Find '+o.target+' lost Wisps in the dark'; this.cleanAirV2Spawn?.(o); } else { o.desc='Follow the Wisp '+o.target+'s · the fog lifts where it walks';this.spawnCleanAirZone(); }
     }else if(type==='defendNectar'){
@@ -2340,21 +2340,6 @@
       if(this.solidProps)this.solidProps.children.iterate(s=>{if(s&&s.active&&this.dist(pos.x,pos.y,s.x,s.y)<135)blocked=true;});if(!blocked)break;}
     return pos;
   }
-  spawnWaveObjectiveNode(i,n){
-    const o=this.waveObjective;if(!o||o.type!=='purge')return;
-    // เกิดห่างกันขึ้น: วงกว้างขึ้น + เว้นระยะจากแกนอื่นอย่างน้อย ~260
-    let pos=this.objectivePosition(i,n,340,560);
-    for(let tryN=0;tryN<6;tryN++){ let tooClose=false;
-      this.waveNodes.children.iterate(nd=>{ if(nd&&nd.active&&nd._waveObjectiveNode&&this.dist(pos.x,pos.y,nd.x,nd.y)<260)tooClose=true; });
-      if(!tooClose)break; pos=this.objectivePosition(i,n,340,560); }
-    const coreKey=this.textures.exists('objective_cursed_core')?'objective_cursed_core':'nest_crystal';
-    let node=this.waveNodes.getFirstDead(false);if(!node)node=this.waveNodes.create(pos.x,pos.y,coreKey);else{node.setTexture(coreKey).setActive(true).setVisible(true).setPosition(pos.x,pos.y);if(node.body)node.body.enable=true;}
-    if(!node)return;
-    node.hp=1;node.maxhp=1;node._purifyCd=0;node._waveObjectiveNode=true;node._coreLocked=true;node._purified=false;node.setScale(coreKey==='objective_cursed_core'?.68:.66).setDepth(node.y+1);if(coreKey!=='objective_cursed_core')node.setTint(o.color);else node.clearTint();this.camWorld(node);   // แกนคำสาป = ทำลายด้วยกระสุนไม่ได้ ต้องให้ Wisp ชำระ
-    if(node.body){node.body.setAllowGravity(false);node.body.setImmovable(true);node.body.setCircle(42,22,22);}
-    node._objectiveCue=this.camWorld(this.add.image(node.x,node.y,'vfx_ring').setTint(o.color).setDepth(node.y).setDisplaySize(112,92).setAlpha(.52));
-    this.tweens.add({targets:node._objectiveCue,rotation:TAU,alpha:{from:.34,to:.62},duration:1500,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.vfxSpawnPoof(node.x,node.y);
-  }
   hitWaveNode(b,node){
     if(!b.active||!node.active||!node._waveObjectiveNode)return;
     if(node._coreLocked){if(!b.pierce)this.killBullet(b);this.vfxHitRing(node.x,node.y,0x8a5cff,false);return;}   // แกนคำสาปกันกระสุน — สะท้อนเป็นประกาย ไม่ลด HP
@@ -2565,30 +2550,35 @@
     for(let i=0;i<4;i++)this.time.delayedCall(i*120,()=>{const r=this.camWorld(this.add.circle(x,y,R,0xffd166,0).setStrokeStyle(10-i*2,0xfff1b0,1).setDepth(90000));this.tweens.add({targets:r,scale:big*(0.6+i*0.15),alpha:0,duration:800,ease:'Cubic.out',onComplete:()=>r.destroy()});});
     this.floatText(x,y-R-20,'✨ PURIFIED!',0xffd166); }
   // ===== Escort the Wisp (purge objective) =====
-  _wispTuning(){ return {escortR:130,channel:2.4+this.stageIndex*0.18,speed:96,away:.38,drainR:56,drain:(0.34+this.stageIndex*0.05)*.6,regen:0.42,respawn:2.5}; }   /* v8.1.144 owner 🐞: ring 160→130 · wisp drifts slowly on its own (was stopping) · in the ring a bit faster but not rushing (120→96, close ×1.7→×1.25) · tougher (drain ×0.6) */   /* v8.1.121 เจ้าของ: วงคุ้มกัน Wisp เล็กลง 220 → 160 */
+  /* v8.3.268 เจ้าของ: Escort the Wisp จบในห้องเดียว · ตะเกียง 3 ดวงในห้องปัจจุบัน · Wisp ไปทีละดวง · ฆ่ามอนในวงแสง (หรือยืนในวงแล้วฆ่า) ครบ 10 = ติด · มอนแดงถึงตัว Wisp = แสงลด 2 · ย้ายห้อง = Wisp ตามไปเอง */
+  wispSpots(n){ const M=this._smap,P=this.player,R=M&&!M.S.boss?M.rooms[M.ph]:null,out=[]; for(let gap=300;out.length<n&&gap>=0;gap-=50)for(let t=0;t<24&&out.length<n;t++){ const a=Math.random()*TAU; let x,y; if(R){ const c=R.pts[Math.floor(Math.random()*R.pts.length)],d=Math.sqrt(Math.random())*R.r*.78; x=c[0]+Math.cos(a)*d; y=c[1]+Math.sin(a)*d; } else { const d=190+Math.random()*270; [x,y]=inMapPt(P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,130); }
+      if(out.some(q=>this.dist(q.x,q.y,x,y)<gap))continue; let blocked=false; if(gap>100)this.solidProps?.children?.iterate?.(s=>{ if(s&&s.active&&this.dist(x,y,s.x,s.y)<110)blocked=true; }); if(!blocked)out.push({x,y}); } return out; }
   spawnPurifyWisp(){
     const o=this.waveObjective;if(!o||o.type!=='purge')return;
     this.killPurifyWisp(false);
-    const a=Phaser.Math.FloatBetween(0,TAU),[x,y]=inMapPt(this.player.x+Math.cos(a)*70,this.player.y+Math.sin(a)*70,90);
-    const painted=this.textures.exists('objective_wisp');
+    const P=this.player,painted=this.textures.exists('objective_wisp'),[x,y]=[P.x,P.y-60];
     const wisp=this.camWorld((painted?this.add.image(x,y,'objective_wisp').setScale(.36):this.add.circle(x,y,14,0xfff2b8,1).setStrokeStyle(3,o.color,0.9)).setDepth(y+2));
-    wisp._light=1;wisp._state='travel';wisp._channel=0;
+    wisp._state='fly';
     wisp._glow=this.camWorld(this.add.image(x,y,'vfx_ring').setTint(o.color).setDepth(y+1).setScale(0.5).setAlpha(0.8).setBlendMode(Phaser.BlendModes.ADD));
     this.tweens.add({targets:wisp._glow,scale:{from:0.5,to:0.72},alpha:{from:0.85,to:0.4},rotation:TAU,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     wisp._bob=this.tweens.add({targets:wisp,scale:{from:painted?.33:.9,to:painted?.39:1.12},duration:640,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-    this._wisp=wisp;this._wispRespawn=0;this.vfxSpawnPoof(x,y);
+    this._wisp=wisp;o.lan=this.wispSpots(Math.max(1,o.target-o.progress)).map(q=>({x:q.x,y:q.y,n:0,lit:false}));o.lan.forEach(L=>this.lanternArt(L));this.wispNext(o);this.vfxSpawnPoof(x,y);
     if(!this.objNodeG){this.objNodeG=this.add.graphics().setScrollFactor(1).setDepth(90040);this.camWorld(this.objNodeG);}
   }
-  killPurifyWisp(respawn){
-    if(this._wispSnd){ this._wispSnd=false; Sfx.eventLoopStop?.('event_wisp_purify_charge'); if(respawn)Sfx.ev?.('wisp_purify_interrupt',.45,1.5); }
+  /* ภาพตะเกียงโหลดตอนเริ่มภารกิจ → ยังไม่มา = อีโมจิ แล้วสลับเอง */
+  lanternArt(L){ const k=L.lit?'msn71_lantern':'msn71_lantern_out',ok=!!this.realTex?.(k); if(L.o&&(!ok||L.k===k)){ if(!ok)L.o.setAlpha(L.lit?1:.55); return; } L.o?.destroy?.(); L.k=ok?k:null; L.o=ok?this.artSpr(k,L.x,L.y+44,150,0,{depth:L.y}):this.camWorld(this.add.text(L.x,L.y,'🏮',{fontSize:'40px'}).setOrigin(.5).setDepth(L.y).setAlpha(L.lit?1:.55));
+    if(!L.txt)L.txt=this.camWorld(this.add.text(L.x,L.y-92,'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'16px',color:'#fff3b8',stroke:'#2a1608',strokeThickness:4}).setOrigin(.5).setDepth(90041)); }
+  wispNext(o){ const w=this._wisp; let b=null,bd=1e9; for(const L of o.lan||[])if(!L.lit){ const d=this.dist(w.x,w.y,L.x,L.y); if(d<bd){ bd=d; b=L; } } o.lanAt=b; w._state='fly'; return b; }
+  killPurifyWisp(){
     const w=this._wisp;if(w){if(w._bob)this.tweens.killTweensOf(w);if(w._glow){this.tweens.killTweensOf(w._glow);if(w._glow.active)w._glow.destroy();}this.burst(w.x,w.y,0xfff2b8);if(w.active)w.destroy();this._wisp=null;}
-    const t=this._wispTuning();this._wispRespawn=respawn?t.respawn:0;
+    const o=this.waveObjective;if(o?.lan){for(const L of o.lan){L.o?.destroy?.();L.txt?.destroy?.();}o.lan=null;o.lanAt=null;}
   }
-  nearestCore(){ let best=null,bd=1e9;if(this.waveNodes)this.waveNodes.children.iterate(n=>{if(!n||!n.active||!n._waveObjectiveNode||!n._coreLocked||n._purified)return;const d=this.dist(n.x,n.y,this._wisp.x,this._wisp.y);if(d<bd){bd=d;best=n;}});return best; }
-  purifyCore(node){
-    if(!node||node._purified)return;node._purified=true; if(this._wispSnd){this._wispSnd=false;Sfx.eventLoopStop?.('event_wisp_purify_charge');} Sfx.ev?.('wisp_purify_complete',.6,.5);const x=node.x,y=node.y;
+  /* นับการฆ่าให้ตะเกียงที่ Wisp อยู่ · เรียกจาก killEnemy */
+  wispKill(e){ const o=this.waveObjective,st=this._stack; if(o?.type!=='purge'){ if(st&&!this._stackSwap&&!st.o.done&&st.o.type==='purge')this.stackRun(()=>this.wispKill(e)); return; } const L=o.lanAt,w=this._wisp,P=this.player,K=WISP_LAN; if(o.done||!L||L.lit||w?._state!=='feed'||e.isDummy||(this.dist(e.x,e.y,L.x,L.y)>K.r&&this.dist(P.x,P.y,L.x,L.y)>K.r))return;
+    L.n++; if(this.add?.circle){ const q=this.camWorld(this.add.circle(e.x,e.y,5,0xffe9a0,1).setDepth(90038)); this.tweens.add({targets:q,x:L.x,y:L.y-20,scale:.4,duration:320,ease:'Quad.in',onComplete:()=>q.destroy()}); } this.tweens?.add?.({targets:L.txt,scale:{from:1.35,to:1},duration:160}); if(L.n>=K.kills)this.lanternLight(o,L); }
+  lanternLight(o,L){ L.lit=true; this.lanternArt(L); L.txt?.setText?.(''); Sfx.ev?.('wisp_purify_complete',.6,.5); const x=L.x,y=L.y;
     for(let i=0;i<3;i++)this.time.delayedCall(i*90,()=>this.vfxHitRing(x,y,0xfff2b8,false));
     (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy)return; const d=this.dist(e.x,e.y,x,y); if(d>0&&d<220){ const a=Math.atan2(e.y-y,e.x-x); e.knock=Math.max(e.knock||0,.35); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); } });
     const P=this.player; if(P&&P.active&&P.maxhp){ const h=Math.max(1,Math.round(P.maxhp*.08)); P.hp=Math.min(P.maxhp,(P.hp||0)+h); this.floatText?.(P.x,P.y-52,'💚 +'+h,0x8affb8); }
-    this.destroyWaveObjectiveNode(node);   // นับ progress + เช็คจบ
+    o.progress++; this.renderWaveObjectiveHUD(); if(o.progress>=o.target)this.completeWaveObjective(); else if(this._wisp)this.wispNext(o);
   }

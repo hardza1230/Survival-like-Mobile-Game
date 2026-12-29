@@ -10,7 +10,7 @@ has("if(last){ this.finaleHorde?.(this.waveObjective,this.waveObjective,0);",'cr
 has("this.finaleHorde?.(o,o,o.target-c.t)",'fog: last seconds');
 has("o.storm.passed.filter(Boolean).length>=3)this.finaleHorde",'harvest: last season');
 has("S.trees.filter(t=>!t.done).length<=1)this.finaleHorde",'trees: one left');
-has("w._channel=0;if(o.progress>=o.target-1)this.finaleHorde",'wisp: last core');
+has(`'Fight in the light!',0xffe08a);if(o.progress>=o.target-1)this.finaleHorde`,'wisp: last lantern');
 has("this.finaleHorde?.(o,o,o.target-o.progress)",'nectar: last seconds');
 has("if(S.r>=S.rounds)this.finaleHorde",'vault: last round only');
 // v8.3.231 Mirror World: ฉากจบแทนระเบิดเดิม · นอกภารกิจรองยังใช้ระเบิดเดิม

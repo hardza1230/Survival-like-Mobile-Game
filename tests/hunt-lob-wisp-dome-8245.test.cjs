@@ -18,6 +18,6 @@ tw=[];sc.hurt=0;e._hnPh='wind';e._hnT=0;sc.huntThrowAI(e,.1);const f2=tw.find(o=
 tw=[];e._hnPh='wind';e._hnT=0;sc.player.x=0;sc.huntThrowAI(e,.1);const f3=tw.find(o=>o.duration>=700);sc._artEpoch=2;f3.onComplete();assert.strictEqual(sc._huntStk,1,'no hit after the run ended');
 // โดม Wisp
 const g=G();sc.time={now:1000};sc.wispDome(g,{x:0,y:0},130,true);assert.ok(g.calls.includes('strokePoints')&&!g.calls.includes('strokeCircle'),'soft wobbly dome, no hard circle');
-assert.ok(m('renderWispHUD').includes('this.wispDome(g,w,t.escortR,near)')&&!m('renderWispHUD').includes('g.strokeCircle(w.x,w.y,t.escortR)'));
-assert.ok(m('tickPurifyWisp').includes("P.hp-=P.maxhp*.004*stk"),'bleed outside the zone stays (real damage)');
+assert.ok(m('renderWispHUD').includes('this.wispDome(g,c,K.r,near)'));
+assert.ok(!m('tickPurifyWisp').includes('P.hp'),'v8.3.268: no bleeding any more');
 console.log('8.2.45: Hunt bottle lobbed with a ground mark (dodgeable), Wisp soft dome, bleed kept passed');

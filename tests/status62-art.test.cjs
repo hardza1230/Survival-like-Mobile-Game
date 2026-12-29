@@ -48,5 +48,5 @@ s._forgeState={barrier:30,barrierUntil:20};s.tickStatusArt();assert(h.icons.some
 h.icons.forEach(o=>o.destroy());s.tickStatusArt();assert.notEqual(s._hst62,h);
 // statTxt drops shell/barrier text only when icons are shown
 assert(/this\.statTxt\.setText\(\(this\._hudStatusIcons\?\[rel\]:\[rel,sh,fb>0\?'Barrier '\+Math\.ceil\(fb\):''\]\)/.test(src));
-assert(/this\._heroBleed=o;this\._heroBleedAt=this\.elapsed\|\|0;/.test(src)&&/this\._heroBleed=w;this\._heroBleedAt=this\.elapsed\|\|0;/.test(src));
+assert(/this\._heroBleed=o;this\._heroBleedAt=this\.elapsed\|\|0;/.test(src));
 console.log('Status 62: 17 MANIFEST-verified sources, stage-lazy WebP, enemy loops/icons/priority/caps, Tempest aura+marker rules, hero loops, HUD icon row, cleanse/barrier-break, no-art fallback passed');

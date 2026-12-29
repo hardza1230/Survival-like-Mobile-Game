@@ -1,0 +1,74 @@
+[
+ {
+  "key": "vo_ruby_tip_purge",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Fight in the lantern light! Keep raiders off the Wisp!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "Txo1GM5G9oZFTmFi3Yje",
+   "character-cost": "12"
+  },
+  "file": "originals/vo_ruby_tip_purge__t1.mp3",
+  "bytes": 65244,
+  "sha256": "8df75084857bb0069332ca6741fd8ec5d3f84b338fa66843b64873a176e56b3f",
+  "stt": "Fight in the lantern light. Keep raiders off the wisp.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_purge",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Fight in the lantern light! Keep raiders off the Wisp!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "10RFrKmlVpwdMU0g41Dp",
+   "character-cost": "12"
+  },
+  "file": "originals/vo_ruby_tip_purge__t2.mp3",
+  "bytes": 65244,
+  "sha256": "15407d8f98aa84321d2cc387a6873231f85379f7b18c0c4ecfee5e4da9ada55f",
+  "stt": "Fight in the lantern light. Keep raiders off the wisp.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_purge",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Fight in the lantern light! Keep raiders off the Wisp!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "3MvtvXqICbT8WAJq24QC",
+   "character-cost": "12"
+  },
+  "file": "originals/vo_ruby_tip_purge__t3.mp3",
+  "bytes": 63990,
+  "sha256": "654ac34e3e74e936c0b0feae6a8014b5cc756b49202b21874968162569b7f21c",
+  "stt": "Fight in the lantern light. Keep raiders off the wisp.",
+  "sttWordMatch": 1.0
+ }
+]

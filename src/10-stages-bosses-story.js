@@ -700,7 +700,7 @@ const RUBY_TIPS={
   fill:{say:'Beat monsters to fill the [Meter]!',short:'Fill the [meter]!'},
   hunt:{say:'Dodge its [poison bottles] and beat the marked Elite!',short:'Dodge the [bottles]!'},
   huntClear:{say:'Clear the crowd, then beat the [marked] leader!',short:'Clear the crowd, then the [marked Elite]!'},
-  purge:{say:'Keep the [Wisp] safe. Outside, you [bleed]!',short:'Keep the [Wisp] safe from [red raiders]!'},
+  purge:{say:'Fight in the [lantern light]! Keep raiders off the [Wisp]!',short:'Keep the [Wisp] safe from [red raiders]!'},
   capture:{say:'Touch the [crack] — it races to the next hole!',short:'Touch the [crack], clear the holes!'},
   defendNectar:{say:'Protect the [flower]! Stay close.',short:'Protect the [flower]!' },
   seasonCycle:{say:'Grab [petals] for all [4 seasons]!',short:'Gather [petals] for all [four seasons]!'},
