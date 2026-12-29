@@ -117,13 +117,13 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   console.log('League phase 3: Hunger Herald (v8.2.20 untouchable, beams power, special minions, gates stay open, timed) + Grandma’s table defer passed (pot flow: tests/pot-popup-83187)'); }
 
 { // v8.1.85 League phase 6: Grandma's Golem (Metamorph)
-  for(const n of ['ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown'])m(n);
+  for(const n of ['ggSetup','ggList','ggCarrier','ggDropPart','ggPick','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown'])m(n);
   assert.ok(src.includes("objectives:['grandmasGolem','hunt','capture','purge'],lead:'grandmasGolem',"),'C1-5 Golem first');
   assert.ok(src.includes("if(e&&(e._ggPart||e._golem)){"),'kill hook');
   const vm=require('vm');const ctx={Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},TAU:Math.PI*2,WORLD:4000,inMapPt:(x,y,m=80)=>{const L=2000-m;return [Math.max(-L,Math.min(L,x)),Math.max(-L,Math.min(L,y))];},storyCleared:()=>0,console,GG_REASK:15,
     GOLEM_PARTS:[{k:'head',em:'🍰',name:'Cake Head',skill:'a'},{k:'arms',em:'🥨',name:'Arms',skill:'b'},{k:'legs',em:'🥖',name:'Legs',skill:'c'},{k:'tail',em:'🍭',name:'Tail',skill:'d'},{k:'heart',em:'💗',name:'Heart',skill:'e'}]};vm.createContext(ctx);vm.runInContext(K8217,ctx);
   const obj=()=>{const o={x:0,y:0,setFillStyle(){return o},setStrokeStyle(){return o},setDepth(){return o},setText(t){o.text=t;return o},setVisible(){return o},setOrigin(){return o},setPosition(x,y){o.x=x;o.y=y;return o}};return o;};
-  vm.runInContext('class S{'+['fpFull','ggSetup','ggList','ggCarrier','ggDropPart','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','ggGoldLoot','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
+  vm.runInContext('class S{'+['fpFull','ggSetup','ggList','ggCarrier','ggDropPart','ggPick','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','ggGoldLoot','sigArt','artSpr','artIsSpr'].map(m).join('')+'};this.K=S;',ctx);
   for(const full of [false,true]){ const sc=new ctx.K();const en=[];Object.assign(sc,{_replayMeter:full?{}:null,stageIndex:4,player:{x:0,y:0},sugarStage:0,sugarRun:0,add:{circle:()=>obj(),rectangle:()=>obj(),text:()=>obj()},
     objectivePosition:()=>({x:300,y:0}),sigText:()=>obj(),sigAdd:o=>o,dist:(a,b,c,d)=>Math.hypot(a-c,b-d),sigNear(x,y,R){return Math.hypot(this.player.x-x,this.player.y-y)<R;},
     sigSpawnAt:(x,y,el)=>{const e={x,y,active:true,isElite:!!el,maxhp:100,hp:100,scaleX:1,setScale(){},setTint(){},clearTint(){}};en.push(e);return e;},completeWaveObjective(){this.done=true;}});

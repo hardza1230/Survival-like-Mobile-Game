@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.273';
+const GAME_VERSION = '8.3.274';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.274',date:'2026-12-29',title:'Pick Up Every Part',items:['Fixed: monster parts can now be picked up on the way to the miniboss and during boss fights','Boss parts now go straight into your bag']},
   {v:'8.3.273',date:'2026-12-29',title:'Patchwork Monster',items:['Grandma’s oven now builds a Patchwork Monster: 6 spots, 7 families, and the parts you bake are the monster you fight','Each spot is a move and each family adds an effect: acid, slow, fire, ice shards, bigger area, sprouts or an echo','Parts drop more often and your bag holds 18','16 new weapons, three for each Chapter and one Legend','New pictures for Grandma’s dishes and the shaken trees']},
   {v:'8.3.272',date:'2026-12-29',title:'Every Place Has a Level',items:['Every stage and dream now has its own gear level, shown as Gear Lv before you play','Bosses drop higher level gear than elites, and elites higher than normal boxes','Harder difficulty always gives higher level gear, even in the last stage','Shop chests and Trade-in follow the highest place you have cleared']},
   {v:'8.3.271',date:'2026-12-29',title:'Eighty Fresh Finds',items:['80 new Equipment pieces: gloves, armor, boots, amulets and rings','Each Chapter has its own look, and its pieces carry a matching passive line','New pieces drop in stages, chests and the Bazaar next to the old ones','Wardrobe: the Wings tab is now called Back']},
@@ -23786,12 +23787,14 @@ class Game extends Phaser.Scene {
     for(let i=0;i<GG_ESCORT;i++)this.sigSpawnAt(e.x+(Math.random()-.5)*110,e.y+(Math.random()-.5)*110,false,'basic');   // ลูกน้องคุ้มกันตัวถือชิ้น
     if(c.gold){ this.floatText?.(e.x,e.y-90,'✨ Golden part carrier!',0xffd700); c.glint=this.realTex?.('gg87_gold_glint')?this.artSpr('gg87_gold_glint',e.x,e.y,70,0,{depth:e.y+5}):null; c.glint?.setBlendMode?.(Phaser.BlendModes.ADD); } }
   ggDropPart(S,e,k){ const c=S.carriers.find(c=>c.p.k===k),gold=!!(c&&c.gold); c?.glint?.setVisible?.(false); if(c){ c.e=null; c.label?.setVisible?.(false); c.done=true; } const p=GOLEM_PARTS.find(x=>x.k===k); if(!p)return; const t=this.sigArt('km_'+S.fam?.[k],this.kmFr?.(k)|0,e.x,e.y,48,p.em,32); if(gold)t?.setTint?.(0xffd700); const gl=gold&&this.realTex?.('gg87_gold_glint')?this.artSpr('gg87_gold_glint',e.x,e.y,56,0,{depth:e.y+5}):null; gl?.setBlendMode?.(Phaser.BlendModes.ADD); S.drops.push({x:e.x,y:e.y,k,gold,t,gl}); this.floatText?.(e.x,e.y-60,(gold?'✨ Golden ':'')+p.em+' '+(this.kmName?.({s:k,f:S.fam?.[k]})||p.name)+' dropped',gold?0xffd700:0xffd59a); }
+  ggPick(S){ const p=this.player;
+      for(const d of S.drops){ if(this.dist(p.x,p.y,d.x,d.y)<60){ d.got=true; d.t.setVisible?.(false); d.gl?.setVisible?.(false); S.parts.push(d.k); if(d.gold)(S.gold||(S.gold=[])).push(d.k); this.a12?.('lg_golem_part',.35,.15); const P=GOLEM_PARTS.find(x=>x.k===d.k); this.floatText?.(p.x,p.y-80,P.em+' '+(this.kmName?.({s:d.k,f:S.fam?.[d.k]})||P.name)+' · '+P.skill,0xffe08a); this.ggList(S); } }
+      S.drops=S.drops.filter(d=>!d.got); }
   ggTick(dt,o,S){ const p=this.player; if(!p)return; S.t=(S.t||0)+dt;
     if(S.phase==='collect'){
       for(const c of S.carriers){ if(c.done||S.parts.includes(c.p.k))continue; if(c.e&&(!c.e.active||c.e._ggPart!==c.p.k)){ c.e=null; c.label?.setVisible?.(false); c.cd=2; } if(!c.e){ c.cd-=dt; if(c.cd<=0)this.ggCarrier(S,c); } else { c.label?.setPosition?.(c.e.x,c.e.y-60); c.glint?.setPosition?.(c.e.x,c.e.y-10); } }
       this.missionEdgeMarks?.(S.carriers.filter(c=>c.e&&c.e.active&&!c.done&&!S.parts.includes(c.p.k)).map(c=>({x:c.e.x,y:c.e.y,em:c.p.em})));   /* v8.3.131 Fun Audit: ป้ายขอบจอชี้ตัวถือชิ้น */
-      for(const d of S.drops){ if(this.dist(p.x,p.y,d.x,d.y)<60){ d.got=true; d.t.setVisible?.(false); d.gl?.setVisible?.(false); S.parts.push(d.k); if(d.gold)(S.gold||(S.gold=[])).push(d.k); this.a12?.('lg_golem_part',.35,.15); const P=GOLEM_PARTS.find(x=>x.k===d.k); this.floatText?.(p.x,p.y-80,P.em+' '+(this.kmName?.({s:d.k,f:S.fam?.[d.k]})||P.name)+' · '+P.skill,0xffe08a); this.ggList(S); } }
-      S.drops=S.drops.filter(d=>!d.got); o.progress=S.parts.length;
+      this.ggPick(S); o.progress=S.parts.length;
       if(S.parts.length>=S.min&&(S.askN!==S.parts.length||S.t-S.askT>GG_REASK))this.ggAsk(o,S); return; }
     if(S.phase==='fight'){ const e=S.golem; if(!e||!e.active||!e._golem){ S.respawn-=dt; if(S.respawn<=0)this.ggSpawnGolem(o,S); return; } if(e.hp<e.maxhp*.5)this.finaleHorde?.(o,S,0); const si=this.stageIndex||0,dm=Math.round((8+si*1.6)*(S.seasonings?.includes('spicy')?1.25:1)); this.kmTick?.(dt,e,S.km,dm); } }   /* v8.3.273 ท่าทั้งหมดอยู่ที่ kmTick (ใช้ร่วมกับเตาในด่าน) */
   /* v8.3.188 เจ้าของ: ชิ้นส่วนพอ = popup ถาม (ไม่ต้องยืนที่เตา) · แตะเครื่องเทศเปิด/ปิดได้ · เก็บต่อ = ถามใหม่เมื่อได้ชิ้นใหม่ หรือครบ GG_REASK วิ */
@@ -25062,13 +25065,18 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   /* แผงอบเปิดเองเมื่อมีชิ้นครบ G2_ASK ช่อง หรือถุงเต็ม */
   g2Ready(){ const L=this.g2Inv?.()||[]; return new Set(L.map(p=>p.s)).size>=G2_ASK||L.length>=G2_MAX_INV; }
   g2OnKill(e){ const G=this._g2; if(!G||G.golem&&e===G.golem.e)return this.g2GolemDown(e); if(!G||e.isDummy)return;
-    if(e.isBoss){ for(let i=0;i<3;i++)this.g2Drop(e.x+(i-1)*44,e.y,this.kmPart(3)); } else if(e.isMini){ for(let i=0;i<2;i++)this.g2Drop(e.x+(i?28:-28),e.y,this.kmPart(2)); } else if(Math.random()<G2_DROP_MOB)this.g2Drop(e.x,e.y,this.kmPart(1)); }
-  g2Drop(x,y,p){ const G=this._g2; if(!G||G.picks.length>=10)return; const K=this.kmFam(p.f),t=p.t,col=t===3?0xffd166:t===2?0xc9a3ff:0xffffff,q={x,y,p,life:G2_PICK_LIFE},draw=()=>{ if(q.done||this._g2!==G)return; q.tx?.destroy?.(); q.tx=this.camWorld(this.kmIcon(q.x,q.y,p,54,16).setDepth(y+3)); q.g.setFillStyle?.(K.c,this.realTex?.('km_'+p.f)?.14:.35); this.tweens.add({targets:q.tx,y:'-=6',duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut'}); };
+    if(e.isBoss){ for(let i=0;i<3;i++)this.g2Take(this.kmPart(3),e.x,e.y); } else if(e.isMini){ for(let i=0;i<2;i++)this.g2Drop(e.x+(i?28:-28),e.y,this.kmPart(2)); } else if(Math.random()<G2_DROP_MOB)this.g2Drop(e.x,e.y,this.kmPart(1)); }
+  g2Drop(x,y,p){ const G=this._g2; if(!G||G.picks.length>=10&&p.t<2)return; const K=this.kmFam(p.f),t=p.t,col=t===3?0xffd166:t===2?0xc9a3ff:0xffffff,q={x,y,p,life:G2_PICK_LIFE},draw=()=>{ if(q.done||this._g2!==G)return; q.tx?.destroy?.(); q.tx=this.camWorld(this.kmIcon(q.x,q.y,p,54,16).setDepth(y+3)); q.g.setFillStyle?.(K.c,this.realTex?.('km_'+p.f)?.14:.35); this.tweens.add({targets:q.tx,y:'-=6',duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut'}); };
     q.g=this.camWorld(this.add.circle(x,y,18,K.c,.14).setStrokeStyle(t>1?3:2,col,t>1?.95:.5).setDepth(y+2)); draw(); if(!this.realTex?.('km_'+p.f))this.kmNeed([p.f],draw); G.picks.push(q); }
-  g2Tick(dt){ const G=this._g2,P=this.player; if(!G||!P)return; if(!G.art){ G.art=true; this.kmNeed([this.kmStage(),...this.g2Inv().map(p=>p.f)]); }
-    for(const q of G.picks){ q.life-=dt; if(this.dist(P.x,P.y,q.x,q.y)<G2_PICK_R){ q.got=true; const inv=this.g2Inv(),p=q.p; if(inv.length<G2_MAX_INV){ inv.push(p); Save.save?.(); const K=this.kmFam(p.f),nm=this.kmName(p); this.floatText?.(P.x,P.y-60,K.em+' '+G2_TIERS[p.t]+' '+nm+'  ('+inv.length+'/'+G2_MAX_INV+')',p.t===3?0xffd166:0xe8dcff); this.pickupLog?.('g2_'+p.s+p.f+'_'+p.t,1,G2_TIERS[p.t]+' '+nm,null,K.em,p.t===3?0xffd166:p.t===2?0xc9a3ff:0xe8dcff); this.vfxCollectSparkle?.(q.x,q.y,K.c); Sfx.orderCue?.('lg_golem_part',.35,.15); } else this.floatText?.(P.x,P.y-60,'Monster part bag full ('+G2_MAX_INV+')',0xcfc6dc); }
+  /* v8.3.274 🐞 เจ้าของ: เก็บชิ้นส่วนไม่ได้ตอนจะไปสู้มินิบอส → เดิมเก็บได้เฉพาะช่วงเวฟ · ตอนนี้เก็บได้ทุกช่วง (เดินไปห้องถัดไป มินิบอส บอส) และเวลาหายของชิ้นหยุดเดินนอกเวฟ */
+  g2Take(p,x,y){ const P=this.player,inv=this.g2Inv(); if(inv.length<G2_MAX_INV){ inv.push(p); Save.save?.(); const K=this.kmFam(p.f),nm=this.kmName(p); this.floatText?.(P.x,P.y-60,K.em+' '+G2_TIERS[p.t]+' '+nm+'  ('+inv.length+'/'+G2_MAX_INV+')',p.t===3?0xffd166:0xe8dcff); this.pickupLog?.('g2_'+p.s+p.f+'_'+p.t,1,G2_TIERS[p.t]+' '+nm,null,K.em,p.t===3?0xffd166:p.t===2?0xc9a3ff:0xe8dcff); this.vfxCollectSparkle?.(x,y,K.c); Sfx.orderCue?.('lg_golem_part',.35,.15); } else this.floatText?.(P.x,P.y-60,'Monster part bag full ('+G2_MAX_INV+')',0xcfc6dc); }
+  partPickTick(dt){ const G=this._g2,P=this.player; if(!P||this.state!=='play')return; const live=this.mode==='wave'&&!this.smapWalking?.();
+    if(G?.picks?.length){ for(const q of G.picks){ if(live)q.life-=dt; if(this.dist(P.x,P.y,q.x,q.y)<G2_PICK_R){ q.got=true; this.g2Take(q.p,q.x,q.y); }
       if(q.got||q.life<=0){ q.done=true; this.tweens.killTweensOf([q.g,q.tx]); q.g.destroy(); q.tx.destroy(); } }
     G.picks=G.picks.filter(q=>!q.done);
+    }
+    if(live)return; const K=this._stack,ok=S=>S&&S.type==='grandmasGolem'&&S.phase==='collect'&&S.drops?.length; if(ok(this._sig))this.ggPick(this._sig); if(ok(K?.S))this.stackRun(()=>this.ggPick(K.S)); }
+  g2Tick(dt){ const G=this._g2,P=this.player; if(!G||!P)return; if(!G.art){ G.art=true; this.kmNeed([this.kmStage(),...this.g2Inv().map(p=>p.f)]); }
     const Q=G.golem; if(!Q)return; const e=Q.e; if(!e.active||e._g2Id!==Q.id){ Q.live=false; Q.flavorArt?.destroy(); Q.lab?.destroy?.(); Q.hpG?.destroy?.(); this._kmG?.clear?.(); G.golem=null; return; } const si=this.stageIndex||0,dm=Math.round((8+si*1.6)*(Q.seasonings?.includes('spicy')?1.25:1));
     if(Q.seasonings)this.kitchenEffects(dt,e,Q);
     this.kmTick(dt,e,Q,dm);
@@ -25350,7 +25358,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     return type&&this.a23Cue?.('event_'+type+'_'+action,action==='progress'?.2:.32,.4);
   }
   sideMissionPaused(){ if(this.smapWalking?.())return true; if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
-  tickStage(dt){ if(this._smap)this.smapTick(dt);
+  tickStage(dt){ if(this._smap)this.smapTick(dt); this.partPickTick?.(dt);
     if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._dream){this.dreamTick(dt);return;}
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)

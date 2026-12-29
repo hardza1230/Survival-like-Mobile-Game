@@ -135,7 +135,7 @@ console.log('hunger-rift-83132 ok');
 
 {
   const data=s.slice(s.indexOf('const KITCHEN_FLAVORS='),s.indexOf(';',s.indexOf('const GOLEM_PARTS='))+1);
-  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpCard'];
+  const methods=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggPick','ggTick','ggAsk','ggBake','ggSpawnGolem','ggDown','sigOnKill','gpTick','gpCard'];
   const ctx={GG_GOLD:0,GG_REASK:15,WORLD:4000,TAU:2*Math.PI,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(x,l,r)=>Math.max(l,Math.min(x,r))}},Save:{data:{}}};
   const Scene=vm.runInNewContext(data+'\nclass Kitchen{'+methods.map(method).join('\n')+'\n};Kitchen',ctx);
   const obj=()=>new Proxy({},{get:(t,k,r)=>()=>r});

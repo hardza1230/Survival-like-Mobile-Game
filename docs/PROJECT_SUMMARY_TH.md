@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **29 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.273** · `game.js` ~34.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 29 ไฟล์)
+ฐานโค้ด: **v8.3.274** · `game.js` ~34.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 29 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -86,6 +86,7 @@
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
 | ลายเสื้อ/กางเกง (v8.3.224–225) | อย่างละ 10 ลาย ตัวละ 150 🧶 (กางเกงใช้สูตรลายเดียวกับเสื้อ) · `SHIRT_PAT` (สูตรลาย) + `shirtPaint` ลงผ่านหน้ากากเสื้อ `PLAIN_MASK` ตามจุดคอ `COS_ANCHOR` · ชุด Everyday เท่านั้น · เพิ่มลาย = เพิ่ม 1 สูตร + 1 แถว `COSMETICS` |
 | Patchwork Monster (v8.3.273) | `src/29-game-kitchen-monster.js` · ชิ้นส่วน `{s ตำแหน่ง,f ตระกูล,t ระดับ}` ใน `g2parts` (ของเก่าแปลงด้วย `kmFix`) · `kmFigure` ต่อตัวจาก `km_<ตระกูล>` · `kmTick` ออกทีละท่าทุก 2.5 วิ: หัว 5 นัด, แขนทุบ, ขาพุ่ง, หลังวงกระสุน, ลำตัวเลือด +20%, หัวใจเรียกลูกน้อง 2 ตัวทุก 6 วิ · ตระกูลประจำด่าน `kmStage` 70% · แต้มรวม = ระดับ ÷ 2 (รางวัลสูงสุดเท่าเดิม) · ใช้ร่วมเตาในด่าน + ภารกิจ `grandmasGolem` |
+| เก็บชิ้นส่วนมอน (v8.3.274) | `partPickTick` ใน `tickStage` ทำงานทุกช่วง · นอกเวฟเวลาหาย 30 วิหยุดเดิน · บอส `g2Take` เข้ากระเป๋าทันที |
 | อาวุธใบ 138 (v8.3.273) | 16 ชิ้นใน `GEAR135.weapon` · พลังฐานเท่าอาวุธเดิมระดับเดียวกัน · ค่าติดตัวตามธีม `GEAR_THEME[ch].weapon` · ตกเฉพาะ Chapter ของธีม · `gearHalf` หารน้ำหนักให้โอกาสได้อาวุธรวมเท่าเดิม |
 | Item Level อิง Area Level (v8.3.272) | `storyAreaLevel` (4+4×ด่าน · +3/+6 ตามระดับยาก) · `endgameArea` (66 + ความลึก) · `areaLevel()` · `rollAreaItem` กล่อง −2 ถึง 0 / Elite +1 / บอส +3 · `clearedArea` + `shopLvRange` ร้าน −4 ถึง 0 ไม่เกิน 60 · Trade-in ไม่เกิน Area ที่ผ่าน · ธีม endgame ≤80 Frost, >80 Hunger |
 | Equipment ใบ 135 (v8.3.271) | 80 ชิ้น (`GEAR135`): 5 ช่อง × 5 ธีม × 3 ระดับ + Legend ช่องละ 1 · ค่าติดตัวตามธีม `GEAR_THEME` · สุ่มเก่า/ใหม่ครึ่งต่อครึ่ง `gearHalf`/`gearPick` · ไอคอน `assets/gear/eq135` (0.96 MB) โหลดเฉพาะชิ้นที่มี `eqArt` |

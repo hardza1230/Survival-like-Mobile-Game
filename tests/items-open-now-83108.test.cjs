@@ -25,6 +25,6 @@ const K=vm.runInNewContext(cfg.replace(/,GEAR_OPEN_NOW=true;/,';')+'\nconst GP_L
 // gear opens now and still shows on the result list
 { const k=Object.assign(new K(),{player:{x:0,y:0},grantGear:t=>({slot:'hat',name:'Cap '+t,id:1})}); const r=k.gearOpenNow('epic',0,0); assert.equal(r.name,'Cap epic'); k._runBoxes=['rare']; const all=k.openRunBoxes(); assert.equal(all.map(x=>x.name).join(),'Cap epic,Cap rare'); assert.equal(k._preOpened.length,0); }
 assert(method('collectLoot').includes("this.gearOpenNow(tier+(g._up?'+'+g._up:''),g.x,g.y); return;"),'pickup opens');
-assert(method('g2Tick').includes("this.pickupLog?.('g2_'"),'golem part shows in pickup log');
+assert(method('g2Take').includes("this.pickupLog?.('g2_'"),'golem part shows in pickup log');
 assert(s.includes('this.tickStage(dt);if(this._mouthRed?.finished||this._dream?.finished)return;this.fieldItemTick?.(dt);')&&method('breakCrate').includes("this.fieldItemRoll?.(x,y,'crate');")&&method('killEnemy').includes("this.fieldItemRoll?.(e.x,e.y,'elite');"),'wiring');
 console.log('Items 8.3.108: field items, new dishes, gear opens on pickup, golem part log passed');

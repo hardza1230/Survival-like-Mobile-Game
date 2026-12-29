@@ -58,7 +58,7 @@ console.log('C1 situations: 5×4 combat situations, side objects (own + met), di
 // v8.3.27 Grandma's Golem (Metamorph)
 { const src=require('fs').readFileSync('game.js','utf8'),A=require('assert');
   A.ok(/G2_DROP_MOB=\.05,G2_SLOTS=6,G2_MAX_INV=18/.test(src),'v8.3.273 owner: 5% mob drop, 6 slots, bag 18');
-  A.ok(src.includes("if(e.isBoss){ for(let i=0;i<3;i++)this.g2Drop(")&&src.includes("else if(e.isMini){ for(let i=0;i<2;i++)this.g2Drop("),'boss drops 3 epic, miniboss 2 rare');
+  A.ok(src.includes("if(e.isBoss){ for(let i=0;i<3;i++)this.g2Take(")&&src.includes("else if(e.isMini){ for(let i=0;i<2;i++)this.g2Drop("),'boss drops 3 epic, miniboss 2 rare');
   A.ok(src.includes('if(this.dist(P.x,P.y,q.x,q.y)<G2_PICK_R)')&&!/g2[^\n]*magnet/i.test(src),'parts stay on the ground until walked over');
   A.ok(src.includes('  g2OvenOpen(o){')&&src.includes('  g2SpawnGolem(o,sel){')&&src.includes("{name:'Patchwork Monster',home:4,key:'gg_oven',icon:'🗿',color:0xf2b06b,types:['tank','tank','fast'],reward:30,g2:true}"),'C1-5 oven opens the new golem popup');
   A.ok(src.includes("{g2:true,home:5,generic:true"),'golem oven can appear as a C2–C3 side object'); }

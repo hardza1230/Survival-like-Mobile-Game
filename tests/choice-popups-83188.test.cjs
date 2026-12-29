@@ -1,7 +1,7 @@
 // v8.3.188 owner: choices are popups, not places to walk to · Golem bake + spices, Trial / Vault first curse, Seasonal Harvest next season
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(__dirname+'/../game.js','utf8');
 function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);assert(at>=0&&next,name);return s.slice(at+1,at+2+next.index);}
-const names=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggTick','ggAsk','ggBake','ggSpawnGolem','msnChoice','ultTick','seasonAskTick'];
+const names=['kitchenStart','kitchenTick','kitchenEffects','kitchenApply','ggSetup','ggList','ggPick','ggTick','ggAsk','ggBake','ggSpawnGolem','msnChoice','ultTick','seasonAskTick'];
 const data=s.slice(s.indexOf('const KITCHEN_FLAVORS='),s.indexOf(';',s.indexOf('const GOLEM_PARTS='))+1);
 const K=vm.runInNewContext(data+'\nclass K{'+names.map(method).join('\n')+'};K',{TAU:Math.PI*2,GG_GOLD:0,GG_REASK:15,SEASON_PETALS:12,Sfx:{},Phaser:{Utils:{Array:{Shuffle:a=>a}}}});
 const obj=()=>new Proxy({},{get:(t,k)=>k in t?t[k]:k==='active'||k==='scene'?true:k==='height'?18:k==='width'||k==='x'||k==='y'?50:()=>obj(),set:(t,k,v)=>(t[k]=v,true)});
