@@ -1,0 +1,427 @@
+{
+  "order": 137,
+  "files": [
+    {
+      "key": "km_ant",
+      "file": "km_ant.png",
+      "bytes": 279329,
+      "sha256": "815de10fa8b5a041133df3de46743913430fefce584ab527fa1d20934cac1396",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_drain",
+      "file": "km_drain.png",
+      "bytes": 320240,
+      "sha256": "8eca5f037456698e96b59c953b919ae7a29e559115ef41f1aba9805388c0f3cf",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_chili",
+      "file": "km_chili.png",
+      "bytes": 289773,
+      "sha256": "1771c4c7adb9e01fdcb209abeb5625aa5a7d7cce65651f73a443fe3c82eea85b",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_frost",
+      "file": "km_frost.png",
+      "bytes": 352082,
+      "sha256": "26c2770251f3eaac1e0dc38fd3d3559f3c104b5b14a9843409cd6128e7e1272e",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_oven",
+      "file": "km_oven.png",
+      "bytes": 354050,
+      "sha256": "344451f16a594e94573f6b1ef120ec1d3c9de13c4640621d33445006896d8682",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_garden",
+      "file": "km_garden.png",
+      "bytes": 362373,
+      "sha256": "17761c456aff83c32d260a7c80e3a54ca8ffab90199115fc19037b78a88b0170",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "km_ash",
+      "file": "km_ash.png",
+      "bytes": 271452,
+      "sha256": "e35867063cac3d961ce9a8397db9d8673f6dcc1b7784964da6c67d0dbe33f7fc",
+      "width": 768,
+      "height": 512,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "columns": 3,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "joints": [
+        [
+          128,
+          232
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          128,
+          210
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "key": "ic_gp_broth",
+      "file": "ic_gp_broth.png",
+      "bytes": 71098,
+      "sha256": "5490aad3666e21ebb4793693827c92c647b4516fec7c6f38bc4d9ef650198ad6",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "ic_gp_part",
+      "file": "ic_gp_part.png",
+      "bytes": 89488,
+      "sha256": "92b8e4ff28376b9e0939910de1a753fee1cb9c0493ca60b6cf28839dd774d9b4",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "ic_gp_crumbs",
+      "file": "ic_gp_crumbs.png",
+      "bytes": 81141,
+      "sha256": "88e963d7ca5caf833c5ab4b81eb295474faaf84c7339a797e626aa8f7edb7050",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "ic_gp_shield",
+      "file": "ic_gp_shield.png",
+      "bytes": 75652,
+      "sha256": "0dd78c00a6ee7317273f6130e26daaf7d7562dcd2fc839a2cf96afbf41c4c93a",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "ic_gp_honey",
+      "file": "ic_gp_honey.png",
+      "bytes": 54616,
+      "sha256": "ccd1334a813747b0615eba8aef114dbc67f4308a1ad102a1b668368b4adaa098",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "ic_gp_bun",
+      "file": "ic_gp_bun.png",
+      "bytes": 73631,
+      "sha256": "f8535117a3f7fb3f1aa733c30e4c60d44f81ad667d95f2afee14126ce0a259f8",
+      "width": 256,
+      "height": 256,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 1,
+      "columns": 1,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent"
+    },
+    {
+      "key": "st137_tree_bomb",
+      "file": "st137_tree_bomb.png",
+      "bytes": 145436,
+      "sha256": "d5ec6464684f78bbad46a3232e2813773aa0709872f49ac4a5ee2099476a6a95",
+      "width": 512,
+      "height": 320,
+      "frameWidth": 256,
+      "frameHeight": 320,
+      "frameCount": 2,
+      "columns": 2,
+      "loop": false,
+      "anchor": "bottom",
+      "background": "transparent"
+    },
+    {
+      "key": "st137_tree_candy",
+      "file": "st137_tree_candy.png",
+      "bytes": 140257,
+      "sha256": "33568634f79660845eb6fd2f16417dc5344a4f61db84579ff5ebffbe2f28357a",
+      "width": 512,
+      "height": 320,
+      "frameWidth": 256,
+      "frameHeight": 320,
+      "frameCount": 2,
+      "columns": 2,
+      "loop": false,
+      "anchor": "bottom",
+      "background": "transparent"
+    },
+    {
+      "key": "st137_tree_great",
+      "file": "st137_tree_great.png",
+      "bytes": 209437,
+      "sha256": "4d618f3ed7550b7f213e4ac72d97156061043b1b8db32fb68a498c5a986ec50d",
+      "width": 512,
+      "height": 320,
+      "frameWidth": 256,
+      "frameHeight": 320,
+      "frameCount": 2,
+      "columns": 2,
+      "loop": false,
+      "anchor": "bottom",
+      "background": "transparent"
+    }
+  ]
+}

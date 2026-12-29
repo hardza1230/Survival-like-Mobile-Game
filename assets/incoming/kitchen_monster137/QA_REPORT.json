@@ -1,0 +1,1218 @@
+{
+  "order": 137,
+  "files": [
+    {
+      "file": "km_ant.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 15,
+          "alphaBounds": [
+            28,
+            63,
+            220,
+            241
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 22,
+          "alphaBounds": [
+            22,
+            28,
+            205,
+            227
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            78,
+            21,
+            165,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 16,
+          "alphaBounds": [
+            20,
+            65,
+            240,
+            219
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            60,
+            54,
+            196,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_drain.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 15,
+          "alphaBounds": [
+            38,
+            63,
+            209,
+            241
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 27,
+          "alphaBounds": [
+            27,
+            29,
+            212,
+            217
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            61,
+            21,
+            187,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 36,
+          "alphaBounds": [
+            37,
+            44,
+            214,
+            220
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            56,
+            54,
+            199,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_chili.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 15,
+          "alphaBounds": [
+            36,
+            63,
+            216,
+            241
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 22,
+          "alphaBounds": [
+            22,
+            29,
+            207,
+            218
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            58,
+            21,
+            180,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 26,
+          "alphaBounds": [
+            28,
+            45,
+            230,
+            221
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            62,
+            54,
+            195,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_frost.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 16,
+          "alphaBounds": [
+            59,
+            62,
+            201,
+            240
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 13,
+          "alphaBounds": [
+            13,
+            28,
+            188,
+            227
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            68,
+            21,
+            181,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 16,
+          "alphaBounds": [
+            20,
+            45,
+            240,
+            221
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            58,
+            54,
+            197,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_oven.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 16,
+          "alphaBounds": [
+            35,
+            74,
+            229,
+            240
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 17,
+          "alphaBounds": [
+            17,
+            29,
+            202,
+            224
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            55,
+            21,
+            179,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 235
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 21,
+          "alphaBounds": [
+            22,
+            45,
+            235,
+            221
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 53,
+          "alphaBounds": [
+            53,
+            61,
+            203,
+            195
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_garden.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 15,
+          "alphaBounds": [
+            28,
+            64,
+            222,
+            241
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 25,
+          "alphaBounds": [
+            25,
+            29,
+            210,
+            216
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            49,
+            21,
+            175,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 18,
+          "alphaBounds": [
+            18,
+            66,
+            238,
+            219
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            64,
+            54,
+            193,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "km_ash.png",
+      "size": [
+        768,
+        512
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 15,
+          "alphaBounds": [
+            15,
+            63,
+            186,
+            241
+          ],
+          "part": "head",
+          "joint": [
+            128,
+            232
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 31,
+          "alphaBounds": [
+            40,
+            31,
+            216,
+            225
+          ],
+          "part": "body",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            29,
+            211,
+            212
+          ],
+          "part": "arm",
+          "joint": [
+            60,
+            44
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 20,
+          "alphaBounds": [
+            58,
+            21,
+            181,
+            236
+          ],
+          "part": "leg",
+          "joint": [
+            128,
+            28
+          ],
+          "nearestPaintedPointPx": 0.0,
+          "footBottomPx": 234
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 17,
+          "alphaBounds": [
+            17,
+            62,
+            237,
+            220
+          ],
+          "part": "back",
+          "joint": [
+            128,
+            210
+          ],
+          "nearestPaintedPointPx": 0.0
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 54,
+          "alphaBounds": [
+            68,
+            54,
+            189,
+            201
+          ],
+          "part": "heart",
+          "joint": [
+            128,
+            128
+          ],
+          "nearestPaintedPointPx": 0.0
+        }
+      ],
+      "distinctCells": 6,
+      "displaySizePx": [
+        36,
+        64,
+        90
+      ]
+    },
+    {
+      "file": "ic_gp_broth.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            33,
+            19,
+            223,
+            237
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "ic_gp_part.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            19,
+            27,
+            237,
+            229
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "ic_gp_crumbs.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            39,
+            19,
+            217,
+            237
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "ic_gp_shield.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            35,
+            19,
+            220,
+            237
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "ic_gp_honey.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            19,
+            30,
+            237,
+            226
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "ic_gp_bun.png",
+      "size": [
+        256,
+        256
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 19,
+          "alphaBounds": [
+            31,
+            19,
+            225,
+            237
+          ]
+        }
+      ],
+      "distinctCells": 1,
+      "displaySizePx": [
+        40,
+        54
+      ]
+    },
+    {
+      "file": "st137_tree_bomb.png",
+      "size": [
+        512,
+        320
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 17,
+          "alphaBounds": [
+            21,
+            82,
+            239,
+            296
+          ],
+          "baselinePx": 295
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 17,
+          "alphaBounds": [
+            21,
+            48,
+            239,
+            296
+          ],
+          "baselinePx": 295
+        }
+      ],
+      "distinctCells": 2,
+      "displaySizePx": [
+        130
+      ]
+    },
+    {
+      "file": "st137_tree_candy.png",
+      "size": [
+        512,
+        320
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 22,
+          "alphaBounds": [
+            34,
+            48,
+            234,
+            296
+          ],
+          "baselinePx": 295
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 24,
+          "alphaBounds": [
+            30,
+            107,
+            232,
+            296
+          ],
+          "baselinePx": 295
+        }
+      ],
+      "distinctCells": 2,
+      "displaySizePx": [
+        130
+      ]
+    },
+    {
+      "file": "st137_tree_great.png",
+      "size": [
+        512,
+        320
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 24,
+          "alphaBounds": [
+            28,
+            48,
+            228,
+            296
+          ],
+          "baselinePx": 295
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 24,
+          "alphaBounds": [
+            28,
+            48,
+            228,
+            296
+          ],
+          "baselinePx": 295
+        }
+      ],
+      "distinctCells": 2,
+      "displaySizePx": [
+        220
+      ]
+    }
+  ],
+  "assemblyImage": "qa_mixed_monsters.png",
+  "assemblyMethod": "Three static composites of different families using the specified receiver joints, mirrored off-side limbs, and a 50% heart overlay on the torso. Preview around 218 px tall. This tests source-art registration.",
+  "assemblyChecks": [
+    {
+      "example": 1,
+      "families": {
+        "head": "ant",
+        "body": "oven",
+        "arm": "frost",
+        "leg": "chili",
+        "back": "garden",
+        "heart": "drain"
+      },
+      "checks": [
+        {
+          "part": "back",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 520
+        },
+        {
+          "part": "leg",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 291
+        },
+        {
+          "part": "leg",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 313
+        },
+        {
+          "part": "arm",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 688
+        },
+        {
+          "part": "arm",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 664
+        },
+        {
+          "part": "head",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 436
+        },
+        {
+          "part": "heart",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 841
+        }
+      ]
+    },
+    {
+      "example": 2,
+      "families": {
+        "head": "drain",
+        "body": "garden",
+        "arm": "ash",
+        "leg": "frost",
+        "back": "ant",
+        "heart": "oven"
+      },
+      "checks": [
+        {
+          "part": "back",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 568
+        },
+        {
+          "part": "leg",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 417
+        },
+        {
+          "part": "leg",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 402
+        },
+        {
+          "part": "arm",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 691
+        },
+        {
+          "part": "arm",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 580
+        },
+        {
+          "part": "head",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 408
+        },
+        {
+          "part": "heart",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 841
+        }
+      ]
+    },
+    {
+      "example": 3,
+      "families": {
+        "head": "oven",
+        "body": "frost",
+        "arm": "drain",
+        "leg": "garden",
+        "back": "chili",
+        "heart": "ant"
+      },
+      "checks": [
+        {
+          "part": "back",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 665
+        },
+        {
+          "part": "leg",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 364
+        },
+        {
+          "part": "leg",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 376
+        },
+        {
+          "part": "arm",
+          "mirrored": true,
+          "overlapPixelsWithin14px": 664
+        },
+        {
+          "part": "arm",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 688
+        },
+        {
+          "part": "head",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 468
+        },
+        {
+          "part": "heart",
+          "mirrored": false,
+          "overlapPixelsWithin14px": 841
+        }
+      ]
+    }
+  ]
+}
