@@ -10,5 +10,5 @@ for(const k of ['mo96_escort','mo96_hunt','mo96_crack','mo96_fog_wisp'])assert(n
 assert(s.includes("this.art96Need('fx96_wisp_fly'")&&s.includes("this.art96Need('fx96_root_grow'"),'one-shot intros load on demand');
 assert(s.includes("this.realTex?.('e96_shade_walk')&&this.artFollow?.(e,'e96_shade_walk',56)")&&s.includes("e.setTint?.(0x3a2a5a)"),'shade art with tint fallback');
 assert(s.includes("this.add.image(x,y,'gp96_parts',(t-1)*5+ki)")&&s.includes("this.add.text(x,y,K.em"),'golem part icons with emoji fallback');
-assert(s.includes("if(this.realTex?.('ui96_oven_panel'))")&&s.includes("if(this.realTex?.('fx96_pot_dust'))")&&s.includes("if(this.realTex?.('fx96_vault_ring'))"),'panel / dust / ring with code fallbacks');
+assert(s.includes("this.potTex?.('g2_panel',pw,ph")&&s.includes("if(this.realTex?.('fx96_pot_dust'))")&&s.includes("if(this.realTex?.('fx96_vault_ring'))"),'panel / dust / ring with code fallbacks');
 console.log('Art 96: 13 packed files, stage + on-demand loading, side objects / fog wisp / root grow / shades / golem parts / oven / dust / ring with fallbacks passed');

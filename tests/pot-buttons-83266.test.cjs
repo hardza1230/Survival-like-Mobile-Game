@@ -8,6 +8,6 @@ for(const [roll,tw,win] of [[.1,'salty',36],[.9,'spicy',38]]){ let P=null; const
   P.onPick(1); assert.equal(ran,tw,'the shown twist is the one played'); P.onPick(0); assert.equal(ran,'out'); }
 const m=mis.slice(mis.indexOf('\n  msnChoice('),mis.indexOf('\n  chapterSideObjectStart('));
 assert(m.includes('if(done||busy||!p||')&&m.includes('busy=true;'),'one press only'); assert(m.includes('()=>C.pick(i)'),'pick after the press'); assert(m.includes('if(c.pot){ const b=this.potBtn?.('));
-assert(feel.includes("ic.once?.('destroy'"),'endless flame tween stops with the popup'); assert(feel.includes('if(!ti)return null;'),'no canvas = old cards');
+assert(feel.includes("ic.once?.('destroy'"),'endless flame tween stops with the popup'); assert(feel.includes('if(!R)return null;'),'no canvas = old cards');
 assert(R('scripts/qa-bots.cjs').includes('C.n>2||C.rnd'),'bots try both');
 console.log('Pot buttons: two choices, real results, rolled twist, press once passed');

@@ -1,0 +1,16 @@
+// v8.3.267: mission popups use code-drawn buttons, the golem stands in the oven, Grandma’s Table says what each dish gives
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),R=f=>fs.readFileSync(f,'utf8');
+const mis=R('src/24-game-missions.js'),feel=R('src/29-game-feel.js'),cut=(s,a,b)=>{ const i=s.indexOf('\n  '+a+'('),j=s.indexOf('\n  '+b+'(',i); assert(i>0&&j>i,a); return s.slice(i,j); };
+const fx=R('src/00-config.js').match(/const GP_DISH_FX=[^\n]+/)[0],g=vm.runInNewContext(fx+';new (class{'+cut(mis,'gpGives','gpReroll')+'})()',{Math});
+for(const [P,t] of [[{sugar:11},'+11 Sugar'],[{fx:'tea'},'Full heal · speed +20% 20s'],[{fx:'loot'},'Loot drops +50%'],[{fx:'stew'},'Max HP +15%'],[{fx:'thread'},'+2 Thread'],[{fx:'curry'},'Damage +20%'],[{fx:'cake'},'Level up now'],[{box:'epic'},'Epic gear now']])assert.equal(g.gpGives(P),t);
+const menu=cut(mis,'gpMenu','gpTable'); for(const m of menu.matchAll(/fx:'(\w+)'/g))assert(g.gpGives({fx:m[1]}),'every dish effect has a line: '+m[1]);
+// golem: head on top, arms at the sides, legs below; missing = shadow, not wanted = plain dough
+const F=vm.runInNewContext('({'+cut(feel,'golemFigure','tableDraw').replace(/\/\*[^\n]*\*\/\s*$/,'')+'})',{Math,PERF:{lvl:0}}),made=[]; const o=x=>{ const q={x:x?.x||0,y:x?.y||0,key:x?.key,scaleX:1,active:true,add(){return q;},once(){return q;},setTintFill(){q.shadow=true;return q;},setTint(){q.gold=true;return q;}}; for(const k of ['setScale','setOrigin','setDisplaySize','setAlpha','setFlipX'])q[k]=()=>q; return q; };
+const sc=Object.assign(F,{potTex:k=>k,tweens:{add(){},killTweensOf(){}},add:{container:()=>o(),ellipse:()=>o(),circle:()=>o(),text:()=>o(),image:(x,y,key)=>{ const q=o({x,y,key}); made.push(q); return q; }}}),P=['head','arms','legs','tail','heart'].map(k=>({k}));
+let H=sc.golemFigure({add(){}},180,0,304,216,{want:P.slice(0,4),parts:['head','arms'],gold:['head']}); const by=k=>made.filter(q=>q.key==='gg_'+k); assert(by('head')[0].y<by('torso')[0].y&&by('torso')[0].y<by('legs')[0].y,'head, body, legs'); assert.deepEqual(by('arm').map(q=>Math.sign(q.x)),[-1,1]); assert(by('head')[0].gold&&!by('arm')[0].shadow&&by('legs')[0].shadow&&by('tail')[0].shadow); assert(!by('heart').length); assert.equal(H.go(),520);
+made.length=0; sc.golemFigure({add(){}},180,0,304,216,{want:P.slice(3),parts:[]}); assert(by('head_p').length&&by('legs_p').length&&by('arm_p').length===2,'still a whole body when this run has no such part');
+// one press only, textures are given back when a popup closes
+for(const n of ['msnChoice','gpPopup','g2OvenOpen']){ const i=mis.indexOf('\n  '+n+'('),t=mis.slice(i,i+16000); assert(t.includes('this.candyFree?.()'),n+' frees'); assert(/busy/.test(t),n+' press lock'); }
+const T={keys:new Set(['a','b']),exists(k){return this.keys.has(k);},remove(k){this.keys.delete(k);}},C=vm.runInNewContext('({'+cut(feel,'candyFree','potBtn')+'})'); Object.assign(C,{textures:T,_candyKeys:new Set(['a'])}); C._gpPopupDone=()=>{}; C.candyFree(); assert(T.keys.has('a'),'kept while a popup is open'); C._gpPopupDone=null; C.candyFree(); assert.deepEqual([...T.keys],['b']);
+assert(!mis.includes("'ui96_oven_panel'"),'squeezed panel art is gone');
+console.log('Code-drawn popups: dishes, golem figure, press lock, texture cleanup passed');
