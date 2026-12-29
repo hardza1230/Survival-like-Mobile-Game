@@ -1,0 +1,38 @@
+{
+  "order": 138,
+  "files": [
+    {
+      "key": "eq138_weapon",
+      "file": "eq138_weapon.png",
+      "bytes": 899222,
+      "sha256": "b2999acb7e5b16a693d95a26fda1fa40d175b2beb0f0b94be9e25d2a5f0fef97",
+      "width": 1024,
+      "height": 1024,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frameCount": 16,
+      "columns": 4,
+      "loop": false,
+      "anchor": "center",
+      "background": "transparent",
+      "cells": [
+        "w_baguette_club",
+        "w_honey_dipper",
+        "w_waffle_axe",
+        "w_plunger_pike",
+        "w_drain_hook",
+        "w_bubble_scepter",
+        "w_giant_matchstick",
+        "w_pepper_mill_mace",
+        "w_ember_tongs",
+        "w_popsicle_bat",
+        "w_ice_pick",
+        "w_sundae_drill",
+        "w_bent_fork",
+        "w_bramble_whip",
+        "w_midnight_parasol",
+        "lg_heart_seed_staff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "order": 138,
+  "files": [
+    {
+      "file": "eq138_weapon.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "png32RGBA": true,
+      "realAlpha": true,
+      "cells": [
+        {
+          "index": 0,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            25,
+            23,
+            230,
+            233
+          ]
+        },
+        {
+          "index": 1,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            24,
+            23,
+            232,
+            233
+          ]
+        },
+        {
+          "index": 2,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            24,
+            23,
+            231,
+            233
+          ]
+        },
+        {
+          "index": 3,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            26,
+            23,
+            229,
+            233
+          ]
+        },
+        {
+          "index": 4,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            25,
+            23,
+            231,
+            233
+          ]
+        },
+        {
+          "index": 5,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            29,
+            23,
+            227,
+            233
+          ]
+        },
+        {
+          "index": 6,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            30,
+            23,
+            225,
+            233
+          ]
+        },
+        {
+          "index": 7,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            23,
+            23,
+            232,
+            233
+          ]
+        },
+        {
+          "index": 8,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            23,
+            23,
+            232,
+            233
+          ]
+        },
+        {
+          "index": 9,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            28,
+            23,
+            227,
+            233
+          ]
+        },
+        {
+          "index": 10,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            27,
+            23,
+            228,
+            233
+          ]
+        },
+        {
+          "index": 11,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            26,
+            23,
+            229,
+            233
+          ]
+        },
+        {
+          "index": 12,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            26,
+            23,
+            229,
+            233
+          ]
+        },
+        {
+          "index": 13,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            25,
+            23,
+            231,
+            233
+          ]
+        },
+        {
+          "index": 14,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            23,
+            25,
+            233,
+            231
+          ]
+        },
+        {
+          "index": 15,
+          "transparentMarginPx": 23,
+          "alphaBounds": [
+            23,
+            23,
+            232,
+            233
+          ]
+        }
+      ],
+      "distinctCells": 16,
+      "displaySizePx": [
+        42,
+        64,
+        130
+      ]
+    }
+  ]
+}
