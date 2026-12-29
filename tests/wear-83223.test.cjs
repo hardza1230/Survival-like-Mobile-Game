@@ -4,7 +4,7 @@ const ctx={Math,ASSET_IMAGES:{},Save:{data:{threads:500},save(){},spendThreads(n
 vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('const COSMETICS='),src.indexOf('const COS_FIT={'))+';Object.assign(this,{Cos,COSMETICS,COS_SLOTS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,COS_NECK,COS_NECK_FIT,COS_ANCHOR_OUT,SKINS});',ctx);
 const {Cos,COSMETICS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,Save}=ctx,HERO=['momo','mint','cocoa','taro','yuzu','sesame'],PRICE={hat:200,glasses:150,cheek:80,neck:150};
 // every wearable: owner price, worn point, both art sizes shipped and registered
-const items=COSMETICS.filter(c=>COS_WEAR_SLOTS.includes(c.slot)); assert.strictEqual(items.length,30);
+const items=COSMETICS.filter(c=>COS_WEAR_SLOTS.includes(c.slot)); assert.strictEqual(items.length,54);
 for(const c of items){ assert.strictEqual(c.price,PRICE[c.slot],c.id); const q=COS_WEAR[c.id]; assert.ok(q&&q.p.length===2&&q.p.every(v=>v>=0&&v<=2)&&q.w>.2&&q.w<2,c.id);
   for(const k of ['cos_'+c.id,'cos_'+c.id+'_s']){ const m=src.match(new RegExp("\\b"+k+":'(assets/[^']+)'")); assert.ok(m,k); assert.strictEqual(fs.readFileSync(path.join(R,m[1])).toString('latin1',0,4),'RIFF'); } }
 // v8.3.226 order 127: sources intact, crops small, menu-lazy, one load per page
@@ -36,7 +36,7 @@ assert.ok(src.includes('.setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1])')&&/on\('post
 // v8.3.233: full-body neck items sit under the chin, centred on the collar, for every hero and every neck item
 { const {COS_NECK:N,COS_NECK_FIT:F}=ctx; assert.strictEqual(Object.keys(N).sort().join(),[...HERO].sort().join()); assert.strictEqual(Object.keys(F).sort().join(),items.filter(c=>c.slot==='neck').map(c=>c.id).sort().join());
   for(const h of HERO){ const [cx,cy,l,r,p]=N[h]; assert.ok(l<cx&&cx<r&&r-l<50,h); for(let i=0;i<p.length;i+=2){ assert.ok(p[i+1]<cy&&p[i+1]>280,h+' chin above the collar'); if(i)assert.ok(p[i]>p[i-2],h); } assert.ok(p[0]<l&&p[p.length-2]>r,h);
-    for(const k in F){ const w=COS_WEAR_CARD[h].neck[2]*COS_WEAR[k].w*F[k][0]; const [iw,ih]=size('assets/art/wear127/cos_'+k+'.webp'),hh=w*ih/iw; assert.ok(cx-w/2>=290&&cx+w/2<=520&&cy+hh*(1-F[k][1])+12<=480,h+k+' fits the canvas'); } }
+    for(const k in F){ const w=COS_WEAR_CARD[h].neck[2]*COS_WEAR[k].w*F[k][0]; const [iw,ih]=size((fs.existsSync(path.join(R,'assets/art/wear127/cos_'+k+'.webp'))?'assets/art/wear127/cos_':'assets/art/wardrobe136/cos_')+k+'.webp'),hh=w*ih/iw; assert.ok(cx-w/2>=290&&cx+w/2<=520&&cy+hh*(1-F[k][1])+12<=480,h+k+' fits the canvas'); } }
   const f=m('neckTex'); assert.ok(f.includes("'destination-out'")&&f.includes("'destination-in'")&&f.includes("if(T.exists(key))return key;")); assert.ok(m('plainLobby').includes("g.slot==='neck'?this.neckTex(h,g,hk):null"));
   vm.runInContext('this.H=class{'+f+'}',ctx); const s=Object.assign(new ctx.H(),{textures:{exists:()=>false}}); assert.strictEqual(s.neckTex('momo',{c:{id:'neck_bow'},w:1,k:'x'},'card'),null,'old look stays as fallback'); }
 // v8.3.238: other outfits take hat/glasses/cheek (v8.3.248: neck too, and hats over outfits that have one) once their standing art (order 128) is in

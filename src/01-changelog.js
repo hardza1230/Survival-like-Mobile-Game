@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.270',date:'2026-12-29',title:'Seventy-Two Little Things',items:['72 new Wardrobe items: 24 back items, 12 hats, 6 glasses, 6 neck items, 12 pets and 12 trails','Bags, capes and tails now share the Wings tab']},
   {v:'8.3.269',date:'2026-12-29',title:'Fifteen Painted Stages',items:['New walls, gates and scenery in every stage from C1-2 to C3-5','Hunt the Threat: 7 hunters, 7 tricks. Break the trick for double damage','Hollow Trees: shake up to 3 times for more fruit, then beat the Great Tree','Seasonal Harvest is now a surprise event from Chapter 2']},
   {v:'8.3.268',date:'2026-12-29',title:'Lanterns and Eight Dishes',items:['Grandma’s Table now offers 8 dishes, with 6 new ones','Escort the Wisp is new: light 3 lanterns by fighting in their glow','Red raiders steal light, but you no longer bleed outside','New Ruby line for Escort the Wisp']},
   {v:'8.3.267',date:'2026-12-29',title:'Grandma’s New Table',items:['Grandma’s Table is redrawn and every dish now says what it gives','Grandma’s Golem stands in the oven: see which parts you have and which are missing','New buttons with press effects on mission pages']},
