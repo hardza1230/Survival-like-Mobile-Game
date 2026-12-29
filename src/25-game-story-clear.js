@@ -360,7 +360,7 @@
   // บอสตาย → เปิดกล่องรางวัลจบStage (Sugar/อุปกรณ์) แล้วกลับหน้าเลือกด่าน
   onBossDown(x,y){if(this.boss?._gateArt){this.boss._gPoseT=9;this.boss.setFrame?.(7);}this.voiceBark?.('win');if(this._gateRun)this.rubyVoiceReact?.('hr_clear',1800); else this.rubyVoiceReact?.('bossdown',1800);
     { let left=0; this.orbs.children.iterate(q=>{if(!q||!q.active)return;left+=q.value||1;if(q._storyBudget)q._storyBudget.paid+=q.value||1;q._vac=false;q.setActive(false).setVisible(false);if(q.body)q.body.enable=false;}); if(left>0)this.gainXp(left); }   // v7.9.8 เม็ดที่ยังเหลือก่อนหน้ารางวัล = นับให้ครบ
-    this._rewardRage=this.bossRageInfo();{ const bx=this.player?.x||0,by=this.player?.y||0; if(this._twist)this.bossTwistEnd?.(false); if(BOSS_TWIST_ON&&BOSS_TWIST_BOX&&BOSS_TWIST[this.stageIndex||0]&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!this._replayMeter){ this._lootMinRare=true; try{ const g=this.spawnLoot?.(bx+40,by-40,(this.stageIndex>=10||this.endgameDropActive?.())?2:1); if(g)this.lootHold?.(g,1900); }catch(e){}finally{ this._lootMinRare=false; } } }   /* v8.2.83 กล่อง Gear จากภารกิจบอส → รางวัลชนะบอส Ch2–3 */
+    this._rewardRage=this.bossRageInfo();{ const bx=this.player?.x||0,by=this.player?.y||0; if(this._twist)this.bossTwistEnd?.(false); if(BOSS_TWIST_ON&&BOSS_TWIST_BOX&&BOSS_TWIST[this.stageIndex||0]&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!this._replayMeter){ this._lootMinRare=true; try{ const g=this.spawnLoot?.(bx+40,by-40,(this.stageIndex>=10||this.endgameDropActive?.())?2:1); if(g)g._up=3; if(g)this.lootHold?.(g,1900); }catch(e){}finally{ this._lootMinRare=false; } } }   /* v8.2.83 กล่อง Gear จากภารกิจบอส → รางวัลชนะบอส Ch2–3 */
     this.boss=null;this.mode='reward';if(this._stack?.boss)this.stackEnd?.(true);this.bossUI.forEach(o=>o.setVisible(false));Sfx.bossClear();this.time.delayedCall(3000,()=>{if(!this.boss&&this.state!=='menu')Sfx.playStageBgm(this.stageIndex+1);});this.clearFoes();this.clearEnemies();this.clearBossObjects();
     // 🧪 ล้มบอส = การันตี currency ก้อนใหญ่ (ยิ่งด่าน/ยากสูง ยิ่งเยอะ+ดี — กฎเหล็ก)
     this.grantCurrencyReward(4+(this.stageIndex||0)+((this.stageDiff||1)-1)*2,this.currencyTierFor(),'🏆 Boss Down! Currency gained');
@@ -393,7 +393,7 @@
       {id:'sugar',artKey:'prize_sugar',name:'Sugar',sub:'+'+S(120),w:5,color:0xff7fb0,give:()=>{this.sugarStage+=S(120);}},
       {id:'currency',artKey:'prize_currency',name:'Currency',sub:'×'+curN,w:5,color:0x7fd0ff,give:()=>this.grantCurrencyReward(curN,this.currencyTierFor(),'Boss wheel',true)},
       {id:'thread',artKey:'prize_thread',name:'Weave Thread',sub:'+'+S(25),w:5,color:0xd59bff,give:()=>Save.addThreads(S(25))},
-      {id:'gear',artKey:'prize_chest',name:'Gear',sub:'Random item',w:3,color:0x8ff0b0,give:()=>{ const t=Math.random()<0.15*dr?'epic':'rare'; this.grantGear&&this.grantGear(t); }},
+      {id:'gear',artKey:'prize_chest',name:'Gear',sub:'Random item',w:3,color:0x8ff0b0,give:()=>{ const t=Math.random()<0.15*dr?'epic':'rare'; this.grantGear&&this.grantGear(t,{up:3}); }},
       {id:'jackpot',artKey:'prize_jackpot',name:'JACKPOT',sub:'Sugar +'+S(250)+' · Currency ×2',w:2.4,color:0xffd166,jackpot:true,give:()=>{this.sugarStage+=S(250);this.grantCurrencyReward(2,this.currencyTierFor(),'JACKPOT',true);}}];   /* v8.3.20 เจ้าของ: เอา Shovels ออกจากเกมทั้งหมด */
     this.openPrizeWheel('gold',()=>done(),{prizes:pool,title:'👑 Boss Loot',double:true});
   }
@@ -417,7 +417,7 @@
     const gearChance=kind==='sugar'?0:(kind==='gear'?Math.min(0.98,(0.72+stage*0.035)*Math.min(1.35,dr)):Math.min(0.95,rage.gear*dr));
     if(Math.random()<gearChance){
       let tier=rage.minTier;if(tier==='common')tier=(stage>=4||diffHi)&&Math.random()<0.24*dr?'epic':(stage>=2||this.stageDiff>=3)&&Math.random()<0.38*dr?'rare':'common';else if(tier==='rare'&&Math.random()<(rage.tier>=3||diffHi?0.40:0.22)*Math.min(1.8,dr))tier='epic';
-      const gear=this.grantGear(tier);
+      const gear=this.grantGear(tier,{up:3});
       if(gear){const slot=GEAR_SLOTS.find(s=>s.slot===gear.slot);return{type:'gear',artKey:'gear_'+gear.id,emoji:slot?slot.emoji:'🎁',label:rage.emoji+' '+rage.name+' · '+(slot?slot.emoji+' ':'')+gear.name+gearDeliverySuffix(gear),rage};}
     }
     const guide=this._powerGuide||this.getPowerGuide(this.stageIndex),jackpot=kind==='fortune'&&Math.random()<0.18?1.8:1,sugar=Math.round((30+stage*15+Phaser.Math.Between(0,15))*rage.reward*guide.reward*dr*(kind==='sugar'?1.35:1)*jackpot*(this.rankSugarMul||1)*(this.player.sugarFindMul||1));

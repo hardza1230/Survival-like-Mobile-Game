@@ -203,7 +203,7 @@
     DIFFS.slice(0,3).forEach((d,k)=>{ const y=py+96+k*(bh+gap),bx=px+14,bw=pw-28,got=(mask&STORY_DIFF_STARS[k])===STORY_DIFF_STARS[k],b=this.add.graphics();
       b.fillStyle(0x3a2a4c,1).fillRoundedRect(bx,y,bw,bh,14).lineStyle(2,d.color,1).strokeRoundedRect(bx,y,bw,bh,14); c.add(b);
       T(bx+16,y+22,d.emoji+' '+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); { const p=this.powerStatus?.(idx,k+1); if(p)T(bx+138,y+22,'⚡ '+p.rec,13,p.hex,true,0); } T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
-      T(bx+16,y+52,k?('Monster HP ×'+d.hp+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · random monster mods':'')):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
+      T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1)),11,'#ffe08a',true,0); T(bx+16,y+44,k?('Monster HP ×'+d.hp+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · random monster mods':'')):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
       this._zone(bx,y,bw,bh,()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; go(k+1); }); this.tapZones[this.tapZones.length-1].tag='diff_'+(k+1); });
     const cy=py+ph-28; T(W/2,cy,'Cancel',13,'#ffb4b4',true); this._zone(W/2-70,cy-16,140,32,close); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='diff_cancel';
   }
@@ -1284,7 +1284,7 @@
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._chArt=false; if(this.state==='menu'&&this.menuScreen==='bazaar'&&!this._chestOpen&&!this._gachaBusy)this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._chArt=false; } }
   /* v8.0.25 เจ้าของ: แท็บหีบ = หีบเงิน · หีบทอง (เห็นประกัน Legend) · หีบ Sugar (Gacha เดิม) */
   buildChestShop(top){ this.loadChestArt(); const w=this.W,h=this.H,d=Save.data,day=localDayKey(),free=d.chestFreeDay!==day,sug=d.sugar||0,pity=Math.max(1,CHEST_PITY-(d.chestPity||0));
-    const band=sugarChestBand(this._gachaLevel),gb=GACHA_LEVELS[band];
+    const band=sugarChestBand(this._gachaLevel),gb=Object.assign({},GACHA_LEVELS[band],typeof shopLvRange==='function'?shopLvRange(band):{});
     const list=CHESTS.concat([{id:'sugar',name:'Sugar Chest',sugar:gb.cost,odds:SUGAR_CHEST_ODDS,tint:0xff9ad5,bg:0x3a1f33,edge:0xff9ad5,title:'#ffd0e8'}]);
     const cw=Math.min(w-28,400),cx=(w-cw)/2,ch=Math.max(124,Math.min(176,(h-top-64)/list.length-10)); let y=top+8;
     list.forEach(c=>{ const isS=c.id==='sugar',isFree=c.id==='silver'&&free,cs=isS?c.sugar:chestSugarCost(c),can=isS?sug>=c.sugar:(isFree||sug>=cs),g=this.add.graphics(); g.fillStyle(0x000000,.35).fillRoundedRect(cx+3,y+5,cw,ch,20);
@@ -1319,7 +1319,7 @@
   openChest(c,isFree){ if(this._gachaBusy)return; const d=Save.data; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
     let tier=pickWeighted(c.odds); if(!d.firstChestDone){ d.firstChestDone=1; tier='common'; }   /* v8.3.13 เจ้าของ: กล่องแรกของผู้เล่นใหม่ (ช่วงสอน) = ของ Common 1 ชิ้นเสมอ */
     else if(c.id==='silver'&&tier==='legend')(d.secrets||(d.secrets={})).silverLegend=1; if(c.id==='gold'){ d.chestPity=(d.chestPity||0)+1; if(tier==='legend'||d.chestPity>=CHEST_PITY){ tier='legend'; d.chestPity=0; } } Save.save();
-    const lv=GACHA_LEVELS[Math.max(0,gachaMaxBand())],ilv=c.ilv||lv.lo+Math.floor(Math.random()*(lv.hi-lv.lo+1));
+    const lv=shopLvRange(),ilv=c.ilv||lv.lo+Math.floor(Math.random()*(lv.hi-lv.lo+1));
     this._gachaBusy=true; this.setMenuScroll(0); this.stopHubMotion?.(); this.menu.removeAll(true); this.tapZones=[]; this._chestOpen=true;
     const w=this.W,h=this.H,bg=this.add.rectangle(0,0,w,h,0x090510,.97).setOrigin(0),title=this.add.text(w/2,h*.14,c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'24px',color:c.title}).setOrigin(.5);
     const ok='chest_'+(c.art||c.id)+'_open',anim=this.realTex(ok); if(anim)this.tuFrames(ok);
@@ -1710,7 +1710,7 @@
   // v6.55.58: ของที่ใส่อยู่ไม่โชว์ใน Trade-in · กันเซฟที่ equippedGear หาย (ใช้ gear[slot] เดิม)
   tradeWorn(x){ if(Save.isGearEquipped(x.uid))return true; const eq=(Save.data.equippedGear||{})[x.slot]; return !Save.gearItem(eq)&&(Save.data.gear||{})[x.slot]===x.baseId; }
   tradeInCandidates(){ return (Save.data.gearItems||[]).filter(x=>x&&!x.locked&&!x.favorite&&x.grade!=='start'&&!this.tradeWorn(x)&&!Save.inGearSet?.(x.uid)).sort((a,b)=>(b.itemLevel||1)-(a.itemLevel||1)); }
-  tradeInPreview(sel){ if(sel.length<3)return null; const avg=sel.reduce((t,x)=>t+(x.itemLevel||1),0)/sel.length; return {lo:Math.min(100,Math.round(avg)+2),hi:Math.min(100,Math.round(avg)+5)}; }
+  tradeInPreview(sel){ if(sel.length<3)return null; const avg=sel.reduce((t,x)=>t+(x.itemLevel||1),0)/sel.length; const cap=Math.max(typeof clearedArea==='function'?clearedArea():100,Math.min(...sel.map(x=>x.itemLevel||1))); return {lo:Math.min(cap,Math.round(avg)+2),hi:Math.min(cap,Math.round(avg)+5)}; }   /* v8.3.272 ไม่เกิน Area ที่ผ่านแล้ว · ไม่ต่ำกว่าชิ้นที่เลเวลต่ำสุดที่แลก */
   buildTradeIn(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Gear Trade-in','screen_gear_power_789',(typeof GEAR_TRADE_IN_BAZAAR==='undefined'||GEAR_TRADE_IN_BAZAAR)?'bazaar':'gear');
     const w=this.W,h=this.H,hs=this._hdrShift(),items=this.tradeInCandidates();this._tradeSel=(this._tradeSel||[]).filter(u=>items.some(x=>x.uid===u));
@@ -1755,7 +1755,7 @@
     this.bazaarSlotReveal(CURRENCY.map(c=>c.asset),{artKey:d.asset,title:d.emoji+' '+d.name+'!',sub:auto?('AUTO #'+this._bazAutoN+' · Sugar '+(Save.data.sugar||0)+' · tap to stop'):'',auto:auto?()=>this.bazaarGambleCurrency(true):null}); }
   bazaarSellCurrency(key,val){ if(Save.currency(key)<=0)return; Save.spendCurrency(key,1); Save.addSugar(val); Sfx.select(); this.buildBazaar(); }
   openGachaReveal(){ if(this.loadRevealTheater?.(()=>this.openGachaReveal()))return;this.setMenuScroll(0);
-    const lvObj=GACHA_LEVELS[sugarChestBand(this._gachaLevel)],cost=lvObj.cost,ilv=lvObj.lo+Math.floor(Math.random()*(lvObj.hi-lvObj.lo+1));
+    const lvObj=Object.assign({},GACHA_LEVELS[sugarChestBand(this._gachaLevel)],typeof shopLvRange==='function'?shopLvRange(sugarChestBand(this._gachaLevel)):{}),cost=lvObj.cost,ilv=lvObj.lo+Math.floor(Math.random()*(lvObj.hi-lvObj.lo+1));
     if(this._gachaBusy)return;if((Save.data.sugar||0)<cost){Sfx.error();this.showBanner('🍬 Not enough Sugar','Requires '+cost+' Sugar (Lv '+lvObj.lo+'-'+lvObj.hi+')',1300);return;}
     if(!Save.spend(cost))return;
     /* v8.3.216 เจ้าของ: เปิดด้วยฉากเดียวกับ Silver/Gold (ทุบ 3 ที · พลิกล็อก · เงาปริศนา) · ราคา โอกาส iLv และเงินคืนเท่าเดิม */

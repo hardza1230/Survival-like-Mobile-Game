@@ -1757,11 +1757,12 @@ class Game extends Phaser.Scene {
     const name=this.add.text(x+39,y+(h<96?39:43),st.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:h<92?'13px':'15px',color:open?'#fffaf2':'#c4bdca',stroke:'#120a16',strokeThickness:2}).setOrigin(0,0.5);
     const en=this.add.text(x+39,y+61,st.en.toUpperCase(),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'8px',color:open?Phaser.Display.Color.IntegerToColor(color).rgba:'#82798d'}).setOrigin(0,0.5);
     const power=this.add.text(x+w-16,y+20,open?('⚡ '+currentPower+' / '+recommended+'  '+ps.label):('⚡ '+currentPower+' / suggested '+recommended),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:open?'10px':'8px',color:open?ps.hex:'#8f8798'}).setOrigin(1,0.5);
+    if(open&&typeof areaGearText==='function'){ const gl=this.add.text(x+71,y+20,'🎁 '+areaGearText(storyAreaLevel(index)),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe08a',stroke:'#120a16',strokeThickness:2}).setOrigin(0,.5),room=w-power.width-30-75; if(gl.width>room)gl.setScale(room/gl.width); cont.add(gl); }   /* v8.3.272 */
     if(open){const pw=power.width+14,pb=this.add.graphics();pb.fillStyle(0x0d0913,0.82);pb.fillRoundedRect(x+w-16-pw+7,y+11,pw,18,9);pb.lineStyle(1.4,ps.color,0.9);pb.strokeRoundedRect(x+w-16-pw+7,y+11,pw,18,9);cont.add(pb);}
     const desc=open?st.lore:(st.ready===false?'Boss fight and stage art are still in production':('Clear the previous stage to unlock this path'));
     const lore=this.add.text(x+39,y+h-(h<96?22:25),desc,{fontFamily:'sans-serif',fontSize:h<92?'8px':'9px',color:open?'#ddd4df':'#8f8798',wordWrap:{width:w-39-actionW-28},maxLines:2}).setOrigin(0,0.5);
     { const L=lore.getWrappedText?.(desc)||[]; if(L.length>2)lore.setText(L[0].trim()+'\n'+L[1].trim().replace(/[\s,—-]*\S+$/,'')+'…'); }   /* v8.3.184 ข้อความยาวจบด้วย … ไม่ขาดกลางคำ */
     const action=this.add.text(actionX+actionW/2,y+h-22.5,open?'Play  ▶':(st.ready===false?'Coming soon':'Locked'),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#d8ffe5':'#9b91a5'}).setOrigin(0.5);
-    if(h<96)en.setVisible(false);   // การ์ดเตี้ย (แนวนอน) ซับไตเติลซ้อนทับ lore — ซ่อน (เป็นชื่อซ้ำตัวพิมพ์ใหญ่อยู่แล้ว)
+    if(h<120)en.setVisible(false);   // การ์ดเตี้ย (แนวนอน) ซับไตเติลซ้อนทับ lore — ซ่อน (เป็นชื่อซ้ำตัวพิมพ์ใหญ่อยู่แล้ว)
     cont.add([chapter,icon,name,en,power,lore,action]);this._zone(x,y,w,h,open?fn:()=>Sfx.select());
   }

@@ -1452,18 +1452,25 @@ const ITEM_LEVEL_BANDS=[
 function clampItemChapter(ch){return Math.max(1,Math.min(5,Math.floor(Number(ch)||1)));}
 // v4.71: 3 Chapter story → iLv 1-60 (band 1-3) · band 4-5 (iLv 61-100) = Endgame เท่านั้น
 //   ด่าน s (0..14) เริ่ม iLv 1+4s → Ch1 ≈1-26 · Ch2 ≈21-46 · Ch3 ≈41-60 (เดิม stage+1 = ด่าน 5 ก็ได้ iLv 81-100 แล้ว)
-const STORY_ILVL_MAX=60, ENDGAME_ILVL_MIN=61;
-function storyItemLevelBase(stageIndex){return Math.min(STORY_ILVL_MAX,1+Math.max(0,Number(stageIndex)||0)*4);}
-function itemChapterForStage(stageIndex){return itemChapterFromLevel(storyItemLevelBase(stageIndex));}
+/* v8.3.272 เจ้าของ: Area Level = เลขเดียวของทุกที่ · Item Level ของที่ดรอปอิงเลขนี้
+   Story ด่าน s = 4+4s (C1-1 4 … C1-5 20 … C2-5 40 … C3-5 60) · Medium +3 · Hard +6 · Dream Level n = 62+4n (66 … 94)
+   กล่องทั่วไป = Area −2 ถึง 0 · Elite/มินิบอส/ภารกิจรอง +1 · บอส +3 · ร้าน = Area สูงสุดที่ผ่าน −4 ถึง 0 (ไม่เกิน 60) */
+const SHOP_ILVL_MAX=60,ENDGAME_AREA=66,AREA_UP={elite:1,boss:3};
+function storyAreaLevel(stageIndex,diff=1){return 4+4*Math.max(0,Math.min(14,Math.floor(Number(stageIndex)||0)))+(Math.max(1,Math.min(3,Number(diff)||1))-1)*3;}
+function rollAreaItem(area,up=0,rng=Math.random){return Math.max(1,Math.min(100,Math.round(area)+(up>0?up:-Math.floor(rng()*3))));}
+function areaGearText(area){return 'Gear Lv '+Math.max(1,area-2)+'–'+Math.min(100,area+AREA_UP.boss);}
+function itemChapterForStage(stageIndex){return itemChapterFromLevel(storyAreaLevel(stageIndex));}
 function currentItemChapter(){return itemChapterForStage((Save.data&&Save.data.unlockedStage)||0);}
 function itemChapterFromLevel(ilvl){return Math.max(1,Math.min(5,Math.ceil(Math.max(1,Number(ilvl)||1)/20)));}
-function rollItemLevel(stageIndex,difficulty=1,rng=Math.random){const d=Math.max(1,Math.min(3,Number(difficulty)||1));return Math.min(STORY_ILVL_MAX,storyItemLevelBase(stageIndex)+(d-1)*3+Math.floor(rng()*6));}   // กฎเหล็ก: ยาก/นรก +3/+6 iLv
+function rollItemLevel(stageIndex,difficulty=1,rng=Math.random,up=0){return rollAreaItem(storyAreaLevel(stageIndex,difficulty),up,rng);}
 // Endgame (Boss Rush / Endless / Zone Modifiers หลังจบเนื้อเรื่อง) = iLv 61-100 · ยิ่งยาก/ยิ่งลึก ยิ่งสูง
-function rollEndgameItemLevel(difficulty=1,depth=0,rng=Math.random){const d=Math.max(1,Math.min(3,Number(difficulty)||1));return Math.min(100,ENDGAME_ILVL_MIN+(d-1)*8+Math.min(24,Math.max(0,depth))+Math.floor(rng()*6));}
+function endgameArea(difficulty=1,depth=0){return Math.min(100,ENDGAME_AREA+(Math.max(1,Math.min(3,Number(difficulty)||1))-1)*8+Math.max(0,depth));}
+function rollEndgameItemLevel(difficulty=1,depth=0,rng=Math.random,up=0){return rollAreaItem(endgameArea(difficulty,depth),up,rng);}
 function storyComplete(){const m=(Save.data&&Save.data.stageMastery)||{};let last=-1;for(let i=0;i<STAGES.length;i++)if(isStageReady(i))last=i;return last>=0&&!!m[last];}
-// รางวัลนอกด่าน (gacha/forge/menu drop) = ตามหลังความคืบหน้า 1 ด่าน + ยาก normal → ผ่านด่าน 1 จะไม่กระโดดไป Chapter 2 ทันที
-function rewardSourceStage(){return Math.max(0,((Save.data&&Save.data.unlockedStage)||0)-1);}
-function currentRewardItemLevel(rng=Math.random){return rollItemLevel(rewardSourceStage(),1,rng);}
+// Area สูงสุดที่ผ่านแล้ว (นับระดับยากจากดาว + Dream Level ที่ชนะ) = ฐานของร้าน รางวัลในเมนู และเพดาน Trade-in
+function clearedArea(cap=100){const d=(Save&&Save.data)||{},m=d.stageMastery||{},ss=d.stageStars||{},u=Math.max(0,d.unlockedStage|0);let a=storyAreaLevel(u-1);for(let i=0;i<15;i++)if(m[i])a=Math.max(a,storyAreaLevel(i,(ss[i]|0)&4?3:(ss[i]|0)&2?2:1));const q=d.dream&&d.dream.first||{};for(const l in q)if(q[l])a=Math.max(a,endgameArea(1,(Number(l)-1)*4));return Math.min(cap,a);}
+function shopLvRange(band=null){const a=clearedArea(SHOP_ILVL_MAX),top=gachaMaxBand(),b=band==null?top:Math.max(0,Math.min(top,band)),g=GACHA_LEVELS[b];return b===top?{lo:Math.max(1,a-4),hi:a}:{lo:g.lo,hi:g.hi};}
+function currentRewardItemLevel(rng=Math.random){const r=shopLvRange();return r.lo+Math.floor(rng()*(r.hi-r.lo+1));}
 function gearBaseStats(item){
   const base=item&&GEAR_ALL.find(g=>g.id===item.baseId);if(!base||base.tier==='start')return{attackMin:0,attackMax:0,armor:0,hp:0,crit:0,critDmg:0,speed:0,dashCd:0,skillCd:0};
   const level=Math.max(1,Math.min(100,Number(item.itemLevel)||1)),quality=({common:1,rare:1.12,epic:1.24,legend:1.4,mythic:1.6,ancient:1.8,divine:2})[gearGrade(item)]||1;
@@ -1569,7 +1576,7 @@ function gearPick(pool,rnd=Math.random){const w=gearHalf(pool);let t=0;for(const
 // v6.55.19: เปิดได้ถึงช่วง iLv ที่ความคืบหน้าเนื้อเรื่องถึง (+4) · กัน account ใหม่ซื้ออาวุธ iLv60 (Item Power ×4) ตั้งแต่ต้น
 const SUGAR_CHEST_TINT=0xffb8de,SUGAR_CHEST_ODDS=[['common',.68],['rare',.29],['epic',.03]];
 function sugarChestBand(v){ const m=Math.max(0,gachaMaxBand()); return v==null?m:Math.max(0,Math.min(m,v)); }   /* v8.3.178 เจ้าของ: Sugar Chest เริ่มที่ช่วง iLv สูงสุดที่เปิดได้ */
-function gachaMaxBand(){const cap=storyItemLevelBase((Save.data&&Save.data.unlockedStage)||0)+4;let i=0;for(let k=0;k<GACHA_LEVELS.length;k++)if(GACHA_LEVELS[k].lo<=cap)i=k;return i;}
+function gachaMaxBand(){return Math.max(0,Math.min(GACHA_LEVELS.length-1,Math.floor((clearedArea(SHOP_ILVL_MAX)-1)/10)));}
 const GACHA_LEVELS = [ {lo:1,hi:10,cost:150}, {lo:11,hi:20,cost:320}, {lo:21,hi:30,cost:560}, {lo:31,hi:40,cost:900}, {lo:41,hi:50,cost:1400}, {lo:51,hi:60,cost:2100} ];
 const DEFAULT_SETTINGS={share:false,mx:false,sound:true,voices:true,shake:2,flash:true,damageNumbers:true,vfx:2,quality:0,musicVol:1,sfxVol:1};   // v7.2 owner: VFX High · Shake Normal · v7.4 Performance Auto (GPU memory)
 const VOL_STEPS=[1,0.75,0.5,0.25,0];

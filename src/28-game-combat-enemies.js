@@ -329,7 +329,7 @@
   spawnLoot(x,y,boost=0){ let g=this.loots.getFirstDead(false);
     const box='gift';   // ไอเทมปิดกล่องจนจบด่าน ใช้ภาพกล่องของขวัญจริง
     if(!g) g=this.loots.create(x,y,box); else { g.setActive(true).setVisible(true); g.body.enable=true; g.setPosition(x,y); } if(g){ g._mag=false; g._holdUntil=0; g._vac=false; }
-    if(!g)return;g.setTexture(box);g.dropType='gear';g.curKey=null;{ const sr=this.storyLootRun?.(); g.lootTier=rollFieldGearTier(this.stageIndex,sr?1:(this.stageDiff||1),boost+(this.endgameDropActive()?1:0)+(Math.random()<(this.rpAdd?.('lootUp')||0)?1:0),sr&&this.storyHard?.()&&typeof STORY_HARD_LEGEND!=='undefined'?STORY_HARD_LEGEND:0); if(sr&&g.lootTier==='legend')g.lootTier=this.storyLegendTake?.()?'legend':'epic'; }if(this._lootMinRare&&g.lootTier==='common')g.lootTier='rare';const rarity=FIELD_DROP_TABLE[g.lootTier]||FIELD_DROP_TABLE.common;
+    if(!g)return;g.setTexture(box);g.dropType='gear';g.curKey=null;g._up=this._lootUp||(this._lootMinRare?1:0);{ const sr=this.storyLootRun?.(); g.lootTier=rollFieldGearTier(this.stageIndex,sr?1:(this.stageDiff||1),boost+(this.endgameDropActive()?1:0)+(Math.random()<(this.rpAdd?.('lootUp')||0)?1:0),sr&&this.storyHard?.()&&typeof STORY_HARD_LEGEND!=='undefined'?STORY_HARD_LEGEND:0); if(sr&&g.lootTier==='legend')g.lootTier=this.storyLegendTake?.()?'legend':'epic'; }if(this._lootMinRare&&g.lootTier==='common')g.lootTier='rare';const rarity=FIELD_DROP_TABLE[g.lootTier]||FIELD_DROP_TABLE.common;
     g.forgeExtra=Math.random()<forgeLootValue(this,119);g.body.setAllowGravity(false);g.clearTint();g.setAlpha(1);this.camWorld(g);this.showPickupCue(g,rarity.color,1.4);this.spawnDropBeam(g,rarity.color); if(this.iso)g.setDepth(Math.max(80000,g.y));
     this._msnCollect?.push(g); this.lootPopIn?.(g,y); return g; }
   // 🧪 Currency ดรอปเป็นชิ้นในสนาม (เก็บ = สะสมเข้า _runCurrency + Save · โชว์ในสรุปด่าน)
@@ -349,17 +349,18 @@
       (Sfx.ev?.('pickup_currency',.5,.08)||Sfx.select());this.burst(g.x,g.y,0x9fe8ff); return; }
     // ไอเทม = เก็บเป็น "กล่อง" ไว้ก่อน เปิดลุ้นตอนจบด่าน (suspense)
     const tier=g.lootTier||'common',rarity=FIELD_DROP_TABLE[tier]||FIELD_DROP_TABLE.common;((tier!=='common'&&Sfx.orderCue?.('pickup_gear_rare',.5,.1))||Sfx.ev?.('pickup_gear',.5,.08)||Sfx.select());this.burst(g.x,g.y,rarity.color);
-    if(typeof GEAR_OPEN_NOW!=='undefined'&&GEAR_OPEN_NOW){ for(let i=0;i<(g.forgeExtra?2:1);i++)this.gearOpenNow(tier,g.x,g.y); return; }   /* v8.3.108 เจ้าของ: เปิดทันทีตอนเก็บ */
-    if(!this._runBoxes)this._runBoxes=[]; this._runBoxes.push(tier);if(g.forgeExtra)this._runBoxes.push(tier); this.pickupLog?.('g_'+tier,g.forgeExtra?2:1,rarity.name.charAt(0)+rarity.name.slice(1).toLowerCase()+' Gear box','gift','🎁',rarity.color);
+    if(typeof GEAR_OPEN_NOW!=='undefined'&&GEAR_OPEN_NOW){ for(let i=0;i<(g.forgeExtra?2:1);i++)this.gearOpenNow(tier+(g._up?'+'+g._up:''),g.x,g.y); return; }   /* v8.3.108 เจ้าของ: เปิดทันทีตอนเก็บ */
+    if(!this._runBoxes)this._runBoxes=[]; { const bx=tier+(g._up?'+'+g._up:''); this._runBoxes.push(bx);if(g.forgeExtra)this._runBoxes.push(bx); } this.pickupLog?.('g_'+tier,g.forgeExtra?2:1,rarity.name.charAt(0)+rarity.name.slice(1).toLowerCase()+' Gear box','gift','🎁',rarity.color);
   }
   // เปิดกล่องไอเทมที่สะสมมาทั้งด่าน → แจกจริง คืน list สำหรับหน้าสรุป
-  openOneBox(tier){ const got=this.grantGear(tier);
+  /* v8.3.272 กล่องจำที่มา: 'epic+3' = จากบอส · 'rare+1' = Elite/มินิบอส/ภารกิจรอง */
+  openOneBox(box){ const [tier,up]=String(box).split('+'),got=up?this.grantGear(tier,{up:+up}):this.grantGear(tier);
       if(got){ return {emoji:GEAR_SLOTS.find(s=>s.slot===got.slot).emoji, name:got.name, tier, id:got.id, ilv:got.instance&&got.instance.itemLevel}; }
       const refund=tier==='legend'?90:tier==='epic'?60:tier==='rare'?25:8, sh=tier==='legend'?12:tier==='epic'?6:tier==='rare'?3:1; this.sugarStage+=refund; Save.addThreads(sh); return {emoji:'🍬', name:'+'+refund+' Sugar · +'+sh+' Thread', tier}; }
   openRunBoxes(){ const boxes=this._runBoxes||[]; const opened=(this._preOpened||[]).slice(); for(const tier of boxes)opened.push(this.openOneBox(tier));
     this._runBoxes=[]; this._preOpened=[]; return opened; }
   /* v8.3.108 เจ้าของ: ของสวมใส่เปิดทันทีตอนเก็บ → เด้งชื่อ+สีความหายาก (ยังไปสวมได้หลังจบด่านเหมือนเดิม · หน้าสรุปยังแสดงครบ) */
-  gearOpenNow(tier,x,y){ const r=this.openOneBox(tier); if(!r)return null; (this._preOpened||(this._preOpened=[])).push(r); const rar=(typeof FIELD_DROP_TABLE!=='undefined'&&FIELD_DROP_TABLE[tier])||{color:0xffffff,name:tier},P=this.player||{x,y},nm=String(rar.name||tier),RN=nm.charAt(0).toUpperCase()+nm.slice(1).toLowerCase();
+  gearOpenNow(box,x,y){ const r=this.openOneBox(box),tier=String(box).split('+')[0]; if(!r)return null; (this._preOpened||(this._preOpened=[])).push(r); const rar=(typeof FIELD_DROP_TABLE!=='undefined'&&FIELD_DROP_TABLE[tier])||{color:0xffffff,name:tier},P=this.player||{x,y},nm=String(rar.name||tier),RN=nm.charAt(0).toUpperCase()+nm.slice(1).toLowerCase();
     this.pickupLog?.('go_'+tier+'_'+(this._preOpened.length),1,r.name,null,r.emoji,rar.color); this.floatText?.(P.x,P.y-84,r.emoji+' '+r.name,rar.color); this.vfxCollectSparkle?.(x,y,rar.color);
     if((tier==='epic'||tier==='legend')&&!this.playSlam?.({kind:'loot',key:r.id?'gear_'+r.id:null,emoji:r.emoji,title:RN+'!',sub:r.name,col:rar.color,big:tier==='legend',ms:LOOT_SLAM_MS[tier]}))this.showBanner?.(r.emoji+' '+RN+'!',r.name,1400); return r; }
   // สุ่ม currency ดWaitปตาม tier ของ loot (นรก/ของสูง = ได้ orb ระดับสูง)
@@ -839,17 +840,19 @@
   // มอบของสวมใส่ตาม tier (สุ่มชิ้นที่ยังNone) — คืน item หรือ null ถ้ามีครบแล้ว
   // Endgame drop = โหมด endgame (Boss Rush/Endless/Zone Mods) และจบเนื้อเรื่องแล้วเท่านั้น
   endgameDropActive(){ return storyComplete()&&(!!this._dream||!!this.recipeMode||!!this.riftMode||!!this.bossRush||((this._activeZoneMods||[]).length>0)); }
-  endgameDepth(){ return (this._dream?(this._dream.lv-1)*2+(this._dream.cards.includes('tyrant')?5:0):0)+(this._pinnacleRun?24:0)+(this.recipeMode&&this._amapNode?(this._amapNode.d||1)*2:0)+(this.riftMode?(this._riftTier||1)*3:0)+(this._activeZoneMods||[]).length*4+(this.bossRush?(this._rushPos||0)*2:0); }
-  grantGear(tier,opts={}){ { const dv=this.recipeMode&&this._delveRun,up={common:'rare',rare:'epic',epic:'legend'}[tier]; if(dv&&dv.gear>0&&up&&!opts.gacha&&!opts.tradeLv&&Math.random()<dv.gear)tier=up; }   /* v8.3.81 Streak/Twin Elites: โอกาสเลื่อนเกรด */ if(tier==='legend')Sfx.legend(); const inPlay=!opts.tradeLv&&(this.state==='play'||(this.state!=='menu'&&!opts.gacha&&this.endgameDropActive())),sourceStage=inPlay?this.stageIndex:rewardSourceStage();
+  endgameDepth(){ if(this._dream)return (this._dream.lv-1)*4+(this._dream.cards.includes('tyrant')?5:0); return Math.min(24,(this._pinnacleRun?24:0)+(this.recipeMode&&this._amapNode?(this._amapNode.d||1)*2:0)+(this.riftMode?(this._riftTier||1)*3:0)+(this._activeZoneMods||[]).length*4+(this.bossRush?(this._rushPos||0)*2:0)); }
+  /* v8.3.272 Area Level ของที่ที่กำลังเล่น · ธีมของที่ดรอป: Story ตาม Chapter · endgame ถึง 80 = Frost, สูงกว่า = Hunger */
+  areaLevel(){ return this.endgameDropActive()?endgameArea(this.stageDiff||1,this.endgameDepth()):storyAreaLevel(this.stageIndex||0,this.stageDiff||1); }
+  areaChapter(){ return this.endgameDropActive()?(this.areaLevel()<=80?4:5):itemChapterForStage(this.stageIndex||0); }
+  grantGear(tier,opts={}){ { const dv=this.recipeMode&&this._delveRun,up={common:'rare',rare:'epic',epic:'legend'}[tier]; if(dv&&dv.gear>0&&up&&!opts.gacha&&!opts.tradeLv&&Math.random()<dv.gear)tier=up; }   /* v8.3.81 Streak/Twin Elites: โอกาสเลื่อนเกรด */ if(tier==='legend')Sfx.legend(); const inPlay=!opts.tradeLv&&(this.state==='play'||(this.state!=='menu'&&!opts.gacha)),shop=!inPlay&&!opts.gacha&&!opts.tradeLv?currentRewardItemLevel():0;
     // v4.32: gacha เลือก base item level ได้ (opts.itemLevel) → chapter ตาม iLv นั้น · in-play/menu ใช้ stage เดิม
     const gachaLv=(opts.gacha||opts.tradeLv)?Math.max(1,Math.min(100,Math.floor(opts.itemLevel||opts.tradeLv||1))):0,eg=inPlay&&this.endgameDropActive(),
-      chapter=(opts.gacha||opts.tradeLv)?itemChapterFromLevel(gachaLv):eg?(Math.random()<0.5?4:5):itemChapterForStage(sourceStage);
+      chapter=(opts.gacha||opts.tradeLv)?itemChapterFromLevel(gachaLv):inPlay?this.areaChapter():itemChapterFromLevel(shop);
     let pool=gearPool(tier,chapter); if(!pool.length&&tier==='common')pool=gearPool('rare',chapter);
     if(eg&&!opts.gacha){if(this._farmFocus==='materials'){this.grantCurrencyReward(2,tier,'Crafting materials');return null;}pool=this.focusGearPool(pool);}
     if(!pool.length)return null;
-    // v4.29: ของนอกด่าน (forge/menu) ตั้ง floor iLv 12 → ได้ 2 mod · in-play ใช้ค่าจริง
     const it=typeof gearPick==='function'?gearPick(pool):Phaser.Utils.Array.GetRandom(pool),
-      itemLevel=inPlay?(this.endgameDropActive()?rollEndgameItemLevel(this.stageDiff||1,this.endgameDepth()):rollItemLevel(sourceStage,this.stageDiff||1)):((opts.gacha||opts.tradeLv)?gachaLv:Math.max(12,rollItemLevel(sourceStage,1))),
+      itemLevel=inPlay?rollAreaItem(this.areaLevel(),opts.up||0):(gachaLv||shop),
       extra={isNew:true,itemLevel,chapter};
     /* v8.0.19 เจ้าของ: ของดรอป/กล่องท้ายด่านไม่มี mod จนกว่าจะสอน Forge (ร้าน/หีบ Bazaar ยังมี mod ได้) */ if(!opts.gacha&&!opts.tradeLv&&!opts.shop&&!this.recipeMode&&typeof Save!=='undefined'&&Save.data&&!Save.data._craftTutGift&&(typeof storyCleared!=='function'||storyCleared()<3)){ extra.affixes=[]; extra.craftState='common'; }
     // v4.32: gacha สุ่ม 0-1 mod เสมอ (50/50) · 0 mod = common (พื้นขาว) · 1 mod = magic
