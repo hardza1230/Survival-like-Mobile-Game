@@ -1662,7 +1662,7 @@
     else if(type==='hunt'){
       o.target=2+(w>=4&&this.stageIndex>0?1:0)+(this.stageIndex>=3?1:0);o.desc='Find and defeat '+o.target+' marked Elite targets';if(this.usesStoryBudget?.())this.startStoryHuntRound(o);else this.spawnObjectiveElite();
     }else if(type==='purge'){
-      o.target=WISP_LAN.n;o.desc='Defeat '+WISP_LAN.kills+' monsters at each lantern to light it · stop red raiders from reaching the Wisp';this.spawnPurifyWisp();
+      o.target=WISP_LAN.n;o.desc='Defeat '+WISP_LAN.kills+' monsters at each lantern and guard the Wisp for '+WISP_LAN.hold+'s to light it · stop red raiders';this.spawnPurifyWisp();
     }else if(type==='cleanAir'){
       o.target=Math.max(20,Math.round((p.dur||52)*0.45));if(typeof CLEANAIR_V3!=='undefined'&&CLEANAIR_V3){ o._v3=true; this.fogWxSpawn(o); } else if(typeof CLEANAIR_V2!=='undefined'&&CLEANAIR_V2){ o._v2=true; o.target=(this.stageIndex||0)>=10?5:4; o.desc='Find '+o.target+' lost Wisps in the dark'; this.cleanAirV2Spawn?.(o); } else { o.desc='Follow the Wisp '+o.target+'s · the fog lifts where it walks';this.spawnCleanAirZone(); }
     }else if(type==='defendNectar'){
@@ -2580,7 +2580,7 @@
     wisp._glow=this.camWorld(this.add.image(x,y,'vfx_ring').setTint(o.color).setDepth(y+1).setScale(0.5).setAlpha(0.8).setBlendMode(Phaser.BlendModes.ADD));
     this.tweens.add({targets:wisp._glow,scale:{from:0.5,to:0.72},alpha:{from:0.85,to:0.4},rotation:TAU,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     wisp._bob=this.tweens.add({targets:wisp,scale:{from:painted?.33:.9,to:painted?.39:1.12},duration:640,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-    this._wisp=wisp;o.lan=this.wispSpots(Math.max(1,o.target-o.progress)).map(q=>({x:q.x,y:q.y,n:0,lit:false}));o.lan.forEach(L=>this.lanternArt(L));this.wispNext(o);this.vfxSpawnPoof(x,y);
+    this._wisp=wisp;o.lan=this.wispSpots(Math.max(1,o.target-o.progress)).map(q=>({x:q.x,y:q.y,n:0,t:0,lit:false}));o.lan.forEach(L=>this.lanternArt(L));this.wispNext(o);this.vfxSpawnPoof(x,y);
     if(!this.objNodeG){this.objNodeG=this.add.graphics().setScrollFactor(1).setDepth(90040);this.camWorld(this.objNodeG);}
   }
   /* ภาพตะเกียงโหลดตอนเริ่มภารกิจ → ยังไม่มา = อีโมจิ แล้วสลับเอง */
@@ -2593,7 +2593,7 @@
   }
   /* นับการฆ่าให้ตะเกียงที่ Wisp อยู่ · เรียกจาก killEnemy */
   wispKill(e){ const o=this.waveObjective,st=this._stack; if(o?.type!=='purge'){ if(st&&!this._stackSwap&&!st.o.done&&st.o.type==='purge')this.stackRun(()=>this.wispKill(e)); return; } const L=o.lanAt,w=this._wisp,P=this.player,K=WISP_LAN; if(o.done||!L||L.lit||w?._state!=='feed'||e.isDummy||(this.dist(e.x,e.y,L.x,L.y)>K.r&&this.dist(P.x,P.y,L.x,L.y)>K.r))return;
-    L.n++; if(this.add?.circle){ const q=this.camWorld(this.add.circle(e.x,e.y,5,0xffe9a0,1).setDepth(90038)); this.tweens.add({targets:q,x:L.x,y:L.y-20,scale:.4,duration:320,ease:'Quad.in',onComplete:()=>q.destroy()}); } this.tweens?.add?.({targets:L.txt,scale:{from:1.35,to:1},duration:160}); if(L.n>=K.kills)this.lanternLight(o,L); }
+    if(L.n>=K.kills)return; L.n++; if(this.add?.circle){ const q=this.camWorld(this.add.circle(e.x,e.y,5,0xffe9a0,1).setDepth(90038)); this.tweens.add({targets:q,x:L.x,y:L.y-20,scale:.4,duration:320,ease:'Quad.in',onComplete:()=>q.destroy()}); } this.tweens?.add?.({targets:L.txt,scale:{from:1.35,to:1},duration:160}); if(L.n>=K.kills&&(L.t||0)>=K.hold)this.lanternLight(o,L); }
   lanternLight(o,L){ L.lit=true; this.lanternArt(L); L.txt?.setText?.(''); Sfx.ev?.('wisp_purify_complete',.6,.5); const x=L.x,y=L.y;
     for(let i=0;i<3;i++)this.time.delayedCall(i*90,()=>this.vfxHitRing(x,y,0xfff2b8,false));
     (this.enemies?.getChildren?.()||[]).forEach(e=>{ if(!e||!e.active||e.isBoss||e.isDummy)return; const d=this.dist(e.x,e.y,x,y); if(d>0&&d<220){ const a=Math.atan2(e.y-y,e.x-x); e.knock=Math.max(e.knock||0,.35); e.setVelocity?.(Math.cos(a)*420,Math.sin(a)*420); } });

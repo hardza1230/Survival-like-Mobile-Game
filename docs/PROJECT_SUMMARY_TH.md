@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **29 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.277** · `game.js` ~34.9k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 29 ไฟล์)
+ตรวจล่าสุด: **30 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.278** · `game.js` ~35.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 31 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -86,6 +86,9 @@
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
 | ลายเสื้อ/กางเกง (v8.3.224–225) | อย่างละ 10 ลาย ตัวละ 150 🧶 (กางเกงใช้สูตรลายเดียวกับเสื้อ) · `SHIRT_PAT` (สูตรลาย) + `shirtPaint` ลงผ่านหน้ากากเสื้อ `PLAIN_MASK` ตามจุดคอ `COS_ANCHOR` · ชุด Everyday เท่านั้น · เพิ่มลาย = เพิ่ม 1 สูตร + 1 แถว `COSMETICS` |
 | Patchwork Monster (v8.3.273) | `src/29-game-kitchen-monster.js` · ชิ้นส่วน `{s ตำแหน่ง,f ตระกูล,t ระดับ}` ใน `g2parts` (ของเก่าแปลงด้วย `kmFix`) · `kmFigure` ต่อตัวจาก `km_<ตระกูล>` · `kmTick` ออกทีละท่าทุก 2.5 วิ: หัว 5 นัด, แขนทุบ, ขาพุ่ง, หลังวงกระสุน, ลำตัวเลือด +20%, หัวใจเรียกลูกน้อง 2 ตัวทุก 6 วิ · ตระกูลประจำด่าน `kmStage` 70% · แต้มรวม = ระดับ ÷ 2 (รางวัลสูงสุดเท่าเดิม) · ใช้ร่วมเตาในด่าน + ภารกิจ `grandmasGolem` |
+| ลูกเล่นตัวรอง + Duo Unique (v8.3.278) | `SUPPORT_TRICK` วิที่ 3 ครั้งเดียวต่อการเรียก (`src/29-game-support-tricks.js`) · `supportDuo` Unique คู่ ตัวรอง ×1.5 |
+| วงล้อ 12 ช่อง (v8.3.278) | `WHEEL_SLOTS`, `WHEEL_X`, `wheelExtras`: Gear ×2, Epic Gear, Gumdrop, Twist Cream ×3, Monster Part · บอสเพิ่ม Sugar ถุงใหญ่ + Rift fragments 5 |
+| Escort / เลือดบอส / Titan (v8.3.278) | `WISP_LAN` 4 ดวง hold 8 วิ · `BOSS_HP_LV_KNEE=16`, `BOSS_HP_LV_LATE=.06` · `titanHop` |
 | Hunger Crack (v8.3.277) | ลามเองไม่ต้องยืนใกล้ อยู่ในห้องที่เกิด ไปจนปิดแม้เวฟจบ มินิบอส/บอสรอ · สีตามพื้นด่าน |
 | หน้า Upgrade (v8.3.276) | `upgHead` `upgSlot` `pageHelp` ใช้ร่วม Gumdrops / Enchant / Heart Seed · ข้อความ Mod สั้น `MOD_SHORT` · กติกาและประโยคเต็มอยู่ในปุ่ม ? |
 | พลัง Sesame (v8.3.275) | `SES_SPELL_DMG=.75` คูณใน `sesRuneDamage` ทุกคาถา + Orb Reprise · ไม่รวมการโจมตีปกติ `rainbow_flare` · คูลดาวน์เท่าเดิม |
@@ -128,7 +131,7 @@
 | ทางเลือกเป็น popup (v8.3.188) | Patchwork Monster: ชิ้นส่วนพอ → `ggAsk` Bake now / Keep gathering + เครื่องเทศ 3 ใบแตะเปิดปิด (ถามใหม่เมื่อได้ชิ้นใหม่หรือครบ `GG_REASK` 15 วิ · เตาย้ายมาใกล้ผู้เล่น) · Vault Altar / Trial รอบแรกขึ้นเอง .6 วิ · Seasonal Harvest `seasonAskTick` เลือกฤดูถัดไปเมื่อกลีบเต็ม (ไม่มีแท่น · ฤดูยังหมุนทุก 10 วิ) |
 | Grandma’s Pot + popup เริ่มภารกิจ (v8.3.187) | หม้อลอยตามผู้เล่น ไม่มีวง · v8.3.200 จบตามเวลาเท่านั้น: รอบแรก 30 วิ เลเวลหม้อตามจำนวนที่ฆ่า (`GP_LV` C1 10/25/45 → 8/14/20 · เต็ม 25/60/100 → 10/18/28) · ต้มต่อ 20 วิ (`GP_COOK` C1 25 ตัว +12 · เต็ม 60 ตัว +14) · Elite นับ 4 · ระหว่างรอบ popup 2 ปุ่ม Stop here / Cook on! (v8.3.266 · สุ่ม 50/50 Salty มอน HP +30% ×1.3 หรือ Spicy พริกตก ×1.5 แล้วบอก Win / Fail บนปุ่ม · ปุ่มวาดด้วยโค้ด `potBtn` ใน `src/29-game-feel.js`) · โต๊ะคุณยาย เตาโกเลม และปุ่ม popup ภารกิจวาดด้วยโค้ด v8.3.267 (`candyBox`, `golemFigure`, `tableDraw`, ผลของจาน `gpGives`) · ต้มต่อแล้วไม่ทันเสีย 30% · จบที่โต๊ะคุณยายเสมอ · ภารกิจรอง ภารกิจซ้อน และ Bounty ถาม Start / Skip (`missionAsk` · `msnChoice`) · Mouth และ Pantry เปิดตรงตัวผู้เล่น |
 | Hunt / Trees / Harvest ใหม่ (v8.3.269) | Hunt: `HN_TRICK`, `hunterTrick*` ใน `src/24` + ด่านกันดาเมจใน `damage()` · Trees: `ST_LUCK`, `stShake`, `stBombs`, `stGreatWake/Tick` · Harvest: `HS_EVENT_*`, `harvestEventTick/Start/Run/Clear`, `harvestKill` ใน `src/23` · `seasonCycle` อยู่ใน `MISSION_CUT` · ชาร์ม Nectar Vial ย้ายไป Escort |
-| โต๊ะคุณยาย 8 จาน + Escort the Wisp ใหม่ (v8.3.268) | `GP_SLOTS=8` · Legend 4% ต่อช่อง · ของใหม่ Warm Broth 5 (บท 1), Kitchen Part 8, Charm Crumbs 10, Rice Shield 12, Honey Spoon 14 (เดิม Soda Float), Level Bun 18 (บท 1–2) · Escort: `WISP_LAN` ตะเกียง 3 ดวงในห้องปัจจุบัน ฆ่า 10 ตัวต่อดวงในแสง 170 px · มอนแดงถึงตัว Wisp = ลด 2 · ไม่มีเลือดไหล Wisp ไม่ตาย · ย้ายห้องแล้วตะเกียงที่เหลือตามไป |
+| โต๊ะคุณยาย 8 จาน + Escort the Wisp ใหม่ (v8.3.268) | `GP_SLOTS=8` · Legend 4% ต่อช่อง · ของใหม่ Warm Broth 5 (บท 1), Kitchen Part 8, Charm Crumbs 10, Rice Shield 12, Honey Spoon 14 (เดิม Soda Float), Level Bun 18 (บท 1–2) · Escort: `WISP_LAN` ตะเกียง 4 ดวง (v8.3.278 · ดวงละ ≥ 8 วิ)ในห้องปัจจุบัน ฆ่า 10 ตัวต่อดวงในแสง 170 px · มอนแดงถึงตัว Wisp = ลด 2 · ไม่มีเลือดไหล Wisp ไม่ตาย · ย้ายห้องแล้วตะเกียงที่เหลือตามไป |
 | หน้า Settings (v8.3.186) | 3 กลุ่ม Sound / Gameplay / Account · แถวสูง 52px เลื่อนหน้าได้ · Reset progress อยู่ล่างสุด กด 3 ครั้งเหมือนเดิม |
 | ร้านและ Loadout (v8.3.201) | Wardrobe +15 ชิ้น 3 คอลเลกชัน (รวม 50) แบ่งหน้า ‹ › (`wardFit`) · Equipment มีปุ่ม Loadout บันทึก/สลับชุดเกียร์ 2 ช่องฟรี ของในชุดไม่โดนหลอมรวม/แยกอัตโนมัติ · ปุ่ม Unique ของ Strawberry/Mint/Cocoa/Yuzu ใช้ไอคอนวาดแทนอีโมจิ |
 | Outfits + กระเป๋า + ปีก (v8.3.202) | Wardrobe → 👗 Outfits บันทึกของแต่ง + สีย้อม + สกิน (ฟรี 1 ช่อง เพิ่ม 40 🍭 สูงสุด 5 · `Cos.setSave/setWear`) · กระเป๋าเกียร์ +50 ช่อง 60 🍭 ×2 (`Save.gearBagBuy`) · ขนาด/ตำแหน่งปีกและสัตว์เลี้ยงต่อฮีโร่ `COS_FIT` (src/08) · หน้าต่างช่องบันทึกใช้ร่วม `slotPopup` (src/22) |

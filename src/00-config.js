@@ -30,7 +30,9 @@ const CINE_TAP_MIN_MS=1200;
 // v8.3.101 เจ้าของ 5 ธ.ค.: Elite มีคุณสมบัติ (affix) 8 แบบ · Story C3 25% · C4+ 40% · Delve 50% (ชั้น 15+ ได้ 2 อย่าง) · C1–C2 ไม่มี · คุณสมบัติละ XP +50% และโอกาสดรอป ×(1+จำนวน)
 /* v8.3.156 เจ้าของ 13 ธ.ค.: Story มี 3 ระดับอีกครั้ง (ใช้ DIFFS เดิม: กลาง HP ×1.75 ดาเมจ ×1.18 รางวัล ×1.85 · ยาก ×2.8/×1.38/×3.0) · ครั้งแรก = ง่าย ไม่มี popup · ด่านที่ผ่านแล้ว popup เลือกระดับก่อนเข้า
    ดาว: ง่าย 1★ · กลาง 2★ · ยาก 3★ (ได้ดาวระดับล่างด้วย · ดาวเดิมคงไว้) · ยาก: มอนทั่วไป 15% ได้ม็อด 1 อย่าง (ไม่ใส่ฝูง Horde/ลูกแตก · ป้ายวงสีไม่มีชื่อ · สูงสุดพร้อมกัน HARD_MOB_AFX_MAX) + Elite ได้ทุกตัว · บอส/มินิไม่ได้ */
-const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
+const STORY_DIFF_ON=true,STORY_DIFF_NAMES=['Easy','Medium','Hard'],STORY_DIFF_STARS=[1,3,7],HARD_MOB_AFX=.15,HARD_MOB_AFX_MAX=24,HARD_MOB_AFX_SKIP=['splitter','warden'],HARD_BOSS_AFX_SKIP=['swift','splitter'],BOSS_HP_PER_CARD=.02;
+/* v8.3.278 เจ้าของ: เลเวลสูงทำให้บอสง่าย → เลเวลที่เกิน 16 เพิ่ม HP บอส/มินิบอส +6% ต่อเลเวล (มอนและ Elite ใช้ BOSS_HP_PER_CARD เดิม) */
+const BOSS_HP_LV_KNEE=16,BOSS_HP_LV_LATE=.06;   /* v8.3.159 เจ้าของ: HP บอสตามการ์ด +2%/ใบ · Hunger’s Mouth เริ่ม 16/14 วิ เพดาน 25 อยู่ที่ src/11 HM_LIFE_* */
 /* v8.3.227 เจ้าของ: Dash Boxer รัวไป → พุ่งถึงแล้วชาร์จ 0.15 วิก่อนทุบ · ดาเมจทุบ +20% · Phantom Rush ห่างกันคงที่ 0.30 วิ + ชาร์จ 0.08 */
 const COCOA_LEAP={glide:.2,charge:.15,slam:1.2,rushGap:.3,rushGlide:.14,rushCharge:.08};
 const HC_SOFT_EDGE=true,COCOA_DASH_IFRAME_GAP=1,WHEEL_NEW_W=4,WHEEL_FRAG_N=5,WHEEL_EXP_FRAC=.5;   /* v8.3.160 ช่องวงล้อใหม่ น้ำหนักเท่าช่องรางวัลกลาง ๆ */
@@ -92,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.277';
+const GAME_VERSION = '8.3.278';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -433,6 +435,8 @@ const SUPPORT_MANUAL=true, SUPPORT_KILL_SEC=.15;
 /* v8.3.90 เจ้าของ: ตัวช่วยเลิกปล่อย Unique → ลงมาบัพ 8 วิแล้วกลับ (ตัวเลขเจ้าของอนุมัติ 5 ธ.ค.) */
 const BOSS_ZOOM_IN=1.10;
 /* v8.3.91 เจ้าของ: วงล้อเพิ่มบัพ 30 วิ + ช่องโทษที่มีของชดเชย (แบบ Dokapon) · Sugar ทุกช่อง ×1.5 */
+/* v8.3.278 เจ้าของ: วงล้อมีของน้อยไป → โชว์ 12 ช่อง + ของเพิ่ม (น้ำหนัก/จำนวน) ทั้งวงล้อบอสและมินิบอส */
+const WHEEL_SLOTS=12, WHEEL_X={gear2:2,epic:1,gum:2,part:3,twist:3,twistN:3,bag:3,frag:3,fragN:5};
 const WHEEL_SUGAR_MUL=1.5, WHEEL_BUFF_SEC=30, WHEEL_BUFF_W=5, WHEEL_BAD_W=3, WHEEL_STICKY_SEC=15, WHEEL_STICKY=.20, WHEEL_SWIFT=.20, WHEEL_RUSH_DMG=.25, WHEEL_SHELL=3, WHEEL_SOUR_HP=.15, WHEEL_AMBUSH=3;   /* v8.3.90 เจ้าของ: ตอนสู้บอสซูมออกไกลเกิน → เข้ามา 10% */
 // v8.3.92 เจ้าของ (5 ธ.ค.): จบภารกิจรอง = กล่องตก + ลำแสงสีตามระดับ (ขาว/ฟ้า/ม่วง/ทอง แบบ PoE) + slow-mo สั้น ๆ · เก็บของ = ประวัติลอยด้านซ้ายแล้วจางหาย (ตัวเลขเวลา/ความเร็ว AI ตั้ง)
 const MSN_BOX={white:{c:0xffffff,em:'⬜',name:'White',sfx:'common',h:240},blue:{c:0x6fc8ff,em:'🟦',name:'Blue',sfx:'rare',h:300},purple:{c:0xc06bff,em:'🟪',name:'Purple',sfx:'epic',h:380},gold:{c:0xffd166,em:'🟨',name:'Gold',sfx:'legend',h:470}};
@@ -454,6 +458,14 @@ const SUPPORT_BUFF={
    ใช้ภาพจริงของฮีโร่ตัวนั้น (ท่าวิ่ง char_<id>_run · ลูกยิง/แสงโดน/Unique จากชุด VFX ของฮีโร่) · ไม่มีภาพ = ลูกยิงใบ 110 → ลูกกลมสี
    Unique ต่อเป้า = มากกว่าระหว่าง (SUPPORT_KIT.dmg × SUPPORT_POWER × เลเวล) กับ (ดาเมจต่อวิตัวหลัก × SUPPORT_BOT_UQ_POW × SUPPORT_BOT_UQ_SEC) · บอส/มินิบอส ×0.8 */
 const SUPPORT_BOT=true, SUPPORT_BOT_SEC=10, SUPPORT_BOT_LEASH=250, SUPPORT_BOT_SPD=230, SUPPORT_BOT_CAST_MS=900, SUPPORT_BOT_UQ_POW=.4, SUPPORT_BOT_UQ_SEC=2, SUPPORT_BOT_STRAFE=.45;   // v8.3.159 วนรอบเป้า 45% ความเร็ว · ท่าโจมตี 0.42 วิ
+/* v8.3.278 เจ้าของอนุมัติ: ลูกเล่นประจำตัว 1 ครั้งต่อการเรียก (วิที่ 3) + Duo Unique แรงขึ้น 50% · r/dist/pick/w = px · pow = สัดส่วนดาเมจต่อวิของตัวหลัก · โค้ดอยู่ src/29-game-support-tricks.js */
+const SUPPORT_TRICK_AT=3, SUPPORT_DUO=1.5, SUPPORT_DUO_CAST_MS=260, SUPPORT_TRICK={
+  momo:{name:'Strawberry Mark',em:'🍓',sec:6,mul:.2,r:170,foe:1,desc:'the biggest foe takes +20% damage for 6s'},
+  mint:{name:'Deep Chill',em:'❄️',sec:1.5,r:210,slow:.5,foe:1,desc:'freezes foes nearby for 1.5s (bosses only slow down)'},
+  cocoa:{name:'Come at Me',em:'💢',sec:4,r:280,foe:1,desc:'foes chase Cocoa instead of you for 4s'},
+  taro:{name:'Spark Link',em:'⚡',sec:6,w:16,every:.5,pow:.4,max:12,desc:'lightning between you both shocks foes for 6s'},
+  yuzu:{name:'Juice Toss',em:'🧃',sec:8,n:3,heal:.05,dist:95,pick:46,desc:'throws 3 juice boxes, each heals 5% HP'},
+  sesame:{name:'Rune Circle',em:'🔮',sec:6,r:115,fast:.25,desc:'stand in the circle: skills 25% faster for 6s'}};
 /* v8.3.207 เจ้าของ: ตัวรองตี 3 จังหวะใน 1.5 วิ (25/25/50% ดาเมจรวมเท่าเดิม) · gap = เวลาถึงไม้ถัดไป · dur = ความยาวท่า · hit = วินาทีที่ดาเมจออก */
 const SUPPORT_CHAIN_SEC=1.5, SUPPORT_CHAIN=[{share:.25,gap:.38,dur:.36,hit:.14},{share:.25,gap:.38,dur:.36,hit:.14},{share:.5,gap:.74,dur:.5,hit:.22}], SUPPORT_LOCK_SEC=1;
 /* หน้าที่ประจำตัว: big = บอส/Elite ก่อน · crowd = กลุ่มแน่นสุด · guard = ตัวที่ใกล้ผู้เล่นสุด · weak = เลือดน้อยสุด */

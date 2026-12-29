@@ -17,7 +17,7 @@ const [,a,b]=/x=fx\+fw\*(\.\d+)-i\*(\d+),k=.{0,30}'char_'\+hc/.exec(s).map(Numbe
 const out=[],cfg=s.slice(s.indexOf('const SUPPORT_BUFF_SEC='),s.indexOf('const SUPPORT_UQ='));
 const G=vm.runInNewContext(cfg+';const SUPPORT_CD=25;(class{'+method('supportDesc')+method('supportLines')+'})',{});
 const g=new G();g.menu={add(){}};g.add={text:(x,y,t)=>{const o={width:t.length*7,k:1,setOrigin(){return o;},setScale(k){o.k=k;return o;}};out.push(o);return o;}};
-for(const id of ['momo','mint','cocoa','taro','yuzu','sesame']){const L=g.supportDesc(id);assert.equal(L.length,3);assert(/Fights beside you for 10s, then casts/.test(L[1]));g.supportLines(L,180,700,332);}
+for(const id of ['momo','mint','cocoa','taro','yuzu','sesame']){const L=g.supportDesc(id);assert.equal(L.length,5);assert(/Fights beside you for 10s, then casts/.test(L[1]));g.supportLines(L,180,700,332);}
 assert(out.every(o=>o.width*o.k<=332.01),'no Support line wider than the screen');
 // Sugar Chest starts at the best open band; the player can still go lower
 const band=vm.runInNewContext(/function sugarChestBand[^\n]*/.exec(s)[0]+';sugarChestBand',{Math,gachaMaxBand:()=>4});
@@ -37,5 +37,5 @@ const run=method('startRun');assert(run.indexOf('this.menuPark?.(idx)')>0&&run.i
 assert(s.includes("if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }"),'a failed load can draw the menu again');
 assert(s.includes("Tele.ev('gfx_lost'"));
 // v8.3.179 Yuzu's passive text matches the code: max(0.3, max HP × 5% × 1%) HP per second
-assert(g.supportDesc('yuzu')[2].endsWith('+0.3 HP/s or more'));assert.equal((s.match(/Math\.max\(\.3,\(p\.maxhp\|\|100\)\*k\*\.01\)/g)||[]).length,2);
+assert(g.supportDesc('yuzu')[4].endsWith('+0.3 HP/s or more'));assert.equal((s.match(/Math\.max\(\.3,\(p\.maxhp\|\|100\)\*k\*\.01\)/g)||[]).length,2);
 console.log('garden-support-shop ok');

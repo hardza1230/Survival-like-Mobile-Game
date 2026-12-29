@@ -3,7 +3,7 @@
   storyHard(){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&(this.stageDiff|0)>=3&&!this._inTutorial&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&(this.stageIndex|0)<15; }   /* v8.3.156 เจ้าของ: ระดับยาก */
   hardMobAffix(e){ if(!e||!e.active||e.isElite||e.isBoss||e.isMini||e.isDummy||e._afx||this._hordeSpawn||!this.storyHard()||!(Math.random()<HARD_MOB_AFX))return null; const L=this._afxList||[]; if(L.filter(it=>it.lite).length>=HARD_MOB_AFX_MAX)return null;
     const pool=ELITE_AFFIXES.filter(a=>!HARD_MOB_AFX_SKIP.includes(a.id)); this.eliteAffixApply(e,[pool[Math.floor(Math.random()*pool.length)].id],true); return e._afx; }   /* v8.3.156 มอนทั่วไป 15% ได้ม็อด 1 อย่าง · วงสีอย่างเดียว ไม่มีป้ายชื่อ/เสียง */
-  storyCardBossHp(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._cardHpMul||this.recipeMode||this.riftMode||this.bossRush||this._inTutorial||(this.stageIndex|0)>=15)return 1; const n=Math.max(0,(this.level|0)-1),m=1+BOSS_HP_PER_CARD*n; b._cardHpMul=m; if(m<=1)return m; b.maxhp=(b.maxhp||b.hp)*m; b.hp=b.hp*m; if(b._rageBaseHp)b._rageBaseHp*=m; return m; }   /* v8.3.159 เจ้าของ 14 ธ.ค.: บอส/มินิบอส HP +2% ต่อการ์ดเลเวลอัพที่เก็บในด่าน (เลเวล−1) · Story เท่านั้น */
+  storyCardBossHp(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._cardHpMul||this.recipeMode||this.riftMode||this.bossRush||this._inTutorial||(this.stageIndex|0)>=15)return 1; const n=Math.max(0,(this.level|0)-1),lt=typeof BOSS_HP_LV_KNEE!=='undefined'?Math.max(0,(this.level|0)-BOSS_HP_LV_KNEE):0,m=1+BOSS_HP_PER_CARD*(n-lt)+(lt?BOSS_HP_LV_LATE*lt:0); b._cardHpMul=m; if(m<=1)return m; b.maxhp=(b.maxhp||b.hp)*m; b.hp=b.hp*m; if(b._rageBaseHp)b._rageBaseHp*=m; return m; }   /* v8.3.159 เจ้าของ 14 ธ.ค.: บอส/มินิบอส HP +2% ต่อการ์ดเลเวลอัพที่เก็บในด่าน (เลเวล−1) · Story เท่านั้น */
   hardBossAffix(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._afx||!this.storyHard())return null; const pool=ELITE_AFFIXES.filter(a=>!HARD_BOSS_AFX_SKIP.includes(a.id)); this.eliteAffixApply(b,[pool[Math.floor(Math.random()*pool.length)].id]); return b._afx; }   /* v8.3.157 เจ้าของ 14 ธ.ค.: ระดับยาก บอส/มินิบอสได้ม็อด 1 อย่าง (ไม่มี Swift/Splitter) · มีป้ายชื่อบนหัว */
   eliteAffixChance(){ if(this._inTutorial||this.bossRush)return 0; if(this.storyHard?.())return 1; if(this.recipeMode)return ELITE_AFX_CHANCE.delve; const si=this.stageIndex|0; return si>=15?ELITE_AFX_CHANCE.c4:si>=10?ELITE_AFX_CHANCE.c3:0; }   /* v8.3.101 เจ้าของ 5 ธ.ค.: Elite มีคุณสมบัติ 8 แบบ (ELITE_AFFIXES) · ป้ายชื่อบนหัว + วงสีใต้ตัว วาดด้วยโค้ด · ไม่เพิ่มภาระช่วงต้น (C1–C2 ไม่มี) */
   eliteAffixRoll(e,force){ if(!e||!e.active||!e.isElite||e._afx)return null; if(!force&&!(Math.random()<this.eliteAffixChance()))return null;
@@ -413,6 +413,15 @@
   wheelBuffTick(){ const W=this._wheelFx; if(!W)return; const now=this.elapsed||0; for(const k in W){ if(now>=W[k].until){ try{ W[k].undo?.(); }catch(e){} delete W[k]; } } }
   wheelAmbush(){ const P=this.player,L=[]; const sf=this._sigForce; this._sigForce=true; try{ for(let i=0;i<WHEEL_AMBUSH;i++){ const e=this.spawnElite?.(true); if(e){ e._wheelAmbush=true; L.push(e); } } }finally{ this._sigForce=sf; } this._wheelAmb={left:L.length}; this.showBanner?.('⚠️ Ambush!','Defeat '+L.length+' elites for a Gear box',1600); if(!L.length)this._wheelAmb=null; }
   wheelAmbushKill(e){ const A=this._wheelAmb; if(!A||!e._wheelAmbush)return; e._wheelAmbush=false; if(--A.left>0)return; this._wheelAmb=null; const P=this.player; if(this.spawnLoot){ this._lootMinRare=true; try{ const g=this.spawnLoot(P.x+42,P.y-20,2); if(g)this.lootHold?.(g,1800); }catch(err){} this._lootMinRare=false; } this.showBanner?.('🎁 Ambush cleared!','Gear box dropped',1400); }
+  /* v8.3.278 ของเพิ่มของวงล้อทั้ง 2 แบบ · boss = ชิ้นส่วนระดับ Epic และ Gear ระดับบอส · ของที่ยังไม่ปลดล็อกหรือถุงเต็มไม่ขึ้นวงล้อ */
+  wheelExtras(boss){ const X=WHEEL_X,P=this.player,d=(typeof Save!=='undefined'&&Save.data)||{},up=boss?3:1,px=()=>P?.x||0,py=()=>P?.y||0,L=[],art=(k,f)=>this.realTex?.(k)?k:f,
+      gear=t=>boss?this.grantGear?.(t,{up}):this.gearOpenNow?.(t+'+'+up,px(),py());
+    L.push({id:'gear2',artKey:art('gift','prize_chest'),emoji:'🎁',name:'Gear ×2',sub:'Two random items',w:X.gear2,color:0x8ff0b0,give:()=>{ gear('rare'); gear('rare'); }},
+      {id:'epic',artKey:'prize_chest',emoji:'💜',name:'Epic Gear',sub:'One Epic item',w:X.epic,color:0xc06bff,give:()=>gear('epic')},
+      {id:'twist3',artKey:art('currency_twist_cream','prize_currency'),emoji:'🟢',name:'Twist Cream ×'+X.twistN,sub:'For gear upgrades',w:X.twist,color:0x8be0a4,give:()=>{ Save.addCurrency('transmute',X.twistN); this.floatText?.(px(),py()-50,'🟢 Twist Cream ×'+X.twistN,0x8be0a4); }});
+    if(this.grantJewels&&typeof jewelOpen==='function'&&jewelOpen())L.push({id:'gum',artKey:art('side_a_icons','prize_jackpot'),frame:this.realTex?.('side_a_icons')?21:undefined,emoji:'◆',name:'Gumdrop',sub:'For a gear slot',w:X.gum,color:0x97fff3,give:()=>{ const got=this.grantJewels(1)||[]; if(got[0])this.floatText?.(px(),py()-50,'◆ '+got[0],0x97fff3); }});
+    if(this.kmPart&&this.g2Take&&(d.stageMastery||{})[3]&&(d.g2parts||[]).length<G2_MAX_INV){ const p=this.kmPart(boss?3:2),ok=this.realTex?.('km_'+p.f); L.push({id:'part',artKey:ok?'km_'+p.f:art('gift','prize_chest'),frame:ok?KM_FR[p.s]:undefined,emoji:'🧩',name:(boss?'Epic':'Rare')+' Monster Part',sub:this.kmName(p),w:X.part,color:0xf2b06b,give:()=>this.g2Take({...p},px(),py())}); }
+    return L; }
   miniPrizePool(tier){
     const si=this.stageIndex||0,dr=this.diffMul?this.diffMul().reward:1,S=n=>Math.round(n*(1+si*0.3)*dr*WHEEL_SUGAR_MUL);
     const P=this.player,buff=(k,undoApply)=>this.wheelBuff(k,WHEEL_BUFF_SEC,undoApply);
@@ -442,6 +451,7 @@
       {id:'wFrag',artKey:this.realTex?.('hm_splinter')?'hm_splinter':'prize_currency',emoji:'🔮',name:'Rift fragments +'+FN,w:NW,color:0xb36bff,give:()=>{ this.hmSplinters?.(FN); this.floatText?.(P.x,P.y-50,'🔮 +'+FN+' Rift fragments',0xd9c2ff); }},
       {id:'wExp',artKey:'prize_levelup',emoji:'✨',name:'Big EXP orb',w:NW,color:0x8ff0b0,give:()=>{ const x2=Math.max(6,Math.round((typeof storyXpNext==='function'?storyXpNext(this.level||1):30)*XF)); this.dropOrb?.(P.x+30,P.y-30,x2); }},
       {id:'jackpot',artKey:'prize_jackpot',emoji:'🌟',name:'JACKPOT!',w:tier==='gold'?3:tier==='silver'?1.5:0.7,color:0xffd166,jackpot:true,give:()=>{this.addRunSugar(S(150));this.grantCurrencyReward(3,this.currencyTierFor(),'JACKPOT');const p=this.player;p.hp=p.maxhp;}},
+      ...(this.wheelExtras?.(false)||[]),   /* v8.3.278 */
     ];
   }
   addRunSugar(n){ this.showBanner('🍬 +'+n,'Grab the candy!',1100); this.spawnSugarCoins(n); }
@@ -472,9 +482,9 @@
     let mim=null; if(opts.onMimic&&!((this.stageIndex||0)<(typeof CH1_CALM_UNTIL!=='undefined'?CH1_CALM_UNTIL:5)&&!this.recipeMode&&!this.riftMode)){   /* v8.2.54 ECRS2 S4: Ch1 ไม่มี Mimic */ let base=0; rewards.forEach(p=>base+=p.w); mim={id:'mimic',artKey:this.textures.exists('mimic_chest_animated')?'mimic_chest_animated':'prize_chest',emoji:'🦷',name:'MIMIC!',w:base*MIMIC_WHEEL_CHANCE/(1-MIMIC_WHEEL_CHANCE),color:0xd23a5a,mimic:true,give:()=>{}}; rewards.push(mim); }   // v6.89.1 Mimic เป็นช่องหนึ่งในวงล้อเสมอ
     let rel=null; if(opts.relic){ let base=0; rewards.forEach(p=>base+=p.w); rel={id:'relic',artKey:this.textures.exists('relic_crown')?'relic_crown':'prize_jackpot',emoji:'🔮',name:'🔮 Relic!',w:base*WHEEL_RELIC_CHANCE/(1-WHEEL_RELIC_CHANCE),color:0xc07bff,give:()=>{}}; rewards.push(rel); }   // v7.8.97 เจ้าของ: Relic เป็นช่องในวงล้อ 30% (เดิมได้ทุกครั้งเป็นหน้าแยก)
     let tw=0;rewards.forEach(p=>tw+=p.w);let r=Math.random()*tw,winner=rewards[rewards.length-1];for(const prize of rewards){r-=prize.w;if(r<=0){winner=prize;break;}}
-    // Roll from every reward first, then show eight slots including the winner.
+    // Roll from every reward first, then show twelve slots (v8.3.278, was eight) including the winner.
     // This keeps all reward odds intact and leaves readable spacing on phones.
-    const must=[winner].concat(mim&&winner!==mim?[mim]:[],rel&&winner!==rel?[rel]:[]),pool=rewards.length<=8?rewards:Phaser.Utils.Array.Shuffle([...must,...Phaser.Utils.Array.Shuffle(rewards.filter(p=>!must.includes(p))).slice(0,8-must.length)]),winIdx=pool.indexOf(winner);
+    const must=[winner].concat(mim&&winner!==mim?[mim]:[],rel&&winner!==rel?[rel]:[]),NS=typeof WHEEL_SLOTS!=='undefined'?WHEEL_SLOTS:8,pool=rewards.length<=NS?rewards:Phaser.Utils.Array.Shuffle([...must,...Phaser.Utils.Array.Shuffle(rewards.filter(p=>!must.includes(p))).slice(0,NS-must.length)]),winIdx=pool.indexOf(winner);
     Sfx.eventLoopStop?.();this._prevRollState=this.state;this.state='rolling';this.physics.pause();
     const w=this.W,h=this.H,texture=this.textures.get('prize_wheel_bg').getSourceImage(),layout=prizeWheelLayout(w,h,texture.width,texture.height),{cx,cy,R}=layout,n=pool.length;
     const cont=this.add.container(0,0).setDepth(96);this.camUI(cont);
@@ -491,7 +501,7 @@
     this.tweens.add({targets:center,y:{from:cy,to:cy-22},yoyo:true,repeat:-1,duration:210,ease:'Quad.out'});
     cont.add([backdrop,bg,rays,ring,tierBadge,ttl,hint,center]);
     const slots=pool.map((p,i)=>{const a=-Math.PI/2+i/n*TAU,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
-      const g=this.add.graphics();const lab=this.add.image(x,y,p.artKey).setDisplaySize(42,42);cont.add([g,lab]);
+      const g=this.add.graphics();const lab=this.add.image(x,y,p.artKey,p.frame).setDisplaySize(42,42);cont.add([g,lab]);
       const draw=(on,tr=0)=>{g.clear();g.fillStyle(on?p.color:0x2a1f38,on?0.95:0.92);g.fillCircle(x,y,on?31:27);if(tr>0){g.fillStyle(p.color,tr);g.fillCircle(x,y,28);}g.lineStyle(on?4:2,on?0xffffff:p.color,on?1:0.7);g.strokeCircle(x,y,on?31:27);};
       draw(false);return {x,y,g,lab,baseScaleX:lab.scaleX,baseScaleY:lab.scaleY,draw,p};});
     /* v8.3.209 หางแสง + ไฟขอบวงล้อ + มืดรอบวงตอนใกล้หยุด (ภาพล้วน · ผลสุ่มและเวลาหมุนเท่าเดิม) */
@@ -505,7 +515,7 @@
     const st=this.add.text(cx,by+bh/2,'🛑 STOP!',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'20px',color:'#ffffff'}).setOrigin(0.5);cont.add([sg,st]);
     this.tweens.add({targets:[st],scale:{from:1,to:1.08},yoyo:true,repeat:-1,duration:260});
     const doStop=()=>{ if(stopped)return;stopped=true;this._rollBtns=[];Sfx.card?Sfx.card():Sfx.select();this.tweens.killTweensOf(st);st.setText('…').setScale(1);sg.setAlpha(0.45);hint.setText('Slowing down…');
-      const pos=cur,dist=((winIdx-pos)%n+n)%n,rem=n*2+dist+(dist<2?n:0);total=k+rem;steps=[];for(let q=0;q<rem;q++){const t=q/Math.max(1,rem-1);steps.push(50+Math.pow(t,3)*380);} this._stopBase=k;
+      const pos=cur,dist=((winIdx-pos)%n+n)%n,rem=n*(n>8?1:2)+dist+(dist<2?n:0);total=k+rem;steps=[];for(let q=0;q<rem;q++){const t=q/Math.max(1,rem-1);steps.push(50+Math.pow(t,3)*380);} this._stopBase=k;
       try{ Sfx.stopSlotSpin?.(); const left=steps.reduce((a2,b2)=>a2+b2,0); this.time.delayedCall(Math.max(0,left-2400),()=>{ if(cont.active)Sfx.wheelRoll?.(); }); }catch(e){} };   // v7.5.1 กด STOP: เพลงหมุนหยุด เหลือหมุดไม้ช้าลง + กลองรัวจบตอนวงล้อหยุด
     this._rollBtns=[{x:bx,y:by,w:bw,h:bh,fn:doStop}];hint.setText('Tap STOP!');
     this.time.delayedCall(6000,()=>{ if(cont.active)doStop(); });
@@ -530,7 +540,7 @@
       if(p.jackpot&&this.raysFx)cont.setData?.('rays',this.raysFx(cont,cx,cy,R*1.05,p.color,14));
       this.tweens.killTweensOf(center);center.setVisible(false);Sfx.stopChestSpin();Sfx.slotReward(p.jackpot);
       for(let t=0;t<6;t++)this.time.delayedCall(t*90,()=>{sl.draw(t%2===0);});
-      const big=this.add.image(sl.x,sl.y,p.artKey).setDisplaySize(42,42);cont.add(big);
+      const big=this.add.image(sl.x,sl.y,p.artKey,p.frame).setDisplaySize(42,42);cont.add(big);
       const b0=big.scaleX,b1=big.scaleY,hit=p.jackpot?2:1.2;   /* v8.3.209 ของพุ่งใส่จอ (ใหญ่ขึ้น) แล้วกระแทกกลางวง */
       this.tweens.add({targets:big,x:cx,y:cy-18,scaleX:b0*(p.jackpot?8:6),scaleY:b1*(p.jackpot?8:6),duration:300,ease:'Cubic.out',onComplete:()=>{ if(!big.active)return;
         this.tweens.add({targets:big,y:cy,scaleX:b0*3.2,scaleY:b1*3.2,duration:150,ease:'Cubic.in',onComplete:()=>{ if(!big.active)return; this.uiShake?.(140+90*hit,.004+.005*hit);this.uiPunch?.(.03*hit,240);this.crackFx?.(cont,cx,cy,p.jackpot?125:95,p.color);this.ringFx?.(cont,cx,cy,p.jackpot?170:130,p.color);if(p.jackpot)this.confettiFx?.(cont,46);
@@ -729,7 +739,7 @@
       return {c,g,q,p,x};});
     const flip=(cd,mine)=>{ if(!active())return; this.tweens.killTweensOf(cd.c);
       this.tweens.add({targets:cd.c,scaleX:0,duration:140,onComplete:()=>{ if(!active())return;const p=cd.p;cd.g.clear();cd.g.fillStyle(mine?0x2c2038:0x1d1626,1);cd.g.fillRoundedRect(-cw/2,-ch/2,cw,ch,14);cd.g.lineStyle(mine?4:2,p.color,mine?1:0.6);cd.g.strokeRoundedRect(-cw/2,-ch/2,cw,ch,14);
-        cd.q.setAlpha(0.24);const art=p.artKey&&this.textures.exists(p.artKey)?this.add.image(0,-16,p.artKey).setDisplaySize(p.jackpot?54:46,p.jackpot?54:46):this.add.text(0,-16,p.emoji||'🎁',{fontSize:(p.jackpot?40:34)+'px'}).setOrigin(0.5);cd.c.add(art);
+        cd.q.setAlpha(0.24);const art=p.artKey&&this.textures.exists(p.artKey)?this.add.image(0,-16,p.artKey,p.frame).setDisplaySize(p.jackpot?54:46,p.jackpot?54:46):this.add.text(0,-16,p.emoji||'🎁',{fontSize:(p.jackpot?40:34)+'px'}).setOrigin(0.5);cd.c.add(art);
         const nm=this.add.text(0,ch*0.2,p.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#'+p.color.toString(16).padStart(6,'0')}).setOrigin(0.5);
         const sb=this.add.text(0,ch*0.34,p.sub,{fontFamily:'sans-serif',fontSize:'9px',color:'#d8cce6',align:'center',wordWrap:{width:cw-10}}).setOrigin(0.5,0);
         cd.c.add([nm,sb]);if(!mine)cd.c.setAlpha(0.55);

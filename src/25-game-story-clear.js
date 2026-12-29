@@ -394,11 +394,14 @@
       {id:'currency',artKey:'prize_currency',name:'Currency',sub:'×'+curN,w:5,color:0x7fd0ff,give:()=>this.grantCurrencyReward(curN,this.currencyTierFor(),'Boss wheel',true)},
       {id:'thread',artKey:'prize_thread',name:'Weave Thread',sub:'+'+S(25),w:5,color:0xd59bff,give:()=>Save.addThreads(S(25))},
       {id:'gear',artKey:'prize_chest',name:'Gear',sub:'Random item',w:3,color:0x8ff0b0,give:()=>{ const t=Math.random()<0.15*dr?'epic':'rare'; this.grantGear&&this.grantGear(t,{up:3}); }},
-      {id:'jackpot',artKey:'prize_jackpot',name:'JACKPOT',sub:'Sugar +'+S(250)+' · Currency ×2',w:2.4,color:0xffd166,jackpot:true,give:()=>{this.sugarStage+=S(250);this.grantCurrencyReward(2,this.currencyTierFor(),'JACKPOT',true);}}];   /* v8.3.20 เจ้าของ: เอา Shovels ออกจากเกมทั้งหมด */
+      {id:'jackpot',artKey:'prize_jackpot',name:'JACKPOT',sub:'Sugar +'+S(250)+' · Currency ×2',w:2.4,color:0xffd166,jackpot:true,give:()=>{this.sugarStage+=S(250);this.grantCurrencyReward(2,this.currencyTierFor(),'JACKPOT',true);}},
+      {id:'bag',artKey:'prize_sugar_bag',name:'Big Sugar Bag',sub:'+'+S(200),w:WHEEL_X.bag,color:0xffb347,give:()=>{this.sugarStage+=S(200);}},
+      {id:'frag',artKey:this.realTex?.('hm_splinter')?'hm_splinter':'prize_currency',name:'Rift fragments',sub:'+'+WHEEL_X.fragN,w:WHEEL_X.frag,color:0xb36bff,give:()=>this.hmSplinters?.(WHEEL_X.fragN)},
+      ...(this.wheelExtras?.(true)||[])];   /* v8.3.278 เจ้าของ: วงล้อบอส 5 → 12 อย่าง */   /* v8.3.20 เจ้าของ: เอา Shovels ออกจากเกมทั้งหมด */
     this.openPrizeWheel('gold',()=>done(),{prizes:pool,title:'👑 Boss Loot',double:true});
   }
   openDoubleOrNothing(p,done){
-    const skull={emoji:'💀',name:'Nothing',sub:'You lost the prize',color:0x8a3a4a,give:()=>{}},win={emoji:p.emoji,artKey:p.artKey,name:p.name+' ×2',sub:p.sub+' ×2',color:0xffd166,jackpot:true,give:()=>{p.give();p.give();}};
+    const skull={emoji:'💀',name:'Nothing',sub:'You lost the prize',color:0x8a3a4a,give:()=>{}},win={emoji:p.emoji,artKey:p.artKey,frame:p.frame,name:p.name+' ×2',sub:p.sub+' ×2',color:0xffd166,jackpot:true,give:()=>{p.give();p.give();}};
     this.openMysteryCards(()=>{ this._bossRerolled=false; done&&done(); },{prizes:Phaser.Utils.Array.Shuffle([skull,win,Object.assign({},win)]),title:'Double or Nothing',hint:'2 cards double your prize · 1 card loses it all'});
   }
   // v4.23: เลิกให้เลือกกล่อง (การเลือกแบบไม่รู้ผล = ไม่มีความหมาย) → สุ่มรางวัลให้เลยแล้วโชว์ผลชัด ๆ

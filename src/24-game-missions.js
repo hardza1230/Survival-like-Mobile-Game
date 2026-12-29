@@ -11,6 +11,8 @@
     /* 🕯️ มอนแดง: ทุก 7 วิ 2 ตัวพุ่งเข้าหา Wisp · ถึงตัว = แสงลด 2 แล้วกลายเป็นมอนธรรมดา */
     if(w._state==='feed'&&!this.smapWalking?.()){this._raidT=(this._raidT??K.raid)-dt;if(this._raidT<=0){this._raidT=K.raid;if(this.enemies.countActive(true)<this.maxLive){let rn=0;for(let i=0;i<2;i++){const e=this.spawnEnemy('fast');if(e){e._wispRaider=true;this.foeTough?.(e);e.tintColor=0xff6a6a;e.setTint(0xff6a6a);this.specialFoeArt?.(e,'fo116_wisp_raider',75,()=>e._wispRaider);rn++;}}if(rn)this.floatText(w.x,w.y-60,'⚠ Raiders!',0xff6a6a);}}}
     this.enemies.children.iterate(e=>{if(!e?.active||!e._wispRaider||this.dist(e.x,e.y,w.x,w.y)>K.touch)return;e._wispRaider=false;e.tintColor=null;e.clearTint?.();if(L.n>0){L.n=Math.max(0,L.n-K.steal);this.floatText?.(L.x,L.y-100,'Light stolen! -'+K.steal,0xff6a6a);}this.vfxHitRing?.(w.x,w.y,0xff5a6a,false);if(Sfx._ok?.('a28_escort',1))Sfx.playFile?.('sfx_a28_escort_strike',.4,1);if(o.bonus?.kind==='wisp')this.objBonusFail?.();});
+    /* v8.3.278 แสงต้องสว่างครบ hold วิ ก่อนตะเกียงติด (กันตัวแรงจบใน 3 วิต่อดวง) */
+    if(w._state==='feed'&&!this.smapWalking?.()){L.t=(L.t||0)+dt;if(L.n>=K.kills&&L.t>=K.hold)this.lanternLight(o,L);}
     this.renderWispHUD();
   }
   /* v8.2.45 เจ้าของ (ใบ 92 ชุด C + ไอเดียโดม): เลิกเส้นวงกลมแข็ง → โดมแสงบาง ๆ รอบ Wisp · ขอบไหวนิด ๆ (ไร้รูปร่าง) · ในเขต = ทองอุ่น · นอกเขต = หรี่ลงเป็นแดงม่วง (เลือดไหลเหมือนเดิม) · ขอบจริงยังอยู่ที่ escortR */
@@ -45,7 +47,7 @@
     for(const q of o.lan)if(q!==L)q.txt?.setText?.('');
     for(const q of Object.values(w._lt?._feedbackArt||{}))q?.setVisible?.(w._state==='feed');if(w._state!=='feed'){L.txt?.setText?.('');g.lineStyle(2,0xffe8ab,0.32);g.lineBetween(w.x,w.y,L.x,L.y);return;}
     const c=w._lt||(w._lt={once:(...a)=>w.once(...a)});c.x=L.x;c.y=L.y;const near=this.dist(this.player.x,this.player.y,L.x,L.y)<=K.r;if(!this.wispFeedback?.(c,K.r,near))this.wispDome(g,c,K.r,near);
-    L.txt?.setText?.(L.n+'/'+K.kills);const bw=64,bx=L.x-bw/2,by=L.y-78;g.fillStyle(0xffe6a0,near?.09:.04);g.fillCircle(L.x,L.y,K.r);g.lineStyle(3,0xffe6a0,near?.6:.35);g.strokeCircle(L.x,L.y,K.r);g.fillStyle(0x000000,.55);g.fillRoundedRect(bx-2,by-2,bw+4,10,5);g.fillStyle(0xffd86a,1);if(L.n>0)g.fillRoundedRect(bx,by,Math.max(6,bw*L.n/K.kills),6,3);
+    const sec=Math.max(0,K.hold-(L.t||0)),q=Math.min(1,(L.t||0)/K.hold);L.txt?.setText?.(L.n>=K.kills&&sec>0?'Guard '+Math.ceil(sec)+'s':L.n+'/'+K.kills);const bw=64,bx=L.x-bw/2,by=L.y-78;g.fillStyle(0xffe6a0,near?.09:.04);g.fillCircle(L.x,L.y,K.r);g.lineStyle(3,0xffe6a0,near?.6:.35);g.strokeCircle(L.x,L.y,K.r);if(q>0){g.lineStyle(6,0xffd86a,.9);g.beginPath();g.arc(L.x,L.y,K.r,-Math.PI/2,-Math.PI/2+Math.PI*2*q,false);g.strokePath();}g.fillStyle(0x000000,.55);g.fillRoundedRect(bx-2,by-2,bw+4,10,5);g.fillStyle(0xffd86a,1);if(L.n>0)g.fillRoundedRect(bx,by,Math.max(6,bw*L.n/K.kills),6,3);
   }
   /* v8.2.27 เจ้าของ (SCAMPER): ข้อความลอยพร้อมกันไม่เกิน FLOAT_MAX · ข้อความเดียวกันใกล้กันภายใน 0.6 วิ = รวมเป็นอันเดียว (เด้งเตือน) · เกินแล้วอันเก่าสุดหายก่อน */
   floatText(x,y,msg,color){ const L=this._floatList||(this._floatList=[]),now=this.time?.now||0; for(let i=L.length-1;i>=0;i--)if(!L[i].active)L.splice(i,1);

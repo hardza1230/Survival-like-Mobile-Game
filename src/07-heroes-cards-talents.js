@@ -629,6 +629,7 @@ const BUILD_PATH_STYLES={zestSwarm:'Lime · ranged arrows and traps',citrusGuard
   storm:'Outgoing Arc · growing jumps and shards',smite:'Wandering Sparks · pierce and split',tempest:'Stationary sentries · Ball Lightning',
   prism:'More beams · clearing crowds',lens:'Focused beam · bosses',sentinel:'Long range · kiting'
 };
+const TITAN_HOP=26;   // v8.3.278 ความสูงกระโดดเพิ่มของท่าทุบ Titan (px ของเฟรม 128)
 const TITAN_RAGE_MUL=[1,1.8,2.8,4.2,5.5],TITAN_RAGE_SEC=1.8,TITAN_RAGE_CD=[0,1.2,2.6,4.5];
 function pathMods(b){ const m={dmg:1,cd:1,count:0,range:0,big:0,frozen:0,far:0,low:0,taken:0,dashc:0,dashm:0,wave:0}; if(!b||!b.path)return m;
   const pt=(BASIC_PATHS[b.character]||[]).find(x=>x.id===b.path); if(!pt||!pt.base)return m;
