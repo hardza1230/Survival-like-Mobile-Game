@@ -7,7 +7,7 @@ const FEEL={
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
 const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
-const FEEL_KEEP=['isBoss','isMini','isElite','isDummy','_waveObjectiveTarget','_wispRaider','_mimic','_hcTag','_hcBrute','_huntFlee','_hunter','_huntCaptain','_fogShade','_fogWraith','_gpFoe','_golem','_c1Pinata','_c1Miner','_missionDeathArt','_fleeing'];
+const FEEL_KEEP=['isBoss','isMini','isElite','isDummy','_waveObjectiveTarget','_wispRaider','_mimic','_hcTag','_hcBrute','_huntFlee','_hunter','_huntCaptain','_hnFake','_hnPlant','_hnLink','_fogShade','_fogWraith','_gpFoe','_golem','_c1Pinata','_c1Miner','_missionDeathArt','_fleeing'];
 Object.assign(Game.prototype,{
   feelOn(){ return (Save.data?.settings?.vfx??1)!==0&&PERF.lvl<2&&!!this.tweens&&!!this.add?.image; },
   scenesOn(){ return Save.data?.settings?.scenes!==false&&!this._inTutorial; },

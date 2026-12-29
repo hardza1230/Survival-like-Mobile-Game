@@ -932,7 +932,7 @@
   drawFoeShadows(){ if(!this.enemies||!this.add||typeof document==='undefined')return; const K='mm_soft_shadow';
     if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=128; c.height=48; const x=c.getContext('2d'); x.scale(1,48/128); const g=x.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(10,5,16,0.8)'); g.addColorStop(.55,'rgba(10,5,16,0.5)'); g.addColorStop(1,'rgba(10,5,16,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); this.textures.addCanvas(K,c); }
     const P=this._foeSh||(this._foeSh=[]),dark=this._chapter25D?1.25:1; let n=0;
-    const pl=this.player; this.enemies.children.iterate(e=>{ if(!e||!e.active||!e.visible)return;
+    const pl=this.player; this.enemies.children.iterate(e=>{ if(!e||!e.active||!e.visible||e._hnFake)return;
       const pantry=e._fpTok&&e._artOv?.active?e._artOv:null;
       const ov=e._artOv?.active&&e._artOv.visible!==false?e._artOv:null,pose=ov||e;   /* v8.3.180 เจ้าของ: มอนที่ใช้ภาพทับ (Juggernaut · Commander · Golem · โจรทอง ฯลฯ) ซ่อนตัวจริงไว้ (alpha .01) เงาเลยหาย → วัดเงาจากภาพทับ */
       if(pantry){
@@ -1424,6 +1424,7 @@
       if(e._timeStop){ e.setVelocity(0,0); return; }
       if(e._emergeUntil){ if((this.time?.now||0)<e._emergeUntil){ e.setVelocity(0,0); return; } e._emergeUntil=0; }   /* v8.2.44 กำลังเกิด */
       if(e.alpha<.05&&!(e._artOv&&e._artOv.active)&&!e._hideOk&&!e._fleeing){ if(e._artOv)e._artOv=null; e.setAlpha(1); }   /* v8.2.51 กันมอนล่องหน: โปร่งเกือบ 0 แต่ไม่มีภาพซ้อน = คืนความทึบ */
+      if(e._hnHold){ e.setVelocity(0,0); return; }   /* นักล่า Hunt กำลังใช้ท่า/ล้ม */
       if(e._bigHold&&e._big&&e.isBoss&&this.boss===e){ e.setVelocity(0,0); return; }   /* v8.1.124 บอสยืนชาร์จท่าใหญ่/พัก */   // v8.1.113 หยุดเวลา (Frozen Pantry) แยกจากแช่แข็ง: ไม่เดิน ไม่ยิง ไม่ทำดาเมจสัมผัส · โดนตีได้ปกติ ไม่นับเป็น frozen (ไม่ไปเพิ่มดาเมจ Mint)
       if(this.holdArenaFogBoss(e))return;
       if(e.knock>0){ e.knock-=dt; return; }

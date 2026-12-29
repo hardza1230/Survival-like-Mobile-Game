@@ -9,7 +9,7 @@ has("o.progress>=o.target-1&&e.hp<e.maxhp*.5)this.finaleHorde",'hunt: last targe
 has("if(last){ this.finaleHorde?.(this.waveObjective,this.waveObjective,0);",'crack: last hole opens');
 has("this.finaleHorde?.(o,o,o.target-c.t)",'fog: last seconds');
 has("o.storm.passed.filter(Boolean).length>=3)this.finaleHorde",'harvest: last season');
-has("S.trees.filter(t=>!t.done).length<=1)this.finaleHorde",'trees: one left');
+has("Sfx.bossWarn?.(); this.finaleHorde?.(o,S,0); }\n  stGreatTick(",'trees: the Great Tree wakes');
 has(`'Fight in the light!',0xffe08a);if(o.progress>=o.target-1)this.finaleHorde`,'wisp: last lantern');
 has("this.finaleHorde?.(o,o,o.target-o.progress)",'nectar: last seconds');
 has("if(S.r>=S.rounds)this.finaleHorde",'vault: last round only');
