@@ -1,0 +1,442 @@
+[
+  {
+    "key": "sm_c21_wall",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-1 The Fermented Canopy. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: dense layered bushes, dull green leaves. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: mossy lip with twisted roots; front face of woven thick roots. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-a06aefc1-c264-4cc9-ab82-b0f3d3298f49.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-1 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c21_edge",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-1 The Fermented Canopy. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: dense layered bushes, dull green leaves. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: mossy lip with twisted roots; front face of woven thick roots. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-a06aefc1-c264-4cc9-ab82-b0f3d3298f49.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-1 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c21_gate",
+    "model": "ImageGen",
+    "prompt": "Critical production requirement after initial test: use HARD-CLEAN REAL ALPHA outside each painted subject, including between all parts: empty literally transparent RGBA. No colored matte, no baked transparent-preview texture, no cloudy backdrop, no glows, no lighting gradients in transparent area or atmospheric mist of any opacity. For magic webs, retain crisp strands only. Separate each group by wide empty gutters. Match the approved clear C1-1 look. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C2-1 The Fermented Canopy. The gate: a curtain of vines that unwinds to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-6f60bf0a-e34f-4017-8a8e-820d9894eb85.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-1 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c21_set",
+    "model": "ImageGen",
+    "prompt": "Critical production requirement after initial test: use HARD-CLEAN REAL ALPHA outside each painted subject, including between all parts: empty literally transparent RGBA. No colored matte, no baked transparent-preview texture, no cloudy backdrop, no glows, no lighting gradients in transparent area or atmospheric mist of any opacity. For magic webs, retain crisp strands only. Separate each group by wide empty gutters. Match the approved clear C1-1 look. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C2-1 The Fermented Canopy. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: big wooden fermenting vat; stump filled with syrup; fermented fruit on a branch; spore lantern; stair-step mushrooms; root arch. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-21906c27-5818-4721-bf02-dc3835af3604.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-1 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c22_wall",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-2 Mycelium Marsh. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: deep green-black water with floating mycelium threads. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: muddy bank lip with grass; front face of wet mud. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-19a845a8-8278-493e-8644-eb559c311e38.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-2 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c22_edge",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-2 Mycelium Marsh. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: deep green-black water with floating mycelium threads. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: muddy bank lip with grass; front face of wet mud. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-19a845a8-8278-493e-8644-eb559c311e38.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-2 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c22_gate",
+    "model": "ImageGen",
+    "prompt": "Critical production requirement after initial test: use HARD-CLEAN REAL ALPHA outside each painted subject, including between all parts: empty literally transparent RGBA. No colored matte, no baked transparent-preview texture, no cloudy backdrop, no glows, no lighting gradients in transparent area or atmospheric mist of any opacity. For magic webs, retain crisp strands only. Separate each group by wide empty gutters. Match the approved clear C1-1 look. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C2-2 Mycelium Marsh. The gate: a thick mycelium web that tears to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-6f934e67-145d-4859-8ac4-b8460b0c4072.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-2 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px. Source poses arranged by opening progress before packing."
+  },
+  {
+    "key": "sm_c22_set",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C2-2 Mycelium Marsh. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: tall glowing mushroom; sunken wooden boat; stump wrapped in mycelium; reed clump; spore nest; half-sunken ancient stone post. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-2deb54ea-9d5e-4e1d-9f2f-ce634868bc0e.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-2 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c23_wall",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-3 Nectar Hive. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: dark hexagon honeycomb, some cells filled with honey. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: thick wax lip; front face of wax with honey drips. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-f5c691e5-7591-4e9d-856a-790a35c28408.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-3 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c23_edge",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-3 Nectar Hive. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: dark hexagon honeycomb, some cells filled with honey. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: thick wax lip; front face of wax with honey drips. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-f5c691e5-7591-4e9d-856a-790a35c28408.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-3 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c23_gate",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C2-3 Nectar Hive. The gate: a wax seal that melts apart to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-e17b2fd8-cc2b-4245-ae37-d27f03652d72.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-3 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c23_set",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C2-3 Nectar Hive. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: giant honey jar; wax cocoon; honeycomb pillar; dried flower set in wax; honey lantern; empty queen throne. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-2addf8c0-dc0b-4462-89ef-d233203838a4.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-3 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c24_wall",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-4 Four-Season Conservatory. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: iron frame with frosted glass, leaves behind it. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: old white iron beam lip; front face of cracked glass panes. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-ee118804-70e2-4c5f-bd04-dc782a21abc7.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-4 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c24_edge",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-4 Four-Season Conservatory. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: iron frame with frosted glass, leaves behind it. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: old white iron beam lip; front face of cracked glass panes. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-ee118804-70e2-4c5f-bd04-dc782a21abc7.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-4 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c24_gate",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C2-4 Four-Season Conservatory. The gate: double greenhouse doors sliding to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-336fdeba-8977-4881-bd44-8110e660626a.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-4 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c24_set",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C2-4 Four-Season Conservatory. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: potted cherry tree; sundial; autumn leaves with wheelbarrow; frozen fountain; iron rose arch; four-season clock without numbers. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-b52204e5-e867-48e2-8856-e13be2b6ce0d.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-4 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c25_wall",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-5 Root Throne. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: giant purple-black roots packed together. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: curved thorny root lip; front face of roots with violet glowing veins. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-66a6f9cf-ed7e-4c1c-acfc-a90a01d23d23.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-5 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c25_edge",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C2-5 Root Throne. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: giant purple-black roots packed together. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: curved thorny root lip; front face of roots with violet glowing veins. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-66a6f9cf-ed7e-4c1c-acfc-a90a01d23d23.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-5 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c25_gate",
+    "model": "ImageGen",
+    "prompt": "Critical production requirement after initial test: use HARD-CLEAN REAL ALPHA outside each painted subject, including between all parts: empty literally transparent RGBA. No colored matte, no baked transparent-preview texture, no cloudy backdrop, no glows, no lighting gradients in transparent area or atmospheric mist of any opacity. For magic webs, retain crisp strands only. Separate each group by wide empty gutters. Match the approved clear C1-1 look. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C2-5 Root Throne. The gate: crossed roots that pull back to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-89ec2518-3303-46ea-881c-e2004d5a31de.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-5 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c25_set",
+    "model": "ImageGen",
+    "prompt": "Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C2-5 Root Throne. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: rune stone pillar wrapped in roots; giant closed black flower; large violet crystal cluster; glowing root egg; faceless gardener statue; throne steps. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-d27fd548-566e-47d7-8191-f32fe337cf04.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C2-5 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c31_wall",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-1 Ashen Seedfields. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: burnt cracked soil with ash and smouldering seeds. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: low charred fence lip; front face of layered burnt earth. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-303ccc3a-9d9c-4b29-92eb-b07f792c8fc0.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-1 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c31_edge",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-1 Ashen Seedfields. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: burnt cracked soil with ash and smouldering seeds. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: low charred fence lip; front face of layered burnt earth. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-303ccc3a-9d9c-4b29-92eb-b07f792c8fc0.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-1 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c31_gate",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C3-1 Ashen Seedfields. The gate: a charred fence with briars that snaps and falls to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-4632b5c1-9235-4b02-a7e2-cbe41e47faee.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-1 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c31_set",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C3-1 Ashen Seedfields. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: burnt scarecrow without a face; broken plough; ruined seed barn piece; smouldering hay pile; broken windmill; dry water barrel. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-c015091b-ac10-49ce-8967-c707ebd7a530.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-1 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c32_wall",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-2 Hollow Orchard. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: packed old bark with dark hollows. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: peeling bark lip; front face of hollow trunks with rings. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-be98e3b9-60b0-43fc-9117-2fb1fd523d99.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-2 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c32_edge",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-2 Hollow Orchard. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: packed old bark with dark hollows. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: peeling bark lip; front face of hollow trunks with rings. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-be98e3b9-60b0-43fc-9117-2fb1fd523d99.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-2 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c32_gate",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C3-2 Hollow Orchard. The gate: woven dead branches that snap apart to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-735f646d-2995-409d-b872-b9bd63abba9d.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-2 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c32_set",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C3-2 Hollow Orchard. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: hollow apple tree; broken orchard ladder; giant tipped basket; huge rotten apple with a hole; empty nest; old cider press. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-aacb83f7-209d-4937-8ecf-530795945b73.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-2 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c33_wall",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-3 Glass Greenhouse Ruins. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: piled teal glass shards with faint reflections. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: bent metal lip; front face of broken sharp glass. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-12163c48-e84d-47e7-95b4-879ad6b50554.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-3 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c33_edge",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-3 Glass Greenhouse Ruins. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: piled teal glass shards with faint reflections. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: bent metal lip; front face of broken sharp glass. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-12163c48-e84d-47e7-95b4-879ad6b50554.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-3 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c33_gate",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C3-3 Glass Greenhouse Ruins. The gate: a glass panel that shatters to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-e0e7845c-dc71-489b-b882-d233d89801c4.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-3 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c33_set",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C3-3 Glass Greenhouse Ruins. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: collapsed dome frame; standing mirror broken in half; giant mossy gear; crystal planter; broken sprinkler pipe; abandoned seedling cabinet. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-462e4710-be23-416e-907b-808bd282e073.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-3 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c34_wall",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-4 The Seed Vault. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: grey-gold vault slabs carved with seed patterns. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: old gold lip; front face of carved stone with lock bands. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-5c5ae6b1-8d5a-4b40-ab08-5759b3358d41.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-4 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c34_edge",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-4 The Seed Vault. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: grey-gold vault slabs carved with seed patterns. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: old gold lip; front face of carved stone with lock bands. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-5c5ae6b1-8d5a-4b40-ab08-5759b3358d41.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-4 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c34_gate",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C3-4 The Seed Vault. The gate: double vault doors that unlock and slide to both ends. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-f6094e26-dda3-440c-8ab8-9878eaa5bd39.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-4 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px."
+  },
+  {
+    "key": "sm_c34_set",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C3-4 The Seed Vault. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: shelf of seed jars; open safe chest; giant key pedestal; rune seal pillar; golden scales; guardian statue holding a seed. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-2721b4dc-a7e6-48cc-ab3b-91c99e59edc9.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-4 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  },
+  {
+    "key": "sm_c35_wall",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-5 Throne of the First Seed. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: violet cliff rock with embedded golden roots. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: golden root lip; front face of tall cliff with gold light leaking. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-5fdfaff1-1cde-418f-a069-5b983f339d1f.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-5 floor and decoration palette"
+    ],
+    "processing": "Cropped overhead wall band, subdued luminance relative to its stage floor, and feathered four repeat margins."
+  },
+  {
+    "key": "sm_c35_edge",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Make an opaque square texture source atlas for C3-5 Throne of the First Seed. Three strictly horizontal bands without margins or dividers. Band 1, top 62.5% of image: a continuous overhead wall texture filling this entire band: violet cliff rock with embedded golden roots. Very subdued and unlit; clearly darker than the attached game floor. No hard borders. Band 2, next 12.5%, is the thin bright lip viewed from above. Band 3, bottom 25%, is the front wall face, lighter top and dark bottom. Lip and face detail: golden root lip; front face of tall cliff with gold light leaking. Fill each entire band horizontally. Wall texture repeats in both axes; lip and face repeat horizontally. No scene, object silhouette or labels.",
+    "source": "exec-5fdfaff1-1cde-418f-a069-5b983f339d1f.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-5 floor and decoration palette"
+    ],
+    "processing": "Packed separate painted lip and face bands; feathered left and right repeat margins for each band."
+  },
+  {
+    "key": "sm_c35_gate",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Exactly eight stages of one gate opening for C3-5 Throne of the First Seed. The gate: a wall of golden roots that withdraws to both ends with gold light. Straight top-down map barrier with no cast shadow, seen lengthwise across screen. VERY wide landscape 2:1 sheet. Exact 2 columns and 4 rows of very thin, wide rectangular cells; every cell 4:1. In normal reading order: (0) fully closed, nearly spanning the cell; (1) shakes or cracks but still nearly closed; (2) thin translucent opening at center; (3) clear central gap one quarter cell wide; (4) gap 35%; (5) gap 50%; (6) gap 66%; (7) nearly completely open with only end posts/debris and gap at least 82%. Keep the same exact gate design, palette and orientation across eight distinct poses. Fit each frame with empty gutters above and below and no cross-cell spill. Keep the open split on the same axis and outer edge posts in the same positions. True transparency only behind open spaces and artwork. No text, floor, borders or grid lines.",
+    "source": "exec-b63e7d2c-ac92-4dd3-b01a-e7d183c93f93.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-5 floor and decoration palette"
+    ],
+    "processing": "Aligned eight distinct ImageGen states at native frame size and cleared the final central 400 px. Source poses arranged by opening progress before packing."
+  },
+  {
+    "key": "sm_c35_set",
+    "model": "ImageGen",
+    "prompt": "For Chapter 3 use a darker, older and more menacing fairy-tale material treatment, and keep details readable. Painted cute-dark confectionery fantasy art for Mochi Mayhem. Match the first attached C1-1 production art line weight and lighting, and the second stage thumbnail for color context only. Original objects. No text, letters, numbers, logos, characters, skulls, blood, white halos, checkerboard, or floor shadows. No rooms or paths.  Six separate wall-side prop sprites for C3-5 Throne of the First Seed. Exact LANDSCAPE 3:2 sheet, THREE columns by TWO rows of equal square cells, all clear transparent gutters. One entirely visible object in each cell, bottom-centered, 3/4 slightly over-head, 72–78% of cell. Upper-left light, painterly soft shading and dark warm contour. The six art subjects in exact reading order are: torn throne banner pole; giant unlit candle; giant crown fragment; light seed on a pedestal; broken halo ring; golden root steps. True alpha behind each. A statue is a faceless, inanimate fixture. Do not copy the reference props.",
+    "source": "exec-7dc4918a-8ab1-4f74-ae77-7b588c6ca3ee.png",
+    "references": [
+      "Approved C1-1 source art",
+      "C3-5 floor and decoration palette"
+    ],
+    "processing": "Individually trimmed and bottom-centered six painted props."
+  }
+]

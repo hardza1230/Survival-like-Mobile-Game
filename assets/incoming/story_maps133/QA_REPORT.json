@@ -1,0 +1,1614 @@
+[
+  {
+    "key": "sm_c21_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 33.5,
+      "floorMeanLuminance": 74.72
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c21_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c21_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 24947,
+        "blockedColumns": 400,
+        "innerCore": 3637
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 26510,
+        "blockedColumns": 400,
+        "innerCore": 3975
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 26568,
+        "blockedColumns": 400,
+        "innerCore": 3479
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 24583,
+        "blockedColumns": 385,
+        "innerCore": 848
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 22615,
+        "blockedColumns": 359,
+        "innerCore": 254
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 18672,
+        "blockedColumns": 295,
+        "innerCore": 0
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 15171,
+        "blockedColumns": 253,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c21_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 11,
+          "top": 17,
+          "width": 234,
+          "height": 231
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 45,
+          "width": 234,
+          "height": 203
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 48,
+          "width": 234,
+          "height": 200
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 13,
+          "top": 14,
+          "width": 230,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 36,
+          "width": 234,
+          "height": 212
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 11,
+          "top": 55,
+          "width": 234,
+          "height": 193
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c22_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 37.84,
+      "floorMeanLuminance": 67.29
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c22_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c22_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 22702,
+        "blockedColumns": 400,
+        "innerCore": 3316
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 22493,
+        "blockedColumns": 400,
+        "innerCore": 3136
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 21707,
+        "blockedColumns": 400,
+        "innerCore": 2514
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 19023,
+        "blockedColumns": 381,
+        "innerCore": 410
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 17786,
+        "blockedColumns": 370,
+        "innerCore": 151
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 14131,
+        "blockedColumns": 333,
+        "innerCore": 3
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 10890,
+        "blockedColumns": 279,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c22_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 38,
+          "top": 14,
+          "width": 180,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 74,
+          "width": 234,
+          "height": 174
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 29,
+          "width": 234,
+          "height": 219
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 20,
+          "top": 14,
+          "width": 215,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 18,
+          "width": 234,
+          "height": 230
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 11,
+          "top": 17,
+          "width": 234,
+          "height": 231
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c23_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 27.95,
+      "floorMeanLuminance": 77.41
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c23_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c23_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 21347,
+        "blockedColumns": 400,
+        "innerCore": 4594
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 21725,
+        "blockedColumns": 400,
+        "innerCore": 4601
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 21442,
+        "blockedColumns": 400,
+        "innerCore": 4577
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 20248,
+        "blockedColumns": 397,
+        "innerCore": 2342
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 18844,
+        "blockedColumns": 383,
+        "innerCore": 698
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 15651,
+        "blockedColumns": 338,
+        "innerCore": 12
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 13680,
+        "blockedColumns": 310,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c23_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 11,
+          "top": 15,
+          "width": 234,
+          "height": 233
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 38,
+          "top": 14,
+          "width": 180,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 36,
+          "top": 14,
+          "width": 184,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 27,
+          "top": 14,
+          "width": 201,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 30,
+          "top": 14,
+          "width": 195,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 19,
+          "top": 14,
+          "width": 218,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c24_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 47.38,
+      "floorMeanLuminance": 70.71
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c24_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c24_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 31295,
+        "blockedColumns": 400
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 31584,
+        "blockedColumns": 400
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 31245,
+        "blockedColumns": 400
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 28939,
+        "blockedColumns": 380
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 26881,
+        "blockedColumns": 356
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 22700,
+        "blockedColumns": 298
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 19238,
+        "blockedColumns": 262
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c24_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 14,
+          "top": 14,
+          "width": 228,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 38,
+          "top": 14,
+          "width": 179,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 44,
+          "width": 234,
+          "height": 204
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 37,
+          "top": 14,
+          "width": 182,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 14,
+          "width": 234,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 37,
+          "top": 14,
+          "width": 181,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c25_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 23.51,
+      "floorMeanLuminance": 65.23
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c25_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c25_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 25081,
+        "blockedColumns": 400,
+        "innerCore": 3780
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 25426,
+        "blockedColumns": 400,
+        "innerCore": 3618
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 25767,
+        "blockedColumns": 400,
+        "innerCore": 3492
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 23850,
+        "blockedColumns": 390,
+        "innerCore": 1323
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 22578,
+        "blockedColumns": 370,
+        "innerCore": 451
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 18677,
+        "blockedColumns": 320,
+        "innerCore": 0
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 15482,
+        "blockedColumns": 273,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c25_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 33,
+          "top": 14,
+          "width": 190,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 31,
+          "width": 234,
+          "height": 217
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 24,
+          "top": 14,
+          "width": 207,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 18,
+          "top": 14,
+          "width": 220,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 32,
+          "top": 14,
+          "width": 191,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 14,
+          "top": 14,
+          "width": 228,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c31_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 35.12,
+      "floorMeanLuminance": 70.86
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c31_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c31_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 21456,
+        "blockedColumns": 400,
+        "innerCore": 2841
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 21564,
+        "blockedColumns": 400,
+        "innerCore": 2882
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 21676,
+        "blockedColumns": 400,
+        "innerCore": 2974
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 20324,
+        "blockedColumns": 389,
+        "innerCore": 1317
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 18901,
+        "blockedColumns": 370,
+        "innerCore": 271
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 16032,
+        "blockedColumns": 316,
+        "innerCore": 0
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 13316,
+        "blockedColumns": 262,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c31_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 24,
+          "top": 14,
+          "width": 207,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 55,
+          "width": 234,
+          "height": 193
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 13,
+          "top": 14,
+          "width": 229,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 11,
+          "top": 25,
+          "width": 234,
+          "height": 223
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 28,
+          "top": 14,
+          "width": 200,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 11,
+          "top": 30,
+          "width": 234,
+          "height": 218
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c32_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 25.29,
+      "floorMeanLuminance": 66.04
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c32_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c32_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 23644,
+        "blockedColumns": 400,
+        "innerCore": 3302
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 23589,
+        "blockedColumns": 400,
+        "innerCore": 3205
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 23767,
+        "blockedColumns": 400,
+        "innerCore": 3044
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 22203,
+        "blockedColumns": 389,
+        "innerCore": 1283
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 20876,
+        "blockedColumns": 373,
+        "innerCore": 567
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 17555,
+        "blockedColumns": 336,
+        "innerCore": 1
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 14360,
+        "blockedColumns": 294,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c32_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 11,
+          "top": 23,
+          "width": 234,
+          "height": 225
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 16,
+          "top": 14,
+          "width": 224,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 42,
+          "width": 234,
+          "height": 206
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 11,
+          "top": 15,
+          "width": 234,
+          "height": 233
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 71,
+          "width": 234,
+          "height": 177
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 19,
+          "top": 14,
+          "width": 218,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c33_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 34.6,
+      "floorMeanLuminance": 68.03
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c33_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c33_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 29388,
+        "blockedColumns": 400,
+        "innerCore": 4080
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 29634,
+        "blockedColumns": 400,
+        "innerCore": 4098
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 29600,
+        "blockedColumns": 400,
+        "innerCore": 4146
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 29346,
+        "blockedColumns": 385,
+        "innerCore": 2364
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 27829,
+        "blockedColumns": 378,
+        "innerCore": 1144
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 22470,
+        "blockedColumns": 314,
+        "innerCore": 0
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 19287,
+        "blockedColumns": 277,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c33_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 11,
+          "top": 49,
+          "width": 234,
+          "height": 199
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 39,
+          "top": 14,
+          "width": 178,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 29,
+          "width": 234,
+          "height": 219
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 11,
+          "top": 28,
+          "width": 234,
+          "height": 220
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 49,
+          "width": 234,
+          "height": 199
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 22,
+          "top": 14,
+          "width": 212,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c34_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 47.89,
+      "floorMeanLuminance": 71.35
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c34_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c34_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 32252,
+        "blockedColumns": 400,
+        "innerCore": 4616
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 32253,
+        "blockedColumns": 400,
+        "innerCore": 4612
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 32275,
+        "blockedColumns": 400,
+        "innerCore": 4408
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 30710,
+        "blockedColumns": 380,
+        "innerCore": 2827
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 28590,
+        "blockedColumns": 356,
+        "innerCore": 892
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 24302,
+        "blockedColumns": 302,
+        "innerCore": 0
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 20920,
+        "blockedColumns": 260,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c34_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 17,
+          "top": 14,
+          "width": 222,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 25,
+          "top": 14,
+          "width": 206,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 37,
+          "width": 234,
+          "height": 211
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 34,
+          "top": 14,
+          "width": 187,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 19,
+          "top": 14,
+          "width": 218,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 38,
+          "top": 14,
+          "width": 180,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  },
+  {
+    "key": "sm_c35_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 34.5,
+      "floorMeanLuminance": 63.57
+    },
+    "visualReview": "Visually inspected the 3×3 repeat and compared wall contrast with the actual walkable floor palette."
+  },
+  {
+    "key": "sm_c35_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Visually inspected the separate painted lip and face bands repeated horizontally three times."
+  },
+  {
+    "key": "sm_c35_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 29293,
+        "blockedColumns": 400,
+        "innerCore": 3991
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 29820,
+        "blockedColumns": 400,
+        "innerCore": 4115
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 29856,
+        "blockedColumns": 400,
+        "innerCore": 4091
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 28734,
+        "blockedColumns": 400,
+        "innerCore": 2954
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 28952,
+        "blockedColumns": 400,
+        "innerCore": 2836
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 27349,
+        "blockedColumns": 357,
+        "innerCore": 730
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 24658,
+        "blockedColumns": 317,
+        "innerCore": 0
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Visually inspected the eight opening states in order and confirmed the middle 400 px of the last frame is fully transparent."
+  },
+  {
+    "key": "sm_c35_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 54,
+          "top": 14,
+          "width": 148,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 18,
+          "top": 14,
+          "width": 220,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 25,
+          "width": 234,
+          "height": 223
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 25,
+          "top": 14,
+          "width": 205,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 104,
+          "width": 234,
+          "height": 144
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 11,
+          "top": 21,
+          "width": 234,
+          "height": 227
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Visually inspected the six ordered objects with dark background, transparent gutters and bottom anchors."
+  }
+]
