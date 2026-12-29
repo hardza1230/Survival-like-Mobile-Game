@@ -7024,3 +7024,11 @@ Owner (29 ธ.ค.): art orders 137 + 138 delivered; approved the whole monster 
 - **Icons and trees** (order 137): 6 dish icons, bomb / candy / great tree. Soda Float is now **Honey Spoon** (same effect; the delivered icon is honey).
 - **Voice A48:** 2 Ruby lines re-recorded (monster, not golem). Old golem sheets are no longer shipped.
 - **Tests:** new `tests/patchwork-83273.test.cjs`; 14 older tests updated.
+
+# Delivery: v8.3.274 — Pick Up Every Part
+Owner bug (29 ธ.ค.): monster parts could not be picked up on the way to the miniboss.
+- **Cause:** the pick-up check lived in the wave tick, so parts lay frozen while walking to the next room and during the miniboss warning, miniboss and boss.
+- **Fix:** `partPickTick` runs in every phase for stage parts and for the Patchwork Monster mission parts. Outside the wave the 30 s life of a part stands still.
+- **Boss:** its 3 Epic parts go straight into the bag, because the stage ends before they could be picked up.
+- **Limit:** Rare and Epic parts now drop even when 10 parts already lie on the ground.
+- **Tests:** `tests/patchwork-83273.test.cjs` covers every phase.

@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.275';
+const GAME_VERSION = '8.3.276';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.276',date:'2026-12-29',title:'Tidier Upgrade Page',items:['Gumdrops, Enchant and Heart Seed show pictures and only what you own','Equipment mods are shorter and easier to read','Tap ? on each page for the full rules']},
   {v:'8.3.275',date:'2026-12-29',title:'Lighter Sesame Spells',items:['Sesame’s spells deal 25% less damage, closer to the other heroes','Sesame’s basic attack and spell cooldowns stay the same']},
   {v:'8.3.274',date:'2026-12-29',title:'Pick Up Every Part',items:['Fixed: monster parts can now be picked up on the way to the miniboss and during boss fights','Boss parts now go straight into your bag']},
   {v:'8.3.273',date:'2026-12-29',title:'Patchwork Monster',items:['Grandma’s oven now builds a Patchwork Monster: 6 spots, 7 families, and the parts you bake are the monster you fight','Each spot is a move and each family adds an effect: acid, slow, fire, ice shards, bigger area, sprouts or an echo','Parts drop more often and your bag holds 18','16 new weapons, three for each Chapter and one Legend','New pictures for Grandma’s dishes and the shaken trees']},
@@ -9970,6 +9971,9 @@ const MOD_DESC={dmg:'More damage from every attack',crit:'Higher chance to land 
 const MOD_EFFECT={'f_might': '{v} all damage (adds up)', 'f_rapid_rhythm': '{v} attack speed', 'f_precision': '{v} crit chance', 'f_deadly_sweet': '{v} crit damage', 'f_wide_recipe': '{v} attack area', 'f_lingering_flavor': '{v} damage over time', 'f_executioner': '{v} damage to enemies below 30% HP', 'f_opening_bite': '{v} damage to enemies above 90% HP', 'f_giant_slayer': '{v} damage to elites & bosses', 'f_vital_dough': '{v} max HP (all gear: up to +150)', 'f_hard_shell': '{v} armor', 'f_slow_recovery': '{v} regen', 'f_fresh_meal': '{v} max HP healed on kill', 'f_vampiric_bite': '{v} HP on hit', 'f_critical_barrier': 'Crits give a {v} shield', 'f_emergency_coating': '{v} damage reduction below 40% HP', 'f_dash_guard': '{v} damage reduction after a dash', 'f_dash_primer': '{v} damage on the first hit after a dash', 'f_steady_hands': '{v} damage while standing still', 'f_close_quarters': '{v} damage to nearby enemies', 'f_brittle_shell': '{v} damage to chilled or frozen enemies', 'f_last_bite': '{v} damage while you are below 40% HP', 'f_perfect_glaze': '{v} damage while you are above 90% HP', 'f_gathering_pace': 'Picking up EXP gives {v} move speed', 'f_growing_appetite': 'Level-ups give {v} damage for a while', 'f_distant_bite': '{v} damage to far enemies', 'f_quick_preparation': '{v} faster skill cooldown', 'f_efficient_recovery': '{v} healing received', 'f_boss_padding': '{v} damage reduction in boss fights (total cap 40%)', 'f_earned_edge': 'Kills stack up to {v} damage', 'f_second_course': 'Level-ups refund {v} of skill cooldown', 'f_last_crumb': 'Survive one lethal hit (once per run)', 'f_treasure_aroma': '{v} chance for extra gear drops', 'f_currency_sprinkles': '{v} chance for extra currency drops', 'f_boss_pantry': '{v} chance for a bonus currency parcel from bosses', 'f_quick_pull': '{v} loot pull speed', 'i_hp': '{v} max HP', 'i_dmg': '{v} damage', 'i_pick': '{v} pickup range', 'i_regen': '{v} HP regen per second', 'i_spd': '{v} move speed', 'i_def': '{v} damage taken', 'i_cd': '{v} skill cooldown', 'i_xp': '{v} EXP', 'i_crit': '{v} crit chance', 'i_critdmg': '{v} crit damage', 'i_boss': '{v} boss damage', 'i_lifekill': '{v} HP on kill', 'i_area': '{v} attack area', 'i_bounce': '{v} projectile bounce', 'i_exec': '{v} damage to low-HP enemies', 'i_proj': '{v} projectile', 'i_uniq': '{v} Unique cooldown', 'i_revive': '{v} revive per run'};
 Object.assign(MOD_EFFECT,{'f_heavy_batter': '{v} hit damage, slower attacks', 'f_quiet_recovery': 'Heal over time after 4s unhurt ({v})', 'f_elite_rations': 'Every 8 hits on elites/bosses: heal {v} max HP', 'f_overflow_cream': 'Extra healing becomes a shield ({v})', 'f_third_beat': '{v} damage on every 3rd hit', 'f_patient_bite': '{v} damage after a 2s pause', 'f_single_serving': 'Up to {v} damage on the same enemy', 'f_mixed_recipe': '{v} damage per enemy status (max 3)', 'f_shielded_strike': '{v} damage while shielded', 'f_measured_revenge': 'Getting hit powers up your next hit', 'f_stored_sweetness': 'After EXP pickup: next hit {v} damage', 'f_point_blank': '{v} hit damage to very close enemies', 'f_focused_recipe': '{v} damage with 2 or fewer enemies near', 'f_crowd_appetite': 'Up to {v} damage when surrounded', 'f_barrier_capacity': '{v} bigger max shield', 'f_lasting_coating': '{v} longer shields', 'f_crowd_filter': '{v} less damage outside boss fights (total cap 40%)', 'f_impact_cushion': '{v} less damage from big hits (6s cooldown)', 'f_steady_shell': '{v} armor while standing still', 'f_moving_cover': 'Moving: shield of {v} max HP (every 4s)', 'f_broken_shell': '{v} less damage after your shield breaks', 'f_hunter_s_mark': '{v} damage to the enemy you keep hitting', 'f_cash_out': '{v} damage every 8th hit on one enemy', 'f_claimed_reward': 'Every 8 boss hits: shield of {v} max HP', 'f_heavy_recipe': 'Up to {v} hit damage from your armor', 'f_breaking_point': '{v} attack speed after your shield breaks', 'f_elite_lesson': 'Elite kills stack damage for the run ({v})', 'f_reliable_batter': 'Weapon damage rolls higher ({v})', 'f_clean_recipe': '{v} damage to enemies with no status (all gear: up to 20%)', 'f_first_hit_guard': '{v} less damage after 5s unhurt', 'f_twin_parcel': '{v} chance for a bonus gear drop', 'f_extra_pinch': '{v} chance for double currency pickups', 'f_elite_pockets': '{v} chance of extra currency from elites', 'f_medic_s_choice': 'Low HP: {v} chance elites drop a heal', 'f_fresh_storage': 'Healing at full HP is saved for later ({v})'});   // v8.1.29 เจ้าของ: mod อ่านเข้าใจยาก → ข้อความสั้นมีตัวเลขสำหรับ mod ที่เปิดใน v8.0.94
 function modLine(d,v){if(!d)return '';const t=d.effect||MOD_EFFECT[d.id],f=typeof d.fmt==='function'?d.fmt(v):String(v??'');return t?t.replace('{v}',f):(d.label||'')+' '+f;}
+/* v8.3.276 เจ้าของ: ข้อความ Mod แบบสั้นในหน้า Equipment · ประโยคเต็มอยู่ในปุ่ม ? */
+const MOD_SHORT={f_might:'{v} all damage',f_executioner:'{v} damage vs HP under 30%',f_opening_bite:'{v} damage vs HP over 90%',f_giant_slayer:'{v} elite & boss damage',f_vital_dough:'{v} max HP',f_critical_barrier:'Crits: {v} shield',f_emergency_coating:'{v} guard under 40% HP',f_dash_guard:'{v} guard after a dash',f_dash_primer:'{v} first hit after a dash',f_steady_hands:'{v} damage standing still',f_close_quarters:'{v} damage to near foes',f_brittle_shell:'{v} damage to chilled foes',f_last_bite:'{v} damage under 40% HP',f_perfect_glaze:'{v} damage over 90% HP',f_gathering_pace:'EXP pickup: {v} speed',f_growing_appetite:'Level-up: {v} damage',f_distant_bite:'{v} damage to far foes',f_quick_preparation:'{v} faster cooldowns',f_boss_padding:'{v} guard vs bosses',f_earned_edge:'Kills: up to {v} damage',f_second_course:'Level-up: {v} cooldown back',f_last_crumb:'Survive 1 lethal hit',f_treasure_aroma:'{v} extra gear chance',f_currency_sprinkles:'{v} extra currency chance',f_boss_pantry:'{v} boss parcel chance',f_heavy_batter:'{v} hit damage, slower',f_quiet_recovery:'Heal after 4s unhurt ({v})',f_elite_rations:'8 elite hits: heal {v}',f_overflow_cream:'Overheal to shield ({v})',f_patient_bite:'{v} damage after 2s pause',f_single_serving:'Same foe: up to {v} damage',f_mixed_recipe:'{v} damage per foe status',f_measured_revenge:'Hurt: next hit is stronger',f_stored_sweetness:'EXP pickup: next hit {v}',f_point_blank:'{v} damage point blank',f_focused_recipe:'{v} damage with 1–2 foes near',f_crowd_appetite:'Surrounded: up to {v} damage',f_crowd_filter:'{v} guard outside bosses',f_impact_cushion:'{v} guard vs big hits',f_steady_shell:'{v} armor standing still',f_moving_cover:'Moving: {v} HP shield',f_broken_shell:'{v} guard after shield breaks',f_hunter_s_mark:'{v} damage to your target',f_cash_out:'{v} damage every 8th hit',f_claimed_reward:'8 boss hits: {v} HP shield',f_heavy_recipe:'Armor adds up to {v} damage',f_breaking_point:'{v} haste after shield breaks',f_elite_lesson:'Elite kills: damage ({v})',f_reliable_batter:'Higher damage rolls ({v})',f_clean_recipe:'{v} damage, no status on foe',f_first_hit_guard:'{v} guard after 5s unhurt',f_twin_parcel:'{v} bonus gear chance',f_extra_pinch:'{v} double currency chance',f_elite_pockets:'{v} elite currency chance',f_medic_s_choice:'Low HP: {v} elite heal drop',f_fresh_storage:'Saves extra healing ({v})'};
+function modShort(d,v){const t=d&&MOD_SHORT[d.id];return t?t.replace('{v}',typeof d.fmt==='function'?d.fmt(v):String(v??'')):modLine(d,v);}
 function modDesc(d){if(!d)return '';{const t=d.effect||MOD_EFFECT[d.id];if(t){const x=t.replace(/\{v\}\s*/,'').replace(/\s+/g,' ').trim();return x.charAt(0).toUpperCase()+x.slice(1);}}if(d.description)return d.description;const k=String(d.id||'');return MOD_DESC[k]||MOD_DESC[k.replace(/^i_/,'')]||'';}
 
 // v4.91: tier ดีสุดที่สุ่มได้ = iLv (1→T10, 100→T0) + ออฟเซ็ตตามเกรดฐาน · สุ่มในหน้าต่าง best…best+4 (ไม่ล็อกที่ tier เดียว)
@@ -12767,6 +12771,8 @@ function weaveMark(uid,k,old){
 const JEWEL_LV=[.5,.75,1],JEWEL_FUSE={n:3,cream:10,sugar:500},JEWEL_SAME=2,JEWEL_CRACK=1,JEWEL_GATE=2,
   JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],
   JEWEL_SHORT={dmgMul:'Damage',bossDmg:'Boss',xpMul:'XP',pickup:'Pickup',armor:'Armor',critChance:'Crit',baseSpeed:'Speed',critMul:'Crit dmg',atkRangeMul:'Range',lifeOnKill:'Heal'};
+const JEWEL_COL={dmgMul:0xff5f6d,bossDmg:0xff9a3d,xpMul:0x6fd3ff,pickup:0xffd84d,armor:0x9fb4c9,critChance:0xff7ac8,baseSpeed:0x6fe38a,critMul:0xb57bff,atkRangeMul:0x4fd6c4,lifeOnKill:0xff9fb0};   /* v8.3.276 สีเม็ด Gumdrop (วาดด้วยโค้ด) */
+function jewelOwned(w){const out=[];for(const m of CRACK_JEWELS)for(let l=JEWEL_LV.length;l>0;l--){const n=w.jewels[m[1]][l-1];if(n>0)out.push({k:m[1],l,n});}return out;}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
 function jewelMod(k,l){
   const d=CRACK_JEWELS.find(m=>m[1]===k),f=JEWEL_LV[l-1];
@@ -16807,7 +16813,7 @@ class Game extends Phaser.Scene {
   buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
-    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,418); this.buildSeedPage(T,y,cw); return; }
+    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,this._seedPage==='gear'?350:this._seedPage==='jewel'?412:392); this.buildSeedPage(T,y,cw); return; }
     if(this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; this.evBtn(w/2,y+20,cw-4,40,'Frozen Pantry · Hunts',()=>{this._sideGatePage=true;this.buildGate();},'nav');   /* v8.3.259 Seed · Enchant · Gumdrops ย้ายไปหน้า Upgrade */
@@ -16843,34 +16849,34 @@ class Game extends Phaser.Scene {
     };
     if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
-      T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
-      const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
-      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+i));
-      T(x,y+122,h.name+' · '+grudgeMod(h.k)[0],15,'#ffe6a0','bold');
+      const have=RIFT_HUNTERS.filter(a=>wallet.marks[a.k]>0),h=RIFT_HUNTERS.find(a=>a.k===this._mark)||have[0]||RIFT_HUNTERS[0];
+      this.upgHead(x,y+48,w,'Marks',()=>this.pageHelp('Enchant',['Pick a mark, then a gear slot you wear.','One enchant per item. It is permanent, a new one replaces it.',...RIFT_HUNTERS.map(a=>[a.name+' · '+grudgeMod(a.k)[0],a.tint])]));
+      const show=RIFT_HUNTERS.filter(a=>wallet.marks[a.k]>0||a.k===this._mark);
+      show.forEach((a,i)=>cell(x-w/2+(i+.5)*w/7,y+91,w/7,52,(icons?'':a.em)+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+RIFT_HUNTERS.indexOf(a)));
+      T(x,y+(show.length?122:84),show.length?h.name+' · '+grudgeMod(h.k)[0]:'No marks yet',15,show.length?'#ffe6a0':'#bcaad7','bold');
       let item;
-      GEAR_SLOTS.forEach(({slot,label},i)=>{
-        const it=Save.equippedGearItem(slot),selected=it&&it.uid===this._weaveUid;
+      GEAR_SLOTS.forEach((s,i)=>{
+        const it=Save.equippedGearItem(s.slot),selected=it&&it.uid===this._weaveUid,mk=it?.grudge?RIFT_HUNTERS.findIndex(a=>a.k===it.grudge):-1;
         if(selected)item=it;
-        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff,it?.grudge?20:null);
+        const p=this.upgSlot(cell,x,y+178,w,i,s,mk>=0?grudgeMod(it.grudge)[0]:s.label,selected,!it,()=>{if(!it){this.menuToast('Wear a '+s.label+' first','#ff9bb5');return;}this._weaveUid=it.uid;this.buildGate();});
+        if(mk>=0&&icons)icon(13+mk,p.x,p.y,24);
       });
       const old=item?.grudge,ready=item&&old!==h.k&&wallet.marks[h.k]>0;
-      T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
-      T(x,y+337,old?'Replace '+grudgeMod(old)?.[0]+' permanently':'One permanent enchant per item',12,'#ffc3ad');
-      cell(x,y+383,w,48,ready?'Spend 1 '+h.name+' · '+grudgeMod(h.k)[0]:!item?'Choose gear':old===h.k?'Already applied':'Need a '+h.name+' mark',ready,()=>{
-        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.sideCFx?.('side_c_enchant',x,y+329,84,true);this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
+      if(item)T(x,y+286,old&&ready?'Replaces '+grudgeMod(old)?.[0]:GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot,13,old&&ready?'#ffc3ad':'#ffffff','bold',w);
+      cell(x,y+336,w,50,ready?'Enchant · '+grudgeMod(h.k)[0]+'\n1 '+h.name+' mark':!item?'Pick a gear slot':old===h.k?'Already enchanted':'Need a '+h.name+' mark',ready,()=>{
+        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.sideCFx?.('side_c_enchant',x,y+310,84,true);this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
       });
       return;
     }
     const gem=SEED_GEMS.find(g=>g.name===this._gem)||SEED_GEMS.find(g=>wallet.gems[g.name])||SEED_GEMS[0];
-    if(icons)icon(10,x-w/2+13,y+46,20);
-    T(x+(icons?10:0),y+40,'Stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w-32);
-    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,i));
-    T(x,y+141,gem.name+' · '+gem.hint,12,'#fff1ce','bold',w);
-    T(x,y+161,'Tap to set or return · full line +10% · matching +20%',11,'#dec9ed','normal',w);
-    if(board)this.menu.add(this.add.image(x,y+256,'side_a_board').setDisplaySize(w,160));
+    this.upgHead(x,y+48,w,'Your gems',()=>this.pageHelp('Heart Seed',['Stop Wisp Raiders and clear the stage to find gems.','Tap a hole to plant a gem, tap again to take it back.','Full line: loot +10%. Matching line: +20%.','Plant 8 or more to start. Planted gems are spent, even if you lose.',...SEED_GEMS.map(g=>[g.name+' · '+g.hint,g.color])]));
+    const own=SEED_GEMS.filter(g=>wallet.gems[g.name]>0||g.name===this._gem),rows=Math.max(1,Math.ceil(own.length/5)),by=y+64+rows*41;
+    own.forEach((g,i)=>cell(x-w/2+(i%5+.5)*w/5,y+84+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,SEED_GEMS.indexOf(g)));
+    T(x,own.length?by+4:y+76,own.length?gem.name+' · '+gem.hint:'No gems yet',13,own.length?'#fff1ce':'#bcaad7','bold',w);
+    if(board)this.menu.add(this.add.image(x,by+110,'side_a_board').setDisplaySize(w,160));
     wallet.seedBoard.forEach((n,i)=>{
       const g=SEED_GEMS.find(a=>a.name===n);
-      const X=x+(i%4-1.5)*w/4,Y=y+196+Math.floor(i/4)*40;
+      const X=x+(i%4-1.5)*w/4,Y=by+50+Math.floor(i/4)*40;
       const tap=()=>{if(seedSocket(i,gem.name)){this.buildGate();if(!n)this.sideCFx?.('side_c_socket',X,Y,42,true);}else this.menuToast('No '+gem.name+' left');};
       if(board){
         if(g)icon(SEED_GEMS.indexOf(g),X,Y,30);
@@ -16878,32 +16884,51 @@ class Game extends Phaser.Scene {
       }else cell(X,Y,w/4,40,n||'+',!!n,tap,g?.color||0xbcaad7);
     });
     const L=seedLayout(wallet.seedBoard);
-    T(x,y+340,L.filled+'/16 · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'% before Opal',12,'#b3f4d1','bold',w);
-    cell(x,y+380,w,42,L.filled>=8?'Purify Heart Seed · spend '+L.filled+' gems':'Place at least 8 gems',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
-    T(x,y+404,'All placed gems are spent at entry, even on defeat.',11,'#ffd4be','normal',w);
+    T(x,by+196,L.filled+'/16 gems · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'%',13,'#b3f4d1','bold',w);
+    cell(x,by+240,w,44,L.filled>=8?'Purify · spend '+L.filled+' gems':'Plant 8 gems to start',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
   }
+  /* v8.3.276 เจ้าของ: หน้า Upgrade โล่งขึ้น · หัวข้อ + ปุ่ม ? · ช่องอุปกรณ์เป็นรูป 3×2 · คำอธิบายยาวอยู่ในป๊อปอัป */
+  upgHead(x,y,w,title,fn){ this.evText(x-w/2+6,y,title,14,'#ffe08a',{ox:0,oy:.5,sh:1}); this.helpBtn(x+w/2-15,y,11,fn); }
+  helpBtn(x,y,r,fn){ const g=this.add.graphics(); g.fillStyle(0x4a2f63,1).fillCircle(x,y,r); g.lineStyle(1.5,0xffd27a,1).strokeCircle(x,y,r); this.menu.add(g); this.evText(x,y,'?',Math.round(r*1.3),'#ffe6a0',{oy:.5}); this._zone(x-20,y-16,40,32,()=>{ Sfx.select?.(); fn(); }); this.tapZones[this.tapZones.length-1].tag='page_help'; }
+  pageHelp(title,rows){ const W=this.W,H=this.H,F='NunitoUI, sans-serif',c=this.add.container(0,0),pw=Math.min(W-28,380),px=(W-pw)/2; c._menuBackdrop=true; this.menu.add(c);
+    const hd=this.add.text(W/2,0,title,{fontFamily:F,fontStyle:'bold',fontSize:'18px',color:'#ffe08a'}).setOrigin(.5,0),end=this.add.text(W/2,0,'Tap to close',{fontFamily:F,fontSize:'11px',color:'#b9abc5'}).setOrigin(.5,0);
+    const ts=rows.map(r=>{ const a=Array.isArray(r),col=a?(typeof r[1]==='number'?'#'+r[1].toString(16).padStart(6,'0'):r[1]):'#f1e5ef'; return this.add.text(px+18,0,r=a?r[0]:r,{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:col,wordWrap:{width:pw-36}}).setOrigin(0,0); });
+    const ph=46+ts.reduce((n,t)=>n+t.height+7,0)+28,py=Math.max(8,(H-ph)/2),g=this.add.graphics(); g.fillStyle(0x241a30,1).fillRoundedRect(px,py,pw,ph,18); g.lineStyle(2.5,0xffd166,1).strokeRoundedRect(px,py,pw,ph,18);
+    let y=py+46; for(const t of ts){ t.setY(y); y+=t.height+7; } hd.setY(py+14); end.setY(y+2);
+    c.add([this.add.rectangle(0,0,W,H,0x07040c,.82).setOrigin(0),g,hd,...ts,end]); if(ph>H-16)c.setScale((H-16)/ph).setPosition(W*(1-(H-16)/ph)/2,0);
+    this.tapZones=[]; this._zone(0,0,W,H,()=>this.buildMenuScreen(),'none'); }
+  upgSlot(cell,x,y,w,i,s,label,on,dim,fn){ const cx=x+(i%3-1)*w/3,cy=y+Math.floor(i/3)*66; cell(cx,cy,w/3,64,'',on,fn);
+    const ic=this.pwIcon?.('slot_'+s.slot,cx-19,cy-9,34)||this.evText(cx-19,cy-9,s.emoji,22,'#ffffff',{oy:.5}); if(dim)ic.setAlpha(.4);
+    this.evText(cx,cy+20,label,11,dim?'#8d7f9c':on?'#ffffff':'#d9c9ee',{oy:.5,fit:w/3-12}); return {x:cx+20,y:cy-9}; }
+  jewelBall(x,y,r,k){ const g=this.add.graphics(),c=JEWEL_COL[k]; if(!c){ g.lineStyle(1.5,0x8d7f9c,.8).strokeCircle(x,y,r-1); this.menu.add(g); return; }
+    g.fillStyle(0x0c0716,.5).fillCircle(x,y+2,r); g.fillStyle(c,1).fillCircle(x,y,r); g.fillStyle(0xffffff,.28).fillCircle(x-r*.15,y-r*.2,r*.62); g.fillStyle(c,1).fillCircle(x+r*.05,y+r*.05,r*.6); g.fillStyle(0xffffff,.85).fillCircle(x-r*.38,y-r*.42,r*.2); this.menu.add(g); }
   /* v8.3.176 เจ้าของ: หน้า Gear Jewel · บน = 6 ช่องอุปกรณ์ · กลาง = เม็ดที่มีตามเลเวล · ล่าง = ใส่/ถอด และรวม */
   buildJewelPage(T,cell,y,w){
-    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],name=j=>jewelMod(j.k,j.l)[0]+' · Lv'+j.l;
-    const k=JEWEL_SHORT[this._jewK]?this._jewK:now?.k||CRACK_JEWELS.find(m=>W.jewels[m[1]].some(Boolean))?.[1]||'dmgMul',l=this._jewL||now?.l||1,own=W.jewels[k][l-1];
-    T(x,y+42,'One jewel per gear slot · max '+JEWEL_SAME+' of a kind',12,'#ffe6a0','bold',w);
-    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot];
-      cell(x+(i%2-.5)*w/2,y+84+Math.floor(i/2)*46,w/2,46,s.label+'\n'+(j?name(j):'Empty'),s.slot===S.slot,()=>{this._jewSlot=s.slot;this._jewK=j?j.k:this._jewK;this._jewL=j?j.l:this._jewL;this.buildGate();},j?0x97fff3:0xbcaad7);});
-    JEWEL_LV.forEach((_,i)=>cell(x+(i-1)*w/3,y+220,w/3,38,'Lv'+(i+1)+' · ×'+CRACK_JEWELS.reduce((n,m)=>n+W.jewels[m[1]][i],0),l===i+1,()=>{this._jewK=k;this._jewL=i+1;this.buildGate();},0xffdc99));
-    CRACK_JEWELS.forEach((m,i)=>{const n=W.jewels[m[1]][l-1];
-      cell(x+(i%5-2)*w/5,y+264+Math.floor(i/5)*46,w/5,46,JEWEL_SHORT[m[1]]+'\n×'+n,m[1]===k,()=>{this._jewK=m[1];this._jewL=l;this.buildGate();},n?0x97fff3:0x8d7f9c);});
-    T(x,y+337,jewelMod(k,l)[0]+' · Lv'+l+' · own '+own,14,'#ffffff','bold',w);
+    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],bag=jewelOwned(W);
+    const hit=bag.find(j=>j.k===this._jewK&&j.l===this._jewL)||(now&&now.k===this._jewK&&now.l===this._jewL?now:null)||now||bag[0]||null;
+    this.upgHead(x,y+48,w,'Gear slots',()=>this.pageHelp('Gumdrops',['One Gumdrop per gear slot, up to '+JEWEL_SAME+' of a kind.','Swapping is free. Gumdrops stay when you change gear.','Fuse '+JEWEL_FUSE.n+' of the same kind and level into the next level.','Find them in Hunger Cracks (1) and Rift bosses (2).',...CRACK_JEWELS.map(m=>[JEWEL_LV.map((_,i)=>i?jewelMod(m[1],i+1)[0].match(/[\d.]+%?/)[0]:jewelMod(m[1],1)[0]).join(' / '),JEWEL_COL[m[1]]])]));
+    const sy=y+96;
+    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot],p=this.upgSlot(cell,x,sy,w,i,s,j?jewelMod(j.k,j.l)[0]:s.label,s.slot===S.slot,false,()=>{this._jewSlot=s.slot;if(j){this._jewK=j.k;this._jewL=j.l;}this.buildGate();});this.jewelBall(p.x,p.y,11,j?.k);});
+    this.evText(x-w/2+6,y+208,'Your Gumdrops',14,'#ffe08a',{ox:0,oy:.5,sh:1});
+    if(!bag.length)T(x,y+246,'None loose. Find them in Hunger Cracks and Rift bosses.',12,'#bcaad7','bold',w-40);
+    const per=9,pages=Math.max(1,Math.ceil(bag.length/per)),pg=this._jewPage=Math.max(0,Math.min(pages-1,this._jewPage||0));
+    if(pages>1){this.evText(x+w/2-52,y+208,(pg+1)+' / '+pages,12,'#d9c9ee',{oy:.5});[[-1,'‹',x+w/2-90],[1,'›',x+w/2-16]].forEach(([d,t,bx])=>cell(bx,y+208,34,28,t,false,()=>{this._jewPage=(pg+d+pages)%pages;this.buildGate();}));}
+    bag.slice(pg*per,pg*per+per).forEach((j,i)=>{const cx=x+(i%3-1)*w/3,cy=y+242+Math.floor(i/3)*40;
+      cell(cx,cy,w/3,40,'',!!hit&&j.k===hit.k&&j.l===hit.l,()=>{this._jewK=j.k;this._jewL=j.l;this.buildGate();});
+      this.jewelBall(cx-w/6+19,cy,10,j.k);this.evText(cx-w/6+34,cy-7,JEWEL_SHORT[j.k],12,'#ffffff',{ox:0,oy:.5,fit:w/3-42});this.evText(cx-w/6+34,cy+8,'Lv'+j.l+' ×'+j.n,11,'#d9c9ee',{ox:0,oy:.5});});
+    if(!hit){this.menu.setVisible(true);return;}
+    const {k,l}=hit,own=W.jewels[k][l-1];
+    T(x,y+364,jewelMod(k,l)[0]+' · Lv'+l,15,'#ffffff','bold',w);
     const same=now&&now.k===k&&now.l===l,used=JEWEL_SLOTS.filter(s=>s!==S.slot&&W.sockets[s]?.k===k).length>=JEWEL_SAME,pow=()=>heroPower(Save.data.character||'momo',null);
     const can=same||own>0&&!used,done=(t,p0)=>{this.buildGate();const p1=pow();this.menuToast(t+(p1!==p0?' · Power '+p0+' → '+p1:''));};
-    cell(x-w/4,y+379,w/2,44,same?'Remove from '+S.label:used?'Max '+JEWEL_SAME+' of a kind':own<1?'None owned':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
-      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;
-      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%2-.5)*w/2,y+84+Math.floor(GEAR_SLOTS.indexOf(S)/2)*46,48,true);},0x97fff3);
+    cell(x-w/4,y+406,w/2,46,same?'Remove':used?'Max '+JEWEL_SAME+' of a kind':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
+      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;this._jewK=k;this._jewL=l;
+      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%3-1)*w/3+20,sy+Math.floor(GEAR_SLOTS.indexOf(S)/3)*66-9,48,true);},0x97fff3);
     const top=l>=JEWEL_LV.length,enough=!top&&own>=JEWEL_FUSE.n,pay=(Save.data.sugar||0)>=JEWEL_FUSE.sugar&&(Save.currency('transmute')||0)>=JEWEL_FUSE.cream;
-    cell(x+w/4,y+379,w/2,44,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+' + 🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
-      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' jewels','#ff9bb5');return;}
+    cell(x+w/4,y+406,w/2,46,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+'   🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
+      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' Gumdrops','#ff9bb5');return;}
       if(!pay){this.menuToast('Need '+JEWEL_FUSE.cream+' Twist Cream and '+JEWEL_FUSE.sugar+' Sugar','#ff9bb5');return;}
-      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+344,60,true);}},0xffdc99);
-    T(x,y+405,'Swapping is free. Gumdrops stay when you change gear. Find them in Hunger Cracks (1) and Rift bosses (2).',11,'#dec9ed','normal',w);
+      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+372,60,true);}},0xffdc99);
     this.menu.setVisible(true);
   }
   buildSideGates(T,y,w){
@@ -18509,7 +18534,7 @@ class Game extends Phaser.Scene {
           const tw=cw2-50,nm=this.add.text(x+44,y+22,gearAffixName(b.name,it.affixes||[]),{fontFamily:F,fontStyle:'bold',fontSize:'11px',color:t.color});if(nm.width>tw)nm.setScale(tw/nm.width);
           const st=this.add.text(x+44,y+38,gearBaseStatText(it),{fontFamily:F,fontSize:'10px',color:'#f1e5ef'});if(st.width>tw)st.setScale(tw/st.width);
           const lv=this.add.text(x+44,y+58,t.name+' · Lv'+(it.itemLevel||1)+((it.enhanceLv||0)>0?' · +'+it.enhanceLv:''),{fontFamily:F,fontSize:'10px',color:t.color});if(lv.width>tw)lv.setScale(tw/lv.width);this.menu.add([nm,st,lv]); };
-        colD(equipped,eqBase,14,'EQUIPPED','#9a90ab'); colD(selected,base,14+cw2+cg,'THIS ITEM · tap again to equip','#7de0a1');
+        colD(equipped,eqBase,14,'EQUIPPED','#9a90ab'); colD(selected,base,14+cw2+cg,'THIS ITEM','#7de0a1');
         const ad=this._adBase||heroAD(id,null),dd=gearADDelta(selected,ad),f=(ic,l,v)=>ic+' '+l+' '+(v>0?'+'+v:v<0?'−'+Math.abs(v):'±0'),up=dd.a>=0&&dd.d>=0&&(dd.a||dd.d),dn=dd.a<=0&&dd.d<=0&&(dd.a||dd.d);
         const dl=this.add.text(w/2,y+sh-13,f('⚔','ATK',dd.a)+'     '+f('🛡','DEF',dd.d),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:up?'#5df08a':dn?'#ff6b81':'#ffd166'}).setOrigin(.5);this.menu.add(dl);
         y+=sh+8;
@@ -18522,22 +18547,22 @@ class Game extends Phaser.Scene {
         const ct=this.add.text(cx+14,cy+12,J?'':lk?'🔒':'🔓',{fontSize:'13px'}).setOrigin(.5); this.menu.add([cg,ct]); this._zone(cx-4,cy-4,36,32,()=>{ if(Save.gearItem(selected.uid)){const l=Save.toggleGearLock(selected.uid);Sfx.equipment(l?'lock':'unlock');} this._gearConfirm=null; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].lockChip=true; }
       this._cmpBase=eq?[]:rows;
       const _enhCap=gearEnhanceCap(selected),_actH=40+6+34+12,_od0=base.enh&&(selected.enhanceLv||0)<_enhCap?enhanceOdds(selected.enhanceLv||0):null,_warnH=_od0&&(_od0.destroy>0||_od0.brk>0)?18:0,_actTop=Math.max(y+60,h-_actH-_warnH),_upBar=(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap?28:0;   // v8.3.67 reserve 28px for ×5/Max upgrade bar above action buttons
-      y=this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4);
+      y=this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4); const modEnd=y;
       const setChange=gearSetCompareText(sel,selected); if(setChange&&y+14<=_actTop-_upBar){const st=this.add.text(16,y,setChange,{fontFamily:'NunitoUI, sans-serif',fontSize:'8.5px',color:'#8bd3ff',wordWrap:{width:w-32}}).setOrigin(0,0);this.menu.add(st);y+=Math.max(14,st.height+3);}
       y=Math.max(y,_actTop);
       if(base.enh&&(selected.enhanceLv||0)<_enhCap){const od=enhanceOdds(selected.enhanceLv||0);if(od.destroy>0||od.brk>0){if(J)this.jrPanel('jr_warning_ribbon',0,18,y-4,w-36,22);const pc=v=>Math.round(v*100)+'%',wt=this.add.text(w/2,y,(od.destroy>0?'⚠ Risky: ':'⚠ ')+pc(od.success)+' success · '+pc(od.brk)+' drops a level'+(od.destroy>0?' · '+pc(od.destroy)+' DESTROYS the item':''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',color:od.destroy>0?'#ff8da2':'#ffd166',align:'center',wordWrap:{width:w-32}}).setOrigin(.5,0);this.menu.add(wt);y+=Math.max(16,wt.height+4);}}   /* v7.8.67 เจ้าของ: ตีบวกมีโอกาสพังต้องเตือน */
       if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap){ const lv=gearEffectiveEnhance(selected),nx=Object.assign({},selected,{enhanceLv:lv+1}),s1=q=>gearBaseStatText(q).split(' · ')[0],a0=s1(selected),a1=s1(nx).replace(/^(ATK|Armor|Crit|Speed|Cooldown) /,''),ns=Math.ceil((lv+1)/GEAR_MILESTONE)*GEAR_MILESTONE;   /* v8.3.36 เจ้าของ: ค่าก่อน → หลัง + ปุ่ม ×5 / Max */
-        const py=y-26; const pv=this.add.text(16,py+11,'+'+lv+' → +'+(lv+1)+(a0&&a1?' · '+a0+' → '+a1:'')+'\nMods +'+Math.round(GEAR_LV_PCT*100)+'%'+(ns===lv+1?' · ⭐ weakest mod up 1 tier':ns<=_enhCap?' · ⭐ bonus at +'+ns:''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',lineSpacing:-2,color:'#ffe9bd'}).setOrigin(0,.5); const pw=w-28-2*58-8; if(pv.width>pw)pv.setScale(pw/pv.width); this.menu.add(pv);
+        const py=y-26; const pv=this.add.text(16,py+11,(a0&&a1?a0+' → '+a1:'Next: +'+(lv+1))+(ns===lv+1?'  ⭐':''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe9bd'}).setOrigin(0,.5); const pw=w-28-2*58-8; if(pv.width>pw)pv.setScale(pw/pv.width); if(py>=modEnd-6)this.menu.add(pv);else pv.destroy?.();   /* จอเตี้ย: ไม่ทับกรอบ Mod */
         const multi=(n,label,bx)=>{ const plan=this.gearUpPlan(selected,n); this.heroButton(bx,py,54,22,label,plan.n>0?()=>this.gearUpScreen(selected.uid,n):null,{fontSize:11,disabled:plan.n<=0}); };
         multi(5,'×5',w-14-54*2-6); multi(99,'Max',w-14-54); }   /* วางในช่องว่างเหนือปุ่ม ไม่ดันปุ่มลง */
       // v6.55.50: ลำดับปุ่ม — หลักเต็มกว้าง (Equip/Enhance) · รอง Craft + ★/🔒 ไอคอน + ⋯ More · ขาย/ย่อยซ่อนใน More
       const bgap=6,full=w-28,bh=40,bh2=34,y1=y,y2=y+bh+bgap,y3=y2+bh2+bgap,cw2=Math.round(full*0.52),sw=(full-cw2-bgap*2)/2,hw=(full-bgap)/2,moreOpen=true;   // v7.6.4 เจ้าของ: เลิกปุ่ม ⋯ · ย่อย/ขาย แสดงตลอด
       const cW=Math.round((full-bgap*2)*.25),dW=full-bgap*2-cW*2,SL={2:eq?[14,y1,full,bh]:[14,y1,hw,bh],e:[14+hw+bgap,y1,hw,bh],c:[14,y2,cW,bh2],g:[14+cW+bgap,y2,cW,bh2],3:[14+cW*2+bgap*2,y2,dW,bh2],s:[14,bagY,hw,30],m:[14+hw+bgap,bagY,hw,30]};   /* v7.9.3 R1 Equip|Enhance คู่กัน · C3 แถว 2 = Craft | Salvage/Unlock/Lock */
       const conf=(ck,label)=>this._gearConfirm===ck?'⚠ Tap again to confirm':label, arm=ck=>{this._gearConfirm=ck;Sfx.error();this.buildMenuScreen();};   /* v7.9.3 S2 ยืนยันที่ตัวปุ่ม */   // v7.8.94 ★ รวมกับ 🔒 · แถว 2 Craft|Lock|Salvage · แถว 3 Salvage weaker|Equip Best   // v7.8.84 แถวล่าง 3 ปุ่ม: Salvage · Salvage ▼ · Best
-      const drawAction=(i,label,color,fn,tc)=>{const [bx,by,bw,bhh]=SL[i];this.heroButton(bx,by,bw,bhh,label,fn,{active:(i===2||i==='e')&&!!fn,disabled:!fn,fontSize:(i===2||i==='e')?(eq?15:13):12});if(fn){const z=this.tapZones[this.tapZones.length-1];z.fn=fn;if(i==='c')z.tag='gear_craft';if(i===2&&!eq)z.tag='gear_equip';if(tc==='gear_up')z.tag=tc;}};
+      const drawAction=(i,label,color,fn,tc)=>{const [bx,by,bw,bhh]=SL[i];this.heroButton(bx,by,bw,bhh,label,fn,{active:(i===2||i==='e')&&!!fn,disabled:!fn,fontSize:String(label).includes('\n')?(i===3?11:12):(i===2||i==='e')?(eq?15:13):12});if(fn){const z=this.tapZones[this.tapZones.length-1];z.fn=fn;if(i==='c')z.tag='gear_craft';if(i===2&&!eq)z.tag='gear_equip';if(tc==='gear_up')z.tag=tc;}};
       if(!eq)drawAction(2,'⚔ Equip',0x3fa868,()=>{if(Save.equipGearInstance(sel,selected.uid)){Sfx.equipment('equip');const z=this._lastTapZ,b0=GEAR_ALL.find(g=>g.id===selected.baseId);if(b0)this.gearEquipFly?.({key:'gear_'+b0.id,x:z?z.x+z.w/2:this.W/2,y:z?z.y+z.h/2:this.H*.7,slot:sel,item:selected});}this.buildMenuScreen();});   /* v8.1.134 ปุ่ม Equip ก็บินเข้าช่อง */
       if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)){const lv=gearEffectiveEnhance(selected),can=base.enh&&lv<_enhCap,uc=gearUpCost(lv),afford=(Save.data.sugar||0)>=uc.sugar&&(Save.currency?.('transmute')||0)>=uc.cream;   /* v8.3.33 อัปเลเวลแบบ Archero 2: Sugar + Twist Cream ไม่มีล้ม */
-        drawAction(eq?2:'e',can?'⬆ Upgrade +'+(lv+1)+' 🍬'+uc.sugar+' 🟢'+uc.cream:'Max +'+_enhCap,can?(afford?0xb88925:0x73404b):0x3f6d54,can?()=>{ if(!afford){Sfx.error();this.showBanner('Not enough','Needs 🍬'+uc.sugar+' Sugar and 🟢'+uc.cream+' Twist Cream',1400);return;} const live=Save.gearItem(selected.uid);if(!live||gearEffectiveEnhance(live)!==lv||lv>=gearEnhanceCap(live)){this.buildMenuScreen();return;}
+        drawAction(eq?2:'e',can?'⬆ Upgrade +'+(lv+1)+'\n🍬 '+uc.sugar+'   🟢 '+uc.cream:'Max +'+_enhCap,can?(afford?0xb88925:0x73404b):0x3f6d54,can?()=>{ if(!afford){Sfx.error();this.showBanner('Not enough','Needs 🍬'+uc.sugar+' Sugar and 🟢'+uc.cream+' Twist Cream',1400);return;} const live=Save.gearItem(selected.uid);if(!live||gearEffectiveEnhance(live)!==lv||lv>=gearEnhanceCap(live)){this.buildMenuScreen();return;}
           this.gearUpScreen(selected.uid); }:null,'gear_up');}
       else {const lv=gearEffectiveEnhance(selected),can=base.enh&&lv<_enhCap,cost=gearEnhShardCost(lv),afford=Save.threads()>=cost,od=enhanceOdds(lv),risk=od.destroy>0?' ⚠':od.brk>0?' ~':'';
         drawAction(eq?2:'e',can?conf('enh:'+selected.uid+':'+lv,'⚒ Enhance +'+(lv+1)+(eq?'   ':' ')+'🧶'+cost+risk):'Item Lv cap +'+_enhCap,can?(afford?0xb88925:0x73404b):0x3f6d54,can?()=>{ if(!afford){Sfx.error();this.showBanner('🧶 Not enough Thread','Requires '+cost+' Thread · salvage gear to get more',1400);return;} const live=Save.gearItem(selected.uid);if(!live||gearEffectiveEnhance(live)!==lv||gearEffectiveEnhance(live)>=gearEnhanceCap(live)){this.buildMenuScreen();return;} const _el=live.enhanceLv||0,_od=typeof enhanceOdds==='function'?enhanceOdds(_el):{destroy:0},ck='enh:'+selected.uid+':'+_el;if(_od.destroy>0&&this._gearConfirm!==ck){arm(ck);return;} this._gearConfirm=null; if(Save.spendShards(cost)){ const res=Save.enhance(selected.uid); Sfx.equipmentEnhance(res);
@@ -18548,7 +18573,7 @@ class Game extends Phaser.Scene {
       const canDis=!eq&&!selected.locked&&!selected.favorite&&selected.grade!=='start',gain=gearDismantleValue(selected),canSell=canDis,sv=gearSellSugar(selected);
       const togLock=()=>{if(Save.gearItem(selected.uid)){const l=Save.toggleGearLock(selected.uid);Sfx.equipment(l?'lock':'unlock');}this._gearConfirm=null;this.buildMenuScreen();};
       if(eq)drawAction(3,selected.locked?'🔒 Locked':'🔓 Lock',0x3a3550,togLock); else if(selected.locked||selected.favorite)drawAction(3,'🔓 Unlock to salvage',0x3a3550,togLock);
-      if(canDis)drawAction(3,conf('sal:'+selected.uid,'♻ Salvage +'+gain+'🧶 +'+sv+'🍬'),0x8d4b3e,()=>{const ck='sal:'+selected.uid;if(((selected.affixes||[]).length&&selected.craftedAt||Save.inGearSet?.(selected.uid))&&this._gearConfirm!==ck){arm(ck);if(Save.inGearSet?.(selected.uid))this.showBanner('🎒 Part of a Loadout','Tap Salvage again to confirm',1500);return;}this._gearConfirm=null;const r=Save.salvageGearInstance(selected.uid);if(r){this.gearSelectedUid=null;this._adBase=null;Sfx.equipment('dismantle');this.buildMenuScreen();this.showBanner('♻ Salvaged','🧶 +'+r.shards+'   🍬 +'+r.sugar,1200);}});
+      if(canDis)drawAction(3,conf('sal:'+selected.uid,'♻ Salvage\n🧶 +'+gain+'   🍬 +'+sv),0x8d4b3e,()=>{const ck='sal:'+selected.uid;if(((selected.affixes||[]).length&&selected.craftedAt||Save.inGearSet?.(selected.uid))&&this._gearConfirm!==ck){arm(ck);if(Save.inGearSet?.(selected.uid))this.showBanner('🎒 Part of a Loadout','Tap Salvage again to confirm',1500);return;}this._gearConfirm=null;const r=Save.salvageGearInstance(selected.uid);if(r){this.gearSelectedUid=null;this._adBase=null;Sfx.equipment('dismantle');this.buildMenuScreen();this.showBanner('♻ Salvaged','🧶 +'+r.shards+'   🍬 +'+r.sugar,1200);}});
       { const fOpen=typeof featureOpen!=='function'||featureOpen('craft'),canCraft=fOpen&&selected.grade!=='start'&&!selected.locked; { const mOk=fOpen&&!!Save.mergeCanMain?.(selected),mN=mOk?Save.mergeFodder(selected).length:0; drawAction('g',fOpen?((typeof GRADE_NEXT!=='undefined'?!GRADE_NEXT[gearGrade(selected)]:selected.grade==='legend')?'Max rarity':'🔗 Merge'+(mOk?' '+Math.min(2,mN)+'/2':'')):'🔒 Merge',0x5a3f8c,mOk?()=>{this._mergeBack='gear';this._mergeMain=selected.uid;this._mergeF=null;this._mergeCarry=undefined;this.menuScreen='merge';this.buildMenuScreen();}:null); if(mN>=2)this.drawBadgeDot?.(this.menu,SL.g[0]+SL.g[2]-6,SL.g[1]+6); }
         if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)){ if(typeof GEAR_AUTO_BTN==='undefined'||GEAR_AUTO_BTN){ const am=fOpen; drawAction('c',am?'⚡ Auto':'🔒 Merge',am?0x5a3f8c:0x3a3550,am?()=>{ const n=Save.autoMergeAll(); if(n){ Sfx.equipment?.('equip'); const rf=Save._lastAutoRefund||{}; this.showBanner('🔗 Auto-merge','Merged '+n+' time'+(n>1?'s':'')+' · new rarity adds a new mod'+((rf.sugar||rf.cream)?' · refunded 🍬'+rf.sugar+' 🟢'+rf.cream:''),1800); this.menuArtFx?.('vfx_rarity_up',this.W/2,this.H*.42,170); } else { Sfx.error(); this.showBanner('🔗 Auto-merge','Need 3 unequipped items of the same slot and rarity',1500); } this.buildMenuScreen(); }:null,am?'#e9dcff':'#8d8195'); } } else   /* v8.3.164 เจ้าของ: เอาปุ่ม Auto หน้า Equipment ออก (GEAR_AUTO_BTN=false) · v8.3.33 Forge ปิด → ปุ่มรวมอัตโนมัติ */
         drawAction('c',fOpen?'🧪 Craft':'🔒 Forge',canCraft?0x5a3f8c:0x3a3550,canCraft?()=>{this.gearSlot=sel;this.craftSelectedUid=selected.uid;this.gearSelectedUid=selected.uid;this.craftLineIndex=0;this._craftRolledId=null;this.menuScreen='craft';this.buildMenuScreen();}:null,canCraft?'#e9dcff':'#8d8195'); }
@@ -30702,8 +30727,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   drawModCompare(eqIt,selIt,isEq,y,w,maxY){ if(!selIt)return y;
     // v7.8.67 เจ้าของ: เลิกตารางเทียบ — บอกว่าชิ้นนี้มี mod อะไร + แต่ละตัวทำอะไร
     const lines=[],ib=GEAR_ALL.find(g=>g.id===selIt.baseId),im=gearImplicit(selIt),idf=im&&implicitDef(im.id),active=gearActiveAffixes(selIt),mods=(selIt.affixes||[]).map(a=>({a,d:affixDef(a.id)})).filter(x=>x.d); if(mods.some(x=>x.d.bad))mods.sort((x,y)=>(y.d.bad?1:0)-(x.d.bad?1:0));   /* v8.3.259 แถวคำสาปขึ้นก่อน */
-    if(idf)lines.push({t:'◇ '+idf.emoji+' '+modLine(idf,im.v),c:IMPLICIT_COLOR[idf.rank],d:MOD_EFFECT[idf.id]?'':modDesc(idf)});else if(ib&&ib.unique)lines.push({t:'★ Heirloom',c:'#ff8f3a',d:ib.desc||''});
-    for(let {a,d} of mods){const live=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),open=!!live;if(live)a=live;   /* v8.3.36 🐞 ค่าที่โตตามเลเวลเป็นสำเนา → เทียบด้วย id+แถว */ const fit=open&&forgeModFits(d),tc=!open?'#8a809a':d.bad?'#ff7a85':(MOD_TIER_COLOR[tierStars(d,a.t)]||MOD_TIER_COLOR[1]);const cat=AFFIX_CATEGORY[{power:'offense',sustain:'defense',play:'play'}[d.row]||d.category]; lines.push({ln:open?a.line:null,bar:open&&d.bad?0xff4a5e:open&&cat?cat.color:null,t:(open?'':'🔒 Inactive · ')+d.emoji+' '+modLine(d,a.v)+(fit?'  ✓':''),c:tc,r:d.bad?'Cursed':tierStarText(d,a.t),rc:tc,d:open?(MOD_EFFECT[d.id]?'':(fit?'✓ Fits your hero · ':'')+modDesc(d)):'Saved mod · requires higher item level'});}   // v7.8.95 สีตามขั้น mod
+    if(idf)lines.push({t:'◇ '+modLine(idf,im.v),c:IMPLICIT_COLOR[idf.rank],d:MOD_EFFECT[idf.id]?'':modDesc(idf)});else if(ib&&ib.unique)lines.push({t:'★ Heirloom',c:'#ff8f3a',d:ib.desc||''});
+    for(let {a,d} of mods){const live=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),open=!!live;if(live)a=live;   /* v8.3.36 🐞 ค่าที่โตตามเลเวลเป็นสำเนา → เทียบด้วย id+แถว */ const fit=open&&forgeModFits(d),tc=!open?'#8a809a':d.bad?'#ff7a85':(MOD_TIER_COLOR[tierStars(d,a.t)]||MOD_TIER_COLOR[1]);const cat=AFFIX_CATEGORY[{power:'offense',sustain:'defense',play:'play'}[d.row]||d.category]; lines.push({ln:open?a.line:null,bar:open&&d.bad?0xff4a5e:open&&cat?cat.color:null,t:(open?'':'🔒 ')+(typeof modShort==='function'?modShort:modLine)(d,a.v)+(fit?'  ✓':''),c:tc,r:d.bad?'Cursed':tierStarText(d,a.t),rc:tc,d:open?(MOD_EFFECT[d.id]?'':(fit?'✓ Fits your hero · ':'')+modDesc(d)):'Saved mod · requires higher item level'});}   // v7.8.95 สีตามขั้น mod
     if(!mods.length)lines.push({t:(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)?'No mods yet · merge to a higher rarity for more':'No mods yet · tap Craft to add some',c:'#8a809a'});
     /* v8.3.67: fit up to 7 compact rows (20-24px) before paginating so Mythic/Ancient/Divine rows 5-6 remain visible and craftable */
     if(this._modPageUid!==selIt.uid){this._modPageUid=selIt.uid;this._modPage=0;}
@@ -30714,13 +30739,15 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(lines.length>cap){ modPages=Math.ceil(lines.length/cap); modPage=Math.max(0,Math.min(modPages-1,this._modPage||0)); this._modPage=modPage; lines.splice(0,lines.length,...lines.slice(modPage*cap,(modPage+1)*cap)); } }
     const free=[0,1,2,3,4,5].filter(i=>forgeLineOpen(selIt,i)&&!forgeLines(selIt)[i]).length,rh=l=>(compact||!l.d)?rowC:36,top=y,h=hOf(),g=this.add.graphics();
     const J=this._jrSkin; if(J)this.jrPanel('jr_panel',0,14,top-2,w-28,h+4,.3); else {g.fillStyle(0x221a30,0.96);g.fillRoundedRect(14,top,w-28,h,10);g.lineStyle(1,0x5a4f6e,0.9);g.strokeRoundedRect(14,top,w-28,h,10);} this.menu.add(g);
-    this.menu.add(this.add.text(J?24:22,top+(J?5:6),'MODS · +'+gearEffectiveEnhance(selIt)+' / '+gearEnhanceCap(selIt)+' cap',{fontFamily:J?'Georgia, serif':'NunitoUI, sans-serif',fontStyle:'bold',fontSize:J?'12px':'10px',color:'#ffd9a0'}));
+    this.menu.add(this.add.text(J?24:22,top+(J?5:6),'MODS',{fontFamily:J?'Georgia, serif':'NunitoUI, sans-serif',fontStyle:'bold',fontSize:J?'12px':'10px',color:'#ffd9a0'}));
     if(modPages>1){ const px=w-22,py=top+2; this.heroButton(px-78,py,22,18,'‹',()=>{ this._modPage=(modPage-1+modPages)%modPages; Sfx.select?.(); this.buildMenuScreen(); },{fontSize:11}); this.tapZones[this.tapZones.length-1].tag='mod_prev';
       this.menu.add(this.add.text(px-39,py+9,(modPage+1)+'/'+modPages,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:'#ffd9a0'}).setOrigin(.5));
       this.heroButton(px-22,py,22,18,'›',()=>{ this._modPage=(modPage+1)%modPages; Sfx.select?.(); this.buildMenuScreen(); },{fontSize:11}); this.tapZones[this.tapZones.length-1].tag='mod_next'; }
-    else if(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE){ let lx=w-22; for(const [k,n] of [['play','Play'],['defense','Sustain'],['offense','Power']]){ const c=AFFIX_CATEGORY[k],tx=this.add.text(lx,top+6,'■ '+n,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:c.hex}).setOrigin(1,0); this.menu.add(tx); lx-=tx.width+8; } } else   /* v8.3.36 เจ้าของ: สีแยกหมวด Mod */
+    else if(!(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE))
     this.menu.add(this.add.text(w-22,top+6,free?'🛠 '+free+' free slot'+(free>1?'s':''):'🛠 slots full',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'9px',color:free?'#7de0a1':'#a99fbb'}).setOrigin(1,0));
     if(lines.some(l=>l.ln!=null)&&!selIt.locked&&Save.modRerollOpen?.()&&!Save.data.modRerollTip){ Save.data.modRerollTip=1; Save.save(); this.time?.delayedCall?.(500,()=>{ if(this.state==='menu')this.menuToast?.('New: tap a mod to reroll it with Twist Cream','#ffd166'); }); }
+    this.helpBtn?.(w-(modPages>1?122:28),top+11,9,()=>this.pageHelp('Mods',[...(idf?['◇ '+modLine(idf,im.v)]:[]),...mods.map(({a,d})=>{const v=active.find(x=>x===a||(x.id===a.id&&x.line===a.line)),c=AFFIX_CATEGORY[{power:'offense',sustain:'defense',play:'play'}[d.row]||d.category];return [(v?'':'🔒 Needs a higher item level · ')+modLine(d,(v||a).v),d.bad?'#ff7a85':c?.hex||'#f1e5ef'];}),
+      'Colors: orange = power, blue = sustain, purple = play. ✓ fits your hero.','Upgrade +'+gearEffectiveEnhance(selIt)+' of '+gearEnhanceCap(selIt)+'. Each level makes mods '+Math.round(GEAR_LV_PCT*100)+'% stronger. Every '+GEAR_MILESTONE+' levels the weakest mod goes up 1 tier (⭐).','Tap an item twice in the bag to wear it.']));   /* v8.3.276 สีหมวด + ประโยคเต็มย้ายมาไว้ที่นี่ */
     let ry=top+22;
     lines.forEach((l,i)=>{ const hh=rh(l); if(J){if(i>0)this.jrImg('jr_divider',0,w/2,ry-1,w-52,10)?.setAlpha(.8);} else if(i%2===0){const zb=this.add.graphics();zb.fillStyle(0xffffff,0.045);zb.fillRect(16,ry-1,w-32,hh);this.menu.add(zb);}
       if(l.bar){ const cb=this.add.graphics(); cb.fillStyle(l.bar,1).fillRoundedRect(16,ry+1,4,hh-4,2); this.menu.add(cb); }   /* v8.3.36 แถบสีหมวด Mod */

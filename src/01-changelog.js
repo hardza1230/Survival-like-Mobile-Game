@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.276',date:'2026-12-29',title:'Tidier Upgrade Page',items:['Gumdrops, Enchant and Heart Seed show pictures and only what you own','Equipment mods are shorter and easier to read','Tap ? on each page for the full rules']},
   {v:'8.3.275',date:'2026-12-29',title:'Lighter Sesame Spells',items:['Sesame’s spells deal 25% less damage, closer to the other heroes','Sesame’s basic attack and spell cooldowns stay the same']},
   {v:'8.3.274',date:'2026-12-29',title:'Pick Up Every Part',items:['Fixed: monster parts can now be picked up on the way to the miniboss and during boss fights','Boss parts now go straight into your bag']},
   {v:'8.3.273',date:'2026-12-29',title:'Patchwork Monster',items:['Grandma’s oven now builds a Patchwork Monster: 6 spots, 7 families, and the parts you bake are the monster you fight','Each spot is a move and each family adds an effect: acid, slow, fire, ice shards, bigger area, sprouts or an echo','Parts drop more often and your bag holds 18','16 new weapons, three for each Chapter and one Legend','New pictures for Grandma’s dishes and the shaken trees']},

@@ -328,6 +328,8 @@ function weaveMark(uid,k,old){
 const JEWEL_LV=[.5,.75,1],JEWEL_FUSE={n:3,cream:10,sugar:500},JEWEL_SAME=2,JEWEL_CRACK=1,JEWEL_GATE=2,
   JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],
   JEWEL_SHORT={dmgMul:'Damage',bossDmg:'Boss',xpMul:'XP',pickup:'Pickup',armor:'Armor',critChance:'Crit',baseSpeed:'Speed',critMul:'Crit dmg',atkRangeMul:'Range',lifeOnKill:'Heal'};
+const JEWEL_COL={dmgMul:0xff5f6d,bossDmg:0xff9a3d,xpMul:0x6fd3ff,pickup:0xffd84d,armor:0x9fb4c9,critChance:0xff7ac8,baseSpeed:0x6fe38a,critMul:0xb57bff,atkRangeMul:0x4fd6c4,lifeOnKill:0xff9fb0};   /* v8.3.276 สีเม็ด Gumdrop (วาดด้วยโค้ด) */
+function jewelOwned(w){const out=[];for(const m of CRACK_JEWELS)for(let l=JEWEL_LV.length;l>0;l--){const n=w.jewels[m[1]][l-1];if(n>0)out.push({k:m[1],l,n});}return out;}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
 function jewelMod(k,l){
   const d=CRACK_JEWELS.find(m=>m[1]===k),f=JEWEL_LV[l-1];

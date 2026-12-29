@@ -1682,7 +1682,7 @@
   buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
-    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,418); this.buildSeedPage(T,y,cw); return; }
+    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,this._seedPage==='gear'?350:this._seedPage==='jewel'?412:392); this.buildSeedPage(T,y,cw); return; }
     if(this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; this.evBtn(w/2,y+20,cw-4,40,'Frozen Pantry · Hunts',()=>{this._sideGatePage=true;this.buildGate();},'nav');   /* v8.3.259 Seed · Enchant · Gumdrops ย้ายไปหน้า Upgrade */
@@ -1718,34 +1718,34 @@
     };
     if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
     if(gear){
-      T(x,y+44,'Grudge · choose a mark and equipped item',13,'#ffd5ed','bold',w);
-      const h=RIFT_HUNTERS.find(a=>a.k===this._mark)||RIFT_HUNTERS[0];
-      RIFT_HUNTERS.forEach((a,i)=>cell(x+(i-3)*w/7,y+91,w/7,52,a.em+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+i));
-      T(x,y+122,h.name+' · '+grudgeMod(h.k)[0],15,'#ffe6a0','bold');
+      const have=RIFT_HUNTERS.filter(a=>wallet.marks[a.k]>0),h=RIFT_HUNTERS.find(a=>a.k===this._mark)||have[0]||RIFT_HUNTERS[0];
+      this.upgHead(x,y+48,w,'Marks',()=>this.pageHelp('Enchant',['Pick a mark, then a gear slot you wear.','One enchant per item. It is permanent, a new one replaces it.',...RIFT_HUNTERS.map(a=>[a.name+' · '+grudgeMod(a.k)[0],a.tint])]));
+      const show=RIFT_HUNTERS.filter(a=>wallet.marks[a.k]>0||a.k===this._mark);
+      show.forEach((a,i)=>cell(x-w/2+(i+.5)*w/7,y+91,w/7,52,(icons?'':a.em)+'\n×'+wallet.marks[a.k],a===h,()=>{this._mark=a.k;this.buildGate();},a.tint,13+RIFT_HUNTERS.indexOf(a)));
+      T(x,y+(show.length?122:84),show.length?h.name+' · '+grudgeMod(h.k)[0]:'No marks yet',15,show.length?'#ffe6a0':'#bcaad7','bold');
       let item;
-      GEAR_SLOTS.forEach(({slot,label},i)=>{
-        const it=Save.equippedGearItem(slot),selected=it&&it.uid===this._weaveUid;
+      GEAR_SLOTS.forEach((s,i)=>{
+        const it=Save.equippedGearItem(s.slot),selected=it&&it.uid===this._weaveUid,mk=it?.grudge?RIFT_HUNTERS.findIndex(a=>a.k===it.grudge):-1;
         if(selected)item=it;
-        cell(x+(i%2-.5)*w/2,y+173+Math.floor(i/2)*53,w/2,52,label+'\n'+(!it?'Empty':grudgeMod(it.grudge)?.[0]||'No enchant'),selected,()=>{this._weaveUid=it?.uid;this.buildGate();},0xb5efff,it?.grudge?20:null);
+        const p=this.upgSlot(cell,x,y+178,w,i,s,mk>=0?grudgeMod(it.grudge)[0]:s.label,selected,!it,()=>{if(!it){this.menuToast('Wear a '+s.label+' first','#ff9bb5');return;}this._weaveUid=it.uid;this.buildGate();});
+        if(mk>=0&&icons)icon(13+mk,p.x,p.y,24);
       });
       const old=item?.grudge,ready=item&&old!==h.k&&wallet.marks[h.k]>0;
-      T(x,y+313,item?GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot:'Select equipped gear',14,'#ffffff','bold',w);
-      T(x,y+337,old?'Replace '+grudgeMod(old)?.[0]+' permanently':'One permanent enchant per item',12,'#ffc3ad');
-      cell(x,y+383,w,48,ready?'Spend 1 '+h.name+' · '+grudgeMod(h.k)[0]:!item?'Choose gear':old===h.k?'Already applied':'Need a '+h.name+' mark',ready,()=>{
-        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.sideCFx?.('side_c_enchant',x,y+329,84,true);this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
+      if(item)T(x,y+286,old&&ready?'Replaces '+grudgeMod(old)?.[0]:GEAR_ALL.find(a=>a.id===item.baseId)?.name||item.slot,13,old&&ready?'#ffc3ad':'#ffffff','bold',w);
+      cell(x,y+336,w,50,ready?'Enchant · '+grudgeMod(h.k)[0]+'\n1 '+h.name+' mark':!item?'Pick a gear slot':old===h.k?'Already enchanted':'Need a '+h.name+' mark',ready,()=>{
+        if(ready&&weaveMark(item.uid,h.k,old)){this._weaveUid=null;this.buildGate();this.sideCFx?.('side_c_enchant',x,y+310,84,true);this.menuToast('Enchanted · '+grudgeMod(h.k)[0]);}
       });
       return;
     }
     const gem=SEED_GEMS.find(g=>g.name===this._gem)||SEED_GEMS.find(g=>wallet.gems[g.name])||SEED_GEMS[0];
-    if(icons)icon(10,x-w/2+13,y+46,20);
-    T(x+(icons?10:0),y+40,'Stop Wisp Raiders, then clear the stage',11,'#e8d8ff','bold',w-32);
-    SEED_GEMS.forEach((g,i)=>cell(x+(i%5-2)*w/5,y+77+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,i));
-    T(x,y+141,gem.name+' · '+gem.hint,12,'#fff1ce','bold',w);
-    T(x,y+161,'Tap to set or return · full line +10% · matching +20%',11,'#dec9ed','normal',w);
-    if(board)this.menu.add(this.add.image(x,y+256,'side_a_board').setDisplaySize(w,160));
+    this.upgHead(x,y+48,w,'Your gems',()=>this.pageHelp('Heart Seed',['Stop Wisp Raiders and clear the stage to find gems.','Tap a hole to plant a gem, tap again to take it back.','Full line: loot +10%. Matching line: +20%.','Plant 8 or more to start. Planted gems are spent, even if you lose.',...SEED_GEMS.map(g=>[g.name+' · '+g.hint,g.color])]));
+    const own=SEED_GEMS.filter(g=>wallet.gems[g.name]>0||g.name===this._gem),rows=Math.max(1,Math.ceil(own.length/5)),by=y+64+rows*41;
+    own.forEach((g,i)=>cell(x-w/2+(i%5+.5)*w/5,y+84+Math.floor(i/5)*41,w/5,41,(icons?'':g.name+'\n')+'×'+wallet.gems[g.name],gem===g,()=>{this._gem=g.name;this.buildGate();},g.color,SEED_GEMS.indexOf(g)));
+    T(x,own.length?by+4:y+76,own.length?gem.name+' · '+gem.hint:'No gems yet',13,own.length?'#fff1ce':'#bcaad7','bold',w);
+    if(board)this.menu.add(this.add.image(x,by+110,'side_a_board').setDisplaySize(w,160));
     wallet.seedBoard.forEach((n,i)=>{
       const g=SEED_GEMS.find(a=>a.name===n);
-      const X=x+(i%4-1.5)*w/4,Y=y+196+Math.floor(i/4)*40;
+      const X=x+(i%4-1.5)*w/4,Y=by+50+Math.floor(i/4)*40;
       const tap=()=>{if(seedSocket(i,gem.name)){this.buildGate();if(!n)this.sideCFx?.('side_c_socket',X,Y,42,true);}else this.menuToast('No '+gem.name+' left');};
       if(board){
         if(g)icon(SEED_GEMS.indexOf(g),X,Y,30);
@@ -1753,32 +1753,51 @@
       }else cell(X,Y,w/4,40,n||'+',!!n,tap,g?.color||0xbcaad7);
     });
     const L=seedLayout(wallet.seedBoard);
-    T(x,y+340,L.filled+'/16 · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'% before Opal',12,'#b3f4d1','bold',w);
-    cell(x,y+380,w,42,L.filled>=8?'Purify Heart Seed · spend '+L.filled+' gems':'Place at least 8 gems',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
-    T(x,y+404,'All placed gems are spent at entry, even on defeat.',11,'#ffd4be','normal',w);
+    T(x,by+196,L.filled+'/16 gems · '+L.chests+' chests · loot +'+Math.round(L.bonus*100)+'%',13,'#b3f4d1','bold',w);
+    cell(x,by+240,w,44,L.filled>=8?'Purify · spend '+L.filled+' gems':'Plant 8 gems to start',L.filled>=8,()=>{if(L.filled>=8)this.startGate('seed');});
   }
+  /* v8.3.276 เจ้าของ: หน้า Upgrade โล่งขึ้น · หัวข้อ + ปุ่ม ? · ช่องอุปกรณ์เป็นรูป 3×2 · คำอธิบายยาวอยู่ในป๊อปอัป */
+  upgHead(x,y,w,title,fn){ this.evText(x-w/2+6,y,title,14,'#ffe08a',{ox:0,oy:.5,sh:1}); this.helpBtn(x+w/2-15,y,11,fn); }
+  helpBtn(x,y,r,fn){ const g=this.add.graphics(); g.fillStyle(0x4a2f63,1).fillCircle(x,y,r); g.lineStyle(1.5,0xffd27a,1).strokeCircle(x,y,r); this.menu.add(g); this.evText(x,y,'?',Math.round(r*1.3),'#ffe6a0',{oy:.5}); this._zone(x-20,y-16,40,32,()=>{ Sfx.select?.(); fn(); }); this.tapZones[this.tapZones.length-1].tag='page_help'; }
+  pageHelp(title,rows){ const W=this.W,H=this.H,F='NunitoUI, sans-serif',c=this.add.container(0,0),pw=Math.min(W-28,380),px=(W-pw)/2; c._menuBackdrop=true; this.menu.add(c);
+    const hd=this.add.text(W/2,0,title,{fontFamily:F,fontStyle:'bold',fontSize:'18px',color:'#ffe08a'}).setOrigin(.5,0),end=this.add.text(W/2,0,'Tap to close',{fontFamily:F,fontSize:'11px',color:'#b9abc5'}).setOrigin(.5,0);
+    const ts=rows.map(r=>{ const a=Array.isArray(r),col=a?(typeof r[1]==='number'?'#'+r[1].toString(16).padStart(6,'0'):r[1]):'#f1e5ef'; return this.add.text(px+18,0,r=a?r[0]:r,{fontFamily:F,fontStyle:'bold',fontSize:'13px',color:col,wordWrap:{width:pw-36}}).setOrigin(0,0); });
+    const ph=46+ts.reduce((n,t)=>n+t.height+7,0)+28,py=Math.max(8,(H-ph)/2),g=this.add.graphics(); g.fillStyle(0x241a30,1).fillRoundedRect(px,py,pw,ph,18); g.lineStyle(2.5,0xffd166,1).strokeRoundedRect(px,py,pw,ph,18);
+    let y=py+46; for(const t of ts){ t.setY(y); y+=t.height+7; } hd.setY(py+14); end.setY(y+2);
+    c.add([this.add.rectangle(0,0,W,H,0x07040c,.82).setOrigin(0),g,hd,...ts,end]); if(ph>H-16)c.setScale((H-16)/ph).setPosition(W*(1-(H-16)/ph)/2,0);
+    this.tapZones=[]; this._zone(0,0,W,H,()=>this.buildMenuScreen(),'none'); }
+  upgSlot(cell,x,y,w,i,s,label,on,dim,fn){ const cx=x+(i%3-1)*w/3,cy=y+Math.floor(i/3)*66; cell(cx,cy,w/3,64,'',on,fn);
+    const ic=this.pwIcon?.('slot_'+s.slot,cx-19,cy-9,34)||this.evText(cx-19,cy-9,s.emoji,22,'#ffffff',{oy:.5}); if(dim)ic.setAlpha(.4);
+    this.evText(cx,cy+20,label,11,dim?'#8d7f9c':on?'#ffffff':'#d9c9ee',{oy:.5,fit:w/3-12}); return {x:cx+20,y:cy-9}; }
+  jewelBall(x,y,r,k){ const g=this.add.graphics(),c=JEWEL_COL[k]; if(!c){ g.lineStyle(1.5,0x8d7f9c,.8).strokeCircle(x,y,r-1); this.menu.add(g); return; }
+    g.fillStyle(0x0c0716,.5).fillCircle(x,y+2,r); g.fillStyle(c,1).fillCircle(x,y,r); g.fillStyle(0xffffff,.28).fillCircle(x-r*.15,y-r*.2,r*.62); g.fillStyle(c,1).fillCircle(x+r*.05,y+r*.05,r*.6); g.fillStyle(0xffffff,.85).fillCircle(x-r*.38,y-r*.42,r*.2); this.menu.add(g); }
   /* v8.3.176 เจ้าของ: หน้า Gear Jewel · บน = 6 ช่องอุปกรณ์ · กลาง = เม็ดที่มีตามเลเวล · ล่าง = ใส่/ถอด และรวม */
   buildJewelPage(T,cell,y,w){
-    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],name=j=>jewelMod(j.k,j.l)[0]+' · Lv'+j.l;
-    const k=JEWEL_SHORT[this._jewK]?this._jewK:now?.k||CRACK_JEWELS.find(m=>W.jewels[m[1]].some(Boolean))?.[1]||'dmgMul',l=this._jewL||now?.l||1,own=W.jewels[k][l-1];
-    T(x,y+42,'One jewel per gear slot · max '+JEWEL_SAME+' of a kind',12,'#ffe6a0','bold',w);
-    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot];
-      cell(x+(i%2-.5)*w/2,y+84+Math.floor(i/2)*46,w/2,46,s.label+'\n'+(j?name(j):'Empty'),s.slot===S.slot,()=>{this._jewSlot=s.slot;this._jewK=j?j.k:this._jewK;this._jewL=j?j.l:this._jewL;this.buildGate();},j?0x97fff3:0xbcaad7);});
-    JEWEL_LV.forEach((_,i)=>cell(x+(i-1)*w/3,y+220,w/3,38,'Lv'+(i+1)+' · ×'+CRACK_JEWELS.reduce((n,m)=>n+W.jewels[m[1]][i],0),l===i+1,()=>{this._jewK=k;this._jewL=i+1;this.buildGate();},0xffdc99));
-    CRACK_JEWELS.forEach((m,i)=>{const n=W.jewels[m[1]][l-1];
-      cell(x+(i%5-2)*w/5,y+264+Math.floor(i/5)*46,w/5,46,JEWEL_SHORT[m[1]]+'\n×'+n,m[1]===k,()=>{this._jewK=m[1];this._jewL=l;this.buildGate();},n?0x97fff3:0x8d7f9c);});
-    T(x,y+337,jewelMod(k,l)[0]+' · Lv'+l+' · own '+own,14,'#ffffff','bold',w);
+    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],bag=jewelOwned(W);
+    const hit=bag.find(j=>j.k===this._jewK&&j.l===this._jewL)||(now&&now.k===this._jewK&&now.l===this._jewL?now:null)||now||bag[0]||null;
+    this.upgHead(x,y+48,w,'Gear slots',()=>this.pageHelp('Gumdrops',['One Gumdrop per gear slot, up to '+JEWEL_SAME+' of a kind.','Swapping is free. Gumdrops stay when you change gear.','Fuse '+JEWEL_FUSE.n+' of the same kind and level into the next level.','Find them in Hunger Cracks (1) and Rift bosses (2).',...CRACK_JEWELS.map(m=>[JEWEL_LV.map((_,i)=>i?jewelMod(m[1],i+1)[0].match(/[\d.]+%?/)[0]:jewelMod(m[1],1)[0]).join(' / '),JEWEL_COL[m[1]]])]));
+    const sy=y+96;
+    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot],p=this.upgSlot(cell,x,sy,w,i,s,j?jewelMod(j.k,j.l)[0]:s.label,s.slot===S.slot,false,()=>{this._jewSlot=s.slot;if(j){this._jewK=j.k;this._jewL=j.l;}this.buildGate();});this.jewelBall(p.x,p.y,11,j?.k);});
+    this.evText(x-w/2+6,y+208,'Your Gumdrops',14,'#ffe08a',{ox:0,oy:.5,sh:1});
+    if(!bag.length)T(x,y+246,'None loose. Find them in Hunger Cracks and Rift bosses.',12,'#bcaad7','bold',w-40);
+    const per=9,pages=Math.max(1,Math.ceil(bag.length/per)),pg=this._jewPage=Math.max(0,Math.min(pages-1,this._jewPage||0));
+    if(pages>1){this.evText(x+w/2-52,y+208,(pg+1)+' / '+pages,12,'#d9c9ee',{oy:.5});[[-1,'‹',x+w/2-90],[1,'›',x+w/2-16]].forEach(([d,t,bx])=>cell(bx,y+208,34,28,t,false,()=>{this._jewPage=(pg+d+pages)%pages;this.buildGate();}));}
+    bag.slice(pg*per,pg*per+per).forEach((j,i)=>{const cx=x+(i%3-1)*w/3,cy=y+242+Math.floor(i/3)*40;
+      cell(cx,cy,w/3,40,'',!!hit&&j.k===hit.k&&j.l===hit.l,()=>{this._jewK=j.k;this._jewL=j.l;this.buildGate();});
+      this.jewelBall(cx-w/6+19,cy,10,j.k);this.evText(cx-w/6+34,cy-7,JEWEL_SHORT[j.k],12,'#ffffff',{ox:0,oy:.5,fit:w/3-42});this.evText(cx-w/6+34,cy+8,'Lv'+j.l+' ×'+j.n,11,'#d9c9ee',{ox:0,oy:.5});});
+    if(!hit){this.menu.setVisible(true);return;}
+    const {k,l}=hit,own=W.jewels[k][l-1];
+    T(x,y+364,jewelMod(k,l)[0]+' · Lv'+l,15,'#ffffff','bold',w);
     const same=now&&now.k===k&&now.l===l,used=JEWEL_SLOTS.filter(s=>s!==S.slot&&W.sockets[s]?.k===k).length>=JEWEL_SAME,pow=()=>heroPower(Save.data.character||'momo',null);
     const can=same||own>0&&!used,done=(t,p0)=>{this.buildGate();const p1=pow();this.menuToast(t+(p1!==p0?' · Power '+p0+' → '+p1:''));};
-    cell(x-w/4,y+379,w/2,44,same?'Remove from '+S.label:used?'Max '+JEWEL_SAME+' of a kind':own<1?'None owned':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
-      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;
-      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%2-.5)*w/2,y+84+Math.floor(GEAR_SLOTS.indexOf(S)/2)*46,48,true);},0x97fff3);
+    cell(x-w/4,y+406,w/2,46,same?'Remove':used?'Max '+JEWEL_SAME+' of a kind':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
+      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;this._jewK=k;this._jewL=l;
+      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%3-1)*w/3+20,sy+Math.floor(GEAR_SLOTS.indexOf(S)/3)*66-9,48,true);},0x97fff3);
     const top=l>=JEWEL_LV.length,enough=!top&&own>=JEWEL_FUSE.n,pay=(Save.data.sugar||0)>=JEWEL_FUSE.sugar&&(Save.currency('transmute')||0)>=JEWEL_FUSE.cream;
-    cell(x+w/4,y+379,w/2,44,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+' + 🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
-      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' jewels','#ff9bb5');return;}
+    cell(x+w/4,y+406,w/2,46,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+'   🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
+      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' Gumdrops','#ff9bb5');return;}
       if(!pay){this.menuToast('Need '+JEWEL_FUSE.cream+' Twist Cream and '+JEWEL_FUSE.sugar+' Sugar','#ff9bb5');return;}
-      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+344,60,true);}},0xffdc99);
-    T(x,y+405,'Swapping is free. Gumdrops stay when you change gear. Find them in Hunger Cracks (1) and Rift bosses (2).',11,'#dec9ed','normal',w);
+      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+372,60,true);}},0xffdc99);
     this.menu.setVisible(true);
   }
   buildSideGates(T,y,w){
