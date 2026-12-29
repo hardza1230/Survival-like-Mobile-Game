@@ -59,7 +59,7 @@
   questFocusTargets(type){ const o=this.waveObjective,out=[],pt=(q,r,l)=>{ if(q&&(q.active!==false))out.push({x:q.x,y:q.y,r,l}); };
     if(type==='hunt'){ this.enemies.children.iterate(e=>{ if(e?.active&&e._waveObjectiveTarget)pt(e,95,'🎯 Marked Elite'); }); }
     else if(type==='purge'){ const L=this.waveObjective?.lanAt; if(L)pt(L,120,'🏮 Fight in this light'); else pt(this._wisp,80,'🕯️ The Wisp'); }
-    else if(type==='capture'&&this._crack)pt(this.hungerCrackTarget(this._crack),60,this._crack.st==='final'?'🕳️ Clear the last hole':'🕳️ Touch the crack');
+    else if(type==='capture'&&this._crack)pt(this.hungerCrackTarget(this._crack),60,this._crack.st==='final'?'🕳️ Clear the last hole':'🕳️ Follow the crack');
     else if(type==='capture')pt(this._captureZone,(this._captureZone?.radius||130)+20,'🔷 Stand in the ring');
     else if(type==='cleanAir'&&this._cleanAir?.v3)(this._cleanAir.wraiths||[]).filter(e=>e?.active&&e._fogWraith).slice(0,1).concat((this._cleanAir.shards||[]).slice(0,1)).slice(0,1).forEach(e=>pt(e,60,e._fogWraith?'👻 Hunt the Fog Wraith':'🪞 Step on the mirror shards'));
     else if(type==='cleanAir')pt(this._cleanAirZone,(this._cleanAirZone?.radius||145)+20,'🫧 Clean-air ring');
@@ -2175,7 +2175,7 @@
       const r=this.camWorld(this.add.circle(p.x,p.y,34,0x5adf4a,0.28).setDepth(p.depth-1));this.tweens.add({targets:r,scale:1.8,alpha:0,duration:420,onComplete:()=>r.destroy()}); if(p.hp<=0){this.die();return;}}
     p.setTint(0xa6ff8c); }
   endHuntCurse(){ this._huntPois=0;this._huntStk=0; if(!this._huntCursed)return;this._huntCursed=false;this._curseTick=0;if(this.player)this.player.clearTint(); }
-  clearEnemies(){ this.enemies.children.iterate(e=>{ if(e&&e._fleeing){e._fleeing=false;this.tweens.killTweensOf(e);e.setAlpha(1);} if(e&&e.active&&!e.isBoss&&!e.isMini){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } }); }
+  clearEnemies(keepCrack){ this.enemies.children.iterate(e=>{ if(keepCrack&&e?._hcTag)return; if(e&&e._fleeing){e._fleeing=false;this.tweens.killTweensOf(e);e.setAlpha(1);} if(e&&e.active&&!e.isBoss&&!e.isMini){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } }); }
   // เรียกทุกเฟรม: คุมนับเวลา + เกิดมอนต่อเนื่อง
   tickJackpotEvent(dt){
     if(this.state!=='play'||this.mode!=='wave'||this._inTutorial||this.bossRush||this.boss||(this.pendingLvl||0)>0||this._jackpotEventRolled)return false;
@@ -2662,9 +2662,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.bpAnim?.('fx96_root_grow')){ s.play('fx96_root_grow'); s.once('animationcomplete',()=>{ this.tweens.add({targets:s,alpha:0,delay:2500,duration:600,onComplete:()=>s.destroy()}); }); } else this.time?.delayedCall?.(3000,()=>s.destroy()); }); }
   /* v8.3.28 เริ่มภารกิจพื้นฐาน (ไม่ใช่ sig) เป็นภารกิจหลักของเวฟในโหมดต่อเนื่อง · หมดเวลา = หนีไป · บอสมา = จบ */
   v83MissionStart(type){ if(!this._v83Run||this.waveObjective||this._v83Mission)return null; const dur=(MISSION_WAVE_DUR[type]||MISSION_WAVE_DUR._); this.setupWaveObjective(Math.max(1,this.waveIndex||1),{dur,forceType:type}); const o=this.waveObjective; if(!o)return null;
-    o._teleSrc='side'; o._telePath='side'; const VM=this._v83Mission={o,type,until:(this.elapsed||0)+dur,won:false}; this.renderWaveObjectiveHUD?.(); const _bn=()=>this.showBanner?.('➕ '+(WAVE_OBJECTIVES[type]?.emoji||'')+' '+(WAVE_OBJECTIVES[type]?.name||type),Math.round(dur)+'s · '+(WAVE_OBJECTIVES[type]?.desc||'')+(this.missionRewardLine?.(o)?'\n'+this.missionRewardLine(o):''),2600); Sfx.orderCue?.('wave_start',.35,.6); if(this.finOpen?.(type))this.finStep(850,()=>{ if(this._v83Mission===VM&&!o.done)_bn(); }); else _bn(); return VM; }
+    o._teleSrc='side'; o._telePath='side'; const long=type==='capture'&&!!this._crack,VM=this._v83Mission={o,type,until:long?undefined:(this.elapsed||0)+dur,won:false};   /* v8.3.277 รอยแยกไม่มีเวลาหมด จบด้วยตัวเอง */ this.renderWaveObjectiveHUD?.(); const _bn=()=>this.showBanner?.('➕ '+(WAVE_OBJECTIVES[type]?.emoji||'')+' '+(WAVE_OBJECTIVES[type]?.name||type),(long?'':Math.round(dur)+'s · ')+(WAVE_OBJECTIVES[type]?.desc||'')+(this.missionRewardLine?.(o)?'\n'+this.missionRewardLine(o):''),2600); Sfx.orderCue?.('wave_start',.35,.6); if(this.finOpen?.(type))this.finStep(850,()=>{ if(this._v83Mission===VM&&!o.done)_bn(); }); else _bn(); return VM; }
   tickV83Mission(){ const VM=this._v83Mission; if(!VM||this.state!=='play')return;   /* v8.3.121 ป๊อปอัปเปิดกลางเฟรม (cinematic) → ไม่ให้ภารกิจหมดเวลาใต้ป๊อปอัป */ if(this.waveObjective!==VM.o||VM.o.done){ if(this.waveObjective!==VM.o)this._v83Mission=null; return; }
-    if(['boss','bossWarning','reward'].includes(this.mode)||(this.elapsed||0)>=VM.until){ const gone=(this.elapsed||0)>=VM.until; this.clearWaveObjective(true,gone?'timeout':'end'); if(gone)this.floatText?.(this.player?.x||0,(this.player?.y||0)-80,'⌛ '+(WAVE_OBJECTIVES[VM.type]?.name||'Mission')+' slipped away',0xcfc6dc); } }
+    if(['boss','bossWarning','reward'].includes(this.mode)&&!(this.mode==='bossWarning'&&this.crackLive?.())||(this.elapsed||0)>=VM.until){ const gone=(this.elapsed||0)>=VM.until; this.clearWaveObjective(true,gone?'timeout':'end'); if(gone)this.floatText?.(this.player?.x||0,(this.player?.y||0)-80,'⌛ '+(WAVE_OBJECTIVES[VM.type]?.name||'Mission')+' slipped away',0xcfc6dc); } }
   /* v8.3.27 Monster เงาในหมอก: ทุก 5 วิ เงา 2 ตัวโผล่จากหมอก (สูงสุด 6) · เร็วขึ้น 30% · สีมืดโปร่ง */
   fogShadeTick(dt){ const P=this.player; if(!P)return; this._fogShadeT=(this._fogShadeT??3)-dt; if(this._fogShadeT>0)return; this._fogShadeT=5; let n=0; this.enemies.children.iterate(e=>{ if(e&&e.active&&e._fogShade)n++; });
     for(let i=0;i<2&&n<6;i++,n++){ const a=Math.random()*TAU,e=this.spawnEnemy('fast',a,Math.max(this.W,this.H)/(this.viewZoom||1)*.45,true); if(!e)continue; e._fogShade=true; e.spd=(e.spd||100)*1.3; if(!(this.realTex?.('e96_shade_walk')&&this.artFollow?.(e,'e96_shade_walk',56))){ e.setTint?.(0x3a2a5a); e.tintColor=0x3a2a5a; e.setAlpha?.(.72); } } }   /* v8.3.29 ใบ 96 ภาพมอนเงา */
@@ -2966,7 +2966,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     return type&&this.a23Cue?.('event_'+type+'_'+action,action==='progress'?.2:.32,.4);
   }
   sideMissionPaused(){ if(this.smapWalking?.())return true; if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
-  tickStage(dt){ if(this._smap)this.smapTick(dt); this.partPickTick?.(dt);
+  tickStage(dt){ if(this._smap)this.smapTick(dt); this.partPickTick?.(dt); this.crackTail?.(dt);
     if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._dream){this.dreamTick(dt);return;}
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)
@@ -2998,7 +2998,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       else if(st){ if(_timed)this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves+' · '+Math.max(0,Math.ceil(this.waveTimer))+'s');
         else this.timeTxt.setText('Wave '+(this.waveIndex+1)+'/'+st.waves);
         if(!(typeof STORY_WAVE_QUOTA_OFF!=='undefined'&&STORY_WAVE_QUOTA_OFF)&&this.usesStoryBudget?.()&&this._storyBudget&&!this.storyTimedSwarm())this.timeTxt.setText(this.timeTxt.text+' · Left '+Math.max(0,this._storyBudget.quota-this._storyBudget.spawned)); }
-      if(_timed&&this.waveTimer<=0){
+      if(_timed&&this.waveTimer<=0&&!(this._crack&&!this._v83Run)){
         const _o=this.waveObjective;
         if(_o&&!(this._v83Mission&&this._v83Mission.o===_o)&&(_o.type==='survive'||!this._waveTimed))this.completeWaveObjective();   /* v8.3.28 ภารกิจรองแบบหลักไม่จบตามเวลาเวฟ */   // survive ครบเวลา = สำเร็จ
         else if(_o&&_o._timedGoal&&_o.type==='hungerHerald')this.hhFinish?.(_o,this._sig);   // v8.2.20 Herald จบเมื่อหมดเวลา

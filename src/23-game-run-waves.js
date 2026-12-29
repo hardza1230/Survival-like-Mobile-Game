@@ -205,7 +205,7 @@
   replayBountyPool(){ const st=STAGES[this.stageIndex]||{},sm=(Save.data||{}).stageMastery||{},pool=(Array.isArray(st.objectives)&&st.objectives.length?st.objectives:['survive','hunt','purge','capture']).filter(t=>t!=='survive'&&t!=='fill'&&WAVE_OBJECTIVES[t]&&(t!=='grandmasPot'||sm[3])); return pool.length?pool:['hunt','capture']; }
   replayBountyTick(m){ const B=this._replayMission;
     if(B){ const o=this.waveObjective; if(!o||o!==B.o){ this._replayMission=null; m.nextBounty=m.time+50+Math.random()*20; return; }
-      if(!o.done&&m.time>=B.until){ this.clearWaveObjective(false,'timeout'); this._replayMission=null; m.nextBounty=m.time+50+Math.random()*20; this.showBanner?.('⭐ Bounty escaped','Another one will turn up soon',1400); } return; }
+      if(!o.done&&m.time>=B.until&&!this._crack){ this.clearWaveObjective(false,'timeout'); this._replayMission=null; m.nextBounty=m.time+50+Math.random()*20; this.showBanner?.('⭐ Bounty escaped','Another one will turn up soon',1400); } return; }
     if(this.state!=='play'||this.mode!=='wave'||this.waveObjective||(m.miniTriggered&&!m.miniDone)||m.kills>=m.goal*.94||m.time<(m.nextBounty||22))return;
     const pool=this.replayBountyPool(); let type=pool[Math.floor(Math.random()*pool.length)]; const stL=(STAGES[this.stageIndex]||{}).lead; if(stL&&!this._bountyLead&&pool.includes(stL)){ type=stL; this._bountyLead=true; } else if(MISSION_DECK){ const dk=this.missionDeckDraw(1,new Set(['survive','fill',stL]))[0]; if(dk){ type=dk; this.missionRoamArt?.([dk]); } } else if(type!=='hunt'&&Math.random()<MISSION_ROAM_CHANCE){ const rp=this.missionRoamPool?.()||[]; if(rp.length){ type=rp[Math.floor(Math.random()*rp.length)]; this.missionRoamArt?.([type]); } } m.bounties++;   /* v8.1.164 Bounty สุ่มจาก pool กลางด้วย */   /* v8.1.83 ภารกิจ League ของด่านเป็น Bounty แรก */
     const bt=(typeof LEAGUE_MISSIONS!=='undefined'&&LEAGUE_MISSIONS.includes(type))?70:45,go=()=>this.replayBountyStart(m,type,bt);   /* v8.3.187 ถามก่อนเริ่ม · Skip = รอ Bounty อันถัดไป */
@@ -321,7 +321,7 @@
   delveRoomTick(dt){ const R=this.delveRoom(); if(!R)return false; const goal=this.recipeHungerGoal();
     if(R.type&&!R.done){
       if(!R.on){ R.next-=dt; if(R.next<=0)this.delveRoomMissionStart(R); }
-      else { R.t+=dt; if(!this.waveObjective)R.gap+=dt; if(R.t>=R.limit||R.gap>1){ R.late=true; R.done=true; this._recipeMission=null; this.clearWaveObjective?.(true,'timeout'); this.showBanner('⏳ Time’s up!','The boss is here · boss loot halved',1900); } }
+      else { R.t+=dt; if(!this.waveObjective)R.gap+=dt; if((R.t>=R.limit&&!this._crack)||R.gap>1){ R.late=true; R.done=true; this._recipeMission=null; this.clearWaveObjective?.(true,'timeout'); this.showBanner('⏳ Time’s up!','The boss is here · boss loot halved',1900); } }
       if(R.t>0||R.round>1)R.I=Math.max(R.I,Math.min(.999,this.delveRoomFrac(R))); }
     if(R.type)this._hunger=goal*(R.done?1:R.I); const f=Math.min(1,this._hunger/goal);
     if(!R.mini&&!R.done&&f>=DELVE_ROOM.mini&&f<1&&this._hungerT>=DELVE_ROOM.miniMin&&this.state==='play'&&!(this.boss&&this.boss.active)){ R.mini=true; this.delveRoomMini(R); }
@@ -1672,7 +1672,7 @@
     }else if((typeof SIG_MISSIONS!=='undefined'&&SIG_MISSIONS.includes(type))){
       this.sigSetup(o,type,p||{});
     }else{
-      o.target=25;o.desc='Purify the ring for '+o.target+'s — it grows as you purify, enemies swarm to stop you';if(CAPTURE_CRACK){o.desc='Touch the glowing crack — it races to the next hole. Each hole bursts with monsters and loot; clear the last one!';this.spawnHungerCrack();}else this.spawnCaptureZone();
+      o.target=25;o.desc='Purify the ring for '+o.target+'s — it grows as you purify, enemies swarm to stop you';if(CAPTURE_CRACK){o.desc='The crack spreads on its own. Beat what crawls out of each hole, then seal the last one!';this.spawnHungerCrack();}else this.spawnCaptureZone();
     }
     if(planned)o.desc=planned.tip;
     this.rpMissionSetup?.(o);   /* v8.2.29 Pact Relics */ this.maSetup?.(o);   /* v8.2.30 Mission Atlas */
@@ -2367,16 +2367,23 @@
   /* ---- v8.2.4 🕳️ Hunger Crack (เจ้าของเลือก PoE Abyss) ----
      เส้นทาง 7 ท่อน คดเคี้ยวในแมพ · ปลายที่เปิดแล้ว (tip) เรืองแสง · ยืนใกล้ปลาย ≤ HC_NEAR → รอยแยกงอกต่อ (ครบทั้งเส้น ~22 วิ) · ไม่อยู่ = หยุดงอก (ไม่ถอย ไม่เลือดไหล)
      มอนคลานออกจากรอยแยกที่เปิดแล้วทุก ~2.4 วิ (ถี่ขึ้นตามความคืบหน้า) · ปลายทางเป็นหลุมเห็นจาง ๆ ตั้งแต่ต้น · ถึงหลุม = หลุมระเบิด ล้างมอนรอบ ๆ + รางวัลของภารกิจตามปกติ */
-  spawnHungerCrack(){ const o=this.waveObjective;if(!o)return;this.a23Cue?.('event_hunger_crack_open',.3,1); const start=this.objectivePosition(0,1,220,320),pts=[{x:start.x,y:start.y}]; let a=Math.atan2(-start.y,-start.x)+Phaser.Math.FloatBetween(-1,1);
-    const segN=(this.stageIndex||0)<5?HC_SEGS[0]:HC_SEGS[1]; for(let i=0;i<segN;i++){ a+=Phaser.Math.FloatBetween(-.75,.75); const L=Phaser.Math.Between(120,170),q=pts[pts.length-1],[nx,ny]=inMapPt(q.x+Math.cos(a)*L,q.y+Math.sin(a)*L,160); if(Math.hypot(nx-q.x,ny-q.y)<60){a+=Math.PI*.6;i--;if(pts.length>40)break;continue;} pts.push({x:nx,y:ny}); }
+  spawnHungerCrack(){ const o=this.waveObjective;if(!o)return;this.a23Cue?.('event_hunger_crack_open',.3,1); const inR=this.hungerCrackRoom?.()||inMapPt,s0=this.objectivePosition(0,1,220,320),s1=inR(s0.x,s0.y,90),start={x:s1[0],y:s1[1]},pts=[{x:start.x,y:start.y}];   /* v8.3.277 เจ้าของ: รอยแยกอยู่ในห้องที่เกิด */ const mid=inR.mid||{x:0,y:0}; let a=Math.atan2(mid.y-start.y,mid.x-start.x)+Phaser.Math.FloatBetween(-1,1);
+    const segN=(this.stageIndex||0)<5?HC_SEGS[0]:HC_SEGS[1]; for(let i=0;i<segN;i++){ a+=Phaser.Math.FloatBetween(-.75,.75); const L=Phaser.Math.Between(120,170),q=pts[pts.length-1],[nx,ny]=inR(q.x+Math.cos(a)*L,q.y+Math.sin(a)*L,inR.mid?90:160); if(Math.hypot(nx-q.x,ny-q.y)<60){a+=Math.PI*.6;i--;if(pts.length>40)break;continue;} pts.push({x:nx,y:ny}); }
     const cum=[0]; for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
-    const jag=[]; for(let i=0;i<pts.length-1;i++){ const A=pts[i],B=pts[i+1],n=4,ang=Math.atan2(B.y-A.y,B.x-A.x); for(let k=0;k<n;k++){ const t=k/n,j=k?Phaser.Math.FloatBetween(-14,14):0; jag.push({x:A.x+(B.x-A.x)*t-Math.sin(ang)*j,y:A.y+(B.y-A.y)*t+Math.cos(ang)*j,d:cum[i]+(cum[i+1]-cum[i])*t}); } } jag.push({...pts[pts.length-1],d:cum[cum.length-1]});
+    const jag=[]; for(let i=0;i<pts.length-1;i++){ const A=pts[i],B=pts[i+1],n=7,ang=Math.atan2(B.y-A.y,B.x-A.x); for(let k=0;k<n;k++){ const t=k/n,j=k?Phaser.Math.FloatBetween(-12,12):0; jag.push({x:A.x+(B.x-A.x)*t-Math.sin(ang)*j,y:A.y+(B.y-A.y)*t+Math.cos(ang)*j,d:cum[i]+(cum[i+1]-cum[i])*t,w:Phaser.Math.FloatBetween(.55,1.25),b:Math.random()}); } } jag.push({...pts[pts.length-1],d:cum[cum.length-1]});
     const end=pts[pts.length-1],L=cum[cum.length-1],holes=HC_HOLES.map(f=>{ const d=Math.min(L,Math.max(80,L*f)),   /* v8.2.79 หลุมต้องอยู่บนเส้นเสมอ (เส้นสั้น <80 เคยค้าง) */
       q=this.hungerCrackAt0(pts,cum,d); return {d,x:q.x,y:q.y,open:false}; });
     this.sideCLoad?.(['side_c_soul','side_c_portal']);
-    this._crack={souls:0,soulGoal:30,pts,cum,jag,L,head:0,tip:{x:start.x,y:start.y},holes,hi:0,st:'wait',tag:'hc'+Date.now()+Math.random(),pack:null,packT:0,g:this.camWorld(this.add.graphics().setDepth(4)),hole:this.camWorld(this.add.graphics().setDepth(3)),end};
+    this._crack={souls:0,soulGoal:30,pts,cum,jag,L,head:0,tip:{x:start.x,y:start.y},holes,hi:0,st:'run',look:this.hungerCrackLook?.(),tag:'hc'+Date.now()+Math.random(),pack:null,packT:0,g:this.camWorld(this.add.graphics().setDepth(4)),hole:this.camWorld(this.add.graphics().setDepth(3)),end};
     this._crack.holes.forEach((H,i)=>{ H.stream=0; H.sT=0; H.pack=[]; H.final=i===this._crack.holes.length-1; }); this._crack.trT=1; this._crack.fw=0; this._crack.fwT=0; this._crack.pack=[];
-    this.tickHungerCrack(0,o); this.floatText?.(start.x,start.y-50,'🕳️ Stay near the crack!',0xc58bff); }
+    this.tickHungerCrack(0,o); this.floatText?.(start.x,start.y-50,'🕳️ The crack is spreading!',0xc58bff); }
+  /* จุดในห้องของเวฟนี้ (ผังด่าน) · ไม่มีผัง = ใช้ทั้งสนามตามเดิม */
+  hungerCrackRoom(){ const M=this._smap; if(!M||M.S.boss)return null; const R=M.rooms[M.ph],P={parts:[{pts:R.pts,r:R.r}]},f=(x,y,m)=>{ const q=dreamNear(P,x,y,Math.min(m,R.r*.4)); return q?[q.x,q.y]:[x,y]; }; f.mid={x:R.x,y:R.y}; return f; }
+  /* สีรอยแยกตามพื้นของด่าน: bg ก้นรอย · lip ขอบดินด้านมืด · rim ขอบที่โดนแสง · rock เศษหิน */
+  hungerCrackLook(){ const L=typeof SMAP_LOOK!=='undefined'&&this._smap&&SMAP_LOOK[this._smap.kind],h=c=>parseInt(c.slice(1),16); return L?{bg:h(L.bg),lip:h(L.edge[0]),rim:h(L.face[0]),rock:h(L.face[1])}:{bg:0x120c10,lip:0x1d151b,rim:0x6d5a63,rock:0x4a3c44}; }
+  /* v8.3.277 เจ้าของ: เวฟจบแล้วรอยแยกยังไปต่อจนจบ · ระหว่างเดินไปห้องถัดไปและตอนรอมินิบอส/บอส */
+  crackLive(){ const o=this.waveObjective; return !!(this._crack&&o&&!o.done&&o.type==='capture'&&this._v83Mission?.o===o); }
+  crackTail(dt){ if(!this.crackLive()||this.state!=='play'||(this.mode==='wave'&&!this.smapWalking?.())||this.mode==='boss'||this.mode==='mini'||this.mode==='reward')return; this.objNodeG?.clear?.(); this.tickHungerCrack(dt,this.waveObjective); if(this.waveObjective)this.renderWaveObjectiveHUD?.(); }
   hungerCrackAt0(P,C,d){ for(let i=1;i<P.length;i++)if(d<=C[i]){ const t=(d-C[i-1])/Math.max(1,C[i]-C[i-1]); return {x:P[i-1].x+(P[i].x-P[i-1].x)*t,y:P[i-1].y+(P[i].y-P[i-1].y)*t}; } return {...P[P.length-1]}; }
   hungerCrackAt(d){ const c=this._crack; return this.hungerCrackAt0(c.pts,c.cum,Phaser.Math.Clamp(d,0,c.L)); }
   hungerCrackGlyph(f){ const c=this._crack,n=c?c.holes.length:HC_HOLES.length,k=c?c.holes.filter(h=>h.open).length:Math.round(Phaser.Math.Clamp(f,0,1)*n); return '▰'.repeat(k)+'▱'.repeat(Math.max(0,n-k)); }
@@ -2413,11 +2420,11 @@
     }
     return best||H;
   }
-  /* v8.2.7 สถานะ: wait (รอแตะปลาย) → run (วิ่งเอง HC_SPEED px/วิ) → ถึงหลุม: แตก (มอน + ของ) → wait … หลุมสุดท้าย: final (มอนกลุ่มใหญ่ + Elite · ฆ่าหมดหรือ 35 วิ = จบ) */
+  /* v8.2.7 สถานะ (v8.3.277): run (ลามเอง HC_CRAWL px/วิ) → ถึงหลุม: แตก (มอน + ของ) แล้วลามต่อ … หลุมสุดท้าย: final (มอนกลุ่มใหญ่ + Elite · ฆ่าหมดหรือ 35 วิ = จบ) */
   tickHungerCrack(dt,o){ const c=this._crack;if(!c)return;
     if(c.portal&&!c.portalArt&&this.realTex?.('side_c_portal'))this.sideCPortal?.(c);
-    if(c.souls!=null)this.sideTag?.(o,c.portal?'✦ Soul Keeper':c.elite?'Crack Brute':'✦ Souls '+c.souls+'/'+c.soulGoal,'#e4b9ff'); const P=this.player,play=this.state==='play'&&!o.done,ch=(this.stageIndex||0)<5?0:1,near=!!P&&this.dist(P.x,P.y,c.tip.x,c.tip.y)<=HC_FOLLOW;
-    if(play&&c.st!=='final'){ if(near){ if(c.st==='wait'){ c.st='run'; if(!c.started){ c.started=true; Sfx.orderCue?.('wave_start',.3,1.3); this.screenShake?.(120,.004); } } } else if(c.st==='run'){ c.st='wait'; const now=this.time?.now||0; if(now-(c.callAt||0)>6000){ c.callAt=now; this.floatText?.(c.tip.x,c.tip.y-50,'🕳️ Stay near the crack!',0xc58bff); } } }
+    if(c.souls!=null)this.sideTag?.(o,c.portal?'✦ Soul Keeper':c.elite?'Crack Brute':'✦ Souls '+c.souls+'/'+c.soulGoal,'#e4b9ff'); const P=this.player,play=this.state==='play'&&!o.done,ch=(this.stageIndex||0)<5?0:1; if(!P)return;
+    if(play&&c.st!=='final'){ c.st='run'; if(!c.started){ c.started=true; Sfx.orderCue?.('wave_start',.3,1.3); this.screenShake?.(120,.004); } }   /* v8.3.277 เจ้าของ: ลามเองจนจบ ไม่ต้องยืนใกล้ */
     if(play&&c.st==='run'&&dt>0){ c.head=Math.min(c.L,c.head+dt*HC_CRAWL[ch]); Sfx.eventLoopStart?.('event_capture_charge',.2,.9);
       c.trT-=dt; if(c.trT<=0){ c.trT=HC_TRICKLE[ch]; const k=Math.random()<.4?2:1; for(let i=0;i<k;i++){ const q=this.hungerCrackAt(Math.max(0,c.head-Phaser.Math.Between(40,300))); this.hungerCrackCrawlAt(c,q.x,q.y,i); } }
       const H=c.holes[c.hi]; if(H&&c.head>=H.d){ this.hungerCrackErupt(c,c.hi); c.hi++; if(H.final){ c.st='final'; Sfx.eventLoopStop?.('event_capture_charge'); } } }
@@ -2483,23 +2490,20 @@
     sprite.setFrame(frame).setDisplaySize(width,width).setAlpha(H.looted?.3:H.open?.8+.08*Math.sin(t*4):next?.62:.24);
     return true;
   }
-  drawHungerCrack(c){ const g=c.g,h=c.hole; if(!g?.active)return; const t=(this.time?.now||0)/1000,J=c.jag,head=c.head,run=c.st==='run'; g.clear();
-    const seg=(w,col,a,from,to)=>{ g.lineStyle(w,col,a).beginPath(); let on=false; for(let i=0;i<J.length;i++){ const d=J[i].d; if(d<from)continue; if(d>to){ const q=this.hungerCrackAt(to); on?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y); break; } on?g.lineTo(J[i].x,J[i].y):g.moveTo(J[i].x,J[i].y); on=true; } g.strokePath(); };
-    const nx=c.holes[c.hi]; if(nx)seg(2,0x8a5cff,.18+.12*Math.sin(t*3),head,nx.d);   // เส้นจาง ๆ ไปหลุมถัดไป
-    seg(17,0x170925,.5,0,head);
-    seg(9,0x1b0929,.94,0,head);
-    seg(4,0x8b43cd,.68,0,head);
-    seg(1.8,0xe0a6ff,run?.85:.52,Math.max(0,head-140),head);
-    // Branches appear only on traversed ground. The live tip stays brightest.
-    for(let i=2;i<J.length&&J[i].d<head;i+=3){
-      const a=J[i],b=J[i-1],angle=Math.atan2(a.y-b.y,a.x-b.x)+(i%2?1:-1)*.8;
-      const len=10+i%5*3,fade=.24+.3*Math.max(0,1-(head-a.d)/320);
-      g.lineStyle(2,0x9959d2,fade).lineBetween(a.x,a.y,a.x+Math.cos(angle)*len,a.y+Math.sin(angle)*len);
-    }
-    if(c.st!=='final'){ const T=c.tip,pr=1+.22*Math.sin(t*(run?18:7)); g.fillStyle(0xbd7dff,run?.19:.13).fillCircle(T.x,T.y,(run?28:24)*pr);
-      g.fillStyle(0xffd6ff,.91).fillCircle(T.x,T.y,(run?6:4)*pr);
-      if(!run)g.lineStyle(1.5,0xcb8dff,.4).strokeCircle(T.x,T.y,17*pr); }
-    if(h?.active){ h.clear(); c.holes.forEach((H,i)=>{ const big=i===c.holes.length-1,s=big?1.4:1,nextOne=i===c.hi&&c.st!=='final'; if(typeof HC_SOFT_EDGE!=='undefined'&&HC_SOFT_EDGE){ const k=H.open?1:.6; for(let r=0;r<4;r++)h.fillStyle(0x12061c,(.07+.02*r)*k).fillEllipse(H.x,H.y+4,(120-r*16)*s,(60-r*8)*s); }   /* v8.3.160 เจ้าของ: หลุมกลืนกับพื้น = เงานุ่มไล่ระดับรอบปาก */ if(this.hungerCrackMouth?.(H,nextOne,t))return; if(H.open){ h.fillStyle(0x07020c,.9).fillEllipse(H.x,H.y,84*s,42*s); h.lineStyle(4,0xb06bff,.7+.2*Math.sin(t*5+i)).strokeEllipse(H.x,H.y,92*s,48*s); h.fillStyle(0x7a2ad0,.35+.15*Math.sin(t*4+i)).fillEllipse(H.x,H.y,46*s,20*s); }
+  drawHungerCrack(c){ const g=c.g,h=c.hole; if(!g?.active)return; const t=(this.time?.now||0)/1000,J=c.jag,head=c.head,run=c.st==='run',K=c.look||(c.look=this.hungerCrackLook()),v=this.cameras?.main?.worldView,see=(x,y)=>!v?.width||x>v.x-60&&x<v.right+60&&y>v.y-60&&y<v.bottom+60; g.clear();
+    /* v8.3.277 เจ้าของ: กลืนกับพื้นด่าน = ร่องดินแตกปากหยัก กว้างแคบไม่เท่ากัน เรียวลงที่ปลาย · สีขอบจากพื้นของด่านนั้น · แสงม่วงอยู่ก้นร่องเท่านั้น */
+    const P=[]; for(const q of J){ if(q.d>head)break; P.push(q); } if(head>0)P.push({...this.hungerCrackAt(head),d:head,w:0,b:.5});
+    const hw=q=>Math.min(1,(head-q.d)/110)*Math.min(1,(q.d+14)/60)*8*(q.w??1),N=P.map((q,i)=>{ const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1; return {x:-(b.y-a.y)/l,y:(b.x-a.x)/l}; });
+    const band=(col,al,ex,oy)=>{ g.fillStyle(col,al); for(let i=1;i<P.length;i++){ const a=P[i-1],b=P[i]; if(!see(a.x,a.y))continue; const u=N[i-1],w=N[i],p=hw(a)+(ex>0?ex*Math.min(1,(head-a.d)/60):0),q=hw(b)+(ex>0?ex*Math.min(1,(head-b.d)/60):0); if(ex<0&&p+ex<=0&&q+ex<=0)continue; const r=ex<0?Math.max(0,p+ex):p,s=ex<0?Math.max(0,q+ex):q;
+      const x1=a.x+u.x*r,y1=a.y+u.y*r+oy,x2=a.x-u.x*r,y2=a.y-u.y*r+oy,x3=b.x+w.x*s,y3=b.y+w.y*s+oy,x4=b.x-w.x*s,y4=b.y-w.y*s+oy; g.fillTriangle(x1,y1,x2,y2,x3,y3); g.fillTriangle(x2,y2,x3,y3,x4,y4); } };
+    band(K.bg,.22,8,2); band(K.rim,.6,1.5,2.5); band(K.lip,.95,2,-1.5); band(0x0b0610,.96,0,0); band(0x7a35c4,.34+.08*Math.sin(t*2.4),-4.5,1);
+    for(let i=2;i<P.length-1;i++){ const q=P[i],n=N[i],k=q.b>.5?1:-1; if(!see(q.x,q.y))continue; const e=hw(q);
+      if(i%3===0){ const l=(12+q.b*16)*Math.min(1,e/5),x=q.x+n.x*k*e,y=q.y+n.y*k*e,mx=x+n.x*k*l*.5+n.y*l*.35,my=y+n.y*k*l*.5-n.x*l*.35,ex=x+n.x*k*l,ey=y+n.y*k*l; g.lineStyle(1,K.rim,.45).lineBetween(x,y+1.6,mx,my+1.6).lineBetween(mx,my+1.6,ex,ey+1.6); g.lineStyle(2.4,0x0b0610,.85).lineBetween(x,y,mx,my); g.lineStyle(1.3,K.lip,.9).lineBetween(mx,my,ex,ey); }
+      else if(i%3===1){ const x=q.x-n.x*k*(e+5+q.b*5),y=q.y-n.y*k*(e+5+q.b*5),z=2+q.b*2.4; g.fillStyle(K.bg,.45).fillEllipse(x,y+z*.7,z*2.6,z*1.1); g.fillStyle(K.rock,1).fillTriangle(x-z,y+z*.5,x+z*1.1,y+z*.4,x-z*.1,y-z); g.fillStyle(K.rim,1).fillTriangle(x-z*.5,y,x+z*.5,y,x-z*.1,y-z); } }
+    const nx=c.holes[c.hi]; if(nx&&c.st!=='final'){ g.lineStyle(1.4,K.lip,.3+.12*Math.sin(t*3)); for(let i=1;i<J.length;i++){ const a=J[i-1],b=J[i]; if(a.d<head||b.d>nx.d||i%2)continue; if(see(a.x,a.y))g.lineBetween(a.x,a.y,b.x,b.y); } }   // รอยร้าวเล็กนำทางไปหลุมถัดไป
+    if(c.st!=='final'){ const T=c.tip,pr=1+.2*Math.sin(t*(run?14:7)); g.fillStyle(0x9a55e0,.16).fillEllipse(T.x,T.y+2,34*pr,20*pr); g.fillStyle(0xd9a8ff,.5).fillEllipse(T.x,T.y,9*pr,5*pr);
+      for(let i=0;i<4;i++){ const f=(t*1.6+i*.25)%1,a=i*1.9+Math.floor(t*1.6+i*.25)*2.3; g.fillStyle(K.rock,1-f).fillCircle(T.x+Math.cos(a)*(6+f*16),T.y+Math.sin(a)*(4+f*8)-Math.sin(f*Math.PI)*12,2.2-f); } }   // เศษพื้นกระเด็นที่ปลาย
+    if(h?.active){ h.clear(); c.holes.forEach((H,i)=>{ const big=i===c.holes.length-1,s=big?1.4:1,nextOne=i===c.hi&&c.st!=='final'; if(typeof HC_SOFT_EDGE!=='undefined'&&HC_SOFT_EDGE){ const k=H.open?1:.6; for(let r=0;r<4;r++)h.fillStyle((c.look||{}).bg??0x12061c,(.09+.03*r)*k).fillEllipse(H.x,H.y+4,(120-r*16)*s,(60-r*8)*s); }   /* v8.3.160 เจ้าของ: หลุมกลืนกับพื้น = เงานุ่มไล่ระดับรอบปาก */ if(this.hungerCrackMouth?.(H,nextOne,t))return; if(H.open){ h.fillStyle(0x07020c,.9).fillEllipse(H.x,H.y,84*s,42*s); h.lineStyle(4,0xb06bff,.7+.2*Math.sin(t*5+i)).strokeEllipse(H.x,H.y,92*s,48*s); h.fillStyle(0x7a2ad0,.35+.15*Math.sin(t*4+i)).fillEllipse(H.x,H.y,46*s,20*s); }
       else { h.fillStyle(0x07020c,.25+(nextOne?.2:0)).fillEllipse(H.x,H.y,64*s,32*s); h.lineStyle(2,0xb06bff,(nextOne?.45:.2)+.1*Math.sin(t*5)).strokeEllipse(H.x,H.y,70*s,36*s); } }); } }
   hungerCrackDone(c){ this.crackCleared?.(); Sfx.eventLoopStop?.('event_capture_charge'); if(!this.a23Cue?.('event_hunger_crack_complete',.4,1))Sfx.rewardCue?.('sfx_event_capture_complete',.65); const E=c.holes[c.holes.length-1]||c.end;
     this.screenFlash?.(0xd9a8ff,.85,520); this.screenShake?.(460,.014); this.hitStop?.(70); this.captureFinishSweep?.(E.x,E.y,200);

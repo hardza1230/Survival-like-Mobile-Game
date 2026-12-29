@@ -6,6 +6,6 @@ ok(!plan.includes('slam its gates')&&!plan.includes('Hunt the Herald'),'Herald t
 ok(plan.includes("type:'hungerHerald',tip:'The Herald can’t be hurt — beat the glowing monsters it powers up.'"),'Herald tip says it cannot be hurt');
 ok(s24.includes('The 📯 Herald can’t be hurt'),'Herald really cannot be hurt (tip agrees with the mission)');
 ok(!plan.includes('glowing ring to charge the furnace seal'),'Capture tip no longer describes the old ring');
-ok(/const CAPTURE_CRACK=true/.test(s05)&&plan.includes("type:'capture',tip:'Stay close to the crack — it only crawls while you follow it.'"),'Capture tip matches Hunger Crack mode');
+ok(/const CAPTURE_CRACK=true/.test(s05)&&plan.includes("type:'capture',tip:'The crack spreads on its own. Clear each hole and seal the last one.'"),'Capture tip matches Hunger Crack mode');
 ok(!/[฀-๿]/.test(plan),'no Thai letters in player-facing tips');
 if(bad){console.error('mission-tips-83129: '+bad+' failed');process.exit(1);}console.log('mission-tips-83129: ok');

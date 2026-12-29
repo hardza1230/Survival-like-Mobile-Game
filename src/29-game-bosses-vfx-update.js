@@ -1306,7 +1306,7 @@
   updateObjectiveArrow(){
     let target=(this.boss&&this.boss.active)?this.boss:(this.portalTarget&&this.portalTarget.active?this.portalTarget:null);
     if(!target&&this.mode==='wave'&&this._feastOn&&this._feastOn.active)target=this._feastOn;
-    if(!target&&this.mode==='wave')target=this._nearestWaveObjective()||this.c1SitArrowTarget?.();
+    if(!target&&(this.mode==='wave'||this.crackLive?.()))target=this._nearestWaveObjective()||this.c1SitArrowTarget?.();
     if(!target&&this.mode==='wave'&&this._waveEvent){const ev=this._waveEvent;if(ev.type==='courier'&&ev.courier&&ev.courier.active)target=ev.courier;
       else if(ev.type==='cache'){let nearest=Infinity;for(const c of ev.crates||[]){if(!c.active)continue;const d=this.dist(this.player.x,this.player.y,c.x,c.y);if(d<nearest){nearest=d;target=c;}}}}
     if(!target && this.mode==='waveclear') target=this._nearestEnemy();   // ชี้ไปหาศัตรูที่เหลือตอนต้องเคลียร์

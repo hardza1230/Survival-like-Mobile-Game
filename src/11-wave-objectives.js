@@ -3,7 +3,7 @@ const WAVE_OBJECTIVES = {
   fill:{emoji:'🍬',name:'Fill the Meter',desc:'Defeat enemies to fill the meter'},
   hunt:{emoji:'🎯',name:'Hunt the Threat',desc:'Defeat the marked Elite — it blinks away when you get close and leaves a trap'},
   purge:{emoji:'🕯️',name:'Escort the Wisp',desc:'Defeat 10 monsters in the light of each lantern — stop red raiders from reaching the Wisp'},
-  capture:{emoji:'🕳️',name:'Hunger Crack',desc:'Touch the glowing crack — it races to the next hole. Each hole bursts with monsters and loot; clear the last hole!'},
+  capture:{emoji:'🕳️',name:'Hunger Crack',desc:'The crack spreads on its own. Beat what crawls out of each hole, then seal the last one!'},
   defendNectar:{emoji:'🌺',name:'Defend Nectar',desc:'Protect one nectar flower. Stay close to heal it. If it falls, lose 20% of the goal and follow the marker to its replacement'},
   seasonCycle:{emoji:'🌦️',name:'Seasonal Harvest',desc:'Pick up petals from defeated monsters · choose the next season each time one is full · fill all four'},
   breakRoots:{emoji:'🐛',name:'Lure the Crown Root',desc:'A crown root burrows after you — stand by an anchor stone, then dodge so its strike smashes the stone'},
@@ -31,7 +31,7 @@ const WAVE_OBJECTIVES = {
 const CH1_EARLY_WAVE_PLAN={
   0:{0:{type:'fill',tip:'Defeat enemies to fill the meter.'},1:{type:'survive',tip:'Keep moving and stay alive until the timer ends.'},3:{type:'hungerHerald',tip:'The Herald can’t be hurt — beat the glowing monsters it powers up.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked enemies.'}},
   1:{1:{type:'survive',tip:'Keep moving and watch for pressure attacks.'},3:{type:'hunt',tip:'Follow 🎯 to the marked enemies and defeat them.'},4:{type:'purge',tip:'Fight in the lantern light and keep raiders away from the Wisp.'}},
-  2:{1:{type:'capture',tip:'Stay close to the crack — it only crawls while you follow it.'},3:{type:'purge',tip:'Defeat monsters in the light to relight each lantern.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
+  2:{1:{type:'capture',tip:'The crack spreads on its own. Clear each hole and seal the last one.'},3:{type:'purge',tip:'Defeat monsters in the light to relight each lantern.'},4:{type:'hunt',tip:'Follow 🎯 and defeat the marked guards.'}}
 };
 function earlyWaveMission(stage,wave){return CH1_EARLY_WAVE_PLAN[stage]?.[wave]||null;}
 const HH_EMPOWER_GOAL=12;

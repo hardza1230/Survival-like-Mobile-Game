@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.277',date:'2026-12-29',title:'Hunger Crack Runs Free',items:['The Hunger Crack now spreads on its own, stays inside its room and keeps going until it is sealed, even after the wave ends','Mini bosses and bosses wait until the crack is sealed','The crack now looks like broken ground in each stage’s own colors']},
   {v:'8.3.276',date:'2026-12-29',title:'Tidier Upgrade Page',items:['Gumdrops, Enchant and Heart Seed show pictures and only what you own','Equipment mods are shorter and easier to read','Tap ? on each page for the full rules']},
   {v:'8.3.275',date:'2026-12-29',title:'Lighter Sesame Spells',items:['Sesame’s spells deal 25% less damage, closer to the other heroes','Sesame’s basic attack and spell cooldowns stay the same']},
   {v:'8.3.274',date:'2026-12-29',title:'Pick Up Every Part',items:['Fixed: monster parts can now be picked up on the way to the miniboss and during boss fights','Boss parts now go straight into your bag']},

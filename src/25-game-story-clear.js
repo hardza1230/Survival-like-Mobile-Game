@@ -307,7 +307,7 @@
         if(this._v83Run&&run===this._lootTok)this.startWave(next,true);
       });return;
     }
-    this.boss=null;Sfx.bgmIntense(false);if(/^bgm_m|^bgm_b\d|_boss$/.test(String(Sfx._currentBgmKey||'')))Sfx.playStageBgm(this.stageIndex+1);this.bossUI.forEach(o=>o.setVisible(false));this.clearWaveObjective();this.clearFoes();this.clearEnemies();
+    this.boss=null;Sfx.bgmIntense(false);if(/^bgm_m|^bgm_b\d|_boss$/.test(String(Sfx._currentBgmKey||'')))Sfx.playStageBgm(this.stageIndex+1);this.bossUI.forEach(o=>o.setVisible(false));this.clearWaveObjective();this.clearFoes();this.clearEnemies(this.crackLive?.());
     if(fromMini&&this._replayMeter){this._replayMeter.miniDone=true;this.mode='breather';this.clearPickups(false);this.scheduleStageEvent(900,'breather',()=>this.startWave(this.waveIndex+1,false));return;}
     const st=STAGES[this.stageIndex],next=this.waveIndex+1;this.mode='breather';this.clearPickups(false);this.updateWaveText();this.poseFlash(CF.cheer,600);
     if(next>=st.waves){this.mode='bossWarning';this.smapOpen?.(st.waves);this.updateWaveText();
