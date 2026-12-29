@@ -1,0 +1,23 @@
+138 - WEAPONS · READY-TO-USE PROMPT (1 sheet, 16 items)
+Full order: 138_WEAPONS.md · deliver to assets/incoming/weapons138/
+Style references: assets/gear/weapons/w_whisk.webp, assets/gear/weapons/w_pipe_hammer.webp, assets/gear/weapons/lg_tidefork.webp
+If the grid is not exact, generate the items separately and assemble them into the exact grid.
+
+=== eq138_weapon.png ===
+A single 1024x1024 sprite sheet of 16 separate game weapon icons in an exact 4 columns x 4 rows grid, each cell 256x256, no gaps, no grid lines, no frames, no labels. One weapon per cell, centred, laid diagonally at 45 degrees with the handle at the lower left and the head or tip at the upper right, bounding box about 210 px, at least 16 px of empty margin inside its own cell, nothing crosses into another cell. Big weapon head and a thick handle so it reads at 42 px. Cute candy-fantasy mobile game equipment made from kitchen tools and sweets, thick dark outline, glossy painted shading, light from the upper left, rich colour. Every weapon has a different silhouette, never a recolour. Common = one plain material; Rare = one metal or gem accent; Epic = two materials with inner glow; Legend = gold with an aura that stays inside the cell. Transparent background, no floor shadow, no text, no numbers, no characters, no hands, no blood. Order: left to right, top to bottom.
+1. Baguette Club (Common): crusty baguette club, handle wrapped in a red checked dish towel
+2. Honey Dipper (Rare): large wooden honey dipper with stacked round grooves, dripping golden honey, gold ring at the neck
+3. Waffle Axe (Epic): double-bladed axe with waffle blades, glowing hard-caramel edges, butter pat in the centre
+4. Plunger Pike (Common): sink plunger with a sea-green rubber cup on a thick wooden handle
+5. Drain Hook (Rare): big curved iron hook shaped like an anchor, brass valve wheel at the neck
+6. Bubble Scepter (Epic): scepter topped with a brass ring that holds a glowing blue soda bubble
+7. Giant Matchstick (Common): giant match, round red head charred on one side with one small flame
+8. Pepper Mill Mace (Rare): turned red-wood pepper mill as a mace, copper crank on top
+9. Ember Tongs (Epic): open V-shaped black iron tongs gripping a glowing orange caramel coal
+10. Popsicle Bat (Common): bat made of one big blue-white ice pop with a bite out of one corner
+11. Ice Pick (Rare): silver ice-climbing pick with two pointed ends and a blue crystal in the middle of the head
+12. Sundae Drill (Epic): spiral ice-cream-cone drill with a glowing blue ice-crystal tip and swirled cream at the base
+13. Bent Fork (Common): large tarnished four-tine fork, each tine bent a different way
+14. Bramble Whip (Rare): thorny purple root whip coiled in a wide spiral, old-gold handle
+15. Midnight Parasol (Epic): closed purple-black parasol with a candy-tooth trim, golden spike tip, violet light leaking from the folds
+16. Heart Seed Staff (Legend): living green-gold branch staff whose top curls around a glowing heart-shaped seed, with young leaves
