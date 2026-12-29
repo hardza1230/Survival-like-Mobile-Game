@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.274';
+const GAME_VERSION = '8.3.275';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -487,6 +487,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.275',date:'2026-12-29',title:'Lighter Sesame Spells',items:['Sesame’s spells deal 25% less damage, closer to the other heroes','Sesame’s basic attack and spell cooldowns stay the same']},
   {v:'8.3.274',date:'2026-12-29',title:'Pick Up Every Part',items:['Fixed: monster parts can now be picked up on the way to the miniboss and during boss fights','Boss parts now go straight into your bag']},
   {v:'8.3.273',date:'2026-12-29',title:'Patchwork Monster',items:['Grandma’s oven now builds a Patchwork Monster: 6 spots, 7 families, and the parts you bake are the monster you fight','Each spot is a move and each family adds an effect: acid, slow, fire, ice shards, bigger area, sprouts or an echo','Parts drop more often and your bag holds 18','16 new weapons, three for each Chapter and one Legend','New pictures for Grandma’s dishes and the shaken trees']},
   {v:'8.3.272',date:'2026-12-29',title:'Every Place Has a Level',items:['Every stage and dream now has its own gear level, shown as Gear Lv before you play','Bosses drop higher level gear than elites, and elites higher than normal boxes','Harder difficulty always gives higher level gear, even in the last stage','Shop chests and Trade-in follow the highest place you have cleared']},
@@ -7616,6 +7617,7 @@ const SES_RUNE_RECIPES={
  pmb:{name:'Prismatic Blast',emoji:'✺',color:0xffe5b0,cd:16,frame:14,life:.85,role:'Clear'}
 };
 const SES_RUNE_CD_MUL=1.4; for(const k in SES_RUNE_RECIPES)SES_RUNE_RECIPES[k].cd=Math.round(SES_RUNE_RECIPES[k].cd*SES_RUNE_CD_MUL*10)/10;   /* v8.3.160 เจ้าของ: คูลดาวน์คาถา Sesame +40% ทุกคาถา (วนใช้เร็วเกิน) */
+const SES_SPELL_DMG=.75;   /* v8.3.275 เจ้าของ: ดาเมจคาถา Sesame −25% ทุกคาถา · การโจมตีปกติ (rainbow_flare) และคูลดาวน์เท่าเดิม */
 const SES_RUNE_CARDS=[
  {id:'ember',name:'Ember Crown',emoji:'🔴',max:4,desc:'Red orbs hit harder: +2% damage per red orb for each rank. Red spells summon more meteors, lances and serpents. Rank 4: Solar Cataclysm leaves burning ground.'},
  {id:'gale',name:'Gale Wings',emoji:'🟢',max:4,desc:'Green orbs make you quicker: more move speed and basic attack speed per green orb. Green spells throw more chakrams. Rank 4: chakrams chase enemies and loop twice.'},
@@ -30396,7 +30398,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   }
   sesRuneTarget(x,y,range,skip){let best=null,score=-Infinity;this.enemies.children.iterate(e=>{if(!sesRuneEnemyValid(e)||skip?.has?.(e))return;const d=Math.hypot(e.x-x,e.y-y);if(d>range)return;const rank=e.isBoss?4:e.isMini?3:e._waveObjectiveTarget||e._objectiveMark?2:e.isElite?1:0,v=rank*2000-d;if(v>score){score=v;best=e;}});return best;}
   sesRuneCrowd(x,y,range){const a=[];this.enemies.children.iterate(e=>{if(sesRuneEnemyValid(e)&&Math.hypot(e.x-x,e.y-y)<range)a.push(e);});let best=null,n=0;for(const e of a.slice(0,24)){let count=0;for(const o of a)if((e.x-o.x)**2+(e.y-o.y)**2<22500)count++;if(count>n){n=count;best=e;}}return best||this.sesRuneTarget(x,y,range);}
-  sesRuneDamage(e,d,key,orbDamage){if(this.state!=='play'||!this._sesRune||!sesRuneEnemyValid(e))return;const prev=this._mxSrc;this._mxSrc='sesame.rune.'+key;try{const role=SES_RUNE_RECIPES[key]?.role;const pt=this.player?._pt,tm=(typeof sesRuneTalentMul==='function'?sesRuneTalentMul(pt,key,'dmg'):1)*((e.isBoss||e.isMini)?1+(pt?.srBoss||0):1);this.damage(e,d*tm*((e.isBoss||e.isMini)?role==='Boss'?1.65:role==='Clear'?.8:1:1),e.x,e.y,orbDamage);}finally{this._mxSrc=prev;}}
+  sesRuneDamage(e,d,key,orbDamage){if(this.state!=='play'||!this._sesRune||!sesRuneEnemyValid(e))return;const prev=this._mxSrc;this._mxSrc='sesame.rune.'+key;try{const role=SES_RUNE_RECIPES[key]?.role;if(key!=='rainbow_flare'&&typeof SES_SPELL_DMG!=='undefined')d*=SES_SPELL_DMG;const pt=this.player?._pt,tm=(typeof sesRuneTalentMul==='function'?sesRuneTalentMul(pt,key,'dmg'):1)*((e.isBoss||e.isMini)?1+(pt?.srBoss||0):1);this.damage(e,d*tm*((e.isBoss||e.isMini)?role==='Boss'?1.65:role==='Clear'?.8:1:1),e.x,e.y,orbDamage);}finally{this._mxSrc=prev;}}
   sesRuneArea(x,y,r,d,key,orbDamage){this.enemies.children.iterate(e=>{if(sesRuneEnemyValid(e)&&Math.hypot(e.x-x,e.y-y)<=r+(e.body?.halfWidth||0))this.sesRuneDamage(e,d,key,orbDamage);});this.hitCratesInRadius?.(x,y,r,d);}
   sesRunePushEnemy(e,x,y,force=200,sec=.25){if(!sesRuneEnemyValid(e)||e.isBoss||e.isMini||e.body?.immovable||e.frozen>0||e._fleeing||e._huntFlee||e._wispRaider)return;const a=Math.atan2(e.y-y,e.x-x);e.setVelocity(Math.cos(a)*force,Math.sin(a)*force);e.knock=Math.max(e.knock||0,sec);}
   sesRuneHeal(fraction){const p=this.player;if(this.recipeHas?.('noheal')||p._uqNoRegen)return;const amount=p.maxhp*fraction*(this.pactHealMul?.()||1),before=p.hp;p.hp=Math.min(p.maxhp,p.hp+amount);if(p.hp>before)this.popHeal?.(p.x,p.y,Math.round(p.hp-before));}

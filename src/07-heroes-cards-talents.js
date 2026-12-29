@@ -218,6 +218,7 @@ const SES_RUNE_RECIPES={
  pmb:{name:'Prismatic Blast',emoji:'✺',color:0xffe5b0,cd:16,frame:14,life:.85,role:'Clear'}
 };
 const SES_RUNE_CD_MUL=1.4; for(const k in SES_RUNE_RECIPES)SES_RUNE_RECIPES[k].cd=Math.round(SES_RUNE_RECIPES[k].cd*SES_RUNE_CD_MUL*10)/10;   /* v8.3.160 เจ้าของ: คูลดาวน์คาถา Sesame +40% ทุกคาถา (วนใช้เร็วเกิน) */
+const SES_SPELL_DMG=.75;   /* v8.3.275 เจ้าของ: ดาเมจคาถา Sesame −25% ทุกคาถา · การโจมตีปกติ (rainbow_flare) และคูลดาวน์เท่าเดิม */
 const SES_RUNE_CARDS=[
  {id:'ember',name:'Ember Crown',emoji:'🔴',max:4,desc:'Red orbs hit harder: +2% damage per red orb for each rank. Red spells summon more meteors, lances and serpents. Rank 4: Solar Cataclysm leaves burning ground.'},
  {id:'gale',name:'Gale Wings',emoji:'🟢',max:4,desc:'Green orbs make you quicker: more move speed and basic attack speed per green orb. Green spells throw more chakrams. Rank 4: chakrams chase enemies and loop twice.'},
