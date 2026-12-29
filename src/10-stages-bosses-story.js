@@ -692,7 +692,7 @@ const RUBY_TIPS={
   creepingRoots:{say:'Roots crawl to the [flower]! Stand on each [root mother] to cut it.',short:'Cut the [root mothers]!'},
   hungerHerald:{say:'The [Herald] can’t be hurt — beat the monsters it powers up!',short:'Beat the [powered-up] ones!'},
   grandmasPot:{say:'Grandma’s [pot] follows you! Beat monsters to fill it, then serve or cook on.',short:'Beat monsters to fill the [pot]!'},
-  grandmasGolem:{say:'Collect [golem parts], bake them in the [oven], then beat the golem!',short:'Bake the [golem parts]!'},
+  grandmasGolem:{say:'Collect [monster parts], bake them in the [oven], then beat the monster!',short:'Bake the [monster parts]!'},
   hungerSiege:{say:'Hold the [circle]! Every kill inside fills the pot.',short:'Hold the [circle]!'},
   hungerDomain:{say:'We’re inside the Hunger’s belly! Survive, then beat the [Grabber]!',short:'Survive, then the [Grabber]!'},
   yuzuAim:{say:'Yuzu’s seeds fly where you [walk]. Your buddy hits the [marked target] first!',short:'Walk toward an enemy to [mark] it!'},

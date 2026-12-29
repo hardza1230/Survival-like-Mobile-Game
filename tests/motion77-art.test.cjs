@@ -20,7 +20,7 @@ vm.runInContext(source.slice(first,last)+'\n'+source.slice(source.indexOf('const
   ';this.assets={ASSET_FX,artClass,lazyArt,bootKeep};',ctx);
 const {ASSET_FX,artClass,lazyArt,bootKeep}=ctx.assets;
 for(const row of rows){
-  const {key,file,bytes,sha256}=row;
+  const {key,file,bytes,sha256}=row; if(/^gg_golem_/.test(key)){ assert(!ASSET_FX[key],'retired v8.3.273'); continue; }   // Patchwork Monster replaced the golem sheets
   const base=key.replace(/_(attack|death)$/,''),count=key.endsWith('_attack')?6:8,size=sizes[base];
   const png=read('assets/incoming/motion77/'+file);
   assert.equal(png.length,bytes);
@@ -43,11 +43,11 @@ function method(name){
   return source.slice(start,start+end).trimEnd();
 }
 const m=vm.runInContext('({'+['artFollow','artFollowAct','artFollowDeath','artFollowTick','artFollowClear','missionArtKeys'].map(method).join(',')+'})',ctx);
-for(const name of ['ggTick','hdTick'])   // v8.2.20 Herald ตีไม่ได้ = ไม่ใช่มอน (ไม่ใช้ artFollow)
+for(const name of ['hdTick'])   // v8.2.20 Herald ตีไม่ได้ = ไม่ใช่มอน (ไม่ใช้ artFollow)
 assert(method(name).includes('this.artFollowAct?.('));
 assert(method('sigOnKill').includes('this.artFollowDeath?.(e)'));
 assert(method('artFollowTick').includes('this.artFollowDeath?.(e,s)'));
-for(const [stage,base] of [[0,'hh_herald'],[1,'hm_hand_lord'],[1,'hm_breachlord'],[4,'gg_golem'],[14,'msn71_stalker_captain']]){
+for(const [stage,base] of [[0,'hh_herald'],[1,'hm_hand_lord'],[1,'hm_breachlord'],[14,'msn71_stalker_captain']]){
   const art=m.missionArtKeys.call({},stage);
   assert(art.includes(base+'_attack')&&art.includes(base+'_death'));
 }
@@ -115,7 +115,7 @@ function fixture(base){
   assert(!sprite.active);
 }
 {
-  const base='gg_golem',{s,enemy,sprite,played,spawned}=fixture(base);
+  const base='hm_breachlord',{s,enemy,sprite,played,spawned}=fixture(base);
   s.loaded.delete(base+'_attack');s.loaded.delete(base+'_death');
   assert.equal(s.artFollowAct(enemy),false);
   enemy.active=false;s.artFollowTick();

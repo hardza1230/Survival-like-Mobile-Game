@@ -950,7 +950,7 @@
     this.vfxHitRing(this.player.x,this.player.y,0xff5a6e,false);
     this.player.setTintFill(0xff8080); this.time.delayedCall(90,()=>{ if(this.player.active)this.player.clearTint(); });
     if(this.player.hp<=0) this.die(); }
-  hitByFoe(player,b){ if(!b.active)return; if(b._huntCurse){ b._huntCurse=false; this.huntCurseHit?.(); this.artFx?.('hn87_poison_splash',player.x,player.y,80); this.a12?.('a16_bottle_shatter',.45,.2); } if(b.frost)this.moveSlowT=Math.max(this.moveSlowT||0,0.9); const bs=b._bossHit; this.killFoe(b); if(bs)this.hurtPlayer(b.dmg||10,0.5); else this.mobHurt(b.dmg||10,0.5); }
+  hitByFoe(player,b){ if(!b.active)return; if(b._huntCurse){ b._huntCurse=false; this.huntCurseHit?.(); this.artFx?.('hn87_poison_splash',player.x,player.y,80); this.a12?.('a16_bottle_shatter',.45,.2); } if(b.frost)this.moveSlowT=Math.max(this.moveSlowT||0,typeof b.frost==='number'?b.frost:0.9); const bs=b._bossHit; this.killFoe(b); if(bs)this.hurtPlayer(b.dmg||10,0.5); else this.mobHurt(b.dmg||10,0.5); }
   killFoe(b){ b.beh=null;this.dropBossShotLoop?.(b); b.spin=0; b._bst=null; b.setAlpha?.(1); b.setActive(false).setVisible(false); if(b.body){ b.body.enable=false; b.body.stop(); } }
   // ยิงกระสุนศัตรู 1 นัด
   foeShot(x,y,ang,speed,dmg,tint,scale){

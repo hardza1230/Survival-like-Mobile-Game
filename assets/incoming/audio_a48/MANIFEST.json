@@ -1,0 +1,30 @@
+[
+ {
+  "key": "vo_ruby_tip_grandmasGolem",
+  "file": "vo_ruby_tip_grandmasGolem.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Collect monster parts, bake them in the oven, then beat the monster!",
+  "sttWordMatch": 1.0,
+  "duration_ms": 4724,
+  "bytes": 19341,
+  "sha256": "db2967a4b6edeb52d617fd7264e2ae9a621ce83222ec8a2a1ef64491a3005116",
+  "lufs": -20.4,
+  "peakDbtp": -4.3
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "file": "vo_ruby_short_grandmasGolem.mp3",
+  "role": "voice",
+  "model": "eleven_v4",
+  "selectedTake": 1,
+  "text": "Bake the monster parts!",
+  "sttWordMatch": 1.0,
+  "duration_ms": 1732,
+  "bytes": 7437,
+  "sha256": "e4bce749df0f8f53420851ae129a2aefc4a2508d4198b38090d09e591188fcfd",
+  "lufs": -20.5,
+  "peakDbtp": -5.6
+ }
+]

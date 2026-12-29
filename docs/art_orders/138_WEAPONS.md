@@ -1,6 +1,6 @@
 # 138 — อาวุธชุดใหม่ 16 ชิ้น (1 แผ่น) · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 29 ธ.ค. 2026 (เกม v8.3.272) · ยังไม่มีโค้ด
+สถานะ: ✅ ผูกแล้ว v8.3.273 · เขียน 29 ธ.ค. 2026 (เกม v8.3.272)
 ส่งไฟล์ที่ `assets/incoming/weapons138/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 สไตล์ตาม `00_STYLE_GUIDE.md` และอาวุธเดิมใน `assets/gear/weapons/` (เปิดดู `w_whisk.webp`, `w_pipe_hammer.webp`, `lg_tidefork.webp` ก่อนวาด) · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ**
 

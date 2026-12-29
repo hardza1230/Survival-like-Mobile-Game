@@ -610,8 +610,6 @@ const ASSET_FX = {
   cb93_flip:{url:'assets/art/card_back93/cb93_flip.webp',fw:256,fh:256,frames:6,rate:30,anchor:'center'},
   hh_herald_attack:{url:'assets/art/motion77/hh_herald_attack.webp',fw:256,fh:256,frames:6,rate:12,anchor:'center'},
   hh_herald_death:{url:'assets/art/motion77/hh_herald_death.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},
-  gg_golem_attack:{url:'assets/art/motion77/gg_golem_attack.webp',fw:384,fh:384,frames:6,rate:12,anchor:'center'},
-  gg_golem_death:{url:'assets/art/motion77/gg_golem_death.webp',fw:384,fh:384,frames:8,rate:12,anchor:'center'},
   hs_warlord_attack:{url:'assets/art/motion77/hs_warlord_attack.webp',fw:384,fh:384,frames:6,rate:12,anchor:'center'},
   hs_warlord_death:{url:'assets/art/motion77/hs_warlord_death.webp',fw:384,fh:384,frames:8,rate:12,anchor:'center'},
   hm_hand_lord_attack:{url:'assets/art/motion77/hm_hand_lord_attack.webp',fw:384,fh:384,frames:6,rate:12,anchor:'center'},
@@ -792,7 +790,6 @@ const ASSET_FX = {
 
   fx96_root_grow:{url:'assets/art/mission96/fx96_root_grow.webp',fw:256,fh:256,frames:12,rate:16,anchor:'center',loop:false},
 
-  gp96_parts:{url:'assets/art/mission96/gp96_parts.webp',fw:112,fh:112,frames:15,rate:8,anchor:'center',loop:false},
   fx96_pot_dust:{url:'assets/art/mission96/fx96_pot_dust.webp',fw:256,fh:256,frames:8,rate:10,anchor:'center',loop:true},
   cos_icons2:{url:'assets/art/cosmetics/cos_icons2.webp',fw:128,fh:128,frames:19,rate:8,anchor:'center',loop:false},
   bshot_anim817_01:{url:'assets/art/boss_shots817/bshot_anim817_01.webp',fw:128,fh:128,frames:4,rate:8,anchor:'center',loop:true},
@@ -1336,14 +1333,23 @@ const ASSET_FX = {
   ult_seed:{url:'assets/art/mission-motion2c/ult_seed.webp',fw:96,fh:96,frames:8,rate:16,anchor:'center',loop:true},
   ult_curse_pads:{url:'assets/art/trial74/ult_curse_pads.webp',fw:192,fh:192,frames:6,rate:8,anchor:'center'},
   ult_choice_pads:{url:'assets/art/trial74/ult_choice_pads.webp',fw:192,fh:192,frames:2,rate:8,anchor:'center'},
+  /* v8.3.273 ใบ 137: ชิ้นส่วน Patchwork Monster (หัว ลำตัว แขน / ขา หลัง หัวใจ) + ต้นไม้ */
+  km_ant:{url:'assets/art/kitchen137/km_ant.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_drain:{url:'assets/art/kitchen137/km_drain.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_chili:{url:'assets/art/kitchen137/km_chili.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_frost:{url:'assets/art/kitchen137/km_frost.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_oven:{url:'assets/art/kitchen137/km_oven.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_garden:{url:'assets/art/kitchen137/km_garden.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  km_ash:{url:'assets/art/kitchen137/km_ash.webp',fw:208,fh:208,frames:6,rate:8,anchor:'center'},
+  st137_tree_bomb:{url:'assets/art/kitchen137/st137_tree_bomb.webp',fw:256,fh:320,frames:2,rate:8,anchor:'feet'},
+  st137_tree_candy:{url:'assets/art/kitchen137/st137_tree_candy.webp',fw:256,fh:320,frames:2,rate:8,anchor:'feet'},
+  st137_tree_great:{url:'assets/art/kitchen137/st137_tree_great.webp',fw:256,fh:320,frames:2,rate:8,anchor:'feet'},
   gg_oven:{url:'assets/art/mission-motion2c/gg_oven.webp',fw:256,fh:256,frames:8,rate:16,anchor:'feet',loop:true},
   /* v8.3.220 ใบ 125 หน้าตีบวก (menu-lazy) */
   vfx_up125_spark:{url:'assets/art/upgrade125/vfx_up125_spark.webp',fw:256,fh:256,frames:8,rate:26,anchor:'center'},
   vfx_up125_absorb:{url:'assets/art/upgrade125/vfx_up125_absorb.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},
   vfx_up125_burst:{url:'assets/art/upgrade125/vfx_up125_burst.webp',fw:288,fh:288,frames:12,rate:20,anchor:'center'},
   vfx_up125_bonus:{url:'assets/art/upgrade125/vfx_up125_bonus.webp',fw:288,fh:288,frames:12,rate:16,anchor:'center'},
-  gg_parts:{url:'assets/art/league73/gg_parts.webp',fw:128,fh:128,frames:5,rate:8,anchor:'center'},
-  gg_golem:{url:'assets/art/league73/gg_golem.webp',fw:384,fh:384,frames:6,rate:8,anchor:'feet',loop:true},
   hs_circle:{url:'assets/art/league73/hs_circle.webp',fw:256,fh:256,frames:1,rate:8,anchor:'center'},
   hs_warlord:{url:'assets/art/league73/hs_warlord.webp',fw:384,fh:384,frames:6,rate:8,anchor:'feet',loop:true},
   hh87_booster_death:{url:'assets/art/deaths113/hh87_booster_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},hh87_healer_death:{url:'assets/art/deaths113/hh87_healer_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},hh87_possessor_death:{url:'assets/art/deaths113/hh87_possessor_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'center'},hs85_sapper_death:{url:'assets/art/deaths113/hs85_sapper_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},mp85_shade_death:{url:'assets/art/deaths113/mp85_shade_death.webp',fw:192,fh:192,frames:8,rate:14,anchor:'feet'},side_b_hunter_b_death:{url:'assets/art/deaths113/sb_hunter_b_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_g_death:{url:'assets/art/deaths113/sb_hunter_g_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_k_death:{url:'assets/art/deaths113/sb_hunter_k_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_o_death:{url:'assets/art/deaths113/sb_hunter_o_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_p_death:{url:'assets/art/deaths113/sb_hunter_p_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_r_death:{url:'assets/art/deaths113/sb_hunter_r_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_hunter_y_death:{url:'assets/art/deaths113/sb_hunter_y_death.webp',fw:160,fh:160,frames:8,rate:14,anchor:'feet'},side_b_soul_death:{url:'assets/art/deaths113/sb_soul_death.webp',fw:208,fh:208,frames:8,rate:14,anchor:'feet'},   // v8.3.168 ใบ 113 ท่าตายมอนภารกิจ (artFollowDeath เล่น <key>_death)

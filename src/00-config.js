@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.272';
+const GAME_VERSION = '8.3.273';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -227,13 +227,13 @@ const MW_KIT={
 const MW_CAST={cd:[3,2.8,2.5,2.3,2.1],shots:[3,3,4,5,5],zones:[1,2,3,3,4],fan:.6,line:.9,zone:.8,tele:760,r:62,big:105,lineH:46,lineL:460,tint:0xb58cff,warn:0xd46bff};
 /* ภาพ: aura = แผ่นเปลว (0 ไม่มี) · w = ขนาดเปลว · a = ความเข้ม · ghost = เงาตามหลัง · pulse = คลื่นใต้เท้า */
 const MW_LOOK=[{aura:0,w:0,a:0},{aura:1,w:120,a:.75},{aura:2,w:145,a:.8,ghost:1},{aura:2,w:180,a:.95,ghost:1,pulse:1.4},{aura:3,w:225,a:1,ghost:1,pulse:.9}];
-const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'GOLEM SMASH'},
+const FIN_FX={hungerHerald:{c:0xb36bff,slam:'GATES SHATTERED'},hungersMouth:{c:0xc07bff,slam:'MOUTH IMPLODED'},grandmasPot:{c:0xff8a3c,slam:'SOUP’S UP'},frozenPantry:{c:0x9fe0ff,slam:'ALL SHATTERED'},grandmasGolem:{c:0xffb46b,slam:'MONSTER SMASH'},
   hunt:{c:0xff5a6a,slam:'THREAT DOWN'},capture:{c:0xc58bff,slam:'CRACK ERUPTED'},cleanAir:{c:0xe8f6ff,slam:'FLAVOUR BACK'},seasonCycle:{c:0xff9dc4,slam:'FOUR SEASONS'},shakeTrees:{c:0x9cff6b,slam:'FRUIT BOMB'},mirrorPath:{c:0xbfe8ff,slam:'WORLD SHATTERED'},purge:{c:0xffe6a0,slam:'PURE LIGHT'},defendNectar:{c:0xff8fb5,slam:'FULL BLOOM'},vaultAltar:{c:0xffd166,slam:'JACKPOT'}};   /* v8.3.215 ครบทุกภารกิจรอง */
 const CHARM_PER=20,CHARM_GAIN=[5,7,10],CHARM_OPEN=5,CHARM_FX={elite:1.5,golem:2,sugar:.3,box:1.5,heal:.3,healAt:.25};
 const CHARMS=[
   {k:'herald',m:'hungerHerald',fem:'📯',frag:'Horn Shard',em:'📯',name:'Herald’s Horn',desc:'Elites appear 50% more often'},
   {k:'pot',m:'grandmasPot',fem:'🌶️',frag:'Spice Pinch',em:'🍲',name:'Spice Jar',desc:'Start with 1 of Grandma’s dishes'},
-  {k:'golem',m:'grandmasGolem',fem:'🗿',frag:'Golem Crumb',em:'🗿',name:'Golem Dough',desc:'Start with 2 Rare golem parts'},
+  {k:'golem',m:'grandmasGolem',fem:'🗿',frag:'Dough Crumb',em:'🗿',name:'Monster Dough',desc:'Start with 2 Rare monster parts'},
   {k:'fog',m:'cleanAir',fem:'🫧',frag:'Fog Drop',em:'🧴',name:'Bottled Fog',desc:'Clear the stage: +30% of its Sugar'},
   {k:'trees',m:'shakeTrees',fem:'🌰',frag:'Golden Seed',em:'🌳',name:'Seed Pouch',desc:'Gear boxes drop 50% more often'},
   {k:'mirror',m:'mirrorPath',fem:'🔮',frag:'Mirror Shard',em:'💠',name:'Mirror Charm',desc:'Clear the stage: +1 gear box'},
@@ -249,7 +249,7 @@ const C1_SIDE_EVENTS=[
   {name:'Hunger’s Mouth',home:1,mission:'hungersMouth',half:true,key:'hm_hand',icon:'✦',color:0xbc89ff,types:['fast','fast','dasher'],reward:24},
   {name:'Grandma’s Pot',home:2,mission:'grandmasPot',half:true,key:'gp_pot',icon:'♨',color:0xffcd88,types:['basic','fast'],hold:7,reward:26},
   {name:'Frozen Pantry',home:3,mission:'frozenPantry',half:true,key:'fp_jar',icon:'❄',color:0x9fe0ff,types:['tank','basic','basic'],reward:28},
-  {name:'Grandma’s Golem',home:4,key:'gg_oven',icon:'🗿',color:0xf2b06b,types:['tank','tank','fast'],reward:30,g2:true}   // v8.3.27 = เตาโกเลมแบบใหม่ (Metamorph)
+  {name:'Patchwork Monster',home:4,key:'gg_oven',icon:'🗿',color:0xf2b06b,types:['tank','tank','fast'],reward:30,g2:true}   // v8.3.27 = เตาโกเลมแบบใหม่ (Metamorph)
 ];
 /* v8.3.24 เจ้าของ: ภารกิจรอง C2–C3 = ภารกิจเต็มเดิม เดินไปเหยียบวัตถุ = เริ่ม (ระบบ side mission) · home = ด่านที่เจอครั้งแรก · generic = สุ่มได้ทุกด่านหลังจากนั้น
    Escort the Wisp = ภารกิจเฉพาะด่าน C2-1 (มีวัตถุในด่านนี้เท่านั้น) */
@@ -275,13 +275,13 @@ const GARDEN_CARDS=['Ruby naps in a teacup','Grandma’s old recipe tin','A suga
 /* v8.3.32 เจ้าของ: วง Glacier Bloom ของ Mint (กด Unique ค้าง) ย่อทั้งภาพและวงตี ×0.7 */
 const MINT_BLOOM_SCALE=.7;
 const C1_POT_R=95;   // v8.3.25 เจ้าของ: วง Grandma’s Pot ใหญ่ขึ้น (เดิม 58)
-/* v8.3.27 เจ้าของ: Grandma’s Golem แบบ Metamorph · ชิ้นส่วน 5 ชนิด (จากบอส C1) × 3 ระดับ · ตกพื้น ไม่ดูดเข้าตัว · เก็บข้ามด่าน (สูงสุด 12)
-   ดรอป: มอน 3% ชิ้นธรรมดา · มินิบอส ชิ้นหายาก 1 · บอส ชิ้นระดับสูง 2 (ชนิดของบอสด่านนั้น) · เตา: popup ใส่ 3 ช่อง → อบ
-   ชนิดที่ใส่มากสุด = Monster ลูกน้อง (ยิง/เร็ว/พุ่ง/ถึก/ฝูง) · ทุกชนิดที่ใส่ = สกิลบอสของ Golem */
-const G2_KINDS=[{k:'acid',em:'🧪',name:'Acid Gland',boss:'Sour Ant Queen',skill:'spits acid volleys',minion:'shooter',c:0x9dff45},{k:'drain',em:'🌀',name:'Drain Core',boss:'Drain King',skill:'slowing splash',minion:'fast',c:0x72e8d1},{k:'chili',em:'🌶️',name:'Chili Heart',boss:'Chili Engine',skill:'leaves fire pools',minion:'dasher',c:0xff8a5a},{k:'frost',em:'❄️',name:'Frost Shard',boss:'Frost Warden',skill:'fires ice rings',minion:'tank',c:0x9fe0ff},{k:'oven',em:'🔥',name:'Oven Brick',boss:'Crown Oven',skill:'slams the ground',minion:'basic',c:0xd59cff}];
-const G2_TIERS=['','Common','Rare','Epic'],G2_DROP_MOB=.03,G2_SLOTS=3,G2_MAX_INV=12,G2_PICK_R=40,G2_PICK_LIFE=30,G2_ASK=3;
+/* v8.3.273 เจ้าของ 29 ธ.ค.: Patchwork Monster (แทน Golem ของ v8.3.27) · ชิ้นส่วน 6 ช่อง × 7 ตระกูล × 3 ระดับ · โค้ดท่า/ภาพอยู่ที่ src/29-game-kitchen-monster.js
+   ดรอป: มอน 5% ชิ้นธรรมดา · มินิบอส Rare 2 · บอส Epic 3 · 70% ตระกูลของด่าน 30% ตระกูลอื่น · ถุง 18 ชิ้น เก็บข้ามด่าน · แผงอบเปิดเองเมื่อมีครบ G2_ASK ช่อง
+   minion = ลูกน้องที่ช่องหัวใจเรียก · fx = ผลเสริมที่ตระกูลใส่ให้ท่าของช่องนั้น */
+const G2_KINDS=[{k:'ant',em:'🐜',name:'Ant',fx:'acid puddle',minion:'shooter',c:0x9dff45},{k:'drain',em:'🌀',name:'Drain',fx:'slows you',minion:'fast',c:0x72e8d1},{k:'chili',em:'🌶️',name:'Chili',fx:'fire pool',minion:'dasher',c:0xff8a5a},{k:'frost',em:'❄️',name:'Frost',fx:'ice shards',minion:'tank',c:0x9fe0ff},{k:'oven',em:'🔥',name:'Oven',fx:'bigger hits',minion:'basic',c:0xd59cff},{k:'garden',em:'🍄',name:'Garden',fx:'sprouts a foe',minion:'fast',c:0xb5d957},{k:'ash',em:'🌾',name:'Ash',fx:'hits twice',minion:'dasher',c:0xffb070}];
+const G2_TIERS=['','Common','Rare','Epic'],G2_DROP_MOB=.05,G2_SLOTS=6,G2_MAX_INV=18,G2_PICK_R=40,G2_PICK_LIFE=30,G2_ASK=4;
 const C2_SIDE_MISSIONS=[
-  {g2:true,home:5,generic:true,mission:'',key:'gg_oven',icon:'🗿',color:0xf2b06b,name:'Grandma’s Golem'},
+  {g2:true,home:5,generic:true,mission:'',key:'gg_oven',icon:'🗿',color:0xf2b06b,name:'Patchwork Monster'},
   {mission:'vaultAltar',home:13,key:'ult_altar',icon:'🗝️',color:0xff8fb0},
   {mission:'purge',home:5,key:'mo96_escort',icon:'🕯️',color:0xffe08a},
   {mission:'hunt',home:5,generic:true,key:'mo96_hunt',icon:'🎯',color:0xff8a5a},

@@ -25,7 +25,7 @@ const WAVE_OBJECTIVES = {
   grandmasPot:{emoji:'🍲',name:'Grandma’s Pot',desc:'The pot follows you — defeat monsters to fill it, then serve or cook on for more Flavor'},
   hungerDomain:{emoji:'🪨',name:'Hunger’s Belly',desc:'A Hunger Stone drops you into the Hunger’s belly — survive the flood, then face the Grabber'},
   hungerSiege:{emoji:'🏰',name:'Siege of the Hunger',desc:'Hold the circle while five gates pour monsters in — every kill inside fills the pot; stop the 💣 sappers and grab 📦 supplies'},
-  grandmasGolem:{emoji:'🗿',name:'Grandma’s Golem',desc:'Grandma’s Kitchen — collect parts, add optional flavors for more Sugar and defeat your golem'}
+  grandmasGolem:{emoji:'🗿',name:'Patchwork Monster',desc:'Grandma’s Kitchen — collect parts, add optional flavors for more Sugar and defeat the monster you built'}
 };
 // Wave 2 is the miniboss. Fixed early missions give new players a reliable learning path on repeat runs.
 const CH1_EARLY_WAVE_PLAN={
@@ -133,7 +133,7 @@ const KITCHEN_FLAVORS=[
   {k:'sweet',em:'🍯',label:'Heals once',bonus:15},
   {k:'bitter',em:'🫚',label:'3 shields',bonus:20}
 ];
-const GOLEM_PARTS=[{k:'head',em:'🍰',name:'Cake Head',skill:'spits jam shots'},{k:'arms',em:'🥨',name:'Pretzel Arms',skill:'slams the ground'},{k:'legs',em:'🥖',name:'Baguette Legs',skill:'charges faster'},{k:'tail',em:'🍭',name:'Lollipop Tail',skill:'calls helpers'},{k:'heart',em:'💗',name:'Jelly Heart',skill:'heals itself'}];
+const GOLEM_PARTS=[{k:'head',em:'👹',name:'Head',skill:'5-shot spray'},{k:'arms',em:'🦾',name:'Arms',skill:'ground slam'},{k:'legs',em:'🦿',name:'Legs',skill:'charge'},{k:'body',em:'🛢️',name:'Body',skill:'HP +20%'},{k:'back',em:'🪽',name:'Back',skill:'shot ring'},{k:'heart',em:'💗',name:'Heart',skill:'calls helpers'}];   // v8.3.273 6 ช่องของ Patchwork Monster
 const CH1_OBJECTIVE_COLORS=[0x9dff45,0x72e8d1,0xff8a5a,0x9fe0ff,0xd59cff];
 
 const STAGE_SWARM_BEATS = [

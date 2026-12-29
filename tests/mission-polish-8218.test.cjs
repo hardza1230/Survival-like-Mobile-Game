@@ -12,7 +12,7 @@ const mk=()=>{const sc=new ctx.K(),en=[],drops=[];Object.assign(sc,{stageIndex:4
 { const [sc,en]=mk();const S={carriers:[],parts:[],drops:[],want:[]},c={p:ctx.GOLEM_PARTS[0],gold:true};sc.ggCarrier(S,c);const e=c.e;assert.ok(e._ggGold&&e.maxhp>100,'golden carrier is tougher');assert.strictEqual(en.length,1+ctx.GG_ESCORT,'carrier comes with escorts');
   S.carriers.push(c);sc.ggDropPart(S,e,c.p.k);assert.ok(S.drops[0].gold,'golden part drops'); }
 { const [sc,,drops]=mk();sc.ggGoldLoot({gold:['head']},{x:0,y:0});assert.deepStrictEqual(drops,['recipeink']);drops.length=0;sc.ggGoldLoot({gold:['head','arms']},{x:0,y:0});assert.deepStrictEqual(drops,['recipeink','recipeink','gearbox'],'2 golden parts = gear box');drops.length=0;sc.ggGoldLoot({gold:[]},{x:0,y:0});assert.strictEqual(drops.length,0); }
-assert.ok(m('ggTick').includes('if((S.gold||[]).includes(k))sec*=.7;')&&m('ggSpawnGolem').includes('(S.gold||[]).length*.4'),'golden parts = faster skills, tougher golem');
+assert.ok(src.includes('M.parts[s]?.gold?KM.gold:1')&&m('ggSpawnGolem').includes('(S.gold||[]).length*.4'),'golden parts = faster skills, tougher golem');
 { const [sc,en]=mk();const L={open:true,pts:[0,1,2,3,4].map(i=>({x:i*10,y:0}))};sc.crSplit({x:0,y:0},L,2);assert.strictEqual(en.length,2,'splitting root: 2 small');assert.ok(en.every(e=>e._lanePath===L&&e._laneI===2&&e.maxhp<100)); }
 assert.ok(Object.keys(ctx.CR_KINDS).length===3&&ctx.CR_KINDS.thick.cut>ctx.CR_KINDS.fast.cut&&ctx.CR_KINDS.thick.type==='tank','root kinds');assert.ok(src.includes('if(e&&e._crSplit){ e._crSplit=false;'),'split kill hook');
 assert.ok(src.includes('branch:full?18:CR_BRANCH_LIGHT'),'light mode branches too');

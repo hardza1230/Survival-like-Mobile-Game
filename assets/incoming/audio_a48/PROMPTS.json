@@ -1,0 +1,218 @@
+[
+ {
+  "key": "vo_ruby_tip_grandmasGolem",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Collect monster parts, bake them in the oven, then beat the monster!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "xmkc4RRZ4RAeuLBIKQ3U",
+   "character-cost": "15"
+  },
+  "file": "originals/vo_ruby_tip_grandmasGolem__t1.mp3",
+  "bytes": 81545,
+  "sha256": "9fb1c63337f9c4ab2f04662afc507d2aa7049094039718cbd4b6c26f6facda5f",
+  "stt": "Collect monster parts, bake them in the oven, then beat the monster.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_grandmasGolem",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Collect monster parts, bake them in the oven, then beat the monster!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "MzNDbNwDfz5RodMIonEp",
+   "character-cost": "15"
+  },
+  "file": "originals/vo_ruby_tip_grandmasGolem__t2.mp3",
+  "bytes": 80291,
+  "sha256": "f76aa06456a91608e32e98e9526b48826fe01e3f0bf68501dea0318a14720e92",
+  "stt": "Collect monster parts, bake them in the oven, then beat the monster.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_tip_grandmasGolem",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Collect monster parts, bake them in the oven, then beat the monster!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "jiLZ1kmqNXLLMm2Sr1B9",
+   "character-cost": "15"
+  },
+  "file": "originals/vo_ruby_tip_grandmasGolem__t3.mp3",
+  "bytes": 81545,
+  "sha256": "8968323220e87414dc48f300092be9ead0039b06ec05985ed4aee3becd04b5be",
+  "stt": "Collect monster parts, bake them in the oven, then beat the monster.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 1,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "WuhqkbIE735RVtuQlSF3",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t1.mp3",
+  "bytes": 33061,
+  "sha256": "0a2b4b26f73685894ca7ec879cd835e20d8b18abcd06579794328286567661ff",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 2,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.4
+   }
+  },
+  "response": {
+   "request-id": "bYfehjqd7whP6t3MQQIm",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t2.mp3",
+  "bytes": 33061,
+  "sha256": "9c0f51ab67bd6252a409b4205a864c961d5110a3b6e66bb474853eb46e070eaa",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 3,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.5
+   }
+  },
+  "response": {
+   "request-id": "KmqTRNuxBjrp2vkrFvmR",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t3.mp3",
+  "bytes": 33061,
+  "sha256": "fa9c91ba806f6f2de529ff5d877b911f61df71d9fc4f3002b2404db1a199af71",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 4,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.3
+   }
+  },
+  "response": {
+   "request-id": "BE21x3HpOfKZLQEz5QGF",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t4.mp3",
+  "bytes": 30554,
+  "sha256": "46137c17f02ce2ae88bcde1c4aaacac7721912cfa1fd082203864aba37e3d02e",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 5,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.25
+   }
+  },
+  "response": {
+   "request-id": "HBO85dm7TspxOfEcn1qg",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t5.mp3",
+  "bytes": 33061,
+  "sha256": "4287acaae65d09bf1dd19a52b0a019bcf08a6e5788811f4aa1e0c951e0e7ac9d",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ },
+ {
+  "key": "vo_ruby_short_grandmasGolem",
+  "take": 6,
+  "provider": "ElevenLabs TTS",
+  "endpoint": "/v1/text-to-speech/{ruby}",
+  "voice_id": "GVG9R2Ywg9D3iQVsW8Z6",
+  "parameters": {
+   "text": "Bake the monster parts!",
+   "model_id": "eleven_v4",
+   "apply_text_normalization": "off",
+   "voice_settings": {
+    "stability": 0.35
+   }
+  },
+  "response": {
+   "request-id": "Bt3201UWLROpFZP7piUE",
+   "character-cost": "5"
+  },
+  "file": "originals/vo_ruby_short_grandmasGolem__t6.mp3",
+  "bytes": 31807,
+  "sha256": "a890dbfc1f294c6c11c235414a7680c279c987fca5ea9be96c3ee994b28559ca",
+  "stt": "Bake the monster parts.",
+  "sttWordMatch": 1.0
+ }
+]

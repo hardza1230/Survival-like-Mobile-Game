@@ -29,7 +29,7 @@ for (const key of [
 // 2) C2_SIDE_MISSIONS includes mirrorPath (home 12) & lastLight (home 14) + drain skill is slowing splash
 assert(src.includes("{mission:'mirrorPath',home:12,key:'cs105_mirror_obj',icon:'🔮',color:0x9fe0ff}"), 'mirrorPath in C2_SIDE_MISSIONS');
 assert(!src.includes("{mission:'defendNectar'")&&!src.includes("{mission:'lastLight'"), 'v8.3.236 Defend Nectar is no longer a side mission');
-assert(src.includes("skill:'slowing splash'"), 'G2 drain skill updated to slowing splash');
+assert(src.includes("fx:'slows you'"), 'v8.3.273 the Drain family slows the player');
 assert(!src.includes('Q.pull=1.4'), 'G2 drain pull removed');
 
 // 3) Mission Progress 5 upgrades: behavioral tests
@@ -127,13 +127,13 @@ s.spawnLoot = (x, y, t) => { lootCalls.push(t); return {}; };
 s.lootHold = () => {};
 s.doubleClearMark = k => { doubleClear = k; };
 const golemEnt = { x: 10, y: 10, _g2Id: 7 };
-s._g2 = { golem: { e: golemEnt, id: 7, kinds: ['acid', 'frost', 'oven'], pts: 5, lab: { destroy() {} }, hpG: { destroy() {} } } };
+s._g2 = { golem: { e: golemEnt, id: 7, kinds: ['ant', 'frost', 'oven'], pts: 5, lab: { destroy() {} }, hpG: { destroy() {} } } };
 s.g2GolemDown(golemEnt);
 assert.equal(lootCalls.length, 1, 'Master Roast awards Rare+ Gear box even at pts < 6');
 assert.equal(s._runCurrency.recipeink, 1, 'Master Roast awards Recipe Ink');
 assert.equal(doubleClear, 'side', 'Golem down triggers doubleClearMark(side)');
-assert(src.includes('⚡ Auto-Fill Best'), 'Golem oven has Auto-Fill Best button');
-assert(src.includes('G2_ASK=3'), 'Bake panel opens by itself at 3 parts (v8.3.189)');
+assert(src.includes('⚡ Auto-Fill'), 'Golem oven has Auto-Fill Best button');
+assert(src.includes('G2_ASK=4'), 'Bake panel opens by itself when 4 of 6 spots have a part (v8.3.273)');
 
 // 6) Structural checks for Shake Trees, Hunger Herald, Frozen Pantry, Mirror Path, Clear the Fog, Escort
 assert(src.includes('t.waitFoes=[]'), 'Shake Trees tracks hive/mimic foes before incrementing progress');

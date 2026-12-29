@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.272**. Next release:8.3.273. Fetch the deploy branch before new work.
+Current release: **8.3.273**. Next release:8.3.274. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.272 — Every Place Has a Level** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.273 — Patchwork Monster** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -33,7 +33,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - **อัปเดตเอกสารหลักให้ตรงโค้ดอัตโนมัติทุกครั้ง (1 ธ.ค.):** ทุกครั้งที่มีการเพิ่ม/แก้/เปลี่ยน/ปิดระบบ อาร์ต หรือเสียง ต้องอัปเดตเอกสารหลัก (`README.md`, `docs/PROJECT_SUMMARY_TH.md`, `docs/STATUS.md` และ `docs/ECRS.md` เมื่อเกี่ยวกับการตัด/ยุบระบบ) ไปพร้อมกันใน commit เดียวเสมอ (`scripts/bump-version.mjs` ซิงก์เลขเวอร์ชันและวันที่ให้โดยอัตโนมัติ และ AI ต้องแก้ตาราง/คำอธิบายระบบที่มีการเปลี่ยนแปลงให้ตรงกับโค้ดจริงทุกครั้ง ห้ามปล่อยให้เอกสารค้างรุ่นเก่า)
 
 ## 3. โครงไฟล์
-- **โค้ดเกมอยู่ใน `src/NN-*.js`:** 29 ไฟล์ แผนที่อยู่ที่ `src/README.md` · **แก้ที่ src แล้วรัน `npm run build:game`**
+- **โค้ดเกมอยู่ใน `src/NN-*.js`:** 30 ไฟล์ แผนที่อยู่ที่ `src/README.md` · **แก้ที่ src แล้วรัน `npm run build:game`**
   - `game.js` สร้างจาก src และ commit ไว้ · ห้ามแก้ตรง (check, CI และ hook จะล้มถ้าไม่ตรงกัน)
   - `index.html` โหลด `phaser.min.js` 3.80.1 + `game.js`
 - **asset:** ไฟล์อยู่ใน `assets/` · คีย์อยู่ใน `ASSET_IMAGES` / `ASSET_SHEETS` / `ASSET_FX` / `ASSET_AUDIO` / `TEMPLE_UI`
