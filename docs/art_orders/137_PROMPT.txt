@@ -1,0 +1,47 @@
+You are the art production AI for the mobile game Mochi Mayhem. Produce art order 137: patchwork kitchen monster parts, new dish icons and new trees. 16 files.
+
+CONTEXT
+The player collects body parts dropped by monsters and bakes them in Grandma's oven. The game stacks the six chosen parts, from any mix of families, into one strange patchwork monster and moves each part separately. The same image is also the pickup icon at 36 px, so every silhouette must read at that size.
+
+STYLE
+Dark fairy tale made of food and kitchen things. Painted 2D game art, dark warm outline, 2-3 step shading, one strong highlight. Odd, a little creepy, never gory. Follow docs/art_orders/00_STYLE_GUIDE.md and match the existing monsters of each stage.
+
+NEVER
+No text, crown, skull, bone, blood, real organs, round mochi hero shape, ground shadow, white halo or background.
+
+GROUP A: 7 SHEETS, 42 PARTS
+Each PNG is 768x512, 32-bit RGBA, transparent, 6 cells of 256x256, 3 columns x 2 rows, still images, at least 8 px margin in every cell.
+Cell order: 0 head, 1 body, 2 arm, 3 leg, 4 back, 5 heart.
+Joints must be at the same place in every sheet, within 6 px, because parts are swapped between families:
+- head: neck joint at (128,232), head above it, facing the viewer.
+- body: centered at (128,128), about 170 wide and 190 tall. It receives the neck at (128,44), shoulders at (54,88) and (202,88), hips at (92,206) and (164,206), heart at (128,132), back piece at (128,110).
+- arm: ONE arm only, shoulder joint at (60,44), hanging down and to the right. The game mirrors it.
+- leg: ONE leg only, hip joint at (128,28), foot touching y=236. The game mirrors it.
+- back: root at (128,210), spreading up and outward, drawn to sit behind the body.
+- heart: centered at (128,128), about 150 wide, symmetrical.
+Give every joint a ragged, stitched or syrup-dripping edge so the seam is hidden. No clean cuts.
+
+- km_ant (Sour Ant): glossy green-black ant shell plates, sour acid crystals, amber-green glow in the cracks. Head: ant head, big pincer jaws, cluster of glowing eyes. Body: segmented ant thorax, hard shell, acid glowing in the cracks. Arm: many-jointed ant arm ending in a pincer. Leg: thin double-bent ant leg with a hook foot. Back: two clear acid sacs with crystal spines. Heart: clear green acid gland, bubbles inside.
+- km_drain (Drain Foam): teal slime and dirty foam bubbles, old brass pipes, valve wheels, drain grates. Head: drain-grate mask overflowing with foam, one glowing eye behind the bars. Body: dented brass barrel wrapped in slime, small gauge. Arm: bent multi-joint pipe arm, valve-wheel fist. Leg: short pipe leg standing on a foam clump. Back: three pipe chimneys puffing foam. Heart: turquoise whirlpool inside a brass ring.
+- km_chili (Chili Engine): red chili skin, black iron furnace plates, ember light, curled green stems. Head: wrinkled chili head, fanged grin, curved stem, smoke from the mouth. Body: round iron furnace with a fire slot, chili skin around it. Arm: iron chain arm ending in sharp chili claws. Leg: iron piston leg with a tiny frying-pan foot. Back: row of chili fins like a dragon back, ember tips. Heart: heart-shaped chili glowing with fire.
+- km_frost (Sugar Frost): pale blue ice, frozen sugar crust, melted ice-cream drips, icicles. Head: upside-down ice-cream cone head, cold glowing eyes, icicle teeth. Body: ice block with candies frozen inside. Arm: melting ice-cream arm with icicle claws. Leg: cracked popsicle leg with an ice-cube foot. Back: ice crystals spread like a fan. Heart: six-point snow crystal inside clear ice.
+- km_oven (Crown Oven): burnt pastry crust, dark plum bricks, purple Hunger glow, tarnished cutlery. Head: oven door as a mouth, fork teeth, purple glow inside. Body: cracked plum oven bricks, burnt dough in the gaps. Arm: burnt pretzel arm gripping a carving knife. Leg: burnt baguette leg with purple glowing cracks. Back: small chimney with forks and knives stuck in it. Heart: pulsing plum brick coal.
+- km_garden (Fermented Garden): teal-green mushrooms, honeycomb, thorny vines, bioluminescent spores. Head: drooping mushroom cap head, three glowing eyes under it. Body: honeycomb torso dripping dark honey. Arm: twisted thorn-vine arm ending in a biting flower. Leg: twisted root leg with a spread foot. Back: torn clear insect wings and shelf mushrooms. Heart: teal glowing bud with floating spores.
+- km_ash (Ashen Seed): grey ash straw, burnt husks, broken stained glass, faint orange ember veins. Head: straw head with a burnt leaf hat, stained-glass shard eyes. Body: cracked giant seed husk, red ember inside. Arm: burnt branch arm with a harvest-sickle hand. Leg: straw leg tied with rope, root foot. Back: stained-glass shards spread like wings. Heart: dull golden seed inside a twig cage.
+
+GROUP B: 6 DISH ICONS (256x256, transparent, 12 px margin, shown at 40-54 px, same look as assets/incoming/mission_popup126/ic_gp_*.png)
+- ic_gp_broth: bowl of clear golden soup, steam curling like leaves.
+- ic_gp_part: checkered cloth bundle tied in a knot, an ant pincer and an icicle sticking out.
+- ic_gp_crumbs: small cloth pouch of glowing golden cookie crumbs.
+- ic_gp_shield: rice ball shaped like a shield with a seaweed band.
+- ic_gp_honey: large glossy honey drop on a wooden spoon.
+- ic_gp_bun: fluffy steamed bun with star sparkles rising from the top.
+
+GROUP C: 3 TREES (512x320, 2 cells of 256x320, transparent, trunk base at bottom center, same line and shape language as st87_tree_golden)
+Cell 0 is standing still, cell 1 is after shaking. Same trunk position in both cells.
+- st137_tree_bomb: round red fruit with lit fuses, then the fruit is gone and thin smoke is left.
+- st137_tree_candy: pink cotton-candy leaves full of hanging sweets, then the sweets are gone and the leaves sag.
+- st137_tree_great: huge old twisted tree, asleep with closed eyes, then awake with glowing eyes and an open wooden mouth.
+
+DELIVERY
+assets/incoming/kitchen_monster137/ with one PNG per key, MANIFEST.json (key, file, bytes, sha256, width, height, frameWidth, frameHeight, frameCount, columns, loop, anchor, background, and joints for group A), PROMPTS.json and QA_REPORT.json. In the QA report include 3 test monsters assembled from mixed families.
