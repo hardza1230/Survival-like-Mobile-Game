@@ -1,6 +1,6 @@
 # 135 — Equipment ชุดใหม่ 80 ชิ้น (5 แผ่น) · ใบสั่งงานอาร์ต
 
-สถานะ: 🟡 รออาร์ต · เขียน 28 ธ.ค. 2026 (เกม v8.3.258) · ยังไม่มีโค้ด · **ชื่อและจำนวนเป็นข้อเสนอ เจ้าของปรับได้ก่อนส่งวาด** · prompt พร้อมใช้: `135_PROMPT.txt`
+สถานะ: 🟠 ได้ไฟล์ครบ 5/5 · รอเจ้าของอนุมัติค่าพลัง · เขียน 28 ธ.ค. 2026
 ส่งไฟล์ที่ `assets/incoming/equipment135/` พร้อม `MANIFEST.json`, `PROMPTS.json`, `QA_REPORT.json`
 สไตล์ตาม `00_STYLE_GUIDE.md` และของเดิมใน `assets/gear/` (เปิดดู `gloves/gl_iron.webp`, `boots/bo_wind.webp`, `rings/ri_gold.webp` ก่อนวาด) · PNG32 alpha จริง · **ห้ามมีตัวหนังสือในภาพ**
 

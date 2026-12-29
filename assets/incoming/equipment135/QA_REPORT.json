@@ -1,0 +1,1010 @@
+{
+  "order": 135,
+  "reviewSizesPx": [
+    42,
+    64,
+    130
+  ],
+  "files": [
+    {
+      "file": "eq135_gloves.png",
+      "format": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "border8pxFullyTransparent": true,
+      "identicalCells": 0,
+      "visualReview": {
+        "passed": true,
+        "reviewSizesPx": [
+          42,
+          64,
+          130
+        ],
+        "background": "#342443",
+        "notes": "16 matching pairs in order. Cuffs, claw tips, mitt shapes and silhouette details distinguish the pairs. No lettering, halos or clipped subjects."
+      },
+      "cells": [
+        {
+          "index": 1,
+          "key": "gl_biscuit_grips",
+          "alphaBounds": [
+            22,
+            30,
+            234,
+            226
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 2,
+          "key": "gl_jam_jar_gauntlets",
+          "alphaBounds": [
+            22,
+            34,
+            234,
+            222
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 3,
+          "key": "gl_honeycomb_fists",
+          "alphaBounds": [
+            22,
+            34,
+            234,
+            222
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 4,
+          "key": "gl_rubber_scrubbers",
+          "alphaBounds": [
+            22,
+            31,
+            234,
+            224
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 5,
+          "key": "gl_valve_grips",
+          "alphaBounds": [
+            22,
+            33,
+            234,
+            222
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 6,
+          "key": "gl_pressure_knuckles",
+          "alphaBounds": [
+            23,
+            22,
+            232,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 7,
+          "key": "gl_char_mitts",
+          "alphaBounds": [
+            22,
+            24,
+            234,
+            231
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 8,
+          "key": "gl_chili_claws",
+          "alphaBounds": [
+            22,
+            26,
+            234,
+            230
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 9,
+          "key": "gl_magma_kneaders",
+          "alphaBounds": [
+            22,
+            28,
+            234,
+            228
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 10,
+          "key": "gl_snowball_mittens",
+          "alphaBounds": [
+            22,
+            34,
+            234,
+            221
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 11,
+          "key": "gl_icicle_fingers",
+          "alphaBounds": [
+            22,
+            24,
+            234,
+            231
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 12,
+          "key": "gl_glacier_hands",
+          "alphaBounds": [
+            22,
+            33,
+            234,
+            222
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 13,
+          "key": "gl_hollow_wraps",
+          "alphaBounds": [
+            22,
+            26,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 14,
+          "key": "gl_thorn_clutches",
+          "alphaBounds": [
+            22,
+            31,
+            234,
+            225
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 15,
+          "key": "gl_maw_gauntlets",
+          "alphaBounds": [
+            22,
+            29,
+            234,
+            227
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 16,
+          "key": "lg_sugar_titan_hands",
+          "alphaBounds": [
+            22,
+            38,
+            234,
+            218
+          ],
+          "transparentMargin": 22
+        }
+      ]
+    },
+    {
+      "file": "eq135_armor.png",
+      "format": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "border8pxFullyTransparent": true,
+      "identicalCells": 0,
+      "visualReview": {
+        "passed": true,
+        "reviewSizesPx": [
+          42,
+          64,
+          130
+        ],
+        "background": "#342443",
+        "notes": "16 front-facing items in order. Cloth, structured plates, boiler shell and organic silhouettes remain identifiable. No lettering, halos or clipped subjects."
+      },
+      "cells": [
+        {
+          "index": 1,
+          "key": "ar_flour_sack_vest",
+          "alphaBounds": [
+            22,
+            22,
+            233,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 2,
+          "key": "ar_waffle_plate",
+          "alphaBounds": [
+            23,
+            22,
+            233,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 3,
+          "key": "ar_caramel_cuirass",
+          "alphaBounds": [
+            22,
+            27,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 4,
+          "key": "ar_raincoat",
+          "alphaBounds": [
+            22,
+            24,
+            234,
+            231
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 5,
+          "key": "ar_grate_mail",
+          "alphaBounds": [
+            22,
+            29,
+            234,
+            227
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 6,
+          "key": "ar_boiler_suit",
+          "alphaBounds": [
+            22,
+            24,
+            234,
+            232
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 7,
+          "key": "ar_soot_jacket",
+          "alphaBounds": [
+            22,
+            36,
+            234,
+            219
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 8,
+          "key": "ar_griddle_guard",
+          "alphaBounds": [
+            22,
+            31,
+            234,
+            224
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 9,
+          "key": "ar_ember_mantle",
+          "alphaBounds": [
+            22,
+            30,
+            234,
+            226
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 10,
+          "key": "ar_puffy_parka",
+          "alphaBounds": [
+            22,
+            27,
+            234,
+            228
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 11,
+          "key": "ar_sleet_mail",
+          "alphaBounds": [
+            22,
+            29,
+            234,
+            226
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 12,
+          "key": "ar_aurora_plate",
+          "alphaBounds": [
+            22,
+            32,
+            234,
+            224
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 13,
+          "key": "ar_tattered_feast_coat",
+          "alphaBounds": [
+            22,
+            26,
+            234,
+            230
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 14,
+          "key": "ar_root_carapace",
+          "alphaBounds": [
+            23,
+            22,
+            232,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 15,
+          "key": "ar_crownless_regalia",
+          "alphaBounds": [
+            22,
+            22,
+            234,
+            233
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 16,
+          "key": "lg_heart_seed_aegis",
+          "alphaBounds": [
+            22,
+            22,
+            233,
+            234
+          ],
+          "transparentMargin": 22
+        }
+      ]
+    },
+    {
+      "file": "eq135_boots.png",
+      "format": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "border8pxFullyTransparent": true,
+      "identicalCells": 0,
+      "visualReview": {
+        "passed": true,
+        "reviewSizesPx": [
+          42,
+          64,
+          130
+        ],
+        "background": "#342443",
+        "notes": "16 matching pairs in order. Sole profiles, ankles and attachments distinguish the shoes. No lettering, halos or clipped subjects."
+      },
+      "cells": [
+        {
+          "index": 1,
+          "key": "bo_cookie_clogs",
+          "alphaBounds": [
+            22,
+            39,
+            234,
+            217
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 2,
+          "key": "bo_licorice_laces",
+          "alphaBounds": [
+            22,
+            32,
+            234,
+            224
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 3,
+          "key": "bo_butter_skates",
+          "alphaBounds": [
+            22,
+            33,
+            234,
+            223
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 4,
+          "key": "bo_puddle_galoshes",
+          "alphaBounds": [
+            22,
+            36,
+            234,
+            219
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 5,
+          "key": "bo_pipe_stompers",
+          "alphaBounds": [
+            22,
+            25,
+            234,
+            231
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 6,
+          "key": "bo_bubble_jets",
+          "alphaBounds": [
+            22,
+            25,
+            234,
+            230
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 7,
+          "key": "bo_ash_sandals",
+          "alphaBounds": [
+            22,
+            41,
+            234,
+            215
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 8,
+          "key": "bo_pepper_kicks",
+          "alphaBounds": [
+            22,
+            35,
+            234,
+            220
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 9,
+          "key": "bo_furnace_greaves",
+          "alphaBounds": [
+            25,
+            22,
+            230,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 10,
+          "key": "bo_woolly_boots",
+          "alphaBounds": [
+            22,
+            30,
+            234,
+            226
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 11,
+          "key": "bo_frostbite_cleats",
+          "alphaBounds": [
+            22,
+            26,
+            234,
+            230
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 12,
+          "key": "bo_blizzard_striders",
+          "alphaBounds": [
+            22,
+            24,
+            234,
+            231
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 13,
+          "key": "bo_sleepwalker_slippers",
+          "alphaBounds": [
+            22,
+            50,
+            234,
+            206
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 14,
+          "key": "bo_bramble_walkers",
+          "alphaBounds": [
+            22,
+            23,
+            234,
+            232
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 15,
+          "key": "bo_nightfall_heels",
+          "alphaBounds": [
+            22,
+            27,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 16,
+          "key": "lg_rainbow_road_runners",
+          "alphaBounds": [
+            22,
+            38,
+            234,
+            218
+          ],
+          "transparentMargin": 22
+        }
+      ]
+    },
+    {
+      "file": "eq135_amulet.png",
+      "format": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "border8pxFullyTransparent": true,
+      "identicalCells": 0,
+      "visualReview": {
+        "passed": true,
+        "reviewSizesPx": [
+          42,
+          64,
+          130
+        ],
+        "background": "#342443",
+        "notes": "16 pendants in order. Pendant shapes and attached hardware stay readable on dark purple. No lettering, halos or clipped subjects."
+      },
+      "cells": [
+        {
+          "index": 1,
+          "key": "am_pretzel_charm",
+          "alphaBounds": [
+            35,
+            22,
+            220,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 2,
+          "key": "am_cherry_twins",
+          "alphaBounds": [
+            38,
+            22,
+            217,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 3,
+          "key": "am_royal_icing_locket",
+          "alphaBounds": [
+            28,
+            22,
+            227,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 4,
+          "key": "am_bottle_cap_tag",
+          "alphaBounds": [
+            41,
+            22,
+            214,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 5,
+          "key": "am_pearl_drop",
+          "alphaBounds": [
+            57,
+            22,
+            199,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 6,
+          "key": "am_tide_compass",
+          "alphaBounds": [
+            22,
+            23,
+            234,
+            233
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 7,
+          "key": "am_match_bundle",
+          "alphaBounds": [
+            25,
+            22,
+            230,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 8,
+          "key": "am_pepper_pendant",
+          "alphaBounds": [
+            49,
+            22,
+            207,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 9,
+          "key": "am_sunforge_core",
+          "alphaBounds": [
+            25,
+            22,
+            230,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 10,
+          "key": "am_snowflake_tag",
+          "alphaBounds": [
+            43,
+            22,
+            213,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 11,
+          "key": "am_frozen_berry",
+          "alphaBounds": [
+            39,
+            22,
+            216,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 12,
+          "key": "am_polar_lantern",
+          "alphaBounds": [
+            53,
+            22,
+            202,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 13,
+          "key": "am_loose_tooth",
+          "alphaBounds": [
+            51,
+            22,
+            204,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 14,
+          "key": "am_sleeping_eye",
+          "alphaBounds": [
+            28,
+            22,
+            228,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 15,
+          "key": "am_eclipse_bite",
+          "alphaBounds": [
+            35,
+            22,
+            220,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 16,
+          "key": "lg_first_sprout",
+          "alphaBounds": [
+            51,
+            22,
+            204,
+            234
+          ],
+          "transparentMargin": 22
+        }
+      ]
+    },
+    {
+      "file": "eq135_ring.png",
+      "format": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "border8pxFullyTransparent": true,
+      "identicalCells": 0,
+      "visualReview": {
+        "passed": true,
+        "reviewSizesPx": [
+          42,
+          64,
+          130
+        ],
+        "background": "#342443",
+        "notes": "16 angled rings in order. Settings and band profiles remain identifiable. No lettering, halos or clipped subjects."
+      },
+      "cells": [
+        {
+          "index": 1,
+          "key": "ri_doughnut_ring",
+          "alphaBounds": [
+            23,
+            22,
+            233,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 2,
+          "key": "ri_butterscotch_band",
+          "alphaBounds": [
+            23,
+            22,
+            233,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 3,
+          "key": "ri_honey_seal",
+          "alphaBounds": [
+            26,
+            22,
+            229,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 4,
+          "key": "ri_washer_ring",
+          "alphaBounds": [
+            27,
+            22,
+            229,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 5,
+          "key": "ri_bubble_ring",
+          "alphaBounds": [
+            29,
+            22,
+            226,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 6,
+          "key": "ri_whirlpool_band",
+          "alphaBounds": [
+            28,
+            22,
+            228,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 7,
+          "key": "ri_copper_coil",
+          "alphaBounds": [
+            26,
+            22,
+            229,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 8,
+          "key": "ri_paprika_signet",
+          "alphaBounds": [
+            22,
+            23,
+            234,
+            232
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 9,
+          "key": "ri_cinder_crown",
+          "alphaBounds": [
+            22,
+            27,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 10,
+          "key": "ri_ice_pop_ring",
+          "alphaBounds": [
+            36,
+            22,
+            219,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 11,
+          "key": "ri_frosted_twin",
+          "alphaBounds": [
+            22,
+            31,
+            234,
+            224
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 12,
+          "key": "ri_star_of_winter",
+          "alphaBounds": [
+            22,
+            23,
+            234,
+            232
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 13,
+          "key": "ri_crumb_ring",
+          "alphaBounds": [
+            22,
+            29,
+            234,
+            226
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 14,
+          "key": "ri_briar_band",
+          "alphaBounds": [
+            22,
+            26,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 15,
+          "key": "ri_empty_setting",
+          "alphaBounds": [
+            29,
+            22,
+            227,
+            234
+          ],
+          "transparentMargin": 22
+        },
+        {
+          "index": 16,
+          "key": "lg_wishing_star_ring",
+          "alphaBounds": [
+            22,
+            27,
+            234,
+            229
+          ],
+          "transparentMargin": 22
+        }
+      ]
+    }
+  ]
+}

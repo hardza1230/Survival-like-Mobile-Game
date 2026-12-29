@@ -20,7 +20,7 @@ assert(src.includes("if(this._lure||this._sticky||o&&(o.type==='cleanAir'||o.typ
   t.crownRootRun(L,.01); assert(L.close); t.player={x:500,y:0}; t.crownRootRun(L,.2); assert.equal(L.st,'strike'); assert.equal(e.hurt.length,0); assert.equal(L.hold,1.6,'perfect dodge: stuck longer'); assert(e.stop.includes(140)); assert.equal(t.sugarRun,3+3,'perfect +3, 3 kills +3'); assert.equal(el.hp,70,'Elite loses 30%'); assert.equal(L.kills,3);
   t._rel={rootpact:true}; t.crownRootLeave(L); assert.deepEqual(cur,[['recipeink',1]],'Root Pact pays on survival'); }
 { const {t}=mk(9); const L=t.spawnCrownRoot(); t.mode='mini'; t.crownRootRun(L,.05); assert.equal(t._lure,null); }
-assert(src.includes("if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); }"),'a miniboss or boss clears both events');
+assert(src.includes("if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); this.harvestEventClear?.(); }"),'a miniboss or boss clears both events');
 assert.equal(src.split('this.seedRiftEventEnd?.(false); this.clearCrownRoot?.();').length,3,'stage start and end clean up'); assert(!/clearHungerCrack\?\.\(\);this\.clearCrownRoot/.test(src),'finishing a mission does not remove the root');
 // no longer a mission anywhere
 assert(src.includes("objectives:['hunt','purge','capture'],lead:null,   /* v8.3.200")&&!/MISSION_HOME=\{[^}]*breakRoots/.test(src)&&src.includes("DELVE_MISSIONS=['hunt','purge','capture','cleanAir','mirrorPath','hungersMouth','frozenPantry','grandmasGolem'];")&&!src.includes("id:'root_lure'"));

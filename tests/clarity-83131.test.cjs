@@ -22,7 +22,7 @@ assert(method('hungerCrackHud').includes("'Final wave '+Math.max(1,c.fwN||0)+'/'
 assert(s.includes("'Uses 1 🪨 · spent even if you fall'"),'Domain warning');
 assert(method('ultTick').includes('S.dt-=dt;if(S.dt<=0)this.ultFinish(o,S,\'take\')'),'Ultimatum auto Take');
 assert(s.includes("FP_ROLE_ICON[role])||null,mk=!cap&&k%5===2"),'Pantry role icons');
-assert(s.includes("kind==='hive'?[0,1].map(()=>this.sigText(q.x,q.y-40,'🐝',18))"),'hive bees');
+assert(s.includes("t.waitFoes.push(m)")&&s.includes('Defeat the angry bees to clear the tree'),'hive bees');   /* v8.3.269 */
 assert(method('ggTick').includes('this.missionEdgeMarks?.(S.carriers.filter('),'Golem edge marks');
 // edge marks: only off-screen points, max 4, the rest hidden
 const E=vm.runInNewContext('class K{'+method('missionEdgeMarks')+'};K',{Math,Phaser:{Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}}});

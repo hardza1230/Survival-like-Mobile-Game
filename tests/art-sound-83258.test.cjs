@@ -4,7 +4,7 @@ for(const r of JSON.parse(fs.readFileSync('assets/incoming/audio_a46/MANIFEST.js
 let n=0;for(const [d,out,only] of [['playstyle130','playstyle118'],['dream131','dream131',/^dr_(gate_frame|zone_gate)$/],['story_maps132','story_maps132']])for(const r of JSON.parse(fs.readFileSync(`assets/incoming/${d}/MANIFEST.json`))){ if(only&&!only.test(r.key))continue;
   const raw=fs.readFileSync(`assets/incoming/${d}/${r.key}.png`);assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),r.sha256,r.key);
   const f=`assets/art/${out}/${r.key}.webp`,b=fs.readFileSync(f);assert.equal(b.toString('latin1',0,4)+b.toString('latin1',8,12),'RIFFWEBP',f);assert(src.includes(`${r.key}:'${f}'`),r.key);n++; }
-assert.equal(n,30);
+assert.equal(n,49);
 const ids=[...src.matchAll(/ps118_[a-z_]+(?=:')/g)].map(m=>m[0]);assert.equal(new Set(ids).size,ids.length,'no duplicate keys');
 assert(src.includes("if(k==='dr_gate_frame')return 'menu'; if(/^(?:sm|dr)_/.test(k))return 'stage';"),'lazy class');
 assert(/STORY_MAPS\[idx\]&&!this\._dreamRequested/.test(src),'wall art only for its own stage');

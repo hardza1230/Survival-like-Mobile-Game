@@ -92,7 +92,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.268';
+const GAME_VERSION = '8.3.269';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -238,7 +238,7 @@ const CHARMS=[
   {k:'trees',m:'shakeTrees',fem:'🌰',frag:'Golden Seed',em:'🌳',name:'Seed Pouch',desc:'Gear boxes drop 50% more often'},
   {k:'mirror',m:'mirrorPath',fem:'🔮',frag:'Mirror Shard',em:'💠',name:'Mirror Charm',desc:'Clear the stage: +1 gear box'},
   {k:'vault',m:'vaultAltar',fem:'🗝️',frag:'Key Piece',em:'🔑',name:'Vault Key',desc:'Clear the stage: +1 Epic or better box'},
-  {k:'nectar',m:'seasonCycle',fem:'🌸',frag:'Nectar Drop',em:'🍯',name:'Nectar Vial',desc:'Heal 30% once when HP falls below 25%'}
+  {k:'nectar',m:'purge',fem:'🌸',frag:'Nectar Drop',em:'🍯',name:'Nectar Vial',desc:'Heal 30% once when HP falls below 25%'}
 ];
 const CHEST_HITS=3,CHEST_AUTO_MS=1200,CHEST_FLIP=.25,CHEST_FLIP_MS=800,CHEST_SIL_MS=600,CHEST_DROP_MS=620,CHEST_COL={common:0x8bd3a0,rare:0xffcf5a,epic:0xc9a3ff,legend:0xff8f3a};
 const MULTI_KILL=[[15,'GREAT!',0xffe27a],[30,'AMAZING!',0xff9ad0],[50,'MOCHI MAYHEM!',0xff7a4a]],MULTI_WIN=1.5,MULTI_CD=8,LOOT_SLAM_MS={epic:700,legend:1000},KILL_ZOOM={elite:.03,mini:.05};

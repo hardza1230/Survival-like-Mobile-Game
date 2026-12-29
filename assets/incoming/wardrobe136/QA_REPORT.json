@@ -1,0 +1,840 @@
+{
+  "order": 136,
+  "files": [
+    {
+      "file": "cos136_back1.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        64,
+        200
+      ],
+      "visualReview": "All 12 cases visually checked with a centered 135×230 px hero-occlusion oval in a 384 px cell. Leaf, cloth ears, letter, bear ears, jar lid, rolled blanket, bread, icing, guitar neck, parasol rim, bottle fins and book tabs remain visible.",
+      "cells": [
+        {
+          "key": "back_strawpack",
+          "alphaBounds": [
+            33,
+            27,
+            352,
+            357
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_bento",
+          "alphaBounds": [
+            27,
+            35,
+            357,
+            349
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_messenger",
+          "alphaBounds": [
+            33,
+            27,
+            352,
+            357
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_bearpack",
+          "alphaBounds": [
+            27,
+            49,
+            357,
+            335
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_jar",
+          "alphaBounds": [
+            27,
+            34,
+            357,
+            350
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_camper",
+          "alphaBounds": [
+            27,
+            46,
+            357,
+            339
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_basket",
+          "alphaBounds": [
+            27,
+            38,
+            357,
+            347
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_snail",
+          "alphaBounds": [
+            27,
+            48,
+            357,
+            337
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_guitar",
+          "alphaBounds": [
+            56,
+            27,
+            328,
+            357
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_umbrella",
+          "alphaBounds": [
+            45,
+            27,
+            340,
+            357
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_rocket",
+          "alphaBounds": [
+            27,
+            59,
+            357,
+            325
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_books",
+          "alphaBounds": [
+            27,
+            43,
+            357,
+            342
+          ],
+          "transparentMargin": 27
+        }
+      ]
+    },
+    {
+      "file": "cos136_back2.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        64,
+        200
+      ],
+      "visualReview": "All 12 cases visually checked with the centered hero-occlusion oval. Wide cape hems and wings, bow lobes, tail curl and prop outlines remain visible. Matching 384 px back anchors.",
+      "cells": [
+        {
+          "key": "back_cape_picnic",
+          "alphaBounds": [
+            27,
+            79,
+            357,
+            305
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_cape_star",
+          "alphaBounds": [
+            27,
+            67,
+            357,
+            318
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_cape_leaf",
+          "alphaBounds": [
+            27,
+            62,
+            357,
+            322
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_bow",
+          "alphaBounds": [
+            27,
+            46,
+            357,
+            339
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_tail_fox",
+          "alphaBounds": [
+            27,
+            28,
+            357,
+            356
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_tail_dragon",
+          "alphaBounds": [
+            27,
+            69,
+            357,
+            316
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_fairy",
+          "alphaBounds": [
+            27,
+            81,
+            357,
+            304
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_bat",
+          "alphaBounds": [
+            27,
+            115,
+            357,
+            270
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_leafwing",
+          "alphaBounds": [
+            27,
+            86,
+            357,
+            299
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_balloons",
+          "alphaBounds": [
+            50,
+            27,
+            335,
+            357
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_flags",
+          "alphaBounds": [
+            27,
+            82,
+            357,
+            303
+          ],
+          "transparentMargin": 27
+        },
+        {
+          "key": "back_sunflower",
+          "alphaBounds": [
+            27,
+            39,
+            357,
+            345
+          ],
+          "transparentMargin": 27
+        }
+      ]
+    },
+    {
+      "file": "cos136_hats.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        22,
+        105
+      ],
+      "visualReview": "Twelve individual hats and headpieces in reading order. Clean contours and common bottom fit pivot.",
+      "cells": [
+        {
+          "key": "hat_tophat",
+          "alphaBounds": [
+            43,
+            37,
+            341,
+            291
+          ],
+          "transparentMargin": 37
+        },
+        {
+          "key": "hat_party",
+          "alphaBounds": [
+            73,
+            37,
+            311,
+            291
+          ],
+          "transparentMargin": 37
+        },
+        {
+          "key": "hat_bear",
+          "alphaBounds": [
+            42,
+            105,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_pirate",
+          "alphaBounds": [
+            42,
+            94,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_mushroom",
+          "alphaBounds": [
+            42,
+            78,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_cherry",
+          "alphaBounds": [
+            66,
+            37,
+            319,
+            291
+          ],
+          "transparentMargin": 37
+        },
+        {
+          "key": "hat_sprout",
+          "alphaBounds": [
+            55,
+            37,
+            329,
+            291
+          ],
+          "transparentMargin": 37
+        },
+        {
+          "key": "hat_santa",
+          "alphaBounds": [
+            42,
+            66,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_teacup",
+          "alphaBounds": [
+            42,
+            63,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_flower",
+          "alphaBounds": [
+            42,
+            117,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_helmet",
+          "alphaBounds": [
+            42,
+            96,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        },
+        {
+          "key": "hat_pancake",
+          "alphaBounds": [
+            42,
+            46,
+            342,
+            291
+          ],
+          "transparentMargin": 42
+        }
+      ]
+    },
+    {
+      "file": "cos136_face_neck.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        10,
+        15,
+        45,
+        70
+      ],
+      "visualReview": "Six bridge-anchored glasses/masks followed by six top-anchored neck items. Main outlines and broad color fills remain recognizable.",
+      "cells": [
+        {
+          "key": "glasses_flower",
+          "alphaBounds": [
+            33,
+            92,
+            363,
+            292
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "glasses_aviator",
+          "alphaBounds": [
+            33,
+            101,
+            363,
+            283
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "glasses_donut",
+          "alphaBounds": [
+            33,
+            99,
+            363,
+            286
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "glasses_mask",
+          "alphaBounds": [
+            33,
+            53,
+            363,
+            331
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "glasses_goggles",
+          "alphaBounds": [
+            33,
+            103,
+            363,
+            282
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "glasses_swirl",
+          "alphaBounds": [
+            33,
+            96,
+            363,
+            289
+          ],
+          "transparentMargin": 21
+        },
+        {
+          "key": "neck_tie",
+          "alphaBounds": [
+            110,
+            150,
+            274,
+            330
+          ],
+          "transparentMargin": 54
+        },
+        {
+          "key": "neck_pearls",
+          "alphaBounds": [
+            95,
+            150,
+            290,
+            289
+          ],
+          "transparentMargin": 94
+        },
+        {
+          "key": "neck_bib",
+          "alphaBounds": [
+            95,
+            150,
+            290,
+            319
+          ],
+          "transparentMargin": 65
+        },
+        {
+          "key": "neck_medal",
+          "alphaBounds": [
+            103,
+            150,
+            281,
+            330
+          ],
+          "transparentMargin": 54
+        },
+        {
+          "key": "neck_fur",
+          "alphaBounds": [
+            95,
+            150,
+            290,
+            310
+          ],
+          "transparentMargin": 74
+        },
+        {
+          "key": "neck_leaf",
+          "alphaBounds": [
+            95,
+            150,
+            290,
+            312
+          ],
+          "transparentMargin": 72
+        }
+      ]
+    },
+    {
+      "file": "cos136_pets.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        38,
+        100
+      ],
+      "visualReview": "Twelve individual right-facing companions with distinct shapes and clean outlines. Detached from ground with no cast shadow.",
+      "cells": [
+        {
+          "key": "pet_hamster",
+          "alphaBounds": [
+            19,
+            18,
+            237,
+            238
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_cat",
+          "alphaBounds": [
+            18,
+            45,
+            238,
+            212
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_frog",
+          "alphaBounds": [
+            29,
+            18,
+            228,
+            238
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_bee",
+          "alphaBounds": [
+            22,
+            18,
+            235,
+            238
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_dragon",
+          "alphaBounds": [
+            18,
+            27,
+            238,
+            229
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_ghost",
+          "alphaBounds": [
+            18,
+            27,
+            238,
+            230
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_octo",
+          "alphaBounds": [
+            20,
+            18,
+            237,
+            238
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_hedgehog",
+          "alphaBounds": [
+            18,
+            38,
+            238,
+            218
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_corgi",
+          "alphaBounds": [
+            18,
+            29,
+            238,
+            228
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_owl",
+          "alphaBounds": [
+            18,
+            19,
+            238,
+            238
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_axolotl",
+          "alphaBounds": [
+            18,
+            51,
+            238,
+            205
+          ],
+          "transparentMargin": 18
+        },
+        {
+          "key": "pet_robot",
+          "alphaBounds": [
+            18,
+            18,
+            238,
+            238
+          ],
+          "transparentMargin": 18
+        }
+      ]
+    },
+    {
+      "file": "cos136_trails.png",
+      "passed": true,
+      "mode": "PNG32 RGBA",
+      "dimensions": [
+        512,
+        384
+      ],
+      "realAlpha": true,
+      "allCellsOccupied": true,
+      "duplicateCells": 0,
+      "displaySizesPx": [
+        17
+      ],
+      "visualReview": "Twelve distinct simple motifs. Last cell uses the individually regenerated single popcorn puff with wide padding.",
+      "cells": [
+        {
+          "key": "trail_paw",
+          "alphaBounds": [
+            9,
+            16,
+            119,
+            113
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_cookie",
+          "alphaBounds": [
+            9,
+            9,
+            119,
+            119
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_butterfly",
+          "alphaBounds": [
+            9,
+            21,
+            119,
+            108
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_feather",
+          "alphaBounds": [
+            9,
+            17,
+            119,
+            111
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_flame",
+          "alphaBounds": [
+            14,
+            9,
+            114,
+            119
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_moon",
+          "alphaBounds": [
+            10,
+            9,
+            118,
+            119
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_maple",
+          "alphaBounds": [
+            9,
+            11,
+            119,
+            118
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_gem",
+          "alphaBounds": [
+            9,
+            11,
+            119,
+            118
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_cloud",
+          "alphaBounds": [
+            9,
+            21,
+            119,
+            108
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_clover",
+          "alphaBounds": [
+            13,
+            9,
+            116,
+            119
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_ghost",
+          "alphaBounds": [
+            9,
+            16,
+            119,
+            112
+          ],
+          "transparentMargin": 9
+        },
+        {
+          "key": "trail_popcorn",
+          "alphaBounds": [
+            9,
+            14,
+            119,
+            114
+          ],
+          "transparentMargin": 9
+        }
+      ]
+    }
+  ]
+}

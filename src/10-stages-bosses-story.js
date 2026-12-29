@@ -157,7 +157,7 @@ const STAGES = [
     waves:6, recommendedPower:4200, miniAt:2, mini:'Royal Stinger', boss:'Ferment Hornet Queen', bossHp:6800, bossDmg:72 },
   { name:'Four-Season Conservatory', en:'Four-Season Conservatory', emoji:'🌦️', grid:0x29364a, tint:0x8fdcff, chapter:1, chapterStage:4, ready:true,
     lore:'Time-ferment forces heat, frost, toxic rain and storm to bloom together inside a shattered glass garden',
-    objectives:['hunt','seasonCycle','capture'],lead:'seasonCycle',
+    objectives:['hunt','purge','capture'],lead:null,   /* v8.3.269 เจ้าของ: Seasonal Harvest เป็นเหตุการณ์สุ่ม (HS_EVENT) */
     waves:6, recommendedPower:5700, miniAt:2, mini:'Season Keeper', boss:'Chronobloom Orchid', bossHp:8200, bossDmg:82 },
   { name:'Root Throne', en:'Root Throne', emoji:'🌳', grid:0x24172b, tint:0xd56bff, chapter:1, chapterStage:5, ready:true,
     lore:'All memory roots converge on a living throne — and point onward to the one who planted the First Tree',

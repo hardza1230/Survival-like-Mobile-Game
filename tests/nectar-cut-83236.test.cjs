@@ -7,5 +7,5 @@ for(const m of s.matchAll(/objectives:\[([^\]]*)\]/g))assert(!m[1].includes('def
 // the Nectar Vial must stay earnable: every charm comes from a mission that is still in the game
 const cut=s.match(/MISSION_CUT=(\[[^\]]*\])/)[1],ch=[...s.match(/const CHARMS=\[[\s\S]*?\n\];/)[0].matchAll(/k:'(\w+)',m:'(\w+)'/g)];
 assert.equal(ch.length,8); for(const [,k,m] of ch)assert(!cut.includes("'"+m+"'"),k+' charm source is alive');
-assert.equal(ch.find(q=>q[1]==='nectar')[2],'seasonCycle'); assert(s.includes("lead:'seasonCycle'"));
+assert.equal(ch.find(q=>q[1]==='nectar')[2],'purge'); assert(!s.includes("lead:'seasonCycle'")&&!/objectives:\[[^\]]*seasonCycle/.test(s));   /* v8.3.269 Harvest = random event */
 console.log('nectar-cut-83236: ok');

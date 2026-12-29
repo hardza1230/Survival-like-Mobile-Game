@@ -20,7 +20,7 @@ console.log('pantry paint + gear glow ok');
 assert(method('fpThaw').includes("this._holdFire=false; S.global=false;")&&method('sigClear').includes('this._holdFire=false;')&&s.includes('if(!this._holdFire)for(const key in this.skills){')&&s.includes('T:full?10:12'),'hold fire + short paint');
 console.log('pantry hold-fire ok');
 // v8.1.126 owner: Chapter 2 and 3 stages get a lead (signature) mission too, like Chapter 1.
-for(const t of ['cleanAir','seasonCycle','shakeTrees','mirrorPath','vaultAltar'])assert(s.includes(t+"'],lead:'"+t+"'")||s.includes("lead:'"+t+"'"),'lead '+t);
+for(const t of ['cleanAir','shakeTrees','mirrorPath','vaultAltar'])assert(s.includes(t+"'],lead:'"+t+"'")||s.includes("lead:'"+t+"'"),'lead '+t);
 assert(!s.includes("lead:'defendNectar'")&&!s.includes("lead:'lastLight'"),'v8.3.236 Defend Nectar cut from C2-1 and C3-5');
 assert(s.includes("objectives:['hunt','capture'],lead:'hunt',"),'v8.2.83 C3-1: Seed Rift is a random event, not the lead mission');
 assert(s.includes("objectives:['hunt','purge','capture'],lead:null,   /* v8.3.236"),'C2-1 has no lead');

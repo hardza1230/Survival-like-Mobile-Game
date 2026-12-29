@@ -165,5 +165,730 @@
         ]
       }
     ]
+  },
+  {
+    "key": "sm_pipe_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 30.91,
+      "floorMeanLuminance": 59.17
+    },
+    "visualReview": "Checked a 3×3 repeat and the dark stage palette against the existing walkable floor."
+  },
+  {
+    "key": "sm_pipe_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Reviewed lip/face band boundaries and the horizontal 3× repeat."
+  },
+  {
+    "key": "sm_pipe_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 28008,
+        "blockedColumns": 400
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 28206,
+        "blockedColumns": 400
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 28596,
+        "blockedColumns": 400
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 25953,
+        "blockedColumns": 366
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 23508,
+        "blockedColumns": 334
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 18645,
+        "blockedColumns": 266
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 14737,
+        "blockedColumns": 215
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0
+      }
+    ],
+    "visualReview": "Reviewed eight poses in order on a dark background. Center lane clears and final side remnants fit outside the middle 400 px."
+  },
+  {
+    "key": "sm_pipe_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 22,
+          "top": 14,
+          "width": 211,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 34,
+          "top": 14,
+          "width": 188,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 26,
+          "top": 14,
+          "width": 204,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 21,
+          "top": 14,
+          "width": 214,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 44,
+          "top": 14,
+          "width": 168,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 11,
+          "top": 25,
+          "width": 234,
+          "height": 223
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Reviewed six distinct ordered props, bottom anchors and clean transparent edges."
+  },
+  {
+    "key": "sm_belt_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 24.3,
+      "floorMeanLuminance": 48.27
+    },
+    "visualReview": "Checked a 3×3 repeat and the dark stage palette against the existing walkable floor."
+  },
+  {
+    "key": "sm_belt_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Reviewed lip/face band boundaries and the horizontal 3× repeat."
+  },
+  {
+    "key": "sm_belt_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 29963,
+        "blockedColumns": 400
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 30043,
+        "blockedColumns": 400
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 29874,
+        "blockedColumns": 398
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 26278,
+        "blockedColumns": 354
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 24323,
+        "blockedColumns": 328
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 18058,
+        "blockedColumns": 246
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 14828,
+        "blockedColumns": 204
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0
+      }
+    ],
+    "visualReview": "Reviewed eight poses in order on a dark background. Center lane clears and final side remnants fit outside the middle 400 px."
+  },
+  {
+    "key": "sm_belt_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 20,
+          "top": 14,
+          "width": 216,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 37,
+          "width": 234,
+          "height": 211
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 24,
+          "top": 14,
+          "width": 208,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 13,
+          "top": 14,
+          "width": 229,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 22,
+          "top": 14,
+          "width": 212,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 40,
+          "top": 14,
+          "width": 176,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Reviewed six distinct ordered props, bottom anchors and clean transparent edges."
+  },
+  {
+    "key": "sm_ice_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 39.45,
+      "floorMeanLuminance": 88.23
+    },
+    "visualReview": "Checked a 3×3 repeat and the dark stage palette against the existing walkable floor."
+  },
+  {
+    "key": "sm_ice_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Reviewed lip/face band boundaries and the horizontal 3× repeat."
+  },
+  {
+    "key": "sm_ice_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 31914,
+        "blockedColumns": 400
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 31909,
+        "blockedColumns": 400
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 31970,
+        "blockedColumns": 400
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 29581,
+        "blockedColumns": 383
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 27850,
+        "blockedColumns": 370
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 23071,
+        "blockedColumns": 348
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 17187,
+        "blockedColumns": 294
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0
+      }
+    ],
+    "visualReview": "Reviewed eight poses in order on a dark background. Center lane clears and final side remnants fit outside the middle 400 px."
+  },
+  {
+    "key": "sm_ice_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 16,
+          "top": 14,
+          "width": 224,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 11,
+          "top": 74,
+          "width": 234,
+          "height": 174
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 29,
+          "width": 234,
+          "height": 219
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 36,
+          "top": 14,
+          "width": 184,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 11,
+          "top": 58,
+          "width": 234,
+          "height": 190
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 45,
+          "top": 14,
+          "width": 166,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Reviewed six distinct ordered props, bottom anchors and clean transparent edges."
+  },
+  {
+    "key": "sm_oven_wall",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "leftRight": 0,
+      "topBottom": 0,
+      "wallMeanLuminance": 19.11,
+      "floorMeanLuminance": 35.86
+    },
+    "visualReview": "Checked a 3×3 repeat and the dark stage palette against the existing walkable floor."
+  },
+  {
+    "key": "sm_oven_edge",
+    "width": 512,
+    "height": 192,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": {
+      "lip": {
+        "leftRight": 0
+      },
+      "face": {
+        "leftRight": 0
+      }
+    },
+    "visualReview": "Reviewed lip/face band boundaries and the horizontal 3× repeat."
+  },
+  {
+    "key": "sm_oven_gate",
+    "width": 1024,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "center400AlphaPixels": 32545,
+        "blockedColumns": 400,
+        "innerCore": 5668
+      },
+      {
+        "index": 1,
+        "center400AlphaPixels": 32545,
+        "blockedColumns": 400,
+        "innerCore": 5679
+      },
+      {
+        "index": 2,
+        "center400AlphaPixels": 32259,
+        "blockedColumns": 400,
+        "innerCore": 5670
+      },
+      {
+        "index": 3,
+        "center400AlphaPixels": 30168,
+        "blockedColumns": 400,
+        "innerCore": 3448
+      },
+      {
+        "index": 4,
+        "center400AlphaPixels": 28394,
+        "blockedColumns": 400,
+        "innerCore": 1902
+      },
+      {
+        "index": 5,
+        "center400AlphaPixels": 22978,
+        "blockedColumns": 400,
+        "innerCore": 1917
+      },
+      {
+        "index": 6,
+        "center400AlphaPixels": 20352,
+        "blockedColumns": 400,
+        "innerCore": 1886
+      },
+      {
+        "index": 7,
+        "center400AlphaPixels": 0,
+        "blockedColumns": 0,
+        "innerCore": 0
+      }
+    ],
+    "visualReview": "Reviewed eight poses in order on a dark background. Center lane clears and final side remnants fit outside the middle 400 px."
+  },
+  {
+    "key": "sm_oven_set",
+    "width": 768,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 6,
+    "background": "transparent",
+    "checks": [
+      {
+        "index": 0,
+        "bounds": {
+          "left": 11,
+          "top": 66,
+          "width": 234,
+          "height": 182
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 1,
+        "bounds": {
+          "left": 23,
+          "top": 14,
+          "width": 209,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 2,
+        "bounds": {
+          "left": 11,
+          "top": 90,
+          "width": 234,
+          "height": 158
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 3,
+        "bounds": {
+          "left": 11,
+          "top": 85,
+          "width": 234,
+          "height": 163
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 4,
+        "bounds": {
+          "left": 15,
+          "top": 14,
+          "width": 225,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      },
+      {
+        "index": 5,
+        "bounds": {
+          "left": 15,
+          "top": 14,
+          "width": 225,
+          "height": 234
+        },
+        "transparentBorder8px": true
+      }
+    ],
+    "visualReview": "Reviewed six distinct ordered props, bottom anchors and clean transparent edges."
+  },
+  {
+    "key": "sm_belt_strip",
+    "width": 256,
+    "height": 128,
+    "rgba8": true,
+    "distinctFrames": 1,
+    "background": "opaque",
+    "checks": [
+      {
+        "index": 0,
+        "leftRight": 0
+      }
+    ],
+    "visualReview": "Reviewed repeating ribbed conveyor and right-facing relief arrows."
+  },
+  {
+    "key": "sm_pipe_water",
+    "width": 512,
+    "height": 512,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "opaque",
+    "checks": [
+      {
+        "index": 0,
+        "leftRight": 0
+      },
+      {
+        "index": 1,
+        "leftRight": 0
+      },
+      {
+        "index": 2,
+        "leftRight": 0
+      },
+      {
+        "index": 3,
+        "leftRight": 0
+      },
+      {
+        "index": 4,
+        "leftRight": 0
+      },
+      {
+        "index": 5,
+        "leftRight": 0
+      },
+      {
+        "index": 6,
+        "leftRight": 0
+      },
+      {
+        "index": 7,
+        "leftRight": 0
+      }
+    ],
+    "visualReview": "Reviewed eight sequential dark-green water cells with small drifting foam accents and a repeating edge."
+  },
+  {
+    "key": "sm_oven_ember",
+    "width": 512,
+    "height": 256,
+    "rgba8": true,
+    "distinctFrames": 8,
+    "background": "black",
+    "checks": [
+      {
+        "index": 0,
+        "leftRight": 0
+      },
+      {
+        "index": 1,
+        "leftRight": 0
+      },
+      {
+        "index": 2,
+        "leftRight": 0
+      },
+      {
+        "index": 3,
+        "leftRight": 0
+      },
+      {
+        "index": 4,
+        "leftRight": 0
+      },
+      {
+        "index": 5,
+        "leftRight": 0
+      },
+      {
+        "index": 6,
+        "leftRight": 0
+      },
+      {
+        "index": 7,
+        "leftRight": 0
+      }
+    ],
+    "visualReview": "Reviewed eight subtle ember states along a fixed line on pure black; no visible grid labels or subject discontinuity."
   }
 ]
