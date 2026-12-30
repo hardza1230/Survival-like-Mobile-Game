@@ -11,8 +11,8 @@ for(const m of man.filter(m=>m.key.startsWith('char_'))){ const k=m.key.replace(
 const cos=grab('const SKIN_PRICE=','/* v8.3.202 เจ้าของ: ปีก');
 const g=vm.createContext({Math,COSMETICS:[],COS_RETIRED:[],COS_SLOTS:[],ASSET_IMAGES:{card_momo__plain:'x'},GM:{v:false,on(){return this.v;}},Save:{data:{threads:9999},save(){},spendThreads(){return true;},threads:()=>9999}});
 vm.runInContext(cos+';this.Cos=Cos;',g);const C=g.Cos;
-assert.strictEqual(C.skin('momo').tag,'plain','default');assert.strictEqual(C.skin('mint'),null);assert.ok(C.skinOwns('momo_battle')&&!C.buySkin('momo_plain')&&!C.buySkin('momo_battle'));
-assert.ok(C.setSkin('momo','momo_battle'));assert.strictEqual(C.skin('momo'),null,'battle outfit = base art');assert.strictEqual(C.skinSel('momo').id,'momo_battle');C.setSkin('momo',null);assert.strictEqual(C.skin('momo').tag,'plain');
+assert.strictEqual(C.skin('momo'),null,'v8.3.279 default = Battle Outfit');assert.strictEqual(C.skinSel('momo').id,'momo_battle');assert.ok(C.setSkin('momo','momo_plain'));assert.strictEqual(C.skin('momo').tag,'plain');assert.strictEqual(C.skin('mint'),null);assert.ok(C.skinOwns('momo_battle')&&!C.buySkin('momo_plain')&&!C.buySkin('momo_battle'));
+assert.ok(C.setSkin('momo','momo_battle'));assert.strictEqual(C.skin('momo'),null,'battle outfit = base art');assert.strictEqual(C.skinSel('momo').id,'momo_battle');C.setSkin('momo',null);assert.strictEqual(C.skinSel('momo').id,'momo_battle');C.setSkin('momo','momo_plain');
 C.teeNext(0);C.teeNext(1);C.teeNext(1);assert.deepStrictEqual([...C.tee()],[1,2]);const set=C.setNow('momo');assert.strictEqual(set.skin,'momo_plain');assert.deepStrictEqual([...set.tee],[1,2],'saved outfit keeps colours');
 g.ASSET_IMAGES={};assert.strictEqual(C.skin('momo'),null,'no art = base art');
 assert.ok(!src.includes("GM.opt('hat')"),'v8.3.223: hat and glasses are sold, no GM switch');
@@ -21,4 +21,7 @@ const body=src.match(/\n  (plainTick\(\)\{[\s\S]*?\n  )\/\/ /)[1];vm.runInContex
 const mk=()=>({active:true,width:96,setVisible(v){this.v=v;return this;},setPosition(x,y){this.x=x;this.y=y;return this;},setScale(){return this;},setRotation(r){this.r=r;return this;},setFlipX(f){this.f=f;return this;},setAlpha(){return this;},setOrigin(){return this;},setDepth(){return this;}});
 const p={active:true,visible:true,texture:{key:'char_momo_run'},frame:{name:0},flipX:false,scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:100,y:100,alpha:1,depth:5},o=mk(),t={_plainG:[{g:{slot:'hat',p:[.5,.75],f:ctx.F.hat.momo},o}],player:p,_skinSwapped:[['char_momo_run','q']],plainAnchor(k){return this._skinSwapped.some(d=>d[0]===k)?ctx.anc[k]:null;}};
 ctx.T.plainTick.call(t);const dx=o.x-100;assert.ok(o.v&&dx>5&&o.y<90);p.flipX=true;ctx.T.plainTick.call(t);assert.ok(Math.abs(o.x-100+dx)<1e-6&&o.f===true);t._skinSwapped=[];ctx.T.plainTick.call(t);assert.strictEqual(o.v,false);
-assert.ok(/art\\\/skins\(\?:69\|12\[12\]\)/.test(src),'menu-lazy');console.log('plain-outfit-83204: OK');
+assert.ok(/art\\\/skins\(\?:69\|12\[12\]\)/.test(src),'menu-lazy');{ // v8.3.279 owner: everyone moves to the main outfit once; bought outfits and later choices stay
+  g.ASSET_IMAGES={card_momo__plain:'x',card_mint__snow:'x',card_taro__plain:'x'};const d=g.Save.data;d.cos={own:{},eq:{},sown:{mint_snow:1},skin:{momo:'momo_plain',mint:'mint_snow',taro:'taro_plain'}};
+  assert.strictEqual(C.skinSel('momo').id,'momo_battle');assert.strictEqual(C.skinSel('taro').id,'taro_battle');assert.strictEqual(C.skinSel('mint').id,'mint_snow');C.setSkin('momo','momo_plain');assert.strictEqual(C.skinSel('momo').id,'momo_plain','reset runs once'); }
+console.log('plain-outfit-83204: OK');

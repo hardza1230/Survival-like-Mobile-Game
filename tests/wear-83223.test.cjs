@@ -27,7 +27,7 @@ assert.deepStrictEqual([...g.plainGear()].map(q=>q.k),['cos_glasses_round']); as
 // in a stage: every hero in Everyday, nothing with the battle outfit
 Cos.toggle('hat_beret'); for(const h of HERO)ctx.ASSET_IMAGES['card_'+h+'__plain']='x';
 const O=()=>{ const o={active:true,width:96}; o.setOrigin=(x,y)=>{o._ox=x;return o;}; for(const f of ['setTint','setScale','setRotation','setFlipX','setAlpha','setDepth'])o[f]=v=>{o['_'+f]=v;return o;}; o.setVisible=v=>{o.v=v;return o;}; o.setPosition=(x,y)=>{o.x=x;o.y=y;return o;}; return o; };
-for(const h of HERO){ const s=Object.assign(new ctx.G(),{character:h,realTex:()=>true,add:{image:O},camWorld(){},_cosObjs:[],_skinSwapped:[['char_'+h,'q']],player:{active:true,visible:true,texture:{key:'char_'+h},frame:{name:0},scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:0,y:0,alpha:1,depth:5}});
+for(const h of HERO){ Cos.setSkin(h,h+'_plain'); const s=Object.assign(new ctx.G(),{character:h,realTex:()=>true,add:{image:O},camWorld(){},_cosObjs:[],_skinSwapped:[['char_'+h,'q']],player:{active:true,visible:true,texture:{key:'char_'+h},frame:{name:0},scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:0,y:0,alpha:1,depth:5}});
   s.plainSetup(); assert.strictEqual(s._plainG.length,2,h); s.plainDepth(); s.plainTick(); const [gl,hat]=s._plainG.map(q=>q.o); assert.ok(gl.v&&hat.v&&hat.y<gl.y&&hat._setDepth>gl._setDepth&&gl._setDepth>5,h);
   Cos.setSkin(h,h+'_battle'); s.plainSetup(); assert.strictEqual(s._plainG,null,h+' battle outfit'); }
 assert.ok(m('buildWardrobe').includes('TABS.forEach')&&src.includes('worn with the Everyday outfit'));

@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **30 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.278** · `game.js` ~35.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 31 ไฟล์)
+ฐานโค้ด: **v8.3.279** · `game.js` ~35.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 31 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -73,7 +73,7 @@
 | แจ้งเตือน + Daily Streak (v8.3.85) | `Notify` (src/09): id 7100–7103 สวน · 7110 รายวัน 19:00 (`NOTIFY_HOUR`) · 7111 +48 ชม. · 7112 +7 วัน · ตั้งใหม่ทุกครั้งที่แอปเข้าพื้นหลัง (`appStateChange`) · ขอสิทธิ์ `lobbyNotifyAsk` หลัง C1-2 · `Streak` (src/09): `STREAK_FREEZE_WEEK` 1 · `STREAK_MILESTONES` 7/30/100 วัน = Sugar 500/2000/6000 + Thread 10/40/120 · ป้าย 🔥 ใต้โปรไฟล์ Lobby · `lobbyRubyReturn` |
 | อีเวนต์รายสัปดาห์ (v8.3.86 · อาร์ตใบ 107 v8.3.87: `EVENT_ART_KEYS` menu-lazy `loadEventArt` · `lobbyFestival` หิมะ+พวงมาลัย) | `Events` (src/09): สัปดาห์นับจาก `EVENT_EPOCH` วนครบ 6 อัน (`WEEK_EVENTS`) · เปิดหลังจบ C1 · แต้มจากเคลียร์ด่าน/โหนด Delve (`eventClearCue`) · เป้า `EVENT_GOAL` 3/8/15 รางวัล `EVENT_REWARD` · 🍪 `eventCookies` ร้าน `EVENT_SHOP` · Lucky = `luckyMul` ใน `rollCombatSituation`/`delveSitPick` · Gold Rush = `goldChance` · Deep Delve = `delveStep` + `delveSave` · Boss Rush Week เปิดหน้า `bossrush` ที่ซ่อนไว้ · Boss of the Week = `startBotw` (Boss Rush 1 ตัว Hard · `botwRecord`) · Invasion = `tickThief`/`thiefCaught` · เทศกาลหนาว `EVENT_FESTIVAL` |
 | หน้า Event + หน้าย่อย Rift ชุดใหม่ (v8.3.177) | `buildEvent` แบบหน้าเดียว · ตัวช่วยวาด `evPanel` / `evText` / `evBtn` / `evTile` (src/21) ใช้ร่วมกับ `buildGate`, `buildSideGates`, `buildSeedPage`, `buildJewelPage`, `buildHungerMouthEvent` · ภาพเดิมในเกม โหลดตอนเปิดหน้า `EVENT_PAGE_KEYS` · ไม่มีภาพ = กล่องวาดด้วยโค้ด · รางวัล ราคา และกติกาไม่เปลี่ยน |
-| ชุดเรียบ Everyday (v8.3.206) | ครบ 6 ตัว: ใบ 121 Strawberry + ใบ 122 อีก 5 ตัว · ตัวรองใส่ตาม (`supArt` ใบ 123) · ฟรีและเป็นชุดเริ่มต้น (`def`) · ชุดเดิม = Battle Outfit ฟรี (`base`) · สีเสื้อ/กางเกงฟรีใน Wardrobe (`Cos.tee` `plainDye`) · หมวก/แว่นเกาะหัวทุกเฟรม (`COS_ANCHOR`) เปิดขายแล้ว v8.3.223 |
+| ชุดเรียบ Everyday (v8.3.206) | ครบ 6 ตัว: ใบ 121 Strawberry + ใบ 122 อีก 5 ตัว · ตัวรองใส่ตาม (`supArt` ใบ 123) · ฟรี · ชุดรองตั้งแต่ v8.3.279 · ชุดหลัก = Battle Outfit (`base` + `def`) · สีเสื้อ/กางเกงฟรีใน Wardrobe (`Cos.tee` `plainDye`) · หมวก/แว่นเกาะหัวทุกเฟรม (`COS_ANCHOR`) เปิดขายแล้ว v8.3.223 |
 | ตัวรอง AI + คอมโบ (v8.3.207) | ตี 3 จังหวะ/1.5 วิ (`SUPPORT_CHAIN`) · ล็อกเป้า ≥ 1 วิ · หน้าที่ประจำตัว `SUPPORT_ROLE` (บอส / กลุ่ม / ใกล้ผู้เล่น / เลือดน้อย) · ดาเมจรวม 40% เท่าเดิม |
 | VFX ต่อสู้ (v8.3.208) | ตัวช่วยกลาง `fxNew`/`glowPop`/`shockPop`/`blastWarn` · 12 จุดเดิมที่เป็นวงเรียบเปลี่ยนเป็นอาร์ตย้อมสี · ปิดเองเมื่อ VFX = 0 หรือเครื่องช้า (`PERF.lvl>=2`) |
 | ความสะใจ (v8.3.209) | วงล้อ `openPrizeWheel` · `playSlam` ของดี/ฆ่ารวด (`MULTI_KILL` 15/30/50 ใน 1.5 วิ เว้น 8 วิ) · `uiShake`/`uiPunch`/`camPunch` ตามค่า Screen Shake · ไม่ขึ้นตอนสู้บอส |
@@ -86,6 +86,7 @@
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
 | ลายเสื้อ/กางเกง (v8.3.224–225) | อย่างละ 10 ลาย ตัวละ 150 🧶 (กางเกงใช้สูตรลายเดียวกับเสื้อ) · `SHIRT_PAT` (สูตรลาย) + `shirtPaint` ลงผ่านหน้ากากเสื้อ `PLAIN_MASK` ตามจุดคอ `COS_ANCHOR` · ชุด Everyday เท่านั้น · เพิ่มลาย = เพิ่ม 1 สูตร + 1 แถว `COSMETICS` |
 | Patchwork Monster (v8.3.273) | `src/29-game-kitchen-monster.js` · ชิ้นส่วน `{s ตำแหน่ง,f ตระกูล,t ระดับ}` ใน `g2parts` (ของเก่าแปลงด้วย `kmFix`) · `kmFigure` ต่อตัวจาก `km_<ตระกูล>` · `kmTick` ออกทีละท่าทุก 2.5 วิ: หัว 5 นัด, แขนทุบ, ขาพุ่ง, หลังวงกระสุน, ลำตัวเลือด +20%, หัวใจเรียกลูกน้อง 2 ตัวทุก 6 วิ · ตระกูลประจำด่าน `kmStage` 70% · แต้มรวม = ระดับ ÷ 2 (รางวัลสูงสุดเท่าเดิม) · ใช้ร่วมเตาในด่าน + ภารกิจ `grandmasGolem` |
+| ชุดหลัก (v8.3.279) | `def` ใน `SKINS` = Battle Outfit ครบ 6 ตัว · Everyday เป็นชุดรองฟรี · ย้ายเซฟครั้งเดียว `cos.main279` |
 | ลูกเล่นตัวรอง + Duo Unique (v8.3.278) | `SUPPORT_TRICK` วิที่ 3 ครั้งเดียวต่อการเรียก (`src/29-game-support-tricks.js`) · `supportDuo` Unique คู่ ตัวรอง ×1.5 |
 | วงล้อ 12 ช่อง (v8.3.278) | `WHEEL_SLOTS`, `WHEEL_X`, `wheelExtras`: Gear ×2, Epic Gear, Gumdrop, Twist Cream ×3, Monster Part · บอสเพิ่ม Sugar ถุงใหญ่ + Rift fragments 5 |
 | Escort / เลือดบอส / Titan (v8.3.278) | `WISP_LAN` 4 ดวง hold 8 วิ · `BOSS_HP_LV_KNEE=16`, `BOSS_HP_LV_LATE=.06` · `titanHop` |

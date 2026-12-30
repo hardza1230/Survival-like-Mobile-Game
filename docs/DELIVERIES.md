@@ -1,6 +1,14 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.278 — Heroes Fight Together
+# Latest delivery: v8.3.279 — Battle Outfits Are Back
+
+- เจ้าของ: เปลี่ยนชุดหลักทุกตัวเป็น Battle Outfit · Everyday เป็นชุดรอง · เปลี่ยนให้ทุกคนครั้งเดียว
+- `src/08` `SKINS`: `def` ย้ายจาก Everyday ไป Battle Outfit ครบ 6 ตัว (ฟรีทั้งคู่) · `Cos.data` ล้างตัวเลือก Everyday ในเซฟเดิมครั้งเดียว (`cos.main279`) · ชุดพิเศษที่ใส่อยู่และชุดที่บันทึกไว้ไม่เปลี่ยน
+- `src/22`: ปุ่มของชุดหลักที่ใส่อยู่ขึ้น "Wearing · Main outfit"
+- ลายและสีเสื้อ/กางเกงเห็นเฉพาะตอนใส่ Everyday เหมือนเดิม
+- เทสต์: `tests/plain-outfit-83204`, `tests/plain-outfit-83206`
+
+# Previous delivery: v8.3.278 — Heroes Fight Together
 
 - เจ้าของ: ตัวรองยังไม่เด่น (เลือก A+B) · วงล้อของน้อย · Escort สั้น · บอสง่ายเพราะเลเวลสูง (ไม่แตะมอนในด่าน) · Titan Crush ให้ลื่นและกระแทกมากขึ้น
 - **A ลูกเล่นตัวรอง** (`src/29-game-support-tricks.js` · `SUPPORT_TRICK` วิที่ 3 ครั้งเดียวต่อการเรียก): Strawberry Mark +20% ดาเมจ 6 วิ · Deep Chill แช่แข็ง 1.5 วิ (รัศมี 210 · บอสช้า 50%) · Come at Me ดึงมอน 4 วิ (รัศมี 280 · ไม่ดึงบอส/มอนแดง) · Spark Link สายฟ้าระหว่างฮีโร่ 6 วิ (40% DPS ทุก .5 วิ) · Juice Toss 3 แก้ว แก้วละ 5% HP อยู่ 8 วิ · Rune Circle 6 วิ สกิลเร็วขึ้น 25% (รัศมี 115)
@@ -10,12 +18,3 @@
 - **เลือดบอส** (`BOSS_HP_LV_KNEE=16`, `BOSS_HP_LV_LATE=.06`): เลเวลที่เกิน 16 เพิ่ม 6% ต่อเลเวล (เดิม 2%) · Lv24 ×1.78 · Lv32 ×2.26 · มอน/Elite และดาเมจบอสเท่าเดิม
 - **Titan Crush** (`titanHop`, `titanLand`, `TITAN_HOP=26`): ลอยโค้งจริง เงาเล็กลง ลงพื้นตรงจังหวะดาเมจ ตัวยุบ ฝุ่น จอสั่น · ดาเมจเท่าเดิม
 - เทสต์: `tests/support-tricks-83278.test.cjs`
-
-# Previous delivery: v8.3.277 — Hunger Crack Runs Free
-
-- เจ้าของ: รอยแยกไม่กลืนกับด่าน · ต้องลามเองไม่ต้องยืนใกล้ · อยู่ในห้อง · ไปจนจบแม้เวฟจบแล้ว
-- `src/23`: ลามเอง (`HC_CRAWL` เดิม 60–72 px/วิ · ตัด `HC_FOLLOW`) · เส้นทางอยู่ในห้องที่เกิด (`hungerCrackRoom` ห่างขอบ 90 px) · `crackLive`/`crackTail` เดินต่อตอนเดินไปห้องถัดไปและตอนรอมินิบอส/บอส
-- `src/24`: ไม่มีเวลาหมด 115 วิ สำหรับรอยแยก · เวฟแบบภารกิจหลักไม่จบจนกว่ารอยแยกจบ · `src/29-game-story-map` `smapWait`: มินิบอส/บอสรอจนปิดรอยแยก · `src/25`: มอนรอยแยกไม่ถูกลบตอนจบเวฟ
-- `drawHungerCrack`: ร่องดินแตกปากหยัก ใช้สีพื้นของด่าน (`SMAP_LOOK`) แสงม่วงเหลือเฉพาะก้นร่อง มีเศษหินและรอยร้าวแขนง
-- ข้อความและเสียง Ruby: ตัดคลิปเดิมเหลือครึ่งหลัง "It races to the next hole!" / "Clear the holes!" (`vo_ruby_*_capture2.mp3`)
-- เทสต์: `tests/hunger-crack.test.cjs`

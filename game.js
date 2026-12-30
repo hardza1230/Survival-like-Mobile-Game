@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.278';
+const GAME_VERSION = '8.3.279';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -499,6 +499,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.279',date:'2026-12-30',title:'Battle Outfits Are Back',items:['Every hero wears the Battle Outfit as the main outfit again','Everyday outfits stay free in Wardrobe, Skins']},
   {v:'8.3.278',date:'2026-12-29',title:'Heroes Fight Together',items:['Support heroes have a signature trick: a mark, a deep chill, a taunt, a lightning link, healing juice or a rune circle','Use your Unique while your Support is out and both heroes cast together','Prize wheels show 12 slots with more gear, Gumdrops, monster parts and currency','Escort the Wisp has 4 lanterns, and each one must be guarded for 8 seconds','Bosses gain more HP when you pass level 16','Cocoa’s Titan slam jumps higher and lands harder']},
   {v:'8.3.277',date:'2026-12-29',title:'Hunger Crack Runs Free',items:['The Hunger Crack now spreads on its own, stays inside its room and keeps going until it is sealed, even after the wave ends','Mini bosses and bosses wait until the crack is sealed','The crack now looks like broken ground in each stage’s own colors']},
   {v:'8.3.276',date:'2026-12-29',title:'Tidier Upgrade Page',items:['Gumdrops, Enchant and Heart Seed show pictures and only what you own','Equipment mods are shorter and easier to read','Tap ? on each page for the full rules']},
@@ -9144,24 +9145,25 @@ const COS_SLOTS=[['skin','Skins'],['wings','Back'],['pet','Pets'],['trail','Trai
 const SKIN_PRICE=1200;
 const SKINS=[
   {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
-  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1,def:1},   /* v8.3.205 เจ้าของ: ชุดเรียบ (ใบ 121) = ชุดเริ่มต้นฟรี · def = ใส่เมื่อยังไม่เลือกชุด */
-  {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
+  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1},   /* ชุดเรียบ (ใบ 121) ฟรี · v8.3.279 เจ้าของ: เป็นชุดรอง · ชุดหลัก (def = ใส่เมื่อยังไม่เลือกชุด) = Battle Outfit */
+  {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1,def:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
   {id:'mint_snow',hero:'mint',tag:'snow',name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
   {id:'cocoa_chef',hero:'cocoa',tag:'chef',name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
   {id:'taro_star',hero:'taro',tag:'star',name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
   {id:'yuzu_summer',hero:'yuzu',tag:'summer',name:'Summer Splash',col:0xffd06a,icon:['skin_icons69',4]},
   {id:'sesame_moon',hero:'sesame',tag:'moon',name:'Moon Rabbit',col:0xfff4d8,icon:['skin_icons69',5]},
-  /* v8.3.206 ใบ 122: ชุดเรียบของอีก 5 ตัว = ชุดเริ่มต้นฟรี · ชุดเดิมเป็นคอสตูมฟรี */
-  {id:'mint_plain',hero:'mint',tag:'plain',name:'Everyday',col:0x8fe8c8,icon:['skin_icon_mint_plain'],free:1,def:1},{id:'mint_battle',hero:'mint',tag:'',name:'Battle Outfit',col:0x5fd0c0,icon:[''],free:1,base:1},
-  {id:'cocoa_plain',hero:'cocoa',tag:'plain',name:'Everyday',col:0xd8a070,icon:['skin_icon_cocoa_plain'],free:1,def:1},{id:'cocoa_battle',hero:'cocoa',tag:'',name:'Battle Outfit',col:0xb87848,icon:[''],free:1,base:1},
-  {id:'taro_plain',hero:'taro',tag:'plain',name:'Everyday',col:0xc8b0f0,icon:['skin_icon_taro_plain'],free:1,def:1},{id:'taro_battle',hero:'taro',tag:'',name:'Battle Outfit',col:0x9a78d8,icon:[''],free:1,base:1},
-  {id:'yuzu_plain',hero:'yuzu',tag:'plain',name:'Everyday',col:0xffd070,icon:['skin_icon_yuzu_plain'],free:1,def:1},{id:'yuzu_battle',hero:'yuzu',tag:'',name:'Battle Outfit',col:0xf0a830,icon:[''],free:1,base:1},
-  {id:'sesame_plain',hero:'sesame',tag:'plain',name:'Everyday',col:0xb8b0c0,icon:['skin_icon_sesame_plain'],free:1,def:1},{id:'sesame_battle',hero:'sesame',tag:'',name:'Battle Outfit',col:0x6a6078,icon:[''],free:1,base:1}];
+  /* v8.3.206 ใบ 122: ชุดเรียบของอีก 5 ตัว ฟรี · v8.3.279 ชุดหลัก = Battle Outfit */
+  {id:'mint_plain',hero:'mint',tag:'plain',name:'Everyday',col:0x8fe8c8,icon:['skin_icon_mint_plain'],free:1},{id:'mint_battle',hero:'mint',tag:'',name:'Battle Outfit',col:0x5fd0c0,icon:[''],free:1,base:1,def:1},
+  {id:'cocoa_plain',hero:'cocoa',tag:'plain',name:'Everyday',col:0xd8a070,icon:['skin_icon_cocoa_plain'],free:1},{id:'cocoa_battle',hero:'cocoa',tag:'',name:'Battle Outfit',col:0xb87848,icon:[''],free:1,base:1,def:1},
+  {id:'taro_plain',hero:'taro',tag:'plain',name:'Everyday',col:0xc8b0f0,icon:['skin_icon_taro_plain'],free:1},{id:'taro_battle',hero:'taro',tag:'',name:'Battle Outfit',col:0x9a78d8,icon:[''],free:1,base:1,def:1},
+  {id:'yuzu_plain',hero:'yuzu',tag:'plain',name:'Everyday',col:0xffd070,icon:['skin_icon_yuzu_plain'],free:1},{id:'yuzu_battle',hero:'yuzu',tag:'',name:'Battle Outfit',col:0xf0a830,icon:[''],free:1,base:1,def:1},
+  {id:'sesame_plain',hero:'sesame',tag:'plain',name:'Everyday',col:0xb8b0c0,icon:['skin_icon_sesame_plain'],free:1},{id:'sesame_battle',hero:'sesame',tag:'',name:'Battle Outfit',col:0x6a6078,icon:[''],free:1,base:1,def:1}];
 /* v8.1.54 เจ้าของ: เพิ่มความหลากหลาย → ย้อมสีฟรี 5 แบบต่อชิ้นที่มีแล้ว (ไม่ต้องสั่งอาร์ตเพิ่ม) */
 const COS_DYES=[['Original',null],['Pink',0xffb6d9],['Mint',0xa8f0d0],['Gold',0xffe08a],['Sky',0xbfd8ff]];
 const Cos={
   data(){ const d=Save.data; if(!d.cos)d.cos={own:{},eq:{}}; if(!d.cos.dye)d.cos.dye={}; if(!d.cos.skin)d.cos.skin={}; if(!d.cos.sown)d.cos.sown={};
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
+    if(!d.cos.main279){ d.cos.main279=1; for(const h in d.cos.skin)if(d.cos.skin[h]===h+'_plain')delete d.cos.skin[h]; }   // v8.3.279 เจ้าของ: เปลี่ยนทุกคนกลับชุดหลักครั้งเดียว (ชุดพิเศษที่ใส่อยู่คงไว้)
     return d.cos; },
   wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
   /* v8.3.238 ของสวมช่องนี้เห็นกับชุดนี้ไหม: Everyday = ทุกช่อง · Outfit อื่น = หมวก/แว่น/แก้ม/คอ เมื่อภาพยืน (ใบ 128) เข้าแล้ว · v8.3.248 เจ้าของ: คอครบ 12 ชุด + หมวกใส่ทับชุดที่มีหมวกได้ */
@@ -19168,7 +19170,7 @@ class Game extends Phaser.Scene {
     list.forEach((k,i)=>{ const x=14+(i%cols)*(cw+gap),yy=y+Math.floor(i/cols)*(ch+gap),own=Cos.skinOwns(k.id),on=Cos.skinSel(k.hero)===k,ready=Cos.skinReady(k),isSel=sel&&sel.id===k.id,g=this.add.graphics();
       g.fillStyle(0x000000,.3).fillRoundedRect(x+2,yy+4,cw,ch,14).fillStyle(0x251b31,.97).fillRoundedRect(x,yy,cw,ch,14).fillStyle(k.col,.18).fillRoundedRect(x,yy,cw,ch-46,{tl:14,tr:14,bl:0,br:0});
       g.lineStyle(isSel?3:1.5,isSel?0xffd166:on?0x7fe3a8:k.col,isSel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
-      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.7,ch-50),ik=k.icon[0]; if(k.def&&!this.realTex?.(ik))this.skinLoad?.(ik);
+      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.7,ch-50),ik=k.icon[0]; if(k.free&&ik&&!this.realTex?.(ik))this.skinLoad?.(ik);
       if(this.realTex?.(ik)){ this.menu.add(this.add.image(x+cw/2,iy,ik,k.icon[1]).setDisplaySize(isz,isz)); }
       else if(k.base&&!this.realTex?.('card_'+k.hero)){ this.skinLoad?.('card_'+k.hero); T(x+cw/2,iy,CHARACTERS?.[k.hero]?.emoji||'👘',Math.round(isz*.4),'#fff'); }
       else if(k.base){ const av=this.add.image(0,0,'card_'+k.hero),f=lobbyFace(k.hero,''),q=av.height*.4,cx=Math.max(q/2,Math.min(av.width-q/2,f[0]*av.width)),cy=Math.max(q/2,f[1]*av.height),z=isz/q; av.setOrigin(0).setScale(z).setCrop(cx-q/2,cy-q/2,q,q).setPosition(x+cw/2-cx*z,iy-cy*z); this.menu.add(av); }   /* v8.3.206 ไอคอนชุดเดิม = หน้าจากภาพการ์ด (เดิมตัดกลางแบนเนอร์ ไม่เห็นหน้า) */
@@ -19192,6 +19194,7 @@ class Game extends Phaser.Scene {
       return; }
     const on=Cos.skinSel(k.hero)===k,def=SKINS.find(q=>q.def&&q.hero===k.hero);
     if(on&&k.tag==='plain'){ const t=Cos.tee(),half=(bw-30)/2,pt=[Cos.equipped('shirt'),Cos.equipped('shorts')]; [pt[0]?['👕 ',pt[0].name]:['👕 Shirt: ',t[0]?COS_DYES[t[0]][0]:'White'],pt[1]?['👖 ',pt[1].name.replace(' Shorts','')]:['👖 Shorts: ',t[1]?COS_DYES[t[1]][0]:'Denim']].forEach(([a,b],i)=>btn(x+10+i*(half+10),by,half,hh,0x4a3a78,0xbfa8ff,a+b,()=>{ if(pt[i])this._cosTab=pt[i].slot; else Cos.teeNext(i); Sfx.select?.(); this.buildWardrobe(); },'ward_tee_'+i)); return; }   /* v8.3.205 */
+    if(on&&k===def){ btn(x+10,by,bw-20,hh,0x6a5a86,0xd8c8f0,'Wearing · Main outfit',()=>{},'ward_skin_main'); return; }   /* v8.3.279 */
     btn(x+10,by,bw-20,hh,on?0x6a5a86:0x2f9a66,on?0xd8c8f0:0xa8ffcf,on?(def?'Back to '+def.name:'Back to original outfit'):'Wear',()=>{ Cos.setSkin(k.hero,on?null:k.id); Sfx.menuCue?.(on?'ui_cos_unequip':'ui_cos_equip',.4)||Sfx.select?.(); this.buildWardrobe(); },'ward_skin_wear'); }
   // หุ่นลองชุด: ใช้ท่า idle ของ Lobby ถ้าโหลดแล้ว ไม่งั้นภาพการ์ดฮีโร่
   wardHero(x,footY,hh,skin){ if(skin?.tag==='plain'&&this.realTex?.('card_'+skin.hero+'__plain'))this.plainDye?.('card_'+skin.hero+'__plain'); const c=this._wardHeroC||Save.data.character||'momo',hk=this.lobbyKey?.(c,skin)||(skin!==undefined?(skin&&this.realTex?.('card_'+c+'__'+skin.tag)?'card_'+c+'__'+skin.tag:(skin&&this.skinLoad?.('card_'+c+'__'+skin.tag),'card_'+c)):(this.skinKey?.('card_'+c,c)||'card_'+c)); let o=null;

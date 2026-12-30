@@ -348,24 +348,25 @@ const COS_SLOTS=[['skin','Skins'],['wings','Back'],['pet','Pets'],['trail','Trai
 const SKIN_PRICE=1200;
 const SKINS=[
   {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
-  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1,def:1},   /* v8.3.205 เจ้าของ: ชุดเรียบ (ใบ 121) = ชุดเริ่มต้นฟรี · def = ใส่เมื่อยังไม่เลือกชุด */
-  {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
+  {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1},   /* ชุดเรียบ (ใบ 121) ฟรี · v8.3.279 เจ้าของ: เป็นชุดรอง · ชุดหลัก (def = ใส่เมื่อยังไม่เลือกชุด) = Battle Outfit */
+  {id:'momo_battle',hero:'momo',tag:'',name:'Battle Outfit',col:0xff8fa0,icon:[''],free:1,base:1,def:1},   /* ชุดเดิม = คอสตูมฟรี · base = ภาพหลักของฮีโร่ ไม่ต่อท้าย key */
   {id:'mint_snow',hero:'mint',tag:'snow',name:'Snowflake Princess',col:0xbfe8ff,icon:['skin_icons69',1]},
   {id:'cocoa_chef',hero:'cocoa',tag:'chef',name:'Pastry Chef',col:0xe0a860,icon:['skin_icons69',2]},
   {id:'taro_star',hero:'taro',tag:'star',name:'Starlight Astronomer',col:0xc8b6ff,icon:['skin_icons69',3]},
   {id:'yuzu_summer',hero:'yuzu',tag:'summer',name:'Summer Splash',col:0xffd06a,icon:['skin_icons69',4]},
   {id:'sesame_moon',hero:'sesame',tag:'moon',name:'Moon Rabbit',col:0xfff4d8,icon:['skin_icons69',5]},
-  /* v8.3.206 ใบ 122: ชุดเรียบของอีก 5 ตัว = ชุดเริ่มต้นฟรี · ชุดเดิมเป็นคอสตูมฟรี */
-  {id:'mint_plain',hero:'mint',tag:'plain',name:'Everyday',col:0x8fe8c8,icon:['skin_icon_mint_plain'],free:1,def:1},{id:'mint_battle',hero:'mint',tag:'',name:'Battle Outfit',col:0x5fd0c0,icon:[''],free:1,base:1},
-  {id:'cocoa_plain',hero:'cocoa',tag:'plain',name:'Everyday',col:0xd8a070,icon:['skin_icon_cocoa_plain'],free:1,def:1},{id:'cocoa_battle',hero:'cocoa',tag:'',name:'Battle Outfit',col:0xb87848,icon:[''],free:1,base:1},
-  {id:'taro_plain',hero:'taro',tag:'plain',name:'Everyday',col:0xc8b0f0,icon:['skin_icon_taro_plain'],free:1,def:1},{id:'taro_battle',hero:'taro',tag:'',name:'Battle Outfit',col:0x9a78d8,icon:[''],free:1,base:1},
-  {id:'yuzu_plain',hero:'yuzu',tag:'plain',name:'Everyday',col:0xffd070,icon:['skin_icon_yuzu_plain'],free:1,def:1},{id:'yuzu_battle',hero:'yuzu',tag:'',name:'Battle Outfit',col:0xf0a830,icon:[''],free:1,base:1},
-  {id:'sesame_plain',hero:'sesame',tag:'plain',name:'Everyday',col:0xb8b0c0,icon:['skin_icon_sesame_plain'],free:1,def:1},{id:'sesame_battle',hero:'sesame',tag:'',name:'Battle Outfit',col:0x6a6078,icon:[''],free:1,base:1}];
+  /* v8.3.206 ใบ 122: ชุดเรียบของอีก 5 ตัว ฟรี · v8.3.279 ชุดหลัก = Battle Outfit */
+  {id:'mint_plain',hero:'mint',tag:'plain',name:'Everyday',col:0x8fe8c8,icon:['skin_icon_mint_plain'],free:1},{id:'mint_battle',hero:'mint',tag:'',name:'Battle Outfit',col:0x5fd0c0,icon:[''],free:1,base:1,def:1},
+  {id:'cocoa_plain',hero:'cocoa',tag:'plain',name:'Everyday',col:0xd8a070,icon:['skin_icon_cocoa_plain'],free:1},{id:'cocoa_battle',hero:'cocoa',tag:'',name:'Battle Outfit',col:0xb87848,icon:[''],free:1,base:1,def:1},
+  {id:'taro_plain',hero:'taro',tag:'plain',name:'Everyday',col:0xc8b0f0,icon:['skin_icon_taro_plain'],free:1},{id:'taro_battle',hero:'taro',tag:'',name:'Battle Outfit',col:0x9a78d8,icon:[''],free:1,base:1,def:1},
+  {id:'yuzu_plain',hero:'yuzu',tag:'plain',name:'Everyday',col:0xffd070,icon:['skin_icon_yuzu_plain'],free:1},{id:'yuzu_battle',hero:'yuzu',tag:'',name:'Battle Outfit',col:0xf0a830,icon:[''],free:1,base:1,def:1},
+  {id:'sesame_plain',hero:'sesame',tag:'plain',name:'Everyday',col:0xb8b0c0,icon:['skin_icon_sesame_plain'],free:1},{id:'sesame_battle',hero:'sesame',tag:'',name:'Battle Outfit',col:0x6a6078,icon:[''],free:1,base:1,def:1}];
 /* v8.1.54 เจ้าของ: เพิ่มความหลากหลาย → ย้อมสีฟรี 5 แบบต่อชิ้นที่มีแล้ว (ไม่ต้องสั่งอาร์ตเพิ่ม) */
 const COS_DYES=[['Original',null],['Pink',0xffb6d9],['Mint',0xa8f0d0],['Gold',0xffe08a],['Sky',0xbfd8ff]];
 const Cos={
   data(){ const d=Save.data; if(!d.cos)d.cos={own:{},eq:{}}; if(!d.cos.dye)d.cos.dye={}; if(!d.cos.skin)d.cos.skin={}; if(!d.cos.sown)d.cos.sown={};
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
+    if(!d.cos.main279){ d.cos.main279=1; for(const h in d.cos.skin)if(d.cos.skin[h]===h+'_plain')delete d.cos.skin[h]; }   // v8.3.279 เจ้าของ: เปลี่ยนทุกคนกลับชุดหลักครั้งเดียว (ชุดพิเศษที่ใส่อยู่คงไว้)
     return d.cos; },
   wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
   /* v8.3.238 ของสวมช่องนี้เห็นกับชุดนี้ไหม: Everyday = ทุกช่อง · Outfit อื่น = หมวก/แว่น/แก้ม/คอ เมื่อภาพยืน (ใบ 128) เข้าแล้ว · v8.3.248 เจ้าของ: คอครบ 12 ชุด + หมวกใส่ทับชุดที่มีหมวกได้ */
