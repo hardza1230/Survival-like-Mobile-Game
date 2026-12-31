@@ -9,5 +9,5 @@ const mk=o=>Object.assign(new G(),{state:'play',mode:'wave',character:'mint',kil
 for(const o of [{recipeMode:true},{bossRush:true},{_dream:{}},{_inTutorial:true},{_sugarDeposited:true},{mode:'clear'},{state:'summary'},{state:'dead'}])assert.equal(mk(o).runBagSave(),false,JSON.stringify(o));
 Save.data.runBag={s:'x',x:-5,b:['god'],c:'nobody'};assert.deepEqual(mk().runBagClaim(),{sugar:0,exp:0,gear:0});
 for(const n of ['quitStage','exitStage','onStageClear','enterPortal','die'])assert(m(n).includes('this.runBagClear?.()'),n+' closes the bag');
-for(const n of ['beginWave','autoPauseHidden','onBossDown'])assert(m(n).includes('this.runBagSave?.()'),n+' writes the bag');assert(src.includes("this._bagMsg=this.runBagClaim?.()"));
+for(const n of ['beginWave','autoPauseHidden'])assert(m(n).includes('this.runBagSave?.()'),n+' writes the bag');assert(m('onBossDown').includes('this.runBagSave?.(true)'));assert(src.includes('this.runBagSave?.(true); this.delveBagSave?.(true); if(this._dream)'),'boss down');{const f=[];Save.save=x=>f.push(x);mk().runBagSave(true);mk().runBagSave();assert.deepEqual(f,[true,false],'the boss write does not wait');}assert(src.includes("this._bagMsg=this.runBagClaim?.()"));
 console.log('run-bag-83284 ok');
