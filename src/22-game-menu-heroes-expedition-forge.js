@@ -2105,7 +2105,7 @@
   /* v8.3.178 เจ้าของ (OPPO A94): คืนภาพเมนู/Lobby "ก่อน" โหลดภาพด่าน (เดิมคืนหลังโหลดเสร็จ → เมนู+ด่านซ้อนกัน วัดได้ 622 MB) · หน้าโหลดบังอยู่ · โหลดไม่ผ่าน = back() วาดเมนูใหม่และโหลดภาพกลับเอง */
   menuPark(idx){ if(typeof _isAndroid==='undefined'||!_isAndroid)return; try{ this._menuParked=true; this._stagePinned=new Set(this.stageRequiredKeys(idx)); this.menu.removeAll(true); this.tapZones=[]; this.texFreeForRun(idx); this.texFreeLobby(idx); }catch(e){} }
   startRun(idx){ this.gardenAmbient?.(false); try{ window.__mochiTitleMusic=false;window.LoaderMusic&&window.LoaderMusic.stop(); }catch(e){} if(this.state==='menu'){this._cocoaFlickerOn=false;this.finishCocoaFlicker(true);this.refreshFlickerUI();}  this._dmgBy={}; this._lastHitSrc=null; this._charExpGain=null;
-    if(this.state!=='menu')return;
+    if(this.state!=='menu')return; this.bagSettle?.();
     this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;
     const endgameRequested=!!(this._recipeRequested||this._riftRequested||this._bossRushRequested||this._pinnacleRequested);
     if(endgameRequested&&!this._farmFocusRequested){this.openEndgamePreparation(idx);return;}
