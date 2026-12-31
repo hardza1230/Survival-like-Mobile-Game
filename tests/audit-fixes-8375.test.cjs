@@ -28,7 +28,7 @@ assert(src.includes("if(g&&g._supId&&g._supId!==g.character)DailyQ.tick('win_'+g
 assert(src.includes("if(g._supId&&g._supId!==g.character){ const sr=hw[g._supId]||(hw[g._supId]={wins:0,builds:{}}); sr.wins=(sr.wins||0)+1;"), 'Support hero increments Save.data.heroWins');
 
 // 2) Delve (recipeMode) enabled in endgameDropActive & endgameDepth
-const ctx2 = { storyComplete: () => true };
+const ctx2 = { storyComplete: () => true, DELVE_AREA_DEEP: 8 };
 vm.createContext(ctx2);
 vm.runInContext('class G{\n' + ['endgameDropActive', 'endgameDepth'].map(method).join('\n') + '\n}\nthis.G=G;', ctx2);
 const g2 = new ctx2.G();
@@ -36,6 +36,7 @@ g2.recipeMode = true;
 g2._amapNode = { d: 10 };
 assert.equal(g2.endgameDropActive(), true, 'Delve (recipeMode) activates endgame drops');
 assert.equal(g2.endgameDepth(), 20, 'Delve depth feeds into endgameDepth()');
+for (const [d, n] of [[12, 24], [15, 27], [20, 32], [60, 32]]) { g2._amapNode = { d }; assert.equal(g2.endgameDepth(), n, 'Gear Lv keeps rising to depth 20'); }
 
 // 3 & 4) Pre-stage mission cards sync with waveSits & draw cs105_rarity_frames
 assert(src.includes('if(d)d.waveSits={};') && src.includes('const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);'), 'c1PreviewDeal pre-rolls waveSits consumed by startChapterSituationWave');

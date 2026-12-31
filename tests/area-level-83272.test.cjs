@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),s=fs.readFileSync(path.join(__dirname,'..','game.js'),'utf8');
 const cut=(a,b)=>{const i=s.indexOf(a);assert.ok(i>=0,a);return s.slice(i,s.indexOf(b,i));},m=n=>{const i=s.indexOf('\n  '+n+'('),r=/\n  (?:\/\*|\/\/|[A-Za-z_$][\w$]*\()/g;assert.ok(i>0,n);r.lastIndex=i+4;return s.slice(i,r.exec(s).index);};
 const ctx={Math,STAGES:Array(15).fill({}),isStageReady:()=>true,Save:{data:{}}};vm.createContext(ctx);
-vm.runInContext(cut('function clampItemChapter','\n')+'\n'+cut('const SHOP_ILVL_MAX','function gearBaseStats')+cut('function gachaMaxBand','\n')+'\n'+cut('const GACHA_LEVELS','\n')+'\nthis.X={storyAreaLevel,rollAreaItem,areaGearText,itemChapterForStage,endgameArea,clearedArea,shopLvRange,gachaMaxBand,currentRewardItemLevel,rollItemLevel};this.G=class{'+m('endgameDropActive')+m('endgameDepth')+m('areaLevel')+m('areaChapter')+m('tradeInPreview')+'};',ctx);
+vm.runInContext(cut('function clampItemChapter','\n')+'\n'+cut('const SHOP_ILVL_MAX','function gearBaseStats')+cut('function gachaMaxBand','\n')+'\n'+cut('const DELVE_AREA_DEEP','\n')+'\n'+cut('const GACHA_LEVELS','\n')+'\nthis.X={storyAreaLevel,rollAreaItem,areaGearText,itemChapterForStage,endgameArea,clearedArea,shopLvRange,gachaMaxBand,currentRewardItemLevel,rollItemLevel};this.G=class{'+m('endgameDropActive')+m('endgameDepth')+m('areaLevel')+m('areaChapter')+m('tradeInPreview')+'};',ctx);
 const X=ctx.X,D=d=>ctx.Save.data=d,arr=x=>[...x];
 // the approved table
 assert.deepStrictEqual([0,4,5,9,10,14].map(i=>X.storyAreaLevel(i)),[4,20,24,40,44,60]);assert.deepStrictEqual([1,2,3].map(d=>X.storyAreaLevel(14,d)),[60,63,66]);
@@ -12,7 +12,7 @@ assert.deepStrictEqual(span(24,0),[22,24]);assert.deepStrictEqual(span(24,1),[25
 // dreams
 const mk=o=>Object.assign(new ctx.G(),{stageDiff:1,stageIndex:7},o);D({stageMastery:{14:true}});
 for(let lv=1;lv<=8;lv++){const g=mk({_dream:{lv,cards:[]}});assert.strictEqual(g.areaLevel(),62+4*lv);assert.strictEqual(g.areaChapter(),lv<=4?4:5);}
-assert.strictEqual(mk({_dream:{lv:1,cards:['tyrant']}}).areaLevel(),71);assert.strictEqual(mk({recipeMode:true,_amapNode:{d:30}}).areaLevel(),90,'Delve keeps its depth cap');
+assert.strictEqual(mk({_dream:{lv:1,cards:['tyrant']}}).areaLevel(),71);for(const[d,l]of[[12,90],[13,91],[20,98],[30,98]])assert.strictEqual(mk({recipeMode:true,_amapNode:{d}}).areaLevel(),l,'Delve climbs to depth 20, then stops');
 assert.strictEqual(mk({stageIndex:14,stageDiff:3}).areaLevel(),66);assert.strictEqual(mk({stageIndex:14,stageDiff:3}).areaChapter(),3);
 // shop and trade-in follow cleared places
 D({});assert.strictEqual(X.clearedArea(),4);assert.deepStrictEqual({...X.shopLvRange()},{lo:1,hi:4});

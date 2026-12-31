@@ -850,7 +850,7 @@
   // มอบของสวมใส่ตาม tier (สุ่มชิ้นที่ยังNone) — คืน item หรือ null ถ้ามีครบแล้ว
   // Endgame drop = โหมด endgame (Boss Rush/Endless/Zone Mods) และจบเนื้อเรื่องแล้วเท่านั้น
   endgameDropActive(){ return storyComplete()&&(!!this._dream||!!this.recipeMode||!!this.riftMode||!!this.bossRush||((this._activeZoneMods||[]).length>0)); }
-  endgameDepth(){ if(this._dream)return (this._dream.lv-1)*4+(this._dream.cards.includes('tyrant')?5:0); return Math.min(24,(this._pinnacleRun?24:0)+(this.recipeMode&&this._amapNode?(this._amapNode.d||1)*2:0)+(this.riftMode?(this._riftTier||1)*3:0)+(this._activeZoneMods||[]).length*4+(this.bossRush?(this._rushPos||0)*2:0)); }
+  endgameDepth(){ if(this._dream)return (this._dream.lv-1)*4+(this._dream.cards.includes('tyrant')?5:0); const deep=this.recipeMode&&this._amapNode&&!this._pinnacleRun?Math.min(DELVE_AREA_DEEP,(this._amapNode.d|0)-12):0; /* ลึกกว่าชั้น 12 ได้อีก +1 ต่อชั้น */ return Math.max(0,deep)+Math.min(24,(this._pinnacleRun?24:0)+(this.recipeMode&&this._amapNode?(this._amapNode.d||1)*2:0)+(this.riftMode?(this._riftTier||1)*3:0)+(this._activeZoneMods||[]).length*4+(this.bossRush?(this._rushPos||0)*2:0)); }
   /* v8.3.272 Area Level ของที่ที่กำลังเล่น · ธีมของที่ดรอป: Story ตาม Chapter · endgame ถึง 80 = Frost, สูงกว่า = Hunger */
   areaLevel(){ return this.endgameDropActive()?endgameArea(this.stageDiff||1,this.endgameDepth()):storyAreaLevel(this.stageIndex||0,this.stageDiff||1); }
   areaChapter(){ return this.endgameDropActive()?(this.areaLevel()<=80?4:5):itemChapterForStage(this.stageIndex||0); }
