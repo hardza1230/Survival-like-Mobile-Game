@@ -76,6 +76,7 @@ Object.assign(Game.prototype,{
   gmk_shroom0(b,q){ const C=GMK.shroom,p=this.player,a0=Math.random()*TAU; q.L=[]; for(let i=0;i<C.n;i++){ const a=a0+i*TAU/C.n,r=C.min+Math.random()*(C.max-C.min),s=this.gmkIn(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,70),e=this.spawnEnemy('normal'); if(!e)continue; e.setPosition(s.x,s.y); e.body?.reset?.(s.x,s.y); e._gmkHold=this._bossEpoch; e._gmkQ=q; e.setTint?.(0xd9a6ff); q.L.push({e,x:s.x,y:s.y}); } },
   gmk_shroom(b,q){ const C=GMK.shroom,g=q.g,k=Math.min(1,q.t/C.sec); g.clear(); let live=0; for(const m of q.L){ if(m.pop)continue; if(!m.e.active||m.e._gmkQ!==q){ m.pop=true; this.vfxHitRing?.(m.x,m.y,0xd9a6ff,true); continue; } live++; g.lineStyle(3,0xb46cff,.5+.4*Math.abs(Math.sin(q.t*(3+9*k)))).strokeCircle(m.x,m.y,C.r); g.fillStyle(0xb46cff,.12+.24*k).fillCircle(m.x,m.y,C.r*k); }
     if(!live)return q.L.length?'win':'end'; if(k>=1){ for(const m of q.L)if(!m.pop)this.gmkBoom(b,q,m.x,m.y,C.r,0xb46cff); return 'fail'; } },
+  gmkShroomTarget(q,maxD,x,y){ let best=null,bd=maxD*maxD; for(const m of q.L||[]){ const e=m.e; if(m.pop||!e?.active||e._gmkQ!==q)continue; const d=(e.x-x)**2+(e.y-y)**2; if(d<=bd){ bd=d; best=e; } } return best; },
   gmk_shroom9(b,q){ for(const m of q.L||[]){ const e=m.e; if(e?._gmkQ!==q)continue; e._gmkQ=null; e._gmkHold=0; if(e.active){ if(e.tintColor)e.setTint(e.tintColor); else e.clearTint?.(); } } },
 
   /* C2-3 บินหาย เหลือเงา ดิ่ง 3 ครั้ง · ครั้งสุดท้ายเหนื่อยเสมอ */

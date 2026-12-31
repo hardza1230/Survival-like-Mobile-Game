@@ -1943,7 +1943,8 @@
   _bigsNow(){ const f=this.game?.loop?.frame; if(f==null||this._bgF!==f){ this._bgF=f; const L=this._bgL||(this._bgL=[]); L.length=0;
       this.enemies.children.iterate(e=>{ if(e&&e.active&&(e.isBoss||e.isMini))L.push(e); }); } return this._bgL; }
   priorityBossTarget(maxD,x=this.player.x,y=this.player.y){
-    const b=this.boss;
+    const b=this.boss,q=b?.active&&b._gmk?.cur;
+    if(q&&q.id==='shroom'){const m=this.gmkShroomTarget(q,maxD,x,y);if(m)return m;}   // Bomb Mushrooms: "Pop them" → aim at the mushrooms while they are in range, then back to the boss
     if(b&&b.active&&(b.isBoss||b.isMini)&&(b.x-x)**2+(b.y-y)**2<=maxD*maxD)return b;
     if(this.mode!=='boss'&&this.mode!=='mini')return null;
     let best=null,bd=maxD*maxD;

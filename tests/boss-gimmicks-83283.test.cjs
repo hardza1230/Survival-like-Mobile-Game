@@ -43,4 +43,7 @@ assert(V.includes('if(this.bossGimmick?.(b,dt)){')&&V.includes('BOSS_GMK.aggro[t
 assert(R('src/29-game-dream.js').includes('(heavy?H.heavy:H.light)*(this.storyBite?.()||1)')&&R('src/28-game-combat-enemies.js').includes('DREAM_HIT.heavy*(this.storyBite?.()||1)')&&R('src/27-game-hero-skills.js').includes('e._gmkHold=0;e._gmkQ=null;'));
 // Hard: bosses keep ×2.8 × 1.6, the shown power matches
 assert(R('src/10-stages-bosses-story.js').includes('STAGE_POWER_DIFF=[1,1.45,2.5]')&&R('src/24-game-missions.js').includes('this.bossHpMul()*this.diffMul().hp*1.6'));assert(Math.abs(Math.sqrt(2.8*1.6*1.38)-2.5)<.02);
+// Bomb Mushrooms: auto-aim picks the nearest live mushroom in range before the boss, then the boss again
+{const m=game.match(/  priorityBossTarget\(maxD[\s\S]*?\n  \}\n/)[0],g=mk(6),b=boss();const q={id:'shroom',L:[]},e=(x,o={})=>({x,y:200,active:true,_gmkQ:q,...o});const near=e(60),far=e(300);q.L=[{e:far},{e:near}];g.priorityBossTarget=vm.runInContext('({'+m+'}).priorityBossTarget',ctx);g.boss=b;b._gmk={cur:q};
+assert.equal(g.priorityBossTarget(400),near);near.active=false;assert.equal(g.priorityBossTarget(400),far);assert.equal(g.priorityBossTarget(250),b,'mushroom out of range: boss');far._gmkQ=null;assert.equal(g.priorityBossTarget(400),b);b._gmk.cur={id:'dive'};assert.equal(g.priorityBossTarget(400),b);}
 console.log('boss gimmicks ok');
