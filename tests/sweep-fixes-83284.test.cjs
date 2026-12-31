@@ -15,4 +15,7 @@ assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes
 // A room with no paths yet (first room of C1-2 to C3-5): walking beside the wall must not throw, repeated throws reload the game
 {const d=R('12-dream.js'),f=d.slice(d.indexOf('function dreamSpot('),d.indexOf('/* ฝูงมอนต่อโซน')),route=new Function(f+';return dreamRoute;')();
 const S={parts:[{pts:[[0,0]],r:200},{pts:[[600,0]],r:200}],L:{E:[],N:[{x:0,y:0}]}};assert.equal(route(S,0,0,600,0),null);}
+// A boss healed right after its HP stopped at a phase line still changes phase (it used to stay invincible for good)
+assert(R('27-game-hero-skills.js').includes('e._phaseGateLocked=true;e._phaseGateHp=floor;'));
+{const b=R('29-game-bosses-vfx-update.js'),c=b.slice(b.indexOf('  _bossThinkCore(b,dt){')),i=c.indexOf('if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;');assert(i>0&&i<c.indexOf('b.phase2=true'));}
 console.log('sweep fixes ok');

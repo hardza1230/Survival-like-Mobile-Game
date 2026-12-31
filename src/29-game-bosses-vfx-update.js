@@ -585,6 +585,7 @@
       else b._aura.setScale(1+Math.sin(b._breathe*1.5)*0.12).setAlpha(0.12+Math.abs(Math.sin(b._breathe))*0.1); }
     if(b._hungerHalo){b._hungerHalo.forEach((h,i)=>{if(!h||!h.active)return;h.setPosition(b.x,b.y).setDepth(b.y-3-i).setRotation((b._hungerSpin||0)*(i?-.34:.48)).setScale((i?2.62:2.05)*(b.phase4?1.24:b.phase3?1.13:b.phase2?1.06:1)).setAlpha((i?0.1:0.2)+(b.phase4?0.06:0));});}
     if(b._hungerOrbs){b._hungerSpin=(b._hungerSpin||0)+dt*(b.phase4?2.35:b.phase3?1.82:1.18);b._hungerOrbs.forEach((o,i)=>{if(!o||!o.active)return;const a=b._hungerSpin+i*TAU/b._hungerOrbs.length,r=(b.phase4?174:b.phase3?151:b.phase2?132:119);o.setPosition(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*0.55).setDepth(b.y-4).setScale((b.phase4?0.36:0.26)+(Math.sin(a)+1)*0.06).setAlpha(0.32+Math.abs(Math.sin(a))*0.2);});}
+    if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;   /* ฮีลหลังเลือดชนเส้นเฟส = กลับมาที่เส้น ไม่งั้นไม่เข้าเฟสและอมตะตลอด */
     if(this.tickBossPhaseTransition(b,dt))return;
     if(b.frozen>0)return;
     if(b.atkCd===undefined)b.atkCd=1.6; b.atkCd-=dt*this.bossAggro(b)/(b.rageCdMul||1); if(b.isBoss&&this._dream?.def?.kit){ this.dreamKitThink(b); return; }

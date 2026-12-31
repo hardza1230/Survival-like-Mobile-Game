@@ -31257,7 +31257,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const p3=this.stageIndex===4?0.40:(this.stageIndex===6?0.34:(this.stageIndex===7?0.35:(this.stageIndex===8?0.38:(this.stageIndex===9?0.42:(this.stageIndex===0?0.35:(this.stageIndex===1?0.32:0.25))))));
       if(!e.phase2)gate=p2;else if(!e.phase3)gate=p3;else if((this.stageIndex===4||this.stageIndex===9)&&!e.phase4)gate=this.stageIndex===9?0.18:0.14;
     }else if(e.isMini&&!e.phase2)gate=0.50; if(e.isBoss&&this._dream?.def?.kit)gate=e.phase2?null:.5;   /* v8.3.280 บอสฝันใหม่มีเฟสเดียวที่ 50% */
-    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
+    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;e._phaseGateHp=floor;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     if(e._hnTk?.arm>0){this.hunterArmor(e,amount);this.popDmg(Math.round(amount),x??e.x,y??e.y,false);return;} if(e._hnBrk>0)amount*=HN_TRICK.mul;   /* นักล่า Hunt: เกราะน้ำแข็ง / จังหวะล้ม ×2 */
     this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
@@ -33251,6 +33251,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       else b._aura.setScale(1+Math.sin(b._breathe*1.5)*0.12).setAlpha(0.12+Math.abs(Math.sin(b._breathe))*0.1); }
     if(b._hungerHalo){b._hungerHalo.forEach((h,i)=>{if(!h||!h.active)return;h.setPosition(b.x,b.y).setDepth(b.y-3-i).setRotation((b._hungerSpin||0)*(i?-.34:.48)).setScale((i?2.62:2.05)*(b.phase4?1.24:b.phase3?1.13:b.phase2?1.06:1)).setAlpha((i?0.1:0.2)+(b.phase4?0.06:0));});}
     if(b._hungerOrbs){b._hungerSpin=(b._hungerSpin||0)+dt*(b.phase4?2.35:b.phase3?1.82:1.18);b._hungerOrbs.forEach((o,i)=>{if(!o||!o.active)return;const a=b._hungerSpin+i*TAU/b._hungerOrbs.length,r=(b.phase4?174:b.phase3?151:b.phase2?132:119);o.setPosition(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*0.55).setDepth(b.y-4).setScale((b.phase4?0.36:0.26)+(Math.sin(a)+1)*0.06).setAlpha(0.32+Math.abs(Math.sin(a))*0.2);});}
+    if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;   /* ฮีลหลังเลือดชนเส้นเฟส = กลับมาที่เส้น ไม่งั้นไม่เข้าเฟสและอมตะตลอด */
     if(this.tickBossPhaseTransition(b,dt))return;
     if(b.frozen>0)return;
     if(b.atkCd===undefined)b.atkCd=1.6; b.atkCd-=dt*this.bossAggro(b)/(b.rageCdMul||1); if(b.isBoss&&this._dream?.def?.kit){ this.dreamKitThink(b); return; }
