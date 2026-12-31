@@ -1718,7 +1718,7 @@ class Game extends Phaser.Scene {
     cont.add(g);
     const icx=x+h*0.56, ig=this.add.graphics(); ig.fillStyle(this._darken(color,0.14),0.55); ig.fillCircle(icx,cy,h*0.32); cont.add(ig);
     const em=this.add.text(icx,cy-1,emoji,{fontSize:Math.round(h*0.4)+'px'}).setOrigin(0.5); cont.add(em);
-    const t=this.add.text(x+h*1.06,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:Math.round(h*0.34)+'px',color:chrome.text}).setOrigin(0,0.5);
+    const t=this.add.text(x+h*1.06,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:Math.round(h*0.34)+'px',color:chrome.text}).setOrigin(0,0.5); { const rm=w-h*1.06-8; if(cont===this.pauseUI&&rm>20&&t.width>rm)t.setScale?.(rm/t.width); }
     t.setShadow(0,1,'rgba(0,0,0,0.32)',2); cont.add(t);
     if(fn)this._zone(x,y,w,h,fn); }
   // ป้ายเมนูแฟนตาซี: กWaitบโลหะสองชั้น + ตราอัญมณี + แสงเฉพาะหมวด

@@ -1696,7 +1696,7 @@
     text(16,65,'Basic speed +'+Math.round((v.attackRate-1)*100)+'% · Echo '+Math.round(v.echo*100)+'%',11,'#aee9ff',w-32);
     Object.entries(SES_RUNE_RECIPES).forEach(([key,r],i)=>{const x=16+(i%2)*cw,y=top+Math.floor(i/2)*step,cd=this._sesRune?.cooldowns[key]||0;text(x,y,key.toUpperCase()+' · '+(cd>0?cd.toFixed(1)+'s':'READY'),12,cd>0?'#cbbfda':'#8de4ba');text(x,y+17,r.name+' · '+r.role,short?10:11);});
     const bw=(w-48)/3,by=h-38;
-    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.delveQuitLabel?.()||'Quit stage',()=>this.quitStage()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?COLORS.mint:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
+    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.quitLabel?.()||'Quit stage',()=>this.quitAsk()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?COLORS.mint:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
   }
   sesRuneCreateControls(){
     this._sesRuneButtons=[];this._sesRuneUI=[];
