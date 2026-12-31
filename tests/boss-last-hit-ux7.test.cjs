@@ -1,0 +1,15 @@
+// UX fix 7: the last hit is seen on a bright field for 0.5 s, the UI layer shakes, and the party grows with chapter and difficulty
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
+const method=n=>{const a=src.indexOf('\n  '+n+'(')+1;assert(a>0,n);const e=/\n  (?:[A-Za-z_$][\w$]*\(|\/[/*])/.exec(src.slice(a+3));return src.slice(a,a+3+e.index);};
+const M=['bossVictoryValid','clearBossVictory','queueBossVictory','renderBossVictory','bossLastHit','bossWinPower','bossCrackShow'].map(n=>method(n).replace(/,\s*$/,'')).join('\n');
+const Save={data:{settings:{}}},n=()=>{},Sfx=new Proxy({},{get:()=>n});
+const C=vm.runInNewContext('(class{'+M+'})',{Math,Date,Save,Sfx,FEEL:{bossHold:520,bossLead:500}});
+const mk=(o={})=>{const g=new C(),jobs=[],tw=[],log=[];const ob=(k,a)=>{const q={k,a,active:true,scaleX:1,scaleY:1,x:0,y:0,displayWidth:100,displayHeight:100,list:[],add(c){q.list.push(c);},bringToTop:n,destroy(){q.active=false;}};for(const f of ['setOrigin','setDepth','setFlipX','setTint','setTintFill','clearTint','setDisplaySize','fillStyle','fillTriangle'])q[f]=()=>q;q.setScale=(x,y)=>{q.scaleX=x;q.scaleY=y??x;return q;};q.setAlpha=v=>{q.alpha=v;return q;};return q;};
+  Object.assign(g,{W:390,H:844,player:{active:true,setVelocity:n},stageIndex:4,stageDiff:1,_artEpoch:1,state:'play',gameSpeed:1,cameras:{main:{worldView:{x:0,y:0},zoom:1}},textures:{exists:()=>true},physics:{pause:n},time:{delayedCall:(ms,fn)=>{const e={ms,fn,remove:n};jobs.push(e);return e;}},tweens:{add:c=>{tw.push(c);return {remove:n};}},events:{once:n},add:Object.fromEntries(['container','rectangle','image','circle','graphics','text'].map(k=>[k,(...a)=>ob(k,a)])),hubMotionAllowed:()=>true,camUI:o=>o,scenesOn:()=>true,storyGateKeyTarget:()=>null,finishBossVictory(){log.push('end');},uiShake:(...a)=>log.push(['shake',...a]),screenShake:n,ringFx:n,crackFx:n,buzz:n,lootFountain:(r,x,y,k)=>log.push(['fountain',k]),confettiFx:(r,k)=>log.push(['confetti',k])},o);return {g,jobs,tw,log};};
+const {g,jobs,tw,log}=mk();g.queueBossVictory({key:'b',sx:1,sy:1},200,300);const v=g._bossVictory,dim=v.root.list[0];
+assert.equal(dim.alpha,0,'field stays bright');const d=tw.find(t=>t.targets===dim);assert.equal(d.delay,500);assert.equal(log[0][0],'shake','UI layer shakes');
+assert.equal(jobs.at(-1).ms,1750+300+500,'whole scene shifted by the lead only');
+const run=o=>{const q=mk(o);q.g.queueBossVictory({key:'b',sx:1,sy:1},200,300);for(let i=0;i<q.jobs.length;i++)q.jobs[i].fn();return q.log;};
+const lo=run({stageIndex:2,stageDiff:1}),hi=run({stageIndex:14,stageDiff:3}),f=l=>l.find(e=>e[0]==='fountain')[1];assert.equal(f(lo),18);assert(f(hi)>f(lo));assert(!lo.some(e=>e[0]==='confetti')&&hi.some(e=>e[0]==='confetti'));
+const off=mk({scenesOn:()=>false});off.g.queueBossVictory({key:'b',sx:1,sy:1},200,300);assert.equal(off.jobs.at(-1).ms,1750,'no lead when scenes are off');
+console.log('Boss last hit on a bright field, UI shake, bigger party by chapter and difficulty passed');

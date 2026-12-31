@@ -223,17 +223,18 @@
     const say=this.bossFarewell?.()||null,T=say?say.ms:0;v.say=say;Sfx.eventLoopStop?.();Sfx.duckBgm?.(2200+T,.16);Sfx.orderCue?.('kill_freeze',.4,.5);
     const W=this.W,H=this.H,red=this.hubMotionAllowed?.()===false,low=(Save.data.settings?.vfx??1)===0,speed=this.gameSpeed||1;
     const cam=this.cameras.main,view=cam.worldView||{x:0,y:0},zoom=cam.zoom||1;
-    const show=!red&&!low&&!!this.bossCrackShow&&this.scenesOn(),SH=show?FEEL.bossHold:0; v.at0=Date.now();   /* v8.3.257 ฉากร้าวแล้วแตก */
+    const show=!red&&!low&&!!this.bossCrackShow&&this.scenesOn(),SH=show?FEEL.bossHold:0; let lead=show?FEEL.bossLead:0; v.at0=Date.now();   /* lead = สนามยังสว่าง บอสชะงักให้เห็นหมัดสุดท้ายก่อนจอค่อยมืด */   /* v8.3.257 ฉากร้าวแล้วแตก */
     let x=Math.max(W*.2,Math.min(W*.8,(v.x-view.x)*zoom)),y=Math.max(H*.25,Math.min(H*.65,(v.y-view.y)*zoom));
     const root=v.root=this.camUI(this.add.container(0,0).setDepth(19500)),add=o=>{root.add(o);return o;};
-    const tw=c=>{if(red)return;const t=this.tweens.add({...c,duration:(c.duration||300)*speed,delay:(c.delay||0)*speed});v.tweens.push(t);return t;};
-    const at=(ms,fn)=>{v.events.push(this.time.delayedCall(ms*speed,()=>{if(this.bossVictoryValid(v))fn();else if(this._bossVictory===v)this.clearBossVictory();}));};
-    add(this.add.rectangle(0,0,W,H,0x090611,say?.8:.62).setOrigin(0));
+    const tw=c=>{if(red)return;const t=this.tweens.add({...c,duration:(c.duration||300)*speed,delay:((c.delay||0)+lead)*speed});v.tweens.push(t);return t;};
+    const at=(ms,fn)=>{v.events.push(this.time.delayedCall((ms+lead)*speed,()=>{if(this.bossVictoryValid(v))fn();else if(this._bossVictory===v)this.clearBossVictory();}));};
+    const dim=add(this.add.rectangle(0,0,W,H,0x090611,say?.8:.62).setOrigin(0));if(lead){dim.setAlpha(0);tw({targets:dim,alpha:1,duration:240});}
     v.keyTarget=this.storyGateKeyTarget();const pose=v.pose;let boss=null;
     if(pose?.key&&this.textures.exists(pose.key)){
       boss=add(this.add.image(x,y,pose.key,pose.frame).setOrigin(pose.ox??.5,pose.oy??.5).setScale(pose.sx*zoom,pose.sy*zoom).setFlipX(pose.flip));
       const cap=Math.min(W*.66,H*.48),factor=Math.min(1,cap/Math.max(boss.displayWidth,boss.displayHeight));boss.setScale(boss.scaleX*factor,boss.scaleY*factor);
     }
+    if(lead)this.bossLastHit?.(v,tw,x,y,l=>{lead=l;});
     if(say){const q=this.bossFarewellShow(v,say,add,tw,at,boss,red);x=q.x;y=q.y;}   /* v8.3.265 คำสุดท้ายก่อนแตก */
     const glow=this.textures.exists('vfx_glow')?add(this.add.image(x,y,'vfx_glow').setDisplaySize(180,180).setTint(0xcba3ff).setAlpha(red?.18:0)):null;
     const veil=add(this.add.rectangle(0,0,W,H,0x07040b,0).setOrigin(0));v.boss=boss;v.veil=veil;
@@ -266,7 +267,7 @@
     });
     const finishAt=T+(red?(v.keyTarget!=null?1150:850):(v.keyTarget!=null?2100:1750)+(show?300:0));
     at(finishAt-130,()=>{veil.setAlpha(1);});
-    at(finishAt,()=>this.finishBossVictory(v));
+    at(finishAt,()=>this.finishBossVictory(v));lead=0;   /* คำสั่งที่ตั้งจากข้างในฉากนับจากตอนนั้นเลย */
   }
   finishBossVictory(v){
     if(!this.bossVictoryValid(v))return;
@@ -412,7 +413,7 @@
     if(note){const n=this.add.text(w/2,h*0.70,note,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#9be89b'}).setOrigin(0.5);this.over.add(n);}
     if(r.type==='gear')this.over.add(this.add.text(w/2,h*0.76,'Equip it from the Gear menu on the Stage Select screen',{fontFamily:'sans-serif',fontSize:'11px',color:'#bfb4cc',align:'center',wordWrap:{width:w-60}}).setOrigin(0.5));
     const sx=em.scaleX,sy=em.scaleY;this.tweens.add({targets:em,scaleX:{from:sx*0.4,to:sx},scaleY:{from:sy*0.4,to:sy},duration:420,ease:'Back.out'});this.screenFlash(0xffd166,0.35,350);
-    this.time.delayedCall(1650,()=>{if(this.state==='rewardChoice'){this.over.setVisible(false);this.onStageClear();}});
+    this.time.delayedCall(1000,()=>{if(this.state==='rewardChoice'){this.over.setVisible(false);this.onStageClear();}});
   }
   rollStageReward(kind='fortune'){
     const stage=this.stageIndex+1,rage=this._rewardRage||this.bossRageInfo(),dr=this.diffMul().reward;   // กฎเหล็ก: ยิ่งยาก better rewards

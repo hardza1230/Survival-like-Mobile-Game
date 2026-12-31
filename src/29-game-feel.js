@@ -3,7 +3,7 @@
 const FEEL={
   fly:{min:140,max:260,bounce:2,cap:[12,6,0],ms:460,spin:13},
   boom:{shrink:60,push:40,pushSec:.12,chain:.45,step:.07,max:7,big:110},
-  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520,farewell:{min:2600,max:5500,tail:550,guard:900,pan:420,zoom:1.7,bar:.09}, wave:{ms:800,cap:[36,18,0]},
+  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, bossLead:500,farewell:{min:2600,max:5500,tail:550,guard:900,pan:420,zoom:1.7,bar:.09}, wave:{ms:800,cap:[36,18,0]},
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
 const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
@@ -50,9 +50,14 @@ Object.assign(Game.prototype,{
     for(let i=0;i<n;i++){ const o=this.add.image(x,y,K[i%K.length]),w=16+Math.random()*12; o.setDisplaySize(w,w*o.height/Math.max(1,o.width)).setTint(C[i%C.length]); if(root)root.add(o); else this.camWorld(o.setDepth(90020)); const dx=(Math.random()-.5)*240,up=70+Math.random()*110,dn=30+Math.random()*50,d=(i%6)*28;
       this.tweens.add({targets:o,x:x+dx,angle:360*(dx<0?-1:1),duration:680,delay:d}); this.tweens.add({targets:o,y:y-up,duration:290,delay:d,ease:'Quad.out',onComplete:()=>{ if(o.active)this.tweens.add({targets:o,y:y+dn,duration:380,ease:'Bounce.out',onComplete:()=>{ if(o.active)this.tweens.add({targets:o,alpha:0,duration:180,onComplete:()=>o.destroy()}); }}); }}); } },
   /* C ฉากจบบอส Story (ซ้อนใน renderBossVictory): ซูมเข้า สั่น ร้าว 3 จังหวะ → แตก */
+  /* หมัดสุดท้าย: สนามยังสว่างครึ่งวินาที บอสขาววาบ ชะงัก สั่น วงแสงแผ่ แล้วค่อยเข้าฉากมืด */
+  bossLastHit(v,tw,x,y,setLead){ const b=v.boss,L=FEEL.bossLead; setLead(0); this.uiShake?.(300,.012); this.ringFx?.(v.root,x,y,150,0xffffff,L,10); this.ringFx?.(v.root,x,y,105,0xffd166,L+120,7);
+    if(b){ const X=b.x,sx=b.scaleX,sy=b.scaleY; if(Save.data.settings?.flash!==false){ b.setTintFill?.(0xffffff); v.events.push(this.time.delayedCall(90*(this.gameSpeed||1),()=>{ if(b.active)b.clearTint?.(); })); } tw({targets:b,scaleX:sx*1.14,scaleY:sy*.9,duration:90,yoyo:true,ease:'Quad.out'}); tw({targets:b,x:X+4,duration:36,yoyo:true,repeat:5,delay:180}); } setLead(L); },
+  /* บทยิ่งลึก ระดับยิ่งยาก ฉลองยิ่งใหญ่ (ภาพอย่างเดียว รางวัลเท่าเดิม) 0–4 */
+  bossWinPower(){ return Math.min(2,Math.floor((this.stageIndex||0)/5))+Math.max(0,Math.min(2,(this.stageDiff|0)-1)); },
   bossCrackShow(v,at,tw,x,y){ const b=v.boss,root=v.root; if(!b)return; const sx=b.scaleX,sy=b.scaleY,H=b.displayHeight||160; this.buzz('boss'); tw({targets:b,scaleX:sx*1.22,scaleY:sy*1.22,duration:FEEL.bossHold+60,ease:'Quad.in'}); tw({targets:b,x:x+5,duration:38,yoyo:true,repeat:6});
-    [0,190,370].forEach((ms,i)=>at(ms,()=>{ if(root.active)this.crackFx(root,x,y,H*(.2+.1*i),0xfff3c4,FEEL.bossHold+150-ms); this.screenShake(70,.003+.002*i); Sfx.a45?.('boss_crack',.75,.05,.85+.12*i); }));
-    at(FEEL.bossHold,()=>{ this.ringFx(root,x,y,H*1.1,0xffffff,420,12); this.ringFx(root,x,y,H*.8,0xffd166,560,8); if(Save.data.settings?.flash!==false){ const f=this.add.circle(x,y,H*.45,0xffffff,.85); root.add(f); tw({targets:f,scale:2.4,alpha:0,duration:260}); } this.lootFountain(root,x,y,18); this.screenShake(340,.014); Sfx.a45?.('boss_burst',.75,.2); Sfx.a45?.('loot_fountain',.4,.3); }); },
+    [0,190,370].forEach((ms,i)=>at(ms,()=>{ if(root.active)this.crackFx(root,x,y,H*(.2+.1*i),0xfff3c4,FEEL.bossHold+150-ms); this.uiShake?.(80,.004+.002*i); Sfx.a45?.('boss_crack',.75,.05,.85+.12*i); }));
+    at(FEEL.bossHold,()=>{ this.ringFx(root,x,y,H*1.1,0xffffff,420,12); this.ringFx(root,x,y,H*.8,0xffd166,560,8); if(Save.data.settings?.flash!==false){ const f=this.add.circle(x,y,H*.45,0xffffff,.85); root.add(f); tw({targets:f,scale:2.4,alpha:0,duration:260}); } const P=this.bossWinPower(); this.lootFountain(root,x,y,18+7*P); if(P){ this.confettiFx?.(root,14*P); this.ringFx(root,x,y,H*(1.2+.2*P),0xff9ec4,680,10); } this.uiShake?.(340+40*P,.014+.002*P); Sfx.a45?.('boss_burst',.75,.2); Sfx.a45?.('loot_fountain',.4,.3); }); },
   /* v8.3.266 เจ้าของ: ปุ่มหม้อคุณยายวาดด้วยโค้ด + เอฟเฟกต์ตอนกด (ปุ่มยุบลงฐาน แสงวาบ วงคลื่นที่นิ้ว ประกายไฟ/ไอน้ำ) */
   potTex(key,w,h,draw){ const k='cv_pot_'+key+'_'+Math.round(w)+'x'+Math.round(h); if(!this.textures?.exists||!this.textures.createCanvas)return null; if(!this.textures.exists(k)){ const t=this.textures.createCanvas(k,Math.ceil(w*3),Math.ceil(h*3)); if(!t)return null; const c=t.getContext(); c.scale(3,3); c.lineJoin=c.lineCap='round'; draw(c); t.refresh(); (this._candyKeys||(this._candyKeys=new Set())).add(k); } return k; },
   potBtnBox(c,w,h,L,part){ const rr=(x,y,a,b,r)=>{ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+a,y,x+a,y+b,r); c.arcTo(x+a,y+b,x,y+b,r); c.arcTo(x,y+b,x,y,r); c.arcTo(x,y,x+a,y,r); c.closePath(); };
