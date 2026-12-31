@@ -15,7 +15,7 @@ ok(/Sfx\.playMainBgm\(\); this\.time\?\.delayedCall\?\.\(1500,\(\)=>\{ if\(this\
 
 // 2 · corrupt save falls back to the rolling backup and keeps the raw text; writes keep a backup at most once a minute
 { const store={},LS={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{if(store.__full&&k==='mochi_save')throw Object.assign(new Error('q'),{name:'QuotaExceededError'});store[k]=String(v);},removeItem:k=>{delete store[k];}};
-  const line=s09.split('\n').find(l=>l.startsWith('  load(){ this.cancelSave?.();'));ok(!!line,'Save.load found');
+  const line=s09.split('\n').find(l=>l.startsWith('  load(raw){ this.cancelSave?.();'));ok(!!line,'Save.load found');
   const m=/this\._restoredBak=false;[\s\S]*?this\._restoredBak=true; \} \}catch\(e\)\{\} \} \}/.exec(s09);ok(!!m,'corrupt guard block');
   if(m){ const run=new Function('localStorage','Tele','return function(){'+m[0]+'};')(LS,{ev(){}});
     store.mochi_save='{"rank":3,'; store.mochi_save_bak='{"rank":2,"sugar":50}'; const S={data:{sugar:0}}; run.call(S);

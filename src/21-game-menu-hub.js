@@ -212,7 +212,7 @@
     if(d.moved){this._mVelocity=performance.now()-d.lastAt<100?d.velocity:0;return;}
     if(!d.stopped&&Math.hypot(p.x-d.x0,p.y-d.y0)<=8)this.handleTap(p.x,p.y);
   }
-  tickMenuMotion(dt){if(this.state!=='menu'){if(this._mDrag||this._mVelocity||this._menuPress)this.cancelMenuMotion();this._menuScrollbar?.setVisible(false);return;}this.drawMenuScrollIndicator?.();if(this._mDrag||!(this._mScrollMax>0)||this._craftRolling||this._bazBusy||this._gachaBusy)return;
+  tickMenuMotion(dt){this.keyRingTick?.();if(this.state!=='menu'){if(this._mDrag||this._mVelocity||this._menuPress)this.cancelMenuMotion();this._menuScrollbar?.setVisible(false);return;}this.drawMenuScrollIndicator?.();if(this._mDrag||!(this._mScrollMax>0)||this._craftRolling||this._bazBusy||this._gachaBusy)return;
     const v=this._mVelocity||0;if(Math.abs(v)<8){this._mVelocity=0;return;}dt=Math.min(.05,Math.max(0,dt));const decay=Math.exp(-9*dt),before=this._mScroll||0;this.setMenuScroll(before+v*(1-decay)/9);this._mVelocity=(this._mScroll<=0||this._mScroll>=this._mScrollMax)?0:v*decay;
   }
   setMenuScroll(v){const max=this._mScrollMax||0;this._mScroll=Math.max(0,Math.min(max,Number.isFinite(v)?v:0));if(this.menu){this.menu.y=-this._mScroll;for(const o of this.menu.list||[])if(o&&o._menuBackdrop)o.y=o._menuFixedY+this._mScroll;}
