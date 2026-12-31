@@ -16,7 +16,7 @@ const rooms=[{pts:[[0,0]],r:400,x:0,y:0},{pts:[[1200,0]],r:400,x:1200,y:0}]; let
 Object.assign(G,{state:'play',maxLive:20,player:{x:0,y:0},timeTxt:{setText:t=>txt=t},spawnWaveRing:n=>rings.push(n),_smap:{rooms,ph:1,seen:[true],S:{parts:[...rooms,{pts:[[600,0]],r:260}]},names:['A','Nursery'],fill:true}});
 assert.equal(G.smapWalkTick(),true); assert.equal(txt,'Next: Nursery'); assert.equal(rings.length,0); assert.equal(G.smapNoRecycle(),true);
 for(let i=0;i<60;i++){ const q=G.smapSpawn(i); assert(!near({parts:[rooms[1]]},q.x,q.y,0),'spawn stays in the new room'); }
-G.player.x=1000; G._smap.seen[1]=true; G._smap.inRoom=true; assert.equal(G.smapWalkTick(),false); assert.deepEqual(rings,[11]); G.smapWalkTick(); assert.equal(rings.length,1,'pack once'); assert.equal(G.smapNoRecycle(),false);
+G.player.x=1000; G._smap.seen[1]=true; G._smap.inRoom=true; G.chapterCombatPhase=()=>'recovery'; assert.equal(G.smapWalkTick(),false); assert.equal(rings.length,0,'the rest after the miniboss stays quiet'); G.chapterCombatPhase=()=>'escalation'; assert.equal(G.smapWalkTick(),false); assert.deepEqual(rings,[11]); G.smapWalkTick(); assert.equal(rings.length,1,'pack once'); assert.equal(G.smapNoRecycle(),false);
 for(let i=0;i<60;i++){ const q=G.smapSpawn(i); assert(!near({parts:[rooms[1]]},q.x,q.y,0)); } const p=G.smapRoomPt(1); assert(Math.abs(p.distance-Math.hypot(p.x-1000,p.y))<1e-6);
 G.mode='mini'; assert.equal(G.smapWalking(),false); assert.equal(G.smapRoomOut(0,0),false); G._smap=null; assert.equal(G.smapWalkTick(),false); assert.equal(G.smapRoomPt(1),null);
 assert(mis.indexOf('if(this.smapWalkTick?.())return;')<mis.indexOf('this.waveTimer-=dt;   /* v8.3.107'),'timer after the hold'); assert(mis.includes('if(this.smapWalking?.())return true;'));
