@@ -843,7 +843,7 @@
     const pageSize=cols*invRows,pages=Math.max(1,Math.ceil(items.length/pageSize));
     let page=Math.max(0,Math.min(pages-1,this.gearInvPage||0)); this.gearInvPage=page;
     let y=setBot+12;
-    const cap=Save.data.gearInventoryCap||100;
+    const cap=Save.gearCap?.()||Save.data.gearInventoryCap||100;
     const hdr=this.add.text(14,y,flt?((GEAR_SLOTS.find(g=>g.slot===flt)||{}).label||flt)+' ✕':'Inventory',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'18px',color:flt?'#ffb3cf':'#fff0e7'}); if(flt)this._zone(10,y-4,hdr.width+10,30,()=>{this.gearFilter=null;this.gearInvPage=0;this.buildMenuScreen();});
     /* v7.9.4 R2 Salvage weaker / Equip Best เป็นไอคอนเล็กบนหัวกระเป๋า · Inbox โชว์เฉพาะตอนมีของค้าง */
     const ib=34,ix2=w-14-ib,ix1=ix2-5-ib,ix0=ix1-5-ib,salArm=this._gearConfirm==='salw';
@@ -1062,7 +1062,7 @@
   gearWorseItems(){const ad=this._adBase||(this._adBase=heroAD(Save.data.character||'momo',null));return Save.gearItemsForSlot(null).filter(it=>it&&it.grade!=='start'&&!it.locked&&!it.favorite&&!it.forgeChoice&&!Save.isGearEquipped(it.uid)&&!Save.inGearSet?.(it.uid)&&!GEAR_ALL.find(b=>b.id===it.baseId)?.unique&&gearCompareScore(it,ad).worse);}
   buildGearInbox(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('📦 Reward Inbox','screen_inbox','gLoadout');
-    const w=this.W,cap=Save.data.gearInventoryCap||100,items=Save.gearInboxItems(),mode=Save.data.gearAutoDismantle||'off',labels={off:'OFF',common:'COMMON',rare:'COMMON + RARE'};
+    const w=this.W,cap=Save.gearCap?.()||Save.data.gearInventoryCap||100,items=Save.gearInboxItems(),mode=Save.data.gearAutoDismantle||'off',labels={off:'OFF',common:'COMMON',rare:'COMMON + RARE'};
     let y=w<=this.H?96:64;   /* v7.8.70: เดิม 64 ทับปุ่ม Back บนจอแนวตั้ง */const info=this.add.text(14,y,'Bag '+Save.gearInventoryCount()+' / '+cap+'   ·   Inbox '+items.length+' / '+GEAR_INBOX_CAP,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:Save.gearInventoryFull()?'#ff8da2':'#d8cde2'}).setOrigin(0,0);
     const auto=this.add.graphics();auto.fillStyle(mode==='off'?0x3a3550:0x704a20,1);auto.fillRoundedRect(w-170,y-6,156,28,9);const at=this.add.text(w-92,y+8,'Auto: '+labels[mode],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:mode==='off'?'#d8cde2':'#ffd166'}).setOrigin(.5);this.menu.add([info,auto,at]);
     this._zone(w-170,y-6,156,28,()=>{Save.setGearAutoDismantle(mode==='off'?'common':mode==='common'?'rare':'off');this.buildGearInbox();});y+=34;
@@ -1456,7 +1456,8 @@
       if(!r.rows.length)T(w/2,y0+30,'Be the first on the board!',12,'#ffe08a',.5); })); }
   boardRename(){ let n=null; try{ n=window.prompt('Your ranking name (3–14 letters, numbers, space, _ . -)',Board.name()); }catch(e){} if(n==null)return; if(Board.setName(n)){ Sfx.menuCue?.('ui_name_saved',.45)||Sfx.clear?.(); this.showBanner?.('✏️ Name saved',Board.name(),1200); } else { Sfx.error?.(); this.showBanner?.('Name not allowed','Use 3–14 letters or numbers',1500); } this.buildRanking(); }
   /* v8.1.68 เจ้าของ: Wardrobe ใหม่ — หุ่นลองชุด (แตะการ์ด = ลองใส่ก่อนซื้อ) · แท็บแถวเดียว · การ์ดมีป้าย Wearing/Owned · แถบซื้อด้านล่าง (ด้ายไม่พอ = ปุ่มไปร้านด้าย) */
-  buildWardrobe(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
+  buildWardrobe(){ this.buildWardrobePage(); const d=Cos.data(); if(d.back291){ const n=d.back291; delete d.back291; Save.save(); this.menuToast?.('Wardrobe prices went down · 🧶 '+n+' Thread returned','#a8edc6'); } if(this._wardPerk)this.wardPerks?.(); }
+  buildWardrobePage(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
     const w=this.W,h=this.H,hs=this._hdrShift(),TABS=Cos.tabs(),tab=this._cosTab=TABS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
     let prev=Cos.item(this._cosPrev); if(prev&&prev.slot!==tab)prev=null; this._cosPrev=prev?prev.id:null;
     const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ชุดที่ใส่อยู่จริง (v8.3.248) · ชุดนั้นใส่ช่องนี้ไม่ได้ = Everyday */ this._wearPrev=isWear?prev:null;
@@ -1474,8 +1475,8 @@
       T(tx+10,ty+13,'🧶 '+Save.threads(),12,'#ffe0f0',0); T(tx+tw-13,ty+12,'+',16,'#ffffff');
       this._zone(tx,ty-4,tw,34,()=>{ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } this._bazTab='thread'; this.menuScreen='bazaar'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='ward_thread';
       const shopAll=COSMETICS.filter(c=>!Cos.retired(c)),own=shopAll.filter(c=>Cos.owns(c.id)).length+SKINS.filter(k=>Cos.skinOwns(k.id)).length; T(px+pw-12,top+23,'Collection '+own+'/'+(shopAll.length+SKINS.length),10,'#d9c8ee',1);
-      { const ow=84,ox=px+10,oy=top+42,og=this.add.graphics(); og.fillStyle(0x140c1c,.85).fillRoundedRect(ox,oy,ow,26,13).lineStyle(1.5,0xc9a0ff,.9).strokeRoundedRect(ox,oy,ow,26,13); this.menu.add(og); T(ox+ow/2,oy+13,'👗 Outfits',12,'#f0e4ff'); this._zone(ox,oy-4,ow,34,()=>this.outfitPopup()); this.tapZones[this.tapZones.length-1].tag='ward_outfits'; }   /* v8.3.202 */
-      const pn=pSkin||prev,po=pSkin?Cos.skinOwns(pSkin.id):prev&&Cos.owns(prev.id); T(cx,top+sh-10,pn?(po?'':'✨ Trying on · ')+pn.name+(!pSkin&&prev&&Cos.wearHidden(wHero,prev.slot)?' · Everyday only':''):isSkin?'Tap a skin to try it on':'Tap an item to try it on',11,pn?'#fff0b8':'#cbb8e0'); }
+      { const ow=84,ox=px+10,oy=top+42,og=this.add.graphics(); og.fillStyle(0x140c1c,.85).fillRoundedRect(ox,oy,ow,26,13).lineStyle(1.5,0xc9a0ff,.9).strokeRoundedRect(ox,oy,ow,26,13); this.menu.add(og); T(ox+ow/2,oy+13,'👗 Outfits',12,'#f0e4ff'); this._zone(ox,oy-4,ow,34,()=>this.outfitPopup()); this.tapZones[this.tapZones.length-1].tag='ward_outfits'; const qx=px+pw-94,qg=this.add.graphics(); qg.fillStyle(0x140c1c,.85).fillRoundedRect(qx,oy,ow,26,13).lineStyle(1.5,0xffd166,.9).strokeRoundedRect(qx,oy,ow,26,13); this.menu.add(qg); T(qx+ow/2,oy+13,'✨ Perks',12,'#ffe08a'); this._zone(qx,oy-4,ow,34,()=>{ this._wardPerk=true; Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='ward_perks'; }   /* v8.3.202 */
+      const pn=pSkin||prev,po=pSkin?Cos.skinOwns(pSkin.id):prev&&Cos.owns(prev.id); T(cx,top+sh-10,pn?(po?'':'✨ Trying on · ')+pn.name+(!pSkin&&prev&&Cos.wearHidden(wHero,prev.slot)?' · Everyday only':''):isSkin?'Tap a skin to try it on':'Tap an item to try it on',11,pn?'#fff0b8':'#cbb8e0'); this.wardPerkLine?.(pn&&!pn.free?pn.id:null,cx,top+sh-27,pw-20); }
     // ── แท็บแถวเดียว
     let y=top+sh+10; const n=TABS.length,per=n>6?Math.ceil(n/2):n,tbw=(w-28)/per;   /* v8.3.223 เจ้าของ: เกิน 6 ช่อง = แท็บ 2 แถว */
     TABS.forEach(([id,label],k)=>{ const i=k%per,y0=y; y+=Math.floor(k/per)*34; const on=id==='skin'?!!Cos.data().skin[Save.data.character||'momo']:!!Cos.equipped(id); this.paintedNavButton(this.menu,14+tbw*(i+.5),y+15,tbw-3,30,label,id===tab,()=>{ this._cosTab=id; this._cosPrev=null; this._skinPrev=null; Sfx.select?.(); this.buildWardrobe(); },'cos_'+id); if(on){ const d=this.add.circle(14+tbw*(i+1)-6,y+3,3.5,0x7fe3a8,1).setStrokeStyle(1,0xffffff,.8); this.menu.add(d); } y=y0; });
@@ -1494,7 +1495,7 @@
       g.lineStyle(sel?3:1.5,sel?0xffd166:on?0x7fe3a8:col,sel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
       const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]); if(isWear)o.setScale(isz/Math.max(o.width,o.height)); else o.setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
       else { if(isWear)wait.push(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
-      const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); { const pk=Cos.perkOf(c.id); if(pk)T(x+13,yy+14,COS_PERKS[pk].icon,13,'#fff'); } nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const lb=on?'WEARING':'OWNED',bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,lb,8,'#ffffff'); T(x+cw/2,yy+ch-14,'🎨 '+COS_DYES[Cos.dye(c.id)][0],10,'#ffd9a8'); }
       else { const pg=this.add.graphics(),aff=Save.threads()>=c.price,pw2=Math.min(cw-14,74); pg.fillStyle(aff?0x5a2a48:0x3a2a36,1).fillRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10).lineStyle(1,aff?0xff9ad0:0x8a7090,1).strokeRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10); this.menu.add(pg); T(x+cw/2,yy+ch-15,'🧶 '+c.price,11,aff?'#ffe0f0':'#b9a0b8'); }
       this._zone(x,yy,cw,ch,()=>{ this._cosPrev=sel?null:c.id; Sfx.menuCue?.('ui_cos_equip',.3)||Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='cos_card_'+c.id; });
@@ -1508,7 +1509,7 @@
     const btn=(bx,by,ww,hh,fill,edge,label,fn,tag)=>{ const b=this.add.graphics(); b.fillStyle(fill,1).fillRoundedRect(bx,by,ww,hh,14).fillStyle(0xffffff,.16).fillRoundedRect(bx+3,by+3,ww-6,hh*.42,10).lineStyle(2,edge,1).strokeRoundedRect(bx,by,ww,hh,14); this.menu.add(b); T(bx+ww/2,by+hh/2,label,14,'#ffffff'); this._zone(bx,by,ww,hh,fn); this.tapZones[this.tapZones.length-1].tag=tag; return b; };
     if(!c){ const tabs=Cos.tabs(),eq=tabs.filter(([s])=>Cos.equipped(s)).length,wear=Cos.wearTab(this._cosTab),e=wear&&Cos.wearHidden(Save.data.character||'momo',this._cosTab)?Cos.equipped(this._cosTab):null;
       if(e){ T(x+bw*.27,y+bh/2-8,'Hidden by this outfit',11,'#ffd9a8'); T(x+bw*.27,y+bh/2+9,e.name,10,'#b9a6cf'); btn(x+bw*.52,y+9,bw*.48-10,bh-18,0x2f9a66,0xa8ffcf,'Use Everyday',()=>this.wardEveryday(e),'ward_everyday'); return; }
-      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
+      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Owned pieces give perks · worn with Everyday':'Owned pieces give perks · no need to wear them',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
     const by=y+9,hh=bh-18,hid=Cos.wearHidden(Save.data.character||'momo',c.slot);
     if(!Cos.owns(c.id)){ if(this.wardPayRow?.(x,by,bw,hh,c.price,cur=>this.cosTap(c,cur),btn,'ward_buy'))return; const aff=Save.threads()>=c.price;
       if(aff){ const b=btn(x+10,by,bw-20,hh,BTN.pay,0xffd166,'Buy & Wear  ·  🧶 '+c.price,()=>this.cosTap(c),'ward_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
@@ -1531,7 +1532,7 @@
       else if(k.base&&!this.realTex?.('card_'+k.hero)){ this.skinLoad?.('card_'+k.hero); T(x+cw/2,iy,CHARACTERS?.[k.hero]?.emoji||'👘',Math.round(isz*.4),'#fff'); }
       else if(k.base){ const av=this.add.image(0,0,'card_'+k.hero),f=lobbyFace(k.hero,''),q=av.height*.4,cx=Math.max(q/2,Math.min(av.width-q/2,f[0]*av.width)),cy=Math.max(q/2,f[1]*av.height),z=isz/q; av.setOrigin(0).setScale(z).setCrop(cx-q/2,cy-q/2,q,q).setPosition(x+cw/2-cx*z,iy-cy*z); this.menu.add(av); }   /* v8.3.206 ไอคอนชุดเดิม = หน้าจากภาพการ์ด (เดิมตัดกลางแบนเนอร์ ไม่เห็นหน้า) */
       else { const rk='roster_'+k.hero; if(this.textures.exists(rk)){ const av=this.add.image(x+cw/2,iy,rk),q=Math.min(av.width,av.height); av.setCrop((av.width-q)/2,(av.height-q)/2,q,q).setScale(isz/q); this.menu.add(av); } else T(x+cw/2,iy,'👘',Math.round(isz*.4),'#fff'); }
-      T(x+cw/2,yy+ch-36,(CHARACTERS?.[k.hero]?.name||k.hero),9,'#cbb8e0'); const nm=T(x+cw/2,yy+ch-24,k.name,10,'#fff0dc'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      T(x+cw/2,yy+ch-36,(CHARACTERS?.[k.hero]?.name||k.hero),9,'#cbb8e0'); { const pk=(Save.data.chars||[]).includes(k.hero)&&Cos.perkOf(k.id); if(pk)T(x+14,yy+14,COS_PERKS[pk].icon,13,'#fff'); } const nm=T(x+cw/2,yy+ch-24,k.name,10,'#fff0dc'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,on?'WEARING':'OWNED',8,'#ffffff'); }
       else T(x+cw/2,yy+ch-9,ready?'🧶 '+SKIN_PRICE:'Coming soon',10,ready?(Save.threads()>=SKIN_PRICE?'#ffe0f0':'#b9a0b8'):'#9d8fb2');
       if(!owned.includes(k.hero)){ const lk=this.add.graphics(); lk.fillStyle(0x140c1c,.45).fillRoundedRect(x,yy,cw,ch,14); this.menu.add(lk); T(x+14,yy+14,'🔒',11,'#fff'); }
@@ -1813,6 +1814,7 @@
     for(const slot in GEAR){const inst=Save.equippedGearItem(slot),it=inst&&GEAR_ALL.find(g=>g.id===inst.baseId);if(it&&it.apply){if(inst.grudge)sideMod(p,grudgeMod(inst.grudge));if(it.tier==='start')it.apply(p,Save.gearLv(inst.uid));else applyScaledGear(p,it,Save.gearLv(inst.uid),inst.itemLevel,inst);applyItemLevelBonus(p,inst); if(slot==='weapon'&&it.tier!=='start')p.powerMul=itemPowerMul(inst.itemLevel);
       if(it.tier!=='start'){const affs=Save.ensureAffix(inst.uid,it.tier);for(const a of affs){const ad=affixDef(a.id);if(ad&&!weaponLocalMod(inst,a.id))ad.apply(p,a.v);}}}}
     if(typeof applyGearJewels==='function')applyGearJewels(p);   /* v8.3.176 Gear Jewel */
+    if(typeof applyCosPerks==='function')applyCosPerks(p);   /* v8.3.291 พลังของแต่ง */
     // ชุดอุปกรณ์ (Set Bonus): สวมของชุดเดียวกันครบ 2/3 ชิ้น = โบนัสสะสม
     const setCounts=gearSetCounts();
     for(const sid in setCounts){ const def=GEAR_SETS[sid]; if(!def)continue; for(const need in def.bonuses){ if(setCounts[sid]>=+need&&def.bonuses[need].apply)def.bonuses[need].apply(p); } }

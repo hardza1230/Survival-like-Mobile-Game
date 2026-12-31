@@ -12,7 +12,7 @@ assert.strictEqual(Welcome.ready(),false); assert.strictEqual(Welcome.claim(),nu
 let r=Welcome.claim(); assert.deepStrictEqual([r.item.id,r.thread,r.sugar],['hat_cat_ears',50,300]); assert.ok(Cos.owns('hat_cat_ears')); assert.strictEqual(Cos.equipped('hat').id,'hat_cat_ears');
 assert.strictEqual(Welcome.claim(),null); assert.deepStrictEqual([Save.data.threads,Save.data.sugar],[50,300]);
 // already owns the hat: its price comes back as Thread, the worn hat is not swapped
-Save.data=mk(); Save.data.stageMastery[0]=true; Save.data.threads=400; assert.ok(Cos.buy('hat_cat_ears')&&Cos.buy('hat_frog')); r=Welcome.claim(); assert.strictEqual(r.item,null); assert.strictEqual(r.thread,250); assert.strictEqual(Save.data.threads,250); assert.strictEqual(Cos.equipped('hat').id,'hat_frog');
+Save.data=mk(); Save.data.stageMastery[0]=true; Save.data.threads=400; assert.ok(Cos.buy('hat_cat_ears')&&Cos.buy('hat_frog')); r=Welcome.claim(); assert.strictEqual(r.item,null); assert.strictEqual(r.thread,170); assert.strictEqual(Save.data.threads,330); assert.strictEqual(Cos.equipped('hat').id,'hat_frog');
 Save.data=mk(); Save.data.tutorialDone=false; Save.data.stageMastery[0]=true; assert.strictEqual(Welcome.ready(),false);
 // First Pack: once, Lollipops + hat, never Thread or Sugar; an owned crown becomes the next hat
 Save.data=mk(); assert.strictEqual(ctx.FIRST_PACK.price,'THB 19'); assert.ok(Iap.firstOffer()); assert.strictEqual(Iap.firstItem().id,'hat_sugar_crown'); assert.strictEqual(Iap.grant('first_pack'),80); assert.ok(Cos.owns('hat_sugar_crown'));

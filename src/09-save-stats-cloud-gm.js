@@ -199,7 +199,8 @@ const Save = {
       return (Number(b.isNew)-Number(a.isNew))||((b.craftedAt||0)-(a.craftedAt||0))||(Number(b.favorite)-Number(a.favorite))||(be-ae)||((rank[b.grade]||0)-(rank[a.grade]||0))||((b.acquiredAt||0)-(a.acquiredAt||0)); }); },
   gearInventoryItems(slot){ const equipped=new Set(Object.values(this.data.equippedGear||{})); return this.gearItemsForSlot(slot).filter(x=>!equipped.has(x.uid)); },
   gearInventoryCount(){ return this.gearInventoryItems().length; },
-  gearInventoryFull(){ return this.gearInventoryCount()>=(this.data.gearInventoryCap||100); },
+  gearCap(){ return (this.data.gearInventoryCap||100)+(typeof Cos!=='undefined'&&typeof COS_PERKS!=='undefined'?Cos.perkVal('bag'):0); },   /* รวมพลัง Big Pockets ของ Wardrobe */
+  gearInventoryFull(){ return this.gearInventoryCount()>=(this.gearCap?.()||100); },
   gearInboxItems(){return Array.isArray(this.data.gearInbox)?this.data.gearInbox:[];},
   gearInboxCount(){return this.gearInboxItems().length;},
   gearInboxItem(uid){return this.gearInboxItems().find(x=>x&&x.uid===uid)||null;},
@@ -801,7 +802,8 @@ const BESTIARY_IDS=new Set(BESTIARY.map(m=>m.id));
    Streak Freeze 1 อัน/สัปดาห์ (คืนทุกวันจันทร์) กันพลาดได้ 1 วัน · ป้ายรางวัล 7/30/100 วัน (ตัวเลข AI ตั้ง) */
 const STREAK_FREEZE_WEEK=1,STREAK_MILESTONES=[{n:7,sugar:500,thr:10},{n:30,sugar:2000,thr:40},{n:100,sugar:6000,thr:120}];
 const Streak={
-  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; if(s.frzWk!==wk){ s.frz=STREAK_FREEZE_WEEK; s.frzWk=wk; } if(!s.paid)s.paid={}; return s; },
+  week(){ return STREAK_FREEZE_WEEK+(typeof Cos!=='undefined'&&typeof COS_PERKS!=='undefined'&&Save.data?.cos?Cos.perkVal('freeze'):0); },
+  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; const N=this.week(); if(s.frzWk!==wk){ s.frz=N; s.frzWk=wk; s.frzN=N; } if(N>(s.frzN||STREAK_FREEZE_WEEK)){ s.frz+=N-(s.frzN||STREAK_FREEZE_WEEK); s.frzN=N; } if(!s.paid)s.paid={}; return s; },
   // นับที่เห็นตอนนี้: วันนี้/เมื่อวานเล่นแล้ว = ยังต่อได้ · พลาด 1 วันแต่มี Freeze = ยังต่อได้ · นอกนั้น = 0
   current(){ const s=this.data(); if(!s.last||!s.n)return 0; const t=localDayKey(),y=localDayKey(-1),y2=localDayKey(-2); return s.last===t||s.last===y||(s.last===y2&&s.frz>0)?s.n:0; },
   doneToday(){ return this.data().last===localDayKey(); },

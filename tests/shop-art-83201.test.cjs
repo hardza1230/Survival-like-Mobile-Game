@@ -25,7 +25,7 @@ has.add('ic_uq_colossus_fist');g.syncUniqueIcon();g.uqAlpha(.48);assert.equal(g.
 assert.equal(g.psProp('ps118_field_bomb',0,0,28,'x',26,5)._b,1);has.add('ps118_field_bomb');assert.equal(g.psProp('ps118_field_bomb',0,0,28,'x',26,5)._b,.4);
 // shop rows: 3 sets x 5 pieces at the same prices as their type
 const shop=s.slice(s.indexOf('const COSMETICS=['),s.indexOf('];',s.indexOf('const COSMETICS=[')));let i=0;
-for(const [t,pet] of [['snowcake','penguin'],['soda','whale'],['lukchup','chick']])for(const [sl,p] of [['wing',450],['pet',300],['trail',150],['dash',250],['pop',300]]){const id=sl+'_'+(sl==='pet'?pet:t);assert(new RegExp("id:'"+id+"'[^}]*price:"+p+"[^}]*icon:\\['cos_icons119',"+i+"\\]").test(shop),id);assert(s.includes('  cos_'+id+'_motion:{'),id);i++;}
+for(const [t,pet] of [['snowcake','penguin'],['soda','whale'],['lukchup','chick']])for(const [sl,p] of [['wing',280],['pet',180],['trail',90],['dash',150],['pop',180]]){const id=sl+'_'+(sl==='pet'?pet:t);assert(new RegExp("id:'"+id+"'[^}]*price:"+p+"[^}]*icon:\\['cos_icons119',"+i+"\\]").test(shop),id);assert(s.includes('  cos_'+id+'_motion:{'),id);i++;}
 assert(s.includes("iconKey:'dv_shrine_'+s.id"));
 // Wardrobe grid: every piece reachable, no row under the buy bar
 const wf=vm.runInNewContext('('+s.match(/function wardFit\([^\n]*/)[0]+')');

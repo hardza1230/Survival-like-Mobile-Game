@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),R=path.join(__dirname,'..'),src=fs.readFileSync(path.join(R,'game.js'),'utf8');
 const ctx={Math,ASSET_IMAGES:{},Save:{data:{threads:500},save(){},spendThreads(n){if(this.data.threads<n)return false;this.data.threads-=n;return true;}}};
 vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('const COSMETICS='),src.indexOf('const COS_FIT={'))+';Object.assign(this,{Cos,COSMETICS,COS_SLOTS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,COS_NECK,COS_NECK_FIT,COS_ANCHOR_OUT,SKINS});',ctx);
-const {Cos,COSMETICS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,Save}=ctx,HERO=['momo','mint','cocoa','taro','yuzu','sesame'],PRICE={hat:200,glasses:150,cheek:80,neck:150};
+const {Cos,COSMETICS,COS_ANCHOR,COS_WEAR,COS_WEAR_FIT,COS_WEAR_CARD,COS_WEAR_SLOTS,PLAIN_MASK,Save}=ctx,HERO=['momo','mint','cocoa','taro','yuzu','sesame'],PRICE={hat:120,glasses:90,cheek:50,neck:90};
 // every wearable: owner price, worn point, both art sizes shipped and registered
 const items=COSMETICS.filter(c=>COS_WEAR_SLOTS.includes(c.slot)); assert.strictEqual(items.length,54);
 for(const c of items){ assert.strictEqual(c.price,PRICE[c.slot],c.id); const q=COS_WEAR[c.id]; assert.ok(q&&q.p.length===2&&q.p.every(v=>v>=0&&v<=2)&&q.w>.2&&q.w<2,c.id);
@@ -19,7 +19,7 @@ let sheets=0; for(const k in PLAIN_MASK){ if(!k.startsWith('char_'))continue; sh
 assert.strictEqual(sheets,58); assert.strictEqual(Object.values(COS_ANCHOR).flat().filter(q=>q===0).length,2,'only two knock-out frames hide the items');
 for(const h of HERO){ assert.ok(COS_WEAR_FIT.hat[h],h); for(const sl of COS_WEAR_SLOTS){ const c=COS_WEAR_CARD[h][sl]; assert.ok(c.length===4&&c[0]>300&&c[0]<500&&c[1]>100&&c[1]<420,h+sl); } }
 // buy, wear, take off, saved outfits
-Save.data={threads:500}; assert.ok(Cos.buy('hat_beret')&&Cos.buy('glasses_round')); assert.strictEqual(Save.data.threads,150); assert.strictEqual(Cos.equipped('hat').id,'hat_beret'); assert.deepStrictEqual({...Cos.setNow('momo').eq},{hat:'hat_beret',glasses:'glasses_round'}); Cos.toggle('hat_beret'); assert.strictEqual(Cos.equipped('hat'),null);
+Save.data={threads:500}; assert.ok(Cos.buy('hat_beret')&&Cos.buy('glasses_round')); assert.strictEqual(Save.data.threads,290); assert.strictEqual(Cos.equipped('hat').id,'hat_beret'); assert.deepStrictEqual({...Cos.setNow('momo').eq},{hat:'hat_beret',glasses:'glasses_round'}); Cos.toggle('hat_beret'); assert.strictEqual(Cos.equipped('hat'),null);
 // worn list: draw order and try-on
 const m=n=>{ const i=src.indexOf('\n  '+n+'('),r=/\n  (?:\/\*|\/\/|[A-Za-z_$][\w$]*\()/g; assert.ok(i>0,n); r.lastIndex=i+4; return src.slice(i,r.exec(src).index); };
 vm.runInContext('this.G=class{'+['plainGear','plainSetup','plainDepth','plainAnchor','neckAt','plainTick'].map(m).join('')+'}',ctx); const g=new ctx.G();
@@ -30,7 +30,7 @@ const O=()=>{ const o={active:true,width:96}; o.setOrigin=(x,y)=>{o._ox=x;return
 for(const h of HERO){ Cos.setSkin(h,h+'_plain'); const s=Object.assign(new ctx.G(),{character:h,realTex:()=>true,add:{image:O},camWorld(){},_cosObjs:[],_skinSwapped:[['char_'+h,'q']],player:{active:true,visible:true,texture:{key:'char_'+h},frame:{name:0},scaleX:.5,scaleY:.5,originY:.5,rotation:0,x:0,y:0,alpha:1,depth:5}});
   s.plainSetup(); assert.strictEqual(s._plainG.length,2,h); s.plainDepth(); s.plainTick(); const [gl,hat]=s._plainG.map(q=>q.o); assert.ok(gl.v&&hat.v&&hat.y<gl.y&&hat._setDepth>gl._setDepth&&gl._setDepth>5,h);
   Cos.setSkin(h,h+'_battle'); s.plainSetup(); assert.strictEqual(s._plainG,null,h+' battle outfit'); }
-assert.ok(m('buildWardrobe').includes('TABS.forEach')&&src.includes('worn with the Everyday outfit'));
+assert.ok(m('buildWardrobePage').includes('TABS.forEach')&&src.includes('Owned pieces give perks · worn with Everyday'));
 // v8.3.226: Phaser flips an image around its middle, so the worn point is mirrored too; depth is set before the scene sorts
 assert.ok(src.includes('.setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1])')&&/on\('postupdate',\(\)=>this\.plainDepth\(\)\); this\.events\.on\('prerender',\(\)=>this\.plainTick\(\)\)/.test(src));
 // v8.3.233: full-body neck items sit under the chin, centred on the collar, for every hero and every neck item
@@ -53,5 +53,5 @@ assert.ok(src.includes('.setOrigin(p.flipX?1-g.p[0]:g.p[0],g.p[1])')&&/on\('post
   // buying or wearing something the outfit hides offers one tap back to Everyday
   Save.data={threads:500,character:'momo'}; Cos.buy('neck_bow'); Cos.setSkin('momo','momo_battle'); assert.ok(!Cos.wearHidden('momo','neck')); delete ctx.ASSET_IMAGES.stand_momo; assert.ok(Cos.wearHidden('momo','neck')&&!Cos.wearHidden('momo','wings')); ctx.Sfx={}; vm.runInContext('this.W=class{'+m('wardEveryday')+'}',ctx); const w=Object.assign(new ctx.W(),{buildWardrobe(){}}); w.wardEveryday(Cos.item('neck_bow')); assert.ok(!Cos.wearHidden('momo','neck')&&Cos.equipped('neck').id==='neck_bow'); assert.strictEqual((m('wardBar').match(/'ward_everyday'/g)||[]).length,2); }
 // v8.3.248: the wardrobe model keeps the outfit you wear; Everyday only for a slot that outfit cannot show
-assert.ok(m('buildWardrobe').includes('plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?')&&m('neckTex').includes("'neckfit_'+hk+'_'"));
+assert.ok(m('buildWardrobePage').includes('plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?')&&m('neckTex').includes("'neckfit_'+hk+'_'"));
 console.log('wearables ok');

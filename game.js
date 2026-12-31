@@ -101,7 +101,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.290';
+const GAME_VERSION = '8.3.291';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -516,6 +516,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.291',date:'2026-12-31',title:'Wardrobe Perks',items:['Every Wardrobe piece you own now gives a small perk, no need to wear it','12 perks to collect: magnet, faster walking, bigger Gear Bag, bonus damage and more','Wardrobe prices are about 40% lower, and past buyers get the difference back in Thread']},
   {v:'8.3.290',date:'2026-12-31',title:'One Card at a Time',items:['Every room now opens its own situation card as you walk in','Side missions: flip 1 of 3 face-down cards, then take it or leave it']},
   {v:'8.3.289',date:'2026-12-31',title:'Clearer Fights',items:['The Pause page now shows your real regen, guard and crit','Red on the ground always means danger, and messages wait their turn','Level cards sit closer to your thumb, and button colors tell you what they do','Smoother fights on slow phones, plus a real Mid effects setting']},
   {v:'8.3.288',date:'2026-12-31',title:'Real Duo Moves',items:['Use your Unique while a Support is out: six new Duo moves hit every foe on screen','Your Support stays and keeps fighting after a Duo','Story bosses from C1-3 aim where you are going, warn for less time and use bigger rings','Strawberry Ricochet no longer fires 25% faster','Yuzu’s Minions deal 4 times the damage','Fixed: the background no longer jumps when you tap buttons in Gumdrops, Enchant and Heart Seed','Fixed: Grandma’s Pot no longer freezes when the stage boss arrives. The pot closes and Grandma’s table opens','Cinder Maw in Hunger’s Mouth has 20 times more HP and no longer falls in a second']},
@@ -9028,173 +9029,173 @@ const Iap={
 };
 /* v8.1.46 เจ้าของ: Wardrobe ของแต่ง 2D (ปีก/สัตว์เลี้ยง/หางประกาย) ซื้อด้วยด้าย · ใช้ได้ทุกฮีโร่ · ไม่มีพลัง · อาร์ตใบ 66 (ยังไม่มา = วาดแทนด้วยโค้ด) */
 const COSMETICS=[
-  {id:'wing_cream',slot:'wings',name:'Whipped Cream Wings',price:450,col:0xfff4e0,icon:['cos_icons',0]},
-  {id:'wing_sugar',slot:'wings',name:'Spun Sugar Wings',price:450,col:0xbfe8ff,icon:['cos_icons',1]},
-  {id:'wing_ruby',slot:'wings',name:'Ruby Jam Wings',price:450,col:0xff7a9a,icon:['cos_icons',2]},
-  {id:'wing_rainbow',slot:'wings',name:'Rainbow Jelly Wings',price:450,col:0xc8b6ff,icon:['cos_icons2',12]},
-  {id:'wing_butterfly',slot:'wings',name:'Macaron Butterfly Wings',price:450,col:0xffd0e8,icon:['cos_icons2',13]},
-  {id:'wing_honeycomb',slot:'wings',name:'Honeycomb Wings',price:450,col:0xffc94a,emoji:'🍯',icon:['cos_wing_honeycomb_paint']},   // v8.3.21 เจ้าของ: ของใหม่ 7 ชิ้น ราคาเท่าประเภทเดียวกัน
-  {id:'wing_matcha',slot:'wings',name:'Matcha Wings',price:450,col:0x9fd68a,emoji:'🍵',icon:['cos_wing_matcha_paint']},
-  {id:'wing_midnight',slot:'wings',name:'Midnight Wings',price:450,col:0x7a6ad8,emoji:'🌙',icon:['cos_wing_midnight_paint']},
-  {id:'pet_mochi',slot:'pet',name:'Flying Mochi',price:300,col:0xffd6e8,emoji:'🍡',icon:['cos_icons',3]},
-  {id:'pet_turtle',slot:'pet',name:'Macaron Turtle',price:300,col:0x9fe0b8,emoji:'🐢',icon:['cos_icons',4]},
-  {id:'pet_bird',slot:'pet',name:'Cookie Bird',price:300,col:0xe0a860,emoji:'🐤',icon:['cos_icons',5]},
-  {id:'pet_bunny',slot:'pet',name:'Balloon Bunny',price:300,col:0xfff0f6,emoji:'🐰',icon:['cos_icons2',14]},
-  {id:'pet_jelly',slot:'pet',name:'Smiling Jelly',price:300,col:0x9fd8ff,emoji:'🫧',icon:['cos_icons2',15]},
-  {id:'pet_fox',slot:'pet',name:'Pudding Fox',price:300,col:0xffb36b,emoji:'🦊',icon:['cos_accessories_paint',15]},
-  {id:'trail_heart',slot:'trail',name:'Heart Trail',price:150,col:0xff8fb5,tk:'cos_trail',tf:0,icon:['cos_icons',6]},
-  {id:'trail_star',slot:'trail',name:'Star Trail',price:150,col:0xffe08a,tk:'cos_trail',tf:1,icon:['cos_icons',7]},
-  {id:'trail_sugar',slot:'trail',name:'Sugar Sparkle Trail',price:150,col:0xffffff,tk:'cos_trail',tf:2,icon:['cos_icons',8]},
-  {id:'trail_note',slot:'trail',name:'Music Note Trail',price:150,col:0xff9ed8,tk:'cos_trail2',tf:0,icon:['cos_icons2',16]},
-  {id:'trail_bubble',slot:'trail',name:'Bubble Trail',price:150,col:0xbfe8ff,tk:'cos_trail2',tf:1,icon:['cos_icons2',17]},
-  {id:'trail_flower',slot:'trail',name:'Little Flower Trail',price:150,col:0xfff08a,tk:'cos_trail2',tf:2,icon:['cos_icons2',18]},
-  {id:'trail_mint',slot:'trail',name:'Mint Leaf Trail',price:150,col:0x9ff0d0,emoji:'🌿',icon:['cos_accessories_paint',6]},
+  {id:'wing_cream',slot:'wings',name:'Whipped Cream Wings',price:280,col:0xfff4e0,icon:['cos_icons',0]},
+  {id:'wing_sugar',slot:'wings',name:'Spun Sugar Wings',price:280,col:0xbfe8ff,icon:['cos_icons',1]},
+  {id:'wing_ruby',slot:'wings',name:'Ruby Jam Wings',price:280,col:0xff7a9a,icon:['cos_icons',2]},
+  {id:'wing_rainbow',slot:'wings',name:'Rainbow Jelly Wings',price:280,col:0xc8b6ff,icon:['cos_icons2',12]},
+  {id:'wing_butterfly',slot:'wings',name:'Macaron Butterfly Wings',price:280,col:0xffd0e8,icon:['cos_icons2',13]},
+  {id:'wing_honeycomb',slot:'wings',name:'Honeycomb Wings',price:280,col:0xffc94a,emoji:'🍯',icon:['cos_wing_honeycomb_paint']},   // v8.3.21 เจ้าของ: ของใหม่ 7 ชิ้น ราคาเท่าประเภทเดียวกัน
+  {id:'wing_matcha',slot:'wings',name:'Matcha Wings',price:280,col:0x9fd68a,emoji:'🍵',icon:['cos_wing_matcha_paint']},
+  {id:'wing_midnight',slot:'wings',name:'Midnight Wings',price:280,col:0x7a6ad8,emoji:'🌙',icon:['cos_wing_midnight_paint']},
+  {id:'pet_mochi',slot:'pet',name:'Flying Mochi',price:180,col:0xffd6e8,emoji:'🍡',icon:['cos_icons',3]},
+  {id:'pet_turtle',slot:'pet',name:'Macaron Turtle',price:180,col:0x9fe0b8,emoji:'🐢',icon:['cos_icons',4]},
+  {id:'pet_bird',slot:'pet',name:'Cookie Bird',price:180,col:0xe0a860,emoji:'🐤',icon:['cos_icons',5]},
+  {id:'pet_bunny',slot:'pet',name:'Balloon Bunny',price:180,col:0xfff0f6,emoji:'🐰',icon:['cos_icons2',14]},
+  {id:'pet_jelly',slot:'pet',name:'Smiling Jelly',price:180,col:0x9fd8ff,emoji:'🫧',icon:['cos_icons2',15]},
+  {id:'pet_fox',slot:'pet',name:'Pudding Fox',price:180,col:0xffb36b,emoji:'🦊',icon:['cos_accessories_paint',15]},
+  {id:'trail_heart',slot:'trail',name:'Heart Trail',price:90,col:0xff8fb5,tk:'cos_trail',tf:0,icon:['cos_icons',6]},
+  {id:'trail_star',slot:'trail',name:'Star Trail',price:90,col:0xffe08a,tk:'cos_trail',tf:1,icon:['cos_icons',7]},
+  {id:'trail_sugar',slot:'trail',name:'Sugar Sparkle Trail',price:90,col:0xffffff,tk:'cos_trail',tf:2,icon:['cos_icons',8]},
+  {id:'trail_note',slot:'trail',name:'Music Note Trail',price:90,col:0xff9ed8,tk:'cos_trail2',tf:0,icon:['cos_icons2',16]},
+  {id:'trail_bubble',slot:'trail',name:'Bubble Trail',price:90,col:0xbfe8ff,tk:'cos_trail2',tf:1,icon:['cos_icons2',17]},
+  {id:'trail_flower',slot:'trail',name:'Little Flower Trail',price:90,col:0xfff08a,tk:'cos_trail2',tf:2,icon:['cos_icons2',18]},
+  {id:'trail_mint',slot:'trail',name:'Mint Leaf Trail',price:90,col:0x9ff0d0,emoji:'🌿',icon:['cos_accessories_paint',6]},
   {id:'halo_donut',slot:'halo',name:'Sprinkle Donut Halo',price:400,col:0xff9ec4,icon:['cos_icons2',0]},
   {id:'halo_crown',slot:'halo',name:'Sugar Glass Crown',price:400,col:0xffe08a,icon:['cos_icons2',1]},
   {id:'halo_cloud',slot:'halo',name:'Cotton Cloud Rainbow',price:400,col:0xdff4ff,icon:['cos_icons2',2]},
   {id:'aura_candy',slot:'aura',name:'Candy Swirl Ring',price:350,col:0xff9ec4,icon:['cos_icons2',3]},
   {id:'aura_flower',slot:'aura',name:'Blossom Ring',price:350,col:0xffc6df,icon:['cos_icons2',4]},
   {id:'aura_star',slot:'aura',name:'Twinkle Star Ring',price:350,col:0xffe08a,icon:['cos_icons2',5]},
-  {id:'dash_bubble',slot:'dash',name:'Bubble Dash',price:250,col:0xbfe8ff,icon:['cos_icons2',6]},
-  {id:'dash_confetti',slot:'dash',name:'Confetti Dash',price:250,col:0xffd166,icon:['cos_icons2',7]},
-  {id:'dash_cream',slot:'dash',name:'Whipped Cream Dash',price:250,col:0xfff4e0,icon:['cos_icons2',8]},
-  {id:'dash_caramel',slot:'dash',name:'Caramel Dash',price:250,col:0xd89a4a,emoji:'🍮',icon:['cos_accessories_paint',10]},
-  {id:'pop_heart',slot:'pop',name:'Heart Pop',price:300,col:0xff8fb5,icon:['cos_icons2',9]},
-  {id:'pop_sprinkle',slot:'pop',name:'Sprinkle Pop',price:300,col:0xa8f0d0,icon:['cos_icons2',10]},
-  {id:'pop_star',slot:'pop',name:'Star Pop',price:300,col:0xffe08a,icon:['cos_icons2',11]},
-  {id:'pop_berry',slot:'pop',name:'Berry Pop',price:300,col:0xff5c8a,emoji:'🍓',icon:['cos_accessories_paint',14]},
+  {id:'dash_bubble',slot:'dash',name:'Bubble Dash',price:150,col:0xbfe8ff,icon:['cos_icons2',6]},
+  {id:'dash_confetti',slot:'dash',name:'Confetti Dash',price:150,col:0xffd166,icon:['cos_icons2',7]},
+  {id:'dash_cream',slot:'dash',name:'Whipped Cream Dash',price:150,col:0xfff4e0,icon:['cos_icons2',8]},
+  {id:'dash_caramel',slot:'dash',name:'Caramel Dash',price:150,col:0xd89a4a,emoji:'🍮',icon:['cos_accessories_paint',10]},
+  {id:'pop_heart',slot:'pop',name:'Heart Pop',price:180,col:0xff8fb5,icon:['cos_icons2',9]},
+  {id:'pop_sprinkle',slot:'pop',name:'Sprinkle Pop',price:180,col:0xa8f0d0,icon:['cos_icons2',10]},
+  {id:'pop_star',slot:'pop',name:'Star Pop',price:180,col:0xffe08a,icon:['cos_icons2',11]},
+  {id:'pop_berry',slot:'pop',name:'Berry Pop',price:180,col:0xff5c8a,emoji:'🍓',icon:['cos_accessories_paint',14]},
   /* v8.3.201 ใบ 119: 3 คอลเลกชัน (Snow Cake · Ocean Soda · Luk Chup Garden) ราคาเท่าของประเภทเดียวกัน */
-  {id:'wing_snowcake',slot:'wings',name:'Snow Cake Wings',price:450,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',0]},
-  {id:'pet_penguin',slot:'pet',name:'Snow Cake Penguin',price:300,col:0xdff2ff,emoji:'🐧',icon:['cos_icons119',1]},
-  {id:'trail_snowcake',slot:'trail',name:'Snowflake Trail',price:150,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',2]},
-  {id:'dash_snowcake',slot:'dash',name:'Powder Snow Dash',price:250,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',3]},
-  {id:'pop_snowcake',slot:'pop',name:'Snow Puff Pop',price:300,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',4]},
-  {id:'wing_soda',slot:'wings',name:'Ocean Soda Wings',price:450,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',5]},
-  {id:'pet_whale',slot:'pet',name:'Soda Whale',price:300,col:0x5fd0f0,emoji:'🐳',icon:['cos_icons119',6]},
-  {id:'trail_soda',slot:'trail',name:'Soda Splash Trail',price:150,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',7]},
-  {id:'dash_soda',slot:'dash',name:'Soda Wave Dash',price:250,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',8]},
-  {id:'pop_soda',slot:'pop',name:'Fizz Pop',price:300,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',9]},
-  {id:'wing_lukchup',slot:'wings',name:'Luk Chup Wings',price:450,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',10]},
-  {id:'pet_chick',slot:'pet',name:'Luk Chup Chick',price:300,col:0xffa63d,emoji:'🐥',icon:['cos_icons119',11]},
-  {id:'trail_lukchup',slot:'trail',name:'Tiny Fruit Trail',price:150,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',12]},
-  {id:'dash_lukchup',slot:'dash',name:'Leafy Dash',price:250,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',13]},
-  {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:300,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]},
+  {id:'wing_snowcake',slot:'wings',name:'Snow Cake Wings',price:280,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',0]},
+  {id:'pet_penguin',slot:'pet',name:'Snow Cake Penguin',price:180,col:0xdff2ff,emoji:'🐧',icon:['cos_icons119',1]},
+  {id:'trail_snowcake',slot:'trail',name:'Snowflake Trail',price:90,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',2]},
+  {id:'dash_snowcake',slot:'dash',name:'Powder Snow Dash',price:150,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',3]},
+  {id:'pop_snowcake',slot:'pop',name:'Snow Puff Pop',price:180,col:0xdff2ff,emoji:'❄️',icon:['cos_icons119',4]},
+  {id:'wing_soda',slot:'wings',name:'Ocean Soda Wings',price:280,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',5]},
+  {id:'pet_whale',slot:'pet',name:'Soda Whale',price:180,col:0x5fd0f0,emoji:'🐳',icon:['cos_icons119',6]},
+  {id:'trail_soda',slot:'trail',name:'Soda Splash Trail',price:90,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',7]},
+  {id:'dash_soda',slot:'dash',name:'Soda Wave Dash',price:150,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',8]},
+  {id:'pop_soda',slot:'pop',name:'Fizz Pop',price:180,col:0x5fd0f0,emoji:'🥤',icon:['cos_icons119',9]},
+  {id:'wing_lukchup',slot:'wings',name:'Luk Chup Wings',price:280,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',10]},
+  {id:'pet_chick',slot:'pet',name:'Luk Chup Chick',price:180,col:0xffa63d,emoji:'🐥',icon:['cos_icons119',11]},
+  {id:'trail_lukchup',slot:'trail',name:'Tiny Fruit Trail',price:90,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',12]},
+  {id:'dash_lukchup',slot:'dash',name:'Leafy Dash',price:150,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',13]},
+  {id:'pop_lukchup',slot:'pop',name:'Fruit Pop',price:180,col:0xffa63d,emoji:'🥭',icon:['cos_icons119',14]},
   /* v8.3.223 เจ้าของ 25 ธ.ค.: หมวก 200 · แว่น 150 · แก้ม 80 · คอ 150 · ใส่กับชุด Everyday · อีก 28 ชิ้นรออาร์ตใบ 127 */
-  {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:200,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
-  {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:150,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']},
+  {id:'hat_beret',slot:'hat',name:'Mochi Beret',price:120,col:0xa8e6c0,emoji:'🧢',icon:['cos_hat_beret']},
+  {id:'glasses_round',slot:'glasses',name:'Honey Round Glasses',price:90,col:0xffe08a,emoji:'👓',icon:['cos_glasses_round']},
   /* v8.3.226 ใบ 127 */
-  {id:'hat_cat_ears',slot:'hat',name:'Kitty Ears',price:200,col:0xf6d9c4,emoji:'🐱',icon:['cos_hat_cat_ears']},
-  {id:'hat_bunny_ears',slot:'hat',name:'Bunny Ears',price:200,col:0xffc4d6,emoji:'🐰',icon:['cos_hat_bunny_ears']},
-  {id:'hat_chef',slot:'hat',name:'Chef Hat',price:200,col:0xfff4e6,emoji:'👨‍🍳',icon:['cos_hat_chef']},
-  {id:'hat_sugar_crown',slot:'hat',name:'Sugar Crown',price:200,col:0xffd24a,emoji:'👑',icon:['cos_hat_sugar_crown']},
-  {id:'hat_straw',slot:'hat',name:'Picnic Straw Hat',price:200,col:0xf0c878,emoji:'👒',icon:['cos_hat_straw']},
-  {id:'hat_knit',slot:'hat',name:'Cozy Knit Hat',price:200,col:0x8cc4ee,emoji:'🧶',icon:['cos_hat_knit']},
-  {id:'hat_frog',slot:'hat',name:'Froggy Hat',price:200,col:0xa6d47a,emoji:'🐸',icon:['cos_hat_frog']},
-  {id:'hat_witch',slot:'hat',name:'Little Witch Hat',price:200,col:0xb98ae8,emoji:'🧙',icon:['cos_hat_witch']},
-  {id:'hat_donut',slot:'hat',name:'Donut Hat',price:200,col:0xff8cc0,emoji:'🍩',icon:['cos_hat_donut']},
-  {id:'glasses_heart',slot:'glasses',name:'Heart Glasses',price:150,col:0xff8cb4,emoji:'💗',icon:['cos_glasses_heart']},
-  {id:'glasses_star',slot:'glasses',name:'Star Glasses',price:150,col:0xffd24a,emoji:'⭐',icon:['cos_glasses_star']},
-  {id:'glasses_shades',slot:'glasses',name:'Cool Shades',price:150,col:0xc8c4d4,emoji:'😎',icon:['cos_glasses_shades']},
-  {id:'glasses_swim',slot:'glasses',name:'Swim Goggles',price:150,col:0xff9a3c,emoji:'🥽',icon:['cos_glasses_swim']},
-  {id:'glasses_monocle',slot:'glasses',name:'Gold Monocle',price:150,col:0xf0be46,emoji:'🧐',icon:['cos_glasses_monocle']},
-  {id:'glasses_eyepatch',slot:'glasses',name:'Heart Eyepatch',price:150,col:0xc6a4ec,emoji:'💜',icon:['cos_glasses_eyepatch']},
-  {id:'glasses_pixel',slot:'glasses',name:'Pixel Shades',price:150,col:0x8a86a0,emoji:'🕶️',icon:['cos_glasses_pixel']},
-  {id:'cheek_blush',slot:'cheek',name:'Rosy Blush',price:80,col:0xff9cae,emoji:'😊',icon:['cos_cheek_blush']},
-  {id:'cheek_heart',slot:'cheek',name:'Heart Stickers',price:80,col:0xff7a98,emoji:'💕',icon:['cos_cheek_heart']},
-  {id:'cheek_star',slot:'cheek',name:'Star Stickers',price:80,col:0xffd060,emoji:'🌟',icon:['cos_cheek_star']},
-  {id:'cheek_whiskers',slot:'cheek',name:'Kitty Whiskers',price:80,col:0xc08a6c,emoji:'🐾',icon:['cos_cheek_whiskers']},
-  {id:'cheek_bandage',slot:'cheek',name:'Little Bandage',price:80,col:0xf4b88a,emoji:'🩹',icon:['cos_cheek_bandage']},
-  {id:'cheek_glitter',slot:'cheek',name:'Candy Glitter',price:80,col:0xb4e4f4,emoji:'✨',icon:['cos_cheek_glitter']},
-  {id:'neck_bow',slot:'neck',name:'Ribbon Bow',price:150,col:0xee4a5a,emoji:'🎀',icon:['cos_neck_bow']},
-  {id:'neck_scarf',slot:'neck',name:'Knit Scarf',price:150,col:0xd85a5a,emoji:'🧣',icon:['cos_neck_scarf']},
-  {id:'neck_bell',slot:'neck',name:'Jingle Bell',price:150,col:0xf0b43c,emoji:'🔔',icon:['cos_neck_bell']},
-  {id:'neck_headphones',slot:'neck',name:'Headphones',price:150,col:0x9ad4b8,emoji:'🎧',icon:['cos_neck_headphones']},
-  {id:'neck_garland',slot:'neck',name:'Flower Garland',price:150,col:0xff9cba,emoji:'🌸',icon:['cos_neck_garland']},
-  {id:'neck_bandana',slot:'neck',name:'Dotted Bandana',price:150,col:0x86b8ec,emoji:'🔹',icon:['cos_neck_bandana']},
+  {id:'hat_cat_ears',slot:'hat',name:'Kitty Ears',price:120,col:0xf6d9c4,emoji:'🐱',icon:['cos_hat_cat_ears']},
+  {id:'hat_bunny_ears',slot:'hat',name:'Bunny Ears',price:120,col:0xffc4d6,emoji:'🐰',icon:['cos_hat_bunny_ears']},
+  {id:'hat_chef',slot:'hat',name:'Chef Hat',price:120,col:0xfff4e6,emoji:'👨‍🍳',icon:['cos_hat_chef']},
+  {id:'hat_sugar_crown',slot:'hat',name:'Sugar Crown',price:120,col:0xffd24a,emoji:'👑',icon:['cos_hat_sugar_crown']},
+  {id:'hat_straw',slot:'hat',name:'Picnic Straw Hat',price:120,col:0xf0c878,emoji:'👒',icon:['cos_hat_straw']},
+  {id:'hat_knit',slot:'hat',name:'Cozy Knit Hat',price:120,col:0x8cc4ee,emoji:'🧶',icon:['cos_hat_knit']},
+  {id:'hat_frog',slot:'hat',name:'Froggy Hat',price:120,col:0xa6d47a,emoji:'🐸',icon:['cos_hat_frog']},
+  {id:'hat_witch',slot:'hat',name:'Little Witch Hat',price:120,col:0xb98ae8,emoji:'🧙',icon:['cos_hat_witch']},
+  {id:'hat_donut',slot:'hat',name:'Donut Hat',price:120,col:0xff8cc0,emoji:'🍩',icon:['cos_hat_donut']},
+  {id:'glasses_heart',slot:'glasses',name:'Heart Glasses',price:90,col:0xff8cb4,emoji:'💗',icon:['cos_glasses_heart']},
+  {id:'glasses_star',slot:'glasses',name:'Star Glasses',price:90,col:0xffd24a,emoji:'⭐',icon:['cos_glasses_star']},
+  {id:'glasses_shades',slot:'glasses',name:'Cool Shades',price:90,col:0xc8c4d4,emoji:'😎',icon:['cos_glasses_shades']},
+  {id:'glasses_swim',slot:'glasses',name:'Swim Goggles',price:90,col:0xff9a3c,emoji:'🥽',icon:['cos_glasses_swim']},
+  {id:'glasses_monocle',slot:'glasses',name:'Gold Monocle',price:90,col:0xf0be46,emoji:'🧐',icon:['cos_glasses_monocle']},
+  {id:'glasses_eyepatch',slot:'glasses',name:'Heart Eyepatch',price:90,col:0xc6a4ec,emoji:'💜',icon:['cos_glasses_eyepatch']},
+  {id:'glasses_pixel',slot:'glasses',name:'Pixel Shades',price:90,col:0x8a86a0,emoji:'🕶️',icon:['cos_glasses_pixel']},
+  {id:'cheek_blush',slot:'cheek',name:'Rosy Blush',price:50,col:0xff9cae,emoji:'😊',icon:['cos_cheek_blush']},
+  {id:'cheek_heart',slot:'cheek',name:'Heart Stickers',price:50,col:0xff7a98,emoji:'💕',icon:['cos_cheek_heart']},
+  {id:'cheek_star',slot:'cheek',name:'Star Stickers',price:50,col:0xffd060,emoji:'🌟',icon:['cos_cheek_star']},
+  {id:'cheek_whiskers',slot:'cheek',name:'Kitty Whiskers',price:50,col:0xc08a6c,emoji:'🐾',icon:['cos_cheek_whiskers']},
+  {id:'cheek_bandage',slot:'cheek',name:'Little Bandage',price:50,col:0xf4b88a,emoji:'🩹',icon:['cos_cheek_bandage']},
+  {id:'cheek_glitter',slot:'cheek',name:'Candy Glitter',price:50,col:0xb4e4f4,emoji:'✨',icon:['cos_cheek_glitter']},
+  {id:'neck_bow',slot:'neck',name:'Ribbon Bow',price:90,col:0xee4a5a,emoji:'🎀',icon:['cos_neck_bow']},
+  {id:'neck_scarf',slot:'neck',name:'Knit Scarf',price:90,col:0xd85a5a,emoji:'🧣',icon:['cos_neck_scarf']},
+  {id:'neck_bell',slot:'neck',name:'Jingle Bell',price:90,col:0xf0b43c,emoji:'🔔',icon:['cos_neck_bell']},
+  {id:'neck_headphones',slot:'neck',name:'Headphones',price:90,col:0x9ad4b8,emoji:'🎧',icon:['cos_neck_headphones']},
+  {id:'neck_garland',slot:'neck',name:'Flower Garland',price:90,col:0xff9cba,emoji:'🌸',icon:['cos_neck_garland']},
+  {id:'neck_bandana',slot:'neck',name:'Dotted Bandana',price:90,col:0x86b8ec,emoji:'🔹',icon:['cos_neck_bandana']},
   /* v8.3.270 ใบ 136: 72 ชิ้น · ราคาเท่าของประเภทเดียวกัน · back_* อยู่ช่องเดียวกับปีก */
-  {id:'back_strawpack',slot:'wings',name:'Strawberry Backpack',price:450,col:0xac7551,emoji:'🍓',icon:['cos_icons136',0]},
-  {id:'back_bento',slot:'wings',name:'Bento Pack',price:450,col:0xba7560,emoji:'🍱',icon:['cos_icons136',1]},
-  {id:'back_messenger',slot:'wings',name:'Postman Bag',price:450,col:0x9f6b50,emoji:'📮',icon:['cos_icons136',2]},
-  {id:'back_bearpack',slot:'wings',name:'Bear Backpack',price:450,col:0xbf8763,emoji:'🐻',icon:['cos_icons136',3]},
-  {id:'back_jar',slot:'wings',name:'Cookie Jar Pack',price:450,col:0xb78975,emoji:'🍪',icon:['cos_icons136',4]},
-  {id:'back_camper',slot:'wings',name:'Camper Pack',price:450,col:0xa88d6c,emoji:'🎒',icon:['cos_icons136',5]},
-  {id:'back_basket',slot:'wings',name:'Bread Basket',price:450,col:0xbe8453,emoji:'🥖',icon:['cos_icons136',6]},
-  {id:'back_snail',slot:'wings',name:'Cinnamon Snail Shell',price:450,col:0xba865b,emoji:'🐌',icon:['cos_icons136',7]},
-  {id:'back_guitar',slot:'wings',name:'Candy Guitar',price:450,col:0xc18b81,emoji:'🎸',icon:['cos_icons136',8]},
-  {id:'back_umbrella',slot:'wings',name:'Parasol Pack',price:450,col:0xd5968b,emoji:'☂️',icon:['cos_icons136',9]},
-  {id:'back_rocket',slot:'wings',name:'Soda Rocket',price:450,col:0xcf8e6e,emoji:'🥤',icon:['cos_icons136',10]},
-  {id:'back_books',slot:'wings',name:'Recipe Stack',price:450,col:0xa88b74,emoji:'📚',icon:['cos_icons136',11]},
-  {id:'back_cape_picnic',slot:'wings',name:'Picnic Cape',price:450,col:0xd37b73,emoji:'🧺',icon:['cos_icons136',12]},
-  {id:'back_cape_star',slot:'wings',name:'Starry Cape',price:450,col:0x75606f,emoji:'🌌',icon:['cos_icons136',13]},
-  {id:'back_cape_leaf',slot:'wings',name:'Leaf Cloak',price:450,col:0x78922f,emoji:'🌿',icon:['cos_icons136',14]},
-  {id:'back_bow',slot:'wings',name:'Giant Ribbon',price:450,col:0xd56a83,emoji:'🎀',icon:['cos_icons136',15]},
-  {id:'back_tail_fox',slot:'wings',name:'Fluffy Fox Tail',price:450,col:0xe18c59,emoji:'🦊',icon:['cos_icons136',16]},
-  {id:'back_tail_dragon',slot:'wings',name:'Gummy Dragon',price:450,col:0xd26e7e,emoji:'🐉',icon:['cos_icons136',17]},
-  {id:'back_fairy',slot:'wings',name:'Dewdrop Fairy Wings',price:450,col:0xb1c7d0,emoji:'🧚',icon:['cos_icons136',18]},
-  {id:'back_bat',slot:'wings',name:'Choco Bat Wings',price:450,col:0x996747,emoji:'🦇',icon:['cos_icons136',19]},
-  {id:'back_leafwing',slot:'wings',name:'Autumn Leaf Wings',price:450,col:0xd3641f,emoji:'🍁',icon:['cos_icons136',20]},
-  {id:'back_balloons',slot:'wings',name:'Balloon Bunch',price:450,col:0xb7968f,emoji:'🎈',icon:['cos_icons136',21]},
-  {id:'back_flags',slot:'wings',name:'Festival Flags',price:450,col:0xac776a,emoji:'🎉',icon:['cos_icons136',22]},
-  {id:'back_sunflower',slot:'wings',name:'Sunflower Back',price:450,col:0xc79929,emoji:'🌻',icon:['cos_icons136',23]},
-  {id:'hat_tophat',slot:'hat',name:'Ringmaster Hat',price:200,col:0xb5473d,emoji:'🎩',icon:['cos_hat_tophat']},
-  {id:'hat_party',slot:'hat',name:'Party Cone',price:200,col:0xd3a288,emoji:'🥳',icon:['cos_hat_party']},
-  {id:'hat_bear',slot:'hat',name:'Bear Ears',price:200,col:0x9f5f44,emoji:'🐻',icon:['cos_hat_bear']},
-  {id:'hat_pirate',slot:'hat',name:'Little Pirate Hat',price:200,col:0x835d66,emoji:'🏴',icon:['cos_hat_pirate']},
-  {id:'hat_mushroom',slot:'hat',name:'Mushroom Cap',price:200,col:0xce756c,emoji:'🍄',icon:['cos_hat_mushroom']},
-  {id:'hat_cherry',slot:'hat',name:'Cherry Topper',price:200,col:0xc7907a,emoji:'🍒',icon:['cos_hat_cherry']},
-  {id:'hat_sprout',slot:'hat',name:'Sprout Band',price:200,col:0x848b35,emoji:'🌱',icon:['cos_hat_sprout']},
-  {id:'hat_santa',slot:'hat',name:'Winter Cap',price:200,col:0xcb867f,emoji:'🎅',icon:['cos_hat_santa']},
-  {id:'hat_teacup',slot:'hat',name:'Teacup Hat',price:200,col:0xcb9e7d,emoji:'🍵',icon:['cos_hat_teacup']},
-  {id:'hat_flower',slot:'hat',name:'Flower Crown',price:200,col:0xb58069,emoji:'🌸',icon:['cos_hat_flower']},
-  {id:'hat_helmet',slot:'hat',name:'Pot Helmet',price:200,col:0x968686,emoji:'🍲',icon:['cos_hat_helmet']},
-  {id:'hat_pancake',slot:'hat',name:'Pancake Stack',price:200,col:0xd2974a,emoji:'🥞',icon:['cos_hat_pancake']},
-  {id:'glasses_flower',slot:'glasses',name:'Daisy Glasses',price:150,col:0xd0ba99,emoji:'🌼',icon:['cos_glasses_flower']},
-  {id:'glasses_aviator',slot:'glasses',name:'Sky Aviators',price:150,col:0xcb7c5e,emoji:'😎',icon:['cos_glasses_aviator']},
-  {id:'glasses_donut',slot:'glasses',name:'Donut Glasses',price:150,col:0xcc777e,emoji:'🍩',icon:['cos_glasses_donut']},
-  {id:'glasses_mask',slot:'glasses',name:'Masquerade Mask',price:150,col:0xa07173,emoji:'🎭',icon:['cos_glasses_mask']},
-  {id:'glasses_goggles',slot:'glasses',name:'Tinker Goggles',price:150,col:0x8f7d3c,emoji:'🥽',icon:['cos_glasses_goggles']},
-  {id:'glasses_swirl',slot:'glasses',name:'Swirl Specs',price:150,col:0xcd9ca5,emoji:'🍥',icon:['cos_glasses_swirl']},
-  {id:'neck_tie',slot:'neck',name:'Little Necktie',price:150,col:0xb64440,emoji:'👔',icon:['cos_neck_tie']},
-  {id:'neck_pearls',slot:'neck',name:'Candy Pearls',price:150,col:0xb48d94,emoji:'📿',icon:['cos_neck_pearls']},
-  {id:'neck_bib',slot:'neck',name:'Picnic Bib',price:150,col:0xcd9389,emoji:'🍓',icon:['cos_neck_bib']},
-  {id:'neck_medal',slot:'neck',name:'Chef Medal',price:150,col:0x867d76,emoji:'🏅',icon:['cos_neck_medal']},
-  {id:'neck_fur',slot:'neck',name:'Snowy Collar',price:150,col:0xc0b2af,emoji:'❄️',icon:['cos_neck_fur']},
-  {id:'neck_leaf',slot:'neck',name:'Leaf Necklace',price:150,col:0x777a2d,emoji:'🍃',icon:['cos_neck_leaf']},
-  {id:'pet_hamster',slot:'pet',name:'Mochi Hamster',price:300,col:0xd4a68a,emoji:'🐹',icon:['cos_icons136',24]},
-  {id:'pet_cat',slot:'pet',name:'Marshmallow Cat',price:300,col:0xd7c4bd,emoji:'🐱',icon:['cos_icons136',25]},
-  {id:'pet_frog',slot:'pet',name:'Matcha Frog',price:300,col:0xb7b473,emoji:'🐸',icon:['cos_icons136',26]},
-  {id:'pet_bee',slot:'pet',name:'Honey Bee',price:300,col:0xb58e63,emoji:'🐝',icon:['cos_icons136',27]},
-  {id:'pet_dragon',slot:'pet',name:'Gummy Dragon Pup',price:300,col:0xd16c5d,emoji:'🐲',icon:['cos_icons136',28]},
-  {id:'pet_ghost',slot:'pet',name:'Sugar Ghost',price:300,col:0xdec8be,emoji:'👻',icon:['cos_icons136',29]},
-  {id:'pet_octo',slot:'pet',name:'Takoyaki Octopus',price:300,col:0xc4775a,emoji:'🐙',icon:['cos_icons136',30]},
-  {id:'pet_hedgehog',slot:'pet',name:'Choco Hedgehog',price:300,col:0xb07d68,emoji:'🦔',icon:['cos_icons136',31]},
-  {id:'pet_corgi',slot:'pet',name:'Toast Corgi',price:300,col:0xdcad82,emoji:'🐶',icon:['cos_icons136',32]},
-  {id:'pet_owl',slot:'pet',name:'Oat Owl',price:300,col:0xc79979,emoji:'🦉',icon:['cos_icons136',33]},
-  {id:'pet_axolotl',slot:'pet',name:'Berry Axolotl',price:300,col:0xd48d94,emoji:'🦎',icon:['cos_icons136',34]},
-  {id:'pet_robot',slot:'pet',name:'Tin Timer',price:300,col:0xb48e7c,emoji:'🤖',icon:['cos_icons136',35]},
-  {id:'trail_paw',slot:'trail',name:'Paw Trail',price:150,col:0xd79f9d,emoji:'🐾',icon:['cos_icons136',36]},
-  {id:'trail_cookie',slot:'trail',name:'Cookie Crumb Trail',price:150,col:0xc68e4c,emoji:'🍪',icon:['cos_icons136',37]},
-  {id:'trail_butterfly',slot:'trail',name:'Butterfly Trail',price:150,col:0x7196b1,emoji:'🦋',icon:['cos_icons136',38]},
-  {id:'trail_feather',slot:'trail',name:'Feather Trail',price:150,col:0xc8b6b0,emoji:'🪶',icon:['cos_icons136',39]},
-  {id:'trail_flame',slot:'trail',name:'Little Flame Trail',price:150,col:0xd78430,emoji:'🔥',icon:['cos_icons136',40]},
-  {id:'trail_moon',slot:'trail',name:'Moon Trail',price:150,col:0xd3af51,emoji:'🌙',icon:['cos_icons136',41]},
-  {id:'trail_maple',slot:'trail',name:'Maple Trail',price:150,col:0xcb5e21,emoji:'🍁',icon:['cos_icons136',42]},
-  {id:'trail_gem',slot:'trail',name:'Candy Gem Trail',price:150,col:0xaa69c0,emoji:'💎',icon:['cos_icons136',43]},
-  {id:'trail_cloud',slot:'trail',name:'Cloud Puff Trail',price:150,col:0xc2c8d1,emoji:'☁️',icon:['cos_icons136',44]},
-  {id:'trail_clover',slot:'trail',name:'Clover Trail',price:150,col:0x8c9f1c,emoji:'🍀',icon:['cos_icons136',45]},
-  {id:'trail_ghost',slot:'trail',name:'Tiny Ghost Trail',price:150,col:0xcfbdbb,emoji:'👻',icon:['cos_icons136',46]},
-  {id:'trail_popcorn',slot:'trail',name:'Popcorn Trail',price:150,col:0xceb48e,emoji:'🍿',icon:['cos_icons136',47]},
+  {id:'back_strawpack',slot:'wings',name:'Strawberry Backpack',price:280,col:0xac7551,emoji:'🍓',icon:['cos_icons136',0]},
+  {id:'back_bento',slot:'wings',name:'Bento Pack',price:280,col:0xba7560,emoji:'🍱',icon:['cos_icons136',1]},
+  {id:'back_messenger',slot:'wings',name:'Postman Bag',price:280,col:0x9f6b50,emoji:'📮',icon:['cos_icons136',2]},
+  {id:'back_bearpack',slot:'wings',name:'Bear Backpack',price:280,col:0xbf8763,emoji:'🐻',icon:['cos_icons136',3]},
+  {id:'back_jar',slot:'wings',name:'Cookie Jar Pack',price:280,col:0xb78975,emoji:'🍪',icon:['cos_icons136',4]},
+  {id:'back_camper',slot:'wings',name:'Camper Pack',price:280,col:0xa88d6c,emoji:'🎒',icon:['cos_icons136',5]},
+  {id:'back_basket',slot:'wings',name:'Bread Basket',price:280,col:0xbe8453,emoji:'🥖',icon:['cos_icons136',6]},
+  {id:'back_snail',slot:'wings',name:'Cinnamon Snail Shell',price:280,col:0xba865b,emoji:'🐌',icon:['cos_icons136',7]},
+  {id:'back_guitar',slot:'wings',name:'Candy Guitar',price:280,col:0xc18b81,emoji:'🎸',icon:['cos_icons136',8]},
+  {id:'back_umbrella',slot:'wings',name:'Parasol Pack',price:280,col:0xd5968b,emoji:'☂️',icon:['cos_icons136',9]},
+  {id:'back_rocket',slot:'wings',name:'Soda Rocket',price:280,col:0xcf8e6e,emoji:'🥤',icon:['cos_icons136',10]},
+  {id:'back_books',slot:'wings',name:'Recipe Stack',price:280,col:0xa88b74,emoji:'📚',icon:['cos_icons136',11]},
+  {id:'back_cape_picnic',slot:'wings',name:'Picnic Cape',price:280,col:0xd37b73,emoji:'🧺',icon:['cos_icons136',12]},
+  {id:'back_cape_star',slot:'wings',name:'Starry Cape',price:280,col:0x75606f,emoji:'🌌',icon:['cos_icons136',13]},
+  {id:'back_cape_leaf',slot:'wings',name:'Leaf Cloak',price:280,col:0x78922f,emoji:'🌿',icon:['cos_icons136',14]},
+  {id:'back_bow',slot:'wings',name:'Giant Ribbon',price:280,col:0xd56a83,emoji:'🎀',icon:['cos_icons136',15]},
+  {id:'back_tail_fox',slot:'wings',name:'Fluffy Fox Tail',price:280,col:0xe18c59,emoji:'🦊',icon:['cos_icons136',16]},
+  {id:'back_tail_dragon',slot:'wings',name:'Gummy Dragon',price:280,col:0xd26e7e,emoji:'🐉',icon:['cos_icons136',17]},
+  {id:'back_fairy',slot:'wings',name:'Dewdrop Fairy Wings',price:280,col:0xb1c7d0,emoji:'🧚',icon:['cos_icons136',18]},
+  {id:'back_bat',slot:'wings',name:'Choco Bat Wings',price:280,col:0x996747,emoji:'🦇',icon:['cos_icons136',19]},
+  {id:'back_leafwing',slot:'wings',name:'Autumn Leaf Wings',price:280,col:0xd3641f,emoji:'🍁',icon:['cos_icons136',20]},
+  {id:'back_balloons',slot:'wings',name:'Balloon Bunch',price:280,col:0xb7968f,emoji:'🎈',icon:['cos_icons136',21]},
+  {id:'back_flags',slot:'wings',name:'Festival Flags',price:280,col:0xac776a,emoji:'🎉',icon:['cos_icons136',22]},
+  {id:'back_sunflower',slot:'wings',name:'Sunflower Back',price:280,col:0xc79929,emoji:'🌻',icon:['cos_icons136',23]},
+  {id:'hat_tophat',slot:'hat',name:'Ringmaster Hat',price:120,col:0xb5473d,emoji:'🎩',icon:['cos_hat_tophat']},
+  {id:'hat_party',slot:'hat',name:'Party Cone',price:120,col:0xd3a288,emoji:'🥳',icon:['cos_hat_party']},
+  {id:'hat_bear',slot:'hat',name:'Bear Ears',price:120,col:0x9f5f44,emoji:'🐻',icon:['cos_hat_bear']},
+  {id:'hat_pirate',slot:'hat',name:'Little Pirate Hat',price:120,col:0x835d66,emoji:'🏴',icon:['cos_hat_pirate']},
+  {id:'hat_mushroom',slot:'hat',name:'Mushroom Cap',price:120,col:0xce756c,emoji:'🍄',icon:['cos_hat_mushroom']},
+  {id:'hat_cherry',slot:'hat',name:'Cherry Topper',price:120,col:0xc7907a,emoji:'🍒',icon:['cos_hat_cherry']},
+  {id:'hat_sprout',slot:'hat',name:'Sprout Band',price:120,col:0x848b35,emoji:'🌱',icon:['cos_hat_sprout']},
+  {id:'hat_santa',slot:'hat',name:'Winter Cap',price:120,col:0xcb867f,emoji:'🎅',icon:['cos_hat_santa']},
+  {id:'hat_teacup',slot:'hat',name:'Teacup Hat',price:120,col:0xcb9e7d,emoji:'🍵',icon:['cos_hat_teacup']},
+  {id:'hat_flower',slot:'hat',name:'Flower Crown',price:120,col:0xb58069,emoji:'🌸',icon:['cos_hat_flower']},
+  {id:'hat_helmet',slot:'hat',name:'Pot Helmet',price:120,col:0x968686,emoji:'🍲',icon:['cos_hat_helmet']},
+  {id:'hat_pancake',slot:'hat',name:'Pancake Stack',price:120,col:0xd2974a,emoji:'🥞',icon:['cos_hat_pancake']},
+  {id:'glasses_flower',slot:'glasses',name:'Daisy Glasses',price:90,col:0xd0ba99,emoji:'🌼',icon:['cos_glasses_flower']},
+  {id:'glasses_aviator',slot:'glasses',name:'Sky Aviators',price:90,col:0xcb7c5e,emoji:'😎',icon:['cos_glasses_aviator']},
+  {id:'glasses_donut',slot:'glasses',name:'Donut Glasses',price:90,col:0xcc777e,emoji:'🍩',icon:['cos_glasses_donut']},
+  {id:'glasses_mask',slot:'glasses',name:'Masquerade Mask',price:90,col:0xa07173,emoji:'🎭',icon:['cos_glasses_mask']},
+  {id:'glasses_goggles',slot:'glasses',name:'Tinker Goggles',price:90,col:0x8f7d3c,emoji:'🥽',icon:['cos_glasses_goggles']},
+  {id:'glasses_swirl',slot:'glasses',name:'Swirl Specs',price:90,col:0xcd9ca5,emoji:'🍥',icon:['cos_glasses_swirl']},
+  {id:'neck_tie',slot:'neck',name:'Little Necktie',price:90,col:0xb64440,emoji:'👔',icon:['cos_neck_tie']},
+  {id:'neck_pearls',slot:'neck',name:'Candy Pearls',price:90,col:0xb48d94,emoji:'📿',icon:['cos_neck_pearls']},
+  {id:'neck_bib',slot:'neck',name:'Picnic Bib',price:90,col:0xcd9389,emoji:'🍓',icon:['cos_neck_bib']},
+  {id:'neck_medal',slot:'neck',name:'Chef Medal',price:90,col:0x867d76,emoji:'🏅',icon:['cos_neck_medal']},
+  {id:'neck_fur',slot:'neck',name:'Snowy Collar',price:90,col:0xc0b2af,emoji:'❄️',icon:['cos_neck_fur']},
+  {id:'neck_leaf',slot:'neck',name:'Leaf Necklace',price:90,col:0x777a2d,emoji:'🍃',icon:['cos_neck_leaf']},
+  {id:'pet_hamster',slot:'pet',name:'Mochi Hamster',price:180,col:0xd4a68a,emoji:'🐹',icon:['cos_icons136',24]},
+  {id:'pet_cat',slot:'pet',name:'Marshmallow Cat',price:180,col:0xd7c4bd,emoji:'🐱',icon:['cos_icons136',25]},
+  {id:'pet_frog',slot:'pet',name:'Matcha Frog',price:180,col:0xb7b473,emoji:'🐸',icon:['cos_icons136',26]},
+  {id:'pet_bee',slot:'pet',name:'Honey Bee',price:180,col:0xb58e63,emoji:'🐝',icon:['cos_icons136',27]},
+  {id:'pet_dragon',slot:'pet',name:'Gummy Dragon Pup',price:180,col:0xd16c5d,emoji:'🐲',icon:['cos_icons136',28]},
+  {id:'pet_ghost',slot:'pet',name:'Sugar Ghost',price:180,col:0xdec8be,emoji:'👻',icon:['cos_icons136',29]},
+  {id:'pet_octo',slot:'pet',name:'Takoyaki Octopus',price:180,col:0xc4775a,emoji:'🐙',icon:['cos_icons136',30]},
+  {id:'pet_hedgehog',slot:'pet',name:'Choco Hedgehog',price:180,col:0xb07d68,emoji:'🦔',icon:['cos_icons136',31]},
+  {id:'pet_corgi',slot:'pet',name:'Toast Corgi',price:180,col:0xdcad82,emoji:'🐶',icon:['cos_icons136',32]},
+  {id:'pet_owl',slot:'pet',name:'Oat Owl',price:180,col:0xc79979,emoji:'🦉',icon:['cos_icons136',33]},
+  {id:'pet_axolotl',slot:'pet',name:'Berry Axolotl',price:180,col:0xd48d94,emoji:'🦎',icon:['cos_icons136',34]},
+  {id:'pet_robot',slot:'pet',name:'Tin Timer',price:180,col:0xb48e7c,emoji:'🤖',icon:['cos_icons136',35]},
+  {id:'trail_paw',slot:'trail',name:'Paw Trail',price:90,col:0xd79f9d,emoji:'🐾',icon:['cos_icons136',36]},
+  {id:'trail_cookie',slot:'trail',name:'Cookie Crumb Trail',price:90,col:0xc68e4c,emoji:'🍪',icon:['cos_icons136',37]},
+  {id:'trail_butterfly',slot:'trail',name:'Butterfly Trail',price:90,col:0x7196b1,emoji:'🦋',icon:['cos_icons136',38]},
+  {id:'trail_feather',slot:'trail',name:'Feather Trail',price:90,col:0xc8b6b0,emoji:'🪶',icon:['cos_icons136',39]},
+  {id:'trail_flame',slot:'trail',name:'Little Flame Trail',price:90,col:0xd78430,emoji:'🔥',icon:['cos_icons136',40]},
+  {id:'trail_moon',slot:'trail',name:'Moon Trail',price:90,col:0xd3af51,emoji:'🌙',icon:['cos_icons136',41]},
+  {id:'trail_maple',slot:'trail',name:'Maple Trail',price:90,col:0xcb5e21,emoji:'🍁',icon:['cos_icons136',42]},
+  {id:'trail_gem',slot:'trail',name:'Candy Gem Trail',price:90,col:0xaa69c0,emoji:'💎',icon:['cos_icons136',43]},
+  {id:'trail_cloud',slot:'trail',name:'Cloud Puff Trail',price:90,col:0xc2c8d1,emoji:'☁️',icon:['cos_icons136',44]},
+  {id:'trail_clover',slot:'trail',name:'Clover Trail',price:90,col:0x8c9f1c,emoji:'🍀',icon:['cos_icons136',45]},
+  {id:'trail_ghost',slot:'trail',name:'Tiny Ghost Trail',price:90,col:0xcfbdbb,emoji:'👻',icon:['cos_icons136',46]},
+  {id:'trail_popcorn',slot:'trail',name:'Popcorn Trail',price:90,col:0xceb48e,emoji:'🍿',icon:['cos_icons136',47]},
   /* v8.3.224 ลายเสื้อ · วาดด้วย SHIRT_PAT */
-  {id:'shirt_stripes',slot:'shirt',name:'Candy Stripes',price:150,col:0xef6a7c,emoji:'🍬',icon:['cos_shirt_stripes']},
-  {id:'shirt_dots',slot:'shirt',name:'Polka Dots',price:150,col:0x6fb7ee,emoji:'🔵',icon:['cos_shirt_dots']},
-  {id:'shirt_check',slot:'shirt',name:'Picnic Check',price:150,col:0xf6a5b1,emoji:'🧺',icon:['cos_shirt_check']},
-  {id:'shirt_berry',slot:'shirt',name:'Strawberry Field',price:150,col:0xee4a5f,emoji:'🍓',icon:['cos_shirt_berry']},
-  {id:'shirt_cow',slot:'shirt',name:'Mochi Cow',price:150,col:0xfffaf2,emoji:'🐮',icon:['cos_shirt_cow']},
-  {id:'shirt_rainbow',slot:'shirt',name:'Rainbow Bands',price:150,col:0xffe680,emoji:'🌈',icon:['cos_shirt_rainbow']},
-  {id:'shirt_galaxy',slot:'shirt',name:'Sugar Galaxy',price:150,col:0x8a4fc0,emoji:'🌌',icon:['cos_shirt_galaxy']},
-  {id:'shirt_hearts',slot:'shirt',name:'Little Hearts',price:150,col:0xffb7ca,emoji:'💗',icon:['cos_shirt_hearts']},
-  {id:'shirt_daisy',slot:'shirt',name:'Daisy Garden',price:150,col:0x7fcdb0,emoji:'🌼',icon:['cos_shirt_daisy']},
-  {id:'shirt_argyle',slot:'shirt',name:'Taro Argyle',price:150,col:0xb7a6ee,emoji:'🔷',icon:['cos_shirt_argyle']}];
+  {id:'shirt_stripes',slot:'shirt',name:'Candy Stripes',price:90,col:0xef6a7c,emoji:'🍬',icon:['cos_shirt_stripes']},
+  {id:'shirt_dots',slot:'shirt',name:'Polka Dots',price:90,col:0x6fb7ee,emoji:'🔵',icon:['cos_shirt_dots']},
+  {id:'shirt_check',slot:'shirt',name:'Picnic Check',price:90,col:0xf6a5b1,emoji:'🧺',icon:['cos_shirt_check']},
+  {id:'shirt_berry',slot:'shirt',name:'Strawberry Field',price:90,col:0xee4a5f,emoji:'🍓',icon:['cos_shirt_berry']},
+  {id:'shirt_cow',slot:'shirt',name:'Mochi Cow',price:90,col:0xfffaf2,emoji:'🐮',icon:['cos_shirt_cow']},
+  {id:'shirt_rainbow',slot:'shirt',name:'Rainbow Bands',price:90,col:0xffe680,emoji:'🌈',icon:['cos_shirt_rainbow']},
+  {id:'shirt_galaxy',slot:'shirt',name:'Sugar Galaxy',price:90,col:0x8a4fc0,emoji:'🌌',icon:['cos_shirt_galaxy']},
+  {id:'shirt_hearts',slot:'shirt',name:'Little Hearts',price:90,col:0xffb7ca,emoji:'💗',icon:['cos_shirt_hearts']},
+  {id:'shirt_daisy',slot:'shirt',name:'Daisy Garden',price:90,col:0x7fcdb0,emoji:'🌼',icon:['cos_shirt_daisy']},
+  {id:'shirt_argyle',slot:'shirt',name:'Taro Argyle',price:90,col:0xb7a6ee,emoji:'🔷',icon:['cos_shirt_argyle']}];
 /* v8.3.225 เจ้าของ: กางเกงด้วย · ลายชุดเดียวกับเสื้อ ราคาเท่ากัน จับคู่เป็นเซ็ตได้ */
 for(const c of COSMETICS.filter(q=>q.slot==='shirt'))COSMETICS.push({...c,id:c.id.replace('shirt_','shorts_'),slot:'shorts',name:c.name+' Shorts',icon:[c.icon[0].replace('shirt_','shorts_')]});
 const COS_ACC_ICONS=['trail_heart','trail_star','trail_sugar','trail_note','trail_bubble','trail_flower','trail_mint','dash_bubble','dash_confetti','dash_cream','dash_caramel','pop_heart','pop_sprinkle','pop_star','pop_berry','pet_fox'];   // v8.3.21 cos_accessories_paint cell order
@@ -9205,7 +9206,26 @@ function wardFit(n,H,cols=3,gap=8,min=92,max=138){ const rows=Math.max(1,Math.ce
 const COS_RETIRED=['halo','aura'];   // v8.2.2 เจ้าของ: ปีกกลับมาขายแยกใน Wardrobe (halo/aura ยังเลิกขาย)
 const COS_SLOTS=[['skin','Skins'],['wings','Back'],['pet','Pets'],['trail','Trails'],['dash','Dash'],['pop','Pops'],['hat','Hats'],['glasses','Glasses'],['shirt','Shirts'],['shorts','Shorts'],['cheek','Cheeks'],['neck','Neck']];
 /* สกินเต็มตัว (ใบ 69): tag = ต่อท้าย key ภาพเดิม เช่น card_momo__sakura / char_momo_run__sakura · ยังไม่มีอาร์ต = ยังไม่ขาย (Soon) */
-const SKIN_PRICE=1200;
+/* v8.3.291 เจ้าของ 31 ธ.ค.: ของแต่งมีพลังต่อชิ้น (มีแล้วได้เลย ไม่ต้องใส่) · ชิ้นพลังเดียวกันรวมแต้ม → Lv 1/2/3 ที่ COS_PERK_AT แต้ม · แต้มตามช่อง (ราคา) · ราคาลด ~40% คืนส่วนต่าง 🧶 ครั้งเดียว (COS_PRICE_CUT) */
+const COS_PERK_AT=[1,5,12],COS_PERK_PT={skin:4,wings:3,pet:2,pop:2,dash:2},COS_PERK_SEC=2;
+const COS_PRICE_CUT={skin:450,wings:170,pet:120,pop:120,dash:100,hat:80,trail:60,glasses:60,neck:60,shirt:60,shorts:60,cheek:30};
+const COS_PERKS={
+  dmg:{icon:'⚔️',name:'Power',lv:[1,2,4],tx:'+# damage',u:'%',ids:'wing_ruby back_tail_dragon back_rocket pet_dragon trail_flame trail_gem pop_star hat_witch hat_pirate glasses_shades cheek_heart shirt_berry shorts_galaxy momo_sakura'},
+  boss:{icon:'👑',name:'Boss Hunter',lv:[1,2,4],tx:'+# boss damage',u:'%',ids:'back_bat back_cape_star pet_ghost pet_octo trail_ghost trail_moon pop_berry hat_tophat hat_sugar_crown glasses_monocle glasses_eyepatch neck_medal shirt_galaxy shorts_argyle taro_star'},
+  guard:{icon:'🛡️',name:'Tough Shell',lv:[1,2,3],tx:'Take # less damage',u:'%',ids:'back_snail wing_snowcake back_umbrella pet_turtle pet_hedgehog trail_cloud trail_snowcake pop_heart hat_helmet hat_bear glasses_goggles cheek_bandage neck_fur shirt_hearts mint_snow'},
+  walk:{icon:'👟',name:'Quick Walk',lv:[10,20,30],tx:'# faster between rooms',u:'%',ids:'back_messenger back_camper wing_sugar pet_bird pet_corgi trail_paw trail_feather dash_soda hat_straw hat_beret glasses_aviator cheek_whiskers neck_headphones shirt_stripes yuzu_summer'},
+  vac:{icon:'🧲',name:'Sweet Magnet',lv:[60,45,30],tx:'Pulls in all XP every #',u:'s',ids:'wing_rainbow back_balloons back_fairy pet_whale pet_mochi trail_star trail_butterfly dash_caramel hat_cat_ears glasses_star cheek_star neck_bell shirt_dots shorts_rainbow sesame_moon'},
+  reach:{icon:'💨',name:'Dash Reach',lv:[30,60,100],tx:'+# pickup range for 2s after a Dash',u:'%',ids:'wing_honeycomb wing_butterfly back_sunflower pet_bee pet_frog trail_flower trail_bubble dash_bubble hat_cherry hat_flower glasses_round neck_bow neck_leaf shorts_check'},
+  flee:{icon:'🐇',name:'Getaway',lv:[5,8,12],tx:'+# speed for 2s when hit',u:'%',ids:'wing_midnight back_tail_fox back_cape_leaf pet_bunny pet_fox trail_maple trail_soda pop_soda hat_bunny_ears hat_frog glasses_swim glasses_mask neck_bandana shirt_argyle shorts_stripes'},
+  heart:{icon:'💗',name:'Big Heart',lv:[5,10,15],tx:'Hearts heal # more',u:'%',ids:'wing_matcha back_strawpack wing_lukchup pet_axolotl pet_jelly trail_heart trail_mint dash_lukchup hat_mushroom hat_teacup glasses_heart cheek_blush neck_garland shirt_cow shorts_berry'},
+  sugar:{icon:'🍬',name:'Sweet Tooth',lv:[2,4,6],tx:'+# Sugar',u:'%',ids:'wing_cream back_jar back_basket pet_hamster pet_cat trail_sugar trail_cookie trail_popcorn dash_cream pop_sprinkle hat_donut hat_pancake glasses_donut cheek_glitter neck_pearls shorts_dots cocoa_chef'},
+  quest:{icon:'🔄',name:'New Plans',lv:[1,2,3],tx:'+# free quest changes a day',u:'',ids:'back_books back_flags back_bow pet_owl pet_chick trail_note dash_confetti hat_chef hat_party glasses_pixel neck_tie shirt_rainbow shorts_daisy'},
+  freeze:{icon:'🧊',name:'Streak Saver',lv:[1,1,2],tx:'+# Streak Freeze a week',u:'',ids:'back_leafwing wing_soda back_guitar pet_penguin trail_clover dash_snowcake pop_snowcake hat_knit hat_santa glasses_swirl neck_scarf shirt_daisy shorts_hearts'},
+  bag:{icon:'🎒',name:'Big Pockets',lv:[10,25,50],tx:'+# Gear Bag slots',u:'',ids:'back_bento back_bearpack back_cape_picnic pet_robot trail_lukchup pop_lukchup hat_sprout glasses_flower neck_bib shirt_check shorts_cow'}};
+for(const k in COS_PERKS)COS_PERKS[k].ids=COS_PERKS[k].ids.split(' ');
+/* พลังจาก Wardrobe เข้าตัวละครตอนเริ่มรอบ · ค่าที่ใช้ในสนามเก็บใน p._ward */
+function applyCosPerks(p){ const v=k=>Cos.perkVal(k); p.dmgMul=(p.dmgMul||1)*(1+v('dmg')/100); p.bossDmg=(p.bossDmg||0)+v('boss')/100; p.dmgTakenMul=(p.dmgTakenMul||1)*(1-v('guard')/100); p.sugarFindMul=(p.sugarFindMul||1)*(1+v('sugar')/100); p._ward={walk:v('walk')/100,vac:v('vac'),reach:v('reach')/100,flee:v('flee')/100,heart:v('heart')/100}; }
+const SKIN_PRICE=750;
 const SKINS=[
   {id:'momo_sakura',hero:'momo',tag:'sakura',name:'Sakura Festival',col:0xffb6d9,icon:['skin_icons69',0]},
   {id:'momo_plain',hero:'momo',tag:'plain',name:'Everyday',col:0x8fc6ff,icon:['skin_icon_momo_plain'],free:1},   /* ชุดเรียบ (ใบ 121) ฟรี · v8.3.279 เจ้าของ: เป็นชุดรอง · ชุดหลัก (def = ใส่เมื่อยังไม่เลือกชุด) = Battle Outfit */
@@ -9227,7 +9247,15 @@ const Cos={
   data(){ const d=Save.data; if(!d.cos)d.cos={own:{},eq:{}}; if(!d.cos.dye)d.cos.dye={}; if(!d.cos.skin)d.cos.skin={}; if(!d.cos.sown)d.cos.sown={};
     if(!d.cos.r69){ d.cos.r69=1; let n=0; for(const c of COSMETICS)if(COS_RETIRED.includes(c.slot)&&d.cos.own[c.id]){ n+=c.price; delete d.cos.own[c.id]; delete d.cos.dye[c.id]; } COS_RETIRED.forEach(sl=>{ delete d.cos.eq[sl]; }); if(n>0){ d.threads=(d.threads|0)+n; d.cos.refund69=n; } }   // v8.1.70 คืนด้ายของที่เลิกขาย ครั้งเดียว
     if(!d.cos.main279){ d.cos.main279=1; for(const h in d.cos.skin)if(d.cos.skin[h]===h+'_plain')delete d.cos.skin[h]; }   // v8.3.279 เจ้าของ: เปลี่ยนทุกคนกลับชุดหลักครั้งเดียว (ชุดพิเศษที่ใส่อยู่คงไว้)
+    if(!d.cos.p291&&typeof COS_PRICE_CUT!=='undefined'){ d.cos.p291=1; let n=0; for(const c of COSMETICS)if(d.cos.own[c.id]&&!(d.welcomeGift&&c.id===WELCOME_GIFT.item))n+=COS_PRICE_CUT[c.slot]||0; for(const k of SKINS)if(!k.free&&d.cos.sown[k.id])n+=COS_PRICE_CUT.skin; if(n>0){ d.threads=(d.threads|0)+n; d.cos.back291=n; } }   // v8.3.291 ลดราคา: คืนส่วนต่างครั้งเดียว (หมวกของขวัญไม่ได้ซื้อ = ไม่คืน)
     return d.cos; },
+  /* v8.3.291 พลังของแต่ง */
+  perkOf(id){ for(const k in COS_PERKS)if(COS_PERKS[k].ids.includes(id))return k; return null; },
+  perkPt(id){ const c=this.item(id); return c?COS_PERK_PT[c.slot]||1:COS_PERK_PT.skin; },
+  perkPts(k){ let n=0; for(const id of COS_PERKS[k].ids)if(this.item(id)?this.owns(id):this.skinOwns(id))n+=this.perkPt(id); return n; },
+  perkLv(k){ const n=this.perkPts(k); return COS_PERK_AT.filter(a=>n>=a).length; },
+  perkVal(k){ const l=this.perkLv(k); return l?COS_PERKS[k].lv[l-1]:0; },
+  perkText(k,l){ const q=COS_PERKS[k]; return q.tx.replace('#',q.lv[Math.max(1,l)-1]+q.u); },
   wear(c){ return !!c&&this.wearTab(c.slot); },   /* ของที่ใส่ได้เฉพาะชุด Everyday */
   /* v8.3.238 ของสวมช่องนี้เห็นกับชุดนี้ไหม: Everyday = ทุกช่อง · Outfit อื่น = หมวก/แว่น/แก้ม/คอ เมื่อภาพยืน (ใบ 128) เข้าแล้ว · v8.3.248 เจ้าของ: คอครบ 12 ชุด + หมวกใส่ทับชุดที่มีหมวกได้ */
   outfitArt(k){ return !!k&&typeof ASSET_IMAGES!=='undefined'&&!!ASSET_IMAGES['stand_'+k.hero+(k.tag?'__'+k.tag:'')]; },
@@ -10546,8 +10574,10 @@ const DailyQ={
   weekReady(){ const w=this.week(); return w.days.length>=DQ_WEEK&&!w.got; },
   claimable(){ try{ const q=this.data(),c=this.count(); return DQ_BOXES.some((b,i)=>c>=b.n&&!q.boxes[i])||this.weekReady(); }catch(e){ return false; } },
   // เปลี่ยนภารกิจที่ยังไม่เสร็จ 1 ข้อ/วัน (ระดับเดิม ชนิดไม่ซ้ำข้ออื่น)
-  reroll(i){ const q=this.data(),it=q.quests[i]; if(q.rr||!it||this.done(it))return false; const band=dqDef(it.id).b,ids=new Set(q.quests.map(x=>x.id)),have=new Set(q.quests.filter(x=>dqDef(x.id).b===band).map(x=>dqDef(x.id).k));
-    const L=dqCands(band).filter(id=>!ids.has(id)&&!have.has(dqDef(id).k)); if(!L.length)return false; q.quests[i]={id:L[Math.floor(Math.random()*L.length)],p:0}; q.rr=1; Save.save(); return true; },
+  rrMax(){ return 1+(typeof Cos!=='undefined'&&typeof COS_PERKS!=='undefined'?Cos.perkVal('quest'):0); },
+  rrLeft(){ return Math.max(0,this.rrMax()-(this.data().rr|0)); },
+  reroll(i){ const q=this.data(),it=q.quests[i]; if(this.rrLeft()<=0||!it||this.done(it))return false; const band=dqDef(it.id).b,ids=new Set(q.quests.map(x=>x.id)),have=new Set(q.quests.filter(x=>dqDef(x.id).b===band).map(x=>dqDef(x.id).k));
+    const L=dqCands(band).filter(id=>!ids.has(id)&&!have.has(dqDef(id).k)); if(!L.length)return false; q.quests[i]={id:L[Math.floor(Math.random()*L.length)],p:0}; q.rr=(q.rr|0)+1; Save.save(); return true; },
   tick(kind,n=1){ if(this._mute||!(n>0)||!Save.data)return; let q; try{ q=this.data(); }catch(e){ return; } let hit=false,fin=null;
     for(const it of q.quests){ const d=dqDef(it.id); if(d.k!==kind||this.done(it))continue; it.p=Math.min(d.target,(it.p||0)+n); hit=true; if(this.done(it))fin=d; }
     if(!hit)return;
@@ -10823,7 +10853,8 @@ const Save = {
       return (Number(b.isNew)-Number(a.isNew))||((b.craftedAt||0)-(a.craftedAt||0))||(Number(b.favorite)-Number(a.favorite))||(be-ae)||((rank[b.grade]||0)-(rank[a.grade]||0))||((b.acquiredAt||0)-(a.acquiredAt||0)); }); },
   gearInventoryItems(slot){ const equipped=new Set(Object.values(this.data.equippedGear||{})); return this.gearItemsForSlot(slot).filter(x=>!equipped.has(x.uid)); },
   gearInventoryCount(){ return this.gearInventoryItems().length; },
-  gearInventoryFull(){ return this.gearInventoryCount()>=(this.data.gearInventoryCap||100); },
+  gearCap(){ return (this.data.gearInventoryCap||100)+(typeof Cos!=='undefined'&&typeof COS_PERKS!=='undefined'?Cos.perkVal('bag'):0); },   /* รวมพลัง Big Pockets ของ Wardrobe */
+  gearInventoryFull(){ return this.gearInventoryCount()>=(this.gearCap?.()||100); },
   gearInboxItems(){return Array.isArray(this.data.gearInbox)?this.data.gearInbox:[];},
   gearInboxCount(){return this.gearInboxItems().length;},
   gearInboxItem(uid){return this.gearInboxItems().find(x=>x&&x.uid===uid)||null;},
@@ -11425,7 +11456,8 @@ const BESTIARY_IDS=new Set(BESTIARY.map(m=>m.id));
    Streak Freeze 1 อัน/สัปดาห์ (คืนทุกวันจันทร์) กันพลาดได้ 1 วัน · ป้ายรางวัล 7/30/100 วัน (ตัวเลข AI ตั้ง) */
 const STREAK_FREEZE_WEEK=1,STREAK_MILESTONES=[{n:7,sugar:500,thr:10},{n:30,sugar:2000,thr:40},{n:100,sugar:6000,thr:120}];
 const Streak={
-  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; if(s.frzWk!==wk){ s.frz=STREAK_FREEZE_WEEK; s.frzWk=wk; } if(!s.paid)s.paid={}; return s; },
+  week(){ return STREAK_FREEZE_WEEK+(typeof Cos!=='undefined'&&typeof COS_PERKS!=='undefined'&&Save.data?.cos?Cos.perkVal('freeze'):0); },
+  data(){ const d=Save.data; if(!d.streak||typeof d.streak!=='object')d.streak={n:0,last:null,best:0,frz:STREAK_FREEZE_WEEK,frzWk:null,paid:{}}; const s=d.streak,wk=typeof dqWeekKey==='function'?dqWeekKey():''; const N=this.week(); if(s.frzWk!==wk){ s.frz=N; s.frzWk=wk; s.frzN=N; } if(N>(s.frzN||STREAK_FREEZE_WEEK)){ s.frz+=N-(s.frzN||STREAK_FREEZE_WEEK); s.frzN=N; } if(!s.paid)s.paid={}; return s; },
   // นับที่เห็นตอนนี้: วันนี้/เมื่อวานเล่นแล้ว = ยังต่อได้ · พลาด 1 วันแต่มี Freeze = ยังต่อได้ · นอกนั้น = 0
   current(){ const s=this.data(); if(!s.last||!s.n)return 0; const t=localDayKey(),y=localDayKey(-1),y2=localDayKey(-2); return s.last===t||s.last===y||(s.last===y2&&s.frz>0)?s.n:0; },
   doneToday(){ return this.data().last===localDayKey(); },
@@ -15603,7 +15635,7 @@ class Game extends Phaser.Scene {
     if(!touch||this._gachaBusy)return; Save.tabLoad(); this.buildMenuScreen(); this.menuToast?.('Loaded newer progress from another tab','#8bd3a0'); }
   buildMenuScreen(){ if(this.state==='menu'&&typeof Save!=='undefined'&&Save._stale&&!this._gachaBusy)Save.tabLoad?.(); this.chestPendingClaim?.(); if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.runBag)this._bagMsg=this.runBagClaim?.(); if(this._bagMsg&&this.state==='menu'&&this.menuScreen==='hub')this.time?.delayedCall?.(900,()=>{ const B=this._bagMsg; if(!B||this.state!=='menu'||this.menuScreen!=='hub')return; this.menuToast?.('🎒 Your last run was cut short · 🍬 +'+B.sugar+' · EXP +'+B.exp+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8'); const t=this._toast; this.time.delayedCall(1500,()=>{ if(t?.active)this._bagMsg=null; }); });   /* หน้า Hub วาดใหม่ตอนอาร์ตโหลดเสร็จ = แสดงซ้ำจนได้อ่าน */ if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.delveBag){ const B=this.delveBagClaim?.(); if(B&&(B.sugar||B.gear))this.time?.delayedCall?.(900,()=>this.menuToast?.((B.half?'🎒 Your last dive ended mid-room · half the Sugar came home · 🍬 +':'🎒 Your last dive came home safe · 🍬 +')+B.sugar+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8')); }   /* v8.3.240 แอปถูกปิดกลาง Delve = กลับบ้าน */
     if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }   /* v8.3.178 กำลังโหลดเข้าด่าน: ไม่วาด/โหลดภาพเมนูซ้อน */ if((this._diffC?.active||(this._gearUpC?.active&&this._gearUpC._wh===this.W+'x'+this.H))&&this.state==='menu')return;   /* v8.3.182 ภาพเมนูโหลดเสร็จทีหลังห้ามลบหน้าต่างเลือกความยาก (ปิดหน้าต่าง = วาดใหม่เอง) */
-    if(this.menuScreen!=='dig'&&this._gardenAmb)this.gardenAmbient?.(false); if(this.menuScreen==='heroReveal')return; if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
+    if(this.menuScreen!=='wardrobe')this._wardPerk=false; if(this.menuScreen!=='dig'&&this._gardenAmb)this.gardenAmbient?.(false); if(this.menuScreen==='heroReveal')return; if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
     if(this._chestOpen||this._rubyTalk?.active)return; this.cancelMenuMotion(); const s=((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&this.menuScreen==='craft')?(this.menuScreen='gear'):(this.menuScreen||'hub'); this._jrSkin=false; if(Save._cloudConflict){ this.stopHubMotion?.(); this.buildCloudConflict(); return; }if(s==='atlas'&&this.state==='menu'&&this.mcGate?.('s17',()=>this.buildMenuScreen()))return;   // v8.0.2 Motion Comic ก่อน Delve ครั้งแรก
     if(s!=='hub')this.stopHubMotion?.(); this._gearPinned=null; this.eqArt?.(null,s);
     let fullCached=false; try{ fullCached=localStorage.getItem('mochi_full_cached')==='1'; }catch(e){}
@@ -16395,15 +16427,15 @@ class Game extends Phaser.Scene {
     const y3=y2+h2+8,rows=q.quests,gap=4,rh=Math.max(30,Math.min(46,(h-y3-26)/rows.length-gap)),fs=rh<36?11:12;
     rows.forEach((it,i)=>{ const def=dqDef(it.id),done=DailyQ.done(it),y=y3+i*(rh+gap),bd=DQ_BAND[def.b]||DQ_BAND[0],g=this.add.graphics();g.fillStyle(done?0x1f3328:0x221a2b,0.97);g.fillRoundedRect(14,y,w-28,rh,10);g.lineStyle(1.5,done?0x7fe3a8:0x4a4059,1);g.strokeRoundedRect(14,y,w-28,rh,10);g.fillStyle(bd.col,1);g.fillRoundedRect(14,y,5,rh,3);this.menu.add(g);
       if(!this.menuArtIcon?.('dq_band',def.b,34,y+rh/2,18))T(34,y+rh/2,def.emoji,rh<36?15:18,'#fff','normal',0.5);
-      const rr=!q.rr&&!done,right=rr?78:56,nm=T(52,y+rh*.36,def.name,fs,done?'#a8f0c0':'#ffffff','bold',0); const maxW=w-28-52-right-6; if(nm.width>maxW)nm.setScale(maxW/nm.width);
+      const rr=DailyQ.rrLeft()>0&&!done,right=rr?78:56,nm=T(52,y+rh*.36,def.name,fs,done?'#a8f0c0':'#ffffff','bold',0); const maxW=w-28-52-right-6; if(nm.width>maxW)nm.setScale(maxW/nm.width);
       const pw=Math.min(150,w-28-52-right-60),pb=this.add.graphics(),fr=Math.min(1,(it.p||0)/def.target);pb.fillStyle(0x120d18,1);pb.fillRoundedRect(52,y+rh*.7-3,pw,6,3);if(fr>0){pb.fillStyle(done?0x7fe3a8:bd.col,1);pb.fillRoundedRect(52,y+rh*.7-3,Math.max(6,pw*fr),6,3);}this.menu.add(pb);
       T(52+pw+6,y+rh*.7,Math.min(it.p||0,def.target)+' / '+def.target+' · '+bd.name,9,'#cfc2d5','normal',0);
       T(w-28-(rr?44:20),y+rh/2,done?'✓':'›',done?16:16,done?'#7fe3a8':'#cbb8e0','bold',0.5);
       if(!done)this._zone(14,y,w-28-(rr?40:0),rh,()=>{ Sfx.select&&Sfx.select(); this.menuScreen=def.go==='stage'?'chapter':def.go; this.buildMenuScreen(); });
       if(rr){ const rx=w-28-18,rb=this.add.graphics(); rb.fillStyle(0x3a2f50,1).fillRoundedRect(rx-17,y+rh/2-13,34,26,8); rb.lineStyle(1.5,0x8f7de8,1).strokeRoundedRect(rx-17,y+rh/2-13,34,26,8); this.menu.add(rb); if(!this.menuArtIcon?.('ic_reroll',0,rx,y+rh/2,20))T(rx,y+rh/2,'🔄',13,'#fff','normal');
-        this._zone(rx-20,y,40,rh,()=>{ if(DailyQ.reroll(i)){ Sfx.menuCue?.('dq_reroll',.32)||Sfx.select&&Sfx.select(); this.menuToast?.('🔄 Quest changed — next free change tomorrow','#cfe9ff'); } this.buildDaily(); }); } });
+        this._zone(rx-20,y,40,rh,()=>{ if(DailyQ.reroll(i)){ Sfx.menuCue?.('dq_reroll',.32)||Sfx.select&&Sfx.select(); this.menuToast?.(DailyQ.rrLeft()>0?'🔄 Quest changed · '+DailyQ.rrLeft()+' free left today':'🔄 Quest changed — next free change tomorrow','#cfe9ff'); } this.buildDaily(); }); } });
     const left=Math.max(0,new Date().setHours(24,0,0,0)-Date.now()),hh=Math.floor(left/3.6e6),mm=Math.floor(left%3.6e6/6e4);
-    T(w/2,Math.min(h-10,y3+rows.length*(rh+gap)+8),'New quests in '+hh+'h '+mm+'m · '+(q.rr?'free change used today':'🔄 1 free change today'),10,'#cfc1d4');
+    T(w/2,Math.min(h-10,y3+rows.length*(rh+gap)+8),'New quests in '+hh+'h '+mm+'m · '+(DailyQ.rrLeft()>0?'🔄 '+DailyQ.rrLeft()+' free change'+(DailyQ.rrLeft()>1?'s':'')+' today':'free change used today'),10,'#cfc1d4');
     this.menu.setVisible(true); if(typeof LoginCal!=='undefined'&&LoginCal.ready())this.time?.delayedCall(300,()=>{ if(this.menuScreen==='daily')this.loginPopup('daily'); });
   }
   // เปิดกล่อง Daily: ยิ่งกล่องใหญ่ ยิ่งได้มาก · ไม่นับเป็นความคืบหน้าภารกิจ (เช่น Sugar)
@@ -16863,7 +16895,7 @@ class Game extends Phaser.Scene {
   lobbyStreakChip(x,y){ if(typeof Streak==='undefined'||!Save.data.tutorialDone)return; const n=Streak.current(),done=Streak.doneToday(),s=Streak.data(),w0=74,h0=22,g=this.add.graphics();
     g.fillStyle(done?0x5a2a14:0x2a2030,.92).fillRoundedRect(x,y,w0,h0,11).lineStyle(1.5,done?0xffa040:0x8d7a99,1).strokeRoundedRect(x,y,w0,h0,11); this.menu.add(g);
     this.hubText(x+w0/2,y+h0/2,'🔥 '+n+(s.frz>0?' 🧊':''),12,done?'#ffd08a':'#c9bcd6',.5); 
-    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Hollow room today')+' · 🧊 Freeze '+s.frz+'/'+STREAK_FREEZE_WEEK+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
+    this._zone(x,y-4,w0,h0+8,()=>this.menuToast('🔥 Daily Streak '+n+(done?' · done today':' · clear any stage or Hollow room today')+' · 🧊 Freeze '+s.frz+'/'+Streak.week()+' saves a missed day (refills Monday) · rewards at 7 / 30 / 100 days','#ffd9b0')); this.tapZones[this.tapZones.length-1].tag='streak'; }
   lobbyRubyReturn(){ const d=Save.data; if(!d||!d.tutorialDone||this._rubyReturnDone)return; this._rubyReturnDone=true; const t=localDayKey(),last=d.lastOpenDay; d.lastOpenDay=t; Save.save(); if(!last||last===t)return;
     const gap=Math.round((new Date(t+'T12:00')-new Date(last+'T12:00'))/864e5),n=typeof Streak!=='undefined'?Streak.current():0;
     const lines=gap>=7?['You’re back!! I wasn’t worried. At all. …Okay, I was. 🥲','A whole week! The Hunger got cocky — let’s remind it who we are.']:gap>=2?['Hmph. '+gap+' whole days. …Welcome back. 😤','I kept the Heart Seed warm for you. Don’t do that again~']:null;
@@ -18668,7 +18700,7 @@ class Game extends Phaser.Scene {
     const pageSize=cols*invRows,pages=Math.max(1,Math.ceil(items.length/pageSize));
     let page=Math.max(0,Math.min(pages-1,this.gearInvPage||0)); this.gearInvPage=page;
     let y=setBot+12;
-    const cap=Save.data.gearInventoryCap||100;
+    const cap=Save.gearCap?.()||Save.data.gearInventoryCap||100;
     const hdr=this.add.text(14,y,flt?((GEAR_SLOTS.find(g=>g.slot===flt)||{}).label||flt)+' ✕':'Inventory',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'18px',color:flt?'#ffb3cf':'#fff0e7'}); if(flt)this._zone(10,y-4,hdr.width+10,30,()=>{this.gearFilter=null;this.gearInvPage=0;this.buildMenuScreen();});
     /* v7.9.4 R2 Salvage weaker / Equip Best เป็นไอคอนเล็กบนหัวกระเป๋า · Inbox โชว์เฉพาะตอนมีของค้าง */
     const ib=34,ix2=w-14-ib,ix1=ix2-5-ib,ix0=ix1-5-ib,salArm=this._gearConfirm==='salw';
@@ -18887,7 +18919,7 @@ class Game extends Phaser.Scene {
   gearWorseItems(){const ad=this._adBase||(this._adBase=heroAD(Save.data.character||'momo',null));return Save.gearItemsForSlot(null).filter(it=>it&&it.grade!=='start'&&!it.locked&&!it.favorite&&!it.forgeChoice&&!Save.isGearEquipped(it.uid)&&!Save.inGearSet?.(it.uid)&&!GEAR_ALL.find(b=>b.id===it.baseId)?.unique&&gearCompareScore(it,ad).worse);}
   buildGearInbox(){
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('📦 Reward Inbox','screen_inbox','gLoadout');
-    const w=this.W,cap=Save.data.gearInventoryCap||100,items=Save.gearInboxItems(),mode=Save.data.gearAutoDismantle||'off',labels={off:'OFF',common:'COMMON',rare:'COMMON + RARE'};
+    const w=this.W,cap=Save.gearCap?.()||Save.data.gearInventoryCap||100,items=Save.gearInboxItems(),mode=Save.data.gearAutoDismantle||'off',labels={off:'OFF',common:'COMMON',rare:'COMMON + RARE'};
     let y=w<=this.H?96:64;   /* v7.8.70: เดิม 64 ทับปุ่ม Back บนจอแนวตั้ง */const info=this.add.text(14,y,'Bag '+Save.gearInventoryCount()+' / '+cap+'   ·   Inbox '+items.length+' / '+GEAR_INBOX_CAP,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:Save.gearInventoryFull()?'#ff8da2':'#d8cde2'}).setOrigin(0,0);
     const auto=this.add.graphics();auto.fillStyle(mode==='off'?0x3a3550:0x704a20,1);auto.fillRoundedRect(w-170,y-6,156,28,9);const at=this.add.text(w-92,y+8,'Auto: '+labels[mode],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:mode==='off'?'#d8cde2':'#ffd166'}).setOrigin(.5);this.menu.add([info,auto,at]);
     this._zone(w-170,y-6,156,28,()=>{Save.setGearAutoDismantle(mode==='off'?'common':mode==='common'?'rare':'off');this.buildGearInbox();});y+=34;
@@ -19281,7 +19313,8 @@ class Game extends Phaser.Scene {
       if(!r.rows.length)T(w/2,y0+30,'Be the first on the board!',12,'#ffe08a',.5); })); }
   boardRename(){ let n=null; try{ n=window.prompt('Your ranking name (3–14 letters, numbers, space, _ . -)',Board.name()); }catch(e){} if(n==null)return; if(Board.setName(n)){ Sfx.menuCue?.('ui_name_saved',.45)||Sfx.clear?.(); this.showBanner?.('✏️ Name saved',Board.name(),1200); } else { Sfx.error?.(); this.showBanner?.('Name not allowed','Use 3–14 letters or numbers',1500); } this.buildRanking(); }
   /* v8.1.68 เจ้าของ: Wardrobe ใหม่ — หุ่นลองชุด (แตะการ์ด = ลองใส่ก่อนซื้อ) · แท็บแถวเดียว · การ์ดมีป้าย Wearing/Owned · แถบซื้อด้านล่าง (ด้ายไม่พอ = ปุ่มไปร้านด้าย) */
-  buildWardrobe(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
+  buildWardrobe(){ this.buildWardrobePage(); const d=Cos.data(); if(d.back291){ const n=d.back291; delete d.back291; Save.save(); this.menuToast?.('Wardrobe prices went down · 🧶 '+n+' Thread returned','#a8edc6'); } if(this._wardPerk)this.wardPerks?.(); }
+  buildWardrobePage(){ this.menu.removeAll(true);this.tapZones=[];this._screenBg('Wardrobe','screen_bazaar','bazaar'); this.loadCosArt?.();
     const w=this.W,h=this.H,hs=this._hdrShift(),TABS=Cos.tabs(),tab=this._cosTab=TABS.some(t=>t[0]===this._cosTab)?this._cosTab:'skin',T=(x,y,str,fs,col,ox=.5,oy=.5,bold=true)=>{ const o=this.add.text(x,y,str,{fontFamily:'sans-serif',fontStyle:bold?'bold':'normal',fontSize:fs+'px',color:col,stroke:'#1a0f1e',strokeThickness:3}).setOrigin(ox,oy); this.menu.add(o); return o; };
     let prev=Cos.item(this._cosPrev); if(prev&&prev.slot!==tab)prev=null; this._cosPrev=prev?prev.id:null;
     const isSkin=tab==='skin',pSkin=isSkin?Cos.skinItem(this._skinPrev):null; if(!isSkin)this._skinPrev=null; this._wardHeroC=pSkin?pSkin.hero:null; const wHero=this._wardHeroC||Save.data.character||'momo',isWear=Cos.wearTab(tab),plainK=isWear&&!Cos.wearOk(Cos.skinSel(wHero),tab)?Cos.skinsFor(wHero).find(k=>k.tag==='plain'&&Cos.skinReady(k)):null;   /* แท็บหมวก/แว่น/แก้ม/คอ: หุ่นใส่ชุดที่ใส่อยู่จริง (v8.3.248) · ชุดนั้นใส่ช่องนี้ไม่ได้ = Everyday */ this._wearPrev=isWear?prev:null;
@@ -19299,8 +19332,8 @@ class Game extends Phaser.Scene {
       T(tx+10,ty+13,'🧶 '+Save.threads(),12,'#ffe0f0',0); T(tx+tw-13,ty+12,'+',16,'#ffffff');
       this._zone(tx,ty-4,tw,34,()=>{ if(typeof IAP_ENABLED!=='undefined'&&!IAP_ENABLED){ this.threadHowTo(); return; } this._bazTab='thread'; this.menuScreen='bazaar'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='ward_thread';
       const shopAll=COSMETICS.filter(c=>!Cos.retired(c)),own=shopAll.filter(c=>Cos.owns(c.id)).length+SKINS.filter(k=>Cos.skinOwns(k.id)).length; T(px+pw-12,top+23,'Collection '+own+'/'+(shopAll.length+SKINS.length),10,'#d9c8ee',1);
-      { const ow=84,ox=px+10,oy=top+42,og=this.add.graphics(); og.fillStyle(0x140c1c,.85).fillRoundedRect(ox,oy,ow,26,13).lineStyle(1.5,0xc9a0ff,.9).strokeRoundedRect(ox,oy,ow,26,13); this.menu.add(og); T(ox+ow/2,oy+13,'👗 Outfits',12,'#f0e4ff'); this._zone(ox,oy-4,ow,34,()=>this.outfitPopup()); this.tapZones[this.tapZones.length-1].tag='ward_outfits'; }   /* v8.3.202 */
-      const pn=pSkin||prev,po=pSkin?Cos.skinOwns(pSkin.id):prev&&Cos.owns(prev.id); T(cx,top+sh-10,pn?(po?'':'✨ Trying on · ')+pn.name+(!pSkin&&prev&&Cos.wearHidden(wHero,prev.slot)?' · Everyday only':''):isSkin?'Tap a skin to try it on':'Tap an item to try it on',11,pn?'#fff0b8':'#cbb8e0'); }
+      { const ow=84,ox=px+10,oy=top+42,og=this.add.graphics(); og.fillStyle(0x140c1c,.85).fillRoundedRect(ox,oy,ow,26,13).lineStyle(1.5,0xc9a0ff,.9).strokeRoundedRect(ox,oy,ow,26,13); this.menu.add(og); T(ox+ow/2,oy+13,'👗 Outfits',12,'#f0e4ff'); this._zone(ox,oy-4,ow,34,()=>this.outfitPopup()); this.tapZones[this.tapZones.length-1].tag='ward_outfits'; const qx=px+pw-94,qg=this.add.graphics(); qg.fillStyle(0x140c1c,.85).fillRoundedRect(qx,oy,ow,26,13).lineStyle(1.5,0xffd166,.9).strokeRoundedRect(qx,oy,ow,26,13); this.menu.add(qg); T(qx+ow/2,oy+13,'✨ Perks',12,'#ffe08a'); this._zone(qx,oy-4,ow,34,()=>{ this._wardPerk=true; Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='ward_perks'; }   /* v8.3.202 */
+      const pn=pSkin||prev,po=pSkin?Cos.skinOwns(pSkin.id):prev&&Cos.owns(prev.id); T(cx,top+sh-10,pn?(po?'':'✨ Trying on · ')+pn.name+(!pSkin&&prev&&Cos.wearHidden(wHero,prev.slot)?' · Everyday only':''):isSkin?'Tap a skin to try it on':'Tap an item to try it on',11,pn?'#fff0b8':'#cbb8e0'); this.wardPerkLine?.(pn&&!pn.free?pn.id:null,cx,top+sh-27,pw-20); }
     // ── แท็บแถวเดียว
     let y=top+sh+10; const n=TABS.length,per=n>6?Math.ceil(n/2):n,tbw=(w-28)/per;   /* v8.3.223 เจ้าของ: เกิน 6 ช่อง = แท็บ 2 แถว */
     TABS.forEach(([id,label],k)=>{ const i=k%per,y0=y; y+=Math.floor(k/per)*34; const on=id==='skin'?!!Cos.data().skin[Save.data.character||'momo']:!!Cos.equipped(id); this.paintedNavButton(this.menu,14+tbw*(i+.5),y+15,tbw-3,30,label,id===tab,()=>{ this._cosTab=id; this._cosPrev=null; this._skinPrev=null; Sfx.select?.(); this.buildWardrobe(); },'cos_'+id); if(on){ const d=this.add.circle(14+tbw*(i+1)-6,y+3,3.5,0x7fe3a8,1).setStrokeStyle(1,0xffffff,.8); this.menu.add(d); } y=y0; });
@@ -19319,7 +19352,7 @@ class Game extends Phaser.Scene {
       g.lineStyle(sel?3:1.5,sel?0xffd166:on?0x7fe3a8:col,sel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
       const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.62,ch-52),ci=this.cosIcon(c); if(this.realTex?.(ci[0])){ const o=this.add.image(x+cw/2,iy,ci[0],ci[1]); if(isWear)o.setScale(isz/Math.max(o.width,o.height)); else o.setDisplaySize(isz,isz); const t=own?Cos.tint(c):null; if(t!=null)o.setTint(t); this.menu.add(o); if(sel)this.tweens?.add({targets:o,y:o.y-4,duration:700,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
       else { if(isWear)wait.push(ci[0]); this.menu.add(this.add.circle(x+cw/2,iy,isz*.36,col,1).setStrokeStyle(2,0xffffff,.8)); if(c.emoji)T(x+cw/2,iy,c.emoji,Math.round(isz*.4),'#fff'); }
-      const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      const nm=T(x+cw/2,yy+ch-36,c.name.replace(/ (Wings|Ring|Halo|Trail|Shorts)$/,''),10,'#fff0dc'); { const pk=Cos.perkOf(c.id); if(pk)T(x+13,yy+14,COS_PERKS[pk].icon,13,'#fff'); } nm.setWordWrapWidth?.(cw-8); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const lb=on?'WEARING':'OWNED',bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,lb,8,'#ffffff'); T(x+cw/2,yy+ch-14,'🎨 '+COS_DYES[Cos.dye(c.id)][0],10,'#ffd9a8'); }
       else { const pg=this.add.graphics(),aff=Save.threads()>=c.price,pw2=Math.min(cw-14,74); pg.fillStyle(aff?0x5a2a48:0x3a2a36,1).fillRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10).lineStyle(1,aff?0xff9ad0:0x8a7090,1).strokeRoundedRect(x+(cw-pw2)/2,yy+ch-25,pw2,20,10); this.menu.add(pg); T(x+cw/2,yy+ch-15,'🧶 '+c.price,11,aff?'#ffe0f0':'#b9a0b8'); }
       this._zone(x,yy,cw,ch,()=>{ this._cosPrev=sel?null:c.id; Sfx.menuCue?.('ui_cos_equip',.3)||Sfx.select?.(); this.buildWardrobe(); }); this.tapZones[this.tapZones.length-1].tag='cos_card_'+c.id; });
@@ -19333,7 +19366,7 @@ class Game extends Phaser.Scene {
     const btn=(bx,by,ww,hh,fill,edge,label,fn,tag)=>{ const b=this.add.graphics(); b.fillStyle(fill,1).fillRoundedRect(bx,by,ww,hh,14).fillStyle(0xffffff,.16).fillRoundedRect(bx+3,by+3,ww-6,hh*.42,10).lineStyle(2,edge,1).strokeRoundedRect(bx,by,ww,hh,14); this.menu.add(b); T(bx+ww/2,by+hh/2,label,14,'#ffffff'); this._zone(bx,by,ww,hh,fn); this.tapZones[this.tapZones.length-1].tag=tag; return b; };
     if(!c){ const tabs=Cos.tabs(),eq=tabs.filter(([s])=>Cos.equipped(s)).length,wear=Cos.wearTab(this._cosTab),e=wear&&Cos.wearHidden(Save.data.character||'momo',this._cosTab)?Cos.equipped(this._cosTab):null;
       if(e){ T(x+bw*.27,y+bh/2-8,'Hidden by this outfit',11,'#ffd9a8'); T(x+bw*.27,y+bh/2+9,e.name,10,'#b9a6cf'); btn(x+bw*.52,y+9,bw*.48-10,bh-18,0x2f9a66,0xa8ffcf,'Use Everyday',()=>this.wardEveryday(e),'ward_everyday'); return; }
-      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Looks only · worn with the Everyday outfit':'Looks only · shown on every hero',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
+      T(w/2,y+bh/2-8,wear&&!COS_WEAR_SLOTS.includes(this._cosTab)?'Owned pieces give perks · worn with Everyday':'Owned pieces give perks · no need to wear them',11,'#e8d8ff'); T(w/2,y+bh/2+9,eq+' of '+tabs.length+' slots dressed up',10,'#b9a6cf'); return; }
     const by=y+9,hh=bh-18,hid=Cos.wearHidden(Save.data.character||'momo',c.slot);
     if(!Cos.owns(c.id)){ if(this.wardPayRow?.(x,by,bw,hh,c.price,cur=>this.cosTap(c,cur),btn,'ward_buy'))return; const aff=Save.threads()>=c.price;
       if(aff){ const b=btn(x+10,by,bw-20,hh,BTN.pay,0xffd166,'Buy & Wear  ·  🧶 '+c.price,()=>this.cosTap(c),'ward_buy'); this.tweens?.add({targets:b,alpha:.85,duration:700,yoyo:true,repeat:-1}); }
@@ -19356,7 +19389,7 @@ class Game extends Phaser.Scene {
       else if(k.base&&!this.realTex?.('card_'+k.hero)){ this.skinLoad?.('card_'+k.hero); T(x+cw/2,iy,CHARACTERS?.[k.hero]?.emoji||'👘',Math.round(isz*.4),'#fff'); }
       else if(k.base){ const av=this.add.image(0,0,'card_'+k.hero),f=lobbyFace(k.hero,''),q=av.height*.4,cx=Math.max(q/2,Math.min(av.width-q/2,f[0]*av.width)),cy=Math.max(q/2,f[1]*av.height),z=isz/q; av.setOrigin(0).setScale(z).setCrop(cx-q/2,cy-q/2,q,q).setPosition(x+cw/2-cx*z,iy-cy*z); this.menu.add(av); }   /* v8.3.206 ไอคอนชุดเดิม = หน้าจากภาพการ์ด (เดิมตัดกลางแบนเนอร์ ไม่เห็นหน้า) */
       else { const rk='roster_'+k.hero; if(this.textures.exists(rk)){ const av=this.add.image(x+cw/2,iy,rk),q=Math.min(av.width,av.height); av.setCrop((av.width-q)/2,(av.height-q)/2,q,q).setScale(isz/q); this.menu.add(av); } else T(x+cw/2,iy,'👘',Math.round(isz*.4),'#fff'); }
-      T(x+cw/2,yy+ch-36,(CHARACTERS?.[k.hero]?.name||k.hero),9,'#cbb8e0'); const nm=T(x+cw/2,yy+ch-24,k.name,10,'#fff0dc'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
+      T(x+cw/2,yy+ch-36,(CHARACTERS?.[k.hero]?.name||k.hero),9,'#cbb8e0'); { const pk=(Save.data.chars||[]).includes(k.hero)&&Cos.perkOf(k.id); if(pk)T(x+14,yy+14,COS_PERKS[pk].icon,13,'#fff'); } const nm=T(x+cw/2,yy+ch-24,k.name,10,'#fff0dc'); if(nm.width>cw-8)nm.setScale((cw-8)/nm.width);
       if(on||own){ const bc=on?0x3fbf7f:0x6a5a86,bw=on?60:50,bg=this.add.graphics(); bg.fillStyle(bc,1).fillRoundedRect(x+cw-bw-4,yy+5,bw,16,8); this.menu.add(bg); T(x+cw-bw/2-4,yy+13,on?'WEARING':'OWNED',8,'#ffffff'); }
       else T(x+cw/2,yy+ch-9,ready?'🧶 '+SKIN_PRICE:'Coming soon',10,ready?(Save.threads()>=SKIN_PRICE?'#ffe0f0':'#b9a0b8'):'#9d8fb2');
       if(!owned.includes(k.hero)){ const lk=this.add.graphics(); lk.fillStyle(0x140c1c,.45).fillRoundedRect(x,yy,cw,ch,14); this.menu.add(lk); T(x+14,yy+14,'🔒',11,'#fff'); }
@@ -19638,6 +19671,7 @@ class Game extends Phaser.Scene {
     for(const slot in GEAR){const inst=Save.equippedGearItem(slot),it=inst&&GEAR_ALL.find(g=>g.id===inst.baseId);if(it&&it.apply){if(inst.grudge)sideMod(p,grudgeMod(inst.grudge));if(it.tier==='start')it.apply(p,Save.gearLv(inst.uid));else applyScaledGear(p,it,Save.gearLv(inst.uid),inst.itemLevel,inst);applyItemLevelBonus(p,inst); if(slot==='weapon'&&it.tier!=='start')p.powerMul=itemPowerMul(inst.itemLevel);
       if(it.tier!=='start'){const affs=Save.ensureAffix(inst.uid,it.tier);for(const a of affs){const ad=affixDef(a.id);if(ad&&!weaponLocalMod(inst,a.id))ad.apply(p,a.v);}}}}
     if(typeof applyGearJewels==='function')applyGearJewels(p);   /* v8.3.176 Gear Jewel */
+    if(typeof applyCosPerks==='function')applyCosPerks(p);   /* v8.3.291 พลังของแต่ง */
     // ชุดอุปกรณ์ (Set Bonus): สวมของชุดเดียวกันครบ 2/3 ชิ้น = โบนัสสะสม
     const setCounts=gearSetCounts();
     for(const sid in setCounts){ const def=GEAR_SETS[sid]; if(!def)continue; for(const need in def.bonuses){ if(setCounts[sid]>=+need&&def.bonuses[need].apply)def.bonuses[need].apply(p); } }
@@ -31690,7 +31724,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.tweens.add({targets:h,y:y-10,duration:560,yoyo:true,repeat:-1,ease:'Sine.inOut'});return h; }
   collectHeal(player,h){ if(!h.active)return; if(this._inTutorial)this._coachHeals=(this._coachHeals||0)+1; this.rubyOnce?.('heal');
     const power=this.healingItemPower(),p=this.player;
-    const requested=Math.round((this.usesStoryBudget?.()?p.maxhp*.18:p.maxhp*.18+6)*power),amt=Math.max(0,Math.min(p.maxhp-p.hp,this.usesStoryBudget?.()?Math.min(requested,p.maxhp*.35):requested));
+    const requested=Math.round((this.usesStoryBudget?.()?p.maxhp*.18:p.maxhp*.18+6)*power*(1+(p._ward?.heart||0))),amt=Math.max(0,Math.min(p.maxhp-p.hp,this.usesStoryBudget?.()?Math.min(requested,p.maxhp*.35):requested));
     this.tweens.killTweensOf(h); this.hidePickupCue(h); h.setActive(false).setVisible(false); if(h.body)h.body.enable=false;
     this.player.hp+=amt;if(this._forgeLoot){const r=forgeState(this);if(forgeLootValue(this,143)&&requested>amt)r.storedHeal=Math.min(this.player.maxhp*.2,(r.storedHeal||0)+(requested-amt)*forgeLootValue(this,143));}
     Sfx.heal(); this.jelly(0,2.2); if(amt>=0.5)this.popHeal(this.player.x,this.player.y,amt); this.fireRecipes('heal'); this.burst(h.x,h.y,0xff8fb5); this.vfxCollectSparkle(h.x,h.y,0xff8fb5);
@@ -32412,7 +32446,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._supShield>0&&this._supBuff){ const a=Math.min(dmg,this._supShield); this._supShield-=a; dmg-=a; if(dmg<=0){ this.player.iframe=(this._dream||this._v83Run?this.hurtSafe?.()??HURT_SAFE:(ix||.5)*HURT_IFRAME_MUL); return; } }   /* v8.3.90 โล่ Mint */
     if(this.isSesRune?.()){dmg=this.sesRuneAbsorb(dmg);if(dmg<=0){this.player.iframe=(this._dream||this._v83Run?this.hurtSafe?.()??HURT_SAFE:(ix||.5)*HURT_IFRAME_MUL);return;}}
     this._noteHit(this.mode==='boss'?'boss':this.mode==='mini'?'mini':'shot',dmg);
-    this.player.iframe=(this._dream||this._v83Run?this.hurtSafe?.()??HURT_SAFE:(ix||.5)*HURT_IFRAME_MUL); this.player.hp-=dmg; if(this._ps)this.psHurt?.(); this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(150,0.009);
+    this.player.iframe=(this._dream||this._v83Run?this.hurtSafe?.()??HURT_SAFE:(ix||.5)*HURT_IFRAME_MUL); this.player.hp-=dmg; this._wardHurtAt=this.elapsed||0; if(this._ps)this.psHurt?.(); this.charPassiveOnHurt(); Sfx.hurt(); this.screenShake(150,0.009);
     this._sqX=0.72; this._sqY=1.28; this.poseFlash(CF.hurt,260);
     this.vfxHurtFlash();
     this.vfxHitRing(this.player.x,this.player.y,0xff5a6e,false);
@@ -34234,7 +34268,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
 
     if(this.dashTime>0){ this.dashTime-=dt; if(this.dashTime<=0){ this._sqX=0.8; this._sqY=1.22; this._sqVX=0; this._sqVY=0; if(this.actorDashLand)this.actorDashLand();else this.poseFlash(CF.squash,150); } }
     else {
-      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.ultActive?.()?.tier?.speed??1)*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this._gpTeaT>0?(typeof GP_DISH_FX!=='undefined'?GP_DISH_FX.teaSpd:1.2):1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._smap?.slow||1)*(this._frHasteT>0?1.35:1)*(this._gateSpd||1);
+      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.ultActive?.()?.tier?.speed??1)*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this._gpTeaT>0?(typeof GP_DISH_FX!=='undefined'?GP_DISH_FX.teaSpd:1.2):1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._smap?.slow||1)*(this._frHasteT>0?1.35:1)*(this._gateSpd||1)*(this.wardSpd?.()??1);
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
@@ -34345,14 +34379,15 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this._xpTr)for(const s of this._xpTr)if(s._own&&!s._own.active)this.xpTrailOff(s._own);
     if(this._xpTrG?.active)this._xpTrG.clear();   /* v8.1.156 หางเม็ด EXP โค้ด: ล้างทุกเฟรม แล้ว xpTrail วาดใหม่ */
     const orbV=this.cameras?.main?.worldView;   /* v8.3.199 เม็ด EXP + เงาที่อยู่นอกจอ (ท้ายด่าน ~800 ชิ้น) ไม่ต้องวาดและไม่เล่นอนิเมชัน · ระยะดูด/ค่า EXP เท่าเดิม */
+    const pickR=this.wardPick?.(dt)??this.player.pickup;
     this.orbs.children.iterate(o=>{ if(!o||!o.active){if(o&&o._sh&&o._sh.visible)o._sh.setVisible(false);return;}
-      if(orbV&&orbV.width&&!o._hop){ const off=o.x<orbV.x-70||o.x>orbV.right+70||o.y<orbV.y-70||o.y>orbV.bottom+70; if(off===o.visible||off!==!!o._cull)this.orbCull(o,off); if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=this.player.pickup){o._mT=0;return;} }
+      if(orbV&&orbV.width&&!o._hop){ const off=o.x<orbV.x-70||o.x>orbV.right+70||o.y<orbV.y-70||o.y>orbV.bottom+70; if(off===o.visible||off!==!!o._cull)this.orbCull(o,off); if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=pickR){o._mT=0;return;} }
       if(o._xp){o.rotation=0;o.setScale((o._sc||1)*(1+Math.sin(this.elapsed*4+o.x*0.05)*0.05));}   // v7.9.26 หยดไม่หมุน · เต้นเบา ๆ
       else{ o.rotation+=dt*2.2; const bob=1+Math.sin(this.elapsed*5+o.x*0.05)*0.12; o.setScale((o._sc||1)*bob); }
       if(o._hop){ const H=o._hop; if(o._vac){ o._hop=null; } else { H.t+=dt/.3; const k=Math.min(1,H.t),bx=H.x0+(H.x1-H.x0)*k,by=H.y0+(H.y1-H.y0)*k; o.setPosition(bx,by-Math.sin(Math.PI*k)*22); if(o._sh)o._sh.setPosition(bx,by+(o._shDy||0)); if(k>=1)o._hop=null; else return; } }
       const d=this.dist(o.x,o.y,this.player.x,this.player.y);
       if(d<24){ this.collectOrb(this.player,o); return; }   // v8.1.105 ถึงตัวแล้วเก็บเลย · v8.3.68 ย้ายพิกัดตรง (ปิด Arcade body ของเม็ด EXP)
-      if(o._vac || d<this.player.pickup){ o._mT=(o._mT||0)+dt; const cur=Math.max(0,.5-o._mT)*(o._mSide||(o._mSide=Math.random()<.5?-1:1))*.9,ang=Math.atan2(this.player.y-o.y,this.player.x-o.x)+cur, sp=Math.min(o._vac?900:760,(o._vac?300:160)+o._mT*1500), step=Math.min(d,sp*dt); o.x+=Math.cos(ang)*step; o.y+=Math.sin(ang)*step;   /* v8.1.49 เร่งเข้าตัวเป็นโค้ง */ if(o._xp)this.xpTrail(o,ang); if(o._sh)o._sh.setPosition(o.x,o.y+o._shDy); }
+      if(o._vac || d<pickR){ o._mT=(o._mT||0)+dt; const cur=Math.max(0,.5-o._mT)*(o._mSide||(o._mSide=Math.random()<.5?-1:1))*.9,ang=Math.atan2(this.player.y-o.y,this.player.x-o.x)+cur, sp=Math.min(o._vac?900:760,(o._vac?300:160)+o._mT*1500), step=Math.min(d,sp*dt); o.x+=Math.cos(ang)*step; o.y+=Math.sin(ang)*step;   /* v8.1.49 เร่งเข้าตัวเป็นโค้ง */ if(o._xp)this.xpTrail(o,ang); if(o._sh)o._sh.setPosition(o.x,o.y+o._shDy); }
       else { o._mT=0; if(o._trail)this.xpTrailOff(o); } });
 
     // bullets life + boomerang return/rebound + spin + pierce cd
@@ -34953,6 +34988,17 @@ Object.assign(Game.prototype,{
       let left=2; const next=()=>{ if(--left||done)return; cancel(); if(this._c1Combat===d&&this.state==='play'&&!o.done)this.sideAsk(d,o); }; c.flip(()=>this.time.delayedCall(SIDE_CARD_LOOK_MS*(this.gameSpeed||1),next)); this.sideArtWait(m.mission,next); };
     const tap=p=>{ if(done||busy||!p||this.time.now-t0<650)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p.x/k,y=p.y/k,i=cards.findIndex((c,n)=>Math.abs(x-X(n))<=w/2+4&&Math.abs(y-cy)<=h/2+10); if(i>=0)C.pick(i); };
     this._msnChoice=C; this.input.on('pointerdown',tap); this.events?.once?.('shutdown',cancel); return true; },
+  /* ===== v8.3.291 พลังของแต่ง (Wardrobe) ในสนาม ===== */
+  wardSpd(){ const w=this.player?._ward; if(!w)return 1; const t=(this.elapsed||0)-(this._wardHurtAt??-9); return (w.walk&&this.smapWalking?.()?1+w.walk:1)*(w.flee&&t>=0&&t<COS_PERK_SEC?1+w.flee:1); },
+  /* ระยะเก็บ XP ตอนนี้ · ครบรอบ Sweet Magnet = ดูดทั้งสนาม (นับเฉพาะตอนเล่น) */
+  wardPick(dt){ const p=this.player,w=p._ward,e=this.elapsed||0; if(!w)return p.pickup; if(w.vac&&this.state==='play'&&!this._inTutorial&&(this._wardVacT=(this._wardVacP===p._ward?this._wardVacT||0:0)+dt)>=w.vac){ this._wardVacT=0; let n=0; this.orbs.children.iterate(o=>{ if(o&&o.active){ o._vac=true; n++; } }); if(n)try{ Sfx.magnet?.(); }catch(x){} } this._wardVacP=p._ward; const t=e-(this._lastDashAt??-9); return p.pickup*(w.reach&&t>=0&&t<COS_PERK_SEC?1+w.reach:1); },
+  /* รายการพลังทั้ง 12 · แตะที่ไหนก็ปิด */
+  wardPerks(){ const w=this.W,h=this.H,K=Object.keys(COS_PERKS),pw=Math.min(w-20,420),rh=Math.min(46,(h-150)/K.length),ph=rh*K.length+74,x=(w-pw)/2,y=Math.max(10,(h-ph)/2),g=this.add.graphics(),T=(tx,ty,s,fs,col,ox=0,mw=0)=>{ const o=this.add.text(tx,ty,s,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:fs+'px',color:col}).setOrigin(ox,.5); if(mw&&o.width>mw)o.setScale(mw/o.width); this.menu.add(o); return o; };
+    g.fillStyle(0x0a0610,.8).fillRect(0,0,w,h).fillStyle(0x221630,1).fillRoundedRect(x,y,pw,ph,18).lineStyle(2,0xffd166,.9).strokeRoundedRect(x,y,pw,ph,18); this.menu.add(g); T(w/2,y+20,'✨ Wardrobe perks',16,'#ffe08a',.5); T(w/2,y+40,'Own a piece to get its perk · no need to wear it',11,'#d9c8ee',.5,pw-20);
+    K.forEach((k,i)=>{ const q=COS_PERKS[k],n=Cos.perkPts(k),l=Cos.perkLv(k),cy=y+54+rh*(i+.5); g.fillStyle(l?0x3a2a52:0x2a2036,1).fillRoundedRect(x+8,cy-rh/2+2,pw-16,rh-4,9); T(x+18,cy,q.icon,15,'#fff'); const r=T(x+pw-16,cy,l>=3?'Lv3 MAX':(l?'Lv'+l+' · ':'')+n+'/'+COS_PERK_AT[l],12,l>=3?'#7fe3a8':l?'#ffe08a':'#b9a6cf',1); T(x+44,cy-8,q.name,12.5,l?'#ffffff':'#cbb8e0'); T(x+44,cy+8,(l?'':'Lv1: ')+Cos.perkText(k,l),11,l?'#a8edc6':'#a897ba',0,pw-64-r.width); });
+    T(w/2,y+ph-10,'Tap to close',10.5,'#b9a6cf',.5); this.tapZones=[]; this._zone(0,0,w,h,()=>{ this._wardPerk=false; this.buildWardrobe(); }); this.tapZones[0].tag='ward_perks_close'; },
+  /* บรรทัดพลังของชิ้นที่กำลังลอง: ตอนนี้ → หลังซื้อ */
+  wardPerkLine(id,x,y,mw){ const k=id&&Cos.perkOf(id); if(!k)return; const own=Cos.item(id)?Cos.owns(id):Cos.skinOwns(id),n=Cos.perkPts(k),pt=Cos.perkPt(id),m=own?n:n+pt,l=COS_PERK_AT.filter(a=>m>=a).length,q=COS_PERKS[k],o=this.add.text(x,y,q.icon+' '+Cos.perkText(k,l)+' · '+(own?'':'+'+pt+' → ')+(l>=3?'Lv3 MAX':'Lv'+l+' '+m+'/'+COS_PERK_AT[l]),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#a8edc6',stroke:'#1a0f1e',strokeThickness:3}).setOrigin(.5); if(o.width>mw)o.setScale(mw/o.width); this.menu.add(o); },
 });
 /* ---------- v8.3.283 ลูกเล่นบอสใหญ่ Story C1-3 ถึง C3-5 (เจ้าของ 31 ธ.ค.) ----------
    เจ้าของเลือก: จังหวะ 8/15 วิ · แก้ทางได้ = บอสเหนื่อย 2 วิ +25% · แก้ไม่ได้ = ท่าหนัก · ความถี่ท่าเดิมและขั้นต่ำตาม Chapter

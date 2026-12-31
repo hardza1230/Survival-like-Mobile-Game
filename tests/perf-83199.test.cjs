@@ -18,7 +18,7 @@ const body=(head)=>{const at=src.indexOf(head);assert(at>=0,head);let i=src.inde
 { const K=vm.runInNewContext('(class{'+body('orbCull(o,off){')+'})'),k=new K(); const sp=()=>({visible:true,scene:{},setVisible(v){this.visible=v;return this;},setPosition(x,y){this.x=x;this.y=y;return this;}});
   const log=[],o=Object.assign(sp(),{x:5,y:6,_shDy:2,_sh:sp(),anims:{currentAnim:{},pause(){log.push('p');},resume(){log.push('r');}}});
   k.orbCull(o,true); assert(!o.visible&&!o._sh.visible&&o._cull); k.orbCull(o,true); k.orbCull(o,false); assert(o.visible&&o._sh.visible&&!o._cull,'orb and shadow come back'); assert.equal(o._sh.y,8); assert.equal(log.join(''),'ppr');
-  assert(src.includes('if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=this.player.pickup)'),'magnet and wide pickup still pull off-screen orbs'); }
+  assert(src.includes('if(off&&!o._vac&&this.dist(o.x,o.y,this.player.x,this.player.y)>=pickR)')&&src.includes('const pickR=this.wardPick?.(dt)??this.player.pickup;'),'magnet and wide pickup still pull off-screen orbs'); }
 // D
 { const b=fs.readFileSync('scripts/qa-bots.cjs','utf8'); assert(b.includes("act='jewel'")&&b.includes('s.H*.73*k')&&!b.includes('s.H*.64*k')); }
 // E: Frozen Pantry as a side mission: the timer runs inside the side-mission context, so time really stops

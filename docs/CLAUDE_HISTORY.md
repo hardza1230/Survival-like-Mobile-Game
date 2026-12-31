@@ -7165,3 +7165,14 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Fix: Grandma’s Pot as a side mission froze when the final boss was announced, because `tickStage` stopped ticking side missions in `bossWarning`. The round now closes without burning and the table opens before the boss; other side missions end there with their usual partial reward.
 - Cinder Maw (red Hunger’s Mouth) has x20 HP, a flat number (`HM_RED_HP`). It had C1-2 HP and the owner’s hero won it in about one second.
 - Tests: `duo-moves-83288`, `boss-lead-83287`, `support-tricks-83278`, `strawberry-builds`.
+
+# Delivery: v8.3.289 — Clearer Fights
+
+- Owner, Dec 31: 26 UX and VFX items plus the Pause stats bug. Live Dec 31 together with v8.3.287 and v8.3.288. Way back: `592cac6f` (v8.3.286).
+- Bug: the Pause page left out most of what changes regen, guard and crit. Regen missed Sesame recipes, Titan, Cocoa Unique, the Support buff, heal cuts and the boss heal limit; guard missed armor. `pauseStats` now uses the fight’s own formulas; the Heroes Stats regen also counts regen %.
+- Field: red means danger only (`WARN_RED`), Unique ring in the hero’s colours (`UQ_STAGE`), paler debris, white ring under the hero, white flash limited to 3 monsters per 0.1 s (`whiteFlashOk`), C3-5 boss line under the HP bar.
+- Messages wait for each other, at most 5 s (`MSG_WAIT_MS`); danger warnings cut in for 0.9 s.
+- Pages: level cards drop up to 190 px toward the thumb, one Sugar icon, 1 to 4 grade dots, best item bigger on the win page, buttons coloured by meaning (`BTN`: gold go, green pay or confirm, purple other, red leave), ad button no longer wobbles.
+- Pace: first C1-1 run has no side missions, 12 monsters rush in after the Build pick, repeat boss farewells take 1.2 s without voice, Sniper gets a hold tip once.
+- Slow phones: decorations go first, then monsters −15% / −30% (`PERF.mob`). Mid effects = half the sparks and no shot trails (`vfxMid`).
+- Tests: 20 files `*-ux7`.

@@ -1,8 +1,8 @@
 # Version line
 
-Current release: **8.3.290**. Next release:8.3.291. Fetch the deploy branch before new work.
+Current release: **8.3.291**. Next release:8.3.292. Fetch the deploy branch before new work.
 
-Latest delivery: **v8.3.290 — One Card at a Time** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
+Latest delivery: **v8.3.291 — Wardrobe Perks** · full notes of the last 2 releases: `docs/DELIVERIES.md` · older: `docs/CLAUDE_HISTORY.md`
 
 ## 1. โปรเจกต์
 Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิน่ารัก เป้าหมาย Google Play · เจ้าของทำงานบนมือถือ เป็นผู้กำกับ ให้ AI เขียนโค้ดทั้งหมด
@@ -23,7 +23,7 @@ Mochi Mayhem — เกมมือถือ survival-like ธีมโมจิ
 - **กฎเหล็ก: ยิ่งยาก รางวัลยิ่งดี:** Story มี 3 ระดับ ง่าย/กลาง/ยาก = 1/2/3 ดาว (เจ้าของ 13 ธ.ค. · v8.3.156 · ครั้งแรก = ง่าย · ด่านที่ผ่านแล้วมี popup เลือก) · endgame ยากตามความลึก Delve (`delveLoot`) · Boss Rush ซ่อน
 - **ผู้เล่นแบบผสม:** ต้นเกมง่ายน่ารัก · ระบบลึกค่อยเปิดหลัง Chapter 2–3 · **ห้ามเพิ่มภาระช่วงต้น**
 - **เสียงใช้ ElevenLabs ตามใบสั่ง หรือไฟล์ที่เจ้าของส่งมาเอง (15 ธ.ค.):** ไฟล์เสียง/เพลงที่เจ้าของส่งมาใช้ได้เลย (แพ็กตามมาตรฐาน §3 · เก็บต้นฉบับใน `assets/incoming/`) · AI ห้ามสร้างเสียงด้วยโค้ด, Runway หรือเครื่องมืออื่นเอง · ใบสั่งอาร์ตใช้ skill art-order · ใบสั่งเสียงอยู่ `docs/audio_orders/`
-- **รายได้ (`docs/LAUNCH_RULES.md` กฎ 4):** **ห้ามขายพลัง**
+- **รายได้ (`docs/LAUNCH_RULES.md` กฎ 4):** **ห้ามขายพลัง** ยกเว้นพลังเล็กของ Wardrobe ที่มีเพดาน (เจ้าของ 31 ธ.ค. · v8.3.291 `COS_PERKS` · Damage รวมสูงสุด +4% · ไม่มีกล่องสุ่ม)
   - ช่วงทดสอบใช้โฆษณา rewarded
   - เงินจริงซื้อ 🍭 Lollipops ใช้ได้กับของแต่งตัว Pass และ Quality of life ที่ไม่กระทบเกมมาก (เจ้าของ 24 ธ.ค. · v8.3.201 Ad Skip + ช่อง Loadout)
   - 🧶 Thread ได้จากการเล่นเท่านั้น ห้ามขาย
