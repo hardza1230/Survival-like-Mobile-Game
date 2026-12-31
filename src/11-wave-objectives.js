@@ -18,7 +18,7 @@ const WAVE_OBJECTIVES = {
   /* v8.1.81 เจ้าของ: League แบบ PoE ปรับเข้า lore · Legion → รูปปั้นโมจิแช่แข็ง เดินเข้าใกล้ = เติมสี → ตื่นมาสู้ */
   frozenPantry:{emoji:'🧊',name:'Frozen Pantry',desc:'Open the sugar jar, then walk near the frozen mochi to paint them back to life — beat them before they refreeze'},
   /* v8.1.82 League phase 2: Breach → Hunger’s Mouth · Blight → Creeping Roots */
-  hungersMouth:{emoji:'🖐️',name:'Hunger’s Mouth',desc:'Touch the Hunger’s hand to open a mouth — kills inside keep it open, crumbs and chests wait inside until it closes'},
+  hungersMouth:{emoji:'🖐️',name:'Hunger’s Mouth',desc:'Touch the Hunger’s hand to open a mouth — kills inside keep it open, crumbs and chests wait inside until it closes · more kills, more Sugar'},
   creepingRoots:{emoji:'🌱',name:'Creeping Roots',desc:'Quick, thick and splitting roots crawl toward the nectar flower — stand on each root mother to cut its path'},
   /* v8.1.83 League phase 3: Harbinger → Hunger Herald · Ritual (แนว ก.) → Grandma’s Pot */
   hungerHerald:{emoji:'📯',name:'Hunger Herald',desc:'An untouchable herald beams power into monsters while its gates stay open — beat the empowered ones and its healers, boosters and possessors until it retreats'},

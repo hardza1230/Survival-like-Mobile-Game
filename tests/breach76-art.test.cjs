@@ -40,7 +40,7 @@ function method(name){
   const next=source.slice(start).search(/\n  (?:[\w$]+\(|\/[/*])/);
   return source.slice(start,start+next).trimEnd();
 }
-const methods=['hmSetup','hmOpen','hmRiftFx','hmTick','hmOnKill','hmSplinters','hmBurst','missionArtKeys','breachFoeArt','breachFoeDeath'];
+const methods=['hmSetup','hmOpen','hmRiftFx','hmTick','hmOnKill','hmSplinters','hmKillMul','hmBurst','missionArtKeys','breachFoeArt','breachFoeDeath'];
 const m=vm.runInContext('({'+methods.map(method).join(',')+'})',ctx);
 
 for(const key of rows.map(r=>r.key)){
