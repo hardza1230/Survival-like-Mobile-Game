@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>เมืองโมจิ ตัวลองเล่น</title>
+<meta name="claude:search" content="A playable Thai prototype of a cozy idle mochi town, inspired by Kingsmarch town management. Assign mochi workers to a farm, a kitchen and snack carts, choose where carts go, skip hours and collect rewards. Night garden scene with painted characters. Also: idle game, town builder, worker placement.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#2b1a3a;--card:#3b2650;--line:#5f437a;--ink:#fff3e6;--dim:#d3bfdc;--pink:#ff8fb4;--gold:#ffd27a;--leaf:#9fe08a;--deep:#1f1229}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Mitr,'Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:24px;line-height:1.2;font-weight:600}h2{font-size:18px;font-weight:600}
+button{font:inherit;color:var(--ink);background:#54376f;border:0;border-radius:14px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.hot{background:var(--pink);color:#3a1026;font-weight:600}.gold{background:var(--gold);color:#3d2600;font-weight:600}
+small{font-size:14px;color:var(--dim)}
+main{max-width:1080px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#wallet{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:500;font-size:15px}
+#wallet b{color:var(--gold);font-weight:600}
+#scene{position:relative;height:270px;overflow:hidden;background:url(pt_c2_sky.webp) center/cover}
+#scene i{position:absolute;inset:auto 0 0;background-repeat:repeat-x}
+#mid{height:150px;bottom:44px!important;background:url(pt_c2_mid.webp) 0 100%/auto 100%;opacity:.55}
+#ground{height:92px;background:url(pt_c2_ground.webp) 0 100%/auto 100%}
+.bld{position:absolute;bottom:44px;width:30%;max-width:190px;text-align:center;transform:translateX(-50%)}
+.bld svg{width:100%;height:auto;display:block}
+.tag{position:absolute;top:10px;transform:translateX(-50%);background:#1f1229e0;border-radius:12px;padding:3px 9px;font-size:13px;line-height:1.35;text-align:center;white-space:nowrap}
+.tag b{display:block;font-size:15px}
+.tag.slow{background:var(--gold);color:#3d2600}
+.m{display:inline-block;width:44px;height:44px;background:url(gd97_helpers.webp) 0 0/500% 300%;flex:none}
+#folk .m{position:absolute;bottom:16px;width:40px;height:40px;animation:hop 1s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-5px)}}
+.rest .m{animation:none!important;filter:brightness(.6)}
+.cart{position:absolute;bottom:10px;width:58px}
+#clock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--deep);padding:10px 14px;border-radius:18px}
+#clock span{flex:1 1 130px;font-weight:500}
+.panel{background:var(--card);border-radius:20px;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.head button{flex:none}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
+.seat{display:grid;justify-items:center;padding:6px 4px;background:#2b1a3a;border:2px solid var(--line);line-height:1.25;font-size:14px}
+.seat.empty{border-style:dashed;align-content:center;color:var(--dim)}.seat.love{border-color:var(--pink)}
+.dots{letter-spacing:1px;color:var(--gold);font-size:13px}.dots u{color:#7a5f92;text-decoration:none}
+.note{font-size:14px;color:var(--dim)}.note b{color:var(--pink);font-weight:500}
+.zones{display:grid;gap:6px;margin:8px 0}
+.zone{display:grid;grid-template-columns:1fr auto;text-align:left;background:#2b1a3a;border:2px solid var(--line);padding:7px 12px;line-height:1.35;gap:0 8px}
+.zone small{grid-column:1/-1}.zone.on{border-color:var(--gold);background:#49305f}
+.cartbox{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#chest{background:linear-gradient(#6a3a63,#4b2a55);display:grid;gap:8px}
+#loot{display:flex;flex-wrap:wrap;gap:2px 14px;font-weight:500}
+#tip{color:var(--gold);font-size:15px}
+.bar{height:8px;border-radius:9px;background:#1f1229;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:82vh;padding:16px;overflow:auto}
+dialog::backdrop{background:#120818c0}
+.pick{width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;text-align:left;margin-top:8px;background:#2b1a3a;padding:6px 10px;line-height:1.3}
+.pick .dots{text-align:right;font-size:15px}
+.card{aspect-ratio:3/2;border-radius:12px;background:url(gd97_cards.webp) 0 0/400% 300%;margin-top:10px}
+.two{display:grid;gap:14px;align-content:start}
+ol{margin:8px 0 0;padding-left:20px}
+@media(min-width:760px){#scene{height:330px}main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#folk .m{animation:none}}
+</style></head><body>
+<div id="scene" aria-label="สวนโมจิยามค่ำ มีไร่ ครัว และรถขนม"><i id="mid"></i><i id="ground"></i>
+<div class="bld" style="left:18%"><svg viewBox="0 0 180 90"><path d="M8 84 30 40h120l22 44z" fill="#6b3f35"/><path d="M8 84h164l-6-12H14z" fill="#4c2a28"/><g stroke="#8a5644" stroke-width="5"><path d="M52 42 40 82M90 42v40M128 42l12 40"/></g><g id="crops"></g></svg></div>
+<div class="bld" style="left:50%"><svg viewBox="0 0 180 140"><path d="M112 40V8h20v44z" fill="#a8604e"/><path d="M124 8h8v44h-8z" fill="#7d4340"/><rect x="28" y="58" width="124" height="80" rx="10" fill="#ffe3c2"/><path d="M118 58h24a10 10 0 0 1 10 10v60a10 10 0 0 1-10 10h-24z" fill="#e8b996"/><path d="M12 66Q90-22 168 66q-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0" fill="#ff8fb4"/><path d="M90 22q50 6 78 44-13 14-26 0-13 14-26 0-10 10-20 4z" fill="#dc6594"/><rect x="42" y="84" width="34" height="30" rx="8" fill="#ffc95e"/><path d="M59 84v30M42 99h34" stroke="#a8604e" stroke-width="4"/><path d="M92 138v-34a17 17 0 0 1 34 0v34z" fill="#8a4a44"/><circle cx="118" cy="120" r="3" fill="#ffd27a"/></svg></div>
+<div class="bld" style="left:82%"><svg viewBox="0 0 180 110"><path d="M22 34h8v74h-8zM150 34h8v74h-8z" fill="#8a5644"/><path d="M10 36 26 8h128l16 28z" fill="#ffd27a"/><path d="M42 8 34 36h28l4-28zM92 8v28h28L114 8z" fill="#ff8fb4"/><path d="M10 36h160v7H10z" fill="#c98a45"/><rect x="38" y="78" width="34" height="30" rx="4" fill="#b87547"/><rect x="60" y="56" width="30" height="24" rx="4" fill="#d3925c"/><path d="M38 90h34M60 66h30" stroke="#7d4a30" stroke-width="3"/></svg></div>
+<div id="folk"></div><div id="tags"></div><div id="roads"></div></div>
+<main>
+<div class="wide" style="display:grid;gap:8px"><h1>เมืองโมจิ</h1><div id="wallet"></div></div>
+<div id="clock" class="wide"><span id="time"></span><button id="pause"></button><button id="h1">ข้าม 1 ชม.</button><button id="h8">ปิดเกมไปนอน 8 ชม.</button></div>
+<div class="two">
+<section class="panel" id="chest"><div class="head"><h2>ของที่รถขนกลับมา</h2><button id="get" class="hot">เก็บ</button></div><div id="loot"></div><small id="rest"></small><div class="bar"><i id="restbar"></i></div></section>
+<section class="panel" id="plan"></section>
+<section class="panel" id="j0"></section><section class="panel" id="j1"></section></div>
+<div class="two"><section class="panel" id="j2"></section>
+<section class="panel"><h2>เวลาเล่นด่าน</h2><p class="note" id="story"></p><button id="play" class="gold" style="width:100%;margin-top:10px"></button></section>
+<section class="panel"><h2>รถเที่ยวล่าสุด</h2><ol id="log" class="note"></ol></section>
+<button id="reset">เริ่มใหม่ทั้งหมด</button><small>ตัวเลขทั้งหมดเป็นค่าทดลอง เวลาเดินเร็วกว่าจริง 1 วินาที = 5 นาทีในเมือง</small></div>
+</main>
+<dialog id="dlg" aria-label="หน้าต่างเลือก"></dialog>
+<script src="sim.js"></script>
+<script>{
+const $=i=>document.getElementById(i), KEY='mochi-town-1', JOB=['ไร่','ครัว','รถขนม'], MAKE=['วัตถุดิบ','ขนม',''], fmt=n=>Math.floor(n).toLocaleString('en-US');
+const face=(i,st='')=>`<span class="m" style="background-position:${i%5*25}% ${Math.floor(i/5)*50}%;${st}"></span>`;
+const dots=n=>`<span class="dots" aria-label="ถนัด ${n} จาก 3">${'●'.repeat(n)}<u>${'●'.repeat(3-n)}</u></span>`;
+const dur=m=>m>=60?`${Math.floor(m/60)} ชม.${m%60?` ${m%60} น.`:''}`:`${m} นาที`;
+const loot=g=>[['น้ำตาล',g.sugar],['ครีม',g.cream],['EXP ฮีโร่',g.exp],['กล่อง Gear',g.box],['โปสการ์ด',g.cards.length]].filter(x=>x[1]>=1).map(x=>`<span>${x[0]} +${fmt(x[1])}</span>`).join('');
+let s,paused=false,last=0,acc=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const friend=i=>PAIRS.find(p=>p.includes(i))?.find(q=>q!==i);
+const pal=i=>{const f=friend(i);return f==null?'ไม่มีคู่ซี้':`คู่ซี้ ${NAMES[f]}${f<s.stage?'':' (ยังไม่กลับมา)'}`;};
+function slowest(){ const r=[rate(s,0),rate(s,1),cartRate(s)]; const m=Math.min(...r); return r.indexOf(m); }
+function light(){                      // redrawn all the time
+  const t=s.min%1440, resting=s.idle>=REST_H*60;
+  $('time').textContent=`วันที่ ${Math.floor(s.min/1440)+1} เวลา ${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+  $('wallet').innerHTML=[['น้ำตาล',s.sugar],['ครีม',s.cream],['EXP',s.exp],['กล่อง Gear',s.box],['โปสการ์ด',s.cards.length+'/12']].map(x=>`<span>${x[0]} <b>${typeof x[1]==='string'?x[1]:fmt(x[1])}</b></span>`).join('');
+  const L=loot(s.chest); $('loot').innerHTML=L||'<span class="note">รถยังไม่กลับ</span>'; $('get').disabled=!L;
+  $('rest').textContent=resting?'โมจิพักแล้ว กดเก็บของเพื่อเริ่มงานต่อ':`ทำงานเองได้อีก ${dur(REST_H*60-s.idle)} แล้วโมจิจะพักรอให้มาเก็บ`; if(resting)$('get').disabled=false;
+  $('restbar').style.width=100-s.idle/(REST_H*.6)+'%';
+  const sl=slowest(), on=s.carts.slice(0,cartsOpen(s)), out=on.filter(c=>c.left).length;
+  $('tags').innerHTML=[[18,'วัตถุดิบ',`${fmt(s.crop)}/${cap(s,0)}`],[50,'ขนม',`${fmt(s.snack)}/${cap(s,1)}`],[82,'รถขนม',out?`ออก ${out}/${on.length}`:'จอดรอ']].map((x,i)=>`<div class="tag ${i===sl?'slow':''}" style="left:${x[0]}%">${x[1]}${i===sl?' ช้าสุด':''}<b>${x[2]}</b></div>`).join('');
+  $('crops').innerHTML=[[46,64],[90,64],[136,64],[50,50],[90,50],[130,50]].slice(0,Math.ceil(s.crop/cap(s,0)*6)).map(([x,y])=>`<path d="M${x} ${y}q-10-10-12-2 6 6 12 2 10-10 12-2-6 6-12 2" fill="#9fe08a"/><circle cx="${x}" cy="${y+4}" r="8" fill="#ff6f8f"/><circle cx="${x-3}" cy="${y+1}" r="2" fill="#ffd9e2"/>`).join('');
+  $('roads').innerHTML=on.filter(c=>c.left).map((c,k)=>{ const p=1-c.left/c.total, x=p<.5?84+p*60:114-(p-.5)*60, back=p>=.5; return `<svg class="cart" style="left:${x}%;bottom:${10+k*14}px;transform:translateX(-50%)${back?' scaleX(-1)':''}" viewBox="0 0 60 44"><path d="M6 12h38l-4 20H10z" fill="#d3925c"/><path d="M6 12h38l-1 6H7z" fill="#a8673d"/><circle cx="16" cy="9" r="7" fill="#ff8fb4"/><circle cx="27" cy="7" r="7" fill="#fff3e6"/><circle cx="37" cy="9" r="6" fill="#9fe08a"/><path d="M42 20h14" stroke="#8a5644" stroke-width="4"/><circle cx="25" cy="35" r="8" fill="#5a3324"/><circle cx="25" cy="35" r="3" fill="#ffd27a"/></svg>`}).join('');
+  $('scene').className=resting?'rest':'';
+  on.forEach((c,k)=>{ const e=$('cs'+k); if(!e)return; const need=LOAD[s.lv[2]-1]; e.textContent=c.left?`กำลังไป ${ZONES[c.gone].name} กลับใน ${dur(c.left)}`:c.auto?`รอขนมเต็มคัน ${fmt(Math.min(s.snack,need))}/${need}`:`จอดรอคำสั่ง มีขนม ${fmt(s.snack)}`; $('go'+k).disabled=!!c.left||s.snack<10||!crew(s,2).length; });
+  for(let j=0;j<3;j++){ const b=$('up'+j); if(b)b.disabled=s.lv[j]>4||s.sugar<UPCOST[s.lv[j]-1]; }
+}
+function draw(){                       // redrawn after a choice
+  for(let j=0;j<3;j++){
+    const c=crew(s,j), n=slots(s,j), pr=pairs(s,j), lv=s.lv[j];
+    let h=`<div class="head"><h2>${JOB[j]} เลเวล ${lv}</h2><button id="up${j}" data-up="${j}">${lv>4?'เต็มแล้ว':`อัป ${fmt(UPCOST[lv-1])} น้ำตาล`}</button></div><div class="seats">`;
+    for(let k=0;k<n;k++){ const i=c[k]; h+=i==null?`<button class="seat empty" data-seat="${j}">ว่าง<br>แตะเพื่อใส่</button>`:`<button class="seat ${pr.some(p=>p.includes(i))?'love':''}" data-seat="${j}" data-who="${i}">${face(i)}${NAMES[i]}${dots(SKILL[i][j])}</button>`; }
+    h+=`</div><p class="note">${j<2?`ทำ${MAKE[j]}ได้ ${rate(s,j).toFixed(1)} ต่อชั่วโมง`:`ขนได้ ${cartRate(s).toFixed(1)} ขนมต่อชั่วโมง ลูกเรือเก่งช่วยให้ไปเร็วและปลอดภัยขึ้น`}${pr.map(p=>`<br><b>คู่ซี้ ${NAMES[p[0]]} กับ ${NAMES[p[1]]} เร็วขึ้น 15%</b>`).join('')}</p>`;
+    if(j===2)s.carts.slice(0,cartsOpen(s)).forEach((c,k)=>{ h+=`<div class="cartbox"><div class="head"><b>รถคันที่ ${k+1} ส่งไปไหน</b><button data-auto="${k}">ส่งซ้ำเอง: ${c.auto?'เปิด':'ปิด'}</button></div><div class="zones">${ZONES.map((z,q)=>s.stage>=z.open?`<button class="zone ${c.z===q?'on':''}" data-cart="${k}" data-z="${q}"><span>${z.name}</span><span>${dur(tripMin(s,q))}</span><small>ได้${z.give} ${tripRisk(s,q)>.005?`เสี่ยงได้ครึ่งเดียว ${Math.round(tripRisk(s,q)*100)}%`:'ปลอดภัย'}</small></button>`:`<button class="zone" disabled><span>${z.name}</span><small>เปิดเมื่อผ่าน ${z.open} ด่าน ได้${z.give}</small></button>`).join('')}</div><div class="head"><small id="cs${k}"></small><button id="go${k}" data-go="${k}">ส่งเลย</button></div></div>`; });
+    if(j===2&&cartsOpen(s)<2)h+='<p class="note" style="margin-top:8px">อัปถึงเลเวล 3 ได้รถคันที่ 2</p>';
+    $('j'+j).innerHTML=h;
+  }
+  const f=forecast(s), sl=slowest(), free=s.job.slice(0,s.stage).filter(q=>q<0).length;
+  $('plan').innerHTML=`<div class="head"><h2>เมืองนี้ 12 ชม. ได้ราว ${f.toFixed(1)} ด่าน</h2><button id="auto">จัดให้</button></div><p id="tip">${crew(s,sl).length?`${JOB[sl]}ช้าสุด ตัวที่ช้าสุดกำหนดความเร็วทั้งเมือง`:`ยังไม่มีโมจิที่${JOB[sl]} เมืองเลยหยุด`}</p><small>โมจิ ${s.stage} ตัว ว่างอยู่ ${free} ตัว ปุ่มจัดให้ดูแค่ความถนัด ไม่ดูคู่ซี้</small>`;
+  const at=[[4,15,26,9,21],[37,48,59,42,54],[70,81,92,75,87]];
+  $('folk').innerHTML=[0,1,2].map(j=>crew(s,j).map((i,k)=>face(i,`left:${at[j][k]}%;margin-left:-16px;bottom:${k>2?2:16}px;animation-delay:-${i*.17}s`)).join('')).join('');
+  $('story').textContent=s.stage<15?`ผ่านมาแล้ว ${s.stage} ด่าน ผ่านด่านถัดไปจะช่วย ${NAMES[s.stage]} กลับมาทำงานในเมือง`:'ผ่านครบ 15 ด่าน โมจิกลับมาครบทุกตัวแล้ว';
+  $('play').textContent=`จำลองเล่น 1 ด่าน (+${fmt(stageSugar(s))} น้ำตาล)`;
+  $('log').innerHTML=s.log.length?s.log.map(l=>`<li>${ZONES[l.z].name} ขนม ${l.load} ชิ้น ${l.hit?'เจออันตราย ได้ครึ่งเดียว':'กลับมาครบ'}</li>`).join(''):'<li>ยังไม่มีรถกลับมา</li>';
+  $('pause').textContent=paused?'เดินเวลา':'หยุดเวลา'; light(); save();
+}
+function open(h){ $('dlg').innerHTML=h+'<button data-x style="width:100%;margin-top:12px">ปิด</button>'; if(!$('dlg').open)$('dlg').showModal(); $('dlg').scrollTop=0; }
+function picker(j,who){
+  const list=[...Array(s.stage).keys()].filter(i=>i!==who).sort((a,b)=>SKILL[b][j]-SKILL[a][j]||(s.job[a]-s.job[b]));
+  open(`<h2>${who==null?'ใส่โมจิที่':'เปลี่ยน '+NAMES[who]+' ที่'}${JOB[j]}</h2>${who==null?'':`<button class="pick" data-put="-1" data-j="${j}" data-old="${who}">${face(who)}<span>ให้ ${NAMES[who]} พัก</span></button>`}${list.filter(i=>s.job[i]!==j).map(i=>{ return `<button class="pick" data-put="${i}" data-j="${j}" data-old="${who??-1}">${face(i)}<span>${NAMES[i]}<br><small>${s.job[i]<0?'ว่าง':'อยู่'+JOB[s.job[i]]} ${pal(i)}</small></span><span class="dots">${[0,1,2].map(q=>`<span style="${q===j?'':'opacity:.5'}">${JOB[q]} ${dots(SKILL[i][q])}</span>`).join('<br>')}</span></button>`; }).join('')}`);
+}
+function skip(h){ for(let i=0;i<h*60;i++)step(s); draw(); }
+document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
+  if('x' in d)return $('dlg').close();
+  if(d.seat)return picker(+d.seat,d.who==null?null:+d.who);
+  if(d.put){ const i=+d.put,j=+d.j,o=+d.old; if(o>=0)s.job[o]=i>=0?s.job[i]:-1; if(i>=0)s.job[i]=j; $('dlg').close(); return draw(); }
+  if(d.up){ const j=+d.up,c=UPCOST[s.lv[j]-1]; if(s.lv[j]<5&&s.sugar>=c){s.sugar-=c;s.lv[j]++;} return draw(); }
+  if(d.auto){ s.carts[d.auto].auto=!s.carts[d.auto].auto; return draw(); }
+  if(d.z){ s.carts[d.cart].z=+d.z; return draw(); }
+  if(d.go){ send(s,+d.go); return draw(); }
+  switch(b.id){
+    case 'auto': autoAssign(s); return draw();
+    case 'pause': paused=!paused; return draw();
+    case 'h1': return void skip(1);
+    case 'h8': { skip(8); return open(`<h2>กลับมาแล้ว</h2><p class="note">ระหว่าง 8 ชม. รถกลับมาทั้งหมด ${s.chest.trips} เที่ยว เจออันตราย ${s.chest.hits} เที่ยว</p><div style="margin-top:8px">${loot(s.chest)||'ยังไม่มีของ'}</div><button class="hot" data-take style="width:100%;margin-top:12px">เก็บทั้งหมด</button>`); }
+    case 'play': s.sugar+=stageSugar(s); if(s.stage<15){ s.stage++; const i=s.stage-1; const z=ZONES.find(z=>z.open===s.stage); draw(); return open(`<h2>${NAMES[i]} กลับมาแล้ว</h2><div class="pick">${face(i)}<span>${pal(i)}</span><span class="dots">${[0,1,2].map(q=>JOB[q]+' '+dots(SKILL[i][q])).join('<br>')}</span></div>${z?`<p style="margin-top:10px">เปิดเส้นทางใหม่ ${z.name} ได้${z.give}</p>`:''}`); } return draw();
+    case 'reset': s=newGame(); return draw();
+  }
+  if(b.id==='get'||'take' in d){ const g=collect(s); $('dlg').close(); draw(); if(g.cards.length)open(`<h2>ได้โปสการ์ดใหม่ ${g.cards.length} ใบ</h2>${g.cards.map(c=>`<div class="card" style="background-position:${c%4*33.333}% ${Math.floor(c/4)*50}%"></div>`).join('')}`); }
+});
+$('dlg').addEventListener('click',e=>{ if(e.target===$('dlg'))$('dlg').close(); });
+function frame(t){ const dt=Math.min(250,t-last); last=t; if(!paused&&!$('dlg').open){ acc+=dt/200; let n=0; const lg=s.log[0]; while(acc>=1){acc--;step(s);n++;} if(n)light(); if(s.log[0]!==lg)draw(); } requestAnimationFrame(frame); }
+function start(d){ let o=d&&d.s; if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){} s=Object.assign(newGame(),o||{}); window.claude?.hot?.snapshot(()=>({s})); draw(); requestAnimationFrame(t=>{last=t;frame(t)}); }
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script></body></html>
