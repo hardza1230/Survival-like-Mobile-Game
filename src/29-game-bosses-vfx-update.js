@@ -446,7 +446,7 @@
     this.menu.setVisible(true);
   }
   // v4.87: บอสดุขึ้น — ตัวเร่งรอบโจมตี (ทุกบอส/มินิ) + คลั่งเมื่อ HP<30%
-  bossAggro(b){ const story=!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._pinnacleRun;   /* v8.3.32 เจ้าของ 27 พ.ย.: Story ไม่มีตัวคูณความดุ (ท่าเว้นตามที่ออกแบบ) · ความดุเหลือเฉพาะ endgame */ const dn=this.recipeMode&&this._amapNode?Math.max(1,this._amapNode.d||1):0; let m=story?STORY_BOSS_AGGRO:dn?Math.min(DELVE_AGGRO_MAX,1+DELVE_AGGRO_STEP*(dn-1)):(b.isBoss?1.45:1.3);   /* v8.3.33 เจ้าของ: Delve ไต่ตามชั้น ×1.0 → +0.05/ชั้น สูงสุด ×1.6 */ if(b.hp<b.maxhp*0.3){ if(!story)m*=1.2; if(!b._enraged&&!(b._phaseInvuln>0)){ b._enraged=true; if(b._pinnacleArt)b.setFrame(6); if(b.delveBoss)return m; b.spd*=1.12; this.screenFlash(0xff4d6d,0.18,300); this.showBanner('💢 ENRAGED',story?'It moves faster — keep moving!':'It attacks faster — keep moving!',1200); } } return m; }
+  bossAggro(b){ const story=!this.recipeMode&&!this.riftMode&&!this.bossRush&&!this._pinnacleRun;   /* v8.3.32 เจ้าของ 27 พ.ย.: Story ไม่มีตัวคูณความดุ (ท่าเว้นตามที่ออกแบบ) · ความดุเหลือเฉพาะ endgame */ const dn=this.recipeMode&&this._amapNode?Math.max(1,this._amapNode.d||1):0; let m=story?STORY_BOSS_AGGRO*(b.isBoss&&this.storyBossTier?BOSS_GMK.aggro[this.storyBossTier()]:1):dn?Math.min(DELVE_AGGRO_MAX,1+DELVE_AGGRO_STEP*(dn-1)):(b.isBoss?1.45:1.3);   /* v8.3.33 เจ้าของ: Delve ไต่ตามชั้น ×1.0 → +0.05/ชั้น สูงสุด ×1.6 */ if(b.hp<b.maxhp*0.3){ if(!story)m*=1.2; if(!b._enraged&&!(b._phaseInvuln>0)){ b._enraged=true; if(b._pinnacleArt)b.setFrame(6); if(b.delveBoss)return m; b.spd*=1.12; this.screenFlash(0xff4d6d,0.18,300); this.showBanner('💢 ENRAGED',story?'It moves faster — keep moving!':'It attacks faster — keep moving!',1200); } } return m; }
   // เล็งดักทาง: ยิงไปตำแหน่งที่ผู้เล่นกำลังจะไป (ไม่ใช่ที่ยืนอยู่)
   leadAim(x,y,speed){ const p=this.player,v=p.body?p.body.velocity:{x:0,y:0},t=Math.min(0.9,this.dist(x,y,p.x,p.y)/Math.max(1,speed)); return Math.atan2(p.y+v.y*t-y,p.x+v.x*t-x); }
   // คอมโบต่อท้าย: หลังบอสใช้ท่า มีโอกาสตามด้วยท่าสั้น (ยิงดักทาง / วงไล่ / พุ่งสั้น)
@@ -538,7 +538,7 @@
     }
     if(this._dvDark){ const cam=this.cameras.main,wv=cam.worldView,D=this._dvDark; D.rect.setPosition(wv.x-40,wv.y-40).setSize(wv.width+80,wv.height+80); D.mg.clear(); D.mg.fillStyle(0xffffff); D.mg.fillCircle(p.x,p.y,150); L.forEach(o=>{ if(o.kind==='candle'&&o.lit)D.mg.fillCircle(o.x,o.y-30,105); }); D.mg.fillCircle(b.x,b.y,70); }
   }
-  bossThink(b,dt){ if(this.holdArenaFogBoss(b))return;if(b.delveBoss){ this.delveBossThink(b,dt); return; } if(this.bossBigMove?.(b,dt)){ b.atkCd=Math.max(b.atkCd||0,1); this._bossThinkCore(b,dt); b.atkCd=Math.max(b.atkCd,.6); return; } const before=b.atkCd; this._bossThinkCore(b,dt);this.rootKnightMotion(b);
+  bossThink(b,dt){ if(this.holdArenaFogBoss(b))return;if(b.delveBoss){ this.delveBossThink(b,dt); return; } if(this.bossGimmick?.(b,dt)){ if(b.visible){ b.atkCd=Math.max(b.atkCd||0,1); this._bossThinkCore(b,dt); b.atkCd=Math.max(b.atkCd,.6); } return; } if(this.bossBigMove?.(b,dt)){ b.atkCd=Math.max(b.atkCd||0,1); this._bossThinkCore(b,dt); b.atkCd=Math.max(b.atkCd,.6); return; } const before=b.atkCd; this._bossThinkCore(b,dt);this.rootKnightMotion(b);
     if(b.active&&before!==undefined&&before<=0.05&&b.atkCd>0.4&&!b._comboLock&&!this.queenCombo?.(b)){ const ch=b.hp<b.maxhp*0.3?0.6:b.phase2?0.45:0.3; if(Math.random()<ch){ b._comboLock=true; this.time.delayedCall(Phaser.Math.Between(520,780),()=>{ b._comboLock=false; this.bossFollowUp(b); }); } } }
   /* v8.1.124 เจ้าของ: บอสต้องมีจังหวะหยุดยืนนิ่ง แล้วปล่อยท่าใหญ่ → ทุก 14 วิ (เฟส 2: 11 · เฟส 3+: 9) บอสหยุด ชาร์จ 1.4 วิ (วงแดงค่อย ๆ เต็ม) → กระแทกในวง + กระสุน 2 วง → ยืนพัก 1.1 วิให้ตีสวน */
   /* v8.2.47 Ice Cage Sealing: ซี่กรงน้ำแข็งกระแทกทั้งแนวตั้งตามเส้นเตือน · ยืนในแนว (ห่างกลางแนว ≤ ICE_CAGE_HW) = โดน 1 ครั้ง · ช่องว่างที่เว้นไว้ 1 ช่องคือทางรอด */
@@ -1426,6 +1426,7 @@
       if(e._emergeUntil){ if((this.time?.now||0)<e._emergeUntil){ e.setVelocity(0,0); return; } e._emergeUntil=0; }   /* v8.2.44 กำลังเกิด */
       if(e.alpha<.05&&!(e._artOv&&e._artOv.active)&&!e._hideOk&&!e._fleeing){ if(e._artOv)e._artOv=null; e.setAlpha(1); }   /* v8.2.51 กันมอนล่องหน: โปร่งเกือบ 0 แต่ไม่มีภาพซ้อน = คืนความทึบ */
       if(e._hnHold){ e.setVelocity(0,0); return; }   /* นักล่า Hunt กำลังใช้ท่า/ล้ม */
+      if(e._gmkHold&&e._gmkHold===this._bossEpoch){ e.setVelocity(0,0); return; }   /* v8.3.283 ลูกเล่นบอส: ยืนตามที่ลูกเล่นสั่ง */
       if(e._bigHold&&e._big&&e.isBoss&&this.boss===e){ e.setVelocity(0,0); return; }   /* v8.1.124 บอสยืนชาร์จท่าใหญ่/พัก */   // v8.1.113 หยุดเวลา (Frozen Pantry) แยกจากแช่แข็ง: ไม่เดิน ไม่ยิง ไม่ทำดาเมจสัมผัส · โดนตีได้ปกติ ไม่นับเป็น frozen (ไม่ไปเพิ่มดาเมจ Mint)
       if(this.holdArenaFogBoss(e))return;
       if(e.knock>0){ e.knock-=dt; return; }

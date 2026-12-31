@@ -204,7 +204,7 @@ Object.assign(Game.prototype,{
   /* v8.3.254 ท่าบอส: ฝัน = ดาเมจดิบขั้นต่ำตาม b.dmg · ฝัน + Story = ขั้นต่ำ % เลือดสูงสุด · null = ไม่ใช่ท่าบอส (มอน/แอ่งพื้น) */
   bossBite(){ return !!this.boss?.active&&(this._dream?!!this._dream.boss:!!this._v83Run&&this.mode==='boss'&&(this.stageIndex|0)>0); },
   bossHit(dmg,ix){ const b=this.boss,H=DREAM_HIT; if(this._mobHit||!(dmg>0)||ix<=H.tick||!this.bossBite())return null; const heavy=dmg>=(b.dmg||20)*H.heavyAt||ix>=.8||dmg===Math.round(this.arenaDmg(b)*1.4);
-    return {heavy,dmg:this._dream?Math.max(dmg,(b.dmg||20)*(heavy?H.heavyRaw:H.base)):dmg,min:(this.player.maxhp||100)*(heavy?H.heavy:H.light)}; },
+    return {heavy,dmg:this._dream?Math.max(dmg,(b.dmg||20)*(heavy?H.heavyRaw:H.base)):dmg,min:(this.player.maxhp||100)*(heavy?H.heavy:H.light)*(this.storyBite?.()||1)}; },
   /* ฮีลต่อเนื่องช่วงบอส: คืนจำนวนที่ฮีลได้จริง (หน้าต่าง 1 วิ) */
   healCap(a){ if(this.mode!=='boss'||!this.boss?.active||!(this._dream||this._v83Run)||!(a>0))return a; const p=this.player,now=this.elapsed||0; let w=this._bossHeal; if(!w||now-w.at>=1||now<w.at)w=this._bossHeal={at:now,sum:0};
     const r=Math.max(0,Math.min(a,p.maxhp*BOSS_HEAL_CAP-w.sum)); w.sum+=Math.min(r,Math.max(0,p.maxhp-p.hp)); return r; },

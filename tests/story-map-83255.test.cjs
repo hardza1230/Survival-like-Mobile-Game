@@ -36,7 +36,7 @@ const G=R('src/29-game-story-map.js'); assert(/smapBuild\(i,replay&&R\(\),replay
 // พลังแนะนำ
 const s10=R('src/10-stages-bosses-story.js'),pw=vm.runInNewContext(s10.match(/const STAGE_POWER=[^\n]*\nfunction stageRecommendedPower[^\n]*/)[0]+';stageRecommendedPower');
 assert.deepStrictEqual([...Array(15).keys()].map(i=>pw(i)),[140,200,260,350,500,700,950,1100,1300,1600,1700,1900,2100,2800,3400]);
-assert.deepStrictEqual([pw(0,2),pw(0,3),pw(14,2),pw(14,3)],[200,280,4930,6800]);
+assert.deepStrictEqual([pw(0,2),pw(0,3),pw(14,2),pw(14,3)],[200,350,4930,8500]);
 // จุดเชื่อมในเกม
 const game=R('game.js'); for(const h of ["this.smapStart?.(i)","this.smapOpen?.(w);   /*","this.mode='miniWarning';this.smapOpen?.(w)","this.smapOpen?.(st.waves)","this.smapWait?.('mini',","this.smapWait?.('boss',","this.smapSeal?.()","this.smapBossAt?.('mini')","this.smapBossAt?.('boss')"])assert(game.includes(h),h);
 assert(!/Phaser\.Math\.Clamp\([^)]*,-lim,lim\)[^;]*,-lim,lim\)/.test(R('src/24-game-missions.js')),'missions use inMapPt');
