@@ -12103,6 +12103,8 @@ const STAGE_STORY_BEATS = [
 ];
 // สรุปเรื่องราวตอนล้มบอสจบด่าน (โชว์ก่อนหน้าสรุปสถิติ) — what happened + why press on
 // Result presentation uses fixed touch targets; small phones and landscape get separate columns.
+/* ที่ว่างใต้การ์ดเลเวลอัป → เลื่อนลงเท่าไร (เหลือใต้การ์ดอย่างน้อย 60 px) */
+function levelCardsDrop(h,bottom,on){ const free=h-bottom-60; return on&&free>70?Math.round(Math.min(190,free*.8)):0; }
 function stageSummaryLayout(w,h){
   const gap=8,land=w>h*1.2,pad=Math.max(12,Math.min(24,w*.04)),cw=Math.min(w-pad*2,land?900:520),ch=Math.min(h-pad*2,land?520:680),x=(w-cw)/2,y=(h-ch)/2;
   const box=(x,y,w,h)=>({x,y,w,h});let header,stars,loot,growth,stats,footer;
@@ -18104,6 +18106,7 @@ class Game extends Phaser.Scene {
     const K='mm_rglow'; if(!this.textures.exists(K)&&typeof document!=='undefined'){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const x2=cv.getContext('2d'),gg=x2.createRadialGradient(64,64,0,64,64,64); gg.addColorStop(0,'rgba(255,255,255,0.85)'); gg.addColorStop(.5,'rgba(255,255,255,0.35)'); gg.addColorStop(1,'rgba(255,255,255,0)'); x2.fillStyle=gg; x2.fillRect(0,0,128,128); this.textures.addCanvas(K,cv); }
     if(this.textures.exists(K)){ const gl=this.add.image(x+w/2,y+h*.54,K).setTint(c).setDisplaySize(w*.95,h*.95).setAlpha(rk>=2?.55:.35); out.push(gl); if(rk>=3&&this.tweens){ this.tweens.add({targets:gl,alpha:{from:.35,to:.75},duration:1100,yoyo:true,repeat:-1,ease:'Sine.inOut'}); gl.once?.('destroy',()=>this.tweens.killTweensOf(gl)); } }
     if(rk>=4&&this.tweens){ for(let i=0;i<2;i++){ const sp=this.add.text(x+w*(i?.78:.22),y+h*(i?.3:.72),'✦',{fontSize:Math.round(Math.max(8,w*.16))+'px',color:hex}).setOrigin(.5).setAlpha(0); out.push(sp); this.tweens.add({targets:sp,alpha:{from:0,to:1},scale:{from:.6,to:1.1},duration:700,yoyo:true,repeat:-1,delay:i*700,ease:'Sine.inOut'}); sp.once?.('destroy',()=>this.tweens.killTweensOf(sp)); } }
+    { const n=Math.min(4,rk),r=Math.max(2,Math.min(3.2,w*.04)),st=r*2+3,dg=this.add.graphics(); for(let i=0;i<n;i++){ const dx=x+w/2+(i-(n-1)/2)*st; dg.fillStyle?.(0x1a0f24,.9); dg.fillCircle?.(dx,y+h-r-4,r+1.4); dg.fillStyle?.(c,1); dg.fillCircle?.(dx,y+h-r-4,r); } out.push(dg); }   /* 1–4 จุดตามระดับ แยกได้โดยไม่ดูสี */
     parent.add(out); return out; }
   menuRarityFrame(item,x,y,w,h,key='rar_cell',parent=this.menu){const g=gearGrade(item),i=Math.min(3,Math.max(0,['common','rare','epic','legend'].indexOf(g),gradeRank(g)-1)),o=this.menuArtPanel(key,i,x,y,w,h,parent);if(o&&gradeRank(g)>4){const c=Phaser.Display.Color.HexStringToColor((TIER_LABEL[g]||{}).color||'#ffffff').color;(o.list||[o]).forEach(q=>q?.setTint?.(c));}return o;}
   templeArtFrames(){
@@ -27169,13 +27172,14 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!_wasLvl&&performance.now()-(this._uniqueRankSfxAt||-9999)>1800){ const special=_sndForced||this._relicPick||this._chestReward; if(special)Sfx.ev?.('special_card_offer',.55,1); else if(performance.now()-(this._lvlSndAt||0)>1500){ this._lvlSndAt=performance.now(); Sfx.levelup();if((this.level||0)%3===0)this._voiceLevelPending=true; } else Sfx.ev?.('card_offer_open',.45,.6); }
     const opts=resizeTutorial?this._lvlOpts:(this._forcedOpts||(r=>this.greedSlot?.(r)||r)(this.rollUpgrades(this.usesBasicAttackBuild()?3:4)));   /* v8.3.161 การ์ดโลภแทรกช่องสุดท้าย */
     if(!resizeTutorial){ this._forcedOpts=null; this._lvlOpts=opts; }
-    const portrait=w<=h,cols=portrait?1:2,gap=portrait?12:10,side=portrait?14:10,startY=heldBot+33;
+    const portrait=w<=h,cols=portrait?1:2,gap=portrait?12:10,side=portrait?14:10;let startY=heldBot+33;
     const skipBar=portrait&&opts.length>1&&opts[opts.length-1]?.key==='ps_skip',shown=skipBar?opts.slice(0,-1):opts,rows=Math.ceil(shown.length/cols),cardW=Math.min(portrait?190:178,(w-side*2-gap*(cols-1))/cols);
     const finalCardW=portrait?(w-side*2):cardW;
     const _nt=resizeTutorial||(h<720&&opts[opts.length-1]?.key==='ps_skip')?null:this.newCardIntro(opts),_nH=_nt?78:0;   // v7.9.50 first time a card type shows up → short explainer under the cards
     /* v8.1.122 เจ้าของ: Relic / Evolution ไม่ใช่การ์ด → ห้องสมบัติ (ของลอยบนแท่น) / เตาหลอม · ใช้ระบบแตะ 2 ครั้งเดิม (lvlCards + onFocus) */
     const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,evoPick=!vault&&opts.length===1&&!!opts[0]?.evolution,mutPick=!vault&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation);   /* v8.3.181 เจ้าของ: Mutation / Evolution ใช้การ์ดธีมเกม (เอาสมุดสูตรกับเตาหลอมออก) */
     const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-(skipBar?58:0)-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
+    { const dn=levelCardsDrop(h,startY+rows*(ch+gap)-gap+_nH+(skipBar?58:0),portrait&&!vault&&opts[0]?.kind!=='Build Path'); if(dn){ startY+=dn; t.setY(heldBot+2+dn); } }   /* จอสูง: เลื่อนการ์ดลงใกล้นิ้วโป้ง · หน้าเลือก Build อยู่ที่เดิม */
     const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
     const pcards=false&&!vault&&!evoPick&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 การ์ด Build Path */
     if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else

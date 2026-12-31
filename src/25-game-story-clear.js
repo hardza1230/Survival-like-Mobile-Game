@@ -1344,13 +1344,14 @@
     if(!_wasLvl&&performance.now()-(this._uniqueRankSfxAt||-9999)>1800){ const special=_sndForced||this._relicPick||this._chestReward; if(special)Sfx.ev?.('special_card_offer',.55,1); else if(performance.now()-(this._lvlSndAt||0)>1500){ this._lvlSndAt=performance.now(); Sfx.levelup();if((this.level||0)%3===0)this._voiceLevelPending=true; } else Sfx.ev?.('card_offer_open',.45,.6); }
     const opts=resizeTutorial?this._lvlOpts:(this._forcedOpts||(r=>this.greedSlot?.(r)||r)(this.rollUpgrades(this.usesBasicAttackBuild()?3:4)));   /* v8.3.161 การ์ดโลภแทรกช่องสุดท้าย */
     if(!resizeTutorial){ this._forcedOpts=null; this._lvlOpts=opts; }
-    const portrait=w<=h,cols=portrait?1:2,gap=portrait?12:10,side=portrait?14:10,startY=heldBot+33;
+    const portrait=w<=h,cols=portrait?1:2,gap=portrait?12:10,side=portrait?14:10;let startY=heldBot+33;
     const skipBar=portrait&&opts.length>1&&opts[opts.length-1]?.key==='ps_skip',shown=skipBar?opts.slice(0,-1):opts,rows=Math.ceil(shown.length/cols),cardW=Math.min(portrait?190:178,(w-side*2-gap*(cols-1))/cols);
     const finalCardW=portrait?(w-side*2):cardW;
     const _nt=resizeTutorial||(h<720&&opts[opts.length-1]?.key==='ps_skip')?null:this.newCardIntro(opts),_nH=_nt?78:0;   // v7.9.50 first time a card type shows up → short explainer under the cards
     /* v8.1.122 เจ้าของ: Relic / Evolution ไม่ใช่การ์ด → ห้องสมบัติ (ของลอยบนแท่น) / เตาหลอม · ใช้ระบบแตะ 2 ครั้งเดิม (lvlCards + onFocus) */
     const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,evoPick=!vault&&opts.length===1&&!!opts[0]?.evolution,mutPick=!vault&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation);   /* v8.3.181 เจ้าของ: Mutation / Evolution ใช้การ์ดธีมเกม (เอาสมุดสูตรกับเตาหลอมออก) */
     const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-(skipBar?58:0)-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
+    { const dn=levelCardsDrop(h,startY+rows*(ch+gap)-gap+_nH+(skipBar?58:0),portrait&&!vault&&opts[0]?.kind!=='Build Path'); if(dn){ startY+=dn; t.setY(heldBot+2+dn); } }   /* จอสูง: เลื่อนการ์ดลงใกล้นิ้วโป้ง · หน้าเลือก Build อยู่ที่เดิม */
     const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
     const pcards=false&&!vault&&!evoPick&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 การ์ด Build Path */
     if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else

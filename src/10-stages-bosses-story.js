@@ -592,6 +592,8 @@ const STAGE_STORY_BEATS = [
 ];
 // สรุปเรื่องราวตอนล้มบอสจบด่าน (โชว์ก่อนหน้าสรุปสถิติ) — what happened + why press on
 // Result presentation uses fixed touch targets; small phones and landscape get separate columns.
+/* ที่ว่างใต้การ์ดเลเวลอัป → เลื่อนลงเท่าไร (เหลือใต้การ์ดอย่างน้อย 60 px) */
+function levelCardsDrop(h,bottom,on){ const free=h-bottom-60; return on&&free>70?Math.round(Math.min(190,free*.8)):0; }
 function stageSummaryLayout(w,h){
   const gap=8,land=w>h*1.2,pad=Math.max(12,Math.min(24,w*.04)),cw=Math.min(w-pad*2,land?900:520),ch=Math.min(h-pad*2,land?520:680),x=(w-cw)/2,y=(h-ch)/2;
   const box=(x,y,w,h)=>({x,y,w,h});let header,stars,loot,growth,stats,footer;
