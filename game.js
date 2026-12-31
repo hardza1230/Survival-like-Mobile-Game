@@ -19734,7 +19734,7 @@ class Game extends Phaser.Scene {
     this.enemies.children.iterate(e=>{ if(e&&e.active){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearFoes(); this.clearBossObjects(); this.clearWaveObjective(true); this.clearPickups(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false); this.clearCrownRoot?.(); this.stickyEnd?.(); this.harvestEventClear?.();   /* v8.2.86 */ this.waveAlive=0; if(this.pipG)this.pipG.clear();
     this.delveBagClear?.(); this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
-    if(bagCost)this.sugarStage=this.delveBagDeath(this.sugarStage||0,true); this._powerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);} this.gainCharExp(Math.floor((this.kills||0)*0.4)); this._quitExpPaid=true;this._powerAfter=Save.power(this.character);this._firstMastery=false;this._dailyBonus=0;this._starRes=null;
+    if(bagCost)this.sugarStage=this.delveBagDeath(this.sugarStage||0,true); this._powerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);} this.gainCharExp(Math.max(0,Math.floor((this.kills||0)*0.4)-(this._adRevived?this._runExpPaid||0:0))); this._quitExpPaid=true;this._powerAfter=Save.power(this.character);this._firstMastery=false;this._dailyBonus=0;this._starRes=null;
     if(this.bossRush)this._quitExpPaid=false;
     if(this.bossRush){ _closeStory(); this.state='dead';if(this._arenaFogCast)this.endArenaFog(this._arenaFogCast); if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead(); this.finishBossRush(false); return; }
     this._quitSummary=true;this._clearShovels=0; this._summaryDoubled=false;this._summaryPresentationShown=false; this._stageReward=null;
@@ -19746,7 +19746,7 @@ class Game extends Phaser.Scene {
     if(this._coachUI){this._coachUI.destroy();this._coachUI=null;} if(this._coachSpot){this._coachSpot.destroy();this._coachSpot=null;} this._coach=null; this._inTutorial=false;
     this._bossZoom=1;this.applyMainZoom();
     if(this.pauseUI)this.pauseUI.setVisible(false); this.pauseTxt.setText('⏸');
-    if(!this._sugarDeposited&&(this.sugarStage||0)>0){this._sugarDeposited=true;Save.addSugar(this.sugarStage);} if(!this._quitExpPaid)this.gainCharExp(Math.floor(this.kills*0.5)); this._quitExpPaid=false;   /* v8.3.281 ออกกลางด่านเคยได้ EXP ซ้ำสองครั้ง */ this.sugarStage=0; this._sugarDeposited=false;
+    if(!this._sugarDeposited&&(this.sugarStage||0)>0){this._sugarDeposited=true;Save.addSugar(this.sugarStage);} if(!this._quitExpPaid)this.gainCharExp(Math.max(0,Math.floor(this.kills*0.5)-(this._adRevived?this._runExpPaid||0:0))); this._quitExpPaid=false;   /* v8.3.281 ออกกลางด่านเคยได้ EXP ซ้ำสองครั้ง */ this.sugarStage=0; this._sugarDeposited=false;
     this.boss=null; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
     this.enemies.children.iterate(e=>{ if(e){ if(e._aura){e._aura.destroy();e._aura=null;} e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearChapterCombatWave(true);
@@ -19884,7 +19884,7 @@ class Game extends Phaser.Scene {
         if(this.player)this.player.iframe=0; this.physSpeedClear?.();   /* v8.3.194 อมตะค้างต้องไม่ข้ามด่าน */
         this.skills={}; this.basicAttack=null; this.passives={}; this.resetRelics(); this._clearT=0; this._clearFled=false; this.uniqueCd=0; this.uniqueLevel=typeof uniqueTalentLevel==='function'?uniqueTalentLevel(this.character||Save.data.character):1;this._cocoaRegenT=0; this.wardGuardT=0; this.pathHasteT=0; this.windRushT=0; this.swarmAcc=null;this._triSeals=[];this._echoTrail=[];this._echoTrailAcc=0;
         this.skillCd={};for(const k in SKILLDEFS)this.skillCd[k]=0;this.level=1;this.xp=0;this.xpNext=12;this.pendingLvl=0;this._queuedBossIntro=null;
-        this.banishedKeys={};this._boxAcc=null;this._reviveLeft=(Save.rankHas?.("revive")?1:0)+Save.gearReviveCount();this._adRevived=false;   // โควตาสุ่มใหม่/ลบสกิล + สิทธิ์ฟื้นด้วยโฆษณา ต่อWaitบ
+        this.banishedKeys={};this._boxAcc=null;this._reviveLeft=(Save.rankHas?.("revive")?1:0)+Save.gearReviveCount();this._adRevived=false;this._runExpPaid=0;   // โควตาสุ่มใหม่/ลบสกิล + สิทธิ์ฟื้นด้วยโฆษณา ต่อWaitบ
         this.clearStarGuardFx();
         this.refreshUniqueSkillUI();
         this.clearAuraFx(); this._auraTick=0;
@@ -33880,7 +33880,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.clearJewels?.();this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);if(this.recipeMode)this.delveRunFail?.();if(this._gateRun)this.gateTele?.(false);
     this._deadStats=Stats._cur; Stats.end(this,'dead'); _closeStory();  this.state='dead'; if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead();
     this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (ไม่ให้หายตอนตาย)
-    this._deathSugar=this.delveBagDeath?.(this.sugarStage||0)??(this.sugarStage||0);this._deathPowerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),exp=Math.round((this.kills+this.stageIndex*15)*pg.reward);this.gainCharExp(exp);this._deathExp=exp;this._deathPowerAfter=Save.power(this.character);this.sugarStage=0;this.physics.pause();this.player.setVelocity(0,0);
+    this._deathSugar=this.delveBagDeath?.(this.sugarStage||0)??(this.sugarStage||0);this._deathPowerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),exp=Math.max(0,Math.round((this.kills+this.stageIndex*15)*pg.reward)-(this._adRevived?this._runExpPaid||0:0));   /* v8.3.284 ฟื้นแล้วตายซ้ำ = จ่าย EXP เฉพาะส่วนที่เพิ่ม (เดิมนับศัตรูชุดแรกสองรอบ) */ this.gainCharExp(exp);this._deathExp=exp;this._runExpPaid=(this._adRevived?this._runExpPaid||0:0)+exp;this._deathPowerAfter=Save.power(this.character);this.sugarStage=0;this.physics.pause();this.player.setVelocity(0,0);
     if(this._hasFrames){const baseCharKey='char_'+this.character;if(this.textures.exists(baseCharKey)&&this.player.texture.key!==baseCharKey)this.player.setTexture(baseCharKey);this.player.setFrame(CF.ko);this.player.setScale(this._pBase||1);this.player.setRotation(0);}
     this.buildOver(); }
   buildOver(){this.texLobbyBack?.();const w=this.W,h=this.H;this.over.removeAll(true);this._overBtns=[];this.endLock(1100);
