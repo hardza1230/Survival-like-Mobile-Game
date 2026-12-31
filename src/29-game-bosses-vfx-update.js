@@ -1226,11 +1226,11 @@
   buildOver(){this.texLobbyBack?.();const w=this.W,h=this.H;this.over.removeAll(true);this._overBtns=[];this.endLock(1100);
     // v6.44: หน้าตายใช้แผงเดียวกับหน้าสรุป Endgame/ด่าน + ปุ่มเด่น
     const bg=this.resultBackdrop('result_defeat');
-    const canRevive=!this._adRevived,extra=(canRevive?58:0)+56+50;
+    const canRevive=!this._adRevived,extra=(canRevive?68:0)+56+50;
     const pw=Math.min(w-20,(h-20-extra)*2/3),ph=pw*1.5,px=(w-pw)/2,py=Math.max(8,(h-ph-extra)/2);
     const panel=this.textures.exists('stage_summary_panel')?this.add.image(w/2,py+ph/2,'stage_summary_panel').setDisplaySize(pw,ph).setTint(0xffd6e2):this.add.rectangle(w/2,py+ph/2,pw,ph,0x241c2d);
     const font=Math.max(8,Math.min(13,pw*.035));
-    const t=this.add.text(w/2,py+ph*.194,'🫠 Your mochi melted!',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(19,pw*.049)+'px',color:'#ffd0dc',align:'center',wordWrap:{width:pw*.62}}).setOrigin(.5);
+    const t=this.add.text(w/2,py+ph*.194,'🫠 Your mochi melted!',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(19,pw*.049)+'px',color:'#fff3d6',stroke:'#4a1430',strokeThickness:4,align:'center',wordWrap:{width:pw*.62}}).setOrigin(.5);
     const mm=Math.floor(this.elapsed/60),ss=Math.floor(this.elapsed%60),st=STAGES[this.stageIndex]||STAGES[0],diff=DIFFS[(this.stageDiff||1)-1]||DIFFS[0];
     // v6.51.2: สรุปกระชับ — ด่าน/ความยากใต้หัว · 3 ตัวเลขหลักตัวใหญ่ · สาเหตุตาย 1 บรรทัด
     const box=[bg,panel,t],stName=this.recipeMode&&this._recipe&&this._recipe.node?'Root Hollow · Floor '+(amapNode(this._recipe.node)?.d||this._amapNode?.d||'?'):st.name,TS='#2a0f1e';
@@ -1238,13 +1238,14 @@
     const big=Math.min(26,pw*.07),lab=Math.min(12,pw*.032),cols=[['⏱ TIME',mm+':'+ss.toString().padStart(2,'0'),'#ffffff'],['☠ KILLS',String(this.kills),'#ffffff'],['LV',String(this.level),'#ffffff']];
     cols.forEach((c,i)=>{const x=px+pw*(.27+i*.23),y0=py+ph*.335;box.push(this.add.text(x,y0,c[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:lab+'px',color:'#c9a9cf'}).setOrigin(.5),this.add.text(x,y0+big*.95,c[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:big+'px',color:c[2],stroke:TS,strokeThickness:4}).setOrigin(.5));});
     const rr=[['🍬 Sugar','+'+(this._deathSugar||0)+(this.recipeMode&&this._bagLost?' · 🎒 −'+this._bagLost:this.recipeMode&&this._bagSafe?' · 🎒 kept':''),'#ffe18b'],['⚡ Power',(this._deathPowerBefore||0)+' → '+(this._deathPowerAfter||0),'#8dffb0'],['⭐ Hero EXP','+'+(this._deathExp||0),'#b9e3ff']];
-    rr.forEach((r,i)=>{const y=py+ph*(.475+i*.072),f=Math.min(20,pw*.052);box.push(this.add.text(px+pw*.15,y,r[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:f*.85+'px',color:'#e8d6ee'}).setOrigin(0,.5),this.add.text(px+pw*.85,y,r[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:f+'px',color:r[2],stroke:TS,strokeThickness:4}).setOrigin(1,.5));});
-    const why=this.deathReason(),ps=this.powerStatus(this.stageIndex,this.recipeMode?1:this.stageDiff),adv=this.powerAdvice(this.stageIndex);
+    const why=this.deathReason(),tip=(this._deathPowerBefore||0)===(this._deathPowerAfter||0);   /* พลังไม่เปลี่ยน → ใช้แถวนั้นบอกวิธีแก้ตามสาเหตุที่ตาย */
+    rr.forEach((r,i)=>{const y=py+ph*(.475+i*.072),f=Math.min(20,pw*.052);if(i===1&&tip){box.push(this.add.text(w/2,y,'💡 '+why[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(14,pw*.038)+'px',color:'#fff3a8',stroke:TS,strokeThickness:3,align:'center',wordWrap:{width:pw*.72}}).setOrigin(.5));return;}box.push(this.add.text(px+pw*.15,y,r[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:f*.85+'px',color:'#e8d6ee'}).setOrigin(0,.5),this.add.text(px+pw*.85,y,r[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:f+'px',color:r[2],stroke:TS,strokeThickness:4}).setOrigin(1,.5));});
+    const ps=this.powerStatus(this.stageIndex,this.recipeMode?1:this.stageDiff),adv=this.powerAdvice(this.stageIndex);
     box.push(this.add.text(w/2,py+ph*.715,'💀 '+why[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(15,pw*.04)+'px',color:'#ff9fb8',align:'center',wordWrap:{width:pw*.7}}).setOrigin(.5));
     box.push(this.add.text(w/2,py+ph*.775,ps.label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(14,pw*.037)+'px',color:'#ffe6a3'}).setOrigin(.5));
     { const nm=this.deathNear?.(); if(nm)box.push(this.add.text(w/2,py+ph*.665,nm,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(17,pw*.046)+'px',color:'#ffd76a',stroke:TS,strokeThickness:4,align:'center'}).setOrigin(.5)); }   /* v8.3.182 เจ้าของ: เกือบชนะแค่ไหน */
     let y=py+ph+8;
-    if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=58;}
+    if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=68;}   /* ห่างจาก Back to Hub 16 px กันกดพลาด */
     const hollow=this.recipeMode&&!!this._recipe?.node&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun,again=!this.recipeMode||hollow;   /* Rift/Pinnacle ใช้ของเข้า = ไม่มี Replay */
     const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
     if(zl)this._overBtns.push({...zl,fn:()=>{window.__pendingRun=hollow?'hollow':this.stageIndex;this.scene.restart();}});

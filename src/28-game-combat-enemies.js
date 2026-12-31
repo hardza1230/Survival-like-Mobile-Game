@@ -938,7 +938,7 @@
     if(/^boss/.test(this.mode||''))return '👑 You reached the boss!';
     return tot&&!this.recipeMode?'🌊 Reached Wave '+Math.min(tot,(this.waveIndex|0)+1)+' of '+tot:''; }
   deathReason(){ const d=this._dmgBy||{},top=Object.keys(d).sort((a,b)=>d[b]-d[a])[0]||this._lastHitSrc||'swarm';
-    const R={boss:['👑 Boss attacks','Watch the red telegraphs and Dash through big attacks.'],mini:['😈 Miniboss','Kite in circles and Dash when it charges.'],
+    const R={boss:['👑 Boss attacks','Leave the red circles early and Dash through big attacks.'],mini:['😈 Miniboss','Kite in circles and Dash when it charges.'],
       elite:['💪 Elite enemies','Focus elites first — they hit hard up close.'],shot:['🎯 Projectiles & hazards','Keep moving; don’t stand in glowing zones.'],
       swarm:['🐜 Swarmed by enemies','Keep moving and use Dash to escape crowds.']};
     return R[top]||R.swarm; }
