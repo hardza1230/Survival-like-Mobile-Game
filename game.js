@@ -15171,7 +15171,7 @@ class Game extends Phaser.Scene {
     cont.add(g);
     const icx=x+h*0.56, ig=this.add.graphics(); ig.fillStyle(this._darken(color,0.14),0.55); ig.fillCircle(icx,cy,h*0.32); cont.add(ig);
     const em=this.add.text(icx,cy-1,emoji,{fontSize:Math.round(h*0.4)+'px'}).setOrigin(0.5); cont.add(em);
-    const t=this.add.text(x+h*1.06,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:Math.round(h*0.34)+'px',color:chrome.text}).setOrigin(0,0.5);
+    const t=this.add.text(x+h*1.06,cy,label,{fontFamily:chrome.font,fontStyle:'bold',fontSize:Math.round(h*0.34)+'px',color:chrome.text}).setOrigin(0,0.5); { const rm=w-h*1.06-8; if(cont===this.pauseUI&&rm>20&&t.width>rm)t.setScale?.(rm/t.width); }
     t.setShadow(0,1,'rgba(0,0,0,0.32)',2); cont.add(t);
     if(fn)this._zone(x,y,w,h,fn); }
   // ป้ายเมนูแฟนตาซี: กWaitบโลหะสองชั้น + ตราอัญมณี + แสงเฉพาะหมวด
@@ -19589,7 +19589,7 @@ class Game extends Phaser.Scene {
     if(this.tweens) this.tweens.timeScale=s;
     if(this.time) this.time.timeScale=s;
     if(this.speedTxt) this.speedTxt.setText('x'+s); }
-  togglePause(){ Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.();
+  togglePause(){ this._quitArm=0; Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.();
     if(this.state==='play'){ this.state='paused'; this.physics.pause(); this.time.paused=true; this.pauseWorldTweens();   /* v8.3.126 audit 4.2 */   // หยุดนาฬิกาด้วย ไม่งั้น delayedCall (เช่นนับถอยหลังเวฟถัดไป) เดินต่อตอนพัก → เวฟถัดไปหาย
       if(this.joy){ this.joy.active=false; this.joy.dx=0; this.joy.dy=0; this.joyBase.setVisible(false); this.joyKnob.setVisible(false); }
       this.buildPause(); this.pauseTxt.setText('▶'); this.hudBtnArtSync?.(); Sfx.select();
@@ -19653,8 +19653,8 @@ class Game extends Phaser.Scene {
     this.uiPillBtn(this.pauseUI,left,by,bw,bh,COLORS.mint,'▶','Resume',null);
     this._pauseBtns.push({x:left-bw/2,y:by-bh/2,w:bw,h:bh,fn:()=>this.togglePause()});
     const exitY=portrait?by+bh+gap:by;
-    this.uiPillBtn(this.pauseUI,right,exitY,bw,bh,COLORS.grape,'🏠',this.delveQuitLabel?.()||'Quit stage',null);
-    this._pauseBtns.push({x:right-bw/2,y:exitY-bh/2,w:bw,h:bh,fn:()=>this.quitStage()});
+    this.uiPillBtn(this.pauseUI,right,exitY,bw,bh,COLORS.grape,'🏠',this.quitLabel?.()||'Quit stage',null);
+    this._pauseBtns.push({x:right-bw/2,y:exitY-bh/2,w:bw,h:bh,fn:()=>this.quitAsk()});
     // v5.50: ปุ่ม ⚙ Settings ในหน้าหยุด
     const sbw=bw,sbh=bh,sbx=portrait?w/2:left,sby=by-bh-gap;   // v5.52: ขนาดเท่าปุ่ม Resume/Quit
     this.uiPillBtn(this.pauseUI,sbx,sby,sbw,sbh,COLORS.toast||0xf2b366,'⚙','Settings',null);
@@ -19700,12 +19700,12 @@ class Game extends Phaser.Scene {
         const tx=rx+rowH*1.2,tw2=rw-rowH*1.2-28;const nm=T(tx,ry+rowH*.3,r.name||k,13,'#fff7ed',0);let nfs=13;while(nm.width>tw2&&nfs>9)nm.setFontSize(--nfs+'px');const ds=this.add.text(tx,ry+rowH*.52,r.desc||'',{fontFamily:'sans-serif',fontSize:'10px',color:'#d9cde6',wordWrap:{width:tw2},maxLines:2}).setOrigin(0,0);U.add(ds);});
       if(more>0)T(w/2,y+pH3-10,'+'+more+' more Relic'+(more>1?'s':''),10,'#cbbfda');}
     // ปุ่ม
-    const btn=(key,x,yy,bw,bh,cell,label,col,fn,big)=>{const c=panel(key,0,x,yy,bw,bh);if(!c)return;const icx=big?x+bh*280/260:x+bh*.7;ic(cell,icx,yy+bh/2,bh*(big?.42:.48));   /* v7.9.60 Resume: กลางวงกลมเขียวในภาพ (x 280/260·สูง) */const t=T(big?x+bw/2+bh*.3:x+bw/2+bh*.25,yy+bh/2,label,big?Math.round(bh*.46):Math.round(bh*.38),col);t.setStroke(big?'#1d6b55':'#2a1530',big?5:3);this._pauseBtns.push({x,y:yy,w:bw,h:bh,fn,art:c,key});};
+    const btn=(key,x,yy,bw,bh,cell,label,col,fn,big)=>{const c=panel(key,0,x,yy,bw,bh);if(!c)return;const icx=big?x+bh*280/260:x+bh*.7;ic(cell,icx,yy+bh/2,bh*(big?.42:.48));   /* v7.9.60 Resume: กลางวงกลมเขียวในภาพ (x 280/260·สูง) */const t=T(big?x+bw/2+bh*.3:x+bw/2+bh*.25,yy+bh/2,label,big?Math.round(bh*.46):Math.round(bh*.38),col);t.setStroke(big?'#1d6b55':'#2a1530',big?5:3);if(t.width>bw-bh*1.55)t.setScale((bw-bh*1.55)/t.width);this._pauseBtns.push({x,y:yy,w:bw,h:bh,fn,art:c,key});};
     btn('pause_btn_resume',side-2,resY,cw+4,rbH,1,'Resume','#ffffff',()=>this.togglePause(),true);
-    const hb=(cw-10)/2;btn('pause_btn_settings',side,botY,hb,sbH2,2,'Settings','#ffffff',()=>{Sfx.select();this.buildPauseSettings();});btn('pause_btn_quit',side+hb+10,botY,hb,sbH2,3,this.delveQuitLabel?.()||'Quit stage','#ff8fb5',()=>this.quitStage());
+    const hb=(cw-10)/2;btn('pause_btn_settings',side,botY,hb,sbH2,2,'Settings','#ffffff',()=>{Sfx.select();this.buildPauseSettings();});btn('pause_btn_quit',side+hb+10,botY,hb,sbH2,3,this.quitLabel?.()||'Quit stage','#ff8fb5',()=>this.quitAsk());
     return true; }
   // v5.50: ตั้งค่าระหว่างเล่น (ใช้แถวเดียวกับหน้า Settings แบบย่อ)
-  buildPauseSettings(){
+  buildPauseSettings(){ this._quitArm=0;
     const w=this.W,h=this.H; this.pauseUI.removeAll(true); this._pauseBtns=[];
     const st=Save.data.settings||(Save.data.settings=Object.assign({},DEFAULT_SETTINGS));
     const bg=this.add.rectangle(0,0,w,h,0x1a1420,0.9).setOrigin(0,0);
@@ -20340,6 +20340,9 @@ class Game extends Phaser.Scene {
   /* ตายหรือกด Quit กลางห้อง = เสียครึ่ง Sugar · Deep Delve Week: ตายครั้งแรกของวันไม่เสีย (Quit ไม่ใช้สิทธิ์นี้) */
   delveQuitCost(){ return !!this.delveDive()&&!['doors','reward','clear'].includes(this.mode); }
   delveQuitLabel(){ return this.delveQuitCost()?'Quit · −50%':'Quit stage'; }
+  /* v8.3.284 Quit ต้องแตะสองครั้ง · ปุ่มอื่นหรือเล่นต่อ = ยกเลิก */
+  quitLabel(){ const t=this.delveQuitLabel(); return !this._quitArm?t:this.delveQuitCost()?'Tap again · −50%':'Tap again to quit'; }
+  quitAsk(){ const n=Date.now(); if(this._quitArm){ if(n-this._quitArm<350)return; this._quitArm=0; this.quitStage(); return; } this._quitArm=n; Sfx.select?.(); this.buildPause(); }
   delveBagDeath(n,quit){ this._bagLost=0; this._bagSafe=false; if(!this.delveDive())return n; if(!quit&&n>0&&typeof Events!=='undefined'&&Events.delveSave()){ this._bagSafe=true; return n; } const keep=Math.ceil(n/2); this._bagLost=n-keep; return keep; }
   /* ===== มอนมีลูกเล่นตามรสของชั้น (~30% ของฝูงธรรมดา) ===== */
   delveTrickOn(){ return this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun?this._amapNode?.flavor?.id||null:null; }
@@ -30547,7 +30550,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     text(16,65,'Basic speed +'+Math.round((v.attackRate-1)*100)+'% · Echo '+Math.round(v.echo*100)+'%',11,'#aee9ff',w-32);
     Object.entries(SES_RUNE_RECIPES).forEach(([key,r],i)=>{const x=16+(i%2)*cw,y=top+Math.floor(i/2)*step,cd=this._sesRune?.cooldowns[key]||0;text(x,y,key.toUpperCase()+' · '+(cd>0?cd.toFixed(1)+'s':'READY'),12,cd>0?'#cbbfda':'#8de4ba');text(x,y+17,r.name+' · '+r.role,short?10:11);});
     const bw=(w-48)/3,by=h-38;
-    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.delveQuitLabel?.()||'Quit stage',()=>this.quitStage()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?COLORS.mint:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
+    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.quitLabel?.()||'Quit stage',()=>this.quitAsk()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?COLORS.mint:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
   }
   sesRuneCreateControls(){
     this._sesRuneButtons=[];this._sesRuneUI=[];

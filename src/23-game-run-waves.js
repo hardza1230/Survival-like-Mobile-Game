@@ -405,6 +405,9 @@
   /* ตายหรือกด Quit กลางห้อง = เสียครึ่ง Sugar · Deep Delve Week: ตายครั้งแรกของวันไม่เสีย (Quit ไม่ใช้สิทธิ์นี้) */
   delveQuitCost(){ return !!this.delveDive()&&!['doors','reward','clear'].includes(this.mode); }
   delveQuitLabel(){ return this.delveQuitCost()?'Quit · −50%':'Quit stage'; }
+  /* v8.3.284 Quit ต้องแตะสองครั้ง · ปุ่มอื่นหรือเล่นต่อ = ยกเลิก */
+  quitLabel(){ const t=this.delveQuitLabel(); return !this._quitArm?t:this.delveQuitCost()?'Tap again · −50%':'Tap again to quit'; }
+  quitAsk(){ const n=Date.now(); if(this._quitArm){ if(n-this._quitArm<350)return; this._quitArm=0; this.quitStage(); return; } this._quitArm=n; Sfx.select?.(); this.buildPause(); }
   delveBagDeath(n,quit){ this._bagLost=0; this._bagSafe=false; if(!this.delveDive())return n; if(!quit&&n>0&&typeof Events!=='undefined'&&Events.delveSave()){ this._bagSafe=true; return n; } const keep=Math.ceil(n/2); this._bagLost=n-keep; return keep; }
   /* ===== มอนมีลูกเล่นตามรสของชั้น (~30% ของฝูงธรรมดา) ===== */
   delveTrickOn(){ return this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun?this._amapNode?.flavor?.id||null:null; }
