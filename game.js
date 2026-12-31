@@ -35284,6 +35284,60 @@ function textStyleSkipSame(P){ if(!P||P._mmSkip)return; P._mmSkip=true;
   w('setMaxLines',(s,a)=>s.maxLines===(a[0]||0)); w('setWordWrapWidth',(s,a)=>s.wordWrapWidth===a[0]&&!!s.wordWrapUseAdvanced===!!a[1]); }
 textStyleSkipSame(Phaser.GameObjects?.TextStyle?.prototype);
 if(FPS_CAP>0&&Phaser.Core?.TimeStep?.prototype)Phaser.Core.TimeStep.prototype.stepLimitFPS=function(t){ return fpsCapStep.call(this,t,1000/fpsCapNow()); };
+/* Perf: Phaser 3.80 cuts EVERY arc of a Graphics into 100 pieces, whatever its size, and runs a full polygon triangulation (earcut) on every fill, every frame.
+   A 4 px rounded corner = 100 points, one HP bar = 400 points. That was ~3/4 of the drawing time of a frame (HUD panels, HP bars, ring, liquid bars).
+   Same commands, same colours, same order. Only the working method changes:
+   A) the number of pieces follows the size on screen: an arc never strays more than GFX_ARC_ERR of one physical pixel from the true circle (max 100 pieces, like Phaser)
+   B) a convex shape (rounded box, circle, pie up to half a turn) is cut as a fan, which covers exactly the same pixels · any other shape still goes to Phaser's earcut */
+const GFX_ARC_ERR=.02;
+function gfxArcSteps(r,sweep,scale){ const R=Math.abs(r)*scale; if(!(R>0)||!Number.isFinite(R))return 100; const e=Math.min(1,GFX_ARC_ERR/R),n=Math.ceil(Math.abs(sweep)/(2*Math.acos(1-e))); return Math.max(4,Math.min(100,n||4)); }
+// flat [x,y,…] · one turning direction and at most one turn around = convex
+function gfxConvex(p,n){ let px=0,py=0,has=false,sign=0,fx=0,fy=0,cx=0,cy=0,ax=0,ay=0,first=true;
+  for(let i=0;i<=n;i++){ let dx,dy; if(i<n){ const a=i*2,b=((i+1)%n)*2; dx=p[b]-p[a]; dy=p[b+1]-p[a+1]; if(Math.abs(dx)<1e-7&&Math.abs(dy)<1e-7)continue; }
+    else{ if(first)return true; dx=ax; dy=ay; }
+    if(first){ first=false; ax=dx; ay=dy; }
+    if(has){ const z=px*dy-py*dx,l=Math.sqrt((px*px+py*py)*(dx*dx+dy*dy)); if(Math.abs(z)>1e-6*l){ if(sign&&(z>0)!==(sign>0))return false; sign=z>0?1:-1; } else if(px*dx+py*dy<0)return false; }
+    const sx=dx>1e-7?1:dx<-1e-7?-1:0,sy=dy>1e-7?1:dy<-1e-7?-1:0; if(sx){ if(cx&&sx!==cx)fx++; cx=sx; } if(sy){ if(cy&&sy!==cy)fy++; cy=sy; }
+    px=dx; py=dy; has=true; }
+  return fx<=2&&fy<=2; }
+function gfxInstall(P){ const G=P?.GameObjects?.Graphics?.prototype,U=P?.Renderer?.WebGL?.Utils,calcM=P?.GameObjects?.GetCalcMatrix,TM=P?.GameObjects?.Components?.TransformMatrix;
+  if(!G||G._mmGfx||P.VERSION!=='3.80.1'||typeof G.renderWebGL!=='function'||!U?.getTintAppendFloatAlpha||!calcM||!TM)return false; G._mmGfx=G.renderWebGL;   // the original, kept for comparison
+  const tint=U.getTintAppendFloatAlpha,stack=[],cur=new TM(),flat=[],TAU2=Math.PI*2,pt=(x,y,width)=>({x,y,width});
+  const fill=(pipe,pts,f,d,plain)=>{ const n=pts.length; if(!plain||n<3||typeof pipe.batchTri!=='function'){ pipe.batchFillPath(pts,f,d); return; }
+    flat.length=0; for(let i=0;i<n;i++)flat.push(pts[i].x,pts[i].y); if(!gfxConvex(flat,n)){ pipe.batchFillPath(pts,f,d); return; }
+    pipe.renderer.pipelines.set(pipe); const m=pipe.calcMatrix; d.multiply(f,m); const t=pipe.fillTint.TL; pipe.currentShader.set1i('uRoundPixels',false);
+    const x0=m.getX(flat[0],flat[1]),y0=m.getY(flat[0],flat[1]); let x1=m.getX(flat[2],flat[3]),y1=m.getY(flat[2],flat[3]);
+    for(let i=2;i<n;i++){ const x2=m.getX(flat[i*2],flat[i*2+1]),y2=m.getY(flat[i*2],flat[i*2+1]); if((x1-x0)*(y2-y0)-(x2-x0)*(y1-y0)!==0)pipe.batchTri(null,x0,y0,x1,y1,x2,y2,0,0,1,1,t,t,t,2); x1=x2; y1=y2; } };
+  G.renderWebGL=function(renderer,src,camera,parentMatrix){ const p=src.commandBuffer,N=p.length; if(!N)return;
+    camera.addToRenderList(src); const c=renderer.pipelines.set(src.pipeline,src); renderer.pipelines.preBatch(src);
+    const d=calcM(src,camera,parentMatrix).calc,f=cur.loadIdentity(),alpha=camera.alpha*src.alpha,FT=c.fillTint,ST=c.strokeTint,base=Math.max(Math.hypot(d.a,d.b),Math.hypot(d.c,d.d)); let scale=base,lw=1,open=true,plain=true,paths=[],C=null;
+    for(let i=0;i<N;i++)switch(p[i]){
+      case 1: paths.length=0; C=null; open=true; break;                                              // BEGIN_PATH
+      case 2: open=false; if(C&&C.length)C.push(C[0]); break;                                         // CLOSE_PATH
+      case 8: for(let k=0;k<paths.length;k++)fill(c,paths[k],f,d,plain); break;                        // FILL_PATH
+      case 9: for(let k=0;k<paths.length;k++)c.batchStrokePath(paths[k],lw,open,f,d); break;           // STROKE_PATH
+      case 6: { lw=p[++i]; const col=p[++i],t=tint(col,p[++i]*alpha); ST.TL=t; ST.TR=t; ST.BL=t; ST.BR=t; break; }   // LINE_STYLE
+      case 7: { const col=p[++i],t=tint(col,p[++i]*alpha); FT.TL=t; FT.TR=t; FT.BL=t; FT.BR=t; plain=true; break; }  // FILL_STYLE
+      case 21: { const a=p[++i]*alpha,b=p[++i]*alpha,e=p[++i]*alpha,g=p[++i]*alpha; FT.TL=tint(p[++i],a); FT.TR=tint(p[++i],b); FT.BL=tint(p[++i],e); FT.BR=tint(p[++i],g); plain=false; break; }
+      case 22: { lw=p[++i]; const a=p[++i]*alpha; ST.TL=tint(p[++i],a); ST.TR=tint(p[++i],a); ST.BL=tint(p[++i],a); ST.BR=tint(p[++i],a); break; }
+      case 0: { const x=p[++i],y=p[++i],r=p[++i],a0=p[++i]; let sw=p[++i]-a0; const ccw=p[++i],over=p[++i];   // ARC
+        if(ccw){ if(sw<-TAU2)sw=-TAU2; else if(sw>0)sw=sw%TAU2-TAU2; } else if(sw>TAU2)sw=TAU2; else if(sw<0)sw=TAU2+sw%TAU2;
+        const st=over?.01:1/gfxArcSteps(r,sw,scale); let k=0; if(!C){ C=[pt(x+Math.cos(a0)*r,y+Math.sin(a0)*r,lw)]; paths.push(C); k=st; }
+        for(;k<1+over-1e-9;k+=st){ const a=sw*k+a0; C.push(pt(x+Math.cos(a)*r,y+Math.sin(a)*r,lw)); }
+        const a=a0+sw; C.push(pt(x+Math.cos(a)*r,y+Math.sin(a)*r,lw)); break; }
+      case 3: c.batchFillRect(p[++i],p[++i],p[++i],p[++i],f,d); break;
+      case 10: c.batchFillTriangle(p[++i],p[++i],p[++i],p[++i],p[++i],p[++i],f,d); break;
+      case 11: c.batchStrokeTriangle(p[++i],p[++i],p[++i],p[++i],p[++i],p[++i],lw,f,d); break;
+      case 4: if(C)C.push(pt(p[++i],p[++i],lw)); else{ C=[pt(p[++i],p[++i],lw)]; paths.push(C); } break;
+      case 5: C=[pt(p[++i],p[++i],lw)]; paths.push(C); break;
+      case 14: stack.push(f.copyToArray()); break;
+      case 15: f.copyFromArray(stack.pop()); scale=base*Math.max(Math.hypot(f.a,f.b),Math.hypot(f.c,f.d)); break;
+      case 16: { const x=p[++i],y=p[++i]; f.translate(x,y); break; }
+      case 17: { const x=p[++i],y=p[++i]; f.scale(x,y); scale=base*Math.max(Math.hypot(f.a,f.b),Math.hypot(f.c,f.d)); break; }
+      case 18: f.rotate(p[++i]); break; }
+    renderer.pipelines.postBatch(src); };
+  return true; }
+gfxInstall(Phaser);
 grayInstall(Phaser.Renderer?.WebGL?.WebGLRenderer?.prototype);
 window.__g = new Phaser.Game({
   type: Phaser.AUTO,
