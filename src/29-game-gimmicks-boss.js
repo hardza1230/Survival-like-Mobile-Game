@@ -5,6 +5,8 @@ const BOSS_GMK={first:8,every:15,rest:3,near:[420,4],aggro:[1,1.2,1.3,1.4],bite:
 const bossGmkTier=i=>i<2?0:i<5?1:i<10?2:3;
 const BOSS_GMK_LIST={2:['oil'],3:['snow'],4:['bite'],5:['root'],6:['shroom'],7:['dive'],8:['echo'],9:['shades'],10:['lanes'],11:['flowers'],12:['mirror'],13:['pads']};
 const BOSS_GMK_FINAL={1:['bite','lanes'],2:['echo','mirror'],3:['pads','shades']};   // C3-5 เปลี่ยนชุดตามเฟส
+/* Root Hollow ชั้น 13+: บอสธรรมดาของชั้นใช้ลูกเล่น 2 อย่างตามรส (บอสชั้น 5/10 มีชุดท่าของตัวเอง ไม่แตะ) */
+const BOSS_GMK_DEEP={spicy:['oil','bite'],frosty:['snow','mirror'],sweet:['echo','root'],sour:['pads','echo'],fermented:['root','bite']};
 const BOSS_GMK_TEXT={oil:['🛢️ Oil Spill','Make it charge across the oil!'],snow:['☃️ Giant Snowball','Bounce the snowball into the boss!'],bite:['🦷 Floor Bites','Keep moving! Dodge all three bites'],root:['🌱 Root Leash','Run away from the boss to snap it!'],
   shroom:['🍄 Bomb Mushrooms','Pop them before they blow up!'],dive:['🐝 Sky Dive','Dash away when the ring turns red!'],echo:['⏪ Rewind','Do not walk back over your old path!'],shades:['👥 Royal Shadows','Dodge one attack from each shadow!'],
   lanes:['🌾 Harvest Lanes','Move to a lane that is already cut!'],flowers:['🌸 Healing Flowers','Stand in a beam to cut it off!'],mirror:['🪞 Mirror Twin','It moves opposite you. Walk it into the boss!'],pads:['🔐 Vault Lock','Step on 1, 2, 3 in order!']};
@@ -14,9 +16,10 @@ const GMK_SHADES=[['boss_ink816_boss6_rootmother','Rootmother’s Bud','ring',0x
 Object.assign(Game.prototype,{
   storyBossTier(){ return this._v83Run&&!this._dream&&this.mode==='boss'?bossGmkTier(this.stageIndex|0):0; },
   storyBite(){ return BOSS_GMK.bite[this.storyBossTier()]; },
-  gmkList(b){ const i=this.stageIndex|0; return i===14?BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]:BOSS_GMK_LIST[i]; },
+  gmkDeep(){ return this.mode==='boss'&&!!this.delveTrickOn?.()&&delveDeep(this._amapNode); },
+  gmkList(b){ const i=this.stageIndex|0; if(this.recipeMode)return this.gmkDeep()?BOSS_GMK_DEEP[this.delveTrickOn()]:null; return i===14?BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]:BOSS_GMK_LIST[i]; },
   /* true = บอสกำลังใช้ลูกเล่น (หยุดท่าอื่นทั้งหมด) */
-  bossGimmick(b,dt){ if(!b?.isBoss||!b.active||b.delveBoss||b._pinnacleArt||this._pinnacleRun||this._inTutorial||this.state!=='play'||!this.storyBossTier())return false;
+  bossGimmick(b,dt){ if(!b?.isBoss||!b.active||b.delveBoss||b._pinnacleArt||this._pinnacleRun||this._inTutorial||this.state!=='play'||!(this.storyBossTier()||this.gmkDeep()))return false;
     let G=b._gmk; if(!G||G.ep!==this._bossEpoch){ G=b._gmk={ep:this._bossEpoch,wait:BOSS_GMK.first,cur:null,i:0,seen:{},path:[],pt:0,win:0,n:0}; b._gmkHold=0; if([9,14].includes(this.stageIndex))this.gmkLoadShades(); }
     this.gmkPath(G,dt); G.wait-=dt; const q=G.cur;
     if(!q){ if(G.wait>0||b._big||b._arenaBusy||(b._phaseInvuln||0)>0||b._phaseGateLocked||b._fogCharge||b.frozen>0||b.knock>0)return false; if(G.wait>-BOSS_GMK.near[1]&&this.dist(this.player.x,this.player.y,b.x,b.y)>BOSS_GMK.near[0])return false;   /* รอให้บอสเข้ามาในจอก่อน ไม่เกิน 4 วิ */
@@ -36,7 +39,7 @@ Object.assign(Game.prototype,{
   gmkRing(g,x,y,r,k,col){ g.fillStyle(col,.14+.22*k).fillCircle(x,y,r).fillStyle(col,.2).fillCircle(x,y,Math.max(2,r*k)); g.lineStyle(4,col,.95).strokeCircle(x,y,r); },
   gmkPool(b,x,y,r,sec,col,grow=1){ const s=this.arenaFx(this.camWorld(this.add.circle(x,y,r,col,.42).setStrokeStyle(4,col,.95).setDepth(2))); if(grow>1)this.tweens.add({targets:s,scale:grow,duration:sec*500}); this.tweens.add({targets:s,alpha:0,delay:sec*1000-350,duration:350,onComplete:()=>s.destroy()});
     let t=0,k=0; this.arenaTick(dt=>{ if(!s.active||!b.active)return false; t+=dt; k-=dt; if(t>=sec-.2)return false; const p=this.player; if(this.dist(p.x,p.y,x,y)<r*(s.scaleX||1)){ this.moveSlowT=Math.max(this.moveSlowT||0,.3); if(k<=0){ k=.5; this.hurtPlayer(Math.max(1,Math.round((b.dmg||20)*.25)),.3); } } return true; }); },
-  gmkPath(G,dt){ if(![8,14].includes(this.stageIndex))return; G.pt-=dt; if(G.pt>0)return; G.pt=.12; const p=this.player; G.path.push([p.x,p.y]); if(G.path.length>GMK.echo.rec/.12)G.path.shift(); },
+  gmkPath(G,dt){ if(![8,14].includes(this.stageIndex)&&!(this.gmkList(this.boss||{})||[]).includes('echo'))return; G.pt-=dt; if(G.pt>0)return; G.pt=.12; const p=this.player; G.path.push([p.x,p.y]); if(G.path.length>GMK.echo.rec/.12)G.path.shift(); },
   gmkGhost(q,x,y,tint,a=.75){ const p=this.player,s=this.gmkOwn(q,this.camWorld(this.add.image(x,y,p.texture.key,p.frame?.name).setOrigin(p.originX??.5,p.originY??.5).setScale(p.scaleX,p.scaleY).setAlpha(a).setTint(tint).setDepth(y))); return s; },
   gmkText(q,x,y,t,size=26){ return this.gmkOwn(q,this.camWorld(this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:size+'px',color:'#ffffff',stroke:'#1a0f24',strokeThickness:5}).setOrigin(.5).setDepth(89001))); },
   gmkLoadShades(){ const miss=GMK_SHADES.map(s=>s[0]).filter(k=>!this.realTex?.(k)); if(!miss.length||!this.ensureGroup)return; try{ this.ensureGroup(k=>miss.includes(k),()=>{},{all:true,quiet:true}); }catch(e){} },
