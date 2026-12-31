@@ -7145,3 +7145,11 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Art: 12 pieces of battle art are on every stage list, boss art loads first and a late boss sheet replaces the stand-in.
 - Also: Boss of the Week always fights the weekly boss, Space no longer picks cards or the revive, Ruby scrolls to the button she points at.
 - `www/` must come from `scripts/build-www.mjs`.
+
+# Delivery: v8.3.287 — A Bigger Pot for Grandma
+
+- Owner, Dec 31. Way back: `592cac6f` (v8.3.286).
+- Grandma’s Pot ends a round the moment it is full (`gpFull`), in the first round and in Cook on; before, it always waited for 30 s / 20 s.
+- The first round holds three times as much, in 7 levels (`GP_LV`): C1 10/25/45/65/90/110/135 kills give 8/14/20/26/32/38/44 Flavor; the full pot 25/60/100/150/200/250/300 kills give 10/18/28/36/44/52/60. Levels 1 to 3 are unchanged.
+- Prices at Grandma’s table are x1.5 (`gpMenu`, Legend Box 53); things that cost 6 or less keep their price. The short C1 pot keeps its 35% discount. Cook on (25 / 60 foes, +12 / +14) and the 30 Flavor kept for next time are unchanged.
+- Tests: `pot-popup-83187`, `ritual-reroll-83107`, `wisp-lanterns-83268`, `security-bugfixes-83119`.

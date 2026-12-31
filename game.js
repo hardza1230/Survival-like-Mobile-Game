@@ -100,7 +100,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.288';
+const GAME_VERSION = '8.3.289';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -515,6 +515,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.289',date:'2026-12-31',title:'Clearer Fights',items:['The Pause page now shows your real regen, guard and crit','Red on the ground always means danger, and messages wait their turn','Level cards sit closer to your thumb, and button colors tell you what they do','Smoother fights on slow phones, plus a real Mid effects setting']},
   {v:'8.3.288',date:'2026-12-31',title:'Real Duo Moves',items:['Use your Unique while a Support is out: six new Duo moves hit every foe on screen','Your Support stays and keeps fighting after a Duo','Story bosses from C1-3 aim where you are going, warn for less time and use bigger rings','Strawberry Ricochet no longer fires 25% faster','Yuzu’s Minions deal 4 times the damage','Fixed: the background no longer jumps when you tap buttons in Gumdrops, Enchant and Heart Seed','Fixed: Grandma’s Pot no longer freezes when the stage boss arrives. The pot closes and Grandma’s table opens','Cinder Maw in Hunger’s Mouth has 20 times more HP and no longer falls in a second']},
   {v:'8.3.287',date:'2026-12-31',title:'A Bigger Pot for Grandma',items:['Grandma’s Pot now has 7 levels and holds three times as much','A full pot is served at once instead of waiting for the clock','Prizes at Grandma’s table cost more Flavor, and a well fed pot buys more of them']},
   {v:'8.3.286',date:'2026-12-31',title:'Fairer Fights and Safer Rewards',items:['C1-1 starts gentler: the first pack comes from one side and you stay safe longer after a hit','Root Hollow floors 13 to 20 drop better gear, and their monsters and bosses have new moves to beat','Hard Story bosses use two tricks, and higher Dream Levels give a better Legend chance','A full Hunger Meter calls the Ravenous One: beat it to calm the swarm','Rewards are safer: boss wins are paid at once, and gift chests wait when your Gear Bag is full']},
