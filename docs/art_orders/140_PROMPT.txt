@@ -1,0 +1,200 @@
+ORDER 140 - MOCHI MAYHEM MONSTER CARDS (15 files, 124 pictures)
+
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach the matching reference picture from the game (ref140_cXX.png). The character must keep the same design, colors and silhouette as the reference.
+
+STYLE FOR ALL FILES:
+Collectible card illustration for a cute dark-candy fantasy mobile game. Hand-painted 2D, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, clear rim light. One character per cell, centred, filling about 75% of the cell, facing the viewer or three-quarter, in an action pose that shows its personality. Each cell is a full square painting with a soft blurred background of the stage. The background is darker and calmer than the character. Must be readable at 56 px and recognisable by main color at 22 px.
+Monsters: simple background. Minibosses: low camera angle, soft violet rim light. Bosses: the most luxurious picture, low camera angle, golden rim light, glowing particles.
+SHEET: 2048x1536 PNG, grid 4 columns x 3 rows, 512x512 cells, left to right, top to bottom, no gaps, no dividing lines. Unused cells at the end are fully transparent.
+REFERENCE EXCEPTIONS (the reference shows a borrowed picture, follow the written description instead):
+- C1-1 cell 7 Dasher Ant: same family as Scout Ant, but clearly different: lower, stockier, head-first charge with speed lines.
+- C1-1 cell 8 Siege Ant: bigger and heavier than Armored Soldier Ant, carries a battering ram.
+- C1-2 cell 6 Loose Pipe Bubble: must have a rusty pipe stuck through it, unlike Rotten Foam Spawn.
+CROWNS: small horns, crests and head ornaments from the reference are fine. Never draw the big golden Crown of the First Tree on anyone.
+NEVER: text, letters, numbers, card frames, borders, rounded corners, stars, rank badges, logos, watermarks, playable heroes.
+
+==== mc_s00.png - stage C1-1 - 10 cells - reference ref140_c11.png ====
+Background: sunlit candy ant nest, green jelly tunnels.
+1. Sour Worker Ant: brown worker ant hauling a big sugar lump on its back.
+2. Scout Ant: slim red scout ant sprinting, crest swept back.
+3. Armored Soldier Ant: heavy black armored soldier ant, jaws open.
+4. Acid Spitter Ant: dark ant with a glowing green acid belly, spitting a drop.
+5. Acid Bomber Ant: winged dark ant diving with a glowing acid bomb.
+6. Acid Poison Ant: green poison ant, bulging toxic sac, dripping.
+7. Dasher Ant: red ant dashing head first with speed lines.
+8. Siege Ant: huge heavy black ant carrying a battering ram on its shell.
+9. Ruby-Fang Guard [MINIBOSS]: massive crimson guard ant with golden fang blades.
+10. Ant Empress [BOSS]: emerald ant queen with a glowing green abdomen, regal pose in front of her army.
+Cells 11-12: empty, transparent.
+
+==== mc_s01.png - stage C1-2 - 8 cells - reference ref140_c12.png ====
+Background: dark sewer pipes, teal water glow.
+1. Rotten Foam Spawn: teal foam slime with a sad skull-like face, bubbles rising.
+2. Backflow Fiend: blue water fiend shaped like a leaping wave.
+3. Sewage Spitter Bubble: green sludge blob aiming a pipe cannon.
+4. Ferment Pressure Sac: round orange pressure jar with a cork, glowing angry face, about to burst.
+5. Armored Grate Crab: crab with a sewer grate as its shell, green slime leaking.
+6. Loose Pipe Bubble: teal bubble slime with a loose rusty pipe stuck through it.
+7. Valve Maw [MINIBOSS]: brass valve monster with a red wheel on top and a toothed maw.
+8. Clogmaw [BOSS]: round clogged-pipe lord, grate mouth, teal foam and pipes all around.
+Cells 9-12: empty, transparent.
+
+==== mc_s02.png - stage C1-3 - 7 cells - reference ref140_c13.png ====
+Background: hot kitchen stove, orange fire light.
+1. Boiling Mochi Ember: ember mochi of cracked lava with a flame on its head.
+2. Dashing Chili: running red chili pepper with a fiery tail.
+3. Air-Gun Chili Grinder: brass spice grinder turret with a barrel, angry eyes.
+4. Chili Pressure Pot: round pressure pot with a lit fuse.
+5. Charcoal Furnace Golem: hulking charcoal golem with glowing cracks.
+6. Boiling Pan [MINIBOSS]: black boiling pan with a furious face, flames spilling over.
+7. Mr. Griddle [BOSS]: big iron griddle machine on wheels, coals on top, glowing grill mouth.
+Cells 8-12: empty, transparent.
+
+==== mc_s03.png - stage C1-4 - 7 cells - reference ref140_c14.png ====
+Background: frozen pantry, pale blue frost.
+1. Frozen Sugar Spirit: soft serve ice mochi with a pink heart, cold mist.
+2. Dashing Ice Shard: sharp ice shard creature lunging forward.
+3. Cold Syrup Turret: ice cream cup turret with a cherry and a syrup nozzle.
+4. Frost Pressure Bubble: round frost bubble bomb with a pink fuse.
+5. Frozen Gate Warden: freezer door warden made of ice blocks.
+6. Giant Ice Block [MINIBOSS]: giant cracked ice cube with small ice fists.
+7. Ice Cream Golem [BOSS]: muscular ice cream golem with a cherry on top and a spiked ice club.
+Cells 8-12: empty, transparent.
+
+==== mc_s04.png - stage C1-5 - 7 cells - reference ref140_c15.png ====
+Background: dark royal banquet hall, magenta glow.
+1. Void Shard: dark crumb spirit with one magenta eye and small wings.
+2. Crown-Ripper Fiend: sleek black beast with magenta claws, mid leap.
+3. Banquet Eye: floating hooded eye with tentacles and a fork halo.
+4. Bomb-Mouth Truffle: round truffle bomb with a huge toothed mouth and a lit fuse.
+5. Crown Oven Guard: oven knight with a furnace chest and a shield.
+6. Banquet Executioner [MINIBOSS]: armored executioner with giant fork and carving blade.
+7. Hunger’s Mouth [BOSS]: giant hunger maw with many eyes and tentacle tongue, purple aura.
+Cells 8-12: empty, transparent.
+
+==== mc_s05.png - stage C2-1 - 8 cells - reference ref140_c21.png ====
+Background: fermented jungle canopy, magenta sap light.
+1. Ferment Sprout: dark berry sprout on legs with a drooping glowing bud.
+2. Vine Hunter: thin vine beast crouched to pounce.
+3. Spore Lantern: hanging lantern plant with glowing magenta spores.
+4. Rotten Fruit Pod: rotten round fruit wrapped in vines, ready to burst.
+5. Root-Back Beetle: beetle with a root-covered shell and thorn crest.
+6. Thorn Oracle: robed thorn oracle with a glowing magenta staff.
+7. Sporewarden Mantis [MINIBOSS]: winged mantis warrior with leaf blades.
+8. Rootmother’s Bud [BOSS]: half-open giant bud with a sleeping root mother inside, dripping teal sap.
+Cells 9-12: empty, transparent.
+
+==== mc_s06.png - stage C2-2 - 9 cells - reference ref140_c22.png ====
+Background: misty mushroom marsh, soft green light.
+1. Mycelium Drifter: round mossy mushroom with a green cap, drifting.
+2. Cap Hopper: pink capped mushroom hopping.
+3. Puffcap Sniper: purple puffball mushroom aiming a spore cannon.
+4. Mold Sac: orange mold blob swollen with spores.
+5. Mycelium Bulwark: mushroom warrior behind a big mossy shield.
+6. Threadweaver Oracle: purple mushroom oracle weaving glowing threads.
+7. Sporeling: tiny cute green capped mushroom with big dark eyes.
+8. Fungal Juggernaut [MINIBOSS]: hulking blue and purple fungus brute, fists down.
+9. Mycelium Behemoth [BOSS]: giant red capped mushroom colossus with a bone mask, mossy arms.
+Cells 10-12: empty, transparent.
+
+==== mc_s07.png - stage C2-3 - 9 cells - reference ref140_c23.png ====
+Background: dry old beehive, amber honey light.
+1. Hive Husk Drone: drone made of a dried honeycomb husk.
+2. Needle Wasp: needle thin wasp, stinger forward.
+3. Stinger Marksman: wasp marksman aiming its stinger like a rifle.
+4. Boiling Honey Sac: wasp carrying a boiling honey sac.
+5. Comb Knight: knight in honeycomb plates with a shield.
+6. Dirge Moth: large dusty moth with a mournful face on its wings.
+7. Hungry Grub: fat pale grub with a round toothed mouth.
+8. Royal Stinger [MINIBOSS]: golden royal wasp guard, spear stinger pointed down.
+9. Hornet Queen [BOSS]: golden hornet queen, wings spread, honeycomb behind her.
+Cells 10-12: empty, transparent.
+
+==== mc_s08.png - stage C2-4 - 10 cells - reference ref140_c24.png ====
+Background: enchanted greenhouse, four seasons light.
+1. Thornbud Stalker: dark thorn bud stalker with a snapping flower mouth.
+2. Summer Sunscarab: golden sun scarab, shell shining.
+3. Autumn Leafblade: orange autumn leaf creature spinning like a blade.
+4. Frozen Bellwraith: pale frozen bellflower ghost with ice claws.
+5. Thunder Husk: dark husk fruit with a lightning crack inside.
+6. Equinox Gardener: gentle but heavy garden golem of moss and flowers.
+7. Four-Faced Wisp: wreath spirit with four seasonal faces.
+8. Bloom Sprout: pink flower bud mochi with leaf ears, grumpy.
+9. Season Keeper [MINIBOSS]: season keeper in ornate green armor with a staff and a stained glass shield.
+10. Chronobloom [BOSS]: white orchid queen shaped like a clock, petals as hours.
+Cells 11-12: empty, transparent.
+
+==== mc_s09.png - stage C2-5 - 9 cells - reference ref140_c25.png ====
+Background: ancient root throne, crimson glow.
+1. Crown Rootling: small rootling with a magenta crystal spear.
+2. Thorn Charger: horned rhino beast covered in pink thorns, charging.
+3. Bramble Assassin: crimson leaf assassin with two curved blades.
+4. Sap Oracle: sap oracle in red leaf robes, glowing hands.
+5. Memory Seed Bomb: seed bomb bulb with a magenta core.
+6. Bark Bulwark: bark giant behind a golden rimmed shield.
+7. Root Choir Leech: three-headed root leech singing, magenta notes of light.
+8. Ancient Root Knight [MINIBOSS]: ancient root knight in dark red bark armor with a long sword.
+9. True Rootmother [BOSS]: true root mother on a throne of roots, calm face, red glow.
+Cells 10-12: empty, transparent.
+
+==== mc_s10.png - stage C3-1 - 8 cells - reference ref140_c31.png ====
+Background: ash wheat field at dusk.
+1. Straw Reaperling: thin straw reaper with a sickle arm.
+2. Cinder Locust: cinder locust with glowing joints.
+3. Husk Crow: ragged husk crow, open beak.
+4. Bursting Grain Sack: stitched grain sack bursting at the seams.
+5. Plough Boar: boar with plough blades for tusks.
+6. Haystack Hulk: haystack giant with a dark hollow face.
+7. Scarecrow Reaper [MINIBOSS]: scarecrow reaper with a burning golden scythe.
+8. Harvest Colossus [BOSS]: harvest machine colossus, furnace mouth, horns, purple smoke.
+Cells 9-12: empty, transparent.
+
+==== mc_s11.png - stage C3-2 - 8 cells - reference ref140_c32.png ====
+Background: hollow orchard, dull red light.
+1. Core Gnawer: gnawed apple core with teeth, on root legs.
+2. Peel Serpent: apple peel serpent coiled in a spiral.
+3. Cherry Slinger: pair of cherries slinging a pit.
+4. Rotting Fig: rotting fig monster, split open.
+5. Stump Gnasher: tree stump with a huge biting mouth.
+6. Harvest Husk: dry branch husk with long arms.
+7. Husk Gardener [MINIBOSS]: twin rotten apples joined by vines, one laughing and one angry.
+8. Hollow Bloom [BOSS]: hollow blossom tree queen, golden face, pink crown of flowers.
+Cells 9-12: empty, transparent.
+
+==== mc_s12.png - stage C3-3 - 8 cells - reference ref140_c33.png ====
+Background: shattered glass greenhouse, violet reflections.
+1. Shardling: sharp glass shard warrior, light bending through the body.
+2. Razor Dragonfly: dragonfly with razor glass wings.
+3. Lens Bloom: flower with a glass lens as its eye, on root legs.
+4. Smoke Cloche: glass cloche filled with smoke and a dark shape inside.
+5. Framework Crab: crab carrying a broken window frame.
+6. Chandelier Walker: crystal chandelier walking on thin legs, small violet flames.
+7. Prism Sentinel [MINIBOSS]: golden prism mantis sentinel with crystal blades.
+8. Glass Gardener [BOSS]: glass gardener covered in ornate crystal petals, holding shears.
+Cells 9-12: empty, transparent.
+
+==== mc_s13.png - stage C3-4 - 8 cells - reference ref140_c34.png ====
+Background: bronze seed vault, warm lamp light.
+1. Lock Imp: padlock imp with long iron arms.
+2. Key Hound: hound with a key for a tail.
+3. Drawer Archer: drawer cabinet archer, arrows in the top drawer.
+4. Sealed Jar: sealed clay jar with cracks and a red wax seal.
+5. Strongbox Guard: strongbox guard with a round vault door shield.
+6. Bronze Owl Sentinel: bronze owl sentinel with a clockwork chest.
+7. Vault Keeper [MINIBOSS]: golden vault keeper on four legs with a wind-up key.
+8. Seedwarden [BOSS]: wise golden owl warden, seed emblem on the chest, cute and proud.
+Cells 9-12: empty, transparent.
+
+==== mc_s14.png - stage C3-5 - 8 cells - reference ref140_c35.png ====
+Background: throne of the first seed, pale gold light over deep violet.
+1. Hollow Acolyte: hooded acolyte with an empty dark hood, holding a sickle.
+2. Thorn Panther: lean violet panther covered in thorns.
+3. Watching Bloom: black flower with one watching violet eye.
+4. Cursed Seed: cursed seed pod splitting open, violet light inside.
+5. Root Paladin: root paladin in layered bark armor.
+6. Hand of the Throne: giant withered hand rising from the throne roots, one violet eye in the palm.
+7. Crown Thorn Knight [MINIBOSS]: thorn knight in black and gold armor with a sword and a round shield.
+8. First Planter [BOSS]: the first planter: golden seed face wrapped in dark roots, violet crack, golden light behind.
+Cells 9-12: empty, transparent.
+
+DELIVERY: assets/incoming/cards140/ with the 15 PNG files, MANIFEST.json, PROMPTS.json, QA_REPORT.json. MANIFEST row: key, file, bytes, sha256, width 2048, height 1536, frameWidth 512, frameHeight 512, frameCount, columns 4, loop false, anchor center, background opaque, cells (names in order).
