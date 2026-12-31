@@ -2452,7 +2452,7 @@
     this.warnAntBomber(e);
     e._sqX = 1.35; e._sqY = 0.70;   // Effectยุบตัวเมื่อโดนตี (Hit squash)
     this._koNow=e.hp<=0?this.koKind?.(e,crit)||0:0; if(crit&&(e.isBoss||e.isMini||e.isElite))this.buzz?.('crit');   /* v8.3.257 */
-    if(crit){ this.hitStop(35); this.screenShake(90, 0.005); this.fireRecipes('crit'); const nowT=this.time?.now||0; if(!e.isBoss&&e.setTintFill&&nowT-(e._critFlashAt||0)>220){ e._critFlashAt=nowT; e.setTintFill(0xffffff); this.time.delayedCall(50,()=>{ if(!e.active)return; if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); }); } }   /* v8.2.10 คริ = วาบขาว 50 ms (เฉพาะคริ กันกระพริบทั้งจอ) */
+    if(crit){ this.hitStop(35); this.screenShake(90, 0.005); this.fireRecipes('crit'); const nowT=this.time?.now||0; if(!e.isBoss&&e.setTintFill&&nowT-(e._critFlashAt||0)>220&&this.whiteFlashOk?.(nowT)!==false){ e._critFlashAt=nowT; e.setTintFill(0xffffff); this.time.delayedCall(50,()=>{ if(!e.active)return; if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); }); } }   /* v8.2.10 คริ = วาบขาว 50 ms (เฉพาะคริ กันกระพริบทั้งจอ) */
     // อย่าฟอก sprite ด้วย setTintFill ตอนโดนตี: skillsหลาย hit ทำให้ art กระพริบขาวจนอ่าน silhouette ไม่ออก
     // ใช้ ring + spark + damage number + squash เป็น hit feedback แทน จึงเห็นสีและ animation เดิมตลอดเวลา
     this.vfxHitRing(x,y,crit?0xffd166:0xff9ec4,crit);

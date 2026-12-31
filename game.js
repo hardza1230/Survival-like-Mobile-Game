@@ -31420,7 +31420,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.warnAntBomber(e);
     e._sqX = 1.35; e._sqY = 0.70;   // Effectยุบตัวเมื่อโดนตี (Hit squash)
     this._koNow=e.hp<=0?this.koKind?.(e,crit)||0:0; if(crit&&(e.isBoss||e.isMini||e.isElite))this.buzz?.('crit');   /* v8.3.257 */
-    if(crit){ this.hitStop(35); this.screenShake(90, 0.005); this.fireRecipes('crit'); const nowT=this.time?.now||0; if(!e.isBoss&&e.setTintFill&&nowT-(e._critFlashAt||0)>220){ e._critFlashAt=nowT; e.setTintFill(0xffffff); this.time.delayedCall(50,()=>{ if(!e.active)return; if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); }); } }   /* v8.2.10 คริ = วาบขาว 50 ms (เฉพาะคริ กันกระพริบทั้งจอ) */
+    if(crit){ this.hitStop(35); this.screenShake(90, 0.005); this.fireRecipes('crit'); const nowT=this.time?.now||0; if(!e.isBoss&&e.setTintFill&&nowT-(e._critFlashAt||0)>220&&this.whiteFlashOk?.(nowT)!==false){ e._critFlashAt=nowT; e.setTintFill(0xffffff); this.time.delayedCall(50,()=>{ if(!e.active)return; if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); }); } }   /* v8.2.10 คริ = วาบขาว 50 ms (เฉพาะคริ กันกระพริบทั้งจอ) */
     // อย่าฟอก sprite ด้วย setTintFill ตอนโดนตี: skillsหลาย hit ทำให้ art กระพริบขาวจนอ่าน silhouette ไม่ออก
     // ใช้ ring + spark + damage number + squash เป็น hit feedback แทน จึงเห็นสีและ animation เดิมตลอดเวลา
     this.vfxHitRing(x,y,crit?0xffd166:0xff9ec4,crit);
@@ -33646,7 +33646,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const pc=this._cosPop; if(pc){ const pm='cos_'+pc.id+'_motion',pk='cos_'+pc.id; if(!(this.realTex?.(pm)&&this.heroFx?.(pm,e.x,e.y,48,{tint:Cos.tint(pc)}))&&!(this.realTex?.(pk)&&this.heroFx?.(pk,e.x,e.y,40,{tint:Cos.tint(pc)})))this.burst?.(e.x,e.y,Cos.col(pc)); }
     this.tweens.add({targets:g,scaleX:sx*1.28,scaleY:sy*.62,alpha:.85,duration:90,ease:'Quad.out',onComplete:()=>{ g.clearTint?.(); this.tweens.add({targets:g,scaleX:sx*.2,scaleY:sy*1.15,alpha:0,duration:170,ease:'Quad.in',onComplete:()=>{ this._popN=Math.max(0,(this._popN||1)-1); if(!g.scene)return; if(P.length<24){g.setVisible(false).setActive(false);P.push(g);} else g.destroy(); }}); }}); }
   /* v8.1.128 เจ้าของ (ชุดขัดเกลาภาพ 1): วาบขาวตอนโดนตี · จำกัด 1 ครั้ง/0.3 วิ/ตัว (เดิมเอาออกเพราะโดนรัวแล้วขาวค้างจนมองไม่เห็นตัว) · 55 ms แล้วคืนสีเดิม */
-  hitFlash(e){ if(!e||!e.active||!e.setTintFill||e._timeStop||e.frozen>0||(Save.data?.settings?.vfx??1)===0)return; const now=this.time?.now||0; if(now-(e._flAt||0)<(e.isBoss||e.isMini?650:300))return; e._flAt=now;
+  /* งบวาบขาวของมอนธรรมดา: ไม่เกิน 3 ตัวต่อ 0.1 วิทั้งจอ → Unique กับบอสตายเด่นกว่า */
+  whiteFlashOk(now){ if(!(now-(this._wfAt??-1e9)<100)){ this._wfAt=now; this._wfN=0; } return ++this._wfN<=3; }
+  hitFlash(e){ if(!e||!e.active||!e.setTintFill||e._timeStop||e.frozen>0||(Save.data?.settings?.vfx??1)===0)return; const now=this.time?.now||0; const big=e.isBoss||e.isMini; if(now-(e._flAt||0)<(big?650:900))return; if(!big&&!this.whiteFlashOk(now))return; e._flAt=now;
     const was=e.isTinted&&!e.tintFill,prev=e.tintTopLeft; e.setTintFill(0xffffff); this.time?.delayedCall?.(55,()=>{ if(!e.active)return; if(e._timeStop){ e.setTint?.(0xc9c9d2); return; } if(was)e.setTint(prev); else if(e.tintColor)e.setTint(e.tintColor); else e.clearTint(); }); }
   /* ตายแล้วแตกเป็นก้อนแป้งโมจิ 4–6 ก้อน กระเด็นโค้ง เด้งพื้น แล้วจาง · ใช้ภาพก้อนกลมนุ่มภาพเดียว · มีพร้อมกันสูงสุด 48 ก้อน */
   mochiChunks(x,y,color,big){ if(!this.add?.image||typeof document==='undefined'||(Save.data?.settings?.vfx??1)===0)return; const K='mm_chunk'; if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=32; const g=c.getContext('2d'),gr=g.createRadialGradient(12,11,2,16,16,15); gr.addColorStop(0,'#ffffff'); gr.addColorStop(.55,'#f4f0f4'); gr.addColorStop(1,'rgba(220,210,225,0)'); g.fillStyle=gr; g.beginPath(); g.ellipse(16,16,14,12,0,0,Math.PI*2); g.fill(); this.textures.addCanvas(K,c); }
@@ -34725,7 +34727,7 @@ Object.assign(Game.prototype,{
 const FEEL={
   fly:{min:140,max:260,bounce:2,cap:[12,6,0],ms:460,spin:13},
   boom:{shrink:60,push:40,pushSec:.12,chain:.45,step:.07,max:7,big:110},
-  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, bossLead:500,farewell:{min:2600,max:5500,tail:550,guard:900,pan:420,zoom:1.7,bar:.09}, wave:{ms:800,cap:[36,18,0]},
+  drop:{h:520,aim:150,fall:220,stop:70}, miniHold:250, bossHold:520, bossLead:500,farewell:{again:1200,min:2600,max:5500,tail:550,guard:900,pan:420,zoom:1.7,bar:.09}, wave:{ms:800,cap:[36,18,0]},
   buzz:{crit:15,mini:40,boss:[40,70,40,70,120]}, buzzGap:250
 };
 const LOCK_RUN_MS=3000,LOCK_HUB_MS=6000;   // v8.3.264 ตัวกันค้าง
@@ -34840,16 +34842,17 @@ Object.assign(Game.prototype,{
     if(k==='panel'){ rr(1,1,w-2,h-2,20); c.fillStyle='#f2b85c'; c.fill(); c.lineWidth=2; c.strokeStyle='#4a2416'; c.stroke(); rr(6,6,w-12,h-12,16); c.fillStyle=G('#5a3322','#2a1610'); c.fill(); c.save(); c.clip(); for(let q=0;q<Math.ceil(h/20);q++)for(let x=-1;x<w/44+1;x++){ c.fillStyle='rgba(255,170,110,'+(.05+((x*3+q*5)%4)*.018)+')'; c.fillRect(x*44+(q%2)*22+2,q*20+8,40,16); } c.restore(); rr(6,6,w-12,h-12,16); c.lineWidth=2; c.strokeStyle='#8a4a24'; c.stroke(); rr(10,10,w-20,h-20,13); c.lineWidth=1.4; c.strokeStyle='rgba(255,224,150,.55)'; c.stroke(); return; }
     const R={gold:['#fffbe0','#ffdf86','#c98a12'],epic:['#fbf2ff','#e0c4ff','#8a4fd0'],norm:['#fffdf6','#ffe9cc','#b8703c']}[rare]; rr(1,1,w-2,h-2,16); c.fillStyle=G(R[0],R[1]); c.fill(); c.lineWidth=3; c.strokeStyle=R[2]; c.stroke(); rr(5,5,w-10,h-10,12); c.lineWidth=1.4; c.strokeStyle='rgba(255,255,255,.95)'; c.stroke(); },
   /* v8.3.265 เจ้าของ: ตอนบอสตายมีคัตซีน + บทพูด · ทุกครั้งที่ชนะ · แตะ = ข้าม · ใช้ประโยคและเสียงเดิมของบอส */
-  bossFarewell(){ if(!this.scenesOn()||typeof BOSS_STORIES==='undefined')return null; const i=this.stageIndex,text=BOSS_STORIES[i]?.release; if(!text)return null; const key=VoiceActing.lookup?.('boss'+(i+1),text),F=FEEL.farewell; return {text,key,name:STAGES[i]?.boss||'',ms:Math.max(F.min,Math.min(F.max,(A07_CATALOG[key]?.duration||F.min)+F.tail))}; },
+  bossFarewell(){ if(!this.scenesOn()||typeof BOSS_STORIES==='undefined')return null; const i=this.stageIndex,text=BOSS_STORIES[i]?.release; if(!text)return null; const F=FEEL.farewell; if((Save.data.farewellSeen||0)&(1<<i))return {text,key:null,name:STAGES[i]?.boss||'',ms:F.again,again:true};   /* ครั้งแรกเต็ม · ครั้งถัดไปสั้น ไม่มีเสียงพูด (จะโดนตัด) */
+    const key=VoiceActing.lookup?.('boss'+(i+1),text); return {text,key,name:STAGES[i]?.boss||'',ms:Math.max(F.min,Math.min(F.max,(A07_CATALOG[key]?.duration||F.min)+F.tail))}; },
   bossFarewellShow(v,say,add,tw,at,boss,red){ const W=this.W,H=this.H,x=W/2,y=H*.4,F=FEEL.farewell,T=say.ms,bar=Math.round(H*F.bar),Z=boss?Math.max(1,Math.min(F.zoom,W*.6/Math.max(1,boss.displayWidth),H*.36/Math.max(1,boss.displayHeight))):1;
-    if(this._bossSayObj?.active)this._bossSayObj.destroy(); this._bossSayObj=null;
+    if(this._bossSayObj?.active)this._bossSayObj.destroy(); this._bossSayObj=null; if(!say.again&&!red){ Save.data.farewellSeen=(Save.data.farewellSeen||0)|(1<<this.stageIndex); Save.save?.(); }
     const top=add(this.add.rectangle(0,red?0:-bar,W,bar,0x07040b,1).setOrigin(0)),bot=add(this.add.rectangle(0,red?H-bar:H,W,bar,0x07040b,1).setOrigin(0)); tw({targets:top,y:0,duration:F.pan,ease:'Cubic.out'}); tw({targets:bot,y:H-bar,duration:F.pan,ease:'Cubic.out'});
     if(boss){ if(red)boss.setPosition(x,y); else { tw({targets:boss,x,y,scaleX:boss.scaleX*Z,scaleY:boss.scaleY*Z,duration:F.pan,ease:'Cubic.out'}); at(F.pan+20,()=>tw({targets:boss,x:x+3,duration:70,yoyo:true,repeat:Math.max(0,Math.floor((T-F.pan-200)/140)-1)})); } }
     const ty=Math.min(H-bar-104,H*.66),st={fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',align:'center',stroke:'#160d18',strokeThickness:5},nm=add(this.add.text(x,ty,say.name,{...st,fontSize:'15px',color:'#ffd166'}).setOrigin(.5,0)),tx=add(this.add.text(x,ty+24,'“'+say.text+'”',{...st,fontSize:'19px',color:'#fff6ea',lineSpacing:3,wordWrap:{width:Math.min(W-48,440)}}).setOrigin(.5,0)),hint=add(this.add.text(x,H-bar/2,'Tap to skip',{...st,strokeThickness:0,fontSize:'12px',color:'#9d92a8'}).setOrigin(.5));
     if(!red)for(const o of [nm,tx,hint]){ o.setAlpha(0); tw({targets:o,alpha:1,duration:260,delay:F.pan*.6}); }
     VoiceActing.stop?.(); if(say.key)VoiceActing.play(this,say.key,()=>this._bossVictory===v,v);
     at(T-(red?0:140),()=>{ if(red)for(const o of [nm,tx,hint])o.setVisible(false); else tw({targets:[nm,tx,hint],alpha:0,duration:130}); }); return {x,y}; },
-  bossVictorySkip(){ const v=this._bossVictory; if(!v?.started||this.state!=='cinematic')return false; if(Date.now()-(v.at0||0)>(v.say?FEEL.farewell.guard:300))this.finishBossVictory(v); return true; },
+  bossVictorySkip(){ const v=this._bossVictory; if(!v?.started||this.state!=='cinematic')return false; if(Date.now()-(v.at0||0)>(v.say&&!v.say.again?FEEL.farewell.guard:300))this.finishBossVictory(v); return true; },
 
   /* v8.3.260 เจ้าของ: ฉากเต็มจอตอนใช้ Unique เอาออก · คู่หูทิ้งตัวจากฟ้า: ลำแสงชี้จุด → พุ่งลง → พื้นร้าว คลื่นแสง จอสั่น ชะงักแวบเดียว (ภาพอย่างเดียว ไม่มีดาเมจ) */
   supportDrop(sp,gx,gy,col,objs,cb){ const D=FEEL.drop,on=this.feelOn(),put=o=>{ if(o)objs.push(o); return o; }; sp.setPosition(gx,gy-D.h).setVisible(false); sp._gy=gy; sp._air=1;
