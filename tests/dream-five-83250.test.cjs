@@ -8,7 +8,9 @@ const open=D.DREAM_LIST.filter(d=>!d.need); assert.deepStrictEqual(J(open.map(d=
 assert.deepStrictEqual(J([0,1,2,3].map(z=>D.dreamRuleAt(open[4],z))),['regrow','light','echo','starve']); for(const d of open){ assert(d.rule&&d.ruleText&&D.DREAM_LOOK[d.stage]&&game.includes(d.art+':{')&&game.includes(d.floor)); const L=D.DREAM_LOOK[d.stage]; assert.strictEqual(L.sky.length,5); for(const k of L.decor)assert(game.includes(L.pre+k),L.pre+k); }
 // every dream starts at the C3-5 level: the curves here are the ones the game spawns with
 const hp=JSON.parse(/storyHp=(\[[^\]]+\])/.exec(game)[1]),boss=JSON.parse(/_bStoryC=(\[[^\]]+\])/.exec(game)[1]),dm=JSON.parse(/_sd=(\[[^\]]+\])/.exec(game)[1]);
-for(let i=5;i<10;i++){ const b=D.DREAM_BASE(i); assert(Math.abs(hp[i]*b.hp-hp[14])<1e-6); assert(Math.abs(boss[i]*b.boss-boss[14])<1e-6); assert(Math.abs(dm[i]*b.dmg-dm[14])<1e-6); }
+for(let i=5;i<10;i++){ const b=D.DREAM_BASE(i); assert(Math.abs(hp[i]*b.hp-hp[14])<1e-6); assert(Math.abs(boss[i]*b.boss-159)<1e-6,'Dream bosses keep the old C3-5 base'); assert(Math.abs(dm[i]*b.dmg-dm[14])<1e-6); }
+// Chapter 3 Story bosses grow x1.3 a stage, minibosses stay a quarter of them
+assert.deepStrictEqual(boss.slice(9),[29.02,37.7,49,63.8,82.9,107.8]); assert.strictEqual(/_mStoryC=(\[[^\]]+\])/.exec(game)[1],/_bStoryC=(\[[^\]]+\])/.exec(game)[1]);
 // numbers the owner approved
 assert.deepStrictEqual([D.DREAM_SEED.rate,D.DREAM_SEED.sec,D.DREAM_SEED.hp,D.DREAM_LIGHT.max,D.DREAM_LIGHT.min,D.DREAM_LIGHT.sec,D.DREAM_LIGHT.spd,D.DREAM_ECHO.sec,D.DREAM_ECHO.hp],[.25,6,.5,420,170,30,1.25,3,.08]);
 // boss sets: three moves each, every move exists in that boss' attack code

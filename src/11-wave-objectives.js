@@ -272,7 +272,7 @@ function delveBossesDown(){ return Math.floor((delveSave().best||0)/DELVE_SEG); 
 function atlasPinnacleOpen(){ return (delveSave().best||0)>=30; }
 // ตัวคูณความลึก (ไม่มีเพดาน · ยิ่งยากรางวัลยิ่งดี)
 // v6.40 จูนจากเซฟจริงเจ้าของ: หลังชั้น 20 ของตัน (iLv>60 โตแค่ 1.5%/lv) → ชะลอการโตเลือด/ดาเมจ ไม่ให้ชั้น 40+ เป็นกำแพง
-const DELVE_BOSS_FLOOR=0.3;   // v6.98.1 owner: Delve boss floor = 0.3 × the old C3-5 figure (about 20% of the real C3-5 Normal boss HP today)
+const DELVE_BOSS_FLOOR=0.3;   // v6.98.1 owner: Delve boss floor = 0.3 × the old C3-5 figure (about 29% of the real C3-5 Easy boss HP today)
 const HUNGER_PER_KILL=0.19, FEAST_SHARE=0.12, FEAST_EVERY=16, FEAST_FIRST=6, FEAST_LIFE=22, MISSION_HUNGER=0.16;   // v6.42 Feast Targets
 /* v7.8.86 เจ้าของ: "ความยาก" ของ endgame = ความลึก Delve — ยิ่งลึก สกุลเงิน Forge ดีขึ้น (ระดับ+จำนวน) · Story เล่นระดับเดียว */
 /* v8.3.132 เจ้าของ: Hunger Rift — เศษ/หิน 4 สี · เซฟเก่า: เศษเดิมแบ่งเท่า ๆ กัน 4 สี (เศษเศษที่หารไม่ลงตัวไปสีเหลือง) · 🪨 เดิมไม่แตะ */
