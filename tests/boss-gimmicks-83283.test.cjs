@@ -46,4 +46,6 @@ assert(R('src/10-stages-bosses-story.js').includes('STAGE_POWER_DIFF=[1,1.45,2.5
 // Bomb Mushrooms: auto-aim picks the nearest live mushroom in range before the boss, then the boss again
 {const m=game.match(/  priorityBossTarget\(maxD[\s\S]*?\n  \}\n/)[0],g=mk(6),b=boss();const q={id:'shroom',L:[]},e=(x,o={})=>({x,y:200,active:true,_gmkQ:q,...o});const near=e(60),far=e(300);q.L=[{e:far},{e:near}];g.priorityBossTarget=vm.runInContext('({'+m+'}).priorityBossTarget',ctx);g.boss=b;b._gmk={cur:q};
 assert.equal(g.priorityBossTarget(400),near);near.active=false;assert.equal(g.priorityBossTarget(400),far);assert.equal(g.priorityBossTarget(250),b,'mushroom out of range: boss');far._gmkQ=null;assert.equal(g.priorityBossTarget(400),b);b._gmk.cur={id:'dive'};assert.equal(g.priorityBossTarget(400),b);}
+// Sky Dive: walking cannot leave the circle at base speed, so the hint must name the Dash
+assert(/dash/i.test(L.BOSS_GMK_TEXT.dive[1]));
 console.log('boss gimmicks ok');
