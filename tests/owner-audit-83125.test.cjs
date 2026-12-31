@@ -5,7 +5,7 @@ ok(/const STRICT_LOAD_PARALLEL=12;/.test(s08),'strict parallel = 12');
 ok(/const BIG_TOUCH_IFRAME=1\.0,BIG_TOUCH_PUSH=780;/.test(s08),'boss touch constants');
 ok(s20.includes('this.load.maxParallelDownloads=typeof STRICT_LOAD_PARALLEL!=="undefined"?STRICT_LOAD_PARALLEL:12;'),'ensureGroup uses strict cap');
 const t=s28.slice(s28.indexOf('  touchEnemy(player,e){'));const body=t.slice(0,t.indexOf('\n  mxReset'));
-ok(body.includes('const bigTouch=!!(e.isBoss||e.isMini); this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL;'),'boss/mini touch i-frame');
+ok(body.includes('const bigTouch=!!(e.isBoss||e.isMini); if(bigTouch)e._bump=1; this.player.iframe=bigTouch?BIG_TOUCH_IFRAME:0.6*HURT_IFRAME_MUL;'),'boss/mini touch i-frame');
 ok(body.includes('const kb=bigTouch?BIG_TOUCH_PUSH:260;this.player.setVelocity(Math.cos(ang)*kb,Math.sin(ang)*kb); this.dashTime=0.12;'),'boss/mini touch push, swarm unchanged');
 ok(body.indexOf('const bigTouch')<body.indexOf('const kb=bigTouch'),'bigTouch defined before push');
 const line='Sesame steps free of the glass, ready to weave the elements into spells.';
