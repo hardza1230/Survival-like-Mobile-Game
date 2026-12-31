@@ -23688,7 +23688,7 @@ class Game extends Phaser.Scene {
     g.lineStyle?.(2,0xf2d2ff,1);
     g.lineBetween(x-6,y,x,y+6);g.lineBetween(x,y+6,x+6,y);
   }
-  hhTick(dt,o,S){ const p=this.player,H=S.h,g=S.fx; if(!p||!H)return; S.t=(S.t||0)+dt; o.progress=Math.min(o.target,S.t);
+  hhTick(dt,o,S){ const p=this.player,H=S.h,g=S.fx; if(!p||!H)return; o.progress=Math.min(o.target,S.t||0);   /* v8.3.284 เจ้าของ: 60 วิจริง · sigTick นับ S.t ให้แล้ว (เดิมนับซ้ำ จบใน 30 วิ) */
     S.ang+=dt*.35; const tx=p.x+Math.cos(S.ang)*HH_ORBIT,ty=p.y+Math.sin(S.ang)*HH_ORBIT*.7,d=Math.hypot(tx-H.x,ty-H.y),mv=d>900?d-600:Math.min(d,(d>600?600:150)*dt); if(d>0){ H.x+=(tx-H.x)/d*mv; H.y+=(ty-H.y)/d*mv; } H.t?.setPosition?.(H.x,H.y+(this.artIsSpr(H.t)?0:-10));   // ลอยวนรอบผู้เล่นในจอเสมอ
     const near=[]; this.finaleHorde?.(o,S,o.target-S.t,S.powKills>=HH_EMPOWER_GOAL-3); this.enemies?.children?.iterate?.(e=>{ if(e&&e.active&&!e.isBoss&&!e._horde&&!e._hhPow&&!e._hhMin&&this.dist(e.x,e.y,H.x,H.y)<HH_BEAM_R)near.push(e); });
     S.beamCd-=dt; if(S.beamCd<=0&&!S.beam&&near.length){ S.beamCd=S.full?HH_BEAM_CD[1]:HH_BEAM_CD[0]; const e=(S.chargeFoes&&!S.chargeHint&&near.find(q=>this.hhChargeEligible(S,q)))||near[Math.floor(Math.random()*near.length)]; S.beam={e,t:.55}; this.tweens?.add?.({targets:H.t,scale:{from:(H.t?.scaleX||1)*1.12,to:H.t?.scaleX||1},duration:260}); this.a12?.('a16_herald_beam',.35,1.2)||this.a12?.('lg_breach_open',.18,1.5); }
