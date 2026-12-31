@@ -3,7 +3,10 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 const src=fs.readFileSync(path.join(__dirname,'..','game.js'),'utf8');
 const grab=n=>{ const i=src.indexOf('\n  '+n+'('); assert(i>0,n); let k=src.indexOf('\n',i+1); while(src.startsWith('\n    ',k))k=src.indexOf('\n',k+1); return src.slice(i+3,k); };
 // C1 title login buttons raised
-assert(/y1=Math\.min\(ty-6,h-bh\*2-gap-70\)-Math\.round\(h\*\.09\)/.test(src),'title buttons raised ~9%');
+{const i=src.indexOf('  titleLayout(w,h,logoH){'),b=src.slice(i,src.indexOf('\n  buildTitle(){',i)),T=vm.runInNewContext('({'+b+'})',{Cloud:{enabled:()=>true,isGoogle:()=>false},Math});
+ const old=(w,h,l)=>Math.min(Math.min(h*.82,h*.62+l/2+h*.12)-6,h-174)-Math.round(h*.09);
+ for(const [w,h] of [[360,780],[412,915],[390,844]]){const l=Math.min(w*.86,460)*310/1200,r=T.titleLayout(w,h,l);assert.equal(r.btnY,old(w,h,l),'title buttons raised ~9%');assert.equal(r.logoY,h*.62);}
+ for(const [w,h] of [[900,600],[500,700],[360,640],[844,390],[320,480]]){const l=Math.min(w*.86,460)*310/1200,r=T.titleLayout(w,h,l);assert(r.logoY+l/2<=r.btnY&&r.logoY-l/2>=0&&r.btnY+104+30<=h-18,'v8.3.284 no overlap '+w+'x'+h);}}
 // C2 Momo shot audible
 assert(/playFile\('sfx_strawberry_soft_shot',0\.62\)/.test(src),'Momo shot volume (v8.2.20 .62)');
 // C5 Bazaar group keeps one track

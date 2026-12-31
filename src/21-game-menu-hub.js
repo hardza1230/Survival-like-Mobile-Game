@@ -2337,13 +2337,18 @@
   loadLobbyArt(){ if(this._lbArt)return; const miss=[...LB_KEYS,'dig_miner','aw_title_ribbon'].filter(k=>!this.realTex(k)&&ASSET_IMAGES[k]); if(!miss.length)return; this._lbArt=true;   // v7.9.70 เช็กทุกครั้ง (เดิมโหลดครั้งเดียว → ถูกคืนหน่วยความจำตอนเปิดหนังสือแล้วไม่โหลดกลับ = Lobby ไม่มีกรอบ)
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._lbArt=false; if(this.state==='menu'){ if(this.menuScreen==='hub')this.hubRefresh(); else this.buildMenuScreen(); } },{all:true,quiet:true}); }catch(e){ this._lbArt=false; } }
   /* v7.9.64 หน้าเปิดเกม: ฉาก Hub เดิม (Strawberry ถือคทาแยกชิ้น ใบ 25) + โลโก้ + TAP TO START · แตะที่ไหนก็ได้ → Lobby (เปิดปกหนังสือ) */
+  /* v8.3.284 จอแนวนอน/จอเตี้ย: ปุ่มเคยทับโลโก้ → เลื่อนปุ่มลงเท่าที่มีที่ แล้วยกโลโก้ขึ้นเฉพาะส่วนที่ยังขาด · มือถือแนวตั้งปกติได้ตำแหน่งเดิม
+     btnY: v8.2.1+ เจ้าของ: ยกปุ่มขึ้น ~9% ของความสูงจอ */
+  titleLayout(w,h,logoH){ let logoY=h*.62,btnY=Math.min(Math.min(h*.82,logoY+logoH/2+h*.12)-6,h-46*2-12-70)-Math.round(h*.09);
+    const C=typeof Cloud!=='undefined'?Cloud:null,two=!!(C&&C.enabled&&C.enabled()&&!(C.isGoogle&&C.isGoogle()));
+    if(two&&btnY<logoY+logoH/2+8){ btnY=Math.min(logoY+logoH/2+8,h-166); logoY=Math.min(logoY,btnY-8-logoH/2); } return {logoY,btnY}; }
   buildTitle(){ try{ this.lobbyPreload?.(); }catch(e){} this.stopHubMotion();this.menu.removeAll(true);this.tapZones=[];const w=this.W,h=this.H;
     const bgKey=this.textures.exists('hub_ui_background')?'hub_ui_background':'menu_hub_v3';
     const bg=this.textures.exists(bgKey)?this._coverImage(0,0,w,h,bgKey):this.add.rectangle(0,0,w,h,0x1a1420,1).setOrigin(0);this.menu.add(bg);
     const live=bgKey==='hub_ui_background'&&this.buildHubScene?.(bg);
     if(bg.type==='Image'&&!live)this.hubTween({targets:bg,scaleX:bg.scaleX*1.012,scaleY:bg.scaleY*1.012,duration:9000,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     const shade=this.add.graphics();for(let i=0;i<24;i++){const y=h*.52+i*h*.48/24;shade.fillStyle(0x140a1e,.03+i*.03).fillRect(0,y,w,h*.48/24+1);}this.menu.add(shade);
-    const logoW=Math.min(w*.86,460),logoH=logoW*310/1200,logoY=h*.62;this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.(); this.time?.delayedCall?.(600,()=>this.warmEntryAudio?.());
+    const logoW=Math.min(w*.86,460),logoH=logoW*310/1200,TL=this.titleLayout(w,h,logoH),logoY=TL.logoY;this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.(); this.time?.delayedCall?.(600,()=>this.warmEntryAudio?.());
     if(this.textures.exists('hub_ui_logo')){ const logo=this.hubArt('logo',w/2,logoY,logoW,logoH);this.hubTween({targets:logo,y:logoY+3,duration:2600,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.hubEvery?.(5000,1500,()=>this.hubFlash('vfx_hub_logo_shine',w/2,logoY,logoW,logoH)); }
     else this.menu.add(this.add.text(w/2,logoY,'MOCHI MAYHEM',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(40,w*.1))+'px',color:'#fff0df',stroke:'#5a2440',strokeThickness:6}).setOrigin(.5));
     const ty=Math.min(h*.82,logoY+logoH/2+h*.12);
@@ -2362,7 +2367,7 @@
       if(isG)this.hubText(w/2,ty+Math.max(26,h*.04),'☁️ '+(C.accountLabel?.()||'Google account'),11,'#bfe8cf',.5);
       this._zone(0,0,w,h,start);
     } else {
-      const bw=Math.min(w*.74,300),bh=46,gap=12,y1=Math.min(ty-6,h-bh*2-gap-70)-Math.round(h*.09),x0=w/2-bw/2;   // v8.2.1+ เจ้าของ: ยกปุ่มขึ้น ~9% ของความสูงจอ
+      const bw=Math.min(w*.74,300),bh=46,gap=12,y1=TL.btnY,x0=w/2-bw/2;
       const btn=(y,label,fill,stroke,col,fn)=>{ const g=this.add.graphics();g.fillStyle(0x140a1e,.55).fillRoundedRect(x0+2,y+4,bw,bh,14);g.fillStyle(fill,1).fillRoundedRect(x0,y,bw,bh,14);g.lineStyle(2,stroke,1).strokeRoundedRect(x0,y,bw,bh,14);
         const t=this.add.text(w/2,y+bh/2,label,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'17px',color:col}).setOrigin(.5);this.menu.add([g,t]);this._zone(x0,y,bw,bh,fn); };
       btn(y1,'Sign in with Google',0xfff7ec,0xffe08a,'#3a1830',()=>{ if(this._titleGo)return; this.doGoogleAuth(false); });
