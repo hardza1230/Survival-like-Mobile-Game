@@ -1,0 +1,13 @@
+STYLE FOR ALL: cute hand-painted mobile game item art, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from upper left, glossy sugar highlights, transparent background, every item centred in its own equal cell with at least 8% empty margin, no text, no numbers, no faces, no frames, no floor shadow.
+
+1) gd_gumdrops.png, 1024x768, grid 4 columns x 3 rows, 256x256 cells, last two cells fully empty:
+Ten sugar-coated gumdrop gems, each with a clearly different silhouette. In order: flame-shaped cherry red (#ff5f6d); three-point crown orange (#ff9a3d); rounded five-point star sky blue (#6fd3ff); horseshoe magnet yellow (#ffd84d) with white tips; shield slate blue (#9fb4c9); four-leaf clover hot pink (#ff7ac8); pair of wings green (#6fe38a); faceted diamond purple (#b57bff); ring donut with a hole teal (#4fd6c4); heart peach pink (#ff9fb0). Must be readable as black silhouettes at 20 px.
+
+2) ic_lollipop.png, 256x256:
+One round swirl lollipop, pink and white spiral, short white stick leaning to the lower right, one small pink bow.
+
+3) shop_lolli_packs.png, 768x512, grid 3 columns x 2 rows, 256x256 cells:
+The same swirl lollipop in growing amounts. In order: two lollipops tied with a bow; small paper bag of lollipops; small glass jar; large full glass jar; overflowing wicker basket; open treasure chest bursting with lollipops. Each cell must look clearly richer than the one before.
+
+4) shop_offers.png, 768x512, grid 3 columns x 2 rows, 256x256 cells:
+In order: open gift box with a sugar crown and a lollipop peeking out; golden mochi-shaped ticket with a sun emblem; small retro TV showing a fast-forward symbol of two triangles; stopwatch with wings; stuffed leather backpack with a dough sword and a cookie shield sticking out; small open wooden wardrobe with three hangers.
