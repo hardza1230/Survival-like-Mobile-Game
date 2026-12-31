@@ -27140,7 +27140,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const beam=this.add.graphics(); beam.fillStyle(0xfff4d6,.10); beam.fillTriangle(cx-14,top-6,cx+14,top-6,cx+cw*.42,base); beam.fillTriangle(cx-14,top-6,cx-cw*.42,base,cx+cw*.42,base);
       let ped; if(this.realTex?.('vault80_pedestal')){ ped=this.add.image(cx,base+34,'vault80_pedestal'); ped.setScale(Math.min(cw*.9,110)/Math.max(1,ped.width)); }
       else { ped=this.add.graphics(); ped.fillStyle(0x3a2a52,1); ped.fillRect(cx-cw*.3,base,cw*.6,46); ped.fillStyle(0x9fe8ff,.35); ped.fillEllipse(cx,base,cw*.72,18); ped.lineStyle(2,0xe7f8ff,.8); ped.strokeEllipse(cx,base,cw*.72,18); ped.fillStyle(0x251a36,1); ped.fillEllipse(cx,base+46,cw*.66,14); }
-      const glow=this.add.circle(cx,midY,cw*.36,col,.22); const ic=this.lvlObjIcon(o,cx,midY,Math.min(70,cw*.62)); const lab=this.add.text(cx,base+56,o.title||'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#e8dcff',align:'center',wordWrap:{width:cw-6}}).setOrigin(.5,0);
+      const glow=this.add.circle(cx,midY,cw*.36,col,.22); const ic=this.lvlObjIcon(o,cx,midY,Math.min(70,cw*.62)); const lab=this.add.text(cx,base+56,o.title||'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffffff',stroke:'#1a1224',strokeThickness:4,align:'center',wordWrap:{width:cw-6}}).setOrigin(.5,0);
       G.add([beam,ped,glow,ic,lab]); const s0=ic.scale||1;
       this.tweens.add({targets:ic,y:midY-7,duration:1100+i*90,yoyo:true,repeat:-1,ease:'Sine.inOut'}); this.tweens.add({targets:glow,alpha:{from:.14,to:.34},scale:{from:.92,to:1.1},duration:900,yoyo:true,repeat:-1});
       const card={left:cx-cw/2,right:cx+cw/2,top:midY-cw*.5,bottom:base+80,apply:o.apply,title:o.title,opt:o};
