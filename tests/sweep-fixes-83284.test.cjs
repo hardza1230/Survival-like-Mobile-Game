@@ -20,4 +20,10 @@ assert(R('29-game-gimmicks-boss.js').includes('if(on&&!cut&&!b._phaseGateLocked)
 // Ruby scene of a cleared stage: the difficulty popup comes next, so the stage title waits until it is picked
 assert(R('23-game-run-waves.js').includes('if(!this.storyDiffAsk?.(idx))this.rubyEntryCurtain?.(idx);if(done)done();'));
 assert(R('24-game-missions.js').includes('(this._pinnacleRun?159:_bStoryC[this.stageIndex]??'),'The Last Bite keeps its own HP');
+// Quit stage in a boss-only run (The Last Bite, Boss of the Week): it used to call a helper that only exists inside another method; its Sugar is paid once
+{const f=R('22-game-menu-heroes-expedition-forge.js'),i=f.indexOf('  quitStage(){'),q=f.slice(i,f.indexOf('\n  exitStage(){',i));let n=0,layer=0,paid=0,done=0;assert(i>0);
+const Save={data:{},power:()=>1,addSugar:v=>paid+=v},any=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='length'?0:any(),apply:()=>undefined,set:()=>true});
+const g=new Function('Save','Stats','Sfx','Tele',"return {"+q+"}")(Save,{end(){}},any(),any());
+for(const rush of [true,false]){paid=0;done=0;layer=0;const s=new Proxy(Object.assign(g,{bossRush:rush,_sugarDeposited:false,sugarStage:70,kills:0,_dream:null,_mouthRed:null,recipeMode:false,state:'paused',lowHpVig:null,_arenaFogCast:null,storyLayer:{setVisible(){},removeAll(){layer++;}},finishBossRush(w){assert.equal(w,false);done++;Save.addSugar(this.sugarStage);},showStageSummary(){done++;}}),{get:(t,k)=>k in t?t[k]:typeof k==='string'&&!k.startsWith('_')?any():undefined});
+g.quitStage.call(s);assert.equal(done,1,'quit ends the run');assert.equal(paid,70,'Sugar is paid once');assert.equal(layer,rush?1:0);}}
 console.log('sweep fixes ok');
