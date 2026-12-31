@@ -30,7 +30,7 @@ const store=()=>{const m={};return {m,getItem:k=>k in m?m[k]:null,setItem(k,v){m
   { const c=vm.createContext({STAGES:[{miniAt:2},{miniAt:3}],C1_WAVE_SEC:[48,60,0,60,60,60,60],C1_RECOVERY_SEC:8});const g=vm.runInContext('new (class{'+cut('  chapterRestWave(){','\n  tickChapterCombat(dt){')+'})',c);
     const ph=(s,w,t=30)=>{g.stageIndex=s;g.waveIndex=w;g.waveTimer=t;return g.chapterCombatPhase();};
     assert.deepEqual([0,1,3,4].map(w=>ph(0,w)),['warm','pressure','escalation','swarm']);assert.equal(ph(0,3,58),'recovery');assert.deepEqual([0,1,2,4,5,6].map(w=>ph(1,w)),['warm','pressure','pressure','escalation','swarm','swarm']);assert.equal(ph(1,4,58),'recovery'); }
-  assert(src.includes('if(!this._quitExpPaid)this.gainCharExp(Math.floor(this.kills*0.5))'));
+  assert(src.includes('if(!this._quitExpPaid)this.gainCharExp(Math.max(0,Math.floor(this.kills*0.5)-(this._adRevived?this._runExpPaid||0:0)))'));
   // a queued boss waits for another popup to close
   { const i=src.indexOf('if(queued){const go='),j=src.indexOf('this.time.delayedCall(80,go);}',i),q=[],g={state:'paused',mode:'miniWarning',time:{delayedCall:(m,f)=>q.push(f)},n:0,spawnMiniBoss(){this.n++;}};new Function('queued',src.slice(i,j+31)).call(g,'mini');q.shift()();assert.equal(g.n,0);g.state='play';q.shift()();assert.equal(g.n,1);assert.equal(q.length,0); }
   console.log('playtest-fixes-83281 ok');
