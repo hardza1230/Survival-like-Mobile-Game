@@ -1857,7 +1857,7 @@
   pauseWorldTweens(){ try{ const list=this.tweens?.getTweens?.()||[]; this._pausedTw=list.filter(t=>t&&t.isPlaying?.()&&(t.targets||[]).some(o=>o&&o.body)); this._pausedTw.forEach(t=>t.pause()); }catch(e){ this._pausedTw=null; } }
   resumeWorldTweens(){ const l=this._pausedTw; this._pausedTw=null; if(l)for(const t of l){ try{ t.resume(); }catch(e){} } }
   /* v8.3.126 audit 4.1: app hidden / switched away mid-run → open the pause menu so the player is not thrown back into the swarm */
-  autoPauseHidden(){ try{ if(this.delveBagSave?.())Save.flushSave?.(); }catch(e){} try{ if(this.state==='play')this.togglePause(); }catch(e){} }
+  autoPauseHidden(){ try{ if(this.delveBagSave?.())Save.flushSave?.(); }catch(e){} try{ if(this.runBagSave?.())Save.flushSave?.(); }catch(e){} try{ if(this.state==='play')this.togglePause(); }catch(e){} }
   bindAutoPause(){ window.__autoPauseScene=this; if(window.__autoPauseHook)return; window.__autoPauseHook=1;
     const f=()=>{ try{ window.__autoPauseScene?.autoPauseHidden?.(); }catch(e){} };
     try{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')f(); }); }catch(e){}
@@ -2006,14 +2006,14 @@
     this.boss=null; this.mode='clear'; if(this.bossUI)this.bossUI.forEach(o=>o.setVisible(false));
     this.enemies.children.iterate(e=>{ if(e&&e.active){ if(e._aura){e._aura.destroy();e._aura=null;} this.stopEnemyPresentation(e);e.setActive(false).setVisible(false); if(e.body)e.body.enable=false; } });
     this.clearFoes(); this.clearBossObjects(); this.clearWaveObjective(true); this.clearPickups(true); this.bossTwistEnd?.(false); this.seedRiftEventEnd?.(false); this.clearCrownRoot?.(); this.stickyEnd?.(); this.harvestEventClear?.();   /* v8.2.86 */ this.waveAlive=0; if(this.pipG)this.pipG.clear();
-    this.delveBagClear?.(); this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
+    this.delveBagClear?.(); this.runBagClear?.(); this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (แจกจริง)
     if(bagCost)this.sugarStage=this.delveBagDeath(this.sugarStage||0,true); this._powerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;if(!this.bossRush)Save.addSugar(this.sugarStage||0);   /* โหมดบอสล้วน finishBossRush จ่ายเองครั้งเดียว */} this.gainCharExp(Math.max(0,Math.floor((this.kills||0)*0.4)-(this._adRevived?this._runExpPaid||0:0))); this._quitExpPaid=true;this._powerAfter=Save.power(this.character);this._firstMastery=false;this._dailyBonus=0;this._starRes=null;
     if(this.bossRush)this._quitExpPaid=false;
     if(this.bossRush){ if(this.storyLayer){this.storyLayer.setVisible(false);this.storyLayer.removeAll(true);} this._finishStoryCutscene=null; this.state='dead';if(this._arenaFogCast)this.endArenaFog(this._arenaFogCast); if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead(); this.finishBossRush(false); return; }
     this._quitSummary=true;this._clearShovels=0; this._summaryDoubled=false;this._summaryPresentationShown=false; this._stageReward=null;
     this.showStageSummary(false);
   }
-  exitStage(){this.clearJewels?.();this._lootTok=(this._lootTok||0)+1;if(this.recipeMode)this.delveRunFail?.();this._delveRun=null;this._delveShrine=null;if(typeof Save!=='undefined')Save._threadMul=1;
+  exitStage(){this.runBagClear?.();this.clearJewels?.();this._lootTok=(this._lootTok||0)+1;if(this.recipeMode)this.delveRunFail?.();this._delveRun=null;this._delveShrine=null;if(typeof Save!=='undefined')Save._threadMul=1;
     this.stageMood?.(null);this.clearBossStory?.(); this._rubyEntry?.destroy();this._heroScreen?.kill();if(this._uniqueNotice?.active)this._uniqueNotice.destroy(); Sfx.bpLoopStop?.();Sfx.eventLoopStop?.();Sfx.stopSlotSpin?.(); this.clearDelveMods&&this.clearDelveMods(); this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;  this.cancelBeat(); this.clearBiome&&this.clearBiome(); this.clearDelveBoss&&this.clearDelveBoss(); this.cancelSnipe&&this.cancelSnipe(); this.clearCrossroads(); this._xrNext=null; this._xrDuel=false; this.clearSugarCoins(); if(this._speech){this._speech.ev.remove();this._speech.box.destroy();this._speech=null;}
     this.physics.resume(); this.time.paused=false; this.resumeWorldTweens?.(); this.clearCharSignature(); this.clearBossObjects();   // ปลดหยุดฟิสิกส์+นาฬิกา + ล้าง boss objects ก่อนออก (ไม่งั้นด่านหน้าค้าง)
     if(this._coachUI){this._coachUI.destroy();this._coachUI=null;} if(this._coachSpot){this._coachSpot.destroy();this._coachSpot=null;} this._coach=null; this._inTutorial=false;

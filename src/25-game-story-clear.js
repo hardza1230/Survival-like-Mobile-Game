@@ -363,7 +363,7 @@
     this._rewardRage=this.bossRageInfo();{ const bx=this.player?.x||0,by=this.player?.y||0; if(this._twist)this.bossTwistEnd?.(false); if(BOSS_TWIST_ON&&BOSS_TWIST_BOX&&BOSS_TWIST[this.stageIndex||0]&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&!this._replayMeter){ this._lootMinRare=true; try{ const g=this.spawnLoot?.(bx+40,by-40,(this.stageIndex>=10||this.endgameDropActive?.())?2:1); if(g)g._up=3; if(g)this.lootHold?.(g,1900); }catch(e){}finally{ this._lootMinRare=false; } } }   /* v8.2.83 กล่อง Gear จากภารกิจบอส → รางวัลชนะบอส Ch2–3 */
     this.boss=null;this.mode='reward';if(this._stack?.boss)this.stackEnd?.(true);this.bossUI.forEach(o=>o.setVisible(false));Sfx.bossClear();this.time.delayedCall(3000,()=>{if(!this.boss&&this.state!=='menu')Sfx.playStageBgm(this.stageIndex+1);});this.clearFoes();this.clearEnemies();this.clearBossObjects();
     // 🧪 ล้มบอส = การันตี currency ก้อนใหญ่ (ยิ่งด่าน/ยากสูง ยิ่งเยอะ+ดี — กฎเหล็ก)
-    this.grantCurrencyReward(4+(this.stageIndex||0)+((this.stageDiff||1)-1)*2,this.currencyTierFor(),'🏆 Boss Down! Currency gained');
+    this.grantCurrencyReward(4+(this.stageIndex||0)+((this.stageDiff||1)-1)*2,this.currencyTierFor(),'🏆 Boss Down! Currency gained'); this.runBagSave?.();
     if(this.bossRush){ this.screenFlash(0xffd166,0.42,420);this.burst(x,y,0xffd166);Sfx.chest(); this.mode='breather'; this.bossRushBossDown(); return; }
     if(this._dream){this.dreamWin();return;}
     if(this.recipeMode)this.finishRecipeBoss();
@@ -429,7 +429,7 @@
   }
   clearExitPortal(){if(!this.portals)return;this.portals.children.iterate(p=>{if(p&&p.active){this.tweens.killTweensOf(p);p.setActive(false).setVisible(false);if(p.body)p.body.enable=false;}});this.portalTarget=null;}
   enterPortal(player,p){
-    if(!p.active||p.used||this.mode!=='portal')return;p.used=true;this.mode='transition';this.tweens.killTweensOf(p);p.setActive(false).setVisible(false);if(p.body)p.body.enable=false;this.portalTarget=null;
+    if(!p.active||p.used||this.mode!=='portal')return;p.used=true;this.runBagClear?.();this.mode='transition';this.tweens.killTweensOf(p);p.setActive(false).setVisible(false);if(p.body)p.body.enable=false;this.portalTarget=null;
     const next=this.stageIndex+1,last=!isStageReady(next);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this.sugarStage||0);}this.gainCharExp(40+this.stageIndex*25);
     if(next<STAGES.length&&(Save.data.unlockedStage||0)<next){Save.data.unlockedStage=next;Save.save();}
     this.screenFlash(0xb98cff,0.75,520);Sfx.clear();
@@ -457,7 +457,7 @@
     }
     this._rawStones=0;Save.save();
   }
-  onStageClear(){ this.delveBagClear?.(); this.openRawStones?.();this.clearJewels?.(); try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
+  onStageClear(){ this.delveBagClear?.(); this.runBagClear?.(); this.openRawStones?.();this.clearJewels?.(); try{ const _ss=this.rpAdd?.('starsugar')||0; if(_ss>0&&typeof Save!=='undefined'){ Save.addCurrency('starsugar',_ss); this.showBanner?.('🪟 Glass Garden','+'+_ss+' Star Sugar',1500); } }catch(e){}   /* v8.2.29 */ this.clearSugarCoins(); this.evalStageStars?.();
     // v5.32 ⛏️ พลั่วจากการผ่านด่าน: ปกติ 1 / ยาก 2 / นรก 3 (กฎเหล็ก) · ไม่ให้ใน tutorial
     this._clearShovels=0;   /* v8.3.20 เจ้าของ: ไม่แจก Shovels ตอนจบด่านแล้ว */
     this.boss=null; this.mode='clear'; this.bossUI.forEach(o=>o.setVisible(false));

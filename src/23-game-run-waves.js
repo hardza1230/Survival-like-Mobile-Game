@@ -393,6 +393,12 @@
   delveGoHome(){ if(!this._delveRun||this.mode!=='doors')return; this.mode='reward'; this._diveHome=true; Save._threadMul=1; this._stageReward=null; this.onStageClear(); }
   /* ถุงในเซฟ: เขียนตอนผ่านห้องและตอนแอปถูกพับ · รอบจบแบบใดก็ตาม = ลบ · เปิดเกมใหม่แล้วยังเจอ = แอปถูกปิดกลางทาง → ปิดหน้าประตู = เต็ม · ปิดกลางห้อง = ครึ่ง Sugar เท่ากับกด Quit (v8.3.282 เดิมเต็มเสมอ = ใช้หนีโทษตายได้) */
   delveBagSave(){ if(!this.delveDive()||this._sugarDeposited||['clear','reward'].includes(this.mode)||['menu','dead','summary'].includes(this.state)||typeof Save==='undefined'||!Save.data)return false; const half=!!this.delveQuitCost?.(),s=Math.max(0,Math.round(this.sugarStage||0)); Save.data.delveBag={s:half?Math.ceil(s/2):s,...(half?{half:1}:{}),b:(this._runBoxes||[]).slice(0,40),...(this.areaLevel?{a:this.areaLevel()}:{})}; Save.save?.(); return true; }
+  /* v8.3.284 ถุงของรอบ Story (เครื่องดับกลางด่านเคยเสีย Sugar + EXP ทั้งรอบ): จดทุกต้นเวฟ ตอนบอสล้ม และตอนพับแอป · รอบจบแบบใดก็ตาม = ลบ · เปิดเกมแล้วยังเจอ = จ่ายเท่ากด Quit */
+  runBagSave(){ if(this.recipeMode||this.riftMode||this.bossRush||this._gateRun||this._dream||this._mouthRed||this._inTutorial||this._sugarDeposited||['clear','transition'].includes(this.mode)||['menu','loading','dead','win','summary'].includes(this.state)||typeof Save==='undefined'||!Save.data)return false; const s=Math.max(0,Math.round(this.sugarStage||0)),x=Math.max(0,Math.floor((this.kills||0)*.4)-(this._adRevived?this._runExpPaid||0:0)),b=(this._runBoxes||[]).slice(0,40); if(!s&&!x&&!b.length)return false; Save.data.runBag={s,x,b,c:this.character,...(this.areaLevel?{a:this.areaLevel()}:{})}; Save.save?.(); return true; }
+  runBagClear(){ if(typeof Save!=='undefined'&&Save.data?.runBag){ delete Save.data.runBag; Save.save?.(); } }
+  runBagClaim(){ const d=typeof Save!=='undefined'&&Save.data,B=d&&d.runBag; if(!B)return null; delete d.runBag; const N=v=>Number.isFinite(+v)?Math.max(0,Math.floor(+v)):0,s=N(B.s),x=N(B.x),a=N(B.a); if(s)Save.addSugar(s);
+    if(x){ const c0=this.character; this.character=CHARACTERS[B.c]?B.c:d.character; try{ this.gainCharExp(x); }finally{ this.character=c0; this._charExpGain=null; this._supExpGain=null; } }
+    let n=0; for(const t of (Array.isArray(B.b)?B.b:[]).filter(t=>['common','rare','epic','legend'].includes(String(t).split('+')[0])).slice(0,40)){ const [g,up]=String(t).split('+'); if(this.grantGear(g,a?{tradeLv:rollAreaItem(a,+up||0)}:undefined))n++; } Save.save?.(); return {sugar:s,exp:x,gear:n}; }
   delveBagClear(){ if(typeof Save!=='undefined'&&Save.data?.delveBag){ delete Save.data.delveBag; Save.save?.(); } }
   delveBagClaim(){ const d=typeof Save!=='undefined'&&Save.data,B=d&&d.delveBag; if(!B)return null; delete d.delveBag; const s=Number.isFinite(+B.s)?Math.max(0,Math.floor(+B.s)):0,b=Array.isArray(B.b)?B.b.filter(t=>['common','rare','epic','legend'].includes(String(t).split('+')[0])).slice(0,40):[]; if(s)Save.addSugar(s); let n=0; for(const t of b){ const [g,up]=String(t).split('+'),a=+B.a||0; if(this.grantGear(g,a?{tradeLv:rollAreaItem(a,+up||0)}:undefined))n++; } Save.save?.(); return {sugar:s,gear:n,...(B.half?{half:true}:{})}; }
   /* ตายหรือกด Quit กลางห้อง = เสียครึ่ง Sugar · Deep Delve Week: ตายครั้งแรกของวันไม่เสีย (Quit ไม่ใช้สิทธิ์นี้) */
@@ -1148,7 +1154,7 @@
     const beat=(STAGE_STORY_BEATS[this.stageIndex]||[])[w];this.waveIndex=w;this.boss=null;this.bossUI.forEach(o=>o.setVisible(false));
     this.playWaveCutscene(w,beat,()=>this.beginWave(w,seamless,beat));
   }
-  beginWave(w,seamless,beat){
+  beginWave(w,seamless,beat){ this.runBagSave?.();
     const st=STAGES[this.stageIndex],p=this.waveProfile(w); this._waveTimed=false; this._goldWave=false; this._crownCurse=null;
     if(this._v83Run&&w!==st.miniAt){ this.smapOpen?.(w);   /* v8.3.255 เปิดทางผังด่าน */
       const d=this._c1Combat;
