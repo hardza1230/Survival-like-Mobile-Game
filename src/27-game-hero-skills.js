@@ -2435,7 +2435,7 @@
       const p3=this.stageIndex===4?0.40:(this.stageIndex===6?0.34:(this.stageIndex===7?0.35:(this.stageIndex===8?0.38:(this.stageIndex===9?0.42:(this.stageIndex===0?0.35:(this.stageIndex===1?0.32:0.25))))));
       if(!e.phase2)gate=p2;else if(!e.phase3)gate=p3;else if((this.stageIndex===4||this.stageIndex===9)&&!e.phase4)gate=this.stageIndex===9?0.18:0.14;
     }else if(e.isMini&&!e.phase2)gate=0.50; if(e.isBoss&&this._dream?.def?.kit)gate=e.phase2?null:.5;   /* v8.3.280 บอสฝันใหม่มีเฟสเดียวที่ 50% */
-    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;e._phaseGateHp=floor;}}
+    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     if(e._hnTk?.arm>0){this.hunterArmor(e,amount);this.popDmg(Math.round(amount),x??e.x,y??e.y,false);return;} if(e._hnBrk>0)amount*=HN_TRICK.mul;   /* นักล่า Hunt: เกราะน้ำแข็ง / จังหวะล้ม ×2 */
     this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */

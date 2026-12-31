@@ -11,13 +11,12 @@ assert.equal(R('25-game-story-clear.js').split('if(hl&&(hl.prog||/→/.test(hl.t
 assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes(K.o.type)||K.o._ultResult))this.stackComplete()")&&R('24-game-missions.js').includes("if(o.type!=='vaultAltar'&&o.type!=='ultimatum')S.t=(S.t||0)+dt;"));
 {const s=R('25-game-story-clear.js');assert(s.includes("tag:'ruby_guide_any'")&&s.includes("tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}"),'Ruby guide: tap anywhere, the lit button works on the last page');}
 // The Last Bite: paying starts the run at once, a leftover request never turns another room into it
-{const h=R('21-game-menu-hub.js'),i=h.indexOf('  startPinnacle(){'),b=h.slice(i,i+2600);assert.equal(b.split("this._farmFocusRequested='all'; this.startRun(14)").length,3);assert(R('22-game-menu-heroes-expedition-forge.js').includes('if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;'));}
+{const h=R('21-game-menu-hub.js'),i=h.indexOf('  startPinnacle(){'),b=h.slice(i,i+2600);assert.equal(b.split("this._farmFocusRequested='all'; this.startRun(14)").length,4);assert(R('22-game-menu-heroes-expedition-forge.js').includes('if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;'));}
 // A room with no paths yet (first room of C1-2 to C3-5): walking beside the wall must not throw, repeated throws reload the game
 {const d=R('12-dream.js'),f=d.slice(d.indexOf('function dreamSpot('),d.indexOf('/* ฝูงมอนต่อโซน')),route=new Function(f+';return dreamRoute;')();
 const S={parts:[{pts:[[0,0]],r:200},{pts:[[600,0]],r:200}],L:{E:[],N:[{x:0,y:0}]}};assert.equal(route(S,0,0,600,0),null);}
 // A boss healed right after its HP stopped at a phase line still changes phase (it used to stay invincible for good)
-assert(R('27-game-hero-skills.js').includes('e._phaseGateLocked=true;e._phaseGateHp=floor;'));
-{const b=R('29-game-bosses-vfx-update.js'),c=b.slice(b.indexOf('  _bossThinkCore(b,dt){')),i=c.indexOf('if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;');assert(i>0&&i<c.indexOf('b.phase2=true'));}
+assert(R('29-game-gimmicks-boss.js').includes('if(on&&!cut&&!b._phaseGateLocked){ b.hp=Math.min('));
 // Ruby scene of a cleared stage: the difficulty popup comes next, so the stage title waits until it is picked
 assert(R('23-game-run-waves.js').includes('if(!this.storyDiffAsk?.(idx))this.rubyEntryCurtain?.(idx);if(done)done();'));
 console.log('sweep fixes ok');

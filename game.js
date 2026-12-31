@@ -31259,7 +31259,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const p3=this.stageIndex===4?0.40:(this.stageIndex===6?0.34:(this.stageIndex===7?0.35:(this.stageIndex===8?0.38:(this.stageIndex===9?0.42:(this.stageIndex===0?0.35:(this.stageIndex===1?0.32:0.25))))));
       if(!e.phase2)gate=p2;else if(!e.phase3)gate=p3;else if((this.stageIndex===4||this.stageIndex===9)&&!e.phase4)gate=this.stageIndex===9?0.18:0.14;
     }else if(e.isMini&&!e.phase2)gate=0.50; if(e.isBoss&&this._dream?.def?.kit)gate=e.phase2?null:.5;   /* v8.3.280 บอสฝันใหม่มีเฟสเดียวที่ 50% */
-    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;e._phaseGateHp=floor;}}
+    if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     if(e._hnTk?.arm>0){this.hunterArmor(e,amount);this.popDmg(Math.round(amount),x??e.x,y??e.y,false);return;} if(e._hnBrk>0)amount*=HN_TRICK.mul;   /* นักล่า Hunt: เกราะน้ำแข็ง / จังหวะล้ม ×2 */
     this._dpsCap=Math.max(0,e.hp||0); if(this._supHitAmt==null&&!e.isDummy&&amount>0)this.dpsNote?.(amount); this._dpsCap=null;   /* v8.3.115 วัดดาเมจต่อวินาทีของตัวหลัก */
@@ -32686,7 +32686,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.bossSig?.('05_void_maw',b.x,b.y,240,{life:4.2,depth:2,alpha:.6});
     for(let i=0;i<n;i++){ const a=i*TAU/n+Math.random()*.4,r=Math.min(this.arenaVw()*.45,400);
       this.spawnCounter(b,b.x+Math.cos(a)*r,b.y+Math.sin(a)*r,{emoji:['🍰','🍗','🍩','🍮','🥧'][i%5],frame:i%5,tint:0xffb36b,drift:62+i*6,
-        onArrive:bb=>{ if(!bb.active)return; const h=Math.round(bb.maxhp*.03); bb.hp=Math.min(bb.maxhp,bb.hp+h); this.popDmg?.('+3% HP',bb.x,bb.y-70,false); this.vfxHitRing?.(bb.x,bb.y,0x6dffb4,false); },
+        onArrive:bb=>{ if(!bb.active||bb._phaseGateLocked)return; const h=Math.round(bb.maxhp*.03); bb.hp=Math.min(bb.maxhp,bb.hp+h); this.popDmg?.('+3% HP',bb.x,bb.y-70,false); this.vfxHitRing?.(bb.x,bb.y,0x6dffb4,false); },
         onHit:bb=>{ this.bossPctHit(bb,.03); this.bossStun(bb,COUNTER_STUN_SEC,'Choking!'); }}); }
     this.time.delayedCall(4400,()=>{ b._arenaBusy=false; }); b.atkCd=4.6; }
   /* v7.9.15 กลไกสนามที่เหลือ (docs/BOSS_ARENA_MECHANICS.md) · เครื่องมือกลาง: arenaTick / Sweep / Grid / Rings / Hands / Fog / Pillars / Pods / Decoys */
@@ -33253,7 +33253,6 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       else b._aura.setScale(1+Math.sin(b._breathe*1.5)*0.12).setAlpha(0.12+Math.abs(Math.sin(b._breathe))*0.1); }
     if(b._hungerHalo){b._hungerHalo.forEach((h,i)=>{if(!h||!h.active)return;h.setPosition(b.x,b.y).setDepth(b.y-3-i).setRotation((b._hungerSpin||0)*(i?-.34:.48)).setScale((i?2.62:2.05)*(b.phase4?1.24:b.phase3?1.13:b.phase2?1.06:1)).setAlpha((i?0.1:0.2)+(b.phase4?0.06:0));});}
     if(b._hungerOrbs){b._hungerSpin=(b._hungerSpin||0)+dt*(b.phase4?2.35:b.phase3?1.82:1.18);b._hungerOrbs.forEach((o,i)=>{if(!o||!o.active)return;const a=b._hungerSpin+i*TAU/b._hungerOrbs.length,r=(b.phase4?174:b.phase3?151:b.phase2?132:119);o.setPosition(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*0.55).setDepth(b.y-4).setScale((b.phase4?0.36:0.26)+(Math.sin(a)+1)*0.06).setAlpha(0.32+Math.abs(Math.sin(a))*0.2);});}
-    if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;   /* ฮีลหลังเลือดชนเส้นเฟส = กลับมาที่เส้น ไม่งั้นไม่เข้าเฟสและอมตะตลอด */
     if(this.tickBossPhaseTransition(b,dt))return;
     if(b.frozen>0)return;
     if(b.atkCd===undefined)b.atkCd=1.6; b.atkCd-=dt*this.bossAggro(b)/(b.rageCdMul||1); if(b.isBoss&&this._dream?.def?.kit){ this.dreamKitThink(b); return; }
@@ -34825,7 +34824,7 @@ Object.assign(Game.prototype,{
   gmk_flowers0(b,q){ const C=GMK.flowers,p=this.player,a=Math.atan2(p.y-b.y,p.x-b.x); q.L=[-1,0,1].map(o=>Object.assign(this.gmkIn(b.x+Math.cos(a+o*1.05)*C.r,b.y+Math.sin(a+o*1.05)*C.r,50),{k:0})); q.h=0; },
   gmk_flowers(b,q,dt){ const C=GMK.flowers,p=this.player,g=q.g,on=q.t>.8; g.clear(); let live=0; for(const f of q.L){ if(f.done){ g.fillStyle(0x6a5a6a,.8).fillCircle(f.x,f.y,12); continue; } live++; const dx=f.x-b.x,dy=f.y-b.y,u=Math.max(.12,Math.min(1,((p.x-b.x)*dx+(p.y-b.y)*dy)/(dx*dx+dy*dy||1))),cut=on&&Math.hypot(p.x-b.x-dx*u,p.y-b.y-dy*u)<30;
         f.k=cut?f.k+dt:Math.max(0,f.k-dt*.5); g.lineStyle(on?12:4,cut?0xffffff:0xff8fc0,on?.4:.3).lineBetween(f.x,f.y,cut?p.x:b.x,cut?p.y:b.y).lineStyle(on?4:2,0xffd0e6,.9).lineBetween(f.x,f.y,cut?p.x:b.x,cut?p.y:b.y); g.fillStyle(0xff7ab4,1); for(let i=0;i<5;i++){ const a=i*TAU/5+q.t; g.fillCircle(f.x+Math.cos(a)*16,f.y+Math.sin(a)*16,12); } g.fillStyle(0xffe08a,1).fillCircle(f.x,f.y,10); if(f.k>0){ g.lineStyle(5,0xffffff,1); g.beginPath(); g.arc(f.x,f.y,36,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,f.k/C.hold)); g.strokePath(); }
-        if(on&&!cut){ b.hp=Math.min(b.maxhp,b.hp+b.maxhp*BOSS_GMK.heal*dt); q.h+=BOSS_GMK.heal*dt; } if(f.k>=C.hold){ f.done=true; this.vfxHitRing?.(f.x,f.y,0xff8fc0,true); this.floatText?.(f.x,f.y-40,'Cut off!',0xffd0e6); } }
+        if(on&&!cut&&!b._phaseGateLocked){ b.hp=Math.min(b.maxhp,b.hp+b.maxhp*BOSS_GMK.heal*dt); q.h+=BOSS_GMK.heal*dt; }   /* เลือดชนเส้นเฟสแล้วห้ามฮีล ไม่งั้นไม่เข้าเฟสและอมตะตลอด */ if(f.k>=C.hold){ f.done=true; this.vfxHitRing?.(f.x,f.y,0xff8fc0,true); this.floatText?.(f.x,f.y-40,'Cut off!',0xffd0e6); } }
     if(!live)return 'win'; if(q.t>=C.sec+.8){ if(q.h>0)this.popDmg?.('+'+Math.max(1,Math.round(q.h*100))+'% HP',b.x,b.y-70,false); this.codeShock?.(b.x,b.y,300,0xff8fc0,{depth:4,flat:.9,rings:2,dust:8}); this.gmkHit(b,q,true); return 'fail'; } },
 
   /* C3-3 เงากระจกเดินสวนทาง: พาไปชนบอส */
