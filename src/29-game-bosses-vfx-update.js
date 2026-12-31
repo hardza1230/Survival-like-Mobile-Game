@@ -1216,7 +1216,7 @@
       if(this.showBanner)this.showBanner('🕯️ Revive Candle!','Revived to fight on · remaining '+this._reviveLeft+' times',1800); return; }
     if(this._mouthRed){this.hmRedFinish(false);return;}
     if(this._dream){this.dreamFinish(false);return;}
-    this.clearJewels?.();this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);if(this.recipeMode)this.delveRunFail?.();if(this._gateRun)this.gateTele?.(false);
+    this.clearJewels?.();this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);this.runBagClear?.();if(this.recipeMode)this.delveRunFail?.();if(this._gateRun)this.gateTele?.(false);
     this._deadStats=Stats._cur; Stats.end(this,'dead'); _closeStory();  this.state='dead'; if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead();
     this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (ไม่ให้หายตอนตาย)
     this._deathSugar=this.delveBagDeath?.(this.sugarStage||0)??(this.sugarStage||0);this._deathPowerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),exp=Math.max(0,Math.round((this.kills+this.stageIndex*15)*pg.reward)-(this._adRevived?this._runExpPaid||0:0));   /* v8.3.284 ฟื้นแล้วตายซ้ำ = จ่าย EXP เฉพาะส่วนที่เพิ่ม (เดิมนับศัตรูชุดแรกสองรอบ) */ this.gainCharExp(exp);this._deathExp=exp;this._runExpPaid=(this._adRevived?this._runExpPaid||0:0)+exp;this._deathPowerAfter=Save.power(this.character);this.sugarStage=0;this.physics.pause();this.player.setVelocity(0,0);
