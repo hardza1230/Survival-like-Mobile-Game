@@ -199,6 +199,8 @@ const POI={plan:{0:[['jar','xp']],1:[['jar','heart']],3:[['nest'],['jar','item']
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
 const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
+/* ความหิวเต็ม 5 ขั้นครบ 10 วิ → Elite ตะกละ 1 ตัว · ล้มใน 25 วิ = ความหิวเหลือ 2 ขั้น + Sugar · ไม่ทัน = กลายเป็น Elite ธรรมดา ตัวใหม่มาอีกใน 30 วิ (ตัวเลข AI เลือก) */
+const HUNGER_HERALD={after:10,sec:25,again:30,to:2,sugar:[0,15,25],spd:1.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
 const HERO_EARLY_DMG={mint:1.8,momo:1.5,taro:1.5},HERO_EARLY_LV=10;
 function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO_EARLY_DMG[ch])||1; return 1+(m-1)*Math.max(0,Math.min(1,(HERO_EARLY_LV-Math.max(1,lv||1))/(HERO_EARLY_LV-1))); }
