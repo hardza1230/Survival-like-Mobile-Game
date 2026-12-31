@@ -18,6 +18,6 @@ texts=[];z('up_go').fn();assert.equal(it.enhanceLv,5,'saved before the scene');a
 z('up_skip').fn();assert(z('up_skip'),'accidental double tap does not skip');now+=400;z('up_skip').fn();assert(z('up_go'),'skip → result');assert(timers.every(q=>q.off));assert.equal(flashes,1);assert(texts.some(t=>/^⭐ .*\(was /.test(t)),'raised mod shown');
 z('up_go').fn();assert.equal(it.enhanceLv,5,'skip tap can not buy again');now+=300;z('up_go').fn();assert.equal(it.enhanceLv,6);assert.equal(ctx.Save.data.sugar,2560);now+=400;z('up_skip').fn();
 ctx.Save.data.sugar=0;now+=300;const s1=it.enhanceLv;z('up_done').fn();assert(g.rebuilt&&!g._gearUpC);g.gearUpScreen('u');z('up_go').fn();assert.equal(it.enhanceLv,s1,'no money, no upgrade');z('up_done').fn();
-ctx.Save.data.sugar=99999;ctx.__cr=999;ctx.Save.data.settings.vfx=0;g.gearUpScreen('u',99);assert.equal(it.enhanceLv,20);assert(z('up_done')&&!z('up_go'),'effects off → straight to the result');
+ctx.Save.data.sugar=99999;ctx.__cr=999;ctx.Save.data.settings.vfx=0;{const l0=it.enhanceLv,s0=ctx.Save.data.sugar;g.gearUpScreen('u',99);assert.equal(it.enhanceLv,l0,'Max on the Equipment page only opens the screen');assert.equal(ctx.Save.data.sugar,s0);}now+=300;assert(texts.some(t=>/^Max \+20 .*🍬\d+/.test(t)),'Max shows its total price');z('up_max').fn();assert.equal(it.enhanceLv,20);assert(z('up_done')&&!z('up_go'),'effects off → straight to the result');
 assert.equal(g.gearUpMerged([{line:1,from:1,to:2},{line:1,from:2,to:3}]).length,1);
 console.log('gear upgrade screen ok');
