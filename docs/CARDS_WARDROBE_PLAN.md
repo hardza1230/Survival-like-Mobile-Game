@@ -30,29 +30,32 @@
 ## B. การ์ดมอนสเตอร์
 **เจ้าของอนุมัติแล้ว (31 ธ.ค.):** มอน 1/6,000 · บอส 1% · Rare+ มีรู 1 · Legend+ มีรู 2 · รวมไม่เกิน 12 · ใส่ชนิดเดียวกันได้ไม่เกิน 2 · ถอดฟรี · เปิดหลังจบ Chapter 2 · Gumdrop Lv3 → การ์ด stat เดียวกัน 1 ใบ · Lv1 / Lv2 → 500 / 1,500 Sugar · Hunger Crack และบอส Rift ลุ้น 5% · ช่องวงล้อ → Sugar
 
-**รอยืนยัน: 1 ด่าน = การ์ดมอน 1 ใบ + การ์ดบอส 1 ใบ** (อยากได้ใบไหนก็ไปด่านนั้น)
+**ร่าง 2 (31 ธ.ค. เจ้าของให้ไตร่ตรองใหม่) · รอยืนยัน** · ร่าง 1 เป็น stat เดิมของ Gumdrop เปลี่ยนชื่อ จึงเปลี่ยนเป็นผลที่มีจังหวะเล่น
 
-| ด่าน | การ์ดมอน (ชื่อ · ผล) | การ์ดบอส (ชื่อ · ผล) |
+จุดที่ต่างจากที่อนุมัติไว้ (ต้องยืนยัน):
+1. การ์ดมี 2 ชนิด: ⚔ ใส่ weapon / gloves / ring · 🛡 ใส่ armor / boots / amulet
+2. การ์ดบอสชนิดเดียวกันใส่ได้ 1 ใบ (การ์ดมอนยัง 2 ใบ)
+3. ชนะบอสตัวเดิมครบ 100 ครั้งโดยไม่ได้การ์ด = ได้แน่ (เรท 1% เดิม · เฉลี่ยเหลือราว 63 ครั้ง)
+4. การ์ดมอนซ้ำ 3 ใบ แลกการ์ดมอนที่เลือกเอง 1 ใบ
+5. Gumdrop Lv3 1 เม็ด แลกการ์ดมอนที่เลือกเอง 1 ใบ (เดิม: stat เดียวกัน)
+
+| ด่าน | การ์ดมอน | การ์ดบอส |
 |---|---|---|
-| C1-1 | Worker Ant · Damage +4% ◆ | Ant Empress · Boss damage +8% |
-| C1-2 | Drain Slime · Armor +1 ◆ | Clogmaw · เลือดต่ำกว่า 40% โดนตีเบาลง 8% |
-| C1-3 | Chili Imp · Crit chance +2% ◆ | Mr. Griddle · มอนที่เลือดเต็มโดนแรงขึ้น 20% |
-| C1-4 | Frost Mochi · HP +4% | Ice Cream Golem · เข้าห้องใหม่ได้โล่ 6% HP |
-| C1-5 | Oven Guard · Boss damage +6% ◆ | Hunger’s Mouth · ล้ม Elite ฟื้น 2% HP |
-| C2-1 | Vine Hunter · Speed +6 ◆ | Rootmother’s Bud · ฟื้น 0.2% HP/วิ |
-| C2-2 | Sporeling · Heal 1 on kill ◆ | Mycelium Behemoth · HP +7% |
-| C2-3 | Honey Drone · Pickup +12 ◆ | Hornet Queen · Crit damage +25% |
-| C2-4 | Season Wisp · Unique cooldown −4% | Chronobloom · Unique cooldown −7% |
-| C2-5 | Thorn Charger · Dash cooldown −4% | True Rootmother · Dash cooldown −8% |
-| C3-1 | Ash Mochi · Sugar +5% | Harvest Colossus · Sugar +12% |
-| C3-2 | Apple Sniper · Range +10% ◆ | Hollow Bloom · เลือดต่ำกว่า 50% Damage +10% |
-| C3-3 | Glass Shard · Crit damage +20% ◆ | Glass Gardener · Damage +8% แต่โดนตีแรงขึ้น 4% |
-| C3-4 | Shield Knight · Damage taken −2% | Seedwarden · Support cooldown −8% |
-| C3-5 | Crownseed Pod · XP +5% ◆ | First Planter · ตายแล้วฟื้นด้วย 25% HP 1 ครั้งต่อรอบ |
-
-- ◆ = stat เดิมของ Gumdrop Lv3 ครบ 10 ชนิด จึงแลกใบต่อใบได้พอดี
-- First Planter ใส่ 2 ใบก็ฟื้นได้ครั้งเดียว
-- เรทชนะต่อด่าน: ฆ่าราว 600 ตัว = การ์ดมอนราว 1 ใบต่อ 10 ด่าน · บอส 1% = ราว 1 ใบต่อ 100 ครั้ง
+| C1-1 | ⚔ Worker Ant · ฆ่าครบ 20 ตัว Damage +10% 3 วิ | ⚔ Ant Empress · ล้ม Elite แล้ว Damage +15% 6 วิ |
+| C1-2 | 🛡 Drain Slime · ติดช้าสั้นลง 40% | 🛡 Clogmaw · เลือดต่ำกว่า 40% โดนตีเบาลง 10% |
+| C1-3 | ⚔ Chili Imp · คริมีโอกาส 15% ทำให้ติดไฟ | ⚔ Mr. Griddle · มอนติดไฟตาย ไฟลามไป 2 ตัว |
+| C1-4 | 🛡 Frost Mochi · โดนตีแล้วมอนรอบตัวช้า 1.5 วิ (ทุก 8 วิ) | 🛡 Ice Cream Golem · เข้าห้องใหม่ได้โล่ 8% HP |
+| C1-5 | ⚔ Oven Guard · Damage +8% ใส่มอนใกล้ตัว | 🛡 Hunger’s Mouth · ล้ม Elite ฟื้น 3% HP |
+| C2-1 | ⚔ Vine Hunter · ตีตัวเดิมซ้ำแรงขึ้นสูงสุด +8% | 🛡 Rootmother’s Bud · ยืนนิ่ง 2 วิ ฟื้น 0.5% HP/วิ |
+| C2-2 | 🛡 Sporeling · ฆ่ามอนฟื้น 1 HP | 🛡 Mycelium Behemoth · HP +12% แต่วิ่งช้าลง 4% |
+| C2-3 | 🛡 Honey Drone · เก็บ XP 50 เม็ด วิ่งเร็วขึ้น 8% 3 วิ | ⚔ Hornet Queen · คริครั้งที่ 10 แรง ×2 |
+| C2-4 | ⚔ Season Wisp · ใช้ Unique แล้วตีเร็วขึ้น 10% 4 วิ | ⚔ Chronobloom · Unique มีโอกาส 10% ไม่ติดคูลดาวน์ |
+| C2-5 | ⚔ Thorn Charger · Dash ผ่านมอนทำดาเมจ | 🛡 True Rootmother · Dash เก็บไว้ได้ 2 ครั้ง |
+| C3-1 | 🛡 Ash Mochi · หลัง Dash โดนตีเบาลง 10% 1.5 วิ | 🛡 Harvest Colossus · ผ่านห้องละ Sugar +3% สูงสุด 15% |
+| C3-2 | ⚔ Apple Sniper · Damage +8% ใส่มอนไกลตัว | ⚔ Hollow Bloom · เลือดต่ำกว่า 50% Damage +12% |
+| C3-3 | ⚔ Glass Shard · Crit damage +20% | ⚔ Glass Gardener · Damage +10% แต่โดนตีแรงขึ้น 8% |
+| C3-4 | 🛡 Shield Knight · ไม่โดนตี 10 วิ ได้โล่ 4% HP | ⚔ Seedwarden · ตัวช่วยออกมาเร็วขึ้น 12% |
+| C3-5 | ⚔ Crownseed Pod · มอนที่ตายมีโอกาส 5% ระเบิด | 🛡 First Planter · ตายแล้วฟื้นด้วย 25% HP 1 ครั้งต่อรอบ |
 
 ## C. ลำดับงาน
 1. Wardrobe stat + แก้กฎรายได้ (LAUNCH_RULES กฎ 4, CLAUDE.md §2, GAME_PILLARS)
