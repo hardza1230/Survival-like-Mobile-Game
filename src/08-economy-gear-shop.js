@@ -1699,7 +1699,8 @@ const LOGIN_CAL=(()=>{const W=[{k:'sugar',n:150,emoji:'🍬',name:'Sugar'},{k:'t
 const LoginCal={
   data(){ let c=Save.data.loginCal; if(!c||typeof c.i!=='number'){ c=Save.data.loginCal={i:0,last:''}; } return c; },
   /* v8.3.284 เจ้าของ (31 ธ.ค.): รับได้เฉพาะวันที่ใหม่กว่าครั้งล่าสุด · เดิมสลับวันที่ในเครื่องไปมาแล้วรับซ้ำได้ */
-  ready(){ try{ return localDayKey()>String(this.data().last||''); }catch(e){ return false; } },
+  /* วันที่รับล่าสุดล้ำไปเกินพรุ่งนี้ (นาฬิกาเคยตั้งผิด) = ดึงกลับมาวันนี้ พรุ่งนี้รับได้ · ดึงได้วันละครั้งเดียว สลับนาฬิกาไปมาจึงไม่ได้เพิ่ม */
+  ready(){ try{ const c=this.data(),day=localDayKey(); if(String(c.last||'')>localDayKey(1)&&day>String(c.fix||'')){ c.last=c.fix=day; Save.save(); } return day>String(c.last||''); }catch(e){ return false; } },
   amount(r){ const ch=Math.min(2,Math.floor(((Save.data&&Save.data.unlockedStage)||0)/5)); return r.k==='sugar'?Math.round(r.n*(1+ch*.5)):r.n; },
   label(r){ return r.k==='silver'||r.k==='gold'?r.name:r.emoji+' '+this.amount(r); },
   // รับรางวัลวันนี้ → {r, lines, chest} · chest = id หีบที่ต้องเปิด (ฉากเปิดหีบทำที่ Game)
