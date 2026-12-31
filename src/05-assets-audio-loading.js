@@ -1180,6 +1180,8 @@ function bootKeep(k){return /^hub_btn_|^hub_ui_|^hub_(?:momo|fg|sky|window|cloud
 const TEX_LOBBY_FREE=true,TEX_MISSION_FREE=true,TEX_MISSION_FREE_DELAY=8000,TEX_BOSS_WAIT_MS=5000,TEX_LATE_RESULT=['sc44_background','sc44_frame'];
 /* Art that any stage can show but no stage list named: class 'stage' keeps it out of boot, so before this it never loaded and code drew its stand-in for the whole run */
 const STAGE_COMMON_ART=['cr_player_ring','cr_warning_rim','cr_elite_crest','cr_crit_spark','cr_windup','cr_loot_glint','cr_foe_bolt','ui87_side_chip','sup104_dust','vfx_body_shockwave','mouth_red_fragment','currency_recipe_ink'];
+/* Art asked for only at the moment it is shown → its file is downloaded ahead of time (no GPU memory used), so it appears at once */
+const ART_AHEAD_RE=/^(?:sc117_|fo116_|km_|sp114_|msn71_crystal_blast$|hm_rim$|fx96_root_grow$)/,ART_AHEAD_PARALLEL=2,TEX_BOSS_WAIT_MAX_MS=15000;
 const TR_DEAD_RE=/^(?:tr_curtain|tr_edge|tr_emblem|vfx_tr_edge_sparkle|vfx_tr_puff)$/;   // อาร์ตม่านเปลี่ยนหน้า: menuTransition ปิดไว้ตั้งแต่ v7.9.35
 const STAGE5_ONLY_ART=['e_void_crumb','e_crown_ripper','e_banquet_eye','e_maw_truffle','e_royal_oven_sentinel','fx_hunger_metamorph','story_final_hunger'];
 function lobbyArt(k,idx){ if(k==='vfx_poof'||k==='tile___tutorial')return false; const m=/^chapter(\d)_cover$/.exec(k); if(m&&idx!=null&&+m[1]===(idx<5?1:idx<10?2:3))return false; return bootKeep(k)||TR_DEAD_RE.test(k)||k==='painted_nav_button'; }

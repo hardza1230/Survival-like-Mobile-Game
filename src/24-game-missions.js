@@ -3145,12 +3145,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let b=this.enemies.create(bx,by,this.textures.exists(bkey)?bkey:'e_brute');
     if(!b){ b=this.enemies.getFirstAlive(); if(!b){ this.clearEnemies(); b=this.enemies.create(bx,by,this.textures.exists(bkey)?bkey:'e_brute'); } if(b){ b.setTexture(this.textures.exists(bkey)?bkey:'e_brute'); b.setActive(true).setVisible(true); if(b.body)b.body.enable=true; b.setPosition(bx,by); } }   // pool Full → รีไซเคิล/Cleared กันบอสเป็น null
     this.tagTaroEnemy?.(b);const isArt=this.textures.exists(bkey);
-    let fScale=this.stageIndex===4?1.08:(this.stageIndex===5?0.96:(this.stageIndex===6?1.12:(this.stageIndex===7?1.06:([1,2,3].includes(this.stageIndex)?1.18:(isArt?1.55:2.5)))));if(this.stageIndex===8)fScale=1.08;if(this.stageIndex===9)fScale=1.12; b.baseScale=fScale; b._sqX=1; b._sqY=1;   // บอสStage 2-4 ตัวใหญ่ขึ้น (0.88→1.18)
-    let fRadius=this.stageIndex===4?61:(this.stageIndex===5?60:(this.stageIndex===6?62:(this.stageIndex===7?58:([1,2,3].includes(this.stageIndex)?58:(isArt?54:26))))),fOff=this.stageIndex===4?67:(this.stageIndex===5?68:(this.stageIndex===6?66:(this.stageIndex===7?70:([1,2,3].includes(this.stageIndex)?70:(isArt?16:5)))));
-    if(this.stageIndex===8){fRadius=60;fOff=68;}if(this.stageIndex===9){fRadius=62;fOff=66;}
-    if(this.stageIndex>=10&&ASSET_SHEETS[bkey]){fScale=.88;fRadius=82;fOff=46;}
-    if(!isArt){b.baseScale=fScale=2.5;fRadius=26;fOff=5;}   /* v8.3.194 ภาพสำรองใช้กรอบชนของตัวเอง */
-    b.setScale(fScale).setCircle(fRadius,fOff,isArt&&this.stageIndex>=10&&ASSET_SHEETS[bkey]?74:fOff); b.isBoss=true; b.isMini=false;
+    const _fit=this.bossBodyFit(this.stageIndex,isArt,bkey),fScale=_fit.s; b.baseScale=fScale; b._sqX=1; b._sqY=1;
+    this._bossLate=isArt||!this._texLateOn?null:{b,key:bkey,i:this.stageIndex,tint:st.tint,ep:this._artEpoch};   /* sheet still on its way → swapped in when it lands */
+    b.setScale(fScale).setCircle(_fit.r,_fit.o,_fit.oy); b.isBoss=true; b.isMini=false;
     const _dIdx=Math.max(0,Math.min(DIFFS.length-1,(this.stageDiff||1)-1));   // 0=Normal 1=ยาก 2=นรก
     // Normal (ง่าย) = เลือด Fix ตายตัว Noneตัวคูณ (ไม่สเกลตามเลเวล/ความยาก) · ยาก = เริ่มคูณ · นรก = คูณโหดมาก
     const _bossScale=_dIdx===0?1.0:(_dIdx===1?this.bossHpMul()*this.diffMul().hp:this.bossHpMul()*this.diffMul().hp*1.6);

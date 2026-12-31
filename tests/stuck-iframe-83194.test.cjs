@@ -17,6 +17,6 @@ assert(n>25,'callers found '+n);
 const at=s.indexOf('this.passives={}; this.resetRelics(); this._clearT=0;');assert(at>0&&s.slice(at-260,at).includes('this.player.iframe=0'),'reset at stage start');
 // placeholder art keeps its own hitbox (62px frame)
 const boss=method('spawnFinalBoss'),mini=method('spawnMiniBoss');
-assert(boss.includes('if(!isArt){b.baseScale=fScale=2.5;fRadius=26;fOff=5;}'));assert(mini.includes('if(!mArt){b.baseScale=mScale=1.7;mRadius=26;mOff=5;}'));
+assert(boss.includes('this.bossBodyFit(this.stageIndex,isArt,bkey)')&&method('bossBodyFit').includes('if(!isArt){ s=2.5; r=26; o=5; }'));assert(mini.includes('if(!mArt){b.baseScale=mScale=1.7;mRadius=26;mOff=5;}'));
 assert(s.includes('const rr=!mArt?22:')&&s.includes('off=!mArt?5:')&&s.includes('const sc=!mArt?1.25:'));
 console.log('stuck i-frame 8.3.194: PASS');
