@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.283';
+const GAME_VERSION = '8.3.284';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -499,6 +499,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.284',date:'2026-12-31',title:'Play-Test Fixes and a Smoother Game',items:['Fixed runs that could restart, freeze or leave a boss invincible','Bomb Mushrooms can be shot, Sky Dive tells you to Dash, and more than 20 other fixes from play tests','Smoother battles and faster starts on phones','Chapter 3 Story bosses have less HP, from 11% less in C3-1 to 32% less in C3-5, and the Hunger Meter now starts in C2-2','Heavy Dough now always gives its full +30% damage, and two Dream Gate bosses hit as hard as the others']},
   {v:'8.3.283',date:'2026-12-31',title:'Bosses Learn New Tricks',items:['Story bosses from C1-3 on each have a new trick. Solve it and the boss gets tired: 2 seconds of +25% damage','The First Planter borrows tricks from other bosses and changes them every phase','These bosses attack more often and hit harder','Hard: recommended power now matches how tough the bosses really are']},
   {v:'8.3.282',date:'2026-12-31',title:'Root Hollow and Nightmare Fixes',items:['Closing the app in the middle of a Root Hollow room now brings home half the Sugar, the same as quitting','Closing it at the doors still brings home everything','Nightmare bosses no longer gain extra HP from your run level']},
   {v:'8.3.281',date:'2026-12-31',title:'Playtest Round 1 Fixes',items:['Chests you paid for are kept even if the app closes before they open','Cloud saves are safer when a phone loses its save or a reset happens offline','Winning after a revive now counts for daily quests and hero wins','Chapter 3 waves now have their short rest after the miniboss','Leaving a stage gives the hero EXP shown on the summary, once','Rotating the phone during a stage opens the pause menu']},
