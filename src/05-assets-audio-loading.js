@@ -1178,6 +1178,8 @@ function bootKeep(k){return /^hub_btn_|^hub_ui_|^hub_(?:momo|fg|sky|window|cloud
 /* v8.3.167 เจ้าของ (กราฟิกเมมเต็ม เฟส 2): เข้าด่าน = คืนอาร์ต Lobby (โหลดกลับตอนจบด่าน/กลับ Lobby) · ไม่ปักอาร์ตที่ด่านนี้ไม่ใช้ · คืนอาร์ตภารกิจที่จบแล้ว
    ใช้ในด่านเสมอ: vfx_poof · tile___tutorial · ปก Chapter ของบทที่กำลังเล่น (ฉากเปิดบท) */
 const TEX_LOBBY_FREE=true,TEX_MISSION_FREE=true,TEX_MISSION_FREE_DELAY=8000,TEX_BOSS_WAIT_MS=5000,TEX_LATE_RESULT=['sc44_background','sc44_frame'];
+/* Art that any stage can show but no stage list named: class 'stage' keeps it out of boot, so before this it never loaded and code drew its stand-in for the whole run */
+const STAGE_COMMON_ART=['cr_player_ring','cr_warning_rim','cr_elite_crest','cr_crit_spark','cr_windup','cr_loot_glint','cr_foe_bolt','ui87_side_chip','sup104_dust','vfx_body_shockwave','mouth_red_fragment','currency_recipe_ink'];
 const TR_DEAD_RE=/^(?:tr_curtain|tr_edge|tr_emblem|vfx_tr_edge_sparkle|vfx_tr_puff)$/;   // อาร์ตม่านเปลี่ยนหน้า: menuTransition ปิดไว้ตั้งแต่ v7.9.35
 const STAGE5_ONLY_ART=['e_void_crumb','e_crown_ripper','e_banquet_eye','e_maw_truffle','e_royal_oven_sentinel','fx_hunger_metamorph','story_final_hunger'];
 function lobbyArt(k,idx){ if(k==='vfx_poof'||k==='tile___tutorial')return false; const m=/^chapter(\d)_cover$/.exec(k); if(m&&idx!=null&&+m[1]===(idx<5?1:idx<10?2:3))return false; return bootKeep(k)||TR_DEAD_RE.test(k)||k==='painted_nav_button'; }
