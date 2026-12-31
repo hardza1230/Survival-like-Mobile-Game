@@ -2109,7 +2109,7 @@
   /* v8.3.178 เจ้าของ (OPPO A94): คืนภาพเมนู/Lobby "ก่อน" โหลดภาพด่าน (เดิมคืนหลังโหลดเสร็จ → เมนู+ด่านซ้อนกัน วัดได้ 622 MB) · หน้าโหลดบังอยู่ · โหลดไม่ผ่าน = back() วาดเมนูใหม่และโหลดภาพกลับเอง */
   menuPark(idx){ if(typeof _isAndroid==='undefined'||!_isAndroid)return; try{ this._menuParked=true; this._stagePinned=new Set(this.stageRequiredKeys(idx)); this.menu.removeAll(true); this.tapZones=[]; this.texFreeForRun(idx); this.texFreeLobby(idx); }catch(e){} }
   startRun(idx){ this.gardenAmbient?.(false); try{ window.__mochiTitleMusic=false;window.LoaderMusic&&window.LoaderMusic.stop(); }catch(e){} if(this.state==='menu'){this._cocoaFlickerOn=false;this.finishCocoaFlicker(true);this.refreshFlickerUI();}  this._dmgBy={}; this._lastHitSrc=null; this._charExpGain=null;
-    if(this.state!=='menu')return;
+    if(this.state!=='menu')return; this.bagSettle?.();
     this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;
     if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;   /* The Last Bite อยู่ด่าน 14 เท่านั้น: ค้างจากรอบก่อน = ไม่พาห้องอื่นไปเป็นบอสง่าย */
     if(this._botwRequested&&(idx!==Events.botwBoss()||this.stageDiff!==EVENT_BOTW_DIFF)){this._botwRequested=false;this._bossRushRequested=false;this._farmFocusRequested=null;}   /* คำขอ Boss of the Week ที่ค้าง: ห้ามพาด่านอื่นหรือความยากอื่นไปนับเป็นบอสประจำสัปดาห์ */
