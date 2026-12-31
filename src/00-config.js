@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.286';
+const GAME_VERSION = '8.3.287';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -146,10 +146,10 @@ const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ�
 const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;   // v8.3.123 FTUE เจ้าของ: ภารกิจรองแรกของด่านเริ่มเองได้หลังวินาทีที่ 20 (เดิม ~5 วิ ชนกับแบนเนอร์เปิดด่าน)
 const SIDE_SPREAD=true;   // v8.3.171 เจ้าของ 20 ธ.ค.: เกลี่ยภารกิจรองเท่า ๆ กันทั้งด่าน (5 เวฟ = 2,4,5 · 6 = 2,4,6 (v8.3.175 เดิม 2,5,6) · 7 = 2,5,7 · 1-1 สองใบ = 2,5)
 function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let w=1;w<(st.waves||5);w++)if(w!==st.miniAt)L.push(w); if(!L.length)return null; if(n===1)return [L[0]]; const o=[]; for(let k=0;k<n;k++)o.push(L[Math.min(L.length-1,Math.floor(k*(L.length-1)/(n-1)))]); return o; }
-/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% */
-const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45],get:[8,14,20]},full:{need:[25,60,100],get:[10,18,28]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
+/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% · v8.3.287 เจ้าของ (31 ธ.ค.): หม้อเต็ม = จบรอบทันที · ความจุ 3 เท่า 7 เลเวล · ราคาโต๊ะ ×1.5 (ของ ≤ 6 คงเดิม) */
+const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45,65,90,110,135],get:[8,14,20,26,32,38,44]},full:{need:[25,60,100,150,200,250,300],get:[10,18,28,36,44,52,60]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
 /* v8.3.107 เจ้าของ: Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) */
-const GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.04},GP_SLOTS=8,ULT_POPUP=true,DEAL_NAME_PX=13,DEAL_CARD_W=76,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
+const GP_REROLL=[3,3],GP_LEGEND={cost:53,p:.04},GP_SLOTS=8,ULT_POPUP=true,DEAL_NAME_PX=13,DEAL_CARD_W=76,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
 /* v8.3.132 เจ้าของ 9 ธ.ค. (แผน docs/SIDE_MISSION_REWORK_PLAN.md §2): Hunger Rift = Rift Gate เฟสแรก
    เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 60 เศษสีเดียว (เดิม 100 · v8.3.176) = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค

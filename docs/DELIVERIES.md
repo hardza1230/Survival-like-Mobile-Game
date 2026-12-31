@@ -1,6 +1,14 @@
 <!-- scripts/bump-version.mjs keeps the newest two release notes in this file (Latest + Previous); older ones move to docs/CLAUDE_HISTORY.md -->
 
-# Latest delivery: v8.3.286 — Fairer Fights and Safer Rewards
+# Latest delivery: v8.3.287 — A Bigger Pot for Grandma
+
+- Owner, Dec 31. Way back: `592cac6f` (v8.3.286).
+- Grandma’s Pot ends a round the moment it is full (`gpFull`), in the first round and in Cook on; before, it always waited for 30 s / 20 s.
+- The first round holds three times as much, in 7 levels (`GP_LV`): C1 10/25/45/65/90/110/135 kills give 8/14/20/26/32/38/44 Flavor; the full pot 25/60/100/150/200/250/300 kills give 10/18/28/36/44/52/60. Levels 1 to 3 are unchanged.
+- Prices at Grandma’s table are x1.5 (`gpMenu`, Legend Box 53); things that cost 6 or less keep their price. The short C1 pot keeps its 35% discount. Cook on (25 / 60 foes, +12 / +14) and the 30 Flavor kept for next time are unchanged.
+- Tests: `pot-popup-83187`, `ritual-reroll-83107`, `wisp-lanterns-83268`, `security-bugfixes-83119`.
+
+# Previous delivery: v8.3.286 — Fairer Fights and Safer Rewards
 
 - Next round after v8.3.285 (`969d9d1b`), one commit per item. The owner asked for the release on Dec 31. Way back: `969d9d1b` (v8.3.285).
 - Owner picks of Dec 31: Sky Dive tires the boss only when all three dives are dodged, C1-1 gives 0.4 s of safety after a hit (`HURT_SAFE_C11`), Hunger’s Mouth pays by kills (`hmKillMul`, x0.5 to x1.5), enemy shots use their orange art, the Vault Altar clock keeps running.
@@ -9,10 +17,3 @@
 - Art: 12 pieces of battle art are on every stage list, boss art loads first and a late boss sheet replaces the stand-in.
 - Also: Boss of the Week always fights the weekly boss, Space no longer picks cards or the revive, Ruby scrolls to the button she points at.
 - `www/` must come from `scripts/build-www.mjs`.
-
-# Previous delivery: v8.3.285 — Quit Fix for The Last Bite
-
-- One fix, approved by the owner on Dec 31. Way back: `fa50da6b` (v8.3.284).
-- Quit stage in a boss-only run (The Last Bite, Boss of the Week) called a helper that only exists inside another method, so the game stopped on the error box. `quitStage` now closes the story layer itself and opens the result.
-- The same path would have paid the Sugar of that run twice (`quitStage` and `finishBossRush`); it is paid once.
-- Test: `tests/sweep-fixes-83284.test.cjs`.

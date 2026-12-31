@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.286';
+const GAME_VERSION = '8.3.287';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -146,10 +146,10 @@ const C1_WAVE_SEC=[48,60,0,60,60,60,60],C1_RECOVERY_SEC=8;   // v8.3.13 เจ�
 const SIDE_AUTO=true,SIDE_AUTO_DELAY=4,SIDE_AUTO_MIN_LEFT=25,SIDE_AUTO_FIRST=20;   // v8.3.123 FTUE เจ้าของ: ภารกิจรองแรกของด่านเริ่มเองได้หลังวินาทีที่ 20 (เดิม ~5 วิ ชนกับแบนเนอร์เปิดด่าน)
 const SIDE_SPREAD=true;   // v8.3.171 เจ้าของ 20 ธ.ค.: เกลี่ยภารกิจรองเท่า ๆ กันทั้งด่าน (5 เวฟ = 2,4,5 · 6 = 2,4,6 (v8.3.175 เดิม 2,5,6) · 7 = 2,5,7 · 1-1 สองใบ = 2,5)
 function sideSpreadWaves(st,n){ if(!st||!(n>0))return null; const L=[]; for(let w=1;w<(st.waves||5);w++)if(w!==st.miniAt)L.push(w); if(!L.length)return null; if(n===1)return [L[0]]; const o=[]; for(let k=0;k<n;k++)o.push(L[Math.min(L.length-1,Math.floor(k*(L.length-1)/(n-1)))]); return o; }
-/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% */
-const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45],get:[8,14,20]},full:{need:[25,60,100],get:[10,18,28]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
+/* v8.3.187 เจ้าของ 23 ธ.ค.: Grandma’s Pot = หม้อเดินตาม (ไม่มีวง ไม่ขัง) · v8.3.200 เจ้าของ 24 ธ.ค. "จบเร็วเกินไปมาก" → ต้มตามเวลา: รอบแรก 30 วิเต็ม ฆ่ามาก = เลเวลหม้อสูง (GP_LV.need → GP_LV.get) · ต้มต่อรอบละ 20 วิเต็ม ฆ่าครบ GP_COOK.need = +GP_COOK.get × ตัวคูณ · Salty มอน HP +30% ×1.3 · Spicy พริกตก ×1.5 · ต้มต่อไม่ทัน เสีย 30% · v8.3.287 เจ้าของ (31 ธ.ค.): หม้อเต็ม = จบรอบทันที · ความจุ 3 เท่า 7 เลเวล · ราคาโต๊ะ ×1.5 (ของ ≤ 6 คงเดิม) */
+const GP_SEC=[30,20],GP_ROUNDS={c1:2,full:3},GP_LV={c1:{need:[10,25,45,65,90,110,135],get:[8,14,20,26,32,38,44]},full:{need:[25,60,100,150,200,250,300],get:[10,18,28,36,44,52,60]}},GP_COOK={c1:{need:25,get:12},full:{need:60,get:14}},GP_STYLE={plain:{mult:1},salty:{mult:1.3,hp:1.3},spicy:{mult:1.5}},GP_BURN=.3,GP_FOOD=['🍡','🍓','🥕','🍄','🍯'],GP_POPUP=true;
 /* v8.3.107 เจ้าของ: Reroll 3 แล้ว +3 · 🌟 Legend Box 35 (8%/ช่อง) */
-const GP_REROLL=[3,3],GP_LEGEND={cost:35,p:.04},GP_SLOTS=8,ULT_POPUP=true,DEAL_NAME_PX=13,DEAL_CARD_W=76,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
+const GP_REROLL=[3,3],GP_LEGEND={cost:53,p:.04},GP_SLOTS=8,ULT_POPUP=true,DEAL_NAME_PX=13,DEAL_CARD_W=76,SIDE_PAUSE_TIMER=false;   /* v8.3.161 เจ้าของ: ภารกิจข้างไม่หยุดเวลาด่าน (เวลาเดินเสมอ) · v8.3.130 Fun Audit (เจ้าของ): ช่วง leftovers เดินออกนอกวงได้ · อยู่นอกวง 🍲 ลด 1/วิ แบบ Siege */
 const SIDE_TAG=true,FP_ROLE_ICON={tank:'🛡️',shooter:'🏹'};
 /* v8.3.132 เจ้าของ 9 ธ.ค. (แผน docs/SIDE_MISSION_REWORK_PLAN.md §2): Hunger Rift = Rift Gate เฟสแรก
    เศษ Hunger 4 สีตามบท (C1 เหลือง · C2 แดง · C3 น้ำเงิน · Delve เขียว) · 60 เศษสีเดียว (เดิม 100 · v8.3.176) = หินสี 1 ก้อน · หน้า Event → เลือกสี → ด่านยาว 3 ชั้น (~8–10 นาที) + บอสยูนีค
@@ -503,6 +503,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.287',date:'2026-12-31',title:'A Bigger Pot for Grandma',items:['Grandma’s Pot now has 7 levels and holds three times as much','A full pot is served at once instead of waiting for the clock','Prizes at Grandma’s table cost more Flavor, and a well fed pot buys more of them']},
   {v:'8.3.286',date:'2026-12-31',title:'Fairer Fights and Safer Rewards',items:['C1-1 starts gentler: the first pack comes from one side and you stay safe longer after a hit','Root Hollow floors 13 to 20 drop better gear, and their monsters and bosses have new moves to beat','Hard Story bosses use two tricks, and higher Dream Levels give a better Legend chance','A full Hunger Meter calls the Ravenous One: beat it to calm the swarm','Rewards are safer: boss wins are paid at once, and gift chests wait when your Gear Bag is full']},
   {v:'8.3.285',date:'2026-12-31',title:'Quit Works in The Last Bite',items:['Quit stage in The Last Bite and Boss of the Week now shows the result instead of an error']},
   {v:'8.3.284',date:'2026-12-31',title:'Play-Test Fixes and a Smoother Game',items:['Fixed runs that could restart, freeze or leave a boss invincible','Bomb Mushrooms can be shot, Sky Dive tells you to Dash, and more than 20 other fixes from play tests','Smoother battles and faster starts on phones','Chapter 3 Story bosses have less HP, from 11% less in C3-1 to 32% less in C3-5, and the Hunger Meter now starts in C2-2','Heavy Dough now always gives its full +30% damage, and two Dream Gate bosses hit as hard as the others']},
@@ -23816,8 +23817,9 @@ class Game extends Phaser.Scene {
     S.card=this.sigAdd(this.add.text(S.x,S.y-66,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#fff4dc',stroke:'#1a0f1e',strokeThickness:4,align:'center'}).setOrigin(.5).setDepth(90020)); this.gpRound(o,S,'plain'); }
   gpCard(S){ if(!S.card?.scene)return; /* v8.3.114 ป้ายถูกทำลายแล้ว (sigClear) → setText พัง 'cut' */ S.card.setText(S.phase==='cook'?this.gpHud(S):S.phase==='table'?'🍽️ '+(S.tribute|0)+' 🍲 to spend':'🍲 '+S.flavor); }
   gpSec(S){ return GP_SEC[S.round>1?1:0]; }
-  /* รอบแรก: เลเวลหม้อ 0–3 ตามจำนวนที่ฆ่า · ต่ำกว่าเลเวล 1 = ได้ตามสัดส่วน */
+  /* รอบแรก: เลเวลหม้อ 0–7 ตามจำนวนที่ฆ่า · ต่ำกว่าเลเวล 1 = ได้ตามสัดส่วน */
   gpLevel(S){ return S.lv.need.filter(n=>S.gain>=n).length; }
+  gpFull(S){ return S.gain>=(S.round>1?S.need:S.lv.need[S.lv.need.length-1]); }
   gpHeat(S){ const L=this.gpLevel(S); return L?S.lv.get[L-1]:Math.floor(S.lv.get[0]*S.gain/S.lv.need[0]); }
   gpHud(S){ const sec=' · '+Math.ceil(Math.max(0,this.gpSec(S)-S.rt))+'s'; if(S.round>1)return '🍲 '+(S.gain>=S.need?'Full!':S.gain+'/'+S.need)+sec; const L=this.gpLevel(S); return '🍲 '+(L>=S.lv.need.length?'Lv.MAX':'Lv.'+L+' '+S.gain+'/'+S.lv.need[L])+sec; }
   gpRound(o,S,style){ if(S.round===0)this.missionMusic?.('bgm_m_ritual'); const St=GP_STYLE[style]||GP_STYLE.plain; S.round++; S.phase='cook'; S.rt=0; S.gain=0; S.need=S.round>1?S.cook.need:S.lv.need[1]; S.style=style; S.mult=St.mult; S.spice=1.5; S.toSpawn=S.need; S.spawnT=0; S.lvSeen=0;
@@ -23841,9 +23843,9 @@ class Game extends Phaser.Scene {
     if(S.style==='spicy'){ S.spice-=dt; if(S.spice<=0){ S.spice=S.full&&!S.half?2.2:3.2; const x=p.x+(Math.random()-.5)*120,y=p.y+(Math.random()-.5)*120,w=this.sigAdd(this.add.circle(x,y,70,0xff5a3c,.18).setStrokeStyle(3,0xff8a5c,.9).setDepth(y-2)); S.spices.push({x,y,t:1.1,w}); } }   // พริกตก: จุดเตือน 1.1 วิ
     if(S.toSpawn>0&&(S.spawnT+=dt)>=1){ S.spawnT=0; this.gpSpawn(S,Math.ceil(S.toSpawn/Math.max(1,this.gpSec(S)-S.rt-3))); }   // ทยอยให้ครบก่อนหมดรอบ 3 วิ
     { const L=S.round>1?(S.gain>=S.need?1:0):this.gpLevel(S); if(L>(S.lvSeen||0)){ S.lvSeen=L; this.vfxHitRing?.(S.x,S.y,0xffd166,true); this.floatText?.(S.x,S.y-100,S.round>1?'🍲 Full!':'🍲 Pot Lv.'+L+' · '+S.lv.get[L-1]+' Flavor',0xffe08a); } }
-    if(S.rt>=this.gpSec(S)){ if(this.state==='play')this.gpRoundEnd(o,S); return; }   // เลเวลอัปพอดีเฟรมเดียวกัน → รอให้กลับมาเล่นก่อน ไม่งั้น popup เปิดไม่ได้
+    if(S.rt>=this.gpSec(S)||this.gpFull(S)){ if(this.state==='play')this.gpRoundEnd(o,S); return; }   // เลเวลอัปพอดีเฟรมเดียวกัน → รอให้กลับมาเล่นก่อน ไม่งั้น popup เปิดไม่ได้
     this.gpCard(S); }
-  /* v8.3.200 จบเมื่อครบเวลาเท่านั้น · รอบแรก = Flavor ตามเลเวลหม้อ → popup เสมอ · รอบต้มต่อ: ฆ่าครบ = +get × ตัวคูณ · ไม่ครบ = หม้อไหม้ เสีย 30% · cut = เวลาภารกิจหมด → เสิร์ฟเลย */
+  /* v8.3.287 จบเมื่อหม้อเต็มหรือครบเวลา · รอบแรก = Flavor ตามเลเวลหม้อ → popup เสมอ · รอบต้มต่อ: ฆ่าครบ = +get × ตัวคูณ · ไม่ครบ = หม้อไหม้ เสีย 30% · cut = เวลาภารกิจหมด → เสิร์ฟเลย */
   gpRoundEnd(o,S,cut){ for(const e of S.foes)if(e)e._gpFoe=false; S.foes=[]; const first=S.round===1,ok=first||S.gain>=S.need;
     S.flavor=first?this.gpHeat(S):ok?S.flavor+Math.round(S.cook.get*S.mult):cut?S.flavor:Math.round(S.flavor*(1-GP_BURN)); S.gain=0;
     if(ok&&!cut&&S.round<S.max&&this.gpCourse(o,S))return; this.gpOut(o,S,ok||cut?'🍲 Order up!':'🔥 The pot burned! -'+Math.round(GP_BURN*100)+'% Flavor'); }
@@ -23858,11 +23860,11 @@ class Game extends Phaser.Scene {
      จาน 4 ใบรอบหม้อ ราคาเป็นรส 🍲 ที่สะสมจากการฆ่าในวง · เดินไปยืนบนจาน = ซื้อ · ✔ Done = จบ · รสที่เหลือเก็บไว้ครึ่งหนึ่ง (สูงสุด 30) และจานแพงที่ซื้อไม่ไหว "ฝากคุณยาย" ไว้โผล่ครั้งหน้า (Defer)
      เนื้อเรื่อง: คุณยายแช่แข็งอยู่ในคุกน้ำตาล (C1-4) แต่หม้อยังจำสูตรของเธอได้ → ปลดหลังเจอคุณยาย (ผ่าน C1-4) */
   gpMenu(S,reroll,n0){ const si=this.stageIndex||0,d=(typeof Save!=='undefined'&&Save.data)||{},full=!!S.full,M={
-      sugar_s:{em:'🍬',name:'Sugar Bowl',cost:4,sugar:Math.round(8+si*1.5)},sugar_l:{em:'🍰',name:'Sugar Feast',cost:10,sugar:Math.round(25+si*4)},
-      jam:{em:'🟢',name:'Twist Cream ×2',cost:9,cur:'transmute',n:2},ink:{em:'💎',name:'Crystal Glaze',cost:12,cur:'glaze',n:1},
-      box_r:{em:'🎁',name:'Gear Box',cost:13,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:22,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:30,stone:1},tea:{em:'🍵',name:'Grandma’s Tea',cost:6,fx:'tea',ch:2},onigiri:{em:'🍙',name:'Lucky Onigiri',cost:12,fx:'loot',ch:2},stew:{em:'🍜',name:'Hearty Stew',cost:14,fx:'stew',ch:2},spool:{em:'🧶',name:'Thread Spool',cost:15,fx:'thread',ch:2},curry:{em:'🌶️',name:'Spicy Curry',cost:16,fx:'curry',ch:3},cake:{em:'🎂',name:'Grandma’s Cake',cost:20,fx:'cake',ch:3},
-      broth:{em:'🥣',name:'Warm Broth',cost:5,fx:'broth',ch:1,to:1},part:{em:'🧺',name:'Kitchen Part',cost:8,fx:'part',ch:1},crumbs:{em:'✨',name:'Charm Crumbs',cost:10,fx:'crumbs',ch:1},shield:{em:'🍘',name:'Rice Shield',cost:12,fx:'shield',ch:1},honey:{em:'🍯',name:'Honey Spoon',cost:14,fx:'honey',ch:1},bun:{em:'🥟',name:'Level Bun',cost:18,fx:'cake',ch:1,to:2},   /* v8.3.268 เจ้าของ: โชว์ 8 อย่าง + ของใหม่ 6 แบบ · broth ถึงบท 1 (บท 2 มี Tea) · bun ถึงบท 2 (บท 3 มี Cake) */
-      legend:{em:'🌟',name:'Legend Box',cost:typeof GP_LEGEND!=='undefined'?GP_LEGEND.cost:35,box:'legend',rare:true}};
+      sugar_s:{em:'🍬',name:'Sugar Bowl',cost:4,sugar:Math.round(8+si*1.5)},sugar_l:{em:'🍰',name:'Sugar Feast',cost:15,sugar:Math.round(25+si*4)},
+      jam:{em:'🟢',name:'Twist Cream ×2',cost:14,cur:'transmute',n:2},ink:{em:'💎',name:'Crystal Glaze',cost:18,cur:'glaze',n:1},
+      box_r:{em:'🎁',name:'Gear Box',cost:20,box:'rare'},box_e:{em:'💜',name:'Epic Box',cost:33,box:'epic'},stone:{em:'🪨',name:'Hunger Stone',cost:45,stone:1},tea:{em:'🍵',name:'Grandma’s Tea',cost:6,fx:'tea',ch:2},onigiri:{em:'🍙',name:'Lucky Onigiri',cost:18,fx:'loot',ch:2},stew:{em:'🍜',name:'Hearty Stew',cost:21,fx:'stew',ch:2},spool:{em:'🧶',name:'Thread Spool',cost:23,fx:'thread',ch:2},curry:{em:'🌶️',name:'Spicy Curry',cost:24,fx:'curry',ch:3},cake:{em:'🎂',name:'Grandma’s Cake',cost:30,fx:'cake',ch:3},
+      broth:{em:'🥣',name:'Warm Broth',cost:5,fx:'broth',ch:1,to:1},part:{em:'🧺',name:'Kitchen Part',cost:12,fx:'part',ch:1},crumbs:{em:'✨',name:'Charm Crumbs',cost:15,fx:'crumbs',ch:1},shield:{em:'🍘',name:'Rice Shield',cost:18,fx:'shield',ch:1},honey:{em:'🍯',name:'Honey Spoon',cost:21,fx:'honey',ch:1},bun:{em:'🥟',name:'Level Bun',cost:27,fx:'cake',ch:1,to:2},   /* v8.3.268 เจ้าของ: โชว์ 8 อย่าง + ของใหม่ 6 แบบ · broth ถึงบท 1 (บท 2 มี Tea) · bun ถึงบท 2 (บท 3 มี Cake) */
+      legend:{em:'🌟',name:'Legend Box',cost:typeof GP_LEGEND!=='undefined'?GP_LEGEND.cost:53,box:'legend',rare:true}};
     const pick=[],want=n0||(typeof GP_SLOTS!=='undefined'?GP_SLOTS:8),ch=Math.floor(si/5)+1,can=k=>ch>=M[k].ch&&ch<=(M[k].to||9)&&(k!=='part'||!!(d.stageMastery||{})[3]&&(d.g2parts||[]).length<(typeof G2_MAX_INV!=='undefined'?G2_MAX_INV:18))&&(k!=='crumbs'||typeof charmOpen==='function'&&charmOpen()); if(!reroll){ if(d.potDeferred&&M[d.potDeferred])pick.push(d.potDeferred); if(!pick.includes('sugar_s'))pick.push('sugar_s'); }
     const pool=[...(reroll?['sugar_s']:[]),'sugar_l','jam','ink','box_r',...(full?['box_e']:[]),...(Math.random()<.2?['stone']:[]),...['tea','onigiri','stew','spool','curry','cake','broth','part','crumbs','shield','honey','bun'].filter(can)].filter(k=>!pick.includes(k)),fixed=pick.length,lp=typeof GP_LEGEND!=='undefined'?GP_LEGEND.p:.04;
     while(pick.length<want&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);

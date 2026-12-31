@@ -68,7 +68,7 @@ assert(s.includes('this._rawPctHit=true;') && s.includes('const _rawAmt=this._ra
 }
 
 // 4. Grandma's Table replaces retired Recipe Ink with Crystal Glaze
-assert(method('gpMenu').includes("ink:{em:'💎',name:'Crystal Glaze',cost:12,cur:'glaze',n:1}"), 'Grandma Table offers Crystal Glaze instead of dead Recipe Ink');
+assert(method('gpMenu').includes("ink:{em:'💎',name:'Crystal Glaze',cost:18,cur:'glaze',n:1}"), 'Grandma Table offers Crystal Glaze instead of dead Recipe Ink');
 
 // 5. stageDiff reset on showMenu & botwRecord guards t<=0
 assert(method('showMenu').includes('if(window.__pendingRun==null)this.stageDiff=1;'), 'showMenu resets stageDiff');

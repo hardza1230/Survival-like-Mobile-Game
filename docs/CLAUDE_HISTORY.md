@@ -7128,3 +7128,10 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Smoothness: cheaper Graphics arcs and `game.js` kept on the device per build. `www/` must come from `scripts/build-www.mjs`.
 - Balance: Chapter 3 Story bosses grow x1.3 a stage (C3-1 −11% to C3-5 −32% HP; The Last Bite and Dream bosses keep theirs), Hunger Meter from C2-2, Heavy Dough always +30%, Bud and Lullaby Moth hit as hard as the other Dream bosses.
 - Tests: `sweep-fixes-83284`, `boss-gimmicks-83283`, `pinnacle-refund`, `stage-cards-83284`, `title-logo-83284`, `dream-result-83284`, `key-nav-83284`, `login-day-83284`, `revive-exp-83284`, `perf-graphics-arcs`, `sw-game-build`.
+
+# Delivery: v8.3.285 — Quit Fix for The Last Bite
+
+- One fix, approved by the owner on Dec 31. Way back: `fa50da6b` (v8.3.284).
+- Quit stage in a boss-only run (The Last Bite, Boss of the Week) called a helper that only exists inside another method, so the game stopped on the error box. `quitStage` now closes the story layer itself and opens the result.
+- The same path would have paid the Sugar of that run twice (`quitStage` and `finishBossRush`); it is paid once.
+- Test: `tests/sweep-fixes-83284.test.cjs`.
