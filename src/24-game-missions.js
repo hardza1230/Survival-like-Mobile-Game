@@ -1611,7 +1611,7 @@
   goldShimTick(){ const L=this._goldShims; if(!L||!L.length)return; this._goldShims=L.filter(q=>{ if(!q.s.active)return false; if(!q.e||!q.e.active||!q.e._gold){ q.s.destroy(); return false; } q.s.setPosition(q.e.x,q.e.y-6).setDepth((q.e.depth||q.e.y)+1); return true; }); }
   artFollowClear(){ this.kmClear?.(); for(const s of this._artFol||[]){ const e=s._fe; if(e&&e._artOv===s){ e._artOv=null; e.setAlpha?.(1); } if(s.active)s.destroy(); } this._artFol=[]; }
   sigNear(x,y,R){ const p=this.player; return !!p&&this.dist(p.x,p.y,x,y)<R; }
-  sigTick(dt,o){ const S=this._sig; if(!S||S.type!==o.type||this.state!=='play')return; const g=this.objNodeG,si=this.stageIndex||0; S.t=(S.t||0)+dt;
+  sigTick(dt,o){ const S=this._sig; if(!S||S.type!==o.type||this.state!=='play')return; const g=this.objNodeG,si=this.stageIndex||0; if(o.type!=='vaultAltar'&&o.type!=='ultimatum')S.t=(S.t||0)+dt;   /* สองแบบนี้ใช้ S.t เป็นเวลาถอยหลังเอง (เดิมบวกลบหักกัน นาฬิกาค้าง) */
     if(o.type==='seedRift'){ const P=this.player,R=S.R+S.seeds*12; S.curR=R; S.ring.setRadius(R); if(this.artIsSpr(S.core))S.core.setDisplaySize(R*2.1,R*2.1);
       if(P){ const d=this.dist(P.x,P.y,S.x,S.y); if(d>30&&d<1100){ const k=Math.min(d-20,S.pull*dt*(d<700?1:.5)); P.x-=(P.x-S.x)/d*k; P.y-=(P.y-S.y)/d*k; }
         S.hurtT-=dt; if(d<R*.55&&S.hurtT<=0){ S.hurtT=.7; this.hurtPlayer?.(Math.round(6+si*.8)); } }

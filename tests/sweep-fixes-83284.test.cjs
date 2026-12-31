@@ -7,4 +7,6 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),R=f=>fs.readFil
 const m=f.match(/  hollowAgain\(\)\{[^\n]+\}/)[0],g=new Function('mapTableRecipe','amapRewardOf','return {'+m+'}')(()=>({node:'0,13',theme:4}),()=>({id:'sugar'}));g.startRun=t=>g.t=t;g.hollowAgain();assert.equal(g.t,4);assert.equal(g._recipeRequested.node,'0,13');assert.equal(g._farmFocusRequested,'all');}
 assert(R('21-game-menu-hub.js').includes('d.starTaught||this._loginC||this._welcomeC?.active||'),'star guide waits for the Welcome Gift');
 assert.equal(R('25-game-story-clear.js').split('if(hl&&(hl.prog||/→/.test(hl.t))){roleT.setWordWrapWidth(null)').length,3,'before → after headlines shrink to fit');
+// Vault Altar as a side mission: a won round opens Take / Risk, its countdown really counts down
+assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes(K.o.type)||K.o._ultResult))this.stackComplete()")&&R('24-game-missions.js').includes("if(o.type!=='vaultAltar'&&o.type!=='ultimatum')S.t=(S.t||0)+dt;"));
 console.log('sweep fixes ok');
