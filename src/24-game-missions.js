@@ -1963,7 +1963,7 @@
   /* ฝูงกรูช่วงท้าย: ครั้งเดียวต่อภารกิจ · C1-1 ไม่มี · เครื่องช้าได้ 60/40 ตัว */
   finSide(o){ return !!o&&!!(o._stack||this._v83Mission?.o===o)&&this.finOk(); }
   finaleHorde(o,S,sec,now){ if(!S||S._finH||!(now||sec<=FIN_LAST))return 0; S._finH=true; if(!this.finSide(o)||(this.stageIndex||0)<1||this.mode!=='wave')return 0;
-    let left=Math.round(FIN_HORDE*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0))); const n=left; this.showBanner?.('🌊 They all come at once!','Hold on — the big finish is close',1300); Sfx.bossWarn?.(); this.screenShake?.(300,.008);
+    let left=Math.round(FIN_HORDE*(1-.25*((typeof PERF!=='undefined'&&PERF.mob)||0))); const n=left; this.showBanner?.('🌊 They all come at once!','Hold on — the big finish is close',1300); Sfx.bossWarn?.(); this.screenShake?.(300,.008);
     for(let d=0;left>0;d+=900){ const k=Math.min(left,FIN_BATCH); left-=k; this.finStep(d,()=>{ if(this.mode==='wave')this.spawnHordeBatch(k); }); } return n; }
   finRing(x,y,c,R,ms=520,w=16){ const q=this.add?.circle?.(x,y,40,c,.12); if(!q)return; this.camWorld(q.setStrokeStyle(w,c,1).setDepth(90015)); this.tweens.add({targets:q,scale:R/40,alpha:{from:1,to:0},duration:ms,ease:'Cubic.easeOut',onComplete:()=>q.destroy()}); }
   /* เส้นแสงแวบเดียว (กากบาท Hunt · ลำแสงกระจก) */

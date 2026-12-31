@@ -1608,7 +1608,7 @@
     if(S.id==='frenzy'){ S.acc-=dt; if(S.acc<=0){ S.acc=.25; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.isBoss||e.isMini||e._frenzy)return; e._frenzy=true; e.spd=(e.spd||50)*FRENZY_SPD; e.hp=Math.max(1,e.hp*FRENZY_HP); e.maxhp=Math.max(1,(e.maxhp||e.hp)*FRENZY_HP); }); } return; }
     if(S.warned){ if(S.id==='horde'&&S.left>0){ S.acc-=dt; if(S.acc<=0){ S.acc=HORDE_STEP; const n=Math.min(S.left,HORDE_BATCH); S.left-=n; this.spawnHordeBatch(n); } } return; }
     if(S.t<(S.id==='horde'?HORDE_AT:SITU_AT))return; S.warned=true;
-    if(S.id==='horde'){ S.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); S.acc=HORDE_WARN; this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); return; }
+    if(S.id==='horde'){ S.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.mob)||0)))); S.acc=HORDE_WARN; this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); return; }
     if(S.id==='shooterAmbush'){ this.situRing(AMBUSH_N,AMBUSH_R,()=>this.spawnEnemy('shooter')); this.showBanner?.('🎯 Ambush!','Shooters surround you — break out of the ring',1400); Sfx.bossWarn?.(); return; }
     if(S.id==='eliteSquad'){ this.situRing(SQUAD_N,SQUAD_R,()=>{ const sf=this._sigForce; this._sigForce=true; try{ return this.spawnElite(true); }finally{ this._sigForce=sf; } }); this.showBanner?.('👑 Elite Squad!','An elite squad arrives together',1400); Sfx.bossWarn?.(); }
   }

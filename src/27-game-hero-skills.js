@@ -1912,14 +1912,15 @@
   // v5.49: งบเอฟเฟกต์ต่อเฟรม — เกินแล้วข้ามภาพ (ดาเมจยังทำงานปกติ)
   fxOk(){ const f=this.game.loop.frame; if(this._fxFrame!==f){this._fxFrame=f;this._fxN=0;} return ++this._fxN<=FX_PER_FRAME-PERF.lvl*2; }
   // v5.50: เพดานมอนจริง = ฐาน × ระดับประหยัด
-  applyPerfLive(){ if(this._baseMaxLive)this.maxLive=Math.max(20,Math.round(this._baseMaxLive*(1-0.15*PERF.lvl))); }
+  applyPerfLive(){ if(this._baseMaxLive)this.maxLive=Math.max(20,Math.round(this._baseMaxLive*(1-0.15*(PERF.mob||0)))); }
   tickPerf(dt){
-    const q=perfQuality(); if(q===1){if(PERF.lvl!==2){PERF.lvl=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl!==0){PERF.lvl=0;this.applyPerfLive();}return;}
+    const q=perfQuality(); if(q===1){if(PERF.lvl!==2||PERF.mob!==2){PERF.lvl=PERF.mob=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl||PERF.mob){PERF.lvl=PERF.mob=0;this.applyPerfLive();}return;}
     PERF.acc+=dt; if(PERF.acc<1)return; PERF.acc=0; const fps=this.game.loop.actualFps||60;
     const cap=typeof fpsCapNow==='function'?fpsCapNow():60; if(fps<cap*.7){PERF.low++;PERF.high=0;}else if(fps>cap*.92){PERF.high++;PERF.low=0;}   /* v8.3.97 เกณฑ์เทียบเพดาน FPS (30 FPS ไม่ถูกนับว่าช้า) */else{PERF.low=0;PERF.high=0;}
     PERF.hold=Math.max(0,(PERF.hold||0)-1);   // v8.1.41 เจ้าของ: ลดเอฟเฟกต์แล้วค้างไว้ ≥30 วิ ก่อนคืน (กันภาพกระพริบขึ้นลง)
-    if(PERF.low>=3&&PERF.lvl<2){PERF.lvl++;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
-    else if(PERF.high>=10&&PERF.lvl>0&&!PERF.hold){PERF.lvl--;PERF.high=0;this.applyPerfLive();}
+    /* ลดของตกแต่งก่อน (lvl 1→2) · ยังช้าอยู่จึงลดจำนวนมอน (mob 1→2) · ตอนคืน: คืนมอนก่อน */
+    if(PERF.low>=3&&(PERF.lvl<2||(PERF.mob||0)<2)){if(PERF.lvl<2)PERF.lvl++;else PERF.mob=(PERF.mob||0)+1;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
+    else if(PERF.high>=10&&(PERF.lvl>0||PERF.mob>0)&&!PERF.hold){if(PERF.mob>0)PERF.mob--;else PERF.lvl--;PERF.high=0;this.applyPerfLive();}
   }
   chainBolt(x1,y1,x2,y2,big=false){
     if(this.character==='taro'&&this._taro?.enabled){this.taroLightningVisual(x1,y1,x2,y2,false,big);return;}

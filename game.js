@@ -20,7 +20,7 @@ const PERF_LIVE_MUL = 0.8;   // v5.49: ลดมอนบนจอ 20% (มื�
 const FX_POOL_MAX = 24;   // v8.3.95 perf C: เก็บเอฟเฟกต์ไว้ใช้ซ้ำสูงสุดต่อคีย์
 const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่งสร้างได้ไม่เกินนี้ต่อเฟรม
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
-const PERF={lvl:0,low:0,high:0,acc:0};
+const PERF={mob:0,lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
 // v8.3.99 เจ้าของ 5 ธ.ค. (ความรู้สึกตอนเล่น): Story = วงเตือนท่าบอส/ลำแสงพุ่งชาร์จนานขึ้น 0.2 วิ (Delve/endgame เท่าเดิม · ไม่แตะเลือดบอส)
 const STORY_TELE_ADD_MS=200;
@@ -21620,7 +21620,7 @@ class Game extends Phaser.Scene {
     if(S.id==='frenzy'){ S.acc-=dt; if(S.acc<=0){ S.acc=.25; this.enemies.children.iterate(e=>{ if(!e||!e.active||e.isBoss||e.isMini||e._frenzy)return; e._frenzy=true; e.spd=(e.spd||50)*FRENZY_SPD; e.hp=Math.max(1,e.hp*FRENZY_HP); e.maxhp=Math.max(1,(e.maxhp||e.hp)*FRENZY_HP); }); } return; }
     if(S.warned){ if(S.id==='horde'&&S.left>0){ S.acc-=dt; if(S.acc<=0){ S.acc=HORDE_STEP; const n=Math.min(S.left,HORDE_BATCH); S.left-=n; this.spawnHordeBatch(n); } } return; }
     if(S.t<(S.id==='horde'?HORDE_AT:SITU_AT))return; S.warned=true;
-    if(S.id==='horde'){ S.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0)))); S.acc=HORDE_WARN; this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); return; }
+    if(S.id==='horde'){ S.left=Math.max(20,Math.round(HORDE_N*(1-.25*((typeof PERF!=='undefined'&&PERF.mob)||0)))); S.acc=HORDE_WARN; this.showBanner?.('🌊 Horde incoming!','A huge horde floods in — sweep them up!',1600); Sfx.bossWarn?.(); this.rubyVoiceReact?.('wave',400); return; }
     if(S.id==='shooterAmbush'){ this.situRing(AMBUSH_N,AMBUSH_R,()=>this.spawnEnemy('shooter')); this.showBanner?.('🎯 Ambush!','Shooters surround you — break out of the ring',1400); Sfx.bossWarn?.(); return; }
     if(S.id==='eliteSquad'){ this.situRing(SQUAD_N,SQUAD_R,()=>{ const sf=this._sigForce; this._sigForce=true; try{ return this.spawnElite(true); }finally{ this._sigForce=sf; } }); this.showBanner?.('👑 Elite Squad!','An elite squad arrives together',1400); Sfx.bossWarn?.(); }
   }
@@ -24615,7 +24615,7 @@ class Game extends Phaser.Scene {
   /* ฝูงกรูช่วงท้าย: ครั้งเดียวต่อภารกิจ · C1-1 ไม่มี · เครื่องช้าได้ 60/40 ตัว */
   finSide(o){ return !!o&&!!(o._stack||this._v83Mission?.o===o)&&this.finOk(); }
   finaleHorde(o,S,sec,now){ if(!S||S._finH||!(now||sec<=FIN_LAST))return 0; S._finH=true; if(!this.finSide(o)||(this.stageIndex||0)<1||this.mode!=='wave')return 0;
-    let left=Math.round(FIN_HORDE*(1-.25*((typeof PERF!=='undefined'&&PERF.lvl)||0))); const n=left; this.showBanner?.('🌊 They all come at once!','Hold on — the big finish is close',1300); Sfx.bossWarn?.(); this.screenShake?.(300,.008);
+    let left=Math.round(FIN_HORDE*(1-.25*((typeof PERF!=='undefined'&&PERF.mob)||0))); const n=left; this.showBanner?.('🌊 They all come at once!','Hold on — the big finish is close',1300); Sfx.bossWarn?.(); this.screenShake?.(300,.008);
     for(let d=0;left>0;d+=900){ const k=Math.min(left,FIN_BATCH); left-=k; this.finStep(d,()=>{ if(this.mode==='wave')this.spawnHordeBatch(k); }); } return n; }
   finRing(x,y,c,R,ms=520,w=16){ const q=this.add?.circle?.(x,y,40,c,.12); if(!q)return; this.camWorld(q.setStrokeStyle(w,c,1).setDepth(90015)); this.tweens.add({targets:q,scale:R/40,alpha:{from:1,to:0},duration:ms,ease:'Cubic.easeOut',onComplete:()=>q.destroy()}); }
   /* เส้นแสงแวบเดียว (กากบาท Hunt · ลำแสงกระจก) */
@@ -26460,9 +26460,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     g.fillStyle(0x0b4f27,1).fillRoundedRect(-w/2,-h/2+4,w,h,16);g.fillStyle(0x27c265,1).fillRoundedRect(-w/2,-h/2,w,h,16);g.fillStyle(0xffffff,.24).fillRoundedRect(-w/2+6,-h/2+4,w-12,h*.4,12);g.lineStyle(2.5,0xeaffd9,1).strokeRoundedRect(-w/2,-h/2,w,h,16);
     const t=this.add.text(0,0,this.adLabel?.(label)||label,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',stroke:'#0b4f27',strokeThickness:4}).setOrigin(.5);if(t.width>w-18)t.setScale((w-18)/t.width);
     const shine=this.add.graphics();shine.fillStyle(0xffffff,.32).fillRoundedRect(-10,-h/2,20,h,4);shine.x=-w/2-30;c.add([g,shine,t]);box.push(c);
-    if(this.hubMotionAllowed?.()!==false&&this.tweens){const tw=[this.tweens.add({targets:c,scale:{from:1,to:1.07},duration:620,yoyo:true,repeat:-1,ease:'Sine.inOut'}),
-      this.tweens.add({targets:c,angle:{from:-3.5,to:3.5},duration:70,yoyo:true,repeat:5,repeatDelay:0,loop:-1,loopDelay:1900}),
-      this.tweens.add({targets:shine,x:w/2+30,duration:700,repeat:-1,repeatDelay:1600,ease:'Sine.inOut',onRepeat:()=>{shine.x=-w/2-30;}})];
+    if(this.hubMotionAllowed?.()!==false&&this.tweens){const tw=[this.tweens.add({targets:shine,x:w/2+30,duration:700,repeat:-1,repeatDelay:1600,ease:'Sine.inOut',onRepeat:()=>{shine.x=-w/2-30;}})];
       c.once?.('destroy',()=>tw.forEach(x=>x.remove?.()));shine.visible=true;}else shine.visible=false;
     const generation=this._summaryView;const z={...r,tag:'ad',fn:()=>{if(this.state==='summary'&&generation===this._summaryView&&this._summaryBtns.includes(z))fn();}};this._summaryBtns.push(z);return[c,t];
   }
@@ -30881,14 +30879,15 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   // v5.49: งบเอฟเฟกต์ต่อเฟรม — เกินแล้วข้ามภาพ (ดาเมจยังทำงานปกติ)
   fxOk(){ const f=this.game.loop.frame; if(this._fxFrame!==f){this._fxFrame=f;this._fxN=0;} return ++this._fxN<=FX_PER_FRAME-PERF.lvl*2; }
   // v5.50: เพดานมอนจริง = ฐาน × ระดับประหยัด
-  applyPerfLive(){ if(this._baseMaxLive)this.maxLive=Math.max(20,Math.round(this._baseMaxLive*(1-0.15*PERF.lvl))); }
+  applyPerfLive(){ if(this._baseMaxLive)this.maxLive=Math.max(20,Math.round(this._baseMaxLive*(1-0.15*(PERF.mob||0)))); }
   tickPerf(dt){
-    const q=perfQuality(); if(q===1){if(PERF.lvl!==2){PERF.lvl=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl!==0){PERF.lvl=0;this.applyPerfLive();}return;}
+    const q=perfQuality(); if(q===1){if(PERF.lvl!==2||PERF.mob!==2){PERF.lvl=PERF.mob=2;this.applyPerfLive();}return;} if(q===2){if(PERF.lvl||PERF.mob){PERF.lvl=PERF.mob=0;this.applyPerfLive();}return;}
     PERF.acc+=dt; if(PERF.acc<1)return; PERF.acc=0; const fps=this.game.loop.actualFps||60;
     const cap=typeof fpsCapNow==='function'?fpsCapNow():60; if(fps<cap*.7){PERF.low++;PERF.high=0;}else if(fps>cap*.92){PERF.high++;PERF.low=0;}   /* v8.3.97 เกณฑ์เทียบเพดาน FPS (30 FPS ไม่ถูกนับว่าช้า) */else{PERF.low=0;PERF.high=0;}
     PERF.hold=Math.max(0,(PERF.hold||0)-1);   // v8.1.41 เจ้าของ: ลดเอฟเฟกต์แล้วค้างไว้ ≥30 วิ ก่อนคืน (กันภาพกระพริบขึ้นลง)
-    if(PERF.low>=3&&PERF.lvl<2){PERF.lvl++;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
-    else if(PERF.high>=10&&PERF.lvl>0&&!PERF.hold){PERF.lvl--;PERF.high=0;this.applyPerfLive();}
+    /* ลดของตกแต่งก่อน (lvl 1→2) · ยังช้าอยู่จึงลดจำนวนมอน (mob 1→2) · ตอนคืน: คืนมอนก่อน */
+    if(PERF.low>=3&&(PERF.lvl<2||(PERF.mob||0)<2)){if(PERF.lvl<2)PERF.lvl++;else PERF.mob=(PERF.mob||0)+1;PERF.low=0;PERF.high=0;PERF.hold=30;this.applyPerfLive();}
+    else if(PERF.high>=10&&(PERF.lvl>0||PERF.mob>0)&&!PERF.hold){if(PERF.mob>0)PERF.mob--;else PERF.lvl--;PERF.high=0;this.applyPerfLive();}
   }
   chainBolt(x1,y1,x2,y2,big=false){
     if(this.character==='taro'&&this._taro?.enabled){this.taroLightningVisual(x1,y1,x2,y2,false,big);return;}

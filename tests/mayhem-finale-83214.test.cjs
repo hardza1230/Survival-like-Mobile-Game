@@ -17,7 +17,7 @@ for(const o of [{recipeMode:true},{riftMode:true},{bossRush:true},{_inTutorial:t
 { const L=[foe(10)],s=mk(L); s.mayhemFinale({type:'frozenPantry',_stack:true}); s._finEp=2; s.run(); assert(L[0].active,'a new stage cancels it'); }
 const K={type:'hungerHerald',_stack:true};
 { const s=mk([]),S={}; assert.equal(s.finaleHorde(K,S,9),0); assert(!S._finH); assert.equal(s.finaleHorde(K,S,6),80); assert.equal(s.finaleHorde(K,S,5),0); s.run(); assert.equal(s.spawned,80); }
-C.PERF.lvl=1;{ const s=mk([]); assert.equal(s.finaleHorde(K,{},0),60); }C.PERF.lvl=2;{ const s=mk([]); assert.equal(s.finaleHorde(K,{},0),40); }C.PERF.lvl=0;
+C.PERF.mob=1;{ const s=mk([]); assert.equal(s.finaleHorde(K,{},0),60); }C.PERF.mob=2;{ const s=mk([]); assert.equal(s.finaleHorde(K,{},0),40); }C.PERF.lvl=0;
 for(const o of [{stageIndex:0},{mode:'boss'},{mode:'mini'},{recipeMode:true}])assert.equal(mk([],o).finaleHorde(K,{},0),0,JSON.stringify(o));
 assert.equal((src.match(/this\.finaleHorde\?\.\(/g)||[]).length,14,'all 14 missions call the horde');
 assert(/if\(!e\|\|!e\.active\|\|e\._hhPow\|\|e\.isBoss\|\|e\._horde\)return false/.test(src),'horde foes cannot be empowered for Herald Sugar');
