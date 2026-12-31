@@ -535,7 +535,7 @@ class Game extends Phaser.Scene {
       if(this.state==='levelup'){ this.pickCardAt(p.x,p.y); return; }
       if(this.state!=='play') return;
 
-      if(Save.data.settings?.ctrlLeft?p.x<this.W/2:p.x>=this.W/2)(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
+      if(this.actionSide(p)&&(this.joy?.active||this.nearControls(p,24)))(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
       if(this.fpBtnHit?.(p))return;   // v8.1.111 ปุ่ม Open the Jar
       if(this.missionBtnHit?.(p))return;   // v8.1.142 ปุ่ม Start mission
       if(this.sesRunePointerDown?.(p))return;
@@ -545,7 +545,7 @@ class Game extends Phaser.Scene {
       // กดปุ่ม Dash เฉพาะในขอบเขตปุ่ม (มุมขวาล่าง)
       if(this.dashBtn && this.dashBtn.visible && this.dist(p.x,p.y,this.dashBtn.x,this.dashBtn.y)<this.dashBtn.radius+8){ this.mxDash?.();if(this.state==='play')this.dashPress?.();this.doDash(); return; }   // v8.0.17 ปุ่มยุบตอนกด
 
-      // Movement starts only on the movement half; the action half never steals its owner.
+      // The first finger walks from anywhere away from the buttons; while it walks, the button half belongs to the action thumb.
       if(!this.joyBlocked(p))this.joyStart(p);
     });
     this.input.on('wheel',(p,o,dx,dy)=>{ if(this.state==='menu'&&this.menuScreen==='atlas'&&this._amRect&&this._amv){ this._amFling?.stop?.(); this._amv.y+=dy*.6; this.atlasViewClamp(); } else if(this.state==='menu'&&(this._mScrollMax||0)>0&&!this._craftRolling&&!this._bazBusy&&!this._gachaBusy){this._mVelocity=0;this.setMenuScroll((this._mScroll||0)+dy*0.6);} });
@@ -580,7 +580,11 @@ class Game extends Phaser.Scene {
     if(len>max){ const k=(len-max)/len; j.bx+=dx*k; j.by+=dy*k; dx=p.x-j.bx; dy=p.y-j.by; len=max; this.joyBase.setPosition(j.bx,j.by); }
     const m=len<=dead?0:Math.min(1,(len-dead)/(full-dead)); j.dx=len?dx/len*m:0; j.dy=len?dy/len*m:0; this.joyKnob.setPosition(j.bx+dx,j.by+dy); }
   joyEnd(){ const j=this.joy; j.active=false; j.id=-1; j.dx=0; j.dy=0; this.joyBase.setVisible(false); this.joyKnob.setVisible(false); }
-  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;const mid=(this.W||390)/2;if(this._actionPointers?.has(p.id)||(Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid))return true; if(this.sesRuneHit?.(p))return true;const near=(b,r)=>b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<r; return near(this.uniqueBtn,(this.uniqueBtn?.radius||0)+8)||near(this.supBtn,(this.supBtn?.radius||0)+8)||near(this.dashBtn,(this.dashBtn?.radius||0)+8)||!!(this.flickerBtn?.visible&&Math.abs(p.x-this.flickerBtn.x)<=this.flickerBtn.width/2&&Math.abs(p.y-this.flickerBtn.y)<=this.flickerBtn.height/2); }
+  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;if(this._actionPointers?.has(p.id)||(this.joy?.active&&this.actionSide(p)))return true; return !!this.sesRuneHit?.(p)||this.nearControls(p,this.actionSide(p)?24:8); }
+  // The half that holds the buttons (Settings: Button Side).
+  actionSide(p){const mid=(this.W||390)/2;return Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid;}
+  // Within `pad` of a visible action button: a near miss is a missed press, never a step.
+  nearControls(p,pad=8){const near=b=>!!b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<(b.radius||0)+pad,f=this.flickerBtn;return near(this.uniqueBtn)||near(this.supBtn)||near(this.dashBtn)||!!(f?.visible&&Math.abs(p.x-f.x)<=f.width/2+pad-8&&Math.abs(p.y-f.y)<=f.height/2+pad-8);}
   // v7.0 KEYBOARD (เล่นบนเบราว์เซอร์คอม): WASD/ลูกศร=เดิน · Space/Shift=Dash · E/J (กดค้าง)=Unique · F=Flicker · Esc/P=หยุด · 1-4=เลือกการ์ด
   setupKeyboard(){ const kb=this.input.keyboard; if(!kb)return; this._kbKeys=kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT',false);
     const fake=(type,btn,id)=>{ if(!btn)return; this.input.emit(type,{x:btn.x*RENDER_DPR,y:btn.y*RENDER_DPR,id}); };

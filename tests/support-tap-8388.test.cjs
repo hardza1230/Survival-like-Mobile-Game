@@ -13,7 +13,7 @@ const before=t._supKb; t.supportKillCharge(); assert.equal(t._supKb,before,'no b
 t._delveShrine='overdrive'; assert.equal(t.supportNeed(),15,'overdrive shrine -40%');
 t._supBusy=true; assert(!t.supportReady(),'not while casting');
 assert(s.includes("if(this.supBtn&&this.supBtn.visible&&this.dist(p.x,p.y,this.supBtn.x,this.supBtn.y)<this.supBtn.radius+8){ this.supportCallTap?.(); return; }"),'tap handler');
-assert(s.includes("near(this.supBtn,(this.supBtn?.radius||0)+8)"),'button blocks joystick');
+assert(s.includes("near(this.uniqueBtn)||near(this.supBtn)||near(this.dashBtn)"),'button blocks joystick');
 assert(s.includes("const ok=this.supportAssist(); if(ok===false)return; this._supT=0;"),'charge kept when no target');
 assert(s.includes("sx=x+(st.ctrlLeft?1:-1)*(r+sr+16*k); this.supBtn.setPosition(sx,dy)"),'left of Dash (mirrored for left-hand)');
 assert(s.includes("this.supportKillCharge?.();"),'KO hook');

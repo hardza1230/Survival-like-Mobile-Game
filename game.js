@@ -14014,7 +14014,7 @@ class Game extends Phaser.Scene {
       if(this.state==='levelup'){ this.pickCardAt(p.x,p.y); return; }
       if(this.state!=='play') return;
 
-      if(Save.data.settings?.ctrlLeft?p.x<this.W/2:p.x>=this.W/2)(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
+      if(this.actionSide(p)&&(this.joy?.active||this.nearControls(p,24)))(this._actionPointers||(this._actionPointers=new Set())).add(p.id);
       if(this.fpBtnHit?.(p))return;   // v8.1.111 ปุ่ม Open the Jar
       if(this.missionBtnHit?.(p))return;   // v8.1.142 ปุ่ม Start mission
       if(this.sesRunePointerDown?.(p))return;
@@ -14024,7 +14024,7 @@ class Game extends Phaser.Scene {
       // กดปุ่ม Dash เฉพาะในขอบเขตปุ่ม (มุมขวาล่าง)
       if(this.dashBtn && this.dashBtn.visible && this.dist(p.x,p.y,this.dashBtn.x,this.dashBtn.y)<this.dashBtn.radius+8){ this.mxDash?.();if(this.state==='play')this.dashPress?.();this.doDash(); return; }   // v8.0.17 ปุ่มยุบตอนกด
 
-      // Movement starts only on the movement half; the action half never steals its owner.
+      // The first finger walks from anywhere away from the buttons; while it walks, the button half belongs to the action thumb.
       if(!this.joyBlocked(p))this.joyStart(p);
     });
     this.input.on('wheel',(p,o,dx,dy)=>{ if(this.state==='menu'&&this.menuScreen==='atlas'&&this._amRect&&this._amv){ this._amFling?.stop?.(); this._amv.y+=dy*.6; this.atlasViewClamp(); } else if(this.state==='menu'&&(this._mScrollMax||0)>0&&!this._craftRolling&&!this._bazBusy&&!this._gachaBusy){this._mVelocity=0;this.setMenuScroll((this._mScroll||0)+dy*0.6);} });
@@ -14059,7 +14059,11 @@ class Game extends Phaser.Scene {
     if(len>max){ const k=(len-max)/len; j.bx+=dx*k; j.by+=dy*k; dx=p.x-j.bx; dy=p.y-j.by; len=max; this.joyBase.setPosition(j.bx,j.by); }
     const m=len<=dead?0:Math.min(1,(len-dead)/(full-dead)); j.dx=len?dx/len*m:0; j.dy=len?dy/len*m:0; this.joyKnob.setPosition(j.bx+dx,j.by+dy); }
   joyEnd(){ const j=this.joy; j.active=false; j.id=-1; j.dx=0; j.dy=0; this.joyBase.setVisible(false); this.joyKnob.setVisible(false); }
-  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;const mid=(this.W||390)/2;if(this._actionPointers?.has(p.id)||(Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid))return true; if(this.sesRuneHit?.(p))return true;const near=(b,r)=>b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<r; return near(this.uniqueBtn,(this.uniqueBtn?.radius||0)+8)||near(this.supBtn,(this.supBtn?.radius||0)+8)||near(this.dashBtn,(this.dashBtn?.radius||0)+8)||!!(this.flickerBtn?.visible&&Math.abs(p.x-this.flickerBtn.x)<=this.flickerBtn.width/2&&Math.abs(p.y-this.flickerBtn.y)<=this.flickerBtn.height/2); }
+  joyBlocked(p){if(this.fpBtnOver?.(p)||this.missionBtnOver?.(p))return true;if(this._actionPointers?.has(p.id)||(this.joy?.active&&this.actionSide(p)))return true; return !!this.sesRuneHit?.(p)||this.nearControls(p,this.actionSide(p)?24:8); }
+  // The half that holds the buttons (Settings: Button Side).
+  actionSide(p){const mid=(this.W||390)/2;return Save.data.settings?.ctrlLeft?p.x<mid:p.x>=mid;}
+  // Within `pad` of a visible action button: a near miss is a missed press, never a step.
+  nearControls(p,pad=8){const near=b=>!!b&&b.visible&&this.dist(p.x,p.y,b.x,b.y)<(b.radius||0)+pad,f=this.flickerBtn;return near(this.uniqueBtn)||near(this.supBtn)||near(this.dashBtn)||!!(f?.visible&&Math.abs(p.x-f.x)<=f.width/2+pad-8&&Math.abs(p.y-f.y)<=f.height/2+pad-8);}
   // v7.0 KEYBOARD (เล่นบนเบราว์เซอร์คอม): WASD/ลูกศร=เดิน · Space/Shift=Dash · E/J (กดค้าง)=Unique · F=Flicker · Esc/P=หยุด · 1-4=เลือกการ์ด
   setupKeyboard(){ const kb=this.input.keyboard; if(!kb)return; this._kbKeys=kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT',false);
     const fake=(type,btn,id)=>{ if(!btn)return; this.input.emit(type,{x:btn.x*RENDER_DPR,y:btn.y*RENDER_DPR,id}); };
@@ -27084,7 +27088,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(kind==='card')return {x:w/2,y:h*0.52};
     if(kind==='heal'){ let t=null; this.heals?.children?.iterate?.(o=>{ if(o&&o.active&&!t)t=o; }); if(t&&this.cameras?.main){ const cam=this.cameras.main; return {x:(t.x-cam.worldView.x)*cam.zoom,y:(t.y-cam.worldView.y)*cam.zoom}; } return null; }
     if(kind==='orb'){ let t=null,bd=1e9; const P=this.player; this.orbs?.children?.iterate?.(o=>{ if(!o||!o.active||!P)return; const d=Math.hypot(o.x-P.x,o.y-P.y); if(d<bd){bd=d;t=o;} }); if(t&&this.cameras?.main){ const cam=this.cameras.main; return {x:(t.x-cam.worldView.x)*cam.zoom,y:(t.y-cam.worldView.y)*cam.zoom}; } return null; }
-    if(kind==='move')return {x:w*0.28,y:h*0.64};
+    if(kind==='move')return {x:w*(Save.data.settings?.ctrlLeft?0.72:0.28),y:h*0.64};   // the walking thumb's side, away from Dash and Unique
     if(kind==='enemy'){ const e=this.nearestEnemy?this.nearestEnemy(2000):null; if(e&&this.cameras&&this.cameras.main){ const cam=this.cameras.main; return {x:(e.x-cam.worldView.x)*cam.zoom,y:(e.y-cam.worldView.y)*cam.zoom}; } return {x:w/2,y:h*0.4}; }
     return null; }
   /* v8.1.72 เจ้าของ: บทสอน Ruby — ปุ่ม Dash ยังไม่ขึ้นจนถึงบท Dash · ปุ่ม Unique ยังไม่ขึ้นจนถึงบท Unique */
@@ -27095,7 +27099,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.drawCombatControlBase?.(); return {dash:!hd,unique:!hu}; }
   tickTutorialCoach(dt){ const c=this._coach; if(!c||this.state!=='play')return; this.coachControls(); const steps=this.coachSteps(),step=steps[c.step]; if(!step)return; c.t+=dt;
     if(this._coachGoalTxt&&typeof step.goal==='function')this._coachGoalTxt.setText('🎯 '+step.goal(c));
-    if(this._coachSpot&&this._coachSpotKind){ const p=this.coachSpotTarget(this._coachSpotKind); if(p){ this._coachSpot.setVisible(true); this._coachSpotRing.setPosition(p.x,p.y); if(this._coachGlow)this._coachGlow.setPosition(p.x,p.y); if(this._coachShade){ const r=50,W=this.W,H=this.H,x0=Math.max(0,p.x-r),y0=Math.max(0,p.y-r),x1=Math.min(W,p.x+r),y1=Math.min(H,p.y+r),S=this._coachShade; S[0].setPosition(0,0).setSize(W,y0); S[1].setPosition(0,y1).setSize(W,H-y1); S[2].setPosition(0,y0).setSize(x0,y1-y0); S[3].setPosition(x1,y0).setSize(W-x1,y1-y0); } if(this._coachSpotKind==='move'){ this._coachDrag=((this._coachDrag||0)+dt*0.6)%1; const k=Math.sin(this._coachDrag*Math.PI*2); this._coachSpotFinger.setPosition(this.W/2+k*this.W*0.22,this.H*0.62).setAlpha(0.95); } else this._coachSpotFinger.setPosition(p.x,p.y+22); if(this._coachSpotLab)this._coachSpotLab.setPosition(p.x-52,p.y); } else this._coachSpot.setVisible(false); }
+    if(this._coachSpot&&this._coachSpotKind){ const p=this.coachSpotTarget(this._coachSpotKind); if(p){ this._coachSpot.setVisible(true); this._coachSpotRing.setPosition(p.x,p.y); if(this._coachGlow)this._coachGlow.setPosition(p.x,p.y); if(this._coachShade){ const r=50,W=this.W,H=this.H,x0=Math.max(0,p.x-r),y0=Math.max(0,p.y-r),x1=Math.min(W,p.x+r),y1=Math.min(H,p.y+r),S=this._coachShade; S[0].setPosition(0,0).setSize(W,y0); S[1].setPosition(0,y1).setSize(W,H-y1); S[2].setPosition(0,y0).setSize(x0,y1-y0); S[3].setPosition(x1,y0).setSize(W-x1,y1-y0); } if(this._coachSpotKind==='move'){ this._coachDrag=((this._coachDrag||0)+dt*0.6)%1; const k=Math.sin(this._coachDrag*Math.PI*2); this._coachSpotFinger.setPosition(p.x+k*this.W*0.14,this.H*0.62).setAlpha(0.95); } else this._coachSpotFinger.setPosition(p.x,p.y+22); if(this._coachSpotLab)this._coachSpotLab.setPosition(p.x-52,p.y); } else this._coachSpot.setVisible(false); }
     if(this.player&&c.lx!=null){ c.trav=(c.trav||0)+this.dist(this.player.x,this.player.y,c.lx,c.ly); c.lx=this.player.x; c.ly=this.player.y; }
     if(step.tap){ if(this.input.activePointer&&this.input.activePointer.isDown&&c.t>0.4)this._coachNext(); return; }
     if((step.check&&step.check(c))||(step.timeout&&c.t>=step.timeout)){ if(!c.done){c.done=true; if(this._coachGoalTxt)this._coachGoalTxt.setText('✅ Done!'); this.showBanner&&this.showBanner('✅ Great job!','',1300); this.tutGreatFx?.(); Sfx.select&&Sfx.select(); const adv=()=>{ if(this._coach!==c)return; if(this.state!=='play'){this.time.delayedCall(300,adv);return;} this._coachNext(); }; this.time.delayedCall(1600,adv);} }   // v7.9.68 รอให้ปิดการ์ดเลเวลอัพก่อน (เดิมขึ้นหน้าอธิบายทับการ์ด → การ์ดค้างแตะไม่ได้)
