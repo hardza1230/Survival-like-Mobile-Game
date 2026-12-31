@@ -2,7 +2,7 @@
 
 # Latest delivery: v8.3.293 — A Card for Every Monster
 
-- Owner, Dec 31: every monster has a card. The owner approved the full table (`docs/CARDS_WARDROBE_PLAN.md`, part D). NOT live yet. Way back: `cfa8725f` (v8.3.292, live).
+- Owner, Dec 31: every monster has a card. The owner approved the full table (`docs/CARDS_WARDROBE_PLAN.md`, part D). Live Dec 31. Way back: `cfa8725f` (v8.3.292).
 - 124 cards (`MCARDS`): 94 monsters, 15 minibosses, 15 bosses. Monster cards share 20 effects (`MCARD_TX`): the 15 of v8.3.292 plus crit chance +3%, +6% to Elites / minibosses / bosses, max HP +5%, pickup range +12%, hearts +10%. Minibosses have 15 effects of their own.
 - Limit is now per effect: two monster cards with the same effect add up, even from two different monsters. Miniboss and boss cards go in once each.
 - A monster drops its own card (1 in 6,000, found by its field name, `cardOf`). Minibosses drop 1%, not in Dream, Rift or Pinnacle runs. Foes without a card (mission guests) give a random monster card of the stage. Four monsters that no wave sends out share the kill of a look-alike, half and half (`MCARD_TWIN`).
