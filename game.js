@@ -11600,7 +11600,7 @@ function stageThreat(i){const st=STAGES[i]||STAGES[0];   // v7.8.75 เจ้า
   const mobHp=H[i]??H[14]*Math.pow(1.4,i-14),mobDmg=D[i]??D[14]*Math.pow(1.13,i-14),bossHp=B[i]??B[14]*Math.pow(1.578,i-14),bossDmg=Math.max((st.bossDmg||25)*1.3*.75,18*1.3*mobDmg*1.5);
   return {hp:Math.sqrt(mobHp*bossHp),dmg:Math.sqrt(mobDmg*bossDmg)};}
 /* v8.3.255 เจ้าของ: ค่าแนะนำตั้งจากพลังจริงของผู้เล่นตอนถึงด่าน (สูตรเดิมต่ำไป) · Medium ×1.45 · Hard ×2.5 (v8.3.283 เจ้าของ: เดิม ×2 คิดจากมอน แต่บอส/มินิบอสระดับยากเลือดจริง ×4.48 = 2.8 × 1.6) · เป็นป้ายบอกอย่างเดียว ไม่มีผลกับมอนหรือรางวัล */
-const STAGE_POWER=[140,200,260,350,500,700,950,1100,1300,1600,1700,1900,2100,2800,3400],STAGE_POWER_DIFF=[1,1.45,2.5];
+const STAGE_POWER=[140,200,260,350,500,700,950,1100,1300,1600,1700,1900,2100,2800,3400],STAGE_CARD_MIN=84,STAGE_POWER_DIFF=[1,1.45,2.5];
 function stageRecommendedPower(i,diff=1){return Math.round((STAGE_POWER[i]??STAGE_POWER[14])*(STAGE_POWER_DIFF[Math.max(1,Math.min(3,diff|0||1))-1])/10)*10;}
 const STAGES = [
   { name:'The Sour Ant Nest', en:'The Sour Ant Nest', emoji:'🐜', grid:0x2d261f, tint:0x8ee04b,
@@ -15205,7 +15205,7 @@ class Game extends Phaser.Scene {
     const name=this.add.text(x+39,y+(h<96?39:43),st.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:h<92?'13px':'15px',color:open?'#fffaf2':'#c4bdca',stroke:'#120a16',strokeThickness:2}).setOrigin(0,0.5);
     const en=this.add.text(x+39,y+61,st.en.toUpperCase(),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'8px',color:open?Phaser.Display.Color.IntegerToColor(color).rgba:'#82798d'}).setOrigin(0,0.5);
     const power=this.add.text(x+w-16,y+20,open?('⚡ '+currentPower+' / '+recommended+'  '+ps.label):('⚡ '+currentPower+' / suggested '+recommended),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:open?'10px':'8px',color:open?ps.hex:'#8f8798'}).setOrigin(1,0.5);
-    if(open&&typeof areaGearText==='function'){ const gl=this.add.text(x+71,y+20,'🎁 '+areaGearText(storyAreaLevel(index)),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe08a',stroke:'#120a16',strokeThickness:2}).setOrigin(0,.5),room=w-power.width-30-75; if(gl.width>room)gl.setScale(room/gl.width); cont.add(gl); }   /* v8.3.272 */
+    if(open&&typeof areaGearText==='function'){ const gl=this.add.text(x+71,y+20,'🎁 '+areaGearText(storyAreaLevel(index)),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe08a',stroke:'#120a16',strokeThickness:2}).setOrigin(0,.5),room=w-power.width-30-75; if(gl.width>room)gl.setScale(Math.max(.01,room/gl.width)); if(room<gl.width*.6)gl.setVisible(false); cont.add(gl); }   /* v8.3.272 · จอแคบจนอ่านไม่ออก = ซ่อน */
     if(open){const pw=power.width+14,pb=this.add.graphics();pb.fillStyle(0x0d0913,0.82);pb.fillRoundedRect(x+w-16-pw+7,y+11,pw,18,9);pb.lineStyle(1.4,ps.color,0.9);pb.strokeRoundedRect(x+w-16-pw+7,y+11,pw,18,9);cont.add(pb);}
     const desc=open?st.lore:(st.ready===false?'Boss fight and stage art are still in production':('Clear the previous stage to unlock this path'));
     const lore=this.add.text(x+39,y+h-(h<96?22:25),desc,{fontFamily:'sans-serif',fontSize:h<92?'8px':'9px',color:open?'#ddd4df':'#8f8798',wordWrap:{width:w-39-actionW-28},maxLines:2}).setOrigin(0,0.5);
@@ -15486,6 +15486,7 @@ class Game extends Phaser.Scene {
     const sKey=chip&&this.textures.exists(chip.key)?chip.key:chip?null:this.textures.exists('hr_ic_candy')?'hr_ic_candy':this.textures.exists('ic_sugar')?'ic_sugar':null,sugar=this.add.text(w-22,headY,(sKey?'':chip?chip.emoji+' ':'🍬 ')+(chip?chip.value:Save.data.sugar||0),{fontFamily:chrome.font,fontStyle:'bold',fontSize:compact?'14px':'15px',color:chrome.currency}).setOrigin(1,0.5);   // v8.0.75 ชิป Sugar มีไอคอน (แบบเดียวกับหน้า Heroes)
     // v4.63: ชื่อหน้าต้องอยู่ระหว่างปุ่ม Back (ขวาสุด x=94) กับตัวนับ Sugar — ยาวเกินให้ย่อฟอนต์ลง (เดิมจอแนวตั้งชื่อยาววิ่งทับปุ่ม)
     const room=2*Math.min(w/2-94-8,(w-12-sugar.width-(sKey?44:22)-8)-w/2);let fs=compact?20:22;while(t.width>room&&fs>12){fs--;t.setFontSize(fs+'px');}
+    if(t.width>room){ const l=102,r=w-12-sugar.width-(sKey?44:22)-8; if(t.width>r-l&&title.includes(' · '))t.setText(title.replace(' · ','\n')).setAlign?.('center'); if(r-l<60)t.setVisible(false); else { if(t.width>r-l)t.setScale((r-l)/t.width); t.setX((l+r)/2); } }   /* v8.3.284 จอกว้าง 320: ชื่อหน้าเคยชนช่อง Sugar */
     const temple=false;   // v8.0.70 เจ้าของ: หน้า Weave ไม่เข้ากับหน้าอื่น → ใช้หัวหน้าแบบเดียวกับทุกหน้า (โค้ดกรอบวิหารเก็บไว้)
     // veil = .54 เหมือนหน้าอื่น
     this.menu.add(veil?[bg,veil]:[bg]);
@@ -17879,7 +17880,7 @@ class Game extends Phaser.Scene {
     this.menu.add(note);
     const portrait=this.W<=this.H,cols=portrait?1:2,gapX=10,gapY=portrait?10:8,cardW=portrait?Math.min(this.W-28,410):Math.min(370,(this.W-38)/2),totalW=cardW*cols+gapX*(cols-1),x0=(this.W-totalW)/2;
     const barH=this.stageHeroBar?.(portrait?92:62,portrait)||0;   // v8.3.41 เจ้าของ: แถบเลือกฮีโร่บนหน้าเลือกด่าน (แตะรูป = เปลี่ยนตัวทันที)
-    const rows=Math.ceil(stageIds.length/cols),y0=(portrait?100:69)+barH,rowH=Math.min(portrait?112:90,(this.H-y0-18-gapY*(rows-1))/rows);
+    const rows=Math.ceil(stageIds.length/cols),y0=(portrait?100:69)+barH,rowH=Math.max(STAGE_CARD_MIN,Math.min(portrait?112:90,(this.H-y0-18-gapY*(rows-1))/rows));   /* v8.3.284 จอเล็ก: การ์ดไม่เตี้ยกว่าที่ตัวหนังสือ ดาว และปุ่มอยู่ได้ · ล้นจอ = เลื่อน */
     stageIds.forEach((i,pos)=>{const st=STAGES[i],col=pos%cols,row=Math.floor(pos/cols),x=x0+col*(cardW+gapX),y=y0+row*(rowH+gapY),open=i<=unlocked&&isStageReady(i);
       this.uiStageCard(this.menu,x,y,cardW,rowH,st,i,open,()=>this.startStoryStage(i)); const lz=this.tapZones[this.tapZones.length-1]; if(lz)lz.tag='stage_'+i;
       if(open){const m=(Save.data.stageStars||{})[i]|0;this.menu.add(this.add.text(x+cardW-12,y+rowH*.36,this.starText(m),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:m?'#ffd84a':'#9a8fa8',stroke:'#2a1530',strokeThickness:3}).setOrigin(1,0)); if(sweepOk(i))this.sweepBtn(x+cardW-96,y+rowH-8,i);}   // v7.8.60 ดาวรายด่าน · v8.1.70 Sweep

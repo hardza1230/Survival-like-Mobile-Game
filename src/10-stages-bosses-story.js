@@ -119,7 +119,7 @@ function stageThreat(i){const st=STAGES[i]||STAGES[0];   // v7.8.75 เจ้า
   const mobHp=H[i]??H[14]*Math.pow(1.4,i-14),mobDmg=D[i]??D[14]*Math.pow(1.13,i-14),bossHp=B[i]??B[14]*Math.pow(1.578,i-14),bossDmg=Math.max((st.bossDmg||25)*1.3*.75,18*1.3*mobDmg*1.5);
   return {hp:Math.sqrt(mobHp*bossHp),dmg:Math.sqrt(mobDmg*bossDmg)};}
 /* v8.3.255 เจ้าของ: ค่าแนะนำตั้งจากพลังจริงของผู้เล่นตอนถึงด่าน (สูตรเดิมต่ำไป) · Medium ×1.45 · Hard ×2.5 (v8.3.283 เจ้าของ: เดิม ×2 คิดจากมอน แต่บอส/มินิบอสระดับยากเลือดจริง ×4.48 = 2.8 × 1.6) · เป็นป้ายบอกอย่างเดียว ไม่มีผลกับมอนหรือรางวัล */
-const STAGE_POWER=[140,200,260,350,500,700,950,1100,1300,1600,1700,1900,2100,2800,3400],STAGE_POWER_DIFF=[1,1.45,2.5];
+const STAGE_POWER=[140,200,260,350,500,700,950,1100,1300,1600,1700,1900,2100,2800,3400],STAGE_CARD_MIN=84,STAGE_POWER_DIFF=[1,1.45,2.5];
 function stageRecommendedPower(i,diff=1){return Math.round((STAGE_POWER[i]??STAGE_POWER[14])*(STAGE_POWER_DIFF[Math.max(1,Math.min(3,diff|0||1))-1])/10)*10;}
 const STAGES = [
   { name:'The Sour Ant Nest', en:'The Sour Ant Nest', emoji:'🐜', grid:0x2d261f, tint:0x8ee04b,
