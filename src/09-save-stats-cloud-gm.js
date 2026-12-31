@@ -58,7 +58,15 @@ const Save = {
     if(!this.data.settingsAuto74){ this.data.settingsAuto74=1; this.data.settings.quality=0; }   // v7.4 Performance กลับเป็น Auto (High = DPR 3 กินหน่วยความจำกราฟิก)
     Sfx.muted=!this.data.settings.sound; applyVolSettings(this.data.settings);
     if(gearMigrated){ this.data.rev=(this.data.rev||0)+1; try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} }
+    this._stale=false; this._tabSeen?.();
     return this.data; },
+  /* v8.3.284 เปิดเกมสองแท็บ: แท็บเก่าเคยเขียนเซฟเก่าทับเซฟใหม่ · เซฟในเครื่องใหม่กว่าที่แท็บนี้เห็น = แท็บนี้หยุดเขียน แล้วโหลดเซฟใหม่ตอนอยู่เมนู */
+  _stale:false, _seen:undefined, _bagOff:false,
+  _tabSeen(){ try{ this._seen=localStorage.getItem('mochi_save'); }catch(e){} },
+  tabStale(){ if(this._stale)return true; let s=null; try{ s=localStorage.getItem('mochi_save'); }catch(e){} if(!s||s===this._seen||typeof s!=='string')return false; try{ if((JSON.parse(s).rev||0)>(this.data.rev||0))this._stale=true; }catch(e){} return this._stale; },
+  tabLoad(){ this.cancelSave?.(); if(typeof Cloud!=='undefined')clearTimeout(Cloud._pushT); this.data=JSON.parse(JSON.stringify(SAVE_DEFAULTS)); this.load(); this._bagOff=true; if(this._tabCloud){ this._tabCloud=false; this.syncCloud(); } },   // _bagOff: ถุงของรอบอาจเป็นของแท็บที่ยังเล่นอยู่ → รอเปิดเกมใหม่ค่อยจ่าย
+  tabWatch(cb){ this._onTab=cb; if(this._tabBound||typeof window==='undefined'||!window.addEventListener)return; this._tabBound=true; const go=()=>{ if(this._stale)this._onTab?.(true); };
+    window.addEventListener('storage',e=>{ if(e.key!=='mochi_save'&&e.key!==null)return; let s=this._seen; try{ s=localStorage.getItem('mochi_save'); }catch(_){} if(s===this._seen)return; this._stale=true; this._onTab?.(false); }); for(const n of ['pointerdown','keydown','focus'])window.addEventListener(n,go,true); if(typeof document!=='undefined')document.addEventListener?.('visibilitychange',()=>{ if(document.visibilityState==='visible'&&this.tabStale())go(); }); },
   _inLivePlay(){ try{ const g=typeof window!=='undefined'&&window.__g,sc=g&&g.scene&&g.scene.getScene&&g.scene.getScene('Game'); return !!(sc&&sc.state==='play'&&sc.sys&&sc.sys.isActive&&sc.sys.isActive()); }catch(e){ return false; } },
   _bindSaveLifecycle(){ if(this._saveBound||typeof window==='undefined')return; this._saveBound=true;
     const flush=()=>{ try{ this.flushSave(); }catch(e){} };
@@ -70,9 +78,10 @@ const Save = {
   flushSave(){ if(!this._saveDirty&&this._saveTimer==null)return false; this.save(true); return true; },
   save(force){ this.data.sugar=clampSugar(this.data.sugar); this._bindSaveLifecycle?.();
     if(!force&&typeof setTimeout==='function'&&this._inLivePlay?.()){ this._saveDirty=true; if(this._saveTimer==null)this._saveTimer=setTimeout(()=>{ this._saveTimer=null; if(this._saveDirty)this.save(true); },2000); return; }
+    if(this.tabStale?.()){ this.cancelSave?.(); if(typeof setTimeout==='function')setTimeout(()=>this._onTab?.(true),0); return; }
     this.cancelSave?.(); this.data.rev=(this.data.rev||0)+1; this.data.savedAt=Date.now(); try{ this.data.lastDev=Tele.id(); }catch(e){} if(typeof this.writeLocal==='function')this.writeLocal(); else { try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} } if(typeof Cloud!=='undefined')Cloud.queuePush(this.data); },
   /* v8.3.126 audit 1.2: rolling backup (≤ once a minute) + tell the player once when the phone refuses to store the save */
-  writeLocal(){ let str; try{ str=JSON.stringify(this.data); localStorage.setItem('mochi_save',str); this._writeFail=false; }catch(e){ if(!this._writeFail){ this._writeFail=true; try{ Tele.ev?.('save_write_failed',{len:str?str.length:0,msg:String(e&&e.name||e).slice(0,40)}); }catch(_){} try{ window.__g?.scene?.getScene?.('Game')?.menuToast?.('Could not save progress — free up phone storage.'); }catch(_){} } return false; }
+  writeLocal(){ let str; try{ str=JSON.stringify(this.data); localStorage.setItem('mochi_save',str); this._seen=str; this._writeFail=false; }catch(e){ if(!this._writeFail){ this._writeFail=true; try{ Tele.ev?.('save_write_failed',{len:str?str.length:0,msg:String(e&&e.name||e).slice(0,40)}); }catch(_){} try{ window.__g?.scene?.getScene?.('Game')?.menuToast?.('Could not save progress — free up phone storage.'); }catch(_){} } return false; }
     const now=Date.now(); if(now-(this._bakAt||0)>=60000){ try{ localStorage.setItem('mochi_save_bak',str); this._bakAt=now; }catch(e){} } return true; },
   unlockCoreCharacters(notify=true){let changed=false;if(!Array.isArray(this.data.chars))this.data.chars=['momo'];
     if(typeof HEROES_ALL_OPEN!=='undefined'&&HEROES_ALL_OPEN){ for(const id of Object.keys(CORE_UNLOCK_STAGE))if(!this.data.chars.includes(id)){ this.data.chars.push(id); changed=true; } return changed; }   /* v8.3.39 เจ้าของ: ปลดทุกตัวตั้งแต่เริ่ม */
@@ -81,7 +90,7 @@ const Save = {
   // ---- Cloud sync (Supabase) ----
   async syncCloud(){ if(typeof Cloud==='undefined')return; const ok=await Cloud.init();
     if(!ok){ if(typeof window!=='undefined'&&Cloud.enabled?.()&&!this._netWait){ this._netWait=true; window.addEventListener?.('online',()=>{ this._netWait=false; this.syncCloud(); },{once:true}); } return; }   /* v8.3.284 เปิดเกมตอนไม่มีเน็ต = ต่อคลาวด์เองเมื่อเน็ตมา (เดิมไม่ขึ้นคลาวด์เลยจนกว่าจะเปิดเกมใหม่) */
-    Cloud.hold=true; const remote=await Cloud.pull(); if(Cloud._pullErr){ if(typeof setTimeout==='function')setTimeout(()=>this.syncCloud(),30000); return; } Cloud.hold=false; this._cloudConflict=null;   /* v8.3.281 ระหว่างถามคลาวด์ (หรือถามไม่สำเร็จ) ห้าม push: เคยทับเซฟบนคลาวด์ด้วยเซฟที่ยังไม่ได้เทียบ */
+    Cloud.hold=true; const remote=await Cloud.pull(); if(Cloud._pullErr){ if(typeof setTimeout==='function')setTimeout(()=>this.syncCloud(),30000); return; } Cloud.hold=false; if(this.tabStale?.()){ this._tabCloud=true; return; } this._cloudConflict=null;   /* v8.3.281 ระหว่างถามคลาวด์ (หรือถามไม่สำเร็จ) ห้าม push: เคยทับเซฟบนคลาวด์ด้วยเซฟที่ยังไม่ได้เทียบ */
     try{ if(Array.isArray(Cloud._remoteStats))Stats.merge(Cloud._remoteStats); Cloud.queueStats(); }catch(e){}   // v7.8.103 Play Stats ขึ้นคลาวด์ (รวมสองฝั่ง)
     if(remote&&typeof remote==='object'){
       /* v7.8.103 เจ้าของ: เตือนเมื่อเซฟในเครื่องกับบนคลาวด์ไม่ตรงกัน · base = rev ที่ซิงก์กันล่าสุด (ต่อบัญชี)
@@ -581,7 +590,7 @@ const Cloud = {
   setBase(rev){ try{ if(this.resetPending?.())localStorage.removeItem('mochi_reset_uid'); }catch(e){} try{ if(this.user)localStorage.setItem('mochi_cloud_base',JSON.stringify({uid:this.user.id,rev})); }catch(e){} },
   async pull(){ this._pullErr=false; if(!this.ready)return null; this._remoteStats=null; try{ const {data,error}=await this.sb.from('game_saves').select('data,stats').eq('user_id',this.user.id).maybeSingle(); if(error){console.warn('[cloud] pull',error.message);this._pullErr=true;return null;} if(data)this._remoteStats=data.stats; return data?data.data:null; }catch(e){ this._pullErr=true; return null; } },   /* v8.2.60 query เดียว (เดิม 2 ครั้ง) */
   /* v8.3.284 ส่งทีละก้อน และเขียนทับเฉพาะเซฟที่เครื่องนี้เห็นล่าสุด (rev = base): เดิมเครื่องที่เปิดค้างไว้ทับเซฟใหม่จากอีกเครื่องเงียบ ๆ · force = เพิ่งเทียบเสร็จหรือผู้เล่นเลือกเอง */
-  async push(data,force){ if(!this.ready||this.hold)return; if(this._pushing){ this._pushNext=true; return; } this._pushing=true; let stale=false;
+  async push(data,force){ if(!this.ready||this.hold||(typeof Save!=='undefined'&&Save.tabStale?.()))return; if(this._pushing){ this._pushNext=true; return; } this._pushing=true; let stale=false;
     try{ const uid=this.user.id,rev=data.rev||0,base=this.base(),row={data,updated_at:new Date().toISOString()},T=this.sb.from('game_saves'); let error=null;
       if(force||this.resetPending())error=(await T.upsert({user_id:uid,...row})).error;
       else if(base!=null){ const r=await T.update(row).eq('user_id',uid).eq('data->>rev',String(base)).select('user_id'); error=r.error; stale=!error&&!(r.data&&r.data.length); }
