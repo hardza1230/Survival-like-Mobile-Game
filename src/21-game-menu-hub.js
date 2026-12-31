@@ -2343,10 +2343,11 @@
     const live=bgKey==='hub_ui_background'&&this.buildHubScene?.(bg);
     if(bg.type==='Image'&&!live)this.hubTween({targets:bg,scaleX:bg.scaleX*1.012,scaleY:bg.scaleY*1.012,duration:9000,yoyo:true,repeat:-1,ease:'Sine.inOut'});
     const shade=this.add.graphics();for(let i=0;i<24;i++){const y=h*.52+i*h*.48/24;shade.fillStyle(0x140a1e,.03+i*.03).fillRect(0,y,w,h*.48/24+1);}this.menu.add(shade);
-    const logoW=Math.min(w*.86,460),logoH=logoW*310/1200,logoY=h*.62;this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.(); this.time?.delayedCall?.(600,()=>this.warmEntryAudio?.());
+    let logoW=Math.min(w*.86,460),logoH=logoW*310/1200,logoY=h*.62;const ty=Math.min(h*.82,logoY+logoH/2+h*.12),bh=46,gap=12,y1=Math.min(ty-6,h-bh*2-gap-70)-Math.round(h*.09);   // v8.2.1+ เจ้าของ: ยกปุ่มขึ้น ~9% ของความสูงจอ
+    if(typeof Cloud!=='undefined'&&Cloud.enabled?.()&&!Cloud.isGoogle?.()){ const room=y1-10; if(logoH>room-8){ logoH=Math.max(24,room-8); logoW=logoH*1200/310; } logoY=Math.min(logoY,room-logoH/2); }   /* จอเตี้ย/แนวนอน: โลโก้อยู่เหนือปุ่มเสมอ */
+    this.startHubAmbience(h*.5);this.loadBook?.();this.loadBookPlus?.();if(!Save.data.tutorialDone)this.loadTutArt?.(); this.time?.delayedCall?.(600,()=>this.warmEntryAudio?.());
     if(this.textures.exists('hub_ui_logo')){ const logo=this.hubArt('logo',w/2,logoY,logoW,logoH);this.hubTween({targets:logo,y:logoY+3,duration:2600,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.hubEvery?.(5000,1500,()=>this.hubFlash('vfx_hub_logo_shine',w/2,logoY,logoW,logoH)); }
     else this.menu.add(this.add.text(w/2,logoY,'MOCHI MAYHEM',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.round(Math.min(40,w*.1))+'px',color:'#fff0df',stroke:'#5a2440',strokeThickness:6}).setOrigin(.5));
-    const ty=Math.min(h*.82,logoY+logoH/2+h*.12);
     this.hubText(w/2,h-Math.max(18,h*.03),'v'+GAME_VERSION,11,'#d9cce6',.5);
     /* v8.1.167 เจ้าของ: เลือก Sign in with Google หรือ Play as Guest ตั้งแต่หน้าเปิดเกม (เดิมอยู่แค่ใน Settings) · ล็อกอินแล้ว = TAP TO START + บอกบัญชี */
     const C=typeof Cloud!=='undefined'?Cloud:null,cloudOn=!!(C&&C.enabled&&C.enabled()),isG=!!(C&&C.isGoogle&&C.isGoogle());
@@ -2362,7 +2363,7 @@
       if(isG)this.hubText(w/2,ty+Math.max(26,h*.04),'☁️ '+(C.accountLabel?.()||'Google account'),11,'#bfe8cf',.5);
       this._zone(0,0,w,h,start);
     } else {
-      const bw=Math.min(w*.74,300),bh=46,gap=12,y1=Math.min(ty-6,h-bh*2-gap-70)-Math.round(h*.09),x0=w/2-bw/2;   // v8.2.1+ เจ้าของ: ยกปุ่มขึ้น ~9% ของความสูงจอ
+      const bw=Math.min(w*.74,300),x0=w/2-bw/2;
       const btn=(y,label,fill,stroke,col,fn)=>{ const g=this.add.graphics();g.fillStyle(0x140a1e,.55).fillRoundedRect(x0+2,y+4,bw,bh,14);g.fillStyle(fill,1).fillRoundedRect(x0,y,bw,bh,14);g.lineStyle(2,stroke,1).strokeRoundedRect(x0,y,bw,bh,14);
         const t=this.add.text(w/2,y+bh/2,label,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'17px',color:col}).setOrigin(.5);this.menu.add([g,t]);this._zone(x0,y,bw,bh,fn); };
       btn(y1,'Sign in with Google',0xfff7ec,0xffe08a,'#3a1830',()=>{ if(this._titleGo)return; this.doGoogleAuth(false); });
