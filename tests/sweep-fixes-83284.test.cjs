@@ -30,4 +30,6 @@ g.quitStage.call(s);assert.equal(done,1,'quit ends the run');assert.equal(paid,7
 assert(R('21-game-menu-hub.js').includes("this._botwRequested=true; this._farmFocusRequested='all'; this.startRun(i); }"));
 {const f=R('22-game-menu-heroes-expedition-forge.js'),line=f.split('\n').find(l=>l.includes('if(this._botwRequested&&(idx!==')),run=new Function('Events','EVENT_BOTW_DIFF','return function(idx){'+line+'\n}')({botwBoss:()=>6},2);
 for(const [idx,d,keep] of [[6,2,true],[0,1,false],[6,1,false],[0,2,false]]){const s={_botwRequested:true,_bossRushRequested:true,_farmFocusRequested:'all',stageDiff:d};run.call(s,idx);assert.equal(s._botwRequested&&s._bossRushRequested,keep);}}
+// Ruby guide: a button below the screen is scrolled into view, box and light follow the scrolled page
+{const s=R('25-game-story-clear.js');assert(s.includes('this.setMenuScroll(target.y+target.h/2-H*.6);}}')&&s.includes('const sc=this._mScroll||0;c.y=sc;')&&s.includes('y:Math.max(8,target.y-sc)')&&s.includes('{x:bx,y:by+sc,w:bw'));}
 console.log('sweep fixes ok');

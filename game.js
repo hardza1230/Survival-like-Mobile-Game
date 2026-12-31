@@ -26813,11 +26813,14 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอให้ปิดก่อน (เดิมซ้อนกันแล้ว tap zone ของ Ruby ถูกแย่ง) · เปลี่ยนหน้า/ออกจากเมนูระหว่างรอ = ไม่โผล่ */
     if(this._apkOv?.active){ const scr=this.menuScreen,n=(opt._apkWait|0)+1; if(n<=60)setTimeout(()=>{ if(this.state==='menu'&&this.menuScreen===scr)this.rubyGuide(lines,done,{...opt,_apkWait:n}); },1000); return; }
     const W=this.W,H=this.H,oldZones=this.tapZones.slice(),target=oldZones.find(z=>z.tag===(opt.target||'chapter'))||oldZones.find(z=>!z.back),c=this.add.container();this.menu.add(c);this._rubyTalk=c;
+    /* ปุ่มที่ชี้อยู่นอกจอ (จอเตี้ย) = เลื่อนหน้าให้เห็นก่อน · กล่องและความมืดวาดตามจอที่เลื่อนแล้ว */
+    if(target&&target.fixedY==null&&this._mScrollMax>0){const top=target.y-(this._mScroll||0);if(top<0||top+target.h>H-8){this._mVelocity=0;this.setMenuScroll(target.y+target.h/2-H*.6);}}
+    const sc=this._mScroll||0;c.y=sc;
     let i=0,at=Date.now(),closed=false;const tweens=[];
     c.once('destroy',()=>{tweens.forEach(t=>t.remove());if(this._rubyTalk===c)this._rubyTalk=null;});
     const close=()=>{if(closed||!c.active)return;closed=true;this.tapZones=oldZones;c.destroy();done?.();};
     const render=()=>{tweens.splice(0).forEach(t=>t.remove());c.removeAll(true);
-      const r=target?{x:Math.max(8,target.x),y:Math.max(8,target.y),w:Math.min(target.w,W-16),h:Math.min(target.h,H-16)}:{x:W*.2,y:H*.25,w:W*.6,h:80},g=this.add.graphics();
+      const r=target?{x:Math.max(8,target.x),y:Math.max(8,target.y-sc),w:Math.min(target.w,W-16),h:Math.min(target.h,H-16)}:{x:W*.2,y:H*.25,w:W*.6,h:80},g=this.add.graphics();
       g.fillStyle(0x08050d,.7).fillRect(0,0,W,r.y).fillRect(0,r.y+r.h,W,Math.max(0,H-r.y-r.h)).fillRect(0,r.y,r.x,r.h).fillRect(r.x+r.w,r.y,Math.max(0,W-r.x-r.w),r.h);
       g.lineStyle(3,0xffd590,1).strokeRoundedRect(r.x,r.y,r.w,r.h,12);c.add(g);
       const bw=Math.min(W-24,440),bx=(W-bw)/2,tx=this.add.text(bx+18,0,lines[i],{fontFamily:'NunitoUI, sans-serif',fontSize:'14px',color:'#fff1df',wordWrap:{width:bw-36},lineSpacing:4}),bh=tx.height+86,by=r.y+r.h+bh+20<H?r.y+r.h+16:Math.max(12,r.y-bh-16);
@@ -26827,7 +26830,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       c.add(this.add.text(bx+bw-18,by+bh-15,i===lines.length-1?'Got it ›':'Next ›',{fontFamily:'NunitoUI, sans-serif',fontSize:'13px',color:'#ffe0a0'}).setOrigin(1,1));
       if(c._voicePage!==i){this.voiceStop?.(c);c._voicePage=i;const page=i;if(!this.voiceLine?.('ruby',lines[i],()=>c.active&&c._voicePage===page,c))Sfx.voiceBlip?.('ruby');}c._rubyGuideLayout={target:r,body:{x:bx,y:by,w:bw,h:bh},text:tx,page:i};
       const next=()=>{if(Date.now()-at<400)return false;at=Date.now();if(++i>=lines.length)close();else render();return true;};   /* แตะตรงไหนก็ไปต่อ · หน้าสุดท้ายแตะปุ่มที่ส่องไฟ = ใช้ปุ่มนั้นเลย */
-      this.tapZones=[{x:0,y:this._mScroll||0,w:W,h:H,tag:'ruby_guide_any',noBounce:true,fn:next},{x:bx,y:by,w:bw,h:bh,tag:'ruby_guide_next',noBounce:true,fn:next}];
+      this.tapZones=[{x:0,y:this._mScroll||0,w:W,h:H,tag:'ruby_guide_any',noBounce:true,fn:next},{x:bx,y:by+sc,w:bw,h:bh,tag:'ruby_guide_next',noBounce:true,fn:next}];
       if(target&&typeof target.fn==='function'&&i===lines.length-1)this.tapZones.splice(1,0,{...target,tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}});
     };render();
   }
