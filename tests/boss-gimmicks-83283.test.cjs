@@ -31,6 +31,8 @@ ok(8,(g,b,q,dt)=>{const a=Math.atan2(g.player.y,g.player.x)+.5;go(g,Math.cos(a)*
 ok(11,(g,b,q,dt)=>{const f=q.L.find(f=>!f.done);if(f)go(g,f.x*.6,f.y*.6,dt);});
 ok(12,(g,b,q,dt)=>go(g,q.px+q.T.x-b.x,q.py+q.T.y-b.y,dt));
 ok(13,(g,b,q,dt)=>{const s=q.L[q.i];if(s)go(g,s.x,s.y,dt);});
+// flowers never land under the boss, even with the boss in a corner of the room
+{const old=ctx.inMapPt;ctx.inMapPt=(x,y,m)=>[Math.max(-60+m,Math.min(900,x)),Math.max(-60+m,Math.min(900,y))];const g=mk(11),b=boss(),q={};g.player.x=30;g.player.y=30;g.gmk_flowers0(b,q);for(const f of q.L)assert(Math.hypot(f.x-b.x,f.y-b.y)>=110,'clear of the boss: '+JSON.stringify(q.L));ctx.inMapPt=old;}
 {const x=run(11);assert(x.b.hp>500&&x.b.hp<=580,'flowers heal at most ~7%: '+x.b.hp);}
 // C3-5 changes with the phase
 {const g=mk(14),b=boss();assert.deepEqual([J(g.gmkList(b)),J(g.gmkList({phase2:true})),J(g.gmkList({phase2:true,phase3:true}))],[['bite','lanes'],['echo','mirror'],['pads','shades']]);}
