@@ -2237,7 +2237,8 @@
   }
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
   /* v8.3.256 เจ้าของ: ภารกิจรอง = กองกลางกองเดียว (ทุกใบที่ปลดแล้ว home ≤ ด่านนี้) น้ำหนักเท่ากัน × อัป Atlas · ด่านที่ยังไม่เคยผ่าน: ใบใหม่ของด่านนั้นออกแน่นอน ช่องที่เหลือสุ่มจากกอง */
-  c1SideDeck(i){ const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
+  /* ผ่าน C1-1 ครั้งแรก = ไม่มีภารกิจรอง (เล่นซ้ำค่อยมี) · ดาวและรางวัลผ่านครั้งแรกไม่เกี่ยวกับภารกิจรอง */
+  c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
     if(!late)pool=C1_SIDE_EVENTS.filter(e=>e.home<=i);
     else { const c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[];
       pool=C2_SIDE_MISSIONS.filter(m=>m.home<=i).map(m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]})).concat(c1); }

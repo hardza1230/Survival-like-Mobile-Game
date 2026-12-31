@@ -4,7 +4,7 @@ assert(s.includes("HARD_BOSS_AFX_SKIP=['swift','splitter']"));
 assert(s.includes('this.miniIntro(b);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);'),'miniboss hook');
 assert(s.includes("st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);"),'boss hook');
 assert(s.includes('function sideDealN(i){ return (i|0)===0?SIDE_DEAL_N_FIRST:SIDE_DEAL_N; }')&&s.includes('SIDE_DEAL_N_FIRST=2'));
-assert(s.includes('c1SideDeck(i){ const n=sideDealN(i)'),'side deck uses sideDealN');
+assert(s.includes('c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i)'),'side deck uses sideDealN');
 const m=/  hardBossAffix\(b\)\{[^\n]*\n/.exec(s);assert(m);
 const ctx={ELITE_AFFIXES:['swift','armored','volatile','vampiric','splitter','frost','warden','toxic'].map(id=>({id})),HARD_BOSS_AFX_SKIP:['swift','splitter'],Math};vm.createContext(ctx);
 vm.runInContext('class G{'+m[0]+'\n}; this.G=G;',ctx);const g=new ctx.G();let hard=true,applied=[];g.storyHard=()=>hard;g.eliteAffixApply=(b,ids,lite)=>{b._afx=ids;applied.push([ids,lite]);};
