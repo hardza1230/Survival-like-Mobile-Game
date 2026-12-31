@@ -557,12 +557,12 @@ class Game extends Phaser.Scene {
   setupKeyboard(){ const kb=this.input.keyboard; if(!kb)return; this._kbKeys=kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT',false);
     const fake=(type,btn,id)=>{ if(!btn)return; this.input.emit(type,{x:btn.x*RENDER_DPR,y:btn.y*RENDER_DPR,id}); };
     kb.on('keydown',ev=>{ const k=ev.code; if(ev.repeat)return; Sfx.unlock&&Sfx.unlock();
-      if(k==='Escape'||k==='KeyP'){ if(this.state==='play'||this.state==='paused')this.togglePause(); return; }
+      if(k==='Escape'||k==='KeyP'){ if(this.state==='play'||this.state==='paused')this.togglePause(); else if(k==='Escape')this.keyNav?.(k); return; }
       if(this.state==='levelup'&&/^Digit[1-4]$/.test(k)){ const c=(this.lvlCards||[])[+k.slice(5)-1]; if(c){ const x=(c.left+c.right)/2,y=(c.top+c.bottom)/2; this.levelCardReadyAt=0; this.pickCardAt(x,y); if(this.state==='levelup'&&this._pendingCardConfirm===c)this.pickCardAt(x,y); } return; }
       { const L=this.state==='rolling'?this._rollBtns:this.state==='rewardChoice'?this._rewardBtns:null;   // v7.2 Jackpot/wheel/mystery/reward: 1-9 = button · Space/Enter = only button (STOP)
         if(L&&L.length){ const d=/^(Digit|Numpad)([1-9])$/.exec(k); if(d){ const z=L[+d[2]-1]; if(z)z.fn(); return; }
           if((k==='Space'||k==='Enter'||k==='NumpadEnter')&&L.length===1){ L[0].fn(); return; } } }
-      if(this.state!=='play')return;
+      if(this.state!=='play'){ this.keyNav?.(k); return; }   // v8.3.284 เมนูเล่นด้วยคีย์บอร์ดได้
       if(k==='Space'||k==='ShiftLeft'||k==='ShiftRight'){ if(this.dashBtn&&this.dashBtn.visible)this.mxDash?.();this.doDash(); return; }
       if(k==='KeyE'||k==='KeyJ'){ if(this.uniqueBtn&&this.uniqueBtn.visible){ this._kbUnique=true; fake('pointerdown',this.uniqueBtn,-77); } return; }
       if(k==='KeyQ'){ if(this.supBtn&&this.supBtn.visible)this.supportCallTap?.(); return; }   // v8.3.88 PC: Q = เรียกตัวช่วย
