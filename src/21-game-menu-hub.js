@@ -1145,8 +1145,8 @@
   // 🌀 Mochi Rift menu — เลือก Tier · สุ่มด่าน+mod (Reroll ฟรี) · Pinnacle ใช้ 3 กุญแจ
   recipeBag(){ if(!Array.isArray(Save.data.recipes))Save.data.recipes=[]; return Save.data.recipes; }
   // R9: เซฟเก่าที่เคยเล่น Rift → แจก recipe ตาม Tier ที่ไปถึง 1 ครั้ง (กุญแจเดิมใช้เปิด Pinnacle ต่อได้)
-  startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
-    Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this.startRun(14); }
+  startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
+    Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); }
   buildAtlas(){
     this._amBand=null;this._amView=null;this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amDrag=null;
     if(this._atlasTab!=='tree'){ this.menu.add(this.add.rectangle(0,0,this.W,this.H,0x28122a,1).setOrigin(0)); this.buildAtlasMap(); this.menu.setVisible(true); return; }

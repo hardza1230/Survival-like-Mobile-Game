@@ -10,4 +10,6 @@ assert.equal(R('25-game-story-clear.js').split('if(hl&&(hl.prog||/→/.test(hl.t
 // Vault Altar as a side mission: a won round opens Take / Risk, its countdown really counts down
 assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes(K.o.type)||K.o._ultResult))this.stackComplete()")&&R('24-game-missions.js').includes("if(o.type!=='vaultAltar'&&o.type!=='ultimatum')S.t=(S.t||0)+dt;"));
 {const s=R('25-game-story-clear.js');assert(s.includes("tag:'ruby_guide_any'")&&s.includes("tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}"),'Ruby guide: tap anywhere, the lit button works on the last page');}
+// The Last Bite: paying starts the run at once, a leftover request never turns another room into it
+{const h=R('21-game-menu-hub.js'),i=h.indexOf('  startPinnacle(){'),b=h.slice(i,i+2600);assert.equal(b.split("this._farmFocusRequested='all'; this.startRun(14)").length,3);assert(R('22-game-menu-heroes-expedition-forge.js').includes('if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;'));}
 console.log('sweep fixes ok');
