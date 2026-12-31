@@ -15,4 +15,8 @@ const run=bump=>{ const q=[],g=new G(),b={active:true,hp:9,phase2:false,setVeloc
 { const {b,q}=run(1); assert.ok(!b._tired&&!q.length,'hit you = no opening'); }
 { const {b,q,g}=run(0); g._bossEpoch=8; b._tired=false; q.shift()[1](); assert.ok(!b._tired); }
 assert.ok(src.includes('if(e._tired&&e.royalGuard&&!e.isBoss&&!this._rawPctHit)amount*=QUEEN_TIRED_DMG')&&m('touchEnemy').includes('if(bigTouch)e._bump=1;')&&src.includes('e._tired=false;e._gmkHold=0;'));
+// owner: 0.4 s safe after a hit in C1-1 only, 0.2 s in every other Story stage and in dreams
+{ const S=vm.runInNewContext(/const HURT_SAFE_C11[^\n]*/.exec(src)[0]+'\nconst HURT_SAFE=.2;(class{'+m('hurtSafe')+'})'),at=o=>Object.assign(new S(),o).hurtSafe();
+  assert.equal(at({stageIndex:0,_v83Run:true}),.4); for(let i=1;i<15;i++)assert.equal(at({stageIndex:i,_v83Run:true}),.2,'stage '+i); assert.equal(at({stageIndex:0,_v83Run:false,_dream:{}}),.2);
+  assert.equal(m('hurtPlayer').split('this.hurtSafe?.()??HURT_SAFE').length,4); assert.ok(m('touchEnemy').includes('this.hurtSafe?.()??HURT_SAFE')); }
 console.log('first pack and first miniboss ok');

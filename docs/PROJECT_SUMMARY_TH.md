@@ -138,7 +138,7 @@
 | VFX ฮีโร่และพื้นด่าน (v8.3.197) | กระสุนฮีโร่ชัดขึ้น เอฟเฟกต์ใหญ่ไม่บังจอ พื้น Chapter 1 ไม่มีรอยต่อและมีของตกแต่ง (ดาเมจ/ระยะเท่าเดิม) |
 | ท่าโจมตีฮีโร่ (v8.3.196) | ภาพไม่ถูกตัด เท้า/ขนาดตัวคงที่ หันหาเป้า แสงตรงกระสุน และมีท่ายิงสั้นตอนวิ่ง · ดาเมจและความถี่เท่าเดิม |
 | ตัวช่วยค้าง / ช้าค้าง / เมมกราฟิก (v8.3.195) | `supportClear` ตอนออกและเข้าด่าน · `physSpeedReset/Tick/Clear` คืนความเร็วปกติเสมอ · `installTexHalf` ชีตใหญ่ครึ่งความละเอียดใน GPU บน Android |
-| อมตะหลังโดนตี (v8.3.194) | Story + Nightmare = 0.2 วิ (`HURT_SAFE` v8.3.253) · ชนตัวบอส 1 วิ · `hurtPlayer(dmg, ix)` · ix = วินาที 0–1 (นอกช่วงใช้ .5) × `HURT_IFRAME_MUL` .8 · ชนบอส/มินิบอส 1.0 วิ · เริ่มด่านล้างเป็น 0 |
+| อมตะหลังโดนตี (v8.3.194) | Story + Nightmare = 0.2 วิ (`HURT_SAFE` v8.3.253) · C1-1 = 0.4 วิ (`HURT_SAFE_C11` · `hurtSafe`) · ชนตัวบอส 1 วิ · `hurtPlayer(dmg, ix)` · ix = วินาที 0–1 (นอกช่วงใช้ .5) × `HURT_IFRAME_MUL` .8 · ชนบอส/มินิบอส 1.0 วิ · เริ่มด่านล้างเป็น 0 |
 | ล็อกอิน Google ในแอป (v8.3.193) | Custom Tab → `LOGIN_RETURN_URL` (สคริปต์บนสุดของ `index.html`) → `intent://` เปิดแอป + ปุ่มสำรอง · ไม่สำเร็จ = แจ้งผู้เล่น + บันทึก event `login` |
 | รายงาน Closed test | `docs/telemetry/closed_test_report.sql` อ่าน `run_stats` อย่างเดียว · นับเฉพาะแอปบนมือถือ |
 | ลบบัญชีในแอป (v8.3.191) | Settings → Account → Delete Account / Delete My Data (ยังไม่ล็อกอิน) กด 3 ครั้ง · `Cloud.deleteAccount` → ฟังก์ชัน Supabase `delete_my_account` (`docs/sql/delete_my_account.sql`) ลบบัญชี เซฟ สถิติ · ล้มเหลว = ไม่แตะข้อมูลในเครื่อง |

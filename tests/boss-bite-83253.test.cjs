@@ -24,7 +24,7 @@ for(const o of [{},story]){const g=mk(o);g.player.hp=500;g.elapsed=10;let sum=0;
 assert.equal(mk({_dream:null}).healCap(400),400,'other modes have no cap');
 for(const [o,want] of [[{},.2],[{_dream:null,_v83Run:true},.2],[{_dream:null},.4]]){const g=mk(o);g.hurtPlayer(66,.5);near(g.player.iframe,want,'safe time');}
 near(ctx.HP(8),1.12**7,'HP growth');near(ctx.DMG(8),1.15**7,'damage growth');
-const touch=method('touchEnemy');assert(touch.includes('if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=HURT_SAFE;'));assert(touch.includes('this.player.maxhp*DREAM_HIT.heavy')&&touch.includes('_bt&&this._dream?DREAM_HIT.heavyRaw:1'));
+const touch=method('touchEnemy');assert(touch.includes('if((this._dream||this._v83Run)&&!bigTouch)this.player.iframe=this.hurtSafe?.()??HURT_SAFE;'));assert(touch.includes('this.player.maxhp*DREAM_HIT.heavy')&&touch.includes('_bt&&this._dream?DREAM_HIT.heavyRaw:1'));
 assert((s.match(/this\.healCap\?\.\(/g)||[]).length>=12&&s.includes('if(s.healCap)amount=s.healCap(amount);'),'every steady heal goes through the cap');
 assert(method('hitByFoe').includes('if(bs)this.hurtPlayer(b.dmg||10,0.5); else this.mobHurt(b.dmg||10,0.5);'));
 assert(/amount\*=1-Math\.min\(FORGE_DR_CAP,reduction\);if\(s\._hitMin>0\)amount=Math\.max\(amount,s\._hitMin\);/.test(s),'minimum lands before barriers');

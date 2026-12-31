@@ -115,6 +115,7 @@ const CROSSROADS=[
   {id:'rest',name:'Recover HP',desc:'Restore 40% of maximum HP',detail:'No cost',artKey:'heal',color:0x8ff0b0}
 ];
 // v4.89.1: เวลาอมตะหลังโดนตี ×0.6 (เจ้าของ: อยากให้โดนตีถี่ขึ้น) · ชน 0.6→0.36s · กระสุน 0.5→0.3s
+const HURT_SAFE_C11 = 0.4;   // เจ้าของ 31 ธ.ค. 2026: เฉพาะ C1-1 อมตะหลังโดน 0.4 วิ (hurtSafe)
 const HURT_SAFE = 0.2;   // v8.3.253 เจ้าของ: อมตะหลังโดน 0.2 วิ ใน Story + Nightmare (เดิม 0.4–0.48) · ชนตัวบอส/มินิบอสยัง 1 วิ (BIG_TOUCH_IFRAME) · โหมดอื่นใช้ HURT_IFRAME_MUL
 const HURT_IFRAME_MUL = 0.8;   // v6.55.68 เจ้าของ: อมตะหลังโดนตีนานขึ้น (0.6→0.8)
 const STORE_APK_URL = 'https://github.com/hardza1230/Survival-like-Mobile-Game/releases/download/store-apk-latest/mochi-mayhem-store-test.apk', STORE_VERSION_URL = 'https://hardza1230.github.io/Survival-like-Mobile-Game/version.json';   // v8.3.9 Store-like test APK update check
