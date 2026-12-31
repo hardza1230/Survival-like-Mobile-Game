@@ -42,7 +42,7 @@ const SIDE_C1_IN_C2=true;   // v8.3.164 เจ้าของ: กองภา�
 const SFX_CRIT_GAP=.2,SFX_RECIPE_GAP_MS=600;   // v8.3.164 เจ้าของ: เสียงติ้งตอนตีถี่เกิน (สูตร Grandma ยิงได้ 8 ครั้ง/วิ เดิมเว้น 140ms · คริเดิมเว้น .09 วิ)
 const GEAR_TRADE_IN_BAZAAR=true;   // v8.3.165 เจ้าของ: Gear Trade-in ย้ายกลับไปเป็นแท็บใน Bazaar (เดิม v8.3.77 อยู่ในกระเป๋า Equipment)
 const GEAR_AUTO_BTN=false;   // v8.3.164 เจ้าของ: เอาปุ่ม ⚡ Auto (รวมของอัตโนมัติ) ในหน้า Equipment ออก · Merge ทีละชิ้นยังใช้ได้
-const ELITE_AFX_CHANCE={c3:.25,c4:.40,delve:.50},ELITE_AFX_DOUBLE_DEPTH=15,ELITE_AFX_XP=.5;
+const ELITE_AFX_CHANCE={c3:.25,c4:.40,delve:.50,medium:.5/* Story ระดับ Medium ตั้งแต่ C1-3 */},ELITE_AFX_DOUBLE_DEPTH=15,ELITE_AFX_XP=.5;
 const ELITE_AFX={swiftSpd:1.4,armorDr:.7,volatileR:110,volatileMs:800,volatileHp:.15,vampHeal:.15,splitN:2,frostR:120,frostSlow:.75,wardenEvery:6,wardenR:170,wardenShield:.2,toxicEvery:1,toxicLife:3,toxicR:38,toxicDmg:.35};
 const ELITE_AFFIXES=[
   {id:'swift',emoji:'⚡',name:'Swift',color:0xffe14d},

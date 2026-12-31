@@ -3,8 +3,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const src=fs.readFileSync('game.js','utf8');
 function method(name){const at=src.indexOf('\n  '+name+'(');assert(at>=0,name);const tail=src.slice(at+2);const next=/\n  [A-Za-z_]\w*\([^\n]*\)\s*\{/.exec(tail);return tail.slice(0,next?next.index:undefined);}
 const consts=src.match(/const ELITE_AFX_CHANCE=[^\n]+\nconst ELITE_AFX=[^\n]+\nconst ELITE_AFFIXES=\[[\s\S]*?\n\];/)[0];
-const names=['eliteAffixChance','eliteAffixRoll','eliteAffixApply','eliteAffixHas','eliteAffixFxOff','eliteAffixClear','eliteAffixTick','eliteAffixAbsorb','eliteAffixOnHit','eliteAffixDeath'];
-const K=vm.runInNewContext(consts+';class K{'+names.map(method).join('\n')+'\n};[K,ELITE_AFFIXES,ELITE_AFX,ELITE_AFX_CHANCE]',{Math,Sfx:{a32:()=>true}});   /* v8.3.103 A32 sound hooks */
+const names=['storyMedium','eliteAffixChance','eliteAffixRoll','eliteAffixApply','eliteAffixHas','eliteAffixFxOff','eliteAffixClear','eliteAffixTick','eliteAffixAbsorb','eliteAffixOnHit','eliteAffixDeath'];
+const K=vm.runInNewContext(consts+';class K{'+names.map(method).join('\n')+'\n};[K,ELITE_AFFIXES,ELITE_AFX,ELITE_AFX_CHANCE]',{Math,STORY_DIFF_ON:true,Sfx:{a32:()=>true}});   /* v8.3.103 A32 sound hooks */
 const [Cls,AFF,AX,CH]=K;
 assert.equal(AFF.length,8,'8 affixes');assert.equal(AFF.map(a=>a.id).join(),'swift,armored,volatile,vampiric,splitter,frost,warden,toxic');
 const mk=()=>{const destroyed=[];const g=()=>{const o={clear(){},lineStyle(){},strokeEllipse(){},strokeCircle(){},fillStyle(){},fillEllipse(){},fillCircle(){},setDepth(){return o;},setAlpha(){},destroy(){destroyed.push(o);}};return o;};
@@ -12,6 +12,7 @@ const mk=()=>{const destroyed=[];const g=()=>{const o={clear(){},lineStyle(){},s
 // chance by chapter
 const k=mk();k.stageIndex=4;assert.equal(k.eliteAffixChance(),0,'C1 none');k.stageIndex=9;assert.equal(k.eliteAffixChance(),0,'C2 none');
 k.stageIndex=10;assert.equal(k.eliteAffixChance(),.25,'C3 25%');k.stageIndex=15;assert.equal(k.eliteAffixChance(),.40,'C4 40%');
+for(const [i,d,want] of [[1,2,0],[2,2,.5],[7,2,.5],[12,2,.5],[7,1,0],[12,1,.25]]){const q=mk();q.stageIndex=i;q.stageDiff=d;assert.equal(q.eliteAffixChance(),want,'Medium from C1-3: '+i+' '+d);}
 k.recipeMode=true;assert.equal(k.eliteAffixChance(),.5,'Delve 50%');k._inTutorial=true;assert.equal(k.eliteAffixChance(),0,'tutorial none');
 // roll: Delve depth 15+ gives 2 distinct affixes; non-elite never rolls
 const d=mk();d.recipeMode=true;d._delveRun={depth:15};const R=Math.random;Math.random=()=>0;

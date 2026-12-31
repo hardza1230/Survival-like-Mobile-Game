@@ -203,7 +203,7 @@
     DIFFS.slice(0,3).forEach((d,k)=>{ const y=py+96+k*(bh+gap),bx=px+14,bw=pw-28,got=(mask&STORY_DIFF_STARS[k])===STORY_DIFF_STARS[k],b=this.add.graphics();
       b.fillStyle(0x3a2a4c,1).fillRoundedRect(bx,y,bw,bh,14).lineStyle(2,d.color,1).strokeRoundedRect(bx,y,bw,bh,14); c.add(b);
       T(bx+16,y+22,d.emoji+' '+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); { const p=this.powerStatus?.(idx,k+1); if(p)T(bx+138,y+22,'⚡ '+p.rec,13,p.hex,true,0); } T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
-      T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1))+(k===2&&BOSS_GMK_HARD[idx]?' · Boss uses 2 tricks':''),11,'#ffe08a',true,0); T(bx+16,y+44,k?'Monster HP ×'+d.hp+(k===2?' (bosses ×4.5)':'')+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · mods':''):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
+      T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1))+(k===2&&BOSS_GMK_HARD[idx]?' · Boss uses 2 tricks':k===1&&idx>=2?' · Some Elites have mods':''),11,'#ffe08a',true,0); T(bx+16,y+44,k?'Monster HP ×'+d.hp+(k===2?' (bosses ×4.5)':'')+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · mods':''):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
       this._zone(bx,y,bw,bh,()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; go(k+1); }); this.tapZones[this.tapZones.length-1].tag='diff_'+(k+1); });
     const cy=py+ph-28; T(W/2,cy,'Cancel',13,'#ffb4b4',true); this._zone(W/2-70,cy-16,140,32,close); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='diff_cancel';
   }
