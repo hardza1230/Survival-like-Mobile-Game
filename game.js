@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.281';
+const GAME_VERSION = '8.3.282';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -499,6 +499,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.282',date:'2026-12-31',title:'Root Hollow and Nightmare Fixes',items:['Closing the app in the middle of a Root Hollow room now brings home half the Sugar, the same as quitting','Closing it at the doors still brings home everything','Nightmare bosses no longer gain extra HP from your run level']},
   {v:'8.3.281',date:'2026-12-31',title:'Playtest Round 1 Fixes',items:['Chests you paid for are kept even if the app closes before they open','Cloud saves are safer when a phone loses its save or a reset happens offline','Winning after a revive now counts for daily quests and hero wins','Chapter 3 waves now have their short rest after the miniboss','Leaving a stage gives the hero EXP shown on the summary, once','Rotating the phone during a stage opens the pause menu']},
   {v:'8.3.280',date:'2026-12-31',title:'Three New Nightmares',items:['The Endless Banquet, The Lullaby Garden and The Hollow Crown open in the Dream Gate at Dream Level 3, 5 and 8, each with its own rule and boss','Nightmare bosses now drop materials: use 3 on a matching piece of gear for +5 Item Level','The three new bosses let you pick which material you take']},
   {v:'8.3.279',date:'2026-12-30',title:'Battle Outfits Are Back',items:['Every hero wears the Battle Outfit as the main outfit again','Everyday outfits stay free in Wardrobe, Skins']},
@@ -15498,7 +15499,7 @@ class Game extends Phaser.Scene {
       n+=this.texEvict(k=>stageRunSkip(k,-1,false,false)||k==='mini_jelly_animated'||k==='feast_target_animated',null,true,{core:true}); if(this.texMB()<=MENU_TEX_CAP_MB)return n;
       this.menu.removeAll(true); const own=menuGroupRe(s),m=this.texEvict((k,c)=>c==='stage'||(c==='menu'&&!own.test(artUrl(k))),MENU_TEX_CAP_MB,true); n+=m;
       if(m&&this._menuArtTry)for(const k of Object.keys(this._menuArtTry))if(k!==s)delete this._menuArtTry[k]; }catch(e){} return n; }
-  buildMenuScreen(){ this.chestPendingClaim?.(); if(this.state==='menu'&&typeof Save!=='undefined'&&Save.data?.delveBag){ const B=this.delveBagClaim?.(); if(B&&(B.sugar||B.gear))this.time?.delayedCall?.(900,()=>this.menuToast?.('🎒 Your last dive came home safe · 🍬 +'+B.sugar+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8')); }   /* v8.3.240 แอปถูกปิดกลาง Delve = กลับบ้าน */
+  buildMenuScreen(){ this.chestPendingClaim?.(); if(this.state==='menu'&&typeof Save!=='undefined'&&Save.data?.delveBag){ const B=this.delveBagClaim?.(); if(B&&(B.sugar||B.gear))this.time?.delayedCall?.(900,()=>this.menuToast?.((B.half?'🎒 Your last dive ended mid-room · half the Sugar came home · 🍬 +':'🎒 Your last dive came home safe · 🍬 +')+B.sugar+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8')); }   /* v8.3.240 แอปถูกปิดกลาง Delve = กลับบ้าน */
     if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }   /* v8.3.178 กำลังโหลดเข้าด่าน: ไม่วาด/โหลดภาพเมนูซ้อน */ if((this._diffC?.active||(this._gearUpC?.active&&this._gearUpC._wh===this.W+'x'+this.H))&&this.state==='menu')return;   /* v8.3.182 ภาพเมนูโหลดเสร็จทีหลังห้ามลบหน้าต่างเลือกความยาก (ปิดหน้าต่าง = วาดใหม่เอง) */
     if(this.menuScreen!=='dig'&&this._gardenAmb)this.gardenAmbient?.(false); if(this.menuScreen==='heroReveal')return; if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
     if(this._chestOpen||this._rubyTalk?.active)return; this.cancelMenuMotion(); const s=((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&this.menuScreen==='craft')?(this.menuScreen='gear'):(this.menuScreen||'hub'); this._jrSkin=false; if(Save._cloudConflict){ this.stopHubMotion?.(); this.buildCloudConflict(); return; }if(s==='atlas'&&this.state==='menu'&&this.mcGate?.('s17',()=>this.buildMenuScreen()))return;   // v8.0.2 Motion Comic ก่อน Delve ครั้งแรก
@@ -20295,10 +20296,10 @@ class Game extends Phaser.Scene {
     const heal=Math.min(p.maxhp-p.hp,p.maxhp*DELVE_DIVE.heal); if(heal>0){ p.hp+=heal; this.popHeal?.(p.x,p.y,Math.round(heal)); this.drawBars?.(); } if(add>0)this.floatText?.(p.x,p.y-80,'🎒 +'+add+' Sugar','#ffd166');
     if(nd.mission)this.missionTexNeed?.([nd.mission]); const R=this.delveRoomOpen(nd); if(R){ R.sits=sits; this.delveRoomBanner(nd,R); } this.delveBagSave(); }
   delveGoHome(){ if(!this._delveRun||this.mode!=='doors')return; this.mode='reward'; this._diveHome=true; Save._threadMul=1; this._stageReward=null; this.onStageClear(); }
-  /* ถุงในเซฟ: เขียนตอนผ่านห้องและตอนแอปถูกพับ · รอบจบแบบใดก็ตาม = ลบ · เปิดเกมใหม่แล้วยังเจอ = แอปถูกปิดกลางทาง → แจกคืนเต็ม */
-  delveBagSave(){ if(!this.delveDive()||this._sugarDeposited||['clear','reward'].includes(this.mode)||['menu','dead','summary'].includes(this.state)||typeof Save==='undefined'||!Save.data)return false; Save.data.delveBag={s:Math.max(0,Math.round(this.sugarStage||0)),b:(this._runBoxes||[]).slice(0,40),...(this.areaLevel?{a:this.areaLevel()}:{})}; Save.save?.(); return true; }
+  /* ถุงในเซฟ: เขียนตอนผ่านห้องและตอนแอปถูกพับ · รอบจบแบบใดก็ตาม = ลบ · เปิดเกมใหม่แล้วยังเจอ = แอปถูกปิดกลางทาง → ปิดหน้าประตู = เต็ม · ปิดกลางห้อง = ครึ่ง Sugar เท่ากับกด Quit (v8.3.282 เดิมเต็มเสมอ = ใช้หนีโทษตายได้) */
+  delveBagSave(){ if(!this.delveDive()||this._sugarDeposited||['clear','reward'].includes(this.mode)||['menu','dead','summary'].includes(this.state)||typeof Save==='undefined'||!Save.data)return false; const half=!!this.delveQuitCost?.(),s=Math.max(0,Math.round(this.sugarStage||0)); Save.data.delveBag={s:half?Math.ceil(s/2):s,...(half?{half:1}:{}),b:(this._runBoxes||[]).slice(0,40),...(this.areaLevel?{a:this.areaLevel()}:{})}; Save.save?.(); return true; }
   delveBagClear(){ if(typeof Save!=='undefined'&&Save.data?.delveBag){ delete Save.data.delveBag; Save.save?.(); } }
-  delveBagClaim(){ const d=typeof Save!=='undefined'&&Save.data,B=d&&d.delveBag; if(!B)return null; delete d.delveBag; const s=Number.isFinite(+B.s)?Math.max(0,Math.floor(+B.s)):0,b=Array.isArray(B.b)?B.b.filter(t=>['common','rare','epic','legend'].includes(String(t).split('+')[0])).slice(0,40):[]; if(s)Save.addSugar(s); let n=0; for(const t of b){ const [g,up]=String(t).split('+'),a=+B.a||0; if(this.grantGear(g,a?{tradeLv:rollAreaItem(a,+up||0)}:undefined))n++; } Save.save?.(); return {sugar:s,gear:n}; }
+  delveBagClaim(){ const d=typeof Save!=='undefined'&&Save.data,B=d&&d.delveBag; if(!B)return null; delete d.delveBag; const s=Number.isFinite(+B.s)?Math.max(0,Math.floor(+B.s)):0,b=Array.isArray(B.b)?B.b.filter(t=>['common','rare','epic','legend'].includes(String(t).split('+')[0])).slice(0,40):[]; if(s)Save.addSugar(s); let n=0; for(const t of b){ const [g,up]=String(t).split('+'),a=+B.a||0; if(this.grantGear(g,a?{tradeLv:rollAreaItem(a,+up||0)}:undefined))n++; } Save.save?.(); return {sugar:s,gear:n,...(B.half?{half:true}:{})}; }
   /* ตายหรือกด Quit กลางห้อง = เสียครึ่ง Sugar · Deep Delve Week: ตายครั้งแรกของวันไม่เสีย (Quit ไม่ใช้สิทธิ์นี้) */
   delveQuitCost(){ return !!this.delveDive()&&!['doors','reward','clear'].includes(this.mode); }
   delveQuitLabel(){ return this.delveQuitCost()?'Quit · −50%':'Quit stage'; }
@@ -31262,7 +31263,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   storyHard(){ return typeof STORY_DIFF_ON!=='undefined'&&STORY_DIFF_ON&&(this.stageDiff|0)>=3&&!this._inTutorial&&!this.bossRush&&!this.recipeMode&&!this.riftMode&&(this.stageIndex|0)<15; }   /* v8.3.156 เจ้าของ: ระดับยาก */
   hardMobAffix(e){ if(!e||!e.active||e.isElite||e.isBoss||e.isMini||e.isDummy||e._afx||this._hordeSpawn||!this.storyHard()||!(Math.random()<HARD_MOB_AFX))return null; const L=this._afxList||[]; if(L.filter(it=>it.lite).length>=HARD_MOB_AFX_MAX)return null;
     const pool=ELITE_AFFIXES.filter(a=>!HARD_MOB_AFX_SKIP.includes(a.id)); this.eliteAffixApply(e,[pool[Math.floor(Math.random()*pool.length)].id],true); return e._afx; }   /* v8.3.156 มอนทั่วไป 15% ได้ม็อด 1 อย่าง · วงสีอย่างเดียว ไม่มีป้ายชื่อ/เสียง */
-  storyCardBossHp(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._cardHpMul||this.recipeMode||this.riftMode||this.bossRush||this._inTutorial||(this.stageIndex|0)>=15)return 1; const n=Math.max(0,(this.level|0)-1),lt=typeof BOSS_HP_LV_KNEE!=='undefined'?Math.max(0,(this.level|0)-BOSS_HP_LV_KNEE):0,m=1+BOSS_HP_PER_CARD*(n-lt)+(lt?BOSS_HP_LV_LATE*lt:0); b._cardHpMul=m; if(m<=1)return m; b.maxhp=(b.maxhp||b.hp)*m; b.hp=b.hp*m; if(b._rageBaseHp)b._rageBaseHp*=m; return m; }   /* v8.3.159 เจ้าของ 14 ธ.ค.: บอส/มินิบอส HP +2% ต่อการ์ดเลเวลอัพที่เก็บในด่าน (เลเวล−1) · Story เท่านั้น */
+  storyCardBossHp(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._cardHpMul||this._dream/* v8.3.282 Story เท่านั้น: เลือดบอสฝันมีสูตรของตัวเอง */||this.recipeMode||this.riftMode||this.bossRush||this._inTutorial||(this.stageIndex|0)>=15)return 1; const n=Math.max(0,(this.level|0)-1),lt=typeof BOSS_HP_LV_KNEE!=='undefined'?Math.max(0,(this.level|0)-BOSS_HP_LV_KNEE):0,m=1+BOSS_HP_PER_CARD*(n-lt)+(lt?BOSS_HP_LV_LATE*lt:0); b._cardHpMul=m; if(m<=1)return m; b.maxhp=(b.maxhp||b.hp)*m; b.hp=b.hp*m; if(b._rageBaseHp)b._rageBaseHp*=m; return m; }   /* v8.3.159 เจ้าของ 14 ธ.ค.: บอส/มินิบอส HP +2% ต่อการ์ดเลเวลอัพที่เก็บในด่าน (เลเวล−1) · Story เท่านั้น */
   hardBossAffix(b){ if(!b||!b.active||!(b.isBoss||b.isMini)||b.isDummy||b._afx||!this.storyHard())return null; const pool=ELITE_AFFIXES.filter(a=>!HARD_BOSS_AFX_SKIP.includes(a.id)); this.eliteAffixApply(b,[pool[Math.floor(Math.random()*pool.length)].id]); return b._afx; }   /* v8.3.157 เจ้าของ 14 ธ.ค.: ระดับยาก บอส/มินิบอสได้ม็อด 1 อย่าง (ไม่มี Swift/Splitter) · มีป้ายชื่อบนหัว */
   eliteAffixChance(){ if(this._inTutorial||this.bossRush)return 0; if(this.storyHard?.())return 1; if(this.recipeMode)return ELITE_AFX_CHANCE.delve; const si=this.stageIndex|0; return si>=15?ELITE_AFX_CHANCE.c4:si>=10?ELITE_AFX_CHANCE.c3:0; }   /* v8.3.101 เจ้าของ 5 ธ.ค.: Elite มีคุณสมบัติ 8 แบบ (ELITE_AFFIXES) · ป้ายชื่อบนหัว + วงสีใต้ตัว วาดด้วยโค้ด · ไม่เพิ่มภาระช่วงต้น (C1–C2 ไม่มี) */
   eliteAffixRoll(e,force){ if(!e||!e.active||!e.isElite||e._afx)return null; if(!force&&!(Math.random()<this.eliteAffixChance()))return null;
@@ -35136,3 +35137,42 @@ for(const ms of [400,1200,3000]){ setTimeout(()=>{ const a=SAFE_INSETS,b=safeIns
   try{ if(!window.history||!history.pushState)return; history.pushState({mm:1},'');
     window.addEventListener('popstate',()=>{ const s=scn(); let r=true; try{ r=s?s.handleBackKey():true; }catch(e){} if(r==='exit'){ if(!exitApp())history.back(); return; } history.pushState({mm:1},''); }); }catch(e){}
 })();
+/* v8.3.282 เจ้าของ: โหมด QA สำหรับบอทเทส · เปิดด้วย ?qa=1 ที่ท้าย URL เท่านั้น (เกมปกติไม่ทำอะไรเลย)
+   ข้ามหน้า title เอง · ปุ่มบน canvas ถูกสะท้อนเป็นปุ่ม HTML จริงที่กดได้ด้วยชื่อ · ไม่มีสูตรโกง: เรียกปุ่มเดิมของเกมเท่านั้น
+   window.qa.state() · qa.list() · qa.press('play') · qa.tap(x,y) (พิกัด layout ของเกม) · สถิติถูกติดป้าย qa_bot */
+function qaModeOn(){ try{ return new URLSearchParams(location.search).get('qa')==='1'; }catch(e){ return false; } }
+function qaName(s){ return String(s||'').replace(/\s+/g,' ').trim().slice(0,60); }
+/* ชื่อปุ่ม = tag ของเกม → label → ข้อความที่วาดอยู่ในกรอบปุ่ม → ลำดับ · ชื่อซ้ำเติม #2 */
+function qaZoneText(root,z){ const out=[]; const walk=(o,ox,oy,d)=>{ if(!o||d>6||o.visible===false)return; const x=ox+(o.x||0),y=oy+(o.y||0);
+    if(o.type==='Text'){ if(o.text&&x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h)out.push(o.text); return; } if(o.list)for(const k of o.list)walk(k,x,y,d+1); };
+  for(const k of root?.list||[])walk(k,0,0,0); return qaName(out.join(' ')); }
+function qaButtons(g){ if(!g)return []; const out=[],seen={},add=(name,fn)=>{ name=qaName(name)||'button '+(out.length+1); const n=seen[name]=(seen[name]||0)+1; out.push({name:n>1?name+' #'+n:name,press:fn}); };
+  const zones=(L,root)=>{ for(const z of L||[])if(z&&typeof z.fn==='function')add(z.tag||(z.back?'back':'')||z.label||qaZoneText(root,z),()=>z.fn()); },st=g.state;
+  if(st==='menu')zones(g.tapZones,g.menu);
+  else if(st==='paused')zones(g._pauseBtns,g.pauseUI);
+  else if(st==='dead'||st==='rushDone')zones(g._overBtns,g.over);
+  else if(st==='summary')zones(g._summaryBtns,g.over);
+  else if(st==='epilogue')zones(g._epilogueBtns,g.over);
+  else if(st==='rolling')zones(g._rollBtns,g.over);
+  else if(st==='rewardChoice')zones(g._rewardBtns,g.over);
+  else if(st==='levelup'){ (g.lvlCards||[]).forEach((c,i)=>add('card '+(i+1)+': '+(c.title||''),()=>{ const x=(c.left+c.right)/2,y=(c.top+c.bottom)/2; g.levelCardReadyAt=0; g.pickCardAt(x,y); if(g.state==='levelup'&&g._pendingCardConfirm===c)g.pickCardAt(x,y); })); }
+  else if(st==='play'){ for(const [n,k] of [['dash','dashBtn'],['unique','uniqueBtn'],['support','supBtn'],['pause','pauseBtn']]){ const b=g[k]; if(b?.visible)add(n,()=>qaTap(g,b.x,b.y)); } }
+  add('tap screen',()=>qaTap(g,g.W/2,g.H*.6)); return out; }
+function qaTap(g,x,y){ const p={x:x*RENDER_DPR,y:y*RENDER_DPR,id:-88}; g.input.emit('pointerdown',p); setTimeout(()=>{ try{ g.input.emit('pointerup',p); }catch(e){} },60); }
+function qaState(g){ if(!g)return {state:'loading'}; const p=g.player,o={state:g.state||'loading'}; if(g.state==='menu')o.screen=g.menuScreen; else Object.assign(o,{stage:(g.stageIndex|0)+1,mode:g.mode||null,wave:(g.waveIndex|0)+1,level:g.level||1,kills:g.kills||0,hp:p&&p.maxhp?Math.round(p.hp)+'/'+Math.round(p.maxhp):null,boss:g.boss?.active&&g.boss.maxhp?Math.round(100*g.boss.hp/g.boss.maxhp)+'%':null}); return o; }
+function qaModeStart(){ window.__qaBot=true; const scene=()=>{ try{ return window.__g?.scene?.isActive('Game')?window.__g.scene.getScene('Game'):null; }catch(e){ return null; } };
+  const shown=id=>{ const e=document.getElementById(id); return !!e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).opacity!=='0'; };
+  const qa=window.qa={ state:()=>({...qaState(scene()),loading:shown('game-loader')}), list:()=>qaButtons(scene()).map(b=>b.name),
+    press(name){ const L=qaButtons(scene()),q=qaName(name).toLowerCase(),b=L.find(x=>x.name.toLowerCase()===q)||L.find(x=>x.name.toLowerCase().includes(q)); if(!q||!b)return false; b.press(); setTimeout(draw,120); return b.name; },
+    tap(x,y){ const g=scene(); if(!g)return false; qaTap(g,+x,+y); return true; } };
+  const box=document.createElement('section'); box.id='qa-panel'; box.setAttribute('aria-label','QA controls');
+  box.style.cssText='position:fixed;left:0;top:0;z-index:100000;width:176px;max-height:100vh;overflow:auto;background:rgba(15,10,24,.88);color:#fff;font:12px/1.35 sans-serif;padding:6px;box-sizing:border-box';
+  const hd=document.createElement('button'),info=document.createElement('div'),list=document.createElement('div'); hd.type='button'; hd.textContent='QA mode · hide'; info.id='qa-state'; info.style.cssText='margin:6px 0;word-break:break-word'; list.id='qa-buttons';
+  hd.onclick=()=>{ const h=list.hidden=!list.hidden; info.hidden=h; box.style.width=h?'auto':'176px'; hd.textContent=h?'QA mode · show':'QA mode · hide'; }; box.append(hd,info,list); document.body.appendChild(box);
+  /* คลิกในแผงต้องไม่ทะลุไปโดน canvas */ for(const t of ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','keydown'])box.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+  let last=''; function draw(){ const S=qa.state(),L=S.loading?[]:qa.list(),txt=Object.entries(S).filter(([,v])=>v!=null&&v!==false).map(([k,v])=>k+': '+v).join(' · '); if(info.textContent!==txt)info.textContent=txt;
+    const key=JSON.stringify(L); if(key===last)return; last=key; const f=document.activeElement?.dataset?.qa; list.replaceChildren(...L.map(n=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.dataset.qa=n; b.style.cssText='display:block;width:100%;margin:2px 0;padding:6px;text-align:left;background:#3a2b4c;color:#fff;border:1px solid #6d536d;border-radius:6px;font:inherit'; b.onclick=()=>qa.press(n); return b; })); if(f)[...list.children].find(b=>b.dataset.qa===f)?.focus(); }
+  let titleAt=0; setInterval(()=>{ try{ if(shown('entry-skip'))window.GameLoader?.skipIntro?.(); const S=qa.state();
+      if(S.state==='menu'&&S.screen==='title'&&!S.loading&&Date.now()-titleAt>4000&&qa.list().includes('title_start')){ titleAt=Date.now(); qa.press('title_start'); }
+      draw(); }catch(e){} },500); }
+if(qaModeOn())qaModeStart();

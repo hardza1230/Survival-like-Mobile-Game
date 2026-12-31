@@ -27,6 +27,7 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 07-heroes-cards-talents | skills, heroes, Build Paths, cards, talents, ranks, Expedition helpers |
 | 08-economy-gear-shop | Flavor Recipes, IAP/Cosmetics, hub groups, Gear/affixes, ads, store, daily/login |
 | 09-save-stats-cloud-gm | `Save`, `Stats`, `Cloud` (GM mode removed v8.3.246, `gmRetire` restores an old test save) |
+| 31-qa-mode | `?qa=1` test mode: skips the title, mirrors canvas buttons as HTML buttons, `window.qa` (state/list/press/tap) · no cheats |
 | 10-stages-bosses-story | `STAGES`, props, `BOSS_KITS`, Ruby tips, story reactions, motion comics |
 | 11-wave-objectives | `WAVE_OBJECTIVES` (missions) |
 | 12-dream | Dream Gate numbers, dream list, dream cards, route geometry, `dreamData` (v8.3.246) |
