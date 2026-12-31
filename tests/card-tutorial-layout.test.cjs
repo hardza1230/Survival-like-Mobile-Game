@@ -26,6 +26,7 @@ function makeScene() {
     Sfx:{eventLoopStop(){},ev(){},select(){},levelup(){},unlock(){}},
   };
   const shortReflow = story.slice(story.indexOf('  relayoutTutorialCards(){'),story.indexOf('  openLevelUp('));
+  ctx.levelCardsDrop=(h,b,on)=>{assert.equal(on,false,'tutorial cards stay where they are');return 0;};
   const Scene = vm.runInNewContext('(class Game {'+shortReflow+extract(story,'openLevelUp')+
     extract(hud,'onResize')+extract(hud,'setupInput')+extract(cards,'pickCardAt')+'})',ctx);
   const game = new Scene(), handlers = {};

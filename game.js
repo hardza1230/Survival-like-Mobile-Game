@@ -25832,7 +25832,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   bossTalks(){ return !!this.storyVoice()||(!!this.recipeMode&&!!this._delveRun&&!this._gateRun&&!this.bossRush&&!this._pinnacleRun&&!!STAGES[this.stageIndex]); }
   /* v7.8.102 กรอบคำพูดติดจอ (UI) — เดิมลอยเหนือบอสในโลก พอกล้องแพนกลับบอสหลุดจอเลยไม่เห็น */
   bossSay(text,who,ms,src0){ if(!text)return;if(this._bossSayObj)this.voiceStop?.(this._bossSayObj); this._bossSayObj?.destroy(); this._bossSayEv?.remove(false);
-    const src=src0&&src0.active!==false?src0:(this.boss?.active?this.boss:null),over=!!src&&!!this.camWorld,full='“'+text+'”',head=who&&!over?who+'\n':'',hold=Math.max(ms||Math.max(3300,1800+text.length*70),(this.voiceDuration?.('boss'+((this.stageIndex||0)+1),text)||0)+300);   /* v7.9.9 พิมพ์ทีละตัว · ค้างนานตามความยาว */
+    const src=src0&&src0.active!==false?src0:(this.boss?.active?this.boss:null),under=(this.stageIndex|0)===14&&this.mode==='boss'&&!!this.boss?.active&&!!this.bossName?.visible,over=!!src&&!!this.camWorld&&!under,full='“'+text+'”',head=who&&!over&&!under?who+'\n':'',hold=Math.max(ms||Math.max(3300,1800+text.length*70),(this.voiceDuration?.('boss'+((this.stageIndex||0)+1),text)||0)+300);   /* v7.9.9 พิมพ์ทีละตัว · ค้างนานตามความยาว */
     /* v8.1.116 เจ้าของ: คำพูดบอสไปอยู่บนหัวบอส · เล็กลง · เหลือแค่คำพูด (ไม่มีชื่อ) · ไม่มีตัวบอส = มุมซ้ายบนแบบเดิม */
     const hy=()=>src.y-Math.max(60,(src.displayHeight||120)*.55)-8,zk=()=>1/Math.max(.25,(this.cameras?.main?.zoom||1)/(typeof RENDER_DPR!=='undefined'?RENDER_DPR:1)); if(over){ const t=this.camWorld(this.add.text(src.x,hy(),full.slice(0,1),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#3a1f2b',backgroundColor:'#fff6ea',padding:{x:7,y:4},align:'center',lineSpacing:1,wordWrap:{width:170}}).setOrigin(.5,1).setDepth(90010).setAlpha(0)); t.setText(full); const fw=t.width,fh=t.height; t.setText(full.slice(0,1)); t.setFixedSize?.(fw,fh); t.setResolution?.(2);   /* ขนาดบนจอคงที่ ~11px ไม่ขึ้นกับซูมกล้อง */
       this._bossSayObj=t;this.voiceLine?.('boss'+((this.stageIndex||0)+1),text,()=>this._bossSayObj===t&&t.active,t); t.setScale(zk()*.6); this.tweens.add({targets:t,alpha:1,scale:zk(),duration:200,ease:'Back.easeOut',onComplete:()=>{ t._zk=true; }});
@@ -25840,9 +25840,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       this._bossSayEv=this.time.addEvent({delay:38,repeat:full.length-2,callback:()=>{ if(t.active){t.setText(full.slice(0,++n));if(n%2===0)Sfx.voiceBlip?.('boss_c'+Math.min(3,1+Math.floor((this.stageIndex||0)/5)))||Sfx.orderCue?.('type_tick',.05,.08);} }});
       this._bossSayEnd=this.time.now+full.length*38+hold;
       this.time.delayedCall(full.length*38+hold,()=>{ if(this._bossSayObj===t)this._bossSayObj=null; if(t.active)this.tweens.add({targets:t,alpha:0,duration:300,onComplete:()=>{ fol.remove(false); t.destroy(); }}); }); return; }
-    const t=this.camUI(this.add.text(8,Math.max((this._pad||14)+182,this._ruby?.c?.active&&this._ruby.bottom?this._ruby.bottom+8:0),head+full,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#3a1f2b',backgroundColor:'#fff6ea',padding:{x:10,y:6},align:'left',lineSpacing:2,wordWrap:{width:Math.min(230,Math.round(this.W*.6))}}).setOrigin(0,0).setScrollFactor(1).setDepth(130).setAlpha(0));   /* v8.1.100 เจ้าของ: คำพูดบอสบังจอ → ป้ายมุมซ้ายบน (Ruby อยู่ขวาบน) */
+    const t=this.camUI(this.add.text(8,Math.max((this._pad||14)+182,this._ruby?.c?.active&&this._ruby.bottom?this._ruby.bottom+8:0),head+full,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#3a1f2b',backgroundColor:'#fff6ea',padding:{x:10,y:6},align:'left',lineSpacing:2,wordWrap:{width:under?Math.min(340,this.W-40):Math.min(230,Math.round(this.W*.6))}}).setOrigin(0,0).setScrollFactor(1).setDepth(130).setAlpha(0));   /* v8.1.100 เจ้าของ: คำพูดบอสบังจอ → ป้ายมุมซ้ายบน (Ruby อยู่ขวาบน) */
     const fh=t.height; t.setFixedSize(t.width,0).setText(head+'“'); t.setFixedSize(t.width,fh);
-    this._bossSayObj=t;this.voiceLine?.('boss'+((this.stageIndex||0)+1),text,()=>this._bossSayObj===t&&t.active,t); t.x=-40; this.tweens.add({targets:t,alpha:1,x:8,duration:220,ease:'Back.easeOut'});
+    const tx=under?Math.round((this.W-t.width)/2):8; if(under)t.setY(Math.max((this.bossName.y||0)+42,this._ruby?.c?.active&&this._ruby.bottom?this._ruby.bottom+8:0));   /* C3-5: คำพูดอยู่ใต้หลอดเลือดบอส ไม่บังฮีโร่กับวงเตือน */
+    this._bossSayObj=t;this.voiceLine?.('boss'+((this.stageIndex||0)+1),text,()=>this._bossSayObj===t&&t.active,t); t.x=under?tx:-40; this.tweens.add({targets:t,alpha:1,x:tx,duration:220,ease:'Back.easeOut'});
     let n=1; this._bossSayEv=this.time.addEvent({delay:38,repeat:full.length-2,callback:()=>{ if(t.active){t.setText(head+full.slice(0,++n));if(n%2===0)Sfx.voiceBlip?.('boss_c'+Math.min(3,1+Math.floor((this.stageIndex||0)/5)))||Sfx.orderCue?.('type_tick',.05,.08);} }});
     this._bossSayEnd=this.time.now+full.length*38+hold;
     this.time.delayedCall(full.length*38+hold,()=>{ if(this._bossSayObj===t)this._bossSayObj=null; if(t.active)this.tweens.add({targets:t,alpha:0,duration:300,onComplete:()=>t.destroy()}); }); }
@@ -26498,8 +26499,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const loot=stageSummaryLoot(this._openedBoxes),best=loot.find(v=>v.id),bx=R.x+R.w*.44,by=R.y+Math.max(50,topH*.58);
     const rewardGroups=[];
     if(best){const col=(FIELD_DROP_TABLE[best.tier]||FIELD_DROP_TABLE.common).color,hex='#'+col.toString(16).padStart(6,'0');
-      const icon=this.textures.exists('gear_'+best.id)?this.add.image(bx+18,by,'gear_'+best.id).setDisplaySize(36,36):this.add.text(bx+18,by,best.emoji||'🎁',{fontSize:'26px'}).setOrigin(.5);box.push(icon);
-      const name=this.summaryText(box,bx+43,by,best.name||'Equipment',12,hex,R.x+R.w-bx-55);const sub=R.h>=160?this.summaryText(box,bx+43,by+30,(best.tier||'common').toUpperCase()+(best.ilv?' · Item Lv '+best.ilv:''),10,'#c8b4d0',R.x+R.w-bx-55):null;icon._slamTier=best.tier;rewardGroups.push([icon,name,...(sub?[sub]:[])]);
+      const sz=Math.round(Math.max(36,Math.min(64,2*(R.y+R.h-36-by),2*(by-R.y-32)))),fr=this.add.graphics();fr.fillStyle?.(col,.2);fr.fillRoundedRect?.(bx,by-sz/2,sz,sz,10);fr.lineStyle?.(2.5,col,1);fr.strokeRoundedRect?.(bx,by-sz/2,sz,sz,10);box.push(fr);   /* ของชิ้นเด่น 64 px ในกรอบสีตามระดับ (จอเตี้ยย่อตามที่ว่าง) */
+      const icon=this.textures.exists('gear_'+best.id)?this.add.image(bx+sz/2,by,'gear_'+best.id).setDisplaySize(sz-8,sz-8):this.add.text(bx+sz/2,by,best.emoji||'🎁',{fontSize:Math.round(sz*.62)+'px'}).setOrigin(.5);box.push(icon);
+      const name=this.summaryText(box,bx+sz+9,by,best.name||'Equipment',12,hex,R.x+R.w-bx-sz-21);const sub=R.h>=160?this.summaryText(box,bx+sz+9,by+30,(best.tier||'common').toUpperCase()+(best.ilv?' · Item Lv '+best.ilv:''),10,'#c8b4d0',R.x+R.w-bx-sz-21):null;icon._slamTier=best.tier;rewardGroups.push([icon,name,...(sub?[sub]:[])]);
     }else this.summaryText(box,bx,by,loot.length?'Box rewards saved':'Rewards collected',12,'#dccce4',R.w*.5-12);
     const cur=this._runCurrency||{},keys=Object.keys(cur).filter(k=>cur[k]>0),max=R.w<350?4:6,shown=keys.slice(0,max),rowY=R.y+R.h-22,cell=(R.w-24)/Math.max(1,shown.length+(keys.length>max?1:0));
     shown.forEach((k,i)=>{const x=R.x+12+cell*(i+.5),d=currencyDef(k),icon=this.textures.exists(d?.asset)?this.add.image(x-10,rowY,d.asset).setDisplaySize(22,22):this.add.text(x-10,rowY,d?.emoji||'💠',{fontSize:'18px'}).setOrigin(.5),qty=this.summaryText(box,x+5,rowY,'×'+cur[k],11,'#fff4e1',cell-14);box.push(icon);rewardGroups.push([icon,qty]);});
@@ -27179,7 +27181,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.1.122 เจ้าของ: Relic / Evolution ไม่ใช่การ์ด → ห้องสมบัติ (ของลอยบนแท่น) / เตาหลอม · ใช้ระบบแตะ 2 ครั้งเดิม (lvlCards + onFocus) */
     const vault=this._relicPick&&!this._chestReward&&opts.length>0&&opts.length<=3&&!this._inTutorial,evoPick=!vault&&opts.length===1&&!!opts[0]?.evolution,mutPick=!vault&&!this._inTutorial&&opts.length===2&&opts.every(o=>o&&o.mutation);   /* v8.3.181 เจ้าของ: Mutation / Evolution ใช้การ์ดธีมเกม (เอาสมุดสูตรกับเตาหลอมออก) */
     const ch=Math.min(portrait?(evoPick||mutPick?190:150):220,(h-startY-22-_nH-(skipBar?58:0)-gap*(rows-1))/rows);   // เว้นล่าง 40px ให้ปุ่มสุ่มใหม่/ลบสกิล
-    { const dn=levelCardsDrop(h,startY+rows*(ch+gap)-gap+_nH+(skipBar?58:0),portrait&&!vault&&opts[0]?.kind!=='Build Path'); if(dn){ startY+=dn; t.setY(heldBot+2+dn); } }   /* จอสูง: เลื่อนการ์ดลงใกล้นิ้วโป้ง · หน้าเลือก Build อยู่ที่เดิม */
+    { const dn=levelCardsDrop(h,startY+rows*(ch+gap)-gap+_nH+(skipBar?58:0),portrait&&!vault&&!this._inTutorial&&opts[0]?.kind!=='Build Path'); if(dn){ startY+=dn; t.setY(heldBot+2+dn); } }   /* จอสูง: เลื่อนการ์ดลงใกล้นิ้วโป้ง · หน้าเลือก Build อยู่ที่เดิม */
     const total=finalCardW*cols+gap*(cols-1), lx=(w-total)/2;
     const pcards=false&&!vault&&!evoPick&&opts.length===3&&opts.every(o=>o&&o.kind==='Build Path'&&this.realTex?.(pathCardKey(o.key)))&&this.realTex?.('pathcard80_back');   /* v8.1.137 ใบ 80 การ์ด Build Path */
     if(vault&&this.drawRelicVault?.(opts,startY,t)){} else if(pcards&&this.drawPathCards?.(opts,startY,t)){} else
@@ -33738,7 +33740,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   // faux-2.5D: วาดเงาวงรีใต้ทุกตัวในเลเยอร์เดียว (เรียกทุกเฟรม)
   drawShadows(){
     const g=this.shadowG; if(!g)return; g.clear(); g.fillStyle(this._chapter25D?0x041711:0x0a0510,this._chapter25D?0.40:0.28);
-    const p=this.player,hk=1-.35*Math.min(1,(this._hopY||0)/40); g.fillEllipse(p.x,p.y+31,(this._chapter25D?52:46)*hk,(this._chapter25D?18:15)*hk);
+    const p=this.player,hk=1-.35*Math.min(1,(this._hopY||0)/40); g.fillEllipse(p.x,p.y+31,(this._chapter25D?52:46)*hk,(this._chapter25D?18:15)*hk); if(p.visible!==false){ g.lineStyle?.(1.6,0xffffff,.7); g.strokeEllipse?.(p.x,p.y+31,58*hk,21*hk); }   /* วงขาวบาง ๆ ใต้เท้า หาตัวเองเจอในฝูง */
     // Android WebView บางรุ่น render ellipse จำนวนมากเป็นแท่งดำ จึงไม่วาดเงาศัตรูรวมใน Graphics นี้
     this.crates.children.iterate(c=>{ if(c&&c.active) g.fillEllipse(c.x, c.y+16, 30, 11); });
     this.heals.children.iterate(h=>{ if(h&&h.active) g.fillEllipse(h.x, h.y+11, 20, 8); });

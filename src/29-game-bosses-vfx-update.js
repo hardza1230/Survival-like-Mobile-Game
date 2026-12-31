@@ -913,7 +913,7 @@
   // faux-2.5D: วาดเงาวงรีใต้ทุกตัวในเลเยอร์เดียว (เรียกทุกเฟรม)
   drawShadows(){
     const g=this.shadowG; if(!g)return; g.clear(); g.fillStyle(this._chapter25D?0x041711:0x0a0510,this._chapter25D?0.40:0.28);
-    const p=this.player,hk=1-.35*Math.min(1,(this._hopY||0)/40); g.fillEllipse(p.x,p.y+31,(this._chapter25D?52:46)*hk,(this._chapter25D?18:15)*hk);
+    const p=this.player,hk=1-.35*Math.min(1,(this._hopY||0)/40); g.fillEllipse(p.x,p.y+31,(this._chapter25D?52:46)*hk,(this._chapter25D?18:15)*hk); if(p.visible!==false){ g.lineStyle?.(1.6,0xffffff,.7); g.strokeEllipse?.(p.x,p.y+31,58*hk,21*hk); }   /* วงขาวบาง ๆ ใต้เท้า หาตัวเองเจอในฝูง */
     // Android WebView บางรุ่น render ellipse จำนวนมากเป็นแท่งดำ จึงไม่วาดเงาศัตรูรวมใน Graphics นี้
     this.crates.children.iterate(c=>{ if(c&&c.active) g.fillEllipse(c.x, c.y+16, 30, 11); });
     this.heals.children.iterate(h=>{ if(h&&h.active) g.fillEllipse(h.x, h.y+11, 20, 8); });
