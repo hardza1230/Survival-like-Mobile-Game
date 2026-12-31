@@ -19243,7 +19243,7 @@ class Game extends Phaser.Scene {
     list.forEach((k,i)=>{ const x=14+(i%cols)*(cw+gap),yy=y+Math.floor(i/cols)*(ch+gap),own=Cos.skinOwns(k.id),on=Cos.skinSel(k.hero)===k,ready=Cos.skinReady(k),isSel=sel&&sel.id===k.id,g=this.add.graphics();
       g.fillStyle(0x000000,.3).fillRoundedRect(x+2,yy+4,cw,ch,14).fillStyle(0x251b31,.97).fillRoundedRect(x,yy,cw,ch,14).fillStyle(k.col,.18).fillRoundedRect(x,yy,cw,ch-46,{tl:14,tr:14,bl:0,br:0});
       g.lineStyle(isSel?3:1.5,isSel?0xffd166:on?0x7fe3a8:k.col,isSel?1:.8).strokeRoundedRect(x,yy,cw,ch,14); this.menu.add(g);
-      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.7,ch-50),ik=k.icon[0]; if(k.free&&ik&&!this.realTex?.(ik))this.skinLoad?.(ik);
+      const iy=yy+(ch-38)/2+2,isz=Math.min(cw*.7,ch-50),ik=k.icon[0]; if(ik&&!this.realTex?.(ik))this.skinLoad?.(ik);
       if(this.realTex?.(ik)){ this.menu.add(this.add.image(x+cw/2,iy,ik,k.icon[1]).setDisplaySize(isz,isz)); }
       else if(k.base&&!this.realTex?.('card_'+k.hero)){ this.skinLoad?.('card_'+k.hero); T(x+cw/2,iy,CHARACTERS?.[k.hero]?.emoji||'👘',Math.round(isz*.4),'#fff'); }
       else if(k.base){ const av=this.add.image(0,0,'card_'+k.hero),f=lobbyFace(k.hero,''),q=av.height*.4,cx=Math.max(q/2,Math.min(av.width-q/2,f[0]*av.width)),cy=Math.max(q/2,f[1]*av.height),z=isz/q; av.setOrigin(0).setScale(z).setCrop(cx-q/2,cy-q/2,q,q).setPosition(x+cw/2-cx*z,iy-cy*z); this.menu.add(av); }   /* v8.3.206 ไอคอนชุดเดิม = หน้าจากภาพการ์ด (เดิมตัดกลางแบนเนอร์ ไม่เห็นหน้า) */
