@@ -17866,7 +17866,7 @@ class Game extends Phaser.Scene {
     this.menu.add(note);
     const portrait=this.W<=this.H,cols=portrait?1:2,gapX=10,gapY=portrait?10:8,cardW=portrait?Math.min(this.W-28,410):Math.min(370,(this.W-38)/2),totalW=cardW*cols+gapX*(cols-1),x0=(this.W-totalW)/2;
     const barH=this.stageHeroBar?.(portrait?92:62,portrait)||0;   // v8.3.41 เจ้าของ: แถบเลือกฮีโร่บนหน้าเลือกด่าน (แตะรูป = เปลี่ยนตัวทันที)
-    const rows=Math.ceil(stageIds.length/cols),y0=(portrait?100:69)+barH,rowH=Math.min(portrait?112:90,(this.H-y0-18-gapY*(rows-1))/rows);
+    const rows=Math.ceil(stageIds.length/cols),y0=(portrait?100:69)+barH,rowH=Math.max(portrait?98:0,Math.min(portrait?112:90,(this.H-y0-18-gapY*(rows-1))/rows));   // จอเตี้ย: การ์ดไม่บีบจนตัวหนังสือทับกัน เลื่อนดูต่อแทน
     stageIds.forEach((i,pos)=>{const st=STAGES[i],col=pos%cols,row=Math.floor(pos/cols),x=x0+col*(cardW+gapX),y=y0+row*(rowH+gapY),open=i<=unlocked&&isStageReady(i);
       this.uiStageCard(this.menu,x,y,cardW,rowH,st,i,open,()=>this.startStoryStage(i)); const lz=this.tapZones[this.tapZones.length-1]; if(lz)lz.tag='stage_'+i;
       if(open){const m=(Save.data.stageStars||{})[i]|0;this.menu.add(this.add.text(x+cardW-12,y+rowH*.36,this.starText(m),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:m?'#ffd84a':'#9a8fa8',stroke:'#2a1530',strokeThickness:3}).setOrigin(1,0)); if(sweepOk(i))this.sweepBtn(x+cardW-96,y+rowH-8,i);}   // v7.8.60 ดาวรายด่าน · v8.1.70 Sweep
