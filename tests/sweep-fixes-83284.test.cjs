@@ -19,4 +19,5 @@ const S={parts:[{pts:[[0,0]],r:200},{pts:[[600,0]],r:200}],L:{E:[],N:[{x:0,y:0}]
 assert(R('29-game-gimmicks-boss.js').includes('if(on&&!cut&&!b._phaseGateLocked){ b.hp=Math.min('));
 // Ruby scene of a cleared stage: the difficulty popup comes next, so the stage title waits until it is picked
 assert(R('23-game-run-waves.js').includes('if(!this.storyDiffAsk?.(idx))this.rubyEntryCurtain?.(idx);if(done)done();'));
+assert(R('24-game-missions.js').includes('(this._pinnacleRun?159:_bStoryC[this.stageIndex]??'),'The Last Bite keeps its own HP');
 console.log('sweep fixes ok');
