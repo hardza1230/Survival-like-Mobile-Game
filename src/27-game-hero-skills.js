@@ -273,7 +273,6 @@
        // มินต์ = basic attack ยิงถี่ (แทนคูลดาวน์ frost ปกติที่ช้า)
     if(b&&this.character==='sesame'&&key==='mirror')base=Math.max(0.85,1.45-lvl*0.06);   // งาดำ = Mirror Beam ยิงเป็นจังหวะ (แทน pulse field เดิม)
     const basicRate=(b?Math.pow(b.character==='mint'?0.93:0.92,b.ranks.rate||0)*Math.pow(0.97,b.ranks.tempo||0)*(b.mutation==='rush'?0.82:1):1)*(this.windRushT>0&&this.character==='mint'&&!(b&&b.path)?0.65:1)*(this.uqReady?.()?0.87:1)*(this.windRushT>0&&b?.uqMut==='gale_tail'?0.77:1)*(b&&this.character==='momo'&&key==='sprinkle'&&!b.path?1/1.15:1)*(b&&this.isSesRune?.()?1/this.sesRuneStats().attackRate:1);   // v7.6.7 Mint Gale ก่อนเลือกสาย: ตีเร็วขึ้น 35%
-    if(b&&key==='sprinkle'&&b.path==='ricochet')base*=0.8;
     if(b&&key==='sprinkle'&&b.path==='sniper')base*=1.18;
     if(b&&key==='sprinkle'&&b.path==='shotgun')base*=0.9;
     const f=this.player.forgeMods||{},r=this.player.forgeMods?forgeState(this):{},rate=b?(1+(f[5]||0)/200)/(1+Math.min(.5,(f[2]||0)/100+((this.elapsed||0)<(r.breakHasteUntil||0)?(f[95]||0)/100:0))):1;const interval=rate*base*(sw.skill===key?(this.player.weaponCdMul||1):1)*basicRate*(b&&b._pm?b._pm.cd:1);return b&&this.character==='cocoa'&&b.path==='titan'?Math.max(.5/(this.player.cdMul||1),interval):interval;
@@ -2303,7 +2302,7 @@
   /* v8.3.118 เจ้าของ: บอทตัวรอง — ไล่ศัตรูที่อยู่ในรัศมี SUPPORT_BOT_LEASH รอบตัวหลัก เข้าระยะแล้วตีทุก 0.5 วิ ด้วยภาพจริงของฮีโร่ · ครบเวลา → supportBotUnique */
   supportBotTick(F,dt){ const sp=F.sp,P=this.player,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{range:170},now=this.elapsed||0;
     if(F.casting)return;
-    if(now>=F.until&&!(F.sw&&this.state==='play')){ F.casting=true; this.supportBotUnique(F); return; }   /* v8.3.207 เหวี่ยงให้จบไม้ก่อนร่าย */
+    if(now>=F.until&&!(F.sw&&this.state==='play')){ if(F.duo){ this._supFight=null; F.out(); return; }   /* v8.3.288 ใช้ท่าผสานไปแล้ว = ครบเวลาก็กลับ */ F.casting=true; this.supportBotUnique(F); return; }   /* v8.3.207 เหวี่ยงให้จบไม้ก่อนร่าย */
     if(this.state!=='play')return;
     if(F.t0===undefined)F.t0=now; if(sp._act&&now-F.t0<.24)return;   /* v8.3.207 ท่าลงพื้นเล่นจบก่อนออกวิ่ง */
     if(this.supTrick&&!F.tricked&&now-F.t0>=SUPPORT_TRICK_AT)this.supTrick(F);   /* v8.3.278 ลูกเล่นประจำตัว */
@@ -2372,15 +2371,16 @@
     const tl=this.supGlow?.(sx,sy,fin?74:46,fin?20:12,F.col,98999)||null; tl?.setOrigin(.82,.5).setAlpha(fin?.95:.75);
     const o={t:0}; let ex=e.x,ey=e.y-10; this.tweens.add({targets:o,t:1,duration:Math.min(260,60+this.dist(sx,sy,ex,ey)*.5),ease:'Quad.in',onUpdate:()=>{ if(!b.active)return; if(e.active&&e.hp>0){ ex=e.x; ey=e.y-10; } b.setPosition(sx+(ex-sx)*o.t,sy+(ey-sy)*o.t); tl?.setPosition(b.x,b.y).setRotation(Math.atan2(ey-sy,ex-sx)); },onComplete:()=>{ b.destroy(); tl?.destroy(); land(); }}); }   /* v8.3.207 กระสุนตามเป้าที่ขยับ */
   supportBotUnique(F){ const sp=F.sp,X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[F.id])||{},fin=()=>{ this._supFight=null; F.out(); };
-    if(!sp?.active||!F.alive()){ fin(); return; } F.sw=null; F.atkUntil=0; F.sq=0; F.lean=0; F.glow?.setVisible?.(false); this.supportBotAnim(F,false); if(F.sc)sp.setScale?.(F.sc); sp.setRotation?.(0); this.supportAct?.(sp,F.id,'cast');
-    try{ Sfx.playFile?.('sfx_a28_sup_cast',.32,1); }catch(e){} this.supportCutin?.(F.id,{em:X.em||'✦',name:X.name||F.kit?.name||'Unique'},F.col,F.duo?{duo:1}:undefined);
-    const cms=F.duo?SUPPORT_DUO_CAST_MS:SUPPORT_BOT_CAST_MS; if(F.duo){ const u=this.uniqueInfo?.()||{}; this.supportCutin?.(this.character,{em:u.emoji||u.em||'✦',name:u.name||'Unique'},u.color||0xffd166,{row:1}); this.screenShake?.(150,.004); }   /* v8.3.278 Duo: แถบคู่ + ปล่อยพร้อมฮีโร่หลัก */
+    if(!sp?.active||!F.alive()){ fin(); return; } const mv=F.duo&&DUO_MOVES[F.id]; F.sw=null; F.atkUntil=0; F.sq=0; F.lean=0; F.glow?.setVisible?.(false); this.supportBotAnim(F,false); if(F.sc)sp.setScale?.(F.sc); sp.setRotation?.(0); this.supportAct?.(sp,F.id,'cast');
+    try{ Sfx.playFile?.('sfx_a28_sup_cast',.32,1); }catch(e){} this.supportCutin?.(F.id,mv||{em:X.em||'✦',name:X.name||F.kit?.name||'Unique'},F.col,F.duo?{duo:1}:undefined);
+    const cms=F.duo?SUPPORT_DUO.castMs:SUPPORT_BOT_CAST_MS; if(F.duo){ const u=this.uniqueInfo?.()||{}; this.supportCutin?.(this.character,{em:u.emoji||u.em||'✦',name:u.name||'Unique'},u.color||0xffd166,{row:1}); this.screenShake?.(150,.004); }   /* v8.3.278 Duo: แถบคู่ + ปล่อยพร้อมฮีโร่หลัก */
     const cy=sp.y-(sp.displayHeight||70)*.5,gl=this.supGlow?.(sp.x,cy,40,40,F.col,sp.y+4),chg=gl||this.camWorld(this.add.circle(sp.x,cy,14,F.col,.15).setStrokeStyle(3,0xffffff,.85).setDepth(sp.y+4)),k0=gl?gl.scaleX:.6;
     this.tweens.add({targets:chg,scale:{from:k0,to:k0*4},alpha:{from:.15,to:.95},duration:cms,ease:'Quad.in'}); if(gl){ this._supObjs?.push(gl);
       if(this.realTex?.('sup100_call')){ const c=this.spawnFxAnim?.('sup100_call',sp.x,sp.y-4,{force:true,normal:true,tint:F.col,depth:sp.y-1,scaleX:150/192,scaleY:75/192}); if(c?.anims)c.anims.timeScale=400/cms; } }   /* v8.3.208 วงเวทใต้เท้า + แสงรวมที่อกตลอดเวลาร่าย (ไม่มีภาพ = วงกลมเดิม) */ this.tweens.add({targets:sp,y:sp.y-8,duration:220,yoyo:true,repeat:1,ease:'Sine.inOut'});
-    this.time.delayedCall(cms,()=>{ chg.destroy(); if(!sp.active||!F.alive()){ fin(); return; } this.supportAct?.(sp,F.id,'rel'); this.supportBotRelease(F,sp.x,sp.y-(sp.displayHeight||70)*.55); this.time.delayedCall(450,fin); }); }
+    this.time.delayedCall(cms,()=>{ chg.destroy(); if(!sp.active||!F.alive()){ fin(); return; } this.supportAct?.(sp,F.id,'rel'); if(F.duo){ this.supportDuoMove(F); this.time.delayedCall(450,()=>{ if(!sp.active||!F.alive()){ fin(); return; } this.supportAct?.(sp,F.id,-1); if(F.sc)sp.setScale?.(F.sc); F.moving=undefined; F.vx=F.vy=0; F.casting=false; }); return; }   /* v8.3.288 เจ้าของ: อยู่สู้ต่อ */
+      this.supportBotRelease(F,sp.x,sp.y-(sp.displayHeight||70)*.55); this.time.delayedCall(450,fin); }); }
   supportBotRelease(F,ax,ay){ const id=F.id,kit=F.kit||{n:6,dmg:30,r:220},X=(typeof SUPPORT_BOT_FX!=='undefined'&&SUPPORT_BOT_FX[id])||{},st=X.style||'rain',lv=(typeof Save!=='undefined'&&Save.cp?.(id)?.lvl)||1;
-    const per=Math.max(kit.dmg*SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),this.mainDps()*SUPPORT_BOT_UQ_POW*SUPPORT_BOT_UQ_SEC)*(F.duo||1),R=st==='ring'?kit.r:Math.max(kit.r,360),list=[];
+    const per=Math.max(kit.dmg*SUPPORT_POWER*(1+SUPPORT_LV_STEP*(lv-1)),this.mainDps()*SUPPORT_BOT_UQ_POW*SUPPORT_BOT_UQ_SEC),R=st==='ring'?kit.r:Math.max(kit.r,360),list=[];
     this.enemies?.children?.iterate?.(e=>{ if(!e||!e.active||!(e.hp>0)||e.isDummy)return; const d=Math.hypot(e.x-ax,e.y-ay); if(d<=R)list.push([d,e]); });
     list.sort((a,b)=>(st==='beam'?((b[1].isBoss||b[1].isMini?1:0)-(a[1].isBoss||a[1].isMini?1:0)):0)||a[0]-b[0]); const tg=list.slice(0,kit.n).map(v=>v[1]),has=k=>!!(k&&this.realTex?.(k)&&ASSET_FX[k]);
     try{ Sfx.playFile?.('sfx_a25_sup_'+id,.42,1); }catch(e){} this.cameras.main?.shake?.(120,.0035); this.vfxHitRing?.(ax,ay,F.col,true);

@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.287';
+const GAME_VERSION = '8.3.288';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -463,13 +463,18 @@ const SUPPORT_BUFF={
    Unique ต่อเป้า = มากกว่าระหว่าง (SUPPORT_KIT.dmg × SUPPORT_POWER × เลเวล) กับ (ดาเมจต่อวิตัวหลัก × SUPPORT_BOT_UQ_POW × SUPPORT_BOT_UQ_SEC) · บอส/มินิบอส ×0.8 */
 const SUPPORT_BOT=true, SUPPORT_BOT_SEC=10, SUPPORT_BOT_LEASH=250, SUPPORT_BOT_SPD=230, SUPPORT_BOT_CAST_MS=900, SUPPORT_BOT_UQ_POW=.4, SUPPORT_BOT_UQ_SEC=2, SUPPORT_BOT_STRAFE=.45;   // v8.3.159 วนรอบเป้า 45% ความเร็ว · ท่าโจมตี 0.42 วิ
 /* v8.3.278 เจ้าของอนุมัติ: ลูกเล่นประจำตัว 1 ครั้งต่อการเรียก (วิที่ 3) + Duo Unique แรงขึ้น 50% · r/dist/pick/w = px · pow = สัดส่วนดาเมจต่อวิของตัวหลัก · โค้ดอยู่ src/29-game-support-tricks.js */
-const SUPPORT_TRICK_AT=3, SUPPORT_DUO=1.5, SUPPORT_DUO_CAST_MS=260, SUPPORT_TRICK={
+const SUPPORT_TRICK_AT=3, SUPPORT_TRICK={
   momo:{name:'Strawberry Mark',em:'🍓',sec:6,mul:.2,r:170,foe:1,desc:'the biggest foe takes +20% damage for 6s'},
   mint:{name:'Deep Chill',em:'❄️',sec:1.5,r:210,slow:.5,foe:1,desc:'freezes foes nearby for 1.5s (bosses only slow down)'},
   cocoa:{name:'Come at Me',em:'💢',sec:4,r:280,foe:1,desc:'foes chase Cocoa instead of you for 4s'},
   taro:{name:'Spark Link',em:'⚡',sec:6,w:16,every:.5,pow:.4,max:12,desc:'lightning between you both shocks foes for 6s'},
   yuzu:{name:'Juice Toss',em:'🧃',sec:8,n:3,heal:.05,dist:95,pick:46,desc:'throws 3 juice boxes, each heals 5% HP'},
   sesame:{name:'Rune Circle',em:'🔮',sec:6,r:115,fast:.25,desc:'stand in the circle: skills 25% faster for 6s'}};
+const HM_RED_HP=20;   // v8.3.288 เจ้าของ: เลือด Cinder Maw ×20 จากเดิม (คงที่ ไม่ตามด่าน)
+/* v8.3.288 เจ้าของ: ท่าผสานจริง 6 แบบตามตัวรอง ออกหลังแถบ DUO หาย (castMs) · โดนทุกตัวบนจอ = sec วินาทีของดาเมจต่อวิฮีโร่หลัก · บอส/มินิบอส ×boss · จบแล้วตัวรองสู้ต่อจนครบเวลา */
+const SUPPORT_DUO={castMs:1180,sec:4,boss:.5}, DUO_MOVES={
+  momo:{name:'Strawberry Storm',em:'🍓'},mint:{name:'Grand Blizzard',em:'❄️'},cocoa:{name:'Giant Bear Fist',em:'👊'},
+  taro:{name:'Thunder Dome',em:'⚡'},yuzu:{name:'Citrus Comets',em:'☄️'},sesame:{name:'Prism Wheel',em:'🔮'}};
 /* v8.3.207 เจ้าของ: ตัวรองตี 3 จังหวะใน 1.5 วิ (25/25/50% ดาเมจรวมเท่าเดิม) · gap = เวลาถึงไม้ถัดไป · dur = ความยาวท่า · hit = วินาทีที่ดาเมจออก */
 const SUPPORT_CHAIN_SEC=1.5, SUPPORT_CHAIN=[{share:.25,gap:.38,dur:.36,hit:.14},{share:.25,gap:.38,dur:.36,hit:.14},{share:.5,gap:.74,dur:.5,hit:.22}], SUPPORT_LOCK_SEC=1;
 /* หน้าที่ประจำตัว: big = บอส/Elite ก่อน · crowd = กลุ่มแน่นสุด · guard = ตัวที่ใกล้ผู้เล่นสุด · weak = เลือดน้อยสุด */

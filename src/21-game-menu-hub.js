@@ -1685,7 +1685,7 @@
       this._zone(x,y,sw,sh,()=>{ if(!can){ this.menuToast(it.name+' · '+(left?'need 🍪 '+it.cost+' Cookies — clear stages to earn them':owned?'already yours':'sold out this week'),'#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift','screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift',this._seedPage?'screen_gear_power_789':'screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
     if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,this._seedPage==='gear'?350:this._seedPage==='jewel'?412:392); this.buildSeedPage(T,y,cw); return; }

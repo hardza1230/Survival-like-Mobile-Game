@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),R=f=>fs.readFileSync(f,'utf8');
 const s=R('game.js'),cfg=R('src/00-config.js'),near=(a,b,e=1e-9)=>assert(Math.abs(a-b)<=e,a+' ≠ '+b);
 const method=n=>{const at=s.indexOf('\n  '+n+'(')+1,next=/\n  (?:[A-Za-z_]\w*\([^\n]*\)\s*\{|\/\*)/.exec(s.slice(at+1));assert(at>0&&next,n);return s.slice(at,at+1+next.index);};
-const T=vm.runInNewContext(cfg.match(/const SUPPORT_TRICK_AT[\s\S]*?\}\};/)[0]+'({SUPPORT_TRICK_AT,SUPPORT_DUO,SUPPORT_TRICK})'),K=T.SUPPORT_TRICK;
-assert.deepEqual([T.SUPPORT_TRICK_AT,T.SUPPORT_DUO],[3,1.5]); assert.deepEqual([K.momo.mul,K.momo.sec,K.mint.sec,K.cocoa.sec,K.taro.sec,K.yuzu.n,K.yuzu.heal,K.sesame.sec,K.sesame.fast],[.2,6,1.5,4,6,3,.05,6,.25],'approved numbers');
+const T=vm.runInNewContext(cfg.match(/const SUPPORT_TRICK_AT[\s\S]*?\}\};/)[0]+'({SUPPORT_TRICK_AT,SUPPORT_TRICK})'),K=T.SUPPORT_TRICK;
+assert.equal(T.SUPPORT_TRICK_AT,3); assert.deepEqual([K.momo.mul,K.momo.sec,K.mint.sec,K.cocoa.sec,K.taro.sec,K.yuzu.n,K.yuzu.heal,K.sesame.sec,K.sesame.fast],[.2,6,1.5,4,6,3,.05,6,.25],'approved numbers');
 const Game=function(){}; const chain=()=>new Proxy(function(){},{get:(o,k)=>k in o?o[k]:(...a)=>o.me,set:(o,k,v)=>(o[k]=v,true)});
 vm.runInNewContext('const TAU=Math.PI*2,COLORS={ice:1},Sfx={},SUPPORT_BOT_LEASH=250;'+cfg.match(/const SUPPORT_TRICK_AT[\s\S]*?\}\};/)[0]+R('src/29-game-support-tricks.js'),{Game,Math,Map,Infinity});
 const obj=()=>{const o={active:true,scene:1,destroy(){this.active=false;this.scene=null;}};for(const k of ['setOrigin','setDepth','setStrokeStyle','setPosition','setAlpha','setTint','setDisplaySize','clear','lineStyle','beginPath','moveTo','lineTo','strokePath'])o[k]=()=>o;return o;};
@@ -17,8 +17,8 @@ const F=(g,id,x=120)=>g._supFight={id,col:1,bot:true,alive:()=>true,sp:{x,y:0,ac
 { const {g,heal}=mk([]); g.supTrick(F(g,'yuzu')); const Q=g._supTrick; assert.equal(Q.cups.length,3); g._supFight=null; for(const C of Q.cups.slice()){ g.player.x=C.x; g.player.y=C.y; g.supTrickTick(.1); } assert.equal(heal.length,3); near(g.player.hp,65); assert.equal(g._supTrick,null,'cups stay after the Support leaves, then clean up'); }
 { const {g}=mk([]); g.supTrick(F(g,'sesame')); g.supTrickTick(.1); near(g.player.cdMul,.8); g.player.x=400; g.supTrickTick(.1); near(g.player.cdMul,1); g.player.x=0; g.supTrickTick(.1); g.supTrickClear(); near(g.player.cdMul,1); g.supTrickClear(); near(g.player.cdMul,1); }
 // Duo: once, only while the Support is out
-{ const {g}=mk([]),n=[]; g.supportBotUnique=f=>n.push(f.duo); assert.equal(g.supportDuo(),false); const f=F(g,'taro'); assert(g.supportDuo()); assert.equal(g.supportDuo(),false); assert.deepEqual(n,[1.5]); }
-assert(method('uniqueCastFx').includes('this.supportDuo?.()')&&method('supportBotRelease').includes('*(F.duo||1)')&&method('supportClear').includes('this.supTrickClear?.()'));
+{ const {g}=mk([]),n=[]; g.supportBotUnique=f=>n.push(f.duo); assert.equal(g.supportDuo(),false); const f=F(g,'taro'); assert(g.supportDuo()); assert.equal(g.supportDuo(),false); assert.deepEqual(n,[1]); }
+assert(method('uniqueCastFx').includes('this.supportDuo?.()')&&method('supportBotUnique').includes('this.supportDuoMove(F)')&&method('supportClear').includes('this.supTrickClear?.()'));
 // Boss HP: +2% per level to Lv16, +6% above; foes keep the old number
 { const G=vm.runInNewContext('const BOSS_HP_PER_CARD=.02;'+cfg.match(/const BOSS_HP_LV_KNEE[^\n]*/)[0]+'(class{'+method('storyCardBossHp')+'})',{Math}),m=lv=>{const g=new G();g.level=lv;g.stageIndex=4;return g.storyCardBossHp({active:true,isBoss:true,hp:100,maxhp:100});}; near(m(1),1); near(m(16),1.3); near(m(24),1.78); near(m(32),2.26); }
 assert(!method('eliteTough').includes('BOSS_HP_LV'));

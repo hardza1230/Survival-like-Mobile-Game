@@ -5,7 +5,7 @@ const method=n=>{const t=src.split('\n  '+n+'(')[1];assert.ok(t,n);return n+'('+
 function sandbox(){
   const Save={data:{tutorialDone:true,splinters:55,hungerStones:3},writes:[],save(x){this.writes.push(x);},endgameUnlocked:()=>true};
   const runs=[],ends=[],events=[];
-  const K=vm.runInNewContext('class K{'+names.map(method).join('\n')+'};K',{Save,Stats:{end:(_s,r)=>ends.push(r)},Tele:{ev:(_n,v)=>events.push(v)},Sfx:{playStageBgm(){},clear(){},dead(){}}});
+  const K=vm.runInNewContext('class K{'+names.map(method).join('\n')+'};K',{HM_RED_HP:20,Save,Stats:{end:(_s,r)=>ends.push(r)},Tele:{ev:(_n,v)=>events.push(v)},Sfx:{playStageBgm(){},clear(){},dead(){}}});
   const s=new K(),actor=(x,y)=>({x,y,hp:110,maxhp:110,active:true,spd:36,body:{reset(){}},setPosition(x,y){this.x=x;this.y=y;return this;},setVelocity(){return this;}});
   const gr={clear(){return this;},fillStyle(){return this;},fillRect(){return this;},lineStyle(){return this;},strokeRect(){return this;},lineBetween(){return this;},setDepth(){return this;}};
   Object.assign(s,{state:'menu',stageIndex:1,player:actor(0,0),gridBg:{},startRun:i=>runs.push(i),getPowerGuide:()=>({}),spawnEnemy:()=>actor(180,0),hmRedFloor(){},camWorld:x=>x,add:{graphics:()=>gr},stageTxt:{setText(){}},physics:{pause(){}},hudVisible(){},time:{},hmRedDrawResult(){},hmRedSetupFailed(k){this.failed=k;},grantGear(tier){assert.equal(tier,'rare');this.pay=(this.pay||0)+1;return {};},hurtPlayer(n){this.hurt=(this.hurt||0)+n;}});

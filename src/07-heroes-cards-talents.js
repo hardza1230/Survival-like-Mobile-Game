@@ -433,7 +433,7 @@ function taroGaleCooldown(b){return Math.pow(.94,Math.max(0,Math.min(3*1.55,b?.r
 
 // v8.0.97: Yuzu -> Companion -> immortal role Minions; card-selected forms and capped recruitment.
 const YZ_SEED_COUNT=[0,1,2,3,4,5],YZ_SEED_EVO=1,YZ_SEED_REGROW=0,YZ_SEED_SIZE=30,YZ_MINION_CAP=10;
-const YZ_SEED_KIND={none:{t:'bite',role:'fighter',hp:1,mul:.12,cd:1,color:0xfff2b0},citrusGuardian:{t:'tank',role:'fighter',hp:1,mul:.13,cd:.95,color:0xffd173},zestSwarm:{t:'throw',role:'archer',hp:1,mul:.12,cd:1,color:0x9bd65e},juiceWorkshop:{t:'pop',role:'mage',hp:1,mul:.12,cd:1.05,color:0xef895d}};
+const YZ_SEED_KIND={none:{t:'bite',role:'fighter',hp:1,mul:.48,cd:1,color:0xfff2b0},citrusGuardian:{t:'tank',role:'fighter',hp:1,mul:.52,cd:.95,color:0xffd173},zestSwarm:{t:'throw',role:'archer',hp:1,mul:.48,cd:1,color:0x9bd65e},juiceWorkshop:{t:'pop',role:'mage',hp:1,mul:.48,cd:1.05,color:0xef895d}};   /* v8.3.288 เจ้าของ: ลูกน้องแรง ×4 (เดิม .12/.13 = 3% ของดาเมจ) */
 const YZ_SEED_DESC={none:'One immortal Minion follows Yuzu before a Build.',citrusGuardian:'Pomelo leads punching fighter Minions.',zestSwarm:'Lime leads bow-wielding archer Minions.',juiceWorkshop:'Blood Orange leads fire, frost and lightning mage Minions.'};
 // 🛤 Build Path (v4.94) — เลเวล 5 เลือก 1 ใน 3 สาย · ปิดอีก 2 สาย · สายเปลี่ยน "รูปแบบ" ดาเมจ ไม่ได้บวกเพิ่มรวม
 const BASIC_PATHS={
@@ -453,7 +453,7 @@ const BASIC_PATHS={
                 {id:'b_wide',iconKey:'ic_card_b_wide',name:'Wide Blast',emoji:'🌸',max:3,headline:'Unique: wider cone',desc:'Your Unique Berry Blast: cone 20° wider and +2 pellets per rank.'},
                 {id:'b_recoil',iconKey:'ic_card_b_recoil',name:'Recoil Hop',emoji:'🐇',max:2,headline:'Unique: longer hop back',desc:'After your Unique Berry Blast you hop back 40px farther and stay safe 0.3s longer per rank.'},
                 {id:'b_double',iconKey:'ic_card_b_double',name:'Double Tap',emoji:'✌️',max:1,headline:'Unique: fires twice',desc:'Your Unique Berry Blast fires a second blast 0.35s later at 60% damage.'}]},
-    {id:'ricochet',iconKey:'ic_path_ricochet',name:'Ricochet Build',emoji:'💞',desc:'Seeds bounce to 2 new enemies and you fire 25% faster, but seeds start 20% weaker. Each bounce makes the seed stronger (max 8 bounces). A boss alone still takes an extra hit.',
+    {id:'ricochet',iconKey:'ic_path_ricochet',name:'Ricochet Build',emoji:'💞',desc:'Seeds bounce to 2 new enemies, but start 20% weaker. Each bounce makes the seed stronger (max 8 bounces). A boss alone still takes an extra hit.',
       upgrades:[{id:'carom',iconKey:'ic_path_carom',name:'Carom',emoji:'🔁',max:3,headline:'+1 bounce',desc:'+1 bounce per rank (max 8). Past the max, extra ranks add +8% seed damage.'},
                 {id:'s_seek',iconKey:'ic_path_carom',name:'Seeking Hearts',emoji:'💞',max:2,headline:'Longer bounce reach',desc:'Seeds find their next bounce target from 20% farther per rank.'},
                 {id:'s_return',iconKey:'ic_path_deadeye',name:'Lone Heart',emoji:'🎯',max:2,headline:'Extra hit on lonely bosses',desc:'If a seed has no new enemy to bounce to, the boss or miniboss takes an extra hit: +10% per rank (max +80%).'},

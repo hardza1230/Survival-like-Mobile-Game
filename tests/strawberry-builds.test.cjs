@@ -78,7 +78,7 @@ console.log('Strawberry S1–S5: focused rolls/previews, saved ranks, charge/cou
  const CdScene=vm.runInNewContext('class CdScene{'+method('cdOf')+'}CdScene',{Math,SKILL_AWAKEN_LV:6});
  const s=new CdScene();s.character='momo';s.player={weaponCdMul:1,cdMul:1};s.windRushT=0;s.basicAttack={character:'momo',path:null,ranks:{rate:0,tempo:0},_pm:{cd:1}};s.basicAttackInfo=()=>({skill:'sprinkle'});s.signatureWeaponInfo=()=>({skill:'sprinkle'});s._cdBase=()=>1;
  assert(Math.abs(s.cdOf('sprinkle',1)-1/1.15)<1e-12);
- for(const path of ['sniper','shotgun','ricochet']){s.basicAttack.path=path;assert(Math.abs(s.cdOf('sprinkle',1)-({sniper:1.18,shotgun:.9,ricochet:.8}[path]))<1e-12);}
+ for(const path of ['sniper','shotgun','ricochet']){s.basicAttack.path=path;assert(Math.abs(s.cdOf('sprinkle',1)-({sniper:1.18,shotgun:.9,ricochet:1}[path]))<1e-12);}
  s.character='mint';s.basicAttack.path=null;s.basicAttack.character='mint';assert.equal(s.cdOf('sprinkle',1),1);s.character='momo';s.basicAttackInfo=()=>({skill:'frost'});assert.equal(s.cdOf('sprinkle',1),1);
 }
 console.log('Strawberry starter: +50% seed damage, exactly +15% fire rate, path selection removes bonuses and foreign hero/skill isolation passed');

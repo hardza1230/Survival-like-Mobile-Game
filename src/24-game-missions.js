@@ -728,7 +728,8 @@
     const e=this.spawnEnemy('tank',0,360);
     if(!e){this.hmRedSetupFailed(kind);return;}
     e.body?.reset?.(180,0);e.setPosition(180,0);
-    e.maxhp=e.hp=Math.max(240,Math.round(e.hp*4));e.spd=Math.max(e.spd,74);
+    e.maxhp=e.hp=Math.max(240,Math.round(e.hp*4))*HM_RED_HP;   /* v8.3.288 เจ้าของ: เดิมตายใน 1 วิ */
+    e.spd=Math.max(e.spd,74);
     const r={kind,entry,boss:e,left:180,next:3.2,phase:'quiet',side:-1,volley:2.8,finished:false};
     this._mouthRed=r;r.floor=this.camWorld(this.add.graphics().setDepth(-99000));r.fx=this.camWorld(this.add.graphics().setDepth(8));
     this.hmRedFloor(r);
@@ -3032,6 +3033,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
         const live=this.enemies.countActive(true);
         if(live<this.maxLive*0.7){ const n=Math.max(1,Math.floor(this.spawnBatch*0.5)); for(let i=0;i<n;i++) this.spawnWaveEnemy(); } }
     } else if(this.mode==='boss'){ this.bossMissionTick?.(dt); }
+    else if(this.mode==='bossWarning'&&this._stack)this.stackTick?.(dt);
     if(this.mode!=='boss'){ this._bossMsnTried=false; this._twistN=0; if(this._twist)this.bossTwistEnd?.(false); if(this._stack&&this._stack.boss)this.stackEnd?.(true); }
   }
   // HP บอสไต่ตามเลเวลในรันและ Power Guide แบบอ่อน ๆ เท่านั้น ไม่สเกลตาม rank Fullจน progression ไร้ความหมาย
