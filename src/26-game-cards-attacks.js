@@ -1376,7 +1376,7 @@
     if(k==='streak'||k==='laststand'){ const ck=k==='streak'?'c_streak':'c_close'; p._cond=p._cond||{}; p._cond[ck]=(p._cond[ck]||0)+2; (this._relCond=this._relCond||{})[ck]=(this._relCond[ck]||0)+2; }
     if(k==='glass'){ p.dmgMul+=(1.4)-1; clampPlayerStats(p); }   /* v8.2.29 Pact: ไม่ลด HP แล้ว · มอน HP +20% แทน (RP_FX) */
     if(k==='goldenappetite')p.sugarFindMul=(p.sugarFindMul||1)*1.3; if(k==='hastyclock'){ p.cdMul=(p.cdMul||1)*.9; clampPlayerStats(p); }
-    if(k==='heavydough'){ p.dmgMul+=.30; p.cdMul=(p.cdMul||1)*1.2; clampPlayerStats(p); }   // v8.0.89
+    if(k==='heavydough'){ /* +30% คูณจริงใน relicDmg89 (เดิมบวกเข้าตัวคูณรวม → หักล้างกับช้าลง 20%) */ p.cdMul=(p.cdMul||1)*1.2; clampPlayerStats(p); }   // v8.0.89
     if(k==='sugarrush'){ p.dmgMul=Math.max(.2,p.dmgMul-.15); p.cdMul=(p.cdMul||1)*.8; clampPlayerStats(p); }
     if(k==='twinbake'){ p.uniqueCdMul=(p.uniqueCdMul||1)*.85; }
     const syn=RELIC_SYNERGIES.find(s=>(s.a===k||s.b===k)&&this._rel[s.a]&&this._rel[s.b]);
@@ -1387,6 +1387,7 @@
   relicDmg89(e,RL){ let m=1; const P=this.player,now=this.time?.now||0,el=this.elapsed||0,d=P?Math.hypot(e.x-P.x,e.y-P.y):0;   /* v8.0.89 Relic ใหม่ที่ขึ้นกับเป้า/ระยะ/ที่มา */
     if(RL.frostcandy&&((e.frozen||0)>0||(e._chill>0&&now-(e._chillAt??-1e9)<2500)||(e._glacierBrittleUntil||0)>now))m*=this.relicSyn('frostcandy','chill')?1.6:1.3;
     if(RL.copperwhisk&&((e._shock>0&&this._taro&&typeof TARO_SHOCK_LIFE!=='undefined'&&this._taro.time-(e._shockAt??-1e9)<=TARO_SHOCK_LIFE)||(e._arcShockT||0)>el))m*=1.3;
+    if(RL.heavydough)m*=1.3;
     if(RL.longspoon&&d>350)m*=this.relicSyn('heavydough','longspoon')?1.5:1.25;
     if(RL.crowdcrush&&d<160)m*=this.relicSyn('sugarrush','crowdcrush')?1.5:1.25;
     if(RL.twinbake&&this._mxSrc==='unique')m*=1.4;
