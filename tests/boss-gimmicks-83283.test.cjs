@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),R=f=>fs.readFileSync(f,'utf8');
 const src=R('src/29-game-gimmicks-boss.js'),V=R('src/29-game-bosses-vfx-update.js'),game=R('game.js');assert(game.includes('const BOSS_GMK='),'built');
 const n=()=>{},chain=()=>new Proxy(function(){},{get:(t,k)=>k==='active'?true:k===Symbol.toPrimitive?()=>0:chain(),apply:()=>chain(),set:()=>true});
-const ctx=vm.createContext({Math,console,TAU:Math.PI*2,Phaser:{},Game:function(){},Sfx:{orderCue:n,select:n,dash:n},inMapPt:(x,y)=>[x,y]});
+const ctx=vm.createContext({WARN_RED:0xff3b4d,Math,console,TAU:Math.PI*2,Phaser:{},Game:function(){},Sfx:{orderCue:n,select:n,dash:n},inMapPt:(x,y)=>[x,y]});
 vm.runInContext(src+';this.L={BOSS_GMK,BOSS_GMK_LIST,BOSS_GMK_FINAL,BOSS_GMK_TEXT,GMK,GMK_SHADES};this.P=Game.prototype;',ctx);const {L,P}=ctx,J=x=>JSON.parse(JSON.stringify(x));
 assert.deepEqual([L.BOSS_GMK.first,L.BOSS_GMK.every],[8,15]);assert.deepEqual(J(L.BOSS_GMK.aggro),[1,1.2,1.3,1.4]);assert.deepEqual(J(L.BOSS_GMK.bite).map(x=>[Math.round(5*x),Math.round(10*x)]),[[5,10],[7,14],[8,16],[10,20]]);
 const ids=[];for(let i=2;i<14;i++){assert.equal(L.BOSS_GMK_LIST[i].length,1,'stage '+i);ids.push(L.BOSS_GMK_LIST[i][0]);}assert.equal(new Set(ids).size,12,'each boss is different');assert(!L.BOSS_GMK_LIST[0]&&!L.BOSS_GMK_LIST[1],'C1-1 and C1-2 untouched');

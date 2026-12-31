@@ -11,7 +11,7 @@ for(const f of ['recipeMode','riftMode','bossRush','_pinnacleRun']){const e=new 
 const sh=method('spawnHazard');assert(sh.includes('tms=this.teleMs?.(760)??760')&&sh.includes('codeTelegraph?.(x,y,r,tms,color)')&&sh.includes('makeHazardReadability?.(x,y,r,tms)')&&sh.includes('delayedCall(tms,'),'hazard warning and hit share one delay');
 assert(!/delayedCall\(760,/.test(sh),'no fixed 760 left in spawnHazard');
 const ct=method('chargeTelegraph');assert(ct.includes('windMs=this.teleMs?.(windMs)??windMs;')&&ct.includes('setAlpha(0.38)'),'charge lane waits longer and starts brighter');
-const tg=method('codeTelegraph');assert(tg.includes('fillStyle(color,.16)')&&tg.includes('lineStyle(4,color,blink)'),'code telegraph is stronger');
+const tg=method('codeTelegraph');assert(tg.includes('fillStyle(color,.16)')&&tg.includes('lineStyle(4,WARN_RED,blink)'),'code telegraph is stronger');
 // punch: hit-stop + shake + zoom, at most once per 3 s, zoom returns to 1
 const p=new K();let now=0,stops=0,shakes=0,zooms=[];p.time={get now(){return now;}};p.hitStop=()=>stops++;p.screenShake=()=>shakes++;
 p.cameras={main:{setZoom(z){zooms.push(z);}}};p.viewZoom=1;p._bossZoom=1;

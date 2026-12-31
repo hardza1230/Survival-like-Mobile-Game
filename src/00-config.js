@@ -470,6 +470,7 @@ const SUPPORT_TRICK_AT=3, SUPPORT_TRICK={
   taro:{name:'Spark Link',em:'⚡',sec:6,w:16,every:.5,pow:.4,max:12,desc:'lightning between you both shocks foes for 6s'},
   yuzu:{name:'Juice Toss',em:'🧃',sec:8,n:3,heal:.05,dist:95,pick:46,desc:'throws 3 juice boxes, each heals 5% HP'},
   sesame:{name:'Rune Circle',em:'🔮',sec:6,r:115,fast:.25,desc:'stand in the circle: skills 25% faster for 6s'}};
+const WARN_RED=0xff3b4d;   // ขอบวงเตือนของศัตรูทุกตัว = แดง (Ruby บอกให้หนี red warnings)
 const HM_RED_HP=20;   // v8.3.288 เจ้าของ: เลือด Cinder Maw ×20 จากเดิม (คงที่ ไม่ตามด่าน)
 /* v8.3.288 เจ้าของ: ท่าผสานจริง 6 แบบตามตัวรอง ออกหลังแถบ DUO หาย (castMs) · โดนทุกตัวบนจอ = sec วินาทีของดาเมจต่อวิฮีโร่หลัก · บอส/มินิบอส ×boss · จบแล้วตัวรองสู้ต่อจนครบเวลา */
 const SUPPORT_DUO={castMs:1180,sec:4,boss:.5}, DUO_MOVES={

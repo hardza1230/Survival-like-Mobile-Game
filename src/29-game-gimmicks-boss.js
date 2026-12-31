@@ -75,7 +75,7 @@ Object.assign(Game.prototype,{
   /* C1-5 กัดพื้นตามรอยเท้า 3 ครั้ง เหลือหลุม · หลบครบ = ชนะ */
   gmk_bite0(b,q){ q.L=[]; q.next=.25; },
   gmk_bite(b,q){ const C=GMK.bite,p=this.player,g=q.g; g.clear(); if(q.L.length<C.n&&q.t>=q.next){ q.next+=C.step; q.L.push({x:p.x,y:p.y,t:q.t}); } let left=C.n-q.L.length;
-    for(const h of q.L){ if(h.done)continue; const k=(q.t-h.t)/C.warn; if(k<1){ left++; this.gmkRing(g,h.x,h.y,C.r,k,0xff4d6d); g.fillStyle(0xffffff,.9); for(let i=0;i<10;i++){ const a=i*TAU/10,R=C.r*(1.05-.35*k),w=.16; g.fillTriangle(h.x+Math.cos(a-w)*R,h.y+Math.sin(a-w)*R,h.x+Math.cos(a+w)*R,h.y+Math.sin(a+w)*R,h.x+Math.cos(a)*(R-26),h.y+Math.sin(a)*(R-26)); } }
+    for(const h of q.L){ if(h.done)continue; const k=(q.t-h.t)/C.warn; if(k<1){ left++; this.gmkRing(g,h.x,h.y,C.r,k,WARN_RED); g.lineStyle(8,0x1a0f24,.7).strokeCircle(h.x,h.y,C.r).lineStyle(4,WARN_RED,1).strokeCircle(h.x,h.y,C.r).lineStyle(1.5,0xffffff,.8).strokeCircle(h.x,h.y,C.r-4); g.fillStyle(0xffffff,.9); for(let i=0;i<10;i++){ const a=i*TAU/10,R=C.r*(1.05-.35*k),w=.16; g.fillTriangle(h.x+Math.cos(a-w)*R,h.y+Math.sin(a-w)*R,h.x+Math.cos(a+w)*R,h.y+Math.sin(a+w)*R,h.x+Math.cos(a)*(R-26),h.y+Math.sin(a)*(R-26)); } }
       else { h.done=true; this.gmkBoom(b,q,h.x,h.y,C.r,0xff4d6d); this.gmkPool(b,h.x,h.y,C.r*.8,C.hole,0x5a1a6a); } } if(!left)return q.hurt?'fail':'win'; },
 
   /* C2-1 รากโยง: วิ่งออกห่างสะสมให้ขาดใน 4 วิ */

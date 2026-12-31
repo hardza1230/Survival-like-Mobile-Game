@@ -739,7 +739,7 @@
     const draw=()=>{ if(!fill.active||!rim.active)return; const p=clock.p,e=1-(1-p)*(1-p);
       fill.clear().fillStyle(color,.16).fillCircle(x,y,r).fillStyle(color,.22+.14*p).fillCircle(x,y,Math.max(2,r*e));   /* v8.3.99 เข้มขึ้น อ่านง่าย */
       const blink=p<.55?.85:.55+.45*Math.abs(Math.sin(p*p*42));
-      rim.clear().lineStyle(7,0x1a0f24,.55).strokeCircle(x,y,r).lineStyle(4,color,blink).strokeCircle(x,y,r);
+      rim.clear().lineStyle(8,0x1a0f24,.7).strokeCircle(x,y,r).lineStyle(4,WARN_RED,blink).strokeCircle(x,y,r).lineStyle(1.5,0xffffff,.8*blink).strokeCircle(x,y,Math.max(2,r-4));   /* ขอบแดงเหมือนกันทุกบอส · ไส้ยังเป็นสีบอส */
       if(p>.82)rim.lineStyle(2.5,0xffffff,Math.min(1,(p-.82)/.15)).strokeCircle(x,y,r-1); };
     draw(); this.tweens.add({targets:clock,p:1,duration:ms,ease:'Linear',onUpdate:draw,onComplete:draw}); return {fill,rim,clock,draw}; }
   makeHazardReadability(x,y,r,ms){if(!this.add?.graphics)return null;const g=this.add.graphics().setDepth(89001);this.camWorld?.(g);this.trackArtVfx?.(g);
