@@ -21,6 +21,7 @@ Object.assign(Game.prototype,{
   keyNav(k){ const el=typeof document!=='undefined'&&document.activeElement; if(this._adBusy||el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName||''))return false;
     const go=k==='Enter'||k==='NumpadEnter'||k==='Space',dir=KEY_DIRS[k],over=this._mc||this._rubyTalk?.active||this._rubyEntry?.active||this._bookSkip;
     if(k==='Escape'){ if(this.state!=='menu'||over||this.menuScreen==='title'||(this.menuScreen||'hub')==='hub')return false; this.keyFocusSet(null); this.handleBackKey(); return true; }
+    if(k==='Space'&&(this.state==='levelup'||this.state==='dead'||this.state==='rewardChoice'))return false;   /* ในสนาม Space = Dash คนกดรัวอยู่ก่อนแล้ว: ห้ามเลือกการ์ด/ชุบ/รางวัลให้เอง (ใช้ Enter) */
     if(!go&&!dir)return false;
     if(!over&&!this._keyBound){ this._keyBound=true; this.input.on('pointerdown',p=>{ if(p.id!==-79&&this._keyFocus)this.keyFocusSet(null); }); this.events?.once?.('shutdown',()=>{ this._keyBound=false; this._keyFocus=null; this._keyRing=null; }); }
     const all=this.keyZones(); if(over||!all.length){ if(go&&this.state!=='startskill'){ const z=this.state==='menu'&&all.length===1?all[0]:null; if(z)this.keyTap(z.x+z.w/2,z.y+z.h/2-this.keyScroll()); else this.keyTap(this.W/2,this.H*.6); } return go; }
