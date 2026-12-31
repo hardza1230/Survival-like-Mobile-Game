@@ -90,7 +90,7 @@ Object.assign(Game.prototype,{
   gmk_dive(b,q,dt){ const C=GMK.dive,p=this.player,g=q.g,o=q.o; q.k+=dt; g.clear(); o.clear(); if(q.k<0){ this.gmkPut(b,q.x,q.y-Math.pow(1+q.k/C.rise,2)*620); return; } if(!q.up){ q.up=true; if(b.body)b.body.enable=false; }
     b.setPosition(q.x,q.y-1500); b.setVisible(false); b._phaseInvuln=.2; q.air=true;   /* อยู่บนฟ้า = ไม่โดนดาเมจต่อเนื่อง */
      const k=q.k/C.warn; if(k<.68){ const s=Math.min(1,dt*7); q.x+=(p.x-q.x)*s; q.y+=(p.y-q.y)*s; } if(k<1){ g.fillStyle(0x120818,.25+.35*k).fillEllipse(q.x,q.y,C.r*(1.1+.9*k),C.r*(.55+.45*k)); g.lineStyle(4,k<.68?0xffc95c:0xff4d6d,1).strokeCircle(q.x,q.y,C.r); return; }
-    const c=this.gmkIn(q.x,q.y,50); if(b.body)b.body.enable=true; b.setVisible(true); b._phaseInvuln=0; q.air=false; this.gmkPut(b,c.x,c.y); this.hornetQueenPose?.(b,3,420); this.gmkBoom(b,q,q.x,q.y,C.r,0xffc95c); this.queenSq?.(b,1.2,.75,90); q.up=false; q.x=c.x; q.y=c.y; q.k=-C.rise; if(++q.n>=C.n)return 'win'; },
+    const c=this.gmkIn(q.x,q.y,50); if(b.body)b.body.enable=true; b.setVisible(true); b._phaseInvuln=0; q.air=false; this.gmkPut(b,c.x,c.y); this.hornetQueenPose?.(b,3,420); this.gmkBoom(b,q,q.x,q.y,C.r,0xffc95c); this.queenSq?.(b,1.2,.75,90); q.up=false; q.x=c.x; q.y=c.y; q.k=-C.rise; if(++q.n>=C.n)return q.hurt?'fail':'win'; },   /* เจ้าของ 31 ธ.ค.: หลบครบทุกครั้งเท่านั้นบอสถึงเหนื่อย */
 
   /* C2-4 ย้อนเวลา: เงาเดินซ้ำทางเดิม แล้วระเบิดตามรอย */
   gmk_echo0(b,q,G){ const C=GMK.echo,L=[]; for(const s of G.path){ const l=L[L.length-1]; if(!l||this.dist(l.x,l.y,s[0],s[1])>=C.gap)L.push({x:s[0],y:s[1]}); } q.L=L.slice(-C.max); if(!q.L.length)q.L=[{x:q.px,y:q.py}]; q.step=C.walk/q.L.length; q.L.forEach((s,i)=>s.at=.5+(i+1)*q.step); q.s=this.gmkGhost(q,q.L[0].x,q.L[0].y,0xffe08a); },

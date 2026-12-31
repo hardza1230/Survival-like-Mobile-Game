@@ -22,7 +22,9 @@ const go=(g,x,y,dt)=>{const p=g.player,d=Math.hypot(x-p.x,y-p.y),m=Math.min(d,20
 const ok=(i,f)=>{const x=run(i,f);assert.equal(x.r,'win','solved: '+L.BOSS_GMK_LIST[i][0]);assert.equal(x.g.tired,1);assert.equal(x.g.hits,0,'no damage when solved');};
 ok(2,(g,b,q,dt)=>{const o=q.oil[1],a=Math.atan2(o.y,o.x);go(g,Math.cos(a)*300,Math.sin(a)*300,dt);});
 ok(4,(g,b,q,dt)=>{const a=Math.atan2(g.player.y,g.player.x)+.5;go(g,Math.cos(a)*230,Math.sin(a)*230,dt);});
-{let air=0;const x=run(7,(g,b)=>{if(!b.visible){air++;assert(b._phaseInvuln>0,'no damage in the sky');}});assert(air>60&&x.r==='win'&&!(x.b._phaseInvuln>0));}
+{let air=0;const x=run(7,(g,b)=>{if(!b.visible){air++;assert(b._phaseInvuln>0,'no damage in the sky');}});assert(air>60&&!(x.b._phaseInvuln>0));assert(x.r==='fail'&&x.g.hits>=1&&!x.g.tired,'Sky Dive hit: the boss is not tired');}
+// Sky Dive (owner, Dec 31): only a clean dodge of all three tires the boss, one hit is enough to lose it
+{const dodge=n=>run(7,(g,b,q)=>{if(q.k>1&&q.n<n)g.player.x+=60;}),a=dodge(3),b=dodge(2);assert.equal(a.r,'win');assert.equal(a.g.hits,0);assert.equal(a.g.tired,1);assert.equal(b.r,'fail');assert.equal(b.g.hits,1);assert(!b.g.tired);}
 ok(5,(g,b,q,dt)=>go(g,0,9999,dt));
 ok(6,(g,b,q)=>{if(q.t>2)q.L.forEach(m=>m.e.active=false);});
 ok(10,(g,b,q,dt)=>{const i=q.cut.length?q.cut[0]:q.cur<0?null:q.cur+1;if(i!==null)go(g,g.player.x,q.c+(i+.5)*q.w,dt);});
