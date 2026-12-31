@@ -1231,7 +1231,8 @@
     zone(W-margin-44,headY-12,44,44,()=>{if(Date.now()-at>=600)finish();},'ruby_skip');
     Sfx.ev?.('story_panel_open',.45,.1);render();const keys=new Set([...RUBY_MENU_KEYS,...(opt.pages||[]).map(p=>p.art),opt.memory].filter(Boolean));if([...keys].some(k=>!this.realTex(k)))this.ensureGroup(k=>keys.has(k),render,{all:true,quiet:true});
   }
-  drawSpotlight(cont,x,y,bw,bh,label){ this._spotBuild=true; const W=this.W,H=this.H,p=8,X=x-p,Y=y-p,R=bw+p*2,B=bh+p*2,g=this.add.graphics(); g.fillStyle(0x000000,0.74);
+  drawSpotlight(cont,x,y,bw,bh,label){ const NV=this._inMenuBuild&&this._navOn?NAV_H:0; if(NV&&!this._spotBuild){ const z=this.tapZones.slice(); this.drawNavBar(this.menuScreen||'hub',this.H+NV); this.tapZones=z; this.menu.bringToTop?.(cont); }   /* v8.3.284 บทสอน: แถบเมนูล่างยังอยู่ใต้เงามืด (เดิมเป็นช่องโหว่) */
+    this._spotBuild=true; const W=this.W,H=this.H+NV,p=8,X=x-p,Y=y-p,R=bw+p*2,B=bh+p*2,g=this.add.graphics(); g.fillStyle(0x000000,0.74);
     g.fillRect(0,0,W,Y); g.fillRect(0,Y+B,W,H-Y-B); g.fillRect(0,Y,X,B); g.fillRect(X+R,Y,W-X-R,B);
     const fr=this.add.graphics(); fr.lineStyle(4,0xffd166,1); fr.strokeRoundedRect(X,Y,R,B,14); this.tweens.add({targets:fr,alpha:{from:1,to:0.35},yoyo:true,repeat:-1,duration:520});
     const below=Y+B+60<H, hy=below?Y+B+26:Y-26, hand=this.add.text(x+bw/2,hy,below?'👆':'👇',{fontSize:'34px'}).setOrigin(0.5); this.tweens.add({targets:hand,y:hy+(below?-10:10),yoyo:true,repeat:-1,duration:420,ease:'Sine.inOut'});
@@ -1245,7 +1246,7 @@
     const tx=bx+70,tw=bw-82;
     cont.add(this.add.text(tx,by+10,'STEP '+n+' / '+steps.length,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'11px',color:'#ffb3c8'}).setOrigin(0,0));
     if(step.say&&this._coachSaid!==step.id){this._coachSaid=step.id;this.voiceLine?.('ruby',step.say,()=>!!this._coach,this);}   // v8.1.63 พากย์ครั้งเดียวต่อขั้น (bubble วาดใหม่บ่อย)
-    const title=this.add.text(tx,by+26,(step.icon?step.icon+' ':'')+step.say,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'22px',color:'#ffe08a',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(0,0); if(title.width>tw)title.setScale(tw/title.width); cont.add(title);
+    const title=this.add.text(tx,by+26,(step.icon?step.icon+' ':'')+step.say,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'22px',color:'#ffe08a',stroke:'#1a0f1e',strokeThickness:4}).setOrigin(0,0); if(title.width*1.08>tw)title.setScale(tw/1.08/title.width); cont.add(title);   /* v8.3.284 เผื่อจังหวะกะพริบ ×1.08 */
     const sub=this.add.text(tx,by+58,step.sub||'',{fontFamily:'sans-serif',fontSize:'13px',color:'#ffffff',wordWrap:{width:tw}}).setOrigin(0,0); cont.add(sub);
     const goalStr=typeof step.goal==='function'?step.goal(this._coach):step.goal;
     this._coachGoalTxt=this.add.text(tx,by+bh-10,'🎯 '+goalStr,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#8fe8ff'}).setOrigin(0,1); cont.add(this._coachGoalTxt);
