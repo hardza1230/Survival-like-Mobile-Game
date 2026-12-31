@@ -197,6 +197,7 @@
 | ความสะใจ (v8.3.257) | `src/29-game-feel.js` ค่าทั้งหมดใน `FEEL` · `koFly/koTick` มอนปลิว · `boomFeel` ระเบิด · `killShow` ฉากสั้นบอส · `supportDrop` คู่หูทิ้งตัวจากฟ้า (v8.3.260 · ค่าใน `FEEL.drop`) + `supportCutin` แถบเฉียงทุกครั้งที่เรียก (ฉากเต็มจอ Unique เอาออก) · `wavePop/doorBurst` จบเวฟ · `buzz` สั่น (ต้องมีสิทธิ์ VIBRATE ในแอป) · ภาพและเสียงล้วน ลดเองเมื่อเครื่องช้า ปิดเมื่อ VFX Low |
 | เวฟรอห้องถัดไป (v8.3.265) | `smapWalking` / `smapWalkTick` / `smapRoomOut` ใน `src/29-game-story-map.js` · เวลาเวฟ ภารกิจ การเกิดมอนหยุดจนเข้าห้องของเวฟ · มอนเวฟเกิดเฉพาะในห้องนั้น |
 | คำสุดท้ายของบอส (v8.3.265) | `bossFarewell` / `bossFarewellShow` ใน `src/29-game-feel.js` (เรียกจาก `renderBossVictory`) · ใช้ `BOSS_STORIES[i].release` + `vo_bNN_release` · `bossSpokeTrim` ตัดประโยคซ้ำในคอมิก |
+| ก้าวแรก C1-1 (รอบถัดไป) | `SIT_FIRST_ARC` เวฟแรก Easy มอน 5 ตัวมาจากด้านเดียว (Medium/Hard ยังล้อมวง) · `guardCharge` / `GUARD_OPEN` มินิบอส Ruby-Fang Guard เปิดด้วยท่าพุ่งเสมอ ยืนนิ่งเล็ง 1.2 วิ (เดิม .98 เดินไปด้วย) แล้วสลับทุบพื้น · พุ่งไม่โดนเรา = มึน 2 วิ ดาเมจ +25% · เลือดและดาเมจเท่าเดิม |
 | มอนยิงไกล C1-1 (v8.3.265) | `C11_WALL`, `C11_FINAL`, `C11_RANGED=2`, `c11Melee` |
 | ตัวกันค้าง (v8.3.264) | `lockWatch` ใน `src/29-game-feel.js` · ฉากไม่มีเจ้าของ 3 วิ / Lobby ไม่มีปุ่ม 6 วิ = คืนการควบคุม + ส่ง `soft_lock` |
 | ประตูห้อง (v8.3.264) | `smapBake` ใน `src/29-game-story-map.js` วาดลงภาพครั้งเดียว ห้ามใช้ Graphics ค้างในฉาก (คำนวณใหม่ทุกเฟรมแม้นอกจอ) |

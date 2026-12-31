@@ -2185,12 +2185,12 @@
     this._jackpotEventRolled=true;if(Math.random()>=0.15)return false;
     this.openMysteryCards(()=>{});return true;
   }
-  chapterCombatFormation(pattern,n,r){
+  chapterCombatFormation(pattern,n,r,arc){
     const points=[],add=(x,y,type='basic')=>points.push({x,y,type});
     for(let i=0;i<n;i++){
       const col=i%3-1,row=Math.floor(i/3),side=i%2?1:-1;
       if(pattern==='Ambush'){
-        const a=i*TAU/n;add(Math.cos(a)*r,Math.sin(a)*r);
+        const a=arc?(n>1?i/(n-1)-.5:0)*arc:i*TAU/n;add(Math.cos(a)*r,Math.sin(a)*r);
       }else if(pattern==='Stampede')add(r+row*58,col*61,'fast');
       else if(pattern==='Commander')add(r+(i===0?30:0),i===0?0:(i%2?1:-1)*Math.ceil(i/2)*48,i===0?'elite':'basic');
       else if(pattern==='Barrage')add(r+(i<2?0:46),(i-(n-1)/2)*58,i<2?'shooter':'basic');
@@ -2324,7 +2324,7 @@
     const st=STAGES[this.stageIndex];if(!st||w===st.miniAt)return null;
     if(typeof SIT_POOL==='undefined'||!SIT_POOL.length)return null;
     const si=this.stageIndex||0,seen=d?.sitSeen||[],noRep=typeof SIT_STORY_REPEAT!=='undefined'&&SIT_STORY_REPEAT?[]:seen;   /* v8.3.156 เจ้าของ: การ์ดออกซ้ำได้ */
-    let chosen=si===0&&w===0?SIT_POOL.find(s=>s.id===SIT_FIRST_ID):null;
+    let chosen=si===0&&w===0?SIT_POOL.find(s=>s.id===SIT_FIRST_ID):null; if(chosen&&(this.stageDiff||1)===1&&typeof SIT_FIRST_ARC!=='undefined')chosen={...chosen,name:SIT_FIRST_ARC.name,hint:SIT_FIRST_ARC.hint,arc:SIT_FIRST_ARC.span};
     if(!chosen){
       let avail=this.sitAvail(si,noRep);if(!avail.length)avail=this.sitAvail(si,[]);if(!avail.length)return null;
       const hi=si<5?SIT_C1_HIGH_MUL:1,theme=SIT_STAGE_THEME[si]||[],items=[],wt=[],mul=k=>typeof cardRankMul==='function'?cardRankMul(k):1;
@@ -2406,7 +2406,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const r=Math.max(210,Math.min(330,this.W/(this.viewZoom||1)*.66));
     const [ox,oy]=[P.x,P.y];
     const n=pattern==='Elite Duo'?2:pattern==='Elite Triumvirate'?3:pattern==='Giant & Tiny'?7:pattern==='Rainbow Stampede'?8:Math.min(room,pattern==='Last Stand'||pattern==='Box-In'||pattern==='Spiral'||pattern==='Pinata Parade'||pattern==='Rift Overdrive'||pattern==='Secret Feast'?7:pattern==='Loot Rush'||pattern==='Sniper Line'||pattern==='Juggernaut'||pattern==='Golden Caravan'?4:pattern==='Splitters'?3:pattern==='Shrinking Arena'||pattern==='Shield Wall'||pattern==='Crossfire'||pattern==='Twin Flanks'||pattern==='Mirror Squad'||pattern==='Healer Cult'||pattern==='Rift Tear'||pattern==='Blessing Circle'?6:5);
-    const points=this.chapterCombatFormation(pattern,n,r),followers=[],routes=[];
+    const points=this.chapterCombatFormation(pattern,n,r,sit?.def?.arc),followers=[],routes=[];
     let leader=null;const duo=[];
     for(const p of points){
       const dx=p.x*c-p.y*s,dy=p.x*s+p.y*c;
