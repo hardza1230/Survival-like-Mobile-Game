@@ -13523,7 +13523,7 @@ class Game extends Phaser.Scene {
     // vignette ขอบจอมืดนุ่ม เพิ่มมิติ (ติดกล้อง)
     this.vig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(40).setDisplaySize(this.W,this.H);
     // ขอบจอสีแดงเต้นเป็นจังหวะตอนเลือดวิกฤต (near-death tension) — โชว์เฉพาะตอน HP ต่ำ
-    this.lowHpVig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(41).setDisplaySize(this.W,this.H).setTint(0xff2b3a).setAlpha(0).setVisible(false);
+    this.lowHpVig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(41).setDisplaySize(this.W,this.H).setTintFill(0xff2b3a).setAlpha(0).setVisible(false);   /* setTint คูณกับภาพขอบเกือบดำ = ไม่แดง */
     this._hbAcc=0;this._lowHpOn=false;
 
     // soft glow aura ใต้ตัวละคร (UX polish)
@@ -14881,7 +14881,7 @@ class Game extends Phaser.Scene {
   // v8.0.17 ฆ่าบอส/มินิ = ภาพค้าง ~0.1 วิ แล้วสโลว์โมชันสั้น ๆ (เวลาจริง ไม่ขึ้นกับ x1–x4)
   killSlowmo(power=1){ if(!this.physics?.world||!this.tweens||this._slowmo)return; Sfx.orderCue?.('kill_freeze',.45,.5);this.time?.delayedCall(120,()=>{if(this.state!=='menu'&&this.state!=='dead')Sfx.orderCue?.('kill_slowmo',.3,.5);});this._slowmo=true; this._isHitStop=true;
     const w=this.physics.world,gs=this.gameSpeed||1,freeze=Math.round(90+30*power),slow=Math.round(380+320*power);
-    w.timeScale=12; this.tweens.timeScale=.04; this.cameras?.main?.flash?.(110,255,255,255,false);
+    w.timeScale=12; this.tweens.timeScale=.04; if(typeof Save==='undefined'||Save.data?.settings?.flash!==false)this.cameras?.main?.flash?.(110,255,255,255,false);
     const own=this._slowmoN=(this._slowmoN||0)+1,live=()=>this._slowmoN===own&&this._slowmo;   /* v8.3.195 เข้าด่านใหม่ระหว่างสโลว์โม → ตัวจับเวลาเก่าห้ามแตะความเร็ว */
     const done=()=>{ if(!live())return; this._slowmo=false; this._isHitStop=false; if(this.sys?.isActive?.()!==false)this.setGameSpeed(this.gameSpeed||gs); };
     setTimeout(()=>{ if(!live())return; if(!this.sys||this.sys.isActive?.()===false){done();return;} this._isHitStop=true; w.timeScale=1/(gs*.35); this.tweens.timeScale=gs*.35;
@@ -29748,7 +29748,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       for(const [sx,sy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const pts=[{x:cx+sx*R,y:cy+sy*R}]; for(let i=0;i<=12;i++){ const a=i/12*Math.PI/2; pts.push({x:cx+sx*Math.cos(a)*R,y:cy+sy*Math.sin(a)*R}); } g.fillPoints(pts,true); }   /* v8.3.197 มุมสี่เหลี่ยมรอบวงเล็งมืดเท่ากัน (เดิมเห็นขอบกล่องสว่าง) */
       for(let i=0;i<10;i++){ g.lineStyle(R*.07,0x000000,.5*(1-i/10)).strokeCircle(cx,cy,R-i*R*.035); }
       g.lineStyle(1.5,0xff9ec4,.7); g.lineBetween(cx-R*.9,cy,cx-14,cy); g.lineBetween(cx+14,cy,cx+R*.9,cy); g.lineBetween(cx,cy-R*.9,cx,cy-14); g.lineBetween(cx,cy+14,cx,cy+R*.9); g.strokeCircle(cx,cy,6); }); }
-  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.25*(1-k)).fillRect(0,0,w,h); }); }
+  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire&&Save.data.settings?.flash!==false)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.25*(1-k)).fillRect(0,0,w,h); }); }
   // 🍓 Rebound: รอยกระแทกชมพูที่ขอบจอ
   fxReboundScreen(){ const hits=[...Array(5)].map((_,i)=>{ const s=i%4; return {s,u:.15+Math.random()*.7,d:i*.12}; });
     this.screenFx(1.1,(g,w,h,k,el)=>{ for(const p of hits){ const t=(el-p.d)/.6; if(t<0||t>1)continue; const x=p.s===0?0:p.s===1?w:p.u*w,y=p.s===2?0:p.s===3?h:p.u*h;
@@ -33703,7 +33703,8 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   }
   // --- VFX: hurt vignette flash ---
   vfxHurtFlash(){
-    const f=this.add.rectangle(this.W/2,this.H/2,this.W,this.H,0xff3344,0.18).setScrollFactor(1).setDepth(79);
+    if(typeof Save!=='undefined'&&Save.data?.settings?.flash===false)return;   /* Screen Flash ปิด = ไม่วาบ */
+    const f=this.add.image(this.W/2,this.H/2,'vignette').setDisplaySize(this.W,this.H).setTintFill(0xff3344).setAlpha(.9).setScrollFactor(1).setDepth(79);   /* ขอบจอแดง กลางจอยังเห็นศัตรู (เดิมแผ่นแดงเต็มจอ) */
     this.camUI(f); this.tweens.add({targets:f,alpha:0,duration:280,onComplete:()=>f.destroy()});
   }
   // --- VFX: level up celebration burst ---
@@ -34159,7 +34160,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const sev=Phaser.Math.Clamp((TH-hpf)/TH,0,1);   // 0 ที่ 30% → 1 ที่ใกล้ 0
       if(!this._lowHpOn){ this._lowHpOn=true; v.setVisible(true); this._hbAcc=0; }
       const pulse=0.5+0.5*Math.sin(this.elapsed*(6+sev*7));   // เต้นเร็วขึ้นเมื่อวิกฤต
-      v.setAlpha((0.18+sev*0.34)*(0.55+0.45*pulse));
+      v.setAlpha((.45+sev*.45)*(0.7+0.3*pulse));
       this._hbAcc-=dt;
       if(this._hbAcc<=0){ this._hbAcc=Math.max(0.34,0.92-sev*0.55); Sfx.heartbeat(sev); this.screenShake(70,0.001+sev*0.0016); }
     } else if(this._lowHpOn){

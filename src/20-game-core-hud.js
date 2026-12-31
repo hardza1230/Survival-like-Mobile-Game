@@ -36,7 +36,7 @@ class Game extends Phaser.Scene {
     // vignette ขอบจอมืดนุ่ม เพิ่มมิติ (ติดกล้อง)
     this.vig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(40).setDisplaySize(this.W,this.H);
     // ขอบจอสีแดงเต้นเป็นจังหวะตอนเลือดวิกฤต (near-death tension) — โชว์เฉพาะตอน HP ต่ำ
-    this.lowHpVig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(41).setDisplaySize(this.W,this.H).setTint(0xff2b3a).setAlpha(0).setVisible(false);
+    this.lowHpVig=this.add.image(this.W/2,this.H/2,'vignette').setScrollFactor(1).setDepth(41).setDisplaySize(this.W,this.H).setTintFill(0xff2b3a).setAlpha(0).setVisible(false);   /* setTint คูณกับภาพขอบเกือบดำ = ไม่แดง */
     this._hbAcc=0;this._lowHpOn=false;
 
     // soft glow aura ใต้ตัวละคร (UX polish)
@@ -1394,7 +1394,7 @@ class Game extends Phaser.Scene {
   // v8.0.17 ฆ่าบอส/มินิ = ภาพค้าง ~0.1 วิ แล้วสโลว์โมชันสั้น ๆ (เวลาจริง ไม่ขึ้นกับ x1–x4)
   killSlowmo(power=1){ if(!this.physics?.world||!this.tweens||this._slowmo)return; Sfx.orderCue?.('kill_freeze',.45,.5);this.time?.delayedCall(120,()=>{if(this.state!=='menu'&&this.state!=='dead')Sfx.orderCue?.('kill_slowmo',.3,.5);});this._slowmo=true; this._isHitStop=true;
     const w=this.physics.world,gs=this.gameSpeed||1,freeze=Math.round(90+30*power),slow=Math.round(380+320*power);
-    w.timeScale=12; this.tweens.timeScale=.04; this.cameras?.main?.flash?.(110,255,255,255,false);
+    w.timeScale=12; this.tweens.timeScale=.04; if(typeof Save==='undefined'||Save.data?.settings?.flash!==false)this.cameras?.main?.flash?.(110,255,255,255,false);
     const own=this._slowmoN=(this._slowmoN||0)+1,live=()=>this._slowmoN===own&&this._slowmo;   /* v8.3.195 เข้าด่านใหม่ระหว่างสโลว์โม → ตัวจับเวลาเก่าห้ามแตะความเร็ว */
     const done=()=>{ if(!live())return; this._slowmo=false; this._isHitStop=false; if(this.sys?.isActive?.()!==false)this.setGameSpeed(this.gameSpeed||gs); };
     setTimeout(()=>{ if(!live())return; if(!this.sys||this.sys.isActive?.()===false){done();return;} this._isHitStop=true; w.timeScale=1/(gs*.35); this.tweens.timeScale=gs*.35;

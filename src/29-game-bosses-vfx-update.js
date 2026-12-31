@@ -892,7 +892,8 @@
   }
   // --- VFX: hurt vignette flash ---
   vfxHurtFlash(){
-    const f=this.add.rectangle(this.W/2,this.H/2,this.W,this.H,0xff3344,0.18).setScrollFactor(1).setDepth(79);
+    if(typeof Save!=='undefined'&&Save.data?.settings?.flash===false)return;   /* Screen Flash ปิด = ไม่วาบ */
+    const f=this.add.image(this.W/2,this.H/2,'vignette').setDisplaySize(this.W,this.H).setTintFill(0xff3344).setAlpha(.9).setScrollFactor(1).setDepth(79);   /* ขอบจอแดง กลางจอยังเห็นศัตรู (เดิมแผ่นแดงเต็มจอ) */
     this.camUI(f); this.tweens.add({targets:f,alpha:0,duration:280,onComplete:()=>f.destroy()});
   }
   // --- VFX: level up celebration burst ---
@@ -1348,7 +1349,7 @@
       const sev=Phaser.Math.Clamp((TH-hpf)/TH,0,1);   // 0 ที่ 30% → 1 ที่ใกล้ 0
       if(!this._lowHpOn){ this._lowHpOn=true; v.setVisible(true); this._hbAcc=0; }
       const pulse=0.5+0.5*Math.sin(this.elapsed*(6+sev*7));   // เต้นเร็วขึ้นเมื่อวิกฤต
-      v.setAlpha((0.18+sev*0.34)*(0.55+0.45*pulse));
+      v.setAlpha((.45+sev*.45)*(0.7+0.3*pulse));
       this._hbAcc-=dt;
       if(this._hbAcc<=0){ this._hbAcc=Math.max(0.34,0.92-sev*0.55); Sfx.heartbeat(sev); this.screenShake(70,0.001+sev*0.0016); }
     } else if(this._lowHpOn){

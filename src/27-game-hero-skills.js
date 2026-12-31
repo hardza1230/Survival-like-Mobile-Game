@@ -791,7 +791,7 @@
       for(const [sx,sy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const pts=[{x:cx+sx*R,y:cy+sy*R}]; for(let i=0;i<=12;i++){ const a=i/12*Math.PI/2; pts.push({x:cx+sx*Math.cos(a)*R,y:cy+sy*Math.sin(a)*R}); } g.fillPoints(pts,true); }   /* v8.3.197 มุมสี่เหลี่ยมรอบวงเล็งมืดเท่ากัน (เดิมเห็นขอบกล่องสว่าง) */
       for(let i=0;i<10;i++){ g.lineStyle(R*.07,0x000000,.5*(1-i/10)).strokeCircle(cx,cy,R-i*R*.035); }
       g.lineStyle(1.5,0xff9ec4,.7); g.lineBetween(cx-R*.9,cy,cx-14,cy); g.lineBetween(cx+14,cy,cx+R*.9,cy); g.lineBetween(cx,cy-R*.9,cx,cy-14); g.lineBetween(cx,cy+14,cx,cy+R*.9); g.strokeCircle(cx,cy,6); }); }
-  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.25*(1-k)).fillRect(0,0,w,h); }); }
+  fxScopeStop(fire){ if(this._scopeFx){ this._scopeFx.kill(); this._scopeFx=null; } if(fire&&Save.data.settings?.flash!==false)this.screenFx(.22,(g,w,h,k)=>{ g.fillStyle(0xffffff,.25*(1-k)).fillRect(0,0,w,h); }); }
   // 🍓 Rebound: รอยกระแทกชมพูที่ขอบจอ
   fxReboundScreen(){ const hits=[...Array(5)].map((_,i)=>{ const s=i%4; return {s,u:.15+Math.random()*.7,d:i*.12}; });
     this.screenFx(1.1,(g,w,h,k,el)=>{ for(const p of hits){ const t=(el-p.d)/.6; if(t<0||t>1)continue; const x=p.s===0?0:p.s===1?w:p.u*w,y=p.s===2?0:p.s===3?h:p.u*h;
