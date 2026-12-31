@@ -1145,7 +1145,9 @@
   // 🌀 Mochi Rift menu — เลือก Tier · สุ่มด่าน+mod (Reroll ฟรี) · Pinnacle ใช้ 3 กุญแจ
   recipeBag(){ if(!Array.isArray(Save.data.recipes))Save.data.recipes=[]; return Save.data.recipes; }
   // R9: เซฟเก่าที่เคยเล่น Rift → แจก recipe ตาม Tier ที่ไปถึง 1 ครั้ง (กุญแจเดิมใช้เปิด Pinnacle ต่อได้)
-  startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
+  /* ยังไม่ได้เข้าห้อง (Back หรือโหลดภาพไม่ผ่าน) = คืนสิทธิ์ฟรี/กุญแจของ The Last Bite */
+  pinnacleRefund(){ const pp=this._pinnaclePaid; if(this._pinnacleRequested&&pp){ if(pp.free)Save.data.pinnacleFreeUsed=false; if(pp.keys)Save.data.riftKeys=(Save.data.riftKeys||0)+pp.keys; Save.save(); this._pinnacleRequested=false; this._farmFocusRequested=null; } this._pinnaclePaid=null; }
+  startPinnacle(){ if(this.state!=='menu')return; if(this._pinnacleRequested&&this._pinnaclePaid){ this._farmFocusRequested='all'; this.startRun(14); return; }   /* จ่ายแล้วแต่ยังไม่ได้เข้า = เข้าต่อ ไม่หักซ้ำ */ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
     Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); }
   buildAtlas(){
     this._amBand=null;this._amView=null;this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amDrag=null;

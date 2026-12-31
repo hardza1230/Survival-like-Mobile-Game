@@ -13834,7 +13834,7 @@ class Game extends Phaser.Scene {
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
     const ticket=this._stageLoadTicket;
     const again=()=>{if(ticket!==this._stageLoadTicket)return;this._stageLoadTicket++;if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this.pinnacleRefund?.();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
     const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{back();this.menuToast?.('Artwork is still loading — please try again.');}
   }
   ensureStageArt(idx,done){
@@ -16354,7 +16354,9 @@ class Game extends Phaser.Scene {
   // 🌀 Mochi Rift menu — เลือก Tier · สุ่มด่าน+mod (Reroll ฟรี) · Pinnacle ใช้ 3 กุญแจ
   recipeBag(){ if(!Array.isArray(Save.data.recipes))Save.data.recipes=[]; return Save.data.recipes; }
   // R9: เซฟเก่าที่เคยเล่น Rift → แจก recipe ตาม Tier ที่ไปถึง 1 ครั้ง (กุญแจเดิมใช้เปิด Pinnacle ต่อได้)
-  startPinnacle(){ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
+  /* ยังไม่ได้เข้าห้อง (Back หรือโหลดภาพไม่ผ่าน) = คืนสิทธิ์ฟรี/กุญแจของ The Last Bite */
+  pinnacleRefund(){ const pp=this._pinnaclePaid; if(this._pinnacleRequested&&pp){ if(pp.free)Save.data.pinnacleFreeUsed=false; if(pp.keys)Save.data.riftKeys=(Save.data.riftKeys||0)+pp.keys; Save.save(); this._pinnacleRequested=false; this._farmFocusRequested=null; } this._pinnaclePaid=null; }
+  startPinnacle(){ if(this.state!=='menu')return; if(this._pinnacleRequested&&this._pinnaclePaid){ this._farmFocusRequested='all'; this.startRun(14); return; }   /* จ่ายแล้วแต่ยังไม่ได้เข้า = เข้าต่อ ไม่หักซ้ำ */ const keys=Save.data.riftKeys||0; if(atlasPinnacleOpen()&&!Save.data.pinnacleFreeUsed){ Save.data.pinnacleFreeUsed=true; Save.save(); this._pinnaclePaid={free:true}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); return; } if(keys<PINNACLE_KEY_COST){this.menuToast('Need '+PINNACLE_KEY_COST+' 🗝️ keys — every '+RECIPE_FRAGS_PER_KEY+' 🧩 fragments from recipe bosses make one','#ff9bb5');return;}
     Save.data.riftKeys=keys-PINNACLE_KEY_COST; Save.save(); this._pinnaclePaid={keys:PINNACLE_KEY_COST}; this.stageDiff=3; this._pinnacleRequested=true; this._farmFocusRequested='all'; this.startRun(14); }
   buildAtlas(){
     this._amBand=null;this._amView=null;this.menu.removeAll(true);this.tapZones=[];this._amRect=null;this._amDrag=null;
@@ -19807,7 +19809,7 @@ class Game extends Phaser.Scene {
     const w=this.W,h=this.H,bw=Math.min(w-40,360),x=w/2,top=Math.max(110,h*0.22);
     const choices=[['all','All loot','Standard drop pool'],['weapon','Weapons','Equipment drops are weapons'],['armor','Armor','Armor, gloves and boots'],['materials','Crafting materials','Equipment rewards become crafting currency']];
     choices.forEach(([id,name,desc],i)=>{this.menu.add(this.add.text(x,top+i*66+27,desc,{fontFamily:'sans-serif',fontSize:'11px',color:'#cfc2df'}).setOrigin(0.5));this.uiPillBtn(this.menu,x,top+i*66,bw,52,COLORS.grape,'',name,()=>{this._farmFocusRequested=id;this.startRun(idx);});});
-    this.uiPillBtn(this.menu,x,top+choices.length*66,bw,42,COLORS.pink,'','Back',()=>{ /* v8.1.142 bot QA: Back from Pinnacle prep refunds the free entry / keys (were lost) */ if(this._pinnacleRequested&&this._pinnaclePaid){ const pp=this._pinnaclePaid; if(pp.free)Save.data.pinnacleFreeUsed=false; if(pp.keys)Save.data.riftKeys=(Save.data.riftKeys||0)+pp.keys; Save.save(); } this._pinnaclePaid=null; this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
+    this.uiPillBtn(this.menu,x,top+choices.length*66,bw,42,COLORS.pink,'','Back',()=>{ this.pinnacleRefund(); this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
   }
   checkEndgameCurse(progress,onResume){
     if(!this.isEndgameRun()||this.state!=='play'||this._inTutorial||!['wave','breather'].includes(this.mode))return false;
