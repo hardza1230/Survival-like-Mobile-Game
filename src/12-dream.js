@@ -13,6 +13,8 @@ const DREAM_BOSS_LV=.55;   // เลือดบอสเทียบค่า C
 const DREAM_XP=[530,700,900];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22 (v8.3.251 เจ้าของ · เดิม 740/980/1250 ถึง Lv 24–26)
 const DREAM_DARK_ON=true,DREAM_DARK={wait:40,speed:32,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
 const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.23,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
+/* ดาเมจบอสของด่านที่ยืมมา รวมขั้นต่ำ 1.5× Tank แบบเดียวกับ spawnFinalBoss → บอสทุกฝันแรงเท่ากัน (เดิมฝันจาก C2-1 แรงกว่า 16%) */
+const dreamBossRaw=st=>Math.max(Math.round(STAGES[st].bossDmg*1.3*.75),Math.round(18*1.3*DREAM_CURVE[st][1]*1.5));
 /* v8.3.250 กติกาฝัน (เจ้าของอนุมัติ 28 ธ.ค.) · light.kill/elite/nectar, seed.xp, echo.hitCd = ค่าที่ AI เลือกเอง */
 const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:10,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
 const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'},hot:{name:'Served Hot',text:'A dish lands. Eat it first, or a foe will.'},hush:{name:'Hush',text:'Slow lullaby waves. Dash through one to run fast.'},left:{name:'Leftovers',text:'EXP left on the floor feeds the boss.'}};
