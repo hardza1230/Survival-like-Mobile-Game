@@ -198,7 +198,7 @@ const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 
 const POI={plan:{0:[['jar','xp']],1:[['jar','heart']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,nestFrom:1,mobs:8,wake:300,arrow:1000};
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
-const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
+const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,ramp:{6:3,7:4}/* Easy: C2-2 สูงสุด 3 ขั้น C2-3 4 ขั้น แล้วค่อยเต็ม 5 · Medium/Hard เต็ม 5 ทุกด่าน */,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
 /* ความหิวเต็ม 5 ขั้นครบ 10 วิ → Elite ตะกละ 1 ตัว · ล้มใน 25 วิ = ความหิวเหลือ 2 ขั้น + Sugar · ไม่ทัน = กลายเป็น Elite ธรรมดา ตัวใหม่มาอีกใน 30 วิ (ตัวเลข AI เลือก) */
 const HUNGER_HERALD={after:10,sec:25,again:30,to:2,sugar:[0,15,25],spd:1.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
@@ -21980,6 +21980,7 @@ class Game extends Phaser.Scene {
   eliteUp(e){ if(!e||this._noEliteUp||!this.eliteUpOn())return e; const ch=Math.floor((this.stageIndex|0)/5),k=ELITE_UP.hp[ch]/ELITE_TOUGH[ch]; e.hp*=k; e.maxhp=e.hp; e._tough=(e._tough||1)*k; e.dmg=Math.round((e.dmg||0)*ELITE_UP.dmg); e._dmgUp=ELITE_UP.dmg; return e; }
   /* v8.3.221 เจ้าของ: มาตรความหิว — เลือดเต็มสบาย ๆ นาน = มอนดุขึ้นและ Sugar มากขึ้น · Chapter 2–3 ตั้งแต่ต้นด่าน · ตอนสู้บอสหยุดทั้งหมด (รวมการลดฮีล) */
   hungerOn(){ const si=this.stageIndex|0; return si>=HUNGER.stage&&si<15&&!!this.usesStoryBudget?.()&&!this._gateRun&&!this._mouthRed&&!this._dream; }
+  hungerMax(){ return (this.stageDiff||1)===1&&HUNGER.ramp[this.stageIndex|0]||HUNGER.max; }
   hungerLv(){ const H=this._hgr; return H&&this.mode!=='boss'&&this.hungerOn()?H.lv:0; }
   hungerMul(k){ return 1+(HUNGER[k]||0)*this.hungerLv(); }
   hungerTick(dt){ const p=this.player; if(!p||!this.hungerOn()){ this.hungerHeraldClear?.(); this._hgr=null; return; }
@@ -21992,7 +21993,7 @@ class Game extends Phaser.Scene {
     this.hungerHerald?.(H,dt);
     const f=p.hp/Math.max(1,p.maxhp); H.sec+=dt; H.sum+=H.lv*dt; H.down=Math.max(0,H.down-dt);
     if(f<HUNGER.lo){ H.t=0; if(H.lv>0&&H.down<=0){ H.lv--; H.down=HUNGER.downEvery; this.floatText?.(p.x,p.y-70,'The swarm calms down',0x9fe0ff); } return; }
-    if(f<=HUNGER.hi||H.lv>=HUNGER.max){ H.t=0; return; }
+    if(f<=HUNGER.hi||H.lv>=this.hungerMax()){ H.t=0; return; }
     H.t+=dt; if(H.t<HUNGER.up)return; H.t=0; H.lv++; H.peak=Math.max(H.peak,H.lv);
     if(!Save.data.hungerSeen){ Save.data.hungerSeen=true; Save.save?.(); this.showBanner?.('👹 The swarm is getting hungry','Stay healthy and monsters grow fiercer — but you earn more Sugar',2600); }
     else this.floatText?.(p.x,p.y-70,'👹 Hunger '+H.lv+' · Sugar +'+Math.round(H.lv*HUNGER.sugar*100)+'%',0xffa04a);
@@ -22000,16 +22001,16 @@ class Game extends Phaser.Scene {
   hungerHerald(H,dt){ const C=HUNGER_HERALD,q=H.her; if(q){ q.t-=dt; if(!q.e.active||q.e._hgrH!==q.id){ H.her=null; H.herT=C.again; return; }
       const e=q.e,g=q.g,r=Math.max(30,(e.displayWidth||60)*.62); g.clear?.(); g.lineStyle?.(5,0xff5a3d,.95); g.beginPath?.(); g.arc?.(e.x,e.y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,q.t/C.sec)); g.strokePath?.();
       if(q.t<=0){ e._hgrH=0; g.destroy?.(); H.her=null; H.herT=C.again; this.floatText?.(e.x,e.y-60,'It feeds the swarm!',0xff8a5a); } return; }
-    if(this.mode!=='wave'||H.lv<HUNGER.max){ H.herT=Math.max(H.herT||0,C.after); return; } H.herT=(H.herT??C.after)-dt; if(H.herT>0)return;
+    if(this.mode!=='wave'||H.lv<this.hungerMax()){ H.herT=Math.max(H.herT||0,C.after); return; } H.herT=(H.herT??C.after)-dt; if(H.herT>0)return;
     const e=this.spawnElite?.(false); if(!e){ H.herT=3; return; } this.eliteAffixRoll?.(e,1); e.spd=Math.round((e.spd||48)*C.spd); e.tintColor=0xff8a6a; e.setTint?.(0xff8a6a); e._hgrH=H.herN=(H.herN||0)+1; H.her={e,id:e._hgrH,t:C.sec,g:this.camWorld?.(this.add.graphics().setDepth(90010))||{}};
     this.showBanner?.('👹 The Ravenous One','Beat it before the ring runs out to calm the swarm',2200); Sfx.bossWarn?.(); }
-  hungerHeraldDown(e){ const H=this._hgr,q=H?.her; if(!q||q.e!==e||e._hgrH!==q.id)return; const C=HUNGER_HERALD,n=C.sugar[Math.min(2,Math.floor((this.stageIndex|0)/5))]; e._hgrH=0; q.g.destroy?.(); H.her=null; H.herT=C.after; H.lv=Math.min(H.lv,C.to); H.t=0; H.sugar=(this.sugarRun||0)+n; this.sugarStage=(this.sugarStage||0)+n; this.sugarRun=(this.sugarRun||0)+n; this.floatText?.(e.x,e.y-60,'The swarm calms down · +'+n+' Sugar',0x9fe0ff); }
+  hungerHeraldDown(e){ const H=this._hgr,q=H?.her; if(!q||q.e!==e||e._hgrH!==q.id)return; const C=HUNGER_HERALD,n=C.sugar[Math.min(2,Math.floor((this.stageIndex|0)/5))]; e._hgrH=0; q.g.destroy?.(); H.her=null; H.herT=C.after; H.lv=Math.min(H.lv,C.to,this.hungerMax()-2); H.t=0; H.sugar=(this.sugarRun||0)+n; this.sugarStage=(this.sugarStage||0)+n; this.sugarRun=(this.sugarRun||0)+n; this.floatText?.(e.x,e.y-60,'The swarm calms down · +'+n+' Sugar',0x9fe0ff); }
   hungerHeraldClear(){ const q=this._hgr?.her; if(q){ q.g.destroy?.(); if(q.e)q.e._hgrH=0; this._hgr.her=null; } }
   /* แถบเล็กมุมซ้ายใต้แถบเลเวล: 👹 + 5 ช่อง · ช่องถัดไปเติมตามเวลา */
   hungerHud(g){ const H=this._hgr,on=!!(H&&g&&this.barG?.visible&&this.hungerOn()&&this.mode!=='boss'&&!this.bossName?.visible); let t=this._hgT; if(!on){ t?.active&&t.setVisible(false); return; }
     if(!t?.active){ t=this._hgT=this.add.text(0,0,'👹',{fontSize:'12px'}).setOrigin(.5).setScrollFactor(1).setDepth(52); this.camUI?.(t); }
-    const x=8,y=43; t.setPosition(x+12,y+9).setVisible(true); g.fillStyle(0x171320,.75).fillRoundedRect(x,y,76,18,8);
-    for(let i=0;i<HUNGER.max;i++){ const px=x+23+i*10,k=i<H.lv?1:i===H.lv?H.t/HUNGER.up:0; g.fillStyle(0xffffff,.16).fillRoundedRect(px,y+5,8,8,2); if(k>0)g.fillStyle([0xffd166,0xffb04a,0xff8a3d,0xff6238,0xff3d3d][i],i<H.lv?1:.55).fillRect(px,y+5+8*(1-k),8,8*k); } }
+    const x=8,y=43; t.setPosition(x+12,y+9).setVisible(true); g.fillStyle(0x171320,.75).fillRoundedRect(x,y,26+this.hungerMax()*10,18,8);
+    for(let i=0;i<this.hungerMax();i++){ const px=x+23+i*10,k=i<H.lv?1:i===H.lv?H.t/HUNGER.up:0; g.fillStyle(0xffffff,.16).fillRoundedRect(px,y+5,8,8,2); if(k>0)g.fillStyle([0xffd166,0xffb04a,0xff8a3d,0xff6238,0xff3d3d][i],i<H.lv?1:.55).fillRect(px,y+5+8*(1-k),8,8*k); } }
   /* v8.3.203 Sticky Mochi */
   stickyBusy(){ const o=this.waveObjective; return !!(this._lure||this._srEv||this._stack||(o&&!o.done&&o.type!=='survive')); }
   stickyTick(dt){ const R=this._sticky; if(R){ this.stickyRun(R,dt); return; }

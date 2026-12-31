@@ -198,7 +198,7 @@ const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 
 const POI={plan:{0:[['jar','xp']],1:[['jar','heart']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,nestFrom:1,mobs:8,wake:300,arrow:1000};
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
-const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
+const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,ramp:{6:3,7:4}/* Easy: C2-2 สูงสุด 3 ขั้น C2-3 4 ขั้น แล้วค่อยเต็ม 5 · Medium/Hard เต็ม 5 ทุกด่าน */,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
 /* ความหิวเต็ม 5 ขั้นครบ 10 วิ → Elite ตะกละ 1 ตัว · ล้มใน 25 วิ = ความหิวเหลือ 2 ขั้น + Sugar · ไม่ทัน = กลายเป็น Elite ธรรมดา ตัวใหม่มาอีกใน 30 วิ (ตัวเลข AI เลือก) */
 const HUNGER_HERALD={after:10,sec:25,again:30,to:2,sugar:[0,15,25],spd:1.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
