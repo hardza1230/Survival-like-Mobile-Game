@@ -110,6 +110,7 @@ gjs = gjs.replace(versionsMarker, () => init).replace(sizesMarker, '');
     else console.warn('minify skipped: GAME_VERSION marker not kept');
   }
 }
+gjs = gjs.trimEnd() + '\n//# mochi-build=' + ver + '\n';   // sw.js keeps game.js per build and checks this mark
 writeFileSync(join(www,'game.js'),gjs);
 execFileSync(process.execPath, ['--check', join(www, 'game.js')]);
 console.log('game.js built with stable per-asset hashes ('+uniqueAssets.length+' assets)');
@@ -147,6 +148,7 @@ let html = sourceHtml;
 html = html.replace(/assets\/art\/entry\/kitchen_loader\.css(?:\?v=[\w.-]+)?/g, 'assets/art/entry/kitchen_loader.css?v='+ver);
 html = html.replace(/(assets\/art\/entry\/[A-Za-z0-9_-]+\.webp)/g, asset => asset+'?v='+(assetHashes[asset]||ver));
 html = html.replace(/game\.js(\?v=\d+)?/g, 'game.js?v=' + ver);
+html = html.replaceAll('__APP_VERSION__', (gjs.match(/GAME_VERSION\s*=\s*'([^']+)'/) || [])[1] || '');
 writeFileSync(join(www, 'index.html'), html);
 console.log('index.html built with cache-bust v=' + ver);
 console.log('www/ ready');

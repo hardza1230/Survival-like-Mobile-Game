@@ -6,13 +6,13 @@ const assetPending=new Map();
 // v8.3.235 คำขอที่ค้างเงียบ (เน็ตหลุด/สลับเสา/พับจอ) เคยอยู่ใน assetPending ตลอด → ทุกครั้งที่เกมขอไฟล์เดิมก็รอคำขอที่ตายแล้ว = ด่านโหลดไม่จบ
 // ไม่มีข้อมูลเข้าเลย 10 วิ = ตัดแล้วขอใหม่ (รวม 3 ครั้ง) · ยังมีข้อมูลไหลอยู่ = ไม่ตัด
 const ASSET_QUIET=10000, ASSET_TRIES=3;
-async function liveFetch(req){
+async function liveFetch(req,onData){
   for(let n=1;;n++){
     const ctl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),ASSET_QUIET);};
     try{
       alive();const res=await fetch(req,{signal:ctl.signal});
       if(!res.ok||res.status!==200||!res.body||!res.body.getReader)return res;
-      const rd=res.body.getReader(),parts=[];
+      onData?.();const rd=res.body.getReader(),parts=[];
       for(;;){alive();const {done,value}=await rd.read();if(done)break;parts.push(value);}
       return new Response(new Blob(parts),{status:200,statusText:res.statusText,headers:res.headers});
     }catch(e){if(!ctl.signal.aborted||n>=ASSET_TRIES)throw e;}
@@ -53,6 +53,26 @@ async function shellFetch(req){
   if(!hit)return net;
   return Promise.race([net.catch(()=>hit),new Promise(r=>setTimeout(()=>r(hit),SHELL_TIMEOUT))]);
 }
+// game.js belongs to one build. index.html asks for game.js?v=<build>; build-www ends the file with the same number.
+// The copy on the device is that build -> use it at once: no 5 MB download on every launch, works offline, and the browser can keep the compiled code.
+// Another build -> take it from the network. Nothing arrives within FRESH_TIMEOUT, or the download dies -> play the old copy. Data is arriving -> wait for it, so a slow line does not mix an old game with a new page.
+// Build numbers are build times. Only a complete file of the asked build or a newer one is stored (a browser can still hold the old page for 10 minutes after a release),
+// so an old file from a slow CDN can never pass as the new one.
+const BUILD_MARK=/\/\/# mochi-build=(\d+)\s*$/;
+async function buildOf(res){ try{ return (BUILD_MARK.exec(await (await res.blob()).slice(-64).text())||[])[1]||''; }catch(e){ return ''; } }
+function gameBuild(url){ return /\/game\.js$/.test(url.pathname)?((/^\d+/.exec(url.searchParams.get('v')||'')||[])[0]||''):''; }
+async function gameFetch(url,build){
+  const c=await caches.open(SHELL),key=new Request(url.pathname),hit=await c.match(key),have=hit?hit.headers.get('x-mochi-build')||'':'';
+  if(hit&&have&&+have>=+build)return {response:hit};
+  let coming=false;
+  const net=liveFetch(new Request(url.href,{cache:'no-cache'}),()=>{coming=true;}).then(async res=>{
+    if(!res||!res.ok||res.status!==200)return hit?hit.clone():res;
+    const got=await buildOf(res.clone());
+    if(got&&+got>=+build){ const h=new Headers(res.headers);h.set('x-mochi-build',got); try{ await c.put(key,new Response(await res.clone().blob(),{status:200,headers:h})); }catch(e){/* Storage full: still play the downloaded file. */} }
+    return res; });
+  if(!hit)return {response:await net};
+  return {response:await Promise.race([net.catch(()=>hit.clone()),new Promise(r=>setTimeout(()=>{if(!coming)r(hit.clone());},FRESH_TIMEOUT))]),work:net.catch(()=>{})};
+}
 self.addEventListener('fetch',e=>{
   const req=e.request; if(req.method!=='GET')return;
   const url=new URL(req.url);
@@ -60,6 +80,8 @@ self.addEventListener('fetch',e=>{
   if(/\/assets\//.test(url.pathname)&&!url.searchParams.has('v')){ e.respondWith(shellFetch(req)); return; }   // v6.87.1 ภาพหน้าโหลด/CSS ที่ไม่มี ?v
   const isAsset=(/\/assets\//.test(url.pathname)&&url.searchParams.has('v'));
   if(/\/version\.json$/.test(url.pathname)){ e.respondWith(fetch(req,{cache:'no-store'}).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||Response.error()))); return; }   // v7.8.104 เช็คเวอร์ชันต้องไปเน็ตเสมอ
+  const build=gameBuild(url);
+  if(build){ const run=gameFetch(url,build); e.respondWith(run.then(r=>r.response)); e.waitUntil(run.then(r=>r.work,()=>{})); return; }
   if(url.searchParams.has('fresh')){ e.respondWith(caches.open(SHELL).then(async c=>{ const key=new Request(url.pathname),hit=await c.match(key);
       const net=fetch(req,{cache:'no-store'}).then(res=>{ if(res&&res.ok)c.put(key,res.clone()).catch(()=>{}); return res; });
       if(!hit)return net.catch(()=>Response.error());
