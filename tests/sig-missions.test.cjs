@@ -110,9 +110,9 @@ console.log('Signature missions: 5 Ch3 types defined, assigned to stages 11-15, 
   { const [sc,en]=mk();sc.enemies.children={iterate:f=>en.forEach(f)};sc.add.graphics=()=>Object.assign(obj(),{clear(){},lineStyle(){},lineBetween(){},strokeCircle(){},fillStyle(){},fillCircle(){}});sc.artIsSpr=()=>false;
     const o={},S={};sc.hhSetup(o,S);assert.strictEqual(S.gates.length,2);assert.ok(S.h&&!en.length,'v8.2.20 Herald is not a monster (cannot be hit)');assert.ok(o._timedGoal&&o.target===ctx.HH_DUR);
     assert.ok(Math.hypot(S.h.x-sc.player.x,S.h.y-sc.player.y)<=ctx.HH_ORBIT+1,'Herald appears near the player');
-    for(let k=0;k<80;k++)sc.hhTick(.1,o,S);assert.ok(en.length>3,'gates keep pouring packs');assert.ok(en.some(e=>e._hhPow),'the beam empowers a monster');assert.ok(en.some(e=>e._hhMin)||S.minions.length||en.some(e=>!e.active),'special minions come out');
-    sc.player={x:3000,y:0};for(let k=0;k<30;k++)sc.hhTick(.1,o,S);assert.ok(Math.hypot(S.h.x-3000,S.h.y)<700,'Herald follows the player');
-    S.powKills=9;for(let k=0;k<700&&!sc.done;k++)sc.hhTick(.1,o,S);assert.ok(sc.done&&S.gates.length===0,'ends when time runs out');assert.ok(sc.sugarRun>0); }
+    const hh=()=>{S.t=(S.t||0)+.1;sc.hhTick(.1,o,S);};for(let k=0;k<80;k++)hh();assert.ok(en.length>3,'gates keep pouring packs');assert.ok(en.some(e=>e._hhPow),'the beam empowers a monster');assert.ok(en.some(e=>e._hhMin)||S.minions.length||en.some(e=>!e.active),'special minions come out');
+    sc.player={x:3000,y:0};for(let k=0;k<30;k++)hh();assert.ok(Math.hypot(S.h.x-3000,S.h.y)<700,'Herald follows the player');
+    S.powKills=9;for(let k=0;k<700&&!sc.done;k++)hh();assert.ok(sc.done&&S.gates.length===0,'ends when time runs out');assert.ok(sc.sugarRun>0); }
   { const [sc]=mk();sc.fpFull=()=>false;const o={},S={x:0,y:0,flavor:0};sc.SD.potDeferred='ink';S.flavor=3;sc.gpTable(o,S);assert.strictEqual(S.plates[0].id,'ink','deferred dish comes back first');const top=S.plates.filter(P=>!P.done).sort((a,b)=>b.cost-a.cost)[0].id;sc.gpFinish(o,S);assert.strictEqual(sc.SD.potDeferred,top,'priciest dish you could not afford is saved for next time'); }
   console.log('League phase 3: Hunger Herald (v8.2.20 untouchable, beams power, special minions, gates stay open, timed) + Grandma’s table defer passed (pot flow: tests/pot-popup-83187)'); }
 
