@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const R=path.join(__dirname,'..'),src=f=>fs.readFileSync(path.join(R,'src',f),'utf8'),game=fs.readFileSync(path.join(R,'game.js'),'utf8');
 const cfg=src('12-dream.js'),mode=src('29-game-dream.js');
-const names=['DREAM_LV_MAX','DREAM_ZONES','DREAM_THREAD','DREAM_HEIR','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_LIST','DREAM_CARDS','DREAM_XP','DREAM_STARVE','DREAM_NECTAR','dreamCard','dreamSlots','dreamData','dreamLayout','DREAM_LAY','dreamShape','dreamNear','dreamPacks','dreamRooms','dreamRoute','dreamXpWeight','DREAM_ROOMS','DREAM_CROWD','DREAM_WIN_CUR','dreamFillV'];
+const names=['DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LV_MAX','DREAM_ZONES','DREAM_THREAD','DREAM_HEIR','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_LIST','DREAM_CARDS','DREAM_XP','DREAM_STARVE','DREAM_NECTAR','dreamCard','dreamSlots','dreamData','dreamLayout','DREAM_LAY','dreamShape','dreamNear','dreamPacks','dreamRooms','dreamRoute','dreamXpWeight','DREAM_ROOMS','DREAM_CROWD','DREAM_WIN_CUR','dreamFillV'];
 const ctx={Save:{data:{}},Math,Array}; vm.createContext(ctx); vm.runInContext(cfg+';this.D={'+names.join(',')+'}',ctx); const D=ctx.D,J=x=>JSON.parse(JSON.stringify(x));
 // numbers the owner approved
 assert.strictEqual(D.DREAM_LV_MAX,8); assert.deepStrictEqual(J(D.DREAM_THREAD),[20,40,70,100,130,160,200,250]); assert.deepStrictEqual(J(D.DREAM_HEIR),[.08,.12,.18,.2,.22,.24,.27,.3]); assert(Math.abs(D.DREAM_HP(3)-1.2544)<1e-9&&Math.abs(D.DREAM_DMG(3)-1.3225)<1e-9);
@@ -30,7 +30,7 @@ assert.deepStrictEqual([D.dreamRooms(0,[],1)[0],D.dreamRooms(0,['elitepack'],1)[
 // save data heals itself
 ctx.Save.data={dream:{max:12,lv:12,cards:['haste','haste','nope','tyrant'],at:99}}; let q=D.dreamData(); assert.strictEqual(q.max,8); assert.strictEqual(q.lv,8); assert.deepStrictEqual(J(q.cards),['haste','tyrant']); ctx.Save.data={dream:{max:3,first:{1:1,2:1,3:1}}}; assert.deepStrictEqual([D.dreamData().max,D.dreamData().max],[4,4],'a cleared Level 3 opens 4 once'); ctx.Save.data={dream:{at:99}}; q=D.dreamData(); assert.strictEqual(q.at,D.DREAM_LIST.length-1);
 ctx.Save.data={}; q=D.dreamData(); assert.deepStrictEqual([q.max,q.lv,q.at],[1,1,0]);
-assert.strictEqual(D.DREAM_LIST.filter(d=>!d.soon).length,5); assert.strictEqual(new Set(D.DREAM_CARDS.map(c=>c.gain)).size,D.DREAM_CARDS.length,'no two cards pay the same reward');
+assert.strictEqual(D.DREAM_LIST.filter(d=>!d.need).length,5); assert.strictEqual(new Set(D.DREAM_CARDS.map(c=>c.gain)).size,D.DREAM_CARDS.length,'no two cards pay the same reward');
 // every card has a real effect in code
 const has=(id,re)=>assert(re.test(game),id); has('elitepack',/cards\.includes\('elitepack'\)\?1:0/); has('twinboss',/if\(this\.recipeHas\('twinboss'\)\)/); has('splitter',/\(this\.recipeMode\|\|this\._dream\)&&!big/); has('restless',/if\(this\.recipeMode\|\|this\._dream\)this\.tickDelveMods/); has('haste',/cards\.includes\('haste'\)\?1\.3:1/); has('pantry',/this\._dream&&this\.recipeHas\('pantry'\)\?\.5:1/); has('tyrant',/includes\('tyrant'\)\?1\.5:1/); has('volatile',/includes\('volatile'\)\?1:0/);
 // methods: win opens the next level once, pays the first-win Thread once

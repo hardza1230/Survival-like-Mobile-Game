@@ -890,7 +890,7 @@
           const lv=this.add.text(x+44,y+58,t.name+' · Lv'+(it.itemLevel||1)+((it.enhanceLv||0)>0?' · +'+it.enhanceLv:''),{fontFamily:F,fontSize:'10px',color:t.color});if(lv.width>tw)lv.setScale(tw/lv.width);this.menu.add([nm,st,lv]); };
         colD(equipped,eqBase,14,'EQUIPPED','#9a90ab'); colD(selected,base,14+cw2+cg,'THIS ITEM','#7de0a1');
         const ad=this._adBase||heroAD(id,null),dd=gearADDelta(selected,ad),f=(ic,l,v)=>ic+' '+l+' '+(v>0?'+'+v:v<0?'−'+Math.abs(v):'±0'),up=dd.a>=0&&dd.d>=0&&(dd.a||dd.d),dn=dd.a<=0&&dd.d<=0&&(dd.a||dd.d);
-        const dl=this.add.text(w/2,y+sh-13,f('⚔','ATK',dd.a)+'     '+f('🛡','DEF',dd.d),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:up?'#5df08a':dn?'#ff6b81':'#ffd166'}).setOrigin(.5);this.menu.add(dl);
+        const dl=this.add.text(w/2,y+sh-13,f('⚔','ATK',dd.a)+'     '+f('🛡','DEF',dd.d),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:up?'#5df08a':dn?'#ff6b81':'#ffd166'}).setOrigin(.5);this.menu.add(dl);this._cmpDl=dl;
         y+=sh+8;
       } else {const sh=64,g=this.add.graphics();if(J)this.jrPanel('jr_panel',0,14,y-2,w-28,sh+4,.3);else{g.fillStyle(0x261e30,.97).fillRoundedRect(14,y,w-28,sh,12);g.lineStyle(1,0x6d536d,.8).strokeRoundedRect(14,y,w-28,sh,12);}this.menu.add(g);
         this.menuRarityFrame?.(selected,17,y+7,50,50);const ak='gear_'+base.id,ic=this.textures.exists(ak)?this.add.image(42,y+sh/2,ak).setDisplaySize(46,46):this.add.text(42,y+sh/2,base.emoji,{fontSize:'26px'}).setOrigin(.5);
@@ -899,6 +899,7 @@
         const bs=this.add.text(74,y+49,gearBaseStatText(selected)+' · Lv'+(selected.itemLevel||1),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#f1e5ef'}).setOrigin(0,.5);this.menu.add([ic,nm,st,bs]);y+=sh+8;}
       { const lk=!!selected.locked,cx=w-14-34,cy=y-8-30,cg=this.add.graphics(); if(J){this.jrImg('jr_btn_icon',lk?1:0,cx+14,cy+12,28,28);this.jrIcon(lk?4:5,cx+14,cy+12,20);}else{ cg.fillStyle(lk?0x85506f:0x3a3550,1).fillRoundedRect(cx,cy,28,24,8); cg.lineStyle(1,lk?0xff9ec4:0x6f6283,1).strokeRoundedRect(cx,cy,28,24,8); }   /* v7.9.3 C3 ปุ่มล็อกย้ายมาเป็นไอคอนบนการ์ด */
         const ct=this.add.text(cx+14,cy+12,J?'':lk?'🔒':'🔓',{fontSize:'13px'}).setOrigin(.5); this.menu.add([cg,ct]); this._zone(cx-4,cy-4,36,32,()=>{ if(Save.gearItem(selected.uid)){const l=Save.toggleGearLock(selected.uid);Sfx.equipment(l?'lock':'unlock');} this._gearConfirm=null; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].lockChip=true; }
+      if(typeof dreamMatFor==='function'&&this.dreamGateOpen?.()){ const on=this.bossMatChip?.(selected,w-122,y-8-31+(!eq&&equipped&&eqBase?4:0)); if(on&&!eq&&equipped&&eqBase&&this._cmpDl?.active)this._cmpDl.setOrigin(0,.5).setX(24); }   /* v8.3.280 ใบ 134 วัตถุดิบบอส */
       this._cmpBase=eq?[]:rows;
       const _enhCap=gearEnhanceCap(selected),_actH=40+6+34+12,_od0=base.enh&&(selected.enhanceLv||0)<_enhCap?enhanceOdds(selected.enhanceLv||0):null,_warnH=_od0&&(_od0.destroy>0||_od0.brk>0)?18:0,_actTop=Math.max(y+60,h-_actH-_warnH),_upBar=(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap?28:0;   // v8.3.67 reserve 28px for ×5/Max upgrade bar above action buttons
       y=this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4); const modEnd=y;

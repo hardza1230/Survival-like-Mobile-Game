@@ -2,9 +2,9 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const R=path.join(__dirname,'..'),src=f=>fs.readFileSync(path.join(R,'src',f),'utf8'),game=fs.readFileSync(path.join(R,'game.js'),'utf8');
 const cfg=src('12-dream.js'),mode=src('29-game-dream.js');
-const names=['DREAM_LIST','DREAM_RULES','DREAM_LOOK','DREAM_BASE','DREAM_SEED','DREAM_LIGHT','DREAM_ECHO','DREAM_NECTAR','DREAM_STARVE','DREAM_XP','DREAM_ZONES','dreamRuleAt','dreamNear','dreamShape'];
+const names=['DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LIST','DREAM_RULES','DREAM_LOOK','DREAM_BASE','DREAM_SEED','DREAM_LIGHT','DREAM_ECHO','DREAM_NECTAR','DREAM_STARVE','DREAM_XP','DREAM_ZONES','dreamRuleAt','dreamNear','dreamShape'];
 const cx={Save:{data:{}},Math}; vm.createContext(cx); vm.runInContext(cfg+';this.D={'+names.join(',')+'}',cx); const D=cx.D,J=x=>JSON.parse(JSON.stringify(x));
-const open=D.DREAM_LIST.filter(d=>!d.soon); assert.deepStrictEqual(J(open.map(d=>d.stage)),[5,6,7,8,9]);
+const open=D.DREAM_LIST.filter(d=>!d.need); assert.deepStrictEqual(J(open.map(d=>d.stage)),[5,6,7,8,9]);
 assert.deepStrictEqual(J([0,1,2,3].map(z=>D.dreamRuleAt(open[4],z))),['regrow','light','echo','starve']); for(const d of open){ assert(d.rule&&d.ruleText&&D.DREAM_LOOK[d.stage]&&game.includes(d.art+':{')&&game.includes(d.floor)); const L=D.DREAM_LOOK[d.stage]; assert.strictEqual(L.sky.length,5); for(const k of L.decor)assert(game.includes(L.pre+k),L.pre+k); }
 // every dream starts at the C3-5 level: the curves here are the ones the game spawns with
 const hp=JSON.parse(/storyHp=(\[[^\]]+\])/.exec(game)[1]),boss=JSON.parse(/_bStoryC=(\[[^\]]+\])/.exec(game)[1]),dm=JSON.parse(/_sd=(\[[^\]]+\])/.exec(game)[1]);

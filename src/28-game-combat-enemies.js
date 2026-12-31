@@ -197,7 +197,7 @@
     if(!o) o=this.orbs.create(x,y,'candy'); else { if(o._cull)this.orbCull(o,false); o.setActive(true).setVisible(true); o.setPosition(x,y); }
     if(!o){if(budget){budget.issued+=value;budget.paid+=value;}this.gainXp(value);return;}   // v7.9.8 pool เต็ม = ได้ EXP ทันทีทุกโหมด (เดิมเฉพาะ Story)
     if(budget)budget.issued+=value;
-    o._storyBudget=budget; o.value=value; o._vac=false; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);
+    o._storyBudget=budget; o.value=value; o._vac=false; o._born=this.elapsed||0; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);
     if(o.body){ o.body.enable=false; o.body.setAllowGravity(false); } o.setScale(o._sc); this.camWorld(o);
     { const a=Math.random()*Math.PI*2,r=14+Math.random()*22; o._hop={t:0,x0:x,y0:y,x1:x+Math.cos(a)*r,y1:y+Math.sin(a)*r*.7}; }   /* v8.1.120 เจ้าของ: EXP กระเด็นเป็นโค้งออกจากมอนก่อน แล้วค่อยดูดเข้าตัว */ }
   collectOrb(player,o){ if(!o.active)return; if(this._inTutorial)this._coachOrbs=(this._coachOrbs||0)+1; const ox=o.x,oy=o.y,ov=o.value||1; o.setActive(false).setVisible(false); if(o.body)o.body.enable=false; o.clearTint(); this.xpTrailOff(o); if(o._storyBudget)o._storyBudget.paid+=ov;Sfx.xp(); this.jelly(0.9,-0.9);

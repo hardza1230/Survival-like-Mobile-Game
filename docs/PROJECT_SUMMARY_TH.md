@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **30 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.279** · `game.js` ~35.0k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 31 ไฟล์)
+ตรวจล่าสุด: **31 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.280** · `game.js` ~35.1k บรรทัด (สร้างจาก `src/00–30-*.js` รวม 31 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **Art Pack C · v8.3.148** ฉากมิติ 3 แบบและจานอาหาร เพิ่มภาพเคลื่อนไหว 56 เฟรมสำหรับการชำระ Heart Seed การฝังอัญมณี การลง Enchant วิญญาณ ประตูมิติ และออร่าโกเลม รวม 275,528 ไบต์
@@ -86,6 +86,7 @@
 | Mayhem Finale ครบทุกภารกิจ (v8.3.215) | เพิ่ม Hunt, Crack, Flavourless, Harvest, Trees, Mirror, Escort, Nectar, Vault · ฝูง 80 ตัวใกล้จบทุกภารกิจ · EXP จากระเบิด ×0.5 (`FIN_XP`) · Vault แพ้ = ไม่มีฉากจบ |
 | ลายเสื้อ/กางเกง (v8.3.224–225) | อย่างละ 10 ลาย ตัวละ 150 🧶 (กางเกงใช้สูตรลายเดียวกับเสื้อ) · `SHIRT_PAT` (สูตรลาย) + `shirtPaint` ลงผ่านหน้ากากเสื้อ `PLAIN_MASK` ตามจุดคอ `COS_ANCHOR` · ชุด Everyday เท่านั้น · เพิ่มลาย = เพิ่ม 1 สูตร + 1 แถว `COSMETICS` |
 | Patchwork Monster (v8.3.273) | `src/29-game-kitchen-monster.js` · ชิ้นส่วน `{s ตำแหน่ง,f ตระกูล,t ระดับ}` ใน `g2parts` (ของเก่าแปลงด้วย `kmFix`) · `kmFigure` ต่อตัวจาก `km_<ตระกูล>` · `kmTick` ออกทีละท่าทุก 2.5 วิ: หัว 5 นัด, แขนทุบ, ขาพุ่ง, หลังวงกระสุน, ลำตัวเลือด +20%, หัวใจเรียกลูกน้อง 2 ตัวทุก 6 วิ · ตระกูลประจำด่าน `kmStage` 70% · แต้มรวม = ระดับ ÷ 2 (รางวัลสูงสุดเท่าเดิม) · ใช้ร่วมเตาในด่าน + ภารกิจ `grandmasGolem` |
+| Dream Gate ครบ 8 ฝัน + วัตถุดิบบอส (v8.3.280) | ฝันใหม่ 3 แห่งเปิดที่ Dream Level 3/5/8 · กติกา Served Hot / Hush / Leftovers · วัตถุดิบบอส 3 ชิ้น = Item Level +5 (เพดาน 69–97 ตามระดับที่ชนะ) |
 | ชุดหลัก (v8.3.279) | `def` ใน `SKINS` = Battle Outfit ครบ 6 ตัว · Everyday เป็นชุดรองฟรี · ย้ายเซฟครั้งเดียว `cos.main279` |
 | ลูกเล่นตัวรอง + Duo Unique (v8.3.278) | `SUPPORT_TRICK` วิที่ 3 ครั้งเดียวต่อการเรียก (`src/29-game-support-tricks.js`) · `supportDuo` Unique คู่ ตัวรอง ×1.5 |
 | วงล้อ 12 ช่อง (v8.3.278) | `WHEEL_SLOTS`, `WHEEL_X`, `wheelExtras`: Gear ×2, Epic Gear, Gumdrop, Twist Cream ×3, Monster Part · บอสเพิ่ม Sugar ถุงใหญ่ + Rift fragments 5 |

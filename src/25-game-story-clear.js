@@ -36,7 +36,7 @@
     this.playMotionComic(id,ok=>{if(!this.bossComicValid(owner)||this.state!=='menu')return;this._bossComicOwner=null;this.menuScreen='bestiary';this.buildMenuScreen();if(!ok)this.menuToast?.('Story art could not load. Tap Read story to retry.');});
   }
   bossIntro(b,name){
-    if(this.recipeMode){ this.bossIntroQuick(b,name); return; }
+    if(this.recipeMode||this._dream?.def?.kit){ this.bossIntroQuick(b,name); return; }
     { const ln=this.bossLine(0); if(ln){ b._said=true; this.time.delayedCall(1750,()=>{ if(b.active)this.bossSay(ln,STAGES[this.stageIndex]?.boss,0,b); }); } }
     const cam=this.cameras.main,px=this.player.x,py=this.player.y,base=b.baseScale||1.55,targetY=b.y;
     this.state='cinematic';this.mode='bossIntro';this.player.setVelocity(0,0);b.setVelocity(0,0);b.setVisible(false).setScale(base*0.82).setDepth(targetY+1);if(b.body)b.body.enable=false;
@@ -143,7 +143,7 @@
     this.showBanner('⚠ '+name,'The boss has arrived!',1800);
     if(b.body)b.body.enable=true; b.setVisible(true).setAlpha(0).setScale(base*0.6);
     this.tweens.add({targets:b,alpha:1,scale:base,duration:520,ease:'Back.out',onComplete:()=>{ if(!b.active)return; this.screenShake(320,0.01); }});
-    this.mode='boss'; b.atkCd=2.0; this.spawnBossEscorts&&this.spawnBossEscorts(2); }
+    this.mode='boss'; b.atkCd=2.0; this.spawnBossEscorts&&!this._dream&&this.spawnBossEscorts(2); }
   // จอวาบFullหน้าจอ (บนกล้อง UI) — ใช้ตอนบอสปรากฏ/เข้าเฟส/ตาย
   screenFlash(color,alpha,dur){
     if(Save.data.settings&&Save.data.settings.flash===false)return;
@@ -187,7 +187,7 @@
     if(this.playSlam({kind:'kill',title,col,tier:k,big:k===2,ms:k===2?1000:750,rate:1+k*.12})){ this._mkAt=this._mkLast=t; this._mkK=k; } }
   // ฉากบอสตาย: สโลว์โมชัน + จอวาบ + ระเบิดเป็นชุด + คลื่นกระแทก
   bossDefeat(x,y){ const _db=this.boss; if(_db&&_db.delveBoss){ this.clearDelveBoss(); if(!this._killShow){ const gh=this.camWorld(this.add.image(x,y,_db.texture.key,7).setScale(_db.scaleX).setDepth(y+1)); this.tweens.add({targets:gh,alpha:0,delay:900,duration:900,onComplete:()=>gh.destroy()}); } }
-    const grand=this.stageIndex===4||this.stageIndex===6||this.stageIndex===7||this.stageIndex===8||this.stageIndex===9;if(grand)this.showBanner(this.stageIndex===9?'🌳 The Root Throne Falls':this.stageIndex===8?'⏳ The Broken Equinox Blooms':this.stageIndex===7?'👑 The Ferment Crown Shatters':this.stageIndex===6?'✨ The Marsh Heart Falls':'✨ The Hunger Crumbles',this.stageIndex===9?'Every stolen memory returns to its owner — Chapter 2 is complete!':this.stageIndex===8?'The greenhouse clock releases every season back into its rightful path!':this.stageIndex===7?'Royal honey rains as harmless golden light — the Nectar Hive is free!':this.stageIndex===6?'The fungal network releases every trapped memory into the clean air!':'All flavor is returning to the world!',2200);
+    const grand=this.stageIndex===4||this.stageIndex===6||this.stageIndex===7||this.stageIndex===8||this.stageIndex===9;if(grand&&!this._dream)this.showBanner(this.stageIndex===9?'🌳 The Root Throne Falls':this.stageIndex===8?'⏳ The Broken Equinox Blooms':this.stageIndex===7?'👑 The Ferment Crown Shatters':this.stageIndex===6?'✨ The Marsh Heart Falls':'✨ The Hunger Crumbles',this.stageIndex===9?'Every stolen memory returns to its owner — Chapter 2 is complete!':this.stageIndex===8?'The greenhouse clock releases every season back into its rightful path!':this.stageIndex===7?'Royal honey rains as harmless golden light — the Nectar Hive is free!':this.stageIndex===6?'The fungal network releases every trapped memory into the clean air!':'All flavor is returning to the world!',2200);
     Sfx.clear(); this.hitStop(grand?140:90); this.screenFlash(0xffffff,grand?0.92:0.7,grand?680:420); this.screenShake(grand?900:600,grand?0.024:0.016);
     for(let i=0;i<(grand?11:5);i++) this.time.delayedCall(60+i*(grand?70:80),()=>{
       this.burst(x+Phaser.Math.Between(grand?-95:-50,grand?95:50),y+Phaser.Math.Between(grand?-95:-50,grand?95:50),[0xffd166,0xff5f97,0xd95cff,0xbfe8ff][i%4]); if(this.supFxOn?.()){ const q=grand?95:50,bx=x+Phaser.Math.Between(-q,q),by=y+Phaser.Math.Between(-q,q); this.fxNew('fx_boom',bx,by,{normal:false,scale:.42+.1*(i%3),depth:8}); this.glowPop(bx,by,80,[0xffd166,0xff5f97,0xd95cff,0xbfe8ff][i%4],300,8); } });

@@ -94,7 +94,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.279';
+const GAME_VERSION = '8.3.280';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -499,6 +499,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.280',date:'2026-12-31',title:'Three New Nightmares',items:['The Endless Banquet, The Lullaby Garden and The Hollow Crown open in the Dream Gate at Dream Level 3, 5 and 8, each with its own rule and boss','Nightmare bosses now drop materials: use 3 on a matching piece of gear for +5 Item Level','The three new bosses let you pick which material you take']},
   {v:'8.3.279',date:'2026-12-30',title:'Battle Outfits Are Back',items:['Every hero wears the Battle Outfit as the main outfit again','Everyday outfits stay free in Wardrobe, Skins']},
   {v:'8.3.278',date:'2026-12-29',title:'Heroes Fight Together',items:['Support heroes have a signature trick: a mark, a deep chill, a taunt, a lightning link, healing juice or a rune circle','Use your Unique while your Support is out and both heroes cast together','Prize wheels show 12 slots with more gear, Gumdrops, monster parts and currency','Escort the Wisp has 4 lanterns, and each one must be guarded for 8 seconds','Bosses gain more HP when you pass level 16','Cocoa’s Titan slam jumps higher and lands harder']},
   {v:'8.3.277',date:'2026-12-29',title:'Hunger Crack Runs Free',items:['The Hunger Crack now spreads on its own, stays inside its room and keeps going until it is sealed, even after the wave ends','Mini bosses and bosses wait until the crack is sealed','The crack now looks like broken ground in each stage’s own colors']},
@@ -3881,6 +3882,16 @@ gear_gl_biscuit_grips:'assets/gear/eq135/gl_biscuit_grips.webp',
   ps118_egg:'assets/art/playstyle118/ps118_egg.webp',
   dr_zone_gate:'assets/art/dream131/dr_zone_gate.webp',
   dr_gate_frame:'assets/art/dream131/dr_gate_frame.webp',
+  dr_banquet_floor:'assets/art/dream131/dr_banquet_floor.webp',
+  dr_lullaby_floor:'assets/art/dream131/dr_lullaby_floor.webp',
+  dr_moth_ring:'assets/art/dream131/dr_moth_ring.webp',
+  dr_hollow_floor:'assets/art/dream131/dr_hollow_floor.webp',
+  dr_wish_crown:'assets/art/dream131/dr_wish_crown.webp',
+  bm_hornet:'assets/art/boss_materials134/bm_hornet.webp',
+  bm_bud:'assets/art/boss_materials134/bm_bud.webp',
+  bm_behemoth:'assets/art/boss_materials134/bm_behemoth.webp',
+  bm_orchid:'assets/art/boss_materials134/bm_orchid.webp',
+  bm_rootmother:'assets/art/boss_materials134/bm_rootmother.webp',
   sm_dirt_wall:'assets/art/story_maps132/sm_dirt_wall.webp',
   sm_dirt_edge:'assets/art/story_maps132/sm_dirt_edge.webp',
   sm_dirt_gate:'assets/art/story_maps132/sm_dirt_gate.webp',
@@ -4425,6 +4436,9 @@ const ASSET_SHEETS = {
   boss_ink816_boss8_hornet_queen:{url:'assets/art/boss_motion819/boss_ink816_boss8_hornet_queen.webp',frame:256},
   boss_ink816_boss9_chronobloom_orchid:{url:'assets/art/boss_motion819/boss_ink816_boss9_chronobloom_orchid.webp',frame:256},
   boss_ink816_boss10_true_rootmother:{url:'assets/art/boss_motion819/boss_ink816_boss10_true_rootmother.webp',frame:256},
+  dr_boss_guest:{url:'assets/art/dream131/dr_boss_guest.webp',frame:256},
+  dr_boss_wish:{url:'assets/art/dream131/dr_boss_wish.webp',frame:256},
+  dr_boss_moth:{url:'assets/art/dream131/dr_boss_moth.webp',frame:256},
   boss_ink816_c3_boss1:{url:'assets/art/boss_motion819/boss_ink816_c3_boss1.webp',frame:256},
   boss_ink816_c3_boss2:{url:'assets/art/boss_motion819/boss_ink816_c3_boss2.webp',frame:256},
   boss_ink816_c3_boss3:{url:'assets/art/boss_motion819/boss_ink816_c3_boss3.webp',frame:256},
@@ -4914,6 +4928,21 @@ const BOSS_OUTLINE815_MAP={"vfx_b11_impact":"vfx815_b11_impact","vfx_b11_wave":"
 const BOSS_SHOT817_MAP={"bshot_01":"bshot_anim817_01","bshot_02":"bshot_anim817_02","bshot_03":"bshot_anim817_03","bshot_04":"bshot_anim817_04","bshot_05":"bshot_anim817_05","bshot_06":"bshot_anim817_06","bshot_07":"bshot_anim817_07","bshot_08":"bshot_anim817_08","bshot_09":"bshot_anim817_09","bshot_10":"bshot_anim817_10","bshot_11":"bshot_anim817_11","bshot_12":"bshot_anim817_12","bshot_13":"bshot_anim817_13","bshot_14":"bshot_anim817_14","bshot_15":"bshot_anim817_15","bshot_pin":"bshot_anim817_pin"};
 const ASSET_FX = {
   mouth_red_boss_anim:{url:'assets/art/mouth_red/mouth_red_boss_anim.webp',fw:256,fh:256,frames:16,rate:8,anchor:'center'},
+  /* v8.3.280 ใบ 131 ฝันใหม่ 3 แห่ง + ใบ 134 วัตถุดิบบอส */
+  dr_banquet_decor:{url:'assets/art/dream131/dr_banquet_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_guest_knife:{url:'assets/art/dream131/dr_guest_knife.webp',fw:512,fh:128,frames:12,rate:20,anchor:'center'},
+  dr_dish:{url:'assets/art/dream131/dr_dish.webp',fw:128,fh:128,frames:3,rate:1,anchor:'center'},
+  dr_lullaby_decor:{url:'assets/art/dream131/dr_lullaby_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_moth_dust:{url:'assets/art/dream131/dr_moth_dust.webp',fw:160,fh:160,frames:10,rate:9,anchor:'center',loop:true},
+  dr_moth_swoop:{url:'assets/art/dream131/dr_moth_swoop.webp',fw:384,fh:128,frames:8,rate:16,anchor:'center'},
+  dr_guest_fork:{url:'assets/art/dream131/dr_guest_fork.webp',fw:192,fh:192,frames:12,rate:16,anchor:'center'},
+  dr_guest_bite:{url:'assets/art/dream131/dr_guest_bite.webp',fw:256,fh:256,frames:12,rate:12,anchor:'center'},
+  dr_hollow_decor:{url:'assets/art/dream131/dr_hollow_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_wish_beam:{url:'assets/art/dream131/dr_wish_beam.webp',fw:128,fh:512,frames:12,rate:18,anchor:'center'},
+  dr_wish_shade:{url:'assets/art/dream131/dr_wish_shade.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},
+  bm_slot_badges:{url:'assets/art/boss_materials134/bm_slot_badges.webp',fw:64,fh:64,frames:6,rate:1,anchor:'center'},
+  bm_drop_glow:{url:'assets/art/boss_materials134/bm_drop_glow.webp',fw:192,fh:192,frames:12,rate:10,anchor:'center',loop:true},
+  bm_forge:{url:'assets/art/boss_materials134/bm_forge.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center'},
   /* v8.3.59 ใบ 101/102 VFX ฉากเรื่อง */
   cfx_ember_sparks:{url:'assets/art/cinestory101/cfx_ember_sparks.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_ice_glint:{url:'assets/art/cinestory101/cfx_ice_glint.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_jar_pop:{url:'assets/art/cinestory101/cfx_jar_pop.webp',fw:128,fh:128,frames:8,rate:14,anchor:'center'},cfx_memory_lights:{url:'assets/art/cinestory102/cfx_memory_lights.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_seed_beam:{url:'assets/art/cinestory102/cfx_seed_beam.webp',fw:256,fh:64,frames:10,rate:14,anchor:'center',loop:true},cfx_mirror_shimmer:{url:'assets/art/cinestory102/cfx_mirror_shimmer.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_crown_shatter:{url:'assets/art/cinestory102/cfx_crown_shatter.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center'},
   /* v8.3.50 ใบ 99 VFX สีน้ำบทเปิด (menu-lazy) */ ssfx_curse_mist:{url:'assets/art/scrollstory99/ssfx_curse_mist.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_flavor_stream:{url:'assets/art/scrollstory99/ssfx_flavor_stream.webp',fw:256,fh:128,frames:12,rate:14,anchor:'center',loop:true},ssfx_hunger_smoke:{url:'assets/art/scrollstory99/ssfx_hunger_smoke.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center',loop:true},ssfx_root_creep:{url:'assets/art/scrollstory99/ssfx_root_creep.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},ssfx_seed_bloom:{url:'assets/art/scrollstory99/ssfx_seed_bloom.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_sprout_trail:{url:'assets/art/scrollstory99/ssfx_sprout_trail.webp',fw:128,fh:256,frames:12,rate:14,anchor:'center'},ssfx_bless_glow:{url:'assets/art/scrollstory99/ssfx_bless_glow.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},
@@ -7034,7 +7063,7 @@ function pathCardKey(id){ return PATHCARD_ART[id]||'pathcard80_'+id; }
 /* v8.3.201 ใบ 120: ไอคอนปุ่ม Unique ตามฮีโร่ + Build ('' = ยังไม่เลือก Build / ทุก Build ใช้ร่วม) */
 const UNIQUE_ICONS={momo:{'':'ic_uq_berry_rebound'},mint:{'':'ic_uq_mint_gale'},cocoa:{'':'ic_uq_bear_slam',brawler:'ic_uq_rocket_gauntlet',titan:'ic_uq_colossus_fist',dashboxer:'ic_uq_phantom_rush'},yuzu:{'':'ic_uq_citrus_command',citrusGuardian:'ic_uq_meteor_peel',zestSwarm:'ic_uq_piercing_shot',juiceWorkshop:'ic_uq_flavor_storm'}};
 const UNIQUE_ICON_KEYS=new Set(Object.values(UNIQUE_ICONS).flatMap(m=>Object.values(m)));
-function artClass(k,u){ if(bootKeep(k))return null; if(k==='dr_gate_frame')return 'menu'; if(/^(?:sm|dr)_/.test(k))return 'stage'; if(k==='side_a_board'||k==='side_c_socket'||k==='side_c_enchant')return 'menu'; if(k.startsWith('side_c_'))return 'stage'; if(k==='side_a_icons'||k.startsWith('side_b_')||k.startsWith('mouth_red_'))return 'stage'; u=u||artUrl(k); if(!u)return null; if(/^(?:fl_|boss_hr_|hr_floor_|vfx_hr_|sup104_|ic_fi_|ic_gp_|fi_decoy_|vfx_fi_)/.test(k))return 'stage'; if(k==='hr_icons'||k==='hr_gate_header')return 'menu';   /* v8.3.134 ใบ 111 โหลดตอนเข้า Rift / เปิดหน้า Rift */ if(/^(?:mo96|e96|gp96|ui96|fx96|km|st137)_/.test(k))return 'stage'; if(/^(?:sp114|fo116|gr115|sc117)_/.test(k))return 'stage'; if(/^(?:ch124|up125|vfx_up125)_/.test(k))return 'menu'; if(/^(?:pop126|ps118|dv_shrine|gear_uq)_/.test(k)||(typeof UNIQUE_ICON_KEYS!=='undefined'&&UNIQUE_ICON_KEYS.has(k)))return 'stage';   /* v8.3.201 ใบ 118/120 */   /* v8.3.168 ใบ 114/115/116 */   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';   /* v8.3.57 ใบ 100 */ if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
+function artClass(k,u){ if(bootKeep(k))return null; if(k==='dr_gate_frame')return 'menu'; if(k.startsWith('bm_'))return 'menu'; if(/^(?:sm|dr)_/.test(k))return 'stage'; if(k==='side_a_board'||k==='side_c_socket'||k==='side_c_enchant')return 'menu'; if(k.startsWith('side_c_'))return 'stage'; if(k==='side_a_icons'||k.startsWith('side_b_')||k.startsWith('mouth_red_'))return 'stage'; u=u||artUrl(k); if(!u)return null; if(/^(?:fl_|boss_hr_|hr_floor_|vfx_hr_|sup104_|ic_fi_|ic_gp_|fi_decoy_|vfx_fi_)/.test(k))return 'stage'; if(k==='hr_icons'||k==='hr_gate_header')return 'menu';   /* v8.3.134 ใบ 111 โหลดตอนเข้า Rift / เปิดหน้า Rift */ if(/^(?:mo96|e96|gp96|ui96|fx96|km|st137)_/.test(k))return 'stage'; if(/^(?:sp114|fo116|gr115|sc117)_/.test(k))return 'stage'; if(/^(?:ch124|up125|vfx_up125)_/.test(k))return 'menu'; if(/^(?:pop126|ps118|dv_shrine|gear_uq)_/.test(k)||(typeof UNIQUE_ICON_KEYS!=='undefined'&&UNIQUE_ICON_KEYS.has(k)))return 'stage';   /* v8.3.201 ใบ 118/120 */   /* v8.3.168 ใบ 114/115/116 */   /* v8.3.29 ใบ 96 */ if(/^(?:cr94|fg94|hc94|sr94|fb94|tw95)_/.test(k))return 'stage';   /* v8.2.86 */ if(/^(?:vault80|forge80|book80|pathcard80|pathuq82)_/.test(k))return 'stage'; if(/assets\/art\/relics8[18]\//.test(u))return 'stage'; if(/^ev90_/.test(k))return 'stage'; if(/^ma89_/.test(k))return 'menu'; if(/^(?:sup100|cb100|so100)_/.test(k))return 'stage';   /* v8.3.57 ใบ 100 */ if(/^(?:cb93|hn92|ws92|hc_new)_/.test(k)||/assets\/art\/mission-vfx-next\//.test(u))return 'stage'; if(/^(?:fp|hm|hh|gp|gg|hs|ult|msn71|brm|fp85|mp85|ll85|ult85|hs85|hh85|mc86|hn87|hh87|st87|cr87|sr87|gg87|ui87)_|^cr_root_/.test(k)||/assets\/art\/vfx78\//.test(u))return 'stage'; if(/assets\/art\/(?:menu74|patrol70)\//.test(u))return 'menu';   /* v8.1.93 อาร์ตภารกิจ = stage · ไอคอน/Patrol = menu */ if(k.startsWith('yzs_')||k==='vfx_yzs_sour_burst'||k==='ic_yz_seedling')return 'stage'; if(k.startsWith('yc59_'))return 'stage'; if(k.startsWith('st_'))return 'stage'; if(k.startsWith('core79_'))return 'menu'; if(k.startsWith('bv46_')||k.startsWith('sc44_')||k.startsWith('sc79_')||k.startsWith('cr_')||k==='fx_mint_dash_shard'||k==='fx_mint_snowstorm')return 'stage'; if(RUBY_STAGE_KEYS.includes(k))return 'stage'; if(/^ruby_comic_/.test(k)||RUBY_MENU_KEYS.includes(k)||RUBY_STORY_KEYS.includes(k))return 'menu'; const h=artHero(k); if(h)return k==='char_'+h?null:'hero';
   if(/^bg\d+$/.test(k))return k==='bg1'?null:'stage'; if(stageOnlyArtKeys().has(k)||deferredImage(k))return 'stage';
   if(ENDGAME_ART_RE.test(u))return 'endgame'; if(LAZY_MENU_KEYS.has(k)||LAZY_MENU_ART_RE.test(u))return 'menu'; return null; }
 function lazyArt(k,u,hero){ if(k.startsWith('sg92_')||k==='sg_new_primary')return true; if(/^(?:char|card|roster)_[a-z]+.*__[a-z]+$/.test(k))return true;   /* v8.1.90 สกิน (key__tag) ไม่โหลดตอนบูต · runArtKeys/skinLoad โหลดเฉพาะสกินที่ใส่ */ const c=artClass(k,u); return /\/(?:hero_poses83|hero_motion823|taro-motion3c|hero-motion-phase3|yuzu-motion3b|hero-hurt3a|yuzu_forms63|bloodorange_skill96|yuzu_hierarchy97|sesame_vfx817|mint_outline819|mint_needle821|cocoa_outline810|taro_outline810|yuzu_outline810|momo_outline810|sesame_invoker811)\//.test(u||artUrl(k))||!!c&&!(c==='hero'&&artHero(k)===hero); }
@@ -13178,7 +13207,9 @@ const DREAM_DARK_ON=true,DREAM_DARK={wait:40,speed:32,drain:.06};   // ควา
 const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.23,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
 /* v8.3.250 กติกาฝัน (เจ้าของอนุมัติ 28 ธ.ค.) · light.kill/elite/nectar, seed.xp, echo.hitCd = ค่าที่ AI เลือกเอง */
 const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:10,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
-const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'}};
+const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'},hot:{name:'Served Hot',text:'A dish lands. Eat it first, or a foe will.'},hush:{name:'Hush',text:'Slow lullaby waves. Dash through one to run fast.'},left:{name:'Leftovers',text:'EXP left on the floor feeds the boss.'}};
+/* v8.3.280 กติกาฝันใหม่ (เจ้าของเลือกระดับ "กลาง") · first/r/look/speed/from/max/band = AI เลือก */
+const DREAM_HOT={every:25,wait:8,heal:.15,dmg:.25,sec:10,first:8,r:62,look:900},DREAM_HUSH={every:12,slow:.65,fast:1.4,sec:3,first:6,speed:420,from:620,max:1400,band:26},DREAM_LEFT={sec:8,max:30};
 const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:6,n:5,cap:20};
 /* v8.3.251 ความหนาแน่น (เจ้าของ 28 ธ.ค.: ราว 400 ตัว/รอบ · บนจอไม่เกิน 60 · มอนฝูงเลือด 60%) · near = เพดานเมื่อฝูงอยู่ใกล้ · perTick = เกิดต่อเฟรม กันกระตุก · drop = ชดเชยของต่อการฆ่า ให้ได้ต่อรอบเท่าเดิม */
 const DREAM_CROWD={n:[16,18,20],bridge:6,bridges:3,hp:.6,live:60,near:80,perTick:5,recycle:1500,drop:.3,gap:46,push:240};   // gap = ระยะห่างระหว่างมอนที่ตื่นแล้ว (px) · push = แรงดันออกสูงสุด px/วิ (เดิมมอนซ้อนกันเป็นจุดเดียว)
@@ -13191,6 +13222,10 @@ const DREAM_LOOK={
   5:{wall:[[84,66,42],[24,34,36]],rim:'#6f9a3c',edge:'#2c3a1a',hi:'214,240,150',hang:'root',base:'#3c4a24',decor:['mushroom','jar','flower','leaf','moss','puddle'],pre:'dec_c21_',sky:[[40,150,120],[70,190,90],[180,200,70],[240,170,70],[120,90,220]]},
   6:{wall:[[58,62,78],[26,18,56]],rim:'#4fa39a',edge:'#17343c',hi:'170,255,230',hang:'root',base:'#24383a',decor:['mushroom_cluster','glow_cap','reed','lilypad','bog_puddle','mycel_web'],pre:'dec_c22_',sky:[[30,90,170],[20,160,160],[110,70,220],[60,220,170],[190,60,200]]},
   8:{wall:[[112,92,104],[44,34,72]],rim:'#d9a7b8',edge:'#543548',hi:'255,240,246',hang:'vine',base:'#6c5a5e',decor:['broken_pot','lamp','vine','spring_petals','autumn_leaves','summer_grass'],pre:'dec_c24_',sky:[[255,130,190],[70,200,150],[255,140,50],[110,170,255],[190,110,255]]},
+  /* v8.3.280 ใบ 131: sheet = ชีตของแต่ง 6 ช่อง (ใหญ่ 0–2 · เล็ก 3–5) */
+  banquet:{wall:[[104,34,36],[34,12,30]],rim:'#d8a24a',edge:'#4a1418',hi:'255,226,170',hang:'drip',base:'#5a1a20',sheet:'dr_banquet_decor',sky:[[190,40,60],[240,120,50],[150,40,120],[230,170,70],[110,20,50]]},
+  lullaby:{wall:[[52,66,104],[18,22,54]],rim:'#8fa6e0',edge:'#1c2650',hi:'220,232,255',hang:'vine',base:'#22304a',sheet:'dr_lullaby_decor',sky:[[60,80,190],[40,140,190],[120,90,220],[90,170,230],[50,40,130]]},
+  hollow:{wall:[[112,84,40],[40,24,52]],rim:'#f0c860',edge:'#4c3414',hi:'255,244,190',hang:'root',base:'#5c4824',sheet:'dr_hollow_decor',sky:[[230,170,60],[120,60,180],[250,210,110],[90,50,150],[240,140,50]]},
   9:{wall:[[86,48,92],[26,12,44]],rim:'#9a5cc4',edge:'#341a4c',hi:'240,200,255',hang:'root',base:'#40284e',decor:['purple_crystal','rune_stone','crown_thorn','glow_bulb','skull_nut','root_knot'],pre:'dec_c25_',sky:[[130,50,210],[220,50,130],[60,60,210],[230,120,40],[170,20,60]]}
 };
 const DREAM_LIST=[
@@ -13199,11 +13234,21 @@ const DREAM_LIST=[
   {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rules:['starve']},
   {id:'orchid',stage:8,boss:'Chronobloom Orchid',place:'The Broken Greenhouse',art:'boss_ink816_boss9_chronobloom_orchid',floor:'floor_c24',rules:['echo']},
   {id:'rootmother',stage:9,boss:'The True Rootmother',place:'The Root Throne',art:'boss_ink816_boss10_true_rootmother',floor:'floor_c25',rules:['regrow','light','echo','starve'],rule:'All at Once',ruleText:'Every zone borrows a rule from another dream.'},
-  {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',rule:'Served Hot',ruleText:'A dish lands. Eat it first, or a foe will.',soon:true},
-  {id:'lullaby',boss:'The Lullaby Moth',place:'The Lullaby Garden',rule:'Hush',ruleText:'Slow lullaby waves. Dash through one to run fast.',soon:true},
-  {id:'hollow',boss:'The First Wish',place:'The Hollow Crown',rule:'Leftovers',ruleText:'EXP left on the floor feeds the boss.',soon:true}
+  {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',stage:8,art:'dr_boss_guest',floor:'dr_banquet_floor',rules:['hot'],kit:'guest',need:3},
+  {id:'lullaby',boss:'The Lullaby Moth',place:'The Lullaby Garden',stage:5,art:'dr_boss_moth',floor:'dr_lullaby_floor',rules:['hush'],kit:'moth',need:5},
+  {id:'hollow',boss:'The First Wish',place:'The Hollow Crown',stage:9,art:'dr_boss_wish',floor:'dr_hollow_floor',rules:['left'],kit:'wish',need:8}
 ];
+const DREAM_KIT_ART={guest:['dr_dish','dr_guest_fork','dr_guest_knife','dr_guest_bite'],moth:['dr_moth_ring','dr_moth_dust','dr_moth_swoop'],wish:['dr_wish_crown','dr_wish_beam','dr_wish_shade']};   // VFX ที่โหลดเมื่อเข้าฝันนั้น
 for(const d of DREAM_LIST)if(d.rules&&!d.rule){ d.rule=DREAM_RULES[d.rules[0]].name; d.ruleText=DREAM_RULES[d.rules[0]].text; }
+/* v8.3.280 วัตถุดิบบอส (ใบ 134 · เจ้าของเลือก): 3 ชิ้น = Item Level +5 ของช่องบอสนั้น · เพดาน = ของที่บอสดรอปใน Dream Level สูงสุดที่เคยชนะ · ชนะได้ 1/2/3 ชิ้นตามระดับ · บอสใหม่ให้เลือกเอง */
+const DREAM_MATS=[{id:'hornet',name:'Royal Stinger',tag:'Weapon',slots:['weapon'],art:'bm_hornet'},{id:'bud',name:'Bud Plate',tag:'Armor',slots:['armor'],art:'bm_bud'},{id:'behemoth',name:'Spore Knuckle',tag:'Gloves',slots:['gloves'],art:'bm_behemoth'},{id:'orchid',name:'Time Pollen',tag:'Boots',slots:['boots'],art:'bm_orchid'},{id:'rootmother',name:'Root Heart',tag:'Ring · Amulet',slots:['amulet','ring'],art:'bm_rootmother'}],DREAM_MAT_COST=3,DREAM_MAT_UP=5;
+function dreamMat(id){ return DREAM_MATS.find(m=>m.id===id)||null; }
+function dreamMatFor(it){ return DREAM_MATS.find(m=>m.slots.includes(it?.slot))||null; }
+function dreamMatN(lv){ return lv>=7?3:lv>=4?2:1; }
+function dreamMatCap(q){ const n=Object.keys(q.first||{}).reduce((a,k)=>q.first[k]?Math.max(a,k|0):a,0); return n?Math.min(100,62+4*n+3):0; }
+function dreamMatNext(it,q){ const lv=it?.itemLevel||1,n=Math.min(dreamMatCap(q),lv+DREAM_MAT_UP); return n>lv?n:0; }
+function dreamMatUse(uid){ const it=Save.gearItem(uid),M=dreamMatFor(it),q=dreamData(); if(!M||it.grade==='start'||(q.mats[M.id]|0)<DREAM_MAT_COST)return 0; const n=dreamMatNext(it,q); if(!n)return 0; q.mats[M.id]-=DREAM_MAT_COST; it.itemLevel=n; Save.save(true); return n; }
+function dreamLocked(d,q){ return !!d.need&&q.max<d.need; }
 function dreamRuleAt(d,z){ return d.rules?d.rules[Math.min(z,d.rules.length-1)]:'starve'; }   // กติกาของโซน z (3 = ห้องบอส)
 /* room = ห้องแยกที่การ์ดใบนี้พาไปเจอ */
 const DREAM_CARDS=[
@@ -13237,7 +13282,7 @@ function dreamCard(id){ return DREAM_CARDS.find(c=>c.id===id)||null; }
 function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 /* เซฟ: max = ชั้นสูงสุดที่เปิด · lv/cards/at = ชุดล่าสุด · wins = ชนะต่อความฝัน · first = ชั้นที่รับ Thread ครั้งแรกแล้ว */
 function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); if(q.first&&q.first[q.max]&&q.max<DREAM_LV_MAX)q.max++;   /* ชนะระดับสุดเดิมไว้แล้ว → เปิดระดับถัดไปให้ */ q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
-  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
+  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.mats=q.mats&&typeof q.mats==='object'?q.mats:{}; q.pick=Math.max(0,q.pick|0); q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
 /* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง
    L={N:[{x,y,c,r,dead}],E:[[a,b]],st,gt,dead:[i],D:ระยะจริงระหว่างลานทุกคู่,X:ลานถัดไปตามทางสั้นสุด} */
@@ -13749,7 +13794,7 @@ class Game extends Phaser.Scene {
   stageRequiredKeys(idx){
     const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),keys=new Set([...this.stageArtKeys(idx),...this.runArtKeys()]);
     if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent','mouth_red_boss_anim'])if(ASSET_IMAGES[k]||ASSET_FX[k])keys.add(k);
-    if(this._dreamRequested)for(const k of ['ch124_frag_nectar','objective_nectar_flower','floor_c23','dr_zone_gate'])if(ASSET_IMAGES[k])keys.add(k);
+    if(this._dreamRequested){ const D=typeof DREAM_LIST!=='undefined'?DREAM_LIST.find(d=>d.id===this._dreamRequested.id):null; for(const k of ['ch124_frag_nectar','objective_nectar_flower','floor_c23','dr_zone_gate','bm_drop_glow',...(D?.kit?['bm_hornet','bm_bud','bm_behemoth','bm_orchid','bm_rootmother',D.art,D.floor,DREAM_LOOK[D.id].sheet,...DREAM_KIT_ART[D.kit]]:D?['bm_'+D.id]:[])])if(ASSET_IMAGES[k]||ASSET_SHEETS[k]||ASSET_FX[k])keys.add(k); }   /* v8.3.280 ฝันใหม่ + วัตถุดิบบอส */
     if(typeof STORY_MAPS!=='undefined'&&STORY_MAPS[idx]&&!this._dreamRequested)for(const p of ['wall','edge','gate','set','strip','water','ember']){ const k='sm_'+STORY_MAPS[idx].kind+'_'+p; if(ASSET_IMAGES[k])keys.add(k); }   /* v8.3.258 ใบ 132 */
     if(idx===1&&ASSET_IMAGES.mouth_red_fragment)keys.add('mouth_red_fragment');
     const common=(k,u)=>!bootKeep(k)&&!MENU_ONLY_RE.test(u||'')&&artClass(k,u)===null&&stageCritical(k,u,ch,eg)&&(!Save.data.tutorialDone||!/training_floor/.test(u||''));
@@ -18553,7 +18598,7 @@ class Game extends Phaser.Scene {
           const lv=this.add.text(x+44,y+58,t.name+' · Lv'+(it.itemLevel||1)+((it.enhanceLv||0)>0?' · +'+it.enhanceLv:''),{fontFamily:F,fontSize:'10px',color:t.color});if(lv.width>tw)lv.setScale(tw/lv.width);this.menu.add([nm,st,lv]); };
         colD(equipped,eqBase,14,'EQUIPPED','#9a90ab'); colD(selected,base,14+cw2+cg,'THIS ITEM','#7de0a1');
         const ad=this._adBase||heroAD(id,null),dd=gearADDelta(selected,ad),f=(ic,l,v)=>ic+' '+l+' '+(v>0?'+'+v:v<0?'−'+Math.abs(v):'±0'),up=dd.a>=0&&dd.d>=0&&(dd.a||dd.d),dn=dd.a<=0&&dd.d<=0&&(dd.a||dd.d);
-        const dl=this.add.text(w/2,y+sh-13,f('⚔','ATK',dd.a)+'     '+f('🛡','DEF',dd.d),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:up?'#5df08a':dn?'#ff6b81':'#ffd166'}).setOrigin(.5);this.menu.add(dl);
+        const dl=this.add.text(w/2,y+sh-13,f('⚔','ATK',dd.a)+'     '+f('🛡','DEF',dd.d),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:up?'#5df08a':dn?'#ff6b81':'#ffd166'}).setOrigin(.5);this.menu.add(dl);this._cmpDl=dl;
         y+=sh+8;
       } else {const sh=64,g=this.add.graphics();if(J)this.jrPanel('jr_panel',0,14,y-2,w-28,sh+4,.3);else{g.fillStyle(0x261e30,.97).fillRoundedRect(14,y,w-28,sh,12);g.lineStyle(1,0x6d536d,.8).strokeRoundedRect(14,y,w-28,sh,12);}this.menu.add(g);
         this.menuRarityFrame?.(selected,17,y+7,50,50);const ak='gear_'+base.id,ic=this.textures.exists(ak)?this.add.image(42,y+sh/2,ak).setDisplaySize(46,46):this.add.text(42,y+sh/2,base.emoji,{fontSize:'26px'}).setOrigin(.5);
@@ -18562,6 +18607,7 @@ class Game extends Phaser.Scene {
         const bs=this.add.text(74,y+49,gearBaseStatText(selected)+' · Lv'+(selected.itemLevel||1),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#f1e5ef'}).setOrigin(0,.5);this.menu.add([ic,nm,st,bs]);y+=sh+8;}
       { const lk=!!selected.locked,cx=w-14-34,cy=y-8-30,cg=this.add.graphics(); if(J){this.jrImg('jr_btn_icon',lk?1:0,cx+14,cy+12,28,28);this.jrIcon(lk?4:5,cx+14,cy+12,20);}else{ cg.fillStyle(lk?0x85506f:0x3a3550,1).fillRoundedRect(cx,cy,28,24,8); cg.lineStyle(1,lk?0xff9ec4:0x6f6283,1).strokeRoundedRect(cx,cy,28,24,8); }   /* v7.9.3 C3 ปุ่มล็อกย้ายมาเป็นไอคอนบนการ์ด */
         const ct=this.add.text(cx+14,cy+12,J?'':lk?'🔒':'🔓',{fontSize:'13px'}).setOrigin(.5); this.menu.add([cg,ct]); this._zone(cx-4,cy-4,36,32,()=>{ if(Save.gearItem(selected.uid)){const l=Save.toggleGearLock(selected.uid);Sfx.equipment(l?'lock':'unlock');} this._gearConfirm=null; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].lockChip=true; }
+      if(typeof dreamMatFor==='function'&&this.dreamGateOpen?.()){ const on=this.bossMatChip?.(selected,w-122,y-8-31+(!eq&&equipped&&eqBase?4:0)); if(on&&!eq&&equipped&&eqBase&&this._cmpDl?.active)this._cmpDl.setOrigin(0,.5).setX(24); }   /* v8.3.280 ใบ 134 วัตถุดิบบอส */
       this._cmpBase=eq?[]:rows;
       const _enhCap=gearEnhanceCap(selected),_actH=40+6+34+12,_od0=base.enh&&(selected.enhanceLv||0)<_enhCap?enhanceOdds(selected.enhanceLv||0):null,_warnH=_od0&&(_od0.destroy>0||_od0.brk>0)?18:0,_actTop=Math.max(y+60,h-_actH-_warnH),_upBar=(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap?28:0;   // v8.3.67 reserve 28px for ×5/Max upgrade bar above action buttons
       y=this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4); const modEnd=y;
@@ -25492,7 +25538,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!b||!b.active)return;const r=this.bossRageInfo(),old=b.rage||this.bossRageInfo(0);if(b.rage&&r.tier<=b.rage.tier)return;
     if(!b._rageBaseHp){b._rageBaseHp=b.maxhp;b._rageBaseDmg=b.dmg;b._rageBaseSpd=b.spd;}
     const hpPct=b.maxhp>0?b.hp/b.maxhp:1,spdRatio=r.spd/(old.spd||1);b.maxhp=b._rageBaseHp*r.hp;b.hp=Math.max(1,b.maxhp*hpPct);b.dmg=Math.round((b.dmg||b._rageBaseDmg)*(r.dmg/(old.dmg||1)));b.spd=(b.spd||b._rageBaseSpd)*spdRatio;b.rage=r;b.rageCdMul=r.cd;
-    const st=STAGES[this.stageIndex];this.bossName.setText((b.isBoss?'👹 ':'💢 ')+(b.isBoss?(b.delveBoss?(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick'):b._gateBoss&&typeof hrDef==='function'?hrDef(b._gateBoss).boss:b._delveGuard?'Hollow Guardian':this._pinnacleRun?'The Hunger Beneath':st.boss):st.mini)+(BOSS_RAGE_ON?' · '+r.emoji+' '+r.name:'')).setColor('#'+r.color.toString(16).padStart(6,'0'));
+    const st=STAGES[this.stageIndex];this.bossName.setText((b.isBoss?'👹 ':'💢 ')+(b.isBoss?(b.delveBoss?(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick'):b._gateBoss&&typeof hrDef==='function'?hrDef(b._gateBoss).boss:b._delveGuard?'Hollow Guardian':this._pinnacleRun?'The Hunger Beneath':this._dream?.def?.kit?this._dream.def.boss:st.boss):st.mini)+(BOSS_RAGE_ON?' · '+r.emoji+' '+r.name:'')).setColor('#'+r.color.toString(16).padStart(6,'0'));
     if(announce&&r.tier>old.tier){this.showBanner(r.emoji+' Boss '+r.name,'Minions killed '+r.kills+' · reward x'+r.reward.toFixed(2),1500);this.screenFlash(r.color,0.14,300);Sfx.bossWarn();}
   }
   spawnMiniBoss(){ if(this.smapWait?.('mini',()=>this.spawnMiniBoss()))return; if(!this.recipeMode&&!this.bossRush)this.rubyTip?.('mini',3200);
@@ -25606,7 +25652,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.delveGuardianBoss?.(b))return;   /* v8.3.81 Pinnacle Guardian ทุก 5 ชั้น */
     const _dvb=this.setupDelveBoss(b); if(_dvb){ if(this.bossName)this.bossName.setText('👹 '+(b.delveBoss==='warden'?'The Jelly Warden':'Madame Candlewick')+' · Floor '+this._amapNode.d); this.bossIntro(b,_dvb); return; }
     if(this._dream)this.dreamBossSetup(b);
-    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ THE LAST BITE · The Hunger Beneath':st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);this.smapTorchBoss?.(b);
+    this.applyBossInk?.(b);this.bossIntro(b, this._pinnacleRun?'✦ THE LAST BITE · The Hunger Beneath':this._dream?.def?.kit?this._dream.def.boss:st.boss);this.storyCardBossHp?.(b);this.hardBossAffix?.(b);this.smapTorchBoss?.(b);
   }
   // ฉากปรากฏตัวบอส: WARNING → แพนfind → ปรากฏตัว/คำราม → แพนกลับ
   storyVoice(){ return !this._dream&&!this.recipeMode&&!this.bossRush&&!this.riftMode&&!this._inTutorial&&!this._pinnacleRun&&!!STAGES[this.stageIndex]; }
@@ -25646,7 +25692,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.playMotionComic(id,ok=>{if(!this.bossComicValid(owner)||this.state!=='menu')return;this._bossComicOwner=null;this.menuScreen='bestiary';this.buildMenuScreen();if(!ok)this.menuToast?.('Story art could not load. Tap Read story to retry.');});
   }
   bossIntro(b,name){
-    if(this.recipeMode){ this.bossIntroQuick(b,name); return; }
+    if(this.recipeMode||this._dream?.def?.kit){ this.bossIntroQuick(b,name); return; }
     { const ln=this.bossLine(0); if(ln){ b._said=true; this.time.delayedCall(1750,()=>{ if(b.active)this.bossSay(ln,STAGES[this.stageIndex]?.boss,0,b); }); } }
     const cam=this.cameras.main,px=this.player.x,py=this.player.y,base=b.baseScale||1.55,targetY=b.y;
     this.state='cinematic';this.mode='bossIntro';this.player.setVelocity(0,0);b.setVelocity(0,0);b.setVisible(false).setScale(base*0.82).setDepth(targetY+1);if(b.body)b.body.enable=false;
@@ -25753,7 +25799,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.showBanner('⚠ '+name,'The boss has arrived!',1800);
     if(b.body)b.body.enable=true; b.setVisible(true).setAlpha(0).setScale(base*0.6);
     this.tweens.add({targets:b,alpha:1,scale:base,duration:520,ease:'Back.out',onComplete:()=>{ if(!b.active)return; this.screenShake(320,0.01); }});
-    this.mode='boss'; b.atkCd=2.0; this.spawnBossEscorts&&this.spawnBossEscorts(2); }
+    this.mode='boss'; b.atkCd=2.0; this.spawnBossEscorts&&!this._dream&&this.spawnBossEscorts(2); }
   // จอวาบFullหน้าจอ (บนกล้อง UI) — ใช้ตอนบอสปรากฏ/เข้าเฟส/ตาย
   screenFlash(color,alpha,dur){
     if(Save.data.settings&&Save.data.settings.flash===false)return;
@@ -25797,7 +25843,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.playSlam({kind:'kill',title,col,tier:k,big:k===2,ms:k===2?1000:750,rate:1+k*.12})){ this._mkAt=this._mkLast=t; this._mkK=k; } }
   // ฉากบอสตาย: สโลว์โมชัน + จอวาบ + ระเบิดเป็นชุด + คลื่นกระแทก
   bossDefeat(x,y){ const _db=this.boss; if(_db&&_db.delveBoss){ this.clearDelveBoss(); if(!this._killShow){ const gh=this.camWorld(this.add.image(x,y,_db.texture.key,7).setScale(_db.scaleX).setDepth(y+1)); this.tweens.add({targets:gh,alpha:0,delay:900,duration:900,onComplete:()=>gh.destroy()}); } }
-    const grand=this.stageIndex===4||this.stageIndex===6||this.stageIndex===7||this.stageIndex===8||this.stageIndex===9;if(grand)this.showBanner(this.stageIndex===9?'🌳 The Root Throne Falls':this.stageIndex===8?'⏳ The Broken Equinox Blooms':this.stageIndex===7?'👑 The Ferment Crown Shatters':this.stageIndex===6?'✨ The Marsh Heart Falls':'✨ The Hunger Crumbles',this.stageIndex===9?'Every stolen memory returns to its owner — Chapter 2 is complete!':this.stageIndex===8?'The greenhouse clock releases every season back into its rightful path!':this.stageIndex===7?'Royal honey rains as harmless golden light — the Nectar Hive is free!':this.stageIndex===6?'The fungal network releases every trapped memory into the clean air!':'All flavor is returning to the world!',2200);
+    const grand=this.stageIndex===4||this.stageIndex===6||this.stageIndex===7||this.stageIndex===8||this.stageIndex===9;if(grand&&!this._dream)this.showBanner(this.stageIndex===9?'🌳 The Root Throne Falls':this.stageIndex===8?'⏳ The Broken Equinox Blooms':this.stageIndex===7?'👑 The Ferment Crown Shatters':this.stageIndex===6?'✨ The Marsh Heart Falls':'✨ The Hunger Crumbles',this.stageIndex===9?'Every stolen memory returns to its owner — Chapter 2 is complete!':this.stageIndex===8?'The greenhouse clock releases every season back into its rightful path!':this.stageIndex===7?'Royal honey rains as harmless golden light — the Nectar Hive is free!':this.stageIndex===6?'The fungal network releases every trapped memory into the clean air!':'All flavor is returning to the world!',2200);
     Sfx.clear(); this.hitStop(grand?140:90); this.screenFlash(0xffffff,grand?0.92:0.7,grand?680:420); this.screenShake(grand?900:600,grand?0.024:0.016);
     for(let i=0;i<(grand?11:5);i++) this.time.delayedCall(60+i*(grand?70:80),()=>{
       this.burst(x+Phaser.Math.Between(grand?-95:-50,grand?95:50),y+Phaser.Math.Between(grand?-95:-50,grand?95:50),[0xffd166,0xff5f97,0xd95cff,0xbfe8ff][i%4]); if(this.supFxOn?.()){ const q=grand?95:50,bx=x+Phaser.Math.Between(-q,q),by=y+Phaser.Math.Between(-q,q); this.fxNew('fx_boom',bx,by,{normal:false,scale:.42+.1*(i%3),depth:8}); this.glowPop(bx,by,80,[0xffd166,0xff5f97,0xd95cff,0xbfe8ff][i%4],300,8); } });
@@ -31169,7 +31215,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const p2=this.stageIndex===4?0.72:(this.stageIndex===6?0.68:(this.stageIndex===7?0.70:(this.stageIndex===8?0.72:(this.stageIndex===9?0.75:(this.stageIndex===0?0.68:(this.stageIndex===1?0.65:0.50))))));
       const p3=this.stageIndex===4?0.40:(this.stageIndex===6?0.34:(this.stageIndex===7?0.35:(this.stageIndex===8?0.38:(this.stageIndex===9?0.42:(this.stageIndex===0?0.35:(this.stageIndex===1?0.32:0.25))))));
       if(!e.phase2)gate=p2;else if(!e.phase3)gate=p3;else if((this.stageIndex===4||this.stageIndex===9)&&!e.phase4)gate=this.stageIndex===9?0.18:0.14;
-    }else if(e.isMini&&!e.phase2)gate=0.50;
+    }else if(e.isMini&&!e.phase2)gate=0.50; if(e.isBoss&&this._dream?.def?.kit)gate=e.phase2?null:.5;   /* v8.3.280 บอสฝันใหม่มีเฟสเดียวที่ 50% */
     if(gate!=null){const floor=e.maxhp*gate;if(e.hp>floor&&e.hp-amount<=floor){amount=e.hp-floor;e._phaseGateLocked=true;}}
     if(e._memoryToken)e._memoryStored=(e._memoryStored||0)+amount;
     if(e._hnTk?.arm>0){this.hunterArmor(e,amount);this.popDmg(Math.round(amount),x??e.x,y??e.y,false);return;} if(e._hnBrk>0)amount*=HN_TRICK.mul;   /* นักล่า Hunt: เกราะน้ำแข็ง / จังหวะล้ม ×2 */
@@ -31387,7 +31433,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(!o) o=this.orbs.create(x,y,'candy'); else { if(o._cull)this.orbCull(o,false); o.setActive(true).setVisible(true); o.setPosition(x,y); }
     if(!o){if(budget){budget.issued+=value;budget.paid+=value;}this.gainXp(value);return;}   // v7.9.8 pool เต็ม = ได้ EXP ทันทีทุกโหมด (เดิมเฉพาะ Story)
     if(budget)budget.issued+=value;
-    o._storyBudget=budget; o.value=value; o._vac=false; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);
+    o._storyBudget=budget; o.value=value; o._vac=false; o._born=this.elapsed||0; this.orbSkin(o,value); o.setRotation(0).setDepth(80000);
     if(o.body){ o.body.enable=false; o.body.setAllowGravity(false); } o.setScale(o._sc); this.camWorld(o);
     { const a=Math.random()*Math.PI*2,r=14+Math.random()*22; o._hop={t:0,x0:x,y0:y,x1:x+Math.cos(a)*r,y1:y+Math.sin(a)*r*.7}; }   /* v8.1.120 เจ้าของ: EXP กระเด็นเป็นโค้งออกจากมอนก่อน แล้วค่อยดูดเข้าตัว */ }
   collectOrb(player,o){ if(!o.active)return; if(this._inTutorial)this._coachOrbs=(this._coachOrbs||0)+1; const ox=o.x,oy=o.y,ov=o.value||1; o.setActive(false).setVisible(false); if(o.body)o.body.enable=false; o.clearTint(); this.xpTrailOff(o); if(o._storyBudget)o._storyBudget.paid+=ov;Sfx.xp(); this.jelly(0.9,-0.9);
@@ -33166,7 +33212,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(b._hungerOrbs){b._hungerSpin=(b._hungerSpin||0)+dt*(b.phase4?2.35:b.phase3?1.82:1.18);b._hungerOrbs.forEach((o,i)=>{if(!o||!o.active)return;const a=b._hungerSpin+i*TAU/b._hungerOrbs.length,r=(b.phase4?174:b.phase3?151:b.phase2?132:119);o.setPosition(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*0.55).setDepth(b.y-4).setScale((b.phase4?0.36:0.26)+(Math.sin(a)+1)*0.06).setAlpha(0.32+Math.abs(Math.sin(a))*0.2);});}
     if(this.tickBossPhaseTransition(b,dt))return;
     if(b.frozen>0)return;
-    if(b.atkCd===undefined)b.atkCd=1.6; b.atkCd-=dt*this.bossAggro(b)/(b.rageCdMul||1);
+    if(b.atkCd===undefined)b.atkCd=1.6; b.atkCd-=dt*this.bossAggro(b)/(b.rageCdMul||1); if(b.isBoss&&this._dream?.def?.kit){ this.dreamKitThink(b); return; }
     if(b.isBoss&&this.stageIndex===4){const f=b.hp/b.maxhp;
       if(!b.phase2&&b.hp<=b.maxhp*0.72){b.phase2=true;this.beginBossPhaseTransition(b,1.8,0xff3f58);this.greatHungerMetamorph(b,2,0xff3f58);b.spd*=1.16;b.atkCd=0.55;this.showBanner('👑 Phase 2 · Crown Shatters','The first seal breaks — the Sovereign’s claws and blood-furnace awaken!',1900);}
       else if(!b.phase3&&b.hp<=b.maxhp*0.40){b.phase3=true;this.beginBossPhaseTransition(b,2.0,0xd95cff);this.greatHungerMetamorph(b,3,0xd95cff);b.spd*=1.14;b.atkCd=0.42;this.showBanner('🌑 Phase 3 · True Form of Hunger','All six eyes open — the void’s pull is swallowing the field!',2050);}
@@ -34119,6 +34165,107 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.drawBars();
   }
 }
+/* ---------- v8.3.280 ฝันใหม่ 3 แห่ง (ใบ 131): กติกา Served Hot / Hush / Leftovers + บอส 3 ตัว + วัตถุดิบบอส (ใบ 134) ----------
+   ค่าที่เจ้าของเลือกอยู่ใน src/12 (DREAM_HOT/HUSH/LEFT) · ระยะ/เวลา/ดาเมจของท่าบอสใน DREAM_KIT = AI เลือกเอง */
+if(typeof BOSS_BODY816_MAP!=='undefined')for(const k of ['dr_boss_guest','dr_boss_moth','dr_boss_wish'])BOSS_BODY816_MAP[k]={key:k,stage:-1,oldFrame:256,frames:18};
+const DREAM_KIT={phase:.5,fast:.82,combo:3,fork:{n:5,r:70,gap:120,step:110,warn:760},knife:{warn:1500,off:170},bite:{r:95,warn:1200,life:9,max:3},ring:{speed:330,gap:.9,max:1100},dust:{n:7,r:55,gap:95,warn:800,life:6},swoop:{n:3,wind:620,speed:640},crown:{sec:5,r:62,spin:2.4,from:90,to:520},beam:{n:5,r:62,step:380,warn:760},shade:{r:150,warn:1000}};
+Object.assign(Game.prototype,{
+  /* ===== กติกา: เริ่ม ===== */
+  dreamRuleStart2(){ const r=this._dream; r.dish=null; r.dishT=DREAM_HOT.first; r.hush=null; r.hushT=DREAM_HUSH.first; r.leftT=0; if(r.rule==='hot')r.dishG=this.dreamAdd(this.add.graphics().setDepth(4)); },
+  dreamRuleTick2(dt){ const r=this._dream; if(r.rule==='hot')this.dreamHotTick(dt); else if(r.rule==='hush')this.dreamHushTick(dt); else if(r.rule==='left')this.dreamLeftTick(dt); },
+  /* Served Hot: จานลงใกล้ตัว · กินก่อน = ฮีล + ดาเมจ · ครบเวลาแล้วมอนกิน = Elite */
+  dreamHotTick(dt){ const r=this._dream,p=this.player,C=DREAM_HOT,g=r.dishG; g?.clear?.(); r.dishT-=dt; let d=r.dish;
+    if(!d&&r.dishT<=0){ r.dishT=C.every; const a=Math.random()*Math.PI*2,R=190+Math.random()*110,q=(s=>s?[s.x,s.y]:null)(dreamNear(r.S,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R,60))||[p.x+Math.cos(a)*R,p.y+Math.sin(a)*R],art=this.realTex?.('dr_dish');
+      const o=this.dreamAdd((art?this.add.image(q[0],q[1],'dr_dish',0).setDisplaySize(86,86):this.add.circle(q[0],q[1],24,0xffe0a0,1).setStrokeStyle(4,0x8a2f2a,1)).setDepth(q[1])); d=r.dish={o,x:q[0],y:q[1],t:0,foe:null,art}; Sfx.chest?.(); this.floatText?.(q[0],q[1]-50,'Served! Eat it first',0xffd98a); }
+    if(!d)return; d.t+=dt; if(d.done){ if(d.t>=.9){ d.o.destroy(); r.dish=null; } return; }
+    const end=()=>{ d.done=true; d.t=0; d.foe=null; if(d.art)d.o.setFrame?.(2); };
+    if(this.dist(p.x,p.y,d.x,d.y)<C.r){ end(); this.dreamHeal(C.heal); this.wheelBuff?.('dish',C.sec,()=>{ p.dmgMul=(p.dmgMul||1)+C.dmg; p._tmpDmg=(p._tmpDmg||0)+C.dmg; return ()=>{ p.dmgMul-=C.dmg; p._tmpDmg=(p._tmpDmg||0)-C.dmg; }; }); this.burst?.(d.x,d.y,0xffd98a); this.floatText?.(p.x,p.y-64,'Yum! +25% damage',0xffd98a); return; }
+    const k=1-d.t/C.wait; if(k>0){ if(g?.beginPath){ g.lineStyle(5,k<.35?0xff7a5a:0xffd98a,.95); g.beginPath(); g.arc(d.x,d.y,50,-Math.PI/2,-Math.PI/2+Math.PI*2*k,false); g.strokePath(); } return; }
+    if(!d.open){ d.open=true; if(d.art)d.o.setFrame?.(1); }
+    if(!d.foe?.active){ let bd=C.look; d.foe=null; this.enemies.children.iterate(e=>{ if(!e?.active||e._dmSleep||e.isBoss||e.isMini||e.isElite||e.isDummy||e.shooter)return; const q=this.dist(e.x,e.y,d.x,d.y); if(q<bd){ bd=q; d.foe=e; } }); }
+    const e=d.foe; if(e&&this.dist(e.x,e.y,d.x,d.y)<54){ end(); this.dreamFoeDrop(e); const n=this.dreamPut('elite',d.x,d.y); if(n){ n._dmPack=null; n._dmSleep=false; } this.burst?.(d.x,d.y,0xff5a4d); this.floatText?.(d.x,d.y-60,'A foe ate it!',0xff8a7a); Sfx.bossWarn?.(); } },
+  /* Hush: คลื่นกล่อมนอนช้า ๆ ผ่านตัว 1 ครั้ง · Dash ทะลุ = วิ่งเร็ว */
+  dreamHushTick(dt){ const r=this._dream,p=this.player,C=DREAM_HUSH; r.hushT-=dt; let w=r.hush;
+    if(!w&&r.hushT<=0){ r.hushT=C.every; const b=this.boss,a=Math.random()*Math.PI*2,x=b?.active?b.x:p.x+Math.cos(a)*C.from,y=b?.active?b.y:p.y+Math.sin(a)*C.from,o=this.dreamAdd(this.realTex?.('dr_moth_ring')?this.add.image(x,y,'dr_moth_ring').setAlpha(.85):this.add.circle(x,y,10,0,0).setStrokeStyle(12,0x9fb8ff,.8)); o.setDepth(5); w=r.hush={o,x,y,R:20,hit:false}; Sfx.zap?.(); }
+    if(!w)return; w.R+=C.speed*dt; w.o.setDisplaySize(w.R/.357,w.R/.357); if(w.R>C.max*.8)w.o.setAlpha(Math.max(0,(C.max-w.R)/(C.max*.2)*.85));
+    if(!w.hit&&Math.abs(this.dist(p.x,p.y,w.x,w.y)-w.R)<C.band){ w.hit=true; const spd=(k,m)=>this.wheelBuff?.(k,C.sec,()=>{ this._wheelSpd=(this._wheelSpd||1)*m; return ()=>{ this._wheelSpd/=m; }; });
+      if((this.dashTime||0)>0||(this.elapsed||0)-(this._lastDashAt??-9)<.22){ spd('hush',C.fast); this.floatText?.(p.x,p.y-60,'Wide awake! +40% speed',0xa8ffd0); } else if(!(p.iframe>0)){ spd('hushSlow',C.slow); this.floatText?.(p.x,p.y-60,'So sleepy…',0xb8c8ff); this.screenFlash?.(0x6a7ad8,.2,260); } }
+    if(w.R>=C.max){ w.o.destroy(); r.hush=null; } },
+  /* Leftovers: EXP ที่ค้างพื้นเกิน 8 วิ บอสกิน (เม็ดนั้นหาย) → เลือดบอส +1% ต่อเม็ด สูงสุด 30% */
+  dreamLeftTick(dt){ const r=this._dream,C=DREAM_LEFT; if(r.S.boss||(r.left|0)>=C.max)return; r.leftT+=dt; if(r.leftT<.25)return; r.leftT=0; const now=this.elapsed||0; let n=0;
+    this.orbs?.children?.iterate?.(o=>{ if(!o?.active||o._vac||n>=6||(r.left|0)>=C.max||!(now-(o._born??now)>=C.sec))return; n++; r.left=(r.left|0)+1; const x=o.x,y=o.y,off=o._cull; this.xpTrailOff?.(o); o.setActive(false).setVisible(false); if(o.body)o.body.enable=false; if(!off)this.burst?.(x,y,0x8a5bd0); if(n===1&&!off)this.floatText?.(x,y-30,'Eaten! Boss HP +'+r.left+'%',0xd9a6ff); }); },
+  /* ===== บอสใหม่ ===== */
+  dreamKitSetup(b){ const r=this._dream,D=r.def; r.kit={n:0,last:-1,holes:[],bag:[]}; b.chronobloom=b.trueRootmother=b.myceliumBehemoth=b.hornetQueen=false; if(this.realTex?.(D.art)){ b.anims?.stop?.(); b.setTexture(D.art,0); b.tintColor=null; b.clearTint?.(); } this.bossName?.setText('👹 '+D.boss); },
+  dkOk(b,ep){ const r=this._dream; return !!(r&&!r.won&&!r.finished&&b.active&&this.boss===b&&this._bossEpoch===ep); },
+  dkLater(b,ms,fn){ const ep=this._bossEpoch; this.time.delayedCall(ms,()=>{ if(this.dkOk(b,ep))fn(); }); },
+  dkHurt(b,heavy){ if(heavy)this.hurtPlayer(Math.round(b.dmg||20),.8); else this.hurtPlayer(Math.round((b.dmg||20)*.5),.5); },
+  dreamKitThink(b){ const r=this._dream,K=DREAM_KIT,k=r.kit; if(!k)return;
+    if(!b.phase2&&b.hp<=b.maxhp*K.phase){ b.phase2=true; this.beginBossPhaseTransition(b,1.5,{guest:0xff5a5a,moth:0x9fb8ff,wish:0xffd166}[r.def.kit]); b.spd*=1.12; b.atkCd=.6; this.showBanner?.('Phase 2 · '+r.def.boss,'Faster now, with more in every attack!',1600); return; }
+    if((b._phaseInvuln||0)>0||b.atkCd>0)return; if(b._arenaBusy){ b.atkCd=.2; return; }
+    if(k.n>=K.combo){ k.n=0; b.atkCd=.8; this.queenTired(b); return; }
+    if(!k.bag.length)k.bag=[0,1,2].sort(()=>Math.random()-.5); const i=k.bag.pop(); k.n++; const cd=this['dk_'+r.def.kit](b,i,b.phase2); b.atkCd=cd*(b.phase2?K.fast:1); },
+  dkPose(b,ms){ this.bossInkPose?.(b,2,ms,'wind'); this.dkLater(b,ms,()=>this.bossInkPose?.(b,3,480,'strike')); },
+  /* วงเตือน → โดน · fx เริ่มก่อนโดน lead ms ให้เฟรมที่กระแทกตรงจังหวะ */
+  dkBlast(b,x,y,rad,ms,col,o={}){ const t=this.codeTelegraph?.(x,y,rad,ms,col); if(t){ this.arenaFx(t.fill); this.arenaFx(t.rim); this.time.delayedCall(ms,()=>{ t.fill.destroy(); t.rim.destroy(); }); }
+    if(o.fx)this.dkLater(b,Math.max(0,ms-(o.lead||0)),()=>{ const s=this.heroFx?.(o.fx,x,y+(o.dy||0),o.w,{must:true,depth:o.depth??y+80,h:o.h,hold:o.hold}); if(s)this.arenaFx(s); });
+    this.dkLater(b,ms,()=>{ const p=this.player; if(this.dist(p.x,p.y,x,y)<rad+6)this.dkHurt(b,o.heavy); o.on?.(); }); },
+  dkZone(ms,paint){ const g=this.camWorld(this.add.graphics().setDepth(2)),c={p:0}; this.arenaFx(g); const draw=()=>{ if(g.active){ g.clear(); paint(g,c.p); } }; draw(); this.tweens.add({targets:c,p:1,duration:ms,onUpdate:draw,onComplete:()=>g.destroy()}); return g; },
+  /* พื้นค้าง: หน่วง + ดาเมจทุก .5 วิ */
+  dkPool(b,x,y,rad,sec){ const q={t:0,k:0,x,y}; this.arenaTick(dt=>{ q.t+=dt; q.k-=dt; if(q.t>=sec||this._dream?.won)return false; const p=this.player; if(this.dist(p.x,p.y,x,y)<rad){ this.moveSlowT=Math.max(this.moveSlowT||0,.3); if(q.k<=0){ q.k=.5; this.hurtPlayer(Math.max(1,Math.round((b.dmg||20)*.25)),.3); } } return true; }); return q; },
+  /* The Last Guest: ส้อมเป็นแถว · มีดหั่นโต๊ะ · กัดพื้นเป็นรู */
+  dk_guest(b,i,p2){ const p=this.player,K=DREAM_KIT,r=this._dream;
+    if(i===0){ const F=K.fork,W=this.teleMs(F.warn),row=()=>{ const a=Math.atan2(p.y-b.y,p.x-b.x),n=Math.max(F.n,Math.ceil(this.dist(p.x,p.y,b.x,b.y)/F.gap)+1); for(let j=0;j<n;j++){ const x=b.x+Math.cos(a)*(110+j*F.gap),y=b.y+Math.sin(a)*(110+j*F.gap); if(!dreamNear(r.S,x,y,20))this.dkBlast(b,x,y,F.r,W+j*F.step,0xff5a5a,{fx:'dr_guest_fork',w:200,lead:300,dy:-30}); } }; this.dkPose(b,W); row(); if(p2)this.dkLater(b,520,row); return 2.4; }
+    if(i===1){ const cut=()=>{ const d=Math.hypot(p.x,p.y),R=DREAM_MAP.arena,a=d>120?Math.atan2(p.y,p.x):Math.random()*Math.PI*2,c=Math.min(R*.75,p.x*Math.cos(a)+p.y*Math.sin(a)-K.knife.off),f=Math.acos(Math.max(-1,Math.min(1,c/R))),ms=this.teleMs(K.knife.warn),len=2*Math.sqrt(Math.max(1,R*R-c*c)),X=Math.cos(a)*c,Y=Math.sin(a)*c,ex=-Math.sin(a)*len/2,ey=Math.cos(a)*len/2;
+        this.dkPose(b,ms); this.dkZone(ms,(g,t)=>{ g.fillStyle(0xff3a4a,.14+.2*t); g.beginPath(); g.arc(0,0,R,a-f,a+f,false); g.closePath(); g.fillPath(); g.lineStyle(5+5*t,0xffe0d0,.9); g.lineBetween(X-ex,Y-ey,X+ex,Y+ey); });
+        this.dkLater(b,ms-290,()=>{ const s=this.heroFx?.('dr_guest_knife',X,Y,len*1.05,{must:true,depth:89000,rot:a+Math.PI/2,h:Math.min(300,len*.25)}); if(s)this.arenaFx(s); });
+        this.dkLater(b,ms,()=>{ this.screenShake?.(260,.012); this.screenFlash?.(0xffe0d0,.2,160); if(p.x*Math.cos(a)+p.y*Math.sin(a)>c)this.dkHurt(b,true); }); }; cut(); if(p2)this.dkLater(b,this.teleMs(K.knife.warn)+350,cut); return p2?4.6:3; }
+    const B=K.bite,ms=this.teleMs(B.warn),hole=(x,y)=>{ const q=dreamNear(r.S,x,y,60); if(q){ x=q.x; y=q.y; } this.dkBlast(b,x,y,B.r,ms,0xb060ff,{fx:'dr_guest_bite',w:B.r*2.3,lead:850,depth:2,hold:B.life,heavy:true,on:()=>{ const L=r.kit.holes=r.kit.holes.filter(h=>h.t<B.life); if(L.length<B.max)L.push(this.dkPool(b,x,y,B.r*.82,B.life)); }}); };
+    r.kit.holes=r.kit.holes.filter(h=>h.t<B.life); this.dkPose(b,ms); if(r.kit.holes.length>=B.max)return this.dk_guest(b,0,p2); hole(p.x,p.y); if(p2&&r.kit.holes.length<B.max-1){ const v=p.body?.velocity||{x:0,y:0},l=Math.hypot(v.x,v.y),a=l>20?Math.atan2(v.y,v.x):Math.random()*Math.PI*2; hole(p.x+Math.cos(a)*230,p.y+Math.sin(a)*230); } return 2.6; },
+  /* The Lullaby Moth: วงคลื่นมีช่อง · แถวผงง่วง · โฉบ */
+  dkGapTex(){ if(this.textures.exists('dream_gap'))return 'dream_gap'; const s=this.realTex?.('dr_moth_ring')&&this.textures.get('dr_moth_ring').getSourceImage(),t=s&&this.textures.createCanvas?.('dream_gap',s.width,s.height); if(!t)return null; const c=t.getContext(),m=s.width/2,h=DREAM_KIT.ring.gap/2; c.drawImage(s,0,0); c.globalCompositeOperation='destination-out'; c.beginPath(); c.moveTo(m,m); c.arc(m,m,s.width,-h,h); c.closePath(); c.fill(); t.refresh?.(); return 'dream_gap'; },
+  dkRing(b,off){ const K=DREAM_KIT.ring,p=this.player,x=b.x,y=b.y,gap=Math.atan2(p.y-y,p.x-x)+off,key=this.dkGapTex(),o=this.arenaFx(this.camWorld(key?this.add.image(x,y,key).setRotation(gap):this.add.graphics())); o.setDepth(5); let R=40,hit=false; Sfx.zap?.();
+    this.arenaTick(dt=>{ if(!o.active)return false; R+=K.speed*dt; if(R>=K.max||this._dream?.won){ o.destroy(); return false; } if(key)o.setDisplaySize(R/.357,R/.357).setAlpha(Math.min(1,(K.max-R)/200)); else { o.clear().lineStyle(14,0x9fb8ff,.8).beginPath().arc(x,y,R,gap+K.gap/2,gap+Math.PI*2-K.gap/2).strokePath(); }
+      if(!hit&&Math.abs(this.dist(p.x,p.y,x,y)-R)<22){ const d=Math.atan2(Math.sin(Math.atan2(p.y-y,p.x-x)-gap),Math.cos(Math.atan2(p.y-y,p.x-x)-gap)); if(Math.abs(d)>K.gap/2&&!(p.iframe>0)){ hit=true; this.dkHurt(b); this.moveSlowT=Math.max(this.moveSlowT||0,.6); } } return true; }); },
+  dk_moth(b,i,p2){ const p=this.player,K=DREAM_KIT,r=this._dream;
+    if(i===0){ const n=p2?3:2; this.dkPose(b,520); let s=Math.random()<.5?1:-1; for(let j=0;j<n;j++)this.dkLater(b,520+j*900,()=>{ this.dkRing(b,s*(.7+Math.random()*.5)); s=-s; }); return 3+(n-2)*.9; }
+    if(i===1){ const D=K.dust,ms=this.teleMs(D.warn),v=p.body?.velocity||{x:0,y:0},l=Math.hypot(v.x,v.y),base=l>20?Math.atan2(v.y,v.x):Math.atan2(p.y-b.y,p.x-b.x),lines=p2?[base+Math.PI/2,base]:[base+Math.PI/2]; this.dkPose(b,ms);
+      lines.forEach((a,q)=>{ for(let j=0;j<D.n;j++){ const u=(j-(D.n-1)/2)*D.gap,x=p.x+Math.cos(a)*u+(q?0:Math.cos(base)*70),y=p.y+Math.sin(a)*u+(q?0:Math.sin(base)*70); if(dreamNear(r.S,x,y,20))continue; this.dkBlast(b,x,y,D.r,ms+q*350,0x9fb8ff,{on:()=>{ const s=this.heroFx?.('dr_moth_dust',x,y,150,{must:true,depth:3,life:D.life}); if(s)this.arenaFx(s); this.dkPool(b,x,y,D.r,D.life); }}); } }); return 2.4; }
+    const S=K.swoop,n=S.n+(p2?1:0),w=this.teleMs(S.wind),step=w+640; b._arenaBusy=true; for(let j=0;j<n;j++)this.dkLater(b,j*step,()=>{ const a=Math.atan2(p.y-b.y,p.x-b.x); this.queenDash(b,w,460,true); this.chargeTelegraph(b,S.wind,S.speed,30); this.dkLater(b,w,()=>{ const s=this.heroFx?.('dr_moth_swoop',b.x,b.y,340,{must:true,follow:b,rot:a+Math.PI,depth:(b.depth||b.y)-1}); if(s)this.arenaFx(s); }); }); this.arenaEnd(b,n*step,1); return 1; },
+  /* The First Wish: มงกุฎหมุน · ลำแสงไล่ตัว · เงาบอสเก่าออกมา 1 ท่า */
+  dk_wish(b,i,p2){ const p=this.player,K=DREAM_KIT,r=this._dream;
+    if(i===0){ const C=K.crown,n=p2?2:1,x0=b.x,y0=b.y,a0=Math.atan2(p.y-y0,p.x-x0)+Math.PI*.6,L=[]; this.dkPose(b,560); for(let j=0;j<n;j++){ const s=this.arenaFx(this.camWorld(this.add.ellipse(x0,y0,C.r*2,C.r*.9,0xffd166,.25).setStrokeStyle(4,0xffe08a,.9).setDepth(3))),o=this.arenaFx(this.camWorld(this.realTex?.('dr_wish_crown')?this.add.image(x0,y0,'dr_wish_crown').setDisplaySize(132,132):this.add.circle(x0,y0,40,0xffd166,1))); L.push({o,s,a:a0+j*Math.PI}); }
+      let t=-.56,cd=0; this.arenaTick(dt=>{ t+=dt; cd-=dt; const end=t>=C.sec||this._dream?.won,k=Math.max(0,t)/C.sec,R=C.from+(C.to-C.from)*k; for(const q of L){ if(!q.o.active)return false; if(end){ q.o.destroy(); q.s.destroy(); continue; } const a=q.a+Math.max(0,t)*C.spin,x=x0+Math.cos(a)*R,y=y0+Math.sin(a)*R; q.o.setPosition(x,y-26).setRotation(Math.sin(t*6)*.2).setDepth(y+40); q.s.setPosition(x,y+20); if(t>0&&cd<=0&&this.dist(p.x,p.y,x,y)<C.r&&!(p.iframe>0)){ cd=.8; this.dkHurt(b); } } return !end; }); return 3; }
+    if(i===1){ const B=K.beam,n=B.n+(p2?2:0),ms=this.teleMs(B.warn); this.dkPose(b,ms); for(let j=0;j<n;j++)this.dkLater(b,j*B.step,()=>this.dkBlast(b,p.x,p.y,B.r,ms,0xffd166,{fx:'dr_wish_beam',w:150,h:560,lead:260,dy:-240})); return 1.4+n*B.step/1000; }
+    const S=K.shade,ms=this.teleMs(S.warn),n=p2?2:1,A=Math.random()*Math.PI*2; this.dkPose(b,520); for(let j=0;j<n;j++)this.dkLater(b,j*700,()=>{ const a=A+j*2.4; let x=p.x+Math.cos(a)*200,y=p.y+Math.sin(a)*200; const q=dreamNear(r.S,x,y,70); if(q){ x=q.x; y=q.y; } this.dkShade(b,x,y,ms); }); return 2.6+(n-1)*.7; },
+  dkShade(b,x,y,ms){ const p=this.player,puff=this.heroFx?.('dr_wish_shade',x,y,240,{must:true,depth:y+60}); if(puff)this.arenaFx(puff); const K=['boss_ink816_boss10_true_rootmother','boss10_true_rootmother'].find(k=>this.realTex?.(k)),o=K?this.arenaFx(this.camWorld(this.add.image(x,y-30,K,8).setDisplaySize(230,230).setTint(0x3a1a66).setAlpha(0).setDepth(y))):null; if(o){ o.setFlipX(p.x<x); this.tweens.add({targets:o,alpha:.85,duration:260}); }
+    const bye=()=>{ if(o?.active)this.tweens.add({targets:o,alpha:0,duration:340,onComplete:()=>o.destroy()}); },hit=()=>{ if(o?.active&&K.startsWith('boss_ink'))o.setFrame(14); },k=Math.floor(Math.random()*3);
+    if(k===0){ this.dkBlast(b,x,y,DREAM_KIT.shade.r*1.35,ms,0xb060ff,{heavy:true,on:()=>{ hit(); this.codeShock?.(x,y,200,0xb060ff,{depth:4,flat:.85,rings:2,dust:8,dur:420}); bye(); }}); }
+    else if(k===1){ const a=Math.atan2(p.y-y,p.x-x),l=560,X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l; this.dkZone(ms,(g,t)=>{ g.lineStyle(84,0xb060ff,.16+.2*t); g.lineBetween(x,y,X,Y); g.lineStyle(4,0xffffff,.3+.6*t); g.lineBetween(x,y,X,Y); });
+      this.dkLater(b,ms,()=>{ hit(); if(o?.active)this.tweens.add({targets:o,x:X,y:Y-30,duration:300,ease:'Quad.in',onComplete:bye}); let t=0,done=false; this.arenaTick(dt=>{ t+=dt/.3; const u=Math.min(1,t); if(!done&&this.dist(p.x,p.y,x+(X-x)*u,y+(Y-y)*u)<62&&!(p.iframe>0)){ done=true; this.dkHurt(b,true); } return t<1; }); }); }
+    else { this.dkZone(ms,(g,t)=>{ g.lineStyle(5,0xb060ff,.9); g.strokeCircle(x,y,40+50*t); }); this.dkLater(b,ms,()=>{ hit(); const n=12,o0=Math.random()*.5,was=this._bsChild; this._bsChild=true; try{ for(let j=0;j<n;j++){ const q=this.foeShot(x,y,o0+j*Math.PI*2/n,230,Math.round((b.dmg||20)*.5),0xb060ff,1.1); if(q)q._bossHit=true; } }finally{ this._bsChild=was; } bye(); }); } },
+  /* ===== วัตถุดิบบอส ===== */
+  loadBossMats(done){ const miss=['bm_forge','bm_drop_glow',...DREAM_MATS.map(m=>m.art)].filter(k=>!this.realTex?.(k)); if(!miss.length||this._bmLoad||!this.ensureGroup)return; this._bmLoad=true; try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._bmLoad=false; done?.(); },{all:true,fx:true,quiet:true}); }catch(e){ this._bmLoad=false; } },
+  /* ชิปบนการ์ดไอเทมในหน้า Equipment: โผล่เมื่อมีวัตถุดิบของช่องนั้น */
+  bossMatChip(it,x,y){ if(!it||it.grade==='start')return; const M=dreamMatFor(it),q=dreamData(),n=M?(q.mats[M.id]|0):0; if(!M||!n)return; const next=dreamMatNext(it,q),ok=n>=DREAM_MAT_COST&&next>0,g=this.add.graphics(); g.fillStyle(ok?0x5a4320:0x2b2338,1).fillRoundedRect(x,y,66,26,9); g.lineStyle(1.5,ok?0xffd166:0x6d5a80,1).strokeRoundedRect(x,y,66,26,9); this.menu.add(g);
+    if(this.realTex?.(M.art))this.menu.add(this.add.image(x+15,y+13,M.art).setDisplaySize(24,24)); else this.loadBossMats(()=>{ if(this.state==='menu'&&this.menuScreen==='gear'&&!this._matC?.active&&!this._gearUpC?.active)this.buildMenuScreen(); });
+    this.menu.add(this.add.text(x+29,y+13,n+'/'+DREAM_MAT_COST,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:ok?'#ffe08a':'#b7abc9'}).setOrigin(0,.5)); this._zone(x-3,y-4,72,34,()=>{ Sfx.select?.(); this.bossMatPopup(it.uid); }); this.tapZones[this.tapZones.length-1].tag='boss_mat'; return true; },
+  bossMatPopup(uid){ const it=Save.gearItem(uid),M=it&&dreamMatFor(it); if(!M||this._matC?.active)return; const q=dreamData(),n=q.mats[M.id]|0,lv=it.itemLevel||1,next=dreamMatNext(it,q),ok=n>=DREAM_MAT_COST&&next>0,{c,px,py,pw,T,btn}=this.gearBox(300,0xffd166),W=this.W,b=GEAR_ALL.find(g=>g.id===it.baseId)||{}; this._matC=c;
+    const img=(k,x,y,s)=>{ if(this.textures.exists(k)){ const o=this.add.image(x,y,k); o.setScale(s/Math.max(o.width,o.height)); c.add(o); return o; } }; T(W/2,py+26,M.name,19,'#ffe08a',.5,pw-30); if(this.realTex?.(M.art))img(M.art,W/2-62,py+90,64); T(W/2,py+90,'→',24,'#ffe9bd'); const ic=img('gear_'+b.id,W/2+62,py+90,70)||T(W/2+62,py+90,b.emoji||'🎁',44,'#ffffff');
+    T(W/2,py+144,b.name||'',14,'#ffffff',.5,pw-30); T(W/2,py+170,next>0?'Item Level '+lv+' → '+next:'Item Level '+lv,18,next>0?'#8ff0b0':'#d9c9ee',.5,pw-30);
+    { const s0=gearBaseStatText(it).split(' · ')[0],s1=gearBaseStatText(Object.assign({},it,{itemLevel:next||lv})).split(' · ')[0]; T(W/2,py+194,next>0&&s1!==s0?s0+' → '+s1.replace(/^(ATK|Armor|Crit|Speed|Cooldown) /,''):s0,12,'#f1e5ef',.5,pw-30); } T(W/2,py+216,next>0?'Uses '+DREAM_MAT_COST+' · you have '+n+' · your limit is Lv '+dreamMatCap(q):'Win a higher Dream Level to go past Lv '+dreamMatCap(q),11,'#b9abc5',.5,pw-30);
+    const close=()=>{ this._matC=null; this.tapZones=[]; c.destroy(); this.buildMenuScreen(); },w2=(pw-38)/2; btn(px+14,py+242,w2,44,'Close',0x4a3a5e,()=>{ Sfx.select?.(); close(); },'boss_mat_close');
+    btn(px+24+w2,py+242,w2,44,ok?'Forge +'+(next-lv):next>0?'Need '+DREAM_MAT_COST:'At the limit',ok?0xb5406a:0x3a3048,()=>{ if(!ok||!dreamMatUse(uid)){ Sfx.error?.(); return; } this._adBase=null; this.tapZones=[]; this._zone(0,this._mScroll||0,W,this.H,()=>{},'none'); Sfx.equipment?.('equip'); let s=null; if(Save.data.settings?.vfx!==0&&this.realTex?.('bm_forge')&&this.bpAnim?.('bm_forge')){ s=this.add.sprite(ic.x,ic.y,'bm_forge',0).setDisplaySize(180,180); c.add(s); s.play('bm_forge'); } this.time.delayedCall(s?900:60,()=>{ if(!c.active)return; close(); this.menuToast?.((b.name||'Gear')+' is now Item Level '+next,'#8ff0b0'); }); },'boss_mat_forge'); },
+  /* เลือกวัตถุดิบหลังชนะฝันใหม่ (ค้างไว้ได้ เปิดหน้า Dream Gate แล้วถามอีก) */
+  dreamPickMat(id){ const q=dreamData(); if(!(q.pick>0)||!dreamMat(id))return false; q.pick--; q.mats[id]=(q.mats[id]|0)+1; Save.save(true); Sfx.select?.(); return true; },
+  dreamPickPopup(){ const q=dreamData(); if(!(q.pick>0)||this._matC?.active)return; const {c,px,py,pw,T}=this.gearBox(150,0xffd166),w=(pw-24)/5; this._matC=c; c._menuFixedY=0; T(this.W/2,py+24,'Pick a boss material · '+q.pick+' left',16,'#ffe08a',.5,pw-30);
+    if(!this.realTex?.('bm_hornet'))this.loadBossMats(()=>{ if(this.state==='menu'&&this.menuScreen==='dream'){ this._matC?.destroy?.(); this._matC=null; this.buildDream(); } });
+    DREAM_MATS.forEach((m,i)=>{ const x=px+12+w*(i+.5); if(this.realTex?.(m.art))c.add(this.add.image(x,py+72,m.art).setDisplaySize(54,54)); T(x,py+110,m.tag,11,'#ffffff',.5,w-4); T(x,py+128,'×'+(q.mats[m.id]|0),11,'#cfc2d5'); this._zone(x-w/2,py+40,w,100,()=>{ if(!this.dreamPickMat(m.id))return; this._matC=null; c.destroy(); this.buildDream(); }); this.tapZones[this.tapZones.length-1].tag='boss_mat_pick'; }); },
+  /* แถววัตถุดิบในหน้าผล: ของบอสตัวนั้น หรือ 5 แบบให้แตะเลือก · คืนความสูงที่ใช้ */
+  dreamResultMats(P,items,T,x,y,pw){ if(!P.mat&&!P.pick)return 0; const q=dreamData(),pic=(m,X,Y,s)=>{ if(this.realTex?.(m.art))items.push(this.add.image(X,Y,m.art).setDisplaySize(s,s)); };
+    if(P.mat){ const m=dreamMat(P.mat.id); if(this.realTex?.('bm_drop_glow')&&this.bpAnim?.('bm_drop_glow')&&Save.data.settings?.vfx!==0){ const s=this.add.sprite(x,y+26,'bm_drop_glow',0).setDisplaySize(120,120); s.play('bm_drop_glow'); items.push(s); } pic(m,x,y+26,54); T(y+56,m.name+' ×'+P.mat.n+' · you have '+(q.mats[m.id]|0),13,'#ffe08a',{fit:1}); return 82; }
+    T(y,q.pick>0?'Pick a boss material · '+q.pick+' left':'Boss materials saved',14,'#ffe08a',{fit:1}); const w=(pw-20)/5; DREAM_MATS.forEach((m,i)=>{ const X=x-pw/2+10+w*(i+.5); pic(m,X,y+46,46); for(const [t,Y,col] of [[m.tag,y+72,'#ffffff'],['×'+(q.mats[m.id]|0),y+87,'#cfc2d5']]){ const o=this.add.text(X,Y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'11px',color:col}).setOrigin(.5,0); if(o.width>w-4)o.setScale((w-4)/o.width); items.push(o); }
+      if(q.pick>0)this._overBtns.push({x:X-w/2,y:y+20,w,h:82,fn:()=>{ if(this.dreamPickMat(m.id))this.dreamDrawResult(); }}); }); return 112; }
+});
 /* ---------- v8.3.246 DREAM GATE: หน้าเปิดประตู + การเล่น (เมธอดเพิ่มเข้า Game หลังปิดคลาส) ---------- */
 const rndIn=(a,b)=>a+Math.random()*(b-a);
 Object.assign(Game.prototype,{
@@ -34129,17 +34276,16 @@ Object.assign(Game.prototype,{
   dreamCardIcon(c,x,y,px){ const a=typeof sitCardArt==='function'?sitCardArt(c.art):null; if(a&&this.realTex?.(a[0])){ const im=this.add.image(x,y,a[0],a[1]).setDisplaySize(px,px); this.menu.add(im); return im; } return this.evText(x,y,'✦',Math.round(px*.5),'#e2b8ff',{oy:.5}); },
   dreamBox(x,y,w,h,line=0x8a5bd0,fill=0x1f0f33,a=.92,r=13){ const g=this.add.graphics(); g.fillStyle(fill,a).fillRoundedRect(x,y,w,h,r).lineStyle(1.5,line,1).strokeRoundedRect(x,y,w,h,r); this.menu.add(g); return g; },
   buildDream(){
-    this.menu.removeAll(true); this.tapZones=[]; const q=dreamData(),D=DREAM_LIST[q.at],w=this.W,h=this.H,s=Math.min(w/360,h/780),X=v=>w/2+(v-180)*s,Y=v=>v*h/780,n=dreamSlots(q.lv),go=f=>()=>{ Sfx.select?.(); f(); Save.save(); this.buildDream(); };
+    this.menu.removeAll(true); this.tapZones=[]; const q=dreamData(),D=DREAM_LIST[q.at],w=this.W,h=this.H,s=Math.min(w/360,h/780),X=v=>w/2+(v-180)*s,Y=v=>v*h/780,n=dreamSlots(q.lv),lock=dreamLocked(D,q),go=f=>()=>{ Sfx.select?.(); f(); Save.save(); this.buildDream(); };
     this._screenBg('Dream Gate','cs_s16_far_hunger_sleep',undefined,true); this.loadDreamArt();
     if(this._dreamPick!=null){ this.buildDreamCards(q); return; } if(this._dreamFillOpen){ this.buildDreamFill(q); return; }
     this.evText(w/2,Y(76),'The Hunger is asleep. Step into its nightmare.',12*s,'#e9cfff',{sh:1,fit:w-24});
     { const gx=X(62),gy=Y(102),gw=236*s,gh=Y(256),cx=w/2,g=this.add.graphics(),top={tl:gw/2-2,tr:gw/2-2,bl:24*s,br:24*s};
       g.fillStyle(0xb45cff,.22).fillRoundedRect(gx-12*s,gy-12*s,gw+24*s,gh+24*s,top); g.fillStyle(0x3a2140,1).fillRoundedRect(gx-5*s,gy-5*s,gw+10*s,gh+10*s,top); g.fillStyle(0x2a0f52,1).fillRoundedRect(gx,gy,gw,gh,top);
       g.fillStyle(0x7b2fd6,.55).fillCircle(cx,gy+gh*.44,gw*.4); g.fillStyle(0xc25cff,.45).fillCircle(cx,gy+gh*.44,gw*.27); g.lineStyle(5*s,0xb98a4a,1).strokeRoundedRect(gx,gy,gw,gh,top); this.menu.add(g);
-      if(D.soon)this.evText(cx,gy+gh*.42,'?',96*s,'#1a0838',{oy:.5}).setStroke?.('#d79bff',3);
-      else if(this.realTex?.(D.art)){ const b=this.add.image(cx,gy+gh*.44,D.art,0),bs=gh*.76/256; b.setScale(bs); this.menu.add(b); this.tweens?.add?.({targets:b,y:b.y-7*s,duration:1500,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
+      if(this.realTex?.(D.art)){ const b=this.add.image(cx,gy+gh*.44,D.art,0),bs=gh*.76/256; b.setScale(bs); if(lock)b.setTint(0x2a1348); this.menu.add(b); this.tweens?.add?.({targets:b,y:b.y-7*s,duration:1500,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
       if(this.realTex?.('dr_gate_frame')){ const f=this.add.image(cx,gy+gh/2-gh*.035,'dr_gate_frame'); f.setDisplaySize(gw*1.19,gh*1.2); this.menu.add(f); }   /* v8.3.258 ใบ 131 D */
-      this.evText(cx,gy+gh-50*s,D.boss,17*s,'#fff1e0',{sh:1}); this.evText(cx,gy+gh-27*s,D.soon?'NEW DREAM · '+D.place:'Wins '+(q.wins[D.id]||0)+' · Drops Heirlooms',11*s,'#ffe2a6',{sh:1}); }
+      this.evText(cx,gy+gh-50*s,D.boss,17*s,'#fff1e0',{sh:1}); this.evText(cx,gy+gh-27*s,lock?'🔒 Opens at Dream Level '+D.need:'Wins '+(q.wins[D.id]||0)+' · Heirlooms · '+(dreamMat(D.id)?.name||'Any boss material')+' ×'+dreamMatN(q.lv),11*s,'#ffe2a6',{sh:1}); }
     for(const [x,d,t] of [[10,-1,'‹'],[308,1,'›']]){ const L=DREAM_LIST.length; this.dreamBox(X(x),Y(200),42*s,46*s,0xd9a95c,0x2c1642,.92,14*s); this.evText(X(x)+21*s,Y(200)+22*s,t,24*s,'#fff1e0',{oy:.5}); this._zone(X(x)-4,Y(200)-6,50*s,58*s,go(()=>{ q.at=(q.at+d+L)%L; })); }
     this.dreamBox(X(22),Y(370),316*s,Y(50)); this.evText(w/2,Y(395),D.rule+' · '+D.ruleText,12*s,'#ffcf73',{oy:.5,ww:300*s});
     { const y=Y(430),bh=Y(62),pct=v=>'+'+Math.round((v-1)*100)+'%'; this.dreamBox(X(22),y,316*s,bh,0xd9a95c,0x2a1540); this.evText(w/2,y+bh*.32,'Dream Level '+q.lv,19*s,'#fff1e0',{oy:.5}); this.evText(w/2,y+bh*.74,q.lv===1?'Foes like the end of Story':'Foes: HP '+pct(DREAM_HP(q.lv))+' · DMG '+pct(DREAM_DMG(q.lv)),11*s,'#d9c3ee',{oy:.5});
@@ -34151,8 +34297,9 @@ Object.assign(Game.prototype,{
       else { this.evText(x+cw/2,y+ch*.36,'🔒',20*s,'#b9a4cf',{oy:.5}); this.evText(x+cw/2,y+ch*.62,'Dream Level '+DREAM_SLOT_AT[i],11*s,'#b9a4cf',{fit:cw-8}); }
       this._zone(x,y,cw,ch,()=>{ if(!on){ this.menuToast('This slot opens at Dream Level '+DREAM_SLOT_AT[i],'#ffd6a0'); return; } Sfx.select?.(); this._dreamPick=i; this.buildDream(); }); }
     { const f=!q.first[q.lv],pan=(q.cards.includes('pantry')?1.5:1)*(1+dreamFillV(q.fill,'swift',1)),nx=q.lv===q.max&&q.max<DREAM_LV_MAX?' + Dream Level '+(q.lv+1):''; { const y=Y(627),bh=Y(36),nf=q.fill.length; this.dreamBox(X(22),y,316*s,bh,nf?0xffd166:0xb07cf0,nf?0x42235f:0x2a1540,.95,12*s); this.evText(w/2,y+bh/2,'🍡 Dream Filling '+nf+' / '+DREAM_FILL_MAX+(nf?' · '+q.fill.map(r=>dreamFillDef(r.id).name).join(', '):' · Harder dream, better loot'),12*s,nf?'#ffd166':'#e9cfff',{oy:.5,fit:300*s}); this._zone(X(22),y-3,316*s,bh+6,()=>{ Sfx.select?.(); this._dreamFillOpen=true; this.buildDream(); }); }
-      this.evText(w/2,Y(667),D.soon?'This dream has not opened yet.':(f?'First win: 🧶 '+Math.round(DREAM_THREAD[q.lv-1]*pan)+nx+'\n':'')+'Every win: '+areaGearText(endgameArea(1,(q.lv-1)*4+(q.cards.includes('tyrant')?5:0)))+' · Heirloom chance '+Math.round(this.dreamHeirRate(q.lv,q.cards,q.fill)*100)+'%',10.5*s,'#ffe2a6',{sh:1}); }
-    this.evBtn(w/2,Y(733),Math.min(280*s,w-40),54*s,D.soon?'Not open yet':'Enter the Dream',D.soon?()=>this.menuToast('This dream opens in a later update','#ffd6a0'):()=>this.dreamEnter(),D.soon?'off':'gold');
+      this.evText(w/2,Y(667),lock?'Win at Dream Level '+(D.need-1)+' to open this dream.':(f?'First win: 🧶 '+Math.round(DREAM_THREAD[q.lv-1]*pan)+nx+'\n':'')+'Every win: '+areaGearText(endgameArea(1,(q.lv-1)*4+(q.cards.includes('tyrant')?5:0)))+' · Heirloom chance '+Math.round(this.dreamHeirRate(q.lv,q.cards,q.fill)*100)+'%',10.5*s,'#ffe2a6',{sh:1}); }
+    this.evBtn(w/2,Y(733),Math.min(280*s,w-40),54*s,lock?'Opens at Dream Level '+D.need:'Enter the Dream',lock?()=>this.menuToast('Win at Dream Level '+(D.need-1)+' first','#ffd6a0'):()=>this.dreamEnter(),lock?'off':'gold');
+    if(q.pick>0)this.dreamPickPopup?.();
     this.menu.setVisible(true);
     if(typeof window!=='undefined'&&window.__dreamAgain){ window.__dreamAgain=false; this.time?.delayedCall?.(80,()=>{ if(this.state==='menu'&&this.menuScreen==='dream')this.dreamEnter(); }); }
   },
@@ -34177,11 +34324,11 @@ Object.assign(Game.prototype,{
     this.evText(w/2,h-92*s,'If you fall or leave, you keep only half of what you found.',11.5*s,q.fill.length?'#ffcfaf':'#b9a4cf',{fit:w-40});
     this.evBtn(w/2,h-46*s,Math.min(220*s,w-60),44*s,'Done',()=>{ this._dreamFillOpen=false; this.buildDream(); }); this.menu.setVisible(true); },
   dreamHeirRate(lv,cards,fill=[]){ return Math.min(1,(1+dreamFillV(fill,'heavy'))*(DREAM_HEIR[lv-1]||DREAM_HEIR[DREAM_HEIR.length-1])*(cards.includes('twinboss')?1.5:1)); },
-  dreamEnter(){ const q=dreamData(),D=DREAM_LIST[q.at]; if(this.state!=='menu'||this._enteringStageArt||this._dreamRequested||this._gateRequested||this._mouthRedRequest||this._recipeRequested||D.soon||!this.dreamGateOpen())return false;
+  dreamEnter(){ const q=dreamData(),D=DREAM_LIST[q.at]; if(this.state!=='menu'||this._enteringStageArt||this._dreamRequested||this._gateRequested||this._mouthRedRequest||this._recipeRequested||dreamLocked(D,q)||!this.dreamGateOpen())return false;
     Save.save(); this._dreamPick=null; this._dreamFillOpen=false; this._dreamRequested={id:D.id,lv:q.lv,cards:q.cards.slice(),fill:q.fill.map(r=>({...r}))}; this.stageDiff=1; this.startRun(D.stage); return true; },
   /* ===== เริ่มเล่น ===== */
   dreamStart(){ const R=this._dreamRequested,D=DREAM_LIST.find(d=>d.id===R.id)||DREAM_LIST[0]; this._dreamRequested=null;
-    const r=this._dream={id:D.id,def:D,lv:R.lv,cards:R.cards,fill:R.fill||[],q:[],z:0,t:0,zt:0,packs:[],nectar:[],objs:[],finished:false,followT:DREAM_FOLLOW.every,bossT:0};
+    const r=this._dream={id:D.id,def:D,lv:R.lv,cards:R.cards,fill:R.fill||[],q:[],z:0,t:0,zt:0,packs:[],nectar:[],objs:[],finished:false,followT:DREAM_FOLLOW.every,bossT:0,left:0};
     if(r.fill.length){ dreamData().fill=[]; Save.save(); }   // ใช้แล้วหมดไปเมื่อเข้าฝันสำเร็จ
     this.clearStageProps?.(); this._powerGuide=this.getPowerGuide(D.stage); this._finalStoryShown=true; this._farmFocus='all'; this._v83Run=false; this.recipeMode=false; this.gridBg.fillColor=STAGES[D.stage].grid;
     if(this.bgTile){ this.bgTile.setVisible?.(true); this.bgTile.clearTint?.(); if(this.textures.exists(D.floor))this.bgTile.setTexture(D.floor); this.bgTile.tileScaleX=this.bgTile.tileScaleY=.8; }
@@ -34201,7 +34348,7 @@ Object.assign(Game.prototype,{
   /* v8.3.247 แมพเป็นชิ้น (เจ้าของ 28 ธ.ค.: "อยากให้ดูเป็น map จริง ๆ"): ลานลอย + แผ่นสะพาน + ท้องฟ้าเลื่อนช้ากว่าพื้น · วาดชิ้นละครั้งแล้วใช้ซ้ำทุกลาน
      มีอาร์ตใบ 132 เมื่อไร ใช้คีย์ dr_<ฝัน>_isle… แทนภาพวาดด้วยโค้ดได้ทันที */
   dreamTile(key,w,h,k,draw){ if(this.textures.exists(key))return key; const t=this.textures.createCanvas(key,Math.ceil(w*k),Math.ceil(h*k)); if(!t?.getContext)return key; const c=t.getContext(); c.save(); c.scale(k,k); draw(c); c.restore(); t.refresh?.(); return key; },
-  dreamLook(){ return DREAM_LOOK[this._dream?.def?.stage]||DREAM_LOOK[7]; },
+  dreamLook(){ return DREAM_LOOK[this._dream?.def?.id]||DREAM_LOOK[this._dream?.def?.stage]||DREAM_LOOK[7]; },
   dreamSlabDraw(c,path,D,seed){ const K=this.dreamLook(),rnd=mulberry32(seed),src=this.textures.get(this._dream.def.floor)?.getSourceImage?.(),P=(d,f)=>{ c.beginPath(); path(c,d,f); c.closePath(); };
     for(let d=D;d>=0;d-=2){ const t=d/D,v=K.wall[0].map((q,i)=>q+(K.wall[1][i]-q)*t); if(d%22<4&&t<.8)v[0]+=38,v[1]+=22; c.fillStyle=`rgb(${v.map(Math.round)})`; P(d,t); c.fill(); }   // ผนังหนาเห็นความลึก ไล่จากน้ำผึ้งเป็นม่วง
     c.save(); P(0,0); c.clip(); c.fillStyle=K.base; c.fillRect(-1000,-1000,4000,4000); if(src){ const q=c.createPattern(src,'repeat'); q?.setTransform?.(new DOMMatrix().scale(.8)); if(q){ c.fillStyle=q; c.fillRect(-1000,-1000,4000,4000); } }
@@ -34234,7 +34381,7 @@ Object.assign(Game.prototype,{
     const P=[[[[60,70],[128,34],[196,70],[196,146],[128,186],[60,146]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]],[[[40,170],[52,80],[96,128],[128,56],[162,128],[206,78],[216,170]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]],[[[36,150],[90,120],[140,132],[196,104],[222,64],[104,52],[158,48]],[[0,1],[1,2],[2,3],[3,4],[1,5],[2,6]]]];
     P.forEach(([p,e],i)=>mk('dream_con'+i,256,c=>{ c.strokeStyle='rgba(255,255,255,.38)'; c.lineWidth=2; for(const [a,b] of e){ c.beginPath(); c.moveTo(...p[a]); c.lineTo(...p[b]); c.stroke(); } p.forEach(([x,y],n)=>{ glow(c,x,y,n%3?15:24,1); }); })); },
   /* ของตกแต่งตามขอบลาน: ชิ้นใหญ่อยู่ขอบบน ไม่บังตัวละคร */
-  dreamDecor(x,y,R,n){ const Q=this.dreamLook(),K=Q.decor.map(k=>Q.pre+k).filter(k=>this.realTex?.(k)); if(!K.length)return; for(let i=0;i<n;i++){ const big=i<n*.45,a=big?Math.PI+.35+Math.random()*(Math.PI-.7):Math.random()*6.283,d=big?R+rndIn(-20,14):R*rndIn(.35,.98),k=K[big?i%3:3+i%Math.max(1,K.length-3)]||K[0],X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d,im=this.dreamAdd(this.add.image(X,Y,k)),q=(big?rndIn(96,140):rndIn(50,80))/Math.max(im.width,im.height); im.setScale(q).setFlipX(Math.random()<.5).setDepth(big?Y-40:-98900); } },
+  dreamDecor(x,y,R,n){ const Q=this.dreamLook(),sh=Q.sheet,K=sh?(this.realTex?.(sh)?[0,1,2,3,4,5]:[]):Q.decor.map(k=>Q.pre+k).filter(k=>this.realTex?.(k)); if(!K.length)return; for(let i=0;i<n;i++){ const big=i<n*.45,a=big?Math.PI+.35+Math.random()*(Math.PI-.7):Math.random()*6.283,d=big?R+rndIn(-20,14):R*rndIn(.35,.98),k=K[big?i%3:3+i%Math.max(1,K.length-3)]||K[0],X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d,im=this.dreamAdd(sh?this.add.image(X,Y,sh,k):this.add.image(X,Y,k)),q=(big?rndIn(96,140):rndIn(50,80))/Math.max(im.width,im.height); im.setScale(q).setFlipX(Math.random()<.5).setDepth(big?Y-40:-98900); } },
   /* ท้องฟ้า: ดาวและเกาะไกลเลื่อนช้ากว่าพื้น (f = ส่วนที่ตามกล้อง) */
   dreamStars(S){ const r=this._dream,calm=typeof Save!=='undefined'&&Save.data.settings?.vfx===0,rnd=rndIn; r.skyT=0;
     const put=(key,x,y,sz,a,dep,o)=>{ const im=this.dreamAdd(this.add.image(x,y,key).setDepth(dep).setAlpha(a)); im.setDisplaySize(sz,sz*im.height/im.width); if(!o.far)im.setBlendMode('ADD'); r.sky.push({im,x,y,a,p:Math.random()*6.28,s:rnd(.5,1.6),f:0,...o}); return im; };
@@ -34274,21 +34421,21 @@ Object.assign(Game.prototype,{
   dreamFoeHold(e){ const r=this._dream; if(e._dmSleep){ const k=e._dmPack; if(e.hp<e.maxhp||(k&&k.awake)||this.dist(e.x,e.y,this.player.x,this.player.y)<DREAM_WAKE){ if(k)this.dreamWake(k); e._dmSleep=false; } else { e.setVelocity(0,0); return true; } }
     const q=dreamNear(r.S,e.x,e.y,e.isBoss?70:24); if(q)e.setPosition(q.x,q.y); if(r.rule==='light'&&!e.isBoss&&!e._twistBuff){ const o=this.dist(e.x,e.y,this.player.x,this.player.y)>r.light; if(o!==!!e._dmOut){ e._dmOut=o; e.spd*=o?DREAM_LIGHT.spd:1/DREAM_LIGHT.spd; } } return false; },
   /* มอนเดินตามทาง ไม่ชนกำแพง: คิดใหม่ทุก ~.35 วิ · คืนทิศเป็นจุดไกล 700 px เพื่อไม่ให้มอนยิง/พุ่งใส่มุมทาง */
-  dreamSteer(e,dt){ const r=this._dream,p=this.player; if(!r?.S||r.S.boss||e.isBoss)return null; e._dmWayT=(e._dmWayT||0)-dt; if(e._dmWayT<=0){ e._dmWayT=.32+Math.random()*.1; e._dmWay=dreamRoute(r.S,e.x,e.y,p.x,p.y); } const w=e._dmWay; if(!w)return null; const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1; return {x:e.x+dx/d*700,y:e.y+dy/d*700}; },
+  dreamSteer(e,dt){ const r=this._dream,p=this.player; if(!r?.S)return null; if(r.dish?.foe===e)return {x:r.dish.x,y:r.dish.y}; if(r.S.boss||e.isBoss)return null; e._dmWayT=(e._dmWayT||0)-dt; if(e._dmWayT<=0){ e._dmWayT=.32+Math.random()*.1; e._dmWay=dreamRoute(r.S,e.x,e.y,p.x,p.y); } const w=e._dmWay; if(!w)return null; const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1; return {x:e.x+dx/d*700,y:e.y+dy/d*700}; },
   dreamFoeKilled(e){ const r=this._dream; if(!r||r.finished||e.isBoss||e.isDummy)return; const n=e.isElite?DREAM_NECTAR.elite:r.rule==='starve'&&Math.random()<DREAM_NECTAR.rate?1:0; if(r.rule==='light')r.light=Math.min(DREAM_LIGHT.max,r.light+(e.isElite?DREAM_LIGHT.elite:DREAM_LIGHT.kill)); if(r.rule==='regrow'&&!e._dmSprout&&!e.isElite&&r.seeds.length<DREAM_SEED.cap&&Math.random()<DREAM_SEED.rate)this.dreamSeed(e.x,e.y); for(let i=0;i<n;i++)this.dreamNectar(e.x+(i-(n-1)/2)*34,e.y+12); e._dmPack=null; },
   dreamNectar(x,y){ const r=this._dream,q=dreamNear(r.S,x,y,30); if(q){ x=q.x; y=q.y; } if(r.nectar.length>=DREAM_NECTAR.cap)r.nectar.shift().o.destroy(); const has=this.realTex?.('ch124_frag_nectar'),o=this.camWorld(has?this.add.image(x,y,'ch124_frag_nectar').setDisplaySize(44,44):this.add.circle(x,y,13,0xffb84d,1).setStrokeStyle(3,0xffffff,.9)); o.setDepth(y+6); r.nectar.push({o,t:0}); },
   dreamNectarTick(dt){ const r=this._dream,p=this.player,mag=Math.max(130,p.pickup||0); for(let i=r.nectar.length-1;i>=0;i--){ const n=r.nectar[i],dx=p.x-n.o.x,dy=p.y-n.o.y,d=Math.hypot(dx,dy); if(d<44){ n.o.destroy(); r.nectar.splice(i,1); this.dreamHeal(DREAM_NECTAR.heal); if(r.rule==='light')r.light=Math.min(DREAM_LIGHT.max,r.light+DREAM_LIGHT.nectar); continue; } if(n.on||d<mag){ n.on=true; const v=Math.min(d,620*dt); n.o.x+=dx/d*v; n.o.y+=dy/d*v; } } },
   dreamHeal(f){ const p=this.player,a=p.maxhp*f*(this.pactHealMul?.()??1),b=p.hp; p.hp=Math.min(p.maxhp,p.hp+a); if(p.hp-b>=1)this.popHeal?.(p.x,p.y,Math.round(p.hp-b)); },
   dreamDrain(f){ const p=this.player; if(p.hp>1)p.hp=Math.max(1,p.hp-p.maxhp*f); },
   /* ===== v8.3.250 กติกาฝัน: เริ่มใหม่ทุกโซน (ของเก่าถูกล้างพร้อม r.objs) ===== */
-  dreamRuleStart(){ const r=this._dream,p=this.player; this.dreamSeedsClear(); r.rule=dreamRuleAt(r.def,r.z); r.seeds=[]; r.trail=[]; r.trailT=0; r.echo=r.echoRing=r.fade=null; r.echoCd=0; r.light=DREAM_LIGHT.max;
+  dreamRuleStart(){ const r=this._dream,p=this.player; this.dreamSeedsClear(); r.rule=dreamRuleAt(r.def,r.z); r.seeds=[]; r.trail=[]; r.trailT=0; r.echo=r.echoRing=r.fade=null; r.echoCd=0; r.light=DREAM_LIGHT.max; this.dreamRuleStart2?.();
     if(r.rule==='regrow')r.seedG=this.dreamAdd(this.add.graphics().setDepth(4));
     if(r.rule==='light'){ this.dreamTile('dream_fade',512,512,1,c=>{ const g=c.createRadialGradient(256,256,0,256,256,256); g.addColorStop(0,'rgba(8,3,20,0)'); g.addColorStop(.17,'rgba(8,3,20,0)'); g.addColorStop(.2,'rgba(255,236,170,.26)'); g.addColorStop(.23,'rgba(8,3,20,.6)'); g.addColorStop(.4,'rgba(8,3,20,.74)'); g.addColorStop(1,'rgba(8,3,20,.74)'); c.fillStyle=g; c.fillRect(0,0,512,512); }); r.fade=this.dreamAdd(this.add.image(p.x,p.y,'dream_fade').setDepth(89900)); this.dreamLightDraw(); }
     if(r.rule==='echo'){ r.echoRing=this.dreamAdd(this.add.ellipse(p.x,p.y,92,40,0x8fdcff,.35).setStrokeStyle(3,0xc8f0ff,.9).setDepth(3).setVisible(false)); r.echo=this.dreamAdd(this.add.image(p.x,p.y,p.texture.key,p.frame?.name).setVisible(false)); } },
   dreamSeedsClear(){ const r=this._dream; for(const q of r?.seeds||[])q.o?.destroy?.(); if(r)r.seeds=[]; },
   dreamLightDraw(){ const r=this._dream,R=r.light/.2*2; r.fade?.setPosition(this.player.x,this.player.y).setDisplaySize(R,R); },
   dreamSeed(x,y){ const r=this._dream,c=dreamNear(r.S,x,y,40); if(c){ x=c.x; y=c.y; } const o=(this.realTex?.('tw95_seed_idle')&&this.a94Loop?.('tw95_seed_idle',x,y+6,46))||this.camWorld(this.add.circle(x,y,12,0x4a8a2a,1).setStrokeStyle(3,0xd8ffb0,1)); o.setDepth?.(y); r.seeds.push({x,y,o,t:DREAM_SEED.sec}); },
-  dreamRuleTick(dt){ const r=this._dream,p=this.player;
+  dreamRuleTick(dt){ const r=this._dream,p=this.player; this.dreamRuleTick2?.(dt);
     if(r.rule==='starve')this.dreamDrain(DREAM_STARVE*dt);
     else if(r.rule==='regrow'){ const g=r.seedG; g?.clear?.(); for(let i=r.seeds.length-1;i>=0;i--){ const q=r.seeds[i]; q.t-=dt;
         if(this.dist(p.x,p.y,q.x,q.y)<DREAM_SEED.r){ q.o.destroy(); r.seeds.splice(i,1); this.a12?.('a22_seed_pop',.24,.1); if(!this.a94Once?.('tw95_seed_pop',q.x,q.y,80))this.burst?.(q.x,q.y,0x9be86b); this.gainXp((r.xp||r.xpLast||1)*DREAM_SEED.xp); continue; }
@@ -34313,7 +34460,7 @@ Object.assign(Game.prototype,{
     if(DREAM_DARK_ON&&r.zt>DREAM_DARK.wait){ r.dark=Math.max(r.S.L.N[r.S.L.gt].y+DREAM_MAP.room+130,Math.min(r.dark,1720)-DREAM_DARK.speed*dt); if(!r.warn){ r.warn=true; this.showBanner?.('The dream is fading','Darkness follows you. Keep moving.',2000); } r.darkA?.setPosition(0,r.dark+2).setVisible(true); r.darkB?.setPosition(0,r.dark).setVisible(true); r.darkA?.setDisplaySize(M.cover,260);
       if(p.y>r.dark){ this.dreamDrain(DREAM_DARK.drain*dt); if(r.t-(r.darkAt||-9)>2.5){ r.darkAt=r.t; this.floatText?.(p.x,p.y-60,'Too dark! Go up',0xd9a6ff); } } }
     if(r.gate?.open&&Math.abs(p.x-r.gate.x)<450&&p.y<r.gate.y-40){ this.dreamZone(r.z+1); return; } this.dreamHud(); },
-  dreamHud(force){ const r=this._dream; if(!force&&r.hudT&&r.t-r.hudT<.25)return; r.hudT=r.t||.01; this.dreamMapDraw(); const s=r.S.boss?'👹 Boss':'Zone '+(r.z+1)+'/'+DREAM_ZONES+(r.gate?.open?' · Gate open':''); if(this.timeTxt?.text!==s)this.timeTxt?.setText(s); const b=[0,1,2].map(i=>i<=r.z?'◆':'◇').join(' ─ ')+' ─ 👑'; if(this.waveObjTxt){ if(this.waveObjTxt.text!==b)this.waveObjTxt.setText(b).setColor?.('#ffe9a0'); this.waveObjTxt.setVisible(true); this.waveObjBg?.setVisible(false); this.waveObjBar?.setVisible(false); } },
+  dreamHud(force){ const r=this._dream; if(!force&&r.hudT&&r.t-r.hudT<.25)return; r.hudT=r.t||.01; this.dreamMapDraw(); const s=r.S.boss?'👹 Boss':'Zone '+(r.z+1)+'/'+DREAM_ZONES+(r.gate?.open?' · Gate open':'')+(r.left?' · Boss HP +'+r.left+'%':''); if(this.timeTxt?.text!==s)this.timeTxt?.setText(s); const b=[0,1,2].map(i=>i<=r.z?'◆':'◇').join(' ─ ')+' ─ 👑'; if(this.waveObjTxt){ if(this.waveObjTxt.text!==b)this.waveObjTxt.setText(b).setColor?.('#ffe9a0'); this.waveObjTxt.setVisible(true); this.waveObjBg?.setVisible(false); this.waveObjBar?.setVisible(false); } },
   dreamArrow(){ const r=this._dream,p=this.player; if(r.S.boss)return null; const G=r.gate; return {x:G.x,y:G.y-(G.open?90:0)}; },   // ชี้ทิศประตูเท่านั้น ไม่บอกทาง (เจ้าของ 28 ธ.ค.)
   /* แผนที่ย่อ: เปิดเฉพาะลานที่เดินถึง + เส้นทางที่ออกจากลานนั้น */
   dreamMapDraw(){ const r=this._dream; let g=this._dreamMapG; if(!g?.active){ if(!r?.S||r.S.boss||!this.add?.graphics)return; g=this._dreamMapG=this.camUI(this.add.graphics().setScrollFactor(1).setDepth(52)); this.hudList?.push(g); } g.clear(); if(!r?.S||r.S.boss||r.finished||r.zt<(r.z?1.6:3))return;   // รอแบนเนอร์จบก่อน กันทับกัน
@@ -34329,7 +34476,7 @@ Object.assign(Game.prototype,{
   /* ฮีลต่อเนื่องช่วงบอส: คืนจำนวนที่ฮีลได้จริง (หน้าต่าง 1 วิ) */
   healCap(a){ if(this.mode!=='boss'||!this.boss?.active||!(this._dream||this._v83Run)||!(a>0))return a; const p=this.player,now=this.elapsed||0; let w=this._bossHeal; if(!w||now-w.at>=1||now<w.at)w=this._bossHeal={at:now,sum:0};
     const r=Math.max(0,Math.min(a,p.maxhp*BOSS_HEAL_CAP-w.sum)); w.sum+=Math.min(r,Math.max(0,p.maxhp-p.hp)); return r; },
-  dreamBossSetup(b){ const r=this._dream; r.boss=true; b.hp*=DREAM_BASE(r.def.stage).boss*DREAM_BOSS_LV*DREAM_HP(r.lv)*(r.cards.includes('tyrant')?1.5:1); b.maxhp=b.hp; b.dmg=Math.round(b.dmg*DREAM_BASE(7).dmg*STAGES[7].bossDmg/STAGES[r.def.stage].bossDmg*DREAM_DMG(r.lv)); b.setPosition(0,-230); b.body?.reset?.(0,-230); },
+  dreamBossSetup(b){ const r=this._dream; r.boss=true; b.hp*=DREAM_BASE(r.def.stage).boss*DREAM_BOSS_LV*DREAM_HP(r.lv)*(r.cards.includes('tyrant')?1.5:1)*(1+(r.left||0)/100); b.maxhp=b.hp; b.dmg=Math.round(b.dmg*DREAM_BASE(7).dmg*STAGES[7].bossDmg/STAGES[r.def.stage].bossDmg*DREAM_DMG(r.lv)); b.setPosition(0,-230); b.body?.reset?.(0,-230); if(r.def.kit)this.dreamKitSetup(b); },
   dreamWin(){ const r=this._dream; if(r.finished||r.won)return; r.won=true; this.mode='reward'; this.player.iframe=99; this.time.delayedCall(1500,()=>{ if(this._dream===r)this.dreamFinish(true); }); },
   dreamFinish(win,why='dead'){ const r=this._dream; if(!r||r.finished)return; if(r.won)win=true; r.finished=true; this.dreamSweep(); const q=dreamData(),C=r.cards,got=[],F=r.fill||[],lost=!win&&F.length>0,half=lost?.5:1,P={win,lv:r.lv,time:Math.round(r.t),lost},pan=(C.includes('pantry')?1.5:1)*(1+dreamFillV(F,'swift',1)),crowd=1+dreamFillV(F,'crowd');
     this.missionEndRun?.(win?'clear':'death'); this.clearChapterCombatWave?.(true); Stats.end(this,win?'win':why); this.state='rushDone'; this._lowHpOn=false; this.lowHpVig?.setAlpha?.(0)?.setVisible?.(false); Sfx.bgmIntense?.(false); if(win)Sfx.clear?.(); else Sfx.dead?.();
@@ -34338,10 +34485,10 @@ Object.assign(Game.prototype,{
     for(const b of this.openRunBoxes()||[])got.push(b);
     const sugar=Math.round((this.sugarStage||0)*(C.includes('splitter')?1.35:1)*crowd*half); if(!this._sugarDeposited){ this._sugarDeposited=true; Save.addSugar(sugar); } this.sugarStage=0; P.sugar=sugar;
     P.exp=Math.round((this.kills*DREAM_CROWD.drop+(win?210:30*r.z))*(this._powerGuide?.reward||1)*(C.includes('restless')?1.5:1)*crowd*half); this.gainCharExp(P.exp); P.thread=0;
-    if(win){ q.wins[r.id]=(q.wins[r.id]||0)+1; const W=DREAM_WIN_CUR,cur=P.cur={glaze:W.glaze+(Math.random()<dreamFillV(F,'thick')?1:0),transmute:W.cream,crown:Math.random()<W.crown*r.lv?1:0}; for(const k in cur)if(cur[k])Save.addCurrency(k,cur[k]); let th=2+r.lv; if(!q.first[r.lv]){ q.first[r.lv]=1; th+=DREAM_THREAD[r.lv-1]||0; } P.thread=Math.round(th*pan); Save.addThreads(P.thread); if(r.lv===q.max&&q.max<DREAM_LV_MAX){ q.max++; q.lv=q.max; P.open=q.max; }
+    if(win){ q.wins[r.id]=(q.wins[r.id]||0)+1; { const n=dreamMatN(r.lv); if(dreamMat(r.id)){ q.mats[r.id]=(q.mats[r.id]|0)+n; P.mat={id:r.id,n}; } else { q.pick+=n; P.pick=n; } } const W=DREAM_WIN_CUR,cur=P.cur={glaze:W.glaze+(Math.random()<dreamFillV(F,'thick')?1:0),transmute:W.cream,crown:Math.random()<W.crown*r.lv?1:0}; for(const k in cur)if(cur[k])Save.addCurrency(k,cur[k]); let th=2+r.lv; if(!q.first[r.lv]){ q.first[r.lv]=1; th+=DREAM_THREAD[r.lv-1]||0; } P.thread=Math.round(th*pan); Save.addThreads(P.thread); if(r.lv===q.max&&q.max<DREAM_LV_MAX){ q.max++; q.lv=q.max; P.open=q.max; }
       if(Math.random()<this.dreamHeirRate(r.lv,C,F)){ const pool=uniqueForTheme(r.def.stage),u=pool[Math.floor(Math.random()*pool.length)],lv=rollEndgameItemLevel(1,this.endgameDepth(),Math.random,3); if(u&&Save.receiveGearInstance(u.id,{isNew:true,itemLevel:lv,chapter:5})){ Save.data.uniqueFound=Save.data.uniqueFound||{}; Save.data.uniqueFound[u.id]=(Save.data.uniqueFound[u.id]||0)+1; P.heir=u; } } }
     P.got=got; r.result=P; Save.save(true); this.dreamClear(); this.time.paused=false; this.physics.pause(); this.player.setVelocity(0,0); this.bossUI?.forEach?.(o=>o.setVisible(false)); this.hudVisible(false); this.pauseUI?.setVisible(false); this.endLock?.(700); this.dreamDrawResult(); },
-  dreamClear(){ const r=this._dream; if(!r)return; this.dreamSeedsClear(); this._dreamMapG?.clear?.(); r.sky=[]; r.land=[]; this.bgTile?.setVisible?.(true); this.clearDelveMods?.(); this.clearFoes?.(); this.clearBossObjects?.(); r.nectar.forEach(n=>n.o.destroy()); r.nectar=[]; r.objs.forEach(o=>o?.destroy?.()); r.objs=[]; for(const k of ['void','darkA','darkB']){ r[k]?.destroy?.(); r[k]=null; } for(const k of Object.keys(this.textures?.list||{}))if(/^dream_(isle|plank|sky)/.test(k))this.textures.remove(k); },
+  dreamClear(){ const r=this._dream; if(!r)return; this.dreamSeedsClear(); this._dreamMapG?.clear?.(); r.sky=[]; r.land=[]; this.bgTile?.setVisible?.(true); this.clearDelveMods?.(); this.clearFoes?.(); this.clearBossObjects?.(); r.nectar.forEach(n=>n.o.destroy()); r.nectar=[]; r.objs.forEach(o=>o?.destroy?.()); r.objs=[]; for(const k of ['void','darkA','darkB']){ r[k]?.destroy?.(); r[k]=null; } for(const k of Object.keys(this.textures?.list||{}))if(/^dream_(isle|plank|sky|gap)/.test(k))this.textures.remove(k); },
   dreamDrawResult(){ const r=this._dream,P=r?.result,out=this.over; if(!P||!out)return; const w=this.W,h=this.H,pw=Math.min(340,w-24),x=w/2,items=[]; out.removeAll(true); this._overBtns=[];
     items.push(this.resultBackdrop(P.win?'result_victory':'result_defeat'),this.add.rectangle(0,0,w,h,0x12081f,.72).setOrigin(0)); const g=this.add.graphics(); items.push(g);
     const T=(y,t,sz,c,o={})=>{ const q=this.add.text(x,y,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:c,align:'center',wordWrap:{width:pw-28}}).setOrigin(.5,0); if(o.fit&&q.width>pw-28)q.setScale((pw-28)/q.width); items.push(q); return q; };
@@ -34350,6 +34497,7 @@ Object.assign(Game.prototype,{
     T(y,'🍬 '+P.sugar+'   ·   Hero EXP '+P.exp+(P.thread?'   ·   🧶 '+P.thread:''),14,'#fff1e0',{fit:1}); y+=28;
     if(P.cur){ T(y,'💎 '+P.cur.glaze+'   ·   🟢 '+P.cur.transmute+(P.cur.crown?'   ·   👑 '+P.cur.crown:''),14,'#fff1e0',{fit:1}); y+=26; } if(P.lost){ T(y,'Your Dream Filling spilled. You kept half.',13,'#ffcfaf',{fit:1}); y+=24; }
     if(P.heir){ T(y,'🟣 HEIRLOOM: '+P.heir.emoji+' '+P.heir.name,15,'#e2b8ff',{fit:1}); y+=26; }
+    y+=this.dreamResultMats?.(P,items,T,x,y,pw)||0;
     const col={legend:'#ffb84d',epic:'#d59bff',rare:'#8fc9ff'}; for(const b of P.got.slice(0,6)){ T(y,b.emoji+' '+b.name+(b.ilv?' · Item Lv '+b.ilv:''),13,col[b.tier]||'#e8e0ee',{fit:1}); y+=21; } if(P.got.length>6){ T(y,'+'+(P.got.length-6)+' more in your bag',12,'#cbbbd8'); y+=20; }
     y+=20; const btn=(label,color,fn,o)=>{ const z=this._endBtn(items,x,y+24,pw-40,48,color,label,o); this._overBtns.push({...z,fn}); y+=58; },back=a=>()=>{ window.__pendingMenu='dream'; window.__dreamAgain=!!a; this.scene.restart(); };
     btn(P.open?'Try Dream Level '+P.open:P.win?'Dream again':'Try again',0xb8752a,back(true),{primary:true}); btn('Dream Gate',0x5a3a86,back(false));

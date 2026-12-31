@@ -49,6 +49,9 @@ const ASSET_SHEETS = {
   boss_ink816_boss8_hornet_queen:{url:'assets/art/boss_motion819/boss_ink816_boss8_hornet_queen.webp',frame:256},
   boss_ink816_boss9_chronobloom_orchid:{url:'assets/art/boss_motion819/boss_ink816_boss9_chronobloom_orchid.webp',frame:256},
   boss_ink816_boss10_true_rootmother:{url:'assets/art/boss_motion819/boss_ink816_boss10_true_rootmother.webp',frame:256},
+  dr_boss_guest:{url:'assets/art/dream131/dr_boss_guest.webp',frame:256},
+  dr_boss_wish:{url:'assets/art/dream131/dr_boss_wish.webp',frame:256},
+  dr_boss_moth:{url:'assets/art/dream131/dr_boss_moth.webp',frame:256},
   boss_ink816_c3_boss1:{url:'assets/art/boss_motion819/boss_ink816_c3_boss1.webp',frame:256},
   boss_ink816_c3_boss2:{url:'assets/art/boss_motion819/boss_ink816_c3_boss2.webp',frame:256},
   boss_ink816_c3_boss3:{url:'assets/art/boss_motion819/boss_ink816_c3_boss3.webp',frame:256},
@@ -538,6 +541,21 @@ const BOSS_OUTLINE815_MAP={"vfx_b11_impact":"vfx815_b11_impact","vfx_b11_wave":"
 const BOSS_SHOT817_MAP={"bshot_01":"bshot_anim817_01","bshot_02":"bshot_anim817_02","bshot_03":"bshot_anim817_03","bshot_04":"bshot_anim817_04","bshot_05":"bshot_anim817_05","bshot_06":"bshot_anim817_06","bshot_07":"bshot_anim817_07","bshot_08":"bshot_anim817_08","bshot_09":"bshot_anim817_09","bshot_10":"bshot_anim817_10","bshot_11":"bshot_anim817_11","bshot_12":"bshot_anim817_12","bshot_13":"bshot_anim817_13","bshot_14":"bshot_anim817_14","bshot_15":"bshot_anim817_15","bshot_pin":"bshot_anim817_pin"};
 const ASSET_FX = {
   mouth_red_boss_anim:{url:'assets/art/mouth_red/mouth_red_boss_anim.webp',fw:256,fh:256,frames:16,rate:8,anchor:'center'},
+  /* v8.3.280 ใบ 131 ฝันใหม่ 3 แห่ง + ใบ 134 วัตถุดิบบอส */
+  dr_banquet_decor:{url:'assets/art/dream131/dr_banquet_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_guest_knife:{url:'assets/art/dream131/dr_guest_knife.webp',fw:512,fh:128,frames:12,rate:20,anchor:'center'},
+  dr_dish:{url:'assets/art/dream131/dr_dish.webp',fw:128,fh:128,frames:3,rate:1,anchor:'center'},
+  dr_lullaby_decor:{url:'assets/art/dream131/dr_lullaby_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_moth_dust:{url:'assets/art/dream131/dr_moth_dust.webp',fw:160,fh:160,frames:10,rate:9,anchor:'center',loop:true},
+  dr_moth_swoop:{url:'assets/art/dream131/dr_moth_swoop.webp',fw:384,fh:128,frames:8,rate:16,anchor:'center'},
+  dr_guest_fork:{url:'assets/art/dream131/dr_guest_fork.webp',fw:192,fh:192,frames:12,rate:16,anchor:'center'},
+  dr_guest_bite:{url:'assets/art/dream131/dr_guest_bite.webp',fw:256,fh:256,frames:12,rate:12,anchor:'center'},
+  dr_hollow_decor:{url:'assets/art/dream131/dr_hollow_decor.webp',fw:256,fh:256,frames:6,rate:1,anchor:'center'},
+  dr_wish_beam:{url:'assets/art/dream131/dr_wish_beam.webp',fw:128,fh:512,frames:12,rate:18,anchor:'center'},
+  dr_wish_shade:{url:'assets/art/dream131/dr_wish_shade.webp',fw:256,fh:256,frames:8,rate:12,anchor:'center'},
+  bm_slot_badges:{url:'assets/art/boss_materials134/bm_slot_badges.webp',fw:64,fh:64,frames:6,rate:1,anchor:'center'},
+  bm_drop_glow:{url:'assets/art/boss_materials134/bm_drop_glow.webp',fw:192,fh:192,frames:12,rate:10,anchor:'center',loop:true},
+  bm_forge:{url:'assets/art/boss_materials134/bm_forge.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center'},
   /* v8.3.59 ใบ 101/102 VFX ฉากเรื่อง */
   cfx_ember_sparks:{url:'assets/art/cinestory101/cfx_ember_sparks.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_ice_glint:{url:'assets/art/cinestory101/cfx_ice_glint.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_jar_pop:{url:'assets/art/cinestory101/cfx_jar_pop.webp',fw:128,fh:128,frames:8,rate:14,anchor:'center'},cfx_memory_lights:{url:'assets/art/cinestory102/cfx_memory_lights.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center',loop:true},cfx_seed_beam:{url:'assets/art/cinestory102/cfx_seed_beam.webp',fw:256,fh:64,frames:10,rate:14,anchor:'center',loop:true},cfx_mirror_shimmer:{url:'assets/art/cinestory102/cfx_mirror_shimmer.webp',fw:192,fh:192,frames:10,rate:14,anchor:'center',loop:true},cfx_crown_shatter:{url:'assets/art/cinestory102/cfx_crown_shatter.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center'},
   /* v8.3.50 ใบ 99 VFX สีน้ำบทเปิด (menu-lazy) */ ssfx_curse_mist:{url:'assets/art/scrollstory99/ssfx_curse_mist.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_flavor_stream:{url:'assets/art/scrollstory99/ssfx_flavor_stream.webp',fw:256,fh:128,frames:12,rate:14,anchor:'center',loop:true},ssfx_hunger_smoke:{url:'assets/art/scrollstory99/ssfx_hunger_smoke.webp',fw:256,fh:256,frames:12,rate:14,anchor:'center',loop:true},ssfx_root_creep:{url:'assets/art/scrollstory99/ssfx_root_creep.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},ssfx_seed_bloom:{url:'assets/art/scrollstory99/ssfx_seed_bloom.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},ssfx_sprout_trail:{url:'assets/art/scrollstory99/ssfx_sprout_trail.webp',fw:128,fh:256,frames:12,rate:14,anchor:'center'},ssfx_bless_glow:{url:'assets/art/scrollstory99/ssfx_bless_glow.webp',fw:192,fh:192,frames:12,rate:14,anchor:'center'},

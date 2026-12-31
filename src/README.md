@@ -41,6 +41,7 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 27-game-hero-skills | hero uniques/skills (Yuzu, Cocoa, Taro, Sesame, …) |
 | 28-game-combat-enemies | damage, kills, enemy behaviour, loot / field items, mini-boss wheel |
 | 29-game-bosses-vfx-update | boss AI, VFX helpers, `update()`, end of `class Game` |
+| 29-game-dream-bosses | v8.3.280 rules and bosses of the three new nightmares, boss material forge and picker |
 | 29-game-dream | Dream Gate page and run; methods added to `Game.prototype` after the class closes, so this file is valid JS on its own |
 | 29-game-feel | Hit feel: foes knocked flying, explosions, short boss/Unique scenes, wave-end pops, vibration (`FEEL` numbers, `Game.prototype`) |
 | 29-game-story-tricks | Chapter 2–3 map tricks (bounce caps, glow caps, bees, season houses, torches, scarecrows, linked holes, glass shields, keys, light seeds) and hidden ambushes (`Game.prototype`, valid JS on its own) |

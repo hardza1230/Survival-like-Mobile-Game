@@ -15,7 +15,9 @@ const DREAM_DARK_ON=true,DREAM_DARK={wait:40,speed:32,drain:.06};   // ควา
 const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.23,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
 /* v8.3.250 กติกาฝัน (เจ้าของอนุมัติ 28 ธ.ค.) · light.kill/elite/nectar, seed.xp, echo.hitCd = ค่าที่ AI เลือกเอง */
 const DREAM_SEED={rate:.25,sec:6,hp:.5,xp:.5,cap:24,r:46},DREAM_LIGHT={max:420,min:170,sec:30,spd:1.25,kill:10,elite:120,nectar:60},DREAM_ECHO={sec:3,hp:.08,r:44,cd:1.5};
-const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'}};
+const DREAM_RULES={starve:{name:'Starving',text:'Your HP drains. Pick up nectar to heal.'},regrow:{name:'Regrowth',text:'Dead foes leave seeds. Step on them before they hatch.'},light:{name:'Fading Light',text:'Your light shrinks. Beat foes to bring it back.'},echo:{name:'Echo',text:'Your echo walks your path. Keep away from it.'},hot:{name:'Served Hot',text:'A dish lands. Eat it first, or a foe will.'},hush:{name:'Hush',text:'Slow lullaby waves. Dash through one to run fast.'},left:{name:'Leftovers',text:'EXP left on the floor feeds the boss.'}};
+/* v8.3.280 กติกาฝันใหม่ (เจ้าของเลือกระดับ "กลาง") · first/r/look/speed/from/max/band = AI เลือก */
+const DREAM_HOT={every:25,wait:8,heal:.15,dmg:.25,sec:10,first:8,r:62,look:900},DREAM_HUSH={every:12,slow:.65,fast:1.4,sec:3,first:6,speed:420,from:620,max:1400,band:26},DREAM_LEFT={sec:8,max:30};
 const DREAM_WAKE=430,DREAM_SPAWN=1050,DREAM_FOLLOW={every:6,n:5,cap:20};
 /* v8.3.251 ความหนาแน่น (เจ้าของ 28 ธ.ค.: ราว 400 ตัว/รอบ · บนจอไม่เกิน 60 · มอนฝูงเลือด 60%) · near = เพดานเมื่อฝูงอยู่ใกล้ · perTick = เกิดต่อเฟรม กันกระตุก · drop = ชดเชยของต่อการฆ่า ให้ได้ต่อรอบเท่าเดิม */
 const DREAM_CROWD={n:[16,18,20],bridge:6,bridges:3,hp:.6,live:60,near:80,perTick:5,recycle:1500,drop:.3,gap:46,push:240};   // gap = ระยะห่างระหว่างมอนที่ตื่นแล้ว (px) · push = แรงดันออกสูงสุด px/วิ (เดิมมอนซ้อนกันเป็นจุดเดียว)
@@ -28,6 +30,10 @@ const DREAM_LOOK={
   5:{wall:[[84,66,42],[24,34,36]],rim:'#6f9a3c',edge:'#2c3a1a',hi:'214,240,150',hang:'root',base:'#3c4a24',decor:['mushroom','jar','flower','leaf','moss','puddle'],pre:'dec_c21_',sky:[[40,150,120],[70,190,90],[180,200,70],[240,170,70],[120,90,220]]},
   6:{wall:[[58,62,78],[26,18,56]],rim:'#4fa39a',edge:'#17343c',hi:'170,255,230',hang:'root',base:'#24383a',decor:['mushroom_cluster','glow_cap','reed','lilypad','bog_puddle','mycel_web'],pre:'dec_c22_',sky:[[30,90,170],[20,160,160],[110,70,220],[60,220,170],[190,60,200]]},
   8:{wall:[[112,92,104],[44,34,72]],rim:'#d9a7b8',edge:'#543548',hi:'255,240,246',hang:'vine',base:'#6c5a5e',decor:['broken_pot','lamp','vine','spring_petals','autumn_leaves','summer_grass'],pre:'dec_c24_',sky:[[255,130,190],[70,200,150],[255,140,50],[110,170,255],[190,110,255]]},
+  /* v8.3.280 ใบ 131: sheet = ชีตของแต่ง 6 ช่อง (ใหญ่ 0–2 · เล็ก 3–5) */
+  banquet:{wall:[[104,34,36],[34,12,30]],rim:'#d8a24a',edge:'#4a1418',hi:'255,226,170',hang:'drip',base:'#5a1a20',sheet:'dr_banquet_decor',sky:[[190,40,60],[240,120,50],[150,40,120],[230,170,70],[110,20,50]]},
+  lullaby:{wall:[[52,66,104],[18,22,54]],rim:'#8fa6e0',edge:'#1c2650',hi:'220,232,255',hang:'vine',base:'#22304a',sheet:'dr_lullaby_decor',sky:[[60,80,190],[40,140,190],[120,90,220],[90,170,230],[50,40,130]]},
+  hollow:{wall:[[112,84,40],[40,24,52]],rim:'#f0c860',edge:'#4c3414',hi:'255,244,190',hang:'root',base:'#5c4824',sheet:'dr_hollow_decor',sky:[[230,170,60],[120,60,180],[250,210,110],[90,50,150],[240,140,50]]},
   9:{wall:[[86,48,92],[26,12,44]],rim:'#9a5cc4',edge:'#341a4c',hi:'240,200,255',hang:'root',base:'#40284e',decor:['purple_crystal','rune_stone','crown_thorn','glow_bulb','skull_nut','root_knot'],pre:'dec_c25_',sky:[[130,50,210],[220,50,130],[60,60,210],[230,120,40],[170,20,60]]}
 };
 const DREAM_LIST=[
@@ -36,11 +42,21 @@ const DREAM_LIST=[
   {id:'hornet',stage:7,boss:'Hornet Queen',place:'The Royal Hive',art:'boss_ink816_boss8_hornet_queen',floor:'floor_c23',rules:['starve']},
   {id:'orchid',stage:8,boss:'Chronobloom Orchid',place:'The Broken Greenhouse',art:'boss_ink816_boss9_chronobloom_orchid',floor:'floor_c24',rules:['echo']},
   {id:'rootmother',stage:9,boss:'The True Rootmother',place:'The Root Throne',art:'boss_ink816_boss10_true_rootmother',floor:'floor_c25',rules:['regrow','light','echo','starve'],rule:'All at Once',ruleText:'Every zone borrows a rule from another dream.'},
-  {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',rule:'Served Hot',ruleText:'A dish lands. Eat it first, or a foe will.',soon:true},
-  {id:'lullaby',boss:'The Lullaby Moth',place:'The Lullaby Garden',rule:'Hush',ruleText:'Slow lullaby waves. Dash through one to run fast.',soon:true},
-  {id:'hollow',boss:'The First Wish',place:'The Hollow Crown',rule:'Leftovers',ruleText:'EXP left on the floor feeds the boss.',soon:true}
+  {id:'banquet',boss:'The Last Guest',place:'The Endless Banquet',stage:8,art:'dr_boss_guest',floor:'dr_banquet_floor',rules:['hot'],kit:'guest',need:3},
+  {id:'lullaby',boss:'The Lullaby Moth',place:'The Lullaby Garden',stage:5,art:'dr_boss_moth',floor:'dr_lullaby_floor',rules:['hush'],kit:'moth',need:5},
+  {id:'hollow',boss:'The First Wish',place:'The Hollow Crown',stage:9,art:'dr_boss_wish',floor:'dr_hollow_floor',rules:['left'],kit:'wish',need:8}
 ];
+const DREAM_KIT_ART={guest:['dr_dish','dr_guest_fork','dr_guest_knife','dr_guest_bite'],moth:['dr_moth_ring','dr_moth_dust','dr_moth_swoop'],wish:['dr_wish_crown','dr_wish_beam','dr_wish_shade']};   // VFX ที่โหลดเมื่อเข้าฝันนั้น
 for(const d of DREAM_LIST)if(d.rules&&!d.rule){ d.rule=DREAM_RULES[d.rules[0]].name; d.ruleText=DREAM_RULES[d.rules[0]].text; }
+/* v8.3.280 วัตถุดิบบอส (ใบ 134 · เจ้าของเลือก): 3 ชิ้น = Item Level +5 ของช่องบอสนั้น · เพดาน = ของที่บอสดรอปใน Dream Level สูงสุดที่เคยชนะ · ชนะได้ 1/2/3 ชิ้นตามระดับ · บอสใหม่ให้เลือกเอง */
+const DREAM_MATS=[{id:'hornet',name:'Royal Stinger',tag:'Weapon',slots:['weapon'],art:'bm_hornet'},{id:'bud',name:'Bud Plate',tag:'Armor',slots:['armor'],art:'bm_bud'},{id:'behemoth',name:'Spore Knuckle',tag:'Gloves',slots:['gloves'],art:'bm_behemoth'},{id:'orchid',name:'Time Pollen',tag:'Boots',slots:['boots'],art:'bm_orchid'},{id:'rootmother',name:'Root Heart',tag:'Ring · Amulet',slots:['amulet','ring'],art:'bm_rootmother'}],DREAM_MAT_COST=3,DREAM_MAT_UP=5;
+function dreamMat(id){ return DREAM_MATS.find(m=>m.id===id)||null; }
+function dreamMatFor(it){ return DREAM_MATS.find(m=>m.slots.includes(it?.slot))||null; }
+function dreamMatN(lv){ return lv>=7?3:lv>=4?2:1; }
+function dreamMatCap(q){ const n=Object.keys(q.first||{}).reduce((a,k)=>q.first[k]?Math.max(a,k|0):a,0); return n?Math.min(100,62+4*n+3):0; }
+function dreamMatNext(it,q){ const lv=it?.itemLevel||1,n=Math.min(dreamMatCap(q),lv+DREAM_MAT_UP); return n>lv?n:0; }
+function dreamMatUse(uid){ const it=Save.gearItem(uid),M=dreamMatFor(it),q=dreamData(); if(!M||it.grade==='start'||(q.mats[M.id]|0)<DREAM_MAT_COST)return 0; const n=dreamMatNext(it,q); if(!n)return 0; q.mats[M.id]-=DREAM_MAT_COST; it.itemLevel=n; Save.save(true); return n; }
+function dreamLocked(d,q){ return !!d.need&&q.max<d.need; }
 function dreamRuleAt(d,z){ return d.rules?d.rules[Math.min(z,d.rules.length-1)]:'starve'; }   // กติกาของโซน z (3 = ห้องบอส)
 /* room = ห้องแยกที่การ์ดใบนี้พาไปเจอ */
 const DREAM_CARDS=[
@@ -74,7 +90,7 @@ function dreamCard(id){ return DREAM_CARDS.find(c=>c.id===id)||null; }
 function dreamSlots(lv){ return DREAM_SLOT_AT.filter(n=>lv>=n).length; }
 /* เซฟ: max = ชั้นสูงสุดที่เปิด · lv/cards/at = ชุดล่าสุด · wins = ชนะต่อความฝัน · first = ชั้นที่รับ Thread ครั้งแรกแล้ว */
 function dreamData(d=Save.data){ const q=d.dream&&typeof d.dream==='object'?d.dream:(d.dream={}); q.max=Math.max(1,Math.min(DREAM_LV_MAX,q.max|0||1)); if(q.first&&q.first[q.max]&&q.max<DREAM_LV_MAX)q.max++;   /* ชนะระดับสุดเดิมไว้แล้ว → เปิดระดับถัดไปให้ */ q.lv=Math.max(1,Math.min(q.max,q.lv|0||q.max));
-  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
+  q.cards=(Array.isArray(q.cards)?q.cards:[]).filter((c,i,a)=>dreamCard(c)&&a.indexOf(c)===i).slice(0,dreamSlots(q.lv)); { const s=new Set(); q.fill=(Array.isArray(q.fill)?q.fill:[]).filter(r=>r&&dreamFillDef(r.id)&&r.t>=1&&r.t<=3&&!s.has(r.id)&&s.add(r.id)).slice(0,DREAM_FILL_MAX); } q.wins=q.wins||{}; q.first=q.first||{}; q.mats=q.mats&&typeof q.mats==='object'?q.mats:{}; q.pick=Math.max(0,q.pick|0); q.at=Math.max(0,Math.min(DREAM_LIST.length-1,q.at|0)); return q; }
 /* รูปทรงด่าน = เส้น+รัศมี (แคปซูล) รวมกัน · จุดอยู่ในพื้นเมื่อห่างเส้นใดเส้นหนึ่งไม่เกินรัศมี */
 /* v8.3.247 ผังทางแยก (เจ้าของเลือกแบบ A): ตาราง 3×4 ลาน · ทาง 2 สายไปประตูที่แยกแล้วบรรจบ + ทางตัน 2–3 ทาง · ทางหลักขึ้นหรือไปข้างเสมอ ไม่ต้องย้อนลง
    L={N:[{x,y,c,r,dead}],E:[[a,b]],st,gt,dead:[i],D:ระยะจริงระหว่างลานทุกคู่,X:ลานถัดไปตามทางสั้นสุด} */

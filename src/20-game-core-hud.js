@@ -369,7 +369,7 @@ class Game extends Phaser.Scene {
   stageRequiredKeys(idx){
     const ch=this.character||Save.data.character||'momo',eg=this.runArtEndgame(),keys=new Set([...this.stageArtKeys(idx),...this.runArtKeys()]);
     if(this._mouthRedRequest)for(const k of ['mouth_red_boss','mouth_red_vent','mouth_red_boss_anim'])if(ASSET_IMAGES[k]||ASSET_FX[k])keys.add(k);
-    if(this._dreamRequested)for(const k of ['ch124_frag_nectar','objective_nectar_flower','floor_c23','dr_zone_gate'])if(ASSET_IMAGES[k])keys.add(k);
+    if(this._dreamRequested){ const D=typeof DREAM_LIST!=='undefined'?DREAM_LIST.find(d=>d.id===this._dreamRequested.id):null; for(const k of ['ch124_frag_nectar','objective_nectar_flower','floor_c23','dr_zone_gate','bm_drop_glow',...(D?.kit?['bm_hornet','bm_bud','bm_behemoth','bm_orchid','bm_rootmother',D.art,D.floor,DREAM_LOOK[D.id].sheet,...DREAM_KIT_ART[D.kit]]:D?['bm_'+D.id]:[])])if(ASSET_IMAGES[k]||ASSET_SHEETS[k]||ASSET_FX[k])keys.add(k); }   /* v8.3.280 ฝันใหม่ + วัตถุดิบบอส */
     if(typeof STORY_MAPS!=='undefined'&&STORY_MAPS[idx]&&!this._dreamRequested)for(const p of ['wall','edge','gate','set','strip','water','ember']){ const k='sm_'+STORY_MAPS[idx].kind+'_'+p; if(ASSET_IMAGES[k])keys.add(k); }   /* v8.3.258 ใบ 132 */
     if(idx===1&&ASSET_IMAGES.mouth_red_fragment)keys.add('mouth_red_fragment');
     const common=(k,u)=>!bootKeep(k)&&!MENU_ONLY_RE.test(u||'')&&artClass(k,u)===null&&stageCritical(k,u,ch,eg)&&(!Save.data.tutorialDone||!/training_floor/.test(u||''));
