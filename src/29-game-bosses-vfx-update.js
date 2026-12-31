@@ -1232,7 +1232,7 @@
     const t=this.add.text(w/2,py+ph*.194,'🫠 Your mochi melted!',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(19,pw*.049)+'px',color:'#ffd0dc',align:'center',wordWrap:{width:pw*.62}}).setOrigin(.5);
     const mm=Math.floor(this.elapsed/60),ss=Math.floor(this.elapsed%60),st=STAGES[this.stageIndex]||STAGES[0],diff=DIFFS[(this.stageDiff||1)-1]||DIFFS[0];
     // v6.51.2: สรุปกระชับ — ด่าน/ความยากใต้หัว · 3 ตัวเลขหลักตัวใหญ่ · สาเหตุตาย 1 บรรทัด
-    const box=[bg,panel,t],stName=this.recipeMode&&this._recipe&&this._recipe.node?'Root Hollow · Floor '+(this._recipe.node.d||'?'):st.name,TS='#2a0f1e';
+    const box=[bg,panel,t],stName=this.recipeMode&&this._recipe&&this._recipe.node?'Root Hollow · Floor '+(amapNode(this._recipe.node)?.d||this._amapNode?.d||'?'):st.name,TS='#2a0f1e';
     box.push(this.add.text(w/2,py+ph*.262,stName+' · '+diff.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(15,pw*.04)+'px',color:'#f3dceb',align:'center',wordWrap:{width:pw*.72}}).setOrigin(.5));
     const big=Math.min(26,pw*.07),lab=Math.min(12,pw*.032),cols=[['⏱ TIME',mm+':'+ss.toString().padStart(2,'0'),'#ffffff'],['☠ KILLS',String(this.kills),'#ffffff'],['LV',String(this.level),'#ffffff']];
     cols.forEach((c,i)=>{const x=px+pw*(.27+i*.23),y0=py+ph*.335;box.push(this.add.text(x,y0,c[0],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:lab+'px',color:'#c9a9cf'}).setOrigin(.5),this.add.text(x,y0+big*.95,c[1],{fontFamily:'sans-serif',fontStyle:'bold',fontSize:big+'px',color:c[2],stroke:TS,strokeThickness:4}).setOrigin(.5));});
@@ -1244,8 +1244,9 @@
     { const nm=this.deathNear?.(); if(nm)box.push(this.add.text(w/2,py+ph*.665,nm,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:Math.min(17,pw*.046)+'px',color:'#ffd76a',stroke:TS,strokeThickness:4,align:'center'}).setOrigin(.5)); }   /* v8.3.182 เจ้าของ: เกือบชนะแค่ไหน */
     let y=py+ph+8;
     if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=58;}
-    const zl=this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}),bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
-    this._overBtns.push({...zl,fn:()=>{window.__pendingRun=this.stageIndex;this.scene.restart();}});
+    const hollow=this.recipeMode&&!!this._recipe?.node&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun,again=!this.recipeMode||hollow;   /* Rift/Pinnacle ใช้ของเข้า = ไม่มี Replay */
+    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
+    if(zl)this._overBtns.push({...zl,fn:()=>{window.__pendingRun=hollow?'hollow':this.stageIndex;this.scene.restart();}});
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}

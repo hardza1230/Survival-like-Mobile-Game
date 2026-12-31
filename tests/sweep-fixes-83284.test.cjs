@@ -2,4 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),R=f=>fs.readFileSync('src/'+f,'utf8');
 // Story side mission: the clock stands still outside a wave and while walking to the next room
 {const s=R('24-game-missions.js'),m=s.match(/  missionClock\(dt\)\{[^\n]+\}/)[0],g=new Function('return {'+m+'}')();Object.assign(g,{mode:'mini',_v83Mission:{until:80}});g.missionClock(1);assert.equal(g._v83Mission.until,81);g.mode='wave';g.missionClock(1);assert.equal(g._v83Mission.until,81);g.smapWalking=()=>true;g.missionClock(1);assert.equal(g._v83Mission.until,82);g._v83Mission={};g.missionClock(1);assert.equal(g._v83Mission.until,undefined);assert(/tickStage\(dt\)\{ this\.missionClock\?\.\(dt\);/.test(s));}
+// Root Hollow defeat: real floor number, Replay goes back to the same map node, no Replay where entry costs something
+{const b=R('29-game-bosses-vfx-update.js'),f=R('22-game-menu-heroes-expedition-forge.js');assert(b.includes("amapNode(this._recipe.node)?.d")&&b.includes("hollow?'hollow':this.stageIndex")&&b.includes('again=!this.recipeMode||hollow'));
+const m=f.match(/  hollowAgain\(\)\{[^\n]+\}/)[0],g=new Function('mapTableRecipe','amapRewardOf','return {'+m+'}')(()=>({node:'0,13',theme:4}),()=>({id:'sugar'}));g.startRun=t=>g.t=t;g.hollowAgain();assert.equal(g.t,4);assert.equal(g._recipeRequested.node,'0,13');assert.equal(g._farmFocusRequested,'all');}
 console.log('sweep fixes ok');
