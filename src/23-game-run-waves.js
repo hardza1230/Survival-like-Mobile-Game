@@ -1581,6 +1581,8 @@
     return Math.min(p.pressureCap==null?0.45:p.pressureCap,raw);
   }
   // เกิดมอนเป็น "circle" Waitบผู้เล่นแล้วบีบวงเข้ามา (chase AI ทำให้ค่อย ๆ หุบวง)
+  /* เลือกสาย Build เสร็จ → มอนฝูงแรกมาทันที (เดิมเดินว่าง ~5 วิ) · นับในเพดานมอนเดิม */
+  buildPickRush(){ const T=this._pathRushT; if(!T||this.state!=='play')return; this._pathRushT=0; if((this.elapsed||0)>T)return; const cap=Math.min(this.maxLive||40,this.storyLiveCap?.()||40),live=this.enemies.countActive(true),n=Math.min(BUILD_RUSH_N-live,cap-live); if(n>0)this.spawnWaveRing(n); this.spawnAcc=Math.min(this.spawnAcc||0,.4); const d=this._c1Combat; if(d&&!d.event)d.delay=Math.min(d.delay||0,.5); }
   spawnWaveRing(n){
     if(n<=0)return; const types=this.waveTypes&&this.waveTypes.length?this.waveTypes:['basic'];
     if(this._v83Run&&this.mode==='wave'){

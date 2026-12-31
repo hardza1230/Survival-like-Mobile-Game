@@ -20,6 +20,7 @@ const PERF_LIVE_MUL = 0.8;   // v5.49: ลดมอนบนจอ 20% (มื�
 const FX_POOL_MAX = 24;   // v8.3.95 perf C: เก็บเอฟเฟกต์ไว้ใช้ซ้ำสูงสุดต่อคีย์
 const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่งสร้างได้ไม่เกินนี้ต่อเฟรม
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
+const BUILD_RUSH_N=12;   // มอนบนจออย่างน้อยเท่านี้ทันทีหลังเลือกสาย Build
 const PERF={mob:0,lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
 // v8.3.99 เจ้าของ 5 ธ.ค. (ความรู้สึกตอนเล่น): Story = วงเตือนท่าบอส/ลำแสงพุ่งชาร์จนานขึ้น 0.2 วิ (Delve/endgame เท่าเดิม · ไม่แตะเลือดบอส)
@@ -21593,6 +21594,8 @@ class Game extends Phaser.Scene {
     return Math.min(p.pressureCap==null?0.45:p.pressureCap,raw);
   }
   // เกิดมอนเป็น "circle" Waitบผู้เล่นแล้วบีบวงเข้ามา (chase AI ทำให้ค่อย ๆ หุบวง)
+  /* เลือกสาย Build เสร็จ → มอนฝูงแรกมาทันที (เดิมเดินว่าง ~5 วิ) · นับในเพดานมอนเดิม */
+  buildPickRush(){ const T=this._pathRushT; if(!T||this.state!=='play')return; this._pathRushT=0; if((this.elapsed||0)>T)return; const cap=Math.min(this.maxLive||40,this.storyLiveCap?.()||40),live=this.enemies.countActive(true),n=Math.min(BUILD_RUSH_N-live,cap-live); if(n>0)this.spawnWaveRing(n); this.spawnAcc=Math.min(this.spawnAcc||0,.4); const d=this._c1Combat; if(d&&!d.event)d.delay=Math.min(d.delay||0,.5); }
   spawnWaveRing(n){
     if(n<=0)return; const types=this.waveTypes&&this.waveTypes.length?this.waveTypes:['basic'];
     if(this._v83Run&&this.mode==='wave'){
@@ -25649,6 +25652,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       if(this.recipeMode)this.tickRecipeHunger(dt);else if(this.checkEndgameCurse(this.bossRush?(this._rushPos||0)/Math.max(1,this._rushList.length):this.waveIndex/Math.max(1,STAGES[this.stageIndex].waves)))return;if(this.state!=='play')return;if(this._replayMeter)this.tickReplayProgress(dt);else this.tickStoryReplayEvent?.(dt); if(this.mode!=='wave')return;
       if(this._v83Run||this._c1Combat?.delve)this.tickChapterCombat(dt);
       if(this.state!=='play')return;
+      this.buildPickRush?.();
       this.spawnAcc-=dt*(this.rpMul?.('spawn')||1)*(this.hungerMul?.('spawn')||1);
       if(this.spawnAcc<=0){const idleP=this._idleP||0,pressure=Math.min(1,this.wavePressure()+idleP),dynamicInterval=this.spawnInterval*(1-pressure*0.32);this.spawnAcc=dynamicInterval;
         const live=this.enemies.countActive(true);
@@ -27267,7 +27271,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const c=this.lvlCards.find(c=>px>=c.left&&px<=c.right&&py>=c.top&&py<=c.bottom);
     if(!c||this.time.now<(this.levelCardReadyAt||0)) return;
     if(this._pendingCardConfirm!==c){this._pendingCardConfirm=c;Sfx.ev?.('card_focus',.45,.05)||Sfx.select();this.highlightCard(c);if(this.levelChoiceHint&&!c.onFocus)this.levelChoiceHint.setText('Tap again to confirm');return;}
-    this.lvlConfirmFx?.(c); this.mxPick?.(c); this.recipeNote?.(c); Stats.card(c.title,c.opt&&c.opt.kind); c.apply();if(c.opt?.evolution){this._voiceEvolvePending=true;this._voiceLevelPending=false;} if(!(c.opt&&c.opt.evolution)){this.playGrowthWorld?.('levelup',0.6);const kd=c.opt&&c.opt.kind,cue=kd==='Build Path'?'build_path_select':kd==='Flavor Infusion'?'infusion_apply':kd==='Relic'?'relic_acquire':kd==='Modifier'?'modifier_acquire':kd==='Trade-off'?'tradeoff_acquire':(c.opt&&c.opt.awaken)?'skill_awaken':(this._chestReward||this._relicPick)?'special_card_confirm':'card_confirm';Sfx.ev?.(cue,.55,.3);this._cardCueAt=Date.now();}   /* v6.95.2 level-up FX on every normal card pick, 60% speed */ this._pendingCardConfirm=null; this.closeLevelUp();   // v5.24: เหลือเสียงเดียว (Sfx.card ใน closeLevelUp)
+    this.lvlConfirmFx?.(c); this.mxPick?.(c); this.recipeNote?.(c); Stats.card(c.title,c.opt&&c.opt.kind); c.apply(); if(c.opt?.kind==='Build Path')this._pathRushT=(this.elapsed||0)+3;if(c.opt?.evolution){this._voiceEvolvePending=true;this._voiceLevelPending=false;} if(!(c.opt&&c.opt.evolution)){this.playGrowthWorld?.('levelup',0.6);const kd=c.opt&&c.opt.kind,cue=kd==='Build Path'?'build_path_select':kd==='Flavor Infusion'?'infusion_apply':kd==='Relic'?'relic_acquire':kd==='Modifier'?'modifier_acquire':kd==='Trade-off'?'tradeoff_acquire':(c.opt&&c.opt.awaken)?'skill_awaken':(this._chestReward||this._relicPick)?'special_card_confirm':'card_confirm';Sfx.ev?.(cue,.55,.3);this._cardCueAt=Date.now();}   /* v6.95.2 level-up FX on every normal card pick, 60% speed */ this._pendingCardConfirm=null; this.closeLevelUp();   // v5.24: เหลือเสียงเดียว (Sfx.card ใน closeLevelUp)
   }
   // แตะครั้งแรก = โชว์กWaitบเรืองWaitบการ์ด ให้ผู้เล่นรู้ว่ากำลังเลือกใบนี้ (ก่อนแตะซ้ำยืนยัน)
   highlightCard(c){
