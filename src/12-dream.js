@@ -115,7 +115,8 @@ function dreamShape(z,L){ const M=DREAM_MAP; if(z>=DREAM_ZONES)return {boss:true
 function dreamSpot(L,x,y){ let b=null; for(const [i,j] of L.E){ const A=L.N[i],B=L.N[j],vx=B.x-A.x,vy=B.y-A.y,l=Math.hypot(vx,vy),t=Math.max(0,Math.min(1,((x-A.x)*vx+(y-A.y)*vy)/(l*l))),d=Math.hypot(x-A.x-vx*t,y-A.y-vy*t); if(!b||d<b.d)b={d,i,j,ei:t*l,ej:(1-t)*l}; } return b; }
 /* จุดที่ต้องเดินไปต่อ เพื่อจาก (x,y) ไปหา (tx,ty) ตามทาง · null = เห็นกันตรง ๆ */
 function dreamRoute(S,x,y,tx,ty){ const d=Math.hypot(tx-x,ty-y),n=Math.ceil(d/110); let clear=true; for(let i=1;i<n;i++)if(dreamNear(S,x+(tx-x)*i/n,y+(ty-y)*i/n,20)){ clear=false; break; } if(clear)return null;
-  const L=S.L,a=dreamSpot(L,x,y),b=dreamSpot(L,tx,ty); let best=null; for(const [p,dp] of [[a.i,a.ei],[a.j,a.ej]])for(const [q,dq] of [[b.i,b.ei],[b.j,b.ej]]){ const w=dp+L.D[p][q]+dq; if(!best||w<best.w)best={w,p,q}; }
+  const L=S.L; if(!L?.E?.length)return null;   // ห้องเดี่ยวไม่มีทางเดิน: เดินตรงเข้าหา (เดิม throw ซ้ำจนเกมรีโหลดเอง)
+  const a=dreamSpot(L,x,y),b=dreamSpot(L,tx,ty); let best=null; for(const [p,dp] of [[a.i,a.ei],[a.j,a.ej]])for(const [q,dq] of [[b.i,b.ei],[b.j,b.ej]]){ const w=dp+L.D[p][q]+dq; if(!best||w<best.w)best={w,p,q}; }
   let t=best.p; if(Math.hypot(L.N[t].x-x,L.N[t].y-y)<170){ if(t===best.q)return null; t=L.X[t][best.q]; } return {x:L.N[t].x,y:L.N[t].y}; }
 function dreamNear(S,x,y,m=0){ let best=null; for(const q of S.parts){ const P=q.pts,r=q.r-m; for(let i=0;i<Math.max(1,P.length-1);i++){ const a=P[i],b=P[i+1]||a,vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/L)):0,px=a[0]+vx*t,py=a[1]+vy*t,d=Math.hypot(x-px,y-py),o=d-r; if(o<=0)return null; if(!best||o<best.o)best={o,x:px+(x-px)/d*r,y:py+(y-py)/d*r}; } } return best; }   // null = อยู่ในพื้นแล้ว
 /* ฝูงมอนต่อโซน: ลานละ 1 ฝูง (เว้นลานเริ่มกับทางตัน) + ฝูงเฝ้าประตู (ตัวสุดท้าย) */

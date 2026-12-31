@@ -12,4 +12,7 @@ assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes
 {const s=R('25-game-story-clear.js');assert(s.includes("tag:'ruby_guide_any'")&&s.includes("tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}"),'Ruby guide: tap anywhere, the lit button works on the last page');}
 // The Last Bite: paying starts the run at once, a leftover request never turns another room into it
 {const h=R('21-game-menu-hub.js'),i=h.indexOf('  startPinnacle(){'),b=h.slice(i,i+2600);assert.equal(b.split("this._farmFocusRequested='all'; this.startRun(14)").length,3);assert(R('22-game-menu-heroes-expedition-forge.js').includes('if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;'));}
+// A room with no paths yet (first room of C1-2 to C3-5): walking beside the wall must not throw, repeated throws reload the game
+{const d=R('12-dream.js'),f=d.slice(d.indexOf('function dreamSpot('),d.indexOf('/* ฝูงมอนต่อโซน')),route=new Function(f+';return dreamRoute;')();
+const S={parts:[{pts:[[0,0]],r:200},{pts:[[600,0]],r:200}],L:{E:[],N:[{x:0,y:0}]}};assert.equal(route(S,0,0,600,0),null);}
 console.log('sweep fixes ok');
