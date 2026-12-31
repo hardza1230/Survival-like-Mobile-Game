@@ -19029,7 +19029,7 @@ class Game extends Phaser.Scene {
   buildChestShop(top){ this.loadChestArt(); const w=this.W,h=this.H,d=Save.data,day=localDayKey(),free=d.chestFreeDay!==day,sug=d.sugar||0,pity=Math.max(1,CHEST_PITY-(d.chestPity||0));
     const band=sugarChestBand(this._gachaLevel),gb=Object.assign({},GACHA_LEVELS[band],typeof shopLvRange==='function'?shopLvRange(band):{});
     const list=CHESTS.concat([{id:'sugar',name:'Sugar Chest',sugar:gb.cost,odds:SUGAR_CHEST_ODDS,tint:0xff9ad5,bg:0x3a1f33,edge:0xff9ad5,title:'#ffd0e8'}]);
-    const cw=Math.min(w-28,400),cx=(w-cw)/2,ch=Math.max(124,Math.min(176,(h-top-64)/list.length-10)); let y=top+8;
+    const cw=Math.min(w-28,400),cx=(w-cw)/2,ch=Math.max(124,Math.min(176,(h-top-64)/list.length-10)),full=!!Save.gearInventoryFull?.(); let y=top+8;   /* v8.3.284 กระเป๋าเต็ม = ไม่ให้เปิดหีบ (เดิมของถูกย่อยเป็น Thread หลังจ่าย Sugar) */
     list.forEach(c=>{ const isS=c.id==='sugar',isFree=c.id==='silver'&&free,cs=isS?c.sugar:chestSugarCost(c),can=isS?sug>=c.sugar:(isFree||sug>=cs),g=this.add.graphics(); g.fillStyle(0x000000,.35).fillRoundedRect(cx+3,y+5,cw,ch,20);
       const card=this.tuPanel('bz_chest_card',0,cx,y,cw,ch); if(card){ g.destroy(); this.menu.add(card); } else { g.fillStyle(c.bg,.96).fillRoundedRect(cx,y,cw,ch,20).lineStyle(3,c.edge,1).strokeRoundedRect(cx,y,cw,ch,20); this.menu.add(g); }
       const isz=Math.min(ch*.7,110),im=this.chestVisual(isS?{id:'silver'}:c,cx+isz*.5+14,y+ch/2,isz); if(isS&&im.setTint)im.setTint(SUGAR_CHEST_TINT); this.menu.add(im);
@@ -19042,14 +19042,15 @@ class Game extends Phaser.Scene {
         const pg=this.add.graphics(),pw=Math.min(tw,CHEST_PITY*13),pc=(d.chestPity||0)%CHEST_PITY,pby=y+ch-(ch<150?34:40)-12; if(ly+lt.height+11<pby)for(let k=0;k<CHEST_PITY;k++){   /* v8.0.75 ไม่มีที่ = ไม่วาดแถบ (เดิมทับปุ่ม) */ const px=tx+k*(pw/CHEST_PITY); pg.fillStyle(k<pc?0xffc43d:0x2a1f12,1).fillRoundedRect(px,ly+lt.height+3,pw/CHEST_PITY-3,6,2); } this.menu.add(pg); }
       else this.menu.add(this.add.text(tx,ly,isS?'Gear Lv '+gb.lo+'–'+gb.hi+' · paid with Sugar':'Daily free chest · resets every day',{fontFamily:'sans-serif',fontSize:'11px',color:isS?'#ffd0e8':'#ffe08a',wordWrap:{width:tw}}));
       const bh=small?34:40,by=y+ch-bh-12,bw=isS&&gachaMaxBand()>0?tw-50:tw,bg=this.add.graphics(); bg.fillStyle(can?c.edge:0x5a4d66,1).fillRoundedRect(tx,by,bw,bh,14).fillStyle(0xffffff,.18).fillRoundedRect(tx+3,by+3,bw-6,bh*.42,10); this.menu.add(bg);
-      { const bt=this.add.text(tx+bw/2,by+bh/2,isFree?'🎁 OPEN FREE':'Open · 🍬 '+cs,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#1a0f1e'}).setOrigin(.5); let f=15; while(bt.width>bw-12&&f>10)bt.setFontSize(--f+'px'); this.menu.add(bt); }
+      { const bt=this.add.text(tx+bw/2,by+bh/2,can&&full?'Bag full · Equipment ›':isFree?'🎁 OPEN FREE':'Open · 🍬 '+cs,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#1a0f1e'}).setOrigin(.5); let f=15; while(bt.width>bw-12&&f>10)bt.setFontSize(--f+'px'); this.menu.add(bt); }
       if(isFree)this.drawBadgeDot(this.menu,tx+bw-4,by+4);
-      const open=()=>{ if(!can){ Sfx.error?.(); this.menuToast('🍬 Need '+cs+' Sugar — earn it from stages and missions','#ffb3c8'); return; } if(isS)this.openGachaReveal(); else this.openChest(c,isFree); };
+      const open=()=>{ if(can&&full){ this.bagFullGo(); return; } if(!can){ Sfx.error?.(); this.menuToast('🍬 Need '+cs+' Sugar — earn it from stages and missions','#ffb3c8'); return; } if(isS)this.openGachaReveal(); else this.openChest(c,isFree); };
       if(isS&&gachaMaxBand()>0){ const ax=tx+bw+6,ag=this.add.graphics(); ag.fillStyle(0x3a1f33,1).fillRoundedRect(ax,by,44,bh,12).lineStyle(2,0xff9ad5,1).strokeRoundedRect(ax,by,44,bh,12); this.menu.add(ag); this.menu.add(this.add.text(ax+22,by+bh/2,'Lv\n►',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffd0e8',align:'center'}).setOrigin(.5));
         this._zone(cx,y,ax-cx-2,ch,open); this.tapZones[this.tapZones.length-1].tag='chest_sugar'; this._zone(ax,by,44,bh,()=>{ this._gachaLevel=(band+1)%(gachaMaxBand()+1); Sfx.select&&Sfx.select(); this.buildBazaar(); }); this.tapZones[this.tapZones.length-1].tag='sugar_band'; }
       else { this._zone(cx,y,cw,ch,open); this.tapZones[this.tapZones.length-1].tag='chest_'+c.id; }
       y+=ch+10; });
     this.menu.add(this.add.text(w/2,y+2,'Chests drop gear for your current item level · paid with Sugar you earn by playing',{fontFamily:'sans-serif',fontSize:'10px',color:'#c5b5d1',align:'center',wordWrap:{width:w-36}}).setOrigin(.5,0)); }
+  bagFullGo(){ if(!Save.gearInventoryFull?.())return false; Sfx.error?.(); this.menuScreen='gear'; this.buildMenuScreen(); this.menuToast?.('🎒 Gear Bag is full · dismantle something first','#ffb3c8'); return true; }
   chestVisual(c,x,y,sz){ for(const k of ['chest_'+c.id,'prize_chest','chest']){ if(this.realTex(k)){ const im=this.add.image(x,y,k); im.setScale(sz/Math.max(im.width,im.height)); if(k!=='chest_'+c.id&&c.id==='silver')im.setTint(0xd8e2f0); return im; } }
     return this.add.text(x,y,'🧰',{fontSize:Math.round(sz*.7)+'px'}).setOrigin(.5); }   // ใบสั่งอาร์ต 40 จะส่ง chest_silver/chest_gold
   /* v8.1.142 owner 🐞 "chest effects not grand": confetti + light rings by rarity (code-drawn, no new art) */
@@ -19066,7 +19067,7 @@ class Game extends Phaser.Scene {
     if(p){ const o=(Array.isArray(p.o)?p.o:[]).filter(g=>['common','rare','epic','legend'].includes(g)); give(o.length?o:['common'],Math.max(1,Math.min(100,+p.lv||1)),Math.max(0,Math.min(5000,+p.s||0)),Math.max(0,Math.min(20,+p.t||0))); }
     if(l){ const c=CHESTS.find(x=>x.id===l)||CHESTS[0],r=shopLvRange(); give([pickWeighted(c.odds),'epic','rare','common'],r.lo+Math.floor(Math.random()*(r.hi-r.lo+1)),Math.round(chestSugarCost(c)*.5),0); }
     Save.save(); this.time?.delayedCall?.(900,()=>this.menuToast?.('🧰 Your unopened chest: '+got.join(' · '),'#ffe9a8')); return got; }
-  openChest(c,isFree){ if(this._gachaBusy)return; const d=Save.data; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
+  openChest(c,isFree){ if(this._gachaBusy)return; if((!isFree||isFree===true)&&this.bagFullGo?.())return; const d=Save.data; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
     let tier=pickWeighted(c.odds); if(!d.firstChestDone){ d.firstChestDone=1; tier='common'; }   /* v8.3.13 เจ้าของ: กล่องแรกของผู้เล่นใหม่ (ช่วงสอน) = ของ Common 1 ชิ้นเสมอ */
     else if(c.id==='silver'&&tier==='legend')(d.secrets||(d.secrets={})).silverLegend=1; if(c.id==='gold'){ d.chestPity=(d.chestPity||0)+1; if(tier==='legend'||d.chestPity>=CHEST_PITY){ tier='legend'; d.chestPity=0; } }
     const lv=shopLvRange(),ilv=c.ilv||lv.lo+Math.floor(Math.random()*(lv.hi-lv.lo+1));
@@ -19510,7 +19511,7 @@ class Game extends Phaser.Scene {
   bazaarSellCurrency(key,val){ if(Save.currency(key)<=0)return; Save.spendCurrency(key,1); Save.addSugar(val); Sfx.select(); this.buildBazaar(); }
   openGachaReveal(){ if(this.loadRevealTheater?.(()=>this.openGachaReveal()))return;this.setMenuScroll(0);
     const lvObj=Object.assign({},GACHA_LEVELS[sugarChestBand(this._gachaLevel)],typeof shopLvRange==='function'?shopLvRange(sugarChestBand(this._gachaLevel)):{}),cost=lvObj.cost,ilv=lvObj.lo+Math.floor(Math.random()*(lvObj.hi-lvObj.lo+1));
-    if(this._gachaBusy)return;if((Save.data.sugar||0)<cost){Sfx.error();this.showBanner('🍬 Not enough Sugar','Requires '+cost+' Sugar (Lv '+lvObj.lo+'-'+lvObj.hi+')',1300);return;}
+    if(this._gachaBusy||this.bagFullGo?.())return;if((Save.data.sugar||0)<cost){Sfx.error();this.showBanner('🍬 Not enough Sugar','Requires '+cost+' Sugar (Lv '+lvObj.lo+'-'+lvObj.hi+')',1300);return;}
     if(!Save.spend(cost))return;
     /* v8.3.216 เจ้าของ: เปิดด้วยฉากเดียวกับ Silver/Gold (ทุบ 3 ที · พลิกล็อก · เงาปริศนา) · ราคา โอกาส iLv และเงินคืนเท่าเดิม */
     this._chestBack=null; this.openChest({id:'sugar',art:'silver',name:'Sugar Chest',title:'#ffd0e8',tint:SUGAR_CHEST_TINT,odds:SUGAR_CHEST_ODDS,ilv,order:['rare','common','epic'],refund:()=>{ Save.addSugar(120); Save.addThreads(6); },refundTxt:'Refund 🍬120 · 🧶6'},'sugar');
