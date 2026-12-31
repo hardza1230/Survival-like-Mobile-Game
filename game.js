@@ -17964,7 +17964,7 @@ class Game extends Phaser.Scene {
     DIFFS.slice(0,3).forEach((d,k)=>{ const y=py+96+k*(bh+gap),bx=px+14,bw=pw-28,got=(mask&STORY_DIFF_STARS[k])===STORY_DIFF_STARS[k],b=this.add.graphics();
       b.fillStyle(0x3a2a4c,1).fillRoundedRect(bx,y,bw,bh,14).lineStyle(2,d.color,1).strokeRoundedRect(bx,y,bw,bh,14); c.add(b);
       T(bx+16,y+22,d.emoji+' '+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); { const p=this.powerStatus?.(idx,k+1); if(p)T(bx+138,y+22,'⚡ '+p.rec,13,p.hex,true,0); } T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
-      T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1)),11,'#ffe08a',true,0); T(bx+16,y+44,k?'Monster HP ×'+d.hp+(k===2?' (bosses ×4.5)':'')+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · mods':''):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
+      T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1))+(k===2&&BOSS_GMK_HARD[idx]?' · Boss uses 2 tricks':''),11,'#ffe08a',true,0); T(bx+16,y+44,k?'Monster HP ×'+d.hp+(k===2?' (bosses ×4.5)':'')+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · mods':''):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
       this._zone(bx,y,bw,bh,()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; go(k+1); }); this.tapZones[this.tapZones.length-1].tag='diff_'+(k+1); });
     const cy=py+ph-28; T(W/2,cy,'Cancel',13,'#ffb4b4',true); this._zone(W/2-70,cy-16,140,32,close); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='diff_cancel';
   }
@@ -34789,6 +34789,8 @@ const BOSS_GMK={first:8,every:15,rest:3,near:[420,4],aggro:[1,1.2,1.3,1.4],bite:
 const bossGmkTier=i=>i<2?0:i<5?1:i<10?2:3;
 const BOSS_GMK_LIST={2:['oil'],3:['snow'],4:['bite'],5:['root'],6:['shroom'],7:['dive'],8:['echo'],9:['shades'],10:['lanes'],11:['flowers'],12:['mirror'],13:['pads']};
 const BOSS_GMK_FINAL={1:['bite','lanes'],2:['echo','mirror'],3:['pads','shades']};   // C3-5 เปลี่ยนชุดตามเฟส
+/* Story ระดับ Hard: สลับลูกเล่นของตัวเองกับลูกเล่นยืม 1 อย่าง (คนละแบบกับของตัวเอง) · C3-5 มี 6 อย่างอยู่แล้ว ไม่เพิ่ม */
+const BOSS_GMK_HARD={2:'bite',3:'root',4:'oil',5:'bite',6:'echo',7:'mirror',8:'pads',9:'root',10:'bite',11:'mirror',12:'root',13:'echo'};
 /* Root Hollow ชั้น 13+: บอสธรรมดาของชั้นใช้ลูกเล่น 2 อย่างตามรส (บอสชั้น 5/10 มีชุดท่าของตัวเอง ไม่แตะ) */
 const BOSS_GMK_DEEP={spicy:['oil','bite'],frosty:['snow','mirror'],sweet:['echo','root'],sour:['pads','echo'],fermented:['root','bite']};
 const BOSS_GMK_TEXT={oil:['🛢️ Oil Spill','Make it charge across the oil!'],snow:['☃️ Giant Snowball','Bounce the snowball into the boss!'],bite:['🦷 Floor Bites','Keep moving! Dodge all three bites'],root:['🌱 Root Leash','Run away from the boss to snap it!'],
@@ -34801,7 +34803,7 @@ Object.assign(Game.prototype,{
   storyBossTier(){ return this._v83Run&&!this._dream&&this.mode==='boss'?bossGmkTier(this.stageIndex|0):0; },
   storyBite(){ return BOSS_GMK.bite[this.storyBossTier()]; },
   gmkDeep(){ return this.mode==='boss'&&!!this.delveTrickOn?.()&&delveDeep(this._amapNode); },
-  gmkList(b){ const i=this.stageIndex|0; if(this.recipeMode)return this.gmkDeep()?BOSS_GMK_DEEP[this.delveTrickOn()]:null; return i===14?BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]:BOSS_GMK_LIST[i]; },
+  gmkList(b){ const i=this.stageIndex|0; if(this.recipeMode)return this.gmkDeep()?BOSS_GMK_DEEP[this.delveTrickOn()]:null; if(i===14)return BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]; const L=BOSS_GMK_LIST[i],x=L&&this.storyHard?.()&&BOSS_GMK_HARD[i]; return x?[...L,x]:L; },
   /* true = บอสกำลังใช้ลูกเล่น (หยุดท่าอื่นทั้งหมด) */
   bossGimmick(b,dt){ if(!b?.isBoss||!b.active||b.delveBoss||b._pinnacleArt||this._pinnacleRun||this._inTutorial||this.state!=='play'||!(this.storyBossTier()||this.gmkDeep()))return false;
     let G=b._gmk; if(!G||G.ep!==this._bossEpoch){ G=b._gmk={ep:this._bossEpoch,wait:BOSS_GMK.first,cur:null,i:0,seen:{},path:[],pt:0,win:0,n:0}; b._gmkHold=0; if([9,14].includes(this.stageIndex))this.gmkLoadShades(); }

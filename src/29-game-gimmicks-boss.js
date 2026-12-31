@@ -5,6 +5,8 @@ const BOSS_GMK={first:8,every:15,rest:3,near:[420,4],aggro:[1,1.2,1.3,1.4],bite:
 const bossGmkTier=i=>i<2?0:i<5?1:i<10?2:3;
 const BOSS_GMK_LIST={2:['oil'],3:['snow'],4:['bite'],5:['root'],6:['shroom'],7:['dive'],8:['echo'],9:['shades'],10:['lanes'],11:['flowers'],12:['mirror'],13:['pads']};
 const BOSS_GMK_FINAL={1:['bite','lanes'],2:['echo','mirror'],3:['pads','shades']};   // C3-5 เปลี่ยนชุดตามเฟส
+/* Story ระดับ Hard: สลับลูกเล่นของตัวเองกับลูกเล่นยืม 1 อย่าง (คนละแบบกับของตัวเอง) · C3-5 มี 6 อย่างอยู่แล้ว ไม่เพิ่ม */
+const BOSS_GMK_HARD={2:'bite',3:'root',4:'oil',5:'bite',6:'echo',7:'mirror',8:'pads',9:'root',10:'bite',11:'mirror',12:'root',13:'echo'};
 /* Root Hollow ชั้น 13+: บอสธรรมดาของชั้นใช้ลูกเล่น 2 อย่างตามรส (บอสชั้น 5/10 มีชุดท่าของตัวเอง ไม่แตะ) */
 const BOSS_GMK_DEEP={spicy:['oil','bite'],frosty:['snow','mirror'],sweet:['echo','root'],sour:['pads','echo'],fermented:['root','bite']};
 const BOSS_GMK_TEXT={oil:['🛢️ Oil Spill','Make it charge across the oil!'],snow:['☃️ Giant Snowball','Bounce the snowball into the boss!'],bite:['🦷 Floor Bites','Keep moving! Dodge all three bites'],root:['🌱 Root Leash','Run away from the boss to snap it!'],
@@ -17,7 +19,7 @@ Object.assign(Game.prototype,{
   storyBossTier(){ return this._v83Run&&!this._dream&&this.mode==='boss'?bossGmkTier(this.stageIndex|0):0; },
   storyBite(){ return BOSS_GMK.bite[this.storyBossTier()]; },
   gmkDeep(){ return this.mode==='boss'&&!!this.delveTrickOn?.()&&delveDeep(this._amapNode); },
-  gmkList(b){ const i=this.stageIndex|0; if(this.recipeMode)return this.gmkDeep()?BOSS_GMK_DEEP[this.delveTrickOn()]:null; return i===14?BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]:BOSS_GMK_LIST[i]; },
+  gmkList(b){ const i=this.stageIndex|0; if(this.recipeMode)return this.gmkDeep()?BOSS_GMK_DEEP[this.delveTrickOn()]:null; if(i===14)return BOSS_GMK_FINAL[b.phase3?3:b.phase2?2:1]; const L=BOSS_GMK_LIST[i],x=L&&this.storyHard?.()&&BOSS_GMK_HARD[i]; return x?[...L,x]:L; },
   /* true = บอสกำลังใช้ลูกเล่น (หยุดท่าอื่นทั้งหมด) */
   bossGimmick(b,dt){ if(!b?.isBoss||!b.active||b.delveBoss||b._pinnacleArt||this._pinnacleRun||this._inTutorial||this.state!=='play'||!(this.storyBossTier()||this.gmkDeep()))return false;
     let G=b._gmk; if(!G||G.ep!==this._bossEpoch){ G=b._gmk={ep:this._bossEpoch,wait:BOSS_GMK.first,cur:null,i:0,seen:{},path:[],pt:0,win:0,n:0}; b._gmkHold=0; if([9,14].includes(this.stageIndex))this.gmkLoadShades(); }

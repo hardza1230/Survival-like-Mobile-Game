@@ -34,6 +34,9 @@ ok(13,(g,b,q,dt)=>{const s=q.L[q.i];if(s)go(g,s.x,s.y,dt);});
 {const x=run(11);assert(x.b.hp>500&&x.b.hp<=580,'flowers heal at most ~7%: '+x.b.hp);}
 // C3-5 changes with the phase
 {const g=mk(14),b=boss();assert.deepEqual([J(g.gmkList(b)),J(g.gmkList({phase2:true})),J(g.gmkList({phase2:true,phase3:true}))],[['bite','lanes'],['echo','mirror'],['pads','shades']]);}
+// Hard: own trick first, then one borrowed trick of another kind; Easy and Medium keep one
+{const H=vm.runInContext('BOSS_GMK_HARD',ctx);for(let i=2;i<14;i++){const own=L.BOSS_GMK_LIST[i][0],g=mk(i);assert.deepEqual(J(g.gmkList({})),[own]);g.storyHard=()=>true;const l=J(g.gmkList({}));assert.deepEqual(l,[own,H[i]]);assert(ids.includes(H[i])&&H[i]!==own);assert(!['flowers','shroom','dive','shades','lanes'].includes(H[i]),'only tricks a walking hero solves');}
+ const seen=[],g=mk(2,{storyHard:()=>true}),b=boss(),st=g.gmkStart;g.gmkStart=function(B,G,id){seen.push(id);return st.call(this,B,G,id);};for(let t=0;t<60;t+=1/60){if(b._big)b._big=null;g.bossGimmick(b,1/60);}assert(seen.length>=3&&seen[0]==='oil'&&seen[1]==='bite'&&seen[2]==='oil','they take turns: '+seen);}
 // only Story big bosses, never on top of another big move
 for(const o of [{_v83Run:false},{_dream:{}},{mode:'mini'},{_inTutorial:true},{stageIndex:1}]){const g=mk(5,o),b=boss();for(let k=0;k<900;k++)assert.equal(g.bossGimmick(b,1/60),false);}
 {const g=mk(5),b=boss();b._arenaBusy=true;for(let k=0;k<900;k++)assert.equal(g.bossGimmick(b,1/60),false);b._arenaBusy=false;assert.equal(g.bossGimmick(b,1/60),true);const m=boss();m.isBoss=false;assert.equal(g.bossGimmick(m,99),false,'not minibosses');}
