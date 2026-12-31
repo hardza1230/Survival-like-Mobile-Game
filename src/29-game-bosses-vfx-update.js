@@ -826,7 +826,7 @@
   /* ตายแล้วแตกเป็นก้อนแป้งโมจิ 4–6 ก้อน กระเด็นโค้ง เด้งพื้น แล้วจาง · ใช้ภาพก้อนกลมนุ่มภาพเดียว · มีพร้อมกันสูงสุด 48 ก้อน */
   mochiChunks(x,y,color,big){ if(!this.add?.image||typeof document==='undefined'||(Save.data?.settings?.vfx??1)===0)return; const K='mm_chunk'; if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=32; const g=c.getContext('2d'),gr=g.createRadialGradient(12,11,2,16,16,15); gr.addColorStop(0,'#ffffff'); gr.addColorStop(.55,'#f4f0f4'); gr.addColorStop(1,'rgba(220,210,225,0)'); g.fillStyle=gr; g.beginPath(); g.ellipse(16,16,14,12,0,0,Math.PI*2); g.fill(); this.textures.addCanvas(K,c); }
     color=[16,8,0].reduce((q,s)=>q|(Math.round(((color>>s)&255)*.35+255*.65)<<s),0);   /* ซีดลง + หายเร็ว: เศษมอนสีส้มเคยดูเหมือนกระสุน */
-    const n=big?6:4,live=this._chunkN||0; if(live>48)return; for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.4,d=26+Math.random()*(big?60:38),tx=x+Math.cos(a)*d,ty=y+Math.abs(Math.sin(a))*10+8,sz=(big?.55:.38)+Math.random()*.25,o=this.camWorld(this.add.image(x,y,K).setTint(color).setScale(sz).setDepth(y+2)); this._chunkN=(this._chunkN||0)+1;
+    const n=(big?6:4)>>(vfxMid()?1:0),live=this._chunkN||0; if(live>48)return; for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.4,d=26+Math.random()*(big?60:38),tx=x+Math.cos(a)*d,ty=y+Math.abs(Math.sin(a))*10+8,sz=(big?.55:.38)+Math.random()*.25,o=this.camWorld(this.add.image(x,y,K).setTint(color).setScale(sz).setDepth(y+2)); this._chunkN=(this._chunkN||0)+1;
       this.tweens.add({targets:o,x:tx,duration:420,ease:'Quad.out'}); this.tweens.add({targets:o,y:{from:y,to:y-26-Math.random()*22},duration:200,ease:'Quad.out',yoyo:true,onComplete:()=>{ if(!o.active)return; o.y=ty; this.tweens.add({targets:o,scaleY:sz*.55,scaleX:sz*1.25,duration:90,yoyo:true}); this.tweens.add({targets:o,alpha:0,delay:90,duration:200,onComplete:()=>{ this._chunkN=Math.max(0,(this._chunkN||1)-1); o.destroy(); }}); }}); } }
   softGlowTex(){ const K='mm_rglow'; if(this.textures.exists(K))return K; if(typeof document==='undefined')return null; const cv=document.createElement('canvas'); cv.width=cv.height=128; const x2=cv.getContext('2d'),gg=x2.createRadialGradient(64,64,0,64,64,64); gg.addColorStop(0,'rgba(255,255,255,0.85)'); gg.addColorStop(.5,'rgba(255,255,255,0.35)'); gg.addColorStop(1,'rgba(255,255,255,0)'); x2.fillStyle=gg; x2.fillRect(0,0,128,128); this.textures.addCanvas(K,cv); return K; }
   /* v8.1.129 ฝุ่นแป้งเล็ก ๆ ที่เท้าตอนเดิน (ทุก 0.2 วิ ตอนเดินเร็วพอ) */
@@ -841,7 +841,7 @@
     if(!this.moodVig||!this.moodVig.active){ this.moodVig=this.add.image(this.W/2,this.H/2,K).setScrollFactor(1).setDepth(39); this.camUI(this.moodVig); }
     this.stageAmbient?.(i); const col=i==null?null:STAGE_MOOD[i]; this.moodVig.setPosition(this.W/2,this.H/2).setDisplaySize(this.W,this.H); if(col==null){ this.moodVig.setVisible(false); return; } this.moodVig.setTint(col).setAlpha(.26).setVisible(true); }
   burst(x,y,color){ const P=this._burstPool||(this._burstPool=[]);   // v7.8.92 perf: ใช้จุดซ้ำ (เดิมสร้าง/ทำลาย 7 รูปต่อครั้ง)
-    for(let i=0;i<7;i++){ let p=P.pop(); while(p&&!p.scene)p=P.pop();
+    for(let i=0,N=vfxMid()?3:7;i<N;i++){ let p=P.pop(); while(p&&!p.scene)p=P.pop();
       if(p)p.setActive(true).setVisible(true).setPosition(x,y).setAlpha(1); else p=this.camWorld(this.add.image(x,y,'dot').setDepth(6));
       p.setTint(color).setScale(Phaser.Math.FloatBetween(0.5,1.1));
       const a=Math.random()*Math.PI*2, s=Phaser.Math.Between(40,150);
@@ -926,7 +926,7 @@
   /* v8.1.120 เจ้าของ: แสงนุ่มรอบตัวผู้เล่น (พื้นรอบตัวสว่างกว่าขอบจอ) · รูป canvas ไล่สีครั้งเดียว · ADD จาง ๆ ใต้ทุกตัว */
   /* v8.3.197 เจ้าของ: กระสุนฮีโร่ดูน้อยไป → ภาพใหญ่ขึ้น 30% + หางแสงสั้นสีประจำตัว (สูงสุด 24 เส้น · วาดรวมใน Graphics เดียว) · วงชน/ดาเมจ/ระยะเท่าเดิม · VFX ต่ำสุด = ไม่มีหาง */
   drawShotTrails(){ const col=SHOT_TRAIL[this.character]; if(!col||!this.bullets||!this.add?.graphics)return; const live=this.state==='play'; if(!live)return;
-    const on=(typeof Save==='undefined'?1:Save.data?.settings?.vfx??1)!==0&&!(typeof PERF!=='undefined'&&PERF.lvl>=2); let G=this._trailG; if(!G||!G.active){ if(!on)G=null; else { G=this._trailG=this.camWorld(this.add.graphics()); G.setDepth?.(89990); } } G?.clear?.(); let n=0;
+    const on=(typeof Save==='undefined'?1:Save.data?.settings?.vfx??2)>1&&!(typeof PERF!=='undefined'&&PERF.lvl>=2); let G=this._trailG; if(!G||!G.active){ if(!on)G=null; else { G=this._trailG=this.camWorld(this.add.graphics()); G.setDepth?.(89990); } } G?.clear?.(); let n=0;
     const tail=(x,y,vx,vy,w)=>{ if(!G||!on||n>=SHOT_TRAIL_MAX)return; const v=Math.hypot(vx,vy); if(v<60)return; n++; const ux=vx/v,uy=vy/v,L=Math.min(58,18+v*.045); G.lineStyle(w,col,.22).lineBetween(x-ux*L,y-uy*L,x-ux*4,y-uy*4); G.lineStyle(w*.45,0xffffff,.5).lineBetween(x-ux*L*.55,y-uy*L*.55,x-ux*4,y-uy*4); };
     this.bullets.children.iterate(b=>{ if(!b||!b.active)return; const f=b._chargeFx; if(!f?.active)return; if(!f._big197){ f._big197=1; f.setScale(f.scaleX*SHOT_UP,f.scaleY*SHOT_UP); } const v=b.body?.velocity; if(v)tail(b.x,b.y,v.x,v.y,9); });
     if(this.character==='taro')for(const p of this._taro?.projectiles||[])if(p.left>0&&p.fx)tail(p.x,p.y,Math.cos(p.angle)*(p.speed||0),Math.sin(p.angle)*(p.speed||0),8); }
@@ -1250,7 +1250,7 @@
     let y=py+ph+8;
     if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=68;}   /* ห่างจาก Back to Hub 16 px กันกดพลาด */
     const hollow=this.recipeMode&&!!this._recipe?.node&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun,again=!this.recipeMode||hollow;   /* Rift/Pinnacle ใช้ของเข้า = ไม่มี Replay */
-    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),COLORS.pink,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,COLORS.grape,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
+    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),BTN.go,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,BTN.leave,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
     if(zl)this._overBtns.push({...zl,fn:()=>{window.__pendingRun=hollow?'hollow':this.stageIndex;this.scene.restart();}});
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;

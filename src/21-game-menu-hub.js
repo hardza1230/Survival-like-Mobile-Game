@@ -278,7 +278,7 @@
       // v7.8.70: กรอบชื่อพอดีตัวหนังสือ (เดิมกว้างเลยเข้าไปใต้ปุ่ม Back/ชิป ตัวหนังสือเหลือ 11px)
       const tw=Math.min(room2+18,t.displayWidth+36),th=Math.max(26,tw*.11),tf=this.tuPanel('temple_title_frame',0,w/2-tw/2,headY-th/2,tw,th); if(tf){tf.setAlpha(.95);this.menu.add(tf);}
       const cc=this.tuPanel('temple_currency_chip',0,w-8-cwid,headY-15,cwid,30); if(cc){this.menu.add(cc);sugar.setX(w-18);
-        if(this.textures.exists('ic_sugar'))this.menu.add(this.add.image(w-8-cwid+15,headY,'ic_sugar').setDisplaySize(19,19)); } }
+        const sk=this.sugarIcon?.(); if(sk){ const im=this.add.image(w-8-cwid+15,headY,sk).setDisplaySize(19,19); this.menu.add(im); if(sk!=='hr_ic_candy')this.ensureGroup?.(k=>k==='hr_ic_candy',()=>{ if(im.active&&this.textures.exists('hr_ic_candy'))im.setTexture('hr_ic_candy').setDisplaySize(19,19); },{all:true,quiet:true}); } } }
     if(!temple){ const cw=sugar.width+(sKey?44:22),cx0=w-12-cw,cg=this.add.graphics(); cg.fillStyle(0x291733,.95).fillRoundedRect(cx0,headY-15,cw,30,15).lineStyle(1.5,0xe5bb6b,.9).strokeRoundedRect(cx0,headY-15,cw,30,15); this.menu.add(cg); if(sKey)this.menu.add(this.add.image(cx0+16,headY,sKey).setDisplaySize(22,22)); }
     this.menu.add([t,sugar]);
     const by=compact?10:38, bh=compact?32:34;
@@ -786,7 +786,7 @@
       ['⏱️','Cooldown',Math.round((1-p.cdMul)*100)+'% faster','skill cooldown ×'+p.cdMul.toFixed(2),0xb388ff],
       ['❤️','Max HP',Math.round(p.maxhp)+'','',0xff5f7a],
       ['🛡️','Defense',Math.round((1-p.dmgTakenMul*armorDamageMultiplier(p))*100)+'% less','Armor '+(p.armor||0)+' · armor reduction '+Math.round((1-armorDamageMultiplier(p))*100)+'%',0x6ec6ff],
-      ['💗','Regen',((p.regen||0)+(p.regenFlat||0)).toFixed(1)+' /s','',0x66d3b3],
+      ['💗','Regen',Math.min(p.maxhp*.03,(p.regen||0)+(p.regenFlat||0)+p.maxhp*(p.regenPct||0)).toFixed(1)+' /s','',0x66d3b3],
       ['👟','Move Speed',Math.round(p.baseSpeed)+'','',0x8bd3a0],
     ];
     // v4.65: แนวตั้งมีที่เหลือเยอะ → ใส่อาร์ตตัวละครด้านบน แล้วขยายแถวให้เต็มจอ
@@ -1142,7 +1142,7 @@
     const dw=(cw-16)/3; DIFFS.slice(0,3).forEach((d,i)=>{ const x=cx+i*(dw+8),sel=diff===i+1,g=this.add.graphics(); g.fillStyle(sel?0x5a3d7a:0x241a30,1); g.fillRoundedRect(x,y,dw,40,10); g.lineStyle(2,sel?0xffd166:0x4a4059,1); g.strokeRoundedRect(x,y,dw,40,10);
       const t=this.add.text(x+dw/2,y+20,d.emoji+' '+d.name+'\n×'+d.reward+' reward',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffffff',align:'center'}).setOrigin(0.5); this.menu.add([g,t]); this._zone(x,y,dw,40,()=>{this._rushDiff=i+1;this.buildBossRush();}); });
     y+=56;
-    this.uiPillBtn(this.menu,w/2,y+26,Math.min(cw,300),52,COLORS.pink,'👑','Start Boss Rush ('+list.length+')',()=>{ this.stageDiff=this._rushDiff||1; this._botwRequested=false; this._bossRushRequested=true; this.startRun(list[0]); });
+    this.uiPillBtn(this.menu,w/2,y+26,Math.min(cw,300),52,BTN.go,'👑','Start Boss Rush ('+list.length+')',()=>{ this.stageDiff=this._rushDiff||1; this._botwRequested=false; this._bossRushRequested=true; this.startRun(list[0]); });
     this.menu.setVisible(true);
   }
   // 🌀 Mochi Rift menu — เลือก Tier · สุ่มด่าน+mod (Reroll ฟรี) · Pinnacle ใช้ 3 กุญแจ
@@ -1256,7 +1256,7 @@
     if(dom)T(cx+cw-14,y0+PH-60,'Uses 1 🪨 · spent even if you fall',9,'#d9c2ff',1);   /* v8.3.131 Fun Audit: เตือนก่อนใช้หิน */
     const run=belly=>{ const rr=mapTableRecipe(); this.stageDiff=1; this._recipeRequested=rr; this._domainRequested=belly; this._farmFocusRequested=rw.id==='sugar'?'all':rw.id; this._sugarRewardMap=rw.id==='sugar'; this.startRun(rr.theme); };
     let domainReview=null; if(dom)this.uiPillBtn(C,cx+12+sw+8+(bw-sw-8)/2,by,bw-sw-8,42,0x8a4fd8,'🪨','Belly ×'+stones,()=>{ const now=this.time?.now||0;if(domainReview==null||now-domainReview>6500){domainReview=now;this.menuToast('Uses 1 Hunger Stone, no refund if you fall. Tap Belly again to enter.','#e8ccff');return;} if(now-domainReview<350)return;domainReview=null;this.a12?.('ui_domain_button',.45); run(true); });
-    this.uiPillBtn(C,cx+12+sw/2,by,sw,42,COLORS.pink,'▶','Enter',()=>run(false)); for(let i=n0;i<this.tapZones.length;i++)this.tapZones[i].amp=true;
+    this.uiPillBtn(C,cx+12+sw/2,by,sw,42,BTN.go,'▶','Enter',()=>run(false)); for(let i=n0;i<this.tapZones.length;i++)this.tapZones[i].amp=true;
   }
   buildAtlasTree(cx,cw,y,T){ const TRK=depthTrackShown(); const w=this.W,h=this.H,best=delveBestDepth(),pb=pactBestChar(egCharKey())*5;   // v6.80 E3 Depth Track
     T(w/2,y,'Go deeper for permanent bonuses and hero milestones',11,'#e6dcf0');
@@ -1481,7 +1481,7 @@
       {k:'damageNumbers',e:'💥',n:'Damage Numbers',sub:'Show damage and criticals',value:()=>st.damageNumbers?'On':'Off',toggle:()=>{st.damageNumbers=!st.damageNumbers;}},
       {k:'ctrlSize',e:'🎮',n:'Button Size',sub:'Dash & Unique button size',value:()=>['Normal','Large','Extra Large'][st.ctrlSize||0],toggle:()=>{st.ctrlSize=((st.ctrlSize||0)+1)%3;}},
       {k:'ctrlLeft',e:'✋',n:'Button Side',sub:'Left-handed? Move buttons left',value:()=>st.ctrlLeft?'Left':'Right',toggle:()=>{st.ctrlLeft=!st.ctrlLeft;}},
-      {k:'vfx',e:'🎆',n:'VFX Quality',sub:'Particle count and boss effects',value:()=>['Low','Mid','High'][st.vfx||0],toggle:()=>{st.vfx=((st.vfx||0)+1)%3;}},
+      {k:'vfx',e:'🎆',n:'VFX Quality',sub:'Low: plain · Mid: half the sparks, no shot trails · High: all',value:()=>['Low','Mid','High'][st.vfx||0],toggle:()=>{st.vfx=((st.vfx||0)+1)%3;}},
       {k:'quality',e:'⚡',n:'Performance',sub:'Applies after a restart',value:()=>(_lowMemFlag?'Low-memory · ':'')+['Auto','Low','High'][st.quality||0],toggle:()=>{st.quality=((st.quality||0)+1)%3;clearLowMem();this.menuToast&&this.menuToast('Resolution changes apply next launch');}},
       {k:'fps',e:'🔋',n:'Frame Rate',sub:'30 FPS saves battery',value:()=>st.fps===30?'30 FPS':'60 FPS',toggle:()=>{st.fps=st.fps===30?60:30;FPS_CAP_SET=st.fps;}},
       {k:'share',e:'📡',n:'Share Play Stats',sub:'Anonymous stage results only',value:()=>Tele.status(),toggle:()=>{st.share=!st.share;Save.data.settings=st;if(st.share)setTimeout(()=>Tele.flush(),50);}},
@@ -1548,7 +1548,7 @@
       T(x0+6,y,(icon[r.result]||'?')+' '+where+' · '+((CHARACTERS[r.hero]||{}).name||r.hero)+(r.path?' ('+r.path+')':'')+' · '+fmt(r.sec||0)+' · Lv'+r.level+' · '+r.kills+' kills'+(r.cause?' · by '+r.cause:''),10,'#e6dcf0'); y+=14;
       if(r.cards&&r.cards.length){ const q=T(x0+18,y,'Cards: '+r.cards.slice(0,8).join(', ')+(r.cards.length>8?'…':''),9,'#9d93aa'); q.setWordWrapWidth(cw-24); if(q.height>13)q.setText(q.text.slice(0,Math.floor(q.text.length*13/q.height))+'…'); y+=16; } });
     { const bw2=Math.min((cw-10)/2,200),cp=(n,msg)=>{ Sfx.select(); Stats.copy(n).then(ok=>this.menuToast(ok?msg:'Copy failed on this device',ok?'#8ff0b0':'#ff9bb5')); };   /* v7.8.39 แชทตัดข้อความยาว → ปุ่ม copy รอบล่าสุด */
-      this.uiPillBtn(this.menu,w/2-bw2/2-5,h-62,bw2,36,COLORS.mint,'📋','Copy last 3 runs',()=>cp(3,'📋 Last 3 runs copied — paste them anywhere'));
+      this.uiPillBtn(this.menu,w/2-bw2/2-5,h-62,bw2,36,COLORS.grape,'📋','Copy last 3 runs',()=>cp(3,'📋 Last 3 runs copied — paste them anywhere'));
       this.uiPillBtn(this.menu,w/2+bw2/2+5,h-62,bw2,36,COLORS.grape,'📋','Copy all',()=>cp(0,'📋 All stats copied')); }
     const ct=this._statsClear||0,clr=this.add.text(w/2,h-26,ct?'⚠️ Tap again to delete all stats':'🗑️ Clear stats',{fontFamily:'sans-serif',fontSize:'11px',color:ct?'#ff8fb5':'#6f6578'}).setOrigin(0.5);this.menu.add(clr);
     this._zone(w/2-110,h-40,220,28,()=>{ if(this._statsClear){ this._statsClear=0; Stats.clear(); this.menuToast('Stats cleared'); } else this._statsClear=1; Sfx.select(); this.buildPlayStats(); });

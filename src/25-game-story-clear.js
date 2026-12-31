@@ -177,7 +177,9 @@
   /* ภาพ/ข้อความพุ่งจากหน้าจอลงมากระแทก แล้วสั่น+แตก · power 1 ปกติ 2 แรง */
   slamFx(cont,o,x,y,col,{from=4,ms=190,power=1,R=120,delay=0,done}={}){ const sx=o.scaleX,sy=o.scaleY; o.setScale(sx*from,sy*from).setAlpha(0); this.tweens.add({targets:o,scaleX:sx,scaleY:sy,alpha:1,duration:ms,delay,ease:'Cubic.in',onComplete:()=>{ if(!o.active)return; this.uiShake(120+90*power,.004+.005*power); this.uiPunch(.025+.03*power,220); this.ringFx(cont,x,y,R*(.9+.35*power),col); if(power>1)this.crackFx(cont,x,y,R,col); this.tweens.add({targets:o,scaleX:sx*1.12,scaleY:sy*.88,duration:70,yoyo:true}); done?.(); }}); }
   /* ของดี/ฆ่ารวดเดียวตอนเล่น: กระแทกครึ่งบนของจอ ไม่หยุดเกม ไม่ขึ้นตอนสู้บอส · คืน false = ใช้ป้ายเดิม */
+  slamRetry(){ this.time.delayedCall(200,()=>{ const q=this._slamHold,h=q?.[0]; if(!h)return; if(this.state!=='play'){ q.length=0; return; } if(!this.fieldMsgBusy()||this.time.now>=h.t){ q.shift(); this.playSlam({...h.o,_late:1}); } if(q.length)this.slamRetry(); }); }
   playSlam(o){ if(this.state!=='play'||this._inTutorial||this.mode==='boss'||this.mode==='bossIntro'||Save.data.settings?.vfx===0||(typeof PERF!=='undefined'&&PERF.lvl>=2)||!this.add?.container||!this.tweens)return false;
+    if(this.fieldMsgBusy?.()&&!o._late){ if(o.kind!=='loot')return false; const q=this._slamHold||(this._slamHold=[]); if(q.length>=3)return false; q.push({o,t:this.time.now+MSG_WAIT_MS}); if(q.length===1)this.slamRetry(); return true; }
     const cur=this._slam; if(cur?.c?.active){ if(o.kind==='kill'&&cur.kind==='loot')return false; if(o.kind==='loot'&&cur.kind==='loot'){ const q=this._slamQ||(this._slamQ=[]); if(q.length>=2)return false; q.push(o); return true; } this.tweens.killTweensOf(cur.c); cur.c.destroy(true); }
     const x=this.W/2,y=this.H*(o.y||.3),loot=o.kind==='loot',big=!!o.big,ms=o.ms||800,c=this.camUI(this.add.container(0,0).setDepth(78)); this._slam={c,kind:o.kind}; const hex='#'+o.col.toString(16).padStart(6,'0'),txt=(t,yy,sz,cl)=>{ const q=this.add.text(x,yy,t,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:sz+'px',color:cl,stroke:'#1a0f24',strokeThickness:Math.max(4,sz*.2)}).setOrigin(.5); if(q.width>this.W-24)q.setScale((this.W-24)/q.width); return q; };
     let main; if(loot){ const ry=this.raysFx(c,x,y,big?135:105,o.col).setAlpha(.6); ry.setScale(.2); this.tweens.add({targets:ry,scaleX:1,scaleY:1,duration:260,delay:150,ease:'Back.out'}); main=o.key&&this.realTex?.(o.key)?this.add.image(x,y,o.key).setDisplaySize(big?104:86,big?104:86):txt(o.emoji||'🎁',y,big?78:64,'#ffffff'); } else main=txt(o.title,y,big?40:o.tier?35:31,hex);
@@ -540,7 +542,7 @@
       cont.add([art,nm]);if(!fast){art.setScale(art.scaleX*.3,art.scaleY*.3);this.tweens.add({targets:art,scaleX:art.scaleX/.3,scaleY:art.scaleY/.3,duration:260,ease:'Back.out'});}
       if(b.tier==='legend'){Sfx.orderCue?.('box_reveal_legend',.5,.15)||Sfx.legend?.();this.screenFlash?.(0xffb347,.35,300);}else if(b.tier==='epic'){Sfx.orderCue?.('box_reveal_epic',.4,.15)||Sfx.ev?.('pickup_gear',.6,.1);}else Sfx.orderCue?.('box_reveal_'+(b.tier==='rare'?'rare':'common'),.3,.15)||Sfx.select?.(); };
     const finish=()=>{ if(fin)return;fin=true;if(timer)timer.remove();slots.forEach(sl=>reveal(sl,true));sub.setText(list.length+' box'+(list.length>1?'es':'')+' opened · items are in your bag');
-      const bw=Math.min(240,w-60),bh=46,bx=w/2-bw/2,by=Math.min(h-bh-30,top+rows*(cell+34)+40),g=(this.add.graphics());g.fillStyle(0x3f8f5a,1).fillRoundedRect(bx,by,bw,bh,14);g.lineStyle(2,0xffe9a8,1).strokeRoundedRect(bx,by,bw,bh,14);
+      const bw=Math.min(240,w-60),bh=46,bx=w/2-bw/2,by=Math.min(h-bh-30,top+rows*(cell+34)+40),g=(this.add.graphics());g.fillStyle(BTN.go,1).fillRoundedRect(bx,by,bw,bh,14);g.lineStyle(2,0xffe9a8,1).strokeRoundedRect(bx,by,bw,bh,14);
       const t=(this.add.text(w/2,by+bh/2,'Continue',{fontFamily:F,fontStyle:'bold',fontSize:'16px',color:'#ffffff'}).setOrigin(.5));cont.add([g,t]);
       this.time.delayedCall(250,()=>{this._rollBtns=[{x:bx,y:by,w:bw,h:bh,fn:()=>{this._rollBtns=[];this.over.removeAll(true);done();}}];}); };
     const step=()=>{ if(fin)return;const sl=slots[idx++];if(!sl){finish();return;}
@@ -758,6 +760,10 @@
     this.menuToast&&this.menuToast('🍓 Let’s power up! Follow the glowing buttons','#ffe08a');
   }
   showBanner(title,sub,ms){ if(this._bnMoveT!=null&&this._bnMoveT>=0&&this.time&&this.time.now===this._bnMoveT){ const k=String(title||''); const seen=this._bnSeen||(this._bnSeen=new Set()); if(seen.has(k))return; seen.add(k); }   /* v8.3.123 FTUE: ท่าบอสซ้ำในด่านเดียวกัน → ไม่ขึ้นแบนเนอร์ (วงเตือนสีแดงยังอยู่) */
+    /* คำเตือนขึ้นทันทีและอยู่ครบ 0.9 วิ · ข้อความธรรมดาที่ตามมารอต่อท้าย (เก็บอันล่าสุด) · Ruby จางลงระหว่างคำเตือน */
+    if((this.state==='play')&&!this._inTutorial&&this.time?.delayedCall){ const now=this.time.now||0,warn=/⚠|incoming|warning/i.test(String(title||''));
+      if(!warn&&now<(this._bnWarnT||0)){ const first=!this._bnPend; this._bnPend=[title,sub,ms]; if(first)this.time.delayedCall(this._bnWarnT-now+20,()=>{ const p=this._bnPend; this._bnPend=null; if(p&&this.state==='play')this.showBanner(...p); }); return; }
+      if(warn){ this._bnWarnT=now+900; const rc=this._ruby?.c; if(rc?.active&&rc.setAlpha){ rc.setAlpha(.2); this.time.delayedCall(1100,()=>{ if(rc.active&&this._ruby?.c===rc)rc.setAlpha(1); }); } } }
     this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
     if(!this.bannerT||!this.bannerS)return;   // กันเรียกตอนยังNone HUD (เช่นจากหน้าเมนู) → ไม่ให้ crash
     { const rb=this._ruby?this._ruby.bottom+34:0; this.bannerT.y=Math.max(this.H*0.30,rb); this.bannerS.y=this.bannerT.y+this.H*0.06; }   // v7.9.60 ไม่ทับกรอบ Ruby

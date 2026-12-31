@@ -1,6 +1,7 @@
 // v8.3.219 owner: upgrade screen = ingredients → 3 hammer hits → result → +5 mod flip; paid and saved before the scene; tap skips
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {fixture}=require('./forge-fixture.cjs'),{ctx}=fixture({simple:true}),src=fs.readFileSync('game.js','utf8');
+ctx.BTN={go:1,pay:2,alt:3,leave:4};
 const a=src.indexOf('  gearUpWeakest(it){'),b=src.indexOf('  /* v8.3.220 ใบ 124',a),m=src.slice(a,b);assert(a>0&&b>a);
 const U=src.slice(src.indexOf('  gearUpPlan(item,n){'),src.indexOf('\n',src.indexOf('  gearUpgradeN(uid,n,quiet){')));
 const it={uid:'u',baseId:'test',slot:'weapon',grade:'epic',itemLevel:60,enhanceLv:4,affixes:[{id:'f_might',t:3,v:12,line:0},{id:'f_precision',t:4,v:1,line:1},{id:'f_deadly_sweet',t:9,v:17,line:2}]};

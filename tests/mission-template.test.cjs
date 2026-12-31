@@ -23,7 +23,7 @@ assert(method('setupWaveObjective').includes("this._inTutorial?650:6200")&&metho
 console.log('mission-template ok');
 // v8.1.116 owner: Ruby in the corner with the bubble to her left (no overflow, no overlap), raised; boss speech small above the boss head, quote only.
 const rn=method('rubyNext');assert(rn.includes('ax=W-pad-av0/2,bx=ax-av0/2-6-bw,by=pad+138')&&rn.includes('this.rubyAvatar(ax-40,by+bh+4,av0,m.face)')&&rn.includes('const tx0=bx+13')&&rn.includes('(bw-26)/Math.max(1,x)'),'Ruby layout');
-const bs=method('bossSay');assert(bs.includes("head=who&&!over?who+'\\n':''")&&bs.includes('.setOrigin(.5,1).setDepth(90010)')&&bs.includes('t.setPosition(src.x,hy())')&&bs.includes("fontSize:'11px'"),'boss speech over the head');
+const bs=method('bossSay');assert(bs.includes("head=who&&!over&&!under?who+'\\n':''")&&bs.includes('.setOrigin(.5,1).setDepth(90010)')&&bs.includes('t.setPosition(src.x,hy())')&&bs.includes("fontSize:'11px'"),'boss speech over the head');
 assert((s.match(/this\.bossSay\([^;]*,b\);/g)||[]).length>=4,'callers pass the speaker');
 console.log('speech layout ok');
 { // smoke: run the presentation methods against chainable stubs (catches runtime TypeErrors)

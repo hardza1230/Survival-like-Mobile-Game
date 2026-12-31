@@ -476,8 +476,8 @@
     else if(key==='wave'){ const rings=aw?3:1, maxR=(165+lvl*22)*(aw?1.2:1), dmg=(4+lvl*1.5)*dm*(aw?1.15:1);
       for(let k=0;k<rings;k++) this.creamWave(maxR,dmg,k*180,aw?520:390); Sfx.boom(); }
   }
-  /* เลือกสาย Sniper ครั้งแรก: ปุ่มเปลี่ยนจากแตะเป็นกดค้าง → บอกครั้งเดียวต่อเซฟ ข้างปุ่ม ไม่หยุดเกม */
-  sniperHoldTip(){ if(Save.data.sniperTip||this._inTutorial||!this.uniqueBtn?.visible)return; Save.data.sniperTip=1; Save.save(); const b=this.uniqueBtn,r=b.radius||38;
+  sniperHoldTip(){ /* เลือกสาย Sniper ครั้งแรก: ปุ่มเปลี่ยนจากแตะเป็นกดค้าง → บอกครั้งเดียวต่อเซฟ ข้างปุ่ม ไม่หยุดเกม */
+    if(Save.data.sniperTip||this._inTutorial||!this.uniqueBtn?.visible)return; Save.data.sniperTip=1; Save.save(); const b=this.uniqueBtn,r=b.radius||38;
     const t=this.camUI(this.add.text(b.x-r-10,b.y,'HOLD, aim, let go ›',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'15px',color:'#3a1f2b',backgroundColor:'#ffe9a8',padding:{x:10,y:7}}).setOrigin(1,.5).setDepth(120)); Sfx.orderCue?.('ruby_pop_in',.25,.5);
     if(this.hubMotionAllowed?.()!==false)this.tweens.add({targets:t,x:t.x-6,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); const end=this.time.now+7000,ev=this.time.addEvent({delay:200,loop:true,callback:()=>{ if(this.time.now<end&&!this._snipe&&this.isSniperUnique()&&t.active&&this.state!=='menu'&&this.state!=='dead')return; ev.remove(false); this.tweens.killTweensOf(t); t.destroy(); }}); }
   updateUniqueHint(){
@@ -1700,7 +1700,7 @@
     text(16,65,'Basic speed +'+Math.round((v.attackRate-1)*100)+'% · Echo '+Math.round(v.echo*100)+'%',11,'#aee9ff',w-32);
     Object.entries(SES_RUNE_RECIPES).forEach(([key,r],i)=>{const x=16+(i%2)*cw,y=top+Math.floor(i/2)*step,cd=this._sesRune?.cooldowns[key]||0;text(x,y,key.toUpperCase()+' · '+(cd>0?cd.toFixed(1)+'s':'READY'),12,cd>0?'#cbbfda':'#8de4ba');text(x,y+17,r.name+' · '+r.role,short?10:11);});
     const bw=(w-48)/3,by=h-38;
-    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.quitLabel?.()||'Quit stage',()=>this.quitAsk()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?COLORS.mint:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
+    [['Resume',()=>this.togglePause()],['Settings',()=>this.buildPauseSettings()],[this.quitLabel?.()||'Quit stage',()=>this.quitAsk()]].forEach(([name,fn],i)=>{const x=16+bw/2+i*(bw+8);this.uiPillBtn(this.pauseUI,x,by,bw,42,i===0?BTN.go:i===2?BTN.leave:COLORS.grape,'',name,null);this._pauseBtns.push({x:x-bw/2,y:by-21,w:bw,h:42,fn});});
   }
   sesRuneCreateControls(){
     this._sesRuneButtons=[];this._sesRuneUI=[];
@@ -1910,7 +1910,7 @@
   awakenSpark(key){ const c=this.camWorld(this.add.image(this.player.x,this.player.y,'vfx_glow').setTint(0xfff2a8).setScale(0.08).setAlpha(0.8).setDepth(6));
     this.tweens.add({targets:c,scale:0.32,alpha:0,duration:280,onComplete:()=>c.destroy()}); }
   // v5.49: งบเอฟเฟกต์ต่อเฟรม — เกินแล้วข้ามภาพ (ดาเมจยังทำงานปกติ)
-  fxOk(){ const f=this.game.loop.frame; if(this._fxFrame!==f){this._fxFrame=f;this._fxN=0;} return ++this._fxN<=FX_PER_FRAME-PERF.lvl*2; }
+  fxOk(){ const f=this.game.loop.frame; if(this._fxFrame!==f){this._fxFrame=f;this._fxN=0;} return ++this._fxN<=Math.max(2,(vfxMid()?FX_PER_FRAME/2:FX_PER_FRAME)-PERF.lvl*2); }
   // v5.50: เพดานมอนจริง = ฐาน × ระดับประหยัด
   applyPerfLive(){ if(this._baseMaxLive)this.maxLive=Math.max(20,Math.round(this._baseMaxLive*(1-0.15*(PERF.mob||0)))); }
   tickPerf(dt){

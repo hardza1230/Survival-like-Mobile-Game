@@ -475,7 +475,7 @@ class Game extends Phaser.Scene {
       lifespan:{min:340,max:560}, gravityY:120, blendMode:'ADD' }, 9);
   }
   // burst ผ่าน emitter ที่ reuse ได้ (ตั้งสีก่อนแล้วพ่น) — fallback เงียบถ้า emitter ไม่พร้อม
-  _emit(em,x,y,color,n){ if(!em)return false; if(color!=null&&em.setParticleTint)em.setParticleTint(color); em.emitParticleAt(x,y,n); return true; }
+  _emit(em,x,y,color,n){ if(!em)return false; if(color!=null&&em.setParticleTint)em.setParticleTint(color); em.emitParticleAt(x,y,vfxMid()?Math.max(1,Math.ceil((n||1)/2)):n); return true; }
 
   /* กล้อง 2 ตัว: viewport เป็น physical pixels แต่ Game Object/layout ยังเป็น CSS px */
   setupCameras(){

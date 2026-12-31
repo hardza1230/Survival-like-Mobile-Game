@@ -78,6 +78,12 @@ Object.assign(Game.prototype,{
   smapSeal(){ const M=this._smap; if(!M||M.S.boss||!this.smapIn(M.rooms.length-1))return; M.S=SMAP=smapShape(M,M.rooms.length-1,true); M.doors.push(this.smapDoor({...M.seal,ph:9})); },
   /* v8.3.265 เจ้าของ: จบเวฟ = ห้องเดิมปลอดภัย · ระหว่างเดินไปห้องถัดไป เวลาเวฟ ภารกิจ และการเกิดมอนหยุดรอ แล้วเริ่มเมื่อก้าวเข้าห้อง */
   c11Melee(type){ if(this.stageIndex!==0||(type!=='acid'&&type!=='shooter')||this.recipeMode||this.riftMode||this.bossRush||this._dream||this._inTutorial||this.mode!=='wave')return type; let n=0; if(this.waveIndex>2)this.enemies.children.iterate(e=>{ if(e?.active&&!e.isBoss&&!e.isMini&&(e.acid||e.shooter))n++; }); else n=C11_RANGED; return n>=C11_RANGED?'basic':type; },
+  /* v8.3.289 เจ้าของ 🐞: ช่อง stat หน้า Pause = ค่าที่ใช้จริงในสนามตอนนั้น (สูตรเดียวกับลูปฟื้นเลือด, hurtPlayer และ damage) */
+  pauseStats(){ const p=this.player,off=this.recipeHas?.('noheal'),ph=this.pactHealMul?.()??1,uq=!!p._uqNoRegen,b=this.basicAttack; let r=off||uq?0:ph*Math.min(p.maxhp*.03,(p.regen||0)+(p.regenFlat||0)+p.maxhp*((p.regenPct||0)+(this.isSesRune?.()?this.sesRuneStats().regen:0)));
+    if(!off&&this._cocoaRegenT>0)r+=p.maxhp*(this._cocoaRegenPct||0)*ph; if(!off&&!uq&&this.character==='cocoa'&&b?.path==='titan'&&!this._titanHold)r+=p.maxhp*(.012+.004*(b.lv?.p_ironblood||0)+(this.ptv?.('trRegen')||0))*ph; if(this._supBuff?.regen)r+=p.maxhp*this._supBuff.regen;
+    if(this.mode==='boss'&&this.boss?.active&&(this._dream||this._v83Run))r=Math.min(r,p.maxhp*BOSS_HEAL_CAP);
+    const taken=armorDamageMultiplier(p)*(p.dmgTakenMul||1)*(this.cocoaGuard?.()??1)*(this.condTakenMul?.()??1)*(p.wardGuardT>0?.7:1)*(p.hp/p.maxhp<.4?1-(p.lowHpGuard||0):1),F=p.forgeMods&&forgeState(this),fc=F&&F.barrier>0&&(this.elapsed||0)-F.lastHurt>=3?forgeValue(p,96)/100:0;
+    return {regen:r,guard:1-Math.max(DMG_TAKEN_FLOOR,taken)*(this.yuzuGuard?.()??1),crit:Math.min(STAT_CAPS.critChance,(p.critChance||0)+fc)}; },
   smapWalking(){ const M=this._smap; return !!M&&this.mode==='wave'&&!M.S.boss&&!M.seen[M.ph]; },
   smapWalkTick(){ const M=this._smap; if(!M)return false; if(this.smapWalking()){ if(this.state==='play')this.timeTxt?.setText?.('Next: '+M.names[M.ph]); return true; } if(M.fill&&this.chapterCombatPhase?.()!=='recovery'){ M.fill=false;   /* พักหลังมินิบอส = เติมฝูงเมื่อพักจบ */ this.spawnAcc=0; this.spawnWaveRing(Math.max(0,Math.min(this.maxLive,Math.floor(this.maxLive*.55))-this.enemies.countActive(true))); } return false; },
   /* จุดนี้อยู่นอกห้องของเวฟนี้ไหม (มอนเวฟเกิดได้เฉพาะในห้องนี้) */

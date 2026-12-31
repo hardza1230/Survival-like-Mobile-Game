@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
+const method=n=>{const a=src.indexOf('\n  '+n+'(')+1;assert(a>0,n);const e=/\n  (?:[A-Za-z_$][\w$]*\(|\/[/*])/.exec(src.slice(a+3));return src.slice(a,a+3+e.index).replace(/,\s*$/,'');};
+// v8.3.289 เจ้าของ 🐞: ช่อง stat หน้า Pause ต้องตรงกับค่าที่ใช้จริงในสนาม
+const ctx={DMG_TAKEN_FLOOR:.3,BOSS_HEAL_CAP:.015,STAT_CAPS:{critChance:.6},armorDamageMultiplier:p=>100/(100+Math.max(0,p.armor||0)),forgeState:g=>g._f,forgeValue:(p,n)=>n===96?20:0,Math};
+const S=vm.runInNewContext('({'+method('pauseStats')+'})',ctx),near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,m+' '+a+' vs '+b);
+const mk=(o,p)=>Object.assign(Object.create(S),{player:Object.assign({hp:100,maxhp:100,regen:1,dmgTakenMul:1,critChance:.05},p)},o);
+near(mk().pauseStats().regen,1,'plain regen');
+near(mk({},{regen:9}).pauseStats().regen,3,'3% cap');
+near(mk({recipeHas:k=>k==='noheal'}).pauseStats().regen,0,'no heal rule');
+near(mk({pactHealMul:()=>.5}).pauseStats().regen,.5,'heal cut');
+near(mk({isSesRune:()=>true,sesRuneStats:()=>({regen:.005})}).pauseStats().regen,1.5,'Sesame recipe');
+near(mk({_supBuff:{regen:.02}}).pauseStats().regen,3,'support buff');
+near(mk({_cocoaRegenT:2,_cocoaRegenPct:.04}).pauseStats().regen,5,'Cocoa Unique');
+near(mk({character:'cocoa',basicAttack:{path:'titan',lv:{p_ironblood:2}}}).pauseStats().regen,3,'Titan build');
+near(mk({mode:'boss',boss:{active:true},_v83Run:true},{regen:3}).pauseStats().regen,1.5,'boss fight cap');
+near(mk({},{armor:100}).pauseStats().guard,.5,'armor counts');
+near(mk({},{armor:900,dmgTakenMul:.5}).pauseStats().guard,.7,'70% limit');
+near(mk({_f:{barrier:5,lastHurt:0},elapsed:9},{forgeMods:{}}).pauseStats().crit,.25,'crit behind a barrier');
+near(mk({},{critChance:.9}).pauseStats().crit,.6,'crit cap');
+assert(!/regen=Math\.min\(p\.maxhp\*0\.03/.test(src),'both pause pages use pauseStats');
+console.log('Pause stats: regen, guard and crit match the values used in the fight');

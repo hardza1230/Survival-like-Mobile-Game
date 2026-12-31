@@ -1,0 +1,10 @@
+// UX fix 24: field messages take turns: warnings, then missions, Ruby and small rewards
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
+const method=n=>{const a=src.indexOf('\n  '+n+'(')+1;assert(a>0,n);const e=/\n  (?:[A-Za-z_$][\w$]*\(|\/[/*])/.exec(src.slice(a+3));return src.slice(a,a+3+e.index).replace(/,\s*$/,'');};
+const C=vm.runInNewContext('(class{'+['fieldMsgBusy','rubyNext','slamRetry'].map(method).join('')+method('showBanner').replace(/    if\(!this\.bannerT\|\|[\s\S]*$/,'this.shown.push(title);}')+method('playSlam').split('    const cur=')[0]+'this.slams.push(o.title);return true;}})',{MSG_WAIT_MS:5000,Save:{data:{settings:{}}},PERF:{lvl:0},Math,String});
+const mk=()=>{const g=new C(),ev=[];Object.assign(g,{shown:[],slams:[],state:'play',mode:'wave',add:{container(){}},tweens:{},rubyOn(){g.ruby=1;return false;},time:{now:0,delayedCall:(d,f)=>{const e={at:g.time.now+d,f};ev.push(e);return e;}},go(ms){for(let k=0;k<ms;k+=50){g.time.now+=50;for(const e of ev.filter(e=>e.at<=g.time.now)){ev.splice(ev.indexOf(e),1);e.f();}}}});return g;};
+{const g=mk();g.bannerT={visible:true,alpha:1};g._rubyQ=[{text:'hi',ms:1000}];g.rubyNext();g.go(1000);assert(!g.ruby,'Ruby waits for the banner');g.bannerT.visible=false;g.go(300);assert(g.ruby);}
+{const g=mk();g.bannerT={visible:true,alpha:1};g._rubyQ=[{text:'hi',ms:1000}];g.rubyNext();g.go(5400);assert(g.ruby,'never waits for ever');}
+{const g=mk();g._ruby={};assert(g.playSlam({kind:'loot',title:'A'}));assert.equal(g.slams.length,0);assert.equal(g.playSlam({kind:'kill',title:'K'}),false);g.go(600);g._ruby=null;g.go(300);assert.deepEqual(g.slams,['A']);}
+{const g=mk();const c=g._ruby={c:{active:true,a:1,setAlpha(v){this.a=v;}}};g.showBanner('⚠️ Boss');assert.equal(c.c.a,.2);g.showBanner('Nice');g.showBanner('Later');assert.deepEqual(g.shown,['⚠️ Boss']);g.showBanner('🌊 Horde incoming!');assert.equal(g.shown.length,2,'warnings never wait');g.go(2000);assert.deepEqual(g.shown.slice(2),['Later']);assert.equal(c.c.a,1);}
+console.log('One field message at a time passed');
