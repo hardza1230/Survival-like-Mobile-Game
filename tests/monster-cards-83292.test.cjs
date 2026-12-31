@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),src=fs.readFileSync(__dirname+'/../game.js','utf8');
+const method=n=>{const a=src.indexOf('\n  '+n+'(')+1;assert(a>0,n);const e=/\n  (?:[A-Za-z_$][\w$]*\(|\/[/*])/.exec(src.slice(a+3));return src.slice(a,a+3+e.index).replace(/,\s*$/,'');};
+// v8.3.292 เจ้าของ: การ์ดมอนสเตอร์ 30 ใบแทน Gumdrop
+let cleared=10,rnd=.5; const gear={weapon:'L',gloves:'R',ring:'C',armor:'L',boots:'R'},M=Object.create(Math); M.random=()=>rnd;
+const Save={data:{sugar:100,sideGates:{jewels:{dmgMul:[2,1,1],armor:[0,0,1],bogus:[9]},sockets:{ring:{k:'dmgMul',l:1},boots:{k:'armor',l:3}}}},save(){},gearItem:()=>null,equippedGearItem:s=>gear[s]?{slot:s,baseId:gear[s]}:null};
+const env={Save,Math:M,storyCleared:()=>cleared,GEAR_ALL:[{id:'L',tier:'legend'},{id:'R',tier:'rare'},{id:'C',tier:'common'}],Sfx:{},DREAM_CROWD:{drop:.5}}; env.Game=function(){};
+const feat=require('node:fs').readFileSync(__dirname+'/../src/29-game-monster-cards.js','utf8');
+const X=vm.runInNewContext(src.slice(src.indexOf('const RIFT_HUNTERS='),src.indexOf('function delveLoot('))+feat+';({MCARDS,MCARD_FX,Game,sideWallet,mcard,mcardFrame,mcardCap,mcardAdd,mcardSet,mcardTake,mcardFits,mcardBossRoll,jewelReady,applyGearJewels})',env);
+// 30 cards, plan split: every stage one monster + one boss
+assert.equal(X.MCARDS.length,30); for(let i=0;i<15;i++){ assert(X.mcard('m'+i)&&!X.mcard('m'+i).boss&&X.mcard('b'+i).boss); assert.equal(X.mcardFrame('b'+i),i*2+1); } assert(X.MCARDS.every(c=>'ad'.includes(c.t)&&c.tx&&c.n));
+// Gumdrops → Sugar and free picks, once, slotted ones included
+let w=X.sideWallet(); assert.equal(Save.data.sugar,100+3*500+1500); assert.equal(w.cpick,3); assert.deepEqual({...w.cback},{sugar:3000,pick:3}); assert(!w.jewels&&!w.sockets); X.sideWallet(); assert.equal(Save.data.sugar,3100);
+assert(X.jewelReady()); assert(!X.mcardTake(null,'b0'),'no free boss card'); assert(X.mcardTake(null,'m0')&&X.mcardTake(null,'m0')&&X.mcardTake(null,'m0')&&!X.mcardTake(null,'m0'));
+// slots by gear tier and kind
+assert.deepEqual(['weapon','gloves','ring','boots','amulet'].map(X.mcardCap),[2,1,0,1,0]); assert(!X.mcardSet('armor',0,'m0'),'attack card in armor'); assert(!X.mcardSet('ring',0,'m0'),'common gear'); assert(!X.mcardSet('gloves',1,'m0'),'one slot on rare');
+assert(X.mcardSet('weapon',0,'m0')&&X.mcardSet('weapon',1,'m0')); assert(!X.mcardSet('gloves',0,'m0'),'third copy'); assert(X.mcardSet('weapon',1,null)); w=X.sideWallet(); assert.equal(w.cards.m0,2);
+X.mcardAdd('b0',2); assert(X.mcardSet('weapon',1,'b0')); assert(!X.mcardSet('gloves',0,'b0'),'boss card once'); X.mcardAdd('b12'); assert(X.mcardSet('gloves',0,'b12')&&X.mcardSet('gloves',0,'m0')); assert.equal(X.sideWallet().cards.b12,1,'swap gives the old card back');
+assert(!X.mcardTake('b0','m1')); X.mcardAdd('m0',3); const n0=X.sideWallet().cards.m0; assert(X.mcardTake('m0','m1')); assert.equal(X.sideWallet().cards.m0||0,n0-3); assert.equal(X.sideWallet().cards.m1,1);
+// weaker gear: the card stays but sleeps
+{ const p={}; X.applyGearJewels(p); assert.deepEqual({...p._cards},{m0:2,b0:1}); gear.weapon='C'; X.applyGearJewels(p); assert.deepEqual({...p._cards},{m0:1}); gear.weapon='L'; assert.equal(X.sideWallet().cslots.weapon[1],'b0'); }
+// damaged saves
+{ const q=X.sideWallet(); q.cards.zzz=4; q.cards.m2=-1; q.cslots.weapon=['d',"m1"]; const r=X.sideWallet(); assert(!r.cards.zzz&&!r.cards.m2); assert.deepEqual([...r.cslots.weapon],[null,null],'guard card cannot sit in a weapon'); }
+// drops: monster 1/6,000, boss 1%, sure on win 100, nothing before Chapter 2 ends
+const G=(K={},o={})=>{ const g=new X.Game(); return Object.assign(g,{state:'play',mode:'wave',stageIndex:3,elapsed:50,waveIndex:0,moveSlowT:0,dashTime:0,dashReady:true,uniqueCd:9,level:1,player:{x:0,y:0,hp:100,maxhp:200,dmgMul:1,cdMul:1,body:{velocity:{x:0,y:0}},_cards:K,_cs:null},time:{now:1e5,delayedCall:(t,f)=>f()},enemies:{children:{iterate(f){g.foes.forEach(f);}}},foes:[],dist:(a,b,c,d)=>Math.hypot(a-c,b-d),said:[],floatText(x,y,t){this.said.push(t);},showBanner(t){this.said.push(t);},damage(e,a){e.hit=(e.hit||0)+a;},relicDmg:m=>m,explodeAt(){this.boom=(this.boom||0)+1;},applyBurn(e){e._burnT=2;},infusionOnHit(e){e.lit=1;},clearFoes(){}},o); };
+const run=(K,o)=>{ const g=G(K,o),p=g.player,src0=X.sideWallet(); src0.cslots={weapon:[],gloves:[],ring:[],armor:[],boots:[],amulet:[]}; p._cs={antT:0,empT:0,xpT:0,uqT:0,uqM:1,chillAt:0,calm:0,kills:0,crits:0,xp:0,rooms:0,room:null,still:0,sh:0,spare:1,spareT:0}; g.cardTick(0); return g; };
+{ const g=G(null); rnd=1/6001; assert.equal(g.cardDrop({}),'m3'); rnd=1/5999; assert.equal(g.cardDrop({}),null); rnd=.0099; assert.equal(g.cardDrop({isBoss:true}),'b3'); rnd=.5; for(let i=0;i<99;i++)assert.equal(g.cardDrop({isBoss:true}),null); assert.equal(g.cardDrop({isBoss:true}),'b3','win 100'); assert.equal(X.sideWallet().cpity[3],0);
+  rnd=0; assert.equal(G(null,{_gateRun:{}}).cardDrop({isBoss:true}),null); assert(g.cardSide()); rnd=.051; assert.equal(g.cardSide(),null); cleared=9; rnd=0; assert.equal(g.cardDrop({}),null); assert.equal(g.cardDrop({isBoss:true}),null); assert.equal(g.cardSide(),null); cleared=10; rnd=.5; }
+// effects
+{ const g=run({m0:2}); for(let i=0;i<19;i++)g.cardKill({}); assert.equal(g.cardDmg({x:0,y:0}),1); g.cardKill({}); assert(Math.abs(g.cardDmg({x:0,y:0})-1.2)<1e-9,'two copies add up'); g.elapsed+=3; assert.equal(g.cardDmg({x:0,y:0}),1); }
+{ const g=run({b0:1,b4:1}); g.cardKill({isElite:true}); assert.equal(g.cardDmg({}),1.15); assert.equal(g.player.hp,106); }
+{ const g=run({m4:1,m11:1}); assert.equal(g.cardDmg({x:50,y:0}),1.08); assert.equal(g.cardDmg({x:200,y:0}),1); assert.equal(g.cardDmg({x:400,y:0}),1.08); }
+{ const g=run({m5:1}),e={x:0,y:0}; let m; for(let i=0;i<20;i++)m=g.cardDmg(e); assert(Math.abs(m-1.08)<1e-9); g.time.now+=4000; assert.equal(g.cardDmg(e),1); }
+{ const g=run({b11:1,b1:1}); g.player.hp=79; assert.equal(g.cardDmg({}),1.12); assert.equal(g.cardGuard(),.9); g.player.hp=150; assert.equal(g.cardDmg({}),1); assert.equal(g.cardGuard(),1); }
+{ const g=run({m2:1,b7:1}); let a; for(let i=0;i<10;i++)a=g.cardCrit({x:0,y:0},10); assert.equal(a,20); assert.equal(g.cardCrit({x:0,y:0},10),10); const e={}; rnd=.1; g.cardCrit(e,1); assert(e.lit); rnd=.5; }
+{ const g=run({b2:1}); g.foes=[{active:true,hp:5,x:10,y:0},{active:true,hp:5,x:20,y:0},{active:true,hp:5,x:30,y:0}]; g.cardKill({x:0,y:0,_burnT:1,_burnDps:3}); assert.equal(g.foes.filter(e=>e._burnT).length,2); }
+{ const g=run({m3:1}); g.foes=[{active:true,x:10,y:0},{active:true,x:900,y:0},{active:true,x:5,y:0,isBoss:true}]; g.cardHurt(); assert.deepEqual(g.foes.map(e=>e._cdSlow||0),[101500,0,0]); g.foes[0]._cdSlow=0; g.elapsed+=7; g.cardHurt(); assert.equal(g.foes[0]._cdSlow,0,'8 s apart'); }
+{ const g=run({m1:1}); g.moveSlowT=1; g.cardTick(.1); assert(Math.abs(1-g.moveSlowT+.1-.1/.6)<1e-9); }
+{ const g=run({b3:1,b10:1}); for(let i=1;i<9;i++){ g.waveIndex=i; g.cardTick(.01); } assert(Math.abs(g.player.sugarFindMul-1.15)<1e-9); assert.equal(g.player._cs.sh,16); assert.equal(g.cardShield(10),0); assert.equal(g.cardShield(10),4); assert.equal(g.cardShield(10),10); }
+{ const g=run({m13:1}); g.elapsed+=10; g.cardTick(.01); assert.equal(g.player._cs.sh,8); }
+{ const g=run({b5:1}); for(let i=0;i<30;i++)g.cardTick(.1); assert(g.player.hp>100.9&&g.player.hp<101.3); g.player.body.velocity.x=90; const h=g.player.hp; g.cardTick(.1); assert.equal(g.player.hp,h); }
+{ const g=run({m6:1}); g.cardKill({}); g.cardKill({}); assert.equal(g.player.hp,101,'.45 s apart'); const q=run({m6:1},{recipeHas:()=>true}); q.cardKill({}); assert.equal(q.player.hp,100); }
+{ const g=run({m7:1}); for(let i=0;i<50;i++)g.cardOrb(); assert.equal(g.cardSpd(),1.08); g.elapsed+=3; assert.equal(g.cardSpd(),1); }
+{ const g=run({m8:1,b8:1}); g.cardUnique(); assert(Math.abs(g.player.cdMul-1/1.1)<1e-9); assert.equal(g.uniqueCd,9); g.cardUnique(); g.elapsed+=4; g.cardTick(.01); assert(Math.abs(g.player.cdMul-1)<1e-9,'speed goes back'); rnd=.05; g.cardUnique(); assert.equal(g.uniqueCd,0); rnd=.5; }
+{ const g=run({m9:1,m10:1}); g.foes=[{active:true,hp:9,x:20,y:0}]; g._lastDashAt=50; g.dashTime=.1; g.cardTick(.01); g.cardTick(.01); assert.equal(g.foes[0].hit,2,'once per Dash'); assert.equal(g.cardGuard(),.9); g.elapsed+=1.5; assert.equal(g.cardGuard(),1); }
+{ const g=run({b9:1}); g.dashReady=false; g.dashCdMax=1; g.cardTick(.01); assert(g.dashReady,'second Dash'); g.dashReady=false; g.cardTick(.01); assert(!g.dashReady); g.dashReady=true; for(let i=0;i<11;i++)g.cardTick(.1); g.dashReady=false; g.cardTick(.01); assert(g.dashReady,'stored again'); }
+{ const g=run({m14:1}); rnd=.04; cleared=9; g.cardKill({x:0,y:0}); cleared=10; rnd=.5; g.cardKill({x:0,y:0}); assert.equal(g.boom,1); }
+{ const g=run({b14:1}); g.player.hp=0; assert(g.cardRevive()); assert.equal(g.player.hp,50); assert(!g.cardRevive()); assert(!run({m0:1}).cardRevive()); }
+{ const q=(K)=>{ const W=X.sideWallet(); W.cslots={weapon:[],gloves:[],ring:[],armor:[],boots:[],amulet:[],...K}; const p={maxhp:100,baseSpeed:100,critMul:1.5}; X.applyGearJewels(p); return p; }; let p=q({weapon:['m12','b12']}); assert.equal(p.critMul,1.7); assert.equal(p.dmgMul,1.1); assert.equal(p.dmgTakenMul,1.08); p=q({armor:['b6']}); assert.equal(p.maxhp,112); assert.equal(p.baseSpeed,96); p=q({gloves:['b13']}); assert.equal(p.supportCdMul,.88); }
+// hooks and art
+for(const [m,t] of [['damage','this.cardDmg(e)'],['damage','this.cardCrit(e,amount)'],['killEnemy','this.cardKill?.(e)'],['hurtPlayer','this.cardGuard?.()'],['hurtPlayer','this.cardShield(dmg)'],['hurtPlayer','this.cardHurt?.()'],['touchEnemy','this.cardGuard?.()'],['touchEnemy','this.cardShield(taken)'],['touchEnemy','this._wardHurtAt='],['touchEnemy','this.cardHurt?.()'],['collectOrb','this.cardOrb?.()'],['uniqueCastFx','this.cardUnique?.()'],['die','this.cardRevive?.()'],['gatePayout','this.cardSide?.()'],['crackCleared','this.cardSide?.()'],['cocoaDashMax','_cards?.b9']])assert(method(m).includes(t),m+' '+t);
+assert(method('killEnemy').indexOf('cardKill')<method('killEnemy').indexOf('e._burnT=0')); assert(require('node:fs').existsSync(__dirname+'/../assets/art/cards140/mcards.webp')&&src.includes("mcards:{url:'assets/art/cards140/mcards.webp',fw:128,fh:128,frames:30")); const re=eval(src.match(/const LAZY_MENU_ART_RE=(\/[^\n]*?\/);/)[1]); assert(re.test('assets/art/cards140/mcards.webp'),'lazy');
+console.log('Monster cards: 30 cards, conversion, slots, trade, drops, pity and every effect passed');

@@ -1252,15 +1252,8 @@
     this.floatText?.(e.x,e.y-56,'◆ Crack Gumdrop',0x97fff3);
   }
   crackCleared(){
-    const w=sideWallet();w.crackClear=true;Save.save();const got=this.grantJewels?.(JEWEL_CRACK)||[];
+    const w=sideWallet();w.crackClear=true;Save.save();this.cardSide?.();   /* v8.3.292 ลุ้นการ์ดมอน 5% แทน Gumdrop */
     this.floatText?.(this.player.x,this.player.y-72,'◆ '+jewelSlots(w)+'/3 jewel slots',0x97fff3);
-    if(got.length)this.time?.delayedCall?.(1500,()=>this.showBanner?.('◆ Gear Gumdrop · '+got.join(' · '),'Kept forever · slot it at Event → Rifts → Gumdrops',2400));
-  }
-  /* v8.3.176 Gear Jewel ถาวร Lv1 แบบสุ่ม · บันทึกทันที · คืนชื่อเม็ดที่ได้ */
-  grantJewels(n){
-    const got=[];if(typeof jewelOpen!=='function'||!jewelOpen())return got;
-    for(let i=0;i<n;i++){const k=CRACK_JEWELS[Math.floor(Math.random()*CRACK_JEWELS.length)][1];jewelAdd(k);got.push(jewelMod(k,1)[0]);}
-    return got;
   }
   setJewel(i,mod){
     const slots=this._jewels??=[];
@@ -1430,7 +1423,7 @@
     }
     const su=Math.round((this.sugarStage||0)*((RW.sugar||1)*(1+bonus+.25*(gems?.Topaz||0))-1)); if(su>0){ this.sugarStage+=su; this.sugarRun=(this.sugarRun||0)+su; got.push('🍬 +'+su); }
     const cur=Math.max(1,Math.round((RW.cur*(1+bonus)+(C.hunt?C.cost-1:0))*.5)),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
-    { const j=this.grantJewels?.(JEWEL_GATE)||[]; if(j.length)got.push('◆ '+j.join(' + ')); }
+    { const j=this.cardSide?.(); if(j)got.push('🃏 '+mcard(j).n+' card'); }
     try{ const p=this.player,L0=this._lootAt; this._lootAt=p?{x:p.x,y:p.y}:L0; this.missionLootBurst?.({type:'gate',noCur:true},Math.max(40,su)); this._lootAt=L0; }catch(e){}
     Save.data.gateClears=(Save.data.gateClears|0)+1; Save.save?.(); this.gateTele?.(true); if(typeof Sfx!=='undefined')Sfx.a37?.('rift_clear',.55,2);   /* v8.3.133 A37 · Ruby hr_clear แทน bossdown ใน onBossDown */
     this.time?.delayedCall?.(1400,()=>this.showBanner?.('🖐️ '+C.map+' cleared!',got.concat(['💠 ×'+curN+' currency']).join(' · '),2600)); }

@@ -7176,3 +7176,11 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Pace: first C1-1 run has no side missions, 12 monsters rush in after the Build pick, repeat boss farewells take 1.2 s without voice, Sniper gets a hold tip once.
 - Slow phones: decorations go first, then monsters −15% / −30% (`PERF.mob`). Mid effects = half the sparks and no shot trails (`vfxMid`).
 - Tests: 20 files `*-ux7`.
+
+# Delivery: v8.3.290 — One Card at a Time
+
+- Owner, Dec 31: nobody could read seven cards at once. Live Dec 31. Way back: `59998d29` (v8.3.289).
+- Story stages no longer deal every card at the start. Each room opens its own Combat Situation card when the hero steps in (`sitCardQueue`, `sitCardTick`, `sitCardShow`): it flips face up with its one-line tip, stays 3 s of play time (`SIT_CARD_MS`) and the fight does not stop. Its picture loads during the walk and is freed afterwards. Normal banners wait for the card; danger warnings dim it. Rooms without a card (miniboss, boss) keep their own intro. Delve is unchanged.
+- Side missions: three face-down cards float out, the player flips one and then chooses Start or Skip (`sideDeal`, `sideOffer`). Skip does nothing; the next side mission of the stage deals three new cards. The three are different missions already met. C1-2 knows only two, so one repeats; C1-1 knows one, so it keeps the plain popup. How many side missions a stage has, their waves, odds and rewards are unchanged; the Patchwork Monster still asks by itself.
+- `sidePool` is split out of `c1SideDeck`.
+- Tests: `room-cards-ux7`, `c1-situations-8312`, `card-gacha-83155`, `ecrs-round4-8377`.

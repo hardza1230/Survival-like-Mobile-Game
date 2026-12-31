@@ -1218,6 +1218,7 @@
       if(this.player.body)this.player.body.enable=true; this.clearFoes(); this.screenFlash(0xffe08a,0.5,420); if(Sfx.clear)Sfx.clear();
       this.player.iframe=2.2; this.player.wardGuardT=1.6; if(this.popHeal)this.popHeal(this.player.x,this.player.y,Math.round(this.player.hp));
       if(this.showBanner)this.showBanner('🕯️ Revive Candle!','Revived to fight on · remaining '+this._reviveLeft+' times',1800); return; }
+    if(this.cardRevive?.())return;   /* v8.3.292 การ์ด First Planter */
     if(this._mouthRed){this.hmRedFinish(false);return;}
     if(this._dream){this.dreamFinish(false);return;}
     this.clearJewels?.();this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);this.runBagClear?.();if(this.recipeMode)this.delveRunFail?.();if(this._gateRun)this.gateTele?.(false);
@@ -1372,14 +1373,14 @@
     this.lockWatch?.();   /* v8.3.264 */
     this.texRunTick?.(dt);   /* v8.3.166 เจ้าของ: graphic ran out of memory ระหว่างเล่น */
     if(this.state==='play')this.physSpeedTick?.(delta); this.tweenSweep?.(delta);this.tickBossInk?.(delta/1000);this.gateArtTick?.(delta/1000);this.sideBossTick?.(dt);this.offerJewel?.();this.tickBossShotLoops?.(delta/1000);this.tickMenuMotion(dt); this.tickLobbyVoice(dt); if(this.state!=='play'){this.suspendTaroCombat?.();if(this.state==='menu'&&this._cosObjs?.length){this._cosObjs.forEach(o=>o?.destroy?.());this._cosObjs=[];this._cosW=this._cosP=this._cosTrail=null;}return;} this.tickCos?.(dt); this.tickBossSay(); this.tickKeyboard(); this.tickPerf(delta/1000); this.tickDecor(delta/1000); dt*=(this.gameSpeed||1); this.elapsed+=dt;this.hungerTick?.(dt);this.floorTick?.(dt);this.mwShadowTick?.(dt);this.tickBattleOutlineFx?.(dt);this.tickTaroCombat?.(delta/1000); if(this._rushOn)this.tickSugarRush(); if(this.recipeMode||this._dream)this.tickDelveMods(dt);   // gameSpeed = ปุ่มเร่งเวลา
-    this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
+    this.cardTick?.(dt);this.tickWindRush(dt);this.moveSlowT=Math.max(0,(this.moveSlowT||0)-dt);this.pathHasteT=Math.max(0,(this.pathHasteT||0)-dt);this._gpTeaT=Math.max(0,(this._gpTeaT||0)-dt);this.player.wardGuardT=Math.max(0,(this.player.wardGuardT||0)-dt);this._lifeOnKillCd=Math.max(0,(this._lifeOnKillCd||0)-dt);
     this._echoTrailAcc=(this._echoTrailAcc||0)+dt;if(this._echoTrailAcc>=0.08){this._echoTrailAcc=0;if(!this._echoTrail)this._echoTrail=[];this._echoTrail.push({x:this.player.x,y:this.player.y});if(this._echoTrail.length>80)this._echoTrail.shift();}
 
     if(this.joy.active&&(this.joy.dx||this.joy.dy)){ this.moveDir.set(this.joy.dx,this.joy.dy); if(this.moveDir.lengthSq()>0.04)this.moveDir.normalize(); }
 
     if(this.dashTime>0){ this.dashTime-=dt; if(this.dashTime<=0){ this._sqX=0.8; this._sqY=1.22; this._sqVX=0; this._sqVY=0; if(this.actorDashLand)this.actorDashLand();else this.poseFlash(CF.squash,150); } }
     else {
-      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.ultActive?.()?.tier?.speed??1)*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this._gpTeaT>0?(typeof GP_DISH_FX!=='undefined'?GP_DISH_FX.teaSpd:1.2):1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._smap?.slow||1)*(this._frHasteT>0?1.35:1)*(this._gateSpd||1)*(this.wardSpd?.()??1);
+      const spd=this.player.baseSpeed*(this._wheelSpd||1)*(this.isSesRune?.()?this.sesRuneStats().speed*(this._sesRune?.mistT>0?1.2:1):1)*(1+((this.elapsed||0)<(this._forgeState&&this._forgeState.pickupUntil||0)?Math.min(.3,forgeValue(this.player,45)/100):0))*(this.ultActive?.()?.tier?.speed??1)*(this.moveSlowT>0?0.52:1)*(this._afxSlowT>0?ELITE_AFX.frostSlow:1)*(this.pathHasteT>0?1.18:1)*(this._gpTeaT>0?(typeof GP_DISH_FX!=='undefined'?GP_DISH_FX.teaSpd:1.2):1)*(this.uqReady?.()?1.15:1)*(this.windRushT>0?(this.windRushMul||1.5):1)*(this._smap?.slow||1)*(this._frHasteT>0?1.35:1)*(this._gateSpd||1)*(this.wardSpd?.()??1)*(this.cardSpd?.()??1);
       if(this.joy.active&&(Math.abs(this.joy.dx)+Math.abs(this.joy.dy))>0.12) this.player.setVelocity(this.joy.dx*spd,this.joy.dy*spd);
       else { this.player.setVelocity(this.player.body.velocity.x*0.8,this.player.body.velocity.y*0.8); if(this.player.body.velocity.length()<8)this.player.setVelocity(0,0); }
     }
@@ -1449,7 +1450,7 @@
       if(this._mouthRed?.boss===e&&e.x*tx<0&&Math.abs(e.y)>65){tx=e.x;ty=0;}
       if(this.stageIndex===7&&this.waveObjective&&this.waveObjective.type==='defendNectar'&&NECTAR_SEEK_ROLES.has(e.nectarRole)&&this._nectarFlowers){let target=null,bd=Infinity;for(const f of this._nectarFlowers){if(!f.alive)continue;const d=this.dist(e.x,e.y,f.x,f.y);if(d<bd){bd=d;target=f;}}if(target){tx=target.x;ty=target.y;}}
       if(this.character==='yuzu'){const friend=this.yuzuTaunt(e);if(friend){tx=friend.x;ty=friend.y;}}
-      const spd=e.spd*(this._gateRun?.foeSpeed||1)*(e.isBoss||e.isMini?1:hgSpd)*((e._honeyT||0)>(this.elapsed||0)?(e.isElite?FLOOR.honey.elite:FLOOR.honey.mob):1)*((e._syrT||0)>(this.elapsed||0)&&!e.isBoss&&!e.isMini?PS_NUM.syrSlow:1)*(this.character==='yuzu'?this.yuzuSlow(e):1)*(this._supMint?this.supMintSlow(e):1)*(e._supColdT>(this.elapsed||0)?1-SUPPORT_TRICK.mint.slow:1)*(this._smap?this.smapFoeSlow(e):1);
+      const spd=e.spd*((e._cdSlow||0)>(this.time?.now||0)?MCARD_FX.chillMul:1)*(this._gateRun?.foeSpeed||1)*(e.isBoss||e.isMini?1:hgSpd)*((e._honeyT||0)>(this.elapsed||0)?(e.isElite?FLOOR.honey.elite:FLOOR.honey.mob):1)*((e._syrT||0)>(this.elapsed||0)&&!e.isBoss&&!e.isMini?PS_NUM.syrSlow:1)*(this.character==='yuzu'?this.yuzuSlow(e):1)*(this._supMint?this.supMintSlow(e):1)*(e._supColdT>(this.elapsed||0)?1-SUPPORT_TRICK.mint.slow:1)*(this._smap?this.smapFoeSlow(e):1);
       const dx=tx-e.x, dy=ty-e.y, ang=Math.atan2(dy,dx), dd=Math.hypot(dx,dy);
       // หันหน้าเข้าหาผู้เล่นเสมอ
       const sheet=ASSET_SHEETS[e._enemyArtKey||e.texture.key];e.setFlipX(e._bossInk?.pose&&BOSS_POSE_FLIP.has(e._bossInk.pose.kind)?e._bossInk.pose.flipX:sheet&&sheet.facingLeft?dx>0:dx<0);

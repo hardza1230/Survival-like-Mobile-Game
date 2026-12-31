@@ -37,7 +37,7 @@ assert(method('finishRecipeBoss').includes('this.gatePayout?.();'),'payout');
 assert(method('startRecipeRun').includes('domainSpendStone()')&&method('startRecipeRun').includes('this.gateBegin?.();')&&method('startRecipeRun').includes('this.gateSetupRun?.();'),'run start');
 assert(s.indexOf("if(this._gateRun&&this.recipeMode&&this.gateBossSetup?.(b))return;")>0&&s.indexOf("if(this._gateRun&&this.recipeMode&&this.gateBossSetup?.(b))return;")<s.indexOf('if(this.delveGuardianBoss?.(b))return;'),'boss hook before the Delve guardian');
 assert(s.includes("b._gateBoss&&typeof hrDef==='function'?hrDef(b._gateBoss).boss:b._delveGuard?"),'boss bar keeps the Rift name');
-assert(s.includes('*(this._frHasteT>0?1.35:1)*(this._gateSpd||1)*(this.wardSpd?.()??1);'),'honey slow');
+assert(s.includes('*(this._frHasteT>0?1.35:1)*(this._gateSpd||1)*(this.wardSpd?.()??1)*(this.cardSpd?.()??1);'),'honey slow');
 assert(method('buildEvent').includes("this.menuScreen='gate'")&&method('buildGate').includes('this.startGate(C.k)'),'event entry + gate screen');
 assert(method('startGate').includes("uid:'gate',node:null,theme:C.theme"),'start gate');
 console.log('hunger-rift-83132 ok');

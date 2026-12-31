@@ -329,46 +329,69 @@ function weaveMark(uid,k,old){
   if(!item||Save.equippedGearItem(item.slot)!==item||item.grudge!==old||old===k||!grudgeMod(k)||!w.marks[k])return false;
   item.grudge=k;w.marks[k]--;Save.save();return true;
 }
-/* v8.3.176 เจ้าของ 22 ธ.ค.: Gear Jewel ถาวร · ช่องอุปกรณ์ละ 1 (ผูกกับช่อง ไม่ผูกกับชิ้น) · 10 ชนิดเดิมของ Crack · Lv1/2/3 = 50/75/100%
-   ใส่ชนิดเดียวกันได้ไม่เกิน 2 · รวม 3 เม็ดเหมือนกัน + 10 Twist Cream + 500 Sugar = เลเวลถัดไป · เปิดหลังจบ Chapter 2 · ได้จาก Hunger Crack (1) และบอส Rift (2) */
-const JEWEL_LV=[.5,.75,1],JEWEL_FUSE={n:3,cream:10,sugar:500},JEWEL_SAME=2,JEWEL_CRACK=1,JEWEL_GATE=2,
-  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],
-  JEWEL_SHORT={dmgMul:'Damage',bossDmg:'Boss',xpMul:'XP',pickup:'Pickup',armor:'Armor',critChance:'Crit',baseSpeed:'Speed',critMul:'Crit dmg',atkRangeMul:'Range',lifeOnKill:'Heal'};
-const JEWEL_COL={dmgMul:0xff5f6d,bossDmg:0xff9a3d,xpMul:0x6fd3ff,pickup:0xffd84d,armor:0x9fb4c9,critChance:0xff7ac8,baseSpeed:0x6fe38a,critMul:0xb57bff,atkRangeMul:0x4fd6c4,lifeOnKill:0xff9fb0};   /* v8.3.276 สีเม็ด Gumdrop (วาดด้วยโค้ด) */
-function jewelOwned(w){const out=[];for(const m of CRACK_JEWELS)for(let l=JEWEL_LV.length;l>0;l--){const n=w.jewels[m[1]][l-1];if(n>0)out.push({k:m[1],l,n});}return out;}
+/* v8.3.292 เจ้าของ 31 ธ.ค.: การ์ดมอนสเตอร์แทน Gumdrop ถาวร · id = m<ด่าน> / b<ด่าน> · t = a ⚔ (weapon gloves ring) / d 🛡 (armor boots amulet)
+   รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · การ์ดมอนซ้ำได้ 2 (ผลบวกกัน) การ์ดบอส 1 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
+const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
+  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2};
+const MCARDS=[
+  ['a','Worker Ant','Every 20 defeats: damage +10% for 3s','a','Ant Empress','Elite down: damage +15% for 6s'],
+  ['d','Drain Slime','Slows on you wear off 40% sooner','d','Clogmaw','Below 40% HP: take 10% less damage'],
+  ['a','Chili Imp','Crits have 15% to set foes on fire','a','Mr. Griddle','A burning foe falls: fire jumps to 2 more'],
+  ['d','Frost Mochi','When hit: foes near you slow for 1.5s (every 8s)','d','Ice Cream Golem','New room: shield worth 8% HP'],
+  ['a','Oven Guard','+8% damage to foes near you','d','Hunger’s Mouth','Elite down: heal 3% HP'],
+  ['a','Vine Hunter','Keep hitting one foe: up to +8% damage','d','Rootmother’s Bud','Stand still 2s: heal 0.5% HP a second'],
+  ['d','Sporeling','Heal 1 HP when a foe falls','d','Mycelium Behemoth','+12% max HP, 4% slower'],
+  ['d','Honey Drone','Every 50 XP drops: 8% faster for 3s','a','Hornet Queen','Every 10th crit hits ×2'],
+  ['a','Season Wisp','After your Unique: attack 10% faster for 4s','a','Chronobloom','10% chance your Unique is ready again'],
+  ['a','Thorn Charger','Dash through foes to hurt them','d','True Rootmother','+1 stored Dash'],
+  ['d','Ash Mochi','After a Dash: take 10% less damage for 1.5s','d','Harvest Colossus','Each new room: Sugar +3% (up to 15%)'],
+  ['a','Apple Sniper','+8% damage to far foes','a','Hollow Bloom','Below 50% HP: damage +12%'],
+  ['a','Glass Shard','Crit damage +20%','a','Glass Gardener','Damage +10%, but take 8% more'],
+  ['d','Shield Knight','10s without a hit: shield worth 4% HP','a','Seedwarden','Support comes 12% sooner'],
+  ['a','Crownseed Pod','Fallen foes have 5% to explode','d','First Planter','Once per run: get back up with 25% HP']
+].flatMap((r,i)=>[{id:'m'+i,t:r[0],n:r[1],tx:r[2]},{id:'b'+i,boss:true,t:r[3],n:r[4],tx:r[5]}]);
+function mcard(id){return MCARDS.find(c=>c.id===id)||null;}
+function mcardFrame(id){return MCARDS.findIndex(c=>c.id===id);}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
-function jewelMod(k,l){
-  const d=CRACK_JEWELS.find(m=>m[1]===k),f=JEWEL_LV[l-1];
-  return d&&f?[d[0].replace(/[\d.]+/,n=>String(+(n*f).toFixed(2))),k,d[2]*f]:null;
+function mcardOpen(){return jewelOpen();}
+function mcardKind(slot){return MCARD_ATK.includes(slot)?'a':'d';}
+function mcardCap(slot){const it=Save.equippedGearItem?.(slot),g=it&&GEAR_ALL.find(a=>a.id===it.baseId);return g?MCARD_HOLES[g.tier]||0:0;}
+function mcardPlaced(w,id){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c===id)n++;return n;}
+function mcardFits(w,slot,id){const C=mcard(id);return !!C&&C.t===mcardKind(slot)&&mcardPlaced(w,id)<(C.boss?1:2);}
+function mcardAdd(id,n=1){const w=sideWallet();w.cards[id]=(w.cards[id]||0)+n;Save.save();}
+function mcardSet(slot,i,id){
+  const w=sideWallet(),r=w.cslots[slot],old=r?.[i];
+  if(!r||i<0||i>1)return false;
+  if(id){if(i>=mcardCap(slot)||old===id||!(w.cards[id]>0)||!mcardFits(w,slot,id))return false;w.cards[id]--;}
+  else if(!old)return false;
+  if(old)w.cards[old]=(w.cards[old]||0)+1;
+  r[i]=id||null;Save.save();return true;
 }
-function jewelAdd(k,l=1,n=1){const w=sideWallet();w.jewels[k][l-1]+=n;Save.save();}
-function jewelSocket(slot,k,l){
-  const w=sideWallet(),old=w.sockets[slot];
-  if(!JEWEL_SLOTS.includes(slot))return false;
-  if(k){
-    if(!jewelMod(k,l)||!(w.jewels[k][l-1]>0)||(old&&old.k===k&&old.l===l))return false;
-    if(JEWEL_SLOTS.filter(s=>s!==slot&&w.sockets[s]?.k===k).length>=JEWEL_SAME)return false;
-    w.jewels[k][l-1]--;
-  }else if(!old)return false;
-  if(old)w.jewels[old.k][old.l-1]++;
-  w.sockets[slot]=k?{k,l}:null;Save.save();return true;
+/* from = การ์ดมอนซ้ำ 3 ใบ · null = สิทธิ์เลือกฟรี (จาก Gumdrop Lv3) */
+function mcardTake(from,to){
+  const w=sideWallet(),C=mcard(to);if(!C||C.boss)return false;
+  if(from){if(mcard(from)?.boss!==undefined||!(w.cards[from]>=MCARD_TRADE))return false;w.cards[from]-=MCARD_TRADE;}
+  else{if(!(w.cpick>0))return false;w.cpick--;}
+  mcardAdd(to);return true;
 }
-function jewelFuse(k,l){
-  const w=sideWallet();
-  if(!jewelMod(k,l)||l>=JEWEL_LV.length||w.jewels[k][l-1]<JEWEL_FUSE.n)return false;
-  if((Save.data.sugar||0)<JEWEL_FUSE.sugar||(Save.currency('transmute')||0)<JEWEL_FUSE.cream)return false;
-  Save.spendCurrency('transmute',JEWEL_FUSE.cream);Save.spend(JEWEL_FUSE.sugar);
-  w.jewels[k][l-1]-=JEWEL_FUSE.n;w.jewels[k][l]++;Save.save();return true;
-}
-/* มีเม็ดที่ใส่ช่องว่างได้จริง = จุดแดง */
+/* ชนะบอส 1 ครั้ง: 1% · ครบ 100 ครั้งโดยไม่ได้ = ได้แน่ */
+function mcardBossRoll(si){const w=sideWallet(),n=(w.cpity[si]|0)+1;if(Math.random()<MCARD_BOSS_P||n>=MCARD_PITY){w.cpity[si]=0;return 'b'+si;}w.cpity[si]=n;Save.save();return null;}
+/* จุดแดง: มีสิทธิ์เลือกฟรี หรือมีการ์ดที่ใส่ช่องว่างได้ */
 function jewelReady(){
-  if(!jewelOpen())return false;
-  const w=sideWallet();
-  return JEWEL_SLOTS.some(s=>!w.sockets[s])&&CRACK_JEWELS.some(([,k])=>w.jewels[k].some(n=>n>0)&&JEWEL_SLOTS.filter(s=>w.sockets[s]?.k===k).length<JEWEL_SAME);
+  if(!mcardOpen())return false;const w=sideWallet();if(w.cpick>0)return true;
+  const L=Object.keys(w.cards).filter(k=>w.cards[k]>0);if(!L.length)return false;
+  return JEWEL_SLOTS.some(s=>w.cslots[s].slice(0,mcardCap(s)).some(c=>!c)&&L.some(id=>mcardFits(w,s,id)));
 }
 function applyGearJewels(p,mark){
-  const w=sideWallet();
-  for(const s of JEWEL_SLOTS){const j=w.sockets[s],m=j&&jewelMod(j.k,j.l);if(m){sideMod(p,m);mark?.('Gumdrop · '+m[0]+' ('+s+')');}}
+  const w=sideWallet(),K={};
+  for(const s of JEWEL_SLOTS)w.cslots[s].slice(0,mcardCap(s)).forEach(id=>{if(id)K[id]=(K[id]||0)+1;});
+  if(K.m12)p.critMul=(p.critMul||1.55)+.2*K.m12;
+  if(K.b6){p.maxhp=Math.round(p.maxhp*1.12);p.baseSpeed*=.96;}
+  if(K.b12){p.dmgMul=(p.dmgMul||1)*1.1;p.dmgTakenMul=(p.dmgTakenMul||1)*1.08;}
+  if(K.b13)p.supportCdMul=(p.supportCdMul||1)*.88;
+  const any=Object.keys(K).length>0;p._cards=any?K:null;
+  p._cs=any?{antT:0,empT:0,xpT:0,uqT:0,uqM:1,chillAt:0,calm:0,kills:0,crits:0,xp:0,rooms:0,room:null,still:0,sh:0,spare:1,spareT:0}:null;
+  if(any)mark?.('Monster Cards');
 }
 function rollSeedGem(){
   let roll=Math.random()*100;
@@ -413,10 +436,16 @@ function sideWallet(){
   for(const g of SEED_GEMS)w.gems[g.name]=clean(w.gems[g.name]);
   const board=Array.isArray(w.seedBoard)?w.seedBoard:[];
   w.seedBoard=Array.from({length:16},(_,i)=>SEED_GEMS.some(g=>g.name===board[i])?board[i]:null);
-  if(!w.jewels||typeof w.jewels!=='object'||Array.isArray(w.jewels))w.jewels={};
-  for(const m of CRACK_JEWELS)w.jewels[m[1]]=JEWEL_LV.map((_,i)=>clean(w.jewels[m[1]]?.[i]));
-  if(!w.sockets||typeof w.sockets!=='object'||Array.isArray(w.sockets))w.sockets={};
-  for(const s of JEWEL_SLOTS){const j=w.sockets[s];if(!j||!jewelMod(j.k,j.l))w.sockets[s]=null;}
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+  if(w.jewels){   /* v8.3.292 Gumdrop → การ์ด (ครั้งเดียว): Lv1/2 = Sugar 500/1,500 · Lv3 = เลือกการ์ดมอน 1 ใบ · รวมเม็ดที่ใส่อยู่ */
+    const n=[0,0,0],keys=CRACK_JEWELS.map(m=>m[1]);for(const k of keys)n.forEach((_,i)=>{n[i]+=clean(obj(w.jewels)[k]?.[i]);});
+    for(const s of JEWEL_SLOTS){const q=obj(w.sockets)[s];if(q&&keys.includes(q.k)&&n[q.l-1]!=null)n[q.l-1]++;}
+    delete w.jewels;delete w.sockets;const sugar=n[0]*MCARD_BACK[0]+n[1]*MCARD_BACK[1];
+    if(sugar)d.sugar=(d.sugar||0)+sugar;w.cpick=clean(w.cpick)+n[2];if(sugar||n[2])w.cback={sugar,pick:n[2]};Save.save?.();
+  }
+  w.cards=obj(w.cards);for(const k in w.cards)if(!mcard(k)||!clean(w.cards[k]))delete w.cards[k];
+  w.cpick=clean(w.cpick);w.cpity=obj(w.cpity);const cs=obj(w.cslots);w.cslots={};
+  for(const s of JEWEL_SLOTS)w.cslots[s]=[0,1].map(i=>{const id=cs[s]?.[i];return id&&mcard(id)?.t===mcardKind(s)?id:null;});
   const f=clean(w.shards);w.keys=clean(w.keys)+Math.floor(f/50);w.shards=f%50;
   return w;
 }

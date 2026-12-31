@@ -699,7 +699,7 @@
   // 🍳 สมุดสูตร — โชว์สูตร (COMBOS) แยกตามตัวละคร · ค้นพบแล้ว (Save.cookbook) / ยังไม่พบ / Signature Recipe ⭐
   /* v8.3.259 เจ้าของ: Gumdrops · Enchant · Heart Seed ย้ายจากหน้า Hunger Rift มาอยู่หน้า Upgrade · แท็บขึ้นเมื่อเคยได้ของระบบนั้นแล้ว (จำไว้ ไม่หายเมื่อใช้หมด) */
   upgradeTabs(){ const out=[]; if(typeof sideWallet!=='function')return out; const W=sideWallet(),S=W.seen&&typeof W.seen==='object'?W.seen:(W.seen={});
-    if(jewelOpen())out.push(['jewel','Gumdrops']);
+    if(jewelOpen())out.push(['jewel','Cards']);
     if(S.mark||RIFT_HUNTERS.some(h=>W.marks[h.k]>0)||(Save.data.gearItems||[]).some(it=>it?.grudge)){ S.mark=1; out.push(['ench','Enchant']); }
     if(S.gem||SEED_GEMS.some(g=>W.gems[g.name]>0)||W.seedBoard.some(Boolean)){ S.gem=1; out.push(['seed','Heart Seed']); }
     return out; }
@@ -1685,10 +1685,10 @@
       this._zone(x,y,sw,sh,()=>{ if(!can){ this.menuToast(it.name+' · '+(left?'need 🍪 '+it.cost+' Cookies — clear stages to earn them':owned?'already yours':'sold out this week'),'#ff9bb5'); return; } const r=Events.buy(it.id,this); if(r){ Sfx.select?.(); this.menuToast('🍪 Bought '+r.name,'#ffe08a'); } this.buildEvent(); }); });
     this.menu.setVisible(true); }
   /* v8.3.132 เจ้าของ 9 ธ.ค.: หน้า Hunger Rift · 4 สี · ใส่หินสีเพื่อเข้าด่านพิเศษ + บอสยูนีค */
-  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Gumdrops':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift',this._seedPage?'screen_gear_power_789':'screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
+  buildGate(){ this.menu.removeAll(true); this.tapZones=[]; this._screenBg(this._seedPage==='jewel'?'Monster Cards':this._seedPage==='gear'?'Enchant':this._seedPage?'Heart Seed':this._sideGatePage?'Special Gates':'Hunger Rift',this._seedPage?'screen_gear_power_789':'screen_zonemods',this._seedPage?undefined:'event'); const w=this.W,h=this.H,top=w<=h?92:64,cw=Math.min(w-28,460),cx=(w-cw)/2,H=hrData(),d=gateDepth(); let y=top;
     const T=(x,yy,t,sz,c,st,ww)=>this.evText(x,yy,t,sz,c,{ww:ww||cw-24});
     this.loadGateArt?.(); const icon=this.realTex?.('hr_icons');
-    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,this._seedPage==='gear'?350:this._seedPage==='jewel'?412:392); this.buildSeedPage(T,y,cw); return; }
+    if(this._seedPage){ this.drawUpgradeTabs?.(this._seedPage==='gear'?'ench':this._seedPage); y=62+(this._hdrShift?.()||0); this.evPanel(cx-10,y+28,cw+20,this._seedPage==='gear'?350:this._seedPage==='jewel'?438:392); this.buildSeedPage(T,y,cw); return; }
     if(this._sideGatePage){ this.evPanel(cx-10,y-12,cw+20,454); this.buildSideGates(T,y,cw); return; }
     if(this.realTex?.('hr_gate_header')&&h>=690){ const hh2=108; this.evPanel(cx,y,cw,hh2); this.menu.add(this._coverImage(cx+8,y+8,cw-16,hh2-16,'hr_gate_header')); y+=hh2+6; }   /* v8.3.134 ใบ 111 หัวหน้า Rift (จอเตี้ยไม่แสดง) */
     T(w/2,y,HFRAG_PER_STONE+' Mouth fragments → 1 Rift stone',14,'#ffe08a'); y+=22; this.evBtn(w/2,y+20,cw-4,40,'Frozen Pantry · Hunts',()=>{this._sideGatePage=true;this.buildGate();},'nav');   /* v8.3.259 Seed · Enchant · Gumdrops ย้ายไปหน้า Upgrade */
@@ -1722,7 +1722,7 @@
       if(label.width>width-10-inset)label.setScale((width-10-inset)/label.width);
       this._zone(l,t,width,height,fn);
     };
-    if(this._seedPage==='jewel'){this.buildJewelPage(T,cell,y,w);return;}
+    if(this._seedPage==='jewel'){this.buildCardPage(T,cell,y,w);return;}
     if(gear){
       const have=RIFT_HUNTERS.filter(a=>wallet.marks[a.k]>0),h=RIFT_HUNTERS.find(a=>a.k===this._mark)||have[0]||RIFT_HUNTERS[0];
       this.upgHead(x,y+48,w,'Marks',()=>this.pageHelp('Enchant',['Pick a mark, then a gear slot you wear.','One enchant per item. It is permanent, a new one replaces it.',...RIFT_HUNTERS.map(a=>[a.name+' · '+grudgeMod(a.k)[0],a.tint])]));
@@ -1775,37 +1775,6 @@
   upgSlot(cell,x,y,w,i,s,label,on,dim,fn){ const cx=x+(i%3-1)*w/3,cy=y+Math.floor(i/3)*66; cell(cx,cy,w/3,64,'',on,fn);
     const ic=this.pwIcon?.('slot_'+s.slot,cx-19,cy-9,34)||this.evText(cx-19,cy-9,s.emoji,22,'#ffffff',{oy:.5}); if(dim)ic.setAlpha(.4);
     this.evText(cx,cy+20,label,11,dim?'#8d7f9c':on?'#ffffff':'#d9c9ee',{oy:.5,fit:w/3-12}); return {x:cx+20,y:cy-9}; }
-  jewelBall(x,y,r,k){ const g=this.add.graphics(),c=JEWEL_COL[k]; if(!c){ g.lineStyle(1.5,0x8d7f9c,.8).strokeCircle(x,y,r-1); this.menu.add(g); return; }
-    g.fillStyle(0x0c0716,.5).fillCircle(x,y+2,r); g.fillStyle(c,1).fillCircle(x,y,r); g.fillStyle(0xffffff,.28).fillCircle(x-r*.15,y-r*.2,r*.62); g.fillStyle(c,1).fillCircle(x+r*.05,y+r*.05,r*.6); g.fillStyle(0xffffff,.85).fillCircle(x-r*.38,y-r*.42,r*.2); this.menu.add(g); }
-  /* v8.3.176 เจ้าของ: หน้า Gear Jewel · บน = 6 ช่องอุปกรณ์ · กลาง = เม็ดที่มีตามเลเวล · ล่าง = ใส่/ถอด และรวม */
-  buildJewelPage(T,cell,y,w){
-    const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],now=W.sockets[S.slot],bag=jewelOwned(W);
-    const hit=bag.find(j=>j.k===this._jewK&&j.l===this._jewL)||(now&&now.k===this._jewK&&now.l===this._jewL?now:null)||now||bag[0]||null;
-    this.upgHead(x,y+48,w,'Gear slots',()=>this.pageHelp('Gumdrops',['One Gumdrop per gear slot, up to '+JEWEL_SAME+' of a kind.','Swapping is free. Gumdrops stay when you change gear.','Fuse '+JEWEL_FUSE.n+' of the same kind and level into the next level.','Find them in Hunger Cracks (1) and Rift bosses (2).',...CRACK_JEWELS.map(m=>[JEWEL_LV.map((_,i)=>i?jewelMod(m[1],i+1)[0].match(/[\d.]+%?/)[0]:jewelMod(m[1],1)[0]).join(' / '),JEWEL_COL[m[1]]])]));
-    const sy=y+96;
-    GEAR_SLOTS.forEach((s,i)=>{const j=W.sockets[s.slot],p=this.upgSlot(cell,x,sy,w,i,s,j?jewelMod(j.k,j.l)[0]:s.label,s.slot===S.slot,false,()=>{this._jewSlot=s.slot;if(j){this._jewK=j.k;this._jewL=j.l;}this.buildGate();});this.jewelBall(p.x,p.y,11,j?.k);});
-    this.evText(x-w/2+6,y+208,'Your Gumdrops',14,'#ffe08a',{ox:0,oy:.5,sh:1});
-    if(!bag.length)T(x,y+246,'None loose. Find them in Hunger Cracks and Rift bosses.',12,'#bcaad7','bold',w-40);
-    const per=9,pages=Math.max(1,Math.ceil(bag.length/per)),pg=this._jewPage=Math.max(0,Math.min(pages-1,this._jewPage||0));
-    if(pages>1){this.evText(x+w/2-52,y+208,(pg+1)+' / '+pages,12,'#d9c9ee',{oy:.5});[[-1,'‹',x+w/2-90],[1,'›',x+w/2-16]].forEach(([d,t,bx])=>cell(bx,y+208,34,28,t,false,()=>{this._jewPage=(pg+d+pages)%pages;this.buildGate();}));}
-    bag.slice(pg*per,pg*per+per).forEach((j,i)=>{const cx=x+(i%3-1)*w/3,cy=y+242+Math.floor(i/3)*40;
-      cell(cx,cy,w/3,40,'',!!hit&&j.k===hit.k&&j.l===hit.l,()=>{this._jewK=j.k;this._jewL=j.l;this.buildGate();});
-      this.jewelBall(cx-w/6+19,cy,10,j.k);this.evText(cx-w/6+34,cy-7,JEWEL_SHORT[j.k],12,'#ffffff',{ox:0,oy:.5,fit:w/3-42});this.evText(cx-w/6+34,cy+8,'Lv'+j.l+' ×'+j.n,11,'#d9c9ee',{ox:0,oy:.5});});
-    if(!hit){this.menu.setVisible(true);return;}
-    const {k,l}=hit,own=W.jewels[k][l-1];
-    T(x,y+364,jewelMod(k,l)[0]+' · Lv'+l,15,'#ffffff','bold',w);
-    const same=now&&now.k===k&&now.l===l,used=JEWEL_SLOTS.filter(s=>s!==S.slot&&W.sockets[s]?.k===k).length>=JEWEL_SAME,pow=()=>heroPower(Save.data.character||'momo',null);
-    const can=same||own>0&&!used,done=(t,p0)=>{this.buildGate();const p1=pow();this.menuToast(t+(p1!==p0?' · Power '+p0+' → '+p1:''));};
-    cell(x-w/4,y+406,w/2,46,same?'Remove':used?'Max '+JEWEL_SAME+' of a kind':(now?'Swap into ':'Slot in ')+S.label,can,()=>{
-      const p0=pow();if(!can||!jewelSocket(S.slot,same?null:k,l))return;this._jewK=k;this._jewL=l;
-      done(same?'Removed':'Slotted · '+jewelMod(k,l)[0],p0);if(!same)this.sideCFx?.('side_c_socket',x+(GEAR_SLOTS.indexOf(S)%3-1)*w/3+20,sy+Math.floor(GEAR_SLOTS.indexOf(S)/3)*66-9,48,true);},0x97fff3);
-    const top=l>=JEWEL_LV.length,enough=!top&&own>=JEWEL_FUSE.n,pay=(Save.data.sugar||0)>=JEWEL_FUSE.sugar&&(Save.currency('transmute')||0)>=JEWEL_FUSE.cream;
-    cell(x+w/4,y+406,w/2,46,top?'Max level':'Fuse '+JEWEL_FUSE.n+' → Lv'+(l+1)+'\n🟢 '+JEWEL_FUSE.cream+'   🍬 '+JEWEL_FUSE.sugar,enough&&pay,()=>{
-      if(top)return;if(!enough){this.menuToast('Need '+JEWEL_FUSE.n+' loose Lv'+l+' '+JEWEL_SHORT[k]+' Gumdrops','#ff9bb5');return;}
-      if(!pay){this.menuToast('Need '+JEWEL_FUSE.cream+' Twist Cream and '+JEWEL_FUSE.sugar+' Sugar','#ff9bb5');return;}
-      if(jewelFuse(k,l)){this._jewK=k;this._jewL=l+1;this.buildGate();this.menuToast('Fused · '+jewelMod(k,l+1)[0]);this.sideCFx?.('side_c_socket',x,y+372,60,true);}},0xffdc99);
-    this.menu.setVisible(true);
-  }
   buildSideGates(T,y,w){
     const W=this.W,x=W/2,wallet=sideWallet(),button=(yy,title,ready,fn)=>{
       this.evBtn(x,yy,w-10,40,title,fn,yy===y+17?'nav':ready?'gold':'off');

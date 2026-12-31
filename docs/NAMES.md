@@ -19,7 +19,7 @@
 | Hunger’s Domain | **Hunger’s Belly** |
 | Legion | Gate Rush |
 | Abyss Brute / chest · Into the Abyss · Abyss Fan | Crack Brute / chest · Into the Dark · Dark Fan |
-| Jewel · Socket | **Gumdrop** · Slot |
+| Jewel · Socket | **Gumdrop** (เหลือเฉพาะ Crack Gumdrop ในรอบเดียว · ของถาวรเป็น Monster Card ตั้งแต่ v8.3.292) · Slot |
 | Unique (อุปกรณ์เท่านั้น) | **Heirloom** |
 | iLv · Implicit | Item Lv (ช่องแคบใช้ Lv) · Base stat |
 | League missions · Expedition | special missions · Patrol |

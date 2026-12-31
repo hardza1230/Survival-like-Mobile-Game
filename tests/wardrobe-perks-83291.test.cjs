@@ -21,5 +21,5 @@ data({}); Cos.data(); assert.equal(Streak.data().frz,1); Cos.data().own.trail_cl
 // field
 const F=vm.runInNewContext('(class{'+['wardSpd','wardPick'].map(method).join('\n')+'})',{COS_PERK_SEC:2,Sfx:{}}),orbs=[{active:true},{active:false}],g=Object.assign(new F(),{state:'play',elapsed:10,player:{pickup:100,_ward:{walk:.3,vac:30,reach:1,flee:.12}},orbs:{children:{iterate(f){orbs.forEach(f);}}},smapWalking:()=>true});
 assert.equal(g.wardSpd(),1.3); g._wardHurtAt=9; assert(Math.abs(g.wardSpd()-1.3*1.12)<1e-9); g.elapsed=12; assert.equal(g.wardSpd(),1.3); g._lastDashAt=11; assert.equal(g.wardPick(.1),200); g._lastDashAt=1; assert.equal(g.wardPick(29.8),100); assert(!orbs[0]._vac); g.wardPick(.2); assert(orbs[0]._vac&&!orbs[1]._vac,'pull after 30 s'); g.player._ward=null; assert.equal(g.wardSpd(),1); assert.equal(g.wardPick(1),100);
-assert(method('applyMeta').includes('applyCosPerks(p)')&&src.includes("*(this._gateSpd||1)*(this.wardSpd?.()??1);")&&src.includes('gearInventoryCount()>=(this.gearCap?.()||100)'));
+assert(method('applyMeta').includes('applyCosPerks(p)')&&src.includes("*(this._gateSpd||1)*(this.wardSpd?.()??1)*(this.cardSpd?.()??1);")&&src.includes('gearInventoryCount()>=(this.gearCap?.()||100)'));
 console.log('Wardrobe perks: '+ids.length+' pieces, 12 perks, points, caps, refund and field hooks passed');
