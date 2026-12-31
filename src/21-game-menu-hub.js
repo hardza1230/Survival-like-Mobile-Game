@@ -267,7 +267,7 @@
     const headY=compact?27:52;
     const chrome=this.headerTheme?.()||{font:'NunitoUI, sans-serif',text:'#fff1e7',currency:'#f4d9a1',shadow:'#27182f',surface:0x261e30,border:0x6d536d};
     const t=this.add.text(w/2,headY,title,{fontFamily:chrome.font,fontStyle:'bold',fontSize:compact?'20px':'22px',color:chrome.text}).setOrigin(0.5);
-    const sKey=chip&&this.textures.exists(chip.key)?chip.key:chip?null:this.textures.exists('hr_ic_candy')?'hr_ic_candy':this.textures.exists('ic_sugar')?'ic_sugar':null,sugar=this.add.text(w-22,headY,(sKey?'':chip?chip.emoji+' ':'🍬 ')+(chip?chip.value:Save.data.sugar||0),{fontFamily:chrome.font,fontStyle:'bold',fontSize:compact?'14px':'15px',color:chrome.currency}).setOrigin(1,0.5);   // v8.0.75 ชิป Sugar มีไอคอน (แบบเดียวกับหน้า Heroes)
+    const sKey=chip&&this.textures.exists(chip.key)?chip.key:chip?null:this.sugarIcon(),sugar=this.add.text(w-22,headY,(sKey?'':chip?chip.emoji+' ':'🍬 ')+(chip?chip.value:Save.data.sugar||0),{fontFamily:chrome.font,fontStyle:'bold',fontSize:compact?'14px':'15px',color:chrome.currency}).setOrigin(1,0.5);   // v8.0.75 ชิป Sugar มีไอคอน (แบบเดียวกับหน้า Heroes)
     // v4.63: ชื่อหน้าต้องอยู่ระหว่างปุ่ม Back (ขวาสุด x=94) กับตัวนับ Sugar — ยาวเกินให้ย่อฟอนต์ลง (เดิมจอแนวตั้งชื่อยาววิ่งทับปุ่ม)
     const room=2*Math.min(w/2-94-8,(w-12-sugar.width-(sKey?44:22)-8)-w/2);let fs=compact?20:22;while(t.width>room&&fs>12){fs--;t.setFontSize(fs+'px');}
     const temple=false;   // v8.0.70 เจ้าของ: หน้า Weave ไม่เข้ากับหน้าอื่น → ใช้หัวหน้าแบบเดียวกับทุกหน้า (โค้ดกรอบวิหารเก็บไว้)

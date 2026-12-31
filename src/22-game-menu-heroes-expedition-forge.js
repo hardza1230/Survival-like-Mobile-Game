@@ -794,12 +794,14 @@
     if(fn&&!disabled){ this._zone(x,y,w,h,()=>{Sfx.select&&Sfx.select();fn();}); if(tag)this.tapZones[this.tapZones.length-1].tag=tag; }
     return bg; }
   // หัวหน้า: ปุ่ม Back เขียว · ป้ายชื่อ · ชิป Sugar แดงไวน์
+  /* ไอคอน Sugar แบบเดียวทุกหน้า = ลูกอมแดงลายทอง */
+  sugarIcon(){ return ['hr_ic_candy','hud_ic_sugar','ic_sugar'].find(k=>this.textures?.exists?.(k))||null; }
   jrHeader(title,cy,onBack,tag){ const w=this.W,bw=Math.min(100,Math.round(w*.25)),bh=Math.round(bw*55/180);
     const chrome=this.headerTheme?.()||{text:'#fff1e7',currency:'#f4d9a1',ink:'#3b2416',shadow:'#27182f'};
     const b=this.jrImg('jr_btn_back',0,10+bw/2,cy,bw,bh); this.jrText(10+bw*.63,cy,'Back',13,chrome.text,{stroke:chrome.shadow,keep:true});
     this._zone(4,cy-bh/2-6,bw+12,bh+12,onBack); const z=this.tapZones[this.tapZones.length-1]; z.back=true; if(tag)z.tag=tag;
     const sug=Save.data.sugar||0,st=sug>=100000?(sug/1000).toFixed(0)+'K':String(sug),cw=Math.min(110,Math.max(76,st.length*9+44)),cx=w-10-cw;
-    this.jrPanel('jr_chip_currency',0,cx,cy-15,cw,30,1); const ik=this.textures.exists('ic_sugar')?'ic_sugar':this.textures.exists('hr_ic_candy')?'hr_ic_candy':null;
+    this.jrPanel('jr_chip_currency',0,cx,cy-15,cw,30,1); const ik=this.sugarIcon();
     if(ik)this.menu.add(this.add.image(cx+17,cy,ik).setDisplaySize(20,20)); else this.jrText(cx+17,cy,'🍬',14,'#fff',{keep:true});
     this.jrText(cx+cw-12,cy,st,14,chrome.currency,{ox:1,keep:true,max:cw-40});
     const room=cx-(10+bw)-12,pw=Math.min(room+40,w*.62); this.jrImg('jr_header_plaque',0,w/2,cy+9,pw,pw*75/450)?.setAlpha(.85);
@@ -1882,19 +1884,19 @@
     const cs=this.add.text(w/2,80,'❤ '+Math.max(0,Math.round(p.hp))+'/'+Math.round(p.maxhp)+'   ♻ '+regen.toFixed(1)+'/s   ⚔ '+Math.round((p.dmgMul||1)*100)+'%   🛡 '+Math.round((1-(p.dmgTakenMul||1))*100)+'%   🎯 '+Math.round((p.critChance||0)*100)+'%',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#bfe8d6'}).setOrigin(0.5);
     this.pauseUI.add([bg,t,sub,cs]);
     const portrait=w<=h,loot=this._runCurrency||{},lootKeys=Object.keys(loot).filter(k=>loot[k]>0),currencyCount=lootKeys.reduce((sum,k)=>sum+loot[k],0),boxCount=(this._runBoxes||[]).length+(this._preOpened||[]).length;
-    const lootTotals='🍬 '+(this.sugarRun||0)+' Sugar    🎁 '+boxCount+' Boxes    🧪 '+currencyCount+' Currency';
+    const sIc=this.sugarIcon?.(),lootTotals=(sIc?'     ':'🍬 ')+(this.sugarRun||0)+' Sugar    🎁 '+boxCount+' Boxes    🧪 '+currencyCount+' Currency';
     if(portrait){const lx=20,ly=95,lw=w-40,lg=this.add.graphics();lg.fillStyle(0x31243d,0.94);lg.fillRoundedRect(lx,ly,lw,62,12);lg.lineStyle(1,0xffd18c,0.58);lg.strokeRoundedRect(lx,ly,lw,62,12);
       const label=this.add.text(lx+12,ly+7,'COLLECTED THIS RUN',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#ffe0a3'}).setOrigin(0,0);
       const totals=this.add.text(lx+12,ly+24,lootTotals,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#fff7e8',wordWrap:{width:lw-24},maxLines:1}).setOrigin(0,0);
       const details=lootKeys.length?lootKeys.slice(0,3).map(k=>currencyDef(k).name+' ×'+loot[k]).join('  ·  ')+(lootKeys.length>3?'  +'+(lootKeys.length-3)+' types':''):(boxCount?'Boxes open at stage end':'No crafting currency yet');
       const line=this.add.text(lx+12,ly+43,details,{fontFamily:'sans-serif',fontSize:'9px',color:'#cfc3df',wordWrap:{width:lw-24},maxLines:1}).setOrigin(0,0);
-      this.pauseUI.add([lg,label,totals,line]);
+      this.pauseUI.add([lg,label,totals,line]);if(sIc)this.pauseUI.add(this.add.image(totals.x+7,totals.y+7,sIc).setDisplaySize(15,15));
     }
     // แผงสกิล/พรที่Owned
     const panelY=portrait?165:94,panelH=72,px=20,pw=w-40;
     const pnl=this.add.graphics();
     const ph=this.add.text(px+14,panelY+8,portrait?'Held':'Held  ·  '+lootTotals,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:'#cbbfda'}).setOrigin(0,0);
-    this.pauseUI.add([pnl,ph]);
+    this.pauseUI.add([pnl,ph]);if(sIc&&!portrait)this.pauseUI.add(this.add.image(ph.x+53,ph.y+7,sIc).setDisplaySize(15,15));
     const heldBot=this.drawHeldBar(this.pauseUI,panelY+27);
     const pH=Math.max(panelH,heldBot-panelY+6);   // v4.63: กรอบสูงตามเนื้อหาจริง (แถว Relic เคยล้นออกนอกกรอบ)
     pnl.fillStyle(0x241a33,0.7); pnl.fillRoundedRect(px,panelY,pw,pH,14); pnl.lineStyle(1.5,0x4a4059,0.8); pnl.strokeRoundedRect(px,panelY,pw,pH,14);
