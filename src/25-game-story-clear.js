@@ -1125,10 +1125,12 @@
       const bw=Math.min(W-24,440),bx=(W-bw)/2,tx=this.add.text(bx+18,0,lines[i],{fontFamily:'NunitoUI, sans-serif',fontSize:'14px',color:'#fff1df',wordWrap:{width:bw-36},lineSpacing:4}),bh=tx.height+86,by=r.y+r.h+bh+20<H?r.y+r.h+16:Math.max(12,r.y-bh-16);
       const bg=this.add.graphics().fillStyle(0x211725,.98).fillRoundedRect(bx,by,bw,bh,14).lineStyle(1,0xffd590,.7).strokeRoundedRect(bx,by,bw,bh,14);c.add(bg);
       if(opt.art&&this.realTex?.(opt.art)){ const aw=Math.min(W-32,420),ah=aw*512/768,ay=by-ah-8>=8?by-ah-8:Math.min(H-ah-8,by+bh+8),im=this.add.image(W/2,ay+ah/2,opt.art).setDisplaySize(aw,ah); c.add(im); }   // v8.1.108 ใบ 79: ภาพประกอบหน้าคุย (เมล็ดหัวใจกับ Flavor Cores)
-      c.add(this.add.text(bx+18,by+12,'Ruby · Try it here',{fontFamily:'NunitoUI, sans-serif',fontSize:'12px',color:'#ffc0cf'}));tx.y=by+34;c.add(tx);
+      c.add(this.add.text(bx+18,by+12,target&&i===lines.length-1?'Ruby · Try it here':'Ruby',{fontFamily:'NunitoUI, sans-serif',fontSize:'12px',color:'#ffc0cf'}));tx.y=by+34;c.add(tx);
       c.add(this.add.text(bx+bw-18,by+bh-15,i===lines.length-1?'Got it ›':'Next ›',{fontFamily:'NunitoUI, sans-serif',fontSize:'13px',color:'#ffe0a0'}).setOrigin(1,1));
       if(c._voicePage!==i){this.voiceStop?.(c);c._voicePage=i;const page=i;if(!this.voiceLine?.('ruby',lines[i],()=>c.active&&c._voicePage===page,c))Sfx.voiceBlip?.('ruby');}c._rubyGuideLayout={target:r,body:{x:bx,y:by,w:bw,h:bh},text:tx,page:i};
-      this.tapZones=[{x:bx,y:by,w:bw,h:bh,tag:'ruby_guide_next',noBounce:true,fn:()=>{if(Date.now()-at<400)return;at=Date.now();if(++i>=lines.length)close();else render();}}];
+      const next=()=>{if(Date.now()-at<400)return false;at=Date.now();if(++i>=lines.length)close();else render();return true;};   /* แตะตรงไหนก็ไปต่อ · หน้าสุดท้ายแตะปุ่มที่ส่องไฟ = ใช้ปุ่มนั้นเลย */
+      this.tapZones=[{x:0,y:this._mScroll||0,w:W,h:H,tag:'ruby_guide_any',noBounce:true,fn:next},{x:bx,y:by,w:bw,h:bh,tag:'ruby_guide_next',noBounce:true,fn:next}];
+      if(target&&typeof target.fn==='function'&&i===lines.length-1)this.tapZones.splice(1,0,{...target,tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}});
     };render();
   }
   /* v8.0.3 ม่านเข้าด่านแบบเปิดหนัง: ชื่อค่อย ๆ ลอยขึ้น + คำโปรย (ครั้งแรกเต็ม ~5 วิ · เล่นซ้ำสั้นลง) · แตะเพื่อข้าม */

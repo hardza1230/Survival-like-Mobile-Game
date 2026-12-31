@@ -9,4 +9,5 @@ assert(R('21-game-menu-hub.js').includes('d.starTaught||this._loginC||this._welc
 assert.equal(R('25-game-story-clear.js').split('if(hl&&(hl.prog||/→/.test(hl.t))){roleT.setWordWrapWidth(null)').length,3,'before → after headlines shrink to fit');
 // Vault Altar as a side mission: a won round opens Take / Risk, its countdown really counts down
 assert(R('23-game-run-waves.js').includes("(!['vaultAltar','ultimatum'].includes(K.o.type)||K.o._ultResult))this.stackComplete()")&&R('24-game-missions.js').includes("if(o.type!=='vaultAltar'&&o.type!=='ultimatum')S.t=(S.t||0)+dt;"));
+{const s=R('25-game-story-clear.js');assert(s.includes("tag:'ruby_guide_any'")&&s.includes("tag:'ruby_guide_try',fn:()=>{if(next())target.fn();}"),'Ruby guide: tap anywhere, the lit button works on the last page');}
 console.log('sweep fixes ok');
