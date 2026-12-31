@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const R=path.join(__dirname,'..'),src=f=>fs.readFileSync(path.join(R,'src',f),'utf8'),game=fs.readFileSync(path.join(R,'game.js'),'utf8');
 const cfg=src('12-dream.js'),mode=src('29-game-dream.js');
-const names=['DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LV_MAX','DREAM_ZONES','DREAM_THREAD','DREAM_HEIR','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_LIST','DREAM_CARDS','DREAM_XP','DREAM_STARVE','DREAM_NECTAR','dreamCard','dreamSlots','dreamData','dreamLayout','DREAM_LAY','dreamShape','dreamNear','dreamPacks','dreamRooms','dreamRoute','dreamXpWeight','DREAM_ROOMS','DREAM_CROWD','DREAM_WIN_CUR','dreamFillV'];
+const names=['DREAM_LEGEND_LV','DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LV_MAX','DREAM_ZONES','DREAM_THREAD','DREAM_HEIR','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_LIST','DREAM_CARDS','DREAM_XP','DREAM_STARVE','DREAM_NECTAR','dreamCard','dreamSlots','dreamData','dreamLayout','DREAM_LAY','dreamShape','dreamNear','dreamPacks','dreamRooms','dreamRoute','dreamXpWeight','DREAM_ROOMS','DREAM_CROWD','DREAM_WIN_CUR','dreamFillV'];
 const ctx={Save:{data:{}},Math,Array}; vm.createContext(ctx); vm.runInContext(cfg+';this.D={'+names.join(',')+'}',ctx); const D=ctx.D,J=x=>JSON.parse(JSON.stringify(x));
 // numbers the owner approved
 assert.strictEqual(D.DREAM_LV_MAX,8); assert.deepStrictEqual(J(D.DREAM_THREAD),[20,40,70,100,130,160,200,250]); assert.deepStrictEqual(J(D.DREAM_HEIR),[.08,.12,.18,.2,.22,.24,.27,.3]); assert(Math.abs(D.DREAM_HP(3)-1.2544)<1e-9&&Math.abs(D.DREAM_DMG(3)-1.3225)<1e-9);

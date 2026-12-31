@@ -1,6 +1,6 @@
 // v8.3.251 Dream density (about 400 foes a run) + Dream Filling (currency juice)
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const names=['DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LIST','DREAM_CROWD','DREAM_FILL','DREAM_FILL_COST','DREAM_WIN_CUR','DREAM_HEIR','DREAM_THREAD','DREAM_LV_MAX','DREAM_BASE','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_MIX','dreamData','dreamLayout','dreamPacks','dreamShape','dreamNear','dreamFillV','dreamFillText','dreamFillPay','dreamFillDef'];
+const names=['DREAM_LEGEND_LV','DREAM_MATS','DREAM_HOT','DREAM_HUSH','DREAM_LEFT','dreamMat','dreamMatN','dreamLocked','DREAM_LIST','DREAM_CROWD','DREAM_FILL','DREAM_FILL_COST','DREAM_WIN_CUR','DREAM_HEIR','DREAM_THREAD','DREAM_LV_MAX','DREAM_BASE','DREAM_HP','DREAM_DMG','DREAM_MAP','DREAM_MIX','dreamData','dreamLayout','dreamPacks','dreamShape','dreamNear','dreamFillV','dreamFillText','dreamFillPay','dreamFillDef'];
 const bag={transmute:0,glaze:0,crown:0},gain={};
 const Save={data:{},save(){},currency:k=>bag[k]||0,addCurrency(k,n){bag[k]=(bag[k]||0)+n;},spendCurrency(k,n){if((bag[k]||0)<n)return false;bag[k]-=n;return true;},addSugar(n){gain.s=n;},addThreads(n){gain.t=n;},receiveGearInstance:()=>({})};
 const cx={Save,Math:Object.create(Math),Array,Set,Object,JSON}; vm.createContext(cx); vm.runInContext(src('12-dream.js')+';this.D={'+names.join(',')+'}',cx); const D=cx.D;

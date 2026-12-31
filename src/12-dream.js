@@ -11,6 +11,8 @@ const DREAM_CURVE={5:[3.572,1.483,6.49],6:[4.608,1.605,9.44],7:[5.945,1.736,13.7
 const DREAM_BASE=st=>{ const c=DREAM_CURVE[st]||DREAM_CURVE[7]; return {hp:45.172/c[0],dmg:3.433/c[1],boss:159/c[2]}; };
 const DREAM_BOSS_LV=.55;   // เลือดบอสเทียบค่า C3-5 เดิม (159 · ตารางบอส Story ลดลงแล้ว ฝันคงเดิม): ผู้เล่นมาถึงที่ Lv ~22–25 (Story มาถึง ~28)
 const DREAM_XP=[530,700,900];   // EXP ต่อโซน (ฝูงหลัก) · รวม Elite affix + ห้องแยก + มอนไล่หลัง = ถึงบอสราว Lv 22 (v8.3.251 เจ้าของ · เดิม 740/980/1250 ถึง Lv 24–26)
+const DREAM_LEGEND_LV=.01;   // กล่องชนะ: โอกาส Legend 3% ที่ Dream Level 1 แล้ว +1% ต่อระดับ (Lv 8 = 10%)
+const DREAM_ELITE=lv=>({p:lv>=6?1:lv>=3?.5:0,n:lv>=8?2:1});   // Elite ในฝันมีม็อด: Lv 3–5 ครึ่งหนึ่ง · Lv 6–7 ทุกตัว · Lv 8 ตัวละ 2 อย่าง (คู่กับโอกาส Legend ที่เพิ่ม)
 const DREAM_DARK_ON=true,DREAM_DARK={wait:40,speed:32,drain:.06};   // ความมืด: เริ่มวินาทีที่ 25 · px/วิ (ทางแยกยาวขึ้น ~1.5 เท่า จึงช้าลงจาก 60) · เลือดหายต่อวิเมื่ออยู่ในนั้น
 const DREAM_STARVE=.01,DREAM_NECTAR={heal:.03,rate:.23,elite:3,cap:40,bossEvery:4,bossCalm:8};   // ฝันที่ไม่ใช่ Starving: เลือดไม่ลดเอง น้ำหวานจึงมาจาก Elite ห้องแยก และห้องบอสทุก 8 วิ เท่านั้น
 /* ดาเมจบอสของด่านที่ยืมมา รวมขั้นต่ำ 1.5× Tank แบบเดียวกับ spawnFinalBoss → บอสทุกฝันแรงเท่ากัน (เดิมฝันจาก C2-1 แรงกว่า 16%) */
