@@ -5,4 +5,5 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),R=f=>fs.readFil
 // Root Hollow defeat: real floor number, Replay goes back to the same map node, no Replay where entry costs something
 {const b=R('29-game-bosses-vfx-update.js'),f=R('22-game-menu-heroes-expedition-forge.js');assert(b.includes("amapNode(this._recipe.node)?.d")&&b.includes("hollow?'hollow':this.stageIndex")&&b.includes('again=!this.recipeMode||hollow'));
 const m=f.match(/  hollowAgain\(\)\{[^\n]+\}/)[0],g=new Function('mapTableRecipe','amapRewardOf','return {'+m+'}')(()=>({node:'0,13',theme:4}),()=>({id:'sugar'}));g.startRun=t=>g.t=t;g.hollowAgain();assert.equal(g.t,4);assert.equal(g._recipeRequested.node,'0,13');assert.equal(g._farmFocusRequested,'all');}
+assert(R('21-game-menu-hub.js').includes('d.starTaught||this._loginC||this._welcomeC?.active||'),'star guide waits for the Welcome Gift');
 console.log('sweep fixes ok');
