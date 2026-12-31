@@ -228,10 +228,11 @@ Object.assign(Game.prototype,{
     if(P.open){ T(y,'✦ Dream Level '+P.open+' is open',16,'#8ff0b0'); y+=28; }
     T(y,'🍬 '+P.sugar+'   ·   Hero EXP '+P.exp+(P.thread?'   ·   🧶 '+P.thread:''),14,'#fff1e0',{fit:1}); y+=28;
     if(P.cur){ T(y,'💎 '+P.cur.glaze+'   ·   🟢 '+P.cur.transmute+(P.cur.crown?'   ·   👑 '+P.cur.crown:''),14,'#fff1e0',{fit:1}); y+=26; } if(P.lost){ T(y,'Your Dream Filling spilled. You kept half.',13,'#ffcfaf',{fit:1}); y+=24; }
-    if(P.heir){ T(y,'🟣 HEIRLOOM: '+P.heir.emoji+' '+P.heir.name,15,'#e2b8ff',{fit:1}); y+=26; }
+    if(P.heir){ T(y,'🟣 HEIRLOOM: '+P.heir.emoji+' '+P.heir.name,15,'#e2b8ff',{fit:1}); y+=26+Math.max(0,items[items.length-1].displayHeight-24||0); }
     y+=this.dreamResultMats?.(P,items,T,x,y,pw)||0;
     const col={legend:'#ffb84d',epic:'#d59bff',rare:'#8fc9ff'}; for(const b of P.got.slice(0,6)){ T(y,b.emoji+' '+b.name+(b.ilv?' · Item Lv '+b.ilv:''),13,col[b.tier]||'#e8e0ee',{fit:1}); y+=21; } if(P.got.length>6){ T(y,'+'+(P.got.length-6)+' more in your bag',12,'#cbbbd8'); y+=20; }
     y+=20; const btn=(label,color,fn,o)=>{ const z=this._endBtn(items,x,y+24,pw-40,48,color,label,o); this._overBtns.push({...z,fn}); y+=58; },back=a=>()=>{ window.__pendingMenu='dream'; window.__dreamAgain=!!a; this.scene.restart(); };
     btn(P.open?'Try Dream Level '+P.open:P.win?'Dream again':'Try again',0xb8752a,back(true),{primary:true}); btn('Dream Gate',0x5a3a86,back(false));
-    g.fillStyle(0x1f0f33,.95).fillRoundedRect(x-pw/2,y0,pw,y-y0+8,20).lineStyle(2,P.win?0xd9a95c:0x8a5bd0,1).strokeRoundedRect(x-pw/2,y0,pw,y-y0+8,20); out.add(items).setVisible(true); }
+    g.fillStyle(0x1f0f33,.95).fillRoundedRect(x-pw/2,y0,pw,y-y0+8,20).lineStyle(2,P.win?0xd9a95c:0x8a5bd0,1).strokeRoundedRect(x-pw/2,y0,pw,y-y0+8,20); out.add(items).setVisible(true);
+    { const H=y-y0+8,room=h-16; if(y0+H>h-8){ const s=Math.min(1,room/H),top=Math.max(8,(h-H*s)/2),fx=v=>x+(v-x)*s,fy=v=>top+(v-y0)*s,box=this.add.container(x*(1-s),top-y0*s).setScale(s); box.add(items.slice(2)); out.add(box); this._overBtns=this._overBtns.map(b=>({...b,x:fx(b.x),y:fy(b.y),w:b.w*s,h:b.h*s})); } } }   /* จอเตี้ย: เลื่อนขึ้นก่อน แล้วค่อยย่อ ปุ่มต้องอยู่ในจอเสมอ */
 });
