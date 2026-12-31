@@ -15,7 +15,15 @@ const BOSS_GMK_TEXT={oil:['🛢️ Oil Spill','Make it charge across the oil!'],
 const GMK={oil:{n:3,r:66,pour:1.1,wind:1.05,lock:.3,dash:.5,len:620,tries:2,burn:4,grow:1.35},snow:{r0:24,r1:66,sec:8,v:235,steer:.75,arm:2.4,box:150},bite:{n:3,step:1.05,warn:1.05,r:92,hole:8},root:{warn:.6,sec:4,run:240},shroom:{n:3,sec:6,r:205,min:150,max:190},
   dive:{n:3,rise:.55,warn:1.15,r:98},echo:{rec:4,gap:56,max:14,walk:2.4,fuse:.85,r:50},shades:{gap:1.35,warn:1050},lanes:{n:5,warn:1.15,step:1.35},flowers:{n:3,sec:9.5,hold:.6,r:250,w:42,gap:.85},mirror:{sec:7,off:340,touch:40,hit:64},pads:{sec:7,ring:290,r:44,at:175}};
 const GMK_SHADES=[['boss_ink816_boss6_rootmother','Rootmother’s Bud','ring',0x9be86b],['boss_ink816_boss7_mycelium_behemoth','Mycelium Behemoth','slam',0xb46cff],['boss_ink816_boss8_hornet_queen','Hornet Queen','dash',0xffc95c],['boss_ink816_boss9_chronobloom_orchid','Chronobloom Orchid','cross',0x8fdcff]];
+/* v8.3.287 เจ้าของ 31 ธ.ค. "บอสตีไม่โดน": บอสใหญ่ Story C1-3 ถึง C3-5 · ท่าที่เล็งตัวผู้เล่น 60% เล็งจุดที่กำลังเดินไป อีก 40% เล็งที่ยืน (สุ่มใหม่ทุกจังหวะ)
+   วงเตือน .96/.80/.70 วิ ตาม Chapter (tele = บวกจาก 760 ms) · วงใหญ่ขึ้น 25% · max = ดักไกลสุดกี่ px (กัน Dash เหวี่ยงจุดเล็งหลุดจอ · AI เลือก) */
+const BOSS_LEAD={chance:.6,tele:[200,200,40,-60],haz:1.25,max:200};
 Object.assign(Game.prototype,{
+  bossHazMul(){ return this.storyBossTier()?BOSS_LEAD.haz:1; },
+  /* จุดที่บอสเล็ง · ในเฟรมเดียวกันได้จุดเดิมเสมอ (ท่าที่วางหลายวงเป็นรูปจะไม่เพี้ยน) */
+  bossAim(b){ const p=this.player,T=this.storyBossTier(); if(!T||!b?.isBoss)return p; const at=this.elapsed||0; let q=this._bossAimQ; if(q&&q.at===at&&q.b===b)return q;
+    q=this._bossAimQ={at,b,x:p.x,y:p.y}; const v=p.body?.velocity,sp=v?Math.hypot(v.x,v.y):0; if(sp<40||Math.random()>=BOSS_LEAD.chance)return q;
+    const d=Math.min(BOSS_LEAD.max,sp*(760+BOSS_LEAD.tele[T])/1000),e=this.gmkIn(p.x+v.x/sp*d,p.y+v.y/sp*d); q.x=e.x; q.y=e.y; return q; },
   storyBossTier(){ return this._v83Run&&!this._dream&&this.mode==='boss'?bossGmkTier(this.stageIndex|0):0; },
   storyBite(){ return BOSS_GMK.bite[this.storyBossTier()]; },
   gmkDeep(){ return this.mode==='boss'&&!!this.delveTrickOn?.()&&delveDeep(this._amapNode); },
