@@ -25485,7 +25485,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     return type&&this.a23Cue?.('event_'+type+'_'+action,action==='progress'?.2:.32,.4);
   }
   sideMissionPaused(){ if(this.smapWalking?.())return true; if(typeof SIDE_PAUSE_TIMER==='undefined'||!SIDE_PAUSE_TIMER)return false; const o=this.waveObjective; return !!((this._v83Mission&&o&&!o.done)||(this._stack&&!this._stack.o?.done)||this._c1Combat?.event); }
-  tickStage(dt){ if(this._smap)this.smapTick(dt); this.partPickTick?.(dt); this.crackTail?.(dt);
+  /* ภารกิจรอง Story: เวลาหยุดช่วงมินิบอสและตอนเดินไปห้องถัดไป (ป้ายหยุดแต่เส้นตายเคยเดินต่อ) */
+  missionClock(dt){ const VM=this._v83Mission; if(VM&&VM.until!=null&&(this.mode!=='wave'||this.smapWalking?.()))VM.until+=dt; }
+  tickStage(dt){ this.missionClock?.(dt); if(this._smap)this.smapTick(dt); this.partPickTick?.(dt); this.crackTail?.(dt);
     if(this._mouthRed){this.hmRedTick(dt);return;}
     if(this._dream){this.dreamTick(dt);return;}
     if(this._inTutorial)return; this.tickA23Audio?.();this.goldShimTick?.();   // freeze เวลาระหว่างสอน — ไม่สปอน ไม่นับเวลา ไม่ขึ้นWave (สนามควบคุมโดย coach)
