@@ -476,9 +476,14 @@
     else if(key==='wave'){ const rings=aw?3:1, maxR=(165+lvl*22)*(aw?1.2:1), dmg=(4+lvl*1.5)*dm*(aw?1.15:1);
       for(let k=0;k<rings;k++) this.creamWave(maxR,dmg,k*180,aw?520:390); Sfx.boom(); }
   }
+  /* เลือกสาย Sniper ครั้งแรก: ปุ่มเปลี่ยนจากแตะเป็นกดค้าง → บอกครั้งเดียวต่อเซฟ ข้างปุ่ม ไม่หยุดเกม */
+  sniperHoldTip(){ if(Save.data.sniperTip||this._inTutorial||!this.uniqueBtn?.visible)return; Save.data.sniperTip=1; Save.save(); const b=this.uniqueBtn,r=b.radius||38;
+    const t=this.camUI(this.add.text(b.x-r-10,b.y,'HOLD, aim, let go ›',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'15px',color:'#3a1f2b',backgroundColor:'#ffe9a8',padding:{x:10,y:7}}).setOrigin(1,.5).setDepth(120)); Sfx.orderCue?.('ruby_pop_in',.25,.5);
+    if(this.hubMotionAllowed?.()!==false)this.tweens.add({targets:t,x:t.x-6,duration:420,yoyo:true,repeat:-1,ease:'Sine.inOut'}); const end=this.time.now+7000,ev=this.time.addEvent({delay:200,loop:true,callback:()=>{ if(this.time.now<end&&!this._snipe&&this.isSniperUnique()&&t.active&&this.state!=='menu'&&this.state!=='dead')return; ev.remove(false); this.tweens.killTweensOf(t); t.destroy(); }}); }
   updateUniqueHint(){
     if(!this.uniqueHint)return;if(this.isSesRune?.()){const r=this.sesRuneRecipe();this.uniqueHint.setText(!r.ready?'NOT READY':this.uniqueCd>0?Math.ceil(this.uniqueCd)+'s':this._sesRune?.castLock>0?'RECOVER':'CAST').setAlpha(r.ready?1:.5);return;}const hold=this.isSniperUnique()||this.isBlastUnique()||this.mintChargeKind()||!!this.isTitanHold?.()||!!this.isYuzuCommand?.();
     const text=this._titanHold?('RAGE '+Math.floor(this._titanRage||0)+'/3'):this._snipe?(this._snipe.kind==='yuzu'?'AIM':this.snipeCharge()>=1?'RELEASE':'CHARGE '+Math.round(this.snipeCharge()*100)+'%'):this.uniqueCd>0?Math.ceil(this.uniqueCd)+'s':hold?'HOLD':'TAP';
+    if(text==='HOLD'&&this.isSniperUnique()&&this.state==='play')this.sniperHoldTip?.();
     if(this._uniqueHintLabel!==text){this._uniqueHintLabel=text;this.uniqueHint.setText(text);}this.uniqueHint.setAlpha(this.uniqueCd>0?.65:1);
   }
   refreshFlickerUI(){
