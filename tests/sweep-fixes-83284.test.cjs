@@ -18,4 +18,6 @@ const S={parts:[{pts:[[0,0]],r:200},{pts:[[600,0]],r:200}],L:{E:[],N:[{x:0,y:0}]
 // A boss healed right after its HP stopped at a phase line still changes phase (it used to stay invincible for good)
 assert(R('27-game-hero-skills.js').includes('e._phaseGateLocked=true;e._phaseGateHp=floor;'));
 {const b=R('29-game-bosses-vfx-update.js'),c=b.slice(b.indexOf('  _bossThinkCore(b,dt){')),i=c.indexOf('if(b._phaseGateLocked&&b.hp>b._phaseGateHp)b.hp=b._phaseGateHp;');assert(i>0&&i<c.indexOf('b.phase2=true'));}
+// Ruby scene of a cleared stage: the difficulty popup comes next, so the stage title waits until it is picked
+assert(R('23-game-run-waves.js').includes('if(!this.storyDiffAsk?.(idx))this.rubyEntryCurtain?.(idx);if(done)done();'));
 console.log('sweep fixes ok');

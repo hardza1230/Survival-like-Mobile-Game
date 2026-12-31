@@ -1061,7 +1061,7 @@
   rubyStageStory(idx,done){ const entry=RUBY_STORYBOOK[idx],d=Save.data;
     if(!entry||d.settings?.noRuby||Number(d.rubyStorybook?.[idx])>=3||this.state!=='menu')return false;
     if(this._rubyTalk||(this._mc&&!this._mc.done))return true;
-    const mark=()=>{(d.rubyStorybook||(d.rubyStorybook={}))[idx]=3;(d.rubyStory||(d.rubyStory={}))[idx]=1;if(idx===0)d.storyIntroSeen=true;Save.save();},fin=()=>{mark();this.rubyEntryCurtain?.(idx);if(done)done();};
+    const mark=()=>{(d.rubyStorybook||(d.rubyStorybook={}))[idx]=3;(d.rubyStory||(d.rubyStory={}))[idx]=1;if(idx===0)d.storyIntroSeen=true;Save.save();},fin=()=>{mark();if(!this.storyDiffAsk?.(idx))this.rubyEntryCurtain?.(idx);if(done)done();};
     const talk=()=>{ this.rubyTalk(entry.pages.map(p=>p.text),fin,{title:entry.title,pages:entry.pages,storybook:true}); };
     const mcs=typeof MC_STAGE_STORY!=='undefined'?MC_STAGE_STORY[idx]:null;   // v8.0.2 ฉาก Motion Comic แทนหน้าหนังสือ (ภาพไม่มา = หน้าหนังสือเดิม)
     if(mcs&&this.mcSeen){ if(mcs.every(id=>this.mcSeen(id))){ mark(); return false; } if(this.mcGateList(mcs,ok=>ok?fin():talk()))return true; }
