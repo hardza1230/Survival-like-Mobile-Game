@@ -39,6 +39,6 @@ assert.ok(hub.includes("tag='lobby_support'"), 'Lobby has quick Support Build sw
 
 // R3 + S2: Ch1 Common-only Combat Situations & non-overlapping concise banner
 assert.ok(missions.includes("hi=si<5?SIT_C1_HIGH_MUL:1"), 'Chapter 1 Combat Situations: Epic+ at reduced weight (v8.3.83 replaced Common-only)');
-assert.ok(missions.includes("if(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil)this.showBanner?.("), 'Situation banner respects active banner window');
+assert.ok(missions.includes("if(!S.carded&&(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil))this.showBanner?.("), 'Situation banner respects active banner window');
 
 console.log('ecrs-round4-8377.test.cjs OK');

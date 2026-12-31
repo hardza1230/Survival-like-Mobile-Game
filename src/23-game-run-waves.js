@@ -172,7 +172,8 @@
     }
     else this._missionDeal=MISSION_DECK&&!this.riftMode&&!this._inTutorial?this.missionDeckDeal?.():null;   /* v8.2.6 สำรับภารกิจ + แจกไพ่ */
     this.texMissionFree?.(false);   /* v8.3.167 คืนอาร์ตภารกิจที่ด่านนี้ไม่มีทางเจอ */
-    if(this._missionDeal){ const deal=this._missionDeal; this.time.delayedCall(700,()=>{ const show=()=>{ if(this._busy())this.missionDealShow(deal,()=>{ this.sitCardFree?.(deal); if(this._busy())this.startWave(0); }); }; if(!this.sitCardPrep?.(deal,show))show(); }); }   /* v8.3.169 ใบ 117 */
+    if(this._missionDeal?.preview)this.time.delayedCall(700,()=>{ if(!this._busy())return; const go=()=>{ if(this._busy())this.startWave(0); }; if(this.prepareStageEncounter)this.prepareStageEncounter(go);else go(); });   /* v8.3.290 เจ้าของ: เลิกแจกการ์ดพร้อมกันต้นด่าน → เปิดทีละใบเมื่อเข้าห้อง (sitCardTick) */
+    else if(this._missionDeal){ const deal=this._missionDeal; this.time.delayedCall(700,()=>{ const show=()=>{ if(this._busy())this.missionDealShow(deal,()=>{ this.sitCardFree?.(deal); if(this._busy())this.startWave(0); }); }; if(!this.sitCardPrep?.(deal,show))show(); }); }   /* v8.3.169 ใบ 117 */
     else this.time.delayedCall(1400,()=>{ if(this._busy()) this.startWave(0); });
   }
   // 📜 Recipe run (R2): ไม่มีเวฟ/มินิ · ฆ่าเติม Hunger Meter เต็ม → บอสโผล่ทันที · เคลียร์เร็ว=จบเร็ว · กันค้าง: ครบ RECIPE_HUNGER_CAP วิ บอสมาเอง
@@ -1102,7 +1103,7 @@
   /* v8.3.284 กล่อง Ruby โผล่ทีหลัง → เลื่อนการ์ดภารกิจกับคำอธิบายลงใต้กล่อง (เดิมทับกันจนอ่านไม่ได้) */
   rubyRoom(b){ const c=this._msnCard; if(c?.active&&c.y<b+28){ this.tweens.killTweensOf(c); c.setAlpha(1).setScale(1).setRotation?.(0); this.tweens.add({targets:c,y:b+28,duration:220,ease:'Quad.out'}); } const t=this.bannerS; if(t?.visible&&t.y<b+40)t.y=b+40; }
   /* คิวข้อความในสนาม: คำเตือน > ภารกิจ > Ruby > ของรางวัลเล็ก · รอไม่เกิน MSG_WAIT_MS แล้วขึ้นอยู่ดี */
-  fieldMsgBusy(forRuby){ if(this._inTutorial||this.state!=='play')return false; const t=this.bannerT; return !!(t?.visible&&(t.alpha??1)>.05||this._msnCard?.active||(forRuby?this._slam?.c?.active&&this._slam.kind==='loot':this._ruby)); }
+  fieldMsgBusy(forRuby){ if(this._inTutorial||this.state!=='play')return false; const t=this.bannerT; return !!(t?.visible&&(t.alpha??1)>.05||this._msnCard?.active||this._sitCard?.active||(forRuby?this._slam?.c?.active&&this._slam.kind==='loot':this._ruby)); }
   rubyNext(){ const q0=this._rubyQ||[]; if(!q0.length)return; if(this.fieldMsgBusy?.(true)){ const now=this.time.now; this._rubyHeld=this._rubyHeld||now; if(now-this._rubyHeld<MSG_WAIT_MS){ if(!this._rubyWait)this._rubyWait=this.time.delayedCall(200,()=>{ this._rubyWait=null; if(!this._ruby)this.rubyNext(); }); return; } } this._rubyHeld=0; const m=q0.shift(); if(!m)return;m.ms=Math.max(m.ms||4000,(this.voiceDuration?.('ruby',m.text)||0)+400); if(!this.rubyOn()){ this._rubyQ=[]; return; }
     const W=this.W,pad=this._pad||14,av0=58,bw=Math.min(Math.round(W*.62),260),ax=W-pad-av0/2,bx=ax-av0/2-6-bw,by=pad+138,fs=W<380?12:13,lines=rubyWrap(m.text,Math.floor((bw-26)/(fs*.6))),lh=fs+6,bh=Math.max(54,18+lines.length*lh),   /* v8.1.100 เจ้าของ: คำพูด Ruby บังจอ → ป้ายเล็กมุมขวาบน เลื่อนเข้าจากขวา */c=this.add.container(0,0).setScrollFactor(1).setDepth(64);
     const g=this.add.graphics(); g.fillStyle(0x000000,.35); g.fillRoundedRect(bx+3,by+4,bw,bh,16); g.fillStyle(0x0b0710,.94); g.fillRoundedRect(bx,by,bw,bh,16); g.lineStyle(3,0xffffff,1); g.strokeRoundedRect(bx,by,bw,bh,16); c.add(g);

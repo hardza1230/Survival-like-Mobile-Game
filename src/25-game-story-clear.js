@@ -763,8 +763,9 @@
     /* คำเตือนขึ้นทันทีและอยู่ครบ 0.9 วิ · ข้อความธรรมดาที่ตามมารอต่อท้าย (เก็บอันล่าสุด) · Ruby จางลงระหว่างคำเตือน */
     if((this.state==='play')&&!this._inTutorial&&this.time?.delayedCall){ const now=this.time.now||0,warn=/⚠|incoming|warning/i.test(String(title||''));
       if(!warn&&now<(this._bnWarnT||0)){ const first=!this._bnPend; this._bnPend=[title,sub,ms]; if(first)this.time.delayedCall(this._bnWarnT-now+20,()=>{ const p=this._bnPend; this._bnPend=null; if(p&&this.state==='play')this.showBanner(...p); }); return; }
-      if(warn){ this._bnWarnT=now+900; const rc=this._ruby?.c; if(rc?.active&&rc.setAlpha){ rc.setAlpha(.2); this.time.delayedCall(1100,()=>{ if(rc.active&&this._ruby?.c===rc)rc.setAlpha(1); }); } } }
-    this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
+      if(!warn&&this._sitCard?.active){ this._bnPend=[title,sub,ms]; return; }   /* v8.3.290 ป้ายธรรมดารอการ์ดสถานการณ์จบ */
+      if(warn){ this._bnWarnT=now+900; this._sitCard?.dim?.(); const rc=this._ruby?.c; if(rc?.active&&rc.setAlpha){ rc.setAlpha(.2); this.time.delayedCall(1100,()=>{ if(rc.active&&this._ruby?.c===rc)rc.setAlpha(1); }); } } }
+    this._bnArgs=[title,sub,ms]; this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
     if(!this.bannerT||!this.bannerS)return;   // กันเรียกตอนยังNone HUD (เช่นจากหน้าเมนู) → ไม่ให้ crash
     { const rb=this._ruby?this._ruby.bottom+34:0; this.bannerT.y=Math.max(this.H*0.30,rb); this.bannerS.y=this.bannerT.y+this.H*0.06; }   // v7.9.60 ไม่ทับกรอบ Ruby
     /* v8.2.40 เจ้าของ: คำอธิบายยาวกลางจอบังสนามตอนเล่น → ระหว่างเล่น ชื่อกลางจอ ~1 วิ · คำอธิบายบรรทัดเดียวใต้แถบภารกิจ ~3 วิ */

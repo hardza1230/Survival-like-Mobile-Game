@@ -7,7 +7,7 @@ const consts=s.slice(s.indexOf('const C1_COMBAT_PATTERNS='),s.indexOf('// v7.9.5
 const ctx={Math,Phaser:{Utils:{Array:{Shuffle:a=>a}},Math:{Clamp:(v,a,b)=>Math.max(a,Math.min(b,v))}},STAGES:[{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2},{waves:5,miniAt:2}],
   Save:{power:()=>9999,data:{stageMastery:Object.fromEntries([...Array(15).keys()].map(i=>[i,1]))}},stageRecommendedPower:()=>100,WAVE_OBJECTIVES:{},SIDE_RATE:1,SIDE_DEAL_N:3,sideDealN:i=>(i|0)===0?2:3,sideKey:m=>(m&&(m.mission||m.key))||''};
 vm.createContext(ctx);
-vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['c1SideDeck','sideRollDeck','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
+vm.runInContext(consts.replace(/^const /gm,'var ')+'\nclass G{'+['sidePool','c1SideDeck','sideRollDeck','chapterCombatPatternScore','chapterCombatPick','getPowerGuide','bossHpMul'].map(method).join('\n')+'\n}\nthis.G=G;',ctx);
 const {SIT_POOL,SIT_STAGE_THEME,C1_SIDE_EVENTS,C1_COMBAT_PATTERNS}=ctx;
 // every C1 stage: 4 situations (waves 1,2,4,5), valid patterns + goals, readable hint
 const formation=method('chapterCombatFormation');

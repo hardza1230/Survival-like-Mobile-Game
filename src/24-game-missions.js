@@ -2238,10 +2238,12 @@
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
   /* v8.3.256 เจ้าของ: ภารกิจรอง = กองกลางกองเดียว (ทุกใบที่ปลดแล้ว home ≤ ด่านนี้) น้ำหนักเท่ากัน × อัป Atlas · ด่านที่ยังไม่เคยผ่าน: ใบใหม่ของด่านนั้นออกแน่นอน ช่องที่เหลือสุ่มจากกอง */
   /* ผ่าน C1-1 ครั้งแรก = ไม่มีภารกิจรอง (เล่นซ้ำค่อยมี) · ดาวและรางวัลผ่านครั้งแรกไม่เกี่ยวกับภารกิจรอง */
-  c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
+  sidePool(i){ const late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
     if(!late)pool=C1_SIDE_EVENTS.filter(e=>e.home<=i);
     else { const c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[];
       pool=C2_SIDE_MISSIONS.filter(m=>m.home<=i).map(m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]})).concat(c1); }
+    return pool; }
+  c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined',pool=this.sidePool(i);
     const first=!((Save.data||{}).stageMastery||{})[i],sure=first?pool.filter(m=>m.home===i&&!(late&&m.g2)).slice(0,n):[],deck=sure.concat(this.sideRollDeck(sure.some(m=>m.g2)?pool.filter(m=>!m.g2):pool,n-sure.length));
     if(late){ const roam=[...new Set(deck.filter(m=>m.home!==i&&m.mission).map(m=>m.mission))]; if(roam.length)try{ this.missionRoamArt?.(roam); }catch(e){} }   /* โหลดอาร์ตภารกิจของด่านอื่นที่จั่วได้ (stage-lazy) */
     return deck; }
@@ -2342,8 +2344,8 @@
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
-  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;this._situ=null;const sp=d.waveSpec?.[w];if(sp){d.sit=null;this._situ={id:sp.id,w,t:0,left:0,warned:false,acc:0};this.showBanner?.(sp.emoji+' '+sp.name,sp.hint,1500);return;}   /* v8.3.154 */
-const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
+  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;this._situ=null;const carded=this.sitCardQueue?.(w);const sp=d.waveSpec?.[w];if(sp){d.sit=null;this._situ={id:sp.id,w,t:0,left:0,warned:false,acc:0};if(!carded)this.showBanner?.(sp.emoji+' '+sp.name,sp.hint,1500);return;}   /* v8.3.154 */
+const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false,carded}:null;}
   tickChapterSituation(d,dt){
     const S=d.sit;if(!S||S.wave!==this.waveIndex)return;
     if(S.state==='pending'){
@@ -2354,7 +2356,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const rm=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[S.def.rarity||'common'])||{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0};
       S.meta=rm;
       const em=(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[S.def.pattern])||'⚔️';
-      if(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil)this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,2200);
+      if(!S.carded&&(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil))this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,2200);
       this.spawnChapterCombatPattern(d,S.def.pattern,Math.max(room,5),S);
       S.total=Math.max(S.total||0,S.marks.size);
       d.recent=[S.def.pattern,...(d.recent||[])].slice(0,2);d.last=S.def.pattern;d.delay=Math.max(d.delay||0,8);
@@ -2863,7 +2865,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.3.189 เจ้าของ: เตาโกเลมไม่อยู่ในแมพแล้ว · มีชิ้นส่วนครบ G2_ASK = แผงอบขึ้นเอง 1 ครั้งต่อด่าน (Later = เก็บชิ้นไว้ด่านหน้า) */
     { const now=this.elapsed||0,o=d.objects.find(q=>q.def.g2&&!q.done); if(o&&!(o._askAt>now)&&now>=SIDE_AUTO_FIRST&&this.mode==='wave'&&this.state==='play'&&!this._stack&&!this._v83Mission&&this._g2&&!this._g2.golem&&this.g2Ready?.()){ const q=this.objectivePosition(0,1,160,240); o.x=q.x; o.y=q.y; this.chapterSideObjectStart(d,o); if(this._g2.popup){ o._askAt=Infinity; return; } } }
     if(this._stack||this._v83Mission){ d._sideIdleAt=null; return; }   /* v8.3.24 ทำได้ทีละอัน */
-    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex){ d._sideIdleAt=null; return; }   /* v8.3.159 เจ้าของ: ภารกิจรอง 1 อันต่อเวฟ (ไม่นับเวฟบอส/มินิบอส) */ { const pw=this.sidePlanWave?.(d); if(pw!=null&&this.waveIndex<pw){ d._sideIdleAt=null; return; } }   /* v8.3.171 เจ้าของ: เกลี่ยภารกิจรองทั่วด่าน */ if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; d._sideWave=this.waveIndex; o.x=P.x; o.y=P.y; this.sideAsk(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
+    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex){ d._sideIdleAt=null; return; }   /* v8.3.159 เจ้าของ: ภารกิจรอง 1 อันต่อเวฟ (ไม่นับเวฟบอส/มินิบอส) */ { const pw=this.sidePlanWave?.(d); if(pw!=null&&this.waveIndex<pw){ d._sideIdleAt=null; return; } }   /* v8.3.171 เจ้าของ: เกลี่ยภารกิจรองทั่วด่าน */ if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; d._sideWave=this.waveIndex; o.x=P.x; o.y=P.y; if(!this.sideDeal?.(d,o))this.sideAsk(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
     if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex)return;
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){d._sideWave=this.waveIndex;this.chapterSideObjectStart(d,o);return;}}
   }
@@ -2986,6 +2988,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); this.harvestEventClear?.(); }   /* v8.3.200 เข้ามินิบอส/บอสกลางเหตุการณ์ = เก็บทันที ไม่ค้างบนจอ */
     if(this.mode==='wave'){
       if(this.smapWalkTick?.())return;   /* v8.3.265 เจ้าของ: จบเวฟแล้วมอนไม่เกิดในห้องเดิม · เวลา/ภารกิจ/มอนรอจนเข้าห้องถัดไป */
+      this.sitCardTick?.();
       if(!this._v83Run&&this.tickJackpotEvent(dt))return;
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
       if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */

@@ -21,6 +21,7 @@ const FX_POOL_MAX = 24;   // v8.3.95 perf C: เก็บเอฟเฟกต�
 const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่งสร้างได้ไม่เกินนี้ต่อเฟรม
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const BUILD_RUSH_N=12;   // มอนบนจออย่างน้อยเท่านี้ทันทีหลังเลือกสาย Build
+const SIT_CARD_MS=3000,SIDE_CARD_LOOK_MS=800;   // v8.3.290 การ์ดสถานการณ์อยู่บนจอ 3 วิ (นับเฉพาะตอนเล่น) · ใบภารกิจรองที่หงายค้าง 0.8 วิก่อนขึ้นกล่อง
 const MSG_WAIT_MS=5000;   // ข้อความรองรอคิวได้นานสุดเท่านี้
 /* สีปุ่มกฎเดียว: go = ไปต่อ (ทอง) · pay = จ่าย/ยืนยัน (เขียว) · alt = รอง (ม่วง) · leave = ออก (แดง) */
 const BTN={go:0xd9971c,pay:0x2f9a66,alt:0x5a3f8c,leave:0xb23a4a};
@@ -100,7 +101,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.289';
+const GAME_VERSION = '8.3.290';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)

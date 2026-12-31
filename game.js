@@ -21,6 +21,7 @@ const FX_POOL_MAX = 24;   // v8.3.95 perf C: เก็บเอฟเฟกต�
 const FX_PER_FRAME = 6;      // v5.49: เอฟเฟกต์ตกแต่งสร้างได้ไม่เกินนี้ต่อเฟรม
 // v5.50: ระดับประหยัด 0-2 (Auto ปรับตาม FPS · Low=2 · High=0) → ลดงบ FX และจำนวนมอน
 const BUILD_RUSH_N=12;   // มอนบนจออย่างน้อยเท่านี้ทันทีหลังเลือกสาย Build
+const SIT_CARD_MS=3000,SIDE_CARD_LOOK_MS=800;   // v8.3.290 การ์ดสถานการณ์อยู่บนจอ 3 วิ (นับเฉพาะตอนเล่น) · ใบภารกิจรองที่หงายค้าง 0.8 วิก่อนขึ้นกล่อง
 const MSG_WAIT_MS=5000;   // ข้อความรองรอคิวได้นานสุดเท่านี้
 /* สีปุ่มกฎเดียว: go = ไปต่อ (ทอง) · pay = จ่าย/ยืนยัน (เขียว) · alt = รอง (ม่วง) · leave = ออก (แดง) */
 const BTN={go:0xd9971c,pay:0x2f9a66,alt:0x5a3f8c,leave:0xb23a4a};
@@ -100,7 +101,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.289';
+const GAME_VERSION = '8.3.290';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -515,6 +516,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.290',date:'2026-12-31',title:'One Card at a Time',items:['Every room now opens its own situation card as you walk in','Side missions: flip 1 of 3 face-down cards, then take it or leave it']},
   {v:'8.3.289',date:'2026-12-31',title:'Clearer Fights',items:['The Pause page now shows your real regen, guard and crit','Red on the ground always means danger, and messages wait their turn','Level cards sit closer to your thumb, and button colors tell you what they do','Smoother fights on slow phones, plus a real Mid effects setting']},
   {v:'8.3.288',date:'2026-12-31',title:'Real Duo Moves',items:['Use your Unique while a Support is out: six new Duo moves hit every foe on screen','Your Support stays and keeps fighting after a Duo','Story bosses from C1-3 aim where you are going, warn for less time and use bigger rings','Strawberry Ricochet no longer fires 25% faster','Yuzu’s Minions deal 4 times the damage','Fixed: the background no longer jumps when you tap buttons in Gumdrops, Enchant and Heart Seed','Fixed: Grandma’s Pot no longer freezes when the stage boss arrives. The pot closes and Grandma’s table opens','Cinder Maw in Hunger’s Mouth has 20 times more HP and no longer falls in a second']},
   {v:'8.3.287',date:'2026-12-31',title:'A Bigger Pot for Grandma',items:['Grandma’s Pot now has 7 levels and holds three times as much','A full pot is served at once instead of waiting for the clock','Prizes at Grandma’s table cost more Flavor, and a well fed pot buys more of them']},
@@ -20194,7 +20196,8 @@ class Game extends Phaser.Scene {
     }
     else this._missionDeal=MISSION_DECK&&!this.riftMode&&!this._inTutorial?this.missionDeckDeal?.():null;   /* v8.2.6 สำรับภารกิจ + แจกไพ่ */
     this.texMissionFree?.(false);   /* v8.3.167 คืนอาร์ตภารกิจที่ด่านนี้ไม่มีทางเจอ */
-    if(this._missionDeal){ const deal=this._missionDeal; this.time.delayedCall(700,()=>{ const show=()=>{ if(this._busy())this.missionDealShow(deal,()=>{ this.sitCardFree?.(deal); if(this._busy())this.startWave(0); }); }; if(!this.sitCardPrep?.(deal,show))show(); }); }   /* v8.3.169 ใบ 117 */
+    if(this._missionDeal?.preview)this.time.delayedCall(700,()=>{ if(!this._busy())return; const go=()=>{ if(this._busy())this.startWave(0); }; if(this.prepareStageEncounter)this.prepareStageEncounter(go);else go(); });   /* v8.3.290 เจ้าของ: เลิกแจกการ์ดพร้อมกันต้นด่าน → เปิดทีละใบเมื่อเข้าห้อง (sitCardTick) */
+    else if(this._missionDeal){ const deal=this._missionDeal; this.time.delayedCall(700,()=>{ const show=()=>{ if(this._busy())this.missionDealShow(deal,()=>{ this.sitCardFree?.(deal); if(this._busy())this.startWave(0); }); }; if(!this.sitCardPrep?.(deal,show))show(); }); }   /* v8.3.169 ใบ 117 */
     else this.time.delayedCall(1400,()=>{ if(this._busy()) this.startWave(0); });
   }
   // 📜 Recipe run (R2): ไม่มีเวฟ/มินิ · ฆ่าเติม Hunger Meter เต็ม → บอสโผล่ทันที · เคลียร์เร็ว=จบเร็ว · กันค้าง: ครบ RECIPE_HUNGER_CAP วิ บอสมาเอง
@@ -21124,7 +21127,7 @@ class Game extends Phaser.Scene {
   /* v8.3.284 กล่อง Ruby โผล่ทีหลัง → เลื่อนการ์ดภารกิจกับคำอธิบายลงใต้กล่อง (เดิมทับกันจนอ่านไม่ได้) */
   rubyRoom(b){ const c=this._msnCard; if(c?.active&&c.y<b+28){ this.tweens.killTweensOf(c); c.setAlpha(1).setScale(1).setRotation?.(0); this.tweens.add({targets:c,y:b+28,duration:220,ease:'Quad.out'}); } const t=this.bannerS; if(t?.visible&&t.y<b+40)t.y=b+40; }
   /* คิวข้อความในสนาม: คำเตือน > ภารกิจ > Ruby > ของรางวัลเล็ก · รอไม่เกิน MSG_WAIT_MS แล้วขึ้นอยู่ดี */
-  fieldMsgBusy(forRuby){ if(this._inTutorial||this.state!=='play')return false; const t=this.bannerT; return !!(t?.visible&&(t.alpha??1)>.05||this._msnCard?.active||(forRuby?this._slam?.c?.active&&this._slam.kind==='loot':this._ruby)); }
+  fieldMsgBusy(forRuby){ if(this._inTutorial||this.state!=='play')return false; const t=this.bannerT; return !!(t?.visible&&(t.alpha??1)>.05||this._msnCard?.active||this._sitCard?.active||(forRuby?this._slam?.c?.active&&this._slam.kind==='loot':this._ruby)); }
   rubyNext(){ const q0=this._rubyQ||[]; if(!q0.length)return; if(this.fieldMsgBusy?.(true)){ const now=this.time.now; this._rubyHeld=this._rubyHeld||now; if(now-this._rubyHeld<MSG_WAIT_MS){ if(!this._rubyWait)this._rubyWait=this.time.delayedCall(200,()=>{ this._rubyWait=null; if(!this._ruby)this.rubyNext(); }); return; } } this._rubyHeld=0; const m=q0.shift(); if(!m)return;m.ms=Math.max(m.ms||4000,(this.voiceDuration?.('ruby',m.text)||0)+400); if(!this.rubyOn()){ this._rubyQ=[]; return; }
     const W=this.W,pad=this._pad||14,av0=58,bw=Math.min(Math.round(W*.62),260),ax=W-pad-av0/2,bx=ax-av0/2-6-bw,by=pad+138,fs=W<380?12:13,lines=rubyWrap(m.text,Math.floor((bw-26)/(fs*.6))),lh=fs+6,bh=Math.max(54,18+lines.length*lh),   /* v8.1.100 เจ้าของ: คำพูด Ruby บังจอ → ป้ายเล็กมุมขวาบน เลื่อนเข้าจากขวา */c=this.add.container(0,0).setScrollFactor(1).setDepth(64);
     const g=this.add.graphics(); g.fillStyle(0x000000,.35); g.fillRoundedRect(bx+3,by+4,bw,bh,16); g.fillStyle(0x0b0710,.94); g.fillRoundedRect(bx,by,bw,bh,16); g.lineStyle(3,0xffffff,1); g.strokeRoundedRect(bx,by,bw,bh,16); c.add(g);
@@ -24904,10 +24907,12 @@ class Game extends Phaser.Scene {
   /* v8.3.10 เจ้าของ: ภารกิจแทรกเฉพาะที่เคยเจอ (home ≤ ด่านนี้) · ของด่านนี้มาก่อน แล้วสุ่มที่เหลือ */
   /* v8.3.256 เจ้าของ: ภารกิจรอง = กองกลางกองเดียว (ทุกใบที่ปลดแล้ว home ≤ ด่านนี้) น้ำหนักเท่ากัน × อัป Atlas · ด่านที่ยังไม่เคยผ่าน: ใบใหม่ของด่านนั้นออกแน่นอน ช่องที่เหลือสุ่มจากกอง */
   /* ผ่าน C1-1 ครั้งแรก = ไม่มีภารกิจรอง (เล่นซ้ำค่อยมี) · ดาวและรางวัลผ่านครั้งแรกไม่เกี่ยวกับภารกิจรอง */
-  c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
+  sidePool(i){ const late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined'; let pool;
     if(!late)pool=C1_SIDE_EVENTS.filter(e=>e.home<=i);
     else { const c1=(typeof SIDE_C1_IN_C2==='undefined'||SIDE_C1_IN_C2)&&typeof C1_SIDE_EVENTS!=='undefined'?C1_SIDE_EVENTS.filter(e=>e.mission&&!e.g2).map(e=>({...e,half:false,types:[]})):[];
       pool=C2_SIDE_MISSIONS.filter(m=>m.home<=i).map(m=>({...m,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,types:[]})).concat(c1); }
+    return pool; }
+  c1SideDeck(i){ if(i===0&&!((Save.data||{}).stageMastery||{})[0])return []; const n=sideDealN(i),late=i>=5&&typeof C2_SIDE_MISSIONS!=='undefined',pool=this.sidePool(i);
     const first=!((Save.data||{}).stageMastery||{})[i],sure=first?pool.filter(m=>m.home===i&&!(late&&m.g2)).slice(0,n):[],deck=sure.concat(this.sideRollDeck(sure.some(m=>m.g2)?pool.filter(m=>!m.g2):pool,n-sure.length));
     if(late){ const roam=[...new Set(deck.filter(m=>m.home!==i&&m.mission).map(m=>m.mission))]; if(roam.length)try{ this.missionRoamArt?.(roam); }catch(e){} }   /* โหลดอาร์ตภารกิจของด่านอื่นที่จั่วได้ (stage-lazy) */
     return deck; }
@@ -25008,8 +25013,8 @@ class Game extends Phaser.Scene {
     if(d)d.sitSeen=[chosen.id,...seen].slice(0,6);
     return chosen;
   }
-  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;this._situ=null;const sp=d.waveSpec?.[w];if(sp){d.sit=null;this._situ={id:sp.id,w,t:0,left:0,warned:false,acc:0};this.showBanner?.(sp.emoji+' '+sp.name,sp.hint,1500);return;}   /* v8.3.154 */
-const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false}:null;}
+  startChapterSituationWave(w){const d=this._c1Combat;if(!d)return;this._situ=null;const carded=this.sitCardQueue?.(w);const sp=d.waveSpec?.[w];if(sp){d.sit=null;this._situ={id:sp.id,w,t:0,left:0,warned:false,acc:0};if(!carded)this.showBanner?.(sp.emoji+' '+sp.name,sp.hint,1500);return;}   /* v8.3.154 */
+const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{def,wave:w,state:'pending',delay:2,id:(d.sitN=(d.sitN||0)+1),marks:new Map(),left:C1_SIT_SEC,hit:false,carded}:null;}
   tickChapterSituation(d,dt){
     const S=d.sit;if(!S||S.wave!==this.waveIndex)return;
     if(S.state==='pending'){
@@ -25020,7 +25025,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       const rm=(typeof SIT_RARITY_META!=='undefined'&&SIT_RARITY_META[S.def.rarity||'common'])||{label:'',col:'#ffe9bd',bar:0xffd166,xpMul:1,sugar:0};
       S.meta=rm;
       const em=(typeof C1_SIT_EMOJI!=='undefined'&&C1_SIT_EMOJI[S.def.pattern])||'⚔️';
-      if(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil)this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,2200);
+      if(!S.carded&&(!this._bannerUntil||!this.time||this.time.now>=this._bannerUntil))this.showBanner?.((rm.label?rm.label+' · ':'')+em+' '+S.def.name,S.def.hint,2200);
       this.spawnChapterCombatPattern(d,S.def.pattern,Math.max(room,5),S);
       S.total=Math.max(S.total||0,S.marks.size);
       d.recent=[S.def.pattern,...(d.recent||[])].slice(0,2);d.last=S.def.pattern;d.delay=Math.max(d.delay||0,8);
@@ -25529,7 +25534,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* v8.3.189 เจ้าของ: เตาโกเลมไม่อยู่ในแมพแล้ว · มีชิ้นส่วนครบ G2_ASK = แผงอบขึ้นเอง 1 ครั้งต่อด่าน (Later = เก็บชิ้นไว้ด่านหน้า) */
     { const now=this.elapsed||0,o=d.objects.find(q=>q.def.g2&&!q.done); if(o&&!(o._askAt>now)&&now>=SIDE_AUTO_FIRST&&this.mode==='wave'&&this.state==='play'&&!this._stack&&!this._v83Mission&&this._g2&&!this._g2.golem&&this.g2Ready?.()){ const q=this.objectivePosition(0,1,160,240); o.x=q.x; o.y=q.y; this.chapterSideObjectStart(d,o); if(this._g2.popup){ o._askAt=Infinity; return; } } }
     if(this._stack||this._v83Mission){ d._sideIdleAt=null; return; }   /* v8.3.24 ทำได้ทีละอัน */
-    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex){ d._sideIdleAt=null; return; }   /* v8.3.159 เจ้าของ: ภารกิจรอง 1 อันต่อเวฟ (ไม่นับเวฟบอส/มินิบอส) */ { const pw=this.sidePlanWave?.(d); if(pw!=null&&this.waveIndex<pw){ d._sideIdleAt=null; return; } }   /* v8.3.171 เจ้าของ: เกลี่ยภารกิจรองทั่วด่าน */ if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; d._sideWave=this.waveIndex; o.x=P.x; o.y=P.y; this.sideAsk(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
+    if(typeof SIDE_AUTO!=='undefined'&&SIDE_AUTO){ if(this.mode!=='wave'||((this.waveTimer||0)<SIDE_AUTO_MIN_LEFT&&!(this._v83Run&&!d._autoN))){ d._sideIdleAt=null; return; } const now=this.elapsed||0,o=d.objects.find(q=>!q.done&&!q.def.g2); if(!o)return; if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex){ d._sideIdleAt=null; return; }   /* v8.3.159 เจ้าของ: ภารกิจรอง 1 อันต่อเวฟ (ไม่นับเวฟบอส/มินิบอส) */ { const pw=this.sidePlanWave?.(d); if(pw!=null&&this.waveIndex<pw){ d._sideIdleAt=null; return; } }   /* v8.3.171 เจ้าของ: เกลี่ยภารกิจรองทั่วด่าน */ if(now<(typeof SIDE_AUTO_FIRST!=='undefined'?SIDE_AUTO_FIRST:0)){ d._sideIdleAt=null; return; } if(d._sideIdleAt==null){ d._sideIdleAt=now; return; } if(now-d._sideIdleAt<SIDE_AUTO_DELAY)return; d._sideIdleAt=null; d._autoN=(d._autoN|0)+1; d._sideWave=this.waveIndex; o.x=P.x; o.y=P.y; if(!this.sideDeal?.(d,o))this.sideAsk(d,o); return; }   /* v8.3.123 ภารกิจแรก (story ข้ามเวฟได้) ไม่ต้องรอเวลาเวฟเหลือ 25 วิ */   /* v8.3.106 เริ่มเองรอบตัวผู้เล่น */
     if(typeof SIDE_ONE_PER_WAVE!=='undefined'&&SIDE_ONE_PER_WAVE&&d._sideWave===this.waveIndex)return;
     for(const o of d.objects){if(o.done||o.def.g2)continue;if(this.dist(P.x,P.y,o.x,o.y)<60){d._sideWave=this.waveIndex;this.chapterSideObjectStart(d,o);return;}}
   }
@@ -25652,6 +25657,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     if(this.mode!=='wave'){ if(this._srEv)this.seedRiftEventEnd?.(false); if(this._lure)this.clearCrownRoot?.(); if(this._sticky)this.stickyEnd?.(); this.harvestEventClear?.(); }   /* v8.3.200 เข้ามินิบอส/บอสกลางเหตุการณ์ = เก็บทันที ไม่ค้างบนจอ */
     if(this.mode==='wave'){
       if(this.smapWalkTick?.())return;   /* v8.3.265 เจ้าของ: จบเวฟแล้วมอนไม่เกิดในห้องเดิม · เวลา/ภารกิจ/มอนรอจนเข้าห้องถัดไป */
+      this.sitCardTick?.();
       if(!this._v83Run&&this.tickJackpotEvent(dt))return;
       const _obj=this.waveObjective, _timed=!this._replayMeter&&(this._v83Run||!_obj||_obj.type==='survive'||!!this._waveTimed);   /* v8.3.28 โหมดต่อเนื่อง: เวลาเวฟเดินเสมอ แม้มีภารกิจรองแบบหลักอยู่ */   // v8.2.20 เวฟภารกิจ Story นับเวลาด้วย (_waveTimed)   // นับถอยหลังเฉพาะเวฟ survive · เวฟภารกิจอื่นต้องเคลียร์ให้จบ (ไม่หมดเวลา)
       if(_timed&&!this.sideMissionPaused?.())this.waveTimer-=dt;   /* v8.3.107 เจ้าของ: เวลาเวฟหยุดระหว่างภารกิจรองทุกแบบ (กลับกฎ v8.3.28) */
@@ -26607,8 +26613,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     /* คำเตือนขึ้นทันทีและอยู่ครบ 0.9 วิ · ข้อความธรรมดาที่ตามมารอต่อท้าย (เก็บอันล่าสุด) · Ruby จางลงระหว่างคำเตือน */
     if((this.state==='play')&&!this._inTutorial&&this.time?.delayedCall){ const now=this.time.now||0,warn=/⚠|incoming|warning/i.test(String(title||''));
       if(!warn&&now<(this._bnWarnT||0)){ const first=!this._bnPend; this._bnPend=[title,sub,ms]; if(first)this.time.delayedCall(this._bnWarnT-now+20,()=>{ const p=this._bnPend; this._bnPend=null; if(p&&this.state==='play')this.showBanner(...p); }); return; }
-      if(warn){ this._bnWarnT=now+900; const rc=this._ruby?.c; if(rc?.active&&rc.setAlpha){ rc.setAlpha(.2); this.time.delayedCall(1100,()=>{ if(rc.active&&this._ruby?.c===rc)rc.setAlpha(1); }); } } }
-    this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
+      if(!warn&&this._sitCard?.active){ this._bnPend=[title,sub,ms]; return; }   /* v8.3.290 ป้ายธรรมดารอการ์ดสถานการณ์จบ */
+      if(warn){ this._bnWarnT=now+900; this._sitCard?.dim?.(); const rc=this._ruby?.c; if(rc?.active&&rc.setAlpha){ rc.setAlpha(.2); this.time.delayedCall(1100,()=>{ if(rc.active&&this._ruby?.c===rc)rc.setAlpha(1); }); } } }
+    this._bnArgs=[title,sub,ms]; this._lastBanner={t:String(title||'').slice(0,40),at:this.elapsed||0};   /* v8.3.96 journey ②: ส่งไปกับสถิติ quit */
     if(!this.bannerT||!this.bannerS)return;   // กันเรียกตอนยังNone HUD (เช่นจากหน้าเมนู) → ไม่ให้ crash
     { const rb=this._ruby?this._ruby.bottom+34:0; this.bannerT.y=Math.max(this.H*0.30,rb); this.bannerS.y=this.bannerT.y+this.H*0.06; }   // v7.9.60 ไม่ทับกรอบ Ruby
     /* v8.2.40 เจ้าของ: คำอธิบายยาวกลางจอบังสนามตอนเล่น → ระหว่างเล่น ชื่อกลางจอ ~1 วิ · คำอธิบายบรรทัดเดียวใต้แถบภารกิจ ~3 วิ */
@@ -34914,7 +34921,38 @@ Object.assign(Game.prototype,{
     if(show){ this.shockPop?.(p.x,p.y,300,0xffe9b8,4); this.orbHop(); Sfx.a45?.('wave_end',.5,.5); } this._wavePopAt=this.time?.now||0; return L.length; },
   orbHop(){ const p=this.player; let n=0; this.orbs?.children?.iterate?.(o=>{ if(n>=30||!o?.active||o._vac||o._mag)return; const d=Math.hypot(o.x-p.x,o.y-p.y); if(d>420)return; n++; const s=o.scaleX; if(!s||this.tweens.isTweening?.(o))return; this.tweens.add({targets:o,scaleX:s*1.7,scaleY:s*1.7,duration:140,delay:d*.9,yoyo:true,ease:'Quad.out'}); }); return n; },
   /* ประตูห้องถัดไปแตก (รอให้มอนแตกหมดก่อน) */
-  doorBurst(g,kind){ const wait=(this.time?.now||0)-(this._wavePopAt??-1e9)<100?FEEL.wave.ms-100:0,col={dirt:0xa9794a,pipe:0x8fc7dc,belt:0xe08a4e,ice:0xbfeaff,oven:0xff9a3c,c21:0x8fb856,c22:0xa99ae0,c23:0xffc24a,c24:0xcfe4ee,c25:0xa66ad0,c31:0xd0713a,c32:0xb5784a,c33:0xb8fff8,c34:0xe5bd55,c35:0xffd76a}[kind]||0xffe3ef; this.time?.delayedCall?.(wait,()=>{ if(!this._smap)return; for(let i=-1;i<=1;i++){ const x=g.x-Math.sin(g.a)*i*90,y=g.y+Math.cos(g.a)*i*90; this.mochiChunks?.(x,y,col,true); this.burst?.(x,y,col); } if(this.feelOn())this.shockPop?.(g.x,g.y,200,col,6); this.screenShake?.(220,.006); if(!Sfx.a46?.('door_'+kind,.7,.3)&&!Sfx.a45?.('door_break',.75,.3))this.a12?.('lg_siege_gate',.4,1); }); return wait; }
+  doorBurst(g,kind){ const wait=(this.time?.now||0)-(this._wavePopAt??-1e9)<100?FEEL.wave.ms-100:0,col={dirt:0xa9794a,pipe:0x8fc7dc,belt:0xe08a4e,ice:0xbfeaff,oven:0xff9a3c,c21:0x8fb856,c22:0xa99ae0,c23:0xffc24a,c24:0xcfe4ee,c25:0xa66ad0,c31:0xd0713a,c32:0xb5784a,c33:0xb8fff8,c34:0xe5bd55,c35:0xffd76a}[kind]||0xffe3ef; this.time?.delayedCall?.(wait,()=>{ if(!this._smap)return; for(let i=-1;i<=1;i++){ const x=g.x-Math.sin(g.a)*i*90,y=g.y+Math.cos(g.a)*i*90; this.mochiChunks?.(x,y,col,true); this.burst?.(x,y,col); } if(this.feelOn())this.shockPop?.(g.x,g.y,200,col,6); this.screenShake?.(220,.006); if(!Sfx.a46?.('door_'+kind,.7,.3)&&!Sfx.a45?.('door_break',.75,.3))this.a12?.('lg_siege_gate',.4,1); }); return wait; },
+  /* ===== v8.3.290 เจ้าของ 31 ธ.ค.: การ์ดเปิดทีละใบ ===== */
+  /* หน้าการ์ด 1 ใบ (คว่ำอยู่) · o = {art:[key,frame], em, name, col, frame} · c.flip(cb) พลิกหงาย */
+  cardUi(w,h,o){ const c=this.add.container(0,0),back=this.realTex?.('cb93_back')?[this.add.image(0,0,'cb93_back').setDisplaySize(w,h)]:[this.add.graphics().fillStyle(0x2b1d3d,1).fillRoundedRect(-w/2,-h/2,w,h,10).lineStyle(2,0xc9a3ff,.9).strokeRoundedRect(-w/2,-h/2,w,h,10),this.add.text(0,0,'🍡',{fontSize:Math.round(w*.42)+'px'}).setOrigin(.5)]; c.add(back);
+    c.flip=cb=>this.tweens.add({targets:c,scaleX:0,duration:110,ease:'Sine.easeIn',onComplete:()=>{ if(!c.active)return; back.forEach(q=>q.setVisible(false)); const g=this.add.graphics().fillStyle(0x241a33,1).fillRoundedRect(-w/2,-h/2,w,h,10).fillStyle(o.col,.16).fillRoundedRect(-w/2+3,-h/2+3,w-6,h-6,8).lineStyle(3,o.col,1).strokeRoundedRect(-w/2,-h/2,w,h,10);
+      const im=o.art&&this.realTex?.(o.art[0])?this.add.image(0,-h*.14,o.art[0],o.art[1]||0).setDisplaySize(w*.74,w*.74):this.add.text(0,-h*.14,o.em||'✨',{fontSize:Math.round(w*.42)+'px'}).setOrigin(.5),nm=this.add.text(0,h*.33,o.name||'',{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffffff',align:'center',stroke:'#1a1224',strokeThickness:3,wordWrap:{width:w-12},lineSpacing:-3}).setOrigin(.5); const k=Math.min(1,(w-10)/(nm.width||1),h*.28/(nm.height||1)); if(k<1)nm.setScale(k); c.add([g,im,nm]);
+      if(o.frame!=null&&this.realTex?.('cs105_rarity_frames'))c.add(this.add.image(0,0,'cs105_rarity_frames',o.frame).setDisplaySize(w*160/132,h*208/188)); this.tweens.add({targets:c,scaleX:1,duration:150,ease:'Back.out',onComplete:()=>{ if(c.active)cb?.(); }}); }});
+    return c; },
+  /* การ์ดสถานการณ์: จองตอนเริ่มเวฟ (โหลดภาพระหว่างเดิน) → เปิดเมื่อก้าวเข้าห้อง · เกมไม่หยุด */
+  sitCardQueue(w){ const d=this._c1Combat,lab=this._missionDeal?.preview&&!d?.delve&&this._missionDeal.labels?.[w]; if(!lab||!this.add?.container||!this.camUI)return false; const q=d.card={w,lab,hint:d.waveSpec?.[w]?.hint||d.waveSits?.[w]?.hint||'',ok:false},one={labels:{[w]:lab}},go=()=>{ q.ok=true; }; q.free=()=>this.sitCardFree?.(one); if(!this.sitCardPrep?.(one,go))go(); return true; },
+  sitCardTick(){ const d=this._c1Combat,q=d?.card; if(!q?.ok||this.state!=='play'||(this.time?.now||0)<(this._bnWarnT||0))return; d.card=null; if(q.w===this.waveIndex)this.sitCardShow(q);else q.free(); },
+  sitCardShow(q){ this._sitCard?.end?.(); const W=this.W,H=this.H,lab=q.lab,rar=lab.rarity,rm=SIT_RARITY_META[rar]||{},h=Math.round(Math.max(112,Math.min(156,H*.185))),w=Math.round(h/1.23),cy=Math.round(Math.max(112+h/2,H*.235)),L=this.camUI(this.add.container(0,0).setDepth(118)); L.setScrollFactor?.(1);
+    const c=this.cardUi(w,h,{art:lab.art,em:lab.emoji,name:lab.name,col:rm.bar||0x8fd9ff,frame:rar==='epic'?0:rar==='legend'||rar==='mythic'?2:null}),tx=this.add.text(W/2,cy+h/2+8,q.hint,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#fff4dc',align:'center',stroke:'#1a1224',strokeThickness:4,wordWrap:{width:Math.min(W-48,320)}}).setOrigin(.5,0).setAlpha(0); c.setPosition(W/2,-h); L.add([c,tx]); this._sitCard=L;
+    if(this.bannerT?.visible&&this.bannerT.alpha>.05&&this._bnArgs){ this._bnPend=this._bnArgs; this.tweens.killTweensOf([this.bannerT,this.bannerS]); this.bannerT.setAlpha(0); this.bannerS?.setAlpha?.(0); this._bannerTok=(this._bannerTok||0)+1; }   /* ป้ายที่ค้างอยู่ขึ้นใหม่หลังการ์ดจบ */
+    const snd=k=>{ try{ Sfx.playFile?.(k,.6,1); }catch(e){} }; snd('sfx_a25_card_deal_1'); this.tweens.add({targets:c,y:cy,duration:260,ease:'Back.out',onComplete:()=>{ if(!c.active)return; snd('sfx_a25_card_flip_1'); c.flip(()=>this.tweens.add({targets:tx,alpha:1,duration:160})); }});
+    let t=0,out=false; const tick=this.time.addEvent({delay:50,loop:true,callback:()=>{ if(!L.active){ tick.remove(); return; } if(!['play','levelup','paused','cinematic'].includes(this.state)||this.mode!=='wave'){ L.end(); return; } const on=this.state==='play'; L.setVisible(on); if(!on||out)return; t+=50; if(t>=SIT_CARD_MS){ out=true; this.tweens.add({targets:L,alpha:0,y:-30,duration:240,onComplete:()=>L.end()}); } }});
+    L.end=()=>{ tick.remove(); this.tweens.killTweensOf([L,c,tx]); if(L.active)L.destroy(); if(this._sitCard===L)this._sitCard=null; q.free(); const p=this._bnPend; if(p&&this.state==='play'){ this._bnPend=null; this.showBanner(...p); } };
+    L.dim=()=>{ c.setAlpha(.2); this.time.delayedCall(1000,()=>{ if(c.active)c.setAlpha(1); }); }; },
+  /* ภารกิจรอง: คว่ำ 3 ใบ แตะ 1 ใบแล้วพลิก → กล่อง Start / Skip เดิม · Skip = ไม่มีอะไรเกิดขึ้น รอบหน้ามีให้เลือกใหม่ */
+  sideOffer(def){ const pool=this.sidePool(this.stageIndex|0).filter(m=>m.mission&&!m.g2),out=[def]; while(out.length<3){ const left=pool.filter(m=>!out.some(q=>q.mission===m.mission)); if(!left.length)break; out.push(this.sideRollDeck(left,1)[0]); } if(out.length<2)return null; if(out.length<3)out.push(this.sideRollDeck(pool,1)[0]); for(let i=2;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [out[i],out[j]]=[out[j],out[i]]; } return out; },
+  /* อาร์ตของใบที่หงาย: โหลดระหว่างเกมหยุด รอไม่เกิน 2.5 วิ */
+  sideArtWait(m,cb){ let ok=false; const fire=()=>{ if(!ok){ ok=true; cb(); } }; try{ const ks=new Set([...this.missionTexKeys([m]),...(this.missionArtKeys?.(MISSION_HOME[m])||[])]); for(const k of [...ks]){ if(this.realTex(k))ks.delete(k); else this._stagePinned?.add?.(k); } if(!ks.size){ fire(); return; } this.ensureGroup(k=>ks.has(k),()=>{ try{ this.buildDeferredAnims?.(); }catch(e){} fire(); },{all:true,fx:true,quiet:true}); this.time.delayedCall(2500,fire); }catch(e){ fire(); } },
+  sideDeal(d,o){ if(!o?.def?.mission||this.state!=='play'||this._msnChoice||!this.add?.container||!this.camUI||!this.input?.on)return false; const offer=this.sideOffer(o.def); if(!offer)return false;
+    this._sitCard?.end?.(); const W=this.W,H=this.H,gap=10,w=Math.floor(Math.min(108,(W-32-gap*2)/3)),h=Math.round(w*1.23),cy=Math.round(H*.46),L=this.camUI(this.add.container(0,0).setDepth(131)),F='NunitoUI, sans-serif'; L.setScrollFactor?.(1); this.physics?.pause?.(); this.state='cinematic';
+    const X=i=>W/2+(i-1)*(w+gap),T=(y,s,sz,col)=>this.add.text(W/2,y,s,{fontFamily:F,fontStyle:'bold',fontSize:sz+'px',color:col,align:'center',stroke:'#1a1224',strokeThickness:4,wordWrap:{width:W-40}}).setOrigin(.5); L.add([this.add.rectangle(0,0,W,H,0x120a06,.72).setOrigin(0),T(cy-h/2-62,'Side mission',20,'#ffe08a'),T(cy-h/2-34,'Pick a card',14,'#ffffff')]);
+    const snd=k=>{ try{ Sfx.playFile?.(k,.6,1); }catch(e){} },cards=offer.map((m,i)=>{ const f=MC86_ORDER.indexOf(m.mission),c=this.cardUi(w,h,{art:f>=0?['mc86_faces',f]:null,em:m.icon,name:m.name||WAVE_OBJECTIVES[m.mission]?.name||m.mission,col:m.color||0x8ee04b}); c.setPosition(W/2,H/2).setScale(.3).setAlpha(0); L.add(c); this.tweens.add({targets:c,x:X(i),y:cy,scale:1,alpha:1,delay:i*90,duration:300,ease:'Back.out',onStart:()=>snd('sfx_a25_card_deal_'+(i%2+1)),onComplete:()=>{ if(c.active&&!busy)c._bob=this.tweens.add({targets:c,y:cy-6,duration:900,delay:i*120,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }}); return c; });
+    const t0=this.time.now,C={n:3,rnd:true}; let done=false,busy=false;
+    const cancel=()=>{ if(done)return; done=true; this.input?.off?.('pointerdown',tap); this.events?.off?.('shutdown',cancel); this.tweens.killTweensOf(cards); if(L.active)L.destroy(); if(this._msnChoice===C)this._msnChoice=null; if(this.state==='cinematic'){ this.state='play'; this.physics?.resume?.(); } };
+    C.cancel=cancel; C.pick=i=>{ if(done||busy||!cards[i])return; busy=true; const c=cards[i],m=offer[i]; o.def=m; this.tweens.killTweensOf(cards); cards.forEach((q,k)=>{ q.setPosition(X(k),cy).setScale(1).setAlpha(1); if(k!==i)this.tweens.add({targets:q,alpha:.3,duration:180}); }); snd('sfx_a25_card_flip_'+(i+1));
+      let left=2; const next=()=>{ if(--left||done)return; cancel(); if(this._c1Combat===d&&this.state==='play'&&!o.done)this.sideAsk(d,o); }; c.flip(()=>this.time.delayedCall(SIDE_CARD_LOOK_MS*(this.gameSpeed||1),next)); this.sideArtWait(m.mission,next); };
+    const tap=p=>{ if(done||busy||!p||this.time.now-t0<650)return; const k=(typeof RENDER_DPR!=='undefined'&&RENDER_DPR)||1,x=p.x/k,y=p.y/k,i=cards.findIndex((c,n)=>Math.abs(x-X(n))<=w/2+4&&Math.abs(y-cy)<=h/2+10); if(i>=0)C.pick(i); };
+    this._msnChoice=C; this.input.on('pointerdown',tap); this.events?.once?.('shutdown',cancel); return true; },
 });
 /* ---------- v8.3.283 ลูกเล่นบอสใหญ่ Story C1-3 ถึง C3-5 (เจ้าของ 31 ธ.ค.) ----------
    เจ้าของเลือก: จังหวะ 8/15 วิ · แก้ทางได้ = บอสเหนื่อย 2 วิ +25% · แก้ไม่ได้ = ท่าหนัก · ความถี่ท่าเดิมและขั้นต่ำตาม Chapter

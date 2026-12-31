@@ -38,7 +38,7 @@ assert.equal(g.rollCombatSituation({},2,true),null,'no card on mini wave');
 assert(method('c1PreviewDeal').includes('this.rollCombatSituation(d,w,true):null,sp=got?.special;'));
 assert(!src.includes('situSpecialRoll('),'old separate special roll removed');
 // side events: rank multiplies draw weight
-const S=vm.runInContext('(class{'+['c1SideDeck','sideRollDeck'].map(method).join('\n')+'})',ctx);const s=new S();
+const S=vm.runInContext('(class{'+['sidePool','c1SideDeck','sideRollDeck'].map(method).join('\n')+'})',ctx);const s=new S();
 {ctx.Save.data.stageMastery={3:1};ctx.Save.data.matlas.card={'side:hungerHerald':3};let hh=0;const N=30000;for(let i=0;i<N;i++)hh+=s.c1SideDeck(3).filter(e=>e.mission==='hungerHerald').length;
   // with repeats: per slot weight herald 3 / (herald 3 + 1 + 1 + 1) = 1/2
   assert(Math.abs(hh/N/3-.5)<.02,hh/N/3+' vs 0.5');ctx.Save.data.matlas.card={};}

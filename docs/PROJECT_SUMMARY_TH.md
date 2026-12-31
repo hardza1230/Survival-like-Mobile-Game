@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
 ตรวจล่าสุด: **31 ธันวาคม 2026 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.289** · `game.js` ~35.7k บรรทัด (สร้างจาก `src/00–31-*.js` รวม 35 ไฟล์)
+ฐานโค้ด: **v8.3.290** · `game.js` ~35.7k บรรทัด (สร้างจาก `src/00–31-*.js` รวม 35 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **แก้บั๊กจากเทส · v8.3.284** The Last Bite เข้าห้องทันทีหลังจ่ายและคืนสิทธิ์ถ้าโหลดไม่ผ่าน (`pinnacleRefund`) · ภารกิจรองหยุดเวลาตอนมินิบอสและตอนเดินไปห้องถัดไป (`missionClock`) · Replay หลังแพ้ใน Root Hollow กลับห้องเดิม (`hollowAgain`) · เมนูใช้คีย์บอร์ดได้ (`src/29-game-key-nav.js`) · เลือดบอส Story บท 3 โต ×1.3 ต่อด่าน
@@ -97,6 +97,7 @@
 | Login Calendar (รอปล่อย) | `LoginCal.ready` · รับได้เฉพาะวันที่ใหม่กว่าครั้งล่าสุด |
 | กันเซฟคลาวด์ทับกัน (รอปล่อย) | `Cloud.push` เขียนเฉพาะเมื่อ rev บนคลาวด์ = base ของเครื่อง · ไม่ตรง = `syncCloud` แล้วให้ผู้เล่นเลือก |
 | ลูกเล่นบอส Story C1-3 ถึง C3-5 (v8.3.283) | `src/29-game-gimmicks-boss.js` · `bossGimmick` ใน `bossThink` · oil/snow/bite/root/shroom/dive/echo/shades/lanes/flowers/mirror/pads · C3-5 ยืม 2 อย่างต่อเฟส · 8 วิแรก แล้วทุก 15 วิ · แก้ได้ = `queenTired` · พลาด = ท่าหนัก · ความถี่ท่าเดิม ×1.2/1.3/1.4 · ขั้นต่ำ 7/14 · 8/16 · 10/20% (`BOSS_GMK`) · ไม่ใช้ในฝัน/Root Hollow/Rift/มินิบอส |
+| การ์ดเปิดทีละใบ (v8.3.290) | `sitCardQueue/Tick/Show` (`SIT_CARD_MS` 3 วิ) แทนการแจกพร้อมกันใน Story · `sideDeal` / `sideOffer` ภารกิจรองเลือก 1 ใน 3 ใบคว่ำ |
 | UX/VFX 26 ข้อ (v8.3.289) | `WARN_RED` · `BTN` · `UQ_STAGE` · `fieldMsgBusy` (`MSG_WAIT_MS` 5 วิ) · `levelCardsDrop` · `buildPickRush` · `PERF.mob` · `vfxMid` · `pauseStats` = stat หน้า Pause ใช้สูตรเดียวกับในสนาม |
 | บอส Story ดักทาง (v8.3.288) | `BOSS_LEAD` / `bossAim` / `bossHazMul` (`src/29-game-gimmicks-boss.js`) · บอสใหญ่ C1-3 ถึง C3-5: 60% เล็งจุดที่ผู้เล่นกำลังเดินไป (ไกลสุด 200 px) 40% เล็งตัว · เวลาเตือนบท 1/2/3 = 0.96/0.80/0.70 วิ · วงใหญ่ขึ้น 25% · ดาเมจเท่าเดิม |
 | ท่าผสาน Duo (v8.3.288) | กด Unique ตอนตัวรองอยู่ → `supportDuoMove` ตามตัวรอง (`DUO_MOVES`): Strawberry Storm · Grand Blizzard · Giant Bear Fist · Thunder Dome · Citrus Comets · Prism Wheel · ออกหลังแถบ DUO หาย 1.18 วิ · โดนทุกตัวบนจอ 4 วิของดาเมจฮีโร่หลัก บอสครึ่งเดียว (`SUPPORT_DUO`) · จบแล้วตัวรองสู้ต่อจนครบเวลา ไม่ปล่อย Unique ซ้ำ |
