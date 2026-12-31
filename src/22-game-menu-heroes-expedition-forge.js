@@ -2111,6 +2111,7 @@
     if(this.state!=='menu')return;
     this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;
     if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;   /* The Last Bite อยู่ด่าน 14 เท่านั้น: ค้างจากรอบก่อน = ไม่พาห้องอื่นไปเป็นบอสง่าย */
+    if(this._botwRequested&&(idx!==Events.botwBoss()||this.stageDiff!==EVENT_BOTW_DIFF)){this._botwRequested=false;this._bossRushRequested=false;this._farmFocusRequested=null;}   /* คำขอ Boss of the Week ที่ค้าง: ห้ามพาด่านอื่นหรือความยากอื่นไปนับเป็นบอสประจำสัปดาห์ */
     const endgameRequested=!!(this._recipeRequested||this._riftRequested||this._bossRushRequested||this._pinnacleRequested);
     if(endgameRequested&&!this._farmFocusRequested){this.openEndgamePreparation(idx);return;}
     this.clearYuzuCrew();

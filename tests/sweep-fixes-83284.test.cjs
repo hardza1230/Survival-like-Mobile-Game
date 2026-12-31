@@ -26,4 +26,8 @@ const Save={data:{},power:()=>1,addSugar:v=>paid+=v},any=()=>new Proxy(function(
 const g=new Function('Save','Stats','Sfx','Tele',"return {"+q+"}")(Save,{end(){}},any(),any());
 for(const rush of [true,false]){paid=0;done=0;layer=0;const s=new Proxy(Object.assign(g,{bossRush:rush,_sugarDeposited:false,sugarStage:70,kills:0,_dream:null,_mouthRed:null,recipeMode:false,state:'paused',lowHpVig:null,_arenaFogCast:null,storyLayer:{setVisible(){},removeAll(){layer++;}},finishBossRush(w){assert.equal(w,false);done++;Save.addSugar(this.sugarStage);},showStageSummary(){done++;}}),{get:(t,k)=>k in t?t[k]:typeof k==='string'&&!k.startsWith('_')?any():undefined});
 g.quitStage.call(s);assert.equal(done,1,'quit ends the run');assert.equal(paid,70,'Sugar is paid once');assert.equal(layer,rush?1:0);}}
+// Boss of the Week starts at once, and a leftover request never turns another stage into it
+assert(R('21-game-menu-hub.js').includes("this._botwRequested=true; this._farmFocusRequested='all'; this.startRun(i); }"));
+{const f=R('22-game-menu-heroes-expedition-forge.js'),line=f.split('\n').find(l=>l.includes('if(this._botwRequested&&(idx!==')),run=new Function('Events','EVENT_BOTW_DIFF','return function(idx){'+line+'\n}')({botwBoss:()=>6},2);
+for(const [idx,d,keep] of [[6,2,true],[0,1,false],[6,1,false],[0,2,false]]){const s={_botwRequested:true,_bossRushRequested:true,_farmFocusRequested:'all',stageDiff:d};run.call(s,idx);assert.equal(s._botwRequested&&s._bossRushRequested,keep);}}
 console.log('sweep fixes ok');

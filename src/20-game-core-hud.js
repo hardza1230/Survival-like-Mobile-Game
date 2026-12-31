@@ -395,7 +395,7 @@ class Game extends Phaser.Scene {
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
     const ticket=this._stageLoadTicket;
     const again=()=>{if(ticket!==this._stageLoadTicket)return;this._stageLoadTicket++;if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this.pinnacleRefund?.();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this.pinnacleRefund?.();if(this._botwRequested){this._botwRequested=false;this._bossRushRequested=false;this._farmFocusRequested=null;}this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
     const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{back();this.menuToast?.('Artwork is still loading — please try again.');}
   }
   ensureStageArt(idx,done){

@@ -1621,7 +1621,7 @@
     }
     this.menu.setVisible(true);
   }
-  startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this.startRun(i); }
+  startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this._farmFocusRequested='all'; this.startRun(i); }
   /* v8.3.177 เจ้าของ 22 ธ.ค.: หน้า Event แบบ A + หน้าย่อย Rift ชุดเดียวกัน · ใช้ภาพเดิมในเกม · ภาพยังไม่มา = กล่องวาดด้วยโค้ด */
   loadEventPageArt(){ if(this._evPageArt)return; const miss=EVENT_PAGE_KEYS.filter(k=>!this.realTex(k)); if(!miss.length)return; this._evPageArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._evPageArt=false; if(this.state==='menu'&&this.menuScreen==='event')this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._evPageArt=false; } }

@@ -13836,7 +13836,7 @@ class Game extends Phaser.Scene {
     try{Tele.ev('stage_art_failed',{stage:idx,reason,keys:missing.slice(0,12),count:missing.length});}catch(e){}
     const ticket=this._stageLoadTicket;
     const again=()=>{if(ticket!==this._stageLoadTicket)return;this._stageLoadTicket++;if(this.state==='menu')this.startRun(idx);else retry?.();};
-    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this.pinnacleRefund?.();this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
+    const back=()=>{if(ticket!==this._stageLoadTicket)return;this.cancelMissionEntry();this.pinnacleRefund?.();if(this._botwRequested){this._botwRequested=false;this._bossRushRequested=false;this._farmFocusRequested=null;}this._stageLoadTicket++;this._runWatchN++;this._enteringStageArt=false;this._stagePinned=null;window.GameLoader?.hide?.();if(this.state==='menu')this.buildMenuScreen();else this.showMenu?.();};
     const L=window.GameLoader;if(L?.error)L.error('Some artwork could not be prepared. Check your connection and try again.',again,back);else{back();this.menuToast?.('Artwork is still loading — please try again.');}
   }
   ensureStageArt(idx,done){
@@ -16832,7 +16832,7 @@ class Game extends Phaser.Scene {
     }
     this.menu.setVisible(true);
   }
-  startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this.startRun(i); }
+  startBotw(){ const i=Events.botwBoss(); this.stageDiff=EVENT_BOTW_DIFF; this._bossRushRequested=true; this._botwRequested=true; this._farmFocusRequested='all'; this.startRun(i); }
   /* v8.3.177 เจ้าของ 22 ธ.ค.: หน้า Event แบบ A + หน้าย่อย Rift ชุดเดียวกัน · ใช้ภาพเดิมในเกม · ภาพยังไม่มา = กล่องวาดด้วยโค้ด */
   loadEventPageArt(){ if(this._evPageArt)return; const miss=EVENT_PAGE_KEYS.filter(k=>!this.realTex(k)); if(!miss.length)return; this._evPageArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._evPageArt=false; if(this.state==='menu'&&this.menuScreen==='event')this.buildMenuScreen(); },{all:true,quiet:true}); }catch(e){ this._evPageArt=false; } }
@@ -19840,6 +19840,7 @@ class Game extends Phaser.Scene {
     if(this.state!=='menu')return;
     this.clearMysteryCards();this._bossLootOpen=false;this._bossRerolled=false;
     if(this._pinnacleRequested&&idx!==14)this._pinnacleRequested=false;   /* The Last Bite อยู่ด่าน 14 เท่านั้น: ค้างจากรอบก่อน = ไม่พาห้องอื่นไปเป็นบอสง่าย */
+    if(this._botwRequested&&(idx!==Events.botwBoss()||this.stageDiff!==EVENT_BOTW_DIFF)){this._botwRequested=false;this._bossRushRequested=false;this._farmFocusRequested=null;}   /* คำขอ Boss of the Week ที่ค้าง: ห้ามพาด่านอื่นหรือความยากอื่นไปนับเป็นบอสประจำสัปดาห์ */
     const endgameRequested=!!(this._recipeRequested||this._riftRequested||this._bossRushRequested||this._pinnacleRequested);
     if(endgameRequested&&!this._farmFocusRequested){this.openEndgamePreparation(idx);return;}
     this.clearYuzuCrew();
