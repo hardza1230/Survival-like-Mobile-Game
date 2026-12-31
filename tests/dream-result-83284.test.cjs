@@ -8,4 +8,5 @@ const draw=(W,H)=>{const box=[];const g=Object.assign({},ctx.G,{W,H,over:o(),sce
 for(const [w,h] of [[320,568],[360,640],[375,667],[390,844]]){const r=draw(w,h);assert.equal(r.b.length,2);for(const b of r.b)assert(b.y>=0&&b.y+b.h<=h&&b.x>=0&&b.x+b.w<=w,w+'x'+h+' '+JSON.stringify(b));if(h===844)assert.equal(r.box.length,0,'normal phones look the same');}
 {const s=draw(320,568),c=s.box[0],b=s.b[1];assert(Math.abs(c.x+c.s*160-160)<.01&&b.h<48&&b.h>38,'tap area is scaled with the picture');}
 assert(/bm_drop_glow'\); items\.splice\(3,0,s\)/.test(fs.readFileSync('src/29-game-dream-bosses.js','utf8')),'glow behind the text');
+assert(src.includes('Math.max(2600,(this.cameras.main.worldView?.bottom||0)-r.dark+300)'),'darkness reaches below the screen');
 console.log('dream result ok');
