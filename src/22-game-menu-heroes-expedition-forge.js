@@ -1309,7 +1309,9 @@
       else { this._zone(cx,y,cw,ch,open); this.tapZones[this.tapZones.length-1].tag='chest_'+c.id; }
       y+=ch+10; });
     this.menu.add(this.add.text(w/2,y+2,'Chests drop gear for your current item level · paid with Sugar you earn by playing',{fontFamily:'sans-serif',fontSize:'10px',color:'#c5b5d1',align:'center',wordWrap:{width:w-36}}).setOrigin(.5,0)); }
-  bagFullGo(){ if(!Save.gearInventoryFull?.())return false; Sfx.error?.(); this.menuScreen='gear'; this.buildMenuScreen(); this.menuToast?.('🎒 Gear Bag is full · dismantle something first','#ffb3c8'); return true; }
+  /* v8.3.284 กระเป๋าเต็ม: หีบของขวัญเก็บไว้ เปิดให้เมื่อมีที่ว่าง (เดิมถูกย่อยเป็น Thread) · หีบซื้อ/หีบฟรี = ยังไม่เปิด */
+  chestKeep(c,isFree){ if(isFree==='sugar'||!Save.gearInventoryFull?.())return false; const d=Save.data,gift=['weekly','gift','login'].includes(isFree); if(gift){ if(isFree==='login')delete d.loginChest; (Array.isArray(d.chestHold)?d.chestHold:(d.chestHold=[])).push(c.id); Save.save(); } this.bagFullGo(gift); return true; }
+  bagFullGo(kept){ if(!Save.gearInventoryFull?.())return false; Sfx.error?.(); this.menuScreen='gear'; this.buildMenuScreen(); this.menuToast?.(kept?'🎒 Bag full · your chest is kept until you make room':'🎒 Gear Bag is full · dismantle something first','#ffb3c8'); return true; }
   chestVisual(c,x,y,sz){ for(const k of ['chest_'+c.id,'prize_chest','chest']){ if(this.realTex(k)){ const im=this.add.image(x,y,k); im.setScale(sz/Math.max(im.width,im.height)); if(k!=='chest_'+c.id&&c.id==='silver')im.setTint(0xd8e2f0); return im; } }
     return this.add.text(x,y,'🧰',{fontSize:Math.round(sz*.7)+'px'}).setOrigin(.5); }   // ใบสั่งอาร์ต 40 จะส่ง chest_silver/chest_gold
   /* v8.1.142 owner 🐞 "chest effects not grand": confetti + light rings by rarity (code-drawn, no new art) */
@@ -1320,13 +1322,14 @@
     for(let k=0;k<rings;k++){ const rg=this.add.circle(x,y,30,color,0).setStrokeStyle(6-k,color,.95); this.menu.add(rg); this.tweens.add({targets:rg,scale:tier==='legend'?9:6,alpha:0,delay:k*180,duration:750,ease:'Cubic.out',onComplete:()=>rg.destroy()}); }
     if(tier==='legend'||tier==='epic')this.time.delayedCall(220,()=>this.screenFlash?.(0xffffff,tier==='legend'?.45:.25,260)); }
   /* v8.3.281 หีบที่จ่ายหรือรับแล้วแต่แอปถูกปิดก่อนเผยของ → แจกให้ตอนกลับเข้าเมนู */
-  chestPendingClaim(){ const d=typeof Save!=='undefined'&&Save.data; if(!d||!(d.pendingChest||d.loginChest)||this.state!=='menu'||this._chestOpen||this._gachaBusy||this._loginC?.active)return null; const got=[];
+  chestPendingClaim(){ const d=typeof Save!=='undefined'&&Save.data; if(!d||!(d.pendingChest||d.loginChest||(Array.isArray(d.chestHold)&&d.chestHold.length))||Save.gearInventoryFull?.()||this.state!=='menu'||this._chestOpen||this._gachaBusy||this._loginC?.active)return null; const got=[];
     const give=(o,lv,s,t)=>{ let it=null; for(const g of o){ it=this.grantGear(g,{gacha:true,itemLevel:lv}); if(it)break; } if(it)got.push(it.name); else { if(s)Save.addSugar(s); if(t)Save.addThreads(t); got.push('🍬 +'+s+' Sugar'); } };
-    const p=d.pendingChest,l=d.loginChest; delete d.pendingChest; delete d.loginChest;
+    const p=d.pendingChest,L=[]; delete d.pendingChest;
     if(p){ const o=(Array.isArray(p.o)?p.o:[]).filter(g=>['common','rare','epic','legend'].includes(g)); give(o.length?o:['common'],Math.max(1,Math.min(100,+p.lv||1)),Math.max(0,Math.min(5000,+p.s||0)),Math.max(0,Math.min(20,+p.t||0))); }
-    if(l){ const c=CHESTS.find(x=>x.id===l)||CHESTS[0],r=shopLvRange(); give([pickWeighted(c.odds),'epic','rare','common'],r.lo+Math.floor(Math.random()*(r.hi-r.lo+1)),Math.round(chestSugarCost(c)*.5),0); }
+    if(d.loginChest){ L.push(d.loginChest); delete d.loginChest; } if(Array.isArray(d.chestHold)){ L.push(...d.chestHold.slice(0,20)); delete d.chestHold; }
+    while(L.length){ if(Save.gearInventoryFull?.()){ d.chestHold=L; break; } const l=L.shift(),c=CHESTS.find(x=>x.id===l)||CHESTS[0],r=shopLvRange(); give([pickWeighted(c.odds),'epic','rare','common'],r.lo+Math.floor(Math.random()*(r.hi-r.lo+1)),Math.round(chestSugarCost(c)*.5),0); }
     Save.save(); this.time?.delayedCall?.(900,()=>this.menuToast?.('🧰 Your unopened chest: '+got.join(' · '),'#ffe9a8')); return got; }
-  openChest(c,isFree){ if(this._gachaBusy)return; if((!isFree||isFree===true)&&this.bagFullGo?.())return; const d=Save.data; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
+  openChest(c,isFree){ if(this._gachaBusy)return; const d=Save.data; if(this.chestKeep?.(c,isFree))return; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
     let tier=pickWeighted(c.odds); if(!d.firstChestDone){ d.firstChestDone=1; tier='common'; }   /* v8.3.13 เจ้าของ: กล่องแรกของผู้เล่นใหม่ (ช่วงสอน) = ของ Common 1 ชิ้นเสมอ */
     else if(c.id==='silver'&&tier==='legend')(d.secrets||(d.secrets={})).silverLegend=1; if(c.id==='gold'){ d.chestPity=(d.chestPity||0)+1; if(tier==='legend'||d.chestPity>=CHEST_PITY){ tier='legend'; d.chestPity=0; } }
     const lv=shopLvRange(),ilv=c.ilv||lv.lo+Math.floor(Math.random()*(lv.hi-lv.lo+1));
