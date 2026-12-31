@@ -1596,7 +1596,8 @@
   evIcon(k,x,y,s){ if(!this.realTex?.(k))return null; const im=this.add.image(x,y,k).setDisplaySize(s,s); this.menu.add(im); return im; }
   lobbyFestival(){ if(typeof Events==='undefined'||!Events.open()||!Events.festival())return; const w=this.W,h=this.H;   /* v8.3.87 ใบ 107: หิมะ + พวงมาลัยช่วงเทศกาล */
     if(this.realTex('vfx_ev_snow')){ this.tuFrames('vfx_ev_snow'); const sn=this.add.image(w/2,h/2,'vfx_ev_snow','cell0').setDisplaySize(w,h).setAlpha(.85); this.menu.add(sn); let f=0; this.hubEvery(90,0,()=>{ if(sn.active)sn.setFrame('cell'+(f=(f+1)%12)); }); }
-    if(this.realTex('lb_ev_winter_garland')){ const gw=Math.min(w,420),ga=this.add.image(w/2,0,'lb_ev_winter_garland').setOrigin(.5,0).setDisplaySize(gw,gw/6); this.menu.add(ga); } }
+    if(this.realTex('lb_ev_winter_garland')){ const gw=Math.min(w,420),mk=(x,o)=>{ const q=this.add.image(x,0,'lb_ev_winter_garland').setOrigin(o,0).setDisplaySize(gw,gw/6); this.menu.add(q); return q; };
+      if(w<=420)mk(w/2,.5); else { const L=mk(0,0),R=mk(w,1),hw=L.width/2; L.setCrop(0,0,hw,L.height); R.setCrop(hw,0,hw,R.height); } }   /* v8.3.284 จอกว้าง: แยกพวงไปสองมุมจอ (เดิมกองกลางจอ บัง Sugar กับชื่อฮีโร่) */ }
   lobbyEventBtn(x,y){ if(typeof Events==='undefined')return; const weekly=Events.open();if(!weekly&&!this.hmRedWallet().seen)return; this.loadEventArt(); const ev=Events.current(),s0=54,g=this.add.graphics(),fest=ev.id==='winter';
     g.fillStyle(fest?0x1d3550:0x3a1f48,.95).fillRoundedRect(x,y,s0,s0,12).lineStyle(2,fest?0xbfe6ff:0xffd166,1).strokeRoundedRect(x,y,s0,s0,12); this.menu.add(g);
     if(!this.evIcon('ic_side_event',x+s0/2,y+s0*.38,32))this.menu.add(this.add.text(x+s0/2,y+s0*.4,ev.emoji,{fontSize:'22px'}).setOrigin(.5)); this.hubText(x+s0/2,y+s0-12,'Event',10,'#fff0df',.5);
