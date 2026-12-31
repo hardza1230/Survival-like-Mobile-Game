@@ -10527,11 +10527,12 @@ const DailyQ={
 const LOGIN_CAL=(()=>{const W=[{k:'sugar',n:150,emoji:'🍬',name:'Sugar'},{k:'thread',n:20,emoji:'🧶',name:'Thread'},{k:'cur',n:3,emoji:'✨',name:'Crafting'},{k:'silver',emoji:'🧰',name:'Silver Chest'},{k:'thread',n:30,emoji:'🧶',name:'Thread'},{k:'sugar',n:600,emoji:'🍬',name:'Big Sugar'},{k:'gold',emoji:'👑',name:'Gold Chest'}];return [...W,...W,...W,...W,{k:'cur',n:6,emoji:'✨',name:'Crafting'},{k:'gold',emoji:'👑',name:'Gold Chest',big:true}];})(),LOGIN_DAYS=LOGIN_CAL.length;
 const LoginCal={
   data(){ let c=Save.data.loginCal; if(!c||typeof c.i!=='number'){ c=Save.data.loginCal={i:0,last:''}; } return c; },
-  ready(){ try{ return this.data().last!==localDayKey(); }catch(e){ return false; } },
+  /* v8.3.284 เจ้าของ (31 ธ.ค.): รับได้เฉพาะวันที่ใหม่กว่าครั้งล่าสุด · เดิมสลับวันที่ในเครื่องไปมาแล้วรับซ้ำได้ */
+  ready(){ try{ return localDayKey()>String(this.data().last||''); }catch(e){ return false; } },
   amount(r){ const ch=Math.min(2,Math.floor(((Save.data&&Save.data.unlockedStage)||0)/5)); return r.k==='sugar'?Math.round(r.n*(1+ch*.5)):r.n; },
   label(r){ return r.k==='silver'||r.k==='gold'?r.name:r.emoji+' '+this.amount(r); },
   // รับรางวัลวันนี้ → {r, lines, chest} · chest = id หีบที่ต้องเปิด (ฉากเปิดหีบทำที่ Game)
-  claim(){ const c=this.data(),day=localDayKey(); if(c.last===day)return null; const i=((c.i%LOGIN_DAYS)+LOGIN_DAYS)%LOGIN_DAYS,r=LOGIN_CAL[i],n=this.amount(r),lines=[]; let chest=null;
+  claim(){ const c=this.data(),day=localDayKey(); if(!this.ready())return null; const i=((c.i%LOGIN_DAYS)+LOGIN_DAYS)%LOGIN_DAYS,r=LOGIN_CAL[i],n=this.amount(r),lines=[]; let chest=null;
     const dq=typeof DailyQ!=='undefined'?DailyQ:{}; dq._mute=true;
     try{ if(r.k==='sugar'){ Save.addSugar(n); lines.push('🍬 +'+n+' Sugar'); }
       else if(r.k==='thread'){ Save.addThreads(n); lines.push('🧶 +'+n+' Thread'); }
