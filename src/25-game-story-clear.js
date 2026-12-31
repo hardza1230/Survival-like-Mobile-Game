@@ -158,8 +158,10 @@
   /* v8.3.209 กระแทกหน้าจอ: หน้าเมนู/วงล้ออยู่บนกล้อง UI → screenShake เดิมสั่นไม่ถึง · ทุกอันใช้ค่าสั่นจอใน Settings (0 = ปิด) */
   shakeMul(){ const l=Save.data.settings?Number(Save.data.settings.shake):1; return !(l>0)?0:l===2?1:.62; }
   /* ซูมเข้านิดเดียวระหว่างสั่น กันขอบฉากโผล่ */
-  uiShake(ms,i){ const m=this.shakeMul(); if(!m||!this.uiCam?.shake)return; this.uiCam.shake(ms,i*m); const z=1+2.2*i*m; if((this._uiZ||1)<z){ this._uiZ=z; this.uiZoomTo(1,ms+60,'Expo.in'); } }
-  uiZoomSet(z){ this._uiZ=z; this.uiCam?.setZoom?.(RENDER_DPR*z); }
+  /* Phaser คูณระยะสั่นด้วย zoom ของกล้อง (= RENDER_DPR) → จอชัดยิ่งสั่นไกล ขอบขวา/บนโผล่ · หารกลับเป็นขนาดเท่าจอ 2x และซูมค้างไว้ให้พอดีจนหยุดสั่น (uiPunch ลดซูมก่อนไม่ได้) */
+  uiShake(ms,i){ const m=this.shakeMul(); if(!m||!this.uiCam?.shake)return; const k=i*m*2/Math.max(1,RENDER_DPR),f=1+2.1*k*RENDER_DPR,now=this.time?.now||0; this.uiCam.shake(ms,k); if(!(this._uiF>f&&now<this._uiFt))this._uiF=f; this._uiFt=Math.max(this._uiFt||0,now+ms+40); this.uiZoomSet(this._uiZ||1);
+    this.time?.delayedCall?.(ms+60,()=>{ if((this.time?.now||0)<this._uiFt)return; const z=Math.max(this._uiF||1,this._uiZ||1); this._uiF=1; this.uiZoomSet(z); this.uiZoomTo(1,140); }); }
+  uiZoomSet(z){ this._uiZ=z; this.uiCam?.setZoom?.(RENDER_DPR*Math.max(z,(this.time?.now||0)<(this._uiFt||0)?this._uiF||1:1)); }
   uiZoomTo(z,ms,ease='Quad.out'){ if(!this.uiCam?.setZoom||!this.tweens||(z!==1&&!this.shakeMul()))return; const q=this._uiZq||(this._uiZq={z:1}); this.tweens.killTweensOf(q); q.z=this._uiZ||1; this.tweens.add({targets:q,z,duration:ms,ease,onUpdate:()=>this.uiZoomSet(q.z),onComplete:()=>this.uiZoomSet(z)}); }
   uiPunch(z=.06,ms=260){ if(!this.shakeMul())return; this._uiZ=1+z*this.shakeMul(); this.uiZoomTo(1,ms,'Cubic.out'); }
   /* กล้องสนามกระตุกซูมตอนฆ่าตัวใหญ่ */
