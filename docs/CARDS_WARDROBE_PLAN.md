@@ -61,3 +61,49 @@
 1. Wardrobe stat + แก้กฎรายได้ (LAUNCH_RULES กฎ 4, CLAUDE.md §2, GAME_PILLARS)
 2. การ์ด: ดรอป รู แปลง Gumdrop หน้า Upgrade (ใช้ภาพมอน/บอสที่มีอยู่ในกรอบการ์ดไปก่อน)
 3. ใบสั่งอาร์ต 140 การ์ด 30 ใบ · ตัดส่วน Gumdrop ออกจากใบ 139
+
+## D. มอนทุกตัวมีการ์ด (เจ้าของ 31 ธ.ค. · รอยืนยันตาราง · ยังไม่ทำ)
+เจ้าของเลือกแล้ว: ผลร่วม 20 แบบ · ดรอปคง 1/6,000 ต่อตัว · มินิบอสมีการ์ด ดรอป 1% · รวม 94 มอน + 15 มินิบอส + 15 บอส = 124 ใบ
+กติกา: ผลเดียวกันใส่รวมได้ไม่เกิน 2 ใบ แม้มาจากมอนคนละตัว · การ์ดมินิบอสกับบอสใส่ชนิดละ 1 ใบ
+เกมจริงใน Chapter 3 ใช้มอนเฉพาะด่านแล้ว (ใบ 129) การ์ด 5 ใบเดิม (Ash Mochi, Apple Sniper, Glass Shard, Shield Knight, Crownseed Pod) จึงย้ายไปเป็นตัวจริงของด่าน ผลเท่าเดิม
+
+| ผล | มอน |
+|---|---|
+| ⚔ ฆ่าครบ 20 ตัว Damage +10% 3 วิ | Sour Worker Ant · Boiling Mochi Ember · Thornbud Stalker · Crown Rootling · Lock Imp |
+| ⚔ Damage +8% ใส่มอนไกล | Acid Spitter Ant · Sewage Spitter Bubble · Banquet Eye · Stinger Marksman · Cherry Slinger |
+| ⚔ Damage +8% ใส่มอนใกล้ | Charcoal Furnace Golem · Crown Oven Guard · Plough Boar · Stump Gnasher · Root Paladin |
+| ⚔ ตีตัวเดิมซ้ำแรงขึ้นสูงสุด +8% | Crown-Ripper Fiend · Vine Hunter · Needle Wasp · Razor Dragonfly |
+| ⚔ มอนที่ตายมีโอกาส 5% ระเบิด | Acid Bomber Ant · Ferment Pressure Sac · Chili Pressure Pot · Mold Sac · Bursting Grain Sack · Cursed Seed |
+| ⚔ คริมีโอกาส 15% ทำให้ติดไฟ | Dashing Chili · Rotting Fig |
+| ⚔ Crit damage +20% | Dashing Ice Shard · Void Shard · Bramble Assassin · Shardling |
+| ⚔ Crit chance +3% (ใหม่) | Acid Poison Ant · Air-Gun Chili Grinder · Puffcap Sniper · Thunder Husk · Lens Bloom · Drawer Archer |
+| ⚔ Dash ผ่านมอนทำดาเมจ | Dasher Ant · Autumn Leafblade · Thorn Charger · Thorn Panther |
+| ⚔ ใช้ Unique แล้วตีเร็วขึ้น 10% 4 วิ | Thorn Oracle · Threadweaver Oracle · Four-Faced Wisp · Chandelier Walker · Hollow Acolyte |
+| ⚔ Damage +6% ใส่ Elite มินิบอส บอส (ใหม่) | Siege Ant · Dirge Moth · Root Choir Leech · Bronze Owl Sentinel · Hand of the Throne |
+| 🛡 ติดช้าสั้นลง 40% | Rotten Foam Spawn · Cold Syrup Turret · Mycelium Drifter · Boiling Honey Sac · Smoke Cloche |
+| 🛡 โดนตีแล้วมอนรอบตัวช้า 1.5 วิ (ทุก 8 วิ) | Frozen Sugar Spirit · Frost Pressure Bubble · Frozen Bellwraith · Sealed Jar |
+| 🛡 ฆ่ามอนฟื้น 1 HP | Bomb-Mouth Truffle · Rotten Fruit Pod · Sporeling · Bloom Sprout · Core Gnawer |
+| 🛡 เก็บ XP 50 เม็ด วิ่งเร็วขึ้น 8% 3 วิ | Hive Husk Drone · Summer Sunscarab · Memory Seed Bomb · Cinder Locust · Watching Bloom |
+| 🛡 หลัง Dash โดนตีเบาลง 10% 1.5 วิ | Backflow Fiend · Cap Hopper · Straw Reaperling · Peel Serpent |
+| 🛡 ไม่โดนตี 10 วิ ได้โล่ 4% HP | Armored Grate Crab · Frozen Gate Warden · Mycelium Bulwark · Bark Bulwark · Framework Crab · Strongbox Guard |
+| 🛡 HP สูงสุด +5% (ใหม่) | Armored Soldier Ant · Root-Back Beetle · Comb Knight · Haystack Hulk · Harvest Husk |
+| 🛡 ระยะเก็บของ +12% (ใหม่) | Scout Ant · Spore Lantern · Hungry Grub · Husk Crow · Key Hound |
+| 🛡 หัวใจฟื้นเพิ่ม 10% (ใหม่) | Loose Pipe Bubble · Ferment Sprout · Equinox Gardener · Sap Oracle |
+
+| ด่าน | การ์ดมินิบอส |
+|---|---|
+| C1-1 | ⚔ Ruby-Fang Guard · Damage +12% ใส่ Elite และมินิบอส |
+| C1-2 | 🛡 Valve Maw · หัวใจฟื้นเพิ่ม 20% |
+| C1-3 | ⚔ Boiling Pan · Damage +12% ใส่มอนติดไฟ |
+| C1-4 | ⚔ Giant Ice Block · Damage +12% ใส่มอนที่ช้าหรือแข็ง |
+| C1-5 | ⚔ Banquet Executioner · Damage +15% ใส่มอนเลือดต่ำกว่า 25% |
+| C2-1 | ⚔ Sporewarden Mantis · ตีครั้งแรกใส่มอนแต่ละตัวแรงขึ้น 25% |
+| C2-2 | 🛡 Fungal Juggernaut · HP สูงสุด +8% |
+| C2-3 | ⚔ Royal Stinger · Crit chance +5% |
+| C2-4 | ⚔ Season Keeper · Unique พร้อมใช้เร็วขึ้น 10% |
+| C2-5 | 🛡 Ancient Root Knight · ยืนนิ่งโดนตีเบาลง 10% |
+| C3-1 | ⚔ Scarecrow Reaper · ฆ่าครบ 50 ตัว คูลดาวน์ Unique ลด 1 วิ |
+| C3-2 | 🛡 Husk Gardener · ผ่านห้องฟื้น 5% HP |
+| C3-3 | 🛡 Prism Sentinel · ล้ม Elite ได้โล่ 6% HP |
+| C3-4 | 🛡 Vault Keeper · Sugar +6% |
+| C3-5 | ⚔ Crown Thorn Knight · โดนตีแล้ว Damage +12% 4 วิ |

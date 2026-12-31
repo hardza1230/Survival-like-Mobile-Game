@@ -2,7 +2,7 @@
 
 # Latest delivery: v8.3.292 — Monster Cards
 
-- Owner, Dec 31: a card system like the classic one, with card slots on gear, in place of the permanent Gumdrops. NOT live yet. Way back: `c3d0e064` (v8.3.290, live).
+- Owner, Dec 31: a card system like the classic one, with card slots on gear, in place of the permanent Gumdrops. Live Dec 31. Way back: `c3d0e064` (v8.3.290).
 - 30 cards (`MCARDS` in src/11): one monster and one boss per Story stage. Attack cards fit weapon, gloves and ring; Guard cards fit armor, boots and amulet. Every card is an effect with a moment to play for, not a flat stat list. Effects, drops and the page live in the new `src/29-game-monster-cards.js`.
 - Slots come from the gear worn there: Rare and Epic 1, Legend 2 (`mcardCap`), at most 12. Two of the same monster card add up, a boss card goes in once. Taking out is free. With weaker gear the extra card stays but sleeps.
 - Drops after Chapter 2: any normal monster 1 in 6,000 for its stage card (x0.5 in a Dream), Story boss 1% and sure on the 100th win without it, Hunger Crack and Rift boss 5% for a random monster card. 3 spare copies of a monster card = 1 monster card of choice.
