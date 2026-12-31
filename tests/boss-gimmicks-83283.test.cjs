@@ -48,4 +48,6 @@ assert(R('src/10-stages-bosses-story.js').includes('STAGE_POWER_DIFF=[1,1.45,2.5
 assert.equal(g.priorityBossTarget(400),near);near.active=false;assert.equal(g.priorityBossTarget(400),far);assert.equal(g.priorityBossTarget(250),b,'mushroom out of range: boss');far._gmkQ=null;assert.equal(g.priorityBossTarget(400),b);b._gmk.cur={id:'dive'};assert.equal(g.priorityBossTarget(400),b);}
 // Sky Dive: walking cannot leave the circle at base speed, so the hint must name the Dash
 assert(/dash/i.test(L.BOSS_GMK_TEXT.dive[1]));
+// Giant Snowball: a small ball bounces off the boss, only a wall bounce after `arm` seconds can win
+for(let k=0;k<20;k++){const x=run(3,(g,b,q,dt)=>{const a=k*.31+q.t*2;go(g,b.x+Math.cos(a)*230,b.y+Math.sin(a)*230,dt);});let q=x.t-x.first;if(x.r==='win')assert(q>=L.GMK.snow.arm-.05,'no instant win: '+q);}
 console.log('boss gimmicks ok');
