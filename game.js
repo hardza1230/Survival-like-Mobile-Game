@@ -10537,7 +10537,7 @@ const LoginCal={
     try{ if(r.k==='sugar'){ Save.addSugar(n); lines.push('🍬 +'+n+' Sugar'); }
       else if(r.k==='thread'){ Save.addThreads(n); lines.push('🧶 +'+n+' Thread'); }
       else if(r.k==='cur'){ const got={}; for(let k=0;k<n;k++){ const rk=typeof rollWeightedCurrency==='function'?rollWeightedCurrency('rare'):'transmute',cu=CURRENCY.find(x=>x.key===rk)||CURRENCY[0]; Save.addCurrency(cu.key,1); got[cu.key]=(got[cu.key]||0)+1; } for(const k in got){ const cu=CURRENCY.find(x=>x.key===k); lines.push((cu.emoji||'✦')+' +'+got[k]+' '+cu.name); } }
-      else{ chest=r.k; Save.data.loginChest=chest; }   /* v8.3.281 หีบที่ยังไม่ได้เปิด: ปิดแอปก่อนเปิด = ได้ครั้งหน้า */
+      else{ chest=r.k; const o=Save.data; if(o.loginChest)(Array.isArray(o.chestHold)?o.chestHold:(o.chestHold=[])).push(o.loginChest); o.loginChest=chest; }   /* v8.3.281 หีบที่ยังไม่ได้เปิด: ปิดแอปก่อนเปิด = ได้ครั้งหน้า */
     } finally { dq._mute=false; }
     c.last=day; c.i=(i+1)%LOGIN_DAYS; c.n=(c.n||0)+1; Save.save(); return {r,i,lines,chest}; },
 };
@@ -19077,8 +19077,8 @@ class Game extends Phaser.Scene {
     const give=(o,lv,s,t)=>{ let it=null; for(const g of o){ it=this.grantGear(g,{gacha:true,itemLevel:lv}); if(it)break; } if(it)got.push(it.name); else { if(s)Save.addSugar(s); if(t)Save.addThreads(t); got.push('🍬 +'+s+' Sugar'); } };
     const p=d.pendingChest,L=[]; delete d.pendingChest;
     if(p){ const o=(Array.isArray(p.o)?p.o:[]).filter(g=>['common','rare','epic','legend'].includes(g)); give(o.length?o:['common'],Math.max(1,Math.min(100,+p.lv||1)),Math.max(0,Math.min(5000,+p.s||0)),Math.max(0,Math.min(20,+p.t||0))); }
-    if(d.loginChest){ L.push(d.loginChest); delete d.loginChest; } if(Array.isArray(d.chestHold)){ L.push(...d.chestHold.slice(0,20)); delete d.chestHold; }
-    while(L.length){ if(Save.gearInventoryFull?.()){ d.chestHold=L; break; } const l=L.shift(),c=CHESTS.find(x=>x.id===l)||CHESTS[0],r=shopLvRange(); give([pickWeighted(c.odds),'epic','rare','common'],r.lo+Math.floor(Math.random()*(r.hi-r.lo+1)),Math.round(chestSugarCost(c)*.5),0); }
+    if(d.loginChest){ L.push(d.loginChest); delete d.loginChest; } if(Array.isArray(d.chestHold)){ L.push(...d.chestHold); delete d.chestHold; }
+    for(let n=0;L.length;n++){ if(n>=20||Save.gearInventoryFull?.()){ d.chestHold=L; break; } const l=L.shift(),c=CHESTS.find(x=>x.id===l)||CHESTS[0],r=shopLvRange(); give([pickWeighted(c.odds),'epic','rare','common'],r.lo+Math.floor(Math.random()*(r.hi-r.lo+1)),Math.round(chestSugarCost(c)*.5),0); }
     Save.save(); this.time?.delayedCall?.(900,()=>this.menuToast?.('🧰 Your unopened chest: '+got.join(' · '),'#ffe9a8')); return got; }
   openChest(c,isFree){ if(this._gachaBusy)return; const d=Save.data; if(this.chestKeep?.(c,isFree))return; if(isFree==='sugar'){} else if(isFree==='weekly'||isFree==='gift'||isFree==='login'){ this._chestBack=isFree==='gift'?'achievements':isFree==='login'?'hub':'daily'; } else if(isFree){ d.chestFreeDay=localDayKey(); } else { const cs=chestSugarCost(c); if((d.sugar||0)<cs)return; d.sugar=(d.sugar||0)-cs; } (typeof DailyQ!=='undefined')&&DailyQ.tick('chest'); if(isFree!=='gift'&&isFree!=='weekly'&&isFree!=='login')d.chestsOpened=(d.chestsOpened||0)+1;
     let tier=pickWeighted(c.odds); if(!d.firstChestDone){ d.firstChestDone=1; tier='common'; }   /* v8.3.13 เจ้าของ: กล่องแรกของผู้เล่นใหม่ (ช่วงสอน) = ของ Common 1 ชิ้นเสมอ */

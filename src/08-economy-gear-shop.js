@@ -1708,7 +1708,7 @@ const LoginCal={
     try{ if(r.k==='sugar'){ Save.addSugar(n); lines.push('🍬 +'+n+' Sugar'); }
       else if(r.k==='thread'){ Save.addThreads(n); lines.push('🧶 +'+n+' Thread'); }
       else if(r.k==='cur'){ const got={}; for(let k=0;k<n;k++){ const rk=typeof rollWeightedCurrency==='function'?rollWeightedCurrency('rare'):'transmute',cu=CURRENCY.find(x=>x.key===rk)||CURRENCY[0]; Save.addCurrency(cu.key,1); got[cu.key]=(got[cu.key]||0)+1; } for(const k in got){ const cu=CURRENCY.find(x=>x.key===k); lines.push((cu.emoji||'✦')+' +'+got[k]+' '+cu.name); } }
-      else{ chest=r.k; Save.data.loginChest=chest; }   /* v8.3.281 หีบที่ยังไม่ได้เปิด: ปิดแอปก่อนเปิด = ได้ครั้งหน้า */
+      else{ chest=r.k; const o=Save.data; if(o.loginChest)(Array.isArray(o.chestHold)?o.chestHold:(o.chestHold=[])).push(o.loginChest); o.loginChest=chest; }   /* v8.3.281 หีบที่ยังไม่ได้เปิด: ปิดแอปก่อนเปิด = ได้ครั้งหน้า */
     } finally { dq._mute=false; }
     c.last=day; c.i=(i+1)%LOGIN_DAYS; c.n=(c.n||0)+1; Save.save(); return {r,i,lines,chest}; },
 };
