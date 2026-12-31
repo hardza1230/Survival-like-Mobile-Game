@@ -1739,7 +1739,7 @@ class Game extends Phaser.Scene {
   // คำแนะนำ "ทำอะไรให้เก่งขึ้น" + หน้าที่จะพาไป
   powerAdvice(idx){ const thr=Save.threads(),afford=UPG_ORDER.filter(k=>Save.talCanBuy(k)).length; void thr;
     if(afford>0)return {text:'💡 You can afford '+afford+' Flavor Weave upgrade'+(afford>1?'s':'')+' — tap to power up ›',screen:'upgrade'};
-    const prev=idx-1;if(prev>=0&&STAGES[prev]){const p=STAGES[prev],lab=p.chapterStage?('C'+(p.chapter+1)+'-'+p.chapterStage):('Stage '+(prev+1));return {text:'💡 Replay '+lab+' for better gear, then equip it ›',screen:'gear'};}
+    const prev=idx-1;if(prev>=0&&STAGES[prev]){const lab=STAGE_LABEL(prev);return {text:'💡 Replay '+lab+' for better gear, then equip it ›',screen:'gear'};}
     return {text:'💡 Equip and enhance better gear ›',screen:'gear'}; }
   uiStageCard(cont,x,y,w,h,st,index,open,fn){
     const currentPower=Save.power(Save.data.character),recommended=stageRecommendedPower(STAGES.indexOf(st)),ps=this.powerStatus(index);
