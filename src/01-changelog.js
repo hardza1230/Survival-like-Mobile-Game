@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.293',date:'2026-12-31',title:'A Card for Every Monster',items:['Every monster, miniboss and boss now has its own card: 124 in all','Two monster cards with the same effect add up','Cards page sorted by chapter']},
   {v:'8.3.292',date:'2026-12-31',title:'Monster Cards',items:['Monster Cards replace Gumdrops: 30 cards from the monsters and bosses of every stage','Rare and Epic gear has 1 card slot, Legend gear has 2','Old Gumdrops turn into Sugar or a free card pick']},
   {v:'8.3.291',date:'2026-12-31',title:'Wardrobe Perks',items:['Every Wardrobe piece you own now gives a small perk, no need to wear it','12 perks to collect: magnet, faster walking, bigger Gear Bag, bonus damage and more','Wardrobe prices are about 40% lower, and past buyers get the difference back in Thread']},
   {v:'8.3.290',date:'2026-12-31',title:'One Card at a Time',items:['Every room now opens its own situation card as you walk in','Side missions: flip 1 of 3 face-down cards, then take it or leave it']},

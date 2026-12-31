@@ -329,48 +329,76 @@ function weaveMark(uid,k,old){
   if(!item||Save.equippedGearItem(item.slot)!==item||item.grudge!==old||old===k||!grudgeMod(k)||!w.marks[k])return false;
   item.grudge=k;w.marks[k]--;Save.save();return true;
 }
-/* v8.3.292 เจ้าของ 31 ธ.ค.: การ์ดมอนสเตอร์แทน Gumdrop ถาวร · id = m<ด่าน> / b<ด่าน> · t = a ⚔ (weapon gloves ring) / d 🛡 (armor boots amulet)
-   รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · การ์ดมอนซ้ำได้ 2 (ผลบวกกัน) การ์ดบอส 1 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
-const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
+/* v8.3.293 เจ้าของ 31 ธ.ค.: มอนทุกตัวมีการ์ด 94 + มินิบอส 15 + บอส 15 = 124 ใบ · ตาราง docs/CARDS_WARDROBE_PLAN.md ข้อ D
+   การ์ดมอนใช้ผลร่วม 20 แบบ (fx) · ผลเดียวกันรวมได้ 2 ใบ · มินิบอส s<ด่าน> และบอส b<ด่าน> ผลของตัวเอง ใส่ได้ 1 ใบ · t = a ⚔ (weapon gloves ring) / d 🛡 (armor boots amulet)
+   รหัส: ตัวแรกของด่านที่ผลเป็น m<ด่าน> ใช้รหัสเดิมของ v8.3.292 ที่เหลือ m<ด่าน>_<ลำดับ> · ลำดับในตาราง = ลำดับช่องภาพ (scripts/pack-monster-cards.py) ห้ามสลับ
+   รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
+const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_MINI_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
   JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2};
-const MCARDS=[
-  ['a','Worker Ant','Every 20 defeats: damage +10% for 3s','a','Ant Empress','Elite down: damage +15% for 6s'],
-  ['d','Drain Slime','Slows on you wear off 40% sooner','d','Clogmaw','Below 40% HP: take 10% less damage'],
-  ['a','Chili Imp','Crits have 15% to set foes on fire','a','Mr. Griddle','A burning foe falls: fire jumps to 2 more'],
-  ['d','Frost Mochi','When hit: foes near you slow for 1.5s (every 8s)','d','Ice Cream Golem','New room: shield worth 8% HP'],
-  ['a','Oven Guard','+8% damage to foes near you','d','Hunger’s Mouth','Elite down: heal 3% HP'],
-  ['a','Vine Hunter','Keep hitting one foe: up to +8% damage','d','Rootmother’s Bud','Stand still 2s: heal 0.5% HP a second'],
-  ['d','Sporeling','Heal 1 HP when a foe falls','d','Mycelium Behemoth','+12% max HP, 4% slower'],
-  ['d','Honey Drone','Every 50 XP drops: 8% faster for 3s','a','Hornet Queen','Every 10th crit hits ×2'],
-  ['a','Season Wisp','After your Unique: attack 10% faster for 4s','a','Chronobloom','10% chance your Unique is ready again'],
-  ['a','Thorn Charger','Dash through foes to hurt them','d','True Rootmother','+1 stored Dash'],
-  ['d','Ash Mochi','After a Dash: take 10% less damage for 1.5s','d','Harvest Colossus','Each new room: Sugar +3% (up to 15%)'],
-  ['a','Apple Sniper','+8% damage to far foes','a','Hollow Bloom','Below 50% HP: damage +12%'],
-  ['a','Glass Shard','Crit damage +20%','a','Glass Gardener','Damage +10%, but take 8% more'],
-  ['d','Shield Knight','10s without a hit: shield worth 4% HP','a','Seedwarden','Support comes 12% sooner'],
-  ['a','Crownseed Pod','Fallen foes have 5% to explode','d','First Planter','Once per run: get back up with 25% HP']
-].flatMap((r,i)=>[{id:'m'+i,t:r[0],n:r[1],tx:r[2]},{id:'b'+i,boss:true,t:r[3],n:r[4],tx:r[5]}]);
-function mcard(id){return MCARDS.find(c=>c.id===id)||null;}
-function mcardFrame(id){return MCARDS.findIndex(c=>c.id===id);}
+const MCARD_TX={
+  m0:['a','Every 20 defeats: damage +10% for 3s'],m2:['a','Crits have 15% to set foes on fire'],m4:['a','+8% damage to foes near you'],m5:['a','Keep hitting one foe: up to +8% damage'],
+  m8:['a','After your Unique: attack 10% faster for 4s'],m9:['a','Dash through foes to hurt them'],m11:['a','+8% damage to far foes'],m12:['a','Crit damage +20%'],m14:['a','Fallen foes have 5% to explode'],
+  n0:['a','Crit chance +3%'],n1:['a','+6% damage to Elites, minibosses and bosses'],
+  m1:['d','Slows on you wear off 40% sooner'],m3:['d','When hit: foes near you slow for 1.5s (every 8s)'],m6:['d','Heal 1 HP when a foe falls'],m7:['d','Every 50 XP drops: 8% faster for 3s'],
+  m10:['d','After a Dash: take 10% less damage for 1.5s'],m13:['d','10s without a hit: shield worth 4% HP'],n2:['d','+5% max HP'],n3:['d','Pickup range +12%'],n4:['d','Hearts heal 10% more']};
+const MCARD_MOBS=[
+  'Sour Worker Ant:m0|Scout Ant:n3|Armored Soldier Ant:n2|Acid Spitter Ant:m11|Acid Bomber Ant:m14|Acid Poison Ant:n0|Dasher Ant:m9|Siege Ant:n1',
+  'Rotten Foam Spawn:m1|Backflow Fiend:m10|Sewage Spitter Bubble:m11|Ferment Pressure Sac:m14|Armored Grate Crab:m13|Loose Pipe Bubble:n4',
+  'Boiling Mochi Ember:m0|Dashing Chili:m2|Air-Gun Chili Grinder:n0|Chili Pressure Pot:m14|Charcoal Furnace Golem:m4',
+  'Frozen Sugar Spirit:m3|Dashing Ice Shard:m12|Cold Syrup Turret:m1|Frost Pressure Bubble:m3|Frozen Gate Warden:m13',
+  'Void Shard:m12|Crown-Ripper Fiend:m5|Banquet Eye:m11|Bomb-Mouth Truffle:m6|Crown Oven Guard:m4',
+  'Ferment Sprout:n4|Vine Hunter:m5|Spore Lantern:n3|Rotten Fruit Pod:m6|Root-Back Beetle:n2|Thorn Oracle:m8',
+  'Mycelium Drifter:m1|Cap Hopper:m10|Puffcap Sniper:n0|Mold Sac:m14|Mycelium Bulwark:m13|Threadweaver Oracle:m8|Sporeling:m6',
+  'Hive Husk Drone:m7|Needle Wasp:m5|Stinger Marksman:m11|Boiling Honey Sac:m1|Comb Knight:n2|Dirge Moth:n1|Hungry Grub:n3',
+  'Thornbud Stalker:m0|Summer Sunscarab:m7|Autumn Leafblade:m9|Frozen Bellwraith:m3|Thunder Husk:n0|Equinox Gardener:n4|Four-Faced Wisp:m8|Bloom Sprout:m6',
+  'Crown Rootling:m0|Thorn Charger:m9|Bramble Assassin:m12|Sap Oracle:n4|Memory Seed Bomb:m7|Bark Bulwark:m13|Root Choir Leech:n1',
+  'Straw Reaperling:m10|Cinder Locust:m7|Husk Crow:n3|Bursting Grain Sack:m14|Plough Boar:m4|Haystack Hulk:n2',
+  'Core Gnawer:m6|Peel Serpent:m10|Cherry Slinger:m11|Rotting Fig:m2|Stump Gnasher:m4|Harvest Husk:n2',
+  'Shardling:m12|Razor Dragonfly:m5|Lens Bloom:n0|Smoke Cloche:m1|Framework Crab:m13|Chandelier Walker:m8',
+  'Lock Imp:m0|Key Hound:n3|Drawer Archer:n0|Sealed Jar:m3|Strongbox Guard:m13|Bronze Owl Sentinel:n1',
+  'Hollow Acolyte:m8|Thorn Panther:m9|Watching Bloom:m7|Cursed Seed:m14|Root Paladin:m4|Hand of the Throne:n1'];
+const MCARD_BIG=[
+  ['a','Ruby-Fang Guard','+12% damage to Elites and minibosses','a','Ant Empress','Elite down: damage +15% for 6s'],
+  ['d','Valve Maw','Hearts heal 20% more','d','Clogmaw','Below 40% HP: take 10% less damage'],
+  ['a','Boiling Pan','+12% damage to burning foes','a','Mr. Griddle','A burning foe falls: fire jumps to 2 more'],
+  ['a','Giant Ice Block','+12% damage to slowed or frozen foes','d','Ice Cream Golem','New room: shield worth 8% HP'],
+  ['a','Banquet Executioner','+15% damage to foes below 25% HP','d','Hunger’s Mouth','Elite down: heal 3% HP'],
+  ['a','Sporewarden Mantis','Your first hit on each foe: +25% damage','d','Rootmother’s Bud','Stand still 2s: heal 0.5% HP a second'],
+  ['d','Fungal Juggernaut','+8% max HP','d','Mycelium Behemoth','+12% max HP, 4% slower'],
+  ['a','Royal Stinger','Crit chance +5%','a','Hornet Queen','Every 10th crit hits ×2'],
+  ['a','Season Keeper','Unique is ready 10% sooner','a','Chronobloom','10% chance your Unique is ready again'],
+  ['d','Ancient Root Knight','Stand still: take 10% less damage','d','True Rootmother','+1 stored Dash'],
+  ['a','Scarecrow Reaper','Every 50 defeats: Unique is ready 1s sooner','d','Harvest Colossus','Each new room: Sugar +3% (up to 15%)'],
+  ['d','Husk Gardener','New room: heal 5% HP','a','Hollow Bloom','Below 50% HP: damage +12%'],
+  ['d','Prism Sentinel','Elite down: shield worth 6% HP','a','Glass Gardener','Damage +10%, but take 8% more'],
+  ['d','Vault Keeper','Sugar +6%','a','Seedwarden','Support comes 12% sooner'],
+  ['a','Crown Thorn Knight','When hit: damage +12% for 4s','d','First Planter','Once per run: get back up with 25% HP']];
+const MCARDS=MCARD_MOBS.flatMap((L,si)=>{let first=true;const m=L.split('|').map((q,i)=>{const k=q.lastIndexOf(':'),fx=q.slice(k+1),own=first&&fx==='m'+si;if(own)first=false;return {id:own?fx:'m'+si+'_'+i,si,fx,t:MCARD_TX[fx][0],n:q.slice(0,k),tx:MCARD_TX[fx][1]};}),b=MCARD_BIG[si];
+  return [...m,{id:'s'+si,si,fx:'s'+si,mini:true,t:b[0],n:b[1],tx:b[2]},{id:'b'+si,si,fx:'b'+si,boss:true,t:b[3],n:b[4],tx:b[5]}];});
+const MCARD_BY=new Map(MCARDS.map((c,i)=>[c.id,i]));
+function mcard(id){return MCARDS[MCARD_BY.get(id)]||null;}
+function mcardFrame(id){return MCARD_BY.get(id)??-1;}
+function mcardMob(c){return !!c&&!c.mini&&!c.boss;}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
 function mcardOpen(){return jewelOpen();}
 function mcardKind(slot){return MCARD_ATK.includes(slot)?'a':'d';}
 function mcardCap(slot){const it=Save.equippedGearItem?.(slot),g=it&&GEAR_ALL.find(a=>a.id===it.baseId);return g?MCARD_HOLES[g.tier]||0:0;}
 function mcardPlaced(w,id){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c===id)n++;return n;}
-function mcardFits(w,slot,id){const C=mcard(id);return !!C&&C.t===mcardKind(slot)&&mcardPlaced(w,id)<(C.boss?1:2);}
+function mcardFxPlaced(w,fx){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c&&mcard(c)?.fx===fx)n++;return n;}
+function mcardFits(w,slot,id){const C=mcard(id);return !!C&&C.t===mcardKind(slot)&&mcardFxPlaced(w,C.fx)<(mcardMob(C)?2:1);}
 function mcardAdd(id,n=1){const w=sideWallet();w.cards[id]=(w.cards[id]||0)+n;Save.save();}
 function mcardSet(slot,i,id){
   const w=sideWallet(),r=w.cslots[slot],old=r?.[i];
   if(!r||i<0||i>1)return false;
-  if(id){if(i>=mcardCap(slot)||old===id||!(w.cards[id]>0)||!mcardFits(w,slot,id))return false;w.cards[id]--;}
+  if(id){if(i>=mcardCap(slot)||old===id||!(w.cards[id]>0))return false;r[i]=null;if(!mcardFits(w,slot,id)){r[i]=old;return false;}w.cards[id]--;}
   else if(!old)return false;
   if(old)w.cards[old]=(w.cards[old]||0)+1;
   r[i]=id||null;Save.save();return true;
 }
 /* from = การ์ดมอนซ้ำ 3 ใบ · null = สิทธิ์เลือกฟรี (จาก Gumdrop Lv3) */
 function mcardTake(from,to){
-  const w=sideWallet(),C=mcard(to);if(!C||C.boss)return false;
-  if(from){if(mcard(from)?.boss!==undefined||!(w.cards[from]>=MCARD_TRADE))return false;w.cards[from]-=MCARD_TRADE;}
+  const w=sideWallet(),C=mcard(to);if(!mcardMob(C))return false;
+  if(from){if(!mcardMob(mcard(from))||!(w.cards[from]>=MCARD_TRADE))return false;w.cards[from]-=MCARD_TRADE;}
   else{if(!(w.cpick>0))return false;w.cpick--;}
   mcardAdd(to);return true;
 }
@@ -384,13 +412,19 @@ function jewelReady(){
 }
 function applyGearJewels(p,mark){
   const w=sideWallet(),K={};
-  for(const s of JEWEL_SLOTS)w.cslots[s].slice(0,mcardCap(s)).forEach(id=>{if(id)K[id]=(K[id]||0)+1;});
+  for(const s of JEWEL_SLOTS)w.cslots[s].slice(0,mcardCap(s)).forEach(id=>{const C=id&&mcard(id);if(C)K[C.fx]=Math.min(mcardMob(C)?2:1,(K[C.fx]||0)+1);});
   if(K.m12)p.critMul=(p.critMul||1.55)+.2*K.m12;
   if(K.b6){p.maxhp=Math.round(p.maxhp*1.12);p.baseSpeed*=.96;}
   if(K.b12){p.dmgMul=(p.dmgMul||1)*1.1;p.dmgTakenMul=(p.dmgTakenMul||1)*1.08;}
+  if(K.n0||K.s7)p.critChance=(p.critChance||0)+.03*(K.n0||0)+(K.s7?.05:0);
+  if(K.n2||K.s6)p.maxhp=Math.round(p.maxhp*(1+.05*(K.n2||0)+(K.s6?.08:0)));
+  if(K.n3)p.pickup=(p.pickup||105)*(1+.12*K.n3);
+  if(K.s8)p.uniqueCdMul=(p.uniqueCdMul||1)*.9;
+  if(K.s13)p.sugarFindMul=(p.sugarFindMul||1)*1.06;
+  p._cardHeart=.10*(K.n4||0)+(K.s1?.2:0);
   if(K.b13)p.supportCdMul=(p.supportCdMul||1)*.88;
   const any=Object.keys(K).length>0;p._cards=any?K:null;
-  p._cs=any?{antT:0,empT:0,xpT:0,uqT:0,uqM:1,chillAt:0,calm:0,kills:0,crits:0,xp:0,rooms:0,room:null,still:0,sh:0,spare:1,spareT:0}:null;
+  p._cs=any?{antT:0,empT:0,xpT:0,uqT:0,uqM:1,chillAt:0,calm:0,kills:0,kills50:0,hurtT:0,crits:0,xp:0,rooms:0,room:null,still:0,sh:0,spare:1,spareT:0}:null;
   if(any)mark?.('Monster Cards');
 }
 function rollSeedGem(){

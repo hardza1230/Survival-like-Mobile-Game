@@ -801,7 +801,7 @@ const ASSET_FX = {
   cos_trail_clover_motion:{url:'assets/art/wardrobe136/cos_trail_clover_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
   cos_trail_ghost_motion:{url:'assets/art/wardrobe136/cos_trail_ghost_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
   cos_trail_popcorn_motion:{url:'assets/art/wardrobe136/cos_trail_popcorn_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
-  mcards:{url:'assets/art/cards140/mcards.webp',fw:128,fh:128,frames:30,rate:8,anchor:'center',loop:false},   /* v8.3.292 การ์ดมอนสเตอร์ (ชั่วคราวจากภาพเดิม · รอใบ 140) */
+  mcards:{url:'assets/art/cards140/mcards.webp',fw:112,fh:112,frames:124,rate:8,anchor:'center',loop:false},   /* v8.3.292 การ์ดมอนสเตอร์ (ชั่วคราวจากภาพเดิม · รอใบ 140) */
   cos_icons136:{url:'assets/art/wardrobe136/cos_icons136.webp',fw:96,fh:96,frames:48,rate:8,anchor:'center',loop:false},
   cos_icons119:{url:'assets/art/cosmetics/cos_icons119.webp',fw:128,fh:128,frames:15,rate:8,anchor:'center',loop:false},
   cos_accessories_paint:{url:'assets/art/cosmetics/cos_accessories_paint.webp',fw:144,fh:144,frames:16,rate:8,anchor:'center',loop:false},   // v8.3.21 shop icons: trails, dashes, pops, fox

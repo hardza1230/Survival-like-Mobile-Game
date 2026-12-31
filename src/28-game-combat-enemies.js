@@ -234,7 +234,7 @@
     this.tweens.add({targets:h,y:y-10,duration:560,yoyo:true,repeat:-1,ease:'Sine.inOut'});return h; }
   collectHeal(player,h){ if(!h.active)return; if(this._inTutorial)this._coachHeals=(this._coachHeals||0)+1; this.rubyOnce?.('heal');
     const power=this.healingItemPower(),p=this.player;
-    const requested=Math.round((this.usesStoryBudget?.()?p.maxhp*.18:p.maxhp*.18+6)*power*(1+(p._ward?.heart||0))),amt=Math.max(0,Math.min(p.maxhp-p.hp,this.usesStoryBudget?.()?Math.min(requested,p.maxhp*.35):requested));
+    const requested=Math.round((this.usesStoryBudget?.()?p.maxhp*.18:p.maxhp*.18+6)*power*(1+(p._ward?.heart||0)+(p._cardHeart||0))),amt=Math.max(0,Math.min(p.maxhp-p.hp,this.usesStoryBudget?.()?Math.min(requested,p.maxhp*.35):requested));
     this.tweens.killTweensOf(h); this.hidePickupCue(h); h.setActive(false).setVisible(false); if(h.body)h.body.enable=false;
     this.player.hp+=amt;if(this._forgeLoot){const r=forgeState(this);if(forgeLootValue(this,143)&&requested>amt)r.storedHeal=Math.min(this.player.maxhp*.2,(r.storedHeal||0)+(requested-amt)*forgeLootValue(this,143));}
     Sfx.heal(); this.jelly(0,2.2); if(amt>=0.5)this.popHeal(this.player.x,this.player.y,amt); this.fireRecipes('heal'); this.burst(h.x,h.y,0xff8fb5); this.vfxCollectSparkle(h.x,h.y,0xff8fb5);
