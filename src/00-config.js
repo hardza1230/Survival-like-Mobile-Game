@@ -198,7 +198,7 @@ const FLOOR_LOOK={acid:{key:'fl_acid',r:82,col:0xb6d63c,warn:0xd8ff4a,txt:'🟢 
 const POI={plan:{0:[['jar','xp']],1:[['jar','heart']],3:[['nest'],['jar','item']]},delay:6,dist:[430,680],jars:3,orbs:6,nestFrom:1,mobs:8,wake:300,arrow:1000};
 const POI_LOOK={jar:{r:74,col:0xff9ec4,call:'🍯 Jam jars nearby'},nest:{r:105,col:0xffb04a,call:'🎁 A guarded nest nearby'}};
 const STORY_WAVE_HP=[1,1.1,1.3,1.6,1.9,2.2,2.5];
-const HUNGER={stage:5,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
+const HUNGER={stage:6/* เริ่ม C2-2 · C2-1 มีเลือดมอนตามเวฟ + Elite ×3 ใหม่พร้อมกันอยู่แล้ว */,max:5,up:12,hi:.6,lo:.35,downEvery:5,dmg:.15,spd:.04,spawn:.1,sugar:.05,heal:.6,healFrom:.5};
 const GOLD_MOCHI_AFTER=30,GOLD_MOCHI_MAX=3,UQ_CROWD_N=10,UQ_CROWD_SEC=3,UQ_CROWD_CD=.25;
 const HERO_EARLY_DMG={mint:1.8,momo:1.5,taro:1.5},HERO_EARLY_LV=10;
 function heroEarlyMul(ch,lv){ const m=(typeof HERO_EARLY_DMG!=='undefined'&&HERO_EARLY_DMG[ch])||1; return 1+(m-1)*Math.max(0,Math.min(1,(HERO_EARLY_LV-Math.max(1,lv||1))/(HERO_EARLY_LV-1))); }

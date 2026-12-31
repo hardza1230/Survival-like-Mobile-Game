@@ -16,10 +16,10 @@ for(const [si,old,want] of [[0,1,1],[1,1.3,2],[5,2,3],[10,2.5,4]]){ const g=make
   g.mode='boss'; near(g.hungerMul('dmg'),1); g.mode='wave';
   g.player.hp=30; g.hungerTick(.1); assert.equal(g._hgr.lv,4); g.hungerTick(.1); assert.equal(g._hgr.lv,4); for(let i=0;i<55;i++)g.hungerTick(.1); assert.equal(g._hgr.lv,3,'one step every 5 s while in danger');
   g.player.hp=55; for(let i=0;i<200;i++)g.hungerTick(.1); assert.equal(g._hgr.lv,3,'between 35% and 60% nothing changes'); }
-for(const o of [{stageIndex:4},{usesStoryBudget:()=>false},{_gateRun:{}}]){ const g=make(o); for(let i=0;i<300;i++)g.hungerTick(.1); assert.equal(g._hgr,null); near(g.hungerMul('dmg'),1); }
+for(const o of [{stageIndex:4},{stageIndex:5},{usesStoryBudget:()=>false},{_gateRun:{}}]){ const g=make(o); for(let i=0;i<300;i++)g.hungerTick(.1); assert.equal(g._hgr,null); near(g.hungerMul('dmg'),1); }
 // healing: full below half HP, 60% above it; max HP gains are not taxed
 { const g=make({}),p=g.player; p.hp=30; g.hungerTick(0); p.hp=45; g.hungerTick(0); near(p.hp,45); p.hp=70; g.hungerTick(0); near(p.hp,62); p.hp=72; g.hungerTick(0); near(p.hp,68); p.maxhp=120; p.hp=88; g.hungerTick(0); near(p.hp,88); p.hp=60; g.hungerTick(0); near(p.hp,60); g.mode='boss'; p.hp=100; g.hungerTick(0); near(p.hp,100); }
-{ const g=make({waveIndex:0}); g.hungerTick(.1); assert.ok(g._hgr); }
+{ const g=make({waveIndex:0,stageIndex:6}); g.hungerTick(.1); assert.ok(g._hgr,'starts in C2-2'); }
 assert.ok(m('hurtPlayer').includes("dmg*=(this.hungerMul?.('dmg')||1)")&&src.includes("(this.hungerMul?.('spawn')||1)")&&src.includes("*(e.isBoss||e.isMini?1:hgSpd)*"));
 assert.ok(src.includes('STORY_WAVE_HP[Math.min(6,Math.max(0,this.waveIndex|0))]')&&m('spawnElite').includes('if(!objective)this.eliteUp?.(e)')&&m('spawnObjectiveElite').includes('cap?HUNT_UP.cap:HUNT_UP.hp')&&m('startStage').includes('this._hgr=null'));
 console.log('hunger meter, wave HP, elites ok');
