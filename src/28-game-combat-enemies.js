@@ -861,7 +861,7 @@
     let pool=gearPool(tier,chapter); if(!pool.length&&tier==='common')pool=gearPool('rare',chapter);
     if(eg&&!opts.gacha){if(this._farmFocus==='materials'){this.grantCurrencyReward(2,tier,'Crafting materials');return null;}pool=this.focusGearPool(pool);}
     if(!pool.length)return null;
-    const it=typeof gearPick==='function'?gearPick(pool):Phaser.Utils.Array.GetRandom(pool),
+    const it=opts.pick&&pool.includes(opts.pick)?opts.pick:typeof gearPick==='function'?gearPick(pool):Phaser.Utils.Array.GetRandom(pool),
       itemLevel=inPlay?rollAreaItem(this.areaLevel(),opts.up||0):(gachaLv||shop),
       extra={isNew:true,itemLevel,chapter};
     /* v8.0.19 เจ้าของ: ของดรอป/กล่องท้ายด่านไม่มี mod จนกว่าจะสอน Forge (ร้าน/หีบ Bazaar ยังมี mod ได้) */ if(!opts.gacha&&!opts.tradeLv&&!opts.shop&&!this.recipeMode&&typeof Save!=='undefined'&&Save.data&&!Save.data._craftTutGift&&(typeof storyCleared!=='function'||storyCleared()<3)){ extra.affixes=[]; extra.craftState='common'; }
