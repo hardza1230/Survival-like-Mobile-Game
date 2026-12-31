@@ -560,7 +560,7 @@
     g.lineStyle(1,0x9ed5ea,.36).strokeRoundedRect(x+.5,y+.5,width-1,31,8);
     const remaining=Math.max(0,this.waveTimer||0);
     const step=this.mode==='bossWarning'||this.mode==='bossIntro'?6:
-      this.waveIndex===3?(remaining>C1_WAVE_SEC[3]-C1_RECOVERY_SEC?3:4):this.waveIndex===4?5:this.waveIndex;
+      this.waveIndex===(this.chapterRestWave?.()??3)?(remaining>C1_WAVE_SEC[3]-C1_RECOVERY_SEC?3:4):this.waveIndex>(this.chapterRestWave?.()??3)?5:Math.min(3,this.waveIndex);
     const gap=4,segment=(width-28-gap*6)/7;
     for(let i=0;i<7;i++){
       const tone=i<step?0x7dbea9:i===step?0xbfeaff:0x3f556b;
@@ -570,8 +570,8 @@
   continuousCombatWaveText(){
     if(this.smapWalking?.())return 'Next: '+this._smap.names[this._smap.ph];
     const remaining=Math.max(0,this.waveTimer||0);
-    const recovering=this.waveIndex===3&&remaining>C1_WAVE_SEC[3]-C1_RECOVERY_SEC;
-    const phase=recovering?'Recovery':(['Warm-up','Pressure','Miniboss','Escalation','Swarm'][this.waveIndex]||'Combat');
+    const rest=this.chapterRestWave?.()??3,recovering=this.waveIndex===rest&&remaining>C1_WAVE_SEC[3]-C1_RECOVERY_SEC;
+    const phase=recovering?'Recovery':(this.waveIndex===0?'Warm-up':this.waveIndex<rest-1?'Pressure':this.waveIndex===rest-1?'Miniboss':this.waveIndex===rest?'Escalation':'Swarm');
     return phase+' · '+Math.ceil(remaining-(recovering?C1_WAVE_SEC[3]-C1_RECOVERY_SEC:0))+'s';
   }
   updateWaveText(){
@@ -1154,7 +1154,7 @@
       const d=this._c1Combat;
       if(d){d.delay=3;d.phase=null;d.patterns=[];}
       this.mode='wave';this.clearWaveObjective();this.startSurvivalWave(w,!!seamless);
-      this.waveDur=this.waveTimer=(C1_WAVE_SEC[w]||45);
+      this.waveDur=this.waveTimer=(C1_WAVE_SEC[w]||60);
       this.startChapterSituationWave?.(w);   /* v8.3.12 ภารกิจหลัก = สถานการณ์การต่อสู้ทุกเวฟ */
       this.updateWaveText();return;
     }

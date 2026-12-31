@@ -7068,3 +7068,11 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - **เลือดบอส** (`BOSS_HP_LV_KNEE=16`, `BOSS_HP_LV_LATE=.06`): เลเวลที่เกิน 16 เพิ่ม 6% ต่อเลเวล (เดิม 2%) · Lv24 ×1.78 · Lv32 ×2.26 · มอน/Elite และดาเมจบอสเท่าเดิม
 - **Titan Crush** (`titanHop`, `titanLand`, `TITAN_HOP=26`): ลอยโค้งจริง เงาเล็กลง ลงพื้นตรงจังหวะดาเมจ ตัวยุบ ฝุ่น จอสั่น · ดาเมจเท่าเดิม
 - เทสต์: `tests/support-tricks-83278.test.cjs`
+
+# Delivery: v8.3.279 — Battle Outfits Are Back
+
+- เจ้าของ: เปลี่ยนชุดหลักทุกตัวเป็น Battle Outfit · Everyday เป็นชุดรอง · เปลี่ยนให้ทุกคนครั้งเดียว
+- `src/08` `SKINS`: `def` ย้ายจาก Everyday ไป Battle Outfit ครบ 6 ตัว (ฟรีทั้งคู่) · `Cos.data` ล้างตัวเลือก Everyday ในเซฟเดิมครั้งเดียว (`cos.main279`) · ชุดพิเศษที่ใส่อยู่และชุดที่บันทึกไว้ไม่เปลี่ยน
+- `src/22`: ปุ่มของชุดหลักที่ใส่อยู่ขึ้น "Wearing · Main outfit"
+- ลายและสีเสื้อ/กางเกงเห็นเฉพาะตอนใส่ Everyday เหมือนเดิม
+- เทสต์: `tests/plain-outfit-83204`, `tests/plain-outfit-83206`

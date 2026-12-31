@@ -257,7 +257,7 @@
   function check(){
     var land=window.innerWidth>window.innerHeight&&touch(),g=window.__g;
     el.classList.toggle('on',land);
-    try{ if(g&&g.loop){ if(land&&!slept){ g.loop.sleep(); slept=true; } else if(!land&&slept){ g.loop.wake(); slept=false; } } }catch(e){}
+    try{ if(g&&g.loop){ if(land&&!slept){ try{ window.__autoPauseScene&&window.__autoPauseScene.autoPauseHidden(); }catch(e){} g.loop.sleep(); slept=true; } else if(!land&&slept){ g.loop.wake(); slept=false; } } }catch(e){}
     try{ var o=screen.orientation; if(land&&o&&o.lock)o.lock('portrait').catch(function(){}); }catch(e){}
   }
   window.addEventListener('resize',check); window.addEventListener('orientationchange',function(){ setTimeout(check,120); });

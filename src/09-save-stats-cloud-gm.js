@@ -80,28 +80,30 @@ const Save = {
     return changed;},
   // ---- Cloud sync (Supabase) ----
   async syncCloud(){ if(typeof Cloud==='undefined')return; const ok=await Cloud.init(); if(!ok)return;
-    const remote=await Cloud.pull();
+    Cloud.hold=true; const remote=await Cloud.pull(); if(Cloud._pullErr){ if(typeof setTimeout==='function')setTimeout(()=>this.syncCloud(),30000); return; } Cloud.hold=false;   /* v8.3.281 ระหว่างถามคลาวด์ (หรือถามไม่สำเร็จ) ห้าม push: เคยทับเซฟบนคลาวด์ด้วยเซฟที่ยังไม่ได้เทียบ */
     try{ if(Array.isArray(Cloud._remoteStats))Stats.merge(Cloud._remoteStats); Cloud.queueStats(); }catch(e){}   // v7.8.103 Play Stats ขึ้นคลาวด์ (รวมสองฝั่ง)
     if(remote&&typeof remote==='object'){
       /* v7.8.103 เจ้าของ: เตือนเมื่อเซฟในเครื่องกับบนคลาวด์ไม่ตรงกัน · base = rev ที่ซิงก์กันล่าสุด (ต่อบัญชี)
          ฝั่งเดียวเปลี่ยน = ซิงก์เงียบ · เปลี่ยนทั้งสองฝั่ง / เซฟจากเครื่องอื่น = ให้ผู้เล่นเลือก (ระหว่างนั้นไม่ push ทับ) */
       const lr=this.data.rev||0, rr=remote.rev||0, base=Cloud.base();
       let act;
-      if(lr===rr)act=(remote.lastDev&&this.data.lastDev&&remote.lastDev!==this.data.lastDev&&remote.savedAt!==this.data.savedAt)?(this.isFreshSave()?'adopt':'ask'):'same';   /* v8.3.163 QA (audit 1.3): rev เท่ากันแต่มาจากคนละเครื่อง = เล่นแยกกัน → ให้ผู้เล่นเลือก ไม่ทับเงียบ */
+      if(Cloud.resetPending?.())act='push';   /* v8.3.281 กด Reset ตอนออฟไลน์: คลาวด์ยังเป็นเซฟเก่า → ส่งเซฟใหม่ทับ ไม่ย้อนคืน */
+      else if(base!=null&&lr<rr&&this.isFreshSave()&&!this.isFreshSave(remote))act='adopt';   /* v8.3.281 เซฟในเครื่องเสียทั้งตัวหลักและสำรอง = เอาของบนคลาวด์ ไม่ดันเซฟเปล่าทับ */
+      else if(lr===rr)act=(remote.lastDev&&this.data.lastDev&&remote.lastDev!==this.data.lastDev&&remote.savedAt!==this.data.savedAt)?(this.isFreshSave()?'adopt':'ask'):'same';   /* v8.3.163 QA (audit 1.3): rev เท่ากันแต่มาจากคนละเครื่อง = เล่นแยกกัน → ให้ผู้เล่นเลือก ไม่ทับเงียบ */
       else if(base!=null)act=rr===base?'push':lr===base?'adopt':'ask';
       else if(this.isFreshSave())act='adopt';
       else if(!remote.lastDev||remote.lastDev===Tele.id())act=rr>lr?'adopt':'push';
       else act='ask';
       if(act==='same')Cloud.setBase(rr);
-      else if(act==='push')Cloud.push(this.data);
+      else if(act==='push'){ if(Cloud.resetPending?.())this.data.rev=Math.max(lr,rr)+1; Cloud.push(this.data); }
       else if(act==='adopt'){ this.adoptCloud(remote); this._cloudAdopted=true; }
       else { this._cloudConflict={remote,lr,rr}; Cloud.hold=true; }
     } else { Cloud.push(this.data); }   // ยังไม่มีบนเมฆ = อัปเซฟปัจจุบันขึ้นไป
     this._cloudReady=true;
   },
-  isFreshSave(){ const d=this.data,sm=d.stageMastery||{}; return !Object.values(sm).some(Boolean)&&!(d.rank>0)&&!(d.unlockedStage>0); },
-  adoptCloud(remote){ this.cancelSave?.(); try{ localStorage.setItem('mochi_save',JSON.stringify(remote)); }catch(e){} this.data=JSON.parse(JSON.stringify(SAVE_DEFAULTS)); this.load(); Cloud.setBase(remote.rev||0); },
-  resolveCloud(useCloud){ this.cancelSave?.(); const c=this._cloudConflict; if(!c)return; this._cloudConflict=null; Cloud.hold=false;
+  isFreshSave(d=this.data){ const sm=d.stageMastery||{}; return !Object.values(sm).some(Boolean)&&!(d.rank>0)&&!(d.unlockedStage>0); },
+  adoptCloud(remote){ this.cancelSave?.(); clearTimeout(Cloud._pushT); try{ localStorage.setItem('mochi_save',JSON.stringify(remote)); }catch(e){} this.data=JSON.parse(JSON.stringify(SAVE_DEFAULTS)); this.load(); Cloud.setBase(remote.rev||0); },
+  resolveCloud(useCloud){ this.cancelSave?.(); clearTimeout(Cloud._pushT); const c=this._cloudConflict; if(!c)return; this._cloudConflict=null; Cloud.hold=false;
     if(useCloud){ this.adoptCloud(c.remote); this._cloudAdopted=true; }
     else { this.data.rev=Math.max(this.data.rev||0,c.rr||0)+1; try{ localStorage.setItem('mochi_save',JSON.stringify(this.data)); }catch(e){} Cloud.push(this.data); } },
   saveSummary(d){ d=d||{}; const sm=d.stageMastery||{},n=Object.values(sm).filter(Boolean).length,t=d.savedAt?new Date(d.savedAt):null,pad=x=>String(x).padStart(2,'0');
@@ -425,6 +427,8 @@ const Stats={
       try{ const tot=Object.values(by).reduce((x,y)=>x+y,0)||1; c.dmg=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,5).map(k=>k+' '+Math.round(100*by[k]/tot)+'%').join(', '); c.maxhp=Math.round((g.player&&g.player.maxhp)||0); c.pwEnd=typeof heroPower==='function'?heroPower(c.hero,g.basicAttack):null; }catch(e){}
       try{ c.mx=g.mxSummary?.(); if(g._charm)c.mx=Object.assign(c.mx||{},{charm:g._charm}); }catch(e){}
       const a=this.load(); a.push(c); this.saveAll(a); try{ Tele.enqueue(c,this.stageLab(c.stage)); }catch(e){} try{ Cloud.queueStats(); }catch(e){} }catch(e){} },
+  /* v8.3.281 ฟื้นจากโฆษณา = รอบเดิมเล่นต่อ (เดิมชนะหลังฟื้นไม่ถูกนับในสถิติ ภารกิจรายวัน และสถิติชนะของฮีโร่) */
+  resume(c){ if(!c||this._cur)return; try{ this.saveAll(this.load().filter(r=>!(r&&r.t===c.t&&r.hero===c.hero&&r.result==='dead'))); }catch(e){} c.revived=1; this._cur=c; },
   merge(remote){ const key=r=>(r&&r.t)+'|'+(r&&r.hero)+'|'+(r&&r.stage), seen=new Set(), out=[]; for(const r of this.load().concat(remote||[])){ if(!r||!r.t)continue; const k=key(r); if(seen.has(k))continue; seen.add(k); out.push(r); } out.sort((x,y)=>x.t-y.t); this.saveAll(out); return out; },
   clear(){ try{ localStorage.removeItem('mochi_stats'); }catch(e){} },
   stageLab(i){ const st=(typeof STAGES!=='undefined')&&STAGES[i]; return st&&st.chapterStage?('C'+(st.chapter+1)+'-'+st.chapterStage):('C'+(Math.floor(i/5)+1)+'-'+(i%5+1)); },
@@ -459,7 +463,7 @@ const Tele={ Q:'mochi_tele_q', MAX:120,
   load(){ try{ const a=JSON.parse(localStorage.getItem(this.Q)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } },
   save(a){ try{ localStorage.setItem(this.Q,JSON.stringify(a.slice(-this.MAX))); }catch(e){} },
   enqueue(c,stageLab){ if(!this.on()||!c)return; const row={install_id:this.id(),v:typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?',hero:c.hero||null,path:c.path||null,mode:c.mode||null,stage:stageLab||null,diff:c.diff|0,result:c.result||null,sec:c.sec|0,
-      data:{ui:c.ui||undefined,...this.ftueContext(),level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,room:c.room,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
+      data:{ui:c.ui||undefined,...this.ftueContext(),level:c.level,kills:c.kills,wave:c.wave,boss:!!c.boss,depth:c.depth,room:c.room,cause:c.cause,dmgTaken:c.dmg,maxhp:c.maxhp,pwEnd:c.pwEnd,kit:c.kit,cards:c.cards,revived:c.revived,mx:c.mx,device:(()=>{try{return {ua:(navigator.userAgent||'').slice(0,160),w:screen.width,h:screen.height,dpr:window.devicePixelRatio||1};}catch(e){return null;}})()}};
     try{ if(JSON.stringify(row).length>30000){ row.data.cards=(row.data.cards||[]).slice(0,20); if(row.data.mx)row.data.mx.picks=(row.data.mx.picks||[]).slice(0,20); } }catch(e){}
     const a=this.load(); a.push(row); this.save(a); this.flush(); },
   flush(){ if(this._busy||!this.on()||typeof fetch!=='function')return; const a=this.load(); if(!a.length)return; this._busy=true; const batch=a.slice(0,10);
@@ -569,12 +573,15 @@ const Cloud = {
       this.user=sess.user; this.ready=true; return true;
     }catch(e){ console.warn('[cloud] init',e); return false; } },
   base(){ try{ const b=JSON.parse(localStorage.getItem('mochi_cloud_base')||'null'); return b&&this.user&&b.uid===this.user.id?b.rev:null; }catch(e){ return null; } },
-  setBase(rev){ try{ if(this.user)localStorage.setItem('mochi_cloud_base',JSON.stringify({uid:this.user.id,rev})); }catch(e){} },
-  async pull(){ if(!this.ready)return null; this._remoteStats=null; try{ const {data,error}=await this.sb.from('game_saves').select('data,stats').eq('user_id',this.user.id).maybeSingle(); if(error){console.warn('[cloud] pull',error.message);return null;} if(data)this._remoteStats=data.stats; return data?data.data:null; }catch(e){ return null; } },   /* v8.2.60 query เดียว (เดิม 2 ครั้ง) */
+  /* v8.3.281 Reset ที่ยังไม่ถึงคลาวด์ ผูกกับบัญชีเดิมเท่านั้น (เข้าบัญชีอื่นภายหลัง = ไม่ทับ) */
+  markReset(){ try{ const b=JSON.parse(localStorage.getItem('mochi_cloud_base')||'null'),u=this.user?.id||b?.uid; if(u)localStorage.setItem('mochi_reset_uid',u); }catch(e){} },
+  resetPending(){ try{ return !!this.user&&localStorage.getItem('mochi_reset_uid')===this.user.id; }catch(e){ return false; } },
+  setBase(rev){ try{ if(this.resetPending?.())localStorage.removeItem('mochi_reset_uid'); }catch(e){} try{ if(this.user)localStorage.setItem('mochi_cloud_base',JSON.stringify({uid:this.user.id,rev})); }catch(e){} },
+  async pull(){ this._pullErr=false; if(!this.ready)return null; this._remoteStats=null; try{ const {data,error}=await this.sb.from('game_saves').select('data,stats').eq('user_id',this.user.id).maybeSingle(); if(error){console.warn('[cloud] pull',error.message);this._pullErr=true;return null;} if(data)this._remoteStats=data.stats; return data?data.data:null; }catch(e){ this._pullErr=true; return null; } },   /* v8.2.60 query เดียว (เดิม 2 ครั้ง) */
   async push(data){ if(!this.ready||this.hold)return; try{ const rev=data.rev||0,{error}=await this.sb.from('game_saves').upsert({user_id:this.user.id,data,updated_at:new Date().toISOString()}); if(!error)this.setBase(rev); else console.warn('[cloud] push',error.message); }catch(e){ console.warn('[cloud] push',e); } },
   /* v7.8.103 Play Stats ขึ้นคลาวด์ (คอลัมน์ stats แยก · ส่งตอนจบรัน ไม่ใช่ทุกเซฟ · เก็บ 150 รันล่าสุด) */
   queueStats(){ if(!this.ready)return; clearTimeout(this._statT); this._statT=setTimeout(async()=>{ try{ const a=Stats.load().slice(-150); await this.sb.from('game_saves').update({stats:a}).eq('user_id',this.user.id); }catch(e){ console.warn('[cloud] stats',e); } },3000); },
-  queuePush(data){ if(!this.ready||this.hold)return; clearTimeout(this._pushT); this._pushT=setTimeout(()=>this.push(data),1500); },
+  queuePush(data){ if(!this.ready||this.hold)return; clearTimeout(this._pushT); this._pushT=setTimeout(()=>this.push(typeof Save!=='undefined'&&Save.data||data),1500); },
   // ---- Google login (บัญชีถาวร ข้ามเครื่อง) ----
   isGoogle(){ try{ return !!(this.user&&this.user.app_metadata&&this.user.app_metadata.provider==='google'); }catch(e){ return false; } },
   accountLabel(){ try{ if(this.isGoogle())return this.user.email||'Google account'; return this.user?'Temporary account (this device)':'Not connected'; }catch(e){ return 'Not connected'; } },

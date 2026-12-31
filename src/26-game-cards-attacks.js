@@ -95,7 +95,8 @@
     if(this._rushNextPending){ this._rushNextPending=false; this.time.delayedCall(60,()=>{ if(this.bossRush)this.bossRushNext(); }); }
     this.state='play'; this.physics.resume();const voiceEvent=this._voiceEvolvePending?'evolve':this._voiceLevelPending?'levelup':null;this._voiceEvolvePending=this._voiceLevelPending=false;if(voiceEvent)this.voiceBark?.(voiceEvent);
     const queued=this._queuedBossIntro;this._queuedBossIntro=null;
-    if(queued)this.time.delayedCall(80,()=>{if(this.state!=='play')return;if(queued==='mini'&&this.mode==='miniWarning')this.spawnMiniBoss();else if(queued==='final')this.spawnFinalBoss();});
+    if(queued){const go=()=>{if(this.state==='menu'||this.state==='dead'||this.state==='summary')return;if(this.state!=='play'){this.time.delayedCall(350,go);return;}   /* v8.3.281 มีหน้าอื่นเปิดทับพอดี = รอแล้วลองใหม่ (เดิมบอสไม่เกิดเลย) */
+      if(queued==='mini'&&this.mode==='miniWarning')this.spawnMiniBoss();else if(queued==='final')this.spawnFinalBoss();};this.time.delayedCall(80,go);}
     this._chestReward=false;
   }
   // ♾️ การ์ดสแตตไม่รู้จบ — เติมช่องที่เหลือหลังอัพเกรดอาวุธตัน (แก้ปัญหา "เลเวลขึ้นแต่ไม่มีอะไรให้อัพ" ~lv15+)

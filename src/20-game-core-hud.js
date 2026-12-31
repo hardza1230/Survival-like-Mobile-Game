@@ -1686,6 +1686,8 @@ class Game extends Phaser.Scene {
     if(this.state==='startskill')this.openStartingSkillChoice();
     if(this.state==='dead') this.buildOver();
     if(viewChanged&&this.state==='levelup'&&this._inTutorial)this.relayoutTutorialCards?.();
+    if(viewChanged&&this.state==='levelup'&&!this._inTutorial&&this.lvlUp?.visible&&this.lvlCards?.length&&this._lvlOpts?.length&&!this._pathTeach)this.openLevelUp(true);   /* v8.3.281 จอเปลี่ยนขนาด = จัดการ์ด/หน้าสรุปใหม่ */
+    if(viewChanged&&this.state==='summary'&&this._summaryPresentationShown)this.showStageSummary(this._summaryLast);
     if(this.state==='rushDone'&&this._dream?.result)this.dreamDrawResult();
     if(this.state==='rushDone'&&this._mouthRed?.resultReady)this.hmRedDrawResult(this._mouthRed);
   }

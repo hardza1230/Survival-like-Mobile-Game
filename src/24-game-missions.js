@@ -2252,10 +2252,13 @@
     const sit=got?(d.waveSits[w]=got):null;k++;labels[w]=sit?{name:sit.name,emoji:C1_SIT_EMOJI[sit.pattern]||'⚔️',rarity:sit.rarity||'common',art:typeof sitCardArt==='function'?sitCardArt(sit.id):null}:{name:'Combat',emoji:'⚔️',rarity:'common'};}
     const side=(this._c1Combat?.deck||[]).map(e=>e.name),sideDefs=(this._c1Combat?.deck||[]).slice();
     return {waves,slots,lead:null,plan:true,preview:true,labels,side,sideDefs};}
+  /* v8.3.281 เวฟพักสั้น = เวฟถัดจากมินิบอส (C1–C2 เวฟ 4 · C3 เวฟ 5 — เดิม C3 ใช้ตารางของ C1 เลยไม่มีช่วงพัก) */
+  chapterRestWave(){ const m=STAGES[this.stageIndex]?.miniAt; return (Number.isInteger(m)?m:2)+1; }
   chapterCombatPhase(){
+    const rest=this.chapterRestWave?.()??3;
     if(this.waveIndex===0)return 'warm';
-    if(this.waveIndex===1)return 'pressure';
-    if(this.waveIndex===3)return this.waveTimer>C1_WAVE_SEC[3]-C1_RECOVERY_SEC?'recovery':'escalation';
+    if(this.waveIndex<rest-1)return 'pressure';
+    if(this.waveIndex===rest)return this.waveTimer>C1_WAVE_SEC[3]-C1_RECOVERY_SEC?'recovery':'escalation';
     return 'swarm';
   }
   tickChapterCombat(dt){
@@ -2339,7 +2342,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
   tickChapterSituation(d,dt){
     const S=d.sit;if(!S||S.wave!==this.waveIndex)return;
     if(S.state==='pending'){
-      if(this.waveIndex===3&&this.waveTimer>C1_WAVE_SEC[3]-C1_RECOVERY_SEC)return;
+      if(this.waveIndex===(this.chapterRestWave?.()??3)&&this.waveTimer>C1_WAVE_SEC[3]-C1_RECOVERY_SEC)return;
       S.delay-=dt;if(S.delay>0||d.hazard||d.route)return;
       const room=d.delve?Math.max(5,this.maxLive-this.enemies.countActive(true)):Math.min(this.maxLive,this.storyLiveCap())-this.enemies.countActive(true);if(room<3)return;
       S.state='active';

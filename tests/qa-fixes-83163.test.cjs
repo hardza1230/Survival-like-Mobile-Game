@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../game.js','utf8');
 // 2) cloud sync: same rev from two different devices = ask, never a silent overwrite (audit 1.3)
-const s0=src.indexOf('  async syncCloud(){'),s1=src.indexOf('\n  isFreshSave(){');assert(s0>0&&s1>s0);
+const s0=src.indexOf('  async syncCloud(){'),s1=src.indexOf('\n  isFreshSave(');assert(s0>0&&s1>s0);
 const run=(local,remote,fresh=false)=>{ const log=[]; const ctx={Cloud:{init:async()=>true,pull:async()=>remote,base:()=>null,setBase:r=>log.push('same:'+r),push:()=>log.push('push'),queueStats(){},_remoteStats:null},Tele:{id:()=>'devA'},Stats:{merge(){}},log};
   vm.createContext(ctx); vm.runInContext('this.S={data:'+JSON.stringify(local)+',isFreshSave(){return '+fresh+';},adoptCloud(r){log.push("adopt");},'+src.slice(s0,s1)+'};',ctx); return ctx.S.syncCloud().then(()=>({log,S:ctx.S})); };
 (async()=>{

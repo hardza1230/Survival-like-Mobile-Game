@@ -1217,7 +1217,7 @@
     if(this._mouthRed){this.hmRedFinish(false);return;}
     if(this._dream){this.dreamFinish(false);return;}
     this.clearJewels?.();this.missionEndRun?.('death');this.clearChapterCombatWave?.(true);if(this.recipeMode)this.delveRunFail?.();if(this._gateRun)this.gateTele?.(false);
-    Stats.end(this,'dead'); _closeStory();  this.state='dead'; if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead();
+    this._deadStats=Stats._cur; Stats.end(this,'dead'); _closeStory();  this.state='dead'; if(this.lowHpVig){this._lowHpOn=false;this.lowHpVig.setAlpha(0).setVisible(false);} Sfx.bgmIntense(false);Sfx.dead();
     this._openedBoxes=this.openRunBoxes();   // เปิดกล่องที่สะสมมา (ไม่ให้หายตอนตาย)
     this._deathSugar=this.delveBagDeath?.(this.sugarStage||0)??(this.sugarStage||0);this._deathPowerBefore=Save.power(this.character);if(!this._sugarDeposited){this._sugarDeposited=true;Save.addSugar(this._deathSugar);}const pg=this._powerGuide||this.getPowerGuide(this.stageIndex),exp=Math.round((this.kills+this.stageIndex*15)*pg.reward);this.gainCharExp(exp);this._deathExp=exp;this._deathPowerAfter=Save.power(this.character);this.sugarStage=0;this.physics.pause();this.player.setVelocity(0,0);
     if(this._hasFrames){const baseCharKey='char_'+this.character;if(this.textures.exists(baseCharKey)&&this.player.texture.key!==baseCharKey)this.player.setTexture(baseCharKey);this.player.setFrame(CF.ko);this.player.setScale(this._pBase||1);this.player.setRotation(0);}
@@ -1281,7 +1281,7 @@
   }
   // ฟื้นคืนชีพจากโฆษณา (ครั้งเดียวต่อWaitบ)
   adRevive(){
-    this._adRevived=true; this._sugarDeposited=false; if(this._bagLost){ this.sugarStage=(this.sugarStage||0)+this._bagLost; this._bagLost=0; } if(this._delveRun?.deal)this._delveRun.sugarAt-=this._deathSugar||0;   /* v8.3.240 Sugar หลังฟื้นไม่เคยถูกฝาก · ถุง Delve ได้ครึ่งที่หล่นคืน */ if(this.over)this.over.setVisible(false); this.state='play'; this.physics.resume();
+    this._adRevived=true; this._sugarDeposited=false; if(this._bagLost){ this.sugarStage=(this.sugarStage||0)+this._bagLost; this._bagLost=0; } if(this._delveRun?.deal)this._delveRun.sugarAt-=this._deathSugar||0;   /* v8.3.240 Sugar หลังฟื้นไม่เคยถูกฝาก · ถุง Delve ได้ครึ่งที่หล่นคืน */ if(this.over)this.over.setVisible(false); this.state='play'; this.physics.resume(); Stats.resume?.(this._deadStats); this._deadStats=null; this.delveBagSave?.();   /* v8.3.281 ถุง Delve ในเซฟถูกลบตอนตาย → เขียนคืน */
     this.player.hp=Math.round(this.player.maxhp*0.5); if(this.player.body)this.player.body.enable=true;
     this.player.iframe=2.6; this.player.wardGuardT=1.8; this.clearFoes();
     if(this._hasFrames){ const bk='char_'+this.character; if(this.textures.exists(bk))this.player.setTexture(bk); this.player.setFrame(CF.idle); this.player.setScale(this._pBase||1); }
