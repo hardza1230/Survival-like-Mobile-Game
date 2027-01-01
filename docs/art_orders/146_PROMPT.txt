@@ -1,0 +1,21 @@
+ORDER 146 - MOCHI TOWN ROUND 2, MISSING PIECES (5 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the finished pictures of order 142 (town2_build, town2_tree, town2_road) and the town_build sheet of order 141 as references, so everything looks like one town.
+
+STYLE FOR ALL FILES:
+Cute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha). Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, characters, animals, faces on objects, frames, UI buttons, watermarks, painted floor shadows.
+
+1) town2_plots.png, 1024x400, grid 4x2, 256x200 cells, high three-quarter view, the first seven objects stand on the same base line:
+In order: a pink mailbox on a wooden post with a heart-sealed letter sticking out; a low wooden gate closed by flowering vines; an unfinished well (ring of stones, wooden bucket); an unfinished tea house (small wooden frame, teapot on a crate); a parking spot for a snack cart (spare wooden wheel leaning on a crate, folded pink and cream striped cloth); an unfinished beehive (empty wooden stand, flowers around it); an unfinished bakery (neat stack of bricks, flour sacks, a few orange roof tiles); a big gift box with a large golden bow. Unfinished plots look tidy and promising, never broken.
+
+2) town2_stops.png, 960x640, grid 3x2, 320x320 cells, each a small scene like a floating diorama with its own main colour:
+In order: candy market stall piled with sugar cubes (pink); stream of fresh cream between mint green banks with a tiny bridge (mint green); old training yard with a straw dummy and a round target (sky blue); cave glowing with wrapped gift boxes (violet); tiny post office cottage with envelopes and a blank hanging sign (cream and red); camp with a tent, a log and a campfire (warm orange). Each must be recognisable at 90 pixels.
+
+3) town2_cart_run.png, 2048x800, grid 4x2, 8 frames of 512x400, seamless loop:
+Exactly the snack cart from the third cell of town2_build, same colours, same shape, same side view facing right. It is rolling: both wheels turn clockwise by an equal step each frame, the awning edge flutters, the snacks jiggle slightly. The cart stays at the same place in every frame, body bounce 6 pixels at most, wheels always touch the same ground line. No dust, no road.
+
+4) town2_petals.png, 1536x192, 8 frames of 192x192 in one row, plays once:
+Burst of green leaves and pink peach petals: frame 1 small cluster in the centre, frames 2 to 4 spread outward, frames 5 to 7 drift down and thin out, frame 8 almost empty.
+
+5) town2_smoke.png, 1024x192, 8 frames of 128x192 in one row, seamless loop:
+Soft cream coloured chimney smoke, two or three round puffs rising from the bottom centre, growing and fading before the top edge. Thin plum outline, gentle and cosy, not dark smoke.
