@@ -11,7 +11,7 @@ Object.assign(Game.prototype,{
     this.menu.removeAll(true); this.tapZones=[]; const q=dreamData(),D=DREAM_LIST[q.at],w=this.W,h=this.H,s=Math.min(w/360,h/780),X=v=>w/2+(v-180)*s,Y=v=>v*h/780,n=dreamSlots(q.lv),lock=dreamLocked(D,q),go=f=>()=>{ Sfx.select?.(); f(); Save.save(); this.buildDream(); };
     this._screenBg('Dream Gate','cs_s16_far_hunger_sleep',undefined,true); this.loadDreamArt();
     if(this._dreamPick!=null){ this.buildDreamCards(q); return; } if(this._dreamFillOpen){ this.buildDreamFill(q); return; }
-    this.evText(w/2,Y(76),'The Hunger is asleep. Step into its nightmare.',12*s,'#e9cfff',{sh:1,fit:w-24});
+    if(Y(76)>=74)this.evText(w/2,Y(76),'The Hunger is asleep. Step into its nightmare.',12*s,'#e9cfff',{sh:1,fit:w-24});
     { const gx=X(62),gy=Y(102),gw=236*s,gh=Y(256),cx=w/2,g=this.add.graphics(),top={tl:gw/2-2,tr:gw/2-2,bl:24*s,br:24*s};
       g.fillStyle(0xb45cff,.22).fillRoundedRect(gx-12*s,gy-12*s,gw+24*s,gh+24*s,top); g.fillStyle(0x3a2140,1).fillRoundedRect(gx-5*s,gy-5*s,gw+10*s,gh+10*s,top); g.fillStyle(0x2a0f52,1).fillRoundedRect(gx,gy,gw,gh,top);
       g.fillStyle(0x7b2fd6,.55).fillCircle(cx,gy+gh*.44,gw*.4); g.fillStyle(0xc25cff,.45).fillCircle(cx,gy+gh*.44,gw*.27); g.lineStyle(5*s,0xb98a4a,1).strokeRoundedRect(gx,gy,gw,gh,top); this.menu.add(g);

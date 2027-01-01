@@ -13,7 +13,7 @@ assert.equal(led.filter(r=>r.key.startsWith('sfx_a37_')).length,27,'3 takes per 
 const a37=/\n  a37\(name,vol=\.4,gap=\.25\)\{[^\n]*/.exec(s)[0];assert(a37.includes("playFile('sfx_a37_'+name"),'a37 plays file');assert(!/tone\(|startBgm/.test(a37),'no synth fallback');
 // gate run plays the cues: open + music + Ruby, layer, first hazard of a batch only, root grab, boss, payout
 const calls=[],ruby=[];const ctx={Math,Save:{data:{},save(){}},GATE_LEN:3,GATE_BOSS_HP:1.5,GATE_REWARD:{cur:3,box:1,sugar:2},
-  GATE_RULE:{lava:{every:6,n:3,r:80,txt:'Lava'}},hrDef:()=>({em:'🔴',name:'Chili',map:'Chili Furnace',boss:'The Chili Furnace Giant',tint:0xff7a5a,rule:'lava'}),delveMul:()=>({dmg:1}),delveLoot:()=>({tier:'epic'}),
+  GATE_RULE:{lava:{every:6,n:3,r:80,txt:'Lava'}},gateCur:()=>2,hrDef:()=>({em:'🔴',name:'Chili',map:'Chili Furnace',boss:'The Chili Furnace Giant',tint:0xff7a5a,rule:'lava'}),delveMul:()=>({dmg:1}),delveLoot:()=>({tier:'epic'}),
   Sfx:{a37:(n)=>{calls.push(n);return true;},playMissionBgm:(k)=>{calls.push(k);return true;},playStageBgm:()=>calls.push('stage'),orderCue(){}}};
 const G=vm.runInNewContext('(class G{'+['gateSetupRun','gateTick','gateBossSetup','gatePayout','gateTele','missionMusicEnd'].map(method).join('\n')+'})',ctx);
 const g=new G(),later=[];g.time={delayedCall:(ms,f)=>later.push(f)};g.player={x:0,y:0};g.state='play';g.showBanner=()=>{};g.spawnHazard=()=>{};g.rubyVoiceReact=(e)=>ruby.push(e);

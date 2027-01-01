@@ -1422,7 +1422,7 @@
       }
     }
     const su=Math.round((this.sugarStage||0)*((RW.sugar||1)*(1+bonus+.25*(gems?.Topaz||0))-1)); if(su>0){ this.sugarStage+=su; this.sugarRun=(this.sugarRun||0)+su; got.push('🍬 +'+su); }
-    const cur=Math.max(1,Math.round((RW.cur*(1+bonus)+(C.hunt?C.cost-1:0))*.5)),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
+    const cur=gateCur(C,bonus),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
     { const j=this.cardSide?.(); if(j)got.push('🃏 '+mcard(j).n+' card'); }
     try{ const p=this.player,L0=this._lootAt; this._lootAt=p?{x:p.x,y:p.y}:L0; this.missionLootBurst?.({type:'gate',noCur:true},Math.max(40,su)); this._lootAt=L0; }catch(e){}
     Save.data.gateClears=(Save.data.gateClears|0)+1; Save.save?.(); this.gateTele?.(true); if(typeof Sfx!=='undefined')Sfx.a37?.('rift_clear',.55,2);   /* v8.3.133 A37 · Ruby hr_clear แทน bossdown ใน onBossDown */

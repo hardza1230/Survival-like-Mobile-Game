@@ -5,7 +5,7 @@ function method(name){const at=s.indexOf('\n  '+name+'('),tail=s.slice(at+2),nex
 function fn(name){const at=s.indexOf('function '+name+'(');assert(at>=0,name);let i=s.indexOf('{',at),dep=0;for(;i<s.length;i++){if(s[i]==='{')dep++;else if(s[i]==='}'&&--dep===0)break;}return s.slice(at,i+1);}
 const cfg=s.slice(s.indexOf('const GATE_ON=true'),s.indexOf(';',s.indexOf("GATE_RULE={"))+1);assert(cfg.includes('HFRAG_PER_STONE=60,GATE_LEN=3'),'config');
 const ctx={Math,Save:{data:{splinters:203,hungerStones:1},save(){}},delveBestDepth:()=>12};const ctx2={Math,Save:{data:{splinters:450},save(){}}};
-vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+['hrData','hrColorOf','hrDef','hrStonesAll','hrSeen','gateDepth','domainStones','domainSpendStone'].map(fn).join('\n'),ctx);
+vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+['hrData','hrColorOf','hrDef','gateCur','hrStonesAll','hrSeen','gateDepth','domainStones','domainSpendStone'].map(fn).join('\n'),ctx);
 // migration: 203 splinters → 50 each, remainder 3 to yellow; old stone untouched
 const h=ctx.hrData();assert.equal(JSON.stringify(h.frag),JSON.stringify({y:53,r:50,b:50,g:50}));assert.equal(ctx.Save.data.splinters,0);assert.equal(ctx.Save.data.hungerStones,1);
 vm.runInNewContext(cfg.replace(/^const /,'var ')+';'+fn('hrData'),ctx2);const h2=ctx2.hrData();assert.equal(JSON.stringify([h2.frag,h2.stone]),JSON.stringify([{y:54,r:52,b:52,g:52},{y:1,r:1,b:1,g:1}]),'old 450 splinters → 1 stone + 52 of each colour');

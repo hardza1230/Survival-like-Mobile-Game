@@ -1251,9 +1251,9 @@
     let y=py+ph+8;
     if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=68;}   /* ห่างจาก Back to Hub 16 px กันกดพลาด */
     const hollow=this.recipeMode&&!!this._recipe?.node&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun,again=!this.recipeMode||hollow;   /* Rift/Pinnacle ใช้ของเข้า = ไม่มี Replay */
-    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),BTN.go,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,BTN.leave,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
+    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),BTN.go,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,BTN.leave,this.recipeMode?(this._gateRun?'🖐️ Back to Hunger Rift':'⛏ Back to Hollow'):'🏠 Back to Hub');
     if(zl)this._overBtns.push({...zl,fn:()=>{window.__pendingRun=hollow?'hollow':this.stageIndex;this.scene.restart();}});
-    this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
+    this._overBtns.push({...zr,fn:()=>{if(this.recipeMode&&this._gateRun){this._seedPage=null;this._sideGatePage=false;window.__pendingMenu='gate';}else if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}
     this.over.add(box);this.over.setVisible(true); }

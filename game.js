@@ -15718,7 +15718,8 @@ class Game extends Phaser.Scene {
   /* v8.3.284 แท็บอื่นเซฟไปแล้ว: อยู่เมนู = โหลดเซฟใหม่ตอนผู้เล่นแตะหรือกลับมาที่แท็บนี้ · กำลังเล่น = เตือนครั้งเดียว */
   tabCheck(touch){ if(!Save._stale)return; if(this.state!=='menu'){ if(this.state==='play'&&!this._tabWarned){ this._tabWarned=true; this.showBanner?.('⚠️ Game open in another tab','Progress in this tab is no longer saved',4000); } return; }
     if(!touch||this._gachaBusy)return; Save.tabLoad(); this.buildMenuScreen(); this.menuToast?.('Loaded newer progress from another tab','#8bd3a0'); }
-  buildMenuScreen(){ if(this.state==='menu'&&typeof Save!=='undefined'&&Save._stale&&!this._gachaBusy)Save.tabLoad?.(); this.chestPendingClaim?.(); if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.runBag)this._bagMsg=this.runBagClaim?.(); if(this._bagMsg&&this.state==='menu'&&this.menuScreen==='hub')this.time?.delayedCall?.(900,()=>{ const B=this._bagMsg; if(!B||this.state!=='menu'||this.menuScreen!=='hub')return; this.menuToast?.('🎒 Your last run was cut short · 🍬 +'+B.sugar+' · EXP +'+B.exp+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8'); const t=this._toast; this.time.delayedCall(1500,()=>{ if(t?.active)this._bagMsg=null; }); });   /* หน้า Hub วาดใหม่ตอนอาร์ตโหลดเสร็จ = แสดงซ้ำจนได้อ่าน */ if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.delveBag){ const B=this.delveBagClaim?.(); if(B&&(B.sugar||B.gear))this.time?.delayedCall?.(900,()=>this.menuToast?.((B.half?'🎒 Your last dive ended mid-room · half the Sugar came home · 🍬 +':'🎒 Your last dive came home safe · 🍬 +')+B.sugar+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8')); }   /* v8.3.240 แอปถูกปิดกลาง Delve = กลับบ้าน */
+  buildMenuScreen(){ if(this._bossRushRequested&&this.state==='menu'&&!this._enteringStageArt){ this._bossRushRequested=false; this._botwRequested=false; this._farmFocusRequested=null; }   /* ออกจากหน้าเตรียมตัวด้วยทางไหนก็ตาม = ยกเลิกคำขอ Boss Rush */
+    if(this.state==='menu'&&typeof Save!=='undefined'&&Save._stale&&!this._gachaBusy)Save.tabLoad?.(); this.chestPendingClaim?.(); if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.runBag)this._bagMsg=this.runBagClaim?.(); if(this._bagMsg&&this.state==='menu'&&this.menuScreen==='hub')this.time?.delayedCall?.(900,()=>{ const B=this._bagMsg; if(!B||this.state!=='menu'||this.menuScreen!=='hub')return; this.menuToast?.('🎒 Your last run was cut short · 🍬 +'+B.sugar+' · EXP +'+B.exp+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8'); const t=this._toast; this.time.delayedCall(1500,()=>{ if(t?.active)this._bagMsg=null; }); });   /* หน้า Hub วาดใหม่ตอนอาร์ตโหลดเสร็จ = แสดงซ้ำจนได้อ่าน */ if(this.state==='menu'&&typeof Save!=='undefined'&&!Save._bagOff&&Save.data?.delveBag){ const B=this.delveBagClaim?.(); if(B&&(B.sugar||B.gear))this.time?.delayedCall?.(900,()=>this.menuToast?.((B.half?'🎒 Your last dive ended mid-room · half the Sugar came home · 🍬 +':'🎒 Your last dive came home safe · 🍬 +')+B.sugar+(B.gear?' · 🎁 '+B.gear+' gear':''),'#ffe9a8')); }   /* v8.3.240 แอปถูกปิดกลาง Delve = กลับบ้าน */
     if(this._menuParked){ if(this._enteringStageArt)return; this._menuParked=false; }   /* v8.3.178 กำลังโหลดเข้าด่าน: ไม่วาด/โหลดภาพเมนูซ้อน */ if((this._diffC?.active||(this._gearUpC?.active&&this._gearUpC._wh===this.W+'x'+this.H))&&this.state==='menu')return;   /* v8.3.182 ภาพเมนูโหลดเสร็จทีหลังห้ามลบหน้าต่างเลือกความยาก (ปิดหน้าต่าง = วาดใหม่เอง) */
     if(this.menuScreen!=='wardrobe')this._wardPerk=false; if(this.menuScreen!=='dig'&&this._gardenAmb)this.gardenAmbient?.(false); if(this.menuScreen==='heroReveal')return; if(this.menuScreen==='heroPick'&&this.heroPickIntro){ this.heroPickIntro(this._heroPickCont); return; }   /* v8.3.43 หน้าเลือกฮีโร่ก่อนบทสอน (rebuild = วาดหน้าเดิม) */ if(this.state==='menu'&&(this.menuScreen||'hub')==='hub'&&((this._featC&&this._featC.active)||this._featFly)){ this._featRebuild=true; return; }   /* v8.3.31 🐞 เจ้าของ: New Discovery หลังจบ C1-2 เด้ง-หุบซ้ำ → ภาพโหลดเสร็จสร้าง Lobby ใหม่ทับหน้าต่างที่เปิดอยู่ · รอให้แนะนำจบก่อน (featRevealNext สร้างใหม่ตอนจบคิว) */ if(this._patrolOn&&this.menuScreen!=='patrol')this.patrolStop(); { const sc=this.menuScreen||'hub',M={wardrobe:'ui_wardrobe_open',ranking:'ui_rank_open',bestiary:'ui_codex_open',skills:'ui_codex_open',atlas:'ui_map_open',bossrush:'ui_bossrush_open'}; if(sc!==this._cueScreen&&M[sc]&&!this._chestOpen)Sfx.menuCue?.(M[sc],.4); if(sc!==this._cueScreen){ try{ Tele.ev('screen',{s:sc}); }catch(e){} if(sc==='dig')this._expFrom=this._cueScreen==='upgrade'?'upgrade':'gActivity'; } this._cueScreen=sc; }   /* v8.2.62 Expedition กลับไปหน้าที่มา (Activities หรือ Weave) */   /* v8.1.65 A11 เสียงเปิดหน้า */
     if(this._chestOpen||this._rubyTalk?.active)return; this.cancelMenuMotion(); const s=((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&this.menuScreen==='craft')?(this.menuScreen='gear'):(this.menuScreen||'hub'); this._jrSkin=false; if(Save._cloudConflict){ this.stopHubMotion?.(); this.buildCloudConflict(); return; }if(s==='atlas'&&this.state==='menu'&&this.mcGate?.('s17',()=>this.buildMenuScreen()))return;   // v8.0.2 Motion Comic ก่อน Delve ครั้งแรก
@@ -16730,7 +16731,7 @@ class Game extends Phaser.Scene {
       this.add.text(w/2,h*0.33,won?'The Last Bite is won!':'The Hunger Endures',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'26px',color:won?'#e0c3ff':'#ff8fb5'}).setOrigin(0.5),
       this.add.text(w/2,h*0.45,(won?'🌟 '+(label||'Legendary reward')+'\n':'')+'Sugar: +'+sug,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#ffffff',align:'center',lineSpacing:6,wordWrap:{width:w-50}}).setOrigin(0.5)];
     const bw=Math.min(240,w-60),by=h*0.66,g=this.add.graphics(); g.fillStyle(COLORS.grape,1); g.fillRoundedRect(w/2-bw/2,by-24,bw,48,15);
-    box.push(g,this.add.text(w/2,by,'↩ Back to the Rift',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffffff'}).setOrigin(0.5));
+    box.push(g,this.add.text(w/2,by,'↩ Back to Root Hollow',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#ffffff'}).setOrigin(0.5));
     this._overBtns.push({x:w/2-bw/2,y:by-24,w:bw,h:48,fn:()=>{window.__pendingMenu='recipes';this.scene.restart();}});
     this.over.add(box); this.over.setVisible(true); }
   _fmtTime(t){ t=Math.max(0,Math.round(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
@@ -16993,7 +16994,7 @@ class Game extends Phaser.Scene {
       if(lines&&!d.settings?.noRuby)this.rubyGuide?.(lines,()=>{},{target:'hub'}); else if(n>=2)this.menuToast('🔥 '+n+'-day streak — Ruby is proud of you!','#ffd08a'); }; setTimeout(go,1800); }   // setTimeout: Lobby วาดใหม่หลายรอบตอนเปิดแล้วล้าง timer ของ scene
   lobbyNotifyAsk(){ const d=Save.data; if(!d||d.notifyAsked||typeof Notify==='undefined'||!Notify.P()||!(d.stageMastery||{})[1]||d.settings?.noRuby)return;
     const ask=()=>{ if(d.notifyAsked||this.state!=='menu'||this.menuScreen!=='hub'||this._rubyTalk||this._loginC?.active)return; if(this._apkOv?.active||this._chestOpen){ setTimeout(ask,1500); return; } d.notifyAsked=1; Save.save();   /* v8.3.100 🐞 ป๊อปอัปอัปเดต APK เปิดอยู่ = รอ (ไม่นับว่าถามแล้ว) */
-      this.rubyGuide?.(['Can I send you little notes? Only when your garden trip is back, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); }; setTimeout(ask,2400); }
+      this.rubyGuide?.(['Can I send you little notes? Only when your garden helpers have sold your snacks, when daily quests are ready, or if I miss you too much. 🍓','Your phone will ask next — tap Allow and I promise not to spam!'],()=>Notify.ask(),{target:'hub'}); }; setTimeout(ask,2400); }
   /* v8.3.86 🎪 Weekly Events */
   eventClearCue(n){ if(typeof Events==='undefined'||this._inTutorial)return; const r=Events.add(n); if(!r||r.step<0)return;
     this.time?.delayedCall?.(3200,()=>this.showBanner?.('🎪 Event goal '+(r.step+1)+'/3 reached!','Claim your reward on the Event screen',2200)); }
@@ -17225,7 +17226,7 @@ class Game extends Phaser.Scene {
     RIFT_HUNTERS.forEach((h,i)=>T(x+(i-3)*dx,y+(icons?189:168),(icons?'':h.em+'\n')+wallet.marks[h.k],13,'#'+h.tint.toString(16).padStart(6,'0'),'bold',dx));
     T(x,y+209,'The Ringleader · spend all seven colors',11,'#e8d7ef');
     for(const C of SIDE_GATES.filter(g=>g.hunt)){
-      button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+(GATE_REWARD.cur+C.cost-1)+' currency',sideGateCost(C),()=>enter(C));
+      button(y+205+C.cost*46,'Tier '+C.cost+' · '+C.cost+' each → '+Math.max(1,Math.round(gateCur(C)*delveLoot(gateDepth()).mul))+' currency',sideGateCost(C),()=>enter(C));
     }
     T(x,y+414,'Entry is spent when the run starts, even on defeat.',10,'#ffceab');
     this.menu.setVisible(true);
@@ -19948,8 +19949,8 @@ class Game extends Phaser.Scene {
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Endgame · Farming target');
     const w=this.W,h=this.H,bw=Math.min(w-40,360),x=w/2,top=Math.max(110,h*0.22);
     const choices=[['all','All loot','Standard drop pool'],['weapon','Weapons','Equipment drops are weapons'],['armor','Armor','Armor, gloves and boots'],['materials','Crafting materials','Equipment rewards become crafting currency']];
-    choices.forEach(([id,name,desc],i)=>{this.menu.add(this.add.text(x,top+i*66+27,desc,{fontFamily:'sans-serif',fontSize:'11px',color:'#cfc2df'}).setOrigin(0.5));this.uiPillBtn(this.menu,x,top+i*66,bw,52,COLORS.grape,'',name,()=>{this._farmFocusRequested=id;this.startRun(idx);});});
-    this.uiPillBtn(this.menu,x,top+choices.length*66,bw,42,BTN.leave,'','Back',()=>{ this.pinnacleRefund(); this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
+    choices.forEach(([id,name,desc],i)=>{this.menu.add(this.add.text(x,top+i*76+37,desc,{fontFamily:'sans-serif',fontSize:'11px',color:'#cfc2df'}).setOrigin(0.5));this.uiPillBtn(this.menu,x,top+i*76,bw,52,COLORS.grape,'',name,()=>{this._farmFocusRequested=id;this.startRun(idx);});});
+    this.uiPillBtn(this.menu,x,top+choices.length*76,bw,42,BTN.leave,'','Back',()=>{ this.pinnacleRefund(); this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
   }
   checkEndgameCurse(progress,onResume){
     if(!this.isEndgameRun()||this.state!=='play'||this._inTutorial||!['wave','breather'].includes(this.mode))return false;
@@ -21481,7 +21482,7 @@ class Game extends Phaser.Scene {
       }
     }
     const su=Math.round((this.sugarStage||0)*((RW.sugar||1)*(1+bonus+.25*(gems?.Topaz||0))-1)); if(su>0){ this.sugarStage+=su; this.sugarRun=(this.sugarRun||0)+su; got.push('🍬 +'+su); }
-    const cur=Math.max(1,Math.round((RW.cur*(1+bonus)+(C.hunt?C.cost-1:0))*.5)),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
+    const cur=gateCur(C,bonus),paid=this.grantCurrencyReward?.(cur,lt.tier,C.em+' '+C.map,true),curN=paid&&typeof paid==='object'?Object.values(paid).reduce((a,b)=>a+b,0):cur; for(let i=0;i<(RW.box|0);i++)if(this.grantGear?.(lt.tier))got.push('🎁 '+(lt.tier==='legend'?'Legend':'Epic')+' gear');
     { const j=this.cardSide?.(); if(j)got.push('🃏 '+mcard(j).n+' card'); }
     try{ const p=this.player,L0=this._lootAt; this._lootAt=p?{x:p.x,y:p.y}:L0; this.missionLootBurst?.({type:'gate',noCur:true},Math.max(40,su)); this._lootAt=L0; }catch(e){}
     Save.data.gateClears=(Save.data.gateClears|0)+1; Save.save?.(); this.gateTele?.(true); if(typeof Sfx!=='undefined')Sfx.a37?.('rift_clear',.55,2);   /* v8.3.133 A37 · Ruby hr_clear แทน bossdown ใน onBossDown */
@@ -25923,7 +25924,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     const band=this.add.rectangle(this.W/2,this.H/2,this.W,128,0x17090d,0.92).setScrollFactor(1).setDepth(120);
     const warn=this.add.text(this.W/2,this.H/2-18,'⚠  W A R N I N G  ⚠',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'34px',color:'#ff355e',stroke:'#41000e',strokeThickness:7}).setOrigin(0.5).setScrollFactor(1).setDepth(121);
     const sub=this.add.text(this.W/2,this.H/2+27,name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'20px',color:'#fff1a8'}).setOrigin(0.5).setScrollFactor(1).setDepth(121);
-    [band,warn,sub].forEach(o=>this.camUI(o));this.tweens.add({targets:[band,warn,sub],alpha:{from:0,to:1},duration:200,yoyo:true,hold:1050,onComplete:()=>{band.destroy();warn.destroy();sub.destroy();}});
+    for(const o of [warn,sub])if(o.width>this.W-24)o.setScale((this.W-24)/o.width); [band,warn,sub].forEach(o=>this.camUI(o));this.tweens.add({targets:[band,warn,sub],alpha:{from:0,to:1},duration:200,yoyo:true,hold:1050,onComplete:()=>{band.destroy();warn.destroy();sub.destroy();}});
     cam.stopFollow();this.time.delayedCall(850,()=>cam.pan(b.x,targetY,850,'Sine.easeInOut'));
     if(this.stageIndex===1){
       this.time.delayedCall(1600,()=>{if(!b.active)return;const drain=this.camWorld(this.add.image(b.x,targetY+58,'drain_grate').setDepth(targetY-3).setScale(0.9).setAlpha(0));this.decoProps.add(drain);
@@ -26625,7 +26626,7 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this.stopSummaryPresentation();
     this.over.setVisible(false); this.physics.resume(); this.state='play';
     if(this._summaryLast&&!this._quitSummary){ this._quitSummary=false; this.victory(); return; }
-    this._quitSummary=false;this._stageReward=null;this.sugarStage=0;const wasAtlas=!!this.recipeMode;this.exitStage();if(wasAtlas){this._atlasTab='board';this.menuScreen='atlas';}else if(next!=null){ this.selectedChapter=Math.floor(next/5);this.menuScreen='stage';this.buildMenuScreen();this.startStoryStage(next);return; }else if(typeof focus==='string'){this._bestFocus=focus;this._bestSel=focus;this.menuScreen='bestiary';}else this.menuScreen='hub';this.buildMenuScreen();   // v4.29 (v6.28: Atlas run กลับหน้า Atlas): จบด่านกลับหน้าเมนูหลักเสมอ
+    this._quitSummary=false;this._stageReward=null;this.sugarStage=0;const wasAtlas=!!this.recipeMode,wasGate=wasAtlas&&!!this._gateRun;this.exitStage();if(wasGate){this._seedPage=null;this._sideGatePage=false;this.menuScreen='gate';}else if(wasAtlas){this._atlasTab='board';this.menuScreen='atlas';}else if(next!=null){ this.selectedChapter=Math.floor(next/5);this.menuScreen='stage';this.buildMenuScreen();this.startStoryStage(next);return; }else if(typeof focus==='string'){this._bestFocus=focus;this._bestSel=focus;this.menuScreen='bestiary';}else this.menuScreen='hub';this.buildMenuScreen();   // v4.29 (v6.28: Atlas run กลับหน้า Atlas): จบด่านกลับหน้าเมนูหลักเสมอ
   }
   // v4.27: จบ tutorial → พาเข้าหน้า Flavor Weave ตรง ๆ + สอนให้ใช้ Sugar อัพแก่น (Weave เปิดตั้งแต่เริ่ม แม้ Gear&Power ตัวอื่นยังล็อก)
   openTutorialWeave(){
@@ -34139,9 +34140,9 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     let y=py+ph+8;
     if(canRevive){const z=this._endBtn(box,w/2,y+25,Math.min(w-28,pw*.92),50,0x2fae6a,this.adLabel?.('📺 REVIVE (Watch Ad) · HP 50%')||'📺 REVIVE (Watch Ad) · HP 50%',{primary:true,pulse:true});this._overBtns.push({...z,fn:()=>this.showRewardedAd('Revive back into the field · HP 50%',()=>this.adRevive())});y+=68;}   /* ห่างจาก Back to Hub 16 px กันกดพลาด */
     const hollow=this.recipeMode&&!!this._recipe?.node&&!this._gateRun&&!this._pinnacleRun&&!this._domainRun,again=!this.recipeMode||hollow;   /* Rift/Pinnacle ใช้ของเข้า = ไม่มี Replay */
-    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),BTN.go,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,BTN.leave,this.recipeMode?'⛏ Back to Hollow':'🏠 Back to Hub');
+    const zl=again?this._endBtn(box,w/2,py+ph*.88,pw*.66,Math.max(40,ph*.082),BTN.go,'↻ Replay',{primary:!canRevive,font:Math.min(16,pw*.045)}):null,bh=46,zr=this._endBtn(box,w/2,y+bh/2,Math.min(w-28,pw*.92),bh,BTN.leave,this.recipeMode?(this._gateRun?'🖐️ Back to Hunger Rift':'⛏ Back to Hollow'):'🏠 Back to Hub');
     if(zl)this._overBtns.push({...zl,fn:()=>{window.__pendingRun=hollow?'hollow':this.stageIndex;this.scene.restart();}});
-    this._overBtns.push({...zr,fn:()=>{if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
+    this._overBtns.push({...zr,fn:()=>{if(this.recipeMode&&this._gateRun){this._seedPage=null;this._sideGatePage=false;window.__pendingMenu='gate';}else if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}
     this.over.add(box);this.over.setVisible(true); }
@@ -34553,7 +34554,7 @@ Object.assign(Game.prototype,{
     this.menu.removeAll(true); this.tapZones=[]; const q=dreamData(),D=DREAM_LIST[q.at],w=this.W,h=this.H,s=Math.min(w/360,h/780),X=v=>w/2+(v-180)*s,Y=v=>v*h/780,n=dreamSlots(q.lv),lock=dreamLocked(D,q),go=f=>()=>{ Sfx.select?.(); f(); Save.save(); this.buildDream(); };
     this._screenBg('Dream Gate','cs_s16_far_hunger_sleep',undefined,true); this.loadDreamArt();
     if(this._dreamPick!=null){ this.buildDreamCards(q); return; } if(this._dreamFillOpen){ this.buildDreamFill(q); return; }
-    this.evText(w/2,Y(76),'The Hunger is asleep. Step into its nightmare.',12*s,'#e9cfff',{sh:1,fit:w-24});
+    if(Y(76)>=74)this.evText(w/2,Y(76),'The Hunger is asleep. Step into its nightmare.',12*s,'#e9cfff',{sh:1,fit:w-24});
     { const gx=X(62),gy=Y(102),gw=236*s,gh=Y(256),cx=w/2,g=this.add.graphics(),top={tl:gw/2-2,tr:gw/2-2,bl:24*s,br:24*s};
       g.fillStyle(0xb45cff,.22).fillRoundedRect(gx-12*s,gy-12*s,gw+24*s,gh+24*s,top); g.fillStyle(0x3a2140,1).fillRoundedRect(gx-5*s,gy-5*s,gw+10*s,gh+10*s,top); g.fillStyle(0x2a0f52,1).fillRoundedRect(gx,gy,gw,gh,top);
       g.fillStyle(0x7b2fd6,.55).fillCircle(cx,gy+gh*.44,gw*.4); g.fillStyle(0xc25cff,.45).fillCircle(cx,gy+gh*.44,gw*.27); g.lineStyle(5*s,0xb98a4a,1).strokeRoundedRect(gx,gy,gw,gh,top); this.menu.add(g);

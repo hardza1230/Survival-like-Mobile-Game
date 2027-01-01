@@ -2032,8 +2032,8 @@
     this.menu.removeAll(true);this.tapZones=[];this._screenBg('Endgame · Farming target');
     const w=this.W,h=this.H,bw=Math.min(w-40,360),x=w/2,top=Math.max(110,h*0.22);
     const choices=[['all','All loot','Standard drop pool'],['weapon','Weapons','Equipment drops are weapons'],['armor','Armor','Armor, gloves and boots'],['materials','Crafting materials','Equipment rewards become crafting currency']];
-    choices.forEach(([id,name,desc],i)=>{this.menu.add(this.add.text(x,top+i*66+27,desc,{fontFamily:'sans-serif',fontSize:'11px',color:'#cfc2df'}).setOrigin(0.5));this.uiPillBtn(this.menu,x,top+i*66,bw,52,COLORS.grape,'',name,()=>{this._farmFocusRequested=id;this.startRun(idx);});});
-    this.uiPillBtn(this.menu,x,top+choices.length*66,bw,42,BTN.leave,'','Back',()=>{ this.pinnacleRefund(); this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
+    choices.forEach(([id,name,desc],i)=>{this.menu.add(this.add.text(x,top+i*76+37,desc,{fontFamily:'sans-serif',fontSize:'11px',color:'#cfc2df'}).setOrigin(0.5));this.uiPillBtn(this.menu,x,top+i*76,bw,52,COLORS.grape,'',name,()=>{this._farmFocusRequested=id;this.startRun(idx);});});
+    this.uiPillBtn(this.menu,x,top+choices.length*76,bw,42,BTN.leave,'','Back',()=>{ this.pinnacleRefund(); this._recipeRequested=null;this._riftRequested=null;const _bw=this._botwRequested;this._botwRequested=false;this._bossRushRequested=false;this._pinnacleRequested=false;this._farmFocusRequested=null;this.menuScreen=_bw?'event':'endgame';this.buildMenuScreen();});
   }
   checkEndgameCurse(progress,onResume){
     if(!this.isEndgameRun()||this.state!=='play'||this._inTutorial||!['wave','breather'].includes(this.mode))return false;
