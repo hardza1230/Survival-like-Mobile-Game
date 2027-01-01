@@ -1,0 +1,9 @@
+ORDER 144 - SETTINGS ICONS (1 file, 10 icons)
+Attach assets/art/mobile_ui_789/menu59_icons.webp as the style reference: same outline weight, same glossy candy look.
+
+STYLE FOR ALL FILES:
+Cute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.
+
+1) set144_icons.png, 960x384, grid 5 columns x 2 rows, 192x192 cells, each icon fills about 80 percent of its cell and reads at 32 pixels:
+In order: round candy alarm clock with two bells; smartphone with vibration lines on both sides; film clapperboard with candy stripes; star-shaped impact burst; a small round button overlapping a large round button; open hand with a left-right double arrow; lightning bolt on a gear; battery with a green leaf; small bar chart with radio waves; soft red candy trash bin with an open lid.

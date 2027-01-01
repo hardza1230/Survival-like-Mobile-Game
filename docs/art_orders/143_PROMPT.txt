@@ -1,0 +1,24 @@
+ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.
+
+STYLE FOR ALL FILES:
+Cute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.
+
+1) town3_bigtree.png, 2560x720, grid 4x1, 640x720 cells, same trunk base position in every cell:
+The same ancient candy tree growing healthier: bare and tired with a few leaves; fresh green leaves; full crown with pink blossoms; glorious full bloom with softly glowing fruits and small hanging lanterns. No crown, no face.
+
+2) town3_pond.png, 800x480:
+High three-quarter view of a clear round pond with a stone rim, lily pads at the edges and a tiny wooden bridge at one side. The middle of the water is empty.
+
+3) town3_fish.png, 768x384, grid 4x2, 192x192 cells, fish seen from the side facing right with simple dot eyes:
+In order: blue jelly fish-shaped candy fish; striped hard-candy fish; pink gummy fish; shiny golden fish with sparkles; an old boot; a glass bottle with a rolled paper inside; a wooden fishing rod; a red and white round float.
+
+4) town3_splash.png, 1024x128, 8 frames of 128x128 in one row, plays once:
+Small water splash: tiny ring, drops rise, splash peaks at frame 4, drops fall, rings fade, almost empty at frame 8. Centre stays fixed.
+
+5) town3_decor.png, 1024x768, grid 4x3, 256x256 cells, each item standing on the same base line:
+In order: lamp post with a warm lantern; wooden bench; pot of pink flowers; pot of yellow flowers; short wooden fence piece; round bush; giant spotted mushroom; small stone fountain; wooden swing with a frame; fish-shaped kite on a pole; little snow figure made of two mochi balls with a scarf; rose arch.
+
+6) town3_ground.png, 1640x640:
+High three-quarter view of a grassy glade at dusk, a round stone circle in the centre for a big tree, an empty flat area on the left for a pond, a dirt path entering from the left middle, fireflies. Top edge fades to transparent. No trees and no objects.

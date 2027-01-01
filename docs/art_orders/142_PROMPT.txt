@@ -1,0 +1,24 @@
+ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.
+
+STYLE FOR ALL FILES:
+Cute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.
+
+1) town2_items.png, 768x384, grid 4x2, 192x192 cells:
+In order: ripe pink peach with one leaf; round honey jar with a wooden dipper; slice of strawberry cream cake; small round peach pie with honey dripping; small tied goodie bag; huge overflowing goodie bag with candy spilling out; torn bag with a few spilled candies; golden honeycomb piece dripping honey. Each must read at 17 pixels.
+
+2) town2_tree.png, 1280x320, grid 5x1, 256x320 cells:
+The same peach tree at the same trunk position: tiny sapling; half-grown tree; full round leafy tree without fruit; the same full tree with six big pink peaches; an empty round dirt hole with a small grass ring.
+
+3) town2_build.png, 1536x400, grid 3x1, 512x400 cells, all bases on the same line:
+A wooden beehive box on legs with flowers around it; a cosy bakery with a caramel orange roof, stone oven and glowing window; a wooden snack cart seen from the side facing right, two wooden wheels, striped pink and cream awning.
+
+4) town2_bee.png, 768x128, 6 frames of 128x128 in one row, seamless loop:
+A round fluffy honey bee, dot eyes, flapping its wings. Body size and position stay fixed, only the wings move.
+
+5) town2_road.png, 1560x640, opaque, tiles left to right:
+Side view of a candy forest road at warm dusk, lollipop trees, mushroom lamps, distant soft hills. A flat dirt road fills the bottom 20 percent. Calm and slightly dark so a cart in front stands out.
+
+6) town2_ground.png, 1640x640:
+High three-quarter view of a grassy orchard at dusk, a dirt path entering from the left middle and leaving on the right middle, six clear round spots for trees, soft pink petals. Top edge fades to transparent. No trees and no buildings.
