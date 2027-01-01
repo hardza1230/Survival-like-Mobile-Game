@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>เมืองโมจิ ตัวลองเล่น</title>
+<meta name="claude:search" content="A playable Thai prototype of a cozy mochi farm in the spirit of Hay Day. Swipe to plant and harvest crops, drag recipes onto the kitchen, serve little customers, and give jobs to painted mochi helpers who keep working while you sleep. Night garden look. Also: farming game, idle farm, order board.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a3b3a;color:#fff3e6;color-scheme:dark}
+body{font:15px/1.4 Mitr,'Noto Sans Thai',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:absolute;left:50%;top:0;width:390px;height:720px;transform-origin:0 0;overflow:hidden}
+canvas{position:absolute;inset:0;width:390px;height:720px;touch-action:none}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;padding:6px 12px;background:#5d3f7a;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd27a}button:disabled{opacity:.45}
+.hot{background:#ff8fb4;color:#3a1026;font-weight:600}.gold{background:#ffd27a;color:#3d2600;font-weight:600}
+#hud{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+#hud span{background:#1f1229d9;border-radius:10px;padding:2px 8px;font-size:13px}#hud b{color:#ffd27a;font-weight:600}
+#goal{position:absolute;left:8px;right:8px;top:66px;background:#fff3e6;color:#3a1f45;border-radius:14px;padding:6px 12px;font-weight:500;pointer-events:none;box-shadow:0 3px 0 #1f122955}
+#foot{position:absolute;left:8px;right:8px;bottom:6px;display:flex;gap:8px}#foot button{flex:1;padding:4px}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:#3b2650;border-radius:24px 24px 0 0;padding:16px;max-height:600px;overflow:auto;touch-action:pan-y;box-shadow:0 -400px 0 400px #120818a8}
+#sheet h2{margin:0 0 4px;font-size:19px;font-weight:600}#sheet p{margin:0;color:#dccbe4}#sheet button{width:100%;margin-top:8px}
+.opt{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;text-align:left;background:#2b1a3a!important}.opt img{width:70px;height:48px;object-fit:contain}.opt small{display:block;color:#dccbe4;font-size:13px}.opt b{color:#ffd27a}
+.card{aspect-ratio:3/2;border-radius:12px;background:url(gd97_cards.webp) 0 0/400% 300%;margin-top:8px}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="stage"><canvas id="c" aria-label="ฟาร์มโมจิ ปัดนิ้วเก็บผล ลากสูตรใส่ครัว แตะลูกค้าเพื่อส่งของ"></canvas>
+<div id="hud"></div><div id="goal"></div>
+<div id="foot"><button id="play" class="gold">ผ่านด่าน ได้โมจิใหม่</button><button id="sleep">ปิดเกมไปนอน 8 ชม.</button></div>
+<div id="sheet" hidden></div></div>
+<script>{
+const $=i=>document.getElementById(i), KEY='mochi-town-3', R=Math.random, H=720, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAMES=['Pip','Bun','Dango','Kiki','Puff','Momi','Tofu','Sakura','Nori','Yomo','Ume','Kuri','Hana','Kinako','Mame'];
+const SKILL=[[3,1,1],[1,3,1],[2,1,2],[1,1,3],[2,2,1],[1,2,3],[3,1,2],[1,3,2],[3,2,1],[2,3,1],[1,2,3],[2,1,3],[3,2,2],[2,3,2],[3,3,1]];
+const PAIRS=[[0,2],[1,4],[3,5],[6,14],[7,9],[8,13],[10,11]], POW=[0,1,1.5,2.1];
+const svg=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${b}</svg>`;
+const KIT=svg(180,140,'<path d="M112 40V8h20v44z" fill="#a8604e"/><path d="M124 8h8v44h-8z" fill="#7d4340"/><rect x="28" y="58" width="124" height="80" rx="10" fill="#ffe3c2"/><path d="M118 58h24a10 10 0 0 1 10 10v60a10 10 0 0 1-10 10h-24z" fill="#e8b996"/><path d="M12 66Q90-22 168 66q-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0" fill="#ff8fb4"/><path d="M90 22q50 6 78 44-13 14-26 0-13 14-26 0-10 10-20 4z" fill="#dc6594"/><rect x="42" y="84" width="34" height="30" rx="8" fill="#ffc95e"/><path d="M59 84v30M42 99h34" stroke="#a8604e" stroke-width="4"/><path d="M92 138v-34a17 17 0 0 1 34 0v34z" fill="#8a4a44"/>');
+const IC={
+ berry:'<path d="M32 18q-16-16-22-4 10 10 22 4 16-16 22-4-10 10-22 4" fill="#9fe08a"/><circle cx="32" cy="38" r="20" fill="#ff6f8f"/><circle cx="25" cy="31" r="5" fill="#ffd9e2"/>',
+ dango:'<path d="M32 4v56" stroke="#b87547" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="16" r="11" fill="#ff8fb4"/><circle cx="32" cy="33" r="11" fill="#fff3e6"/><circle cx="32" cy="50" r="11" fill="#9fe08a"/>',
+ sugar:'<path d="M18 32 4 18v28zM46 32l14-14v28z" fill="#ff8fb4"/><circle cx="32" cy="32" r="17" fill="#fff3e6"/><path d="M32 15a17 17 0 0 1 12 29q0-16-12-29M20 20q0 16 12 29a17 17 0 0 1-12-29" fill="#ff5f92"/>',
+ cream:'<path d="M14 34h36l-5 24H19z" fill="#ffd27a"/><path d="M10 34q0-12 12-12 0-14 12-16-2 8 6 12 16 0 14 16z" fill="#a6e88c"/>',
+ exp:'<path d="m32 4 9 18 20 3-15 14 4 20-18-10-18 10 4-20L3 25l20-3z" fill="#7fd6ff"/><path d="m32 4 9 18 20 3-15 14 4 20-18-10z" fill="#4fb0e8"/>',
+ box:'<rect x="8" y="26" width="48" height="32" rx="5" fill="#8f6fe8"/><rect x="4" y="18" width="56" height="13" rx="4" fill="#ab90f5"/><path d="M27 18h10v40H27z" fill="#ffd27a"/><path d="M32 18Q12 14 18 6t14 12Q36-2 46 6t-14 12" fill="none" stroke="#ffd27a" stroke-width="5"/>',
+ card:'<rect x="6" y="14" width="52" height="38" rx="5" fill="#fff3e6"/><path d="m6 18 26 20 26-20" fill="none" stroke="#ff8fb4" stroke-width="4"/><circle cx="32" cy="38" r="7" fill="#ff5f92"/>',
+ rice:'<path d="M32 60Q30 34 32 10" stroke="#7fa84e" stroke-width="5" fill="none"/>'+[[32,10],[22,18],[42,18],[21,31],[43,31],[23,44],[41,44]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6.5" ry="9" fill="#ffe08a" transform="rotate(${x<32?-28:x>32?28:0} ${x} ${y})"/>`).join(''),
+ bean:'<path d="M12 44Q8 14 32 8q-8 18 6 24 16 8 14 20Q24 66 12 44z" fill="#8fce6a"/><circle cx="23" cy="24" r="7" fill="#b23a5b"/><circle cx="26" cy="40" r="7.5" fill="#b23a5b"/><circle cx="41" cy="48" r="7" fill="#b23a5b"/>',
+ bmochi:'<path d="M6 46Q6 18 32 18t26 28q0 12-26 12T6 46z" fill="#ffc4d8"/><path d="M36 18q22 4 22 28 0 12-26 12 20-12 4-40z" fill="#f59dbd"/><path d="M32 8q-9-8-12 0 4 5 12 4 8 1 12-4-3-8-12 0" fill="#9fe08a"/><path d="M22 14h20q0 12-10 16-10-4-10-16z" fill="#ff5f7f"/>',
+ bun:'<path d="M4 40Q6 14 32 14t28 26q0 14-28 14T4 40z" fill="#e6a45c"/><path d="M36 14q24 3 24 26 0 14-28 14 22-12 4-40z" fill="#c67f3c"/><circle cx="32" cy="24" r="7" fill="#b23a5b"/><path d="M14 32q4-8 10-10" stroke="#ffe0ac" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ tea:'<path d="M12 14h40l-6 44H18z" fill="#ffe9f0"/><path d="M14 26h36l-4 30H18z" fill="#ff8fb4"/><circle cx="26" cy="46" r="4" fill="#5a2440"/><circle cx="36" cy="50" r="4" fill="#5a2440"/><circle cx="38" cy="40" r="4" fill="#5a2440"/><path d="M34 22 40 2" stroke="#9fe08a" stroke-width="5" stroke-linecap="round"/>',
+ cake:'<path d="M6 30 42 14q18 4 16 20v22H6z" fill="#fff3e6"/><path d="M6 38h52v8H6z" fill="#ff8fb4"/><path d="M6 30 42 14q18 4 16 20z" fill="#ffd3e1"/><circle cx="40" cy="14" r="9" fill="#ff5f7f"/>'};
+const CROP={rice:['ข้าว',4],berry:['เบอร์รี่',6],bean:['ถั่วแดง',9]};
+const DISH={dango:['ดังโงะ',5,{rice:3},30,0],bmochi:['โมจิเบอร์รี่',7,{berry:2,rice:1},45,0],bun:['ขนมถั่วแดง',9,{bean:2,rice:1},55,0],tea:['ชาเบอร์รี่',5,{berry:2},35,1],cake:['เค้ก',10,{berry:2,bean:2},80,1]};
+const GOODS=[...Object.keys(CROP),...Object.keys(DISH)], THAI=k=>(CROP[k]||DISH[k]||{sugar:['น้ำตาล'],cream:['ครีม'],exp:['EXP'],box:['กล่อง Gear'],card:['โปสการ์ด']}[k])[0];
+const pic=b=>{const i=new Image;i.src='data:image/svg+xml,'+encodeURIComponent(b);return i}, IM={kit:pic(KIT),kit2:pic(KIT.replaceAll('#ff8fb4','#8fd3e8').replaceAll('#dc6594','#5aa7c4'))}; for(const k in IC)IM[k]=pic(svg(64,64,IC[k]));
+for(const k of ['gd97_helpers','pt_c2_sky','pt_c2_mid','pt_foes']){IM[k]=new Image;IM[k].src=k+'.webp';}
+const TILE=Array.from({length:12},(_,i)=>[44+i%3*64,206+Math.floor(i/3)*49]), KP=[[306,236],[306,362]], SHOP=[[66,566],[178,566],[290,566]], LAND=120, K2=500, STORE=20;
+const JOBS=[{n:'ไร่',at:[[226,250],[226,318]],sk:0,c:[108,280],r:[106,104]},{n:'ครัว',at:[[250,270],[372,270]],sk:1,c:[306,236],r:[72,58]},{n:'ครัว 2',at:[[250,396],[372,396]],sk:1,c:[306,362],r:[72,58]},{n:'ร้าน',at:[[360,578]],sk:2,c:[190,540],r:[190,66]}];
+const fresh=()=>({stage:5,sugar:200,cream:0,exp:0,box:0,cards:[],goal:0,have:{rice:3,berry:0,bean:0},open:6,tiles:Array.from({length:12},(_,i)=>i<3?{c:'rice',t:0}:null),k2:0,q:[[],[]],done:[[],[]],cust:[null,null,null],at:Array(15).fill(-1),n:{}});
+let s,M=[],fly=[],drops=[],pop=[],drag=null,tray=null,time=0,K=1;
+const cv=$('c'),g=cv.getContext('2d'),fmt=n=>Math.floor(n).toLocaleString('en-US');
+const have=k=>s.have[k]||0, count=k=>{s.n[k]=(s.n[k]||0)+1}, can=d=>Object.entries(DISH[d][2]).every(([k,n])=>have(k)>=n);
+const who=j=>M.filter(m=>s.at[m.i]===j), friendOf=i=>PAIRS.find(q=>q.includes(i))?.find(q=>q!==i), paired=m=>{const f=friendOf(m.i);return f!=null&&f<s.stage&&s.at[f]>=0&&s.at[m.i]>=0};
+const power=m=>[0,1,1.5,2.1][SKILL[m.i][JOBS[s.at[m.i]].sk]]*(paired(m)?1.25:1);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const GOALS=[['ปัดนิ้วผ่านข้าวที่สุกแล้ว เพื่อเก็บ',()=>s.n.cut>=3],['แตะดินว่าง แล้วลากเมล็ดผ่านดินเพื่อปลูก',()=>s.n.sow>=3],['แตะครัว แล้วลากดังโงะใส่ครัว',()=>s.n.cook],['แตะขนมที่เสร็จแล้วเพื่อเก็บ',()=>s.n.take],['แตะลูกค้าที่มีเครื่องหมายถูก เพื่อส่งของ',()=>s.n.serve],['ลากโมจิไปช่วยงานที่ไร่ ให้ปลูกและเก็บแทน',()=>who(0).length],['ส่งของให้ลูกค้าครบ 5 คน',()=>s.n.serve>=5],['ให้โมจิช่วยครัวและร้าน',()=>who(1).length&&who(3).length],['ปิดเกมไปนอน แล้วกลับมาเก็บของ',()=>s.n.sleep],['ผ่านด่าน ช่วยโมจิกลับมา',()=>s.stage>5],['ให้คู่ซี้ทำงานพร้อมกัน จะเร็วขึ้นทั้งคู่',()=>M.some(paired)],['เปิดครัวที่ 2',()=>s.k2],['เปิดดินครบ 12 แปลง',()=>s.open>=12]];
+function hud(){ $('hud').innerHTML=[['น้ำตาล',fmt(s.sugar)],['ครีม',s.cream],['EXP',fmt(s.exp)],['กล่อง Gear',s.box],['โปสการ์ด',s.cards.length+'/12'],['โมจิ',s.stage+'/15']].map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join('');
+  while(GOALS[s.goal]&&GOALS[s.goal][1]()){ s.goal++; s.sugar+=60; note(195,128,'สำเร็จ น้ำตาล +60','#ffd27a'); return hud(); }
+  $('goal').textContent=GOALS[s.goal]?GOALS[s.goal][0]:'ฟาร์มเป็นของคุณแล้ว เล่นตามใจได้เลย'; $('play').disabled=s.stage>=15; save(); }
+function note(x,y,t,c='#fff3e6'){ pop.push({x,y,t,c,a:0}); }
+const cell=k=>[26+GOODS.indexOf(k)*48.3,430];
+function home(m){ const j=s.at[m.i]; if(j<0){ const y=M.filter(q=>s.at[q.i]<0), k=y.indexOf(m), w=Math.min(38,350/Math.max(1,y.length-1)); m.tx=22+k*w; m.ty=660; return; } const a=JOBS[j].at[who(j).indexOf(m)]; m.tx=a[0]; m.ty=a[1]; }
+const place=()=>M.forEach(home);
+function addM(i,x,y){ M.push({i,x,y,tx:x,ty:y,w:0,hop:R()*6}); }
+function drop(m,j){ const from=s.at[m.i]; if(j===from)return; if(j===2&&!s.k2)return note(306,340,'ครัวนี้ยังไม่เปิด'); if(j>=0){ const w=who(j); if(w.length>=JOBS[j].at.length)s.at[w[0].i]=from; } s.at[m.i]=j; m.w=0; place(); if(j>=0)note(m.tx,m.ty-50,paired(m)?'คู่ซี้ช่วยกัน เร็วขึ้น!':'เริ่มงาน!',paired(m)?'#ff9fc0':'#ffd27a'); hud(); }
+function toss(k,a,b,done){ fly.push({k,a,b,t:0,done}); }
+// farm actions, shared by the finger and the helpers
+function cut(i){ const t=s.tiles[i]; if(!t||t.t>0)return false; if(have(t.c)>=STORE){ if(!(cut.say>time)){ cut.say=time+1.5; note(TILE[i][0],TILE[i][1]-20,THAI(t.c)+'เต็มคลัง'); } return false; } const c=t.c; s.tiles[i]=null; s.have[c]=Math.min(STORE,have(c)+2); count('cut'); toss(c,TILE[i],cell(c)); pop.push({x:TILE[i][0],y:TILE[i][1]-14,t:'+2',c:'#d8ffb8',a:0}); hud(); return true; }
+function sow(i,c){ if(i>=s.open||s.tiles[i])return false; s.tiles[i]={c,t:CROP[c][1]}; count('sow'); hud(); return true; }
+function cook(k,d){ if(s.q[k].length+s.done[k].length>=4)return note(KP[k][0],KP[k][1]-50,'ครัวเต็ม เก็บของก่อน'),false; if(!can(d)){ const w=Object.entries(DISH[d][2]).filter(([c,n])=>have(c)<n).map(([c,n])=>`${THAI(c)}อีก ${n-have(c)}`).join(' '); note(KP[k][0]-30,KP[k][1]-50,'ขาด '+w); return false; } for(const [c,n] of Object.entries(DISH[d][2])){ s.have[c]-=n; toss(c,cell(c),KP[k]); } s.q[k].push({d,t:DISH[d][1]}); count('cook'); hud(); return true; }
+function take(k){ if(!s.done[k].length)return false; const keep=[]; for(const d of s.done[k]){ if(have(d)>=STORE){keep.push(d);continue;} s.have[d]=have(d)+1; toss(d,[KP[k][0],KP[k][1]+20],cell(d)); count('take'); } s.done[k]=keep; hud(); return true; }
+function customer(){ const L=Object.keys(DISH).filter(d=>DISH[d][4]===0||s.k2), want={}, n=1+(R()<.3+s.stage*.03)+(s.stage>9&&R()<.4); const pool=s.n.serve?L:['dango']; for(let q=0;q<n&&(s.n.serve||!q);q++){ const d=pool[R()*pool.length|0]; want[d]=(want[d]||0)+1; } const v=Object.entries(want).reduce((a,[d,c])=>a+DISH[d][3]*c,0)*(s.stage>=15?1.5:s.stage>=10?1.25:1), r=R(); return {f:R()*6|0,want,pay:Math.round(v),x:r<.22?['cream',2]:r<.44?['exp',40]:r<.53?['box',1]:r<.61&&s.cards.length<12?['card',1]:null,in:0}; }
+const okC=c=>c&&Object.entries(c.want).every(([d,n])=>have(d)>=n);
+function serve(i){ const c=s.cust[i]; if(!c||c.wait)return false; if(!okC(c)){ note(SHOP[i][0],SHOP[i][1]-70,'ยังขาด '+Object.entries(c.want).filter(([d,n])=>have(d)<n).map(([d])=>THAI(d)).join(' ')); return false; } for(const [d,n] of Object.entries(c.want)){ s.have[d]-=n; toss(d,cell(d),[SHOP[i][0],SHOP[i][1]-26]); } s.sugar+=c.pay; count('serve'); note(SHOP[i][0],SHOP[i][1]-60,'+'+c.pay+' น้ำตาล','#ffb7cf'); for(let q=0;q<5;q++)pop.push({x:SHOP[i][0]-25+R()*50,y:SHOP[i][1]-20,heart:1,a:-R()*.4}); if(c.x)c.x[0]==='card'?drops.push({k:'card',n:1,x:SHOP[i][0],y:SHOP[i][1]-60,p:0}):gain(c.x[0],c.x[1],SHOP[i][0],SHOP[i][1]-85); s.cust[i]={wait:2.5}; hud(); return true; }
+function gain(k,n,x,y){ if(k==='card'){ const left=[...Array(12).keys()].filter(i=>!s.cards.includes(i)); if(!left.length){ s.sugar+=100; return hud(); } const c=left[R()*left.length|0]; s.cards.push(c); hud(); return sheet(`<h2>โปสการ์ดใบใหม่</h2><div class="card" style="background-position:${c%4*33.333}% ${Math.floor(c/4)*50}%"></div>`); } s[k]+=n; note(x,y-16,'+'+fmt(n)+' '+THAI(k),{sugar:'#ffb7cf',cream:'#b9f2a1',exp:'#9fe0ff',box:'#cdb9ff'}[k]); hud(); }
+function scatter(b){ for(const k in b){ const n=b[k]; if(!n)continue; const c=k==='box'?n:Math.min(7,Math.ceil(n/(k==='cream'?2:60))); for(let q=0;q<c;q++)drops.push({k,n:k==='box'?1:k==='cream'?Math.floor(n/c)+(q<n%c?1:0):Math.round(n/c),x:28+R()*334,y:200+R()*330,p:R()*6}); } note(195,330,'ปัดนิ้วเก็บของ!','#ffd27a'); }
+function grab(x,y){ for(const d of [...drops])if(Math.hypot(x-d.x,y-d.y)<30){ drops.splice(drops.indexOf(d),1); gain(d.k,d.n,d.x,d.y); } }
+function work(dt){
+  for(const t of s.tiles)if(t&&t.t>0)t.t=Math.max(0,t.t-dt);
+  for(const k of [0,1]){ const q=s.q[k][0]; if(q){ q.t-=dt; if(q.t<=0){ s.q[k].shift(); s.done[k].push(q.d); note(KP[k][0],KP[k][1]-46,THAI(q.d)+'เสร็จแล้ว','#ffd27a'); } } }
+  s.cust.forEach((c,i)=>{ if(!c)s.cust[i]={wait:.3+i*.8}; else if(c.wait){ c.wait-=dt; if(c.wait<=0)s.cust[i]=customer(); } else c.in=Math.min(1,(c.in||0)+dt*2); });
+  for(const m of M){ const j=s.at[m.i]; if(j<0||drag?.m===m)continue; m.w+=dt*power(m)/2.6; if(m.w<1)continue; m.w=1; let did=false;
+    if(j===0){ const i=s.tiles.findIndex(t=>t&&t.t<=0&&have(t.c)<STORE); if(i>=0){ did=cut(i); m.to=TILE[i]; } else { const e=s.tiles.findIndex((t,i)=>!t&&i<s.open); if(e>=0){ const on=c=>have(c)+2*s.tiles.filter(t=>t?.c===c).length; did=sow(e,Object.keys(CROP).sort((a,b)=>on(a)-on(b))[0]); m.to=TILE[e]; } } }
+    else if(j===3){ const i=s.cust.findIndex(c=>!c?.wait&&okC(c)); if(i>=0)did=serve(i); }
+    else { const k=j-1; if(s.done[k].length)did=take(k); else if(s.q[k].length<2){ const need=d=>s.cust.reduce((a,c)=>a+(c?.want?.[d]||0),0)-have(d)-s.q[k].filter(q=>q.d===d).length, L=Object.keys(DISH).filter(d=>DISH[d][4]===k&&can(d)&&have(d)<6).sort((a,b)=>need(b)-need(a)); if(L.length)did=cook(k,L[0]); } }
+    if(did){ m.w=0; m.jump=.4; } } }
+function im(i,x,y,w,h){ if(i.complete&&i.naturalWidth)g.drawImage(i,x,y,w,h); }
+function text(t,x,y,z=13,c='#fff3e6',out=1){ g.font=`500 ${z}px Mitr,sans-serif`; g.textAlign='center'; if(out){ g.lineWidth=4; g.strokeStyle='#2a1535'; g.lineJoin='round'; g.strokeText(t,x,y); } g.fillStyle=c; g.fillText(t,x,y); }
+function rr(x,y,w,h,r,c){ g.fillStyle=c; g.beginPath(); g.roundRect(x,y,w,h,r); g.fill(); }
+const FL=Array.from({length:46},()=>[R()*390,180+R()*500,R()*3|0]);
+function face(m,x,y,z){ const i=IM.gd97_helpers; if(i.complete&&i.naturalWidth)g.drawImage(i,m.i%5*64,Math.floor(m.i/5)*64,64,64,x-z/2,y-z,z,z); }
+function heart(x,y,r){ g.fillStyle='#ff6f9c'; g.beginPath(); g.moveTo(x,y+r); g.bezierCurveTo(x-r*2,y-r*.4,x-r*.8,y-r*1.6,x,y-r*.5); g.bezierCurveTo(x+r*.8,y-r*1.6,x+r*2,y-r*.4,x,y+r); g.fill(); }
+function foe(f,x,y,z){ const i=IM.pt_foes; if(i.complete&&i.naturalWidth)g.drawImage(i,0,f*128,128,128,x-z/2,y-z*.8,z,z); }
+function paint(){
+  g.setTransform(K,0,0,K,0,0); im(IM.pt_c2_sky,-20,0,430,336); im(IM.pt_c2_mid,-120,46,640,150);
+  const gr=g.createLinearGradient(0,150,0,H); gr.addColorStop(0,'#6b9159'); gr.addColorStop(1,'#3b5c4c'); g.fillStyle=gr; g.beginPath(); g.moveTo(0,172); g.quadraticCurveTo(195,140,390,172); g.lineTo(390,H); g.lineTo(0,H); g.fill();
+  for(const f of FL){ g.fillStyle=['#ffb7cf','#fff3e6','#8fb876'][f[2]]; g.beginPath(); g.arc(f[0],f[1],f[2]===2?3:1.8,0,7); g.fill(); }
+  const mi=drag?.on?drag.m:null, hov=mi?jobAt(mi.x,mi.y-10):-1;
+  rr(8,178,200,204,18,'#8a6a45'); rr(11,178,194,200,16,'#a98557');
+  TILE.forEach(([x,y],i)=>{ if(i>=s.open){ g.setLineDash([5,5]); g.strokeStyle='#fff3e699'; g.lineWidth=2; g.beginPath(); g.roundRect(x-28,y-20,56,40,10); g.stroke(); g.setLineDash([]); if(i===s.open){ im(IM.sugar,x-24,y-9,18,18); text(LAND,x+9,y+6,15,s.sugar>=LAND?'#fff3e6':'#ffb0b0'); } return; }
+    rr(x-29,y-20,58,43,10,'#4c2a28'); rr(x-29,y-21,58,39,10,'#7a4a3c'); g.strokeStyle='#915c49'; g.lineWidth=3; for(const q of [-11,1,13]){ g.beginPath(); g.moveTo(x-22,y+q-3); g.lineTo(x+22,y+q-3); g.stroke(); }
+    const t=s.tiles[i]; if(!t)return; const p=1-t.t/CROP[t.c][1];
+    if(p<1){ for(const q of [-15,0,15]){ const h=6+p*18; g.strokeStyle='#8fd36f'; g.lineWidth=3; g.beginPath(); g.moveTo(x+q,y+12); g.lineTo(x+q,y+12-h); g.moveTo(x+q,y+12-h*.6); g.quadraticCurveTo(x+q+9,y+10-h,x+q+10,y+5-h); g.moveTo(x+q,y+12-h*.5); g.quadraticCurveTo(x+q-9,y+10-h,x+q-9,y+6-h); g.stroke(); } if(p>.5){ g.globalAlpha=(p-.5)*1.6; im(IM[t.c],x-9,y-16,18,18); g.globalAlpha=1; } }
+    else { const b=still?0:Math.sin(time*5+i)*2; im(IM[t.c],x-29,y-22+b,30,30); im(IM[t.c],x-3,y-17-b,30,30); } });
+  if(mi)ring(JOBS[0],0,hov,mi);
+  KP.forEach(([x,y],k)=>{ g.fillStyle='#1f122940'; g.beginPath(); g.ellipse(x,y+44,66,13,0,0,7); g.fill(); const q=s.q[k][0], b=q&&!still?Math.sin(time*9)*1.5:0; if(k&&!s.k2)g.globalAlpha=.4; im(k?IM.kit2:IM.kit,x-59-b/2,y-44-b,118+b,92+b); g.globalAlpha=1;
+    if(k&&!s.k2){ rr(x-44,y-8,88,28,14,'#ffd27a'); im(IM.sugar,x-36,y-5,22,22); text('เปิด '+K2,x+12,y+11,13,'#3d2600',0); return; }
+    if(q){ rr(x-24,y-64,48,34,10,'#fff3e6'); im(IM[q.d],x-22,y-62,22,22); text(Math.ceil(q.t)+'s',x+11,y-46,12,'#3a1f45',0); rr(x-18,y-37,36,4,2,'#d8c4b0'); rr(x-18,y-37,36*(1-q.t/DISH[q.d][1]),4,2,'#63b85a'); s.q[k].slice(1).forEach((w,n)=>{ rr(x+27+n*23,y-58,21,24,7,'#fff3e6cc'); im(IM[w.d],x+29+n*23,y-55,17,17); }); } else if(!s.done[k].length&&!mi)text('แตะเพื่อทำขนม',x,y-50,12);
+    s.done[k].forEach((d,n)=>{ const b=still?0:Math.sin(time*5+n)*3; im(IM[d],x-50+n*25,y+18+b,32,32); }); if(mi)ring(JOBS[k+1],k+1,hov,mi); });
+  rr(4,404,382,52,14,'#5a3a2e'); rr(4,404,382,46,14,'#8a5a42'); for(const k of GOODS){ const [x,y]=cell(k); if(DISH[k]?.[4]&&!s.k2){ continue; } rr(x-22,y-22,44,38,9,have(k)>=STORE?'#b5544e':'#6b4332'); im(IM[k],x-20,y-20,27,27); text(have(k),x+12,y+11,14); }
+  s.cust.forEach((c,i)=>{ const [x,y]=SHOP[i]; if(!c||c.wait)return; const ok=okC(c), a=c.in||0; g.globalAlpha=a; foe(c.f,x-26,y+14-(still?0:Math.abs(Math.sin(time*(ok?7:2)+i))*(ok?6:2)),92); const W=Object.entries(c.want), w=Math.max(72,W.length*35+14); rr(x-w/2+8,y-108,w,70,14,ok?'#d9ffc4':'#fff3e6'); g.beginPath(); g.moveTo(x-16,y-40); g.lineTo(x-20,y-26); g.lineTo(x-2,y-40); g.fill();
+    W.forEach(([d,n],q)=>{ const px=x+8-(W.length-1)*17.5+q*35; im(IM[d],px-14,y-106,28,28); text(have(d)>=n?'✓':have(d)+'/'+n,px,y-65,12,have(d)>=n?'#2f8a3a':'#b03a3a',0); }); im(IM.sugar,x-w/2+14,y-62,17,17); text(c.pay,x-w/2+46,y-48,13,'#3a1f45',0); if(c.x)im(IM[c.x[0]],x+w/2-14,y-61,18,18); g.fillStyle='#8a6a8f'; g.beginPath(); g.arc(x+w/2+8,y-106,9,0,7); g.fill(); text('×',x+w/2+8,y-101,15,'#fff',0); g.globalAlpha=1; });
+  rr(0,584,390,22,0,'#c98a5c'); rr(0,584,390,6,0,'#e8b07c'); for(let x=0;x<390;x+=39)rr(x,606,39,13,0,x/39%2?'#fff3e6':'#ff8fb4'); if(mi)ring(JOBS[3],3,hov,mi);
+  rr(6,628,378,38,16,'#243c3a99');
+  for(const d of drops){ const b=still?0:Math.sin(time*4+d.p)*3; g.fillStyle='#1f122950'; g.beginPath(); g.ellipse(d.x,d.y+16,13,4,0,0,7); g.fill(); im(IM[d.k],d.x-17,d.y-17+b,34,34); }
+  for(const m of [...M].sort((a,b)=>a.y-b.y||a.x-b.x)){ if(m===mi)continue; const on=s.at[m.i]>=0, h=still?0:m.jump>0?-16*Math.sin(m.jump/.4*Math.PI):Math.sin(time*(on?5:2)+m.hop)*-1.5; face(m,m.x,m.y+3+h,on?46:42); if(on){ rr(m.x-14,m.y+4,28,4,2,'#1f1229aa'); rr(m.x-14,m.y+4,28*m.w,4,2,paired(m)?'#ff8fb4':'#9fe08a'); } }
+  for(const f of fly){ const t=f.t, x=f.a[0]+(f.b[0]-f.a[0])*t, y=f.a[1]+(f.b[1]-f.a[1])*t-Math.sin(t*Math.PI)*46; im(IM[f.k],x-13,y-13,26,26); }
+  if(tray){ const n=tray.L.length, w=n*92+10; rr(tray.x-3,tray.y-3,w+6,100,20,'#1f122988'); rr(tray.x,tray.y,w,94,18,'#fff3e6'); tray.L.forEach((k,i)=>{ const x=tray.x+51+i*92, d=DISH[k]; rr(x-42,tray.y+6,84,82,13,tray.kind==='cook'&&!can(k)?'#ead9cf':'#ffdfe9'); if(!(drag?.item===k))im(IM[k],x-20,tray.y+8,40,40); text(THAI(k),x,tray.y+62,12.5,'#3a1f45',0); if(d){ const e=Object.entries(d[2]); e.forEach(([c,q],z)=>{ const px=x-(e.length-1)*19+z*38; im(IM[c],px-17,tray.y+67,18,18); text(have(c)+'/'+q,px+11,tray.y+81,12,have(c)>=q?'#2f8a3a':'#b03a3a',0); }); } else text(CROP[k][1]+' วินาที',x,tray.y+79,12,'#7a5a6a',0); }); }
+  if(drag?.item&&drag.on)im(IM[drag.item],drag.px-24,drag.py-40,48,48);
+  if(mi){ face(mi,mi.x,mi.y+10,66); text(NAMES[mi.i],mi.x,mi.y-60,15); const f=friendOf(mi.i); if(f!=null&&f<s.stage)M.filter(m=>m.i===f).forEach(m=>heart(m.x,m.y-50,8)); }
+  for(const q of pop){ if(q.a<0)continue; g.globalAlpha=Math.min(1,2-q.a*1.6); if(q.heart)heart(q.x,q.y-q.a*50,8); else text(q.t,Math.max(70,Math.min(320,q.x)),q.y-q.a*34,16,q.c); g.globalAlpha=1; }
+}
+function ring(j,n,hov,m){ if(n===2&&!s.k2)return; const on=hov===n; g.strokeStyle=on?'#ffd27a':'#fff3e6aa'; g.lineWidth=on?6:3; g.beginPath(); g.roundRect(j.c[0]-j.r[0],j.c[1]-j.r[1],j.r[0]*2,j.r[1]*2,18); g.stroke(); text(j.n+' '+'●'.repeat(SKILL[m.i][j.sk])+'○'.repeat(3-SKILL[m.i][j.sk]),Math.min(j.c[0],300),j.c[1]-j.r[1]+20,17,'#ffd27a'); }
+// input
+const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*390/r.width,(e.clientY-r.top)*H/r.height]};
+const tileAt=(x,y)=>TILE.findIndex(t=>Math.abs(x-t[0])<32&&Math.abs(y-t[1])<25), kitAt=(x,y)=>KP.findIndex(k=>Math.abs(x-k[0])<66&&y>k[1]-62&&y<k[1]+56), jobAt=(x,y)=>JOBS.findIndex(j=>Math.abs(x-j.c[0])<=j.r[0]&&Math.abs(y-j.c[1])<=j.r[1]);
+function seeds(x,y){ tray={kind:'seed',L:Object.keys(CROP),x:52,y:Math.max(102,y-130)}; }
+function recipes(k){ const L=Object.keys(DISH).filter(d=>DISH[d][4]===k); tray={kind:'cook',k,L,x:380-(L.length*92+10),y:KP[k][1]+(k?-166:66)}; }
+cv.addEventListener('pointerdown',e=>{ const [x,y]=pos(e); cv.setPointerCapture(e.pointerId); drag={x,y,px:x,py:y};
+  if(tray){ const i=Math.floor((x-tray.x-5)/92); if(y>tray.y&&y<tray.y+94&&i>=0&&i<tray.L.length){ drag.item=tray.L[i]; return; } }
+  const t=tileAt(x,y); let b=null,bd=26; for(const m of M){ const d=Math.hypot(x-m.x,y-m.y+18); if(d<bd){bd=d;b=m;} } if(b){ drag.m=b; return; }
+  if(drops.length)grab(x,y); if(t>=0&&cut(t))drag.sweep=1; });
+cv.addEventListener('pointermove',e=>{ if(!drag)return; const [x,y]=pos(e), far=Math.hypot(x-drag.x,y-drag.y)>8; const n=Math.ceil(Math.hypot(x-drag.px,y-drag.py)/18)||1, ox=drag.px, oy=drag.py; drag.px=x; drag.py=y; if(far)drag.on=true; if(!drag.on)return;
+  if(drag.m){ drag.m.x=x; drag.m.y=y+8; return; }
+  for(let q=1;q<=n;q++){ const a=ox+(x-ox)*q/n,b=oy+(y-oy)*q/n,t=tileAt(a,b); if(drag.item){ if(tray?.kind==='seed'&&t>=0&&!(b>tray.y&&b<tray.y+94)&&sow(t,drag.item))drag.used=1; } else { drag.sweep=1; if(drops.length)grab(a,b); if(t>=0)cut(t); } } });
+const up=e=>{ const d=drag; drag=null; if(!d)return; const [x,y]=pos(e);
+  if(d.item){ if(!tray)return; if(tray.kind==='seed'){ if(!d.on){ let n=0; for(let i=0;i<s.open;i++)n+=sow(i,d.item); d.used=n; } if(d.used)tray=null; } else { const k=tray.k; if(!d.on||kitAt(x,y)===k){ cook(k,d.item); } } return; }
+  if(d.m&&d.on){ const j=jobAt(d.m.x,d.m.y-10); drop(d.m,j); return place(); }
+  if(d.sweep){ tray=null; return; }
+  if(d.m){ const j=s.at[d.m.i]; note(d.m.x,d.m.y-48,j<0?NAMES[d.m.i]+' พร้อมช่วยงาน':'สู้ ๆ!','#ffd27a'); d.m.jump=.4; d.m.w=Math.min(1,d.m.w+.35); return; }
+  const was=tray; tray=null;
+  const t=tileAt(x,y), k=kitAt(x,y); if(t>=0){ if(t>=s.open){ if(s.sugar<LAND)return note(x,y-20,'น้ำตาลไม่พอ'); s.sugar-=LAND; s.open++; note(x,y-20,'ได้ดินเพิ่ม!','#ffd27a'); return hud(); } const q=s.tiles[t]; if(!q)return was?.kind==='seed'?0:seeds(x,y); return note(x,y-20,`อีก ${Math.ceil(q.t)} วินาที`); }
+  if(k>=0){ if(k&&!s.k2){ if(s.sugar<K2)return note(KP[1][0],KP[1][1]-30,'น้ำตาลไม่พอ'); s.sugar-=K2; s.k2=1; note(KP[1][0],KP[1][1]-40,'เปิดครัวใหม่แล้ว!','#ffd27a'); return hud(); } if(take(k))return; return was?.kind==='cook'&&was.k===k?0:recipes(k); }
+  SHOP.forEach(([a,b],i)=>{ const c=s.cust[i]; if(!c||c.wait||Math.abs(x-a)>56||y<b-112||y>b+40)return; const w=Math.max(72,Object.keys(c.want).length*35+14); if(Math.hypot(x-(a+w/2+8),y-(b-106))<16){ s.cust[i]={wait:3}; return note(a,b-50,'ไว้คราวหน้านะ'); } serve(i); }); };
+cv.addEventListener('pointercancel',()=>{drag=null;place()}); cv.addEventListener('pointerup',up);
+function sheet(h){ $('sheet').innerHTML=h+'<button data-x>ปิด</button>'; $('sheet').hidden=false; }
+$('stage').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled)return; if('x' in b.dataset){ $('sheet').hidden=true; return; } tray=null;
+  if(b.id==='play'){ const i=s.stage++; s.sugar+=150; addM(i,420,660); s.at[i]=-1; place(); note(195,610,NAMES[i]+' กลับมาแล้ว!','#ffd27a'); return hud(); }
+  if(b.id==='sleep'){ count('sleep'); for(const t of s.tiles)if(t)t.t=0; for(const k of [0,1]){ s.done[k]=s.done[k].concat(s.q[k].map(q=>q.d)); s.q[k]=[]; } const W=M.filter(m=>s.at[m.i]>=0), all=who(0).length&&(who(1).length||who(2).length)&&who(3).length, f=all?Math.min(3,.5+W.reduce((a,m)=>a+power(m),0)*.22)*8/12:0;
+    sheet(`<h2>อรุณสวัสดิ์</h2><p>${all?`โมจิ ${W.length} ตัวทำงานทั้งคืน ได้ของเท่าเล่นราว ${f.toFixed(1)} ด่าน วางรออยู่ในฟาร์มแล้ว`:'พืชสุกหมดแล้ว ถ้ามีโมจิช่วยครบทั้งไร่ ครัว และร้าน จะขายของให้ตอนนอนด้วย'}</p>`); if(f)scatter({sugar:Math.round(f*550),cream:Math.round(f*4),exp:Math.round(f*120),box:Math.floor(f*.5+R()*.6)}); hud(); } });
+let last=0;
+function frame(t){ const dt=Math.min(.1,(t-last)/1000); last=t; time+=dt; if($('sheet').hidden)work(dt);
+  for(const m of M){ m.jump=Math.max(0,(m.jump||0)-dt); if(!(drag?.m===m&&drag.on)){ m.x+=(m.tx-m.x)*Math.min(1,dt*9); m.y+=(m.ty-m.y)*Math.min(1,dt*9); } }
+  for(const f of fly)f.t+=dt/.55; fly=fly.filter(f=>f.t<1); for(const q of pop)q.a+=dt; pop=pop.filter(q=>q.a<1.25); paint(); requestAnimationFrame(frame); }
+function size(){ const k=Math.min(innerWidth/390,innerHeight/H); $('stage').style.transform=`scale(${k}) translateX(-50%)`; K=Math.min(3,k*(devicePixelRatio||1)); cv.width=390*K; cv.height=H*K; }
+function start(d){ let o=d?.s; if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){} s=Object.assign(fresh(),o||{}); for(let i=0;i<s.stage;i++)addM(i,100,660); place(); size(); hud(); window.claude?.hot?.snapshot(()=>({s})); requestAnimationFrame(t=>{last=t;frame(t)}); setInterval(save,4000); }
+addEventListener('resize',size);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script></body></html>
