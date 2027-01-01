@@ -334,7 +334,7 @@ function weaveMark(uid,k,old){
    รหัส: ตัวแรกของด่านที่ผลเป็น m<ด่าน> ใช้รหัสเดิมของ v8.3.292 ที่เหลือ m<ด่าน>_<ลำดับ> · ลำดับในตาราง = ลำดับช่องภาพ (scripts/pack-orders139-145.py) ห้ามสลับ
    รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
 const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_MINI_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
-  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2};
+  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2,mythic:2,ancient:2,divine:2};
 const MCARD_TX={
   m0:['a','Every 20 defeats: damage +10% for 3s'],m2:['a','Crits have 15% to set foes on fire'],m4:['a','+8% damage to foes near you'],m5:['a','Keep hitting one foe: up to +8% damage'],
   m8:['a','After your Unique: attack 10% faster for 4s'],m9:['a','Dash through foes to hurt them'],m11:['a','+8% damage to far foes'],m12:['a','Crit damage +20%'],m14:['a','Fallen foes have 5% to explode'],
@@ -382,7 +382,7 @@ function mcardMob(c){return !!c&&!c.mini&&!c.boss;}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
 function mcardOpen(){return jewelOpen();}
 function mcardKind(slot){return MCARD_ATK.includes(slot)?'a':'d';}
-function mcardCap(slot){const it=Save.equippedGearItem?.(slot),g=it&&GEAR_ALL.find(a=>a.id===it.baseId);return g?MCARD_HOLES[g.tier]||0:0;}
+function mcardCap(slot){const it=Save.equippedGearItem?.(slot);return it&&GEAR_ALL.some(a=>a.id===it.baseId)?MCARD_HOLES[gearGrade(it)]||0:0;}   /* ใช้ระดับจริงหลัง Merge */
 function mcardPlaced(w,id){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c===id)n++;return n;}
 function mcardFxPlaced(w,fx){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c&&mcard(c)?.fx===fx)n++;return n;}
 function mcardFits(w,slot,id){const C=mcard(id);return !!C&&C.t===mcardKind(slot)&&mcardFxPlaced(w,C.fx)<(mcardMob(C)?2:1);}
@@ -497,6 +497,8 @@ function sideGateCost(C,spend=false){
   }
   return true;
 }
+/* จำนวน currency ของ Rift · ปุ่มและตอนจ่ายใช้ค่าเดียวกัน (ตัวคูณความลึกคิดใน grantCurrencyReward) */
+function gateCur(C,bonus=0){const n=typeof GATE_REWARD!=='undefined'?GATE_REWARD.cur:3;return Math.max(1,Math.round((n*(1+bonus)+(C.hunt?C.cost-1:0))*.5));}
 function hrDef(k){ return (typeof SIDE_GATES!=='undefined'&&SIDE_GATES.find(g=>g.k===k))||(typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
 function hrStonesAll(){ const h=hrData(); return h.stone.y+h.stone.r+h.stone.b+h.stone.g; }
 function hrSeen(){ const h=hrData(); return hrStonesAll()>0||h.frag.y+h.frag.r+h.frag.b+h.frag.g>0||((typeof Save!=='undefined'&&Save.data&&Save.data.gateClears)|0)>0; }

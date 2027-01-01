@@ -3,7 +3,7 @@ const method=n=>{const a=src.indexOf('\n  '+n+'(')+1;assert(a>0,n);const e=/\n  
 // v8.3.292 เจ้าของ: การ์ดมอนสเตอร์ 30 ใบแทน Gumdrop
 let cleared=10,rnd=.5; const gear={weapon:'L',gloves:'R',ring:'C',armor:'L',boots:'R'},M=Object.create(Math); M.random=()=>rnd;
 const Save={data:{sugar:100,sideGates:{jewels:{dmgMul:[2,1,1],armor:[0,0,1],bogus:[9]},sockets:{ring:{k:'dmgMul',l:1},boots:{k:'armor',l:3}}}},save(){},gearItem:()=>null,equippedGearItem:s=>gear[s]?{slot:s,baseId:gear[s]}:null};
-const env={Save,Math:M,storyCleared:()=>cleared,GEAR_ALL:[{id:'L',tier:'legend'},{id:'R',tier:'rare'},{id:'C',tier:'common'}],Sfx:{},DREAM_CROWD:{drop:.5}}; env.Game=function(){};
+const env={Save,Math:M,storyCleared:()=>cleared,GEAR_ALL:[{id:'L',tier:'legend'},{id:'R',tier:'rare'},{id:'C',tier:'common'}],Sfx:{},DREAM_CROWD:{drop:.5}}; env.Game=function(){}; env.gearGrade=it=>it.grade||env.GEAR_ALL.find(g=>g.id===it.baseId)?.tier||'common';
 const feat=require('node:fs').readFileSync(__dirname+'/../src/29-game-monster-cards.js','utf8');
 const X=vm.runInNewContext(src.slice(src.indexOf('const RIFT_HUNTERS='),src.indexOf('function delveLoot('))+feat+';({MCARDS,MCARD_FX,Game,sideWallet,mcard,mcardFrame,mcardCap,mcardAdd,mcardSet,mcardTake,mcardFits,mcardBossRoll,jewelReady,applyGearJewels})',env);
 // v8.3.293: every monster, miniboss and boss

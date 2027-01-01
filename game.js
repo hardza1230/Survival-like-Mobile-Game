@@ -12930,7 +12930,7 @@ function weaveMark(uid,k,old){
    รหัส: ตัวแรกของด่านที่ผลเป็น m<ด่าน> ใช้รหัสเดิมของ v8.3.292 ที่เหลือ m<ด่าน>_<ลำดับ> · ลำดับในตาราง = ลำดับช่องภาพ (scripts/pack-orders139-145.py) ห้ามสลับ
    รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
 const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_MINI_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
-  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2};
+  JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2,mythic:2,ancient:2,divine:2};
 const MCARD_TX={
   m0:['a','Every 20 defeats: damage +10% for 3s'],m2:['a','Crits have 15% to set foes on fire'],m4:['a','+8% damage to foes near you'],m5:['a','Keep hitting one foe: up to +8% damage'],
   m8:['a','After your Unique: attack 10% faster for 4s'],m9:['a','Dash through foes to hurt them'],m11:['a','+8% damage to far foes'],m12:['a','Crit damage +20%'],m14:['a','Fallen foes have 5% to explode'],
@@ -12978,7 +12978,7 @@ function mcardMob(c){return !!c&&!c.mini&&!c.boss;}
 function jewelOpen(){return typeof storyCleared==='function'&&storyCleared()>=10;}
 function mcardOpen(){return jewelOpen();}
 function mcardKind(slot){return MCARD_ATK.includes(slot)?'a':'d';}
-function mcardCap(slot){const it=Save.equippedGearItem?.(slot),g=it&&GEAR_ALL.find(a=>a.id===it.baseId);return g?MCARD_HOLES[g.tier]||0:0;}
+function mcardCap(slot){const it=Save.equippedGearItem?.(slot);return it&&GEAR_ALL.some(a=>a.id===it.baseId)?MCARD_HOLES[gearGrade(it)]||0:0;}   /* ใช้ระดับจริงหลัง Merge */
 function mcardPlaced(w,id){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c===id)n++;return n;}
 function mcardFxPlaced(w,fx){let n=0;for(const s of JEWEL_SLOTS)for(const c of w.cslots[s])if(c&&mcard(c)?.fx===fx)n++;return n;}
 function mcardFits(w,slot,id){const C=mcard(id);return !!C&&C.t===mcardKind(slot)&&mcardFxPlaced(w,C.fx)<(mcardMob(C)?2:1);}
@@ -13093,6 +13093,8 @@ function sideGateCost(C,spend=false){
   }
   return true;
 }
+/* จำนวน currency ของ Rift · ปุ่มและตอนจ่ายใช้ค่าเดียวกัน (ตัวคูณความลึกคิดใน grantCurrencyReward) */
+function gateCur(C,bonus=0){const n=typeof GATE_REWARD!=='undefined'?GATE_REWARD.cur:3;return Math.max(1,Math.round((n*(1+bonus)+(C.hunt?C.cost-1:0))*.5));}
 function hrDef(k){ return (typeof SIDE_GATES!=='undefined'&&SIDE_GATES.find(g=>g.k===k))||(typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
 function hrStonesAll(){ const h=hrData(); return h.stone.y+h.stone.r+h.stone.b+h.stone.g; }
 function hrSeen(){ const h=hrData(); return hrStonesAll()>0||h.frag.y+h.frag.r+h.frag.b+h.frag.g>0||((typeof Save!=='undefined'&&Save.data&&Save.data.gateClears)|0)>0; }
@@ -35315,7 +35317,7 @@ Object.assign(Game.prototype,{
   loadCardArt(){ if(this._mcArt||this.realTex?.('mcards')||!this.ensureGroup)return; this._mcArt=true; try{ this.ensureGroup(k=>k==='mcards',()=>{ if(this.state==='menu'&&this.menuScreen==='gate'&&this._seedPage==='jewel')this.buildMenuScreen(); },{all:true,quiet:true,fx:true}); }catch(e){ this._mcArt=false; } },
   buildCardPage(T,cell,y,w){ const x=this.W/2,W=sideWallet(),S=GEAR_SLOTS.find(s=>s.slot===this._jewSlot)||GEAR_SLOTS[0],kind=mcardKind(S.slot),cap=mcardCap(S.slot),row=W.cslots[S.slot]; this.loadCardArt(); this._cardCell=cell;
     if(W.cback){ const b=W.cback; delete W.cback; Save.save(); this.menuToast?.('Gumdrops became cards'+(b.sugar?' · 🍬 '+b.sugar:'')+(b.pick?' · '+b.pick+' free card pick'+(b.pick>1?'s':''):''),'#a8edc6'); }
-    this.upgHead(x,y+48,w,'Gear slots',()=>this.pageHelp('Monster Cards',['Rare and Epic gear has 1 card slot. Legend gear has 2.',['⚔ Attack cards: weapon, gloves, ring','#ffb59b'],['🛡 Guard cards: armor, boots, amulet','#a9d0ff'],'Every monster, miniboss and boss has a card. Up to 2 monster cards with the same effect (they add up). 1 of each miniboss and boss card.','Taking a card out is free. Cards stay when you change gear.','3 spare copies of a monster card = 1 monster card you pick.',['Every monster: 1 in 6,000 to drop its own card. Miniboss: 1%. Story boss: 1%, sure after 100 wins without it. Hunger Crack and Rift boss: 5% for a random monster card.','#ffe08a']]));
+    this.upgHead(x,y+48,w,'Gear slots',()=>this.pageHelp('Monster Cards',['Rare and Epic gear has 1 card slot. Legend and higher gear has 2.',['⚔ Attack cards: weapon, gloves, ring','#ffb59b'],['🛡 Guard cards: armor, boots, amulet','#a9d0ff'],'Every monster, miniboss and boss has a card. Up to 2 monster cards with the same effect (they add up). 1 of each miniboss and boss card.','Taking a card out is free. Cards stay when you change gear.','3 spare copies of a monster card = 1 monster card you pick.',['Every monster: 1 in 6,000 to drop its own card. Miniboss: 1%. Story boss: 1%, sure after 100 wins without it. Hunger Crack and Rift boss: 5% for a random monster card.','#ffe08a']]));
     GEAR_SLOTS.forEach((s,i)=>{ const n=mcardCap(s.slot),p=this.upgSlot(cell,x,y+96,w,i,s,s.label,s.slot===S.slot,!n,()=>{ this._jewSlot=s.slot; this._cardPage=0; if(mcardKind(s.slot)!==kind)this._cardSel=null; this.buildGate(); });
       for(let k=0;k<2;k++){ const id=W.cslots[s.slot][k],px=p.x-6+k*24; if(id)this.cardFace(px,p.y,22,27,id,{small:true,dim:k>=n}); else { const g=this.add.graphics(); g.lineStyle(1.4,k<n?0xffd27a:0x6b5a7c,k<n?.9:.5).strokeRoundedRect(px-10.5,p.y-13,21,26,5); this.menu.add(g); this.evText(px,p.y,k<n?'+':'🔒',k<n?13:9,k<n?'#ffd27a':'#8d7f9c',{oy:.5}); } } });
     const all=MCARDS.filter(C=>C.t===kind),own=C=>W.cards[C.id]||0,placed=C=>mcardPlaced(W,C.id),ch=this._cardCh||0,L=all.filter(C=>Math.floor(C.si/5)===ch).sort((a,b)=>(own(b)+placed(b)>0)-(own(a)+placed(a)>0)),pages=Math.ceil(L.length/10),pg=this._cardPage=Math.max(0,Math.min(pages-1,this._cardPage||0));
