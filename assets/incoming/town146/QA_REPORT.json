@@ -1,0 +1,578 @@
+{
+  "order": 146,
+  "files": [
+    {
+      "file": "town2_plots.png",
+      "png32": true,
+      "dimensions": [
+        1024,
+        400
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 0,
+      "checks": [
+        {
+          "index": 0,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            68,
+            17,
+            188,
+            184
+          ]
+        },
+        {
+          "index": 1,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            21,
+            67,
+            235,
+            184
+          ]
+        },
+        {
+          "index": 2,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            21,
+            82,
+            235,
+            184
+          ]
+        },
+        {
+          "index": 3,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            33,
+            17,
+            223,
+            184
+          ]
+        },
+        {
+          "index": 4,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            21,
+            59,
+            235,
+            184
+          ]
+        },
+        {
+          "index": 5,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            21,
+            67,
+            235,
+            184
+          ]
+        },
+        {
+          "index": 6,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            21,
+            43,
+            235,
+            184
+          ]
+        },
+        {
+          "index": 7,
+          "minTransparentMarginPx": 16,
+          "alphaBounds": [
+            39,
+            17,
+            217,
+            184
+          ]
+        }
+      ],
+      "visualReview": "Eight objects in the requested order. The first seven share a ground line; foundations remain visibly unfinished without looking broken. Checked for text, faces, painted floor shadows and clean transparency."
+    },
+    {
+      "file": "town2_stops.png",
+      "png32": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "uniqueCells": 6,
+      "emptyCells": 0,
+      "checks": [
+        {
+          "index": 0,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            31,
+            293,
+            289
+          ]
+        },
+        {
+          "index": 1,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            59,
+            293,
+            261
+          ]
+        },
+        {
+          "index": 2,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            44,
+            293,
+            276
+          ]
+        },
+        {
+          "index": 3,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            38,
+            293,
+            282
+          ]
+        },
+        {
+          "index": 4,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            31,
+            293,
+            289
+          ]
+        },
+        {
+          "index": 5,
+          "minTransparentMarginPx": 26,
+          "alphaBounds": [
+            26,
+            50,
+            293,
+            270
+          ]
+        }
+      ],
+      "visualReview": "Six destinations judged at 90 px by silhouette and dominant color. Verified the blank post-office sign and the six distinct scene compositions."
+    },
+    {
+      "file": "town2_cart_run.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        800
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 0,
+      "checks": [
+        {
+          "index": 0,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            33,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 1,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            33,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 2,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            34,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 3,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            76,
+            33,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 4,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            33,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 5,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            33,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 6,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            75,
+            34,
+            436,
+            367
+          ]
+        },
+        {
+          "index": 7,
+          "minTransparentMarginPx": 33,
+          "alphaBounds": [
+            76,
+            34,
+            436,
+            367
+          ]
+        }
+      ],
+      "visualReview": "Compared against the Order 142 cart, preserving the striped canopy, snacks, two wheel sizes, floral banner and handle. Eight ImageGen poses align within one pixel. Painted wheel spokes are registered to a consistent step and the return step is the same size."
+    },
+    {
+      "file": "town2_petals.png",
+      "png32": true,
+      "dimensions": [
+        1536,
+        192
+      ],
+      "uniqueCells": 7,
+      "emptyCells": 1,
+      "checks": [
+        {
+          "index": 0,
+          "minTransparentMarginPx": 63,
+          "alphaBounds": [
+            63,
+            70,
+            129,
+            122
+          ]
+        },
+        {
+          "index": 1,
+          "minTransparentMarginPx": 52,
+          "alphaBounds": [
+            52,
+            57,
+            139,
+            134
+          ]
+        },
+        {
+          "index": 2,
+          "minTransparentMarginPx": 40,
+          "alphaBounds": [
+            40,
+            51,
+            151,
+            140
+          ]
+        },
+        {
+          "index": 3,
+          "minTransparentMarginPx": 25,
+          "alphaBounds": [
+            25,
+            36,
+            166,
+            155
+          ]
+        },
+        {
+          "index": 4,
+          "minTransparentMarginPx": 35,
+          "alphaBounds": [
+            35,
+            52,
+            156,
+            155
+          ]
+        },
+        {
+          "index": 5,
+          "minTransparentMarginPx": 35,
+          "alphaBounds": [
+            42,
+            71,
+            149,
+            157
+          ]
+        },
+        {
+          "index": 6,
+          "minTransparentMarginPx": 44,
+          "alphaBounds": [
+            49,
+            103,
+            142,
+            148
+          ]
+        }
+      ],
+      "visualReview": "Eight-frame one-shot uses green leaves and pink petals, expanding to frame 4 then moving lower and fading. The eighth cell is fully transparent."
+    },
+    {
+      "file": "town2_smoke.png",
+      "png32": true,
+      "dimensions": [
+        1024,
+        192
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 0,
+      "checks": [
+        {
+          "index": 0,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            42,
+            126,
+            86,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 1,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            33,
+            101,
+            94,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 2,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            29,
+            79,
+            98,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 3,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            25,
+            60,
+            102,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 4,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            26,
+            47,
+            102,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 5,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            24,
+            35,
+            104,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 6,
+          "minTransparentMarginPx": 19,
+          "alphaBounds": [
+            26,
+            22,
+            102,
+            173
+          ],
+          "baselinePx": 173
+        },
+        {
+          "index": 7,
+          "minTransparentMarginPx": 13,
+          "alphaBounds": [
+            28,
+            13,
+            99,
+            173
+          ],
+          "baselinePx": 173
+        }
+      ],
+      "visualReview": "Eight soft cream smoke states share a bottom-center emitter. Older upper puffs fade out before the loop closes; the new low puff stays visible."
+    }
+  ],
+  "destinationReviewSizePx": 90,
+  "plotGroundLinesPx": [
+    184,
+    184,
+    184,
+    184,
+    184,
+    184,
+    184
+  ],
+  "cart": {
+    "artwork": "ImageGen from the existing Order 142 cart",
+    "wheelCentersPx": [
+      [
+        151,
+        308
+      ],
+      [
+        311,
+        314
+      ]
+    ],
+    "clockwiseSpokeStepDeg": 5.625,
+    "loopPeriodDeg": 45,
+    "frameChecks": [
+      {
+        "frame": 1,
+        "pixelBounds": [
+          77,
+          36,
+          433,
+          365
+        ],
+        "spokeAngleDeg": 0.0
+      },
+      {
+        "frame": 2,
+        "pixelBounds": [
+          78,
+          36,
+          433,
+          365
+        ],
+        "spokeAngleDeg": 5.625
+      },
+      {
+        "frame": 3,
+        "pixelBounds": [
+          77,
+          36,
+          433,
+          365
+        ],
+        "spokeAngleDeg": 11.25
+      },
+      {
+        "frame": 4,
+        "pixelBounds": [
+          78,
+          35,
+          434,
+          364
+        ],
+        "spokeAngleDeg": 16.875
+      },
+      {
+        "frame": 5,
+        "pixelBounds": [
+          77,
+          35,
+          434,
+          364
+        ],
+        "spokeAngleDeg": 22.5
+      },
+      {
+        "frame": 6,
+        "pixelBounds": [
+          77,
+          35,
+          434,
+          365
+        ],
+        "spokeAngleDeg": 28.125
+      },
+      {
+        "frame": 7,
+        "pixelBounds": [
+          78,
+          36,
+          433,
+          365
+        ],
+        "spokeAngleDeg": 33.75
+      },
+      {
+        "frame": 8,
+        "pixelBounds": [
+          78,
+          36,
+          434,
+          365
+        ],
+        "spokeAngleDeg": 39.375
+      }
+    ],
+    "measuredClockwiseStepsDeg": [
+      [
+        5.64,
+        5.57,
+        5.71,
+        5.59,
+        5.67,
+        5.66,
+        5.54,
+        5.63
+      ],
+      [
+        5.61,
+        5.53,
+        5.65,
+        5.72,
+        5.7,
+        5.63,
+        5.54,
+        5.63
+      ]
+    ]
+  },
+  "petalsFrame8FullyTransparent": true
+}

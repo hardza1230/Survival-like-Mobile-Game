@@ -1,0 +1,110 @@
+[
+  {
+    "key": "town2_plots",
+    "model": "ImageGen",
+    "prompt": "ORDER 146 - MOCHI TOWN ROUND 2, MISSING PIECES (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the finished pictures of order 142 (town2_build, town2_tree, town2_road) and the town_build sheet of order 141 as references, so everything looks like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha). Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, animals, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) town2_plots.png, 1024x400, grid 4x2, 256x200 cells, high three-quarter view, the first seven objects stand on the same base line:\nIn order: a pink mailbox on a wooden post with a heart-sealed letter sticking out; a low wooden gate closed by flowering vines; an unfinished well (ring of stones, wooden bucket); an unfinished tea house (small wooden frame, teapot on a crate); a parking spot for a snack cart (spare wooden wheel leaning on a crate, folded pink and cream striped cloth); an unfinished beehive (empty wooden stand, flowers around it); an unfinished bakery (neat stack of bricks, flour sacks, a few orange roof tiles); a big gift box with a large golden bow. Unfinished plots look tidy and promising, never broken.\n\nExact 4x2 source grid. One single group per cell, with no overlapping. All bases align to a lower line. The eighth has oversized bow; empty construction plots look deliberately planned, not damaged. Third is a ring of foundation stones with bucket and NO well roof; fourth is only an unfinished small wood frame with teapot, NO finished roof.",
+    "source": "exec-6f3395e7-e26e-4a1c-8c3e-9366f617c8da.png",
+    "references": [
+      "assets/incoming/town142/town2_build.png",
+      "assets/incoming/town142/town2_tree.png",
+      "assets/incoming/town142/town2_road.png",
+      "assets/art/town/town_build.webp"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_stops",
+    "model": "ImageGen",
+    "prompt": "ORDER 146 - MOCHI TOWN ROUND 2, MISSING PIECES (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the finished pictures of order 142 (town2_build, town2_tree, town2_road) and the town_build sheet of order 141 as references, so everything looks like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha). Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, animals, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n2) town2_stops.png, 960x640, grid 3x2, 320x320 cells, each a small scene like a floating diorama with its own main colour:\nIn order: candy market stall piled with sugar cubes (pink); stream of fresh cream between mint green banks with a tiny bridge (mint green); old training yard with a straw dummy and a round target (sky blue); cave glowing with wrapped gift boxes (violet); tiny post office cottage with envelopes and a blank hanging sign (cream and red); camp with a tent, a log and a campfire (warm orange). Each must be recognisable at 90 pixels.\n\nExact 3x2 source grid, generous clean blank gutters. A little isolated floating diorama in each cell, not full scenes or squares. All six must be distinguishable by color and silhouette: pink cube stall, mint stream, blue dummy-and-target yard, violet cave doorway, red-cream mail house, orange tent and fire.",
+    "source": "exec-65022e60-c785-4a81-aabc-71760edded75.png",
+    "references": [
+      "assets/incoming/town142/town2_build.png",
+      "assets/incoming/town142/town2_tree.png",
+      "assets/incoming/town142/town2_road.png",
+      "assets/art/town/town_build.webp"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_cart_run",
+    "model": "ImageGen",
+    "prompt": "ORDER 146 - MOCHI TOWN ROUND 2, MISSING PIECES (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the finished pictures of order 142 (town2_build, town2_tree, town2_road) and the town_build sheet of order 141 as references, so everything looks like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha). Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, animals, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n3) town2_cart_run.png, 2048x800, grid 4x2, 8 frames of 512x400, seamless loop:\nExactly the snack cart from the third cell of town2_build, same colours, same shape, same side view facing right. It is rolling: both wheels turn clockwise by an equal step each frame, the awning edge flutters, the snacks jiggle slightly. The cart stays at the same place in every frame, body bounce 6 pixels at most, wheels always touch the same ground line. No dust, no road.\n\nMost important: reference #1 is the exact existing isolated candy cart. Use its original silhouette, same two different wheel sizes and positions, same left/right snack trays, wooden handle on right, cream-pink awning stripes and floral banner. Draw an absolutely consistent 4×2 donor atlas of eight poses on alpha, with 20% empty gutters. Flat side view, no perspective changes. Keep axle, wheels and ground fixed. Rotate spoke pattern by small even increments; shift only awning scallop edge and snack play subtly. No visual motion trails, dust or background.",
+    "source": "exec-bdff0ec3-1b9a-4906-af3f-ab94a82b8493.png",
+    "references": [
+      "assets/incoming/town142/town2_build.png",
+      "assets/incoming/town142/town2_tree.png",
+      "assets/incoming/town142/town2_road.png",
+      "assets/art/town/town_build.webp"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "postprocess": "Matched the authored cart frame anchors and rotated the painted spoke interiors at 5.625 degrees per frame."
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_petals",
+    "model": "ImageGen",
+    "prompt": "Eight isolated painted particle poses for Mochi Mayhem. PNG real-alpha sprite atlas. EMPTY means RGBA TRANSPARENT, no grey, no white, no matte, no fake checkerboard, no panel rectangles, just clear canvas. Use exactly 4 columns by 2 rows of equal square cells, wide landscape 2:1 aspect ratio, wide empty gutters, every group entirely contained. Tiny pink peach petals mixed with bright green leaves, warm dark outlines and soft candy shading. In reading order: small tight cluster, slightly spread, medium burst, widest burst, petals continuing down, fewer petals falling low, three small low falling petals, then a nearly invisible sparse end. Keep the same central burst direction and assets throughout. Each frame usually 3–8 sharply bounded simple pieces. No typography, background, cast shadows, blur or irrelevant decoration.",
+    "source": "exec-43c26acb-3e8a-4f6e-bdd2-9206c44656f6.png",
+    "references": [
+      "Order 142 peach foliage colors (reviewed)"
+    ],
+    "packing": {
+      "donor": [
+        4,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "clearFrames": [
+        7
+      ],
+      "frameOpacity": {
+        "4": 0.88,
+        "5": 0.61,
+        "6": 0.29
+      },
+      "verticalShift": {
+        "4": 8,
+        "5": 18,
+        "6": 30
+      }
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_smoke",
+    "model": "ImageGen",
+    "prompt": "ORDER 146 - MOCHI TOWN ROUND 2, MISSING PIECES (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the finished pictures of order 142 (town2_build, town2_tree, town2_road) and the town_build sheet of order 141 as references, so everything looks like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha). Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, animals, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n5) town2_smoke.png, 1024x192, 8 frames of 128x192 in one row, seamless loop:\nSoft cream coloured chimney smoke, two or three round puffs rising from the bottom centre, growing and fading before the top edge. Thin plum outline, gentle and cosy, not dark smoke.\n\nUse a 4×2 donor grid, portrait plumes within visually evenly spaced grid cells. Keep bottom-center emission point identical. Eight evenly stepped phases of the same loop, continuous new soft little cream puffs at the stem while old puffs drift and fade upwards. Gentle warm ivory and thin muted plum contour. No chimney or fire in any cell. No dark rectangular alpha haze or patterned background.",
+    "source": "exec-a414453d-1ac4-4d18-8172-111ad52dd302.png",
+    "references": [
+      "assets/incoming/town142/town2_build.png",
+      "assets/incoming/town142/town2_tree.png",
+      "assets/incoming/town142/town2_road.png",
+      "assets/art/town/town_build.webp"
+    ],
+    "packing": {
+      "donor": [
+        8,
+        1
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 173,
+      "cleanAlpha": 90,
+      "postprocess": "Cleaned low-opacity donor haze and attenuated the outgoing upper puffs in the last frames so the bottom emitter stays in place."
+    },
+    "revisions": {}
+  }
+]
