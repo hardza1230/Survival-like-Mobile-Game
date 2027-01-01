@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.295',date:'2027-01-01',title:'See Every Mod',items:['Equipment always shows every mod on an item, even with a full bag']},
   {v:'8.3.294',date:'2027-01-01',title:'Your Garden Is a Town',items:['Mochi Garden is now a little farm town: swipe to pick crops, drag seeds over the soil, cook snacks and serve your guests','Rescued mochi can do every job for you, and keep selling snacks while you are away','Clear Chapter 2 stages to open new things: Red beans, the Well and the Tea House','All Sugar you spent on garden camps and Bloom came back, and trips that were still out were paid']},
   {v:'8.3.293',date:'2026-12-31',title:'A Card for Every Monster',items:['Every monster, miniboss and boss now has its own card: 124 in all','Two monster cards with the same effect add up','Cards page sorted by chapter']},
   {v:'8.3.292',date:'2026-12-31',title:'Monster Cards',items:['Monster Cards replace Gumdrops: 30 cards from the monsters and bosses of every stage','Rare and Epic gear has 1 card slot, Legend gear has 2','Old Gumdrops turn into Sugar or a free card pick']},

@@ -29,9 +29,11 @@ assert(src.includes("gradeRank(item.grade)>=3||!!GEAR_ALL.find(b=>b.id===item.ba
 
 // 2. Equipment layout: _upBar reserves 28px above _actTop and drawModCompare fits/paginates all 6 mod rows
 assert(src.includes("_upBar=(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap?28:0"), 'buildGear reserves _upBar');
-assert(src.includes("this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4)"), 'drawModCompare respects _upBar');
+assert(src.includes("this.drawModCompare(equipped,selected,eq,y,w,Math.max(_actTop-_upBar-4,y+29+20*gearModRows(selected)))"), 'v8.3.295: the mod box always has room for every row');
 
 {
+  // v8.3.295: 5 legend rows + buttons fit without paging at y+29+20*rows
+  { const fn=vm.runInNewContext('const GEAR_ALL=[{id:"w"}];('+/^function (gearModRows\(.*\}) /m.exec(src)[0].trim()+')'); assert.equal(fn({baseId:'w',affixes:[1,2,3,4]}),5); assert.equal(fn({baseId:'w',affixes:[]}),2); assert.ok(Math.floor((29+20*5-28)/20)>=5); }
   // Runtime check of drawModCompare with 1 implicit + 6 Divine mods at 360x800 and 390x844
   const modList = [1, 2, 3, 4, 6, 7].map((n, i) => ({ id: 'm' + n, line: i, t: 2, v: 10 }));
   const defs = Object.fromEntries(modList.map(m => [m.id, { id: m.id, emoji: '⚔', row: 'power', category: 'offense', tiers: [[10, 10], [8, 8], [6, 6]], fmt: v => '+' + v + '%' }]));

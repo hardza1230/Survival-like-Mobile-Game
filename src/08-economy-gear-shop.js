@@ -1498,6 +1498,7 @@ function itemChapterFromLevel(ilvl){return Math.max(1,Math.min(5,Math.ceil(Math.
 function rollItemLevel(stageIndex,difficulty=1,rng=Math.random,up=0){return rollAreaItem(storyAreaLevel(stageIndex,difficulty),up,rng);}
 // Endgame (Boss Rush / Endless / Zone Modifiers หลังจบเนื้อเรื่อง) = iLv 61-100 · ยิ่งยาก/ยิ่งลึก ยิ่งสูง
 function endgameArea(difficulty=1,depth=0){return Math.min(100,ENDGAME_AREA+(Math.max(1,Math.min(3,Number(difficulty)||1))-1)*8+Math.max(0,depth));}
+function gearModRows(it){const b=it&&GEAR_ALL.find(g=>g.id===it.baseId);return (b?1:0)+Math.max(1,(it&&it.affixes||[]).length);}   // v8.3.295 จำนวนแถวในกล่อง MODS (คุณสมบัติประจำ + Mod)
 function rollEndgameItemLevel(difficulty=1,depth=0,rng=Math.random,up=0){return rollAreaItem(endgameArea(difficulty,depth),up,rng);}
 function storyComplete(){const m=(Save.data&&Save.data.stageMastery)||{};let last=-1;for(let i=0;i<STAGES.length;i++)if(isStageReady(i))last=i;return last>=0&&!!m[last];}
 // Area สูงสุดที่ผ่านแล้ว (นับระดับยากจากดาว + Dream Level ที่ชนะ) = ฐานของร้าน รางวัลในเมนู และเพดาน Trade-in

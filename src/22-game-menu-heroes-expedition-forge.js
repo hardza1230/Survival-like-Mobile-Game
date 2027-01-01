@@ -458,7 +458,7 @@
       if(allMax)pill(x+bw-110,y+rh2/2-17,98,34,'Weave',true,()=>{ const cost=Save.promoteThreadCost(),rew=Save.promote(); if(rew){ Sfx.progress('promotion'); if(this.tuSparkle)this.tuSparkle(x+bw-61,y+rh2/2,72); if(this.showBanner)this.showBanner('⭐ The weave grows stronger! '+rankName(Save.data.rank),'Memory and flavor become one · get 🍬 '+rew,2400); }else this.menuToast('Need 🧶 '+cost+' Weave Thread','#ff9bb5'); this.buildMenuScreen(); });
       y+=rh2+28; }
     this.pwSection('MORE',x+2,y-12);
-    { const tw=(bw-gap)/2,th=60,rpFree=Save.rankUnpicked(),dg=Save.dig(),tiles=[['perks','Rank Rewards',rpFree>0?rpFree+' new':'Rank perks','tile_perks','🏅',rpFree>0],featureOpen('dig')?['dig',GARDEN_ON?'Mochi Garden':'Patrol',GARDEN_ON?'Garden trips':'Best stage '+Save.exp().best,GARDEN_ON&&this.textures.exists('tile_garden')?'tile_garden':'tile_dig',GARDEN_ON?'🌸':'⚔️',Save.expReady()]:['dig',GARDEN_ON?'Mochi Garden':'Patrol','🔒 After Chapter 1','tile_dig',GARDEN_ON?'🌸':'⚔️',false]];
+    { const tw=(bw-gap)/2,th=60,rpFree=Save.rankUnpicked(),dg=Save.dig(),tiles=[['perks','Rank Rewards',rpFree>0?rpFree+' new':'Rank perks','tile_perks','🏅',rpFree>0],featureOpen('dig')?['dig',GARDEN_ON?'Mochi Garden':'Patrol',GARDEN_ON?'Grow and serve':'Best stage '+Save.exp().best,GARDEN_ON&&this.textures.exists('tile_garden')?'tile_garden':'tile_dig',GARDEN_ON?'🌸':'⚔️',Save.expReady()]:['dig',GARDEN_ON?'Mochi Garden':'Patrol','🔒 After Chapter 1','tile_dig',GARDEN_ON?'🌸':'⚔️',false]];
       tiles.forEach(([to,name,sub,ik,em,dot],i)=>{ const tx=x+i*(tw+gap); this.pwCard(tx,y,tw,th,false); if(this.textures.exists(ik))this.menu.add(this.add.image(tx+28,y+th/2,ik).setDisplaySize(38,38)); else T(tx+28,y+th/2,em,22,'#fff',false,.5);
         const nt=T(tx+54,y+22,name,13,'#fff1e7',true),st=T(tx+54,y+41,sub,11,'#cfc1d4',false); for(const o of [nt,st])if(o.width>tw-74)o.setScale((tw-74)/o.width); T(tx+tw-12,y+th/2,'›',18,'#cfc1d4',true,1);
         if(dot&&this.drawBadgeDot)this.drawBadgeDot(this.menu,tx+tw-8,y+8); this._zone(tx,y,tw,th,()=>{ if(to==='dig'&&!featureOpen('dig')){ Sfx.error?.(); this.menuToast?.(GARDEN_ON?'🔒 Mochi Garden opens after you clear Chapter 1':'🔒 Patrol opens after you clear Chapter 1','#ffd166'); return; } this.menuScreen=to; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='weave_'+to; }); }
@@ -754,7 +754,7 @@
     const w=this.W,h=this.H, id=this.character||Save.data.character||'momo';
     const sel=this.gearSlot||'weapon';
     /* v7.9.2 เจ้าของ ECRS ชุดแรก: E1 เอารูปตัวละครใหญ่ออก (เหลือแถบชื่อ + ATK/DEF) · C1 ช่องสวมใส่ = ตัวกรองกระเป๋า (แตะซ้ำ = ดูทั้งหมด) · กระเป๋า 2 แถวตามเจ้าของ */
-    const cols=this.W>this.H?10:5, invRows=2, cy0=Math.max(86,112*w/941)+(this._hdrShift?.()||0), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
+    let invRows=2; const cols=this.W>this.H?10:5, cy0=Math.max(86,112*w/941)+(this._hdrShift?.()||0), flt=this.gearFilter||null, ax=12, ay=cy0+4, pbh=30;
     this._pwBox=[ax,ay,w-24,pbh];
     { const cp=Save.cp?Save.cp(id):null,[px,py,pw]=this._pwBox,ad=this._adBase=heroAD(id,null),pg=this.add.graphics(); if(J)this.jrPanel('jr_panel',0,px-2,py-3,pw+4,pbh+6,.4); else {pg.fillStyle(0x261e30,.97); pg.fillRoundedRect(px,py,pw,pbh,12); pg.lineStyle(1,0x6d536d,.8).strokeRoundedRect(px,py,pw,pbh,12);} this._pwG=pg;
       const lo=typeof storyCleared==='function'&&storyCleared()>=GSET_OPEN?88:0; this._pwT=this.add.text(px+(pw-lo)/2,py+pbh/2,((CHARACTERS[id]&&CHARACTERS[id].name)||id)+(cp?' Lv'+cp.lvl:'')+'    ⚔ ATK '+ad.a+'    🛡 DEF '+ad.d,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'13px',color:'#ffffff',align:'center'}).setOrigin(.5); if(this._pwT.width>pw-lo-10)this._pwT.setScale((pw-lo-10)/this._pwT.width); this.menu.add([pg,this._pwT]);
@@ -779,6 +779,8 @@
       .filter(x=>!flt||x.slot===flt).sort((a,b)=>(_so.indexOf(a.slot)-_so.indexOf(b.slot))||((Save.isGearEquipped(b.uid)?1:0)-(Save.isGearEquipped(a.uid)?1:0))||(flt?(gearCompareScore(b,this._adBase).sum-gearCompareScore(a,this._adBase).sum):0)||((b.itemLevel||1)-(a.itemLevel||1))||(_go.indexOf(a.grade)-_go.indexOf(b.grade)));   /* v7.9.2 กรองช่อง = ชิ้นที่ดีกว่าขึ้นก่อน */   // v7.8.95 เรียงตามช่อง · ที่ใส่อยู่ก่อน · Lv สูงก่อน
     let selected=Save.gearItem(this.gearSelectedUid);
     if(!selected||selected.slot!==sel){ selected=Save.equippedGearItem(sel)||items.find(x=>x.slot===sel)||null; this.gearSelectedUid=selected?selected.uid:null; }
+    /* v8.3.295 🐞 เจ้าของ: ของเยอะแล้วกล่อง MODS เหลือบรรทัดเดียว → โชว์ Mod ครบเสมอ · จอเตี้ยที่ปุ่ม Equip จะหลุดจอ กระเป๋าเหลือ 1 แถว (คิดจากชิ้นที่ Mod มากสุด แตะสลับชิ้นแล้วตารางไม่กระโดด) */
+    if(items.length>cols){ const c0=(w-28-6*(cols-1))/cols,mx=items.reduce((n,it)=>Math.max(n,gearModRows(it)),1); if(setBot+46+2*(c0+6)+28+106+28+20*mx+40+40>h)invRows=1; }
     const pageSize=cols*invRows,pages=Math.max(1,Math.ceil(items.length/pageSize));
     let page=Math.max(0,Math.min(pages-1,this.gearInvPage||0)); this.gearInvPage=page;
     let y=setBot+12;
@@ -844,9 +846,9 @@
       if(typeof dreamMatFor==='function'&&this.dreamGateOpen?.()){ const on=this.bossMatChip?.(selected,w-122,y-8-31+(!eq&&equipped&&eqBase?4:0)); if(on&&!eq&&equipped&&eqBase&&this._cmpDl?.active)this._cmpDl.setOrigin(0,.5).setX(24); }   /* v8.3.280 ใบ 134 วัตถุดิบบอส */
       this._cmpBase=eq?[]:rows;
       const _enhCap=gearEnhanceCap(selected),_actH=40+6+34+12,_od0=base.enh&&(selected.enhanceLv||0)<_enhCap?enhanceOdds(selected.enhanceLv||0):null,_warnH=_od0&&(_od0.destroy>0||_od0.brk>0)?18:0,_actTop=Math.max(y+60,h-_actH-_warnH),_upBar=(typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap?28:0;   // v8.3.67 reserve 28px for ×5/Max upgrade bar above action buttons
-      y=this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar-4); const modEnd=y;
+      y=this.drawModCompare(equipped,selected,eq,y,w,Math.max(_actTop-_upBar-4,y+29+20*gearModRows(selected))); const modEnd=y;
       const setChange=gearSetCompareText(sel,selected); if(setChange&&y+14<=_actTop-_upBar){const st=this.add.text(16,y,setChange,{fontFamily:'NunitoUI, sans-serif',fontSize:'8.5px',color:'#8bd3ff',wordWrap:{width:w-32}}).setOrigin(0,0);this.menu.add(st);y+=Math.max(14,st.height+3);}
-      y=Math.max(y,_actTop);
+      y=Math.max(y+_upBar,_actTop);
       if(base.enh&&(selected.enhanceLv||0)<_enhCap){const od=enhanceOdds(selected.enhanceLv||0);if(od.destroy>0||od.brk>0){if(J)this.jrPanel('jr_warning_ribbon',0,18,y-4,w-36,22);const pc=v=>Math.round(v*100)+'%',wt=this.add.text(w/2,y,(od.destroy>0?'⚠ Risky: ':'⚠ ')+pc(od.success)+' success · '+pc(od.brk)+' drops a level'+(od.destroy>0?' · '+pc(od.destroy)+' DESTROYS the item':''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'10px',color:od.destroy>0?'#ff8da2':'#ffd166',align:'center',wordWrap:{width:w-32}}).setOrigin(.5,0);this.menu.add(wt);y+=Math.max(16,wt.height+4);}}   /* v7.8.67 เจ้าของ: ตีบวกมีโอกาสพังต้องเตือน */
       if((typeof GEAR_SIMPLE!=='undefined'&&GEAR_SIMPLE)&&base.enh&&gearEffectiveEnhance(selected)<_enhCap){ const lv=gearEffectiveEnhance(selected),nx=Object.assign({},selected,{enhanceLv:lv+1}),s1=q=>gearBaseStatText(q).split(' · ')[0],a0=s1(selected),a1=s1(nx).replace(/^(ATK|Armor|Crit|Speed|Cooldown) /,''),ns=Math.ceil((lv+1)/GEAR_MILESTONE)*GEAR_MILESTONE;   /* v8.3.36 เจ้าของ: ค่าก่อน → หลัง + ปุ่ม ×5 / Max */
         const py=y-26; const pv=this.add.text(16,py+11,(a0&&a1?a0+' → '+a1:'Next: +'+(lv+1))+(ns===lv+1?'  ⭐':''),{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'12px',color:'#ffe9bd'}).setOrigin(0,.5); const pw=w-28-2*58-8; if(pv.width>pw)pv.setScale(pw/pv.width); if(py>=modEnd-6)this.menu.add(pv);else pv.destroy?.();   /* จอเตี้ย: ไม่ทับกรอบ Mod */
