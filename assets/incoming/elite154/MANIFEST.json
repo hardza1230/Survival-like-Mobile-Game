@@ -1,0 +1,290 @@
+[
+  {
+    "key": "c11_elite",
+    "file": "c11_elite.png",
+    "bytes": 1320925,
+    "sha256": "ff7463de0042d62bbd09b7d66ccb549987bfc798108926389059f6ca3b17ef17",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c12_elite",
+    "file": "c12_elite.png",
+    "bytes": 1379974,
+    "sha256": "da61541089b0255355892df7f476e1ed4da853f2e53787e2ae572978c68b7f9b",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c13_elite",
+    "file": "c13_elite.png",
+    "bytes": 1360881,
+    "sha256": "f5fa18eb12bb4e5dfcac454fb9fb5dd66211dd53b74341c9a4e0876a820a5f8e",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c14_elite",
+    "file": "c14_elite.png",
+    "bytes": 1600048,
+    "sha256": "e4879cbc7348da15fbfb0d3e8699e1d6e6f5e2eac2362f324e192bd0cda2e869",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c15_elite",
+    "file": "c15_elite.png",
+    "bytes": 1254928,
+    "sha256": "a91ab065940fce85951b003441f81788ed1ebaa835078fcc5cf302aafc03e614",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c22_elite",
+    "file": "c22_elite.png",
+    "bytes": 1363506,
+    "sha256": "cc580c4e37d8f3d3f4d565ce291e184ee24aaf6fe29ed71186a6881aa5d62f92",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c23_elite",
+    "file": "c23_elite.png",
+    "bytes": 956398,
+    "sha256": "ec8db0e73eee252bd4d2299437fcfd70400a69d30813a06fb62e5d0753c1d160",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c24_elite",
+    "file": "c24_elite.png",
+    "bytes": 1466644,
+    "sha256": "9032f042b0537c8e09cb9966e970e661cb33e655987282cce5567f44a06ae0a7",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "c25_elite",
+    "file": "c25_elite.png",
+    "bytes": 1486373,
+    "sha256": "f58e3f942e8da42fb5c3a0bbc5525d9cda9aba796fda58310d4dee3389286db6",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "key": "c11_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n1) c11_elite.png - 1024x1280, 20 frames x 256 (4x5)\nAcid Jaw Veteran, elite monster of the stage C1-1 The Sour Ant Nest: a veteran soldier ant with oversized uneven jaws and green sour-candy crystals growing from its back shell. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_ants/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-fa723e5e-6177-4c9b-963d-dbc10ac75ca1.png",
+    "references": [
+      "elite154",
+      "c11_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.25
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c12_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n2) c12_elite.png - 1024x1280, 20 frames x 256 (4x5)\nGrate Breaker, elite monster of the stage C1-2 The Rotting Drain: a hulking drain creature of teal sludge wearing a round drain grate as a chest plate, arms of bent pipes. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_drain/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-a5c6696f-c481-4b5e-b37e-3195c5abbb3d.png",
+    "references": [
+      "elite154",
+      "c12_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.0989
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c13_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n3) c13_elite.png - 1024x1280, 20 frames x 256 (4x5)\nBoiler Brute, elite monster of the stage C1-3 Chili Engine Room: a walking iron boiler with a chili furnace belly and a wrench arm, steam from its shoulders. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_fire/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-e33ce85b-89ed-4b2f-9447-73e18599ceb8.png",
+    "references": [
+      "elite154",
+      "c13_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.0417
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c14_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n4) c14_elite.png - 1024x1280, 20 frames x 256 (4x5)\nFrost Jailer, elite monster of the stage C1-4 Sugar Frost Prison: a tall sugar-ice jailer, arms made of ice bars, a big ring of frozen keys at its waist. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_ice/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-f44eca03-5d4a-43bb-bc12-b80b1c89005a.png",
+    "references": [
+      "elite154",
+      "c14_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.0695
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c15_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n5) c15_elite.png - 1024x1280, 20 frames x 256 (4x5)\nOven Warden, elite monster of the stage C1-5 The Crown Oven of Hunger: an oven guard in black baked armour, chest is an oven door glowing violet, a baking tray as a shield. Mood: Chapter 1 finale, darker and heavier. Reference folder for the stage monsters: assets/art/ch1_fire/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-d3eca52a-9816-47af-98f3-184f03b07e6e.png",
+    "references": [
+      "elite154",
+      "c15_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "cleanAlpha": 24,
+      "frameOpacity": {
+        "19": 0.58
+      }
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c22_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n6) c22_elite.png - 1024x1280, 20 frames x 256 (4x5)\nSporeback Ogre, elite monster of the stage C2-2 Mycelium Marsh: a hunched marsh ogre with stacked mushroom caps along its back, glowing green spores. Mood: eerie forest mood. Reference folder for the stage monsters: assets/art/ch2_mycelium/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-d84b7e5a-bd29-4f57-9c8a-ff3dae7a8c0b.png",
+    "references": [
+      "elite154",
+      "c22_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.1561
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c23_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n7) c23_elite.png - 1024x1280, 20 frames x 256 (4x5)\nHive Executioner, elite monster of the stage C2-3 Nectar Hive: a tall gaunt giant wasp with torn wings, wax armour and a stinger as long as a spear. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/late_monsters129/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. Correct the anatomy: a TALL vertical bipedal insect elite with slim anthropomorphic posture, erect torso and knees, not a horizontal ordinary flying wasp. Tall narrow silhouette and ripped amber wings folding close. Large thick wax breastplate. It fights upright like a trained guard; the natural stinger curls forward like a short lance, never a sword. Every active pose has a standing foot on the baseline and the eyes toward right. Max wing spread no wider than shoulders x1.25. Keep each active figure 1.35x taller than wide. Only the last two cells collapse low. This stature difference from the little stage wasps is important.",
+    "source": "exec-aec4c817-7c38-443d-89f8-afd6d5b24bee.png",
+    "references": [
+      "elite154",
+      "c23_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 0.939,
+      "postprocess": "Second art pass chosen to match the tall elite silhouette and distinguish it from the stage's common wasps."
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c24_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n8) c24_elite.png - 1024x1280, 20 frames x 256 (4x5)\nSeason Shearer, elite monster of the stage C2-4 Four-Season Conservatory: a gardener made of vines whose arms are pruning shears, half its leaves autumn red, half frozen white. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/late_monsters129/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-abeaf53b-ebed-4336-a37c-dfd1e3040646.png",
+    "references": [
+      "elite154",
+      "c24_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      }
+    },
+    "revisions": {}
+  },
+  {
+    "key": "c25_elite",
+    "model": "ImageGen",
+    "prompt": "ORDER 154 - STAGE ELITES (9 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp\n- the stage monster folder named in each file\nDeliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\nEVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.\n\n9) c25_elite.png - 1024x1280, 20 frames x 256 (4x5)\nRoot Warden, elite monster of the stage C2-5 Root Throne: a towering knight of black bark with a shield of woven roots and a chest split glowing magenta. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/ch2_root/.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background. The attack must visibly telegraph by lowering or retracting the weapon in frames 10–12. Attack stroke compact so the body does not shrink. Keep face pointing right across all five rows. Last row alone should slump, crack and fade. The bottom silhouette of each pose matches the same ground-line and the overall height in active movement is 195–215px in the final 256px cell. Strong dark outline and avoid large detached particles or extreme overshoot.",
+    "source": "exec-2f01fbba-590d-40cf-b2c0-9e95e50331f3.png",
+    "references": [
+      "elite154",
+      "c25_elite"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.58
+      },
+      "heightScale": 1.1019
+    },
+    "revisions": {}
+  }
+]
