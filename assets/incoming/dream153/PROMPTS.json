@@ -1,0 +1,243 @@
+[
+  {
+    "key": "dr_bud_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: thick natural dark roots tied by thin blooming pink vines. Paint three variations of the other material in rows 4, 5, 6: shelves of dark plum marsh mushrooms with broad grey mauve top caps in a row, stepped edges but complete plank. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-05e58d5c-b19c-4b6d-8801-69938f81b6b8.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "ys": [
+        0,
+        293,
+        523,
+        753,
+        986,
+        1220,
+        1536
+      ]
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_behemoth_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: thick natural dark roots tied by thin blooming pink vines. Paint three variations of the other material in rows 4, 5, 6: shelves of dark plum marsh mushrooms with broad grey mauve top caps in a row, stepped edges but complete plank. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-05e58d5c-b19c-4b6d-8801-69938f81b6b8.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        3,
+        4,
+        5
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "ys": [
+        0,
+        293,
+        523,
+        753,
+        986,
+        1220,
+        1536
+      ]
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_hornet_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: dull amber honeycomb-faced candy wax, solid solid walkway with hexagonal surface. Paint three variations of the other material in rows 4, 5, 6: dull pale green and blue sugar glass panes in grey lead, scattered four-season petals, no missing panes. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-5cd04710-0b8e-4adc-b45a-1a4b8407a195.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_orchid_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: dull amber honeycomb-faced candy wax, solid solid walkway with hexagonal surface. Paint three variations of the other material in rows 4, 5, 6: dull pale green and blue sugar glass panes in grey lead, scattered four-season petals, no missing panes. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-5cd04710-0b8e-4adc-b45a-1a4b8407a195.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        3,
+        4,
+        5
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_rootmother_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: twisted near-black roots with low key magenta-red cracks glowing, no fence. Paint three variations of the other material in rows 4, 5, 6: old dark dining table boards with drooping fine cream lace and subdued dark berry sauce stains. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-d5d8fd4f-3cd8-4089-bc99-4ae713da31c5.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_banquet_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: twisted near-black roots with low key magenta-red cracks glowing, no fence. Paint three variations of the other material in rows 4, 5, 6: old dark dining table boards with drooping fine cream lace and subdued dark berry sauce stains. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-d5d8fd4f-3cd8-4089-bc99-4ae713da31c5.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        3,
+        4,
+        5
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_lullaby_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: dark blue and pale lavender continuous soft quilt pillows with stitched young moons. Paint three variations of the other material in rows 4, 5, 6: white-grey cracked solid sugar stone with soft honey gold glow in cracks. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-98173738-dda4-4258-a630-3fb6fab13fc0.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_hollow_plank",
+    "model": "ImageGen",
+    "prompt": "A professional contact sheet of EXACTLY six horizontal top-down miniature bridge surface modules, ONE column SIX rows. Canvas portrait, equal rows with thick true alpha gutters. Each module horizontally wide and straight, approximately 4 times wider than its visible depth, low-angle orthographic top-down camera, readable and traversable across full width. Paint three variations of one material in rows 1, 2, 3: dark blue and pale lavender continuous soft quilt pillows with stitched young moons. Paint three variations of the other material in rows 4, 5, 6: white-grey cracked solid sugar stone with soft honey gold glow in cracks. At upper left soft warm light, side edge painted dark. All modules continuous and solid to walk on, width and thickness consistent, no rails, posts, holes or objects on top. Moody painted candy fantasy color palette from the reference floors. No scene background or ground shadow, no words or panel dividers, transparent surroundings.",
+    "source": "exec-98173738-dda4-4258-a630-3fb6fab13fc0.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "donor": [
+        1,
+        6
+      ],
+      "indices": [
+        3,
+        4,
+        5
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_banquet_edge",
+    "model": "ImageGen",
+    "prompt": "ORDER 153 - DREAM BRIDGES (11 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/dream131/dr_banquet_floor.webp, dr_lullaby_floor.webp, dr_hollow_floor.webp\n- assets/art/floors/floor_c21.webp to floor_c25.webp\n- assets/art/story_maps133/sm_c21_edge.webp\nDeliver to assets/incoming/dream153/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n9) dr_banquet_edge.png - 512x192, single picture, seamless left-right\nHorizontal border strip, seamless left to right: scalloped lace tablecloth hem with dripping dark sauce. The top 40% is the solid rim, the lower part hangs down and ends in transparency.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Paint into both side edges for an uninterrupted border repeat, no left or right caps.",
+    "source": "exec-8d18b9a0-a887-43fe-9660-4e8c8c9c0ff0.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "mode": "tile"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_lullaby_edge",
+    "model": "ImageGen",
+    "prompt": "ORDER 153 - DREAM BRIDGES (11 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/dream131/dr_banquet_floor.webp, dr_lullaby_floor.webp, dr_hollow_floor.webp\n- assets/art/floors/floor_c21.webp to floor_c25.webp\n- assets/art/story_maps133/sm_c21_edge.webp\nDeliver to assets/incoming/dream153/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n10) dr_lullaby_edge.png - 512x192, single picture, seamless left-right\nHorizontal border strip, seamless left to right: padded quilt hem with hanging cotton-cloud tufts and tiny silver stars. The top 40% is the solid rim, the lower part hangs down and ends in transparency.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Paint into both side edges for an uninterrupted border repeat, no left or right caps.",
+    "source": "exec-8c9f8424-0326-46c1-9538-97efa32e2704.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "mode": "tile"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "dr_hollow_edge",
+    "model": "ImageGen",
+    "prompt": "ORDER 153 - DREAM BRIDGES (11 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/dream131/dr_banquet_floor.webp, dr_lullaby_floor.webp, dr_hollow_floor.webp\n- assets/art/floors/floor_c21.webp to floor_c25.webp\n- assets/art/story_maps133/sm_c21_edge.webp\nDeliver to assets/incoming/dream153/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n11) dr_hollow_edge.png - 512x192, single picture, seamless left-right\nHorizontal border strip, seamless left to right: broken pale marble rim with golden roots hanging down. The top 40% is the solid rim, the lower part hangs down and ends in transparency.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Paint into both side edges for an uninterrupted border repeat, no left or right caps.",
+    "source": "exec-79797686-b54a-443d-96fc-148390c37b8d.png",
+    "references": [
+      "dream153"
+    ],
+    "packing": {
+      "mode": "tile"
+    },
+    "revisions": {}
+  }
+]
