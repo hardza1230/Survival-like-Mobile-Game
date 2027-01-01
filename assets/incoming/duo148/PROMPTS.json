@@ -1,0 +1,80 @@
+[
+  {
+    "key": "duo_cocoa_fist",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n1) duo_cocoa_fist.png - 512x512, single picture\nA giant chocolate bear fist punching straight down, thick knuckles toward the viewer, cream-coloured paw trim, glossy chocolate. Cut cleanly at the wrist with a swirl of cocoa powder.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-e809f193-011e-417f-a1b0-49ef3cde893f.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "duo_yuzu_comet",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n2) duo_yuzu_comet.png - 320x320, single picture\nA yuzu citrus fruit on fire, peel cracked with bright yellow light, short flames hugging the whole fruit evenly. Round composition with no tail, because the code spins it.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-45f0266a-1842-48ea-9991-e525d0251d96.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "duo_momo_berry",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n3) duo_momo_berry.png - 192x192, single picture\nA glowing strawberry pointing straight down like a falling dart, bright pink-red, white-hot tip, small green leaves on top.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-a9a49f74-3f45-407b-92fe-df23f17f8235.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "sup_momo_mark",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n4) sup_momo_mark.png - 128x128, single picture\nA target mark: strawberry silhouette inside a simple broken ring with four small ticks, hot pink with a white inner line and dark outline. Must read at 17 pixels.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-94c0f425-1f4a-4f7b-bcc8-9a84b18570e5.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "sup_cocoa_taunt",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n5) sup_cocoa_taunt.png - 128x128, single picture\nAn angry bear paw stamp, chocolate brown with an orange glow and three short impact lines. Must read at 15 pixels.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-d48f4cfc-3541-4923-896e-01e6b9d10700.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "sup_yuzu_juice",
+    "model": "ImageGen",
+    "prompt": "ORDER 148 - DUO SUPPORT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/support100/, support104/, support110/\n- assets/art/hero_roster/\nDeliver to assets/incoming/duo148/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n6) sup_yuzu_juice.png - 128x128, single picture\nA small juice carton with a straw, yellow and white, a plain yuzu fruit picture on the front and no writing, standing on the floor in three-quarter view.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-acb3f4de-3bbe-4d36-b6a9-1a9ac852c565.png",
+    "references": [
+      "duo148"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]
