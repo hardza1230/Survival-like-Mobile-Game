@@ -1,0 +1,171 @@
+[
+  {
+    "file": "ic_lollipop.png",
+    "png32": true,
+    "dimensions": [
+      256,
+      256
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          56,
+          21,
+          199,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Checked pink-white spiral, bow, right-slanting stick and readable silhouette at 14–58 px."
+  },
+  {
+    "file": "shop_lolli_packs.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      512
+    ],
+    "uniqueCells": 6,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          32,
+          21,
+          224,
+          235
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          44,
+          21,
+          212,
+          235
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          45,
+          21,
+          211,
+          235
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          45,
+          21,
+          210,
+          235
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          25,
+          21,
+          231,
+          235
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          29,
+          21,
+          227,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Checked six ordered groups and increasing quantity/volume from two sweets through an overflowing chest."
+  },
+  {
+    "file": "shop_offers.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      512
+    ],
+    "uniqueCells": 6,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          33,
+          21,
+          222,
+          235
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          47,
+          235,
+          209
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          29,
+          21,
+          226,
+          235
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          35,
+          235,
+          221
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          32,
+          21,
+          223,
+          235
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          21,
+          235,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Checked all six items in order, including fast-forward symbol, dial without numbers, and three hangers."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "ic_lollipop",
+    "model": "ImageGen",
+    "prompt": "Asset art for Mochi Mayhem. Real alpha and clear isolated objects. The graphic should be paint-rendered with glossy confectionery materials, simple bold shapes. Any multi-item source must have exactly 3 columns and 2 rows with broad transparent gutters. Enforce the requested order. In this batch, all lollipops are a round disc, broad bubblegum pink-and-cream spiral, ivory stick. STYLE FOR ALL: cute hand-painted mobile game item art, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from upper left, glossy sugar highlights, transparent background, every item centred in its own equal cell with at least 8% empty margin, no text, no numbers, no faces, no frames, no floor shadow.\n\n1) ic_lollipop.png, 256x256:\nOne round swirl lollipop, pink and white spiral, short white stick leaning to the lower right, one small pink bow.\n",
+    "source": "exec-4d81f2f7-84a9-414d-92f2-84247d62a9ec.png",
+    "references": [],
+    "packing": {
+      "mode": "alpha"
+    }
+  },
+  {
+    "key": "shop_lolli_packs",
+    "model": "ImageGen",
+    "prompt": "Asset art for Mochi Mayhem. Real alpha and clear isolated objects. The graphic should be paint-rendered with glossy confectionery materials, simple bold shapes. Any multi-item source must have exactly 3 columns and 2 rows with broad transparent gutters. Enforce the requested order. In this batch, all lollipops are a round disc, broad bubblegum pink-and-cream spiral, ivory stick. STYLE FOR ALL: cute hand-painted mobile game item art, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from upper left, glossy sugar highlights, transparent background, every item centred in its own equal cell with at least 8% empty margin, no text, no numbers, no faces, no frames, no floor shadow.\n\n2) shop_lolli_packs.png, 768x512, grid 3 columns x 2 rows, 256x256 cells:\nThe same swirl lollipop in growing amounts. In order: two lollipops tied with a bow; small paper bag of lollipops; small glass jar; large full glass jar; overflowing wicker basket; open treasure chest bursting with lollipops. Each cell must look clearly richer than the one before.\n\nCritical redraw: 6 clearly isolated item groups surrounded by extremely broad blank transparent gutters. Space like a 3×2 contact sheet, each item only 65–70 percent of its cell. Absolutely no grid, gutters not painted, no sparkles outside the six subjects, no background, no surface. Sweets match the attached standalone lollipop, which is just a palette and shape guide.",
+    "source": "exec-fc24c020-2910-4b59-b1a0-5f50ab70eaaf.png",
+    "references": [
+      "Generated ic_lollipop palette and swirl"
+    ],
+    "packing": {
+      "mode": "alpha"
+    }
+  },
+  {
+    "key": "shop_offers",
+    "model": "ImageGen",
+    "prompt": "Asset art for Mochi Mayhem. Real alpha and clear isolated objects. The graphic should be paint-rendered with glossy confectionery materials, simple bold shapes. Any multi-item source must have exactly 3 columns and 2 rows with broad transparent gutters. Enforce the requested order. In this batch, all lollipops are a round disc, broad bubblegum pink-and-cream spiral, ivory stick. STYLE FOR ALL: cute hand-painted mobile game item art, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from upper left, glossy sugar highlights, transparent background, every item centred in its own equal cell with at least 8% empty margin, no text, no numbers, no faces, no frames, no floor shadow.\n\n3) shop_offers.png, 768x512, grid 3 columns x 2 rows, 256x256 cells:\nIn order: open gift box with a sugar crown and a lollipop peeking out; golden mochi-shaped ticket with a sun emblem; small retro TV showing a fast-forward symbol of two triangles; stopwatch with wings; stuffed leather backpack with a dough sword and a cookie shield sticking out; small open wooden wardrobe with three hangers.\n",
+    "source": "exec-ff5583ea-8645-4bdd-a26a-02d30cfe5f34.png",
+    "references": [],
+    "packing": {
+      "mode": "alpha"
+    }
+  }
+]

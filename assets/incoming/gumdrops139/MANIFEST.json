@@ -1,0 +1,63 @@
+[
+  {
+    "key": "ic_lollipop",
+    "file": "ic_lollipop.png",
+    "bytes": 45171,
+    "sha256": "fd265f4ef3a6b891c363aa8536b54f9e94df2fc62c5e315c002877d54b0c1472",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "shop_lolli_packs",
+    "file": "shop_lolli_packs.png",
+    "bytes": 465211,
+    "sha256": "fbc57725cb42a019e13cc5dc3be6793a81b6d7f509c56c4c068cc308ccd5fe6c",
+    "width": 768,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 6,
+    "columns": 3,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "two_lollipops",
+      "small_paper_bag",
+      "small_jar",
+      "large_jar",
+      "wicker_basket",
+      "treasure_chest"
+    ]
+  },
+  {
+    "key": "shop_offers",
+    "file": "shop_offers.png",
+    "bytes": 419542,
+    "sha256": "315344c7c6dab8d7d65348a844a9054e47ee06e5c51137bb35d90951ddcd0880",
+    "width": 768,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 6,
+    "columns": 3,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "first_pack",
+      "mochi_pass",
+      "ad_skip",
+      "double_speed",
+      "gear_bag",
+      "outfit_slot"
+    ]
+  }
+]
