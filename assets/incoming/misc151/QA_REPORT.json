@@ -1,0 +1,351 @@
+[
+  {
+    "file": "defeat_heroes.png",
+    "png32": true,
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "uniqueCells": 6,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          45,
+          135,
+          466,
+          472
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          47,
+          146,
+          464,
+          472
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          40,
+          137,
+          472,
+          472
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          43,
+          141,
+          469,
+          472
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          45,
+          138,
+          466,
+          472
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 40,
+        "alphaBounds": [
+          43,
+          133,
+          468,
+          472
+        ]
+      }
+    ],
+    "visualReview": "Verified order against the six hero references at 150 px/cell. Each is sitting in a matching flavor puddle with a dazed or pouty expression. No injury."
+  },
+  {
+    "file": "gold_mochi.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "uniqueCells": 16,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          42,
+          70,
+          213,
+          235
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          43,
+          62,
+          213,
+          235
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          36,
+          47,
+          219,
+          235
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          38,
+          59,
+          218,
+          235
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          38,
+          63,
+          217,
+          235
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          41,
+          63,
+          215,
+          235
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          35,
+          53,
+          221,
+          235
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          39,
+          62,
+          216,
+          235
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          28,
+          53,
+          228,
+          235
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          22,
+          39,
+          233,
+          235
+        ]
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          27,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          24,
+          39,
+          231,
+          235
+        ]
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          28,
+          37,
+          227,
+          235
+        ]
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          40,
+          62,
+          216,
+          235
+        ]
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          48,
+          68,
+          208,
+          235
+        ]
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          60,
+          107,
+          195,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Verified 16 distinct cells at game scale. The first 8 poses keep the small right-facing body, feet and gold sprout readable. The last 8 show the coin burst dissipating into a few faint specks."
+  },
+  {
+    "file": "chest_sugar.png",
+    "png32": true,
+    "dimensions": [
+      256,
+      256
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          27,
+          86,
+          229,
+          233
+        ],
+        "baselinePx": 233
+      }
+    ],
+    "visualReview": "Verified at 100px. Pink candy glass, icing and candy clasp match the opening sheet. Used the same source scale and y=233 foot line for both sheets."
+  },
+  {
+    "file": "chest_sugar_open.png",
+    "png32": true,
+    "dimensions": [
+      1536,
+      256
+    ],
+    "uniqueCells": 6,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          24,
+          82,
+          232,
+          233
+        ],
+        "baselinePx": 233
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          23,
+          81,
+          233,
+          233
+        ],
+        "baselinePx": 233
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          26,
+          83,
+          229,
+          233
+        ],
+        "baselinePx": 233
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          27,
+          70,
+          229,
+          233
+        ],
+        "baselinePx": 233
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          27,
+          58,
+          229,
+          233
+        ],
+        "baselinePx": 233
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 23,
+        "alphaBounds": [
+          23,
+          23,
+          232,
+          233
+        ],
+        "baselinePx": 233
+      }
+    ],
+    "visualReview": "Six distinct left-to-right frames checked at 230px, from a mild side-to-side shake to full opening with pink highlights. Source gutter refined to keep the last frame's glow separate. The chest base stays on the same y=233 foot line."
+  }
+]

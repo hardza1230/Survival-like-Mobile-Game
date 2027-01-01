@@ -1,0 +1,74 @@
+[
+  {
+    "key": "defeat_heroes",
+    "file": "defeat_heroes.png",
+    "bytes": 1739078,
+    "sha256": "289eb00964ede0930e5fe7a909322285cebc691ad439e8dc01fc74b1da6aafa6",
+    "width": 1536,
+    "height": 1024,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 6,
+    "columns": 3,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent"
+  },
+  {
+    "key": "gold_mochi",
+    "file": "gold_mochi.png",
+    "bytes": 1051507,
+    "sha256": "f2b635c7a4ae6f673ce9de4989b6475c852aa6efdf40961c444a1c4d080de248",
+    "width": 1024,
+    "height": 1024,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "chest_sugar",
+    "file": "chest_sugar.png",
+    "bytes": 69057,
+    "sha256": "d91f6f4552c6aa315264f90a96a538e36a6fe1d7ac41d366da62f774ee059a94",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent"
+  },
+  {
+    "key": "chest_sugar_open",
+    "file": "chest_sugar_open.png",
+    "bytes": 457936,
+    "sha256": "1fd2929e66834c0d95e1eaa8d86c80cc729d1d53eb91405221936bcf085ad993",
+    "width": 1536,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 6,
+    "columns": 6,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent"
+  }
+]

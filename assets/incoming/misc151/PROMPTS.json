@@ -1,0 +1,96 @@
+[
+  {
+    "key": "defeat_heroes",
+    "model": "ImageGen",
+    "prompt": "ORDER 151 - DEFEAT GOLD CHEST (4 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/hero_roster/\n- assets/art/chest/chest_silver.webp and chest_silver_open.webp\n- assets/art/special114/\nDeliver to assets/incoming/misc151/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n1) defeat_heroes.png - 1536x1024, 6 cells x 512 (3x2)\nSix heroes, one per cell, exactly matching the attached hero pictures: Strawberry (file momo), Mint, Cocoa, Taro, Yuzu, Sesame. Each sits half melted in a small glossy puddle of its own flavour and colour, dizzy and sulking, funny and cute, never in pain. Same size and same base line in all cells.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 3 columns by 2 rows, in left-to-right row-major order. Use 6 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-f0d9cf6c-cbeb-4bca-a2a5-d557e709ad7d.png",
+    "references": [
+      "heroes151"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gold_mochi",
+    "model": "ImageGen",
+    "prompt": "ORDER 151 - DEFEAT GOLD CHEST (4 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/hero_roster/\n- assets/art/chest/chest_silver.webp and chest_silver_open.webp\n- assets/art/special114/\nDeliver to assets/incoming/misc151/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n2) gold_mochi.png - 1024x1024, 16 frames x 256 (4x4), frames 1-8 loop, 9–16 plays once\nA shiny solid-gold mochi lump with tiny legs and a panicked face, a small sugar sprout on its head, NOT shaped like any hero (squat and lumpy, no clothes, no hair). Frames 1-8: bouncing run to the right, seamless loop. Frames 9-16: bursts into golden sugar coins that fly out and fade, frame 16 almost empty. Same base line in frames 1-8.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 4 rows, in left-to-right row-major order. Use 16 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-b42b0e5f-9667-44e8-954f-5065d799322f.png",
+    "references": [
+      "gold151"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "frameOpacity": {
+        "15": 0.3
+      }
+    },
+    "revisions": {}
+  },
+  {
+    "key": "chest_sugar",
+    "model": "ImageGen",
+    "prompt": "Draw a single 4-column × 2-row contact sheet of one consistent hand-painted Mochi Mayhem pink candy glass treasure chest. Use attached reference for game camera and layout (classic three-quarter front view), but the new chest is carved from glossy clear berry-pink candy glass, white frosting drips and a cheerful candy-shaped brass-free ivory clasp. No faces, text or ground shadows. Each tile isolated on true alpha with wide transparent gutters. Keep identical base, position, angle and appearance in all seven occupied cells. Row 1: stable closed chest (deliverable still), then small lean left, small lean right, then lid cracks open with first pink glow. Row 2: lid opens 30 degrees, opens 55 degrees, fully opens with warm pink light and delicate sugar motes behind its top, then empty transparent cell. Keep the light small near the clasp, no bright background or rays behind sheet. Clear shapes and warm plum outlines.",
+    "source": "exec-ced9dd4c-dbc5-433c-8dad-b8344525f590.png",
+    "references": [
+      "chest151"
+    ],
+    "packing": {
+      "donor": [
+        4,
+        2
+      ],
+      "indices": [
+        0
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "ys": [
+        0,
+        420,
+        887
+      ],
+      "baseline": 233
+    },
+    "revisions": {}
+  },
+  {
+    "key": "chest_sugar_open",
+    "model": "ImageGen",
+    "prompt": "Draw a single 4-column × 2-row contact sheet of one consistent hand-painted Mochi Mayhem pink candy glass treasure chest. Use attached reference for game camera and layout (classic three-quarter front view), but the new chest is carved from glossy clear berry-pink candy glass, white frosting drips and a cheerful candy-shaped brass-free ivory clasp. No faces, text or ground shadows. Each tile isolated on true alpha with wide transparent gutters. Keep identical base, position, angle and appearance in all seven occupied cells. Row 1: stable closed chest (deliverable still), then small lean left, small lean right, then lid cracks open with first pink glow. Row 2: lid opens 30 degrees, opens 55 degrees, fully opens with warm pink light and delicate sugar motes behind its top, then empty transparent cell. Keep the light small near the clasp, no bright background or rays behind sheet. Clear shapes and warm plum outlines.",
+    "source": "exec-ced9dd4c-dbc5-433c-8dad-b8344525f590.png",
+    "references": [
+      "chest151"
+    ],
+    "packing": {
+      "donor": [
+        4,
+        2
+      ],
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "ys": [
+        0,
+        420,
+        887
+      ],
+      "baseline": 233
+    },
+    "revisions": {}
+  }
+]
