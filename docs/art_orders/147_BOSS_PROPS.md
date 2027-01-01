@@ -36,4 +36,4 @@
 - ไม่มีภาพ = ของเดิมยังทำงาน · ไม่โหลดตอนบูต
 
 ## ส่งมอบ
-(ฝั่งอาร์ตเติมเมื่อส่งของ)
+ส่งครบ 6 PNG32 ใน `assets/incoming/boss147/` บน branch `asset-delivery/art147-157` พร้อม `MANIFEST.json`, `PROMPTS.json` และ `QA_REPORT.json`
