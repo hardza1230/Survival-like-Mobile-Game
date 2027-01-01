@@ -42,4 +42,4 @@ Dream Gate เล่นบนลานลอยต่อกันด้วยส
 - ไม่มีภาพ = ของเดิมยังทำงาน · ไม่โหลดตอนบูต
 
 ## ส่งมอบ
-(ฝั่งอาร์ตเติมเมื่อส่งของ)
+ส่งต้นฉบับ PNG32 จำนวน 11 ไฟล์ พร้อม MANIFEST.json, PROMPTS.json และ QA_REPORT.json ที่ `assets/incoming/dream153/` บนสาขา `asset-delivery/art147-157`

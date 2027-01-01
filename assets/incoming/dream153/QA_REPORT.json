@@ -1,0 +1,415 @@
+[
+  {
+    "file": "dr_bud_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          46,
+          863,
+          193
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          46,
+          863,
+          194
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          46,
+          863,
+          193
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with brown roots and pink climbing blossoms. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_behemoth_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          45,
+          863,
+          195
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          45,
+          863,
+          194
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          43,
+          863,
+          196
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with layered marsh shelf mushrooms. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_hornet_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          39,
+          863,
+          200
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          38,
+          863,
+          201
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          40,
+          863,
+          200
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with amber honeycomb wax. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_orchid_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          42,
+          863,
+          197
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          42,
+          863,
+          197
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          43,
+          863,
+          197
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with lead-edged sugar glass and seasonal petals. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_rootmother_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          52,
+          863,
+          188
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          51,
+          863,
+          188
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          52,
+          863,
+          188
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with dark interlocked roots with ember-magenta channels. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_banquet_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          51,
+          863,
+          188
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          51,
+          863,
+          189
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          52,
+          863,
+          187
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with old table wood, lace and berry-sauce stains. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_lullaby_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          46,
+          862,
+          194
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          33,
+          46,
+          863,
+          193
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          45,
+          863,
+          195
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with soft stitched quilt with crescent marks. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_hollow_plank.png",
+    "png32": true,
+    "dimensions": [
+      896,
+      720
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          45,
+          863,
+          194
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          44,
+          863,
+          195
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 32,
+        "alphaBounds": [
+          32,
+          46,
+          863,
+          193
+        ]
+      }
+    ],
+    "visualReview": "Three isolated variants inspected at 243×58 px with pale fractured stone with gold-lit fissures. The walking surface remains solid across all variants with no railing, obstacles or breaks."
+  },
+  {
+    "file": "dr_banquet_edge.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "alphaBounds": [
+          0,
+          5,
+          512,
+          158
+        ],
+        "horizontalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Inspected at 144×54 px and repeated 3×1. Left and right RGBA border pixels match exactly. Lace and dark berry-sauce drips read clearly on the side facing the drop."
+  },
+  {
+    "file": "dr_lullaby_edge.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "alphaBounds": [
+          0,
+          24,
+          512,
+          192
+        ],
+        "horizontalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Inspected at 144×54 px and repeated 3×1. Left and right RGBA border pixels match exactly. Quilt folds and cotton-cloud shapes read clearly on the side facing the drop."
+  },
+  {
+    "file": "dr_hollow_edge.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "alphaBounds": [
+          0,
+          8,
+          512,
+          188
+        ],
+        "horizontalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Inspected at 144×54 px and repeated 3×1. Left and right RGBA border pixels match exactly. Pale broken stone and dangling gold roots read clearly on the side facing the drop."
+  }
+]

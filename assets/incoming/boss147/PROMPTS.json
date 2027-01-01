@@ -1,0 +1,98 @@
+[
+  {
+    "key": "gmk_snowball",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n1) gmk_snowball.png - 256x256, single picture\nOne big round snowball of packed sugar frost with icing flakes and a few swirl marks, pale blue and white. No face. The code spins it, so light it evenly without a strong one-sided shadow.\n\nFinal atlas will be packed separately. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only.",
+    "source": "exec-680d8eba-cf57-406e-b1d2-e3d3f5cf11e5.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gmk_bomb_shroom",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n2) gmk_bomb_shroom.png - 1536x192, 8 frames x 192 (8x1), plays once\nA fat violet-red mushroom with a burning fuse on top, clearly an object and not a creature: no face, no legs. Frame 1 normal size, then it swells frame by frame, seams glowing hotter, fuse shorter, frame 8 stretched tight and about to burst. Base stays on the same spot.\n\nFinal atlas will be packed separately. For the SOURCE render, use exactly 4 columns and 2 rows, read left to right then down, equal cells and exceptionally large empty transparent gutters. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only.",
+    "source": "exec-3e81a0b2-a6b6-4d58-a08d-98209646ecf2.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "donor": [
+        4,
+        2
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gmk_heal_flower",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n3) gmk_heal_flower.png - 1728x192, 9 cells x 192 (9x1), cells 1-8 loop, cell 9 still\nCells 1-8: one open pink healing flower with a softly pulsing golden centre, seamless gentle loop, flower does not move in the cell. Cell 9: the same flower withered, grey-violet, drooping.\n\nFinal atlas will be packed separately. For the SOURCE render, use exactly 3 columns and 3 rows, read left to right then down, equal cells and exceptionally large empty transparent gutters. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only.",
+    "source": "exec-375b80d7-e4d7-4546-ac76-f6108c3ff3b5.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        3
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gmk_oil",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n4) gmk_oil.png - 384x320, single picture\nDark caramel cooking-oil puddle seen from a high three-quarter view, glossy, irregular wavy edge, two small bubbles. Flat on the floor.\n\nFinal atlas will be packed separately. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only.",
+    "source": "exec-b359405f-a9c4-4bbb-9fd6-386e67e71ef5.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gmk_oil_burn",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n5) gmk_oil_burn.png - 1024x512, 8 frames x 256 (4x2), loop\nThe same puddle shape burning: low orange flames dancing around the edge, centre still visible, flames never taller than a third of the cell. Seamless loop.\n\nFinal atlas will be packed separately. For the SOURCE render, use exactly 4 columns and 2 rows, read left to right then down, equal cells and exceptionally large empty transparent gutters. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only. The consistent shape is broad, low and wavy with two inward notches, dark caramel and pale orange rim highlights. Keep every fire pose on same base.",
+    "source": "exec-ff157b56-4709-4ec8-a5f9-03cb824533f5.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "gmk_vault_pad",
+    "model": "ImageGen",
+    "prompt": "ORDER 147 - BOSS PROPS (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/boss_outline813/\n- assets/art/floors/\nDeliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n6) gmk_vault_pad.png - 576x192, 3 cells x 192 (3x1)\nRound brass floor pad with a flower-shaped groove, high three-quarter view, same pad three times: 1 dull and closed; 2 groove glowing warm orange (press this next); 3 groove glowing mint green and petals open (done). Centre is empty and smooth because the game draws a number there.\n\nFinal atlas will be packed separately. For the SOURCE render, use exactly 3 columns and 1 rows, read left to right then down, equal cells and exceptionally large empty transparent gutters. Existing references show the game style and stage backgrounds only; do not reproduce backgrounds or add any grid, labels, shadows, faces, or other objects. Candy-fantasy prop only.",
+    "source": "exec-e5b551f8-5e9a-4b2d-9054-c8cb4c4ad3fb.png",
+    "references": [
+      "assets/art/boss_outline813/",
+      "assets/art/floors/"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]

@@ -1,0 +1,2099 @@
+[
+  {
+    "file": "c11_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          38,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          35,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          42,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          38,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          32,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          29,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          37,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          35,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          35,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          44,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          56,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          72,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          44,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          34,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          37,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          40,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          34,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          56,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          91,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          148,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Uneven acid mandibles and bright crystals identify the ant veteran. Its wind-up lowers its head. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c12_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          34,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          33,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          33,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          35,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          39,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          39,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          41,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          38,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          39,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          46,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          60,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          52,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          56,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          55,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          52,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          41,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          46,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          60,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          92,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          22,
+          128,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Pipe elbows and sewer grate armor identify Grate Breaker. The silhouette hunches before striking. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c13_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          33,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          33,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          36,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          37,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          36,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          36,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          37,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          36,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          31,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          44,
+          32,
+          212,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          51,
+          38,
+          204,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          43,
+          43,
+          212,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          32,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          37,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          36,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          37,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          40,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          51,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          86,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          127,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Glowing furnace belly, wrench arm and steam puffs identify Boiler Brute. The wrench visibly retracts and extends. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c14_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          35,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          36,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          37,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          37,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          34,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          36,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          37,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          35,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          32,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          39,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          49,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          56,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          42,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          35,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          42,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          35,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          26,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          52,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          89,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          118,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Icy bar arms and a pale keyring distinguish Frost Jailer. The ice-bar strike reads at play scale. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c15_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          35,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          34,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          38,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          35,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          36,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          37,
+          37,
+          219,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          37,
+          38,
+          219,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          37,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          39,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          43,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          37,
+          45,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          40,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          40,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          46,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          45,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          38,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          39,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          58,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          84,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          126,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Purple oven light and raised baking-tray shield identify Oven Warden. Low residual alpha near the last cell divider was cleaned. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c22_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          41,
+          37,
+          215,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          41,
+          36,
+          214,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          43,
+          36,
+          213,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          36,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          35,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          40,
+          39,
+          215,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          41,
+          36,
+          214,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          40,
+          34,
+          216,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          41,
+          39,
+          214,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          41,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          42,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          59,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          36,
+          38,
+          219,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          35,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          36,
+          35,
+          220,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          40,
+          37,
+          215,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          29,
+          220,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          47,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          73,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          101,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Stacked mushroom caps and glowing spores define the ogre. The spore lunge reads from the side at game scale. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c23_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          72,
+          38,
+          183,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          69,
+          37,
+          187,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          68,
+          38,
+          188,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          60,
+          38,
+          196,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          68,
+          33,
+          187,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          73,
+          35,
+          182,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          73,
+          35,
+          183,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          68,
+          34,
+          188,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          63,
+          38,
+          192,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          59,
+          45,
+          197,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          52,
+          38,
+          204,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          54,
+          34,
+          202,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          42,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          44,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          55,
+          42,
+          200,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          70,
+          40,
+          186,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          60,
+          37,
+          195,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          63,
+          66,
+          192,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          49,
+          115,
+          207,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          148,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "The revised upright design has torn wings, wax armor and a compact stinger wind-up. The tall silhouette separates it from common stage wasps. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c24_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          32,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          36,
+          33,
+          219,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          33,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          33,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          32,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          33,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          35,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          32,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          36,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          37,
+          41,
+          219,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          46,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          63,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          53,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          45,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          40,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          36,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          36,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          53,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          25,
+          86,
+          231,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          137,
+          228,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "The white frozen leaves, rusty autumn leaves and shearing arms separate the seasons. The character stays readable when it crouches. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  },
+  {
+    "file": "c25_elite.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          38,
+          220,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          40,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          38,
+          223,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          43,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          34,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          32,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          34,
+          220,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          32,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          35,
+          37,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          42,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          48,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          56,
+          230,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          23,
+          42,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          37,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          27,
+          39,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          32,
+          32,
+          224,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          24,
+          38,
+          232,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          26,
+          53,
+          229,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          22,
+          86,
+          234,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          22,
+          126,
+          233,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Dark bark armor, root shield and glowing pink chest stay stable across the footwork. A sweeping slash leads into dark debris and fade. Checked at 50–78 px, with 8 walk, 8 attack and 4 death poses and a y=236 base throughout. Standing walk poses stay near 200 px; the deliberate crouch and collapse are lower."
+  }
+]

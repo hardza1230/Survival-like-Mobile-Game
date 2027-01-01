@@ -1,0 +1,140 @@
+[
+  {
+    "file": "duo_cocoa_fist.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      512
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 42,
+        "alphaBounds": [
+          42,
+          44,
+          470,
+          468
+        ]
+      }
+    ],
+    "visualReview": "At 95px the overhead cocoa knuckles and cream cuff separate from the motion accents. No ground shadow or landing burst."
+  },
+  {
+    "file": "duo_yuzu_comet.png",
+    "png32": true,
+    "dimensions": [
+      320,
+      320
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 26,
+        "alphaBounds": [
+          30,
+          26,
+          289,
+          293
+        ]
+      }
+    ],
+    "visualReview": "At 54px the round citrus and green leaf remain visible inside the compact fire rim. No direction-specific tail."
+  },
+  {
+    "file": "duo_momo_berry.png",
+    "png32": true,
+    "dimensions": [
+      192,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          58,
+          16,
+          134,
+          176
+        ]
+      }
+    ],
+    "visualReview": "At 22–35px the red pointed berry and light green calyx remain legible, with the point facing down."
+  },
+  {
+    "file": "sup_momo_mark.png",
+    "png32": true,
+    "dimensions": [
+      128,
+      128
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 10,
+        "alphaBounds": [
+          11,
+          10,
+          117,
+          117
+        ]
+      }
+    ],
+    "visualReview": "At 17–30px the pink targeting segments surround a separated strawberry silhouette."
+  },
+  {
+    "file": "sup_cocoa_taunt.png",
+    "png32": true,
+    "dimensions": [
+      128,
+      128
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 10,
+        "alphaBounds": [
+          13,
+          10,
+          115,
+          117
+        ]
+      }
+    ],
+    "visualReview": "At 15–26px the broad cocoa paw silhouette and golden impact accents remain distinct."
+  },
+  {
+    "file": "sup_yuzu_juice.png",
+    "png32": true,
+    "dimensions": [
+      128,
+      128
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 10,
+        "alphaBounds": [
+          29,
+          10,
+          98,
+          117
+        ]
+      }
+    ],
+    "visualReview": "At 17–30px the yellow carton and straw separate from the purple test matte. The illustration is an unlettered yuzu fruit."
+  }
+]

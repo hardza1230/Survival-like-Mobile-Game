@@ -41,4 +41,4 @@
 - **ไม่ต้องสั่งโจร:** ใช้ Golden Thief เดิม (`sp114_gold_thief`) · ถุงรางวัล 3 แบบอยู่ใน `town2_items` ช่อง 5–7 แล้ว
 
 ## ส่งมอบ
-(รอกรอกตอนส่ง)
+ส่งครบ 5 PNG32 ใน `assets/incoming/town146/` บน branch `asset-delivery/art146` พร้อม `MANIFEST.json`, `PROMPTS.json` และ `QA_REPORT.json` · ตรวจจุดหมายที่ 90 px และตรวจแอนิเมชันรถ กลีบ และควันอย่างละ 8 เฟรมแล้ว

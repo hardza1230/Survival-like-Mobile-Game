@@ -1,0 +1,373 @@
+[
+  {
+    "file": "delve_node_glaze.png",
+    "png32": true,
+    "dimensions": [
+      192,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          17,
+          16,
+          175,
+          176
+        ]
+      }
+    ],
+    "visualReview": "At 40px the blue icing crystals silhouette stays distinct over charcoal rock."
+  },
+  {
+    "file": "delve_node_gauntlet.png",
+    "png32": true,
+    "dimensions": [
+      192,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          25,
+          176,
+          167
+        ]
+      }
+    ],
+    "visualReview": "At 40px the crossed fork and rolling pin read against the arena floor."
+  },
+  {
+    "file": "delve_node_delirium.png",
+    "png32": true,
+    "dimensions": [
+      192,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          18,
+          176,
+          174
+        ]
+      }
+    ],
+    "visualReview": "The purple fog, dark cave arch and single lamp are legible at 40px."
+  },
+  {
+    "file": "delve_node_goldvault.png",
+    "png32": true,
+    "dimensions": [
+      192,
+      192
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          17,
+          176,
+          175
+        ]
+      }
+    ],
+    "visualReview": "Ajar gold door and coins read distinctly from the other icons at 40px."
+  },
+  {
+    "file": "ravenous_one.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "uniqueCells": 20,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          47,
+          47,
+          209,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          42,
+          50,
+          213,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          33,
+          48,
+          222,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          29,
+          55,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          36,
+          53,
+          220,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          40,
+          51,
+          215,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          42,
+          46,
+          213,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          44,
+          50,
+          212,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          42,
+          47,
+          213,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          39,
+          53,
+          217,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          34,
+          37,
+          221,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          21,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          31,
+          29,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          43,
+          236,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          28,
+          50,
+          227,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          51,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          43,
+          48,
+          213,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          38,
+          36,
+          218,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          39,
+          225,
+          236
+        ],
+        "baselinePx": 236
+      },
+      {
+        "index": 19,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          30,
+          72,
+          226,
+          236
+        ],
+        "baselinePx": 236
+      }
+    ],
+    "visualReview": "Checked at 62px with 8 walk, 8 bite attack and 4 death poses. Broad right-facing mouth, attack opens wide before the bite, and final rubble fades. y=236 baseline in 20/20. Packed slightly taller to keep the resting body near the 200px target."
+  },
+  {
+    "file": "cf_s17_p1_eye_closed.png",
+    "png32": true,
+    "dimensions": [
+      1066,
+      658
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          35,
+          16,
+          1031,
+          641
+        ]
+      }
+    ],
+    "visualReview": "Checked at 390px and against the open state. Clean purple root edge and closed lid. Pixel-identical alpha at every coordinate."
+  },
+  {
+    "file": "cf_s17_p1_eye_open.png",
+    "png32": true,
+    "dimensions": [
+      1066,
+      658
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          35,
+          16,
+          1031,
+          641
+        ]
+      }
+    ],
+    "visualReview": "Checked at 390px. Same root surround and opaque-edge pixel positions as the closed state, with painted iris and interior opening softly blended. Compared full 1066×658 alpha bytes and verified exact equality."
+  }
+]

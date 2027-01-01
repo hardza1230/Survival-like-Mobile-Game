@@ -1,0 +1,380 @@
+[
+  {
+    "file": "gmk_snowball.png",
+    "png32": true,
+    "dimensions": [
+      256,
+      256
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          22,
+          21,
+          233,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Iced round candy silhouette, even lighting, no face; checked alone and at small scale on the ice palette."
+  },
+  {
+    "file": "gmk_bomb_shroom.png",
+    "png32": true,
+    "dimensions": [
+      1536,
+      192
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          47,
+          39,
+          145,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          44,
+          43,
+          148,
+          176
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          40,
+          40,
+          151,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          36,
+          40,
+          156,
+          176
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          29,
+          37,
+          162,
+          176
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          25,
+          38,
+          166,
+          176
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          23,
+          41,
+          169,
+          176
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          41,
+          176,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Eight distinct anticipation poses, same foot baseline, gradually widening cap and more luminous seams; no face."
+  },
+  {
+    "file": "gmk_heal_flower.png",
+    "png32": true,
+    "dimensions": [
+      1728,
+      192
+    ],
+    "uniqueCells": 9,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          175,
+          157
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 20,
+        "alphaBounds": [
+          20,
+          39,
+          171,
+          153
+        ]
+      }
+    ],
+    "visualReview": "Eight center-glow cycle cells and one separately indexed withered flower; checked the small open and withered silhouettes."
+  },
+  {
+    "file": "gmk_oil.png",
+    "png32": true,
+    "dimensions": [
+      384,
+      320
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 31,
+        "alphaBounds": [
+          31,
+          75,
+          352,
+          244
+        ]
+      }
+    ],
+    "visualReview": "The isolated wavy dark-amber liquid splash has two bubbles and reads flat; no separate cast shadow."
+  },
+  {
+    "file": "gmk_oil_burn.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      512
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          88,
+          235,
+          167
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          84,
+          234,
+          172
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          81,
+          235,
+          175
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          80,
+          234,
+          175
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          81,
+          234,
+          175
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          87,
+          234,
+          169
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          88,
+          235,
+          167
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          89,
+          234,
+          167
+        ]
+      }
+    ],
+    "visualReview": "Eight low-flame loop poses checked. Irregular caramel center remains unobstructed."
+  },
+  {
+    "file": "gmk_vault_pad.png",
+    "png32": true,
+    "dimensions": [
+      576,
+      192
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          31,
+          176,
+          160
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          31,
+          176,
+          160
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          31,
+          176,
+          161
+        ]
+      }
+    ],
+    "visualReview": "Three ordered states with a clear center, dull, orange and mint-green, distinct at 49 px."
+  }
+]

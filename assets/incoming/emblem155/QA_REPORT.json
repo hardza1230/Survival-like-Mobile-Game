@@ -1,0 +1,248 @@
+[
+  {
+    "file": "stage_emblems.png",
+    "png32": true,
+    "dimensions": [
+      1280,
+      1024
+    ],
+    "uniqueCells": 19,
+    "emptyCells": 1,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          32,
+          235,
+          223
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          23,
+          21,
+          232,
+          235
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          25,
+          235,
+          230
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          26,
+          21,
+          230,
+          235
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          23,
+          235,
+          232
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          28,
+          235,
+          227
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          24,
+          235,
+          232
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          22,
+          235,
+          233
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          26,
+          235,
+          229
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          25,
+          235,
+          230
+        ]
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          29,
+          21,
+          227,
+          235
+        ]
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          34,
+          21,
+          222,
+          235
+        ]
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          27,
+          235,
+          228
+        ]
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          21,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          27,
+          21,
+          228,
+          235
+        ]
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          27,
+          235,
+          229
+        ]
+      },
+      {
+        "index": 16,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          24,
+          235,
+          231
+        ]
+      },
+      {
+        "index": 17,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          30,
+          235,
+          226
+        ]
+      },
+      {
+        "index": 18,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          30,
+          235,
+          225
+        ]
+      }
+    ],
+    "visualReview": "Verified all 19 designs in their required row-major order at 34 px and at 48 px. The last cell has zero alpha. Chapter symbols and the endgame eye remain distinct from stage icons."
+  },
+  {
+    "file": "diff_crests.png",
+    "png32": true,
+    "dimensions": [
+      576,
+      192
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          17,
+          176,
+          174
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          25,
+          176,
+          166
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          19,
+          176,
+          172
+        ]
+      }
+    ],
+    "visualReview": "Verified 48 px silhouettes for smiling leaf, crossed whisks, and burning chili. Color and shape distinguish all three without labels, borders, or lettering."
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "key": "gmk_snowball",
+    "file": "gmk_snowball.png",
+    "bytes": 74574,
+    "sha256": "f188b1464ab6b734518c999051afb692cf33be2c85e2688abcd568c8e27be7d7",
+    "width": 256,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "gmk_bomb_shroom",
+    "file": "gmk_bomb_shroom.png",
+    "bytes": 221741,
+    "sha256": "24bb6ea73160bb42c5a2bd1b4f6b8b3e71ac5b414160f6862932ebaa2d6c9356",
+    "width": 1536,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 8,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "cells": [
+      "gmk_bomb_shroom_1",
+      "gmk_bomb_shroom_2",
+      "gmk_bomb_shroom_3",
+      "gmk_bomb_shroom_4",
+      "gmk_bomb_shroom_5",
+      "gmk_bomb_shroom_6",
+      "gmk_bomb_shroom_7",
+      "gmk_bomb_shroom_8"
+    ]
+  },
+  {
+    "key": "gmk_heal_flower",
+    "file": "gmk_heal_flower.png",
+    "bytes": 327350,
+    "sha256": "ccd577e3907b33a73528697219f14513dacfa19ae177e261361a3002f3d8d6c4",
+    "width": 1728,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 9,
+    "columns": 9,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "gmk_heal_flower_1",
+      "gmk_heal_flower_2",
+      "gmk_heal_flower_3",
+      "gmk_heal_flower_4",
+      "gmk_heal_flower_5",
+      "gmk_heal_flower_6",
+      "gmk_heal_flower_7",
+      "gmk_heal_flower_8",
+      "gmk_heal_flower_9"
+    ],
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 1,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "gmk_oil",
+    "file": "gmk_oil.png",
+    "bytes": 65962,
+    "sha256": "bfc7e98c3e3bc5f11b79254e6c76af49f20af3f2d5d1ea97f6c89fe875ca7aa5",
+    "width": 384,
+    "height": 320,
+    "frameWidth": 384,
+    "frameHeight": 320,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "gmk_oil_burn",
+    "file": "gmk_oil_burn.png",
+    "bytes": 249873,
+    "sha256": "63ba9e49a2b2dda142dc2a9d2eb4380bdfcc79672ec85085aaa3bbb05b9527a7",
+    "width": 1024,
+    "height": 512,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": true,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "gmk_oil_burn_1",
+      "gmk_oil_burn_2",
+      "gmk_oil_burn_3",
+      "gmk_oil_burn_4",
+      "gmk_oil_burn_5",
+      "gmk_oil_burn_6",
+      "gmk_oil_burn_7",
+      "gmk_oil_burn_8"
+    ]
+  },
+  {
+    "key": "gmk_vault_pad",
+    "file": "gmk_vault_pad.png",
+    "bytes": 121442,
+    "sha256": "4fe67dd8bb1b9e18fda76c63cd258069148690046084f09f4b7278a37079b87a",
+    "width": 576,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 3,
+    "columns": 3,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "gmk_vault_pad_1",
+      "gmk_vault_pad_2",
+      "gmk_vault_pad_3"
+    ]
+  }
+]
