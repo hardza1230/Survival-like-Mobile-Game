@@ -124,7 +124,7 @@ const Save = {
   discoverDish(key,sig){ if(!this.data.cookbook)this.data.cookbook={}; if(this.data.cookbook[key])return 0;
     this.data.cookbook[key]=1; const rew=sig?30:12; this.data.sugar=(this.data.sugar||0)+rew; this.save(); return rew; },
   spend(n){ if((this.data.sugar||0)>=n){ this.data.sugar-=n; this.save(); return true; } return false; },
-  bazaarFreeRefresh(){ return this.data.bazaarFreeDay!==bazaarDaySeed(); },   // v8.0.25 รีเฟรชร้านฟรีวันละครั้ง
+  bazaarFreeRefresh(){ return !(this.data.bazaarFreeDay>=bazaarDaySeed()); },   // v8.0.25 รีเฟรชร้านฟรีวันละครั้ง
   bazaarRefreshCost(){ const day=bazaarDaySeed(),n=this.data.bazaarPaidDay===day?(this.data.bazaarPaidN||0):0;return n>=3?0:[60,120,240][n]; },
   refreshBazaar(){ if(this.bazaarFreeRefresh()){ this.data.bazaarFreeDay=bazaarDaySeed(); this.data.bazaarSeed=(this.data.bazaarSeed||0)+1; this.data.bazaarBought=[]; this.save(); return 'free'; } const cost=this.bazaarRefreshCost();if(!cost||(this.data.sugar||0)<cost)return false;
     const day=bazaarDaySeed();if(this.data.bazaarPaidDay!==day){this.data.bazaarPaidDay=day;this.data.bazaarPaidN=0;}
@@ -363,7 +363,7 @@ const Save = {
     return e; },
   addCrumbs(n){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ this.addSugar(Math.max(0,Math.floor(n||0))); return; }   /* v8.3.34 Expedition ปิด → Crumbs = Sugar */ const e=this.exp(); e.crumbs=(e.crumbs||0)+Math.max(0,n||0); this.save(); },
   /* v8.2.62 จุดแดง Expedition: ไม่ได้เข้า ≥1 ชม. (มีของออฟไลน์รอ) หรือ Crumbs พออัปเกรด · แทน Daily chest ที่เลิกไป */
-  garden(){ const d=this.data; if(!d.garden||typeof d.garden!=='object')d.garden={trips:{},camp:{},help:{},slots:{},cards:[]}; const g=d.garden; for(const k of ['trips','camp','help','slots'])if(!g[k]||typeof g[k]!=='object')g[k]={}; if(!Array.isArray(g.cards))g.cards=[]; return g; },   /* v8.3.34 Mochi Garden */
+  garden(){ const d=this.data; if(!d.garden||typeof d.garden!=='object')d.garden={trips:{},camp:{},help:{},slots:{},cards:[]}; const g=d.garden; for(const k of ['trips','camp','help','slots'])if(!g[k]||typeof g[k]!=='object')g[k]={}; if(!Array.isArray(g.cards))g.cards=[]; if(g.town!=null&&typeof townFix==='function')g.town=townFix(g.town); return g; },   /* v8.3.34 Mochi Garden */
   gardenMigrate(){ const d=this.data; if(d.gardenMig1)return; d.gardenMig1=1; const e=d.exp; if(e&&e.crumbs>0){ d.sugar=clampSugar((d.sugar||0)+Math.min(5000,Math.floor(e.crumbs))); e.crumbs=0; } this.save(); },   /* v8.3.34 Crumbs → Sugar 1:1 */
   supportOpen(){ return typeof SUPPORT_ON!=='undefined'&&SUPPORT_ON&&(!!(this.data.stageMastery||{})[SUPPORT_UNLOCK_STAGE]||(this.data.unlockedStage|0)>SUPPORT_UNLOCK_STAGE); },   // v8.3.54 ตัวช่วยเปิดหลังชนะ C1-2
   supportUq(id){ const L=(typeof SUPPORT_UQ!=='undefined'&&SUPPORT_UQ[id])||[]; const w=(this.data.supportUq||{})[id]; return L.find(u=>u.id===w)||L[0]||null; },   /* v8.3.63 แบบ Unique ที่ตัวช่วยใช้ */
@@ -866,8 +866,8 @@ const EVENT_SHOP=[   // 🍪 ซื้อได้จำกัดต่อสั
   {id:'legend',art:'chest_gold',emoji:'🟠',name:'Legend gear',cost:120,max:1},
   {id:'title',art:'ic_side_awards',emoji:'🏷️',name:'Title “Cookie Collector”',cost:200,max:1,once:true}];
 const Events={
-  weekIndex(now){ const a=new Date(EVENT_EPOCH+'T12:00'),d=now?new Date(now):new Date(); d.setHours(12,0,0,0); return Math.max(0,Math.floor(Math.round((d-a)/864e5)/7)); },
-  festival(now){ const d=now?new Date(now):new Date(),m=d.getMonth()+1,day=d.getDate(),F=EVENT_FESTIVAL; return (m===F.from[0]&&day>=F.from[1])||(m===F.to[0]&&day<=F.to[1]); },
+  weekIndex(now){ const a=new Date(EVENT_EPOCH+'T12:00'),d=now?new Date(now):typeof gameDate==='function'?gameDate():new Date(); d.setHours(12,0,0,0); return Math.max(0,Math.floor(Math.round((d-a)/864e5)/7)); },
+  festival(now){ const d=now?new Date(now):typeof gameDate==='function'?gameDate():new Date(),m=d.getMonth()+1,day=d.getDate(),F=EVENT_FESTIVAL; return (m===F.from[0]&&day>=F.from[1])||(m===F.to[0]&&day<=F.to[1]); },
   open(){ try{ return typeof featureOpen==='function'?featureOpen('event'):false; }catch(e){ return false; } },
   current(now){ if(this.festival(now))return EVENT_FESTIVAL; let e=WEEK_EVENTS[this.weekIndex(now)%WEEK_EVENTS.length];
     if(e.needs==='endgame'&&!(typeof Save!=='undefined'&&Save.endgameUnlocked?.()))e=WEEK_EVENTS[0];   // ยังไม่เปิด Delve → Lucky แทน
@@ -897,5 +897,5 @@ const Events={
   botwBoss(){ const m=Save.data.stageMastery||{},L=[]; for(let i=0;i<STAGES.length;i++)if(m[i]&&isStageReady(i))L.push(i); return L.length?L[this.weekIndex()%L.length]:0; },
   botwRecord(t){ if(!(t>0))return {ck:0,tier:0}; const e=this.data(),k=(EVENT_BOTW_TIERS.find(q=>t<=q[0])||[0,0])[1],gain=Math.max(0,k-(e.botw|0)); if(k>(e.botw|0))e.botw=k;
     if(t>0&&(!e.botwT||t<e.botwT))e.botwT=t; const ck=gain?this.addCookies(gain):0; Save.save(); return {ck,tier:k}; },
-  daysLeft(now){ const d=now?new Date(now):new Date(); return 7-((d.getDay()+6)%7); }
+  daysLeft(now){ const d=now?new Date(now):typeof gameDate==='function'?gameDate():new Date(); return 7-((d.getDay()+6)%7); }
 };

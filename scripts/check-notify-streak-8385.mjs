@@ -4,7 +4,8 @@ const src=fs.readFileSync(new URL('../game.js',import.meta.url),'utf8');
 const blk=src.slice(src.indexOf('const STREAK_FREEZE_WEEK'),src.indexOf('try{ if(typeof window!==\'undefined\')setTimeout(()=>Notify.init()'));
 let today=new Date('2026-12-07T10:00:00');   // a Monday
 class FD extends Date{ constructor(...a){ super(...(a.length?a:[today.getTime()])); } static now(){ return today.getTime(); } }
-const lk=src.slice(src.indexOf('function localDayKey('),src.indexOf('\n',src.indexOf('function localDayKey(')));
+const fnSrc=n=>{const i=src.indexOf('function '+n+'(');let d=0,j=src.indexOf('{',src.indexOf(')',i));for(;j<src.length;j++){if(src[j]==='{')d++;else if(src[j]==='}'&&!--d)break;}return src.slice(i,j+1);};
+const lk=['dateKey','gameDate','localDayKey'].map(fnSrc).join('\n');
 const wk=src.slice(src.indexOf('function dqWeekKey('),src.indexOf('\n',src.indexOf('function dqWeekKey(')));
 const data={sugar:0,threads:0,tutorialDone:true,settings:{}};
 const Save={data,save(){},addSugar(n){data.sugar+=n;},threads(){return data.threads;},garden(){return {town:{}};}};

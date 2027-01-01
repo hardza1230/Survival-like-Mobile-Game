@@ -104,7 +104,7 @@ const BOSS_NO_SHOT=new Set([0,3,6,10,14]);   // C1-1 Ant Empress · C1-4 Frost G
 const FEATURE_OPEN={event:5,dig:5,bazaar:1,gActivity:3,daily:1,achievements:1,rewards:1,news:3,gear:1,gearInbox:1,craft:2,merge:2,char:0,gCodex:4,skills:4,bestiary:4};
 const FEAT_TAG={dig:'gActivity',bazaar:'bazaar',gActivity:'gActivity',char:'char',daily:'side_rewards',achievements:'side_rewards',rewards:'side_rewards',news:'side_news',gearInbox:'side_gearInbox',gCodex:'side_gCodex',gear:'gLoadout',craft:'gLoadout'};
 const FEAT_ICON={dig:'tile_dig',rewards:'ic_side_daily',bazaar:'ic_nav_bazaar',gActivity:'ic_nav_activities',char:'ic_nav_heroes',daily:'ic_side_daily',achievements:'ic_side_awards',news:'ic_side_news',gearInbox:'ic_side_mail',gCodex:'ic_side_codex',gear:'ic_nav_upgrade',craft:'ic_nav_upgrade'};
-const FEAT_LINE={dig:'Mochi Garden is open! Send heroes on garden trips — they keep collecting Sugar and Twist Cream while you’re away. Find it in Activities.',rewards:'Rewards is open! Your daily login gift, Daily Quests and Awards are all here.',bazaar:'The Bazaar is open! Open treasure chests and trade gear with your Sugar.',gActivity:'Activities: daily goals and side fun that pay out rewards.',daily:'Daily Quests reset every day — finish them for reward boxes!',achievements:'Awards count your big moments and pay Sugar for each one.',news:'News shows what changed in each update.',gearInbox:'Mail keeps loot that did not fit your bag. Check it often!',gear:'Equipment! Put on the gear you find — it lives in the Upgrade tab.',craft:'Gear Merge is open! Merge 3 items of the same slot and rarity for a higher rarity and a new mod. Upgrade gear with Sugar and Twist Cream.',char:'Heroes! View your Main Hero, spend Talent points and pick a Support hero here.',gCodex:'The Recipe Book remembers every Build card, relic and monster you meet.'};
+const FEAT_LINE={dig:'Mochi Garden is open! Grow crops, cook snacks and sell them to your guests. Your helpers keep selling while you’re away. Find it in Activities.',rewards:'Rewards is open! Your daily login gift, Daily Quests and Awards are all here.',bazaar:'The Bazaar is open! Open treasure chests and trade gear with your Sugar.',gActivity:'Activities: daily goals and side fun that pay out rewards.',daily:'Daily Quests reset every day — finish them for reward boxes!',achievements:'Awards count your big moments and pay Sugar for each one.',news:'News shows what changed in each update.',gearInbox:'Mail keeps loot that did not fit your bag. Check it often!',gear:'Equipment! Put on the gear you find — it lives in the Upgrade tab.',craft:'Gear Merge is open! Merge 3 items of the same slot and rarity for a higher rarity and a new mod. Upgrade gear with Sugar and Twist Cream.',char:'Heroes! View your Main Hero, spend Talent points and pick a Support hero here.',gCodex:'The Recipe Book remembers every Build card, relic and monster you meet.'};
 const FEATURE_NAME={dig:'🌸 Mochi Garden',rewards:'🎁 Rewards',bazaar:'🛒 Bazaar',gActivity:'🎯 Activities',daily:'📋 Daily Quests',achievements:'🏆 Awards',news:'📰 News',gear:'🎒 Equipment',gearInbox:'📦 Mail',craft:'🔗 Gear Merge',char:'🧸 Heroes',gCodex:'📖 Recipe Book'};
 // v8.0.29 เจ้าของ: Recipe Book — การ์ดทุกใบของแต่ละ Build (การ์ดสาย + Unique Mutation) · เคยเลือก = ✓ · ครบสายได้ Thread
 const RECIPE_PATH_THREAD=30;
@@ -1660,7 +1660,17 @@ const Store = {
   // TODO: ต่อ in-app billing จริง (Google Play) — ตอนนี้ยังไม่เปิดขาย
   canBuy(){ try{ const C=window.Capacitor; return !!(C&&C.Plugins&&(C.Plugins.Purchases||C.Plugins.InAppPurchase||C.Plugins.CapacitorPurchases)); }catch(e){ return false; } },
 };
-function localDayKey(offset=0){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* วันของเกม = วันล่าสุดที่เคยเห็น (แบบ LoginCal): ถอยนาฬิกากลับแล้วของรายวัน/รายสัปดาห์ไม่เปิดใหม่
+   ล้ำเกินพรุ่งนี้ = นาฬิกาเคยตั้งผิด → ดึงกลับมาวันนี้ วันละครั้ง และถือว่าของวันนี้รับไปแล้ว */
+function gameDate(){const d=new Date();d.setHours(12,0,0,0);const S=typeof Save!=='undefined'&&Save.data;if(!S)return d;
+  const day=dateKey(d),s=S.daySeen&&typeof S.daySeen==='object'?S.daySeen:(S.daySeen={last:day,fix:''}),next=new Date(d);next.setDate(next.getDate()+1);
+  if(!(String(s.last||'')>day)){s.last=day;return d;}
+  if(s.last>dateKey(next)&&day>String(s.fix||'')){s.last=s.fix=day;dayPullBack(S,day,d);return d;}
+  const q=new Date(s.last+'T12:00');return Number.isNaN(q.getTime())?(s.last=day,d):q;}
+function dayPullBack(S,day,d){const m=new Date(d);m.setDate(m.getDate()-((m.getDay()+6)%7));const wk=dateKey(m),cut=(o,k,v)=>{if(o&&typeof o==='object'&&typeof o[k]===typeof v&&o[k]>v)o[k]=v;};
+  for(const k of ['chestFreeDay','delveSaveDay'])cut(S,k,day);for(const k of ['dailyQ','sweep','afk','mochiPass'])cut(S[k],'day',day);cut(S.exp,'daily',day);cut(S.dqWeek,'wk',wk);cut(S.weekEvent,'wk',wk);cut(S,'bazaarFreeDay',bazaarDaySeed());}
+function localDayKey(offset=0){const d=gameDate();d.setDate(d.getDate()+offset);return dateKey(d);}
 function dailySpec(){const key=localDayKey(),seed=Number(key.replace(/-/g,'')),max=Math.max(0,Math.min(STAGES.length-1,Save.data.unlockedStage||0));
   const ready=STAGES.map((_,i)=>i).filter(i=>i<=max&&isStageReady(i)),stage=ready[seed%ready.length]||0;
   const kind=['clear','kills',featureOpen('dig')?'dig':'kills'][seed%3],diff=max<3?1:2+(seed%2),target=kind==='kills'?60:kind==='dig'?30:1;
@@ -1704,7 +1714,7 @@ function dqPick(day){ let seed=Number(String(day).replace(/-/g,''))||1; const rn
   DQ_BAND.forEach((bd,band)=>{ const L=dqCands(band),kinds=new Set(); for(let i=L.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [L[i],L[j]]=[L[j],L[i]]; }
     let n=0; for(const id of L){ if(n>=bd.n)break; const k=dqDef(id).k; if(kinds.has(k)||(k.startsWith('win_')&&[...kinds].some(x=>x.startsWith('win_'))))continue; kinds.add(k); out.push(id); n++; } });
   return out; }
-function dqWeekKey(){ const d=new Date(),off=-((d.getDay()+6)%7); return localDayKey(off); }
+function dqWeekKey(){ const d=typeof gameDate==='function'?gameDate():new Date(),off=-((d.getDay()+6)%7); return localDayKey(off); }
 const DailyQ={
   data(){ const day=localDayKey(); let q=Save.data.dailyQ; if(!q||q.day!==day||!Array.isArray(q.quests)||q.v!==2){ q=Save.data.dailyQ={v:2,day,quests:dqPick(day).map(id=>({id,p:0})),boxes:[0,0,0],rr:0}; Save.save(); } return q; },
   done(it){ return it.p>=dqDef(it.id).target; },

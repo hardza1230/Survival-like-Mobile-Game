@@ -13,6 +13,6 @@ vm.createContext(ctx);const C=vm.runInContext('(class{'+method('bazaarWeakSlot')
 assert.equal(st.weak,'armor','empty slot is weakest');assert.equal(st.gear.length,4);assert.equal(st.gear[0].slot,'armor');assert.equal(st.rec,0);assert.equal(st.cur.length,2);
 assert.equal(new Set(st.gear.map(x=>x.id)).size,4);
 // free refresh once per day
-assert(src.includes("bazaarFreeRefresh(){ return this.data.bazaarFreeDay!==bazaarDaySeed(); }"));
+assert(src.includes("bazaarFreeRefresh(){ return !(this.data.bazaarFreeDay>=bazaarDaySeed()); }"));
 assert(/refreshBazaar\(\)\{ if\(this\.bazaarFreeRefresh\(\)\)\{ this\.data\.bazaarFreeDay=bazaarDaySeed\(\);/.test(src));
 console.log('Bazaar tabs: Chests (silver/gold pity/Sugar), Shop 4 gear + recommended weakest slot + 2 materials + free daily refresh, Trade passed');
