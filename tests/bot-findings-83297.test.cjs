@@ -23,7 +23,7 @@ for(const bad of [{},{tiles:{}},{tiles:null,have:{rice:7},open:9,built:['bean','
 const ok=c.townNew(T);ok.cust[0]=c.townGuest(ok);ok.cust[1]={wait:5};c.townSow(ok,4,'berry');c.townCook(ok,'dango');ok.done.kit.push('tea');assert.deepEqual(J(c.townFix(J(ok),T)),J(ok),'a healthy farm is untouched');assert.equal(c.townFix([],T).tiles.length,12);
 assert(s.includes('g.town=townFix(g.town)'));assert(s.includes("this.townTray('seed',null,x,T.base-55)"),'the seed tray sits above the field');assert(s.includes('t.n.auto=1;'));}
 // 3) the button and the payout share one number
-{const c=vm.createContext({Math,GATE_REWARD:{cur:3}});vm.runInContext(fn('gateCur'),c);assert.deepEqual([1,2,3,4].map(k=>c.gateCur({hunt:true,cost:k})),[2,2,3,3]);assert(s.includes('const cur=gateCur(C,bonus),paid='));assert(s.includes('Math.round(gateCur(C)*delveLoot(gateDepth()).mul)'));}
+{const c=vm.createContext({Math,GATE_REWARD:{cur:3}});vm.runInContext(line('const HUNT_CUR')+'\n'+fn('gateCur'),c);assert.deepEqual([1,2,3,4].map(k=>c.gateCur({hunt:true,cost:k})),[3,6,10,14]);assert.equal(c.gateCur({}),2,'other rifts pay as before');assert(s.includes('const cur=gateCur(C,bonus),paid='));assert(s.includes('Math.round(gateCur(C)*delveLoot(gateDepth()).mul)'));}
 // 2, 7, 8) routes and text
 {const i=s.indexOf('  buildMenuScreen(){ if(this._bossRushRequested'),body=s.slice(s.indexOf('{',i)+1,s.indexOf('}',i)+1);assert(i>0);const run=o=>{new Function(body).call(o);return o;};
 let g=run({state:'menu',_bossRushRequested:true,_farmFocusRequested:'all'});assert.equal(g._bossRushRequested,false);assert.equal(g._farmFocusRequested,null);g=run({state:'menu',_bossRushRequested:true,_enteringStageArt:true});assert.equal(g._bossRushRequested,true,'loading into the run keeps it');

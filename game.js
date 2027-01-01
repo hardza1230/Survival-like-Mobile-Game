@@ -13104,7 +13104,8 @@ function sideGateCost(C,spend=false){
   return true;
 }
 /* จำนวน currency ของ Rift · ปุ่มและตอนจ่ายใช้ค่าเดียวกัน (ตัวคูณความลึกคิดใน grantCurrencyReward) */
-function gateCur(C,bonus=0){const n=typeof GATE_REWARD!=='undefined'?GATE_REWARD.cur:3;return Math.max(1,Math.round((n*(1+bonus)+(C.hunt?C.cost-1:0))*.5));}
+const HUNT_CUR=[3,6,10,14];   // Hunt the Threat Tier 1–4 ก่อนคูณความลึก (เจ้าของ 1 ม.ค.)
+function gateCur(C,bonus=0){const n=C.hunt?HUNT_CUR[C.cost-1]||HUNT_CUR[0]:(typeof GATE_REWARD!=='undefined'?GATE_REWARD.cur:3)*.5;return Math.max(1,Math.round(n*(1+bonus)));}
 function hrDef(k){ return (typeof SIDE_GATES!=='undefined'&&SIDE_GATES.find(g=>g.k===k))||(typeof HR_COLORS!=='undefined'?HR_COLORS:[]).find(c=>c.k===k)||null; }
 function hrStonesAll(){ const h=hrData(); return h.stone.y+h.stone.r+h.stone.b+h.stone.g; }
 function hrSeen(){ const h=hrData(); return hrStonesAll()>0||h.frag.y+h.frag.r+h.frag.b+h.frag.g>0||((typeof Save!=='undefined'&&Save.data&&Save.data.gateClears)|0)>0; }

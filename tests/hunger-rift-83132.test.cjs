@@ -111,7 +111,7 @@ console.log('hunger-rift-83132 ok');
     for(const h of RIFT_HUNTERS)w.marks[h.k]=tier;
     assert(x.startGate('hunt'+tier));x.gateBegin();assert.deepEqual(Object.values(w.marks),Array(7).fill(0));
     let paid=0;x.grantCurrencyReward=n=>paid+=n;
-    x.gatePayout();x.gatePayout();assert.equal(paid,[2,2,3,3][tier-1]);x.cancelMissionEntry();
+    x.gatePayout();x.gatePayout();assert.equal(paid,[3,6,10,14][tier-1]);x.cancelMissionEntry();
   }
   let dash=0,blast=0,lob=0,blink=0;const shots=[];
   x.tweens={add:()=>dash++};x.spawnHazard=()=>blast++;x.huntLob=()=>lob++;
