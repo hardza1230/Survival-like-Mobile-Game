@@ -1,0 +1,17 @@
+[
+  {
+    "key": "cards150_icons",
+    "file": "cards150_icons.png",
+    "bytes": 1197945,
+    "sha256": "b1f34ea1d7f441f46f99f7eab5a525c82347e2760cd278fedfa763e2146bae07",
+    "width": 1024,
+    "height": 1024,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 16,
+    "columns": 4,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

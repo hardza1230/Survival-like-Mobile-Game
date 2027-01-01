@@ -1,0 +1,175 @@
+[
+  {
+    "file": "cards150_icons.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "uniqueCells": 16,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          31,
+          235,
+          224
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          40,
+          235,
+          215
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          21,
+          234,
+          235
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          35,
+          235,
+          221
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          42,
+          235,
+          214
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          58,
+          235,
+          197
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          39,
+          21,
+          217,
+          235
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          30,
+          235,
+          226
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 36,
+        "alphaBounds": [
+          36,
+          41,
+          220,
+          214
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          27,
+          21,
+          229,
+          235
+        ]
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          36,
+          21,
+          220,
+          235
+        ]
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          70,
+          235,
+          185
+        ]
+      },
+      {
+        "index": 12,
+        "minTransparentMarginPx": 39,
+        "alphaBounds": [
+          40,
+          39,
+          216,
+          217
+        ]
+      },
+      {
+        "index": 13,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          25,
+          235,
+          230
+        ]
+      },
+      {
+        "index": 14,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          26,
+          235,
+          230
+        ]
+      },
+      {
+        "index": 15,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          29,
+          235,
+          227
+        ]
+      }
+    ],
+    "visualReview": "All 16 row-major positions checked against the card key list at 78 px/cell. Warm fire, berry pink, and blue ice families remain distinct. The furnace and charged lance were reduced slightly to fit the circular display."
+  }
+]
