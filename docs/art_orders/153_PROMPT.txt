@@ -1,0 +1,43 @@
+ORDER 153 - DREAM BRIDGES (11 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/dream131/dr_banquet_floor.webp, dr_lullaby_floor.webp, dr_hollow_floor.webp
+- assets/art/floors/floor_c21.webp to floor_c25.webp
+- assets/art/story_maps133/sm_c21_edge.webp
+Deliver to assets/incoming/dream153/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) dr_bud_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'bud': thick root logs tied with pink flowering vines. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+2) dr_behemoth_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'behemoth': flat shelf-mushroom caps in muted teal and violet joined by mycelium threads. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+3) dr_hornet_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'hornet': honeycomb slabs with golden wax edges. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+4) dr_orchid_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'orchid': sugar-glass panels in lead frames with petals of four seasons. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+5) dr_rootmother_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'rootmother': tightly braided black roots with glowing magenta cracks. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+6) dr_banquet_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'banquet': polished dining-table boards with a stained lace runner. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+7) dr_lullaby_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'lullaby': quilted moon-blue pillow slabs with silver stitching. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+8) dr_hollow_plank.png - 896x720, 3 cells x 896x240 (1x3)
+Three variations of one bridge step for the dream 'hollow': pale broken marble slabs with golden light in the cracks. Each cell is one wide, shallow step seen from above, filling the full cell width, with a slightly uneven outline and even lighting on all sides (the game also rotates it 90 degrees, so no one-sided shadow). Walkable and flat, lower contrast than characters.
+
+9) dr_banquet_edge.png - 512x192, single picture, seamless left-right
+Horizontal border strip, seamless left to right: scalloped lace tablecloth hem with dripping dark sauce. The top 40% is the solid rim, the lower part hangs down and ends in transparency.
+
+10) dr_lullaby_edge.png - 512x192, single picture, seamless left-right
+Horizontal border strip, seamless left to right: padded quilt hem with hanging cotton-cloud tufts and tiny silver stars. The top 40% is the solid rim, the lower part hangs down and ends in transparency.
+
+11) dr_hollow_edge.png - 512x192, single picture, seamless left-right
+Horizontal border strip, seamless left to right: broken pale marble rim with golden roots hanging down. The top 40% is the solid rim, the lower part hangs down and ends in transparency.

@@ -1,0 +1,38 @@
+ORDER 154 - STAGE ELITES (9 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp
+- the stage monster folder named in each file
+Deliver to assets/incoming/elite154/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+EVERY FILE IN THIS ORDER: 1024x1280, 20 frames, 4 columns x 5 rows, cells 256x256. Monster faces RIGHT. Frames 1-8 walk, seamless loop. Frames 9-16 attack: clear wind-up in frames 10-12, ends in the pose of frame 1. Frames 17-20 death: flinch, break, collapse, fading scraps. Feet at 92% of the cell height in every frame (flying monster: lowest point at 80%). Body 195-215 pixels tall. Identical size, colours and details in all frames. Uneven strong silhouette, never a round ball with a face, muted colours with one glowing accent. Nothing detached from the body.
+
+1) c11_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Acid Jaw Veteran, elite monster of the stage C1-1 The Sour Ant Nest: a veteran soldier ant with oversized uneven jaws and green sour-candy crystals growing from its back shell. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_ants/.
+
+2) c12_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Grate Breaker, elite monster of the stage C1-2 The Rotting Drain: a hulking drain creature of teal sludge wearing a round drain grate as a chest plate, arms of bent pipes. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_drain/.
+
+3) c13_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Boiler Brute, elite monster of the stage C1-3 Chili Engine Room: a walking iron boiler with a chili furnace belly and a wrench arm, steam from its shoulders. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_fire/.
+
+4) c14_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Frost Jailer, elite monster of the stage C1-4 Sugar Frost Prison: a tall sugar-ice jailer, arms made of ice bars, a big ring of frozen keys at its waist. Mood: Chapter 1, grumpy and tough but still a little funny. Reference folder for the stage monsters: assets/art/ch1_ice/.
+
+5) c15_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Oven Warden, elite monster of the stage C1-5 The Crown Oven of Hunger: an oven guard in black baked armour, chest is an oven door glowing violet, a baking tray as a shield. Mood: Chapter 1 finale, darker and heavier. Reference folder for the stage monsters: assets/art/ch1_fire/.
+
+6) c22_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Sporeback Ogre, elite monster of the stage C2-2 Mycelium Marsh: a hunched marsh ogre with stacked mushroom caps along its back, glowing green spores. Mood: eerie forest mood. Reference folder for the stage monsters: assets/art/ch2_mycelium/.
+
+7) c23_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Hive Executioner, elite monster of the stage C2-3 Nectar Hive: a tall gaunt giant wasp with torn wings, wax armour and a stinger as long as a spear. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/late_monsters129/.
+
+8) c24_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Season Shearer, elite monster of the stage C2-4 Four-Season Conservatory: a gardener made of vines whose arms are pruning shears, half its leaves autumn red, half frozen white. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/late_monsters129/.
+
+9) c25_elite.png - 1024x1280, 20 frames x 256 (4x5)
+Root Warden, elite monster of the stage C2-5 Root Throne: a towering knight of black bark with a shield of woven roots and a chest split glowing magenta. Mood: menacing dark fairy tale. Reference folder for the stage monsters: assets/art/ch2_root/.

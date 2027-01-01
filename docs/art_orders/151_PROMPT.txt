@@ -1,0 +1,22 @@
+ORDER 151 - DEFEAT GOLD CHEST (4 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/hero_roster/
+- assets/art/chest/chest_silver.webp and chest_silver_open.webp
+- assets/art/special114/
+Deliver to assets/incoming/misc151/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) defeat_heroes.png - 1536x1024, 6 cells x 512 (3x2)
+Six heroes, one per cell, exactly matching the attached hero pictures: Strawberry (file momo), Mint, Cocoa, Taro, Yuzu, Sesame. Each sits half melted in a small glossy puddle of its own flavour and colour, dizzy and sulking, funny and cute, never in pain. Same size and same base line in all cells.
+
+2) gold_mochi.png - 1024x1024, 16 frames x 256 (4x4), frames 1-8 loop, 9–16 plays once
+A shiny solid-gold mochi lump with tiny legs and a panicked face, a small sugar sprout on its head, NOT shaped like any hero (squat and lumpy, no clothes, no hair). Frames 1-8: bouncing run to the right, seamless loop. Frames 9-16: bursts into golden sugar coins that fly out and fade, frame 16 almost empty. Same base line in frames 1-8.
+
+3) chest_sugar.png - 256x256, single picture
+Closed treasure chest of translucent pink hard candy, white icing dripping from the lid, wrapped-candy shaped lock. Same camera angle, size and position as chest_silver.
+
+4) chest_sugar_open.png - 1536x256, 6 frames x 256 (6x1), plays once
+The same chest, 6 frames matching chest_silver_open pose by pose: frames 1-2 shaking, frames 3-6 the lid opens fully with pink light from inside. Chest body never moves or changes size.

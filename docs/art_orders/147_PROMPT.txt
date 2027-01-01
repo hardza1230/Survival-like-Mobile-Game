@@ -1,0 +1,27 @@
+ORDER 147 - BOSS PROPS (6 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/boss_outline813/
+- assets/art/floors/
+Deliver to assets/incoming/boss147/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) gmk_snowball.png - 256x256, single picture
+One big round snowball of packed sugar frost with icing flakes and a few swirl marks, pale blue and white. No face. The code spins it, so light it evenly without a strong one-sided shadow.
+
+2) gmk_bomb_shroom.png - 1536x192, 8 frames x 192 (8x1), plays once
+A fat violet-red mushroom with a burning fuse on top, clearly an object and not a creature: no face, no legs. Frame 1 normal size, then it swells frame by frame, seams glowing hotter, fuse shorter, frame 8 stretched tight and about to burst. Base stays on the same spot.
+
+3) gmk_heal_flower.png - 1728x192, 9 cells x 192 (9x1), cells 1-8 loop, cell 9 still
+Cells 1-8: one open pink healing flower with a softly pulsing golden centre, seamless gentle loop, flower does not move in the cell. Cell 9: the same flower withered, grey-violet, drooping.
+
+4) gmk_oil.png - 384x320, single picture
+Dark caramel cooking-oil puddle seen from a high three-quarter view, glossy, irregular wavy edge, two small bubbles. Flat on the floor.
+
+5) gmk_oil_burn.png - 1024x512, 8 frames x 256 (4x2), loop
+The same puddle shape burning: low orange flames dancing around the edge, centre still visible, flames never taller than a third of the cell. Seamless loop.
+
+6) gmk_vault_pad.png - 576x192, 3 cells x 192 (3x1)
+Round brass floor pad with a flower-shaped groove, high three-quarter view, same pad three times: 1 dull and closed; 2 groove glowing warm orange (press this next); 3 groove glowing mint green and petals open (done). Centre is empty and smooth because the game draws a number there.

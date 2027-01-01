@@ -1,0 +1,34 @@
+ORDER 157 - MOCHI GARDEN POLISH (8 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/town/town_soil.webp, town_items.webp
+- assets/incoming/town143/town3_pond.png, town3_bigtree.png, town3_fish.png
+- assets/incoming/town141/town_shop.png
+Deliver to assets/incoming/town157/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) town_crops.png - 1024x576, 12 cells x 256x192 (4x3)
+Three crops in four growth stages, planted in the exact soil bed of town_soil (same bed, same position in every cell). Row 1 rice: thin green blades, taller, pale ears, heavy golden ears. Row 2 berries: small round-leaf sprout, low bush, bush with pink blossoms, bush full of red berries. Row 3 red beans: sprout, climbing vine on a short stick, vine with flat green pods, open pods showing red beans. Ripe stages must be obvious at 60 pixels.
+
+2) town_ui.png - 768x384, 8 cells x 192 (4x2)
+Eight empty stretchable panels (9-slice, 48 pixel corners, plain middle): 1 cream paper order ticket; 2 the same ticket with a mint green glowing border (ready to serve); 3 cream cloth banner; 4 light wooden tray; 5 brown wooden shelf slot; 6 the same slot in warm red (full); 7 dark green grassy resting tray; 8 glossy pink candy button with cream rim. All centres completely plain. No icons.
+
+3) town_harvest.png - 1536x192, 8 frames x 192 (8x1), plays once
+Harvest pop: a small burst of green leaves, soil crumbs and golden sparkles; quick outward pop in frames 1-3, falls and fades by frame 8. Green and gold, no pink petals.
+
+4) town_serve.png - 1536x192, 8 frames x 192 (8x1), plays once
+Happy serve pop: a few small hearts and sugar crystals float upward from the bottom centre, twinkle and fade by frame 8.
+
+5) town3_plots.png - 1024x200, 4 cells x 256x200 (4x1)
+In order, same base line: 1 unfinished pond, a dry shallow hole with a neat pile of stones and a shovel; 2 open wooden crate with a lantern, a flower pot and a fence piece peeking out; 3 a flat ring of small flowers on grass marking an empty spot; 4 wicker basket filled with dango, buns and daifuku. Tidy and promising, never broken.
+
+6) town3_fishshadow.png - 1024x128, 8 frames x 128 (8x1), loop
+Soft dark-teal silhouette of a fish under water seen from above, swimming to the right, tail swishing, body stays in the centre. Semi-transparent, blurred edge, no outline, no details. Seamless loop.
+
+7) town3_ripple.png - 1024x128, 8 frames x 128 (8x1), loop
+Thin pale water rings seen from a high three-quarter view, spreading out and fading around an empty centre (a float sits there). Seamless loop, subtle.
+
+8) town3_tree_grow.png - 1024x768, 12 frames x 256 (4x3), plays once
+Level-up effect laid over a big tree: warm golden light rises from the ground in a loose spiral of leaves and tiny blossoms, brightest at frames 6-7, gone by frame 12. Keep the centre see-through. No tree in the picture.
