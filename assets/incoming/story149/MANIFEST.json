@@ -1,0 +1,62 @@
+[
+  {
+    "key": "sm_c31_scare",
+    "file": "sm_c31_scare.png",
+    "bytes": 121524,
+    "sha256": "bfc8deb5adac554ff85da068695220516239921a39ae4a4efed285e0790d109d",
+    "width": 512,
+    "height": 256,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 2,
+    "columns": 2,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent"
+  },
+  {
+    "key": "sm_touch",
+    "file": "sm_touch.png",
+    "bytes": 37137,
+    "sha256": "712460e4f31439f857124bc90697d77d2c400a0d6069a2636d393ab420a89ad1",
+    "width": 256,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 2,
+    "columns": 2,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "sm_c22_water",
+    "file": "sm_c22_water.png",
+    "bytes": 406847,
+    "sha256": "083fd495e93a2dabb017ace13b4dbc635f1f0c24724c8bc694c25e3d58f13187",
+    "width": 512,
+    "height": 512,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "opaque"
+  },
+  {
+    "key": "cs_thorn_piece",
+    "file": "cs_thorn_piece.png",
+    "bytes": 51124,
+    "sha256": "3f6bb69392e14242af31a89a7d4bd520af68fc0f49e79d4d65e0ebaadbb0e3a3",
+    "width": 256,
+    "height": 160,
+    "frameWidth": 256,
+    "frameHeight": 160,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

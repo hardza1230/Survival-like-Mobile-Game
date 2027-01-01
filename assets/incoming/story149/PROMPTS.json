@@ -1,0 +1,79 @@
+[
+  {
+    "key": "sm_c31_scare",
+    "model": "ImageGen",
+    "prompt": "Paint one clean 3 columns by 2 rows flat sprite contact page with true alpha transparency, inspired by the attached Mochi Mayhem game assets. Exactly these five objects and empty sixth cell. Strict equal gutters and each element fully separate. No guides, labels, text, frames, ground shadows or backgrounds. Hand-painted dark candy-fantasy, warm outline, high readability, slightly from above. Row 1: COL 1 friendly stitched-mouth scarecrow in a patched warm brown hat, fabric coat and straw, quietly upright on its own stake. COL 2 exact same scarecrow, same stake tip and proportions, eyes glow orange and coat scarf flaps. COL 3 a single warm gold key, head shaped like a seed, readable at 47px. Row 2: COL 1 a mint-and-pink four-season blossom with delicate warm healing glow, readable at 30px. COL 2 one broad low dense bramble mound, dark blackberry thorn tips with bright muted red ends, usable as a contiguous damaging barrier; nearly horizontal broad silhouette. COL 3 completely transparent. Do not add any glow circle or platform.",
+    "source": "exec-efd07485-43df-4557-b585-4f2ccfc36d2b.png",
+    "references": [
+      "story149"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "indices": [
+        0,
+        1
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "sm_touch",
+    "model": "ImageGen",
+    "prompt": "Paint one clean 3 columns by 2 rows flat sprite contact page with true alpha transparency, inspired by the attached Mochi Mayhem game assets. Exactly these five objects and empty sixth cell. Strict equal gutters and each element fully separate. No guides, labels, text, frames, ground shadows or backgrounds. Hand-painted dark candy-fantasy, warm outline, high readability, slightly from above. Row 1: COL 1 friendly stitched-mouth scarecrow in a patched warm brown hat, fabric coat and straw, quietly upright on its own stake. COL 2 exact same scarecrow, same stake tip and proportions, eyes glow orange and coat scarf flaps. COL 3 a single warm gold key, head shaped like a seed, readable at 47px. Row 2: COL 1 a mint-and-pink four-season blossom with delicate warm healing glow, readable at 30px. COL 2 one broad low dense bramble mound, dark blackberry thorn tips with bright muted red ends, usable as a contiguous damaging barrier; nearly horizontal broad silhouette. COL 3 completely transparent. Do not add any glow circle or platform.",
+    "source": "exec-efd07485-43df-4557-b585-4f2ccfc36d2b.png",
+    "references": [
+      "story149"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "indices": [
+        2,
+        3
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "sm_c22_water",
+    "model": "ImageGen",
+    "prompt": "ORDER 149 - STORY TOUCH (4 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/story_maps133/sm_c31_set.webp, sm_c34_set.webp, sm_c24_set.webp, sm_c22_set.webp\n- assets/art/floors/floor_c22.webp\nDeliver to assets/incoming/story149/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n3) sm_c22_water.png - 512x512, single picture, OPAQUE, seamless on 4 sides\nOPAQUE seamless tile on all four sides: shallow mushroom-marsh water seen from above, muted teal green, faint ripples and a few drowned leaves and spores under the surface. Low contrast and no bright spots, because monsters and bullets must stand out on it.\n\nDo not copy lettering, dividers or the surroundings of attached references.  Paint full bleed opaque texture edge to edge. No white sky, overlay grid or transparent margins.",
+    "source": "exec-d07b1d54-05c9-4f50-bacf-012391a97ef8.png",
+    "references": [
+      "story149"
+    ],
+    "packing": {
+      "mode": "opaqueTile"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "cs_thorn_piece",
+    "model": "ImageGen",
+    "prompt": "Paint one clean 3 columns by 2 rows flat sprite contact page with true alpha transparency, inspired by the attached Mochi Mayhem game assets. Exactly these five objects and empty sixth cell. Strict equal gutters and each element fully separate. No guides, labels, text, frames, ground shadows or backgrounds. Hand-painted dark candy-fantasy, warm outline, high readability, slightly from above. Row 1: COL 1 friendly stitched-mouth scarecrow in a patched warm brown hat, fabric coat and straw, quietly upright on its own stake. COL 2 exact same scarecrow, same stake tip and proportions, eyes glow orange and coat scarf flaps. COL 3 a single warm gold key, head shaped like a seed, readable at 47px. Row 2: COL 1 a mint-and-pink four-season blossom with delicate warm healing glow, readable at 30px. COL 2 one broad low dense bramble mound, dark blackberry thorn tips with bright muted red ends, usable as a contiguous damaging barrier; nearly horizontal broad silhouette. COL 3 completely transparent. Do not add any glow circle or platform.",
+    "source": "exec-efd07485-43df-4557-b585-4f2ccfc36d2b.png",
+    "references": [
+      "story149"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "indices": [
+        4
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]

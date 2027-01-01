@@ -1,0 +1,109 @@
+[
+  {
+    "file": "sm_c31_scare.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      256
+    ],
+    "uniqueCells": 2,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          47,
+          21,
+          208,
+          235
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          34,
+          22,
+          222,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Reviewed both states at 56 px. Upright stake, patched hat and friendly stitched face match; the active pose has warm orange lighting and visible windblown fabric."
+  },
+  {
+    "file": "sm_touch.png",
+    "png32": true,
+    "dimensions": [
+      256,
+      128
+    ],
+    "uniqueCells": 2,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 10,
+        "alphaBounds": [
+          23,
+          10,
+          104,
+          117
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 10,
+        "alphaBounds": [
+          10,
+          22,
+          117,
+          106
+        ]
+      }
+    ],
+    "visualReview": "Reviewed the seed-headed gold key at 47 px and the glowing blossoms at 30 px. Shapes and colors separate at gameplay size."
+  },
+  {
+    "file": "sm_c22_water.png",
+    "png32": true,
+    "dimensions": [
+      512,
+      512
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "horizontalRepeatMatches": true,
+        "verticalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Repeated as a 3×3 grid and inspected visually. Outer pixels match on both axes. Muted teal shallows, mean luma 58.32/255 versus existing stage floor 67.29/255."
+  },
+  {
+    "file": "cs_thorn_piece.png",
+    "png32": true,
+    "dimensions": [
+      256,
+      160
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          27,
+          235,
+          132
+        ]
+      }
+    ],
+    "visualReview": "Reviewed at 70×44 px. Low wide hedge silhouette with red sharp thorn tips and clean transparent margins."
+  }
+]
