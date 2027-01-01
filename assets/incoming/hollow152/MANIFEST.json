@@ -1,0 +1,124 @@
+[
+  {
+    "key": "delve_node_glaze",
+    "file": "delve_node_glaze.png",
+    "bytes": 50399,
+    "sha256": "9080ce45823ebe7e74915fa8a982cde7aaa97947718452003f5b77b2e4694f8c",
+    "width": 192,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "delve_node_gauntlet",
+    "file": "delve_node_gauntlet.png",
+    "bytes": 48138,
+    "sha256": "20e02312e64675e3a8ad77eb060ff3aa41b938d23ead33f1b8cdc69b4d7d2d3a",
+    "width": 192,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "delve_node_delirium",
+    "file": "delve_node_delirium.png",
+    "bytes": 50535,
+    "sha256": "d869865e2b43bab6504866c49ec15b247ddfd14339788544edd07de971c5884a",
+    "width": 192,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "delve_node_goldvault",
+    "file": "delve_node_goldvault.png",
+    "bytes": 55720,
+    "sha256": "ea26396556eafe628ad64c91e40068c821e1a5250edc9830ee17a5f474b7b302",
+    "width": 192,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "ravenous_one",
+    "file": "ravenous_one.png",
+    "bytes": 1535837,
+    "sha256": "1dde94f01b9749910a7df367954b391039ce629060a15cc30a7e6fcaec537198",
+    "width": 1024,
+    "height": 1280,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 20,
+    "columns": 4,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "clips": [
+      {
+        "firstFrame": 0,
+        "frameCount": 8,
+        "loop": true
+      },
+      {
+        "firstFrame": 8,
+        "frameCount": 8,
+        "loop": false
+      },
+      {
+        "firstFrame": 16,
+        "frameCount": 4,
+        "loop": false
+      }
+    ]
+  },
+  {
+    "key": "cf_s17_p1_eye_closed",
+    "file": "cf_s17_p1_eye_closed.png",
+    "bytes": 714128,
+    "sha256": "5e4f16f41789c77da5a5ca4157fb6de1ff346d3c4de1ce20282e3ea9d24e5c7a",
+    "width": 1066,
+    "height": 658,
+    "frameWidth": 1066,
+    "frameHeight": 658,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "cf_s17_p1_eye_open",
+    "file": "cf_s17_p1_eye_open.png",
+    "bytes": 711911,
+    "sha256": "0f5b1ff8a23068db97c25445305970e9f51860c2f1746aefc44058cea19202db",
+    "width": 1066,
+    "height": 658,
+    "frameWidth": 1066,
+    "frameHeight": 658,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

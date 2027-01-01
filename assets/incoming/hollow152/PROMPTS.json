@@ -1,0 +1,147 @@
+[
+  {
+    "key": "delve_node_glaze",
+    "model": "ImageGen",
+    "prompt": "Paint a 2 columns × 2 rows icon contact sheet of four small Root Hollow encounter models for Mochi Mayhem. Match the first two attached icons in slightly top-down angle, hand-painted candy props, warm dark outlines, perspective and bright focal detail so each reads at 40px. Hints of mystery, no characters. Top left: jagged blue icing crystals bursting through a rough charcoal stone in a compact base. Top right: tiny plum arena with a crossed wooden rolling pin and large baker's mixing fork on display. Bottom left: arch-shaped cave entrance in violet-black root rock, violet-white fog flowing outward, one dim amber lantern. Bottom right: thick, warmly lit round gold sugar-vault door slightly ajar on a small plinth, touching coins pouring out. Separate four equal cells with broad real-transparent gutters. No grid, text, background, shadow or frames. One recognizable silhouette per icon.",
+    "source": "exec-5b948014-a39f-4a8f-9dc4-754c702cef52.png",
+    "references": [
+      "hollow152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        2
+      ],
+      "indices": [
+        0
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "delve_node_gauntlet",
+    "model": "ImageGen",
+    "prompt": "Paint a 2 columns × 2 rows icon contact sheet of four small Root Hollow encounter models for Mochi Mayhem. Match the first two attached icons in slightly top-down angle, hand-painted candy props, warm dark outlines, perspective and bright focal detail so each reads at 40px. Hints of mystery, no characters. Top left: jagged blue icing crystals bursting through a rough charcoal stone in a compact base. Top right: tiny plum arena with a crossed wooden rolling pin and large baker's mixing fork on display. Bottom left: arch-shaped cave entrance in violet-black root rock, violet-white fog flowing outward, one dim amber lantern. Bottom right: thick, warmly lit round gold sugar-vault door slightly ajar on a small plinth, touching coins pouring out. Separate four equal cells with broad real-transparent gutters. No grid, text, background, shadow or frames. One recognizable silhouette per icon.",
+    "source": "exec-5b948014-a39f-4a8f-9dc4-754c702cef52.png",
+    "references": [
+      "hollow152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        2
+      ],
+      "indices": [
+        1
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "delve_node_delirium",
+    "model": "ImageGen",
+    "prompt": "Paint a 2 columns × 2 rows icon contact sheet of four small Root Hollow encounter models for Mochi Mayhem. Match the first two attached icons in slightly top-down angle, hand-painted candy props, warm dark outlines, perspective and bright focal detail so each reads at 40px. Hints of mystery, no characters. Top left: jagged blue icing crystals bursting through a rough charcoal stone in a compact base. Top right: tiny plum arena with a crossed wooden rolling pin and large baker's mixing fork on display. Bottom left: arch-shaped cave entrance in violet-black root rock, violet-white fog flowing outward, one dim amber lantern. Bottom right: thick, warmly lit round gold sugar-vault door slightly ajar on a small plinth, touching coins pouring out. Separate four equal cells with broad real-transparent gutters. No grid, text, background, shadow or frames. One recognizable silhouette per icon.",
+    "source": "exec-5b948014-a39f-4a8f-9dc4-754c702cef52.png",
+    "references": [
+      "hollow152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        2
+      ],
+      "indices": [
+        2
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "delve_node_goldvault",
+    "model": "ImageGen",
+    "prompt": "Paint a 2 columns × 2 rows icon contact sheet of four small Root Hollow encounter models for Mochi Mayhem. Match the first two attached icons in slightly top-down angle, hand-painted candy props, warm dark outlines, perspective and bright focal detail so each reads at 40px. Hints of mystery, no characters. Top left: jagged blue icing crystals bursting through a rough charcoal stone in a compact base. Top right: tiny plum arena with a crossed wooden rolling pin and large baker's mixing fork on display. Bottom left: arch-shaped cave entrance in violet-black root rock, violet-white fog flowing outward, one dim amber lantern. Bottom right: thick, warmly lit round gold sugar-vault door slightly ajar on a small plinth, touching coins pouring out. Separate four equal cells with broad real-transparent gutters. No grid, text, background, shadow or frames. One recognizable silhouette per icon.",
+    "source": "exec-5b948014-a39f-4a8f-9dc4-754c702cef52.png",
+    "references": [
+      "hollow152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        2
+      ],
+      "indices": [
+        3
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "ravenous_one",
+    "model": "ImageGen",
+    "prompt": "ORDER 152 - ROOT HOLLOW (7 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/delve/delve_node_vault.webp, delve_node_elite.webp\n- assets/art/cinestory102/cf_s17_p1_eye_closed.webp, cf_s17_p1_eye_open.webp\n- assets/art/late_monsters129/\nDeliver to assets/incoming/hollow152/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n5) ravenous_one.png - 1024x1280, 20 frames x 256 (4x5)\nThe Ravenous One, menacing dark fairy tale: a tall hunched beast that is mostly one huge hollow mouth, body of dry twisted roots and cracked sugar crust, violet smoke leaking from glowing cracks, two small sharp eyes. Not a round ball. Faces right. Frames 1-8 heavy walk loop; 9-16 attack, clear wind-up in frames 10-12 then a lunging bite, ends in the pose of frame 1; 17-20 death: flinch, crack, collapse, fading smoke. Feet at 92% of the cell height in every frame, body height about 200 pixels.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 4 columns by 5 rows, in left-to-right row-major order. Use 20 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-de9b3014-d845-4e91-8e02-7704c68e153e.png",
+    "references": [
+      "hollow152"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 236,
+      "frameOpacity": {
+        "19": 0.48
+      },
+      "heightScale": 1.115
+    },
+    "revisions": {}
+  },
+  {
+    "key": "cf_s17_p1_eye_closed",
+    "model": "ImageGen",
+    "prompt": "Repaint the two attached states of exactly the same huge enchanted eye embedded in twisted molasses-purple roots. Make one even 2-column 1-row contact page on true alpha, same width, same height, pixel-matched silhouette and exactly the same framing for both eyes. Match the source shape and direction with the long horizontal almond slit and fibrous layered roots. Left: closed with thin muted raspberry seam. Right: opens just at center, warm electric raspberry iris and honey-rose lower eyelid; top and bottom borders, roots and corners remain in place. Strong warm plum roots, remove all green halo from the source and use a clean alpha edge. One layer by itself with clear transparent gutters, no shadow, no environment, no letters or face beyond the single eye.",
+    "source": "exec-65b56152-368a-485b-96fc-46725683b19d.png",
+    "references": [
+      "eyeclosed152",
+      "eyeopen152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        1
+      ],
+      "indices": [
+        0
+      ],
+      "scale": "shared",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "cf_s17_p1_eye_open",
+    "model": "ImageGen",
+    "prompt": "Repaint the two attached states of exactly the same huge enchanted eye embedded in twisted molasses-purple roots. Make one even 2-column 1-row contact page on true alpha, same width, same height, pixel-matched silhouette and exactly the same framing for both eyes. Match the source shape and direction with the long horizontal almond slit and fibrous layered roots. Left: closed with thin muted raspberry seam. Right: opens just at center, warm electric raspberry iris and honey-rose lower eyelid; top and bottom borders, roots and corners remain in place. Strong warm plum roots, remove all green halo from the source and use a clean alpha edge. One layer by itself with clear transparent gutters, no shadow, no environment, no letters or face beyond the single eye.",
+    "source": "exec-65b56152-368a-485b-96fc-46725683b19d.png",
+    "references": [
+      "eyeclosed152",
+      "eyeopen152"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        1
+      ],
+      "indices": [
+        1
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "postprocess": "Blend the separately painted eye interior through a feathered inner mask over the closed root surround and restore the closed layer's exact alpha to prevent any edge jitter."
+    },
+    "revisions": {}
+  }
+]
