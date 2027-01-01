@@ -40,6 +40,7 @@ const DREAM_LOOK={
   hollow:{wall:[[112,84,40],[40,24,52]],rim:'#f0c860',edge:'#4c3414',hi:'255,244,190',hang:'root',base:'#5c4824',sheet:'dr_hollow_decor',sky:[[230,170,60],[120,60,180],[250,210,110],[90,50,150],[240,140,50]]},
   9:{wall:[[86,48,92],[26,12,44]],rim:'#9a5cc4',edge:'#341a4c',hi:'240,200,255',hang:'root',base:'#40284e',decor:['purple_crystal','rune_stone','crown_thorn','glow_bulb','skull_nut','root_knot'],pre:'dec_c25_',sky:[[130,50,210],[220,50,130],[60,60,210],[230,120,40],[170,20,60]]}
 };
+const dreamEdgeKey=D=>D.kit?'dr_'+D.id+'_edge':'sm_c2'+(D.stage-4)+'_edge';   // v8.3.297 ใบ 153 ขอบลาน (ฝันเดิม 5 ใช้ขอบแมพ Story)
 const DREAM_LIST=[
   {id:'bud',stage:5,boss:'Rootmother’s Bud',place:'The Rootbound Grove',art:'boss_ink816_boss6_rootmother',floor:'floor_c21',rules:['regrow']},
   {id:'behemoth',stage:6,boss:'Mycelium Behemoth',place:'The Fungal Marsh',art:'boss_ink816_boss7_mycelium_behemoth',floor:'floor_c22',rules:['light']},

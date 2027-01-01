@@ -426,7 +426,7 @@
     const roam=Object.values(deal.waves).filter(t=>MISSION_HOME[t]!=null&&MISSION_HOME[t]!==idx); this._roamMissions=roam; if(roam.length)this.missionRoamArt?.(roam); this.missionTexNeed?.(Object.values(deal.waves)); try{ Save.save?.(); }catch(e){} return true; }
   /* v8.2.6 แจกไพ่ก่อนเริ่มด่าน: สับ → แจก 1 ใบต่อเวฟ (มินิบอส = 💀) → พลิกเปิด · ใบประจำด่านขอบทอง · NEW = ยังไม่เคยเจอ · แตะเพื่อข้าม */
   /* v8.3.169 ใบ 117: โหลดแผ่นภาพการ์ดที่แจกจริงก่อนโชว์ (รอสูงสุด SIT_CARD_WAIT_MS · ช้า = อีโมจิ) · คืนหน่วยความจำหลังแจกเสร็จ */
-  sitCardKeys(deal){ const L=deal&&deal.labels||{},ks=new Set(); for(const w in L){ const a=L[w]&&L[w].art; if(a&&(typeof ASSET_FX!=='undefined'&&ASSET_FX[a[0]]||/^delve_bossfloor_/.test(a[0])))ks.add(a[0]); } return [...ks]; }
+  sitCardKeys(deal){ const L=deal&&deal.labels||{},ks=new Set(); for(const w in L){ const a=L[w]&&L[w].art; if(a&&(typeof ASSET_FX!=='undefined'&&ASSET_FX[a[0]]||/^delve_(?:bossfloor|node)_/.test(a[0])))ks.add(a[0]); } return [...ks]; }
   sitCardPrep(deal,go){ const all=this.sitCardKeys(deal); for(const k of all)this._stagePinned?.add?.(k); const ks=all.filter(k=>!this.realTex?.(k)); if(!ks.length||!this.ensureGroup)return false; let ok=false; const fire=()=>{ if(ok)return; ok=true; go(); };
     try{ this.ensureGroup(k=>ks.includes(k),fire,{all:true,fx:true,quiet:true}); }catch(e){ return false; } this.time?.delayedCall?.(typeof SIT_CARD_WAIT_MS==='number'?SIT_CARD_WAIT_MS:1500,fire); return true; }
   sitCardFree(deal){ for(const k of this.sitCardKeys(deal)){ this._stagePinned?.delete?.(k); this.texSafeRemove?.(k); } }
@@ -2802,10 +2802,12 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
       A.cd-=dt; if(this.dist(P.x,P.y,A.x,A.y)>A.r&&A.cd<=0){ A.cd=1; this.hurtPlayer?.(4+this.stageIndex,.5); this.floatText?.(P.x,P.y-50,'Back inside!',0xc9a3ff); }
       const S=d.sit; if(A.left<=0||(S&&S.def.pattern==='Shrinking Arena'&&S.state!=='active'&&S.state!=='pending'))this.clearChapterArena(d); } }
   startChapterThornWall(d,angle,r){ if(d.wall)return; const P=this.player,c=Math.cos(angle),s=Math.sin(angle),cx=P.x+c*(r+30),cy=P.y+s*(r+30),half=150,[x1,y1]=inMapPt(cx-s*half,cy+c*half),[x2,y2]=inMapPt(cx+s*half,cy-c*half);
+    const wl=Math.hypot(x2-x1,y2-y1),wn=Math.max(2,Math.round(wl/54)),im=[]; if(this.realTex?.('cs_thorn_piece'))for(let k=0;k<wn;k++){ const t=(k+.5)/wn,o=this.artSpr('cs_thorn_piece',x1+(x2-x1)*t,y1+(y2-y1)*t-8,96,0,{sig:false,depth:-984+t*.5*(y2>y1?1:-1)}); if(o){ if(k%2)o.setFlipX(true); im.push(o); } }   /* v8.3.297 ใบ 149 */
+    if(im.length){ d.wall={x1,y1,x2,y2,len2:Math.max(1,(x2-x1)**2+(y2-y1)**2),left:20,cd:0,im}; return; }
     const g=this.camWorld(this.add.graphics().setDepth(-985)); g.lineStyle(10,0x5b3a2a,.9).lineBetween(x1,y1,x2,y2); g.lineStyle(3,0x9fdc6a,.9).lineBetween(x1,y1,x2,y2);
     for(let k=0;k<=12;k++){ const x=x1+(x2-x1)*k/12,y=y1+(y2-y1)*k/12; g.fillStyle(0x7a4a30,1).fillTriangle(x-6,y+4,x+6,y+4,x,y-12); }
     d.wall={x1,y1,x2,y2,len2:Math.max(1,(x2-x1)**2+(y2-y1)**2),left:20,cd:0,g}; }
-  clearChapterThornWall(d){ d.wall?.g?.destroy?.(); d.wall=null; }
+  clearChapterThornWall(d){ d.wall?.g?.destroy?.(); d.wall?.im?.forEach(o=>o.destroy?.()); d.wall=null; }
   startChapterArena(d){ if(d.arena)return; const P=this.player,r0=Math.max(380,Math.min(460,this.W/(this.viewZoom||1)*.6)); d.arena={x:P.x,y:P.y,r0,r:r0,rMin:190,left:22,cd:1,g:this.camWorld(this.add.graphics().setDepth(-984))}; }
   clearChapterArena(d){ d.arena?.g?.destroy?.(); d.arena?.dk?.destroy?.(); d.arena=null; }
   /* v8.3.217 เจ้าของ: ออกนอกวงม่วง → รอบนอกค่อย ๆ มืด (เต็มที่ใน ARENA_DARK.inS วิ) ในวงยังสว่างให้เห็นทางกลับ · กลับเข้าวง = สว่างคืนเร็ว */

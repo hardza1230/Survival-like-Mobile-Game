@@ -24,6 +24,7 @@
   }
   applySpecialEnemyArt(e,key){
     if(!e||!this.textures.exists(key))return false;
+    if(e._elK&&/^c\d\d_elite$/.test(e._enemyArtKey||''))this.eliteArtSize(e,0);   /* ภาพ Elite ถูกเปลี่ยนเป็นภาพอื่น (Feast/Mimic) → คืนสเกลเดิมก่อน */
     // Normalize source frame coordinates so the existing world circle and box stay fixed.
     const width=e.width||256,ratio=256/width,scale=e.baseScale||e.scaleX||1,body=e.body;
     const circle=body&&body.isCircle?[body.radius,body.offset.x,body.offset.y]:null;
@@ -31,6 +32,9 @@
     if(circle)e.setCircle(circle[0]*ratio,circle[1]*ratio,circle[2]*ratio);
     e.tintColor=null;e.clearTint();this.resetEnemyPresentation(e);return true;
   }
+  /* v8.3.297 ใบ 154: ขยายเฉพาะภาพเป็น px หน่วย · วงโดนตัวในโลกเท่าเดิม · px=0 = คืนค่าเดิม */
+  eliteArtSize(e,px){ const k=px?px/((e.baseScale||1)*256):1/(e._elK||1),b=e.body,c=b&&b.isCircle?[b.radius,b.offset.x,b.offset.y]:null; e._elK=px?k:0; e.baseScale*=k; e._baseScale=e.baseScale; e.setScale(e.baseScale);
+    if(c){ const r=c[0]/k; e.setCircle(r,128-r+(c[1]+c[0]-128)/k,128-r+(c[2]+c[0]-128)/k); } return e; }
   /* v8.3.126 audit 1.4: one place that clears per-life AI/mission fields (path walking, decoys, flee, phase gates) */
   resetEnemyRuntime(e){ if(!e)return; e._cdFirst=false; e._cdhT=null; e._cdSlow=0; if(e._hnTk)this.hunterTrickEnd?.(e); e._hnTk=e._hnFake=e._hnPlant=e._hnLink=null; e._hnBrk=0; e._hnHold=false; e._stGreat=null; e._dmPack=null; e._dmSleep=false; e._dvT=null; e._dvJ=null; e._dvDeep=null; e._dvGrow=0; e._dvKid=false; e._splitKid=false; e._goldMochi=false; e._nest=null; e._flAt=0; e._floorAt=0; e._honeyT=0; e._syrT=0; this.hhChargeRelease?.(e,true); e._hhBasic=false;
     e._hunter=e._hunterOwner=e._hcTag=e._kitchenOwner=null;e._hcBrute=false;e._soulBoss=false;e._ggPart=null;e._golem=false;e._hhPow=false;e._hhOwner=null;e._hhMut=null;e._hhShell=0;e._hhShT=null;e._hhKid=false;e._hhMin=null;

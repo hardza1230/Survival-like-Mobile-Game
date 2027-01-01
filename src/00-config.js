@@ -489,6 +489,7 @@ const SUPPORT_CHAIN_SEC=1.5, SUPPORT_CHAIN=[{share:.25,gap:.38,dur:.36,hit:.14},
 const SUPPORT_ROLE={momo:'big',sesame:'big',mint:'crowd',taro:'crowd',cocoa:'guard',yuzu:'weak'};
 const SUPPORT_STRIKE={momo:4,mint:2,cocoa:3,taro:3,yuzu:3,sesame:3};   // เฟรมที่เหวี่ยงโดนในชีต attack
 const SUPPORT_FOOT={momo:[5,8,8],mint:[7,10,10],cocoa:[3,6,11],taro:[5,6,6],yuzu:[6,6,6],sesame:[14,6,6]};   // ขอบว่างใต้เท้า (px ของเฟรม 128) ชีตยืน/วิ่ง/ตี วัดจากไฟล์จริง
+const SUP_ART148={momo:['duo_momo_berry','sup_momo_mark'],cocoa:['duo_cocoa_fist','sup_cocoa_taunt'],yuzu:['duo_yuzu_comet','sup_yuzu_juice']};   // v8.3.297 ใบ 148 · โหลดเฉพาะตัวรองที่เลือก
 const SUPPORT_BOT_FX={
   momo:{name:'Strawberry Rebound',em:'🍓',style:'rain',range:170,shot:'bpx_momo810_seed',ss:44,hit:'bpx_momo810_pellethit',hs:70,uq:'bpx_momo810_pinball',us:120},
   mint:{name:'Mint Gale',em:'🌬️',style:'ring',range:170,shot:'bpx_mint819_shard',ss:40,hit:'bpx_mint819_hit',hs:64,uq:'vfx_glacier_bloom'},

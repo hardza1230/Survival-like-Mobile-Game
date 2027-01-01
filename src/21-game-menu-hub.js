@@ -487,7 +487,7 @@
   icoText(t,key,i,box,k=1.35){ if(!t)return t; const s=String(t.text),n=s.indexOf(' '),z=t.scaleX||1,fs=(parseFloat(t.style?.fontSize)||12)*k*z,left=t.x-t.displayWidth*t.originX,w0=t.displayWidth,ic=n>0?this.icoImg?.(key,i,0,0,fs):null; if(!ic)return t;
     const ox=t.originX; t.setText(s.slice(n+1)); const w=fs+3+t.displayWidth,l=left+(w0-w)*ox; t.setOrigin(0,t.originY); t.x=l+fs+3; ic.setPosition(l+fs/2,t.y+(.5-t.originY)*t.displayHeight); (box||this.menu).add(ic); t._ico=ic; return t; }
   loadMenuSheet(k){ const L=this._mSheetL||(this._mSheetL={}); if(L[k]||this.textures.exists(k)||!this.load||!ASSET_SHEETS[k])return; L[k]=1; const scr=this.menuScreen;
-    this.load.once('filecomplete-spritesheet-'+k,()=>{ L[k]=0; if(this.state==='menu'&&this.menuScreen===scr)this.buildMenuScreen(); }); this.load.spritesheet(k,verUrl(ASSET_SHEETS[k].url),{frameWidth:ASSET_SHEETS[k].frame,frameHeight:ASSET_SHEETS[k].frame}); if(!this.load.isLoading())this.load.start(); }
+    this.load.once('filecomplete-spritesheet-'+k,()=>{ L[k]=0; if(this.state==='menu'&&this.menuScreen===scr&&!this._diffC?.active)this.buildMenuScreen(); }); this.load.spritesheet(k,verUrl(ASSET_SHEETS[k].url),{frameWidth:ASSET_SHEETS[k].frame,frameHeight:ASSET_SHEETS[k].frame}); if(!this.load.isLoading())this.load.start(); }
   pwArt(key,x,y,w,h){ if(!ASSET_IMAGES[key])return null; if(!this.textures.exists(key)){ const L=this._mSheetL||(this._mSheetL={}); if(!L[key]&&this.load){ L[key]=1; const scr=this.menuScreen; this.load.once('filecomplete-image-'+key,()=>{ L[key]=0; if(this.state==='menu'&&this.menuScreen===scr)this.buildMenuScreen(); }); this.load.image(key,verUrl(ASSET_IMAGES[key])); if(!this.load.isLoading())this.load.start(); } return null; }
     const o=this.add.image(x,y,key).setDisplaySize(w,h); this.menu.add(o); return o; }
   pwCard(x,y,w,h,accent){ const g=this.add.graphics(); g.fillStyle(accent?0x423039:0x261e30,.97).fillRoundedRect(x,y,w,h,14).lineStyle(accent?1.8:1,accent?0xf4d9a1:0x6d536d,accent?.95:.8).strokeRoundedRect(x,y,w,h,14); this.menu.add(g); return g; }
@@ -1188,7 +1188,7 @@
     if(!amapOpen(hit.id)){ const nd=amapNode(hit.id); this.menuToast(nd&&(nd.type==='city'||nd.type==='boss')?AMAP_TYPES[nd.type].emoji+' '+AMAP_TYPES[nd.type].name+' at Floor '+hit.d+' · dig a path to reach it':'🌫️ Clear a connected room to open this one','#ff9bb5'); return; }
     this.atlasSelect(hit.id); }
   atlasSelect(id){ this._amapSel=id; const mt=mapTable(); if(mt.node!==id){ mt.node=id; Save.save(); } this.atlasRing(); this.atlasPanel(); }
-  loadRootMapArt(){ if(this._rhArt)return; const miss=['delve_node_normal','delve_node_vault','delve_node_shrine','delve_node_elite','delve_node_city','delve_node_boss','delve_home','delve_cleared_mark','amap_trial','amap_siege'].filter(k=>ASSET_IMAGES[k]&&!this.realTex(k)); if(!miss.length)return; this._rhArt=true;
+  loadRootMapArt(){ if(this._rhArt)return; const miss=['delve_node_glaze','delve_node_gauntlet','delve_node_delirium','delve_node_goldvault','delve_node_normal','delve_node_vault','delve_node_shrine','delve_node_elite','delve_node_city','delve_node_boss','delve_home','delve_cleared_mark','amap_trial','amap_siege'].filter(k=>ASSET_IMAGES[k]&&!this.realTex(k)); if(!miss.length)return; this._rhArt=true;
     try{ this.ensureGroup(k=>miss.includes(k),()=>{ this._rhArt=false; if(this.state==='menu'&&this.menuScreen==='atlas'&&this._amView?.active){ this.atlasBand(); this.atlasPanel(); } },{all:true,quiet:true}); }catch(e){ this._rhArt=false; } }
   buildAtlasMap(){
     const w=this.W,h=this.H; this._amLayout=null; this._amMore=false; this._amFling?.stop?.(); const L=this.atlasLayout(),dv=delveSave(),next=amapNext();
@@ -1595,7 +1595,7 @@
     if(this.state!=='play'||!['wave','mini'].includes(this.mode)||!this.usesStoryBudget?.()||(this._goldMochiN||0)>=GOLD_MOCHI_MAX)return;
     this._goldMochiT=(this._goldMochiT||0)+dt; if(this._goldMochiT<GOLD_MOCHI_AFTER)return;
     const sf=this._sigForce; this._sigForce=true; let g=null; try{ g=this.spawnEnemy('basic',Math.random()*Math.PI*2,210); }finally{ this._sigForce=sf; } if(!g){ this._goldMochiT=GOLD_MOCHI_AFTER-2; return; }   /* สนามเต็ม → ลองใหม่ทุก 2 วิ */
-    this._goldMochiN=(this._goldMochiN||0)+1; this._goldMochiE=g; g._goldMochi=true; this.foeTough?.(g); g.xp=0; g.tintColor=GOLD_TINT; g.setTint?.(GOLD_TINT); g.baseScale=(g.baseScale||g.scaleX||1)*1.3; g.setScale?.(g.baseScale);
+    this._goldMochiN=(this._goldMochiN||0)+1; this._goldMochiE=g; g._goldMochi=true; this.foeTough?.(g); g.xp=0; g.tintColor=GOLD_TINT; g.setTint?.(GOLD_TINT); g.baseScale=(g.baseScale||g.scaleX||1)*1.3; g.setScale?.(g.baseScale); this.specialFoeArt?.(g,'gold_mochi',130,()=>g._goldMochi);   /* v8.3.297 ใบ 151 */
     this.showBanner('✨ Golden Mochi!','Pop it for a full level of EXP',1400); }
   goldMochiPop(e){ if(!e?._goldMochi)return; e._goldMochi=false; if(this._goldMochiE===e)this._goldMochiE=null; this._goldMochiT=0; this.burst?.(e.x,e.y,GOLD_TINT); this.floatText?.(e.x,e.y-50,'✨ +1 Level EXP',GOLD_TINT);
     const go=()=>{ if(this.player?.active!==false&&this.state!=='dead'&&this.state!=='menu')this.gainXp((this.xpNext||0)/(this.player.xpMul||1)); }; this.time?.delayedCall?this.time.delayedCall(0,go):go(); }

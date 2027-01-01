@@ -76,6 +76,7 @@ const ASSET_SHEETS = {
   power57_icons:{url:'assets/art/mobile_ui_789/gear_power57_icons.webp',frame:192},
   st_icons:{url:'assets/art/status_fx/st_icons.webp',frame:64},   // v8.0.85 ใบ 62 ไอคอนสถานะ 6×4 (ST62_ICON)
   ic_lollipop:{url:'assets/art/gumdrops139/ic_lollipop.webp',frame:128},shop_lolli_packs:{url:'assets/art/gumdrops139/shop_lolli_packs.webp',frame:128},shop_offers:{url:'assets/art/gumdrops139/shop_offers.webp',frame:96},   /* v8.3.296 ใบ 139/144/145 โหลดตอนใช้ผ่าน icoImg */
+  stage_emblems:{url:'assets/art/emblem155/stage_emblems.webp',frame:96},diff_crests:{url:'assets/art/emblem155/diff_crests.webp',frame:96},defeat_heroes:{url:'assets/art/misc151/defeat_heroes.webp',frame:256},   // v8.3.297 ใบ 151/155 (menu/ผลแพ้)
   set144_icons:{url:'assets/art/settings144/set144_icons.webp',frame:96},perk145_icons:{url:'assets/art/power145/perk145_icons.webp',frame:64},elite145_icons:{url:'assets/art/power145/elite145_icons.webp',frame:64},fill145_icons:{url:'assets/art/power145/fill145_icons.webp',frame:96},
   menu59_icons:{url:'assets/art/mobile_ui_789/menu59_icons.webp',frame:192},   // v8.0.79 ใบ 59 ไอคอนเมนู (6×4)   // v8.0.77 ใบ 57 ไอคอนหน้า Weave/Equipment/Merge/Forge (6×4)
   xp_orbs:{url:'assets/art/exp/xp_orbs.webp',frame:96},   // v7.9.26 ใบ 29 Flavor Drops: 6 แถว = T1–T6 × 6 เฟรม (anim xp_t1…xp_t6 สร้างใน xpOrbAnim)
@@ -354,6 +355,7 @@ const ASSET_SHEETS = {
   mb6_sporewarden:{ url:'assets/mb6_sporewarden_sheet.webp', frame:256, anim:{frames:2,rate:4,yoyo:true} },
   mb7_fungal_juggernaut:{ url:'assets/mb7_fungal_juggernaut_sheet.webp', frame:256, anim:{frames:2,rate:3,yoyo:true} },
   boss7_mycelium_behemoth:{ url:'assets/boss7_mycelium_behemoth_sheet.webp', frame:256, anim:{frames:2,rate:3,yoyo:true} },
+  /* v8.3.297 ใบ 154 Elite ประจำด่าน: เดิน 0–7 · โจมตี 8–15 · ตาย 16–19 */ c11_elite:{url:'assets/art/elite154/c11_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c12_elite:{url:'assets/art/elite154/c12_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c13_elite:{url:'assets/art/elite154/c13_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c14_elite:{url:'assets/art/elite154/c14_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c15_elite:{url:'assets/art/elite154/c15_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c22_elite:{url:'assets/art/elite154/c22_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c23_elite:{url:'assets/art/elite154/c23_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c24_elite:{url:'assets/art/elite154/c24_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},c25_elite:{url:'assets/art/elite154/c25_elite.webp',frame:256,facingLeft:false,anim:{frames:8,rate:9},actions:{windup:{frames:[8,9,10],rate:12},attack:{frames:[10,11,12,13,14,15],rate:20},death:{frames:[16,17,18,19],rate:10}}},
   c21_crown_sapling_animated:{url:'assets/art/motion-phase4/elite_summons__c21_crown_sapling_sheet.webp',frame:256,facingLeft:false,anim:{frames:6,rate:8},actions:{idle:{frames:[6,7],rate:4},hurt:{frames:[12,13],rate:16},death:{frames:[14,15],rate:8},attack:{frames:[16,17,18,19,20,21,22,23],rate:24}}},
   mini_jelly_animated:{url:'assets/art/motion-phase4/elite_summons__mini_jelly_sheet.webp',frame:256,facingLeft:false,anim:{frames:6,rate:8},actions:{idle:{frames:[6,7],rate:4},hurt:{frames:[12,13],rate:16},death:{frames:[14,15],rate:8},attack:{frames:[16,17,18,19,20,21,22,23],rate:24}}},
   c3_elite_animated:{url:'assets/art/motion-phase4/elite_summons__c3_elite_sheet.webp',frame:256,facingLeft:false,anim:{frames:6,rate:8},actions:{idle:{frames:[6,7],rate:4},hurt:{frames:[12,13],rate:16},death:{frames:[14,15],rate:8},attack:{frames:[16,17,18,19,20,21,22,23],rate:24}}},
@@ -602,6 +604,27 @@ const ASSET_FX = {
   sup100_wave_mint:{url:'assets/art/support100/sup100_wave_mint.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
   sup100_hit_mint:{url:'assets/art/support100/sup100_hit_mint.webp',fw:112,fh:112,frames:6,rate:20,anchor:'center'},
   sup100_wave_cocoa:{url:'assets/art/support100/sup100_wave_cocoa.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
+  /* v8.3.297 ใบ 147/148/149/151/152 (โหลดเมื่อใช้ · ไม่มีภาพ = ของเดิม) */
+  gmk_snowball:{url:'assets/art/boss147/gmk_snowball.webp',fw:200,fh:200,frames:1,rate:8,anchor:'center'},
+  gmk_bomb_shroom:{url:'assets/art/boss147/gmk_bomb_shroom.webp',fw:112,fh:112,frames:8,rate:8,anchor:'center'},
+  gmk_heal_flower:{url:'assets/art/boss147/gmk_heal_flower.webp',fw:96,fh:96,frames:9,rate:8,anchor:'center'},
+  gmk_oil:{url:'assets/art/boss147/gmk_oil.webp',fw:192,fh:160,frames:1,rate:8,anchor:'center'},
+  gmk_oil_burn:{url:'assets/art/boss147/gmk_oil_burn.webp',fw:160,fh:160,frames:8,rate:10,anchor:'center',loop:true},
+  gmk_vault_pad:{url:'assets/art/boss147/gmk_vault_pad.webp',fw:112,fh:112,frames:3,rate:8,anchor:'center'},
+  duo_cocoa_fist:{url:'assets/art/duo148/duo_cocoa_fist.webp',fw:256,fh:256,frames:1,rate:8,anchor:'center'},
+  duo_yuzu_comet:{url:'assets/art/duo148/duo_yuzu_comet.webp',fw:128,fh:128,frames:1,rate:8,anchor:'center'},
+  duo_momo_berry:{url:'assets/art/duo148/duo_momo_berry.webp',fw:96,fh:96,frames:1,rate:8,anchor:'center'},
+  sup_momo_mark:{url:'assets/art/duo148/sup_momo_mark.webp',fw:64,fh:64,frames:1,rate:8,anchor:'center'},
+  sup_cocoa_taunt:{url:'assets/art/duo148/sup_cocoa_taunt.webp',fw:64,fh:64,frames:1,rate:8,anchor:'center'},
+  sup_yuzu_juice:{url:'assets/art/duo148/sup_yuzu_juice.webp',fw:64,fh:64,frames:1,rate:8,anchor:'center'},
+  sm_c31_scare:{url:'assets/art/story_maps133/sm_c31_scare.webp',fw:128,fh:128,frames:2,rate:8,anchor:'center'},
+  sm_touch:{url:'assets/art/story_maps133/sm_touch.webp',fw:96,fh:96,frames:2,rate:8,anchor:'center'},
+  cs_thorn_piece:{url:'assets/art/hollow152/cs_thorn_piece.webp',fw:160,fh:100,frames:1,rate:8,anchor:'center'},
+  gold_mochi:{url:'assets/art/misc151/gold_mochi.webp',fw:160,fh:160,frames:8,rate:12,anchor:'center',loop:true},
+  gold_mochi_death:{url:'assets/art/misc151/gold_mochi_death.webp',fw:160,fh:160,frames:8,rate:16,anchor:'center'},
+  ravenous_one:{url:'assets/art/hollow152/ravenous_one.webp',fw:192,fh:192,frames:8,rate:9,anchor:'center',loop:true},
+  ravenous_one_attack:{url:'assets/art/hollow152/ravenous_one_attack.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},
+  ravenous_one_death:{url:'assets/art/hollow152/ravenous_one_death.webp',fw:192,fh:192,frames:4,rate:9,anchor:'center'},
   sup100_beam_taro:{url:'assets/art/support100/sup100_beam_taro.webp',fw:512,fh:64,frames:8,rate:24,anchor:'left'},
   sup100_hit_taro:{url:'assets/art/support100/sup100_hit_taro.webp',fw:112,fh:112,frames:6,rate:24,anchor:'center'},
   sup100_heal_yuzu:{url:'assets/art/support100/sup100_heal_yuzu.webp',fw:256,fh:256,frames:8,rate:16,anchor:'center'},

@@ -112,7 +112,7 @@
       const coverKey=['chapter1_cover','chapter2_cover','chapter3_cover'][i],art=coverKey&&this.textures.exists(coverKey)?this._coverImage(x+2,y+2,cw-4,ch-4,coverKey):null;if(art)this.menu.add(art);
       const g=this.add.graphics();g.fillStyle(open?0x17101f:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xffc85a:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xffc85a,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}
-      const icon=this.add.text(x+30,y+ch/2,open?c.emoji:'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#fff4df':'#98909f'}).setOrigin(0,0);
+      const icon=(open&&this.icoImg?.('stage_emblems',15+i,x+30,y+ch/2,48))||this.add.text(x+30,y+ch/2,open?c.emoji:'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#fff4df':'#98909f'}).setOrigin(0,0);
       const desc=this.add.text(x+57,y+40,c.desc,{fontFamily:'sans-serif',fontSize:'9px',color:open?'#cfc2d5':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
       const state=this.add.text(x+cw-13,y+ch/2,open?'Enter  ▶':i===0&&!tutorialPassed?'Clear Tutorial':c.ready?('Clear Chapter '+i):'Coming soon',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#ffe08a':'#756d7e'}).setOrigin(1,0.5);
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.selectedChapter=i;this.menuScreen='stage';this.buildMenuScreen();}:()=>this.showBanner('🔒 '+c.name,i===0&&!tutorialPassed?'Clear the Tutorial card above to unlock Chapter 1':c.ready?'Defeat The Great Hunger and clear Chapter 1 first':'This Chapter is in development',1200));
@@ -122,7 +122,7 @@
       const art=this.textures.exists('chapter_endgame_cover')?this._coverImage(x+2,y+2,cw-4,ch-4,'chapter_endgame_cover'):null;if(art)this.menu.add(art);
       const g=this.add.graphics();g.fillStyle(open?0x1a1030:0x1d1924,art?0.48:0.97);g.fillRoundedRect(x,y,cw,ch,15);g.lineStyle(open?2.4:1.5,open?0xc58bff:0x4b4354,open?0.95:0.65);g.strokeRoundedRect(x,y,cw,ch,15);
       if(open){g.fillStyle(0xc58bff,0.12);g.fillRoundedRect(x+3,y+3,cw-6,ch-6,12);}
-      const icon=this.add.text(x+30,y+ch/2,open?'🌙':'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,'Endgame',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#f3e4ff':'#98909f'}).setOrigin(0,0);
+      const icon=(open&&this.icoImg?.('stage_emblems',18,x+30,y+ch/2,48))||this.add.text(x+30,y+ch/2,open?'🌙':'🔒',{fontSize:open?'30px':'25px'}).setOrigin(0.5),name=this.add.text(x+57,y+18,'Endgame',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:open?'#f3e4ff':'#98909f'}).setOrigin(0,0);
       const desc=this.add.text(x+57,y+40,'Dream Gate · step into the Hunger’s nightmares',{fontFamily:'sans-serif',fontSize:'9px',color:open?'#d4c2e6':'#746d7a',wordWrap:{width:cw-150},maxLines:2}).setOrigin(0,0);
       const state=this.add.text(x+cw-13,y+ch/2,open?'Enter  ▶':'Finish Chapter 3',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'10px',color:open?'#e2b8ff':'#756d7e'}).setOrigin(1,0.5);
       this.menu.add([g,icon,name,desc,state]);this._zone(x,y,cw,ch,open?()=>{this.menuScreen='dream';this.buildMenuScreen();}:()=>this.showBanner('🔒 Endgame','Finish the story (Chapter 3) to unlock the Endgame',1200));
@@ -202,7 +202,7 @@
     this.tapZones=[]; this._zone(0,sy,W,H,()=>{},'none');
     DIFFS.slice(0,3).forEach((d,k)=>{ const y=py+96+k*(bh+gap),bx=px+14,bw=pw-28,got=(mask&STORY_DIFF_STARS[k])===STORY_DIFF_STARS[k],b=this.add.graphics();
       b.fillStyle(0x3a2a4c,1).fillRoundedRect(bx,y,bw,bh,14).lineStyle(2,d.color,1).strokeRoundedRect(bx,y,bw,bh,14); c.add(b);
-      T(bx+16,y+22,d.emoji+' '+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); { const p=this.powerStatus?.(idx,k+1); if(p)T(bx+138,y+22,'⚡ '+p.rec,13,p.hex,true,0); } T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
+      { const q=this.icoImg?.('diff_crests',k,bx+26,y+21,32); if(q)c.add(q); T(q?bx+46:bx+16,y+22,(q?'':d.emoji+' ')+STORY_DIFF_NAMES[k],16,'#ffffff',true,0); } { const p=this.powerStatus?.(idx,k+1); if(p)T(bx+138,y+22,'⚡ '+p.rec,13,p.hex,true,0); } T(bx+bw-16,y+22,'★'.repeat(k+1)+'☆'.repeat(2-k)+(got?'  ✓':''),15,got?'#8ff0b0':'#ffd84a',true,1);
       T(bx+16,y+61,'🎁 '+areaGearText(storyAreaLevel(idx,k+1))+(k===2&&BOSS_GMK_HARD[idx]?' · Boss uses 2 tricks':k===1&&idx>=2?' · Some Elites have mods':''),11,'#ffe08a',true,0); T(bx+16,y+44,k?'Monster HP ×'+d.hp+(k===2?' (bosses ×4.5)':'')+' · damage ×'+d.dmg+' · rewards ×'+d.reward+(k===2?' · mods':''):'Normal monsters · normal rewards',10,'#d8cde2',false,0);
       this._zone(bx,y,bw,bh,()=>{ this.tapZones=[]; c.destroy(); this._diffC=null; go(k+1); }); this.tapZones[this.tapZones.length-1].tag='diff_'+(k+1); });
     const cy=py+ph-28; T(W/2,cy,'Cancel',13,'#ffb4b4',true); this._zone(W/2-70,cy-16,140,32,close); const z=this.tapZones[this.tapZones.length-1]; z.back=true; z.tag='diff_cancel';
@@ -1235,7 +1235,7 @@
     const cw=Math.min(w-28,400),cx=(w-cw)/2,ch=Math.max(124,Math.min(176,(h-top-64)/list.length-10)),full=!!Save.gearInventoryFull?.(); let y=top+8;   /* v8.3.284 กระเป๋าเต็ม = ไม่ให้เปิดหีบ (เดิมของถูกย่อยเป็น Thread หลังจ่าย Sugar) */
     list.forEach(c=>{ const isS=c.id==='sugar',isFree=c.id==='silver'&&free,cs=isS?c.sugar:chestSugarCost(c),can=isS?sug>=c.sugar:(isFree||sug>=cs),g=this.add.graphics(); g.fillStyle(0x000000,.35).fillRoundedRect(cx+3,y+5,cw,ch,20);
       const card=this.tuPanel('bz_chest_card',0,cx,y,cw,ch); if(card){ g.destroy(); this.menu.add(card); } else { g.fillStyle(c.bg,.96).fillRoundedRect(cx,y,cw,ch,20).lineStyle(3,c.edge,1).strokeRoundedRect(cx,y,cw,ch,20); this.menu.add(g); }
-      const isz=Math.min(ch*.7,110),im=this.chestVisual(isS?{id:'silver'}:c,cx+isz*.5+14,y+ch/2,isz); if(isS&&im.setTint)im.setTint(SUGAR_CHEST_TINT); this.menu.add(im);
+      const isz=Math.min(ch*.7,110),sa=isS&&this.realTex('chest_sugar'),im=this.chestVisual(isS&&!sa?{id:'silver'}:c,cx+isz*.5+14,y+ch/2,isz); if(isS&&!sa&&im.setTint)im.setTint(SUGAR_CHEST_TINT); this.menu.add(im);
       this.hubTween({targets:im,y:y+ch/2-5,duration:1300+(c.id==='gold'?200:isS?400:0),yoyo:true,repeat:-1,ease:'Sine.inOut'});
       const tx=cx+isz+24,tw=cw-isz-(card?40:34),small=ch<150;
       { const nt=this.add.text(tx,y+(card?18:14),c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:(small?16:19)+'px',color:c.title,stroke:'#1a0f1e',strokeThickness:3}); let f=small?16:19; while(nt.width>tw&&f>12)nt.setFontSize(--f+'px'); this.menu.add(nt); }
@@ -1282,7 +1282,7 @@
     this._gachaBusy=true; this.setMenuScroll(0); this.stopHubMotion?.(); this.menu.removeAll(true); this.tapZones=[]; this._chestOpen=true;
     const w=this.W,h=this.H,bg=this.add.rectangle(0,0,w,h,0x090510,.97).setOrigin(0),title=this.add.text(w/2,h*.14,c.name,{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'24px',color:c.title}).setOrigin(.5);
     const ok='chest_'+(c.art||c.id)+'_open',anim=this.realTex(ok); if(anim)this.tuFrames(ok);
-    const glow=this.add.image(w/2,h*.47,'vfx_glow').setScale(.4).setAlpha(.3).setTint(c.tint),chest=anim?this.add.image(w/2,h*.47,ok,'cell0').setDisplaySize(230,230):this.chestVisual(c.art?{id:c.art}:c,w/2,h*.47,170),cs=chest.scale; if(c.art){ chest._tint0=c.tint; chest.setTint?.(c.tint); }
+    const glow=this.add.image(w/2,h*.47,'vfx_glow').setScale(.4).setAlpha(.3).setTint(c.tint),chest=anim?this.add.image(w/2,h*.47,ok,'cell0').setDisplaySize(230,230):this.chestVisual(c.art?{id:c.art}:c,w/2,h*.47,170),cs=chest.scale; if(c.art&&!c.own){ chest._tint0=c.tint; chest.setTint?.(c.tint); }
     const status=this.add.text(w/2,h*.66,'',{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'14px',color:'#c7bdd6'}).setOrigin(.5);
     glow.setVisible(false);this.menu.add(bg);this.revealBackdrop?.(this.menu,w,h);this.menu.add([title,glow,chest,status]); this.menu.setVisible(true); this.chestSfxLoad?.(); { const tt=this.add.text(w/2,Math.max(26,h*.065),'🍬 Sugar '+(Save.data.sugar||0),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'15px',color:'#cfe9ff',stroke:'#1a0f1e',strokeThickness:4,backgroundColor:'#2a1d3acc',padding:{x:12,y:5}}).setOrigin(.5); this.menu.add(tt); this._chestThrTxt=tt; }   // v8.0.70 เจ้าของ: หน้าเปิดหีบบอกยอดที่เหลือ · v8.3.178 เป็น 🍬 Sugar (หีบจ่ายด้วย Sugar)
     this.chestCharge({tier,chest,glow,status,anim},skip=>{ try{ let it=null; delete Save.data.pendingChest; for(const t of c.order?[tier,...c.order]:[tier,'epic','rare','common']){ it=this.grantGear(t,{gacha:true,itemLevel:ilv,pick:t===tier?pick:null}); if(it)break; } if(!it){ if(c.refund)c.refund(); else Save.addSugar(Math.round(chestSugarCost(c)*.5)); } if(this._chestThrTxt?.active)this._chestThrTxt.setText('🍬 Sugar '+(Save.data.sugar||0));
@@ -1722,7 +1722,7 @@
     if(this._gachaBusy||this.bagFullGo?.())return;if((Save.data.sugar||0)<cost){Sfx.error();this.showBanner('🍬 Not enough Sugar','Requires '+cost+' Sugar (Lv '+lvObj.lo+'-'+lvObj.hi+')',1300);return;}
     if(!Save.spend(cost))return;
     /* v8.3.216 เจ้าของ: เปิดด้วยฉากเดียวกับ Silver/Gold (ทุบ 3 ที · พลิกล็อก · เงาปริศนา) · ราคา โอกาส iLv และเงินคืนเท่าเดิม */
-    this._chestBack=null; this.openChest({id:'sugar',art:'silver',name:'Sugar Chest',title:'#ffd0e8',tint:SUGAR_CHEST_TINT,odds:SUGAR_CHEST_ODDS,ilv,order:['rare','common','epic'],refund:()=>{ Save.addSugar(120); Save.addThreads(6); },refundTxt:'Refund 🍬120 · 🧶6'},'sugar');
+    const sa=this.realTex?.('chest_sugar_open'); this._chestBack=null; this.openChest({id:'sugar',art:sa?'sugar':'silver',own:sa,name:'Sugar Chest',title:'#ffd0e8',tint:SUGAR_CHEST_TINT,odds:SUGAR_CHEST_ODDS,ilv,order:['rare','common','epic'],refund:()=>{ Save.addSugar(120); Save.addThreads(6); },refundTxt:'Refund 🍬120 · 🧶6'},'sugar');
   }
   applyMeta(){ this.clearJewels?.(); if(this.player){this.player._tagIgnite=0;this.player._tagChill=0;this.player._tdBerserk=false;this.player._cond={};}
     const p=this.player;
