@@ -1,4 +1,5 @@
 const CHANGELOG = [
+  {v:'8.3.298',date:'2027-01-01',title:'Mochi Town Orchard',items:['Snack Cart after C2-4: load 4 snacks and choose how far to go','Peach Trees after C2-5 and a Beehive after C3-1','The Bakery after C3-2: Berry cake and Peach pie']},
   {v:'8.3.297',date:'2027-01-01',title:'Real Art for Bosses, Elites and Dreams',items:['Bosses, Support heroes and Duo moves now use hand-painted art','Nine stages have their own Elite monster, and every stage has its own badge','Dream Gate bridges, island edges and the Sugar Chest have a new look','Boss Rush no longer carries over into Story stages','Hunt the Threat pays more currency on higher tiers']},
   {v:'8.3.296',date:'2027-01-01',title:'New Art Everywhere',items:['Monster Cards have their own paintings, all 124 of them','Mochi Garden has new houses, crops, grass and a shop counter','New icons for Settings, Wardrobe perks, Elite monsters and Dream Filling']},
   {v:'8.3.295',date:'2027-01-01',title:'See Every Mod',items:['Equipment always shows every mod on an item, even with a full bag']},

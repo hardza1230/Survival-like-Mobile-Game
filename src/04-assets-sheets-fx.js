@@ -604,6 +604,7 @@ const ASSET_FX = {
   sup100_wave_mint:{url:'assets/art/support100/sup100_wave_mint.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
   sup100_hit_mint:{url:'assets/art/support100/sup100_hit_mint.webp',fw:112,fh:112,frames:6,rate:20,anchor:'center'},
   sup100_wave_cocoa:{url:'assets/art/support100/sup100_wave_cocoa.webp',fw:384,fh:384,frames:8,rate:18,anchor:'center'},
+  /* v8.3.298 ใบ 142/146 เมืองโมจิรอบ 2 (โหลดเฉพาะหน้าเมือง) */ town2_bee:{url:'assets/art/town/town2_bee.webp',fw:48,fh:48,frames:6,rate:14,anchor:'center',loop:true},town2_cart_run:{url:'assets/art/town/town2_cart_run.webp',fw:256,fh:200,frames:8,rate:12,anchor:'center',loop:true},town2_petals:{url:'assets/art/town/town2_petals.webp',fw:192,fh:192,frames:8,rate:14,anchor:'center'},town2_smoke:{url:'assets/art/town/town2_smoke.webp',fw:64,fh:96,frames:8,rate:7,anchor:'center',loop:true},
   /* v8.3.297 ใบ 147/148/149/151/152 (โหลดเมื่อใช้ · ไม่มีภาพ = ของเดิม) */
   gmk_snowball:{url:'assets/art/boss147/gmk_snowball.webp',fw:200,fh:200,frames:1,rate:8,anchor:'center'},
   gmk_bomb_shroom:{url:'assets/art/boss147/gmk_bomb_shroom.webp',fw:112,fh:112,frames:8,rate:8,anchor:'center'},
