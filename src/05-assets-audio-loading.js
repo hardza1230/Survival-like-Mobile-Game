@@ -1142,6 +1142,7 @@ function registerRootKnightAnimations(scene){
 }
 
 function isArtKey(k){ return ASSET_IMAGES[k]||ASSET_SHEETS[k]; }
+const DEFEAT_HEROES=['momo','mint','cocoa','taro','yuzu','sesame'];   // ลำดับช่องใน defeat_heroes
 const ELITE154=['c11','c12','c13','c14','c15',null,'c22','c23','c24','c25'],ELITE154_PX=130;   // v8.3.297 ใบ 154: Elite ประจำด่าน · ช่องภาพ 130 หน่วย (ตัวสูง ~100) · วงโดนตัวเท่าเดิม
 const STAGE_SHEETS=[
   ['boss1','e_ant_worker_animated','e_ant_scout_animated','e_ant_spitter_animated','e_ant_soldier_animated','e_ant_drone_animated','e_acid_animated'],['boss2','e_drain_slime_animated','e_drain_dasher_animated','e_drain_caster_animated','e_drain_bomber_animated','e_drain_tank_animated'],['boss3','e_fire_ember_animated','e_fire_chili_animated','e_fire_grinder_animated','e_fire_bomber_animated','e_fire_golem_animated'],['boss4','e_ice_wisp_animated','e_ice_shard_animated','e_ice_caster_animated','e_ice_bomber_animated','e_ice_guardian_animated'],['boss5_sovereign','boss5','mb5_banquet_executioner','e_void_crumb_animated','e_crown_ripper_animated','e_banquet_eye_animated','e_maw_truffle_animated','e_royal_oven_sentinel_animated'],

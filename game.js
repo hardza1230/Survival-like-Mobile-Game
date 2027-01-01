@@ -101,7 +101,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.296';
+const GAME_VERSION = '8.3.297';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -517,6 +517,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.297',date:'2027-01-01',title:'Real Art for Bosses, Elites and Dreams',items:['Bosses, Support heroes and Duo moves now use hand-painted art','Nine stages have their own Elite monster, and every stage has its own badge','Dream Gate bridges, island edges and the Sugar Chest have a new look','Boss Rush no longer carries over into Story stages','Hunt the Threat pays more currency on higher tiers']},
   {v:'8.3.296',date:'2027-01-01',title:'New Art Everywhere',items:['Monster Cards have their own paintings, all 124 of them','Mochi Garden has new houses, crops, grass and a shop counter','New icons for Settings, Wardrobe perks, Elite monsters and Dream Filling']},
   {v:'8.3.295',date:'2027-01-01',title:'See Every Mod',items:['Equipment always shows every mod on an item, even with a full bag']},
   {v:'8.3.294',date:'2027-01-01',title:'Your Garden Is a Town',items:['Mochi Garden is now a little farm town: swipe to pick crops, drag seeds over the soil, cook snacks and serve your guests','Rescued mochi can do every job for you, and keep selling snacks while you are away','Clear Chapter 2 stages to open new things: Red beans, the Well and the Tea House','All Sugar you spent on garden camps and Bloom came back, and trips that were still out were paid']},
@@ -6975,6 +6976,7 @@ function registerRootKnightAnimations(scene){
 }
 
 function isArtKey(k){ return ASSET_IMAGES[k]||ASSET_SHEETS[k]; }
+const DEFEAT_HEROES=['momo','mint','cocoa','taro','yuzu','sesame'];   // ลำดับช่องใน defeat_heroes
 const ELITE154=['c11','c12','c13','c14','c15',null,'c22','c23','c24','c25'],ELITE154_PX=130;   // v8.3.297 ใบ 154: Elite ประจำด่าน · ช่องภาพ 130 หน่วย (ตัวสูง ~100) · วงโดนตัวเท่าเดิม
 const STAGE_SHEETS=[
   ['boss1','e_ant_worker_animated','e_ant_scout_animated','e_ant_spitter_animated','e_ant_soldier_animated','e_ant_drone_animated','e_acid_animated'],['boss2','e_drain_slime_animated','e_drain_dasher_animated','e_drain_caster_animated','e_drain_bomber_animated','e_drain_tank_animated'],['boss3','e_fire_ember_animated','e_fire_chili_animated','e_fire_grinder_animated','e_fire_bomber_animated','e_fire_golem_animated'],['boss4','e_ice_wisp_animated','e_ice_shard_animated','e_ice_caster_animated','e_ice_bomber_animated','e_ice_guardian_animated'],['boss5_sovereign','boss5','mb5_banquet_executioner','e_void_crumb_animated','e_crown_ripper_animated','e_banquet_eye_animated','e_maw_truffle_animated','e_royal_oven_sentinel_animated'],
@@ -34185,7 +34187,10 @@ const def=(d.waveSits&&d.waveSits[w])||this.rollCombatSituation(d,w);d.sit=def?{
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode&&this._gateRun){this._seedPage=null;this._sideGatePage=false;window.__pendingMenu='gate';}else if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}
-    this.over.add(box);this.over.setVisible(true); }
+    this.over.add(box);this.over.setVisible(true); this.defeatHero?.(t,w/2,py+ph*.075,pw*.36); }
+  /* v8.3.297 ใบ 151 (เจ้าของเลือกตำแหน่ง 1 ม.ค.): ฮีโร่ละลายนั่งทับดาวบนกรอบหน้าแพ้ · โหลดตอนแพ้ · ไม่มีภาพ = กรอบเดิม */
+  defeatHero(mark,x,y,size){ const k='defeat_heroes',i=DEFEAT_HEROES.indexOf(this.character); if(i<0||!ASSET_SHEETS[k])return false; const put=()=>{ if(!mark?.active||!this.realTex?.(k))return false; this.over.add(this.add.image(x,y,k,i).setDisplaySize(size,size)); return true; };
+    if(this.realTex?.(k))return put(); try{ this.ensureGroup?.(q=>q===k,put,{all:true,quiet:true}); }catch(err){} return false; }
   // ---- Rewarded Ad: แสดงโฆษณาแล้วให้รางวัล (ตอนนี้เดโมจำลอง · ต่อ AdMob จริงได้ที่ hasRealAds/plugin) ----
   /* v8.3.201 Ad Skip: ป้ายปุ่มไม่พูดถึงโฆษณา · รับรางวัลเลย · จำนวนครั้งเท่าเดิม */
   adLabel(t){ if(typeof adSkipOn!=='function'||!adSkipOn())return t; return t.replace('📺','⏩').replace(/\s*\((?:watch )?ad\)/i,'').replace(/(?:Watch )?Ad · /,''); }

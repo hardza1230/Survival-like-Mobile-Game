@@ -25,6 +25,9 @@ const K=vm.runInNewContext('class K{'+['eliteArtSize','gmkSpr','gmkOwn','supTric
 let have=false;const made=[];Object.assign(g,{realTex:()=>have,tuFrames(){},arenaFx:o=>o,camWorld:o=>o,artSpr:(k,x,y,px)=>{const o={k,px};made.push(o);return o;},add:{text:(x,y,t)=>({t,setOrigin(){return this;},setDepth(){return this;}})}});
 const q={own:[]};assert.equal(g.gmkSpr(q,'gmk_oil',0,0,100),null);assert.equal(q.own.length,0);assert.equal(g.supTrickArt('sup_momo_mark','🍓',0,0,30,9).t,'🍓');g._dream={def:{id:'bud'}};assert.equal(g.dreamPlankArt(),null);
 have=true;assert(g.gmkSpr(q,'gmk_oil',0,0,100));assert.equal(q.own.length,1,'removed with the gimmick');assert.equal(g.supTrickArt('sup_momo_mark','🍓',0,0,30,9).k,'sup_momo_mark');assert.equal(g.dreamPlankArt(),'dr_bud_plank');
+{ // defeat page: nothing until the sheet is ready, then the played hero's own cell, and never on a closed page
+  const D=vm.runInNewContext('class D{'+method('defeatHero')+'};D',{ASSET_SHEETS:{defeat_heroes:{}},DEFEAT_HEROES:['momo','mint','cocoa','taro','yuzu','sesame']}),d=new D(),L=[];let ok=false,cb=null;Object.assign(d,{character:'taro',realTex:()=>ok,over:{add:o=>L.push(o)},add:{image:(x,y,k,i)=>({k,i,setDisplaySize(){return this;}})},ensureGroup:(f,c)=>{cb=c;}});
+  const mark={active:true};d.defeatHero(mark,0,0,9);assert.equal(L.length,0);ok=true;cb();assert.equal(L[0].i,3);mark.active=false;cb();assert.equal(L.length,1); }
 // helper names must not collide with objects stored on the scene (supIcon is the Support button picture)
 for(const n of ['eliteArtSize','gmkSpr','gmkLoadArt','supTrickArt','dreamPlankArt','dreamEdgeDraw'])assert(!new RegExp('this\\.'+n+'\\s*=[^=]').test(src),n);
 assert(src.includes("o.destroy?.()); d.wall=null")||/clearChapterThornWall\(d\)\{[^\n]*wall\?\.im\?\.forEach/.test(src),'thorn pieces are removed with the wall');

@@ -1256,7 +1256,10 @@
     this._overBtns.push({...zr,fn:()=>{if(this.recipeMode&&this._gateRun){this._seedPage=null;this._sideGatePage=false;window.__pendingMenu='gate';}else if(this.recipeMode){window.__pendingMenu='atlas';}this.scene.restart();}});
     y+=bh+10;
     { const z=this._endBtn(box,w/2,y+20,Math.min(w-28,pw*.92),40,0x4a3466,adv.text,{font:11});this._overBtns.push({...z,fn:()=>{window.__pendingMenu=adv.screen;this.scene.restart();}});}
-    this.over.add(box);this.over.setVisible(true); }
+    this.over.add(box);this.over.setVisible(true); this.defeatHero?.(t,w/2,py+ph*.075,pw*.36); }
+  /* v8.3.297 ใบ 151 (เจ้าของเลือกตำแหน่ง 1 ม.ค.): ฮีโร่ละลายนั่งทับดาวบนกรอบหน้าแพ้ · โหลดตอนแพ้ · ไม่มีภาพ = กรอบเดิม */
+  defeatHero(mark,x,y,size){ const k='defeat_heroes',i=DEFEAT_HEROES.indexOf(this.character); if(i<0||!ASSET_SHEETS[k])return false; const put=()=>{ if(!mark?.active||!this.realTex?.(k))return false; this.over.add(this.add.image(x,y,k,i).setDisplaySize(size,size)); return true; };
+    if(this.realTex?.(k))return put(); try{ this.ensureGroup?.(q=>q===k,put,{all:true,quiet:true}); }catch(err){} return false; }
   // ---- Rewarded Ad: แสดงโฆษณาแล้วให้รางวัล (ตอนนี้เดโมจำลอง · ต่อ AdMob จริงได้ที่ hasRealAds/plugin) ----
   /* v8.3.201 Ad Skip: ป้ายปุ่มไม่พูดถึงโฆษณา · รับรางวัลเลย · จำนวนครั้งเท่าเดิม */
   adLabel(t){ if(typeof adSkipOn!=='function'||!adSkipOn())return t; return t.replace('📺','⏩').replace(/\s*\((?:watch )?ad\)/i,'').replace(/(?:Watch )?Ad · /,''); }
