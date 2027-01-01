@@ -1,0 +1,291 @@
+[
+  {
+    "file": "perk145_icons.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      576
+    ],
+    "uniqueCells": 12,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          18,
+          16,
+          173,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          20,
+          176,
+          172
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          23,
+          176,
+          168
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          47,
+          176,
+          145
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          33,
+          176,
+          159
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          17,
+          16,
+          174,
+          176
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          26,
+          176,
+          166
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          25,
+          176,
+          166
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          40,
+          176,
+          151
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          18,
+          16,
+          174,
+          176
+        ]
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          19,
+          16,
+          172,
+          176
+        ]
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          23,
+          176,
+          169
+        ]
+      }
+    ],
+    "visualReview": "Twelve wardrobe perks verified in the documented reading order. Checked the distinctive silhouettes without captions on a dark background at 14 px."
+  },
+  {
+    "file": "elite145_icons.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      384
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          34,
+          16,
+          157,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          24,
+          16,
+          167,
+          176
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          32,
+          16,
+          160,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          32,
+          16,
+          159,
+          176
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          20,
+          176,
+          171
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          23,
+          16,
+          168,
+          176
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          35,
+          176,
+          157
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          35,
+          16,
+          156,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Eight elite status icons verified in the documented order. Checked all color families, silhouettes and transparency at 14 px. Volatile uses a new orange-body donor so the main silhouette reads orange."
+  },
+  {
+    "file": "fill145_icons.png",
+    "png32": true,
+    "dimensions": [
+      960,
+      192
+    ],
+    "uniqueCells": 5,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          31,
+          176,
+          160
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          23,
+          176,
+          169
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          16,
+          175,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          16,
+          176,
+          175
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          22,
+          176,
+          169
+        ]
+      }
+    ],
+    "visualReview": "Five Dream Filling icons verified in order. Checked the five-monster crowd, horn flag, downstroke fist, layered dough and windy footprints at 26 px."
+  }
+]

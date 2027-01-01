@@ -1,0 +1,50 @@
+[
+  {
+    "key": "perk145_icons",
+    "model": "ImageGen",
+    "prompt": "ORDER 145 - SMALL POWER ICONS (3 files, 25 icons)\nThese are shown very small (14 to 34 pixels): one bold object per cell, simple silhouette, strong contrast, filling about 85 percent of the cell.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) perk145_icons.png, 768x576, grid 4x3, 192x192 cells:\nIn order: two crossed dough swords; aiming target over a pair of demon horns (no crown); hard snail shell; sneaker with wind lines; magnet pulling stars; dash wind streak inside a wide ring; running rabbit silhouette; chubby heart with a plus sign; golden wrapped candy; quest board with a circular arrow; flame frozen inside an ice cube; big stuffed backpack.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 3 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  Favor highly distinct filled shapes over tiny cutouts. At 14 pixels the icon still reads as one object. Sky-blue versus pale icy cyan distinct by silhouette. No haze even if an effect glows. The attached finished Settings sheet is a guide to the painted edge and materials, no object should be copied from it. Maintain wide blank transparent gutters between cells.",
+    "source": "exec-99bb1e16-b0e8-4815-8b22-d326ed0c5c04.png",
+    "references": [
+      "Order 144 painted Settings icons"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "elite145_icons",
+    "model": "ImageGen",
+    "prompt": "ORDER 145 - SMALL POWER ICONS (3 files, 25 icons)\nThese are shown very small (14 to 34 pixels): one bold object per cell, simple silhouette, strong contrast, filling about 85 percent of the cell.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n2) elite145_icons.png, 768x384, grid 4x2, 192x192 cells, main colour given for each:\nIn order: lightning bolt, yellow #ffe14d; steel shield, grey blue #b8c7d9; burning bomb, orange #ff6a3d; red drop with two fangs, crimson #e0335a; jelly blob splitting in two, light blue #8fe3ff; thick snowflake, icy #9fe6ff; protective dome, blue #6fb6ff; bubbling poison flask, green #7dff6a.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  Favor highly distinct filled shapes over tiny cutouts. At 14 pixels the icon still reads as one object. Sky-blue versus pale icy cyan distinct by silhouette. No haze even if an effect glows. The attached finished Settings sheet is a guide to the painted edge and materials, no object should be copied from it. Maintain wide blank transparent gutters between cells.",
+    "source": "exec-3828a47d-2f73-4f0d-857d-c0b4bdb5b85e.png",
+    "references": [
+      "Order 144 painted Settings icons"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {
+      "2": {
+        "prompt": "One isolated round burning candy-bomb status icon, painted Mochi Mayhem mobile UI style. Main body color explicitly vivid orange #ff6a3d, a glossy orange caramel orb, thick dark red-brown outline, tiny top fuse depicted as a simple magical orange flame. A compact bold unmistakable silhouette at 14 pixels. No purple or black body, no writing, no numbers, no halo, no base, no extra motif. Centered with roomy margin, true alpha transparent background.",
+        "source": "exec-6589dc11-2f79-43c8-a96f-4241960cf0fa.png"
+      }
+    }
+  },
+  {
+    "key": "fill145_icons",
+    "model": "ImageGen",
+    "prompt": "ORDER 145 - SMALL POWER ICONS (3 files, 25 icons)\nThese are shown very small (14 to 34 pixels): one bold object per cell, simple silhouette, strong contrast, filling about 85 percent of the cell.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n3) fill145_icons.png, 960x192, grid 5x1, 192x192 cells:\nIn order: five tiny dark monster silhouettes crowded together; parade flag with demon horns; huge fist smashing down; thick stacked mochi dough layers; small footprints with wind lines.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. Leave the extra bottom-right donor cell empty. Favor highly distinct filled shapes over tiny cutouts. At 14 pixels the icon still reads as one object. Sky-blue versus pale icy cyan distinct by silhouette. No haze even if an effect glows. The attached finished Settings sheet is a guide to the painted edge and materials, no object should be copied from it. Maintain wide blank transparent gutters between cells.",
+    "source": "exec-9da3f78d-1e84-4850-ac76-e67b55ebe164.png",
+    "references": [
+      "Order 144 painted Settings icons"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]

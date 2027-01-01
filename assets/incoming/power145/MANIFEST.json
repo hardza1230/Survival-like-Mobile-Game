@@ -1,0 +1,78 @@
+[
+  {
+    "key": "perk145_icons",
+    "file": "perk145_icons.png",
+    "bytes": 486821,
+    "sha256": "e296215d151163a11bdfdb8b99c4b9de029b955ec1ba89ca420f9c504839b959",
+    "width": 768,
+    "height": 576,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 12,
+    "columns": 4,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "Power",
+      "Boss Hunter",
+      "Tough Shell",
+      "Quick Walk",
+      "Sweet Magnet",
+      "Dash Reach",
+      "Getaway",
+      "Big Heart",
+      "Sweet Tooth",
+      "New Plans",
+      "Streak Saver",
+      "Big Pockets"
+    ]
+  },
+  {
+    "key": "elite145_icons",
+    "file": "elite145_icons.png",
+    "bytes": 264470,
+    "sha256": "1c89806773201bcc81f9e462a5f93347c6b9d61f0c784e65c810066857695bbc",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "Swift",
+      "Armored",
+      "Volatile",
+      "Vampiric",
+      "Splitter",
+      "Frost",
+      "Warden",
+      "Toxic"
+    ]
+  },
+  {
+    "key": "fill145_icons",
+    "file": "fill145_icons.png",
+    "bytes": 196898,
+    "sha256": "5c9c99f2c4d226dee7ffd0515ff854cabb07e5998963ddd24230fbc70236204c",
+    "width": 960,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 5,
+    "columns": 5,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "Crowded",
+      "Parade",
+      "Heavy Hands",
+      "Thick Skin",
+      "Swift Feet"
+    ]
+  }
+]
