@@ -1,0 +1,21 @@
+ORDER 149 - STORY TOUCH (4 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/story_maps133/sm_c31_set.webp, sm_c34_set.webp, sm_c24_set.webp, sm_c22_set.webp
+- assets/art/floors/floor_c22.webp
+Deliver to assets/incoming/story149/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) sm_c31_scare.png - 512x256, 2 cells x 256 (2x1)
+A friendly patched scarecrow with a wide straw hat and stretched arms on a pole. Cell 1: idle. Cell 2: same pose and size, button eyes glowing warm orange, scarf and straw blown up, calling monsters. Clean and hopeful, clearly different from the burnt scarecrows used as decoration.
+
+2) sm_touch.png - 256x128, 2 cells x 128 (2x1)
+Cell 1: a chunky golden key whose handle is shaped like a sprouting seed, lying slightly tilted. Cell 2: a pink spring blossom with five petals glowing softly from the centre.
+
+3) sm_c22_water.png - 512x512, single picture, OPAQUE, seamless on 4 sides
+OPAQUE seamless tile on all four sides: shallow mushroom-marsh water seen from above, muted teal green, faint ripples and a few drowned leaves and spores under the surface. Low contrast and no bright spots, because monsters and bullets must stand out on it.
+
+4) cs_thorn_piece.png - 256x160, single picture
+One clump of thorny bramble, dark green vines with big spikes tipped in warning red. Left and right edges are ragged and overlap well when pieces are placed side by side as a wall.

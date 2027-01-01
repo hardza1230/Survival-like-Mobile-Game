@@ -1,0 +1,31 @@
+ORDER 152 - ROOT HOLLOW (7 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/delve/delve_node_vault.webp, delve_node_elite.webp
+- assets/art/cinestory102/cf_s17_p1_eye_closed.webp, cf_s17_p1_eye_open.webp
+- assets/art/late_monsters129/
+Deliver to assets/incoming/hollow152/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) delve_node_glaze.png - 192x192, single picture
+Glaze Vein: a rock split open by a shining vein of blue sugar-glaze crystals. Same camera angle, scale and base as the attached delve_node pictures. Must read at 40 pixels.
+
+2) delve_node_gauntlet.png - 192x192, single picture
+Boss Gauntlet: a tiny stone arena with a giant rolling pin and a giant fork crossed above it, red banners. Same camera angle, scale and base as the attached delve_node pictures. Must read at 40 pixels.
+
+3) delve_node_delirium.png - 192x192, single picture
+Deep Fog: a cave mouth pouring out pale violet fog, one small lantern glowing inside. Same camera angle, scale and base as the attached delve_node pictures. Must read at 40 pixels.
+
+4) delve_node_goldvault.png - 192x192, single picture
+Golden Vault: a round golden vault door half open, sugar coins spilling out. Same camera angle, scale and base as the attached delve_node pictures. Must read at 40 pixels.
+
+5) ravenous_one.png - 1024x1280, 20 frames x 256 (4x5)
+The Ravenous One, menacing dark fairy tale: a tall hunched beast that is mostly one huge hollow mouth, body of dry twisted roots and cracked sugar crust, violet smoke leaking from glowing cracks, two small sharp eyes. Not a round ball. Faces right. Frames 1-8 heavy walk loop; 9-16 attack, clear wind-up in frames 10-12 then a lunging bite, ends in the pose of frame 1; 17-20 death: flinch, crack, collapse, fading smoke. Feet at 92% of the cell height in every frame, body height about 200 pixels.
+
+6) cf_s17_p1_eye_closed.png - 1066x658, single picture
+Repaint the attached closed giant eye at double size: same shape, same colours, violet root fibres. Clean soft transparent edge, no green or grey stains, no hard cut.
+
+7) cf_s17_p1_eye_open.png - 1066x658, single picture
+The same eye open with the glowing pink iris of the attached picture. Outer silhouette must match the closed eye exactly, because the game fades one into the other.

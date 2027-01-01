@@ -1,0 +1,37 @@
+ORDER 156 - RIFT FLOORS (9 files)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/hunger_rift111/
+- assets/art/floors/
+- assets/art/frozen-pantry/
+Deliver to assets/incoming/rift156/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) side_c_shelf.png - 1024x192, single picture, seamless left-right
+Frozen pantry shelf seen from a high three-quarter view, packed with frosted jars, thick ice. Seamless left to right. Clearly a solid wall.
+
+2) side_c_warm.png - 512x192, single picture
+A flat wooden floor grate with warm orange light rising through it, melted ice at both ends. Flat and clearly walkable.
+
+3) hr_floor_y.png - 1024x1024, single picture, OPAQUE, seamless on 4 sides
+Dried honey plain: cracked amber crust with honeycomb wax pieces set into the ground, faint violet in the cracks. OPAQUE, seamless on all four sides, seen straight from above, same overall brightness as the attached old floor, low contrast, no lines that look like paths or magic circles.
+
+4) hr_floor_r.png - 1024x1024, single picture, OPAQUE, seamless on 4 sides
+Furnace floor: dark iron plates with rivets, dried chili flakes and dim embers. OPAQUE, seamless on all four sides, seen straight from above, same overall brightness as the attached old floor, low contrast, no lines that look like paths or magic circles.
+
+5) hr_floor_b.png - 1024x1024, single picture, OPAQUE, seamless on 4 sides
+Sugar-ice cave floor: deep blue ice with trapped bubbles and frost patches. OPAQUE, seamless on all four sides, seen straight from above, same overall brightness as the attached old floor, low contrast, no lines that look like paths or magic circles.
+
+6) hr_floor_g.png - 1024x1024, single picture, OPAQUE, seamless on 4 sides
+Rotten root forest floor: tangled small roots, dry leaves and moss. OPAQUE, seamless on all four sides, seen straight from above, same overall brightness as the attached old floor, low contrast, no lines that look like paths or magic circles.
+
+7) vfx_hr_honey_pool.png - 256x256, single picture
+A thick glossy honey pool flat on the floor, soft rounded edge, deep amber centre, two bubbles and a light reflection. Liquid, not a solid slice.
+
+8) vfx_hr_lava.png - 768x576, 12 frames x 192 (4x3), plays once
+Eruption of thick red-hot chili syrup: frames 1-3 ground bulges, 4-8 tall glossy splash with droplets, 9-12 falls back and fades out. Real liquid weight, not paper flames.
+
+9) vfx_hr_roots.png - 768x384, 8 frames x 192 (4x2), plays once, holds last frame
+Thorny roots burst from the floor and curl into a tight ring: frames 1-6 grow and close, frames 7-8 fully closed (the game holds the last frame). Centre stays open so the trapped hero is visible.

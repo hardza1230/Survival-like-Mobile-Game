@@ -1,0 +1,11 @@
+ORDER 150 - CARD ICONS (1 file)
+HOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:
+- assets/art/card_icons/
+Deliver to assets/incoming/cards150/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.
+
+STYLE FOR ALL FILES:
+Hand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.
+NEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.
+
+1) cards150_icons.png - 1024x1024, 16 cells x 256 (4x4)
+One icon per cell, one bold idea each, filling a circle (keep corners empty), same look as the attached card icons. In order: 1 a fire pool burning on the ground after a fireball; 2 a fireball bouncing in a sharp zigzag; 3 a chocolate fist squeezing a red berry heart, juice drops, no blood; 4 a fist cracking the ground with ice shards bursting out; 5 three overlapping shadow copies of a punching bear paw; 6 two jump arcs landing on two impact craters; 7 a red berry-juice drop wearing iron plates; 8 a pink heart with neat stitches and a healing swirl; 9 a small furnace with a gauge needle at maximum and speed lines; 10 a target ring made of frost; 11 three snowflakes stacked on top of each other; 12 ice crystals shattering one after another in a row; 13 a big ice lance fully charged, light gathering at the tip; 14 an ice lance stuck through a thick shield; 15 a heart-shaped seed curving toward a target; 16 a big star-shaped impact bursting under a candy hammer. All sixteen must be different in silhouette AND main colour. Fire cards orange-brown, ice cards pale blue, heart cards pink.
