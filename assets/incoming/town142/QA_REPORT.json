@@ -1,0 +1,343 @@
+[
+  {
+    "file": "town2_items.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      384
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          23,
+          16,
+          169,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          16,
+          171,
+          176
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          19,
+          16,
+          173,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          19,
+          176,
+          173
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          29,
+          16,
+          163,
+          176
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          19,
+          16,
+          172,
+          176
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          29,
+          176,
+          163
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          18,
+          16,
+          173,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Eight painted orchard rewards in order. Checked strong contrast and isolated silhouettes at small display sizes; removed weak donor alpha haze."
+  },
+  {
+    "file": "town2_tree.png",
+    "png32": true,
+    "dimensions": [
+      1280,
+      320
+    ],
+    "uniqueCells": 5,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 24,
+        "alphaBounds": [
+          88,
+          206,
+          169,
+          296
+        ],
+        "baselinePx": 296
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 24,
+        "alphaBounds": [
+          54,
+          136,
+          205,
+          296
+        ],
+        "baselinePx": 296
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          81,
+          233,
+          296
+        ],
+        "baselinePx": 296
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          81,
+          235,
+          296
+        ],
+        "baselinePx": 296
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 24,
+        "alphaBounds": [
+          59,
+          233,
+          203,
+          296
+        ],
+        "baselinePx": 296
+      }
+    ],
+    "visualReview": "Five planting states at the same ground line. Checked the stage order, clear sapling growth, distinct full healthy tree, six ripe peaches, and empty planting hole."
+  },
+  {
+    "file": "town2_build.png",
+    "png32": true,
+    "dimensions": [
+      1536,
+      400
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          69,
+          33,
+          443,
+          367
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          81,
+          33,
+          431,
+          367
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          70,
+          33,
+          441,
+          367
+        ]
+      }
+    ],
+    "visualReview": "Three side-by-side pieces with matching baseline and transparent padding. Snack cart is side-on with its handle at the right."
+  },
+  {
+    "file": "town2_bee.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      128
+    ],
+    "uniqueCells": 6,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "bodyCenterPx": [
+          64.0,
+          80.5
+        ],
+        "bodyWidthPx": 64,
+        "minTransparentMarginPx": 14,
+        "alphaBounds": [
+          23,
+          29,
+          98,
+          114
+        ]
+      },
+      {
+        "index": 1,
+        "bodyCenterPx": [
+          64.0,
+          81.0
+        ],
+        "bodyWidthPx": 64,
+        "minTransparentMarginPx": 13,
+        "alphaBounds": [
+          23,
+          22,
+          99,
+          115
+        ]
+      },
+      {
+        "index": 2,
+        "bodyCenterPx": [
+          63.5,
+          80.0
+        ],
+        "bodyWidthPx": 63,
+        "minTransparentMarginPx": 14,
+        "alphaBounds": [
+          23,
+          20,
+          98,
+          114
+        ]
+      },
+      {
+        "index": 3,
+        "bodyCenterPx": [
+          64.0,
+          80.0
+        ],
+        "bodyWidthPx": 64,
+        "minTransparentMarginPx": 14,
+        "alphaBounds": [
+          23,
+          20,
+          98,
+          114
+        ]
+      },
+      {
+        "index": 4,
+        "bodyCenterPx": [
+          63.5,
+          80.5
+        ],
+        "bodyWidthPx": 63,
+        "minTransparentMarginPx": 14,
+        "alphaBounds": [
+          21,
+          28,
+          98,
+          114
+        ]
+      },
+      {
+        "index": 5,
+        "bodyCenterPx": [
+          63.5,
+          80.0
+        ],
+        "bodyWidthPx": 63,
+        "minTransparentMarginPx": 14,
+        "alphaBounds": [
+          23,
+          28,
+          98,
+          114
+        ]
+      }
+    ],
+    "visualReview": "Six distinct wing poses in loop order, dot eyes, body centered from its amber painted region. Compared loop closure and measured body center and width variation."
+  },
+  {
+    "file": "town2_road.png",
+    "png32": true,
+    "dimensions": [
+      1560,
+      640
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "horizontalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Checked a two-tile horizontal repeat, including the road and the darker dusk terrain."
+  },
+  {
+    "file": "town2_ground.png",
+    "png32": true,
+    "dimensions": [
+      1640,
+      640
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "transparentTopOpaqueBottom": true
+      }
+    ],
+    "visualReview": "Matched orchard path hue and angle to first district. Six planting clearings, no buildings or trees, real alpha fade along the top."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "town2_items",
+    "file": "town2_items.png",
+    "bytes": 367936,
+    "sha256": "e1506b8eccc1e8406d8ce6ae318a8228c8de6cc897745b61953a60cb079581cf",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "peach",
+      "honey_jar",
+      "cake_slice",
+      "peach_pie",
+      "small_bag",
+      "large_bag",
+      "torn_bag",
+      "honeycomb"
+    ]
+  },
+  {
+    "key": "town2_tree",
+    "file": "town2_tree.png",
+    "bytes": 218783,
+    "sha256": "23b3db0dd06774841cd527555b74fae9717f26be19c1cdf4a9f09d553952dace",
+    "width": 1280,
+    "height": 320,
+    "frameWidth": 256,
+    "frameHeight": 320,
+    "frameCount": 5,
+    "columns": 5,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "cells": [
+      "sapling",
+      "half_grown",
+      "full_tree",
+      "fruit_tree",
+      "empty_hole"
+    ]
+  },
+  {
+    "key": "town2_build",
+    "file": "town2_build.png",
+    "bytes": 569933,
+    "sha256": "a1ff329da8d1d63ef5621f1e44eae2040f3d38cdc69bf77fc4369a78eed257f8",
+    "width": 1536,
+    "height": 400,
+    "frameWidth": 512,
+    "frameHeight": 400,
+    "frameCount": 3,
+    "columns": 3,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "cells": [
+      "beehive",
+      "bakery",
+      "cart"
+    ]
+  },
+  {
+    "key": "town2_bee",
+    "file": "town2_bee.png",
+    "bytes": 91602,
+    "sha256": "168faf722c4e5137b1afb395502858b8400fb763bc3f30ac329ce73c74c50bc7",
+    "width": 768,
+    "height": 128,
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 6,
+    "columns": 6,
+    "loop": true,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "wing_up",
+      "wing_mid_up",
+      "wing_mid_down",
+      "wing_down",
+      "wing_back_mid",
+      "wing_back_up"
+    ]
+  },
+  {
+    "key": "town2_road",
+    "file": "town2_road.png",
+    "bytes": 1737214,
+    "sha256": "d7fc48a669750bb35c5975465ab71a9e61fd26f1edff0cdcd06e0d4ab401aad5",
+    "width": 1560,
+    "height": 640,
+    "frameWidth": 1560,
+    "frameHeight": 640,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "opaque"
+  },
+  {
+    "key": "town2_ground",
+    "file": "town2_ground.png",
+    "bytes": 1415712,
+    "sha256": "489e32a821973bf98c5a31c26e8abfdd9161d440a4d53df8e6b9eac91672715b",
+    "width": 1640,
+    "height": 640,
+    "frameWidth": 1640,
+    "frameHeight": 640,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "key": "town2_items",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) town2_items.png, 768x384, grid 4x2, 192x192 cells:\nIn order: ripe pink peach with one leaf; round honey jar with a wooden dipper; slice of strawberry cream cake; small round peach pie with honey dripping; small tied goodie bag; huge overflowing goodie bag with candy spilling out; torn bag with a few spilled candies; golden honeycomb piece dripping honey. Each must read at 17 pixels.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. ",
+    "source": "exec-9f9bf743-38e4-4abd-8a28-c42472757e13.png",
+    "references": [
+      "Order 141 town_items"
+    ],
+    "packing": {
+      "mode": "alpha",
+      "cleanAlpha": 25
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_tree",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n2) town2_tree.png, 1280x320, grid 5x1, 256x320 cells:\nThe same peach tree at the same trunk position: tiny sapling; half-grown tree; full round leafy tree without fruit; the same full tree with six big pink peaches; an empty round dirt hole with a small grass ring.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. Leave the extra bottom-right donor cell empty. Keep the visible trunk centered and exactly same baseline. A little hole (the fifth) needs its own clear separate cell and no tree. Keep large margins in the 3x2 donor layout.",
+    "source": "exec-5ea94a1c-70bf-4bc2-bb3d-942f26179de5.png",
+    "references": [
+      "Order 141 town_build"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 296
+    },
+    "revisions": {
+      "3": {
+        "prompt": "Edit the one referenced original Mochi Mayhem ripe peach tree. Keep the same centered trunk, roots, foliage silhouette, chunky hand-painted leaf layers, material and dusk outline. Change only the fruit layout so there are EXACTLY SIX individually visible pink peaches, arranged in two staggered rows of three, with no overlap between peaches. Keep original rooted base and framing. Output one isolated complete sprite, no mat/background, real transparent alpha, no cast shadow, no lettering or marks. No seventh peach.",
+        "source": "exec-8ceae8be-2649-417a-9cfb-75f8263e412c.png"
+      }
+    }
+  },
+  {
+    "key": "town2_build",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n3) town2_build.png, 1536x400, grid 3x1, 512x400 cells, all bases on the same line:\nA wooden beehive box on legs with flowers around it; a cosy bakery with a caramel orange roof, stone oven and glowing window; a wooden snack cart seen from the side facing right, two wooden wheels, striped pink and cream awning.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 1 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. ",
+    "source": "exec-1536f77d-bc99-490a-8136-016cdd1997c3.png",
+    "references": [
+      "Order 141 town_build"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_bee",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n4) town2_bee.png, 768x128, 6 frames of 128x128 in one row, seamless loop:\nA round fluffy honey bee, dot eyes, flapping its wings. Body size and position stay fixed, only the wings move.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  Exactly six distinct sequential wing motions without a redesign; rest of body must stay exactly fixed. Body yellow with black stripe and head right, wings pale mint. Same wing sizes.",
+    "source": "exec-933f1815-6617-4125-b827-a11b3c0f6e61.png",
+    "references": [
+      "Order 141 town_items"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "beeBody": true
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_road",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n5) town2_road.png, 1560x640, opaque, tiles left to right:\nSide view of a candy forest road at warm dusk, lollipop trees, mushroom lamps, distant soft hills. A flat dirt road fills the bottom 20 percent. Calm and slightly dark so a cart in front stands out.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. Wide panoramic continuous scene, fill entire canvas opaque. Keep road at same flat horizon and bottom 20% already, same color both sides so the scene can loop. No decorative items at extreme left/right edge; design quiet and matching palette/texture along those repeat edges.",
+    "source": "exec-7f792dc1-21c0-48d1-9d5e-0efca4f576cb.png",
+    "references": [
+      "Order 141 town_ground"
+    ],
+    "packing": {
+      "mode": "road"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town2_ground",
+    "model": "ImageGen",
+    "prompt": "ORDER 142 - MOCHI TOWN ORCHARD DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match the finished pictures of order 141 so both districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n6) town2_ground.png, 1640x640:\nHigh three-quarter view of a grassy orchard at dusk, a dirt path entering from the left middle and leaving on the right middle, six clear round spots for trees, soft pink petals. The production pipeline adds a fade later. No trees and no buildings.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. Match colors and floor angle of the attached town grass. Leave six planting spots free, no building or tree. OPAQUE DONOR: no transparency, checkerboard or white anywhere. Grass texture covers all pixels including the upper edge. Lay a soft warm pink dirt path from left to right in the middle, no planted trees or buildings. Six empty planting spots, pale petals as accents only. Match the attached image's painted field grain and muted purple dusk palette.",
+    "source": "exec-10e261cf-807d-4899-85ef-ecc20e0dd368.png",
+    "references": [
+      "Order 141 town_ground"
+    ],
+    "packing": {
+      "mode": "ground"
+    },
+    "revisions": {}
+  }
+]
