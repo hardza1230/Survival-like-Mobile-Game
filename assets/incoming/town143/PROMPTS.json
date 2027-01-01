@@ -1,0 +1,94 @@
+[
+  {
+    "key": "town3_bigtree",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) town3_bigtree.png, 2560x720, grid 4x1, 640x720 cells, same trunk base position in every cell:\nThe same ancient candy tree growing healthier: bare and tired with a few leaves; fresh green leaves; full crown with pink blossoms; glorious full bloom with softly glowing fruits and small hanging lanterns. No crown, no face.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 2 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  The base of the trunk is at EXACT same height and location in all four panels. Same trunk footprint and branch silhouette, NO face or crown. Add foliage and light by stage without swapping tree species. Keep very generous gutters between the four tall branches so they never touch.",
+    "source": "exec-020d5c4b-225b-4aa1-b876-f419554c578d.png",
+    "references": [
+      "Order 142 town2_tree"
+    ],
+    "packing": {
+      "donor": [
+        2,
+        2
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 660
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town3_pond",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n2) town3_pond.png, 800x480:\nHigh three-quarter view of a clear round pond with a stone rim, lily pads at the edges and a tiny wooden bridge at one side. The middle of the water is empty.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background.",
+    "source": "exec-b60e6697-c333-4de1-ac61-2176e3ba7847.png",
+    "references": [
+      "Order 142 town2_ground"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town3_fish",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n3) town3_fish.png, 768x384, grid 4x2, 192x192 cells, fish seen from the side facing right with simple dot eyes:\nIn order: blue jelly fish-shaped candy fish; striped hard-candy fish; pink gummy fish; shiny golden fish with sparkles; an old boot; a glass bottle with a rolled paper inside; a wooden fishing rod; a red and white round float.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. ",
+    "source": "exec-3e7b35df-bcac-4f86-8e50-46208be103b0.png",
+    "references": [
+      "Order 142 town2_items"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town3_splash",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n4) town3_splash.png, 1024x128, 8 frames of 128x128 in one row, plays once:\nSmall water splash: tiny ring, drops rise, splash peaks at frame 4, drops fall, rings fade, almost empty at frame 8. Centre stays fixed.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  Keep constant viewing angle and center. Key 8 is a very faint small ripple. Show eight distinct phases. No effects around cells. Make the second row last panel a distinct barely visible fading ring with no drop; all 8 cells must have distinguishable phases. Very spacious empty gutters and no visual timeline labels. No floor.",
+    "source": "exec-08008191-127d-4d8f-9b73-5bdbecee0850.png",
+    "references": [
+      "Order 142 town2_ground"
+    ],
+    "packing": {
+      "donor": [
+        4,
+        2
+      ],
+      "scale": "shared",
+      "mode": "alpha",
+      "baseline": 96
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town3_decor",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n5) town3_decor.png, 1024x768, grid 4x3, 256x256 cells, each item standing on the same base line:\nIn order: lamp post with a warm lantern; wooden bench; pot of pink flowers; pot of yellow flowers; short wooden fence piece; round bush; giant spotted mushroom; small stone fountain; wooden swing with a frame; fish-shaped kite on a pole; little snow figure made of two mochi balls with a scarf; rose arch.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 3 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. ",
+    "source": "exec-28e63cc5-1d16-4a2a-89da-52f36381cafd.png",
+    "references": [
+      "Order 142 town2_build"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "town3_ground",
+    "model": "ImageGen",
+    "prompt": "ORDER 143 - MOCHI TOWN BIG TREE DISTRICT (6 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Match orders 141 and 142 so all districts look like one town.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n6) town3_ground.png, 1640x640:\nHigh three-quarter view of a grassy glade at dusk, a round stone circle in the centre for a big tree, an empty flat area on the left for a pond, a dirt path entering from the left middle, fireflies. The production pipeline adds a fade later. No trees and no objects.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. Same published grass style, keep one completely empty space left for pond, a circular visible stone pad center, unbroken walkable path entering left. OPAQUE DONOR: no transparency, checkerboard, grey, white or sky anywhere. Grass texture covers every pixel, including upper edge. No buildings, trees or props. Show the circular ground-level ring of embedded stones at center, clear blank space on left for a separate pond sprite. Continue the previous district's pink earth path into the glade from the left, without buildings or raised signage.",
+    "source": "exec-b47126fa-c4a9-4bdb-a305-1fb10ebd173b.png",
+    "references": [
+      "Order 142 town2_ground"
+    ],
+    "packing": {
+      "mode": "ground"
+    },
+    "revisions": {}
+  }
+]

@@ -1,0 +1,426 @@
+[
+  {
+    "file": "town3_bigtree.png",
+    "png32": true,
+    "dimensions": [
+      2560,
+      720
+    ],
+    "uniqueCells": 4,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 60,
+        "alphaBounds": [
+          119,
+          296,
+          545,
+          660
+        ],
+        "baselinePx": 660
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 60,
+        "alphaBounds": [
+          86,
+          255,
+          564,
+          660
+        ],
+        "baselinePx": 660
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 59,
+        "alphaBounds": [
+          59,
+          248,
+          572,
+          660
+        ],
+        "baselinePx": 660
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 52,
+        "alphaBounds": [
+          52,
+          247,
+          587,
+          660
+        ],
+        "baselinePx": 660
+      }
+    ],
+    "visualReview": "Four distinct stages of one tree, from sparse branches to full blossom with hanging lights. Shared scale and ground contact across all four cells; no faces or crowns."
+  },
+  {
+    "file": "town3_pond.png",
+    "png32": true,
+    "dimensions": [
+      800,
+      480
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 59,
+        "alphaBounds": [
+          66,
+          59,
+          734,
+          421
+        ]
+      }
+    ],
+    "visualReview": "Checked the clear fishing surface, stone rim, pads around the perimeter, and side bridge in one isolated oblique view."
+  },
+  {
+    "file": "town3_fish.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      384
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          34,
+          176,
+          158
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          31,
+          176,
+          160
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          36,
+          176,
+          155
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          30,
+          176,
+          161
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          21,
+          176,
+          170
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          30,
+          16,
+          162,
+          176
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          19,
+          16,
+          172,
+          176
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          39,
+          16,
+          152,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Four right-facing candy fish with dot eyes, then four fishing objects in order. Checked the silhouettes at the smallest display size."
+  },
+  {
+    "file": "town3_splash.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      128
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 28,
+        "alphaBounds": [
+          28,
+          79,
+          86,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 25,
+        "alphaBounds": [
+          25,
+          51,
+          102,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 18,
+        "alphaBounds": [
+          18,
+          29,
+          108,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 17,
+        "alphaBounds": [
+          17,
+          18,
+          110,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 13,
+        "alphaBounds": [
+          13,
+          28,
+          107,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 18,
+        "alphaBounds": [
+          20,
+          48,
+          110,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 13,
+        "alphaBounds": [
+          13,
+          60,
+          98,
+          96
+        ],
+        "baselinePx": 96
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 19,
+        "alphaBounds": [
+          37,
+          74,
+          109,
+          96
+        ],
+        "baselinePx": 96
+      }
+    ],
+    "visualReview": "Checked eight distinct frames, common water-plane location, peak in frame 4 and faint ripple in frame 8. One-shot timeline."
+  },
+  {
+    "file": "town3_decor.png",
+    "png32": true,
+    "dimensions": [
+      1024,
+      768
+    ],
+    "uniqueCells": 12,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          56,
+          21,
+          199,
+          235
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          68,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          22,
+          21,
+          233,
+          235
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          24,
+          21,
+          232,
+          235
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          111,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          72,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          42,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          56,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          42,
+          235,
+          235
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          34,
+          21,
+          222,
+          235
+        ]
+      },
+      {
+        "index": 10,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          38,
+          21,
+          217,
+          235
+        ]
+      },
+      {
+        "index": 11,
+        "minTransparentMarginPx": 21,
+        "alphaBounds": [
+          21,
+          38,
+          235,
+          235
+        ]
+      }
+    ],
+    "visualReview": "Checked twelve distinct decorations in the specified order with a shared visual baseline, including the faceless snow figure."
+  },
+  {
+    "file": "town3_ground.png",
+    "png32": true,
+    "dimensions": [
+      1640,
+      640
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "transparentTopOpaqueBottom": true
+      }
+    ],
+    "visualReview": "Compared the dusk lawn and pink path with the adjacent orchard. Prominent central stone pad, open pond space at left, actual transparent top fade."
+  }
+]
