@@ -370,7 +370,7 @@ const Save = {
   supportHero(main){ const d=this.data,id=d.support,m=main||d.character; if(!this.supportOpen()||!id||id===m||!CHARACTERS[id]||!SUPPORT_KIT[id])return null; if(typeof heroRevealed==='function'&&!heroRevealed(id))return null; return id; },
   gardenHelpersOwned(){ const n=Math.min(GARDEN_HELPERS.length,typeof storyCleared==='function'?storyCleared():0); return GARDEN_HELPERS.slice(0,n); },
   gardenTripLeft(z){ const t=this.garden().trips[z]; if(!t)return null; const now=Date.now(); if(now<t.start)t.start=now; return Math.max(0,t.start+t.h*3600e3-now); },
-  gardenReady(){ try{ if(typeof GARDEN_ON==='undefined'||!GARDEN_ON||(typeof featureOpen==='function'&&!featureOpen('dig')))return false; const g=this.garden(); return GARDEN_ZONES.some(z=>g.trips[z.id]&&this.gardenTripLeft(z.id)===0)||GARDEN_ZONES.some(z=>storyCleared()>=z.open&&!g.trips[z.id]); }catch(e){ return false; } },
+  gardenReady(){ try{ if(typeof GARDEN_ON==='undefined'||!GARDEN_ON||(typeof featureOpen==='function'&&!featureOpen('dig')))return false; return townReady(this.garden()); }catch(e){ return false; } },
   expReady(){ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)return this.gardenReady(); try{ if(typeof featureOpen==='function'&&!featureOpen('dig'))return false; const e=this.exp(); if(Date.now()-(e.at||0)>=3600e3)return true; if(e.crumbs>=expTapCost(e.tap||1))return true; const own=new Set((this.data.chars||[]).concat(this.data.character||'momo')); return EXP_HELPERS.some(h=>(h.id==='ruby'||own.has(h.id))&&e.crumbs>=expHelpCost(h,e.help[h.id]|0)); }catch(err){ return false; } },
   expDailyReady(){ if(typeof EXP_DAILY_ON!=='undefined'&&!EXP_DAILY_ON)return false; const e=this.exp(); return e.daily!==localDayKey(); },
   endgameUnlocked(){ return (this.data.ascension||0)>0||storyComplete(); },
@@ -823,7 +823,7 @@ const NOTIFY_LINES={
   streak:['Your 🔥 {n}-day streak ends at midnight! Don’t make me watch it go out~','🔥 {n} days in a row! It would be a shame if something… happened to it.'],
   away2:['Two days?! I’ve been talking to the jam jars. They don’t talk back. 😤','The Hunger keeps sneaking roots in while you’re gone. I can’t hold them alone!','I saved your seat by the Heart Seed. It’s getting cold… 🥺'],
   away7:['A whole week… fine. I’ll guard the seed alone then. (Please come back.) 💔','I told the garden you were just busy. They’re starting to doubt me…','Mochitopia misses you. Mostly me. Okay, only me. 🥲'],
-  garden:['Your garden trip is back with goodies! 🌸','The helpers are home — come see what they dug up!']
+  garden:['Your garden is full of goodies! 🌸','The helpers sold every snack — come see the basket!']
 };
 const Notify={
   P(){ try{ return window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.LocalNotifications||null; }catch(e){ return null; } },
@@ -832,7 +832,7 @@ const Notify={
   async ask(){ const P=this.P(); if(!P)return false; let ok=false; try{ const r=await P.requestPermissions(); ok=r&&r.display==='granted'; }catch(e){} Save.data.notifyOk=ok; Save.save(); if(ok)this.schedule(); return ok; },
   async cancel(){ const P=this.P(); if(!P)return; try{ await P.cancel({notifications:NOTIFY_IDS.map(id=>({id}))}); }catch(e){} },
   plan(now=Date.now()){ const L=[],d=Save.data||{};
-    try{ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ const g=Save.garden(); GARDEN_ZONES.forEach((z,i)=>{ const left=g.trips[z.id]?Save.gardenTripLeft(z.id):null; if(left>60e3&&i<4)L.push({id:NOTIFY_ID0+i,title:'🌸 Mochi Garden',body:this.pick('garden'),at:now+left}); }); } }catch(e){}
+    try{ if(typeof GARDEN_ON!=='undefined'&&GARDEN_ON){ const at=townNotifyAt(Save.garden(),now); if(at>now+60e3)L.push({id:NOTIFY_ID0,title:'🌸 Mochi Garden',body:this.pick('garden'),at}); } }catch(e){}
     const t=new Date(now); t.setDate(t.getDate()+1); t.setHours(NOTIFY_HOUR,0,0,0); const sn=typeof Streak!=='undefined'?Streak.current():0;
     L.push({id:7110,title:'Ruby',body:sn>=2?this.pick('streak',sn+(Streak.doneToday()?0:1)):this.pick('daily'),at:t.getTime()});
     L.push({id:7111,title:'Ruby',body:this.pick('away2'),at:now+48*3600e3});

@@ -60,6 +60,7 @@
 | v8.3.31 | E | ปิด Boss Rage (`BOSS_RAGE_ON=false`) และปิดเสียง Stage/Boss Ambience (`STAGE_AMBIENT_ON=false`) |
 | v8.3.33 | S/C | ปิดหน้า Affix Forge (`GEAR_SIMPLE=true`) → รวมเข้าหน้า Gear แบบ Archero 2 (มีแถว Mod ในตัว อัปเลเวลด้วย 🍬 Sugar + 🟢 Twist Cream ไม่ล้มเหลว · Merge เพิ่มแถว Mod + คืนทรัพยากร 100% · แปลง Star Sugar / Recipe Ink เป็น Twist Cream) |
 | v8.3.34 | S | เปลี่ยน Temple Expedition เป็น **🌸 Mochi Garden** (`GARDEN_ON=true` · ส่งฮีโร่ 1–3 ตัว + โมจิผู้ช่วยเดินเก็บของออฟไลน์ 1/4/8 ชม. · แปลง Crumbs เป็น Sugar) |
+| v8.3.294 | S | 🌸 Mochi Garden เปลี่ยนจากส่งฮีโร่ 1/4/8 ชม. เป็น **เมืองฟาร์ม** (ปลูก → ทำขนม → ขาย · โมจิทำแทนได้) · ตัดทริป แคมป์ และ Bloom Level · คืน Sugar ที่เคยลงเต็ม · ทริปที่ค้างจ่ายให้ทันที |
 | v8.3.37 | S | แยกของแต่งแถว Mod ท้ายเกมเฉพาะใน Delve 2 สกุล (`💎 Crystal Glaze` รีโรลแถว · `👑 Crown Icing` ดัน Tier แถว) กดใช้บนหน้า Gear ได้เมื่อปลด Endgame แล้ว |
 | v8.3.39–42 | S | เปิดฮีโร่ครบทุกตัวตั้งแต่เริ่ม (`HEROES_ALL_OPEN=true`) + ปิดฉากช่วยฮีโร่รายด่านแบบเก่า (`HERO_RESCUE_SCENES_ON=false`) เพื่อให้เข้ากับเนื้อเรื่อง Seedbearers |
 | v8.3.66 | E | ลบโค้ดแรงดูดบอสที่ตายแล้ว (`drainPull` ที่ถูกปิดตั้งแต่ v6.55.2) และปรับป้ายเตือนท่าบอสให้ตรงกับผลจริง |

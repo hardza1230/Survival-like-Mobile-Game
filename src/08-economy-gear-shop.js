@@ -835,7 +835,7 @@ const HUB_GROUPS = {
     ['bestiary','☷','Bestiary','Discoveries and Sugar'] ] },
   gActivity:{ title:'🎉 Activities', rows:[
     ['rewards','🎁','Rewards','Login gift, Daily Quests and Awards'],
-    ['dig','🌸','Mochi Garden','Send heroes on trips · collect while away'],   /* v8.2.62 เจ้าของ: อยู่ลึกเกิน (Upgrade → Weave) → เพิ่มใน Activities · ปุ่มเดิมใน Weave ยังอยู่ */   // v8.0.75 เจ้าของ: แทน Daily + Achievements (ซ้ำกับปุ่ม Rewards)
+    ['dig','🌸','Mochi Garden','Grow, cook and serve · helpers work while away'],   /* v8.2.62 เจ้าของ: อยู่ลึกเกิน (Upgrade → Weave) → เพิ่มใน Activities · ปุ่มเดิมใน Weave ยังอยู่ */   // v8.0.75 เจ้าของ: แทน Daily + Achievements (ซ้ำกับปุ่ม Rewards)
     ...(KITCHEN_ON?[['kitchen','🍳','Kitchen',FR_SIMPLE?'Pick a signature move for every run':'Recipes that power every run']]:[]),   /* v8.2.52 ECRS: ซ่อน */
     /* v8.2.32 Mochi Patrol → รวมเข้า Temple Expedition (Weave → Expedition) */
     /* v6.80 E2: Endgame (Endless/Ascension) entry removed */
@@ -1683,7 +1683,7 @@ const DQ_POOL=[   /* v8.3.15 เจ้าของ: Daily ง่ายไป →
   {id:'m_clear',k:'clear',b:1,emoji:'🏁',name:'Clear 3 stages',target:3,go:'stage'},
   {id:'m_obj',k:'objective',b:1,emoji:'🎯',name:'Finish 8 wave missions',target:8,go:'stage'},
   {id:'m_salv',k:'shards',b:1,emoji:'♻️',name:'Salvage gear for 30 Thread',target:30,go:'gear',req:0},
-  {id:'m_dig',k:'dig',b:1,emoji:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'🌸':'⚔️',name:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'Send or collect a Mochi Garden trip':'Defeat 45 Patrol foes',target:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?1:45,go:'dig',req:4},   // v8.3.67 Mochi Garden replaces Expedition
+  {id:'m_dig',k:'dig',b:1,emoji:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'🌸':'⚔️',name:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?'Serve a guest in Mochi Garden':'Defeat 45 Patrol foes',target:(typeof GARDEN_ON!=='undefined'&&GARDEN_ON)?1:45,go:'dig',req:4},   // v8.3.67 Mochi Garden replaces Expedition
   {id:'h_star',k:'star3',b:2,emoji:'🌟',name:'Get all 3 stars in a stage',target:1,go:'stage'},
   {id:'h_boss',k:'boss',b:2,emoji:'👑',name:'Defeat 5 stage bosses',target:5,go:'stage'},
   {id:'h_kills',k:'kills',b:2,emoji:'⚔️',name:'Defeat 1350 enemies',target:1350,go:'stage'},

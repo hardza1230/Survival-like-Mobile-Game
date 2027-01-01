@@ -7,12 +7,6 @@ for(const k of used){const m=new RegExp('\\n  '+k+":(?:\\{url:)?'(assets/art/pat
 // it loads with the Garden page only, not with the hub
 const re=vm.runInNewContext(s.slice(s.indexOf('const MENU_GROUPS'),s.indexOf('const UI_ART_RE'))+s.slice(s.indexOf('function menuGroupRe'),s.indexOf('// v6.45',s.indexOf('function menuGroupRe')))+';menuGroupRe');
 assert(re('dig').test('assets/art/patrol70/pt_foes.webp'));assert(!re('hub').test('assets/art/patrol70/pt_foes.webp'));
-// trip clock
-const clock=/const mt=Math\.ceil\(left\/60000\),hh=[^;]*;/.exec(s)[0],fmt=left=>vm.runInNewContext(clock.replace('const','var')+"(hh?hh+'h ':'')+mm+'m'",{Math,left});
-assert.equal(fmt(8*3600e3-500),'8h 0m');assert.equal(fmt(7*3600e3+1),'7h 1m');assert.equal(fmt(59e3),'1m');
-for(let t=1;t<12*3600e3;t+=61111)assert(!/60m/.test(fmt(t)));
-// three heroes stay inside the scene frame
-const [,a,b]=/x=fx\+fw\*(\.\d+)-i\*(\d+),k=.{0,30}'char_'\+hc/.exec(s).map(Number);assert(340*a-2*b>=36,'third hero inside the frame');
 // Support text: always scaled to the width it is given, one description per hero
 const out=[],cfg=s.slice(s.indexOf('const SUPPORT_BUFF_SEC='),s.indexOf('const SUPPORT_UQ='));
 const G=vm.runInNewContext(cfg+';const SUPPORT_CD=25;(class{'+method('supportDesc')+method('supportLines')+'})',{});

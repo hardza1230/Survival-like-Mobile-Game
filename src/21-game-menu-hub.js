@@ -193,22 +193,22 @@
         if(em){const q=Math.min(1,t/.6);em.setScale(es*(1-q)).setRotation((forward?-1:1)*q*Math.PI*.6).setAlpha(1-q*.4).setX(w/2+vx*.35);
           if(!puffed&&q>=1){puffed=true;em.setVisible(false);if(T.exists('vfx_tr_puff')&&this.anims.exists('vfx_tr_puff')){const pf=this.add.sprite(w/2+vx*.35,h/2,'vfx_tr_puff',0).setDisplaySize(Math.min(w,h)*.42,Math.min(w,h)*.42);c.add(pf);pf.play('vfx_tr_puff');}}}},
       onComplete:()=>{if(this._menuWipe===c)this._menuWipe=null;c.destroy();}}); }
-  cancelMenuMotion(){ this._mVelocity=0;this._mDrag=null;if(this._menuPress){this._menuPress.destroy();this._menuPress=null;} }
-  menuPointerDown(p){
+  cancelMenuMotion(){ if(this._mDrag?.town){ const d=this._mDrag; d.img?.destroy(); if(d.m?.drag){ d.m.drag=false; if(this.townLive?.()){ this.townRings(null); this.townHome(); } } } this._mVelocity=0;this._mDrag=null;if(this._menuPress){this._menuPress.destroy();this._menuPress=null;} }
+  menuPointerDown(p){ if(this._town&&this.townDown(p))return;   /* v8.3.294 เมืองโมจิ */
     if(this._mDrag)return;const moving=Math.abs(this._mVelocity||0)>35;this._mVelocity=0;
     this._mDrag={id:p.id,x0:p.x,y0:p.y,lastY:p.y,lastAt:performance.now(),s0:this._mScroll||0,moved:false,stopped:moving,velocity:0};
     if(moving)return;const y=p.y+(this._mScroll||0),zones=this.tapZones||[];let z=zones.find(q=>q.back&&p.x>=q.x&&p.x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h);
     if(!z)for(let i=zones.length-1;i>=0;i--){const q=zones[i];if(p.x>=q.x&&p.x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h){z=q;break;}}
     if(z&&z.sound!=='none'){const g=this.camUI(this.add.graphics().setScrollFactor(1).setDepth(139));g.fillStyle(0xffffff,.16).fillRoundedRect(z.x,z.y-(this._mScroll||0),z.w,z.h,Math.min(12,z.h/2));this._menuPress=g;}
   }
-  menuPointerMove(p){const d=this._mDrag;if(!d||d.id!==p.id)return;const now=performance.now(),dx=p.x-d.x0,dy=p.y-d.y0,wasMoved=d.moved;
+  menuPointerMove(p){const d=this._mDrag;if(!d||d.id!==p.id)return;if(d.town)return this.townMove(p);const now=performance.now(),dx=p.x-d.x0,dy=p.y-d.y0,wasMoved=d.moved;
     if(Math.hypot(dx,dy)>8){d.moved=true;if(!d.axis)d.axis=Math.abs(dy)>=Math.abs(dx)?'vertical':'horizontal';if(this._menuPress){this._menuPress.destroy();this._menuPress=null;}}
     if(d.moved&&d.axis==='vertical'&&(this._mScrollMax||0)>0&&!this._craftRolling&&!this._bazBusy&&!this._gachaBusy){
       const delta=wasMoved?d.lastY-p.y:d.y0-p.y,before=this._mScroll||0;this.setMenuScroll(before+delta);
       const applied=(this._mScroll||0)-before,elapsed=Math.max(.008,(now-d.lastAt)/1000),velocity=Math.max(-1600,Math.min(1600,applied/elapsed));
       d.velocity=applied===0?0:d.velocity*.35+velocity*.65;
     }d.lastY=p.y;d.lastAt=now;}
-  menuPointerUp(p){const d=this._mDrag;if(!d||d.id!==p.id)return;this._mDrag=null;if(this._menuPress){this._menuPress.destroy();this._menuPress=null;}
+  menuPointerUp(p){const d=this._mDrag;if(!d||d.id!==p.id)return;if(d.town)return this.townUp(p);this._mDrag=null;if(this._menuPress){this._menuPress.destroy();this._menuPress=null;}
     if(d.moved){this._mVelocity=performance.now()-d.lastAt<100?d.velocity:0;return;}
     if(!d.stopped&&Math.hypot(p.x-d.x0,p.y-d.y0)<=8)this.handleTap(p.x,p.y);
   }

@@ -7194,3 +7194,14 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Wardrobe: perk icon on each card, perk line under the hero while trying a piece on, and a Perks button that lists all 12.
 - Money rule 4 changed by the owner: Lollipops may buy these small capped perks. Real money stays off (`IAP_ENABLED=false`).
 - Tests: `wardrobe-perks-83291` and the older Wardrobe price tests.
+
+# Delivery: v8.3.292 — Monster Cards
+
+- Owner, Dec 31: a card system like the classic one, with card slots on gear, in place of the permanent Gumdrops. Live Dec 31. Way back: `c3d0e064` (v8.3.290).
+- 30 cards (`MCARDS` in src/11): one monster and one boss per Story stage. Attack cards fit weapon, gloves and ring; Guard cards fit armor, boots and amulet. Every card is an effect with a moment to play for, not a flat stat list. Effects, drops and the page live in the new `src/29-game-monster-cards.js`.
+- Slots come from the gear worn there: Rare and Epic 1, Legend 2 (`mcardCap`), at most 12. Two of the same monster card add up, a boss card goes in once. Taking out is free. With weaker gear the extra card stays but sleeps.
+- Drops after Chapter 2: any normal monster 1 in 6,000 for its stage card (x0.5 in a Dream), Story boss 1% and sure on the 100th win without it, Hunger Crack and Rift boss 5% for a random monster card. 3 spare copies of a monster card = 1 monster card of choice.
+- Old Gumdrops are paid back once, slotted ones too: Lv1 500 Sugar, Lv2 1,500 Sugar, Lv3 one monster card of choice. The Gumdrop slot of the prize wheel is now Sugar. The one-run Crack Gumdrop stays.
+- Touch hits now also trigger the Getaway perk of the Wardrobe (it only listened to shots before).
+- Portraits are the existing monster and boss art (`mcards.webp`, 172 KB, loaded when the page opens). Art order 140 asks for 30 real card pictures; the Gumdrop part of order 139 is dropped.
+- Tests: new `monster-cards-83292`; `gear-jewel-83176` keeps only its audio part.

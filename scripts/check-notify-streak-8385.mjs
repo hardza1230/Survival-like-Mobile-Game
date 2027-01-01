@@ -7,8 +7,8 @@ class FD extends Date{ constructor(...a){ super(...(a.length?a:[today.getTime()]
 const lk=src.slice(src.indexOf('function localDayKey('),src.indexOf('\n',src.indexOf('function localDayKey(')));
 const wk=src.slice(src.indexOf('function dqWeekKey('),src.indexOf('\n',src.indexOf('function dqWeekKey(')));
 const data={sugar:0,threads:0,tutorialDone:true,settings:{}};
-const Save={data,save(){},addSugar(n){data.sugar+=n;},threads(){return data.threads;},garden(){return {trips:{pantry:{start:0,h:1}}};},gardenTripLeft(){return 3600e3;}};
-const ctx={Date:FD,Math,Save,GARDEN_ON:true,GARDEN_ZONES:[{id:'pantry'},{id:'ferment'}],window:{}}; vm.createContext(ctx);
+const Save={data,save(){},addSugar(n){data.sugar+=n;},threads(){return data.threads;},garden(){return {town:{}};}};
+const ctx={Date:FD,Math,Save,GARDEN_ON:true,townNotifyAt:(g,now)=>now+3600e3,window:{}}; vm.createContext(ctx);
 vm.runInContext(lk+'\n'+wk+'\n'+blk.replace(/^const /gm,'var ')+'\nthis.S=Streak;this.N=Notify;',ctx);
 const S=ctx.S,day=n=>{ today=new Date(today.getTime()+n*864e5); };
 assert.equal(S.current(),0); assert.equal(S.tick().n,1); assert.equal(S.tick(),null,'once a day');
@@ -21,7 +21,7 @@ while(today.getDay()!==1)day(1); S.data(); assert.equal(S.data().frz,1,'Freeze r
 S.data().n=6; S.data().last=ctx.localDayKey(-1); const m=S.tick(); assert(m.ms&&m.ms.n===7&&data.sugar===500&&data.threads===10,'7-day milestone'); day(1); S.tick(); assert.equal(data.sugar,500,'paid once');
 // notification plan
 const N=ctx.N; const L=N.plan(today.getTime()); const ids=L.map(x=>x.id).join();
-assert.equal(ids,'7100,7110,7111,7112','garden trip + daily + 48h + 7d');
+assert.equal(ids,'7100,7110,7111,7112','garden basket + daily + 48h + 7d');
 const daily=L.find(x=>x.id===7110),dd=new FD(daily.at); assert.equal(dd.getHours(),19); assert.equal(Math.round((daily.at-today.getTime())/36e5)>12,true,'tomorrow evening');
 assert.equal(L.find(x=>x.id===7111).at-today.getTime(),48*3600e3); assert.equal(L.find(x=>x.id===7112).at-today.getTime(),7*24*3600e3);
 assert(/🔥/.test(daily.body),'daily reminder mentions a live streak');

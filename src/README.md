@@ -50,6 +50,7 @@ Files 20–29 are **slices of one `class Game extends Phaser.Scene { … }`**. F
 | 29-game-story-tricks | Chapter 2–3 map tricks (bounce caps, glow caps, bees, season houses, torches, scarecrows, linked holes, glass shields, keys, light seeds) and hidden ambushes (`Game.prototype`, valid JS on its own) |
 | 29-game-monster-cards | Monster cards: effects in the run, drops and the Upgrade → Cards page (`MCARD_FX`, `Game.prototype`; card list and wallet are in 11) (v8.3.292) |
 | 29-game-support-tricks | Support signature tricks and Duo Unique (`SUPPORT_TRICK` numbers, `Game.prototype`) |
+| 29-game-town | Mochi Garden farm town: crops, kitchen, guests, helpers, unlocks per Story stage (`TOWN_*`, `townTick`, `Game.prototype`) (v8.3.294) |
 | 29-game-kitchen-monster | Patchwork Monster: parts, assembled figure, moves and family effects, shared by the stage oven and the mission (`Game.prototype`) |
 | 29-game-story-map | Story maps in the run: doors, walls, spawn points, arrow, side rooms (`Game.prototype`, valid JS on its own) |
 | 30-bootstrap | canvas sizing, Phaser config, `new Phaser.Game` |

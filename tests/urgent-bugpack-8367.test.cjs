@@ -120,8 +120,8 @@ assert(src.includes("this.drawModCompare(equipped,selected,eq,y,w,_actTop-_upBar
   assert(dig, 'm_dig exists');
   assert.equal(dig.target, 1, 'm_dig target is 1 for Mochi Garden');
   assert(/Mochi Garden/.test(dig.name), 'm_dig name references Mochi Garden');
-  assert(extractMethod('gardenStart').includes("this.advanceDaily?.('dig',1)"), 'gardenStart ticks DailyQ dig');
-  assert(extractMethod('gardenCollect').includes("this.advanceDaily?.('dig',1)"), 'gardenCollect ticks DailyQ dig');
+  assert(extractMethod('townServe').includes("this.advanceDaily?.('dig',1)"), 'serving a guest ticks DailyQ dig');
+  assert(extractMethod('townBasket').includes("this.advanceDaily?.('dig',1)"), 'helper sales tick DailyQ dig');
 }
 
 // 5. powerTips recommends Upgrade Gear under GEAR_SIMPLE even when enhDone=1

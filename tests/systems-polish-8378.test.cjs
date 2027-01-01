@@ -37,7 +37,8 @@ assert.ok(menu.includes('Earn 🧶 from Awards, Garden & Root Hollow'), 'Wardrob
 
 // #4 Mochi Garden Bloom Level & Lucky Harvest
 assert.ok(cfg.includes('GARDEN_MAX_LV=5') && cfg.includes('GARDEN_LUCKY_P=.20'), 'Garden Bloom & Lucky Harvest constants defined');
-assert.ok(menu.includes("tag='garden_bloom_up'"), 'Garden Bloom upgrade button rendered in buildGarden');
-assert.ok(menu.includes("got.push('✨ Lucky +5🧶')"), 'Garden Lucky Harvest bonus wired in gardenCollect');
+// v8.3.294 the farm replaced Bloom: its cost is refunded, and guests can still give Thread
+const town=fs.readFileSync(path.join(__dirname,'../src/29-game-town.js'),'utf8');
+assert.ok(town.includes('GARDEN_LV_COST.slice(1,') && town.includes("['thread',5]"), 'Bloom refunded, Garden still gives Thread');
 
 console.log('systems-polish-8378.test.cjs OK');

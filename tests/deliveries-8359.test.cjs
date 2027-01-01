@@ -14,6 +14,6 @@ assert(s.includes("Sfx.playFile?.('sfx_a27_cine_whoosh_'+(1+i%2),.55,1)")&&s.inc
 assert(s.includes("const vk='vo_a27_pick_'+id;"),'Ruby names the first hero');
 assert(s.includes("this.taroZap?.(.5)||Sfx.bp?.('taro_chain'")&&s.includes("  taroHop(){"),'A26 Taro zap');
 assert(s.includes("'HUNGER’S MOUTH'")&&!s.includes("playStoryPanel('story_intro_fall'"),'C1-5 panel title, old fall scene gone');
-assert(s.includes("this.tuImg('gd97_helpers',hp.stage,")&&s.includes('  gardenAlbum(){'),'garden art');
+assert(s.includes("this.tuImg('gd97_helpers',i,0,0,44,44)")&&s.includes('  gardenAlbum(){'),'garden art');
 assert(s.includes("'Tofu','Sakura','Nori','Yomo','Ume','Kuri'"),'helper names follow the delivered atlas');
 console.log('deliveries 8359 ok');

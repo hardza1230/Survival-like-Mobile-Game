@@ -681,7 +681,7 @@ const ASSET_IMAGES = {
   fg_ui_atlas:'assets/art/forge_ui/atlas.webp',
   craft_bench_bg:'assets/ui/craft_bench_bg.webp',
   chapter1_cover:'assets/ui/chapter1_cover.webp',
-  /* v8.3.59 ใบ 97 Mochi Garden (menu-lazy · garden97) */ tile_garden:'assets/art/menu_buttons/tile_garden.webp',gd97_helpers:'assets/art/garden97/gd97_helpers.webp',gd97_cards:'assets/art/garden97/gd97_cards.webp',gd97_camp:'assets/art/garden97/gd97_camp.webp',
+  /* v8.3.59 ใบ 97 Mochi Garden (menu-lazy · garden97) */ tile_garden:'assets/art/menu_buttons/tile_garden.webp',gd97_helpers:'assets/art/garden97/gd97_helpers.webp',gd97_cards:'assets/art/garden97/gd97_cards.webp',gd97_camp:'assets/art/garden97/gd97_camp.webp',/* v8.3.294 เมืองโมจิ (ภาพจากโค้ด รอใบ 141) */ town_items:'assets/art/town/town_items.webp',town_build:'assets/art/town/town_build.webp',town_soil:'assets/art/town/town_soil.webp',
   chapter2_cover:'assets/ui/chapter2_cover.webp',
   bg7:'assets/bg7.webp',
   bg8:'assets/bg8.webp',
