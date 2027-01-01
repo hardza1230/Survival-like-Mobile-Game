@@ -1,0 +1,29 @@
+[
+  {
+    "key": "set144_icons",
+    "file": "set144_icons.png",
+    "bytes": 395976,
+    "sha256": "b2893aaa773371f0d1a154409e41370f1365eb0e2b268416dfc2f025daf95173",
+    "width": 960,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 10,
+    "columns": 5,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "Reminders",
+      "Vibration",
+      "Short Scenes",
+      "Damage Numbers",
+      "Button Size",
+      "Button Side",
+      "Performance",
+      "Frame Rate",
+      "Share Play Stats",
+      "Delete Account"
+    ]
+  }
+]

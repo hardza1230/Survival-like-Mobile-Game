@@ -1,0 +1,15 @@
+[
+  {
+    "key": "set144_icons",
+    "model": "ImageGen",
+    "prompt": "ORDER 144 - SETTINGS ICONS (1 file, 10 icons)\nAttach assets/art/mobile_ui_789/menu59_icons.webp as the style reference: same outline weight, same glossy candy look.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) set144_icons.png, 960x384, grid 5 columns x 2 rows, 192x192 cells, each icon fills about 80 percent of its cell and reads at 32 pixels:\nIn order: round candy alarm clock with two bells; smartphone with vibration lines on both sides; film clapperboard with candy stripes; star-shaped impact burst; a small round button overlapping a large round button; open hand with a left-right double arrow; lightning bolt on a gear; battery with a green leaf; small bar chart with radio waves; soft red candy trash bin with an open lid.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 5 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  IMPORTANT: exactly five columns and two rows, all ten specified objects with very wide transparent blank gaps. The reference is the painted brush and candy materials style only. A single small indicator per cell. No large matte, no grid or glow. Icon 6 is one unified open hand with a simple twin-ended horizontal arrow; the trash in icon 10 must use no recycling symbols or numbers.",
+    "source": "exec-be1f8b60-47c4-4751-83b4-dc66cc9130a1.png",
+    "references": [
+      "assets/art/mobile_ui_789/menu59_icons.webp"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]

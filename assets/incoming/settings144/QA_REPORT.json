@@ -1,0 +1,115 @@
+[
+  {
+    "file": "set144_icons.png",
+    "png32": true,
+    "dimensions": [
+      960,
+      384
+    ],
+    "uniqueCells": 10,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          16,
+          170,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          24,
+          176,
+          167
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          18,
+          16,
+          174,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          20,
+          176,
+          171
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          17,
+          176,
+          175
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          21,
+          176,
+          170
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          17,
+          16,
+          175,
+          176
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          32,
+          16,
+          160,
+          176
+        ]
+      },
+      {
+        "index": 8,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          19,
+          176,
+          172
+        ]
+      },
+      {
+        "index": 9,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          34,
+          16,
+          158,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Checked all ten settings rows left-to-right and at 32 and 38 px. Verified the painted outline, transparent cell margins, and absence of digits, text and rectangular icon frames."
+  }
+]
