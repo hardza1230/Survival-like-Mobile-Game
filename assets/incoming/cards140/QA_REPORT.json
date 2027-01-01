@@ -1,0 +1,583 @@
+{
+  "order": 140,
+  "portraitCount": 124,
+  "files": [
+    {
+      "file": "mc_s00.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 10,
+      "emptyCells": 2,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        },
+        {
+          "index": 8
+        },
+        {
+          "index": 9
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s01.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s02.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 7,
+      "emptyCells": 5,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s03.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 7,
+      "emptyCells": 5,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s04.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 7,
+      "emptyCells": 5,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s05.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s06.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 9,
+      "emptyCells": 3,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        },
+        {
+          "index": 8
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s07.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 9,
+      "emptyCells": 3,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        },
+        {
+          "index": 8
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s08.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 10,
+      "emptyCells": 2,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        },
+        {
+          "index": 8
+        },
+        {
+          "index": 9
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s09.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 9,
+      "emptyCells": 3,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        },
+        {
+          "index": 8
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s10.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s11.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s12.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s13.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    },
+    {
+      "file": "mc_s14.png",
+      "png32": true,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "uniqueCells": 8,
+      "emptyCells": 4,
+      "checks": [
+        {
+          "index": 0
+        },
+        {
+          "index": 1
+        },
+        {
+          "index": 2
+        },
+        {
+          "index": 3
+        },
+        {
+          "index": 4
+        },
+        {
+          "index": 5
+        },
+        {
+          "index": 6
+        },
+        {
+          "index": 7
+        }
+      ],
+      "visualReview": "Compared all occupied cells with the matching in-game lineup. Checked reading order, character silhouette and main colors, square paintings without frames or labels, and fully transparent unused cells."
+    }
+  ],
+  "visualPreviews": [
+    {
+      "sizePx": 56,
+      "file": "qa_cards_56px.png"
+    },
+    {
+      "sizePx": 22,
+      "file": "qa_cards_22px.png"
+    }
+  ]
+}
