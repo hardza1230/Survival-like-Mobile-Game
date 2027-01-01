@@ -331,7 +331,7 @@ function weaveMark(uid,k,old){
 }
 /* v8.3.293 เจ้าของ 31 ธ.ค.: มอนทุกตัวมีการ์ด 94 + มินิบอส 15 + บอส 15 = 124 ใบ · ตาราง docs/CARDS_WARDROBE_PLAN.md ข้อ D
    การ์ดมอนใช้ผลร่วม 20 แบบ (fx) · ผลเดียวกันรวมได้ 2 ใบ · มินิบอส s<ด่าน> และบอส b<ด่าน> ผลของตัวเอง ใส่ได้ 1 ใบ · t = a ⚔ (weapon gloves ring) / d 🛡 (armor boots amulet)
-   รหัส: ตัวแรกของด่านที่ผลเป็น m<ด่าน> ใช้รหัสเดิมของ v8.3.292 ที่เหลือ m<ด่าน>_<ลำดับ> · ลำดับในตาราง = ลำดับช่องภาพ (scripts/pack-monster-cards.py) ห้ามสลับ
+   รหัส: ตัวแรกของด่านที่ผลเป็น m<ด่าน> ใช้รหัสเดิมของ v8.3.292 ที่เหลือ m<ด่าน>_<ลำดับ> · ลำดับในตาราง = ลำดับช่องภาพ (scripts/pack-orders139-145.py) ห้ามสลับ
    รูตามอุปกรณ์ที่ใส่: Rare/Epic 1 · Legend 2 · เปิดหลังจบ Chapter 2 · ผลในสนาม = src/29-game-monster-cards.js */
 const MCARD_MOB_P=1/6000,MCARD_BOSS_P=.01,MCARD_MINI_P=.01,MCARD_PITY=100,MCARD_SIDE_P=.05,MCARD_TRADE=3,MCARD_BACK=[500,1500],
   JEWEL_SLOTS=['weapon','gloves','armor','boots','amulet','ring'],MCARD_ATK=['weapon','gloves','ring'],MCARD_HOLES={rare:1,epic:1,legend:2};

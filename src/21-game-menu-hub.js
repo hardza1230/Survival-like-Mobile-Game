@@ -233,7 +233,7 @@
     const compact=h<74, rightW=Math.min(96,w*0.27), textW=Math.max(80,w-62-rightW);
     const g=this.add.graphics(); g.fillStyle(0x2c2338,fn?1:0.6); g.fillRoundedRect(x,y,w,h,15);
     g.lineStyle(2,fn?0x4a4059:0x39304a,1); g.strokeRoundedRect(x,y,w,h,15);
-    const m5=typeof M59_EMOJI!=='undefined'&&M59_EMOJI[iconRef]?this.m59Img?.(M59_EMOJI[iconRef],x+27,y+h/2,compact?32:38):null;   /* ใบ 59 */
+    const m5=typeof M59_EMOJI!=='undefined'&&M59_EMOJI[iconRef]?this.m59Img?.(M59_EMOJI[iconRef],x+27,y+h/2,compact?32:38):this.menuScreen==='settings'&&typeof SET144!=='undefined'&&SET144[iconRef]!=null?this.icoImg?.('set144_icons',SET144[iconRef],x+27,y+h/2,compact?34:38):null;   /* ใบ 59 · หน้า Settings ใบ 144 */
     const em=m5||(this.textures.exists(iconRef)?this.add.image(x+27,y+h/2,iconRef).setDisplaySize(compact?29:34,compact?29:34):this.add.text(x+27,y+h/2,iconRef,{fontSize:(compact?'21px':'24px')}).setOrigin(0.5));
     const safeName=compact&&name.length>31?name.slice(0,30)+'…':name;
     const safeSub=h<25?'':compact&&sub.length>46?sub.slice(0,45)+'…':sub;   /* v8.3.183 แถวเตี้ย = เหลือชื่ออย่างเดียว ไม่ซ้อนกัน */
@@ -480,6 +480,11 @@
     this.load.spritesheet('power57_icons',verUrl(ASSET_SHEETS.power57_icons.url),{frameWidth:192,frameHeight:192}); if(!this.load.isLoading())this.load.start(); }
   // v8.0.79 ใบ 59 + 58: ไอคอนเมนู / ภาพประกอบ โหลดตอนใช้ · ยังไม่มี = null (ใช้ของเดิม)
   m59Img(key,x,y,size){ const i=MENU59.indexOf(key); if(i<0)return null; if(!this.textures.exists('menu59_icons')){ this.loadMenuSheet?.('menu59_icons'); return null; } return this.add.image(x,y,'menu59_icons',i).setScale(size/192); }
+  /* v8.3.296 ไอคอน 1 ช่องจากแผ่นช่องเท่ากัน · ยังไม่โหลด = เริ่มโหลดแล้วคืน null (ผู้เรียกใช้อีโมจิเดิม) */
+  icoImg(key,i,x,y,size){ if(!this.textures?.exists?.(key)){ if(this.state==='menu')this.loadMenuSheet?.(key); return null; } return this.add.image(x,y,key,i).setDisplaySize(size,size); }
+  /* เปลี่ยนอีโมจิตัวแรกของข้อความเป็นไอคอนภาพ โดยคงตำแหน่งและขนาดเดิม */
+  icoText(t,key,i,box,k=1.35){ if(!t)return t; const s=String(t.text),n=s.indexOf(' '),z=t.scaleX||1,fs=(parseFloat(t.style?.fontSize)||12)*k*z,left=t.x-t.displayWidth*t.originX,w0=t.displayWidth,ic=n>0?this.icoImg?.(key,i,0,0,fs):null; if(!ic)return t;
+    const ox=t.originX; t.setText(s.slice(n+1)); const w=fs+3+t.displayWidth,l=left+(w0-w)*ox; t.setOrigin(0,t.originY); t.x=l+fs+3; ic.setPosition(l+fs/2,t.y+(.5-t.originY)*t.displayHeight); (box||this.menu).add(ic); t._ico=ic; return t; }
   loadMenuSheet(k){ const L=this._mSheetL||(this._mSheetL={}); if(L[k]||this.textures.exists(k)||!this.load||!ASSET_SHEETS[k])return; L[k]=1; const scr=this.menuScreen;
     this.load.once('filecomplete-spritesheet-'+k,()=>{ L[k]=0; if(this.state==='menu'&&this.menuScreen===scr)this.buildMenuScreen(); }); this.load.spritesheet(k,verUrl(ASSET_SHEETS[k].url),{frameWidth:ASSET_SHEETS[k].frame,frameHeight:ASSET_SHEETS[k].frame}); if(!this.load.isLoading())this.load.start(); }
   pwArt(key,x,y,w,h){ if(!ASSET_IMAGES[key])return null; if(!this.textures.exists(key)){ const L=this._mSheetL||(this._mSheetL={}); if(!L[key]&&this.load){ L[key]=1; const scr=this.menuScreen; this.load.once('filecomplete-image-'+key,()=>{ L[key]=0; if(this.state==='menu'&&this.menuScreen===scr)this.buildMenuScreen(); }); this.load.image(key,verUrl(ASSET_IMAGES[key])); if(!this.load.isLoading())this.load.start(); } return null; }
@@ -2137,7 +2142,7 @@
           const miner=this.menuArtIcon?.('dig_miner',0,sx+14,my+mh/2,22);const mt=this.hubText(sx+mw/2+(miner?8:0),my+mh/2,(miner?'':'🧶 ')+'+'+mn+' ready',11,'#e8ffe0',.5); fit(mt,mw-10); this.drawBadgeDot(this.menu,sx+mw-4,my+2);
           this._zone(sx,my-2,mw,mh+4,()=>{ const n=Save.minersCollect(); if(n>0){ Sfx.menuCue?.('miners_collect',.35)||Sfx.digFind&&Sfx.digFind(); this.menuToast('👷 Miners dug 🧶 +'+n+' Thread','#a8ffb0'); } this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='miners_collect'; } }catch(e){}
       try{ const lp=Save.lollipops?.()||0; if(lp>0){ const my=ty+th+6,mh=26,mw=sw-16,lg=this.add.graphics(); lg.fillStyle(0x4a2340,.95).fillRoundedRect(sx,my,mw,mh,13).lineStyle(1.5,0xffb8e8,1).strokeRoundedRect(sx,my,mw,mh,13); this.menu.add(lg);   /* v8.2.55 🍭 Lollipops (เงินจริง · ของแต่งตัวเท่านั้น) · โชว์เฉพาะตอนมี */
-          fit(this.hubText(sx+mw/2,my+mh/2,'🍭 '+compact(lp),11,'#ffe0f4',.5),mw-10); this._zone(sx,my-2,mw,mh+4,()=>{ this._bazTab=(typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED)?'thread':'wardrobe'; this.menuScreen='bazaar'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='lolli_pill'; } }catch(e){} }
+          { const lt=this.hubText(sx+mw/2,my+mh/2,'🍭 '+compact(lp),11,'#ffe0f4',.5); fit(lt,mw-10); this.icoText?.(lt,'ic_lollipop',0); } this._zone(sx,my-2,mw,mh+4,()=>{ this._bazTab=(typeof IAP_ENABLED!=='undefined'&&IAP_ENABLED)?'thread':'wardrobe'; this.menuScreen='bazaar'; this.buildMenuScreen(); }); this.tapZones[this.tapZones.length-1].tag='lolli_pill'; } }catch(e){} }
     this.hubText(side,h-5,'v'+GAME_VERSION,8,'#d9cce6',0,1);
     // ── ข้อ 2 ปุ่มทางลัดข้างจอ (มีจุดแดงเมื่อมีของรอ) · กรอบ lb_side_btn + ไอคอน ic_side_*
     const sideBtn=(x,y,em,lab,t,ik,badge)=>{ if(!featureOpen(t))return; const s0=54;panel('lb_side_btn',x,y,s0,s0);

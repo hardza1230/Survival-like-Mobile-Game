@@ -14,8 +14,12 @@
   eliteAffixApply(e,ids,lite){ e._afx=ids.slice(); e._afxId=(this._afxSeq=(this._afxSeq|0)+1); e._afxDr=0; e._afxWT=0; e._afxTT=0;
     for(const id of ids){ if(id==='swift')e.spd=Math.round((e.spd||48)*ELITE_AFX.swiftSpd); if(id==='armored')e._afxDr=ELITE_AFX.armorDr; }
     const A=ids.map(id=>ELITE_AFFIXES.find(a=>a.id===id)).filter(Boolean);
-    const ring=this.camWorld(this.add.graphics()), tag=lite?null:this.camWorld(this.add.text(e.x,e.y,A.map(a=>a.emoji+' '+a.name).join(' · '),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#'+(A[0]?.color||0xffffff).toString(16).padStart(6,'0'),stroke:'#000',strokeThickness:4}).setOrigin(.5,1).setDepth(94000));
+    const ring=this.camWorld(this.add.graphics()), tag=lite?null:this.eliteAffixTag?.(e,A)||this.camWorld(this.add.text(e.x,e.y,A.map(a=>a.emoji+' '+a.name).join(' · '),{fontFamily:'sans-serif',fontStyle:'bold',fontSize:'13px',color:'#'+(A[0]?.color||0xffffff).toString(16).padStart(6,'0'),stroke:'#000',strokeThickness:4}).setOrigin(.5,1).setDepth(94000));
     e._afxFx={ring,tag,col:A[0]?.color||0xffffff}; if(!lite)Sfx.a32?.('affix_spawn',.42,.6); (this._afxList||(this._afxList=[])).push({e,id:e._afxId,fx:e._afxFx,lite:!!lite}); }
+  /* v8.3.296 ใบ 145 ป้าย Elite แบบภาพ + ชื่อ เรียงแถวเดียวกลางหัวมอน · ไม่มีภาพ = ป้ายอีโมจิเดิม */
+  eliteAffixTag(e,A){ if(!A.length||!this.textures?.exists?.('elite145_icons')||!this.add.container)return null; const c=this.add.container(e.x,e.y).setDepth(94000); let w=0;
+    for(const a of A){ const o=this.add.image(w+13,-10,'elite145_icons',ELITE_AFFIXES.indexOf(a)).setDisplaySize(28,28),t=this.add.text(w+30,-10,a.name,{fontFamily:'NunitoUI, sans-serif',fontStyle:'bold',fontSize:'14px',color:'#'+a.color.toString(16).padStart(6,'0'),stroke:'#000',strokeThickness:4}).setOrigin(0,.5); c.add([o,t]); w+=38+t.width; }
+    c.each(o=>{ o.x-=(w-8)/2; }); return this.camWorld(c)||c; }
   eliteAffixHas(e,id){ return !!(e&&e._afx&&e._afx.includes(id)); }
   eliteAffixFxOff(fx){ if(!fx)return; fx.ring?.destroy?.(); fx.tag?.destroy?.(); }
   eliteAffixClear(){ for(const it of this._afxList||[])this.eliteAffixFxOff(it.fx); this._afxList=[]; for(const q of this._afxPools||[])q.g?.destroy?.(); this._afxPools=[]; this._afxSlowT=0; }

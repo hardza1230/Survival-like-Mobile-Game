@@ -75,6 +75,8 @@ const ASSET_SHEETS = {
   power56_icons:{url:'assets/art/mobile_ui_789/gear_power56_icons.webp',frame:192},
   power57_icons:{url:'assets/art/mobile_ui_789/gear_power57_icons.webp',frame:192},
   st_icons:{url:'assets/art/status_fx/st_icons.webp',frame:64},   // v8.0.85 ใบ 62 ไอคอนสถานะ 6×4 (ST62_ICON)
+  ic_lollipop:{url:'assets/art/gumdrops139/ic_lollipop.webp',frame:128},shop_lolli_packs:{url:'assets/art/gumdrops139/shop_lolli_packs.webp',frame:128},shop_offers:{url:'assets/art/gumdrops139/shop_offers.webp',frame:96},   /* v8.3.296 ใบ 139/144/145 โหลดตอนใช้ผ่าน icoImg */
+  set144_icons:{url:'assets/art/settings144/set144_icons.webp',frame:96},perk145_icons:{url:'assets/art/power145/perk145_icons.webp',frame:64},elite145_icons:{url:'assets/art/power145/elite145_icons.webp',frame:64},fill145_icons:{url:'assets/art/power145/fill145_icons.webp',frame:96},
   menu59_icons:{url:'assets/art/mobile_ui_789/menu59_icons.webp',frame:192},   // v8.0.79 ใบ 59 ไอคอนเมนู (6×4)   // v8.0.77 ใบ 57 ไอคอนหน้า Weave/Equipment/Merge/Forge (6×4)
   xp_orbs:{url:'assets/art/exp/xp_orbs.webp',frame:96},   // v7.9.26 ใบ 29 Flavor Drops: 6 แถว = T1–T6 × 6 เฟรม (anim xp_t1…xp_t6 สร้างใน xpOrbAnim)
   p1_skill_edges:{url:'assets/art/p1_feedback/skill_edges.webp',frame:256},
@@ -801,7 +803,7 @@ const ASSET_FX = {
   cos_trail_clover_motion:{url:'assets/art/wardrobe136/cos_trail_clover_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
   cos_trail_ghost_motion:{url:'assets/art/wardrobe136/cos_trail_ghost_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
   cos_trail_popcorn_motion:{url:'assets/art/wardrobe136/cos_trail_popcorn_motion.webp',fw:64,fh:64,frames:1,rate:1,anchor:'center',loop:false,ox:0.5,oy:0.5},
-  mcards:{url:'assets/art/cards140/mcards.webp',fw:112,fh:112,frames:124,rate:8,anchor:'center',loop:false},   /* v8.3.292 การ์ดมอนสเตอร์ (ชั่วคราวจากภาพเดิม · รอใบ 140) */
+  mcards:{url:'assets/art/cards140/mcards.webp',fw:128,fh:128,frames:124,rate:8,anchor:'center',loop:false},   /* v8.3.296 การ์ดมอนสเตอร์ใบ 140 */
   cos_icons136:{url:'assets/art/wardrobe136/cos_icons136.webp',fw:96,fh:96,frames:48,rate:8,anchor:'center',loop:false},
   cos_icons119:{url:'assets/art/cosmetics/cos_icons119.webp',fw:128,fh:128,frames:15,rate:8,anchor:'center',loop:false},
   cos_accessories_paint:{url:'assets/art/cosmetics/cos_accessories_paint.webp',fw:144,fh:144,frames:16,rate:8,anchor:'center',loop:false},   // v8.3.21 shop icons: trails, dashes, pops, fox

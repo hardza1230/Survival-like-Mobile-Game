@@ -7216,3 +7216,12 @@ Owner (29 ธ.ค.): the Upgrade page text was getting cluttered; picked "redo 4
 - Page: Ch 1 / 2 / 3 tabs and 10 cards per page, names on two lines, name and stage under the effect. The pick-a-card window has the same tabs.
 - Portraits: one sheet with 124 cells from art already in the game (568 KB, loaded when the page opens). Art order 140 rewritten: 15 files, 124 pictures.
 - Tests: `monster-cards-83292` covers all 124 cards.
+
+# Delivery: v8.3.294 — Your Garden Is a Town
+
+- **Mochi Garden เป็นเมืองฟาร์ม (เจ้าของ 1 ม.ค. · แบบ Hay Day):** ปลูก → ทำขนม → ขาย แทนการส่งฮีโร่ 1/4/8 ชม. · `src/29-game-town.js`
+- **ตัวเลขที่เจ้าของเลือก:** ข้าว 5 นาที · เบอร์รี่ 30 นาที · ถั่วแดง 2 ชม. · ขนม 2–15 นาที · โมจิทำเองล้วนสูงสุด 2 ด่านต่อ 12 ชม. ลงมือด้วย 3 ด่าน (ลูกค้า 24 คน คนละ 1/8 ด่าน)
+- **ปลดล็อกทีละด่าน:** C1-5 ย่านไร่ · C2-1 ถั่วแดง · C2-2 บ่อน้ำ (โตเร็วขึ้น 25%) · C2-3 โรงน้ำชา · คนที่ผ่านด่านมาแล้วได้ทีละอย่าง คั่นด้วยลูกค้า 2 คน
+- **ของเดิม:** คืน Sugar ของแคมป์และ Bloom เต็ม · ทริปที่ค้างจ่ายให้ทันที · โปสการ์ดและโมจิใช้ต่อ
+- **ค่าที่ AI ตั้งเอง (จูนได้ใน `TOWN_*`):** ราคาแปลง 7–12 = 300/500/800/1,200/1,800/2,500 · คลังอย่างละ 20 · ครัว 4 ชิ้น · ค่า 1 ด่าน = Sugar เฉลี่ยที่เคยได้จริง (600–2,500) · ของแถมลูกค้า 40% (ครีม 12 · EXP 12 · Gear 6 · โปสการ์ด 5 · Thread 5)
+- ภาพดิน พืช ขนม อาคารวาดจากโค้ดไปก่อน · ใบสั่งอาร์ต 141
