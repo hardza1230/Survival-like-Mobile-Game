@@ -1,0 +1,69 @@
+[
+  {
+    "key": "town_items",
+    "model": "ImageGen",
+    "prompt": "ORDER 141 - MOCHI TOWN FIRST DISTRICT (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the matching picture from assets/incoming/town141_code/ as the layout reference.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n1) town_items.png, 768x384, grid 4x2, 192x192 cells, each must read at 17 pixels:\nIn order: golden rice ears; red berry with a leaf; open red bean pod showing beans; three-colour dango on a stick (pink, white, green); berry-filled mochi cut open; red bean bun; berry tea in a clear glass; gift box with a ribbon.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 4 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  The supplied prototype is a flat layout sketch: match its order and building shapes only, replace its flat colors with dark-outlined, fully hand-painted soft shading and textures.",
+    "source": "exec-187b3441-4d15-46ad-81e3-c0cf26c0a393.png",
+    "references": [
+      "town_items"
+    ],
+    "packing": {
+      "mode": "alpha"
+    }
+  },
+  {
+    "key": "town_build",
+    "model": "ImageGen",
+    "prompt": "ORDER 141 - MOCHI TOWN FIRST DISTRICT (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the matching picture from assets/incoming/town141_code/ as the layout reference.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n2) town_build.png, 1536x400, grid 3x1, 512x400 cells, all bases on the same line:\nMochi kitchen cottage with a pink roof, chimney and glowing window; tea house with a mint green roof, lantern and teapot; stone well with a blue roof and a wooden bucket.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 1 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid.  The supplied prototype is a flat layout sketch: match its order and building shapes only, replace its flat colors with dark-outlined, fully hand-painted soft shading and textures.",
+    "source": "exec-fb7bac93-5c1c-4b3a-8bfe-4adf67ade294.png",
+    "references": [
+      "town_build"
+    ],
+    "packing": {
+      "anchor": "bottom",
+      "mode": "alpha"
+    }
+  },
+  {
+    "key": "town_soil",
+    "model": "ImageGen",
+    "prompt": "ORDER 141 - MOCHI TOWN FIRST DISTRICT (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the matching picture from assets/incoming/town141_code/ as the layout reference.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n3) town_soil.png, 1280x192, grid 5x1, 256x192 cells, same soil bed position in every cell:\nEmpty tilled soil bed; the bed with tiny sprouts; half-grown green plants; tall green plants without fruit; a locked bed shown as a dashed outline on grass.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. For the generated source draw exactly 3 equal columns by 2 rows, subjects in normal reading order. The delivery atlas will be packed separately. Have very generous blank transparent gutters, each subject occupies at most 77% of its cell. Enforce real alpha and no drawn grid. Leave the extra bottom-right donor cell empty. The supplied prototype is a flat layout sketch: match its order and building shapes only, replace its flat colors with dark-outlined, fully hand-painted soft shading and textures.",
+    "source": "exec-af70f184-4c11-41f1-ad73-c053e5613a0b.png",
+    "references": [
+      "town_soil"
+    ],
+    "packing": {
+      "donor": [
+        3,
+        2
+      ],
+      "anchor": "bottom",
+      "scale": "shared",
+      "mode": "alpha"
+    }
+  },
+  {
+    "key": "town_ground",
+    "model": "ImageGen",
+    "prompt": "Create an OPAQUE game map texture panorama for Mochi Mayhem’s first field district. Wide landscape 2.56:1, 1640x640 composition, from a high three-quarter angled elevated view. EVERY pixel of the canvas is opaque ground material, including along the upper edge. No sky, checkerboard, backdrop, matte, gradient to white, horizon, or transparency. The production pipeline adds a soft alpha fade later. A wide flat grassy lawn at warm dusk with a muted moss green ground, continuous gentle dark olive fields, a warm pinkish dirt path winding horizontally at roughly 60% down the image, some painted tiny softly lit flowers away from interaction spots. Leave all the central building spots empty, no buildings, soil beds, forest, or signs. A little closed curved wooden orchard gate at the far right edge only. Plush painted dark-candy fairy garden, plum contour on stones and flora, low contrast gameplay surface with restrained dusk light, soft shadows already painted only INTO terrain. Front edge is grassy, no face, text or character.",
+    "source": "exec-1a1bc85c-8792-40dc-99a6-b7eeaf1ff163.png",
+    "references": [
+      "Mochi Town y1 layout and dusk palette in order 141"
+    ],
+    "packing": {
+      "mode": "ground"
+    }
+  },
+  {
+    "key": "town_shop",
+    "model": "ImageGen",
+    "prompt": "ORDER 141 - MOCHI TOWN FIRST DISTRICT (5 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block. Attach the matching picture from assets/incoming/town141_code/ as the layout reference.\n\nSTYLE FOR ALL FILES:\nCute hand-painted mobile game art, dark-candy fantasy, soft candy shading, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Transparent background (true alpha) unless a file says otherwise. Cells are equal size, left to right, top to bottom, no gaps and no dividing lines. Keep at least 8% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, characters, faces on objects, frames, UI buttons, watermarks, painted floor shadows.\n\n5) town_shop.png, 1560x168, tiles left to right:\nFront of a wooden snack shop counter with a pink and cream striped cloth.\n\nFollow attached image for existing game style and safe design language only. Do not copy unrelated objects or the reference background. Wide long edge-to-edge repeatable isolated straight-on counter front texture, vertical striped pink cream fabric draped above wood. No endcaps, legs, perspective sides, merchandise, exterior, or UI. It repeats horizontally. The upper and bottom contours are horizontal and unobtrusive.",
+    "source": "exec-115eb193-7834-427a-bb02-5c0d2dddf865.png",
+    "references": [
+      "town141-scene"
+    ],
+    "packing": {
+      "mode": "tile"
+    }
+  }
+]

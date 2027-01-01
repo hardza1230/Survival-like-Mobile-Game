@@ -1,0 +1,241 @@
+[
+  {
+    "file": "town_items.png",
+    "png32": true,
+    "dimensions": [
+      768,
+      384
+    ],
+    "uniqueCells": 8,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          39,
+          16,
+          153,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          22,
+          16,
+          169,
+          176
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          24,
+          16,
+          168,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          62,
+          16,
+          130,
+          176
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          19,
+          176,
+          173
+        ]
+      },
+      {
+        "index": 5,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          16,
+          32,
+          176,
+          160
+        ]
+      },
+      {
+        "index": 6,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          37,
+          16,
+          155,
+          176
+        ]
+      },
+      {
+        "index": 7,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          17,
+          16,
+          174,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Eight distinct silhouettes at 17 px and in the specified inventory order."
+  },
+  {
+    "file": "town_build.png",
+    "png32": true,
+    "dimensions": [
+      1536,
+      400
+    ],
+    "uniqueCells": 3,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          87,
+          33,
+          425,
+          367
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          87,
+          33,
+          424,
+          367
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 33,
+        "alphaBounds": [
+          104,
+          33,
+          407,
+          367
+        ]
+      }
+    ],
+    "visualReview": "Three buildings on one ground line with clean alpha and no floor shadows."
+  },
+  {
+    "file": "town_soil.png",
+    "png32": true,
+    "dimensions": [
+      1280,
+      192
+    ],
+    "uniqueCells": 5,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          33,
+          235,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          32,
+          235,
+          176
+        ]
+      },
+      {
+        "index": 2,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          32,
+          235,
+          176
+        ]
+      },
+      {
+        "index": 3,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          21,
+          32,
+          235,
+          176
+        ]
+      },
+      {
+        "index": 4,
+        "minTransparentMarginPx": 16,
+        "alphaBounds": [
+          22,
+          40,
+          234,
+          176
+        ]
+      }
+    ],
+    "visualReview": "Five planting states share a centered soil footprint and lower alignment."
+  },
+  {
+    "file": "town_ground.png",
+    "png32": true,
+    "dimensions": [
+      1640,
+      640
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "transparentTopOpaqueBottom": true
+      }
+    ],
+    "visualReview": "Matched path and building clearings, no baked transparency texture; opaque grass at bottom with an actual alpha fade at top."
+  },
+  {
+    "file": "town_shop.png",
+    "png32": true,
+    "dimensions": [
+      1560,
+      168
+    ],
+    "uniqueCells": 1,
+    "emptyCells": 0,
+    "checks": [
+      {
+        "index": 0,
+        "alphaBounds": [
+          0,
+          0,
+          1560,
+          161
+        ],
+        "horizontalRepeatMatches": true
+      }
+    ],
+    "visualReview": "Visually checked a 3× horizontal repeat after cropping end padding and feathering the seam."
+  }
+]

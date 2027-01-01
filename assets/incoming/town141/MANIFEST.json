@@ -1,0 +1,99 @@
+[
+  {
+    "key": "town_items",
+    "file": "town_items.png",
+    "bytes": 315320,
+    "sha256": "8da651c3d703b186751881e8455e92dcbaef8bc529220ec845ce0b46ba8de53a",
+    "width": 768,
+    "height": 384,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 8,
+    "columns": 4,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "rice",
+      "berry",
+      "bean_pod",
+      "dango",
+      "berry_mochi",
+      "red_bean_bun",
+      "berry_tea",
+      "gift_box"
+    ]
+  },
+  {
+    "key": "town_build",
+    "file": "town_build.png",
+    "bytes": 518958,
+    "sha256": "8985dfe06b0d77448477515822c4038104447df989a651040b3c21bc238bd625",
+    "width": 1536,
+    "height": 400,
+    "frameWidth": 512,
+    "frameHeight": 400,
+    "frameCount": 3,
+    "columns": 3,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "cells": [
+      "kitchen",
+      "tea_house",
+      "well"
+    ]
+  },
+  {
+    "key": "town_soil",
+    "file": "town_soil.png",
+    "bytes": 261200,
+    "sha256": "c2d839ed976528e3c64d7c7409663da2660c09cfa93058b0ce9df1c6ca598891",
+    "width": 1280,
+    "height": 192,
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frameCount": 5,
+    "columns": 5,
+    "loop": false,
+    "anchor": "bottom",
+    "background": "transparent",
+    "cells": [
+      "tilled",
+      "sprout",
+      "half_grown",
+      "grown",
+      "locked"
+    ]
+  },
+  {
+    "key": "town_ground",
+    "file": "town_ground.png",
+    "bytes": 1323689,
+    "sha256": "a1a5aefc7e8fc8a805035953424a672e36be35eca32ce65f3580d137f4b70d73",
+    "width": 1640,
+    "height": 640,
+    "frameWidth": 1640,
+    "frameHeight": 640,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  },
+  {
+    "key": "town_shop",
+    "file": "town_shop.png",
+    "bytes": 410771,
+    "sha256": "d3b5b94b0ff5952885d4f751ba8396b4036d7d739d072bd39435461d031580a6",
+    "width": 1560,
+    "height": 168,
+    "frameWidth": 1560,
+    "frameHeight": 168,
+    "frameCount": 1,
+    "columns": 1,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]
