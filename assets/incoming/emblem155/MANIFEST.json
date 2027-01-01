@@ -1,0 +1,53 @@
+[
+  {
+    "key": "stage_emblems",
+    "file": "stage_emblems.png",
+    "bytes": 1671023,
+    "sha256": "e2ba03b370a8b3c78b4dcee1daf120b45ffbccf794c183ab5aee684fa2184a74",
+    "width": 1280,
+    "height": 1024,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "frameCount": 19,
+    "columns": 5,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent",
+    "cells": [
+      "C1-1",
+      "C1-2",
+      "C1-3",
+      "C1-4",
+      "C1-5",
+      "C2-1",
+      "C2-2",
+      "C2-3",
+      "C2-4",
+      "C2-5",
+      "C3-1",
+      "C3-2",
+      "C3-3",
+      "C3-4",
+      "C3-5",
+      "chapter_1",
+      "chapter_2",
+      "chapter_3",
+      "endgame"
+    ]
+  },
+  {
+    "key": "diff_crests",
+    "file": "diff_crests.png",
+    "bytes": 154777,
+    "sha256": "08ec1ea2df669b7c48ce90a87e8e7c75ee33674f684e4d8a7ecf09c4deacbdc6",
+    "width": 576,
+    "height": 192,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "frameCount": 3,
+    "columns": 3,
+    "loop": false,
+    "anchor": "center",
+    "background": "transparent"
+  }
+]

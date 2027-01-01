@@ -1,0 +1,28 @@
+[
+  {
+    "key": "stage_emblems",
+    "model": "ImageGen",
+    "prompt": "ORDER 155 - EMBLEMS (2 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/menu_stage_cards/\nDeliver to assets/incoming/emblem155/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n1) stage_emblems.png - 1280x1024, 20 cells x 256 (5x4), cell 20 empty\nNineteen small badges, one object each, no frame, all the same visual weight; cell 20 stays empty. In order: 1 green sour ant head; 2 bent drain pipe with a teal drip; 3 chili pepper inside a gear; 4 snowflake behind ice bars; 5 black oven with a violet glow; 6 curled green sprout canopy; 7 pair of glowing mushrooms; 8 honeycomb with a honey drop; 9 flower with four different seasonal petals; 10 throne made of roots; 11 burnt wheat ear with an ember; 12 hollow apple core; 13 cracked glass greenhouse pane; 14 vault door shaped like a seed; 15 first seed cracking with light; 16 chapter one: ladder rising out of a dark hole; 17 chapter two: fermenting garden jar with leaves; 18 chapter three: old tree with one glowing seed; 19 endgame: sleeping violet moon eye. Must read at 34 pixels.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 5 columns by 4 rows, in left-to-right row-major order. Use 19 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-eb97b510-ce9c-4cfd-ab13-1dbc139e41a2.png",
+    "references": [
+      "emblem155"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  },
+  {
+    "key": "diff_crests",
+    "model": "ImageGen",
+    "prompt": "ORDER 155 - EMBLEMS (2 files)\nHOW TO USE: one prompt per file. Always send STYLE + the file block, and attach these references:\n- assets/art/menu_stage_cards/\nDeliver to assets/incoming/emblem155/ with MANIFEST.json, PROMPTS.json, QA_REPORT.json. Exact pixel sizes.\n\nSTYLE FOR ALL FILES:\nHand-painted mobile game art, dark candy fantasy, soft candy shading in 2-3 steps, thick dark plum outline (#3a1c3a), warm key light from the upper left, glossy sugar highlights. Everything in this world is made of candy, fruit, kitchen or garden things. PNG 32-bit with true alpha unless a file says OPAQUE. Sheets: equal cells, left to right, top to bottom, no gaps, no dividing lines, at least 6% empty margin in every cell.\nNEVER: text, letters, numbers, signs with writing, watermarks, crowns, skulls, skeletons, blood, demon horns, clowns, painted floor shadows, white halo, checkerboard.\n\n2) diff_crests.png - 576x192, 3 cells x 192 (3x1)\nThree difficulty crests that differ in shape, not only colour: 1 Easy, a round green leaf with a small smile; 2 Medium, two crossed kitchen whisks in gold; 3 Hard, a big chili on fire, pointed and aggressive.\n\nDo not copy lettering, dividers or the surroundings of attached references. Exact SOURCE grid for this request is 3 columns by 1 rows, in left-to-right row-major order. Use 3 individually authored subjects/states and identical canvases, and reserve wide empty real-transparent gutters. Final PNG atlas will be packed separately. Transparent RGBA outside the painted art, no low-opacity gray atmosphere, checkerboard or background.",
+    "source": "exec-2a8b4024-f752-4ff1-bfe0-0e4b40b89c2e.png",
+    "references": [
+      "emblem155"
+    ],
+    "packing": {
+      "mode": "alpha"
+    },
+    "revisions": {}
+  }
+]
