@@ -477,7 +477,11 @@ class Game extends Phaser.Scene {
       lifespan:{min:340,max:560}, gravityY:120, blendMode:'ADD' }, 9);
   }
   // burst ผ่าน emitter ที่ reuse ได้ (ตั้งสีก่อนแล้วพ่น) — fallback เงียบถ้า emitter ไม่พร้อม
-  _emit(em,x,y,color,n){ if(!em)return false; if(color!=null&&em.setParticleTint)em.setParticleTint(color); em.emitParticleAt(x,y,vfxMid()?Math.max(1,Math.ceil((n||1)/2)):n); return true; }
+  /* v8.3.299 ประกาย/ควัน/หัวใจจาก Kenney Particle Pack (CC0) · ยังไม่โหลด = จุดกลมเดิม · จำนวนและอายุเท่าเดิม */
+  kpOn(){ if(this.realTex?.('kp_particles'))return true; if(this.state==='play')this.artFollowWant?.(['kp_particles']); return false; }
+  kpStar(){ if(!this.kpOn())return null; let e=this._kpStar; if(e?.active&&e.texture?.key==='kp_particles')return e; e?.destroy?.();
+    const u=1/this.textures.getFrame('kp_particles',0).width; e=this._kpStar=this.add.particles(0,0,'kp_particles',{ emitting:false, frame:[0,0,1,2], speed:{min:40,max:170}, scale:{start:KP_STAR_PX*u,end:0}, alpha:{start:1,end:0}, lifespan:{min:200,max:360}, blendMode:'ADD', rotate:{min:-35,max:35} }); e.setDepth(9); this.camWorld(e); return e; }
+  _emit(em,x,y,color,n){ if(!em)return false; if(em===this.pSpark)em=this.kpStar?.()||em; if(color!=null&&em.setParticleTint)em.setParticleTint(color); em.emitParticleAt(x,y,vfxMid()?Math.max(1,Math.ceil((n||1)/2)):n); return true; }
 
   /* กล้อง 2 ตัว: viewport เป็น physical pixels แต่ Game Object/layout ยังเป็น CSS px */
   setupCameras(){

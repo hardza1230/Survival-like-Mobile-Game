@@ -241,7 +241,7 @@
     const requested=Math.round((this.usesStoryBudget?.()?p.maxhp*.18:p.maxhp*.18+6)*power*(1+(p._ward?.heart||0)+(p._cardHeart||0))),amt=Math.max(0,Math.min(p.maxhp-p.hp,this.usesStoryBudget?.()?Math.min(requested,p.maxhp*.35):requested));
     this.tweens.killTweensOf(h); this.hidePickupCue(h); h.setActive(false).setVisible(false); if(h.body)h.body.enable=false;
     this.player.hp+=amt;if(this._forgeLoot){const r=forgeState(this);if(forgeLootValue(this,143)&&requested>amt)r.storedHeal=Math.min(this.player.maxhp*.2,(r.storedHeal||0)+(requested-amt)*forgeLootValue(this,143));}
-    Sfx.heal(); this.jelly(0,2.2); if(amt>=0.5)this.popHeal(this.player.x,this.player.y,amt); this.fireRecipes('heal'); this.burst(h.x,h.y,0xff8fb5); this.vfxCollectSparkle(h.x,h.y,0xff8fb5);
+    Sfx.heal(); this.jelly(0,2.2); if(amt>=0.5)this.popHeal(this.player.x,this.player.y,amt); this.fireRecipes('heal'); this.burst(h.x,h.y,0xff8fb5,5); this.vfxCollectSparkle(h.x,h.y,0xff8fb5);
     if(this.textures.exists('fx_heal')&&this.anims.exists('fx_heal')) this.spawnFxAnim('fx_heal',this.player.x,this.player.y,{scale:150/ASSET_FX.fx_heal.fw,depth:8,anchor:'center'}); }
   /* v8.3.208 แสงฮีลรอบตัว (เดิมมีแค่ตัวเลข) · ไม่ถี่กว่า .5 วิ */
   healGlow(x,y){ const p=this.player,t=this.time?.now||0; if(!p||t<(this._healGlowAt||0)||this.dist(x,y,p.x,p.y)>90||!this.supFxOn?.())return; this._healGlowAt=t+500; this.glowPop(p.x,p.y,72,0x6dffa0,420,(p.depth||p.y)+1,.55); this.fxNew('st_fx_apply',p.x,p.y,{scale:1.05,tint:0x8bffb0,depth:(p.depth||p.y)+2}); this._emit?.(this.pDust,p.x,p.y-6,0x8bffb0,6); }

@@ -806,8 +806,8 @@
     this.tweens.add({targets:g,alpha:0,scaleX:g.scaleX*0.85,scaleY:g.scaleY*0.85,duration:240,onComplete:()=>g.destroy()});
   }
   spawnDust(x,y){
-    const d=this.camWorld(this.add.circle(x+Phaser.Math.Between(-6,6),y,Phaser.Math.Between(4,7),0xffffff,0.35).setDepth(2));
-    this.tweens.add({targets:d,y:y-8,alpha:0,scale:1.6,duration:260,onComplete:()=>d.destroy()});
+    const px=x+Phaser.Math.Between(-6,6),R=Phaser.Math.Between(4,7),kp=this.kpOn?.(),d=this.camWorld((kp?this.add.image(px,y,'kp_particles',3+(R&1)).setDisplaySize(R*KP_DUST,R*KP_DUST).setRotation(Math.random()*6.28).setAlpha(.7):this.add.circle(px,y,R,0xffffff,0.35)).setDepth(2));
+    this.tweens.add({targets:d,y:y-8,alpha:0,scale:d.scaleX*1.6,duration:260,onComplete:()=>d.destroy()});
   }
   deathFling(e){ if(!this.fxOk()||!e.texture)return; const g=this.camWorld(this.add.image(e.x,e.y,e.texture.key,e.frame&&e.frame.name).setScale(e.scaleX,e.scaleY).setFlipX(!!e.flipX).setDepth(e.depth||e.y)); if(e.tintColor)g.setTint(e.tintColor);
     const a=Math.atan2(e.y-this.player.y,e.x-this.player.x)+Phaser.Math.FloatBetween(-0.35,0.35), d=Phaser.Math.Between(50,85);
@@ -840,10 +840,10 @@
   stageMood(i){ if(!this.add?.image||typeof document==='undefined')return; const K='mm_mood'; if(!this.textures.exists(K)){ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,70,128,128,182); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,0.75)'); g.fillStyle=gr; g.fillRect(0,0,256,256); this.textures.addCanvas(K,c); }
     if(!this.moodVig||!this.moodVig.active){ this.moodVig=this.add.image(this.W/2,this.H/2,K).setScrollFactor(1).setDepth(39); this.camUI(this.moodVig); }
     this.stageAmbient?.(i); const col=i==null?null:STAGE_MOOD[i]; this.moodVig.setPosition(this.W/2,this.H/2).setDisplaySize(this.W,this.H); if(col==null){ this.moodVig.setVisible(false); return; } this.moodVig.setTint(col).setAlpha(.26).setVisible(true); }
-  burst(x,y,color){ const P=this._burstPool||(this._burstPool=[]);   // v7.8.92 perf: ใช้จุดซ้ำ (เดิมสร้าง/ทำลาย 7 รูปต่อครั้ง)
+  burst(x,y,color,cell){ const kp=this.kpOn?.(),P=this._burstPool||(this._burstPool=[]);   // v7.8.92 perf: ใช้จุดซ้ำ (เดิมสร้าง/ทำลาย 7 รูปต่อครั้ง)
     for(let i=0,N=vfxMid()?3:7;i<N;i++){ let p=P.pop(); while(p&&!p.scene)p=P.pop();
       if(p)p.setActive(true).setVisible(true).setPosition(x,y).setAlpha(1); else p=this.camWorld(this.add.image(x,y,'dot').setDepth(6));
-      p.setTint(color).setScale(Phaser.Math.FloatBetween(0.5,1.1));
+      const z=Phaser.Math.FloatBetween(0.5,1.1),f=cell??(i%3===1?2:0); if(kp)p.setTexture('kp_particles',f).setDisplaySize(z*(cell===5?20:KP_BURST_PX),z*(cell===5?20:KP_BURST_PX)).setRotation(cell==null?Math.random()-.5:0); else { if(p.texture?.key!=='dot')p.setTexture?.('dot'); p.setRotation?.(0); p.setScale(z); } p.setTint(color);
       const a=Math.random()*Math.PI*2, s=Phaser.Math.Between(40,150);
       this.tweens.add({targets:p,x:x+Math.cos(a)*s,y:y+Math.sin(a)*s,alpha:0,scale:0,duration:420,onComplete:()=>{ if(!p.scene)return; if(P.length<140){p.setVisible(false).setActive(false);P.push(p);} else p.destroy(); }}); } }
   squash(o,sx,sy){ o.setScale(sx,sy); this.tweens.add({targets:o,scaleX:1,scaleY:1,duration:220,ease:'Back.out'}); }

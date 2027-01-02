@@ -26,6 +26,7 @@ const MSG_WAIT_MS=5000;   // ข้อความรองรอคิวได
 /* สีปุ่มกฎเดียว: go = ไปต่อ (ทอง) · pay = จ่าย/ยืนยัน (เขียว) · alt = รอง (ม่วง) · leave = ออก (แดง) */
 const BTN={go:0xd9971c,pay:0x2f9a66,alt:0x5a3f8c,leave:0xb23a4a};
 /* VFX Quality: Low 0 · Mid 1 · High 2 (ค่าเก่าไม่มี = High) → Mid = ครึ่งหนึ่งของ High แบบเห็นชัด: อนุภาคครึ่ง ไม่มีหางกระสุน เศษมอนน้อยลง */
+const KP_STAR_PX=32,KP_BURST_PX=36,KP_DUST=3.6;   /* v8.3.299 ขนาดบนจอ (px) ของประกาย/ก้อนแตก · ฝุ่น = เท่าของรัศมีเดิม */
 function vfxMid(){ return typeof Save!=='undefined'&&Save.data?.settings?.vfx===1; }
 const PERF={mob:0,lvl:0,low:0,high:0,acc:0};
 /* v8.3.97 เจ้าของ: เลือก 30/60 FPS ใน Settings (ค่าเริ่มต้น 60) · ตัวจำกัดใน src/30 อ่านค่านี้ทุกเฟรม = เปลี่ยนแล้วมีผลทันที · เกณฑ์ FPS ต่ำ/สูงคิดเทียบเพดานนี้ */
