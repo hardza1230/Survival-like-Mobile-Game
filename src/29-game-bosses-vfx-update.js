@@ -806,7 +806,7 @@
     this.tweens.add({targets:g,alpha:0,scaleX:g.scaleX*0.85,scaleY:g.scaleY*0.85,duration:240,onComplete:()=>g.destroy()});
   }
   spawnDust(x,y){
-    const px=x+Phaser.Math.Between(-6,6),R=Phaser.Math.Between(4,7),kp=this.kpOn?.(),d=this.camWorld((kp?this.add.image(px,y,'kp_particles',3+(R&1)).setDisplaySize(R*KP_DUST,R*KP_DUST).setRotation(Math.random()*6.28).setAlpha(.7):this.add.circle(px,y,R,0xffffff,0.35)).setDepth(2));
+    const px=x+Phaser.Math.Between(-6,6),R=Phaser.Math.Between(4,7),kp=this.kpOn?.(),d=this.camWorld((kp?this.add.image(px,y,'kp_particles',3+(R&1)).setDisplaySize(R*KP_DUST,R*KP_DUST).setRotation(Math.random()*6.28).setAlpha(.42):this.add.circle(px,y,R,0xffffff,0.35)).setDepth(2));
     this.tweens.add({targets:d,y:y-8,alpha:0,scale:d.scaleX*1.6,duration:260,onComplete:()=>d.destroy()});
   }
   deathFling(e){ if(!this.fxOk()||!e.texture)return; const g=this.camWorld(this.add.image(e.x,e.y,e.texture.key,e.frame&&e.frame.name).setScale(e.scaleX,e.scaleY).setFlipX(!!e.flipX).setDepth(e.depth||e.y)); if(e.tintColor)g.setTint(e.tintColor);
@@ -1190,6 +1190,7 @@
       if(this._dustT <= 0){ this._dustT = 0.16; this.spawnDust(p.x,p.y+32); }
     }
     // ปล่อยเงาตามตัว (Ghost Trail) + เส้นความเร็ว ตอนพุ่ง Dash
+    if(!(this.dashTime>0))this._dashPuffed=false; else if(motion&&!this._dashPuffed){ this._dashPuffed=true; const v=p.body?.velocity; this.kpPuffs?.(p.x,p.y+26,3,46,40,p.depth-1,{dir:Math.atan2(-(v?.y||0),-(v?.x||0))}); }   /* v8.3.300 ควันตอนออกตัว */
     if(this.dashTime > 0&&motion&&!this._cocoaTrail?.chg){
       this._ghostT = (this._ghostT || 0) - dt;
       if(this._ghostT <= 0){ this._ghostT = 0.04; this.spawnGhostTrail(); }

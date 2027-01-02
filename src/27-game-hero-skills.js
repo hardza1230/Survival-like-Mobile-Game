@@ -589,7 +589,7 @@
   }
   /* v8.3.278 จังหวะท่ากระโดดทุบของ Titan: ย่อ 22% → พุ่งขึ้น → ลอยค้าง → ทิ้งตัวเร็ว · เท้าแตะพื้นตรงเฟรม 7 = ดาเมจออก · คืน [เฟรม, ความสูงเพิ่ม (px ของเฟรม)] */
   titanHop(t,wind,d){ const k=t/wind; if(k>=1){ const u=Math.min(1,(t-wind)/Math.max(.05,d-wind)); return [u<.5?7+Math.floor(u/.25):Math.min(11,9+Math.floor((u-.5)/.5*3)),0]; } if(k<.22)return [k<.1?0:1,0]; const u=(k-.22)/.78; return [u<.18?2:u<.36?3:u<.68?4:u<.84?5:6,TITAN_HOP*(u<.5?1-(1-u*2)**2.4:1-((u-.5)*2)**2.6)]; }
-  titanLand(p,rr){ this._sqX=1.15; this._sqY=.85; this._sqVX=0; this._sqVY=0; if(!this.fxOk?.()||!this.add?.circle||((typeof Save!=='undefined'&&Save.data?.settings?.vfx)??1)===0)return; for(let i=0;i<8;i++){ const a=i/8*TAU+.2,d=this.camWorld(this.add.circle(p.x+Math.cos(a)*14,p.y+30+Math.sin(a)*5,6+Math.random()*4,0xe9d8c4,.7).setDepth(p.y-1)); this.tweens.add({targets:d,x:p.x+Math.cos(a)*(52+Math.random()*18),y:p.y+28+Math.sin(a)*20-4,scale:.35,alpha:0,duration:340,ease:'Quad.out',onComplete:()=>d.destroy()}); } }
+  titanLand(p,rr){ this._sqX=1.15; this._sqY=.85; this._sqVX=0; this._sqVY=0; if(!this.fxOk?.()||!this.add?.circle||((typeof Save!=='undefined'&&Save.data?.settings?.vfx)??1)===0||this.kpPuffs?.(p.x,p.y+30,8,68,56,p.y-1,{col:0xfff0dc,a:1}))return; for(let i=0;i<8;i++){ const a=i/8*TAU+.2,d=this.camWorld(this.add.circle(p.x+Math.cos(a)*14,p.y+30+Math.sin(a)*5,6+Math.random()*4,0xe9d8c4,.7).setDepth(p.y-1)); this.tweens.add({targets:d,x:p.x+Math.cos(a)*(52+Math.random()*18),y:p.y+28+Math.sin(a)*20-4,scale:.35,alpha:0,duration:340,ease:'Quad.out',onComplete:()=>d.destroy()}); } }
   cocoaMark(x,y,r){const art=this.heroFx?.('bpx_cocoa_slam_mark',x,y,r*2/.9,{must:true,depth:5});if(art){this._cocoaMarks=this._cocoaMarks||new Set();this._cocoaMarks.add(art);return art;}if(!this.fxOk())return null;const fx=this.camWorld(this.add.graphics().setDepth(6));fx.lineStyle(3,0xffcf80,.8).strokeCircle(x,y,r);fx.lineStyle(1,0xffffff,.6).strokeCircle(x,y,r*.5);this._cocoaMarks=this._cocoaMarks||new Set();this._cocoaMarks.add(fx);return fx;}
   cocoaUnmark(fx){if(fx){this._cocoaMarks?.delete(fx);if(fx.active)fx.destroy();}}
   cocoaHit(x,y,r,power,opts={}){
@@ -1049,7 +1049,7 @@
       for(const d of dust){ const dd=R*(.2+d.s*e),h=Math.sin(p*Math.PI)*R*.18*d.s; g.fillStyle(d.c,.85*(1-p)).fillCircle(x+Math.cos(d.a)*dd,y+Math.sin(d.a)*dd*fl-h,d.r*(1-p*.5)); } };
     draw(); this.tweens.add({targets:clock,p:1,duration:dur,ease:'Linear',onUpdate:draw,onComplete:()=>g.destroy()}); this.trackArtVfx?.(g); return g; }
   cocoaLandingFx(x,y,r){
-    if(typeof CODE_VFX!=='undefined'&&CODE_VFX.cocoa){ const db=this.basicAttack?.path==='dashboxer'; this.codeShock(x,y+6,Math.max(70,r),db?0xc9a3ff:0xd59b65,{dust:12,crack:!db,rings:db?2:1,dur:480}); return; }
+    if(typeof CODE_VFX!=='undefined'&&CODE_VFX.cocoa){ const db=this.basicAttack?.path==='dashboxer'; const pf=this.kpPuffs?.(x,y+10,8,Math.max(70,r)*.95,64,y-1,{col:db?0xefe4ff:0xfff0dc,ms:460,a:1}); this.codeShock(x,y+6,Math.max(70,r),db?0xc9a3ff:0xd59b65,{dust:pf?0:12,crack:!db,rings:db?2:1,dur:480}); return; }
     if(this.basicAttack?.path==='dashboxer')this.bpFx?.('bpx_cocoa_dashring',x,y,r*2.4,{depth:y-1});
     if(this.heroFx?.('bpx_cocoa_landing_dust',x,y+6,Math.max(160,r*2/.9),{must:true,depth:y-1}))return;   // v7.8.46 C8 ฝุ่นโกโก้ (fallback = เส้นร้าว+จุดฝุ่นเดิม)
     if(!this.add?.graphics||!this.tweens)return;const g=this.camWorld(this.add.graphics().setDepth(y-1));
@@ -1091,7 +1091,7 @@
     const P=this.player; if(!this.heroFx?.('bpx_cocoa_dash_buff',P.x,P.y,120,{must:true,depth:P.depth+1,follow:P}))this.vfxHitRing(P.x,P.y,0xffa54d,false); P.setTint(0xffc477); this.time.delayedCall(180,()=>P.active&&P.clearTint()); }
   cocoaDashBuffMul(){ return this.character==='cocoa'&&this._dashBuffT>0?1+this.cocoaDashBuffPct():1; }
   tickCocoaDash(dt){ if(this.character==='cocoa'){ const mx=this.cocoaDashMax(); if(this._dpCh==null)this._dpCh=mx; if(this._dpCh>mx)this._dpCh=mx; if(this._dpCh<mx){ this._dpT=(this._dpT||0)+dt; if(this._dpT>=this.cocoaDashRecharge()){ this._dpT=0; this._dpCh++; } } else this._dpT=0; this.dashReady=this._dpCh>0||!!(this._cocoaPhantom&&this._cocoaPhantom.t>0&&this._cocoaPhantom.charges>0); }
-    if(this._dashBuffT>0){ this._dashBuffT-=dt; if(this.player&&Math.random()<dt*14){ const P=this.player,p=this.camWorld(this.add.circle(P.x+Phaser.Math.Between(-18,18),P.y+10,3,0xffa54d,0.9).setDepth(P.depth-1)); this.tweens.add({targets:p,y:p.y-26,alpha:0,duration:380,onComplete:()=>p.destroy()}); } } }
+    if(this._dashBuffT>0){ this._dashBuffT-=dt; if(this.player&&Math.random()<dt*14){ const P=this.player,X=P.x+Phaser.Math.Between(-18,18),p=this.kpImg?.(8,P.x+(X-P.x)*1.5,P.y+14,28,0xff9a3d,P.depth+(Math.random()<.5?1:-1),.95,true)||this.camWorld(this.add.circle(X,P.y+10,3,0xffa54d,0.9).setDepth(P.depth-1)); this.tweens.add({targets:p,y:p.y-26,alpha:0,duration:380,onComplete:()=>p.destroy()}); } } }
   castBearDonut(lvl,aw,dm,evo,basic){
     // โกโก้ = ต่อยประชิด 2 หมัด (base) · คลื่นสะท้อน (shockwave) ต้อง Mutation 'breaker' หรือ Awaken/Evo ถึงจะมี
     const breaker=basic?.mutation==='breaker', wave=breaker||!!evo||aw;
