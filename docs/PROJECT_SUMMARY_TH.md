@@ -1,7 +1,7 @@
 # สรุปโปรเจกต์ Mochi Mayhem: FLAVORBOUND
 
-ตรวจล่าสุด: **1 มกราคม 2027 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
-ฐานโค้ด: **v8.3.298** · `game.js` ~36.2k บรรทัด (สร้างจาก `src/00–31-*.js` รวม 35 ไฟล์)
+ตรวจล่าสุด: **2 มกราคม 2027 (Asia/Bangkok)** · ตรวจกับโค้ดจริง
+ฐานโค้ด: **v8.3.299** · `game.js` ~36.2k บรรทัด (สร้างจาก `src/00–31-*.js` รวม 35 ไฟล์)
 สาขาหลัก/เผยแพร่: `claude/vampire-survival-mobile-game-yo9e8w` · เป้า **Closed test บน Google Play** (ไม่กำหนดวัน) (แพ็กเกจ `com.oheart.mochimayhem`)
 
 **แก้บั๊กจากเทส · v8.3.284** The Last Bite เข้าห้องทันทีหลังจ่ายและคืนสิทธิ์ถ้าโหลดไม่ผ่าน (`pinnacleRefund`) · ภารกิจรองหยุดเวลาตอนมินิบอสและตอนเดินไปห้องถัดไป (`missionClock`) · Replay หลังแพ้ใน Root Hollow กลับห้องเดิม (`hollowAgain`) · เมนูใช้คีย์บอร์ดได้ (`src/29-game-key-nav.js`) · เลือดบอส Story บท 3 โต ×1.3 ต่อด่าน

@@ -102,7 +102,7 @@ const TAU = Math.PI * 2;   // global — Game scene (บอส/VFX) อ้าง
 
 /* ---- เวอร์ชัน + บันทึกUpdates (build-www ดึงไปทำ version.json ให้หน้า download) ---- */
 const VO_BOSS_VOL=1;   // v8.2.50 เสียงพากย์บอสในการต่อสู้ (เสียงพากย์ทั่วไป .65)
-const GAME_VERSION = '8.3.298';
+const GAME_VERSION = '8.3.299';
 const COMBAT_WARN_FILL = 0.8515625;
 try{ localStorage.setItem('mochi_last_ver',GAME_VERSION); }catch(e){}   // v7.8.104 index.html เทียบกับ version.json → ถ้าไม่ตรงโหลด game.js แบบ fresh
 // v7.8.100 Lens of Surprise: ทุกรอบ Story ตั้งแต่ด่าน 3 สุ่มลักษณะพิเศษ 1 อย่าง (มีของแลกตามกฎเหล็ก)
@@ -518,6 +518,7 @@ const SUPPORT_UQ={
   sesame:[{id:'oathMirror',name:'Prism Barrage',em:'🔮',style:'beam'},{id:'runeRing',name:'Eclipse Ring',em:'🌑',style:'ring'},{id:'starfall',name:'Rune Rain',em:'✨',style:'rain'}]},
   SUPPORT_JUMP_MS=350,SUPPORT_CAST_MS=1500,SUPPORT_CUTIN_SLOW_MS=950;
 const CHANGELOG = [
+  {v:'8.3.299',date:'2027-01-02',title:'Sparkles and Hearts',items:['Hits, bursts and pickups now sparkle','Healing pops little hearts','Softer dust when you run']},
   {v:'8.3.298',date:'2027-01-01',title:'Mochi Town Orchard',items:['Snack Cart after C2-4: load 4 snacks and choose how far to go','Peach Trees after C2-5 and a Beehive after C3-1','The Bakery after C3-2: Berry cake and Peach pie']},
   {v:'8.3.297',date:'2027-01-01',title:'Real Art for Bosses, Elites and Dreams',items:['Bosses, Support heroes and Duo moves now use hand-painted art','Nine stages have their own Elite monster, and every stage has its own badge','Dream Gate bridges, island edges and the Sugar Chest have a new look','Boss Rush no longer carries over into Story stages','Hunt the Threat pays more currency on higher tiers']},
   {v:'8.3.296',date:'2027-01-01',title:'New Art Everywhere',items:['Monster Cards have their own paintings, all 124 of them','Mochi Garden has new houses, crops, grass and a shop counter','New icons for Settings, Wardrobe perks, Elite monsters and Dream Filling']},
